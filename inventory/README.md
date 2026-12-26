@@ -1,5 +1,7 @@
 # NX809J · vendor_dlkm
 
+> Inventário histórico / Historical inventory. [Estado atual no aparelho / Current device status](device-status.md).
+
 [Português](pt.md) · [English](en.md) · [CSV](vendor_dlkm.csv)
 
 ## Português

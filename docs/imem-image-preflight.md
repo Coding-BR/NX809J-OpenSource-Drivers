@@ -1,5 +1,7 @@
 # IMEM · Imagem de teste e recuperação / Test image and recovery
 
+> Resultado posterior / Later result · [IMEM instalado e validado](imem-deployment-result.md).
+
 [Resultados e hashes / Results and hashes](../validation/imem-image-preflight.json) · [Auditoria do driver / Driver audit](imem-full-candidate.md)
 
 ## Português

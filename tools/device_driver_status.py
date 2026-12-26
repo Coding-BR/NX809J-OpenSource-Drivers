@@ -44,6 +44,10 @@ def collect(adb):
     if set(hashes) != expected:
         raise ValueError("Device module filenames differ from the reference inventory; review before publishing")
     sensor_src = shell("cat /sys/module/zte_sensor_sensitivity/srcversion 2>/dev/null || true")
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/zte_imem_info/notes/.note.gnu.build-id"],
+                          capture_output=True).stdout
+    imem_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -53,6 +57,7 @@ def collect(adb):
         "loaded_modules": dict(sorted(loaded.items())),
         "vendor_module_sha256": dict(sorted(hashes.items())),
         "sensor_srcversion": sensor_src,
+        "imem_build_id": imem_id,
     }
 
 
@@ -60,6 +65,7 @@ def render(data):
     with (ROOT / "inventory/vendor_dlkm.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
     signed = json.loads((ROOT / "validation/coding-br-deployment.json").read_text())
+    imem = json.loads((ROOT / "validation/imem-deployment.json").read_text())
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -70,10 +76,13 @@ def render(data):
         name = file.removesuffix(".ko")
         state = loaded.get(norm(name))
         same = hashes[file] == row["sha256"]
-        if (name == signed["driver"] and state == "Live"
-                and hashes[file] == signed["module_sha256"]
-                and data["sensor_srcversion"] == signed["srcversion"]
-                and signed["signature_verified_offline"]):
+        sensor_match = (name == signed["driver"] and hashes[file] == signed["module_sha256"]
+                        and data["sensor_srcversion"] == signed["srcversion"]
+                        and signed["signature_verified_offline"])
+        imem_match = (name == imem["driver"] and hashes[file] == imem["module_sha256"]
+                      and data.get("imem_build_id") == imem["module_build_id"]
+                      and imem["signature_verified_with_project_certificate"])
+        if state == "Live" and (sensor_match or imem_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -112,7 +121,7 @@ def render(data):
         "|---|---:|",
     ]
     for key, label in [
-        ("coding", "🟢 Coding-BR ativo, arquivo e srcversion conferidos / active"),
+        ("coding", "🟢 Coding-BR ativo, arquivo e identidade conferidos / active"),
         ("original_live", "🔵 Original ativo, arquivo igual ao inventário / original live"),
         ("not_listed", "⚪ Não listado em /proc/modules / not listed"),
         ("changed", "🟠 Arquivo diferente sem validação correspondente / changed"),
@@ -130,8 +139,8 @@ def render(data):
         *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
         "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
         *table, "",
-        "O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e o srcversion ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.", "",
-        "State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.", "",
+        "O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e a srcversion ou o Build ID ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.", "",
+        "State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion or Build ID matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.", "",
         "[Dados / Snapshot](../validation/device-driver-status.json) · [Assinatura / Signature](../docs/coding-br-signature-and-safe-install.md) · [Atualização / Refresh](../docs/device-status-refresh.md)",
     ]
     DASHBOARD.write_text("\n".join(lines) + "\n")

@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-26T14:53:49+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-26T15:12:42+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e srcversion conferidos / active | 1 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 301 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 2 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 300 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -27,7 +27,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T14:53:49+00:00` · Kernel `6.12.23-android
 | [zlog_exception](../drivers/zlog_exception/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
-| [zte_imem_info](../drivers/zte_imem_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -337,7 +337,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T14:53:49+00:00` · Kernel `6.12.23-android
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
-| [zte_imem_info](../drivers/zte_imem_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -347,8 +347,8 @@ Coleta UTC / Snapshot UTC `2026-12-26T14:53:49+00:00` · Kernel `6.12.23-android
 | [zte_stats_info](../drivers/zte_stats_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
 
-O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e o srcversion ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.
+O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e a srcversion ou o Build ID ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.
 
-State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.
+State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion or Build ID matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.
 
 [Dados / Snapshot](../validation/device-driver-status.json) · [Assinatura / Signature](../docs/coding-br-signature-and-safe-install.md) · [Atualização / Refresh](../docs/device-status-refresh.md)

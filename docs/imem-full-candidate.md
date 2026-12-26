@@ -1,5 +1,7 @@
 # zte_imem_info · Auditoria do substituto / Replacement audit
 
+> Resultado posterior / Later result · [IMEM instalado e validado](imem-deployment-result.md).
+
 [Resultados da auditoria / Audit results](../validation/imem-candidate-audit.json) · [Fonte / Source](../drivers/zte_imem_info/) · [Certificado público / Public certificate](../validation/certificates/coding-br-imem.pem)
 
 ## Português
