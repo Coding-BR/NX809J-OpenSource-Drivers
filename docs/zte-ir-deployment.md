@@ -1,5 +1,7 @@
 # zte_ir no NX809J / zte_ir on the NX809J
 
+> **Atualização / Update** · [A transferência SPI passou / SPI transfer passed](zte-ir-transmission.md). A emissão óptica permanece sem medição / Optical emission remains unmeasured.
+
 [Registro / Record](../validation/zte-ir-deployment.json) · [Preparação / Preflight](zte-ir-image-preflight.md) · [Fonte / Source](../drivers/zte_ir/)
 
 ## Português

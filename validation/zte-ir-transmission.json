@@ -1,0 +1,67 @@
+{
+  "driver": "zte_ir",
+  "status": "spi_transfer_passed_optical_emission_unverified",
+  "collected_at_utc": "2026-12-26T18:19:01+00:00",
+  "module_sha256": "483228e8cbb670f2e98eed59d4fe8e0e76ba50825d75726072d5056a4f2c5b2f",
+  "build_id": "0e942fe2991d3a9a607acd469ceb5117965e4a36",
+  "test": {
+    "carrier_hz": 38000,
+    "spi_speed_hz": 608000,
+    "pulses_us": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "pulse_file_sha256": "c8229d16d5b56172e2a51c345f149f69444d51dccb85ba0ced83ebf744ca4467",
+    "encoded_words": 152,
+    "expected_spi_bytes": 304,
+    "write_exit_code": 0
+  },
+  "before": {
+    "bytes": 0,
+    "bytes_rx": 0,
+    "bytes_tx": 0,
+    "errors": 0,
+    "messages": 0,
+    "spi_async": 0,
+    "spi_sync": 0,
+    "spi_sync_immediate": 0,
+    "timedout": 0,
+    "transfers": 0,
+    "refcount": 0
+  },
+  "after": {
+    "bytes": 304,
+    "bytes_rx": 0,
+    "bytes_tx": 304,
+    "errors": 0,
+    "messages": 1,
+    "spi_async": 0,
+    "spi_sync": 1,
+    "spi_sync_immediate": 1,
+    "timedout": 0,
+    "transfers": 1,
+    "refcount": 0
+  },
+  "delta": {
+    "bytes": 304,
+    "bytes_rx": 0,
+    "bytes_tx": 304,
+    "errors": 0,
+    "messages": 1,
+    "spi_async": 0,
+    "spi_sync": 1,
+    "spi_sync_immediate": 1,
+    "timedout": 0,
+    "transfers": 1,
+    "refcount": 0
+  },
+  "temporary_files_removed": true,
+  "optical_measurement": false,
+  "limitations": [
+    "SPI statistics confirm controller-reported transfer, not optical emission or waveform",
+    "Carrier set to 38000 Hz; driver provides no readback of the previous carrier",
+    "No independent optical receiver or oscilloscope was available"
+  ]
+}

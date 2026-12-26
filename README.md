@@ -19,7 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Verificação funcional atual e remoção da sonda Magisk](docs/live-functional-check.md)
 - [zlog_common ativo e teste funcional no kernel](docs/zlog-common-deployment.md) · [Notificação aprovada](docs/zlog-common-notification-test.md) · [Concorrência e entrega aprovadas](docs/zlog-common-concurrency-delivery.md) · [Notificações concorrentes](docs/zlog-common-notify-concurrency.md) · [Ensaio prolongado e falhas](docs/zlog-common-soak-faults.md) · [Preparação do teste e recuperação](docs/zlog-common-kernel-preflight.md) · [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
-- [zte_ir ativo no aparelho](docs/zte-ir-deployment.md), [testes e limites](docs/zte-ir-review.md)
+- [zte_ir ativo no aparelho](docs/zte-ir-deployment.md), [transferência SPI aprovada](docs/zte-ir-transmission.md) e [testes e limites](docs/zte-ir-review.md)
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
@@ -54,7 +54,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
-- [Live zte_ir replacement](docs/zte-ir-deployment.md) · binding and control tested, physical transmission unverified
+- [Live zte_ir replacement](docs/zte-ir-deployment.md) · [SPI transfer passed](docs/zte-ir-transmission.md), optical emission unmeasured
 - [Live zte_stats_info replacement](docs/zte-stats-info-deployment.md) · [Equivalence tests and limits](docs/zte-stats-info-equivalence.md)
 - [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
