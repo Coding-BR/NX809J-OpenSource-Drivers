@@ -329,6 +329,50 @@ static bool test_worker_allocation_failure(void)
 	return true;
 }
 
+static bool test_worker_fault_recovery(void)
+{
+	struct zlog_mod_info first = module_info(41, "fault-first");
+	struct zlog_mod_info second = module_info(42, "fault-second");
+	struct zlog_client *a, *b;
+	unsigned int i;
+
+	reset_host();
+	REQUIRE(zlog_common_init() == 0);
+	a = zlog_register_client(&first);
+	b = zlog_register_client(&second);
+	REQUIRE(a && b);
+	for (i = 0; i < 200; i++) {
+		int calls = host_write_calls;
+
+		REQUIRE(zlog_client_record(a, "first") == 5);
+		REQUIRE(zlog_client_record(b, "second") == 6);
+		zlog_client_notify(a, 1);
+		zlog_client_notify(b, 2);
+		host_fail_alloc = 1;
+		zlog_handle_work(NULL);
+		REQUIRE(host_fail_alloc == 0);
+		REQUIRE(host_write_calls == calls + 1);
+		REQUIRE(strstr(host_write_buffer, "CONTENT: second") != NULL);
+		REQUIRE(a->record_length == 0 && b->record_length == 0);
+		REQUIRE(!(a->flags & (1UL << ZLOG_FLAG_NOTIFY)));
+		REQUIRE(!(b->flags & (1UL << ZLOG_FLAG_NOTIFY)));
+
+		REQUIRE(zlog_client_record(a, "retry") == 5);
+		zlog_client_notify(a, 3);
+		host_write_result = -EIO;
+		zlog_handle_work(NULL);
+		REQUIRE(host_write_calls == calls + 2);
+		REQUIRE(a->record_length == 0);
+		REQUIRE(!(a->flags & (1UL << ZLOG_FLAG_NOTIFY)));
+		REQUIRE(a->client_lock.depth == 0 && b->client_lock.depth == 0);
+		host_write_result = 0;
+	}
+	zlog_unregister_client(a);
+	zlog_unregister_client(b);
+	REQUIRE(!a->record_buffer && !b->record_buffer);
+	return true;
+}
+
 int main(void)
 {
 	if (!test_init_and_control_device() ||
@@ -338,7 +382,8 @@ int main(void)
 	    !test_command_file_operations() ||
 	    !test_unregister_and_lifecycle() ||
 	    !test_optional_names_and_reuse() ||
-	    !test_worker_allocation_failure()) {
+	    !test_worker_allocation_failure() ||
+	    !test_worker_fault_recovery()) {
 		reset_host();
 		return 1;
 	}

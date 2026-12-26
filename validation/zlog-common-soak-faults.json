@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-12-26T17:15:06+00:00",
+  "device": "NX809J",
+  "driver": "zlog_common",
+  "module_build_id": "0d539d285eb94d7916833f660e2311f0d63bf26c",
+  "device_soak": {
+    "result": "PASS",
+    "threads": 4,
+    "cycles": 19094,
+    "notifications": 44,
+    "successful_writes": 44,
+    "write_errors": 0,
+    "elapsed_ns": 60089803883,
+    "max_notify_ns": 223803802,
+    "source_sha256": "0cbde26968cc1c5670a9bf3cb45fe8f94ed33df6a50659017c585cba340b0d1e",
+    "module_sha256": "5c5f10209f1856e67c5d8d143ab2dbb48e68a3f9dd8bce186486f1697703fcc5",
+    "temporary_module_unloaded": true,
+    "temporary_file_removed": true,
+    "partition_writes": false
+  },
+  "host_fault_tests": {
+    "result": "PASS",
+    "sanitizers": [
+      "AddressSanitizer",
+      "UndefinedBehaviorSanitizer"
+    ],
+    "compiler": "GCC 13.3.0",
+    "worker_allocation_failures": 200,
+    "writer_errors": 200,
+    "source_sha256": "54a748aed3555b2814decb6d14ea77cbf1afe8df43d0cf02ba9fe37ceb866b09",
+    "real_kernel_fault_injection": false
+  },
+  "driver_identity_rechecked": true,
+  "full_equivalence_proven": false
+}

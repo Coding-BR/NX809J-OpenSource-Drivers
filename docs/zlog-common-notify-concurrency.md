@@ -1,5 +1,7 @@
 # zlog_common · Notificações concorrentes / Concurrent notifications
 
+> [Ensaio posterior / Subsequent soak and fault tests](zlog-common-soak-faults.md).
+
 [Resultados / Results](../validation/zlog-common-notify-concurrency.json) · [Fonte / Source](../tests/kernel/zlog_notify_concurrency/) · [Testes anteriores / Previous tests](zlog-common-concurrency-delivery.md)
 
 ## Português
