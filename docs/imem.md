@@ -1,5 +1,7 @@
 # NX809J IMEM · Validação com Magisk
 
+> A sonda foi removida do Magisk e descarregada em 26 de dezembro de 2026. O [IMEM completo](imem-deployment-result.md) permanece ativo. Os resultados abaixo são históricos.
+
 O módulo experimental `nx809j_imem_probe` lê o identificador da placa e os dados da memória DDR pelo IMEM. Executa em paralelo ao `zte_imem_info` original. O serviço do Magisk espera a inicialização do Android e compara as leituras dos dois módulos.
 
 **Escopo** · Fonte e evidências de um único aparelho. Este repositório não contém ZIP instalável, binário do kernel, chave privada ou imagens da ROM.

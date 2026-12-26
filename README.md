@@ -17,6 +17,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 | NX809J Lab | Serviço sem tela para verificar root, ler atributos conhecidos e coletar eventos dos sensores | [Fonte e guia](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) |
 | NX809J Sensor Game | Jogo de teste com sensores e ganho local a partir da variante isolada | [Repositório e guia](https://github.com/Coding-BR/NX809J-Sensor-Game) |
 
+- [Verificação funcional atual e remoção da sonda Magisk](docs/live-functional-check.md)
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
@@ -45,7 +46,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-[Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
+[Live functional checks and Magisk probe removal](docs/live-functional-check.md) · [Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
 
 This repository centralizes the driver inventory, reconstruction pipeline, validation records and links to both apps.
 
@@ -76,7 +77,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 
 | Source | Host test | Status |
 |---|---|---|
-| [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validated alongside the original via Magisk |
+| [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Previously validated via Magisk; removed from device |
 | [zlog_common](drivers/zlog_common/) | PASS | Experimental build, candidate untested on hardware |
 | [zlog_exception](drivers/zlog_exception/) | PASS | [Coding-BR replacement live](docs/zlog-exception-deployment.md), limited runtime test |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
@@ -103,7 +104,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 ### How to verify
 
 - Run `python3 tests/run_host.py` from the repository root with Python 3 and Clang. The suite builds each test twice and saves logs in .build/. See the [results](validation/host.json).
-- To check an existing IMEM installation, see the [guide in Portuguese](docs/imem.md), [Magisk service](magisk/nx809j_imem_probe/service.sh) and [device results](validation/imem.txt).
+- For the historical IMEM probe experiment, see the [guide in Portuguese](docs/imem.md), [Magisk service](magisk/nx809j_imem_probe/service.sh) and [device results](validation/imem.txt).
 - The previous ARM64 build used diagnostic symbol references. Host tests simulate hardware. A PASS does not certify ABI compatibility or safe installation. These candidates are not installable packages.
 
 ### Source and contributions
@@ -131,7 +132,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 
 | Fonte | Teste local | Estado |
 |---|---|---|
-| [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado em paralelo via Magisk |
+| [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado anteriormente via Magisk, removido do aparelho |
 | [zlog_common](drivers/zlog_common/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zlog_exception](drivers/zlog_exception/) | PASS | [Substituto Coding-BR ativo](docs/zlog-exception-deployment.md), teste limitado no aparelho |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
@@ -158,7 +159,7 @@ O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo And
 ### Como verificar
 
 - Execute `python3 tests/run_host.py` na raiz com Python 3 e Clang. A suíte compila cada teste duas vezes e grava os logs em .build/. Veja o [resumo](validation/host.json).
-- Para conferir o IMEM instalado, consulte o [guia](docs/imem.md), o [serviço Magisk](magisk/nx809j_imem_probe/service.sh) e o [resultado no aparelho](validation/imem.txt).
+- Para consultar o experimento histórico da sonda IMEM, consulte o [guia](docs/imem.md), o [serviço Magisk](magisk/nx809j_imem_probe/service.sh) e o [resultado no aparelho](validation/imem.txt).
 - A compilação ARM64 anterior usou referências de símbolos diagnósticas. Os testes locais simulam o hardware. Um PASS não certifica ABI ou segurança de instalação. Os candidatos não são pacotes instaláveis.
 
 ### Origem e contribuições

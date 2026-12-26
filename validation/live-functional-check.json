@@ -1,0 +1,100 @@
+{
+  "verified_at_utc": "2026-12-26T16:11:59+00:00",
+  "device": "NX809J",
+  "magisk_removal": {
+    "module": "nx809j_imem_probe",
+    "unloaded": true,
+    "module_directory_absent": true,
+    "backup_sha256": "dc623aa4041192e7ab5d47b9b7c4bb66bd2777c990ebe126e07381887bb74dea",
+    "backup_location_local": ".build/magisk-removal/nx809j_imem_probe.tar",
+    "reboot_performed": false
+  },
+  "identity_and_interfaces": {
+    "drivers": {
+      "zte_sensor_sensitivity": {
+        "live": true,
+        "file_sha256": "a8c52856168951892d9a27e088bf8ebd137b1005a185f157d7f569263d868522",
+        "runtime_identity_matches": true
+      },
+      "zte_imem_info": {
+        "live": true,
+        "file_sha256": "4984e04d3be466d0b4bc573efdd10e7cce0c0c632433899b54e62709bb5e64c1",
+        "runtime_identity_matches": true
+      },
+      "zlog_exception": {
+        "live": true,
+        "file_sha256": "f605df5c2aea3e4a17fdbf75809481eed91c0134c3810521a0631da7690314dc",
+        "runtime_identity_matches": true
+      },
+      "zte_stats_info": {
+        "live": true,
+        "file_sha256": "41c018d08e782cf012a2c6145b4a28da60da7dc56e1fdc4b98e3cb393fd153fb",
+        "runtime_identity_matches": true
+      }
+    },
+    "sensor_sysfs_read": "PASS",
+    "imem_interfaces": {
+      "board_id": "3",
+      "ddr_id": "SAMSUNG-NA-NA-16GB-LPDDR5"
+    },
+    "exported_functions": "PASS",
+    "imem_magisk_probe_removed": true,
+    "scope": "Read-only identity and interface checks"
+  },
+  "functional_tests": {
+    "zte_sensor_sensitivity": {
+      "sysfs_read_write_invalid_and_restore": "PASS",
+      "attributes": 8,
+      "android_events_4s": {
+        "accel": 81,
+        "gyro": 4
+      }
+    },
+    "zte_imem_info": {
+      "board_and_ddr_proc_comparison": "PASS",
+      "request_board_id_export": "PASS"
+    },
+    "zlog_exception": {
+      "labeled_write": "PASS",
+      "zlog_write_internal_export": "PASS",
+      "shared_queue_read": "not tested"
+    },
+    "zte_stats_info": {
+      "runtime_test": "PASS",
+      "rounds": 12,
+      "threads": 4,
+      "pid_tgid_counters_errors_listener": "PASS"
+    }
+  },
+  "host_tests": {
+    "nx809j_sensor_probe": "PASS",
+    "nx809j_imem_probe": "PASS",
+    "zlog_common": "PASS",
+    "zlog_exception": "PASS",
+    "zte_charger_policy": "PASS",
+    "zte_fingerprint": "PASS",
+    "zte_imem_info": "PASS",
+    "zte_ir": "PASS",
+    "zte_led": "PASS",
+    "zte_misc": "PASS",
+    "zte_power_supply": "PASS",
+    "zte_ramdisk_reboot": "PASS",
+    "zte_reboot_ext": "PASS",
+    "zte_sensor_sensitivity": "PASS",
+    "zte_stats_info": "PASS",
+    "zte_tpd": "NO_HARNESS"
+  },
+  "security_state": {
+    "selinux": "Enforcing",
+    "verity": "enforcing",
+    "verifiedbootstate": "orange"
+  },
+  "partition_writes": false,
+  "full_functional_equivalence_proven": false,
+  "limitations": [
+    "Only the four deployed replacements were tested on hardware in this round.",
+    "Candidate host tests use simulated kernel interfaces.",
+    "Physical sensor rotation, shared log reads, exhaustive concurrency and complete ABI remain unverified.",
+    "zte_stats_info remains in vendor_dlkm and was not removed."
+  ]
+}

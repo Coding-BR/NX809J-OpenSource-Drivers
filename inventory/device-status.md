@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-26T15:57:01+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-26T16:10:19+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -17,7 +17,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:57:01+00:00` · Kernel `6.12.23-android
 
 | Variante / Variant | Estado / State | Evidência / Evidence |
 |---|---|---|
-| [nx809j_imem_probe](../drivers/nx809j_imem_probe/) | 🟣 Ativo em paralelo / live in parallel | [Teste anterior / Previous test](../docs/imem.md) |
+| [nx809j_imem_probe](../drivers/nx809j_imem_probe/) | ⚪ Não listado / not listed | [Teste anterior / Previous test](../docs/imem.md) |
 
 ## Fontes candidatas / Candidate sources
 
