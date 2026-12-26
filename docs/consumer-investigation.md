@@ -12,14 +12,20 @@ O consumidor que aplica os valores à cadeia de sensores continua **não identif
 
 - O APK GameSpace instalado foi identificado pelo SHA-256 `71ff8d86c24e9972ba0247e2747ee3f2a36b567aa11911a6f8232ff1de3eb3ed`. Os três DEX foram examinados com o dexdump do SDK.
 - `PerformanceUtils.writeGyroSenNode` contém chamadas para escrita de `gyro_x` e `gyro_y`. `PerformanceUtils$1.run` escreve `gyro_enable` e pode chamar o método dos eixos. A busca por chamadas diretas a `enableGyroSenFun` nos três DEX não encontrou um chamador. Reflexão e chamadas externas permanecem possíveis.
-- O painel `GameGyroscopeSensitivityView` emite `onGameStrengthSelected`. O callback observado em `GameControlDialogCtrl$3` encaminha valores para `saveGameStrengthenNewValueToDB`. Esse método usa a configuração global `NubiaperformanceMode`. O leitor que aplica o valor ainda não foi localizado.
+- O painel `GameGyroscopeSensitivityView` emite `onGameStrengthSelected`. O callback observado em `GameControlDialogCtrl$3` encaminha valores para `saveGameStrengthenNewValueToDB`. Esse método usa a configuração global `NubiaperformanceMode`. Esse caminho trata modos gerais. A busca posterior identificou uma configuração separada para o giroscópio.
 - Uma captura de 90 segundos com GameSpace aberto e outra de 120 segundos com o jogo de teste em execução e a interface do GameSpace aberta monitoraram 16 callbacks show/store do módulo original. Em ambas apareceu apenas a leitura de controle de `accel_x`. As sondas foram removidas. A segunda sessão não ativou comprovadamente o controle específico de sensibilidade.
 - A busca por literais em `sensors.qsh.so`, `libsensorcal.so`, `libsensorcal_vendor_vendor.so`, `libsensorapi_vendor.so` e no serviço QTI de calibração não encontrou os nomes pesquisados. A busca mais ampla de bibliotecas foi interrompida e não sustenta uma conclusão global.
 - O jogo [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) recebeu eventos dos dois sensores e validou ganho local. O GameSpace permitiu adicioná-lo e removê-lo da lista. A lista foi restaurada após o teste.
 
-[Resumo das capturas](../validation/consumer-trace-summary.json).\n\n### Próximos passos
+[Resumo das capturas](../validation/consumer-trace-summary.json).\n\n### Caminho de escrita encontrado no serviço de sistema
 
-1. Rastrear leituras de `NubiaperformanceMode` e seguir o valor até o processo que aplica a configuração.
+O `services.jar` do aparelho tem SHA-256 `79ebbec926711f811f04bfdcabccf1f051002384e8b76eabc9f3aaf42a1dfe1d`. A análise dos DEX identificou `GameStrengthenModeCtrl` e seu observador `GameStrengthenModeCtrl$5.onChange`. O caminho consulta `NubiaperformanceGyroSen` por `PerformanceUtils.getSpecificGameStrengthenGyroSen`, interpreta o valor e chama `PerformanceUtils.enableGyroSenFun`. O controlador também chama esse método ao processar o aplicativo em primeiro plano.
+
+Separadamente, `LcdTouchCtrl.setTPParmNode` contém os caminhos de `gyro_enable`, `gyro_x` e `gyro_y` e chama `setNodeStrVal`, que usa FileWriter. São caminhos estáticos de escrita. Ainda não observamos sua execução no aparelho durante a alteração do controle, nem identificamos quem transforma os eventos físicos com esses valores.
+
+### Próximos passos
+
+1. Observar `GameStrengthenModeCtrl` durante a ativação do controle de giroscópio e correlacionar `NubiaperformanceGyroSen` com as escritas sysfs. Evitar alterar a configuração global manualmente.
 2. Quando o controle específico estiver disponível, registrar a ação e os callbacks com horário. O rastreamento pode ser executado como root pelo host com `adb shell sh < tools/trace-sensor-consumers.sh`. Ele cria sondas temporárias e as remove ao sair normalmente.
 3. Comparar eventos e entrada processada com movimentos repetíveis. Se a função atuar apenas na entrada dos jogos, medir essa saída. Validar a variante aberta somente depois de identificar o contrato.
 
@@ -31,4 +37,6 @@ The consumer that applies sensitivity to the sensor stack remains unidentified. 
 
 Two temporary callback traces recorded only the deliberate `accel_x` control read. The game session did not establish activation of the specific sensitivity control. Five selected vendor binaries lacked the searched literals. A broader scan was interrupted.
 
-Next, trace readers of `NubiaperformanceMode`, correlate the active UI with callback events, and compare repeatable sensor motion with the actual game input. The [test game](https://github.com/Coding-BR/NX809J-Sensor-Game) validates local gain. It does not establish system-wide sensitivity or physical calibration.
+Further inspection of the device's services.jar identified a system-side writer. `GameStrengthenModeCtrl` and its observer read `NubiaperformanceGyroSen` through `PerformanceUtils.getSpecificGameStrengthenGyroSen`, then call `enableGyroSenFun`. `LcdTouchCtrl.setTPParmNode` also references the original gyro attributes and writes through `setNodeStrVal`. These are static paths. Runtime execution and physical application remain unverified.
+
+Next, correlate the active gyro control with callback events and compare repeatable sensor motion with the actual game input. The [test game](https://github.com/Coding-BR/NX809J-Sensor-Game) validates local gain. It does not establish system-wide sensitivity or physical calibration.
