@@ -35,12 +35,18 @@ A compilação diagnóstica ARM64 e os testes locais passaram. A carga no kernel
 
 ## Magisk · first device test / primeiro teste no aparelho
 
-The signed nx809j_sensor_probe loaded on the NX809J with the original active. Eight isolated attributes passed read, write, invalid-value and restore checks. The temporary module was unloaded successfully. The Magisk service was subsequently installed and run manually with status OK. Build ID and signed file hash were checked. Automatic loading after reboot remains untested.
+The signed nx809j_sensor_probe loaded on the NX809J with the original active. Eight isolated attributes passed read, write, invalid-value and restore checks. The temporary module was unloaded successfully. The Magisk service was subsequently installed and run manually with status OK. Build ID and signed file hash were checked. Automatic loading passed after one reboot.
 
-A variante assinada carregou com o original ativo. Os oito atributos isolados passaram em leitura, escrita, rejeição de valor inválido e restauração. O módulo temporário foi removido. O serviço Magisk foi instalado e executado manualmente com status OK. Build ID e hash do arquivo assinado foram conferidos. A carga automática após reinicialização permanece sem teste.
+A variante assinada carregou com o original ativo. Os oito atributos isolados passaram em leitura, escrita, rejeição de valor inválido e restauração. O módulo temporário foi removido. O serviço Magisk foi instalado e executado manualmente com status OK. Build ID e hash do arquivo assinado foram conferidos. A carga automática passou após uma reinicialização.
 
 [Service](../magisk/nx809j_sensor_probe/service.sh) · [Test results](../validation/sensor-kernel.txt)
 
 The certificate belongs to the existing project key. The kernel does not require trust in this certificate on the tested device. The service expects the exact signed binary hash. This repository omits the binary and private key. Disable the module in Magisk and reboot to stop its automatic load.
 
 O certificado usa a chave existente do projeto. O kernel do aparelho testado não exige confiança nesse certificado. O serviço exige o hash exato do binário assinado. O repositório omite o binário e a chave privada. Para interromper a carga automática, desative o módulo no Magisk e reinicie.
+
+## Reboot verified / Reinicialização verificada
+
+A subsequent Android reboot changed the boot ID. Both drivers were live, the Magisk service reported OK, the active Build ID matched the signed probe and all eight isolated attributes had their expected defaults.
+
+Uma reinicialização posterior mudou o identificador de boot. Ambos os drivers estavam ativos, o serviço Magisk registrou OK, o Build ID ativo conferiu com a variante assinada e os oito atributos isolados apresentaram os valores iniciais esperados.
