@@ -26,6 +26,22 @@ Local tests cover registration, reads, errors, name bounds, simulated resistance
 
 The ARM64 build, sanitizer tests and local suite passed. No device writes were performed. The candidate remains unsigned and uninstalled.
 
+## Emulação ARM64 e consumidores / ARM64 emulation and consumers
+
+Cinco cenários foram executados com os binários original e candidato em emulação local. Os resultados coincidiram para registro inválido, registro repetido, leitura, escrita, valor privado alternativo, erro de callback, número inválido e callbacks ausentes. Os stubs simulam funções do kernel e callbacks. A emulação não executa o carregador de módulos, o kernel real ou testes físicos.
+
+A inspeção dos descritores de 40 bytes dos consumidores encontrou os identificadores CFI esperados nos slots de escrita e leitura. Foram observados 6 e 7 callbacks em `zte_charger_policy`, 1 e 1 em `zlog_test`, e 1 e 2 em `qti_battery_charger`. A seleção usa nome e tamanho dos descritores. O resultado não verifica duração dos callbacks ou concorrência.
+
+O gerador de versões considera privada a estrutura definida em `.c`. Um experimento com a mesma declaração em cabeçalho mudou o CRC candidato de `0xd194dcf7` para `0x77b0f751`. O original permanece em `0xfd820cec`. A declaração original ainda precisa ser identificada. O experimento não foi incorporado à fonte.
+
+Five scenarios ran against both ARM64 binaries in local emulation. Results matched for invalid and repeated registration, reads, writes, fallback private data, callback errors, invalid numbers and missing callbacks. Stubs simulate kernel functions and callbacks. The emulator does not run the module loader, the real kernel or physical tests.
+
+Inspection of the consumers’ 40-byte descriptors found the expected CFI identifiers in the write and read slots. Counts were 6 and 7 in `zte_charger_policy`, 1 and 1 in `zlog_test`, and 1 and 2 in `qti_battery_charger`. Descriptor selection uses name and size. Callback lifetime and concurrency remain unverified.
+
+The version generator treats structures defined in `.c` as private. Moving the same declaration into a header in a local experiment changed the candidate CRC from `0xd194dcf7` to `0x77b0f751`. Stock remains `0xfd820cec`. The original declaration still needs identification. The experiment was not incorporated into the source.
+
+[Emulação / Emulation](../validation/zte-misc-arm64-emulation.json) · [CFI dos consumidores / Consumer CFI](../validation/zte-misc-consumer-cfi.json)
+
 ## Reproduzir / Reproduce
 
 ~~~sh
@@ -40,3 +56,14 @@ python3 tests/run_host.py
 ~~~
 
 Os binários e a evidência completa permanecem locais. / Binaries and full analysis evidence remain local.
+
+Para repetir a emulação local / To repeat local emulation
+
+~~~sh
+python3 -m venv /tmp/zte-misc-venv
+/tmp/zte-misc-venv/bin/pip install -r tools/requirements-zte-misc-emulation.txt
+/tmp/zte-misc-venv/bin/python tools/test_zte_misc_arm64.py \
+  --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko
+/tmp/zte-misc-venv/bin/python tools/check_zte_misc_consumers.py \
+  /path/to/zte_charger_policy.ko /path/to/zlog_test.ko /path/to/qti_battery_charger.ko
+~~~

@@ -69,7 +69,11 @@
     "device_installation": false,
     "physical_test": false,
     "base_kernel_symvers_available": false,
-    "diagnostic_symbol_table_used": true
+    "diagnostic_symbol_table_used": true,
+    "arm64_emulation_selected_paths": true,
+    "consumer_cfi_prefixes_match": true,
+    "header_experiment_crc": "0x77b0f751",
+    "header_experiment_incorporated": false
   },
   "analysis": {
     "provider": "REA / Ghidra 12.2",
@@ -80,7 +84,9 @@
       "common_set": "ev_e249564c4c1d20bf933fb07e174626ede1d47e999703bdf196e41d4080f68b65",
       "probe": "ev_d22f0256e1238963aec4914dd19649d92961e69a7cf12a5feae3e17e1eea6ab7",
       "battery_vendor": "ev_8fc3a711a02d27e278182e0f726757dd0abf85a9b7b549e6959d010f7414c163"
-    }
+    },
+    "emulation_record": "zte-misc-arm64-emulation.json",
+    "consumer_cfi_record": "zte-misc-consumer-cfi.json"
   },
   "blockers": [
     "Export CRC mismatch for zte_misc_register_callback.",
