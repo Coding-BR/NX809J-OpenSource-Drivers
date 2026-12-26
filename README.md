@@ -4,7 +4,11 @@
 
 ## English
 
-This project brings together 14 experimental driver reconstructions for the NX809J running Android 16 and Linux 6.12.23 on ARM64, plus an isolated IMEM probe.
+**Driver reconstruction is incomplete.** The 14 candidates listed below cover only part of the NX809J. Work on `zte_tpd` is still partial. The isolated IMEM probe is a test variant of one candidate.
+
+The device inventory found **305 kernel module files** in `vendor_dlkm` and **103** in `system_dlkm`. These counts exclude modules in boot images. They do not tell us how many drivers require reconstruction. Some may already have public source code in Linux, Android GKI or Qualcomm projects.
+
+We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
 **Only [nx809j_imem_probe](docs/imem.md) has been validated in the device kernel through Magisk.** It ran alongside the original driver and reported board and memory information after a reboot. The full zte_imem_info replacement still awaits kernel testing.
 
@@ -43,7 +47,11 @@ To contribute a driver, create drivers/NAME with source, Makefile and tests. Upd
 <a id="portugues"></a>
 ## Português
 
-Reconstrução experimental de 14 drivers para Android 16 e kernel 6.12.23 ARM64, mais uma variante isolada do IMEM.
+**A reconstrução dos drivers está incompleta.** Os 14 candidatos listados abaixo cobrem apenas parte do NX809J. A reconstrução do `zte_tpd` ainda é parcial. A variante isolada do IMEM serve para testar um desses candidatos.
+
+O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlkm` e **103** em `system_dlkm`. Essas contagens excluem os módulos das imagens de inicialização. Parte dos módulos pode já ter código-fonte público em projetos do Linux, do Android GKI ou da Qualcomm.
+
+Ainda precisamos inventariar as imagens de inicialização, identificar os fontes disponíveis para cada módulo e comparar os resultados de compilação com os binários originais. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
 
 **Somente [nx809j_imem_probe](docs/imem.md) foi validado no kernel via Magisk**, em paralelo ao original. Ele leu placa e memória após reinicialização. O substituto completo zte_imem_info permanece sem ensaio no kernel.
 
