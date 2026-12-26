@@ -14,7 +14,7 @@ The device inventory found **305 kernel module files** in `vendor_dlkm` and **10
 
 We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
-**Only [nx809j_imem_probe](docs/imem.md) has been validated in the device kernel through Magisk.** It ran alongside the original driver and reported board and memory information after a reboot. The full zte_imem_info replacement still awaits kernel testing.
+The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) have been validated alongside the original modules through Magisk. Full driver replacement and physical sensor integration remain unverified.
 
 | Source | Host test | Status |
 |---|---|---|
@@ -33,6 +33,14 @@ We still need to inventory the boot images, match modules to available source co
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), device probe tested |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_tpd](drivers/zte_tpd/) | No test suite | Partial reconstruction |
+
+### Sensor investigation
+
+[Consumer investigation](docs/consumer-investigation.md) · [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game)
+
+### Device lab
+
+[NX809J Lab prototype](lab-app/README.md) provides a USB client and a debug Android app for reading known sensor attributes and testing the isolated probe. Version 0.2.0 passed USB communication, isolated write-and-restore tests and physical sensor sampling on the device.
 
 ### How to verify
 
@@ -80,6 +88,14 @@ Ainda precisamos inventariar as imagens de inicialização, identificar os fonte
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), variante testada no aparelho |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_tpd](drivers/zte_tpd/) | Sem suíte | Reconstrução parcial |
+
+### Investigação dos sensores
+
+[Investigação dos consumidores](docs/consumer-investigation.md) · [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game)
+
+### Laboratório no aparelho
+
+O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo Android de depuração para ler atributos conhecidos e testar a variante isolada. A versão 0.2.0 passou nos testes USB, de escrita com restauração na variante isolada e de coleta dos sensores no aparelho.
 
 ### Como verificar
 
