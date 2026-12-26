@@ -1,0 +1,100 @@
+{
+  "recorded_at_utc": "2026-12-26T16:06:51+00:00",
+  "driver": "zte_stats_info",
+  "device": "NX809J",
+  "stock_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+  "live_candidate_sha256": "41c018d08e782cf012a2c6145b4a28da60da7dc56e1fdc4b98e3cb393fd153fb",
+  "candidate_build_id": "95a5ed7375ee03c5125d5e2a70d7adc472755bf4",
+  "matching_modversions": 45,
+  "total_modversions": 45,
+  "binary_comparison": {
+    "static": {
+      "__zte_lock_task_sighand": {
+        "stock_instructions": 33,
+        "candidate_instructions": 33,
+        "raw_instruction_matches": 33,
+        "named_call_normalized_matches": 33,
+        "identical_bytes": true,
+        "identical_relocation_records": true
+      },
+      "init_module": {
+        "stock_instructions": 55,
+        "candidate_instructions": 55,
+        "raw_instruction_matches": 55,
+        "named_call_normalized_matches": 55,
+        "identical_bytes": true,
+        "identical_relocation_records": false
+      },
+      "zte_add_del_listener": {
+        "stock_instructions": 162,
+        "candidate_instructions": 168,
+        "raw_instruction_matches": 79,
+        "named_call_normalized_matches": 79,
+        "identical_bytes": false,
+        "identical_relocation_records": false
+      },
+      "zte_cgroupstats_user_cmd": {
+        "stock_instructions": 2,
+        "candidate_instructions": 2,
+        "raw_instruction_matches": 2,
+        "named_call_normalized_matches": 2,
+        "identical_bytes": true,
+        "identical_relocation_records": true
+      },
+      "zte_mk_reply": {
+        "stock_instructions": 71,
+        "candidate_instructions": 71,
+        "raw_instruction_matches": 71,
+        "named_call_normalized_matches": 71,
+        "identical_bytes": true,
+        "identical_relocation_records": true
+      },
+      "zte_parse": {
+        "stock_instructions": 57,
+        "candidate_instructions": 60,
+        "raw_instruction_matches": 51,
+        "named_call_normalized_matches": 51,
+        "identical_bytes": false,
+        "identical_relocation_records": false
+      },
+      "zte_prepare_reply": {
+        "stock_instructions": 67,
+        "candidate_instructions": 67,
+        "raw_instruction_matches": 67,
+        "named_call_normalized_matches": 67,
+        "identical_bytes": true,
+        "identical_relocation_records": false
+      },
+      "zte_taskstats_user_cmd": {
+        "stock_instructions": 473,
+        "candidate_instructions": 473,
+        "raw_instruction_matches": 465,
+        "named_call_normalized_matches": 471,
+        "identical_bytes": false,
+        "identical_relocation_records": true
+      }
+    },
+    "parse_cases_passed": 2029,
+    "cpu_count_tested": 8,
+    "wide_mask_intentional_difference": {
+      "stock": 0,
+      "candidate": -34
+    },
+    "limitations": [
+      "Modeled kernel helpers, not a running kernel",
+      "Static byte matches exclude relocation target semantics",
+      "Only zte_parse is emulated"
+    ]
+  },
+  "runtime": {
+    "result": "PASS",
+    "output": "PASS 12 rounds, 4 threads, PID/TGID identity and monotonic counters, group aggregation, ESRCH, invalid mask, listener register/deregister",
+    "module_initstate": "live",
+    "module_refcnt_after_test": 0,
+    "scope": "Own process and three worker threads, 12 rounds; transient CPU 0 listener registered and deregistered",
+    "stock_same_stress_test_run": false,
+    "previous_stock_baseline": "PID/TGID version 10, 352 bytes; see zte-stats-info-deployment.json",
+    "partition_writes": false
+  },
+  "full_equivalence_proven": false
+}

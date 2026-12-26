@@ -19,7 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
-- [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md) e [auditoria](docs/zte-stats-info-candidate.md)
+- [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
 - [zlog_exception ativo no aparelho](docs/zlog-exception-deployment.md), [auditoria](docs/zlog-exception-candidate.md) e [preparação da imagem](docs/zlog-exception-image-preflight.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
@@ -51,7 +51,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
-- [Live zte_stats_info replacement](docs/zte-stats-info-deployment.md)
+- [Live zte_stats_info replacement](docs/zte-stats-info-deployment.md) · [Equivalence tests and limits](docs/zte-stats-info-equivalence.md)
 - [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
 - [Full sensor replacement preflight](docs/sensor-full-replacement-test.md)

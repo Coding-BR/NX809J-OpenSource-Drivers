@@ -108,6 +108,7 @@ static const unsigned char *reply_attr(const unsigned char *reply, int length,
 	return find_attr(reply + offset, (size_t)length - offset, type, size);
 }
 
+#ifndef ZTE_STATS_PROBE_LIBRARY
 static int query(int fd, uint16_t family, uint16_t attr, unsigned int seq)
 {
 	_Alignas(8) unsigned char reply[8192];
@@ -185,3 +186,4 @@ done:
 	close(fd);
 	return result;
 }
+#endif
