@@ -1,0 +1,329 @@
+{
+  "recorded_at_utc": "2026-12-26T16:32:11+00:00",
+  "driver": "zlog_common",
+  "status": "experimental_metadata_bridge_runtime_unverified",
+  "build": {
+    "architecture": "arm64",
+    "depends": [
+      "zlog_exception"
+    ],
+    "signed": false,
+    "installed": false,
+    "export_crc_override": true,
+    "full_kernel_symvers": false,
+    "btf": false,
+    "executable_section_bytes_unchanged": true,
+    "bridged_symvers_generated": true
+  },
+  "versions": {
+    "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+    "candidate_sha256": "a375ee2c96d3503f1c5510866ea8e1395127f7dcd25aca8a6b960859f931d54e",
+    "imports": {
+      "stock_count": 32,
+      "candidate_count": 33,
+      "matching": [
+        "__arch_copy_from_user",
+        "__fortify_panic",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_noprof",
+        "__mutex_init",
+        "__stack_chk_fail",
+        "_printk",
+        "alloc_workqueue",
+        "alt_cb_patch_nops",
+        "cancel_delayed_work",
+        "delayed_work_timer_fn",
+        "init_timer_key",
+        "kfree",
+        "kmalloc_caches",
+        "kstrdup",
+        "ktime_get_real_ts64",
+        "mem_alloc_profiling_key",
+        "memcpy",
+        "memset",
+        "misc_register",
+        "module_layout",
+        "mutex_lock",
+        "mutex_unlock",
+        "queue_delayed_work_on",
+        "rtc_time64_to_tm",
+        "snprintf",
+        "sprintf",
+        "strncmp",
+        "strncpy",
+        "sys_tz",
+        "vsnprintf",
+        "zlog_write_internal"
+      ],
+      "stock_only": [],
+      "candidate_only": [
+        "destroy_workqueue"
+      ],
+      "crc_differences": {}
+    },
+    "exports": {
+      "stock_count": 5,
+      "candidate_count": 5,
+      "matching": [
+        "zlog_client_notify",
+        "zlog_client_record",
+        "zlog_register_client",
+        "zlog_reset_client",
+        "zlog_unregister_client"
+      ],
+      "stock_only": [],
+      "candidate_only": [],
+      "crc_differences": {}
+    }
+  },
+  "bridge": {
+    "status": "experimental_metadata_bridge",
+    "candidate_sha256_before": "0eb76bee037b91611a85ea34064da3c3d395bbab1cb18571dfd5b3cc4afdff5a",
+    "original_export_crcs": {
+      "zlog_client_notify": "0xc0f08c3b",
+      "zlog_client_record": "0x50306264",
+      "zlog_register_client": "0xf579bffc",
+      "zlog_unregister_client": "0xa6a4265f",
+      "zlog_reset_client": "0xa6a4265f"
+    },
+    "bridged_export_crcs": {
+      "zlog_client_notify": "0xd8fcc09c",
+      "zlog_client_record": "0x6935e881",
+      "zlog_register_client": "0x4da5b954",
+      "zlog_unregister_client": "0x5256c993",
+      "zlog_reset_client": "0x5256c993"
+    },
+    "output_sha256": "299daae0748e4950e1a83cc610f90dd7714eb82e0e5a5ba18f38e5a035565272",
+    "full_abi_proven": false
+  },
+  "static_audit": {
+    "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+    "candidate_sha256": "a375ee2c96d3503f1c5510866ea8e1395127f7dcd25aca8a6b960859f931d54e",
+    "callback_kcfi": "0xc2a6c845",
+    "export_kcfi": {
+      "zlog_client_notify": "0x441dde05",
+      "zlog_client_record": "0xa9602e21",
+      "zlog_register_client": "0x09fbc74f",
+      "zlog_unregister_client": "0xd56e2c54",
+      "zlog_reset_client": "0xd56e2c54"
+    },
+    "stock_exports": {
+      "zlog_client_notify": "0xd8fcc09c",
+      "zlog_client_record": "0x6935e881",
+      "zlog_register_client": "0x4da5b954",
+      "zlog_unregister_client": "0x5256c993",
+      "zlog_reset_client": "0x5256c993"
+    },
+    "consumers": {
+      "fp_goodix": {
+        "sha256": "534bdb87c4612ef6b7fe5663a10203179181cf3da1ce407b602b5e4fa8e67562",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954",
+          "zlog_unregister_client": "0x5256c993"
+        },
+        "descriptors": [
+          {
+            "module_no": 7,
+            "name": "fingerprint",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      },
+      "qcom_q6v5": {
+        "sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954"
+        },
+        "descriptors": [
+          {
+            "module_no": 8,
+            "name": "Q6V5",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      },
+      "qti_battery_charger": {
+        "sha256": "d544cbeab03b0c2e2f447fad008e03229a8ccefa71612289e878e6a29a471d9d",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954"
+        },
+        "descriptors": [
+          {
+            "module_no": 1,
+            "name": "PMU",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      },
+      "st54jnfc": {
+        "sha256": "d07884f1bb01aecf30be9d7351000d5066de6b15845b5cab617cdbe89a02c068",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954"
+        },
+        "descriptors": [
+          {
+            "module_no": 17,
+            "name": "NFC",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      },
+      "zlog_test": {
+        "sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954",
+          "zlog_unregister_client": "0x5256c993"
+        },
+        "descriptors": [
+          {
+            "module_no": 1,
+            "name": "test_dev_1",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": "0xc2a6c845"
+          },
+          {
+            "module_no": 1,
+            "name": "test_dev_2",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": "0xc2a6c845"
+          },
+          {
+            "module_no": 1,
+            "name": "test_dev_3",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": "0xc2a6c845"
+          },
+          {
+            "module_no": 1,
+            "name": "test_dev_4",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": "0xc2a6c845"
+          },
+          {
+            "module_no": 1,
+            "name": "test_dev_5",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": "0xc2a6c845"
+          }
+        ]
+      },
+      "zte_led": {
+        "sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954"
+        },
+        "descriptors": [
+          {
+            "module_no": 25,
+            "name": "aw22xxx_led",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      },
+      "zte_tpd": {
+        "sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+        "stock_import_crcs": {
+          "zlog_client_notify": "0xd8fcc09c",
+          "zlog_client_record": "0x6935e881",
+          "zlog_register_client": "0x4da5b954"
+        },
+        "descriptors": [
+          {
+            "module_no": 2,
+            "name": "touchscreen",
+            "optional_names_present": [
+              true,
+              true,
+              true
+            ],
+            "callback_kcfi": null
+          }
+        ]
+      }
+    },
+    "scope": "Static descriptor and callback checks only; full ABI and runtime unproven"
+  },
+  "tests": {
+    "host": "PASS",
+    "address_undefined_sanitizers": "PASS",
+    "concurrent_registry": {
+      "threads": 8,
+      "cycles": 16000,
+      "result": "PASS"
+    }
+  },
+  "device": {
+    "stock_live": true,
+    "stock_hash_matches": true,
+    "writes": false
+  },
+  "limitations": [
+    "Export CRCs were explicitly copied into Kbuild metadata. They were not generated from a proven identical type definition.",
+    "KCFI hashes and observed descriptor layouts match the checked consumers. These checks do not establish complete ABI or behavioral equivalence.",
+    "No kernel execution, signing, installation or recovery test was performed."
+  ],
+  "source_sha256": {
+    "tools/audit_zlog_consumers.py": "a50951c843b007cd05e7567e378300d6221ec2611b499128041e9c2ee53e5721",
+    "tools/prepare_zlog_abi_bridge.py": "5fc2fa0f74ffcdcc6a2320fb3280aa9877fc402b429951b4c25bf0c06aab2afa",
+    "tools/build_zlog_abi_bridge.sh": "89cfc0984a4faf55b6277ed18bbf7c4537eb24c4d3d883271fa74a5d1ec3a6a2",
+    "drivers/zlog_common/zlog_common.c": "9ff5d9e501ba915f61a1d2ac4c330e100f25b73ce0fd391d30bbadcd4d0d9a46",
+    "drivers/zlog_common/zlog_common.h": "8603e698b4774323634c15478bb6b22cd664ea4f12411cbe81220316fc5de534"
+  }
+}

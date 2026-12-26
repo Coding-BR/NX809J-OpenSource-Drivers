@@ -1,5 +1,7 @@
 # zlog_common · Revisão do candidato / Candidate review
 
+> Revisão posterior disponível em [ponte experimental de ABI](zlog-common-abi-bridge.md). / See the [experimental ABI bridge](zlog-common-abi-bridge.md) for the subsequent review.
+
 [Evidências / Evidence](../validation/zlog-common-review.json) · [Fonte / Source](../drivers/zlog_common/)
 
 ## Português
