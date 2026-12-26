@@ -19,7 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
-- [Candidato zlog_exception assinado](docs/zlog-exception-candidate.md)
+- [Candidato zlog_exception assinado](docs/zlog-exception-candidate.md) e [imagem de teste offline](docs/zlog-exception-image-preflight.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
 - [Preparação da substituição completa](docs/sensor-full-replacement-test.md)

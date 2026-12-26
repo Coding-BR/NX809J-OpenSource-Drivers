@@ -12,6 +12,8 @@ A inicialização agora prepara a fila e as travas antes de publicar o dispositi
 
 Os testes locais passaram com AddressSanitizer e UndefinedBehaviorSanitizer. A compilação ARM64 usou uma tabela diagnóstica de CRCs extraídos de módulos do aparelho. Os tipos de exportação dessa tabela são provisórios. A equivalência completa da ABI e o funcionamento no kernel continuam sem teste.
 
+[Preparação offline e testes adicionais](zlog-exception-image-preflight.md). A equivalência integral permanece sem comprovação.
+
 ### Próximo teste
 
 Há 15 entradas do inventário que citam `zlog_exception` nas dependências. O original e o candidato usam o mesmo símbolo e o mesmo nome de dispositivo. A substituição integral exige planejar a imagem de teste e a recuperação. Não carregar ambos com a mesma identidade. Uma variante isolada pode ser estudada com nomes e exportação distintos, mantendo o original ativo. Qualquer instalação exige autorização específica.

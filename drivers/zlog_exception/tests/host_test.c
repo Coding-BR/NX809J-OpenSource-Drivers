@@ -126,6 +126,75 @@ static int test_failure_paths(void)
 	return 0;
 }
 
+static uint32_t random_step(uint32_t *state)
+{
+	uint32_t x = *state;
+	x ^= x << 13;
+	x ^= x >> 17;
+	x ^= x << 5;
+	return *state = x;
+}
+
+static int test_queue_model(void)
+{
+	struct message { unsigned char bytes[65]; size_t length; };
+	static struct message queue[ZLOG_FRAGMENT_LIMIT + 1];
+	struct file file = { .f_mode = FMODE_READ };
+	uint32_t random = 0x80912345;
+	size_t head = 0, count = 0;
+	loff_t position = 0;
+	unsigned int step;
+
+	reset_queue();
+	reset_controls();
+	for (step = 0; step < 30000; step++) {
+		uint32_t choice = random_step(&random);
+		if (choice % 5 < 3) {
+			struct message message;
+			size_t i, slot;
+			ssize_t result;
+
+			message.length = random_step(&random) % 65;
+			for (i = 0; i < message.length; i++)
+				message.bytes[i] = random_step(&random) & 0xff;
+			message.bytes[message.length] = 0;
+			if (choice & 1)
+				result = zlog_write_internal((const char *)message.bytes, message.length);
+			else
+				result = zlog_write(&file, (const char *)message.bytes,
+						    message.length, &position);
+			if (count == ARRAY_SIZE(queue)) {
+				CHECK(result == -ENOMEM);
+			} else {
+				CHECK(result == (ssize_t)message.length);
+				slot = (head + count) % ARRAY_SIZE(queue);
+				queue[slot] = message;
+				count++;
+			}
+		} else {
+			unsigned char output[70] = { 0 };
+			size_t capacity = random_step(&random) % sizeof(output);
+			ssize_t result = zlog_read(&file, (char *)output, capacity, &position);
+
+			if (!count) {
+				CHECK(result == -EAGAIN);
+			} else {
+				size_t length = queue[head].length + 1;
+				if (length > capacity)
+					length = capacity;
+				CHECK(result == (ssize_t)length);
+				CHECK(!memcmp(output, queue[head].bytes, length));
+				head = (head + 1) % ARRAY_SIZE(queue);
+				count--;
+			}
+		}
+		CHECK(g_zlog_info.fragment_count == (int)count);
+		CHECK(zlog_poll(&file, NULL) == (count ? EPOLLIN | EPOLLRDNORM : 0));
+	}
+	reset_queue();
+	return 0;
+}
+
 static int test_cleanup_and_registration_failure(void)
 {
 	CHECK(zlog_write_internal("pending", 7) == 7);
@@ -146,7 +215,8 @@ static int test_cleanup_and_registration_failure(void)
 int main(void)
 {
 	if (test_init_open_ioctl_exit() || test_fifo_and_poll() ||
-	    test_failure_paths() || test_cleanup_and_registration_failure())
+	    test_failure_paths() || test_queue_model() ||
+	    test_cleanup_and_registration_failure())
 		return 1;
 	reset_queue();
 	puts("PASS zlog_exception host tests");

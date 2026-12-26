@@ -11,6 +11,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/types.h>
+#ifdef ZLOG_EXCEPTION_THREAD_TEST
+#include <pthread.h>
+#endif
 
 typedef uint32_t u32;
 typedef unsigned int __poll_t;
@@ -27,17 +30,28 @@ typedef unsigned int __poll_t;
 #define EPOLLRDNORM 0x040
 #define KERN_ERR ""
 #define THIS_MODULE NULL
+#define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
+#ifdef ZLOG_EXCEPTION_THREAD_TEST
+#define READ_ONCE(value) __atomic_load_n(&(value), __ATOMIC_RELAXED)
+#define WRITE_ONCE(value, next) __atomic_store_n(&(value), (next), __ATOMIC_RELAXED)
+#else
 #define READ_ONCE(value) (value)
 #define WRITE_ONCE(value, next) ((value) = (next))
+#endif
 
 struct list_head {
 	struct list_head *next;
 	struct list_head *prev;
 };
 
+#ifdef ZLOG_EXCEPTION_THREAD_TEST
+struct mutex { pthread_mutex_t value; };
+typedef struct { pthread_mutex_t lock; pthread_cond_t cond; } wait_queue_head_t;
+#else
 struct mutex { int unused; };
-typedef struct { int value; } atomic_t;
 typedef struct { int unused; } wait_queue_head_t;
+#endif
+typedef struct { int value; } atomic_t;
 
 struct inode { int unused; };
 struct file { unsigned int f_mode; };
@@ -101,11 +115,32 @@ static inline void list_del(struct list_head *node)
 	node->next->prev = node->prev;
 }
 
+#ifdef ZLOG_EXCEPTION_THREAD_TEST
+static inline void mutex_init(struct mutex *lock) { pthread_mutex_init(&lock->value, NULL); }
+static inline void mutex_lock(struct mutex *lock) { pthread_mutex_lock(&lock->value); }
+static inline void mutex_unlock(struct mutex *lock) { pthread_mutex_unlock(&lock->value); }
+static inline void init_waitqueue_head(wait_queue_head_t *head)
+{
+	pthread_mutex_init(&head->lock, NULL);
+	pthread_cond_init(&head->cond, NULL);
+}
+static inline void wake_up_interruptible(wait_queue_head_t *head)
+{
+	pthread_mutex_lock(&head->lock);
+	pthread_cond_broadcast(&head->cond);
+	pthread_mutex_unlock(&head->lock);
+}
+#define wait_event_interruptible(head, condition) \
+	({ pthread_mutex_lock(&(head).lock); \
+	   while (!(condition)) pthread_cond_wait(&(head).cond, &(head).lock); \
+	   pthread_mutex_unlock(&(head).lock); 0; })
+#else
 static inline void mutex_init(struct mutex *lock) { (void)lock; }
 static inline void mutex_lock(struct mutex *lock) { (void)lock; }
 static inline void mutex_unlock(struct mutex *lock) { (void)lock; }
 static inline void init_waitqueue_head(wait_queue_head_t *head) { (void)head; }
 static inline void wake_up_interruptible(wait_queue_head_t *head) { (void)head; }
+#endif
 static inline void poll_wait(struct file *file, wait_queue_head_t *head,
 			     struct poll_table_struct *wait)
 {
@@ -114,8 +149,10 @@ static inline void poll_wait(struct file *file, wait_queue_head_t *head,
 	(void)wait;
 }
 
+#ifndef ZLOG_EXCEPTION_THREAD_TEST
 #define wait_event_interruptible(head, condition) \
 	((void)(head), (condition) ? 0 : zlog_test_wait_result)
+#endif
 
 static inline void atomic_set(atomic_t *value, int next) { value->value = next; }
 static inline void atomic_inc(atomic_t *value) { value->value++; }
@@ -125,8 +162,8 @@ static inline int atomic_read(const atomic_t *value) { return value->value; }
 static inline void *kzalloc(size_t size, int flags)
 {
 	(void)flags;
-	zlog_test_alloc_call++;
-	if (zlog_test_alloc_fail_at == zlog_test_alloc_call)
+	int call = __atomic_add_fetch(&zlog_test_alloc_call, 1, __ATOMIC_RELAXED);
+	if (zlog_test_alloc_fail_at == call)
 		return NULL;
 	return calloc(1, size);
 }
