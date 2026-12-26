@@ -1,0 +1,83 @@
+{
+  "driver": "zte_ir",
+  "status": "host_review_passed_hardware_unverified",
+  "stock_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+  "candidate_unsigned_sha256": "15a9c34c675cc01dbbd5a4e61330de30d9dd68ae23113f6ad5dcb4432ffc3e58",
+  "candidate_signed_sha256": "483228e8cbb670f2e98eed59d4fe8e0e76ba50825d75726072d5056a4f2c5b2f",
+  "certificate": {
+    "subject_cn": "Coding-BR",
+    "sha256_fingerprint": "0B:4B:AC:3F:C5:48:2E:F0:4D:07:7C:E6:CB:18:2D:6F:CE:F8:F0:23:E1:DF:33:CE:13:30:2B:9E:40:72:D9:7C",
+    "self_signed": true,
+    "cms_verified": true,
+    "kernel_trust_verified": false
+  },
+  "symbol_versions": {
+    "stock_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1",
+    "candidate_sha256": "15a9c34c675cc01dbbd5a4e61330de30d9dd68ae23113f6ad5dcb4432ffc3e58",
+    "imports": {
+      "stock_count": 28,
+      "candidate_count": 28,
+      "matching": [
+        "__kmalloc_large_noprof",
+        "__list_add_valid_or_report",
+        "__list_del_entry_valid_or_report",
+        "__mutex_init",
+        "__register_chrdev",
+        "__spi_register_driver",
+        "__stack_chk_fail",
+        "__unregister_chrdev",
+        "_dev_err",
+        "_dev_printk",
+        "_printk",
+        "_raw_spin_lock_irq",
+        "_raw_spin_unlock_irq",
+        "alt_cb_patch_nops",
+        "class_create",
+        "class_destroy",
+        "device_create",
+        "device_destroy",
+        "driver_unregister",
+        "kfree",
+        "mem_alloc_profiling_key",
+        "memdup_user",
+        "module_layout",
+        "mutex_lock",
+        "mutex_unlock",
+        "nonseekable_open",
+        "noop_llseek",
+        "spi_sync"
+      ],
+      "stock_only": [],
+      "candidate_only": [],
+      "crc_differences": {}
+    },
+    "exports": {
+      "stock_count": 0,
+      "candidate_count": 0,
+      "matching": [],
+      "stock_only": [],
+      "candidate_only": [],
+      "crc_differences": {}
+    }
+  },
+  "tests": {
+    "host_sanitizers": "pass",
+    "stock_arm64_encoder_emulation_cases": 89,
+    "device_candidate_loaded": false,
+    "physical_transmission_tested": false
+  },
+  "device_read_only": {
+    "module": "zte_ir",
+    "state": "Live",
+    "holders": 0,
+    "spi_device": "spi15.0",
+    "node": "/dev/zte_ir",
+    "vendor_dlkm_sha256": "b7a70d47bbdad67e184f968808b2c448172fc1ff16bb22e80b9beaa08d9641a1"
+  },
+  "limitations": [
+    "Full vendor Module.symvers and vmlinux unavailable",
+    "Kernel build compiler differs from candidate compiler",
+    "Candidate limits carrier and input size more strictly than stock",
+    "No physical waveform, kernel loading or lifecycle equivalence test"
+  ]
+}

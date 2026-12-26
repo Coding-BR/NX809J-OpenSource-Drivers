@@ -160,7 +160,7 @@ static int zte_ir_encode_pulses(struct zte_ir_runtime *runtime,
 		return -EINVAL;
 
 	*word_count = 0;
-	if (!runtime || !pulses || !pulse_count)
+	if (!runtime || (!pulses && pulse_count))
 		return -EINVAL;
 	if (pulse_count > ZTE_IR_TX_WORD_CAPACITY)
 		return -E2BIG;
@@ -186,7 +186,7 @@ static int zte_ir_encode_pulses(struct zte_ir_runtime *runtime,
 		if (pulse_words >= ZTE_IR_TX_WORD_CAPACITY - total_words) {
 			pr_debug("zte_ir: pulse buffer limit at index %zu\n",
 				 pulse_index);
-			return -E2BIG;
+			return -EINVAL;
 		}
 
 		pattern = (pulse_index & 1) ? runtime->stock.pattern_low :
@@ -219,25 +219,14 @@ static ssize_t zte_ir_write(struct file *file, const char __user *buffer,
 
 	runtime = file->private_data;
 
-	if (!buffer) {
-		pr_debug("zte_ir: write buffer is NULL\n");
-		return -EINVAL;
-	}
-
-	if (count == 0 || (count % sizeof(u32)) != 0) {
-		pr_debug("zte_ir: write size %zu unaligned\n", count);
-		return -EINVAL;
-	}
-
+	/* The original interface consumes complete u32 pulses and ignores
+	 * trailing bytes. Bound the copy to keep allocation predictable.
+	 */
 	pulse_count = count / sizeof(u32);
-	if (pulse_count > ZTE_IR_TX_WORD_CAPACITY) {
-		pr_debug("zte_ir: pulse count %zu exceeds capacity\n", pulse_count);
+	if (count > ZTE_IR_TX_WORD_CAPACITY * sizeof(u32)) {
+		pr_debug("zte_ir: write size %zu exceeds capacity\n", count);
 		return -E2BIG;
 	}
-
-	pulses = memdup_user(buffer, count);
-	if (IS_ERR(pulses))
-		return PTR_ERR(pulses);
 
 	mutex_lock(&runtime->stock.buf_lock);
 
@@ -252,33 +241,38 @@ static ssize_t zte_ir_write(struct file *file, const char __user *buffer,
 		goto unlock_buf;
 	}
 
+	pulses = memdup_user(buffer, count);
+	if (IS_ERR(pulses)) {
+		ret = PTR_ERR(pulses);
+		goto unlock_buf;
+	}
+
 	ret = zte_ir_encode_pulses(runtime, pulses, pulse_count, runtime->stock.speed_hz, &word_count);
 	if (ret)
-		goto unlock_buf;
+		goto free_pulses;
 
-	if (word_count > 0) {
-		memset(&transfer, 0, sizeof(transfer));
-		transfer.tx_buf = runtime->stock.tx_buf;
-		transfer.len = word_count * sizeof(u16);
-		transfer.speed_hz = runtime->stock.speed_hz;
+	memset(&transfer, 0, sizeof(transfer));
+	transfer.tx_buf = runtime->stock.tx_buf;
+	transfer.len = word_count * sizeof(u16);
+	transfer.speed_hz = runtime->stock.speed_hz;
 
-		spi_message_init(&message);
-		spi_message_add_tail(&transfer, &message);
+	spi_message_init(&message);
+	spi_message_add_tail(&transfer, &message);
 
-		ret = spi_sync(spi, &message);
-		if (ret) {
-			dev_err(&spi->dev, "unable to deliver the signal,ret = %d\n",
-				(int)ret);
-			goto unlock_buf;
-		}
+	ret = spi_sync(spi, &message);
+	if (ret) {
+		dev_err(&spi->dev, "unable to deliver the signal,ret = %d\n",
+			(int)ret);
+		goto free_pulses;
 	}
 
 	pr_debug("zte_ir: successfully transmitted %zu words\n", word_count);
 	ret = count;
 
+free_pulses:
+	kfree(pulses);
 unlock_buf:
 	mutex_unlock(&runtime->stock.buf_lock);
-	kfree(pulses);
 	return ret;
 }
 
@@ -500,5 +494,7 @@ module_init(zte_ir_init);
 module_exit(zte_ir_exit);
 
 MODULE_AUTHOR("xu min<xu.min4@zte.com>");
+/* Reconstruction marker. Cryptographic signing is a separate build step. */
+MODULE_INFO(reconstruction, "Coding-BR");
 MODULE_DESCRIPTION("PWM IR Transmitter");
 MODULE_LICENSE("GPL");

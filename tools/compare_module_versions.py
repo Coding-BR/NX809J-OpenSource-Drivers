@@ -3,14 +3,25 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 from pathlib import Path
 import subprocess
 
 
 def versions(path, option):
-    output = subprocess.check_output(["modprobe", option, str(path)], text=True)
+    result = subprocess.run(["modprobe", option, str(path)], text=True,
+                            capture_output=True, env={**os.environ, "LC_ALL": "C"})
+    if result.returncode:
+        # kmod reports ENODATA for valid modules with no exported symbols.
+        # Verify the ELF section table before treating this as an empty set.
+        if option == "--show-exports" and "No data available" in result.stderr:
+            sections = subprocess.check_output(["readelf", "-SW", str(path)], text=True)
+            if not re.search(r"\b_*ksymtab(?:_gpl|_strings)?\b", sections):
+                return {}
+        result.check_returncode()
     return {name: crc.lower() for crc, name in
-            (line.split() for line in output.splitlines() if line.strip())}
+            (line.split() for line in result.stdout.splitlines() if line.strip())}
 
 
 def digest(path):

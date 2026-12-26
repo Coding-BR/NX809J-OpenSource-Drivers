@@ -181,7 +181,8 @@ int fake_spi_sync(struct spi_device *spi, struct spi_message *message)
 	if (message && message->transfer) {
 		fake.transfer = *message->transfer;
 		words = message->transfer->tx_buf;
-		for (size_t index = 0; index < ARRAY_SIZE(fake.transmitted_words); index++)
+		for (size_t index = 0; index < ARRAY_SIZE(fake.transmitted_words) &&
+		     (index + 1) * sizeof(*words) <= message->transfer->len; index++)
 			fake.transmitted_words[index] = words[index];
 	}
 	return fake.sync_result;
@@ -278,7 +279,7 @@ static void test_encode_pulses(void)
 	EXPECT(runtime.stock.tx_buf[75] == 0);
 	result = zte_ir_encode_pulses(&runtime, too_large, 1,
 				      runtime.stock.speed_hz, &words);
-	EXPECT(result == -E2BIG);
+	EXPECT(result == -EINVAL);
 	result = zte_ir_encode_pulses(&runtime, pulses, 2, 0, &words);
 	EXPECT(result == -EINVAL);
 	mutex_unlock(&runtime.stock.buf_lock);
@@ -317,7 +318,14 @@ static void test_write(void)
 	EXPECT(result == -ENODEV);
 	runtime.stock.spi = &spi;
 	result = zte_ir_write(&file, (const char *)pulses, 3, &position);
-	EXPECT(result == -EINVAL);
+	EXPECT(result == 3);
+	EXPECT(fake.transfer.len == 0);
+	result = zte_ir_write(&file, (const char *)pulses, 5, &position);
+	EXPECT(result == 5);
+	EXPECT(fake.transfer.len == 38 * sizeof(u16));
+	result = zte_ir_write(&file, (const char *)pulses, 0, &position);
+	EXPECT(result == 0);
+	EXPECT(fake.transfer.len == 0);
 	fake.memdup_fail = 1;
 	result = zte_ir_write(&file, (const char *)pulses, sizeof(pulses), &position);
 	EXPECT(result == -EFAULT);

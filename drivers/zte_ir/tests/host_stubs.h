@@ -163,6 +163,7 @@ static inline void spi_message_add_tail(struct spi_transfer *transfer,
 
 #define MODULE_DEVICE_TABLE(type, table)
 #define MODULE_AUTHOR(value)
+#define MODULE_INFO(key, value)
 #define MODULE_DESCRIPTION(value)
 #define MODULE_LICENSE(value)
 #define module_init(function) static int init_module(void) { return function(); }
