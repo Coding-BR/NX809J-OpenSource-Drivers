@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Em análise** · [Referência GPL do ZTE U30 Air](docs/zte-power-supply-u30-reference.md) · [Auditoria de ABI do zte_power_supply](docs/zte-power-supply-abi.md) · [28 CRCs coletados do aparelho](docs/zte-power-supply-device-crcs.md) · [kABI estável](docs/zte-power-supply-kabi.md) · Variante local ainda incompatível com 20 CRCs. O original permanece ativo.
+**Em análise** · [Todas as fontes e buscas](docs/zte-power-supply-research-sources.md) · [Referência GPL do ZTE U30 Air](docs/zte-power-supply-u30-reference.md) · [Auditoria de ABI do zte_power_supply](docs/zte-power-supply-abi.md) · [28 CRCs coletados do aparelho](docs/zte-power-supply-device-crcs.md) · [kABI estável](docs/zte-power-supply-kabi.md) · Variante local ainda incompatível com 20 CRCs. O original permanece ativo.
 
 ### Estado no smartphone
 
@@ -64,7 +64,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-**Under review** · [ZTE U30 Air GPL reference](docs/zte-power-supply-u30-reference.md) · [zte_power_supply ABI audit](docs/zte-power-supply-abi.md) · [28 device CRCs collected](docs/zte-power-supply-device-crcs.md) · [Stable kABI investigation](docs/zte-power-supply-kabi.md) · The local draft still differs on 20 CRCs. The original remains active.
+**Under review** · [Research sources and search inventory](docs/zte-power-supply-research-sources.md) · [ZTE U30 Air GPL reference](docs/zte-power-supply-u30-reference.md) · [zte_power_supply ABI audit](docs/zte-power-supply-abi.md) · [28 device CRCs collected](docs/zte-power-supply-device-crcs.md) · [Stable kABI investigation](docs/zte-power-supply-kabi.md) · The local draft still differs on 20 CRCs. The original remains active.
 
 **Latest NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 

@@ -55,6 +55,16 @@ int main(void)
 	if (baseline_main())
 		return 1;
 	reset_host();
+#ifdef ZTE_POWER_SUPPLY_U30_TEST
+	{
+		struct zte_power_supply psy = { .desc = &battery_desc };
+		struct device dev = { .driver_data = &psy };
+
+		dev_set_name(&dev, "%s", "renamed");
+		CHECK(zte_power_supply_match_device_by_name(&dev, "battery") == 1);
+		CHECK(zte_power_supply_match_device_by_name(&dev, "renamed") == 0);
+	}
+#endif
 	test_multiple_supplies();
 	CHECK(zte_power_supply_init() == 0);
 	desc.properties = properties;

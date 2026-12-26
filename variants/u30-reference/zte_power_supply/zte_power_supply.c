@@ -621,7 +621,9 @@ EXPORT_SYMBOL(zte_devm_power_supply_register_no_ws);
 /* Lookup / get por nome ou phandle */
 static int zte_power_supply_match_device_by_name(struct device *dev, const void *data)
 {
-	return strcmp(dev_name(dev), data) == 0;
+	struct zte_power_supply *psy = dev_get_drvdata(dev);
+
+	return strcmp(psy->desc->name, data) == 0;
 }
 
 struct zte_power_supply *zte_power_supply_get_by_name(const char *name)

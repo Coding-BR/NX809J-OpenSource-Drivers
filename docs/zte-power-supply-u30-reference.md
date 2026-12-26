@@ -1,6 +1,6 @@
 # zte_power_supply — ZTE U30 Air source reference
 
-[English](#english) · [Português](#português)
+[English](#english) · [Português](#português) · [Fontes e inventário da pesquisa](zte-power-supply-research-sources.md)
 
 ## English
 
@@ -10,7 +10,7 @@ The [experimental U30-based variant](../variants/u30-reference/zte_power_supply/
 
 The older header starts its custom enum after the standard property list. The draft uses indices starting at zero to match the NX809J table. This interpretation still requires confirmation against all consumer behavior. The layout assertions pass with thermal and LED triggers enabled, as reported by the device configuration.
 
-The [ABI audit](../validation/zte-power-supply-abi-u30.json) still reports **8 of 28 matching CRCs**, 26 matching function KCFI prefixes and 66 matching imported versions. None of the six CRCs requested by the two live holders match. Host tests and the arm64 diagnostic build passed. The build used diagnostic symbol versions and did not generate BTF. No device module was installed or loaded.
+The [ABI audit](../validation/zte-power-supply-abi-u30.json) still reports **8 of 28 matching CRCs**, 26 matching function KCFI prefixes and 66 matching imported versions. None of the six CRCs requested by the two live holders match. The name lookup was corrected to compare the descriptor name, as observed in the stock binary. Host tests and the arm64 diagnostic build passed. The build used diagnostic symbol versions and did not generate BTF. No device module was installed or loaded.
 
 ### Reproduce
 
@@ -28,4 +28,4 @@ Encontramos uma árvore pública do kernel do ZTE U30 Air com o mesmo subsistema
 
 A variante experimental adapta as declarações públicas e mantém a implementação reconstruída. A tabela do NX809J tem 19 nomes próprios da ZTE. O código de visibilidade compara os valores das propriedades com os índices da tabela. A variante reproduz os 19 nomes e a ordem observada, incluindo `USB_SUSPEND` e `USB_PRESENT`. A numeração foi inferida e ainda precisa de confirmação funcional.
 
-A compilação e os testes locais passaram. Permanecem **8 de 28 CRCs coincidentes**. Os seis CRCs usados pelos dois dependentes divergem. O código do U30 Air é uma referência útil, sem comprovação de equivalência completa com o NX809J. Nenhum módulo foi instalado ou carregado no aparelho.
+A busca por nome foi corrigida para comparar o nome do descritor, conforme observado no binário original. A compilação e os testes locais passaram. Permanecem **8 de 28 CRCs coincidentes**. Os seis CRCs usados pelos dois dependentes divergem. O código do U30 Air é uma referência útil, sem comprovação de equivalência completa com o NX809J. Nenhum módulo foi instalado ou carregado no aparelho.
