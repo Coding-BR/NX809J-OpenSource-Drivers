@@ -1,10 +1,12 @@
 # zte_led · Inicialização do controlador / Controller startup
 
+**Ensaio posterior instalado e ativo / Later trial installed and live** · [Resultado / Result](zte-led-deployment-v2.md)
+
 [Registro / Record](../validation/zte-led-wake-fix.json) · [Ensaio anterior / Previous trial](zte-led-deployment.md)
 
 ## Português
 
-**Correção local, validada em simulação e preparada em imagens assinadas.** O usuário confirmou que a luz voltou a funcionar com o driver anterior. O candidato corrigido ainda não foi instalado.
+**Correção local, validada em simulação e preparada em imagens assinadas.** O usuário confirmou que a luz voltou a funcionar com o driver anterior. A instalação posterior está registrada no relatório v2.
 
 Na desmontagem do módulo original, o probe deixa o GPIO de reset em nível baixo após iniciar o temporizador de um segundo. O helper de escrita eleva o GPIO após duas falhas e o callback original continua. No candidato anterior, o mesmo erro na primeira escrita interrompia a pré-verificação do firmware. O estado de atualização passava a 3 e os caminhos de configuração RGB eram bloqueados. Isso corresponde aos erros vistos no ensaio.
 
@@ -16,7 +18,7 @@ A causa no aparelho ainda precisa ser confirmada. O ensaio anterior não registr
 
 ## English
 
-**Local fix validated in simulation and prepared as signed images.** The user confirmed the light works with the previous driver. The corrected candidate has not been installed.
+**Local fix validated in simulation and prepared as signed images.** The user confirmed the light works with the previous driver. The later installation is recorded in the v2 report.
 
 The stock probe leaves the reset GPIO low after starting the one-second timer. Its write helper raises the GPIO after two failures and the original callback continues. The previous candidate aborted firmware precheck on the failed first write. Update state became 3 and RGB configuration paths were blocked. This matches the trial errors.
 

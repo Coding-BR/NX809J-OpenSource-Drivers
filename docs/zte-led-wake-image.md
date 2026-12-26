@@ -1,5 +1,7 @@
 # zte_led · Imagens corrigidas / Corrected images
 
+**Ensaio posterior instalado e ativo / Later trial installed and live** · [Resultado / Result](zte-led-deployment-v2.md)
+
 [Registro e hashes / Record and hashes](../validation/zte-led-wake-fix.json) · [Investigação / Investigation](zte-led-wake-fix.md) · [Ensaio anterior / Previous trial](zte-led-deployment.md)
 
 ## Português

@@ -1,0 +1,50 @@
+{
+  "driver": "zte_led",
+  "status": "live_binding_and_configuration_observed",
+  "collected_at_utc": "2026-12-26T19:28:00+00:00",
+  "candidate_record": "zte-led-wake-fix.json",
+  "previous_trial": "zte-led-deployment.json",
+  "device_checks": {
+    "device": "NX809J",
+    "slot": "_a",
+    "boot_completed": "1",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "selinux": "Enforcing",
+    "module_state": "live",
+    "zlog_state": "live",
+    "module_sha256": "c99f88e669ae807311fe58d005e67fc283ff84e1fdfd3844f7663175d490250a",
+    "binding": "5-006a -> zte_led",
+    "driver_module": "zte_led",
+    "build_id": "e17550c316a94f45d2f108a5676cd3f985fec89e",
+    "vendor_dlkm_sha256": "3d5143786a38b5645ce4e32f8dac39051f15a400079870426d2d46c25986355c",
+    "vbmeta_sha256": "fe2c48d14d36268ae4313348a5780fbe11ca114f96f519e8a2c81b2c1a0142d2",
+    "signature_enforced": "N",
+    "refcount": "0"
+  },
+  "deployment": {
+    "authorized_partitions": [
+      "vendor_dlkm_a",
+      "vbmeta_a"
+    ],
+    "twrp_write_verified": true,
+    "android_boot_completed": true,
+    "device_module_cms_verified_with_project_certificate": true,
+    "module_signature_enforcement": "N",
+    "firmware_flash_parameter": "N"
+  },
+  "runtime_observations": {
+    "led_init_complete": true,
+    "configuration_completions": 4,
+    "precheck_io_failure_observed": false,
+    "configuration_error_minus_22_observed": false,
+    "direct_firmware_load_fallback_observed": true,
+    "firmware_found_by_ueventd": true,
+    "manual_brightness_test": false,
+    "physical_rgb_confirmed": false
+  },
+  "limitations": [
+    "Read-only runtime evidence confirms binding and observed configuration completion.",
+    "Physical light and full effect coverage remain unverified.",
+    "Kernel module signature enforcement is disabled; CMS was verified offline."
+  ]
+}

@@ -64,6 +64,10 @@ def collect(adb):
                            "/sys/module/zte_ir/notes/.note.gnu.build-id"],
                           capture_output=True).stdout
     ir_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/zte_led/notes/.note.gnu.build-id"],
+                          capture_output=True).stdout
+    led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -78,6 +82,7 @@ def collect(adb):
         "zlog_common_build_id": common_id,
         "stats_build_id": stats_id,
         "zte_ir_build_id": ir_id,
+        "zte_led_build_id": led_id,
     }
 
 
@@ -90,6 +95,8 @@ def render(data):
     stats = json.loads((ROOT / "validation/zte-stats-info-deployment.json").read_text())
     common = json.loads((ROOT / "validation/zlog-common-deployment.json").read_text())
     ir = json.loads((ROOT / "validation/zte-ir-deployment.json").read_text())
+    led = json.loads((ROOT / "validation/zte-led-wake-fix.json").read_text())
+    deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -118,7 +125,12 @@ def render(data):
         ir_match = (name == ir["driver"] and hashes[file] == ir["module_sha256"]
                     and data.get("zte_ir_build_id") == ir["module_build_id"]
                     and ir["signature_verified_with_project_certificate"])
-        if state == "Live" and (sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match):
+        led_match = (name == led["driver"] and hashes[file] == led["candidate"]["module_sha256"]
+                     and data.get("zte_led_build_id") == led["candidate"]["build_id"]
+                     and led["checks"]["cms_verified"]
+                     and deployment["device_checks"]["build_id"] == led["candidate"]["build_id"]
+                     and deployment["deployment"]["device_module_cms_verified_with_project_certificate"])
+        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -142,6 +154,8 @@ def render(data):
                      else "Fonte candidata / candidate" if source != "?" else "—")
         if name == "zte_led":
             candidate = "[Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md)"
+        if led_match and state == "Live":
+            candidate = "[Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md)"
         if ir_match:
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"

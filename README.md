@@ -87,7 +87,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
 | [zte_ir](drivers/zte_ir/) | PASS | [Live replacement](docs/zte-ir-deployment.md) · [89 emulated cases](docs/zte-ir-review.md), physical transmission untested |
-| [zte_led](drivers/zte_led/) | PASS | [Local review](docs/zte-led-review.md) · [trial rolled back](docs/zte-led-deployment.md) · [local fix](docs/zte-led-wake-fix.md) |
+| [zte_led](drivers/zte_led/) | PASS | [v2 live, physical RGB pending](docs/zte-led-deployment-v2.md) · [review](docs/zte-led-review.md) |
 | [zte_misc](drivers/zte_misc/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
@@ -142,7 +142,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |
 | [zte_ir](drivers/zte_ir/) | PASS | [Substituto ativo](docs/zte-ir-deployment.md) · [89 casos emulados](docs/zte-ir-review.md), emissão física pendente |
-| [zte_led](drivers/zte_led/) | PASS | [Revisão local](docs/zte-led-review.md) · [ensaio revertido](docs/zte-led-deployment.md) · [correção local](docs/zte-led-wake-fix.md) |
+| [zte_led](drivers/zte_led/) | PASS | [v2 ativo, RGB físico pendente](docs/zte-led-deployment-v2.md) · [revisão](docs/zte-led-review.md) |
 | [zte_misc](drivers/zte_misc/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |

@@ -1,5 +1,7 @@
 # zte_led · Ensaio e restauração / Trial and rollback
 
+Ensaio anterior. Veja o [resultado da v2 / v2 result](zte-led-deployment-v2.md).
+
 [Dados / Data](../validation/zte-led-deployment.json) · [Preparação / Preparation](zte-led-image-preflight.md) · [Revisão / Review](zte-led-review.md)
 
 ## Português
