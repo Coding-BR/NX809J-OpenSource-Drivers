@@ -315,17 +315,17 @@ static ssize_t gyro_z_axial_store(struct device *dev, struct device_attribute *a
  * ====================================================================== */
 
 static struct device_attribute accel_attrs[] = {
-	__ATTR(enable, 0644, accel_enable_show, accel_enable_store),
-	__ATTR(x_axial, 0644, accel_x_axial_show, accel_x_axial_store),
-	__ATTR(y_axial, 0644, accel_y_axial_show, accel_y_axial_store),
-	__ATTR(z_axial, 0644, accel_z_axial_show, accel_z_axial_store),
+	__ATTR(accel_enable, 0644, accel_enable_show, accel_enable_store),
+	__ATTR(accel_x, 0644, accel_x_axial_show, accel_x_axial_store),
+	__ATTR(accel_y, 0644, accel_y_axial_show, accel_y_axial_store),
+	__ATTR(accel_z, 0644, accel_z_axial_show, accel_z_axial_store),
 };
 
 static struct device_attribute gyro_attrs[] = {
-	__ATTR(enable, 0644, gyro_enable_show, gyro_enable_store),
-	__ATTR(x_axial, 0644, gyro_x_axial_show, gyro_x_axial_store),
-	__ATTR(y_axial, 0644, gyro_y_axial_show, gyro_y_axial_store),
-	__ATTR(z_axial, 0644, gyro_z_axial_show, gyro_z_axial_store),
+	__ATTR(gyro_enable, 0644, gyro_enable_show, gyro_enable_store),
+	__ATTR(gyro_x, 0644, gyro_x_axial_show, gyro_x_axial_store),
+	__ATTR(gyro_y, 0644, gyro_y_axial_show, gyro_y_axial_store),
+	__ATTR(gyro_z, 0644, gyro_z_axial_show, gyro_z_axial_store),
 };
 
 static int sensor_create_sysfs_interfaces(struct device *dev, struct device_attribute *attrs)
@@ -335,7 +335,7 @@ static int sensor_create_sysfs_interfaces(struct device *dev, struct device_attr
 	for (i = 0; i < 4; i++) {
 		ret = device_create_file(dev, &attrs[i]);
 		if (ret) {
-			for (; i >= 0; i--)
+			for (i--; i >= 0; i--)
 				device_remove_file(dev, &attrs[i]);
 			pr_err("[%s] [%s:%d] failed to create sysfs interface\n",
 				NUBIA_SENSORS_LOG_TAG, __func__, 57);
@@ -364,84 +364,60 @@ int sensors_sensitivity_register(void)
 	struct sensors_sens_data *data;
 	int ret;
 
-	if (sensors_sens_log_level >= 2)
-		pr_info("%s [%s]: line %d\n", NUBIA_SENSORS_LOG_TAG, __func__, 343);
-
 	data = kzalloc(sizeof(*data), GFP_KERNEL);
-	if (!data) {
-		pr_err("%s [%s]: line %d, failed memory allocation\n", NUBIA_SENSORS_LOG_TAG, __func__, 347);
+	if (!data)
 		return -ENOMEM;
-	}
 
 	mutex_init(&data->lock);
-
-	/* Default sensitivity calibration values matching ROM registers */
-	data->accel_enable = 0;
-	data->accel_x_axial = 100;
-	data->accel_y_axial = 100;
-	data->accel_z_axial = 100;
-
-	data->gyro_enable = 0;
-	data->gyro_x_axial = 100;
-	data->gyro_y_axial = 100;
-	data->gyro_z_axial = 100;
-
-	sensors_sens_data_ptr = data;
+	data->accel_x_axial = data->accel_y_axial = data->accel_z_axial = 100;
+	data->gyro_x_axial = data->gyro_y_axial = data->gyro_z_axial = 100;
 
 	sensors_sens_class = class_create("sensors_sensitivity");
-
-	/* Register Accelerometer device region and node */
-	alloc_chrdev_region(&sensors_accel_dev_t, 0, 1, "accel");
-
-	data->accel_dev = device_create(sensors_sens_class, NULL, sensors_accel_dev_t, NULL, "accel");
+	if (IS_ERR(sensors_sens_class)) {
+		ret = PTR_ERR(sensors_sens_class);
+		goto free_data;
+	}
+	ret = alloc_chrdev_region(&sensors_accel_dev_t, 0, 1, "accel");
+	if (ret)
+		goto destroy_class;
+	data->accel_dev = device_create(sensors_sens_class, NULL, sensors_accel_dev_t, data, "accel");
 	if (IS_ERR(data->accel_dev)) {
-		pr_err("%s [%s]: line %d, failed to create accel device\n", NUBIA_SENSORS_LOG_TAG, __func__, 368);
-		ret = 0;
-		goto err_destroy_accel_device;
+		ret = PTR_ERR(data->accel_dev);
+		goto free_accel_region;
 	}
-	dev_set_drvdata(data->accel_dev, data);
-
-	/* Register Gyroscope device region and node */
-	alloc_chrdev_region(&sensors_gyro_dev_t, 0, 1, "gyro");
-
-	data->gyro_dev = device_create(sensors_sens_class, NULL, sensors_gyro_dev_t, NULL, "gyro");
+	ret = alloc_chrdev_region(&sensors_gyro_dev_t, 0, 1, "gyro");
+	if (ret)
+		goto destroy_accel;
+	data->gyro_dev = device_create(sensors_sens_class, NULL, sensors_gyro_dev_t, data, "gyro");
 	if (IS_ERR(data->gyro_dev)) {
-		pr_err("%s [%s]: line %d, failed to create gyro device\n", NUBIA_SENSORS_LOG_TAG, __func__, 377);
-		ret = 0;
-		goto err_destroy_gyro_device;
+		ret = PTR_ERR(data->gyro_dev);
+		goto free_gyro_region;
 	}
-	dev_set_drvdata(data->gyro_dev, data);
-
-	/* Create Sysfs Calibration Nodes */
 	ret = sensor_create_sysfs_interfaces(data->accel_dev, accel_attrs);
-	if (ret) {
-		pr_err("%s [%s]: line %d, failed to create accel sysfs files\n", NUBIA_SENSORS_LOG_TAG, __func__, 384);
-		sensor_remove_sysfs_interfaces(data->accel_dev, accel_attrs);
-		goto err_destroy_gyro_device;
-	}
-
+	if (ret)
+		goto destroy_gyro;
 	ret = sensor_create_sysfs_interfaces(data->gyro_dev, gyro_attrs);
-	if (ret) {
-		pr_err("%s [%s]: line %d, failed to create gyro sysfs files\n", NUBIA_SENSORS_LOG_TAG, __func__, 389);
-		sensor_remove_sysfs_interfaces(data->gyro_dev, gyro_attrs);
-		goto err_remove_accel_sysfs;
-	}
+	if (ret)
+		goto remove_accel;
 
-	if (sensors_sens_log_level >= 2)
-		pr_info("%s [%s]: line %d, initialization complete\n", NUBIA_SENSORS_LOG_TAG, __func__, 393);
-
+	sensors_sens_data_ptr = data;
 	return 0;
 
-err_remove_accel_sysfs:
+remove_accel:
 	sensor_remove_sysfs_interfaces(data->accel_dev, accel_attrs);
-err_destroy_gyro_device:
-	data->gyro_dev = NULL;
+destroy_gyro:
 	device_destroy(sensors_sens_class, sensors_gyro_dev_t);
-	class_destroy(sensors_sens_class);
-err_destroy_accel_device:
-	data->accel_dev = NULL;
+free_gyro_region:
+	unregister_chrdev_region(sensors_gyro_dev_t, 1);
+destroy_accel:
 	device_destroy(sensors_sens_class, sensors_accel_dev_t);
+free_accel_region:
+	unregister_chrdev_region(sensors_accel_dev_t, 1);
+destroy_class:
 	class_destroy(sensors_sens_class);
+free_data:
+	sensors_sens_class = NULL;
+	kfree(data);
 	return ret;
 }
 
@@ -449,19 +425,23 @@ void sensors_sensitivity_unregister(void)
 {
 	struct sensors_sens_data *data = sensors_sens_data_ptr;
 
-	sensor_remove_sysfs_interfaces(data->accel_dev, accel_attrs);
+	if (!data)
+		return;
 	sensor_remove_sysfs_interfaces(data->gyro_dev, gyro_attrs);
-
+	sensor_remove_sysfs_interfaces(data->accel_dev, accel_attrs);
+	device_destroy(sensors_sens_class, sensors_gyro_dev_t);
+	unregister_chrdev_region(sensors_gyro_dev_t, 1);
+	device_destroy(sensors_sens_class, sensors_accel_dev_t);
+	unregister_chrdev_region(sensors_accel_dev_t, 1);
+	class_destroy(sensors_sens_class);
+	sensors_sens_data_ptr = NULL;
+	sensors_sens_class = NULL;
 	kfree(data);
 }
 
 static int __init sensors_sensitivity_init(void)
 {
-	if (sensors_sens_log_level >= 2)
-		pr_info("%s [%s]: line %d\n", NUBIA_SENSORS_LOG_TAG, __func__, 424);
-
-	sensors_sensitivity_register();
-	return 0;
+	return sensors_sensitivity_register();
 }
 
 static void __exit sensors_sensitivity_exit(void)

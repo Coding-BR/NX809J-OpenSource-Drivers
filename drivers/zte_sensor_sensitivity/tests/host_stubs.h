@@ -58,6 +58,7 @@ int alloc_chrdev_region(dev_t *dev, unsigned int first_minor,
 struct device *device_create(const struct class *class_pointer,
 			     struct device *parent, dev_t dev, void *drvdata,
 			     const char *format, ...);
+void unregister_chrdev_region(dev_t dev, unsigned int count);
 void device_destroy(const struct class *class_pointer, dev_t dev);
 void dev_set_drvdata(struct device *dev, void *data);
 void *dev_get_drvdata(const struct device *dev);

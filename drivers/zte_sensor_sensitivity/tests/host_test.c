@@ -4,6 +4,9 @@
 struct fake_state {
 	int fail_kzalloc;
 	int alloc_result;
+	int fail_alloc_call;
+	int fail_class;
+	int region_free_calls;
 	int fail_device_call;
 	int fail_create_file_call;
 	int kzalloc_calls;
@@ -77,7 +80,7 @@ struct class *class_create(const char *name)
 {
 	CHECK(strcmp(name, "sensors_sensitivity") == 0);
 	fake.class_create_calls++;
-	return &fake_class;
+	return fake.fail_class ? ERR_PTR(-ENOMEM) : &fake_class;
 }
 
 void class_destroy(const struct class *class_pointer)
@@ -92,7 +95,13 @@ int alloc_chrdev_region(dev_t *dev, unsigned int first_minor,
 	CHECK(first_minor == 0 && count == 1);
 	*dev = strcmp(name, "accel") == 0 ? 0x101u : 0x202u;
 	fake.alloc_calls++;
-	return fake.alloc_result;
+	return fake.fail_alloc_call == fake.alloc_calls ? -EBUSY : 0;
+}
+
+void unregister_chrdev_region(dev_t dev, unsigned int count)
+{
+	CHECK((dev == 0x101u || dev == 0x202u) && count == 1);
+	fake.region_free_calls++;
 }
 
 struct device *device_create(const struct class *class_pointer,
@@ -101,12 +110,13 @@ struct device *device_create(const struct class *class_pointer,
 {
 	struct device *result;
 
-	CHECK(class_pointer == &fake_class && parent == NULL && drvdata == NULL);
+	CHECK(class_pointer == &fake_class && parent == NULL && drvdata != NULL);
 	fake.device_create_calls++;
 	if (fake.fail_device_call == fake.device_create_calls)
 		return ERR_PTR(-ENODEV);
 	result = strcmp(format, "accel") == 0 ? &fake_accel_device : &fake_gyro_device;
 	result->name = format;
+	result->drvdata = drvdata;
 	CHECK(dev == (result == &fake_accel_device ? 0x101u : 0x202u));
 	return result;
 }
@@ -264,7 +274,7 @@ static void test_sysfs_helper_failures(void)
 		fake.fail_create_file_call = failure_index;
 		CHECK(sensor_create_sysfs_interfaces(&fake_accel_device, accel_attrs) == -ENODEV);
 		CHECK(fake.create_file_calls == failure_index);
-		CHECK(fake.remove_file_calls == failure_index);
+		CHECK(fake.remove_file_calls == failure_index - 1);
 	}
 	reset_fake();
 	CHECK(sensor_create_sysfs_interfaces(&fake_accel_device, accel_attrs) == 0);
@@ -275,50 +285,56 @@ static void test_registration_failures(void)
 {
 	reset_fake();
 	fake.fail_kzalloc = 1;
-	CHECK(sensors_sensitivity_register() == -ENOMEM);
+	CHECK(init_module() == -ENOMEM);
+	cleanup_module();
 	CHECK(fake.class_create_calls == 0);
 
 	reset_fake();
-	fake.alloc_result = -EBUSY;
-	CHECK(sensors_sensitivity_register() == 0);
-	CHECK(fake.alloc_calls == 2 && fake.create_file_calls == 8);
+	fake.fail_class = 1;
+	CHECK(init_module() == -ENOMEM);
+	CHECK(fake.kfree_calls == 1 && !fake.class_destroy_calls);
 
-	reset_fake();
-	fake.fail_device_call = 1;
-	CHECK(sensors_sensitivity_register() == 0);
-	CHECK(fake.device_destroy_calls == 1 && fake.class_destroy_calls == 1);
-	CHECK(sensors_sens_data_ptr->accel_dev == NULL);
+	for (int i = 1; i <= 2; i++) {
+		reset_fake();
+		fake.fail_alloc_call = i;
+		CHECK(init_module() == -EBUSY);
+		CHECK(fake.region_free_calls == i - 1);
+		CHECK(fake.device_destroy_calls == i - 1);
+		CHECK(fake.class_destroy_calls == 1 && fake.kfree_calls == 1);
 
-	reset_fake();
-	fake.fail_device_call = 2;
-	CHECK(sensors_sensitivity_register() == 0);
-	CHECK(fake.device_destroy_calls == 2 && fake.class_destroy_calls == 2);
-	CHECK(sensors_sens_data_ptr->accel_dev == NULL);
-	CHECK(sensors_sens_data_ptr->gyro_dev == NULL);
-
-	reset_fake();
-	fake.fail_create_file_call = 2;
-	CHECK(sensors_sensitivity_register() == -ENODEV);
-	CHECK(fake.remove_file_calls == 6);
-	CHECK(fake.device_destroy_calls == 2 && fake.class_destroy_calls == 2);
-
-	reset_fake();
-	fake.fail_create_file_call = 6;
-	CHECK(sensors_sensitivity_register() == -ENODEV);
-	CHECK(fake.remove_file_calls == 10);
-	CHECK(fake.device_destroy_calls == 2 && fake.class_destroy_calls == 2);
+		reset_fake();
+		fake.fail_device_call = i;
+		CHECK(init_module() == -ENODEV);
+		CHECK(fake.region_free_calls == i);
+		CHECK(fake.device_destroy_calls == i - 1);
+		CHECK(fake.class_destroy_calls == 1 && fake.kfree_calls == 1);
+	}
+	for (int i = 1; i <= 8; i++) {
+		reset_fake();
+		fake.fail_create_file_call = i;
+		CHECK(init_module() == -ENODEV);
+		CHECK(fake.remove_file_calls == i - 1);
+		CHECK(fake.region_free_calls == 2 && fake.device_destroy_calls == 2);
+		CHECK(fake.class_destroy_calls == 1 && fake.kfree_calls == 1);
+	}
 }
 
 static void test_module_entrypoints(void)
 {
 	reset_fake();
-	fake.fail_kzalloc = 1;
-	CHECK(init_module() == 0);
-
-	reset_fake();
 	CHECK(init_module() == 0);
 	cleanup_module();
+	cleanup_module();
 	CHECK(fake.remove_file_calls == 8 && fake.kfree_calls == 1);
+	CHECK(fake.region_free_calls == 2 && fake.device_destroy_calls == 2);
+	for (int i = 0; i < 4; i++) {
+		const char *axes[] = {"enable", "x", "y", "z"};
+		char expected[32];
+		snprintf(expected, sizeof(expected), "accel_%s", axes[i]);
+		CHECK(!strcmp(accel_attrs[i].attr.name, expected));
+		snprintf(expected, sizeof(expected), "gyro_%s", axes[i]);
+		CHECK(!strcmp(gyro_attrs[i].attr.name, expected));
+	}
 }
 
 int main(void)
@@ -331,6 +347,6 @@ int main(void)
 	reset_fake();
 	if (failures)
 		return 1;
-	puts("PASS zte_sensor_sensitivity host tests (21/21 functions covered)");
+	puts("PASS zte_sensor_sensitivity host tests");
 	return 0;
 }
