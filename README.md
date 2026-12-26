@@ -8,7 +8,20 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente mostra seis drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
+O painel registra sete drivers Coding-BR ativos na coleta de 19:28 UTC. O ensaio posterior confirmou mais dois, `zte_misc` e `zte_charger_policy`, totalizando nove módulos Coding-BR ativos na verificação atual. O painel ainda reflete a coleta anterior ao ensaio. Os fontes e a variante IMEM estão vinculados no painel. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
+
+### Resultado mais recente no NX809J
+
+**`zte_misc` e `zte_charger_policy` estão ativos no aparelho**, com versão `coding-br-protected-1`. O Android concluiu o boot, seis leituras de callbacks passaram e a bateria informou carregamento e saúde boa. O comportamento prolongado de carga ainda precisa de validação.
+
+[Resultado físico e limites](docs/zte-misc-device-result.md) · [Evidências pós-boot](validation/zte-misc-device-result.json) · [Fontes protegidos](variants/protected/) · [Detalhes da implementação](docs/zte-misc-protected.md) · [Testes ARM64 em QEMU](docs/zte-misc-qemu.md) · [Preparação e recuperação](docs/zte-misc-device-trial.md)
+
+Para consultar a versão no Termux com root
+
+~~~sh
+su -c 'cat /sys/module/zte_misc/version'
+su -c 'cat /sys/module/zte_charger_policy/version'
+~~~
 
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
@@ -43,11 +56,13 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception, o zlog_common, o zte_stats_info e o zte_ir foram substituídos. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception, o zlog_common, o zte_stats_info, o zte_ir, o zte_led, o zte_misc e o zte_charger_policy foram substituídos por variantes Coding-BR. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
+
+**Latest NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 
 [zlog_common live and smoke-tested](docs/zlog-common-deployment.md) · [Notification test passed](docs/zlog-common-notification-test.md) · [Concurrency and delivery tests](docs/zlog-common-concurrency-delivery.md) · [Concurrent notifications](docs/zlog-common-notify-concurrency.md) · [Soak and fault tests](docs/zlog-common-soak-faults.md) · [Kernel test preparation](docs/zlog-common-kernel-preflight.md) · [zlog_common lifecycle emulation](docs/zlog-common-lifecycle-emulation.md) · [zlog_common experimental ABI bridge](docs/zlog-common-abi-bridge.md) · [Candidate review](docs/zlog-common-review.md) · [Live functional checks and Magisk probe removal](docs/live-functional-check.md) · [Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
 
@@ -84,12 +99,12 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Previously validated via Magisk; removed from device |
 | [zlog_common](drivers/zlog_common/) | PASS | [Coding-BR replacement live](docs/zlog-common-deployment.md), smoke-tested |
 | [zlog_exception](drivers/zlog_exception/) | PASS | [Coding-BR replacement live](docs/zlog-exception-deployment.md), limited runtime test |
-| [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
+| [zte_charger_policy](variants/protected/zte_charger_policy/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), platform binding and callback reads verified |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
 | [zte_ir](drivers/zte_ir/) | PASS | [Live replacement](docs/zte-ir-deployment.md) · [89 emulated cases](docs/zte-ir-review.md), physical transmission untested |
 | [zte_led](drivers/zte_led/) | PASS | [v2 live, physical RGB pending](docs/zte-led-deployment-v2.md) · [review](docs/zte-led-review.md) |
-| [zte_misc](drivers/zte_misc/) | PASS | [Local review](docs/zte-misc-review.md), ABI mismatch blocks installation |
+| [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
@@ -109,7 +124,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 
 - Run `python3 tests/run_host.py` from the repository root with Python 3 and Clang. The suite builds each test twice and saves logs in .build/. See the [results](validation/host.json).
 - For the historical IMEM probe experiment, see the [guide in Portuguese](docs/imem.md), [Magisk service](magisk/nx809j_imem_probe/service.sh) and [device results](validation/imem.txt).
-- The previous ARM64 build used diagnostic symbol references. Host tests simulate hardware. A PASS does not certify ABI compatibility or safe installation. These candidates are not installable packages.
+- ARM64 builds used diagnostic symbol references. Host tests simulate hardware. A PASS does not certify complete ABI compatibility or safe installation. The [protected pair](docs/zte-misc-device-result.md) passed the specific device checks documented there.
 
 ### Source and contributions
 
@@ -139,12 +154,12 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado anteriormente via Magisk, removido do aparelho |
 | [zlog_common](drivers/zlog_common/) | PASS | [Substituto Coding-BR ativo](docs/zlog-common-deployment.md), sonda aprovada |
 | [zlog_exception](drivers/zlog_exception/) | PASS | [Substituto Coding-BR ativo](docs/zlog-exception-deployment.md), teste limitado no aparelho |
-| [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_charger_policy](variants/protected/zte_charger_policy/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), vínculo e leituras de callbacks verificados |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |
 | [zte_ir](drivers/zte_ir/) | PASS | [Substituto ativo](docs/zte-ir-deployment.md) · [89 casos emulados](docs/zte-ir-review.md), emissão física pendente |
 | [zte_led](drivers/zte_led/) | PASS | [v2 ativo, RGB físico pendente](docs/zte-led-deployment-v2.md) · [revisão](docs/zte-led-review.md) |
-| [zte_misc](drivers/zte_misc/) | PASS | [Revisão local](docs/zte-misc-review.md), diferença de ABI impede instalação |
+| [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
@@ -164,7 +179,7 @@ O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo And
 
 - Execute `python3 tests/run_host.py` na raiz com Python 3 e Clang. A suíte compila cada teste duas vezes e grava os logs em .build/. Veja o [resumo](validation/host.json).
 - Para consultar o experimento histórico da sonda IMEM, consulte o [guia](docs/imem.md), o [serviço Magisk](magisk/nx809j_imem_probe/service.sh) e o [resultado no aparelho](validation/imem.txt).
-- A compilação ARM64 anterior usou referências de símbolos diagnósticas. Os testes locais simulam o hardware. Um PASS não certifica ABI ou segurança de instalação. Os candidatos não são pacotes instaláveis.
+- A compilação ARM64 usou referências de símbolos diagnósticas. Os testes locais simulam o hardware. Um PASS não certifica ABI completa ou segurança de instalação. O [par protegido](docs/zte-misc-device-result.md) passou pelas verificações específicas no aparelho.
 
 ### Origem e contribuições
 
@@ -173,12 +188,3 @@ Base em [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-k
 Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize tests/run_host.py e registre as evidências em validation/. Separe compilação, simulação e teste no aparelho. Reserve magisk/NOME para variantes que usam esse mecanismo. Mantenha módulos proprietários, backups e chaves privadas fora do repositório.
 
 [English ↑](#english)
-
-
-[Variante protegida de zte_misc / Protected variant](docs/zte-misc-protected.md)
-
-[Teste ARM64 em QEMU / ARM64 QEMU test](docs/zte-misc-qemu.md)
-
-[Ensaio físico preparado / Device trial preparation](docs/zte-misc-device-trial.md)
-
-[Resultado no NX809J / NX809J trial result](docs/zte-misc-device-result.md)
