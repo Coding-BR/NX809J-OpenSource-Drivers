@@ -4,7 +4,7 @@
 
 ## Português
 
-**Correção local, validada em simulação.** O usuário confirmou que a luz voltou a funcionar com o driver anterior. O candidato corrigido ainda não foi instalado.
+**Correção local, validada em simulação e preparada em imagens assinadas.** O usuário confirmou que a luz voltou a funcionar com o driver anterior. O candidato corrigido ainda não foi instalado.
 
 Na desmontagem do módulo original, o probe deixa o GPIO de reset em nível baixo após iniciar o temporizador de um segundo. O helper de escrita eleva o GPIO após duas falhas e o callback original continua. No candidato anterior, o mesmo erro na primeira escrita interrompia a pré-verificação do firmware. O estado de atualização passava a 3 e os caminhos de configuração RGB eram bloqueados. Isso corresponde aos erros vistos no ensaio.
 
@@ -16,7 +16,7 @@ A causa no aparelho ainda precisa ser confirmada. O ensaio anterior não registr
 
 ## English
 
-**Local fix validated in simulation.** The user confirmed the light works with the previous driver. The corrected candidate has not been installed.
+**Local fix validated in simulation and prepared as signed images.** The user confirmed the light works with the previous driver. The corrected candidate has not been installed.
 
 The stock probe leaves the reset GPIO low after starting the one-second timer. Its write helper raises the GPIO after two failures and the original callback continues. The previous candidate aborted firmware precheck on the failed first write. Update state became 3 and RGB configuration paths were blocked. This matches the trial errors.
 
@@ -36,4 +36,4 @@ UBSAN_OPTIONS=halt_on_error=1 /tmp/zte-led-wake-test
 python3 tests/run_host.py
 ~~~
 
-Os IDs da análise e os hashes estão no registro. A evidência completa do Ghidra e os binários permanecem locais. / Analysis IDs and hashes are in the record. Full Ghidra evidence and binaries remain local.
+As imagens e a assinatura estão descritas em [preparação do ensaio](zte-led-wake-image.md). Os IDs da análise e os hashes estão no registro. A evidência completa do Ghidra e os binários permanecem locais. / Analysis IDs and hashes are in the record. Full Ghidra evidence and binaries remain local.

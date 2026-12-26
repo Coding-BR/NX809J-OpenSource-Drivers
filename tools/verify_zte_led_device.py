@@ -16,8 +16,10 @@ def main():
     parser.add_argument("--serial")
     parser.add_argument("--expected", choices=("baseline", "candidate"), required=True)
     parser.add_argument("--partition-hashes", action="store_true")
+    parser.add_argument("--record", type=Path,
+                        default=ROOT / "validation/zte-led-wake-fix.json")
     args = parser.parse_args()
-    record = json.loads((ROOT / "validation/zte-led-image-preflight.json").read_text())
+    record = json.loads(args.record.read_text())
     expected = record[args.expected]
     adb = [args.adb] + (["-s", args.serial] if args.serial else [])
     checks = {}

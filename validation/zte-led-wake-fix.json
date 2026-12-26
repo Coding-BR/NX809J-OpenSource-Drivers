@@ -1,6 +1,6 @@
 {
   "driver": "zte_led",
-  "status": "local_fix_simulated_only",
+  "status": "local_fix_signed_images_verified_no_installation",
   "original_module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
   "failed_trial_module_sha256": "ca3017464f9f853755d39de352887987dc9ef55930308d6f67f5da83cafdbe47",
   "source_sha256": "e62a62a945ce87eb9807efaee7b952358c96729d457e4165829cbb4f26456a1d",
@@ -27,7 +27,36 @@
     "arm64_build_passed": true,
     "kernel_build_warning": "Base kernel Module.symvers missing; diagnostic symbol table used.",
     "device_installation": false,
-    "physical_validation_of_fix": false
+    "physical_validation_of_fix": false,
+    "cms_verified": true,
+    "images_verified": true,
+    "erofs_metadata_paths": 319,
+    "avb_hashtree_verified": true,
+    "vbmeta_signature_verified": true,
+    "other_descriptors_unchanged": 23,
+    "same_avb_key_and_rollback_settings": true,
+    "device_baseline_verified_read_only": true,
+    "byte_identical_image_rebuild": true,
+    "probe_arm64_built": true,
+    "probe_simulated_tests_passed": true
   },
-  "device_state": "Previous pair restored. User reports RGB works with previous driver."
+  "device_state": "Previous pair restored. User reports RGB works with previous driver.",
+  "candidate_signed_sha256": "c99f88e669ae807311fe58d005e67fc283ff84e1fdfd3844f7663175d490250a",
+  "candidate_unsigned_sha256": "de8294dc4da341beda6bc88bb5695e56ae84b9f44e600cc6ecb3299e535bebae",
+  "certificate_pem_sha256": "b345d6ca1f2c124cd57f7634dada2eeb440197498acf612ded85655d296f6e61",
+  "certificate_subject": "O=Coding-BR, CN=Coding-BR zte_led wake v2",
+  "certificate_key_generation": "new local key; previous LED private key unavailable",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "baseline": {
+    "module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+    "build_id": "526935f233a5964f8834536022988af509e36a57",
+    "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+    "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7"
+  },
+  "candidate": {
+    "module_sha256": "c99f88e669ae807311fe58d005e67fc283ff84e1fdfd3844f7663175d490250a",
+    "build_id": "e17550c316a94f45d2f108a5676cd3f985fec89e",
+    "vendor_dlkm_sha256": "3d5143786a38b5645ce4e32f8dac39051f15a400079870426d2d46c25986355c",
+    "vbmeta_sha256": "fe2c48d14d36268ae4313348a5780fbe11ca114f96f519e8a2c81b2c1a0142d2"
+  }
 }

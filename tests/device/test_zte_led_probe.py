@@ -10,7 +10,7 @@ import tempfile
 import time
 
 SOURCE = Path(__file__).with_name("zte_led_probe.c")
-BUILD_ID = json.loads((SOURCE.parents[2] / "validation/zte-led-image-preflight.json").read_text())["candidate"]["build_id"]
+BUILD_ID = json.loads((SOURCE.parents[2] / "validation/zte-led-wake-fix.json").read_text())["candidate"]["build_id"]
 
 
 def main():

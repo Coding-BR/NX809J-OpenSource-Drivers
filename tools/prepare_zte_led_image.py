@@ -36,8 +36,12 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--expected-vendor-sha256", required=True)
     parser.add_argument("--expected-vbmeta-sha256", required=True)
+    parser.add_argument("--candidate-record", type=Path,
+                        default=ROOT / "validation/zte-led-review.json")
+    parser.add_argument("--certificate", type=Path,
+                        default=ROOT / "certificates/coding-br-zte-led.pem")
     args = parser.parse_args()
-    record = json.loads((ROOT / "validation/zte-led-review.json").read_text())
+    record = json.loads(args.candidate_record.read_text())
     baseline = json.loads((ROOT / "validation/zte-ir-image-preflight.json").read_text())["candidate"]
     if args.expected_vendor_sha256 != baseline["vendor_dlkm_sha256"] or \
        args.expected_vbmeta_sha256 != baseline["vbmeta_sha256"]:
@@ -52,7 +56,9 @@ def main():
         raise SystemExit("Candidate payload hash mismatch")
     if not signature:
         raise SystemExit("Candidate lacks a module signature")
-    cert = ROOT / "certificates/coding-br-zte-led.pem"
+    cert = args.certificate
+    if "certificate_pem_sha256" in record and sha(cert) != record["certificate_pem_sha256"]:
+        raise SystemExit("Candidate certificate hash mismatch")
     args.output.mkdir(parents=True, exist_ok=False)
     out = args.output.resolve()
     (out / "payload").write_bytes(payload)
@@ -102,7 +108,9 @@ def main():
     context_file = out / "file_contexts"
     context_file.write_text("\n".join(contexts) + "\n")
     target = source / "lib/modules/zte_led.ko"
-    if sha(target) != record["symbol_versions"]["stock_sha256"]:
+    stock_sha = (record["original_module_sha256"] if "original_module_sha256" in record
+                 else record["symbol_versions"]["stock_sha256"])
+    if sha(target) != stock_sha:
         raise SystemExit("Baseline does not contain the expected original module")
     target_stat = target.stat()
     shutil.copyfile(args.candidate, target)

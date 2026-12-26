@@ -29,7 +29,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T19:11:41+00:00` · Kernel `6.12.23-android
 | [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
-| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | [Correção local simulada, ensaio pendente / local fix simulated, device trial pending](../docs/zte-led-wake-fix.md) |
+| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | [Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md) |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -339,7 +339,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T19:11:41+00:00` · Kernel `6.12.23-android
 | [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
-| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | [Correção local simulada, ensaio pendente / local fix simulated, device trial pending](../docs/zte-led-wake-fix.md) |
+| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | [Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md) |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
