@@ -95,7 +95,7 @@ static int candidate_identity(char *hex, size_t capacity)
 	length = readlink(path, link, sizeof(link) - 1);
 	if (length < 0) return -1;
 	link[length] = 0;
-	if (length < 12 || strcmp(link + length - 12, "/aw22xxx_led")) return -1;
+	if (length < 8 || strcmp(link + length - 8, "/zte_led")) return -1;
 	return 0;
 }
 

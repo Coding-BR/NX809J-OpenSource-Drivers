@@ -33,7 +33,7 @@ def main():
         set_id(BUILD_ID)
         driver = root / "sys/bus/i2c/devices/5-006a/driver"
         driver.parent.mkdir(parents=True)
-        driver.symlink_to("../../drivers/aw22xxx_led")
+        driver.symlink_to("../../drivers/zte_led")
         env = {**os.environ, "PROBE_TEST_ROOT": str(root)}
         def run(*args):
             return subprocess.run([binary, *args], env=env, capture_output=True, timeout=5)

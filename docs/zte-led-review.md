@@ -4,7 +4,7 @@
 
 ## Português
 
-**Estado: candidato experimental compilado e assinado localmente. Sem instalação ou teste físico.** O módulo controla o LED RGB Awinic AW22XXX por I²C. O painel mostra separadamente o estado observado no aparelho.
+**Estado: candidato experimental instalado em ensaio e revertido após falhas RGB.** Veja o [resultado do ensaio e da restauração](zte-led-deployment.md). O módulo controla o LED RGB Awinic AW22XXX por I²C. O painel mostra separadamente o estado observado no aparelho.
 
 ### Resultados
 
@@ -23,7 +23,7 @@ Os testes usam I²C e primitivas do kernel simulados. Ainda faltam validar geome
 
 ## English
 
-**Status: experimental candidate built and signed locally. No installation or physical test.** The module controls the Awinic AW22XXX RGB LED over I²C. The dashboard separately reports the observed device state.
+**Status: experimental candidate installed for a trial and rolled back after RGB failures.** See the [trial and rollback record](zte-led-deployment.md). The module controls the Awinic AW22XXX RGB LED over I²C. The dashboard separately reports the observed device state.
 
 ### Results
 

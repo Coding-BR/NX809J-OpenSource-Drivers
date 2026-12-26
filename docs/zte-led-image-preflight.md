@@ -4,11 +4,11 @@
 
 ## Português
 
-**Imagens verificadas localmente. O candidato continua sem instalação e sem teste físico.** A coleta somente leitura confirmou o NX809J no slot A, o módulo original vinculado a `5-006a`, o cliente zlog ativo e os hashes das partições iguais ao par de recuperação local.
+**Registro histórico da preparação local.** O candidato foi instalado e revertido após falhas RGB. Consulte o [ensaio e a restauração](zte-led-deployment.md). A coleta somente leitura confirmou o NX809J no slot A, o módulo original vinculado a `5-006a`, o cliente zlog ativo e os hashes das partições iguais ao par de recuperação local.
 
 A imagem de teste altera apenas `lib/modules/zte_led.ko` entre os arquivos extraídos. Os modos, donos e atributos estendidos dos 319 caminhos coincidem. A assinatura CMS, a árvore de integridade e a assinatura de vbmeta foram verificadas. A chave AVB, as opções de rollback e os outros 23 descritores foram preservados. Duas gerações independentes produziram imagens idênticas.
 
-A imagem anterior excedeu o limite da partição com blocos de 4 KiB. A imagem final usa LZ4HC com blocos físicos de 8 KiB, compatíveis com o código EROFS disponível. A aceitação dessa imagem durante o boot ainda precisa ser demonstrada. A imagem não tem FEC.
+A imagem anterior excedeu o limite da partição com blocos de 4 KiB. A imagem final usa LZ4HC com blocos físicos de 8 KiB, compatíveis com o código EROFS disponível. O ensaio posterior confirmou o boot com essa imagem. A imagem não tem FEC.
 
 ### Arquivos locais
 
@@ -20,15 +20,15 @@ A sonda ARM64 `tests/device/zte_led_probe.c` foi compilada e testada em arquivos
 
 É necessária autorização específica para gravar `vendor_dlkm_a` e `vbmeta_a` e reiniciar. Conferir no TWRP o slot, os mapeamentos, os tamanhos e a ausência de montagem dos alvos. Revalidar os hashes do par de recuperação antes da escrita. Se qualquer condição divergir, interromper. Conferir os hashes gravados antes de reiniciar. Não habilitar a programação de flash do controlador LED.
 
-Após o boot, usar o verificador para conferir o vínculo e o build ID. A sonda de brilho requer autorização específica para alterar temporariamente o LED. Nenhuma operação de escrita foi executada no aparelho nesta etapa.
+Após o boot, usar o verificador para conferir o vínculo e o build ID. A sonda de brilho requer autorização específica para alterar temporariamente o LED. A preparação local não escreveu no aparelho. O ensaio posterior está documentado no registro de implantação.
 
 ## English
 
-**Images verified locally. The candidate remains uninstalled and physically untested.** The read-only check confirmed the NX809J on slot A, the original module bound to `5-006a`, live zlog and partition hashes matching the local recovery pair.
+**Historical local preparation record.** The candidate was installed and rolled back after RGB failures. See the [trial and rollback](zte-led-deployment.md). The read-only check confirmed the NX809J on slot A, the original module bound to `5-006a`, live zlog and partition hashes matching the local recovery pair.
 
 The test image changes only `lib/modules/zte_led.ko` among extracted files. Mode, ownership and extended attributes match for 319 paths. CMS, the hashtree and the vbmeta signature verified. The AVB key, rollback settings and 23 other descriptors were preserved. Two independent builds produced identical images.
 
-The earlier 4 KiB cluster image exceeded the partition limit. The final image uses LZ4HC with 8 KiB physical clusters supported by the available EROFS code. Boot-time acceptance remains unverified. The image has no FEC.
+The earlier 4 KiB cluster image exceeded the partition limit. The final image uses LZ4HC with 8 KiB physical clusters supported by the available EROFS code. The later trial confirmed boot with this image. The image has no FEC.
 
 ### Local files
 
@@ -40,7 +40,7 @@ The ARM64 probe was built and tested against simulated files. `--check` only rea
 
 Specific authorization is required to write `vendor_dlkm_a` and `vbmeta_a` and reboot. Check slot, mappings, sizes and unmounted targets in TWRP. Recheck recovery hashes before writing. Stop if any condition differs. Verify written hashes before rebooting. Keep LED controller flash programming disabled.
 
-After boot, verify binding and build ID. The brightness probe requires specific authorization for its temporary LED change. No device writes were performed in this stage.
+After boot, verify binding and build ID. The brightness probe requires specific authorization for its temporary LED change. Local preparation did not write to the device. The later trial is recorded in the deployment report.
 
 ## Comandos locais / Local commands
 

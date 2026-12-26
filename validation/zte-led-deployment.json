@@ -1,0 +1,59 @@
+{
+  "driver": "zte_led",
+  "status": "installed_then_rolled_back_runtime_failure",
+  "preflight_record": "zte-led-image-preflight.json",
+  "candidate": {
+    "module_sha256": "ca3017464f9f853755d39de352887987dc9ef55930308d6f67f5da83cafdbe47",
+    "build_id": "17de766473e84578717c425117b6aebb92c14b9b",
+    "vendor_dlkm_sha256": "5db1cdfa70984ac4e926f552365b2ba21590e82f227e5ba5f6dcb2a4ddc1fed2",
+    "vbmeta_sha256": "3c21338db65b66280259a73743925dffc5eb1359bce79dab249e759e17fb9b63"
+  },
+  "baseline": {
+    "module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+    "build_id": "526935f233a5964f8834536022988af509e36a57",
+    "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+    "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7"
+  },
+  "trial": {
+    "slot": "a",
+    "android_boot_completed": true,
+    "selinux": "Enforcing",
+    "module_state": "live",
+    "binding": "5-006a -> zte_led",
+    "driver_module": "zte_led",
+    "cms_verified_offline": true,
+    "device_module_signature_enforcement": "N",
+    "firmware_flash_parameter": "N",
+    "rgb_effects": "failed during automatic operation",
+    "kernel_log_observations": [
+      "I2C write retries and hardware reset",
+      "firmware precheck I/O failed; programming skipped",
+      "aw22xxx_cfg_update_wait_from_dyn_name failed: -22"
+    ],
+    "manual_brightness_test": false,
+    "root_cause": "unconfirmed"
+  },
+  "rollback": {
+    "authorized": true,
+    "method": "TWRP, verified baseline pair, reboot",
+    "both_partition_hashes_verified_before_reboot": true,
+    "post_boot_read_only_checks": {
+      "device": "NX809J",
+      "slot": "_a",
+      "boot_completed": "1",
+      "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+      "selinux": "Enforcing",
+      "module_state": "live",
+      "zlog_state": "live",
+      "module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+      "binding": "5-006a -> aw22xxx_led",
+      "driver_module": "zte_led",
+      "build_id": "526935f233a5964f8834536022988af509e36a57",
+      "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+      "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7",
+      "signature_enforced": "N",
+      "refcount": "0"
+    },
+    "physical_led_test": false
+  }
+}

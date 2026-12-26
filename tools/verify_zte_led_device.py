@@ -45,11 +45,12 @@ def main():
         check(name, shell(command), wanted)
     check("module_sha256", shell("sha256sum /vendor_dlkm/lib/modules/zte_led.ko").split()[0],
           expected["module_sha256"])
+    driver_name = "aw22xxx_led" if args.expected == "baseline" else "zte_led"
     binding = shell("readlink /sys/bus/i2c/devices/5-006a/driver")
-    if not binding.endswith("/aw22xxx_led"):
+    if not binding.endswith("/" + driver_name):
         raise SystemExit(f"FAIL binding: {binding!r}")
-    checks["binding"] = "5-006a -> aw22xxx_led"
-    module = shell("readlink /sys/bus/i2c/drivers/aw22xxx_led/module")
+    checks["binding"] = "5-006a -> " + driver_name
+    module = shell("readlink /sys/bus/i2c/drivers/" + driver_name + "/module")
     if not module.endswith("/zte_led"):
         raise SystemExit(f"FAIL driver module: {module!r}")
     checks["driver_module"] = "zte_led"
