@@ -1,5 +1,7 @@
 # zlog_common no NX809J / zlog_common on the NX809J
 
+> [Teste posterior de notificação aprovado / Subsequent notification test passed](zlog-common-notification-test.md).
+
 [Registro de implantação / Deployment record](../validation/zlog-common-deployment.json) · [Checagem ao vivo / Live check](../validation/zlog-common-live-device-check.json) · [Certificado público / Public certificate](../validation/certificates/coding-br-zlog-common.pem) · [Preparação / Preflight](zlog-common-kernel-preflight.md)
 
 ## Português

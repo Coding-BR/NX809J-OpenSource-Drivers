@@ -39,5 +39,18 @@
   "twrp_write_and_hash_verification": "PASS",
   "recovery_images_preserved_on_host": true,
   "fingerprint_variant_audited": "zte_fingerprint",
-  "full_equivalence_proven": false
+  "full_equivalence_proven": false,
+  "notification_test": {
+    "result": "PASS",
+    "recorded_at_utc": "2026-12-26T17:00:01+00:00",
+    "test_module_sha256": "63cfac959dc0cd2abbc4f011cdf59175fb2e42b1d59f854f9a8b881d8cafd15e",
+    "source_sha256": "2db9097d1220801618a8044391ee38c4f0fde8568989f1b9f14b4c05e85cf314",
+    "method": "One private client event; kretprobe checked matching zlog_write_internal return count; client reset observed",
+    "kernel_message": "Coding-BR zlog notify: PASS event written and client reset",
+    "temporary_module_unloaded": true,
+    "temporary_file_removed": true,
+    "shared_queue_read": false,
+    "partition_writes": false,
+    "full_equivalence_proven": false
+  }
 }
