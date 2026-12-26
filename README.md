@@ -1,42 +1,35 @@
-# NX809J IMEM · Validação com Magisk
+# NX809J Open Source Drivers
 
-O módulo experimental `nx809j_imem_probe` lê o identificador da placa e os dados da memória DDR pelo IMEM. Executa em paralelo ao `zte_imem_info` original. O serviço do Magisk espera a inicialização do Android e compara as leituras dos dois módulos.
+Reconstrução experimental de 14 drivers para Android 16 e kernel 6.12.23 ARM64, mais uma variante isolada do IMEM.
 
-**Escopo** · Fonte e evidências de um único aparelho. Este repositório não contém ZIP instalável, binário do kernel, chave privada ou imagens da ROM.
+**Somente [nx809j_imem_probe](docs/imem.md) foi validado no kernel via Magisk**, em paralelo ao original. Ele leu placa e memória após reinicialização. O substituto completo zte_imem_info permanece sem ensaio no kernel.
 
-## Resultado observado
+| Fonte | Teste local | Estado |
+|---|---|---|
+| [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado em paralelo via Magisk |
+| [zlog_common](drivers/zlog_common/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zlog_exception](drivers/zlog_exception/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_imem_info](drivers/zte_imem_info/) | PASS | Lógica testada no Android em espaço de usuário |
+| [zte_ir](drivers/zte_ir/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_led](drivers/zte_led/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_misc](drivers/zte_misc/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_stats_info](drivers/zte_stats_info/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_tpd](drivers/zte_tpd/) | Sem suíte | Reconstrução parcial |
 
-| Item | Evidência |
-| --- | --- |
-| Ambiente | NX809J, Android 16 userdebug, Magisk 31.1 |
-| Kernel ARM64 | `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` |
-| Após reinicialização | Ambos os módulos ativos, serviço OK e Build ID confirmado |
-| Leituras | Placa 3 e SAMSUNG-NA-NA-16GB-LPDDR5 nas quatro interfaces de cada campo |
-| Ensaio curto anterior | 960 leituras sequenciais em 120 ciclos e 200 concorrentes sem divergência |
-| Build ID da variante | `8499e2d74724de591df6a5b9b9264b0f69da9ef4` |
-| SHA-256 do módulo assinado | `b228d141b6ab4f7f081ca31b29e2c172c9fb3137300f6b0a02a9ecb977f422b0` |
+## Como verificar
 
-[Resultado da revalidação](validation.txt) · [Código do driver](src/nx809j_imem_probe.c) · [Serviço testado](magisk/service.sh)
+- Execute `python3 tests/run_host.py` na raiz com Python 3 e Clang. A suíte compila cada teste duas vezes e grava os logs em .build/. Veja o [resumo](validation/host.json).
+- Para conferir o IMEM instalado, consulte o [guia](docs/imem.md), o [serviço Magisk](magisk/nx809j_imem_probe/service.sh) e o [resultado no aparelho](validation/imem.txt).
+- A compilação ARM64 anterior usou referências de símbolos diagnósticas. Os testes locais simulam o hardware. Um PASS não certifica ABI ou segurança de instalação. Os candidatos não são pacotes instaláveis.
 
-O ensaio não substituiu o original, não exporta `request_board_id` e não certifica outros kernels, estabilidade prolongada ou compatibilidade AVB. O certificado público identifica a assinatura do projeto. A verificação do arquivo instalado usa o hash conhecido e o Build ID em execução. O log sozinho não demonstra que houve uma nova inicialização.
+## Origem e contribuições
 
-## Repetir a validação
+Base em [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-kernel-nx809j-drivers), com alterações na árvore integrada. Consulte os avisos dos fontes e a [GPL v2](LICENSE).
 
-Com a instalação de referência já ativa, Python 3 e ADB com shell root, execute `python3 validate.py`. O script só lê dados. Use ADB para indicar o caminho do executável e ANDROID_SERIAL para selecionar o aparelho. Um novo build pode ter outra identidade e falhar nesta comparação.
-
-O teste local simula hardware e falhas de criação das interfaces. Execute na raiz do repositório.
-
-```sh
-clang -O2 -Wall -Wextra -Werror -Wno-unused-parameter src/tests/host_test.c -o host-test
-./host-test
-```
-
-## Compilação e limites
-
-Com uma árvore ARM64 configurada e compilada para o destino, símbolos de versão correspondentes e ferramentas LLVM disponíveis, a entrada Kbuild é `make -C "$KDIR" M="$PWD/src" ARCH=arm64 LLVM=1 modules`. Essa é uma orientação de compilação. O experimento utilizou Clang 18 e CRCs diagnósticos derivados de módulos do aparelho. O ambiente completo do fabricante não foi reproduzido.
-
-O serviço publicado exige o hash exato da versão testada. Se uma tentativa interrompida deixar o diretório pending, o serviço para antes de nova carga. Revisar os logs antes de qualquer intervenção. Para desativar a instalação existente, desabilitar o módulo no Magisk e reiniciar.
-
-## Origem
-
-Variante adaptada da reconstrução [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-kernel-nx809j-drivers). O driver declara GPL-2.0-only. Ver [licença](LICENSE).
+Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize tests/run_host.py e registre as evidências em validation/. Separe compilação, simulação e teste no aparelho. Reserve magisk/NOME para variantes que usam esse mecanismo. Mantenha módulos proprietários, backups e chaves privadas fora do repositório.
