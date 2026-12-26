@@ -53,6 +53,20 @@ Os repositórios abaixo continham o mesmo SHA-256 do cabeçalho do U30 Air no ca
 - A análise estática utilizou REA e desassemblagem ARM64 com LLVM. Evidências REA das funções `zte_power_supply_get_by_name` (`ev_ab447589c40a77c0ec47be5ba0da485ee2ac183d9bb9d7c0c507c4fbd9ddc9e7`), `zte_power_supply_get_by_phandle_array` (`ev_84623b84198a684b6414f1e78fc71810a5a9d2650336a740e6c9b2811ba2d3da`), `zte_power_supply_put` (`ev_2fd590aeb6287448db09e2df56ca9413f5369d7abb728cfdec52d576ffb68c09`) e `zte_power_supply_get_drvdata` (`ev_60b1356244fe2e0526ebfaacf925bfe3e58c918dee297490804adcd0a3f7721f`). Os IDs dependem da sessão REA. A interpretação foi conferida pela desassemblagem.
 - O código local original está em `NX809J_Android16_kernel(6.12.23)`, com diretórios `kernel`, `kernel_platform`, `vendor` e `external`. Os originais foram preservados. A compilação diagnóstica usou uma árvore preparada separadamente. Os arquivos proprietários coletados e o BTF bruto não são publicados aqui.
 
+## Documentação oficial do Linux e Android
+
+| Documentação | Aplicação no NX809J |
+|---|---|
+| [Linux — DWARF module versioning](https://docs.kernel.org/kbuild/gendwarfksyms.html) | Referência principal para CRCs, `--dump-versions`, `--symtypes`, `--stable` e regras kABI. |
+| [Linux — Building External Modules](https://docs.kernel.org/kbuild/modules.html) | Kbuild, `Module.symvers` e requisitos para versionamento de módulos externos. |
+| [Linux — Kernel module signing](https://docs.kernel.org/admin-guide/module-signing.html) | Assinatura criptográfica de módulos e verificação de chaves. A assinatura é uma verificação separada dos CRCs. |
+| [Linux — BPF Type Format](https://docs.kernel.org/bpf/btf.html) | Formato BTF para tipos e funções. A coleta disponível do kernel não trouxe os tipos ZTE necessários. |
+| [Linux — Building with Clang/LLVM](https://docs.kernel.org/kbuild/llvm.html) | Compilação ARM64 com LLVM e ferramentas utilizadas no build. |
+| [Android — Kernel ABI monitoring](https://source.android.com/docs/core/architecture/kernel/abi-monitor) | Monitoramento KMI no Android, listas de símbolos e comparação de ABI. |
+| [Android — lista de símbolos GKI android16-6.12](https://android.googlesource.com/kernel/common/+/refs/heads/android16-6.12/gki/aarch64/symbols) | Referência da KMI pública do Android. Não contém necessariamente as interfaces privadas ZTE. |
+
+As páginas upstream podem descrever recursos posteriores ao kernel do aparelho. Para reproduzir o NX809J, confira também a implementação local e a configuração coletada. A documentação explica o método de cálculo, mas não fornece os tipos privados nem os CRCs originais da ZTE.
+
 ## Código e ferramentas do kernel
 
 Os arquivos abaixo vieram da árvore local preparada para o build. Os hashes identificam o conteúdo consultado.
