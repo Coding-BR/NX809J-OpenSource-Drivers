@@ -25,7 +25,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 - [Auditoria da reconstrução e latência](docs/sensor-reconstruction-audit.md)
 - [Integração do jogo com a variante isolada](docs/game-probe-integration.md)
 - [Investigação dos sensores](docs/consumer-investigation.md) e [variante isolada](docs/sensor-sensitivity.md)
-- [Validação do IMEM](docs/imem.md), [substituto completo assinado](docs/imem-full-candidate.md) e [evidências](validation/)
+- [Validação do IMEM](docs/imem.md), [substituto completo assinado](docs/imem-full-candidate.md), [imagem de teste offline](docs/imem-image-preflight.md) e [evidências](validation/)
 - [Correção da inicialização do Lab](docs/boot-autostart.md) e [resultado do boot](validation/boot-autostart.json)
 
 O Lab iniciou sozinho após reinicialização com o auxiliar Magisk instalado. A ROM bloqueou o evento de boot do aplicativo. A causa e a remoção do auxiliar estão documentadas no guia. O consumidor original foi identificado em `libsensorservice.so`. O serviço Android aplica ganho aos eventos do giroscópio. O jogo também permite testar ganho local. A [integração do jogo com a variante isolada](docs/game-probe-integration.md) foi validada em escala local. A substituição da HAL continua sem validação.

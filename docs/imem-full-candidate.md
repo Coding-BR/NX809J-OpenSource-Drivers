@@ -14,6 +14,8 @@ O original está ativo e exporta o mesmo símbolo. A coexistência do substituto
 
 ### Próxima validação
 
+A [imagem de teste e o par de recuperação](imem-image-preflight.md) já foram preparados offline. A gravação permanece pendente de autorização específica.
+
 1. Preservar e verificar backups das partições afetadas, o slot ativo e o caminho de recuperação pelo TWRP.
 2. Preparar uma imagem de teste offline que troque somente o módulo alvo. Conferir dependências, assinatura, CRCs, integridade da imagem e cadeia AVB antes de qualquer gravação.
 3. Com autorização específica para instalar, testar a imagem em ambiente recuperável. Conferir boot, módulo ativo, hash do arquivo, leitura das quatro interfaces, exportação e erros do kernel.
