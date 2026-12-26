@@ -180,3 +180,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 [Teste ARM64 em QEMU / ARM64 QEMU test](docs/zte-misc-qemu.md)
 
 [Ensaio físico preparado / Device trial preparation](docs/zte-misc-device-trial.md)
+
+[Resultado no NX809J / NX809J trial result](docs/zte-misc-device-result.md)

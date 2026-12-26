@@ -16,7 +16,7 @@ A política protegida interrompe o trabalho agendado, desregistra callbacks e no
 - Os 37 CRCs importados pelo provedor aparecem em módulos coletados. O consumidor tem 39 importações corroboradas por módulos, três pelo provedor local e três pela imagem de boot correspondente ao aparelho.
 - Os CRCs de `alarm_cancel`, `power_supply_register` e `power_supply_unregister` foram extraídos da imagem de boot. Os dois últimos foram corrigidos em relação à tabela diagnóstica anterior. A extração também coincidiu com 337 CRCs de importação independentes.
 - Os testes de host passaram, incluindo 100 execuções do teste de registro concorrente e ASan/UBSan. O teste usa uma implementação de SRCU em pthreads. Ele não exercita o SRCU real do kernel.
-- A sondagem somente leitura confirmou root, kernel userdebug, SRCU e módulos carregados. O aparelho habilita proteção de símbolos. A aceitação dos módulos e o comportamento físico continuam sem validação. A assinatura CMS foi verificada localmente. Nenhum módulo foi instalado ou removido.
+- A sondagem somente leitura confirmou root, kernel userdebug, SRCU e módulos carregados. O aparelho habilita proteção de símbolos. A aceitação dos módulos e o comportamento físico continuam sem validação. A assinatura CMS foi verificada localmente. Na etapa de compilação nenhum módulo foi instalado ou removido. O ensaio posterior está no [resultado físico](zte-misc-device-result.md).
 - O [teste em QEMU ARM64](zte-misc-qemu.md) executou o provedor em um kernel real virtualizado, inclusive com CFI e versões de módulos. Cada configuração passou dez ciclos de teste.
 
 Os dois módulos incluem `reconstruction_owner= Coding-BR` nos metadados e a versão `coding-br-protected-1`. Quando o provedor estiver carregado, a versão pode ser consultada em `/sys/module/zte_misc/version`. Esses campos identificam a reconstrução e não constituem assinatura criptográfica.
@@ -48,7 +48,7 @@ python3 tools/apply_zte_kernel_export_crcs.py --symvers /path/to/diagnostic.symv
   --kernel-crcs /tmp/nx-crcs.json --output /tmp/nx-corrected.symvers
 ~~~
 
-A extração verifica os limites das tabelas PREL32 e os nomes embutidos. A tabela corrigida é gravada em arquivo novo. A compilação usa uma tabela diagnóstica e uma configuração local diferente da do aparelho. Os CRCs coincidentes não garantem aceitação pelo carregador. O próximo passo é planejar teste em kernel controlado com recuperação. A substituição física exige autorização específica. O [par de teste preparado](zte-misc-device-trial.md) ainda não foi instalado.
+A extração verifica os limites das tabelas PREL32 e os nomes embutidos. A tabela corrigida é gravada em arquivo novo. A compilação usa uma tabela diagnóstica e uma configuração local diferente da do aparelho. Os CRCs coincidentes não garantem aceitação pelo carregador. O próximo passo é planejar teste em kernel controlado com recuperação. A substituição física exige autorização específica. O [resultado físico posterior](zte-misc-device-result.md) registra a instalação e seus limites.
 
 ## English
 
@@ -56,8 +56,8 @@ The [native variant](../variants/protected/) publishes complete callback binding
 
 Legacy consumers retain the old interface and lack ownership and unregister support. They require migration for full lifetime protection. Registration and unregister may sleep, and unregister must not be called from a callback in the same SRCU domain. Consumer state still needs its own synchronization review.
 
-Both ARM64 modules compiled locally. Legacy CRC and KCFI checks passed. All imports were matched against collected modules, the local provider, or the matching active boot image. The kernel export extraction also matched 337 independent import CRCs. Host tests and sanitizers passed using a pthread SRCU model. The build uses a diagnostic symbol table and a different local kernel configuration. Loader acceptance and hardware behavior remain unverified. The local CMS signatures were verified. No device changes were made.
+Both ARM64 modules compiled locally. Legacy CRC and KCFI checks passed. All imports were matched against collected modules, the local provider, or the matching active boot image. The kernel export extraction also matched 337 independent import CRCs. Host tests and sanitizers passed using a pthread SRCU model. The build uses a diagnostic symbol table and a different local kernel configuration. Loader acceptance and hardware behavior remain unverified. The local CMS signatures were verified. No device changes were made during the build stage. See the [later device result](zte-misc-device-result.md).
 
 Both modules carry the `Coding-BR` reconstruction owner and `coding-br-protected-1` version in module metadata. The [ARM64 QEMU test](zte-misc-qemu.md) verifies the provider version in guest sysfs and exercises the real kernel lifecycle, including with CFI and module versioning enabled. Metadata provides identification and does not constitute a cryptographic signature.
 
-The next step is a controlled kernel test with a recovery plan. Device replacement requires specific authorization. The [prepared test pair](zte-misc-device-trial.md) has not been installed.
+The next step is a controlled kernel test with a recovery plan. Device replacement requires specific authorization. The [later device result](zte-misc-device-result.md) records the installation and its limits.

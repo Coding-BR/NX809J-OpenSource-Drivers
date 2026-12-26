@@ -1,8 +1,10 @@
 # Ensaio do zte_misc no NX809J / NX809J device trial
 
+**Ensaio posterior concluído / Later trial completed** · [Resultado / Result](zte-misc-device-result.md)
+
 ## Português
 
-**Preparação local concluída. Nenhuma imagem foi gravada no telefone.** Os módulos nativos `zte_misc` e `zte_charger_policy` foram assinados localmente com o certificado público [Coding-BR](../certificates/coding-br-zte-misc-protected.pem). A verificação CMS passou. A chave privada permanece fora do repositório. A assinatura é autoassinada e não comprova confiança pelo kernel.
+**Estado na etapa de preparação local.** Os módulos nativos `zte_misc` e `zte_charger_policy` foram assinados localmente com o certificado público [Coding-BR](../certificates/coding-br-zte-misc-protected.pem). A verificação CMS passou. A chave privada permanece fora do repositório. A assinatura é autoassinada e não comprova confiança pelo kernel.
 
 O [relatório de imagens](../validation/zte-misc-protected-image.json) registra os hashes. O par de recuperação corresponde às partições ativas lidas por USB. O par de teste foi produzido duas vezes com resultados idênticos. A comparação confirmou que somente os dois módulos mudaram entre os arquivos extraídos. Os metadados de 319 caminhos foram preservados. A árvore de integridade e a assinatura de `vbmeta` foram verificadas, com a mesma chave AVB, configurações de rollback e 23 descritores inalterados.
 
@@ -32,7 +34,7 @@ python3 tools/prepare_zte_misc_image.py \
 
 ## English
 
-**Local preparation is complete. No images were written to the phone.** Both native modules have a locally verified CMS signature using the public Coding-BR certificate. The self-signed certificate does not establish kernel trust. The test images were reproduced byte for byte, with only two extracted module files changed. EROFS metadata and AVB verification passed.
+**State at the local preparation stage.** Both native modules have a locally verified CMS signature using the public Coding-BR certificate. The self-signed certificate does not establish kernel trust. The test images were reproduced byte for byte, with only two extracted module files changed. EROFS metadata and AVB verification passed.
 
 The [image report](../validation/zte-misc-protected-image.json) records hashes and limits. A physical trial requires specific authorization to write the two named partitions, reboot and restore the previous pair if needed. First revalidate TWRP access, active slot, mappings, sizes, unmounted targets and recovery hashes. The existing provider has three live holders and must not be removed from the running system.
 
