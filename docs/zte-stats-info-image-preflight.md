@@ -1,5 +1,7 @@
 # zte_stats_info · Preparação do teste / Test preparation
 
+> **Atualização / Update** O substituto está ativo e passou nas consultas PID/TGID. As notas abaixo registram a preparação anterior. / The replacement is live and passed PID/TGID queries. The notes below describe the earlier preparation. [Resultado / Result](zte-stats-info-deployment.md).
+
 [Resultados e hashes / Results and hashes](../validation/zte-stats-info-image-preflight.json) · [Candidato assinado / Signed candidate](zte-stats-info-candidate.md)
 
 ## Português

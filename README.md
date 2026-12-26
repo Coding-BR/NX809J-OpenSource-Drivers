@@ -8,7 +8,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente mostra três drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
+A coleta mais recente mostra quatro drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
 
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
@@ -19,7 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
-- [Candidato zte_stats_info assinado](docs/zte-stats-info-candidate.md)
+- [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md) e [auditoria](docs/zte-stats-info-candidate.md)
 - [zlog_exception ativo no aparelho](docs/zlog-exception-deployment.md), [auditoria](docs/zlog-exception-candidate.md) e [preparação da imagem](docs/zlog-exception-image-preflight.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
@@ -39,7 +39,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM e o zlog_exception foram substituídos e passaram pelos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception e o zte_stats_info foram substituídos e passaram pelos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -51,7 +51,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
-- [Signed zte_stats_info candidate](docs/zte-stats-info-candidate.md)
+- [Live zte_stats_info replacement](docs/zte-stats-info-deployment.md)
 - [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
 - [Full sensor replacement preflight](docs/sensor-full-replacement-test.md)
@@ -72,7 +72,7 @@ The device inventory found **305 kernel module files** in `vendor_dlkm` and **10
 
 We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
-The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md) and [zlog_exception replacement](docs/zlog-exception-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
+The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md), [zlog_exception replacement](docs/zlog-exception-deployment.md) and [zte_stats_info replacement](docs/zte-stats-info-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
 
 | Source | Host test | Status |
 |---|---|---|
@@ -89,7 +89,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
-| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Signed candidate](docs/zte-stats-info-candidate.md), device test pending |
+| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
 | [zte_tpd](drivers/zte_tpd/) | No test suite | Partial reconstruction |
 
 ### Sensor investigation
@@ -144,7 +144,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
-| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Candidato assinado](docs/zte-stats-info-candidate.md), teste no aparelho pendente |
+| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
 | [zte_tpd](drivers/zte_tpd/) | Sem suíte | Reconstrução parcial |
 
 ### Investigação dos sensores

@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-26T15:57:01+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 3 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 299 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 4 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 298 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -26,7 +26,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -34,7 +34,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_stats_info](../drivers/zte_stats_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
 
 ## Todos os módulos vendor_dlkm / All vendor_dlkm modules
@@ -97,7 +97,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | ⚪ Não listado / not listed | — |
+| `fp_goodix` | 🔵 Original · ativo / live | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -336,7 +336,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -344,7 +344,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_stats_info](../drivers/zte_stats_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
 
 O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e a srcversion ou o Build ID ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.
