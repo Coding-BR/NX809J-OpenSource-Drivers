@@ -68,3 +68,13 @@ O script init do fornecedor atribui os oito atributos originais ao usuário e gr
 The original module's imported functions include sysfs creation, allocation, parsing and locking. The reconstructed probe holds independent values. The next investigation is to locate a system process that reads or writes the original attributes and establish how it passes settings to the sensor stack. Avoid assuming that changing the probe affects physical sensors.
 
 Os imports do módulo original incluem criação de sysfs, alocação, conversão de valores e bloqueios. A variante guarda valores independentes. A próxima investigação é localizar o processo que lê ou escreve os atributos originais e verificar como transmite as configurações à pilha de sensores.
+
+## Callback tracing / Rastreamento dos callbacks
+
+Temporary kprobes monitored all 16 original sysfs show/store callbacks in an isolated tracing instance. Two 10-second runs captured the deliberate test read of accel_x only. The second run included Android accelerometer and gyroscope sampling. No other callback invocation was observed. All temporary probes and the tracing instance were removed. Original settings remained 0 for enable and 100 for axes.
+
+This confirms the tracing worked for the deliberate read. It leaves the consumer unidentified during the observation window. A boot-time or user-interface consumer remains possible. The controlled physical A/B test was deferred because the consumer and expected effect are unknown.
+
+Kprobes temporários monitoraram os 16 callbacks show/store do sysfs original em uma instância isolada. Duas execuções de 10 segundos registraram apenas a leitura de teste de accel_x. A segunda incluiu coleta de acelerômetro e giroscópio pelo Android. As sondas e a instância foram removidas. Os valores originais permaneceram 0 para enable e 100 para os eixos.
+
+O rastreamento funcionou para a leitura de controle. O consumidor continua desconhecido durante a janela observada. Pode haver acesso no boot ou pela interface do usuário. O ensaio físico A/B ficou pendente enquanto o consumidor e o efeito esperado permanecem desconhecidos.
