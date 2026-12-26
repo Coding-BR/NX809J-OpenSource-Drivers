@@ -1,5 +1,7 @@
 # zlog_exception · Candidato Coding-BR / Coding-BR candidate
 
+> **Atualização / Update:** O substituto está ativo após instalação pelo TWRP e passou pelo teste de escrita. As notas abaixo registram a etapa anterior. / The replacement is live after TWRP installation and passed the write test. Notes below record the earlier stage. [Resultado / Result](zlog-exception-deployment.md).
+
 [Auditoria / Audit evidence](../validation/zlog-exception-audit.json) · [Fonte / Source](../drivers/zlog_exception/) · [Certificado / Certificate](../validation/certificates/coding-br-zlog-exception.pem)
 
 ## Português

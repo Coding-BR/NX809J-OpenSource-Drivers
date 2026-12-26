@@ -8,7 +8,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente mostra o sensor assinado Coding-BR, os arquivos originais ativos e os módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
+A coleta mais recente mostra três drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
 
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
@@ -19,7 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
-- [Candidato zlog_exception assinado](docs/zlog-exception-candidate.md) e [imagem de teste offline](docs/zlog-exception-image-preflight.md)
+- [zlog_exception ativo no aparelho](docs/zlog-exception-deployment.md), [auditoria](docs/zlog-exception-candidate.md) e [preparação da imagem](docs/zlog-exception-image-preflight.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
 - [Preparação da substituição completa](docs/sensor-full-replacement-test.md)
@@ -38,7 +38,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor e o IMEM foram substituídos e validados nos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM e o zlog_exception foram substituídos e passaram pelos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -70,13 +70,13 @@ The device inventory found **305 kernel module files** in `vendor_dlkm` and **10
 
 We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
-The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md) and [IMEM replacement](docs/imem-deployment-result.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
+The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md) and [zlog_exception replacement](docs/zlog-exception-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
 
 | Source | Host test | Status |
 |---|---|---|
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validated alongside the original via Magisk |
 | [zlog_common](drivers/zlog_common/) | PASS | Experimental build, candidate untested on hardware |
-| [zlog_exception](drivers/zlog_exception/) | PASS | [Signed candidate](docs/zlog-exception-candidate.md), device test pending |
+| [zlog_exception](drivers/zlog_exception/) | PASS | [Coding-BR replacement live](docs/zlog-exception-deployment.md), limited runtime test |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
@@ -125,13 +125,13 @@ O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlk
 
 Ainda precisamos inventariar as imagens de inicialização, identificar os fontes disponíveis para cada módulo e comparar os resultados de compilação com os binários originais. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
 
-As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O [substituto completo zte_imem_info](docs/imem-deployment-result.md) está ativo e assinado Coding-BR.
+As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O [substituto zte_imem_info](docs/imem-deployment-result.md) está ativo e assinado Coding-BR. O [zlog_exception](docs/zlog-exception-deployment.md) também está ativo e passou pelo teste de escrita.
 
 | Fonte | Teste local | Estado |
 |---|---|---|
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado em paralelo via Magisk |
 | [zlog_common](drivers/zlog_common/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zlog_exception](drivers/zlog_exception/) | PASS | [Candidato assinado](docs/zlog-exception-candidate.md), ensaio físico pendente |
+| [zlog_exception](drivers/zlog_exception/) | PASS | [Substituto Coding-BR ativo](docs/zlog-exception-deployment.md), teste limitado no aparelho |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |

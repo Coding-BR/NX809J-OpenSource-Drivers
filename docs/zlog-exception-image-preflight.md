@@ -1,5 +1,7 @@
 # zlog_exception · Preparação da imagem / Image preparation
 
+> **Atualização / Update:** O substituto está ativo após instalação pelo TWRP e passou pelo teste de escrita. As notas abaixo registram a etapa anterior. / The replacement is live after TWRP installation and passed the write test. Notes below record the earlier stage. [Resultado / Result](zlog-exception-deployment.md).
+
 [Auditoria / Audit](zlog-exception-candidate.md) · [Hashes e resultados / Hashes and results](../validation/zlog-exception-image-preflight.json)
 
 ## Português

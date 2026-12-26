@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-26T15:12:42+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-26T15:32:58+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 300 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 3 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 299 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -24,9 +24,9 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:12:42+00:00` · Kernel `6.12.23-android
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
 | [zlog_common](../drivers/zlog_common/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zlog_exception](../drivers/zlog_exception/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -97,7 +97,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:12:42+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | ⚪ Não listado / not listed | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -331,12 +331,12 @@ Coleta UTC / Snapshot UTC `2026-12-26T15:12:42+00:00` · Kernel `6.12.23-android
 | `wsa883x_dlkm` | 🔵 Original · ativo / live | — |
 | `wsa884x_dlkm` | 🔵 Original · ativo / live | — |
 | [zlog_common](../drivers/zlog_common/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zlog_exception](../drivers/zlog_exception/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | `zlog_test` | 🔵 Original · ativo / live | — |
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |

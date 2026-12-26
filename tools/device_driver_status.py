@@ -48,6 +48,10 @@ def collect(adb):
                            "/sys/module/zte_imem_info/notes/.note.gnu.build-id"],
                           capture_output=True).stdout
     imem_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/zlog_exception/notes/.note.gnu.build-id"],
+                          capture_output=True).stdout
+    zlog_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -58,6 +62,7 @@ def collect(adb):
         "vendor_module_sha256": dict(sorted(hashes.items())),
         "sensor_srcversion": sensor_src,
         "imem_build_id": imem_id,
+        "zlog_build_id": zlog_id,
     }
 
 
@@ -66,6 +71,7 @@ def render(data):
         rows = list(csv.DictReader(f))
     signed = json.loads((ROOT / "validation/coding-br-deployment.json").read_text())
     imem = json.loads((ROOT / "validation/imem-deployment.json").read_text())
+    zlog = json.loads((ROOT / "validation/zlog-exception-deployment.json").read_text())
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -82,7 +88,10 @@ def render(data):
         imem_match = (name == imem["driver"] and hashes[file] == imem["module_sha256"]
                       and data.get("imem_build_id") == imem["module_build_id"]
                       and imem["signature_verified_with_project_certificate"])
-        if state == "Live" and (sensor_match or imem_match):
+        zlog_match = (name == zlog["driver"] and hashes[file] == zlog["module_sha256"]
+                      and data.get("zlog_build_id") == zlog["module_build_id"]
+                      and zlog["signature_verified_with_project_certificate"])
+        if state == "Live" and (sensor_match or imem_match or zlog_match):
             key = "coding"
         elif not same:
             key = "changed"
