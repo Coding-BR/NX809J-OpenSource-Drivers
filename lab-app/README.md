@@ -4,11 +4,15 @@
 
 ## Português
 
-A versão 0.3.3 funciona como serviço local de diagnóstico, sem tela, ícone no lançador ou botão de ativação. O Android exige uma notificação de serviço em primeiro plano. O aplicativo não solicita permissão de notificações.
+A versão 0.4.0 funciona como serviço local de diagnóstico, sem tela, ícone no lançador ou botão de ativação. O Android exige uma notificação de serviço em primeiro plano. O aplicativo não solicita permissão de notificações.
 
 O serviço recebe o evento de inicialização do Android e o evento de atualização do aplicativo. A ROM do NX809J bloqueou o início por autoinicialização durante uma atualização. Por isso, o cliente USB também inicia o serviço automaticamente, quando necessário, por uma atividade sem janela. A ROM bloqueou o evento de boot do Lab. O [auxiliar Magisk](../docs/boot-autostart.md) corrigiu o início automático e foi validado após reiniciar sem acionar o cliente USB.
 
 O auxiliar independente do Magisk foi validado para iniciar o serviço após reiniciar. Veja a [configuração e remoção](../docs/boot-autostart.md).
+
+O Lab 0.4.0 também expõe uma consulta Android somente de leitura em
+`content://dev.nx809j.lab.probe/gyro` para o jogo. Ela retorna apenas os valores
+fixos da variante isolada. Consulte a [integração](../docs/game-probe-integration.md).
 
 ### Consultar
 
@@ -42,7 +46,7 @@ Os [testes da versão 0.2.0](../validation/lab-app-device-tests.txt) incluíam e
 
 ## English
 
-Version 0.3.3 runs as a local diagnostic service without a screen, launcher icon or activation button. Android requires a foreground-service notification. The app does not request notification permission.
+Version 0.4.0 runs as a local diagnostic service without a screen, launcher icon or activation button. Android requires a foreground-service notification. The app does not request notification permission.
 
 The service handles Android boot and package-update broadcasts. The NX809J ROM blocked autostart during an update. The USB client therefore starts the service automatically through a windowless activity when needed. The ROM blocked the Lab boot broadcast. The [Magisk helper](../docs/boot-autostart.md) fixed autostart and passed a reboot test without invoking the USB client.
 
