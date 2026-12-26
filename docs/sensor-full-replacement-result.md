@@ -1,5 +1,8 @@
 # Resultado da substituição do driver de sensores
 
+> A assinatura foi atualizada posteriormente para Coding-BR.
+> Consulte o [guia e a validação atual](coding-br-signature-and-safe-install.md).
+
 ## Português
 
 ### Verificação após remoção do Magisk
