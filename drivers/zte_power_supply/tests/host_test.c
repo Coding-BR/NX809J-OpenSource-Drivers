@@ -460,7 +460,7 @@ static int test_notifier(struct notifier_block *block, unsigned long event, void
 	return 0;
 }
 
-static const enum zte_power_supply_property test_properties[] = {
+static enum zte_power_supply_property test_properties[] = {
 	ZTE_POWER_SUPPLY_PROP_STATUS,
 	(enum zte_power_supply_property)POWER_SUPPLY_PROP_ONLINE,
 };
@@ -582,6 +582,16 @@ static void test_property_sysfs_and_uevent(void)
 	CHECK(zte_power_supply_property_is_writeable(&psy, ZTE_POWER_SUPPLY_PROP_STATUS) == 1);
 
 	zte_power_supply_init_attrs(&zte_power_supply_dev_type);
+#ifdef ZTE_POWER_SUPPLY_U30_TEST
+	result = zte_power_supply_show_property(&psy.dev,
+		&zte_power_supply_attrs[0].dev_attr, buffer);
+	CHECK(result > 0 && !strcmp(buffer, "4\n"));
+	CHECK(!strcmp(zte_power_supply_attrs[0].attr_name, "usb_hc"));
+	CHECK(!strcmp(zte_power_supply_attrs[18].attr_name, "usb_present"));
+	result = zte_power_supply_store_property(&psy.dev,
+		&zte_power_supply_attrs[0].dev_attr, "1\n", 2);
+	CHECK(result == 2 && values.values[0] == 1);
+#else
 	result = zte_power_supply_show_property(&psy.dev,
 		&zte_power_supply_attrs[POWER_SUPPLY_PROP_STATUS].dev_attr, buffer);
 	CHECK(result > 0);
@@ -591,6 +601,7 @@ static void test_property_sysfs_and_uevent(void)
 		"Charging\n", strlen("Charging\n"));
 	CHECK(result == (ssize_t)strlen("Charging\n"));
 	CHECK(values.values[ZTE_POWER_SUPPLY_PROP_STATUS] == POWER_SUPPLY_STATUS_CHARGING);
+#endif
 	CHECK(power_supply_attr_is_visible(&psy.dev.kobj,
 		&zte_power_supply_attrs[0].dev_attr.attr, 0) == 0644);
 	CHECK(zte_power_supply_uevent(&psy.dev, &env) == 0);

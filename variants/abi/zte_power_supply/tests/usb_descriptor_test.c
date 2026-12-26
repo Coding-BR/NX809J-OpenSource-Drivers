@@ -44,10 +44,10 @@ static void test_multiple_supplies(void)
 
 int main(void)
 {
-	static const enum zte_power_supply_property properties[] = {
+	static enum zte_power_supply_property properties[] = {
 		ZTE_POWER_SUPPLY_PROP_USB_TYPE
 	};
-	static const enum power_supply_usb_type usb_types[] = { TEST_USB_TYPE };
+	static enum power_supply_usb_type usb_types[] = { TEST_USB_TYPE };
 	struct zte_power_supply_desc desc = battery_desc;
 	struct device parent = { 0 };
 	struct zte_power_supply *result;

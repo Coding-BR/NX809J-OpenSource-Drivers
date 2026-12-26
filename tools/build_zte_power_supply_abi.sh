@@ -13,7 +13,12 @@ if [[ -e "$OUT" ]]; then
 fi
 mkdir -p "$OUT/module"
 OUT=$(cd "$OUT" && pwd)
-cp "$ROOT/variants/abi/zte_power_supply/"{Makefile,zte_power_supply.c} "$OUT/module/"
+SOURCE_VARIANT="${SOURCE_VARIANT:-abi}"
+case "$SOURCE_VARIANT" in
+  abi) cp "$ROOT/variants/abi/zte_power_supply/"{Makefile,zte_power_supply.c} "$OUT/module/" ;;
+  u30) cp "$ROOT/variants/u30-reference/zte_power_supply/"{Makefile,zte_power_supply.c,zte_power_supply_types.h} "$OUT/module/" ;;
+  *) echo "SOURCE_VARIANT must be abi or u30" >&2; exit 1 ;;
+esac
 # Do not feed the module's own exports back into modpost.
 modprobe --show-exports "$STOCK" | awk '{print $2}' > "$OUT/stock-exports.txt"
 awk 'NR==FNR {omit[$1]=1; next} !($2 in omit)' \
