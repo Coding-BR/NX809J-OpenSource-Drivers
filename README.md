@@ -4,6 +4,10 @@
 
 ## English
 
+[Browse all 305 vendor modules](inventory/en.md) · [CSV](inventory/vendor_dlkm.csv) · [Method](inventory/README.md#english)
+
+13 same-name candidates · 292 without a matching candidate in this repository.
+
 **Driver reconstruction is incomplete.** The 14 candidates listed below cover only part of the NX809J. Work on `zte_tpd` is still partial. The isolated IMEM probe is a test variant of one candidate.
 
 The device inventory found **305 kernel module files** in `vendor_dlkm` and **103** in `system_dlkm`. These counts exclude modules in boot images. They do not tell us how many drivers require reconstruction. Some may already have public source code in Linux, Android GKI or Qualcomm projects.
@@ -46,6 +50,10 @@ To contribute a driver, create drivers/NAME with source, Makefile and tests. Upd
 
 <a id="portugues"></a>
 ## Português
+
+[Consultar os 305 módulos do fornecedor](inventory/pt.md) · [CSV](inventory/vendor_dlkm.csv) · [Método](inventory/README.md)
+
+13 candidatos com o mesmo nome · 292 sem candidato correspondente neste repositório.
 
 **A reconstrução dos drivers está incompleta.** Os 14 candidatos listados abaixo cobrem apenas parte do NX809J. A reconstrução do `zte_tpd` ainda é parcial. A variante isolada do IMEM serve para testar um desses candidatos.
 
