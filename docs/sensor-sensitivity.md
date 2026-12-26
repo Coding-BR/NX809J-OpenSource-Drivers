@@ -50,3 +50,11 @@ O certificado usa a chave existente do projeto. O kernel do aparelho testado nã
 A subsequent Android reboot changed the boot ID. Both drivers were live, the Magisk service reported OK, the active Build ID matched the signed probe and all eight isolated attributes had their expected defaults.
 
 Uma reinicialização posterior mudou o identificador de boot. Ambos os drivers estavam ativos, o serviço Magisk registrou OK, o Build ID ativo conferiu com a variante assinada e os oito atributos isolados apresentaram os valores iniciais esperados.
+
+## Physical sensor observations / Observações físicas
+
+An Android NDK sensor client collected 478 accelerometer and 476 gyroscope events over approximately eight seconds. The mean acceleration magnitude was 9.8148 m/s² and the mean angular rate magnitude was 0.0011 rad/s. [Summary](../validation/sensor-samples.json) · [Sampler](../tools/sensor_sample.c)
+
+The sample confirms that Android delivered physical sensor events during the observation. The isolated probe stores its own sysfs values. No connection between those values and the sensor HAL has been established. Physical calibration response remains unverified. No original sysfs settings were changed.
+
+Um cliente NDK coletou 478 eventos do acelerômetro e 476 do giroscópio em cerca de oito segundos. A magnitude média da aceleração foi 9,8148 m/s² e a da velocidade angular foi 0,0011 rad/s. A coleta confirma a entrega de eventos físicos pelo Android durante a observação. A variante guarda valores sysfs próprios. Ainda não foi demonstrada uma ligação desses valores com a HAL. A resposta da calibração física continua sem validação. Nenhuma configuração sysfs original foi alterada.
