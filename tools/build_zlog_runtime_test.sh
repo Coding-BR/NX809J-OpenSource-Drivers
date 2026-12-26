@@ -6,8 +6,8 @@ set -euo pipefail
 : "${SYMVERS:?Set SYMVERS to the diagnostic kernel symbol table}"
 : "${BRIDGE_SYMVERS:?Set BRIDGE_SYMVERS to bridge-exports.symvers}"
 : "${OUT:?Set OUT to a new absolute directory without spaces}"
-: "${TEST:?Set TEST to concurrency or delivery}"
-[[ "$TEST" = concurrency || "$TEST" = delivery ]]
+: "${TEST:?Set TEST to concurrency, delivery or notify_concurrency}"
+[[ "$TEST" = concurrency || "$TEST" = delivery || "$TEST" = notify_concurrency ]]
 [[ "$OUT" = /* && "$OUT" != *" "* && ! -e "$OUT" ]]
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$OUT"

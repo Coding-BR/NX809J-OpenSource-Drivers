@@ -1,5 +1,7 @@
 # zlog_common · Concorrência e entrega / Concurrency and delivery
 
+> [Teste posterior de notificações concorrentes aprovado / Subsequent concurrent notification test passed](zlog-common-notify-concurrency.md).
+
 [Resultados / Results](../validation/zlog-common-concurrency-delivery.json) · [Concorrência / Concurrency](../tests/kernel/zlog_concurrency/) · [Entrega / Delivery](../tests/kernel/zlog_delivery/) · [Implantação / Deployment](zlog-common-deployment.md)
 
 ## Português
