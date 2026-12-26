@@ -88,3 +88,13 @@ This covers the interval after Magisk post-fs-data setup. Earlier vendor init an
 Um script temporário do Magisk registrou os 16 callbacks e habilitou uma instância separada de rastreamento. O serviço encerrou a captura 15 segundos após a conclusão do boot e removeu as sondas. A captura não registrou eventos dos callbacks. O Android iniciou e os dois módulos continuaram ativos. O módulo temporário foi removido.
 
 A janela começa após a preparação post-fs-data do Magisk. O init anterior do fornecedor e a inicialização do kernel ficam fora da captura. Nenhum consumidor foi identificado. Não houve controle positivo independente durante o boot.
+
+## GameSpace static analysis / Análise estática do GameSpace
+
+A scan of installed system APK dex files found direct references in GameSpace before the scan was stopped. The APK package is cn.nubia.gamelauncher. Android SDK dexdump showed PerformanceUtils.writeGyroSenNode writing gyro_x and gyro_y through writeNodeValue. That method uses FileWriter and BufferedWriter. PerformanceUtils$1.run writes gyro_enable and conditionally calls writeGyroSenNode when a two-element array is present. enableGyroSenFun posts the runnable to a Handler when available.
+
+This identifies a concrete potential writer of the original sysfs nodes. Runtime execution and physical effects remain unverified. No direct references to accel nodes were found in the inspected GameSpace dex files. The broader APK scan was stopped after finding this candidate.
+
+Uma busca nos dex dos APKs de sistema encontrou referências diretas no GameSpace antes de ser interrompida. O pacote é cn.nubia.gamelauncher. O dexdump do Android SDK mostrou PerformanceUtils.writeGyroSenNode escrevendo gyro_x e gyro_y por writeNodeValue. Esse método usa FileWriter e BufferedWriter. PerformanceUtils$1.run escreve gyro_enable e chama writeGyroSenNode quando há um array de dois elementos. enableGyroSenFun publica o runnable em um Handler quando disponível.
+
+O código identifica um possível escritor dos atributos originais. A execução em tempo real e os efeitos físicos continuam sem confirmação. Não foram encontradas referências diretas aos atributos de aceleração nos dex examinados do GameSpace. A busca mais ampla foi interrompida após localizar esse candidato.
