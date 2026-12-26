@@ -1,5 +1,9 @@
 # zte_sensor_sensitivity
 
+**Atualização** · O [consumidor original foi identificado](consumer-investigation.md). O serviço Android lê os atributos de giroscópio e aplica ganhos na conversão de eventos. A variante isolada continua sem integração comprovada. As notas abaixo registram etapas históricas.
+
+**Update** · The [original consumer is identified](consumer-investigation.md). Android reads the gyro attributes and applies gains during event conversion. Integration of the isolated probe remains unverified. The notes below are historical.
+
 ## English
 
 The first review corrected sysfs names to match the NX809J interfaces observed over ADB. The original exposes accel_enable, accel_x, accel_y, accel_z and corresponding gyro names under /sys/class/sensors_sensitivity/. The observed initial values were 0 for enable and 100 for each axis.

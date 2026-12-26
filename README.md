@@ -17,7 +17,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 - [Validação do IMEM](docs/imem.md) e [evidências](validation/)
 - [Correção da inicialização do Lab](docs/boot-autostart.md) e [resultado do boot](validation/boot-autostart.json)
 
-O Lab iniciou sozinho após reinicialização com o auxiliar Magisk instalado. A ROM bloqueou o evento de boot do aplicativo. A causa e a remoção do auxiliar estão documentadas no guia. O jogo mede e aplica ganho dentro do próprio aplicativo. A integração física do driver reconstruído continua sem comprovação.
+O Lab iniciou sozinho após reinicialização com o auxiliar Magisk instalado. A ROM bloqueou o evento de boot do aplicativo. A causa e a remoção do auxiliar estão documentadas no guia. O consumidor original foi identificado em `libsensorservice.so`. O serviço Android aplica ganho aos eventos do giroscópio. O jogo também permite testar ganho local. A integração da variante reconstruída continua sem comprovação.
 
 Para consultar o Lab pelo USB, execute na raiz do projeto
 
@@ -38,7 +38,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
 - [Reconstruction pipeline](docs/pipeline.md), [boot fix](docs/boot-autostart.md) and [validation records](validation/).
 
-The Lab passed a reboot test using a standalone Magisk boot helper after the ROM blocked its boot broadcast. Physical integration of the reconstructed sensor driver remains unverified.
+The Lab passed a reboot test using a standalone Magisk boot helper after the ROM blocked its boot broadcast. The original gyro consumer was identified in `libsensorservice.so` and observed at runtime. Integration of the reconstructed sensor driver remains unverified.
 
 
 [Browse all 305 vendor modules](inventory/en.md) · [CSV](inventory/vendor_dlkm.csv) · [Method](inventory/README.md#english)

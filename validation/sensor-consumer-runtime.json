@@ -1,0 +1,49 @@
+{
+  "device": "NX809J",
+  "android": 16,
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "library": "/system/lib64/libsensorservice.so",
+  "sha256": "0bbda872d2daae524dc2f043e594d9b16f854c3098d3724ebe825d4f7b34d0b9",
+  "consumer": {
+    "process": "system_server",
+    "monitor_thread": "m.sensitive",
+    "monitor": "android::MonitorSensitive::MonitorModeFileChange",
+    "reader": "android::MonitorSensitive::ReadModule",
+    "runtime_sysfs_reads": true
+  },
+  "conversion": {
+    "function": "android::hardware::sensors::implementation::SensitiveConvertToSensorEvent",
+    "path": "AIDL",
+    "file_offset": "0x5c6bc",
+    "sensor_type": 4,
+    "runtime_calls": 725,
+    "gain_x": 150,
+    "gain_y": 100,
+    "static_x_y_scale": "gain / 100",
+    "static_deadband_rad_s": 0.005
+  },
+  "numeric_observation": {
+    "file_offset": "0x5c724",
+    "events": 725,
+    "above_threshold": 0,
+    "below_threshold": 725,
+    "zero_output_below_threshold": 725,
+    "above_threshold_gain_measured": false
+  },
+  "test": {
+    "temporary_enable": 1,
+    "temporary_x": 150,
+    "restored_enable": 0,
+    "restored_x": 100,
+    "restored_y": 100,
+    "restored_z": 100,
+    "probes_removed": true,
+    "selinux": "Enforcing"
+  },
+  "limitations": [
+    "No controlled rotation above threshold",
+    "No physical sensor calibration established",
+    "No integration of isolated open-source probe established",
+    "Accelerometer consumer not identified"
+  ]
+}

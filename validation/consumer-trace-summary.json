@@ -26,7 +26,7 @@
   ],
   "control": "deliberate accel_x read",
   "probes_removed": true,
-  "consumer_identified": false,
+  "consumer_identified": true,
   "static_system_writer": {
     "artifact": "services.jar",
     "sha256": "79ebbec926711f811f04bfdcabccf1f051002384e8b76eabc9f3aaf42a1dfe1d",
@@ -54,5 +54,12 @@
     ],
     "motion_controlled": false,
     "physical_effect_established": false
+  },
+  "identified_consumer": {
+    "library": "/system/lib64/libsensorservice.so",
+    "process": "system_server",
+    "thread": "m.sensitive",
+    "runtime_confirmed": true,
+    "details": "sensor-consumer-runtime.json"
   }
 }
