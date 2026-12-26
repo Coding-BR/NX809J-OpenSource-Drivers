@@ -15,6 +15,13 @@
       "control_reads": 1,
       "other_callback_events": 0,
       "specific_sensitivity_control_activated": false
+    },
+    {
+      "seconds": 40,
+      "context": "Test game foreground, then GameSpace",
+      "control_reads": 1,
+      "test_reads": 3,
+      "system_writes": 0
     }
   ],
   "control": "deliberate accel_x read",
@@ -25,7 +32,27 @@
     "sha256": "79ebbec926711f811f04bfdcabccf1f051002384e8b76eabc9f3aaf42a1dfe1d",
     "setting": "NubiaperformanceGyroSen",
     "controller": "GameStrengthenModeCtrl",
-    "writer": "LcdTouchCtrl.setTPParmNode",
+    "called_method": "PerformanceUtils.enableGyroSenFun",
+    "called_method_is_noop": true,
+    "separate_writer": "LcdTouchCtrl.setTPParmNode",
     "runtime_confirmed": false
+  },
+  "manual_store_test": {
+    "temporary_gyro_enable": 1,
+    "temporary_gyro_x": 110,
+    "store_callbacks_observed": 4,
+    "restored": {
+      "gyro_enable": 0,
+      "gyro_x": 100,
+      "gyro_y": 100
+    },
+    "physical_samples_seconds": 6,
+    "sample_counts": [
+      356,
+      356,
+      356
+    ],
+    "motion_controlled": false,
+    "physical_effect_established": false
   }
 }

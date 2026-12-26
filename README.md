@@ -40,7 +40,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 
 ### Device lab
 
-[NX809J Lab prototype](lab-app/README.md) provides a USB client and a debug Android app for reading known sensor attributes and testing the isolated probe. Version 0.2.0 passed USB communication, isolated write-and-restore tests and physical sensor sampling on the device.
+[NX809J Lab prototype](lab-app/README.md) provides a USB client and a debug Android app for reading known sensor attributes and testing the isolated probe. Version 0.3.2 provides a headless, read-only service with automatic USB startup. The ROM blocked autostart during an update; reboot startup remains unverified. Earlier version 0.2.0 passed isolated write-and-restore tests and physical sensor sampling.
 
 ### How to verify
 
@@ -95,7 +95,7 @@ Ainda precisamos inventariar as imagens de inicialização, identificar os fonte
 
 ### Laboratório no aparelho
 
-O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo Android de depuração para ler atributos conhecidos e testar a variante isolada. A versão 0.2.0 passou nos testes USB, de escrita com restauração na variante isolada e de coleta dos sensores no aparelho.
+O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo Android de depuração para ler atributos conhecidos e testar a variante isolada. A versão 0.3.2 oferece serviço sem interface, somente leitura e início automático pelo cliente USB. A ROM bloqueou a autoinicialização durante uma atualização. O início após reiniciar ainda não foi validado. A versão 0.2.0 passou nos testes de escrita com restauração na variante isolada e de coleta dos sensores.
 
 ### Como verificar
 

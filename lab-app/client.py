@@ -6,6 +6,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -17,13 +18,10 @@ def main():
     sample = commands.add_parser("sample", help="Read physical sensor events")
     sample.add_argument("sensor", choices=("both", "accel", "gyro"))
     sample.add_argument("--seconds", type=int, default=5, choices=range(1, 11))
-    for verb in ("read", "test"):
-        p = commands.add_parser(verb)
-        p.add_argument("group", choices=("original", "probe") if verb == "read" else ("probe",))
-        p.add_argument("sensor", choices=("gyro", "accel"))
-        p.add_argument("field", choices=("enable", "x", "y", "z"))
-        if verb == "test":
-            p.add_argument("value", type=int)
+    p = commands.add_parser("read", help="Read a known attribute")
+    p.add_argument("group", choices=("original", "probe"))
+    p.add_argument("sensor", choices=("gyro", "accel"))
+    p.add_argument("field", choices=("enable", "x", "y", "z"))
     args = parser.parse_args()
     fallback = Path.home() / "Android/Sdk/platform-tools/adb"
     adb = shutil.which("adb") or (str(fallback) if fallback.exists() else None)
@@ -34,19 +32,30 @@ def main():
     def run(*parts):
         return subprocess.check_output(base + list(parts), text=True, timeout=20).strip()
 
+    def service_running():
+        return run("shell", "if grep -q ' @nx809j_lab$' /proc/net/unix; then echo running; else echo stopped; fi") == "running"
+
+    if not service_running():
+        # Some vendor ROMs block background service starts. This activity has no window.
+        result = run("shell", "am", "start", "-W", "-n", "dev.nx809j.lab/.StartServiceActivity")
+        if "Error" in result or "Exception" in result:
+            raise RuntimeError("Could not start the headless service")
+        for _ in range(30):
+            if service_running():
+                time.sleep(0.2)
+                break
+            time.sleep(0.2)
+        else:
+            raise RuntimeError("NX809J Lab service did not start")
+
     token = run("shell", "run-as", "dev.nx809j.lab", "cat", "files/control.token")
     if len(token) != 64 or any(c not in "0123456789abcdef" for c in token):
-        raise RuntimeError("Start the bridge in NX809J Lab first")
+        raise RuntimeError("NX809J Lab service is not running; start the service via ADB")
     parts = [token, args.command]
     if args.command == "sample":
         parts += [args.sensor, str(args.seconds)]
     elif args.command != "status":
         parts += [args.group, args.sensor, args.field]
-    if args.command == "test":
-        limit = 1 if args.field == "enable" else 200
-        if not 0 <= args.value <= limit:
-            parser.error(f"value must be between 0 and {limit}")
-        parts.append(str(args.value))
     port = int(run("forward", "tcp:0", "localabstract:nx809j_lab"))
     try:
         with socket.create_connection(("127.0.0.1", port), timeout=40) as conn:
