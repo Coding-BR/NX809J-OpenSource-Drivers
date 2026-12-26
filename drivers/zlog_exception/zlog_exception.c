@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Reconstructed from zlog_exception.ko extracted from the NX809J vendor_boot.
- * Static parity is tracked by reconstruction_map.json and validation evidence.
+ * See docs/zlog-exception-candidate.md for audit scope and validation.
  */
 
 #ifdef ZLOG_EXCEPTION_HOST_TEST
@@ -26,14 +26,33 @@
 
 struct zlog_state g_zlog_info;
 
+/* Queue capacity must be checked under the same lock as insertion. */
+static int zlog_queue_fragment(struct zlog_fragment *fragment)
+{
+	int ret = 0;
+
+	mutex_lock(&g_zlog_info.list_mutex);
+	if (g_zlog_info.fragment_count >= ZLOG_FRAGMENT_LIMIT + 1) {
+		ret = -ENOMEM;
+	} else {
+		list_add(&fragment->node, &g_zlog_info.fragments);
+		WRITE_ONCE(g_zlog_info.fragment_count, g_zlog_info.fragment_count + 1);
+		WRITE_ONCE(g_zlog_info.data_ready, 1);
+	}
+	mutex_unlock(&g_zlog_info.list_mutex);
+	if (!ret)
+		wake_up_interruptible(&g_zlog_info.poll_wq);
+	return ret;
+}
+
 ssize_t zlog_write_internal(const char *buf, size_t count)
 {
 	struct zlog_fragment *fragment;
 
-	if (g_zlog_info.fragment_count > ZLOG_FRAGMENT_LIMIT) {
-		pr_err("ZLOG_EXCEPTION: %s: zlog cache is full\n", __func__);
+	if (count >= (size_t)~(u32)0)
+		return -EINVAL;
+	if (READ_ONCE(g_zlog_info.fragment_count) >= ZLOG_FRAGMENT_LIMIT + 1)
 		return -ENOMEM;
-	}
 
 	fragment = kzalloc(sizeof(*fragment), GFP_KERNEL);
 	if (!fragment) {
@@ -56,13 +75,11 @@ ssize_t zlog_write_internal(const char *buf, size_t count)
 	memcpy(fragment->data, buf, count);
 	fragment->data[count] = '\0';
 
-	mutex_lock(&g_zlog_info.list_mutex);
-	list_add(&fragment->node, &g_zlog_info.fragments);
-	g_zlog_info.fragment_count++;
-	g_zlog_info.data_ready = 1;
-	mutex_unlock(&g_zlog_info.list_mutex);
-	wake_up_interruptible(&g_zlog_info.poll_wq);
-
+	if (zlog_queue_fragment(fragment)) {
+		kfree(fragment->data);
+		kfree(fragment);
+		return -ENOMEM;
+	}
 	return count;
 }
 EXPORT_SYMBOL(zlog_write_internal);
@@ -74,33 +91,24 @@ static ssize_t zlog_read(struct file *file, char __user *buffer, size_t count,
 	ssize_t length;
 	int ret;
 
-	mutex_lock(&g_zlog_info.list_mutex);
-	ret = list_empty(&g_zlog_info.fragments);
-	mutex_unlock(&g_zlog_info.list_mutex);
-
-	if (ret) {
-		g_zlog_info.data_ready = 0;
-		ret = wait_event_interruptible(g_zlog_info.poll_wq,
-					       g_zlog_info.data_ready);
-		if (ret) {
-			pr_err("ZLOG_EXCEPTION: %s: wait event interruptible failed\n",
-			       __func__);
-			return -EAGAIN;
+	/* Recheck under the lock after waking, including with multiple readers. */
+	for (;;) {
+		mutex_lock(&g_zlog_info.list_mutex);
+		if (!list_empty(&g_zlog_info.fragments)) {
+			fragment = list_last_entry(&g_zlog_info.fragments,
+						   struct zlog_fragment, node);
+			list_del(&fragment->node);
+			WRITE_ONCE(g_zlog_info.fragment_count, g_zlog_info.fragment_count - 1);
+			WRITE_ONCE(g_zlog_info.data_ready, !list_empty(&g_zlog_info.fragments));
+			mutex_unlock(&g_zlog_info.list_mutex);
+			break;
 		}
-	}
-
-	mutex_lock(&g_zlog_info.list_mutex);
-	if (!list_empty(&g_zlog_info.fragments)) {
-		fragment = list_last_entry(&g_zlog_info.fragments,
-					   struct zlog_fragment, node);
-		list_del(&fragment->node);
-		g_zlog_info.fragment_count--;
-	}
-	mutex_unlock(&g_zlog_info.list_mutex);
-
-	if (!fragment) {
-		pr_err("ZLOG_EXCEPTION: %s: log_msg is null\n", __func__);
-		return -EAGAIN;
+		WRITE_ONCE(g_zlog_info.data_ready, 0);
+		mutex_unlock(&g_zlog_info.list_mutex);
+		ret = wait_event_interruptible(g_zlog_info.poll_wq,
+					       READ_ONCE(g_zlog_info.data_ready));
+		if (ret)
+			return -EAGAIN;
 	}
 
 	length = min_t(size_t, count, fragment->length);
@@ -122,7 +130,9 @@ static ssize_t zlog_write(struct file *file, const char __user *buffer,
 	struct zlog_fragment *fragment;
 	ssize_t ret;
 
-	if (unlikely(g_zlog_info.fragment_count >= ZLOG_FRAGMENT_LIMIT + 1)) {
+	if (count >= (size_t)~(u32)0)
+		return -EINVAL;
+	if (unlikely(READ_ONCE(g_zlog_info.fragment_count) >= ZLOG_FRAGMENT_LIMIT + 1)) {
 		pr_err("ZLOG_EXCEPTION: %s: zlog cache is full\n", __func__);
 		return -ENOMEM;
 	}
@@ -150,13 +160,11 @@ static ssize_t zlog_write(struct file *file, const char __user *buffer,
 	}
 	fragment->data[count] = '\0';
 
-	mutex_lock(&g_zlog_info.list_mutex);
-	list_add(&fragment->node, &g_zlog_info.fragments);
-	g_zlog_info.fragment_count++;
-	g_zlog_info.data_ready = 1;
-	mutex_unlock(&g_zlog_info.list_mutex);
-	wake_up_interruptible(&g_zlog_info.poll_wq);
-
+	if (zlog_queue_fragment(fragment)) {
+		kfree(fragment->data);
+		kfree(fragment);
+		return -ENOMEM;
+	}
 	return count;
 
 fragment_error:
@@ -237,6 +245,8 @@ static int __init zlog_create_log_dev(void)
 register_failed:
 	pr_err("ZLOG_EXCEPTION: %s: failed to register misc device for log '%s'!\n",
 	       __func__, g_zlog_info.miscdev.name);
+	kfree(g_zlog_info.miscdev.name);
+	g_zlog_info.miscdev.name = NULL;
 	return ret;
 }
 
@@ -244,26 +254,37 @@ static int __init zlog_init(void)
 {
 	int ret;
 
-	ret = zlog_create_log_dev();
-	if (unlikely(ret))
-		goto create_failed;
-
+	/* Initialize all state before misc_register makes the device visible. */
 	init_waitqueue_head(&g_zlog_info.poll_wq);
 	mutex_init(&g_zlog_info.list_mutex);
 	INIT_LIST_HEAD(&g_zlog_info.fragments);
 	atomic_set(&g_zlog_info.use_count, 0);
-	pr_info("ZLOG_EXCEPTION: %s: zlog_init driver finished\n", __func__);
-	return ret;
-
-create_failed:
-	pr_err("ZLOG_EXCEPTION: %s: failed to create misc device for zlog !\n",
-	       __func__);
+	WRITE_ONCE(g_zlog_info.data_ready, 0);
+	g_zlog_info.fragment_count = 0;
+	ret = zlog_create_log_dev();
+	if (ret)
+		pr_err("ZLOG_EXCEPTION: %s: device registration failed\n", __func__);
 	return ret;
 }
+
 module_init(zlog_init);
 
 static void __exit zlog_exit(void)
 {
+	struct zlog_fragment *fragment;
+
+	misc_deregister(&g_zlog_info.miscdev);
+	while (!list_empty(&g_zlog_info.fragments)) {
+		fragment = list_last_entry(&g_zlog_info.fragments,
+					   struct zlog_fragment, node);
+		list_del(&fragment->node);
+		kfree(fragment->data);
+		kfree(fragment);
+	}
+	g_zlog_info.fragment_count = 0;
+	WRITE_ONCE(g_zlog_info.data_ready, 0);
+	kfree(g_zlog_info.miscdev.name);
+	g_zlog_info.miscdev.name = NULL;
 	pr_info("ZLOG_EXCEPTION: %s: driver remove finished\n", __func__);
 }
 module_exit(zlog_exit);

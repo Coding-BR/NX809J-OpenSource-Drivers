@@ -7,6 +7,7 @@ int zlog_test_copy_from_fail;
 int zlog_test_copy_to_fail;
 int zlog_test_wait_result;
 int zlog_test_misc_register_result;
+int zlog_test_misc_deregister_calls;
 
 #include "../zlog_exception.c"
 
@@ -59,7 +60,6 @@ static int test_init_open_ioctl_exit(void)
 	CHECK(zlog_ioctl(&file, 0x1234, 0x5678) == 0);
 	CHECK(zlog_release(&inode, &file) == 0);
 	CHECK(atomic_read(&g_zlog_info.use_count) == 0);
-	zlog_exit();
 	return 0;
 }
 
@@ -121,20 +121,34 @@ static int test_failure_paths(void)
 	CHECK(zlog_read(&file, output, sizeof(output), &position) == -EAGAIN);
 
 	reset_controls();
+	CHECK(zlog_write_internal("x", (size_t)~(u32)0) == -EINVAL);
+	CHECK(zlog_write(&file, "x", (size_t)~(u32)0, &position) == -EINVAL);
+	return 0;
+}
+
+static int test_cleanup_and_registration_failure(void)
+{
+	CHECK(zlog_write_internal("pending", 7) == 7);
+	zlog_exit();
+	CHECK(zlog_test_misc_deregister_calls == 1);
+	CHECK(g_zlog_info.miscdev.name == NULL);
+	CHECK(list_empty(&g_zlog_info.fragments));
+	CHECK(g_zlog_info.fragment_count == 0);
+
+	reset_controls();
 	zlog_test_misc_register_result = -EBUSY;
-	free((void *)g_zlog_info.miscdev.name);
-	g_zlog_info.miscdev.name = NULL;
-	CHECK(zlog_create_log_dev() == -EBUSY);
+	CHECK(zlog_init() == -EBUSY);
+	CHECK(g_zlog_info.miscdev.name == NULL);
+	CHECK(zlog_test_misc_deregister_calls == 1);
 	return 0;
 }
 
 int main(void)
 {
 	if (test_init_open_ioctl_exit() || test_fifo_and_poll() ||
-	    test_failure_paths())
+	    test_failure_paths() || test_cleanup_and_registration_failure())
 		return 1;
 	reset_queue();
-	free((void *)g_zlog_info.miscdev.name);
 	puts("PASS zlog_exception host tests");
 	return 0;
 }

@@ -27,6 +27,8 @@ typedef unsigned int __poll_t;
 #define EPOLLRDNORM 0x040
 #define KERN_ERR ""
 #define THIS_MODULE NULL
+#define READ_ONCE(value) (value)
+#define WRITE_ONCE(value, next) ((value) = (next))
 
 struct list_head {
 	struct list_head *next;
@@ -65,6 +67,7 @@ extern int zlog_test_copy_from_fail;
 extern int zlog_test_copy_to_fail;
 extern int zlog_test_wait_result;
 extern int zlog_test_misc_register_result;
+extern int zlog_test_misc_deregister_calls;
 
 #define container_of(ptr, type, member) \
 	((type *)((char *)(ptr) - offsetof(type, member)))
@@ -163,6 +166,12 @@ static inline int misc_register(struct miscdevice *device)
 {
 	(void)device;
 	return zlog_test_misc_register_result;
+}
+
+static inline void misc_deregister(struct miscdevice *device)
+{
+	(void)device;
+	zlog_test_misc_deregister_calls++;
 }
 
 static inline int printk(const char *format, ...)

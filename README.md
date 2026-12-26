@@ -19,6 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
+- [Candidato zlog_exception assinado](docs/zlog-exception-candidate.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
 - [Preparação da substituição completa](docs/sensor-full-replacement-test.md)
@@ -75,7 +76,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 |---|---|---|
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validated alongside the original via Magisk |
 | [zlog_common](drivers/zlog_common/) | PASS | Experimental build, candidate untested on hardware |
-| [zlog_exception](drivers/zlog_exception/) | PASS | Experimental build, candidate untested on hardware |
+| [zlog_exception](drivers/zlog_exception/) | PASS | [Signed candidate](docs/zlog-exception-candidate.md), device test pending |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
@@ -130,7 +131,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 |---|---|---|
 | [nx809j_imem_probe](drivers/nx809j_imem_probe/) | PASS | Validado em paralelo via Magisk |
 | [zlog_common](drivers/zlog_common/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zlog_exception](drivers/zlog_exception/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zlog_exception](drivers/zlog_exception/) | PASS | [Candidato assinado](docs/zlog-exception-candidate.md), ensaio físico pendente |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |
