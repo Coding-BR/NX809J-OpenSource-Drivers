@@ -1,5 +1,9 @@
 # Teste do candidato completo de sensores
 
+> **Resultado posterior** · A substituição foi autorizada e testada com sucesso
+> no NX809J. Consulte o [resultado pós-boot](sensor-full-replacement-result.md).
+> O restante deste documento registra a preparação anterior à gravação.
+
 ## Português
 
 ### Resultado atual

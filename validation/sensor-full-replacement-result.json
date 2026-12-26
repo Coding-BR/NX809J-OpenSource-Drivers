@@ -1,0 +1,56 @@
+{
+  "device": "NX809J Android 16 / kernel 6.12.23",
+  "boot_completed": true,
+  "slot": "a",
+  "candidate_loaded": true,
+  "candidate_srcversion": "8D2754D43224F18C8707F94",
+  "candidate_module_sha256": "d97276755bd5d68e4481d022b1fe302e49f50e1b4604f67f6ae58da0193f47f4",
+  "vendor_dlkm_test_sha256": "40f46e5a2ff1bec3f3d51e9eb200b78172f3ebf521485c595db05bf1d52d99b3",
+  "vbmeta_test_sha256": "c5d093c55d9b07b8798480b6e986e85a124aac3a1c1baad16d0cc1515e4e420d",
+  "live_file_comparison": {
+    "original_files": 315,
+    "live_files": 315,
+    "changed_files": [
+      "lib/modules/zte_sensor_sensitivity.ko"
+    ],
+    "added_files": [],
+    "missing_files": [],
+    "original_module_files": 305,
+    "live_module_files": 305
+  },
+  "sysfs": {
+    "attributes_passed": 8,
+    "valid_writes": true,
+    "invalid_values_rejected": true,
+    "restored_values": {
+      "accel": [
+        0,
+        100,
+        100,
+        100
+      ],
+      "gyro": [
+        0,
+        100,
+        100,
+        100
+      ]
+    }
+  },
+  "converter": {
+    "converter_events": 420,
+    "gain_150_100_events": 420,
+    "restored": true,
+    "trace_removed": true
+  },
+  "android_sensor_events_received": true,
+  "selinux": "Enforcing",
+  "veritymode": "enforcing",
+  "verifiedbootstate": "orange",
+  "vbmeta_root_key": "local test key, not OEM",
+  "vendor_dlkm_fec": false,
+  "kernel_error_scan": "No matching unknown symbol, CFI failure, panic, verification failure or registration failure in observed dmesg",
+  "controlled_physical_rotation_validated": false,
+  "original_backups_preserved": true,
+  "persistent_test_images_installed": true
+}

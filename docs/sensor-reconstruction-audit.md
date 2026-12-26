@@ -1,5 +1,8 @@
 # Auditoria da reconstrução do sensor
 
+> **Atualização** · A substituição completa foi testada após esta auditoria.
+> Veja o [resultado no aparelho](sensor-full-replacement-result.md).
+
 ## Português
 
 ### Resultado
