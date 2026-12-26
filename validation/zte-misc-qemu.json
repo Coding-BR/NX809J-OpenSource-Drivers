@@ -1,0 +1,90 @@
+{
+  "status": "passed_isolated_arm64_kernel",
+  "device_writes": false,
+  "device_modules_installed": false,
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "compiler": "Android NDK clang 19.0.1 r530567e",
+  "source_hashes": {
+    "variants/protected/zte_misc/zte_misc.c": "6fc4b922021c4ea1860636f033c1b2c3cae53dfbfdfa620dd21e691eca699562",
+    "variants/protected/zte_misc/zte_misc_registry.inc": "f14bc8652b9440884f0bb25c8c643b2bd5d7873cd3150886f3efb020705f3937",
+    "variants/protected/zte_misc/zte_misc_owned.h": "d480768f58f99e075e425cc15762a33fd5a9c65687500986d80e2e76d67372cd",
+    "drivers/zte_misc/zte_misc.h": "ff8c3511cd09b37cefee7cdce60a4fc57710e015867bb4b8e1a80d6024328204",
+    "tests/kernel/zte_misc_protected/Makefile": "403068fa451d1c8ce188ecc0300e1c965359993d0989b8cdcdc7d0a1e939f330",
+    "tests/kernel/zte_misc_protected/init.c": "d77be62170612a5945412b4123d76e58f9c8e698e33fe0dfab6e4ce99bd9f0f6",
+    "tests/kernel/zte_misc_protected/zte_misc_lifecycle_test.c": "bcf31aed9cb70f8566d067b1db3fde0ad0a2055739a46c031e8fb9ff9a5a5bf3",
+    "tools/build_zte_qemu_kernel.sh": "16329e1abb674ed91310be26c47d8e1717598efb6f0be16741e6d4f81da90901",
+    "tools/run_zte_misc_qemu.sh": "b55c443331e050932a3d9c540940039215d794f5542233fcadc8006ad1af0e41",
+    "tools/make_zte_qemu_initramfs.py": "f1e2f904df4a0c202d2d401171a0bacd553e9fd85c58dcb2d7afd7a15b330a10"
+  },
+  "runs": {
+    "minimal": {
+      "config": {
+        "TREE_SRCU": true,
+        "CFI_CLANG": false,
+        "CFI_ICALL_NORMALIZE_INTEGERS": false,
+        "MODVERSIONS": false,
+        "GENKSYMS": false,
+        "GENDWARFKSYMS": false,
+        "KASAN": false,
+        "MODULE_UNLOAD": true
+      },
+      "kernel_release": "6.12.23",
+      "kernel_config_sha256": "8792d05109ef1d5e61d928d3fa08bac83fb616e8a9b249269130742c4f6ad251",
+      "kernel_image_sha256": "e26fa922da8c57037d99ada88a4c36936010410e414ed41c0763135c436831a9",
+      "provider_sha256": "1d53131c507a50852bcb702a180a7568ee83f5838ee81175019dc6cd61805255",
+      "test_module_sha256": "b07e60601ebd379f791922066ce42cf7461a5d762e3e894c5239c7bca26353cf",
+      "console_sha256": "65798cadec732dbf2507775e7068f6bc1ffdff57e77df1b9008f9d6df05befe0",
+      "passed_iterations": 10,
+      "kernel_warnings_or_failures": 0,
+      "guest_result": "PASS",
+      "runtime_version": "coding-br-protected-1"
+    },
+    "cfi_modversions": {
+      "config": {
+        "TREE_SRCU": true,
+        "CFI_CLANG": true,
+        "CFI_ICALL_NORMALIZE_INTEGERS": true,
+        "MODVERSIONS": true,
+        "GENKSYMS": true,
+        "GENDWARFKSYMS": false,
+        "KASAN": false,
+        "MODULE_UNLOAD": true
+      },
+      "kernel_release": "6.12.23",
+      "kernel_config_sha256": "394e38c464bcb4edff1a2f80d2cb3c3f2fc302b4577bca14bd9e393482cd2246",
+      "kernel_image_sha256": "fe32346d4e9902db9e8002bc6e715a4a8cebabc868521d1bfbd4c678b62c92d5",
+      "provider_sha256": "e4a3823d2910d690e16ee1448697f85966f65f1140369ab0bc2a5aa8de3ce39b",
+      "test_module_sha256": "3df96e5e49b8dfe4d145aa6f6457b3cd7dd00f58714314d4c456318fc689d5b0",
+      "console_sha256": "b2f8e1ad93dc9129ac34e30a96102de87cb475c8da8caca09daf33088486cc4f",
+      "passed_iterations": 10,
+      "kernel_warnings_or_failures": 0,
+      "guest_result": "PASS",
+      "runtime_version": "coding-br-protected-1"
+    }
+  },
+  "read_only_device_probe": {
+    "observed_at_utc": "2026-12-26T22:28:04.590358+00:00",
+    "model": "NX809J",
+    "root_uid": "0",
+    "build_type": "userdebug",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "selinux": "Enforcing",
+    "device_writes": false,
+    "zte_misc": {
+      "initstate": "live",
+      "refcnt": "3",
+      "taint": "O",
+      "holders": [
+        "qti_battery_charger",
+        "zlog_test",
+        "zte_charger_policy"
+      ]
+    }
+  },
+  "limitations": [
+    "Generic virtual kernel, not the device kernel.",
+    "The hardened guest uses genksyms, not device gendwarfksyms.",
+    "Hardware KASAN, device signature protection and physical behavior were not tested.",
+    "Charger policy was not run in QEMU because the ZTE power supply wrapper requires device-specific structure layouts."
+  ]
+}

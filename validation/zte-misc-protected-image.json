@@ -1,0 +1,34 @@
+{
+  "status": "local_signed_images_verified_no_device_installation",
+  "device_writes": false,
+  "active_slot_at_probe": "_a",
+  "test_sha256": {
+    "vendor_dlkm.img": "c83d6132e7c298fd820785393b85eca510ffaf39819bee6d43472ed9b7b676c5",
+    "vbmeta.img": "d57528d121da3ae805ab18a9b865a49b7d824bc96b55968b28060407cc305434"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "3d5143786a38b5645ce4e32f8dac39051f15a400079870426d2d46c25986355c",
+    "vbmeta.img": "fe2c48d14d36268ae4313348a5780fbe11ca114f96f519e8a2c81b2c1a0142d2"
+  },
+  "checks": {
+    "signed_module_cms": true,
+    "extracted_content_only_two_modules_changed": true,
+    "erofs_metadata_paths": 319,
+    "avb_hashtree": true,
+    "vbmeta_signature": true,
+    "same_avb_key_and_rollback": true,
+    "other_descriptors_unchanged": 23,
+    "byte_identical_rebuild": true,
+    "recovery_matches_live_partitions": true,
+    "twrp_revalidated": false,
+    "device_loader_acceptance": false,
+    "physical_function_test": false
+  },
+  "signature_report": "zte-misc-protected-signature.json",
+  "preflight_report": "zte-misc-device-preflight.json",
+  "limitations": [
+    "Images remain local and require explicit authorization before writing to the phone.",
+    "The self-signed Coding-BR certificate does not establish kernel trust.",
+    "The stock provider has three live holders. Safe replacement requires a boot-time trial and a verified recovery path."
+  ]
+}

@@ -176,3 +176,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 
 [Variante protegida de zte_misc / Protected variant](docs/zte-misc-protected.md)
+
+[Teste ARM64 em QEMU / ARM64 QEMU test](docs/zte-misc-qemu.md)
+
+[Ensaio físico preparado / Device trial preparation](docs/zte-misc-device-trial.md)

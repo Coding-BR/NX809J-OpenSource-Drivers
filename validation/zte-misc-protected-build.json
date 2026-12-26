@@ -4,20 +4,20 @@
   "sources_sha256": {
     "variants/protected/zte_charger_policy/Makefile": "8b798acf0737a18d724689a75398a1d02255e013e5cf7f8d807f8cfc1d187ec9",
     "variants/protected/zte_charger_policy/tests/host_test.c": "3afae68701a40d0814eff81f83267db93349be8d6a3b70cf49d4b83ad12f1fa4",
-    "variants/protected/zte_charger_policy/tests/protected_host_stubs.h": "a5f1041ed56a2969f3e204a97aed9426d3b63d1aa685577382a091348b8da995",
-    "variants/protected/zte_charger_policy/zte_charger_policy.c": "9d95bbd3d6981e950b8c364dfe6a526a1aef0106df808d726e191da26566c303",
+    "variants/protected/zte_charger_policy/tests/protected_host_stubs.h": "d1bb9cdae9ad7df4e5b0d475102a97685b6315e128594db4a2ed03c2e356f7d9",
+    "variants/protected/zte_charger_policy/zte_charger_policy.c": "5be208977adc5f63d2a44d16f29e537458893ddf030781801ac1ea8c562fa17d",
     "variants/protected/zte_misc/Makefile": "2fcb054d8bb53161c4fb15a678bc40f4c53c6cbff76c962d4aee81387a3d3eae",
     "variants/protected/zte_misc/tests/registry_test.c": "9fdf63494cb609a7da251c2750c6db1bce0446320646bde3396b0c4e9f2299a9",
-    "variants/protected/zte_misc/zte_misc.c": "631d073301977c46c6b114b4aff34927d25de584144b6ce896f55357b4c43ee2",
-    "variants/protected/zte_misc/zte_misc_owned.h": "3dd73cfc513c2da1b75576f04f9c2fe7439912c8d1c7c9a93a24803a6061d438",
+    "variants/protected/zte_misc/zte_misc.c": "6fc4b922021c4ea1860636f033c1b2c3cae53dfbfdfa620dd21e691eca699562",
+    "variants/protected/zte_misc/zte_misc_owned.h": "d480768f58f99e075e425cc15762a33fd5a9c65687500986d80e2e76d67372cd",
     "variants/protected/zte_misc/zte_misc_registry.inc": "f14bc8652b9440884f0bb25c8c643b2bd5d7873cd3150886f3efb020705f3937"
   },
   "modules": {
     "zte_misc": {
-      "sha256": "ddbfb950871603a39059c8336ca996e0f1d986b9b420e6ee6b4065c9f762fe37"
+      "sha256": "c3c9edbc2da94382bec2604c267e798f4b807732da5f776e9438fe8d35d794ef"
     },
     "zte_charger_policy": {
-      "sha256": "37fff91d513750b17cd5338ed996fb8ba2e0151276365b92d35530ee9e21e5a0"
+      "sha256": "e8a548ff006b8d9a81318a83f2a9486131eb21096198e31322ddd22b6e604a77"
     }
   },
   "legacy_export_crcs": {
@@ -106,5 +106,10 @@
     "Host SRCU/workqueue models do not validate kernel memory ordering or hardware behavior.",
     "Module signing and symbol protection acceptance are unverified.",
     "No modules were installed or removed from the device."
-  ]
+  ],
+  "module_metadata": {
+    "reconstruction_owner": "Coding-BR",
+    "version": "coding-br-protected-1",
+    "cryptographic_signature_verified": false
+  }
 }

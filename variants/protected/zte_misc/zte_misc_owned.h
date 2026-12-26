@@ -6,6 +6,8 @@
 
 struct module;
 
+#define ZTE_CODING_BR_PROTECTED_VERSION "coding-br-protected-1"
+
 /*
  * Sleepable APIs. The descriptor and arg identify one registration and must
  * remain valid until unregister returns. The caller must unregister before

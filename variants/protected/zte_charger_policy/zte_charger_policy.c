@@ -1596,5 +1596,7 @@ module_platform_driver(charger_policy_driver);
 
 MODULE_LICENSE("GPL v2");
 MODULE_INFO(built_with, "DDK");
+MODULE_INFO(reconstruction_owner, "Coding-BR");
+MODULE_VERSION(ZTE_CODING_BR_PROTECTED_VERSION);
 MODULE_AUTHOR("zte.charger <zte.charger@zte.com>");
 MODULE_DESCRIPTION("Charge policy Service Driver");

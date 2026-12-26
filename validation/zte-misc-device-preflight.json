@@ -1,0 +1,30 @@
+{
+  "status": "read_only_baseline_and_local_recovery_verified",
+  "active_slot": "_a",
+  "device_writes": false,
+  "partition_sha256": {
+    "vendor_dlkm_a": "3d5143786a38b5645ce4e32f8dac39051f15a400079870426d2d46c25986355c",
+    "vbmeta_a": "fe2c48d14d36268ae4313348a5780fbe11ca114f96f519e8a2c81b2c1a0142d2"
+  },
+  "partition_bytes": {
+    "vendor_dlkm_a": 27422720,
+    "vbmeta_a": 65536
+  },
+  "stock_module_sha256": {
+    "zte_misc": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+    "zte_charger_policy": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c"
+  },
+  "recovery_verified": [
+    "live partition SHA-256 match",
+    "local vendor_dlkm hashtree",
+    "vbmeta signature",
+    "vendor descriptor match"
+  ],
+  "live_provider_holders": [
+    "qti_battery_charger",
+    "zlog_test",
+    "zte_charger_policy"
+  ],
+  "recovery_images_in_git": false,
+  "twrp_revalidated_this_stage": false
+}

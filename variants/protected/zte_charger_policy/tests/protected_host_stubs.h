@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include "../../../../drivers/zte_charger_policy/tests/host_stubs.h"
+#define MODULE_VERSION(value)
 struct module { int unused; };
 static struct module host_module;
 #define THIS_MODULE (&host_module)

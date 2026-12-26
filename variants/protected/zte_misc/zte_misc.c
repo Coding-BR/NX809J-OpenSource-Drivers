@@ -432,4 +432,6 @@ module_exit(zte_misc_exit);
 MODULE_DESCRIPTION("Misc driver for zte");
 MODULE_LICENSE("GPL v2");
 MODULE_INFO(built_with, "DDK");
+MODULE_INFO(reconstruction_owner, "Coding-BR");
+MODULE_VERSION(ZTE_CODING_BR_PROTECTED_VERSION);
 MODULE_ALIAS("platform:zte-misc");
