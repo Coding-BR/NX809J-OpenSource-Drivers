@@ -4,6 +4,12 @@
 
 ## Painel do projeto
 
+### Estado no smartphone
+
+[🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
+
+A coleta mais recente mostra o sensor assinado Coding-BR, os arquivos originais ativos e os módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md).
+
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
 | Aplicativo | Função | Acesso |
@@ -31,11 +37,13 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. Os candidatos e seus níveis de validação estão na tabela abaixo. A substituição integral dos originais segue pendente.
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor foi substituído e validado nos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
+
+[Visual device driver dashboard](inventory/device-status.md) · [Refresh guide](docs/device-status-refresh.md)
 
 This repository centralizes the driver inventory, reconstruction pipeline, validation records and links to both apps.
 
@@ -48,7 +56,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 - [Game and isolated probe integration](docs/game-probe-integration.md)
 - [Reconstruction pipeline](docs/pipeline.md), [boot fix](docs/boot-autostart.md) and [validation records](validation/).
 
-The Lab passed a reboot test using a standalone Magisk boot helper after the ROM blocked its boot broadcast. The original gyro consumer was identified in `libsensorservice.so` and observed at runtime. [Game integration with the isolated probe](docs/game-probe-integration.md) passed local scaling tests. HAL replacement remains unverified.
+The Lab passed a reboot test using a standalone Magisk boot helper after the ROM blocked its boot broadcast. The original gyro consumer was identified in `libsensorservice.so` and observed at runtime. [Game integration with the isolated probe](docs/game-probe-integration.md) passed local scaling tests. Controlled physical rotation remains unverified.
 
 
 [Browse all 305 vendor modules](inventory/en.md) · [CSV](inventory/vendor_dlkm.csv) · [Method](inventory/README.md#english)
@@ -61,7 +69,7 @@ The device inventory found **305 kernel module files** in `vendor_dlkm` and **10
 
 We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
-The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) have been validated alongside the original modules through Magisk. Full driver replacement and physical sensor integration remain unverified.
+The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md) was subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
 
 | Source | Host test | Status |
 |---|---|---|
@@ -77,7 +85,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
-| [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), device probe tested |
+| [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_tpd](drivers/zte_tpd/) | No test suite | Partial reconstruction |
 
@@ -116,7 +124,7 @@ O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlk
 
 Ainda precisamos inventariar as imagens de inicialização, identificar os fontes disponíveis para cada módulo e comparar os resultados de compilação com os binários originais. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
 
-As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. Ele leu placa e memória após reinicialização. O substituto completo zte_imem_info permanece sem ensaio no kernel.
+As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O substituto completo zte_imem_info permanece sem ensaio no kernel.
 
 | Fonte | Teste local | Estado |
 |---|---|---|
@@ -132,7 +140,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), variante testada no aparelho |
+| [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_tpd](drivers/zte_tpd/) | Sem suíte | Reconstrução parcial |
 

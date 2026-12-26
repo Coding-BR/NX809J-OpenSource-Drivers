@@ -1,0 +1,27 @@
+# Atualização do painel / Refreshing the dashboard
+
+[Português e English · Painel / Dashboard](../inventory/device-status.md)
+
+## Português
+
+O painel é uma fotografia do aparelho no momento da coleta. Com o NX809J conectado por USB e a depuração autorizada, execute na raiz do repositório
+
+```sh
+python3 tools/device_driver_status.py --collect --adb /caminho/para/adb
+```
+
+O coletor lê propriedades, /proc/modules, hashes dos arquivos em vendor_dlkm e a srcversion do sensor. Não instala, remove ou carrega módulos. Se o aparelho não estiver conectado, tiver outro modelo ou os nomes dos arquivos divergirem do inventário, a coleta falha para revisão. Para selecionar um aparelho, defina `ANDROID_SERIAL` no ambiente.
+
+Para regenerar a página a partir da coleta salva, execute `python3 tools/device_driver_status.py`. Revise as alterações em `validation/device-driver-status.json` e `inventory/device-status.md` antes de publicar no GitHub.
+
+As cores mostram o estado observado. Azul indica nome ativo e arquivo igual ao inventário original. Verde exige nome ativo, arquivo assinado conhecido e srcversion correspondente ao registro de validação Coding-BR. Roxo indica a variante IMEM observada em paralelo. Cinza indica nome ausente em /proc/modules. Laranja indica arquivo diferente ou estado transitório. Um módulo ausente pode ser carregado sob demanda, estar embutido no kernel ou usar outro nome interno. Falha funcional exige teste próprio.
+
+A correspondência usa o nome do arquivo com hífens normalizados para sublinhados. O painel cobre os 305 arquivos de vendor_dlkm do inventário original e a variante IMEM separada. Os 103 arquivos de system_dlkm e os módulos de boot ainda não estão neste painel. Os registros de assinatura e testes funcionais ficam em [validation](../validation/).
+
+## English
+
+Connect and authorize the NX809J over USB, then run the command above from the repository root with the path to ADB. Set `ANDROID_SERIAL` to select a device. The collector only reads device data. It stops if the model or inventory filenames differ. Run the script without `--collect` to render the saved snapshot, then review the two generated files before publishing.
+
+Blue means a live name and a file matching the original inventory. Green additionally requires the known signed file and matching recorded srcversion. Purple indicates the separate IMEM probe observed in parallel. Gray means the name is absent from /proc/modules. Orange indicates a changed file or another state. An unlisted module may be loaded on demand, built into the kernel or internally named differently. Functional failure requires its own test.
+
+The dashboard covers the 305 original vendor_dlkm files and the separate IMEM probe. The 103 system_dlkm files and boot modules are outside this dashboard for now.

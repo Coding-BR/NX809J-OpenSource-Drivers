@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Collect read-only ADB evidence and render the public driver status dashboard."""
+import argparse
+import csv
+import datetime as dt
+import json
+import os
+from collections import Counter
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "validation/device-driver-status.json"
+DASHBOARD = ROOT / "inventory/device-status.md"
+
+
+def norm(name):
+    return name.replace("-", "_")
+
+
+def collect(adb):
+    def shell(command):
+        return subprocess.check_output([adb, "shell", command], text=True).strip()
+
+    model = shell("getprop ro.product.model")
+    if model != "NX809J":
+        raise ValueError(f"Expected NX809J, got {model!r}")
+    if shell("getprop sys.boot_completed") != "1":
+        raise ValueError("Android boot is not complete")
+    loaded = {}
+    for line in shell("cat /proc/modules").splitlines():
+        parts = line.split()
+        if len(parts) >= 5:
+            loaded[norm(parts[0])] = parts[4]
+    hashes = {}
+    for line in shell("sha256sum /vendor_dlkm/lib/modules/*.ko").splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})\s+(/vendor_dlkm/lib/modules/([^/]+\.ko))", line)
+        if not match:
+            raise ValueError("Unexpected module hash output")
+        hashes[match.group(3)] = match.group(1)
+    with (ROOT / "inventory/vendor_dlkm.csv").open(newline="") as f:
+        expected = {r["file"] for r in csv.DictReader(f)}
+    if set(hashes) != expected:
+        raise ValueError("Device module filenames differ from the reference inventory; review before publishing")
+    sensor_src = shell("cat /sys/module/zte_sensor_sensitivity/srcversion 2>/dev/null || true")
+    return {
+        "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "model": model,
+        "kernel": shell("uname -r"),
+        "slot": shell("getprop ro.boot.slot_suffix"),
+        "boot_completed": True,
+        "loaded_modules": dict(sorted(loaded.items())),
+        "vendor_module_sha256": dict(sorted(hashes.items())),
+        "sensor_srcversion": sensor_src,
+    }
+
+
+def render(data):
+    with (ROOT / "inventory/vendor_dlkm.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    signed = json.loads((ROOT / "validation/coding-br-deployment.json").read_text())
+    loaded = data["loaded_modules"]
+    hashes = data["vendor_module_sha256"]
+    statuses = Counter()
+    table = []
+    candidates = []
+    for row in rows:
+        file = row["file"]
+        name = file.removesuffix(".ko")
+        state = loaded.get(norm(name))
+        same = hashes[file] == row["sha256"]
+        if (name == signed["driver"] and state == "Live"
+                and hashes[file] == signed["module_sha256"]
+                and data["sensor_srcversion"] == signed["srcversion"]
+                and signed["signature_verified_offline"]):
+            key = "coding"
+        elif not same:
+            key = "changed"
+        elif state == "Live":
+            key = "original_live"
+        elif state:
+            key = "other_state"
+        else:
+            key = "not_listed"
+        statuses[key] += 1
+        source = row["source"]
+        link = f"[{name}](../{source}/)" if source != "?" else f"`{name}`"
+        labels = {
+            "coding": "🟢 Coding-BR · ativo / live",
+            "changed": "🟠 Arquivo diferente / changed file",
+            "original_live": "🔵 Original · ativo / live",
+            "other_state": "🟠 Estado transitório / other state",
+            "not_listed": "⚪ Não listado / not listed",
+        }
+        candidate = ("Parcial / partial" if row["reconstruction"] == "partial"
+                     else "Fonte candidata / candidate" if source != "?" else "—")
+        entry = f"| {link} | {labels[key]} | {candidate} |"
+        table.append(entry)
+        if source != "?":
+            candidates.append(entry)
+    probe = loaded.get("nx809j_imem_probe")
+    probe_label = ("🟣 Ativo em paralelo / live in parallel"
+                   if probe == "Live" and loaded.get("zte_imem_info") == "Live"
+                   else "🟣 Ativo / live" if probe == "Live"
+                   else "⚪ Não listado / not listed" if not probe else f"🟠 {probe}")
+    lines = [
+        "# Estado dos drivers no NX809J / NX809J driver status", "",
+        f"Coleta UTC / Snapshot UTC `{data['collected_at_utc']}` · Kernel `{data['kernel']}` · Slot `{data['slot']}`", "",
+        "## Resumo / Summary", "",
+        "| Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |",
+        "|---|---:|",
+    ]
+    for key, label in [
+        ("coding", "🟢 Coding-BR ativo, arquivo e srcversion conferidos / active"),
+        ("original_live", "🔵 Original ativo, arquivo igual ao inventário / original live"),
+        ("not_listed", "⚪ Não listado em /proc/modules / not listed"),
+        ("changed", "🟠 Arquivo diferente sem validação correspondente / changed"),
+        ("other_state", "🟠 Estado transitório / other state"),
+    ]:
+        lines.append(f"| {label} | {statuses[key]} |")
+    lines += [
+        f"| Total | {len(rows)} |", "",
+        "## Variantes fora do inventário / Variants outside the inventory", "",
+        "| Variante / Variant | Estado / State | Evidência / Evidence |",
+        "|---|---|---|",
+        f"| [nx809j_imem_probe](../drivers/nx809j_imem_probe/) | {probe_label} | [Teste anterior / Previous test](../docs/imem.md) |",
+        "", "## Fontes candidatas / Candidate sources", "",
+        "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
+        *candidates, "", "## Todos os módulos vendor_dlkm / All vendor_dlkm modules", "",
+        "| Driver | Aparelho / Device | Fonte / Source |", "|---|---|---|",
+        *table, "",
+        "O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e o srcversion ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.", "",
+        "State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.", "",
+        "[Dados / Snapshot](../validation/device-driver-status.json) · [Assinatura / Signature](../docs/coding-br-signature-and-safe-install.md) · [Atualização / Refresh](../docs/device-status-refresh.md)",
+    ]
+    DASHBOARD.write_text("\n".join(lines) + "\n")
+    print(dict(statuses))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--collect", action="store_true", help="Read connected NX809J using ADB")
+    parser.add_argument("--adb", default=os.environ.get("ADB", "adb"))
+    args = parser.parse_args()
+    if args.collect:
+        data = collect(args.adb)
+        SNAPSHOT.write_text(json.dumps(data, indent=2) + "\n")
+    else:
+        data = json.loads(SNAPSHOT.read_text())
+    render(data)
+
+
+if __name__ == "__main__":
+    main()

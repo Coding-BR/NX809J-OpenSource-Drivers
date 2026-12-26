@@ -1,0 +1,354 @@
+# Estado dos drivers no NX809J / NX809J driver status
+
+Coleta UTC / Snapshot UTC `2026-12-26T14:53:49+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+
+## Resumo / Summary
+
+| Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
+|---|---:|
+| 🟢 Coding-BR ativo, arquivo e srcversion conferidos / active | 1 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 301 |
+| ⚪ Não listado em /proc/modules / not listed | 3 |
+| 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
+| 🟠 Estado transitório / other state | 0 |
+| Total | 305 |
+
+## Variantes fora do inventário / Variants outside the inventory
+
+| Variante / Variant | Estado / State | Evidência / Evidence |
+|---|---|---|
+| [nx809j_imem_probe](../drivers/nx809j_imem_probe/) | 🟣 Ativo em paralelo / live in parallel | [Teste anterior / Previous test](../docs/imem.md) |
+
+## Fontes candidatas / Candidate sources
+
+| Driver | Aparelho / Device | Fonte / Source |
+|---|---|---|
+| [zlog_common](../drivers/zlog_common/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zlog_exception](../drivers/zlog_exception/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_imem_info](../drivers/zte_imem_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
+| [zte_stats_info](../drivers/zte_stats_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
+
+## Todos os módulos vendor_dlkm / All vendor_dlkm modules
+
+| Driver | Aparelho / Device | Fonte / Source |
+|---|---|---|
+| `adsp_loader_dlkm` | 🔵 Original · ativo / live | — |
+| `adsp_sleepmon` | 🔵 Original · ativo / live | — |
+| `altmode-glink` | 🔵 Original · ativo / live | — |
+| `audio_pkt_dlkm` | 🔵 Original · ativo / live | — |
+| `audio_prm_dlkm` | 🔵 Original · ativo / live | — |
+| `audpkt_ion_dlkm` | 🔵 Original · ativo / live | — |
+| `aw86320` | 🔵 Original · ativo / live | — |
+| `aw882xx_dlkm` | 🔵 Original · ativo / live | — |
+| `aw9620x` | 🔵 Original · ativo / live | — |
+| `awp1921` | 🔵 Original · ativo / live | — |
+| `bam_dma` | 🔵 Original · ativo / live | — |
+| `bcl_pmic5` | 🔵 Original · ativo / live | — |
+| `bcl_soc` | 🔵 Original · ativo / live | — |
+| `boot_stats` | 🔵 Original · ativo / live | — |
+| `bt_fm_swr` | 🔵 Original · ativo / live | — |
+| `btfm_slim_codec` | 🔵 Original · ativo / live | — |
+| `btfmcodec` | 🔵 Original · ativo / live | — |
+| `btpower` | 🔵 Original · ativo / live | — |
+| `bwmon` | 🔵 Original · ativo / live | — |
+| `camera` | 🔵 Original · ativo / live | — |
+| `cdsprm` | 🔵 Original · ativo / live | — |
+| `cfg80211` | 🔵 Original · ativo / live | — |
+| `charger-ulog-glink` | 🔵 Original · ativo / live | — |
+| `cnss2` | 🔵 Original · ativo / live | — |
+| `cnss_nl` | 🔵 Original · ativo / live | — |
+| `cnss_plat_ipc_qmi_svc` | 🔵 Original · ativo / live | — |
+| `cnss_prealloc` | 🔵 Original · ativo / live | — |
+| `cnss_utils` | 🔵 Original · ativo / live | — |
+| `coresight-csr` | 🔵 Original · ativo / live | — |
+| `coresight-cti` | 🔵 Original · ativo / live | — |
+| `coresight-dummy` | 🔵 Original · ativo / live | — |
+| `coresight-funnel` | 🔵 Original · ativo / live | — |
+| `coresight-qmi` | 🔵 Original · ativo / live | — |
+| `coresight-remote-etm` | 🔵 Original · ativo / live | — |
+| `coresight-replicator` | 🔵 Original · ativo / live | — |
+| `coresight-stm` | 🔵 Original · ativo / live | — |
+| `coresight-tgu` | 🔵 Original · ativo / live | — |
+| `coresight-tmc-sec` | 🔵 Original · ativo / live | — |
+| `coresight-tmc` | 🔵 Original · ativo / live | — |
+| `coresight-tpda` | 🔵 Original · ativo / live | — |
+| `coresight-tpdm` | 🔵 Original · ativo / live | — |
+| `coresight-trace-noc` | 🔵 Original · ativo / live | — |
+| `coresight-uetm` | 🔵 Original · ativo / live | — |
+| `coresight` | 🔵 Original · ativo / live | — |
+| `cpu_hotplug` | 🔵 Original · ativo / live | — |
+| `cpu_mpam` | 🔵 Original · ativo / live | — |
+| `cpucp_log` | 🔵 Original · ativo / live | — |
+| `cpuss_telemetry` | 🔵 Original · ativo / live | — |
+| `dcc_v2` | 🔵 Original · ativo / live | — |
+| `ddr_cdev` | 🔵 Original · ativo / live | — |
+| `debugcc-alor` | 🔵 Original · ativo / live | — |
+| `dmesg_dumper` | 🔵 Original · ativo / live | — |
+| `drm_display_helper` | 🔵 Original · ativo / live | — |
+| `dwc3-msm` | 🔵 Original · ativo / live | — |
+| `eud` | 🔵 Original · ativo / live | — |
+| `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `frpc-adsprpc` | 🔵 Original · ativo / live | — |
+| `ftmmod` | 🔵 Original · ativo / live | — |
+| `gh_ctrl` | 🔵 Original · ativo / live | — |
+| `gh_irq_lend` | 🔵 Original · ativo / live | — |
+| `gh_panic_notifier` | 🔵 Original · ativo / live | — |
+| `gh_rm_booster` | 🔵 Original · ativo / live | — |
+| `gh_tlmm_vm_mem_access` | 🔵 Original · ativo / live | — |
+| `glink_pkt` | 🔵 Original · ativo / live | — |
+| `glink_probe` | 🔵 Original · ativo / live | — |
+| `governor_gpubw_mon` | 🔵 Original · ativo / live | — |
+| `governor_msm_adreno_ro` | 🔵 Original · ativo / live | — |
+| `governor_msm_adreno_tz` | 🔵 Original · ativo / live | — |
+| `gpio_keys_nubia` | 🔵 Original · ativo / live | — |
+| `gpr_dlkm` | 🔵 Original · ativo / live | — |
+| `gsim` | 🔵 Original · ativo / live | — |
+| `gunyah_trace` | 🔵 Original · ativo / live | — |
+| `haptic_86938` | 🔵 Original · ativo / live | — |
+| `hdcp_qseecom_dlkm` | 🔵 Original · ativo / live | — |
+| `hdmi_dlkm` | 🔵 Original · ativo / live | — |
+| `heap_mem_ext_v01` | 🔵 Original · ativo / live | — |
+| `hung_task_enh` | 🔵 Original · ativo / live | — |
+| `hvc_gunyah` | 🔵 Original · ativo / live | — |
+| `hwmon` | 🔵 Original · ativo / live | — |
+| `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
+| `icnss2` | ⚪ Não listado / not listed | — |
+| `ipam` | 🔵 Original · ativo / live | — |
+| `ipanetm` | 🔵 Original · ativo / live | — |
+| `ipclite` | 🔵 Original · ativo / live | — |
+| `ipclite_test` | ⚪ Não listado / not listed | — |
+| `leds-qcom-flash` | 🔵 Original · ativo / live | — |
+| `leds-qcom-lpg` | 🔵 Original · ativo / live | — |
+| `leds-qpnp-vibrator-ldo` | 🔵 Original · ativo / live | — |
+| `ledtrig-pattern` | 🔵 Original · ativo / live | — |
+| `llcc_heuristics` | 🔵 Original · ativo / live | — |
+| `lmh_stats` | 🔵 Original · ativo / live | — |
+| `lpass_bt_swr_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_rx_macro_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_tx_macro_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_va_macro_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_wsa2_macro_dlkm` | 🔵 Original · ativo / live | — |
+| `lpass_cdc_wsa_macro_dlkm` | 🔵 Original · ativo / live | — |
+| `lt9611uxc` | 🔵 Original · ativo / live | — |
+| `mac80211` | 🔵 Original · ativo / live | — |
+| `machine_dlkm` | 🔵 Original · ativo / live | — |
+| `mbhc_dlkm` | 🔵 Original · ativo / live | — |
+| `mem-hooks` | 🔵 Original · ativo / live | — |
+| `mem-offline` | 🔵 Original · ativo / live | — |
+| `memlat` | 🔵 Original · ativo / live | — |
+| `mhi` | 🔵 Original · ativo / live | — |
+| `mhi_dev_satellite` | 🔵 Original · ativo / live | — |
+| `mhi_dev_uci` | 🔵 Original · ativo / live | — |
+| `microdump_collector` | 🔵 Original · ativo / live | — |
+| `mpam` | 🔵 Original · ativo / live | — |
+| `mpam_msc` | 🔵 Original · ativo / live | — |
+| `mpam_msc_slc` | 🔵 Original · ativo / live | — |
+| `msm-eva` | 🔵 Original · ativo / live | — |
+| `msm-mmrm` | 🔵 Original · ativo / live | — |
+| `msm_drm` | 🔵 Original · ativo / live | — |
+| `msm_ext_display` | 🔵 Original · ativo / live | — |
+| `msm_geni_serial` | 🔵 Original · ativo / live | — |
+| `msm_hfi_core` | 🔵 Original · ativo / live | — |
+| `msm_hw_fence` | 🔵 Original · ativo / live | — |
+| `msm_kgsl` | 🔵 Original · ativo / live | — |
+| `msm_memshare` | 🔵 Original · ativo / live | — |
+| `msm_performance` | 🔵 Original · ativo / live | — |
+| `msm_sharedmem` | 🔵 Original · ativo / live | — |
+| `msm_show_epoch` | 🔵 Original · ativo / live | — |
+| `msm_show_resume_irq` | 🔵 Original · ativo / live | — |
+| `msm_sysstats` | 🔵 Original · ativo / live | — |
+| `msm_video` | 🔵 Original · ativo / live | — |
+| `nb7vpq904m` | 🔵 Original · ativo / live | — |
+| `nubia_hw_version` | 🔵 Original · ativo / live | — |
+| `nvmem_qfprom` | 🔵 Original · ativo / live | — |
+| `panel_event_notifier` | 🔵 Original · ativo / live | — |
+| `pci-msm-drv` | 🔵 Original · ativo / live | — |
+| `pcie-pdc` | 🔵 Original · ativo / live | — |
+| `pdr_interface` | 🔵 Original · ativo / live | — |
+| `phy-generic` | 🔵 Original · ativo / live | — |
+| `phy-msm-m31-eusb2` | 🔵 Original · ativo / live | — |
+| `phy-msm-ssusb-qmp` | 🔵 Original · ativo / live | — |
+| `phy-qcom-emu` | 🔵 Original · ativo / live | — |
+| `phy-qcom-eusb2-repeater` | 🔵 Original · ativo / live | — |
+| `phy-qcom-m31-eusb2` | 🔵 Original · ativo / live | — |
+| `phy-qcom-qmp-combo` | 🔵 Original · ativo / live | — |
+| `pinctrl-spmi-gpio` | 🔵 Original · ativo / live | — |
+| `pinctrl-spmi-mpp` | 🔵 Original · ativo / live | — |
+| `pinctrl_lpi_dlkm` | 🔵 Original · ativo / live | — |
+| `platform_mpam` | 🔵 Original · ativo / live | — |
+| `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
+| `pm_debug` | 🔵 Original · ativo / live | — |
+| `pmic-glink-debug` | 🔵 Original · ativo / live | — |
+| `q6_dlkm` | 🔵 Original · ativo / live | — |
+| `q6_notifier_dlkm` | 🔵 Original · ativo / live | — |
+| `q6_pdr_dlkm` | 🔵 Original · ativo / live | — |
+| `qbt_handler` | 🔵 Original · ativo / live | — |
+| `qca_cld3_peach_v2` | 🔵 Original · ativo / live | — |
+| `qce50_dlkm` | 🔵 Original · ativo / live | — |
+| `qcedev-mod_dlkm` | 🔵 Original · ativo / live | — |
+| `qcom-amoled-regulator` | 🔵 Original · ativo / live | — |
+| `qcom-i2c-pmic` | 🔵 Original · ativo / live | — |
+| `qcom-pmic-ecid` | 🔵 Original · ativo / live | — |
+| `qcom-pon` | 🔵 Original · ativo / live | — |
+| `qcom-rng` | 🔵 Original · ativo / live | — |
+| `qcom-spmi-adc5-gen3` | 🔵 Original · ativo / live | — |
+| `qcom-spmi-temp-alarm` | 🔵 Original · ativo / live | — |
+| `qcom-vadc-common` | 🔵 Original · ativo / live | — |
+| `qcom_cache_allocation` | 🔵 Original · ativo / live | — |
+| `qcom_cpuss_sleep_stats_v4` | 🔵 Original · ativo / live | — |
+| `qcom_dynamic_ramoops` | 🔵 Original · ativo / live | — |
+| `qcom_edac` | 🔵 Original · ativo / live | — |
+| `qcom_fdcvs` | 🔵 Original · ativo / live | — |
+| `qcom_glink` | 🔵 Original · ativo / live | — |
+| `qcom_glink_smem` | 🔵 Original · ativo / live | — |
+| `qcom_glink_spss` | 🔵 Original · ativo / live | — |
+| `qcom_lpm` | 🔵 Original · ativo / live | — |
+| `qcom_lpm_monitor` | 🔵 Original · ativo / live | — |
+| `qcom_pd_mapper` | 🔵 Original · ativo / live | — |
+| `qcom_pdr_msg` | 🔵 Original · ativo / live | — |
+| `qcom_pil_info` | 🔵 Original · ativo / live | — |
+| `qcom_q6v5` | 🔵 Original · ativo / live | — |
+| `qcom_q6v5_pas` | 🔵 Original · ativo / live | — |
+| `qcom_ramdump` | 🔵 Original · ativo / live | — |
+| `qcom_sdei` | 🔵 Original · ativo / live | — |
+| `qcom_smd` | 🔵 Original · ativo / live | — |
+| `qcom_spss` | 🔵 Original · ativo / live | — |
+| `qcom_stats` | 🔵 Original · ativo / live | — |
+| `qcom_sysmon` | 🔵 Original · ativo / live | — |
+| `qcom_va_minidump` | 🔵 Original · ativo / live | — |
+| `qcom_voltage_adj` | 🔵 Original · ativo / live | — |
+| `qcrypto-msm_dlkm` | 🔵 Original · ativo / live | — |
+| `qmi_helpers` | 🔵 Original · ativo / live | — |
+| `qmp_dlkm` | 🔵 Original · ativo / live | — |
+| `qpace_drv` | 🔵 Original · ativo / live | — |
+| `qptf` | 🔵 Original · ativo / live | — |
+| `qrng_dlkm` | 🔵 Original · ativo / live | — |
+| `qrtr-gunyah` | 🔵 Original · ativo / live | — |
+| `qrtr-mhi` | 🔵 Original · ativo / live | — |
+| `qrtr-smd` | 🔵 Original · ativo / live | — |
+| `qsee_ipc_irq_bridge` | 🔵 Original · ativo / live | — |
+| `qti-fixed-regulator` | 🔵 Original · ativo / live | — |
+| `qti-glink-adc` | 🔵 Original · ativo / live | — |
+| `qti-ocp-notifier` | 🔵 Original · ativo / live | — |
+| `qti_amoled_ecm` | 🔵 Original · ativo / live | — |
+| `qti_battery_charger` | 🔵 Original · ativo / live | — |
+| `qti_battery_debug` | 🔵 Original · ativo / live | — |
+| `qti_btl` | 🔵 Original · ativo / live | — |
+| `qti_cpufreq_cdev` | 🔵 Original · ativo / live | — |
+| `qti_devfreq_cdev` | 🔵 Original · ativo / live | — |
+| `qti_dynamic_hw_trip` | 🔵 Original · ativo / live | — |
+| `qti_pmic_glink` | 🔵 Original · ativo / live | — |
+| `qti_power_telemetry` | 🔵 Original · ativo / live | — |
+| `qti_ptd_share` | 🔵 Original · ativo / live | — |
+| `qti_qmi_cdev` | 🔵 Original · ativo / live | — |
+| `qti_qmi_sensor_v2` | 🔵 Original · ativo / live | — |
+| `qti_thermal_vendor_hooks` | 🔵 Original · ativo / live | — |
+| `qti_userspace_cdev` | 🔵 Original · ativo / live | — |
+| `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |
+| `rdbg` | 🔵 Original · ativo / live | — |
+| `reboot-mode` | 🔵 Original · ativo / live | — |
+| `redriver` | 🔵 Original · ativo / live | — |
+| `repeater-qti-pmic-eusb2` | 🔵 Original · ativo / live | — |
+| `repeater` | 🔵 Original · ativo / live | — |
+| `rmnet_aps` | 🔵 Original · ativo / live | — |
+| `rmnet_core` | 🔵 Original · ativo / live | — |
+| `rmnet_ctl` | 🔵 Original · ativo / live | — |
+| `rmnet_mem` | 🔵 Original · ativo / live | — |
+| `rmnet_offload` | 🔵 Original · ativo / live | — |
+| `rmnet_perf` | 🔵 Original · ativo / live | — |
+| `rmnet_perf_tether` | 🔵 Original · ativo / live | — |
+| `rmnet_sch` | 🔵 Original · ativo / live | — |
+| `rmnet_shs` | 🔵 Original · ativo / live | — |
+| `rmnet_wlan` | 🔵 Original · ativo / live | — |
+| `rproc_qcom_common` | 🔵 Original · ativo / live | — |
+| `sdca_registers_dlkm` | 🔵 Original · ativo / live | — |
+| `simple_amp_dlkm` | 🔵 Original · ativo / live | — |
+| `slc_mpam` | 🔵 Original · ativo / live | — |
+| `slc_perfmon` | 🔵 Original · ativo / live | — |
+| `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |
+| `slimbus` | 🔵 Original · ativo / live | — |
+| `smartpa_stat_dlkm` | 🔵 Original · ativo / live | — |
+| `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
+| `smem-mailbox` | 🔵 Original · ativo / live | — |
+| `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
+| `smp2p` | 🔵 Original · ativo / live | — |
+| `smp2p_sleepstate` | 🔵 Original · ativo / live | — |
+| `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
+| `snd_event_dlkm` | 🔵 Original · ativo / live | — |
+| `soc_fan` | 🔵 Original · ativo / live | — |
+| `spcom` | 🔵 Original · ativo / live | — |
+| `spf_core_dlkm` | 🔵 Original · ativo / live | — |
+| `spi-msm-geni` | 🔵 Original · ativo / live | — |
+| `spmi-pmic-arb-debug` | 🔵 Original · ativo / live | — |
+| `sps_drv` | 🔵 Original · ativo / live | — |
+| `spss_utils` | 🔵 Original · ativo / live | — |
+| `st54jese` | 🔵 Original · ativo / live | — |
+| `st54jnfc` | 🔵 Original · ativo / live | — |
+| `stm_console` | 🔵 Original · ativo / live | — |
+| `stm_core` | 🔵 Original · ativo / live | — |
+| `stm_ftrace` | 🔵 Original · ativo / live | — |
+| `stm_heartbeat` | 🔵 Original · ativo / live | — |
+| `stm_p_ost` | 🔵 Original · ativo / live | — |
+| `stub_dlkm` | 🔵 Original · ativo / live | — |
+| `swr_ctrl_dlkm` | 🔵 Original · ativo / live | — |
+| `swr_dlkm` | 🔵 Original · ativo / live | — |
+| `swr_dmic_dlkm` | 🔵 Original · ativo / live | — |
+| `swr_haptics_dlkm` | 🔵 Original · ativo / live | — |
+| `sync_fence` | 🔵 Original · ativo / live | — |
+| `synx-driver` | 🔵 Original · ativo / live | — |
+| `sys_pm_vx` | 🔵 Original · ativo / live | — |
+| `sysmon_subsystem_stats` | 🔵 Original · ativo / live | — |
+| `thermal_config` | 🔵 Original · ativo / live | — |
+| `thermal_pause` | 🔵 Original · ativo / live | — |
+| `tmecom-intf_dlkm` | 🔵 Original · ativo / live | — |
+| `tz_log_dlkm` | 🔵 Original · ativo / live | — |
+| `ucsi_qti_glink` | 🔵 Original · ativo / live | — |
+| `usb_f_ccid` | 🔵 Original · ativo / live | — |
+| `usb_f_cdev` | 🔵 Original · ativo / live | — |
+| `usb_f_gsi` | 🔵 Original · ativo / live | — |
+| `usb_f_qdss` | 🔵 Original · ativo / live | — |
+| `wcd9378_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd9378_slave_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd938x_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd938x_slave_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd939x_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd939x_slave_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd9xxx_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd_core_dlkm` | 🔵 Original · ativo / live | — |
+| `wcd_usbss_i2c` | 🔵 Original · ativo / live | — |
+| `wlan_firmware_service` | 🔵 Original · ativo / live | — |
+| `wsa883x_dlkm` | 🔵 Original · ativo / live | — |
+| `wsa884x_dlkm` | 🔵 Original · ativo / live | — |
+| [zlog_common](../drivers/zlog_common/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zlog_exception](../drivers/zlog_exception/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| `zlog_test` | 🔵 Original · ativo / live | — |
+| `zram` | 🔵 Original · ativo / live | — |
+| `zsmalloc` | 🔵 Original · ativo / live | — |
+| [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_imem_info](../drivers/zte_imem_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
+| [zte_stats_info](../drivers/zte_stats_info/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
+
+O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e o srcversion ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.
+
+State matches normalized filenames against /proc/modules. Hashes compare vendor_dlkm files with the original inventory. For Coding-BR, the file signature was previously verified and the live srcversion matches the record. This does not measure kernel memory or prove every driver function. An unlisted module may be on-demand, built in, or internally named differently. Candidate source does not prove functionality. This snapshot is not continuous monitoring.
+
+[Dados / Snapshot](../validation/device-driver-status.json) · [Assinatura / Signature](../docs/coding-br-signature-and-safe-install.md) · [Atualização / Refresh](../docs/device-status-refresh.md)
