@@ -4,9 +4,11 @@
 
 ## Português
 
-A versão 0.3.2 funciona como serviço local de diagnóstico, sem tela, ícone no lançador ou botão de ativação. O Android exige uma notificação de serviço em primeiro plano. O aplicativo não solicita permissão de notificações.
+A versão 0.3.3 funciona como serviço local de diagnóstico, sem tela, ícone no lançador ou botão de ativação. O Android exige uma notificação de serviço em primeiro plano. O aplicativo não solicita permissão de notificações.
 
-O serviço recebe o evento de inicialização do Android e o evento de atualização do aplicativo. A ROM do NX809J bloqueou o início por autoinicialização durante uma atualização. Por isso, o cliente USB também inicia o serviço automaticamente, quando necessário, por uma atividade sem janela. No teste de reinicialização, o Android concluiu a partida e desbloqueou o usuário, mas o serviço permaneceu parado durante 55 segundos de observação. O cliente USB o reativou com sucesso. A causa exata da falha no boot não foi confirmada.
+O serviço recebe o evento de inicialização do Android e o evento de atualização do aplicativo. A ROM do NX809J bloqueou o início por autoinicialização durante uma atualização. Por isso, o cliente USB também inicia o serviço automaticamente, quando necessário, por uma atividade sem janela. A ROM bloqueou o evento de boot do Lab. O [auxiliar Magisk](../docs/boot-autostart.md) corrigiu o início automático e foi validado após reiniciar sem acionar o cliente USB.
+
+O auxiliar independente do Magisk foi validado para iniciar o serviço após reiniciar. Veja a [configuração e remoção](../docs/boot-autostart.md).
 
 ### Consultar
 
@@ -36,14 +38,14 @@ O APK fica em `.build/lab-app/nx809j-lab-debug.apk`. A chave de depuração em `
 adb shell am start -W -n dev.nx809j.lab/.StartServiceActivity
 ~~~
 
-Os [testes da versão 0.2.0](../validation/lab-app-device-tests.txt) incluíam escrita e restauração na variante isolada. A versão 0.3.2 removeu essa operação do serviço. Os registros anteriores permanecem como histórico.
+Os [testes da versão 0.2.0](../validation/lab-app-device-tests.txt) incluíam escrita e restauração na variante isolada. A versão 0.3.3 removeu essa operação do serviço. Os registros anteriores permanecem como histórico.
 
 ## English
 
-Version 0.3.2 runs as a local diagnostic service without a screen, launcher icon or activation button. Android requires a foreground-service notification. The app does not request notification permission.
+Version 0.3.3 runs as a local diagnostic service without a screen, launcher icon or activation button. Android requires a foreground-service notification. The app does not request notification permission.
 
-The service handles Android boot and package-update broadcasts. The NX809J ROM blocked autostart during an update. The USB client therefore starts the service automatically through a windowless activity when needed. In the reboot test, Android completed startup and the user was unlocked, but the service remained stopped for 55 seconds of observation. The USB client restored it. The exact boot failure cause remains unconfirmed.
+The service handles Android boot and package-update broadcasts. The NX809J ROM blocked autostart during an update. The USB client therefore starts the service automatically through a windowless activity when needed. The ROM blocked the Lab boot broadcast. The [Magisk helper](../docs/boot-autostart.md) fixed autostart and passed a reboot test without invoking the USB client.
 
-Use the commands above to check root and information availability, read known attributes and sample Android sensors. `information_available` checks whether root can read the original `gyro_x` attribute. The service is read-only, with no arbitrary commands or attribute writes. The USB client uses an authenticated local socket and removes its ADB forwarding when done.
+The standalone [Magisk helper](../docs/boot-autostart.md) passed the reboot test. Use the commands above to check root and information availability, read known attributes and sample Android sensors. `information_available` checks whether root can read the original `gyro_x` attribute. The service is read-only, with no arbitrary commands or attribute writes. The USB client uses an authenticated local socket and removes its ADB forwarding when done.
 
-Build with `./lab-app/build.sh`. The debug signing key is private. Earlier version 0.2.0 validation included isolated probe writes and restoration. Those operations were removed from the service in 0.3.2.
+Build with `./lab-app/build.sh`. The debug signing key is private. Earlier version 0.2.0 validation included isolated probe writes and restoration. Those operations were removed from the service in 0.3.3.

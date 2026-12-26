@@ -27,6 +27,7 @@ public final class LabService extends Service {
 
     @Override public void onCreate() {
         super.onCreate();
+        BootDiagnostics.record(this, "service", "created");
         NotificationManager notifications = getSystemService(NotificationManager.class);
         String channel = "nx809j_diagnostics";
         notifications.createNotificationChannel(new NotificationChannel(
@@ -37,6 +38,7 @@ public final class LabService extends Service {
             .setContentText("Serviço local ativo")
             .setOngoing(true).build();
         startForeground(809, notification);
+        BootDiagnostics.record(this, "service", "foreground");
         try {
             byte[] random = new byte[32];
             new SecureRandom().nextBytes(random);
@@ -50,7 +52,9 @@ public final class LabService extends Service {
                 throw new IOException("Cannot save local token");
             active = true;
             new Thread(this::serve, "nx809j-lab").start();
+            BootDiagnostics.record(this, "service", "socket_ready");
         } catch (IOException e) {
+            BootDiagnostics.record(this, "service", "socket_error");
             Log.e("NX809JLab", "Unable to open local diagnostics", e);
             closeSocket();
             stopSelf();

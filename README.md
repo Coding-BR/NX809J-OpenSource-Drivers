@@ -2,7 +2,44 @@
 
 [English](#english) · [Português](#portugues)
 
+## Painel do projeto
+
+Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
+
+| Aplicativo | Função | Acesso |
+|---|---|---|
+| NX809J Lab | Serviço sem tela para verificar root, ler atributos conhecidos e coletar eventos dos sensores | [Fonte e guia](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) |
+| NX809J Sensor Game | Jogo de teste com acelerômetro, giroscópio e ganho local | [Repositório e guia](https://github.com/Coding-BR/NX809J-Sensor-Game) |
+
+- [Pipeline de reconstrução](docs/pipeline.md)
+- [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
+- [Investigação dos sensores](docs/consumer-investigation.md) e [variante isolada](docs/sensor-sensitivity.md)
+- [Validação do IMEM](docs/imem.md) e [evidências](validation/)
+- [Correção da inicialização do Lab](docs/boot-autostart.md) e [resultado do boot](validation/boot-autostart.json)
+
+O Lab iniciou sozinho após reinicialização com o auxiliar Magisk instalado. A ROM bloqueou o evento de boot do aplicativo. A causa e a remoção do auxiliar estão documentadas no guia. O jogo mede e aplica ganho dentro do próprio aplicativo. A integração física do driver reconstruído continua sem comprovação.
+
+Para consultar o Lab pelo USB, execute na raiz do projeto
+
+~~~bash
+python3 lab-app/client.py status
+python3 lab-app/client.py sample both --seconds 8
+~~~
+
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. Os candidatos e seus níveis de validação estão na tabela abaixo. A substituição integral dos originais segue pendente.
+
 ## English
+
+### Project overview
+
+This repository centralizes the driver inventory, reconstruction pipeline, validation records and links to both apps.
+
+- [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
+- [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
+- [Reconstruction pipeline](docs/pipeline.md), [boot fix](docs/boot-autostart.md) and [validation records](validation/).
+
+The Lab passed a reboot test using a standalone Magisk boot helper after the ROM blocked its boot broadcast. Physical integration of the reconstructed sensor driver remains unverified.
+
 
 [Browse all 305 vendor modules](inventory/en.md) · [CSV](inventory/vendor_dlkm.csv) · [Method](inventory/README.md#english)
 
@@ -40,7 +77,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 
 ### Device lab
 
-[NX809J Lab prototype](lab-app/README.md) provides a USB client and a debug Android app for reading known sensor attributes and testing the isolated probe. Version 0.3.2 provides a headless, read-only service with automatic USB startup. The ROM blocked autostart during an update; a reboot test found the service stopped until USB bootstrap. Earlier version 0.2.0 passed isolated write-and-restore tests and physical sensor sampling.
+[NX809J Lab prototype](lab-app/README.md) provides a USB client and a debug Android app for read-only sensor diagnostics. Version 0.3.3 provides a headless, read-only service. A standalone Magisk boot helper passed the reboot test. USB startup remains available as a fallback. Earlier version 0.2.0 passed isolated write-and-restore tests and physical sensor sampling.
 
 ### How to verify
 
@@ -95,7 +132,7 @@ Ainda precisamos inventariar as imagens de inicialização, identificar os fonte
 
 ### Laboratório no aparelho
 
-O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo Android de depuração para ler atributos conhecidos e testar a variante isolada. A versão 0.3.2 oferece serviço sem interface, somente leitura e início automático pelo cliente USB. A ROM bloqueou a autoinicialização durante uma atualização. No teste após reiniciar, o serviço permaneceu parado até a ativação pelo cliente USB. A versão 0.2.0 passou nos testes de escrita com restauração na variante isolada e de coleta dos sensores.
+O [protótipo NX809J Lab](lab-app/README.md) inclui cliente USB e aplicativo Android de depuração para diagnóstico de sensores em somente leitura. A versão 0.3.3 oferece serviço sem interface e somente leitura. O auxiliar independente do Magisk passou no teste de reinicialização. O cliente USB também pode iniciar o serviço. A versão 0.2.0 passou nos testes de escrita com restauração na variante isolada e de coleta dos sensores.
 
 ### Como verificar
 

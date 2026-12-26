@@ -1,0 +1,20 @@
+{
+  "device": "NX809J",
+  "android": 16,
+  "lab_version": "0.3.3",
+  "cause": "ROM AutoLaunch skipped BOOT_COMPLETED for BootReceiver",
+  "rom_reason": "not using more than two days",
+  "synthetic_boot_receiver_test": "passed",
+  "fix": "standalone Magisk service.d helper",
+  "reboot_test": {
+    "boot_completed": true,
+    "user_unlocked": true,
+    "service_started_without_usb_client": true,
+    "helper_log": "Lab service ready",
+    "root_available": true,
+    "information_available": true,
+    "selinux": "Enforcing"
+  },
+  "kernel_modules_installed": false,
+  "magisk_modules_installed": false
+}
