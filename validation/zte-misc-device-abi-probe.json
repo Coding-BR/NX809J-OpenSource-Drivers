@@ -1,0 +1,102 @@
+{
+  "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "root": true,
+  "module_state": "live",
+  "holders": [
+    "qti_battery_charger",
+    "zlog_test",
+    "zte_charger_policy"
+  ],
+  "kcore_readable": false,
+  "btf_available": [
+    "vmlinux"
+  ],
+  "modules": {
+    "zte_misc": {
+      "path": "/vendor_dlkm/lib/modules/zte_misc.ko",
+      "sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "sections": {
+        ".debug_info": false,
+        ".zdebug_info": false,
+        ".BTF": false,
+        ".symtab": true
+      },
+      "exports": {
+        "zte_poweroff_charging_status": "0x7851be11",
+        "zte_misc_register_callback": "0xfd820cec",
+        "zte_misc_get_node_val": "0x61792b78"
+      }
+    },
+    "zte_charger_policy": {
+      "path": "/vendor_dlkm/lib/modules/zte_charger_policy.ko",
+      "sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+      "sections": {
+        ".debug_info": false,
+        ".zdebug_info": false,
+        ".BTF": false,
+        ".symtab": true
+      },
+      "zte_misc_imports": {
+        "zte_poweroff_charging_status": "0x7851be11",
+        "zte_misc_register_callback": "0xfd820cec"
+      }
+    },
+    "zlog_test": {
+      "path": "/vendor_dlkm/lib/modules/zlog_test.ko",
+      "sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+      "sections": {
+        ".debug_info": false,
+        ".zdebug_info": false,
+        ".BTF": false,
+        ".symtab": true
+      },
+      "zte_misc_imports": {
+        "zte_misc_register_callback": "0xfd820cec"
+      }
+    },
+    "qti_battery_charger": {
+      "path": "/vendor_dlkm/lib/modules/qti_battery_charger.ko",
+      "sha256": "d544cbeab03b0c2e2f447fad008e03229a8ccefa71612289e878e6a29a471d9d",
+      "sections": {
+        ".debug_info": false,
+        ".zdebug_info": false,
+        ".BTF": false,
+        ".symtab": true
+      },
+      "zte_misc_imports": {
+        "zte_misc_register_callback": "0xfd820cec"
+      }
+    }
+  },
+  "btf_analysis": {
+    "vmlinux": {
+      "status": "read",
+      "matching_names": []
+    }
+  },
+  "kernel_config": {
+    "CFI_CLANG": "y",
+    "MODVERSIONS": "y",
+    "GENDWARFKSYMS": "y",
+    "EXTENDED_MODVERSIONS": "y",
+    "DEBUG_INFO_BTF": "y",
+    "DEBUG_INFO_BTF_MODULES": "y"
+  },
+  "candidate": {
+    "zte_poweroff_charging_status": {
+      "stock": "0x7851be11",
+      "candidate": "0x7851be11",
+      "match": true
+    },
+    "zte_misc_register_callback": {
+      "stock": "0xfd820cec",
+      "candidate": "0x61afab7e",
+      "match": false
+    },
+    "zte_misc_get_node_val": {
+      "stock": "0x61792b78",
+      "candidate": "0x61792b78",
+      "match": true
+    }
+  }
+}

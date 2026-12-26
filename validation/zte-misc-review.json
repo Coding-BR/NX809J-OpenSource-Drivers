@@ -77,7 +77,9 @@
     "real_consumer_emulation": true,
     "charger_policy_arm64_build": true,
     "consumer_version_gate_passed": false,
-    "qualifier_probe_variants": 128
+    "qualifier_probe_variants": 128,
+    "device_dwarf_available": false,
+    "device_module_btf_available": false
   },
   "analysis": {
     "provider": "REA / Ghidra 12.2",
@@ -94,7 +96,8 @@
     "export_kcfi_record": "zte-misc-export-kcfi.json",
     "real_consumer_record": "zte-misc-real-consumers-arm64.json",
     "dependency_versions_record": "zte-misc-dependency-versions.json",
-    "qualifier_probe_record": "zte-misc-qualifier-probe.json"
+    "qualifier_probe_record": "zte-misc-qualifier-probe.json",
+    "device_abi_probe_record": "zte-misc-device-abi-probe.json"
   },
   "blockers": [
     "Export CRC mismatch for zte_misc_register_callback remains despite matching KCFI prefix.",

@@ -60,6 +60,29 @@ An experiment tested 64 top-level pointer qualifier combinations for each of two
 
 [Versões dos consumidores / Consumer versions](../validation/zte-misc-dependency-versions.json) · [Experimento / Experiment](../validation/zte-misc-qualifier-probe.json)
 
+## Sondagem root do aparelho / Root device probe
+
+A ferramenta consultou o aparelho por ADB com root, somente para leitura. O `zte_misc` estava ativo e os três consumidores estavam listados como dependentes. O SHA-256 do arquivo em `vendor_dlkm` coincide com a referência local. O CRC de registro extraído desse arquivo é `0xfd820cec` e os três arquivos consumidores solicitam o mesmo valor.
+
+A configuração ativa habilita GENDWARFKSYMS, MODVERSIONS, KCFI e BTF. Os quatro módulos coletados não contêm seções DWARF ou BTF. Só o BTF de `vmlinux` estava disponível em `/sys/kernel/btf` e não apresentou os nomes procurados. A sondagem não leu memória do kernel e não carregou módulos. Os CRCs vêm dos arquivos em disco.
+
+Para identificar a causa exata, precisamos da declaração usada no build original e dos dados de versão gerados para `zte_misc_register_callback`. A melhor evidência é o `.symtypes` ou a expansão de `gendwarfksyms` do build correspondente ao aparelho. Um `zte_misc.ko` sem remoção de DWARF, junto com a versão da ferramenta e os headers desse build, também pode ajudar. O `Module.symvers` confirma o CRC esperado e não contém a declaração completa. O aparelho não forneceu esses dados nesta sondagem.
+
+The probe used an authorized ADB root shell for read-only inspection. `zte_misc` was live and the three consumers were listed as holders. The `vendor_dlkm` file SHA-256 matches the local reference. The file exports CRC `0xfd820cec` for registration and all three consumer files request it.
+
+The active configuration enables GENDWARFKSYMS, MODVERSIONS, KCFI and BTF. The four modules lack DWARF and BTF sections. Only `vmlinux` BTF was available under `/sys/kernel/btf` and it contained none of the searched names. The probe did not read kernel memory or load modules. CRCs came from on-disk files.
+
+To determine the exact cause, we need the original build declaration and version data for `zte_misc_register_callback`. The matching build's `.symtypes` or expanded `gendwarfksyms` output is the most useful evidence. An unstripped `zte_misc.ko` with DWARF, the tool version and matching headers may also help. `Module.symvers` confirms the expected CRC and does not contain the full declaration. The device did not supply these data in this probe.
+
+[Resultado da sondagem / Probe result](../validation/zte-misc-device-abi-probe.json)
+
+~~~sh
+python3 tools/probe_zte_misc_device_abi.py --adb /path/to/adb \
+  --candidate /path/to/zte_misc-candidate.ko
+~~~
+
+Requer ADB root já autorizado, `modprobe` e `readelf` no computador. `bpftool` é usado quando disponível. / Requires an already authorized ADB root shell, host `modprobe` and `readelf`. `bpftool` is used when available.
+
 ## Reproduzir / Reproduce
 
 ~~~sh
