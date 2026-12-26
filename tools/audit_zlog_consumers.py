@@ -143,7 +143,12 @@ def main():
     p.add_argument("--stock", required=True, type=Path)
     p.add_argument("--candidate", required=True, type=Path)
     p.add_argument("--objdump", default="llvm-objdump")
+    p.add_argument("--additional-consumer", action="append", default=[],
+                   help="Also inspect a named module in the directory")
     args = p.parse_args()
+    if any(not re.fullmatch(r"[A-Za-z0-9_]+", n) for n in args.additional_consumer):
+        p.error("Additional consumer names must contain only letters, digits or underscores")
+    consumers = tuple(dict.fromkeys(CONSUMERS + tuple(args.additional_consumer)))
     exports = versions(args.stock, "--show-exports")
     if set(exports) != EXPORTS:
         raise SystemExit("Unexpected stock exports")
@@ -158,7 +163,7 @@ def main():
               "callback_kcfi": f"0x{old:08x}", "export_kcfi": stock_kcfi,
               "stock_exports": exports,
               "consumers": {n: inspect_consumer(args.directory / (n + ".ko"), exports, old)
-                            for n in CONSUMERS},
+                            for n in consumers},
               "scope": "Static descriptor and callback checks only; full ABI and runtime unproven"}
     print(json.dumps(result, indent=2))
 

@@ -1,5 +1,7 @@
 # zlog_common · Emulação do ciclo de vida / Lifecycle emulation
 
+> **Atualização / Update** · O substituto está ativo e passou pela sonda funcional. / The replacement is live and passed the smoke test. [Resultado atual / Current result](zlog-common-deployment.md). As notas abaixo registram a etapa anterior. / The notes below describe the earlier stage.
+
 [Resultados / Results](../validation/zlog-common-lifecycle-emulation.json) · [Emulador / Emulator](../tools/emulate_zlog_lifecycle.py) · [Ponte de ABI / ABI bridge](zlog-common-abi-bridge.md)
 
 ## Português

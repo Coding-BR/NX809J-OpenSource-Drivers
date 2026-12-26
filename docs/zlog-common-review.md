@@ -1,5 +1,7 @@
 # zlog_common · Revisão do candidato / Candidate review
 
+> **Atualização / Update** · O substituto está ativo e passou pela sonda funcional. / The replacement is live and passed the smoke test. [Resultado atual / Current result](zlog-common-deployment.md). As notas abaixo registram a etapa anterior. / The notes below describe the earlier stage.
+
 > Revisão posterior disponível em [ponte experimental de ABI](zlog-common-abi-bridge.md). / See the [experimental ABI bridge](zlog-common-abi-bridge.md) for the subsequent review.
 
 [Evidências / Evidence](../validation/zlog-common-review.json) · [Fonte / Source](../drivers/zlog_common/)

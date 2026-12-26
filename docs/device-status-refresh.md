@@ -10,7 +10,7 @@ O painel é uma fotografia do aparelho no momento da coleta. Com o NX809J conect
 python3 tools/device_driver_status.py --collect --adb /caminho/para/adb
 ```
 
-O coletor lê propriedades, /proc/modules, hashes dos arquivos em vendor_dlkm, a srcversion do sensor e os Build IDs do IMEM, do zlog_exception e do zte_stats_info. Não instala, remove ou carrega módulos. Se o aparelho não estiver conectado, tiver outro modelo ou os nomes dos arquivos divergirem do inventário, a coleta falha para revisão. Para selecionar um aparelho, defina `ANDROID_SERIAL` no ambiente.
+O coletor lê propriedades, /proc/modules, hashes dos arquivos em vendor_dlkm, a srcversion do sensor e os Build IDs do IMEM, do zlog_exception, do zlog_common e do zte_stats_info. Não instala, remove ou carrega módulos. Se o aparelho não estiver conectado, tiver outro modelo ou os nomes dos arquivos divergirem do inventário, a coleta falha para revisão. Para selecionar um aparelho, defina `ANDROID_SERIAL` no ambiente.
 
 Para regenerar a página a partir da coleta salva, execute `python3 tools/device_driver_status.py`. Revise as alterações em `validation/device-driver-status.json` e `inventory/device-status.md` antes de publicar no GitHub.
 

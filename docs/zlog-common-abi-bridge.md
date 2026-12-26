@@ -1,5 +1,7 @@
 # zlog_common · Ponte experimental de ABI / Experimental ABI bridge
 
+> **Atualização / Update** · O substituto está ativo e passou pela sonda funcional. / The replacement is live and passed the smoke test. [Resultado atual / Current result](zlog-common-deployment.md). As notas abaixo registram a etapa anterior. / The notes below describe the earlier stage.
+
 [Evidências / Evidence](../validation/zlog-common-abi-bridge.json) · [Revisão inicial / Initial review](zlog-common-review.md) · [Fonte / Source](../drivers/zlog_common/) · [Emulação / Emulation](zlog-common-lifecycle-emulation.md)
 
 ## Português

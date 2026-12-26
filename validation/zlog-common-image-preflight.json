@@ -22,7 +22,6 @@
   "signer": "Coding-BR",
   "certificate_sha256": "f7094d90e7ef5e7c2c5d0cbfd32c5879dc83f3c67b15212422b9035434bd7744",
   "required_holders": [
-    "fp_goodix",
     "qcom_q6v5",
     "qti_battery_charger",
     "st54jnfc",
@@ -63,5 +62,11 @@
     "build_warnings": [
       "Kbuild lacks full kernel Module.symvers and BTF; diagnostic symbol table supplied"
     ]
-  }
+  },
+  "alternative_holders": [
+    [
+      "fp_goodix",
+      "zte_fingerprint"
+    ]
+  ]
 }

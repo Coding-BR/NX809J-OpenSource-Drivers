@@ -54,6 +54,9 @@ def main():
     missing = set(record["required_holders"]) - set(holders)
     if missing:
         raise SystemExit("FAIL missing holders: " + ", ".join(sorted(missing)))
+    for group in record.get("alternative_holders", []):
+        if not set(group).intersection(holders):
+            raise SystemExit("FAIL missing all alternative holders: " + ", ".join(group))
     checks["holders"] = holders
     checks["device_nodes"] = check("device nodes",
         shell("if [ -c /dev/zlog_comm ] && [ -c /dev/zlog_exception ]; then echo present; else echo missing; fi"),

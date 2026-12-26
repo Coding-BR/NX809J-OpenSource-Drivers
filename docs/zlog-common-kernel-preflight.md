@@ -1,5 +1,7 @@
 # zlog_common · Preparação para teste no kernel / Real-kernel test preparation
 
+> **Atualização / Update** · O substituto está ativo e passou pela sonda funcional. / The replacement is live and passed the smoke test. [Resultado atual / Current result](zlog-common-deployment.md). As notas abaixo registram a etapa anterior. / The notes below describe the earlier stage.
+
 [Registro / Record](../validation/zlog-common-image-preflight.json) · [Verificação do original / Stock check](../validation/zlog-common-stock-device-check.json) · [Certificado público / Public certificate](../validation/certificates/coding-br-zlog-common.pem) · [Emulação / Emulation](zlog-common-lifecycle-emulation.md)
 
 ## Português
