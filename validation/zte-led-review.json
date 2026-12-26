@@ -1,8 +1,8 @@
 {
   "driver": "zte_led",
-  "status": "local_lifecycle_review_passed_hardware_blocked",
-  "candidate_unsigned_sha256": "182d3cd45d0b04e45db68f4ba33d8b29a5844446f6ab086a492cba2a846e5f9b",
-  "candidate_signed_sha256": "418d84e2bb71c5345f65d852f11f0316c37d5eed57323938c7207fc5c57b7c1b",
+  "status": "local_flash_audit_passed_hardware_unverified",
+  "candidate_unsigned_sha256": "751a1a6e80bd8a8bc7f86180b2b5c685de6ae8551aac433b2aa7df90e10b8df0",
+  "candidate_signed_sha256": "ca3017464f9f853755d39de352887987dc9ef55930308d6f67f5da83cafdbe47",
   "certificate": {
     "subject_cn": "Coding-BR zte_led reconstruction",
     "sha256_fingerprint": "47:25:CB:15:EA:57:3D:61:52:EA:24:2D:FE:80:DE:E4:D9:A7:E0:F7:33:30:F8:C0:72:11:F5:F0:88:66:03:50",
@@ -12,7 +12,7 @@
   },
   "symbol_versions": {
     "stock_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
-    "candidate_sha256": "182d3cd45d0b04e45db68f4ba33d8b29a5844446f6ab086a492cba2a846e5f9b",
+    "candidate_sha256": "751a1a6e80bd8a8bc7f86180b2b5c685de6ae8551aac433b2aa7df90e10b8df0",
     "imports": {
       "stock_count": 62,
       "candidate_count": 71,
@@ -112,19 +112,39 @@
     "installed": false,
     "zte_led_threaded_simulation": "pass",
     "flash_policy_and_precheck_faults": "pass",
-    "probe_failure_cleanup": "pass"
+    "probe_failure_cleanup": "pass",
+    "real_vendor_firmware_parser": "pass, read-only local copy",
+    "real_vendor_configurations": "159 passed, read-only local copies",
+    "flash_trace_comparison": "6 simulated cases identical to aede717",
+    "flash_fault_injection": "pass",
+    "concurrent_io_and_reset_simulation": "pass"
   },
   "limitations": [
     "Diagnostic symbol table includes zlog bridge; full vendor Module.symvers unavailable",
     "Compiler and vermagic differ from stock; vmlinux unavailable for BTF",
-    "Host concurrency test uses simulated kernel primitives",
-    "Optional flash programming still needs error handling and serialization review",
-    "Raw register and configuration interfaces can write to the controller",
-    "No device test or kernel signature trust established"
+    "Host concurrency test uses simulated kernel primitives and I2C",
+    "Flash failure after erase can leave the controller partially programmed; recovery is unverified",
+    "Default configuration policy covers observed NX809J profiles; arbitrary values and other paths still need physical validation",
+    "No candidate installation, physical LED test or kernel signature trust established"
   ],
   "flash_policy": {
     "default_enabled": false,
     "load_parameter": "allow_firmware_flash",
+    "raw_register_writes_default": false,
+    "default_config_pages": [
+      0
+    ],
+    "default_config_registers": [
+      2,
+      4,
+      5,
+      6,
+      9,
+      11,
+      12
+    ],
     "all_controller_writes_blocked": false
-  }
+  },
+  "firmware_audit_report": "zte-led-firmware-audit.json",
+  "flash_trace_report": "zte-led-flash-trace.json"
 }

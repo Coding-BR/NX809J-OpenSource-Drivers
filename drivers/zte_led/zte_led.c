@@ -75,6 +75,7 @@ struct aw22xxx {
 	void *zlog_client;                   /* 0x350 */
 	/* Local lifetime management, appended after the recovered layout. */
 	struct mutex play_lock;
+	struct mutex io_lock;
 	struct task_struct *play_task;
 	bool play_running;
 	bool irq_requested;
@@ -209,7 +210,7 @@ static int aw22xxx_i2c_read(struct aw22xxx *aw22xxx, u8 reg, u8 *val);
 static int aw22xxx_hw_reset(struct aw22xxx *aw22xxx);
 static int aw22xxx_led_init(struct aw22xxx *aw22xxx);
 static int aw22xxx_init_cfg_update_array(struct aw22xxx *aw22xxx);
-static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context);
+static int aw22xxx_cfg_loaded(const struct firmware *fw, void *context);
 static void aw22xxx_fw_loaded(const struct firmware *fw, void *context);
 static int aw22xxx_cfg_update_wait_from_dyn_name(struct aw22xxx *aw22xxx);
 static int aw22xxx_set_cfg_run_state(u32 effect);
@@ -219,7 +220,8 @@ static void aw22xxx_cfg_recover_update_wait(struct aw22xxx *aw22xxx);
  * I2C and Hardware Operations
  * ====================================================================== */
 
-static noinline int aw22xxx_i2c_write(struct aw22xxx *aw22xxx, u8 reg, u8 val)
+/* Internal helpers require io_lock when the device is shared. */
+static noinline int __aw22xxx_i2c_write(struct aw22xxx *aw22xxx, u8 reg, u8 val)
 {
 	struct i2c_client *client = aw22xxx->i2c;
 	u8 buf[2] = { reg, val };
@@ -242,7 +244,7 @@ static noinline int aw22xxx_i2c_write(struct aw22xxx *aw22xxx, u8 reg, u8 val)
 	return ret;
 }
 
-static noinline int aw22xxx_i2c_read(struct aw22xxx *aw22xxx, u8 reg, u8 *val)
+static noinline int __aw22xxx_i2c_read(struct aw22xxx *aw22xxx, u8 reg, u8 *val)
 {
 	struct i2c_client *client = aw22xxx->i2c;
 	int ret;
@@ -266,21 +268,45 @@ static noinline int aw22xxx_i2c_read(struct aw22xxx *aw22xxx, u8 reg, u8 *val)
 	return ret;
 }
 
+static int aw22xxx_i2c_write(struct aw22xxx *aw22xxx, u8 reg, u8 val)
+{
+	int ret;
+
+	mutex_lock(&aw22xxx->io_lock);
+	ret = __aw22xxx_i2c_write(aw22xxx, reg, val);
+	mutex_unlock(&aw22xxx->io_lock);
+	return ret;
+}
+
+static int aw22xxx_i2c_read(struct aw22xxx *aw22xxx, u8 reg, u8 *val)
+{
+	int ret;
+
+	mutex_lock(&aw22xxx->io_lock);
+	ret = __aw22xxx_i2c_read(aw22xxx, reg, val);
+	mutex_unlock(&aw22xxx->io_lock);
+	return ret;
+}
+
 static int aw22xxx_hw_reset(struct aw22xxx *aw22xxx)
 {
 	struct gpio_desc *desc;
 	pr_info("aw22xxx: %s\n", __func__);
-	if (!aw22xxx || (aw22xxx->reset_gpio & 0x80000000)) {
+	if (!aw22xxx)
+		return -EINVAL;
+	if (aw22xxx->reset_gpio & 0x80000000) {
 		dev_err(aw22xxx->dev, "%s: reset_gpio invalid\n", __func__);
 		return -EINVAL;
 	}
 
+	mutex_lock(&aw22xxx->io_lock);
 	desc = gpio_to_desc(aw22xxx->reset_gpio);
 	gpiod_set_raw_value_cansleep(desc, 0);
 	usleep_range(1000, 1500);
 	desc = gpio_to_desc(aw22xxx->reset_gpio);
 	gpiod_set_raw_value_cansleep(desc, 1);
 	usleep_range(1000, 1500);
+	mutex_unlock(&aw22xxx->io_lock);
 	return 0;
 }
 
@@ -513,7 +539,35 @@ invalid:
 	return -EINVAL;
 }
 
-static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
+/*
+ * Default profiles observed on the NX809J use page 0 and these registers.
+ * Reject an unfamiliar profile before issuing any writes.
+ */
+static bool aw22xxx_cfg_valid(const struct firmware *fw)
+{
+	size_t i;
+
+	if (!fw || !fw->data || fw->size < 2 || (fw->size & 1))
+		return false;
+	if (allow_firmware_flash)
+		return true;
+	if (fw->data[0] != 255 || fw->data[1] != 0)
+		return false;
+	for (i = 0; i < fw->size; i += 2) {
+		u8 reg = fw->data[i], val = fw->data[i + 1];
+
+		if (reg == 255) {
+			if (val != 0)
+				return false;
+		} else if (reg != 2 && reg != 4 && reg != 5 && reg != 6 &&
+			   reg != 9 && reg != 11 && reg != 12) {
+			return false;
+		}
+	}
+	return true;
+}
+
+static int aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
 {
 	struct aw22xxx *aw22xxx = context;
 	size_t offset = 0;
@@ -521,15 +575,20 @@ static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
 	u8 imax_code;
 	pr_info("aw22xxx: %s\n", __func__);
 
-	if (!fw) {
-		pr_err("aw22xxx: cfg firmware NULL\n");
+	if (!aw22xxx_cfg_valid(fw)) {
+		pr_err("aw22xxx: invalid or disallowed configuration\n");
 		release_firmware(fw);
-		return;
+		return -EINVAL;
+	}
+	if (aw22xxx->imax >= ARRAY_SIZE(aw22xxx_imax_code)) {
+		release_firmware(fw);
+		return -EINVAL;
 	}
 
 	pr_info("aw22xxx: %s effect=%u size=%zu\n", __func__, aw22xxx->effect,
 		 fw->size);
 
+	mutex_lock(&aw22xxx->io_lock);
 	while (offset + 1 < fw->size) {
 		const u8 *ptr = fw->data + offset;
 		u8 reg = ptr[0];
@@ -538,9 +597,7 @@ static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
 		if (reg == 255)
 			page = val;
 
-		if (aw22xxx->cfg_custom_en == 1 || page != 1) {
-			aw22xxx_i2c_write(aw22xxx, reg, val);
-		} else {
+		if (aw22xxx->cfg_custom_en != 1 && page == 1) {
 			int reg_offset = reg - 16;
 
 			if (reg_offset >= 0 && reg_offset < 27) {
@@ -550,21 +607,29 @@ static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
 
 				val = (aw22xxx->rgb_val[led_index] >> shift) & 0xff;
 			}
-			aw22xxx_i2c_write(aw22xxx, reg, val);
 		}
+		if (__aw22xxx_i2c_write(aw22xxx, reg, val) != 2)
+			goto write_failed;
 
 		if (page == 0 && reg == 2 && (val & 1))
 			usleep_range(2000, 2500);
 		offset += 2;
 	}
 
-	release_firmware(fw);
-	if (aw22xxx->imax >= ARRAY_SIZE(aw22xxx_imax_code))
-		return;
 	imax_code = min_t(u8, aw22xxx_imax_code[aw22xxx->imax], 15);
-	aw22xxx_i2c_write(aw22xxx, 255, 0);
-	aw22xxx_i2c_write(aw22xxx, 11, imax_code);
+	if (__aw22xxx_i2c_write(aw22xxx, 255, 0) != 2 ||
+	    __aw22xxx_i2c_write(aw22xxx, 11, imax_code) != 2)
+		goto write_failed;
+	mutex_unlock(&aw22xxx->io_lock);
+	release_firmware(fw);
 	pr_info("aw22xxx: %s complete\n", __func__);
+	return 0;
+
+write_failed:
+	mutex_unlock(&aw22xxx->io_lock);
+	release_firmware(fw);
+	pr_err("aw22xxx: configuration write failed\n");
+	return -EIO;
 }
 
 /* Firmware headers contain big-endian fields at unaligned offsets. */
@@ -582,8 +647,9 @@ static int aw22xxx_parse_fw(const struct firmware *fw, u32 fields[4])
 	if (!fw || !fw->data || fw->size < 40)
 		return -EINVAL;
 	data = fw->data;
-	for (i = 2; i + 1 < fw->size; i += 2)
-		checksum += aw22xxx_be16(data + i);
+	/* The controller image stores a byte sum, including an odd final byte. */
+	for (i = 2; i < fw->size; i++)
+		checksum += data[i];
 	if (checksum != aw22xxx_be16(data))
 		return -EINVAL;
 
@@ -597,223 +663,214 @@ static int aw22xxx_parse_fw(const struct firmware *fw, u32 fields[4])
 	return 0;
 }
 
-static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
+/* Flash writes must fail immediately without resetting the controller or retrying. */
+static int aw22xxx_flash_write(struct aw22xxx *aw22xxx, u8 reg, u8 val)
 {
-	struct aw22xxx *aw22xxx = context;
-	u32 fields[4];
-	u32 *fw_buf;
-	u8 val = 0;
+	u8 buf[2] = { reg, val };
 
-	pr_info("aw22xxx: %s\n", __func__);
-	if (aw22xxx_parse_fw(fw, fields)) {
-		pr_err("aw22xxx: invalid firmware header or checksum\n");
-		aw22xxx->container_update_state = 3;
-		release_firmware(fw);
-		return;
-	}
+	return i2c_master_send(aw22xxx->i2c, buf, sizeof(buf)) == sizeof(buf) ? 0 : -EIO;
+}
 
-	fw_buf = kzalloc(16 + fields[0], GFP_KERNEL);
-	if (!fw_buf) {
-		release_firmware(fw);
-		aw22xxx->container_update_state = 3;
-		pr_err("aw22xxx: firmware allocation failed\n");
-		return;
-	}
-	memcpy(fw_buf, fields, sizeof(fields));
-	memcpy(fw_buf + 4, fw->data + 40, fields[0]);
-	release_firmware(fw);
+struct aw22xxx_flash_reg {
+	u8 reg;
+	u8 val;
+};
 
-	pr_info("aw22xxx: starting bootloader precheck\n"); /* +8 */
-	if (aw22xxx_i2c_write(aw22xxx, 1, 85) != 2)
-		goto precheck_failed;
+static int aw22xxx_flash_sequence(struct aw22xxx *aw22xxx,
+				  const struct aw22xxx_flash_reg *seq, size_t count)
+{
+	size_t i;
+
+	for (i = 0; i < count; i++)
+		if (aw22xxx_flash_write(aw22xxx, seq[i].reg, seq[i].val))
+			return -EIO;
+	return 0;
+}
+
+/* io_lock is held for the entire precheck and programming sequence. */
+static int aw22xxx_program_flash_locked(struct aw22xxx *aw22xxx, const u32 *fw_buf)
+{
+	const struct aw22xxx_flash_reg setup[] = {
+		{ 128, 236 }, { 53, 41 }, { 56, fw_buf[3] },
+		{ 34, 0 }, { 33, 0 }, { 32, 3 }, { 48, 3 }, { 35, 0 },
+	};
+	const struct aw22xxx_flash_reg erase2[] = {
+		{ 48, 0 }, { 34, 64 }, { 33, 0 }, { 48, 2 }, { 35, 0 },
+	};
+	const struct aw22xxx_flash_reg erase3[] = {
+		{ 48, 0 }, { 34, 66 }, { 33, 0 }, { 48, 2 }, { 35, 0 },
+	};
+	const struct aw22xxx_flash_reg erase4[] = {
+		{ 48, 0 }, { 34, 68 }, { 33, 0 }, { 48, 2 }, { 35, 0 },
+	};
+	u8 send_buf[129], val = 0, low = 0, high = 0;
+	u32 written = 0;
+
+	if (aw22xxx_flash_write(aw22xxx, 255, 0) ||
+	    aw22xxx_flash_write(aw22xxx, 1, 85))
+		goto failed;
 	usleep_range(2000, 3000);
-
-	if (aw22xxx_i2c_read(aw22xxx, 2, &val) != 1)
-		goto precheck_failed;
-	val |= 1;
-	if (aw22xxx_i2c_write(aw22xxx, 2, val) != 2)
-		goto precheck_failed;
+	if (__aw22xxx_i2c_read(aw22xxx, 2, &val) != 1 ||
+	    aw22xxx_flash_write(aw22xxx, 2, val | 1))
+		goto failed;
 	usleep_range(2000, 3000);
-
-	if (aw22xxx_i2c_read(aw22xxx, 4, &val) != 1)
-		goto precheck_failed;
-	val |= 1;
-	if (aw22xxx_i2c_write(aw22xxx, 4, val) != 2 ||
-	    aw22xxx_i2c_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xFF) != 2 ||
-	    aw22xxx_i2c_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xFF) != 2 ||
-	    aw22xxx_i2c_write(aw22xxx, 36, 7) != 2)
-		goto precheck_failed;
-	usleep_range(5000, 6500);
-
-	if (aw22xxx_i2c_read(aw22xxx, 36, &val) != 1)
-		goto precheck_failed;
-	if (val == 5) {
-		pr_info("aw22xxx: bootloader status ready\n"); /* +9 */
-		u8 check_val1 = 0, check_val2 = 0;
-		if (aw22xxx_i2c_read(aw22xxx, 37, &check_val1) != 1 ||
-		    aw22xxx_i2c_read(aw22xxx, 38, &check_val2) != 1)
-			goto precheck_failed;
-		if ((check_val1 | (check_val2 << 8)) == fw_buf[2]) {
-			pr_info("aw22xxx: fw boot loaded ok\n");
-			if (!aw22xxx->init_flag) {
-				pr_info("aw22xxx: existing firmware accepted\n"); /* +10 */
-				if (aw22xxx_i2c_write(aw22xxx, 36, 0) != 2)
-					goto precheck_failed;
-				kfree(fw_buf);
-				aw22xxx_led_init(aw22xxx);
-				aw22xxx->container_update_state = 2;
-				return;
-			}
-		} else {
-			pr_err("aw22xxx: boot loading check error\n");
-		}
-	} else {
-		pr_err("aw22xxx: boot loader status error: %d\n", val);
-	}
-
-	if (aw22xxx_i2c_write(aw22xxx, 36, 0) != 2)
-		goto precheck_failed;
-	if (!allow_firmware_flash) {
-		pr_warn("aw22xxx: firmware flash disabled; programming skipped\n");
-		aw22xxx->container_update_state = 3;
-		kfree(fw_buf);
-		return;
-	}
-	pr_info("aw22xxx: entering full firmware update\n"); /* +11 */
-	aw22xxx_i2c_write(aw22xxx, 255, 0);
-	aw22xxx_i2c_write(aw22xxx, 1, 85);
-	usleep_range(2000, 3000);
-
-	aw22xxx_i2c_read(aw22xxx, 2, &val);
-	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 2, val);
-	usleep_range(2000, 3000);
-
-	aw22xxx_i2c_read(aw22xxx, 4, &val);
-	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 4, val);
-
-	aw22xxx_i2c_write(aw22xxx, 128, 236);
-	aw22xxx_i2c_write(aw22xxx, 53, 41);
-	aw22xxx_i2c_write(aw22xxx, 56, fw_buf[3]);
-	aw22xxx_i2c_write(aw22xxx, 34, 0);
-	aw22xxx_i2c_write(aw22xxx, 33, 0);
-	aw22xxx_i2c_write(aw22xxx, 32, 3);
-	aw22xxx_i2c_write(aw22xxx, 48, 3);
-	aw22xxx_i2c_write(aw22xxx, 35, 0);
-	pr_info("aw22xxx: flash erase sequence started\n"); /* +12 */
-
+	if (__aw22xxx_i2c_read(aw22xxx, 4, &val) != 1 ||
+	    aw22xxx_flash_write(aw22xxx, 4, val | 1) ||
+	    aw22xxx_flash_sequence(aw22xxx, setup, ARRAY_SIZE(setup)))
+		goto failed;
+	pr_warn("aw22xxx: controller flash erase started\n");
 	if (g_ver_var < 12)
 		msleep(40);
 	else
 		usleep_range(4000, 4500);
 
-	aw22xxx_i2c_write(aw22xxx, 48, 0);
-	aw22xxx_i2c_write(aw22xxx, 34, 64);
-	aw22xxx_i2c_write(aw22xxx, 33, 0);
-	aw22xxx_i2c_write(aw22xxx, 48, 2);
-	aw22xxx_i2c_write(aw22xxx, 35, 0);
+	if (aw22xxx_flash_sequence(aw22xxx, erase2, ARRAY_SIZE(erase2)))
+		goto failed;
 	usleep_range(6000, 6500);
-
-	aw22xxx_i2c_write(aw22xxx, 48, 0);
-	aw22xxx_i2c_write(aw22xxx, 34, 66);
-	aw22xxx_i2c_write(aw22xxx, 33, 0);
-	aw22xxx_i2c_write(aw22xxx, 48, 2);
-	aw22xxx_i2c_write(aw22xxx, 35, 0);
+	if (aw22xxx_flash_sequence(aw22xxx, erase3, ARRAY_SIZE(erase3)))
+		goto failed;
 	usleep_range(6000, 6500);
-
-	aw22xxx_i2c_write(aw22xxx, 48, 0);
-	aw22xxx_i2c_write(aw22xxx, 34, 68);
-	aw22xxx_i2c_write(aw22xxx, 33, 0);
-	aw22xxx_i2c_write(aw22xxx, 48, 2);
-	aw22xxx_i2c_write(aw22xxx, 35, 0);
+	if (aw22xxx_flash_sequence(aw22xxx, erase4, ARRAY_SIZE(erase4)))
+		goto failed;
 	usleep_range(6000, 6500);
+	if (aw22xxx_flash_write(aw22xxx, 48, 0) ||
+	    aw22xxx_flash_write(aw22xxx, 32, 0) ||
+	    aw22xxx_flash_write(aw22xxx, 32, 3))
+		goto failed;
 
-	aw22xxx_i2c_write(aw22xxx, 48, 0);
-	aw22xxx_i2c_write(aw22xxx, 32, 0);
-	aw22xxx_i2c_write(aw22xxx, 32, 3);
+	while (written < fw_buf[0]) {
+		u32 chunk = min_t(u32, fw_buf[0] - written, 128);
 
-	if (fw_buf[0]) {
-		u32 written = 0;
-		pr_info("aw22xxx: programming firmware payload\n"); /* +13 */
-		#pragma clang loop unroll(disable)
-		do {
-			u32 chunk;
-			u8 *send_buf;
-			aw22xxx_i2c_write(aw22xxx, 34, (written >> 8) & 0xFF);
-			aw22xxx_i2c_write(aw22xxx, 33, written & 0xFF);
-			aw22xxx_i2c_write(aw22xxx, 17, 1);
-			aw22xxx_i2c_write(aw22xxx, 48, 4);
-
-			chunk = fw_buf[0] - written;
-			if (chunk >= 128)
-				chunk = 128;
-
-			send_buf = kmalloc(chunk + 1, GFP_KERNEL);
-			if (send_buf) {
-				pr_info("aw22xxx: sending firmware chunk\n"); /* +14 */
-				send_buf[0] = 35; // register 35
-				memcpy(send_buf + 1, (u8 *)(fw_buf + 4) + written, chunk);
-				if (i2c_master_send(aw22xxx->i2c, send_buf, chunk + 1) < 0) {
-					pr_err("aw22xxx: firmware writes block send error\n");
-				}
-				kfree(send_buf);
-			}
-			aw22xxx_i2c_write(aw22xxx, 17, 0);
-			aw22xxx_i2c_write(aw22xxx, 48, 0);
-			written += chunk;
-		} while (written < fw_buf[0]);
+		if (aw22xxx_flash_write(aw22xxx, 34, (written >> 8) & 0xff) ||
+		    aw22xxx_flash_write(aw22xxx, 33, written & 0xff) ||
+		    aw22xxx_flash_write(aw22xxx, 17, 1) ||
+		    aw22xxx_flash_write(aw22xxx, 48, 4))
+			goto failed;
+		send_buf[0] = 35;
+		memcpy(send_buf + 1, (const u8 *)(fw_buf + 4) + written, chunk);
+		if (i2c_master_send(aw22xxx->i2c, send_buf, chunk + 1) != chunk + 1)
+			goto failed;
+		if (aw22xxx_flash_write(aw22xxx, 17, 0) ||
+		    aw22xxx_flash_write(aw22xxx, 48, 0))
+			goto failed;
+		written += chunk;
 	}
 
-	aw22xxx_i2c_write(aw22xxx, 32, 0);
-	aw22xxx_i2c_write(aw22xxx, 1, 85);
+	if (aw22xxx_flash_write(aw22xxx, 32, 0) ||
+	    aw22xxx_flash_write(aw22xxx, 1, 85))
+		goto failed;
 	usleep_range(2000, 3000);
-
-	aw22xxx_i2c_read(aw22xxx, 2, &val);
-	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 2, val);
+	if (__aw22xxx_i2c_read(aw22xxx, 2, &val) != 1 ||
+	    aw22xxx_flash_write(aw22xxx, 2, val | 1))
+		goto failed;
 	usleep_range(2000, 3000);
-
-	aw22xxx_i2c_read(aw22xxx, 4, &val);
-	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 4, val);
-
-	aw22xxx_i2c_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xFF);
-	aw22xxx_i2c_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xFF);
-	aw22xxx_i2c_write(aw22xxx, 36, 7);
+	if (__aw22xxx_i2c_read(aw22xxx, 4, &val) != 1 ||
+	    aw22xxx_flash_write(aw22xxx, 4, val | 1) ||
+	    aw22xxx_flash_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xff) ||
+	    aw22xxx_flash_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xff) ||
+	    aw22xxx_flash_write(aw22xxx, 36, 7))
+		goto failed;
 	usleep_range(5000, 6500);
-	pr_info("aw22xxx: verifying programmed firmware\n"); /* +15 */
+	if (__aw22xxx_i2c_read(aw22xxx, 36, &val) != 1 || val != 5 ||
+	    __aw22xxx_i2c_read(aw22xxx, 37, &low) != 1 ||
+	    __aw22xxx_i2c_read(aw22xxx, 38, &high) != 1 ||
+	    (low | (high << 8)) != fw_buf[2] ||
+	    aw22xxx_flash_write(aw22xxx, 36, 0))
+		goto failed;
+	return 0;
 
-	aw22xxx_i2c_read(aw22xxx, 36, &val);
-	if (val == 5) {
-		u8 check_val1 = 0, check_val2 = 0;
-		aw22xxx_i2c_read(aw22xxx, 37, &check_val1);
-		aw22xxx_i2c_read(aw22xxx, 38, &check_val2);
-		if ((check_val1 | (check_val2 << 8)) != fw_buf[2]) {
-			pr_err("aw22xxx: container boot verify error\n");
-			aw22xxx->container_update_state = 3;
-		} else {
-			pr_info("aw22xxx: container boot verify success\n");
-			aw22xxx->container_update_state = 2;
-		}
-	} else {
-		pr_err("aw22xxx: container boot verify failed state: %d\n", val);
+failed:
+	/* Best effort to leave programming mode; flash may already be partial. */
+	aw22xxx_flash_write(aw22xxx, 48, 0);
+	aw22xxx_flash_write(aw22xxx, 17, 0);
+	aw22xxx_flash_write(aw22xxx, 32, 0);
+	aw22xxx_flash_write(aw22xxx, 36, 0);
+	pr_err("aw22xxx: flash failed; controller contents may be incomplete\n");
+	return -EIO;
+}
+
+static bool aw22xxx_fw_loaded_locked(const struct firmware *fw, struct aw22xxx *aw22xxx)
+{
+	u32 fields[4], *fw_buf;
+	u8 val = 0, low = 0, high = 0;
+	bool ready = false;
+
+	if (aw22xxx_parse_fw(fw, fields)) {
+		pr_err("aw22xxx: invalid firmware header or checksum\n");
 		aw22xxx->container_update_state = 3;
+		release_firmware(fw);
+		return false;
 	}
+	fw_buf = kzalloc(16 + fields[0], GFP_KERNEL);
+	if (!fw_buf) {
+		release_firmware(fw);
+		aw22xxx->container_update_state = 3;
+		return false;
+	}
+	memcpy(fw_buf, fields, sizeof(fields));
+	memcpy(fw_buf + 4, fw->data + 40, fields[0]);
+	release_firmware(fw);
 
-	aw22xxx_i2c_write(aw22xxx, 36, 0);
+	if (__aw22xxx_i2c_write(aw22xxx, 1, 85) != 2)
+		goto precheck_failed;
+	usleep_range(2000, 3000);
+	if (__aw22xxx_i2c_read(aw22xxx, 2, &val) != 1 ||
+	    __aw22xxx_i2c_write(aw22xxx, 2, val | 1) != 2)
+		goto precheck_failed;
+	usleep_range(2000, 3000);
+	if (__aw22xxx_i2c_read(aw22xxx, 4, &val) != 1 ||
+	    __aw22xxx_i2c_write(aw22xxx, 4, val | 1) != 2 ||
+	    __aw22xxx_i2c_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xff) != 2 ||
+	    __aw22xxx_i2c_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xff) != 2 ||
+	    __aw22xxx_i2c_write(aw22xxx, 36, 7) != 2)
+		goto precheck_failed;
+	usleep_range(5000, 6500);
+	if (__aw22xxx_i2c_read(aw22xxx, 36, &val) != 1)
+		goto precheck_failed;
+	if (val != 5) {
+		pr_err("aw22xxx: unexpected bootloader status %u; programming skipped\n", val);
+		__aw22xxx_i2c_write(aw22xxx, 36, 0);
+		aw22xxx->container_update_state = 3;
+		kfree(fw_buf);
+		return false;
+	}
+	if (__aw22xxx_i2c_read(aw22xxx, 37, &low) != 1 ||
+	    __aw22xxx_i2c_read(aw22xxx, 38, &high) != 1)
+		goto precheck_failed;
+	ready = (low | (high << 8)) == fw_buf[2] && !aw22xxx->init_flag;
+	if (__aw22xxx_i2c_write(aw22xxx, 36, 0) != 2)
+		goto precheck_failed;
+	if (!ready) {
+		if (!allow_firmware_flash) {
+			pr_warn("aw22xxx: firmware flash disabled; programming skipped\n");
+		} else {
+			ready = !aw22xxx_program_flash_locked(aw22xxx, fw_buf);
+		}
+	}
+	aw22xxx->container_update_state = ready ? 2 : 3;
+	if (ready)
+		aw22xxx->init_flag = 0;
 	kfree(fw_buf);
-	aw22xxx->init_flag = 0;
-	aw22xxx_led_init(aw22xxx);
-	pr_info("aw22xxx: firmware update complete\n"); /* +16 */
-	pr_info("aw22xxx: firmware callback leaving\n");
-	return;
+	return ready;
 
 precheck_failed:
 	pr_err("aw22xxx: firmware precheck I/O failed; programming skipped\n");
-	aw22xxx_i2c_write(aw22xxx, 36, 0);
+	__aw22xxx_i2c_write(aw22xxx, 36, 0);
 	aw22xxx->container_update_state = 3;
 	kfree(fw_buf);
+	return false;
+}
+
+static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
+{
+	struct aw22xxx *aw22xxx = context;
+	bool ready;
+
+	mutex_lock(&aw22xxx->io_lock);
+	ready = aw22xxx_fw_loaded_locked(fw, aw22xxx);
+	mutex_unlock(&aw22xxx->io_lock);
+	if (ready)
+		aw22xxx_led_init(aw22xxx);
 }
 
 static noinline int aw22xxx_cfg_update_wait_from_dyn_name(struct aw22xxx *aw22xxx)
@@ -845,7 +902,9 @@ static noinline int aw22xxx_cfg_update_wait_from_dyn_name(struct aw22xxx *aw22xx
 	if (ret)
 		goto error;
 
-	aw22xxx_cfg_loaded(fw, aw22xxx);
+	ret = aw22xxx_cfg_loaded(fw, aw22xxx);
+	if (ret)
+		goto error;
 	msleep(20);
 	return 0;
 
@@ -886,9 +945,6 @@ static noinline void aw22xxx_cfg_recover_update_wait(struct aw22xxx *aw22xxx)
 {
 	const struct firmware *fw = NULL;
 	const char *name;
-	size_t offset;
-	u8 page = 0;
-	u8 imax_code;
 	int ret;
 
 	pr_info("aw22xxx: %s\n", __func__); /* 1 */
@@ -933,34 +989,10 @@ static noinline void aw22xxx_cfg_recover_update_wait(struct aw22xxx *aw22xxx)
 		release_firmware(fw);
 		return;
 	}
-	pr_info("aw22xxx: recover firmware size=%zu\n", fw->size); /* 11 */
-	for (offset = 0; offset + 1 < fw->size; offset += 2) {
-		u8 reg = fw->data[offset];
-		u8 val = fw->data[offset + 1];
-
-		if (reg == 255)
-			page = val;
-		if (aw22xxx->cfg_custom_en == 1 || page != 1) {
-			aw22xxx_i2c_write(aw22xxx, reg, val);
-		} else {
-			int reg_offset = reg - 16;
-
-			if (reg_offset >= 0 && reg_offset < 27) {
-				int led = reg_offset / 3;
-				int channel = reg_offset % 3;
-
-				val = (aw22xxx->rgb_val[led] >> (16 - channel * 8)) & 0xff;
-			}
-			aw22xxx_i2c_write(aw22xxx, reg, val);
-		}
-		if (page == 0 && reg == 2 && (val & 1))
-			usleep_range(2000, 2500);
-	}
-	release_firmware(fw);
-	if (aw22xxx->imax < ARRAY_SIZE(aw22xxx_imax_code)) {
-		imax_code = min_t(u8, aw22xxx_imax_code[aw22xxx->imax], 15);
-		aw22xxx_i2c_write(aw22xxx, 255, 0);
-		aw22xxx_i2c_write(aw22xxx, 11, imax_code);
+	ret = aw22xxx_cfg_loaded(fw, aw22xxx);
+	if (ret) {
+		pr_err("aw22xxx: recovery configuration failed: %d\n", ret);
+		return;
 	}
 	aw22xxx->task_irq++;
 	pr_info("aw22xxx: %s complete\n", __func__); /* 12 */
@@ -1409,8 +1441,10 @@ static ssize_t aw22xxx_hwen_store(struct device *dev, struct device_attribute *a
 		if (aw22xxx->reset_gpio & 0x80000000) {
 			dev_err(aw22xxx->dev, "aw22xxx_hw_off failed\n");
 		} else {
+			mutex_lock(&aw22xxx->io_lock);
 			gpiod_set_raw_value_cansleep(gpio_to_desc(aw22xxx->reset_gpio), 0);
 			usleep_range(1000, 1500);
+			mutex_unlock(&aw22xxx->io_lock);
 		}
 	}
 	return count;
@@ -1544,6 +1578,9 @@ static ssize_t aw22xxx_reg_store(struct device *dev, struct device_attribute *at
 	struct aw22xxx *aw22xxx = container_of(cdev, struct aw22xxx, cdev);
 	u32 reg = 0, val = 0;
 
+	/* Raw writes can bypass the dedicated flash programming path. */
+	if (!allow_firmware_flash)
+		return -EPERM;
 	if (sscanf(buf, "%x %x", &reg, &val) != 2 || reg >= 256) {
 		pr_err("aw22xxx: %s invalid register request\n", __func__);
 		return -EINVAL;
@@ -1899,6 +1936,7 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 
 	mutex_init(&aw22xxx->cfg_lock);
 	mutex_init(&aw22xxx->play_lock);
+	mutex_init(&aw22xxx->io_lock);
 	aw22xxx_async_init(aw22xxx);
 	aw22xxx->cfg_custom_en = 1;
 

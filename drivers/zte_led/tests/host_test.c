@@ -1,5 +1,6 @@
 #define ZTE_LED_HOST_TEST
 #include "../zte_led.c"
+#include <dirent.h>
 
 #ifdef ZTE_LED_THREADED_TEST
 #include <pthread.h>
@@ -7,6 +8,22 @@ static pthread_mutex_t race_lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t race_cond = PTHREAD_COND_INITIALIZER;
 static struct work_struct *race_work;
 static bool request_entered, cancel_entered, request_released, worker_done, removed;
+static struct mutex *race_io_lock;
+static bool watch_io_lock, flash_bus_entered, flash_bus_released, io_done, reset_done;
+static int io_attempted;
+
+void host_mutex_lock(struct mutex *lock)
+{
+	if (lock == race_io_lock) {
+		pthread_mutex_lock(&race_lock);
+		if (watch_io_lock) {
+			io_attempted++;
+			pthread_cond_broadcast(&race_cond);
+		}
+		pthread_mutex_unlock(&race_lock);
+	}
+	pthread_mutex_lock(&lock->native);
+}
 #endif
 
 struct host_state {
@@ -25,6 +42,11 @@ struct host_state {
 	int zlog_unregisters;
 	int flash_erase_commands;
 	int boot_status_override;
+	int block_writes;
+	int short_block_write;
+	int fail_flash_register;
+	int fail_flash_register_enabled;
+	int checksum_after_erase;
 	int scheduled_work;
 	int gpio_requests;
 	int irq_requests;
@@ -109,6 +131,26 @@ int i2c_master_send(struct i2c_client *client, const void *buffer, int count)
 {
 	const u8 *bytes = buffer;
 	(void)client;
+#ifdef ZTE_LED_THREADED_TEST
+	if (race_io_lock && count > 2 && bytes[0] == 35) {
+		pthread_mutex_lock(&race_lock);
+		flash_bus_entered = true;
+		pthread_cond_broadcast(&race_cond);
+		while (!flash_bus_released)
+			pthread_cond_wait(&race_cond, &race_lock);
+		pthread_mutex_unlock(&race_lock);
+	}
+#endif
+	if (count == 2 && host.fail_flash_register_enabled &&
+	    bytes[0] == host.fail_flash_register) {
+		host.fail_flash_register_enabled = 0;
+		return -EIO;
+	}
+	if (count > 2 && bytes[0] == 35) {
+		host.block_writes++;
+		if (host.short_block_write == host.block_writes)
+			return count - 1;
+	}
 	if (host.send_failures > 0) {
 		host.send_failures--;
 		return -EIO;
@@ -129,9 +171,16 @@ int i2c_master_recv(struct i2c_client *client, void *buffer, int count)
 		host.recv_failures--;
 		return -EIO;
 	}
-	if (count > 0)
-		((u8 *)buffer)[0] = host.boot_status_override && host.last_reg == 36
-			? 5 : host.registers[host.last_reg & 0xff];
+	if (count > 0) {
+		if (host.boot_status_override && host.last_reg == 36)
+			((u8 *)buffer)[0] = 5;
+		else if (host.checksum_after_erase && host.flash_erase_commands &&
+			 (host.last_reg == 37 || host.last_reg == 38))
+			((u8 *)buffer)[0] = host.last_reg == 37
+				? host.checksum_after_erase & 0xff : host.checksum_after_erase >> 8;
+		else
+			((u8 *)buffer)[0] = host.registers[host.last_reg & 0xff];
+	}
 	return count;
 }
 
@@ -422,6 +471,7 @@ static void init_aw(struct aw22xxx *aw, struct i2c_client *client)
 	host_led_device.kobj.dev = &host_led_device;
 	mutex_init(&aw->cfg_lock);
 	mutex_init(&aw->play_lock);
+	mutex_init(&aw->io_lock);
 	aw22xxx_async_init(aw);
 }
 
@@ -479,8 +529,8 @@ static void set_test_fw_checksum(u8 *data, size_t size)
 	u16 sum = 0;
 	size_t i;
 
-	for (i = 2; i + 1 < size; i += 2)
-		sum += aw22xxx_be16(data + i);
+	for (i = 2; i < size; i++)
+		sum += data[i];
 	data[0] = sum >> 8;
 	data[1] = sum & 0xff;
 }
@@ -493,6 +543,7 @@ static void test_firmware_bounds(void)
 	u32 fields[4];
 
 	host_reset();
+	mutex_init(&aw.io_lock);
 	CHECK(aw22xxx_parse_fw(NULL, fields) == -EINVAL);
 	fw.size = 1;
 	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
@@ -527,6 +578,123 @@ static void test_firmware_bounds(void)
 	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
 }
 
+/* Optional local vendor image validation. The image is never written or embedded. */
+static void test_external_firmware(void)
+{
+	const char *path = getenv("ZTE_LED_FIRMWARE_FILE");
+	struct firmware fw;
+	u8 *data;
+	u32 fields[4];
+	long size;
+	FILE *file;
+
+	if (!path)
+		return;
+	file = fopen(path, "rb");
+	CHECK(file != NULL);
+	if (!file)
+		return;
+	if (fseek(file, 0, SEEK_END) || (size = ftell(file)) < 40 ||
+	    size > 16 * 1024 * 1024 || fseek(file, 0, SEEK_SET)) {
+		CHECK(false);
+		fclose(file);
+		return;
+	}
+	data = malloc(size);
+	CHECK(data != NULL);
+	if (!data) {
+		fclose(file);
+		return;
+	}
+	if (fread(data, 1, size, file) != (size_t)size) {
+		CHECK(false);
+		fclose(file);
+		free(data);
+		return;
+	}
+	fclose(file);
+	fw.data = data;
+	fw.size = size;
+	CHECK(aw22xxx_parse_fw(&fw, fields) == 0);
+	data[size - 1] ^= 1;
+	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
+	free(data);
+}
+
+static void test_configuration_policy(void)
+{
+	u8 normal[] = { 255, 0, 2, 1, 4, 3, 11, 7 };
+	u8 unsafe[] = { 255, 0, 2, 1, 48, 3 };
+	struct firmware fw = { sizeof(normal), normal };
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+
+	host_reset();
+	init_aw(&aw, &client);
+	allow_firmware_flash = false;
+	CHECK(aw22xxx_cfg_valid(&fw));
+	CHECK(aw22xxx_cfg_loaded(&fw, &aw) == 0);
+	fw.data = unsafe;
+	fw.size = sizeof(unsafe);
+	CHECK(!aw22xxx_cfg_valid(&fw));
+	host.registers[2] = 0x55;
+	CHECK(aw22xxx_cfg_loaded(&fw, &aw) == -EINVAL);
+	CHECK(host.registers[2] == 0x55 && host.flash_erase_commands == 0);
+	fw.size--;
+	CHECK(!aw22xxx_cfg_valid(&fw));
+}
+
+static void test_external_configurations(void)
+{
+	const char *path = getenv("ZTE_LED_CONFIG_DIR");
+	struct dirent *entry;
+	DIR *dir;
+	int count = 0;
+
+	if (!path)
+		return;
+	dir = opendir(path);
+	CHECK(dir != NULL);
+	if (!dir)
+		return;
+	while ((entry = readdir(dir))) {
+		char name[4096];
+		struct firmware fw;
+		u8 *data;
+		long size;
+		FILE *file;
+		if (entry->d_name[0] == '.' || !strcmp(entry->d_name, "aw22xxx_fw.bin"))
+			continue;
+		if (snprintf(name, sizeof(name), "%s/%s", path, entry->d_name) >= (int)sizeof(name)) {
+			CHECK(false);
+			continue;
+		}
+		file = fopen(name, "rb");
+		if (!file) { CHECK(false); continue; }
+		if (fseek(file, 0, SEEK_END) || (size = ftell(file)) < 2 ||
+		    size > 1024 * 1024 || fseek(file, 0, SEEK_SET)) {
+			CHECK(false);
+			fclose(file);
+			continue;
+		}
+		data = malloc(size);
+		if (!data) { CHECK(false); fclose(file); continue; }
+		if (fread(data, 1, size, file) != (size_t)size) {
+			CHECK(false);
+		} else {
+			fw.data = data;
+			fw.size = size;
+			CHECK(aw22xxx_cfg_valid(&fw));
+			count++;
+		}
+		free(data);
+		fclose(file);
+	}
+	closedir(dir);
+	CHECK(count > 0);
+}
+
 static void test_flash_policy(void)
 {
 	u8 data[44] = { 0 };
@@ -542,11 +710,16 @@ static void test_flash_policy(void)
 	data[39] = 4;
 	set_test_fw_checksum(data, sizeof(data));
 	allow_firmware_flash = false;
+	/* Unexpected bootloader status must never trigger an erase. */
+	allow_firmware_flash = true;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
+	host.boot_status_override = 1;
+	allow_firmware_flash = false;
 	aw22xxx_fw_loaded(&fw, &aw);
 	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
 
 	/* A matching controller is accepted without erasing it. */
-	host.boot_status_override = 1;
 	host.registers[37] = 0xcd;
 	host.registers[38] = 0xab;
 	host.firmware = &fw;
@@ -555,15 +728,47 @@ static void test_flash_policy(void)
 	CHECK(aw.container_update_state == 2 && host.flash_erase_commands == 0);
 
 	/* Bus errors must stop programming even with the test opt-in set. */
-	host.boot_status_override = 0;
+	host.registers[37] = 0;
+	host.registers[38] = 0;
 	allow_firmware_flash = true;
 	host.send_failures = 2;
 	aw22xxx_fw_loaded(&fw, &aw);
 	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
 
-	/* Exercise the explicit opt-in only against the simulated I2C bus. */
+	/* A failed flash setup write stops the sequence before erase. */
+	host.fail_flash_register = 128;
+	host.fail_flash_register_enabled = 1;
 	aw22xxx_fw_loaded(&fw, &aw);
-	CHECK(host.flash_erase_commands > 0);
+	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
+
+	/* Exercise the explicit opt-in only against the simulated I2C bus. */
+	host.checksum_after_erase = 0xabcd;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 2 && host.flash_erase_commands > 0);
+	allow_firmware_flash = false;
+}
+
+static void test_flash_partial_transfer(void)
+{
+	u8 data[300] = { 0 };
+	struct firmware fw = { sizeof(data), data };
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+
+	host_reset();
+	init_aw(&aw, &client);
+	data[34] = 0xab;
+	data[35] = 0xcd;
+	data[38] = 1;
+	data[39] = 4;
+	set_test_fw_checksum(data, sizeof(data));
+	host.boot_status_override = 1;
+	host.short_block_write = 2;
+	allow_firmware_flash = true;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3 && host.flash_erase_commands > 0);
+	CHECK(host.block_writes == 2);
 	allow_firmware_flash = false;
 }
 
@@ -600,6 +805,7 @@ static void test_firmware_and_configuration(void)
 
 	host_reset();
 	init_aw(&aw, &client);
+	allow_firmware_flash = true;
 	CHECK(aw22xxx_get_fwname(4) == 0 && !strcmp(aw22xxx_dyn_name, "lamps_init.bin"));
 	CHECK(aw22xxx_get_fwname(0x01002003) == 0);
 	CHECK(aw22xxx_get_fwname(0x02002003) == 0);
@@ -630,6 +836,7 @@ static void test_firmware_and_configuration(void)
 	host.firmware = &cfg_fw;
 	aw22xxx_cfg_recover_update_wait(&aw);
 	CHECK(aw.task_irq == 1);
+	allow_firmware_flash = false;
 }
 
 static void test_work_timer_and_pattern(void)
@@ -696,7 +903,10 @@ static void test_sysfs_and_proc(void)
 	write_idx = 0;
 	CHECK(aw22xxx_para_store(&host_led_device, NULL, values, strlen(values)) == (ssize_t)strlen(values));
 	CHECK(aw22xxx_para_show(&host_led_device, NULL, buffer) > 0);
+	CHECK(aw22xxx_reg_store(&host_led_device, NULL, "20 aa", 5) == -EPERM);
+	allow_firmware_flash = true;
 	CHECK(aw22xxx_reg_store(&host_led_device, NULL, "20 aa", 5) == 5);
+	allow_firmware_flash = false;
 	CHECK(aw22xxx_reg_show(&host_led_device, NULL, buffer) > 0);
 	CHECK(aw22xxx_rgb_store(&host_led_device, NULL, "2 112233", 8) == 8);
 	CHECK(aw22xxx_rgb_show(&host_led_device, NULL, buffer) > 0);
@@ -831,13 +1041,98 @@ static void test_remove_waits_for_firmware(void)
 	CHECK(removed && worker_done && aw.container_update_state == 3);
 	race_work = NULL;
 }
+
+struct flash_thread_args {
+	struct aw22xxx *aw;
+	const struct firmware *fw;
+};
+
+static void *run_flash(void *data)
+{
+	struct flash_thread_args *args = data;
+
+	aw22xxx_fw_loaded(args->fw, args->aw);
+	return NULL;
+}
+
+static void *run_competing_write(void *data)
+{
+	aw22xxx_i2c_write(data, 0x60, 0x7a);
+	pthread_mutex_lock(&race_lock);
+	io_done = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	return NULL;
+}
+
+static void *run_competing_reset(void *data)
+{
+	aw22xxx_hw_reset(data);
+	pthread_mutex_lock(&race_lock);
+	reset_done = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	return NULL;
+}
+
+static void test_flash_excludes_other_io(void)
+{
+	u8 data[44] = { 0 };
+	struct firmware fw = { sizeof(data), data };
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+	struct flash_thread_args args = { &aw, &fw };
+	pthread_t flash, writer, resetter;
+
+	host_reset();
+	init_aw(&aw, &client);
+	data[34] = 0xab;
+	data[35] = 0xcd;
+	data[39] = 4;
+	set_test_fw_checksum(data, sizeof(data));
+	host.boot_status_override = 1;
+	host.checksum_after_erase = 0xabcd;
+	allow_firmware_flash = true;
+	race_io_lock = &aw.io_lock;
+	if (pthread_create(&flash, NULL, run_flash, &args))
+		abort();
+	pthread_mutex_lock(&race_lock);
+	while (!flash_bus_entered)
+		pthread_cond_wait(&race_cond, &race_lock);
+	watch_io_lock = true;
+	pthread_mutex_unlock(&race_lock);
+	if (pthread_create(&writer, NULL, run_competing_write, &aw))
+		abort();
+	if (pthread_create(&resetter, NULL, run_competing_reset, &aw))
+		abort();
+	pthread_mutex_lock(&race_lock);
+	while (io_attempted < 2)
+		pthread_cond_wait(&race_cond, &race_lock);
+	CHECK(!io_done && !reset_done);
+	flash_bus_released = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	pthread_join(flash, NULL);
+	pthread_join(writer, NULL);
+	pthread_join(resetter, NULL);
+	CHECK(io_done && reset_done && aw.container_update_state == 2);
+	CHECK(host.registers[0x60] == 0x7a);
+	race_io_lock = NULL;
+	watch_io_lock = false;
+	allow_firmware_flash = false;
+}
 #endif
 
 int main(void)
 {
 	test_i2c_hardware_irq();
 	test_firmware_bounds();
+	test_external_firmware();
+	test_configuration_policy();
+	test_external_configurations();
 	test_flash_policy();
+	test_flash_partial_transfer();
 	test_parameter_page_limit();
 	test_firmware_and_configuration();
 	test_work_timer_and_pattern();
@@ -846,6 +1141,7 @@ int main(void)
 	test_play_shutdown();
 #ifdef ZTE_LED_THREADED_TEST
 	test_remove_waits_for_firmware();
+	test_flash_excludes_other_io();
 #endif
 	if (host.failures)
 		return 1;

@@ -9,6 +9,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef ZTE_LED_THREADED_TEST
+#include <pthread.h>
+#endif
 
 typedef uint8_t u8;
 typedef uint16_t u16;
@@ -113,7 +116,11 @@ struct hrtimer {
 	u8 reserved[52];
 };
 static_assert(sizeof(struct hrtimer) == 0x40);
+#ifdef ZTE_LED_THREADED_TEST
+struct mutex { pthread_mutex_t native; u8 reserved[0x30 - sizeof(pthread_mutex_t)]; };
+#else
 struct mutex { unsigned int locked; u8 reserved[44]; };
+#endif
 static_assert(sizeof(struct mutex) == 0x30);
 struct pinctrl { int marker; };
 struct pinctrl_state { int marker; };
@@ -268,9 +275,16 @@ void zlog_client_notify(void *client, u32 event);
 #define kfree(pointer) host_kfree(pointer)
 #define dev_get_drvdata(device) ((device)->driver_data)
 #define dev_set_drvdata(device, data) ((device)->driver_data = (data))
+#ifdef ZTE_LED_THREADED_TEST
+void host_mutex_lock(struct mutex *lock);
+#define mutex_init(lock) pthread_mutex_init(&(lock)->native, NULL)
+#define mutex_lock(lock) host_mutex_lock(lock)
+#define mutex_unlock(lock) pthread_mutex_unlock(&(lock)->native)
+#else
 #define mutex_init(lock) do { (lock)->locked = 0; } while (0)
 #define mutex_lock(lock) do { (lock)->locked++; } while (0)
 #define mutex_unlock(lock) do { (lock)->locked--; } while (0)
+#endif
 #define INIT_WORK(work, callback) do { (work)->func = (callback); (work)->pending = 0; } while (0)
 #define __fortify_panic(write, available, wanted) \
 	host_fortify_panic((write), (available), (wanted))

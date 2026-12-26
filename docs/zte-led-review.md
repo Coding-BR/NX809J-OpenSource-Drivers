@@ -1,48 +1,44 @@
-# zte_led · Encerramento e firmware / Shutdown and firmware
+# zte_led · Auditoria de firmware / Firmware audit
 
-[Dados / Data](../validation/zte-led-review.json) · [Fonte / Source](../drivers/zte_led/) · [Certificado público / Public certificate](../certificates/coding-br-zte-led.pem)
+[Dados / Data](../validation/zte-led-review.json) · [Firmware](../validation/zte-led-firmware-audit.json) · [Traces](../validation/zte-led-flash-trace.json) · [Fonte / Source](../drivers/zte_led/) · [Certificado / Certificate](../certificates/coding-br-zte-led.pem)
 
 ## Português
 
-**Estado: candidato experimental revisado e assinado localmente. Sem instalação ou teste físico.** O módulo controla o LED RGB Awinic AW22XXX por I²C. O painel registra o estado observado no aparelho separadamente.
+**Estado: candidato experimental compilado e assinado localmente. Sem instalação ou teste físico.** O módulo controla o LED RGB Awinic AW22XXX por I²C. O painel mostra separadamente o estado observado no aparelho.
 
-### Alterações
+### Resultados
 
-- A remoção retira as interfaces proc/sysfs e a classe LED, libera a IRQ quando solicitada, cancela o temporizador, encerra a thread de padrões e aguarda os cinco trabalhos antes de liberar o cliente zlog e a estrutura.
-- As solicitações de firmware agora são síncronas dentro dos trabalhos. Assim, `cancel_work_sync` aguarda também o processamento do firmware. O encerramento pode esperar pelo tempo limite do carregador de firmware.
-- Os trabalhos e o temporizador são inicializados antes da exposição das interfaces. A limpeza também cobre falhas posteriores no probe. Os nomes fixos de configuração passaram a ser constantes, eliminando sua alocação e seu vazamento.
-- O caminho de programação da memória do controlador exige a opção de carga `allow_firmware_flash=1`, desativada por padrão. Falhas de I²C na pré-verificação impedem a programação. A pré-verificação ainda altera registradores voláteis do controlador.
+- A desmontagem do módulo original mostrou uma soma de bytes para o checksum do firmware. Corrigimos o cálculo, inclusive para tamanhos ímpares. O arquivo real do aparelho passou no parser C e na verificação do cabeçalho.
+- Foram lidos 159 arquivos de configuração do aparelho por ADB. Todos usam pares de bytes, seleção de página 0 e os registradores 2, 4, 5, 6, 9, 11 e 12. A auditoria não encontrou os registradores de controle de flash identificados na sequência de programação. Essa análise de registradores é heurística.
+- Por padrão, a programação de flash e a escrita direta pelo atributo `reg` ficam bloqueadas. Configurações fora das páginas e registradores observados são rejeitadas antes de qualquer escrita. A opção de carga `allow_firmware_flash=1` libera esses caminhos experimentais.
+- A programação verifica cada transferência, interrompe no primeiro erro ou envio parcial e tenta sair do modo de programação. Uma falha após o apagamento pode deixar o controlador incompleto.
+- Um mutex protege toda a pré-verificação e a programação contra acessos I²C e resets concorrentes. A aplicação de cada configuração também mantém o mutex durante a sequência. O encerramento cancela o timer, a thread e os trabalhos antes da liberação.
+- Seis tamanhos de payload produziram tráfego I²C simulado idêntico ao candidato anterior `aede717` no caminho de sucesso. Testes de falha cobrem status inesperado, erro de barramento e transferência parcial. Testes com pthreads verificam a exclusão de escrita e reset durante a programação simulada.
 
-### Evidências e limites
+### Limites
 
-A compilação ARM64 passou. Dos 62 símbolos importados pelo original, 61 permanecem com CRC igual na tabela diagnóstica. `request_firmware_nowait` foi substituído por `request_firmware`. Os novos símbolos incluem os de cancelamento, thread e zlog. O CRC de `zlog_unregister_client` também aparece em módulos originais coletados. A tabela diagnóstica inclui a ponte zlog. A tabela completa do fabricante e `vmlinux` não estão disponíveis. O compilador e o `vermagic` diferem do original.
+O build ARM64 e a assinatura CMS local passaram. Dos 62 imports originais, 61 mantêm os CRCs na tabela diagnóstica. `request_firmware_nowait` foi substituído por `request_firmware`. A tabela completa do fabricante e `vmlinux` estão indisponíveis. O compilador e o `vermagic` diferem. A confiança da assinatura pelo kernel não foi demonstrada.
 
-Os testes locais passaram com ASan e UBSan, incluindo erros de I²C, bloqueio da gravação, pré-verificação compatível, falha de probe e parada da thread. Um teste com pthreads simula uma solicitação bloqueada e verifica que a limpeza aguarda o trabalho. Esse teste usa implementações simuladas das primitivas do kernel. A suíte do projeto passou em 14 candidatos; `zte_tpd` continua sem suíte.
-
-A assinatura CMS foi verificada com o certificado público Coding-BR. A confiança pelo kernel não foi demonstrada. A chave privada fica fora do repositório em `~/.local/share/nx809j/keys/zte_led/`.
-
-**Ainda não está pronto para instalação.** O caminho de gravação opcional ainda precisa de auditoria de erros durante a programação e de exclusão mútua com outros acessos I²C. A interface de registradores e os arquivos de configuração também podem escrever no controlador. O bloqueio padrão cobre o caminho dedicado de flash, sem garantir bloqueio de toda escrita. Faltam testes no kernel real, nos ciclos de vínculo e desvínculo, suspensão e no LED físico.
+Os testes usam I²C e primitivas do kernel simulados. Ainda faltam validar geometria de flash, recuperação após falha, vinculação/desvinculação, suspensão e o LED físico. Sequências comuns de controle fora da configuração ainda podem intercalar operações entre transações individuais. **Não instalar o candidato nem habilitar a gravação no aparelho sem autorização específica.** Os arquivos de firmware coletados em modo somente leitura permanecem locais e não foram publicados.
 
 ## English
 
-**Status: experimental candidate reviewed and signed locally. No installation or physical test.** The module controls the Awinic AW22XXX RGB LED over I²C. The dashboard separately records the observed device state.
+**Status: experimental candidate built and signed locally. No installation or physical test.** The module controls the Awinic AW22XXX RGB LED over I²C. The dashboard separately reports the observed device state.
 
-### Changes
+### Results
 
-- Removal withdraws proc/sysfs and the LED class device, releases the requested IRQ, cancels the timer, stops the pattern thread and drains all five work items before releasing the zlog client and device state.
-- Firmware requests now run synchronously inside work items. `cancel_work_sync` therefore also waits for firmware processing. Removal may wait for the firmware loader timeout.
-- Work items and the timer are initialized before interfaces are exposed. Cleanup also covers later probe failures. Fixed configuration names are now constants, removing their allocation and leak.
-- Controller flash programming requires the load option `allow_firmware_flash=1`, disabled by default. I²C failures during precheck prevent programming. The precheck still changes volatile controller registers.
+- Disassembly of the original module showed a byte sum for the firmware checksum. The calculation now handles odd sizes. The actual device image passed the C parser and header checks.
+- ADB read 159 configuration files from the device. All use byte pairs, page 0 and registers 2, 4, 5, 6, 9, 11 and 12. The audit found none of the flash control registers identified in the programming sequence. This register analysis is heuristic.
+- Flash programming and direct writes through the `reg` attribute are blocked by default. Configurations outside the observed pages and registers are rejected before any write. The load option `allow_firmware_flash=1` enables these experimental paths.
+- Programming checks each transfer, stops on the first error or short write and attempts to exit programming mode. A failure after erase can leave the controller incomplete.
+- A mutex protects the full precheck and programming sequence from concurrent I²C accesses and resets. Each configuration sequence also holds the mutex. Shutdown cancels the timer, thread and work before freeing state.
+- Six payload sizes produced identical simulated I²C traffic to the previous candidate `aede717` on the success path. Fault tests cover unexpected status, bus errors and short transfers. Pthread tests check exclusion of writes and resets during simulated programming.
 
-### Evidence and limits
+### Limits
 
-The ARM64 build passed. Of the 62 original imports, 61 remain with matching CRCs in the diagnostic table. `request_firmware_nowait` was replaced with `request_firmware`. New imports include cancellation, thread and zlog symbols. The `zlog_unregister_client` CRC also appears in collected original modules. The diagnostic table includes the zlog bridge. The complete vendor table and `vmlinux` are unavailable. The compiler and `vermagic` differ from stock.
+The ARM64 build and local CMS verification passed. Of 62 original imports, 61 retain matching CRCs in the diagnostic table. `request_firmware_nowait` was replaced by `request_firmware`. The full vendor table and `vmlinux` are unavailable. The compiler and `vermagic` differ. Kernel signature trust remains unverified.
 
-Local ASan and UBSan tests passed, including I²C errors, flash blocking, matching precheck, probe failure and thread shutdown. A pthread test simulates a blocked firmware request and checks that cleanup waits for the work item. It uses simulated kernel primitives. The project suite passed for 14 candidates; `zte_tpd` still has no suite.
-
-CMS verification succeeded with the Coding-BR public certificate. Kernel trust has not been demonstrated. The private key remains outside the repository at `~/.local/share/nx809j/keys/zte_led/`.
-
-**Not ready for installation.** The optional programming path still needs an audit of errors during programming and mutual exclusion with other I²C accesses. The register interface and configuration files can also write to the controller. The default block covers the dedicated flash path and does not prevent every write. Real-kernel, bind/unbind, suspend and physical LED tests remain outstanding.
+Tests use simulated I²C and kernel primitives. Flash geometry, failure recovery, bind/unbind, suspend and the physical LED still need validation. Ordinary control paths outside configuration can still interleave between individual transactions. **Do not install the candidate or enable programming on the device without specific authorization.** Read-only firmware copies remain local and were not published.
 
 ## Repetir / Reproduce
 
@@ -52,10 +48,19 @@ gcc -std=gnu11 -O1 -g -DZTE_LED_THREADED_TEST -pthread \
   -fsanitize=address,undefined -fno-omit-frame-pointer \
   drivers/zte_led/tests/host_test.c -o .build/zte-led-threaded
 UBSAN_OPTIONS=halt_on_error=1 .build/zte-led-threaded
+python3 tools/compare_zte_led_flash_trace.py
 python3 tests/run_host.py
 ~~~
 
-For an ARM64 build, provide a prepared kernel source and output, the diagnostic symbol table including the zlog bridge, and the original module. The build script writes only to a new local directory.
+Para validar cópias locais autorizadas / To validate authorized local copies
+
+~~~sh
+ZTE_LED_FIRMWARE_FILE=/path/to/aw22xxx_fw.bin \
+ZTE_LED_CONFIG_DIR=/path/to/collected-files .build/zte-led-threaded
+python3 tools/audit_zte_led_firmware.py /path/to/collected-files
+~~~
+
+Para compilar ARM64 / To build ARM64
 
 ~~~sh
 KERNEL_SOURCE=/path/to/kernel KERNEL_OUT=/path/to/output \
