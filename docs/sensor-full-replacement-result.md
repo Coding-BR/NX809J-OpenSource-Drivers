@@ -2,6 +2,24 @@
 
 ## Português
 
+### Verificação após remoção do Magisk
+
+A variante isolada `nx809j_sensor_probe` foi removida do Magisk e descarregada.
+Após reiniciar, ela permaneceu ausente. O módulo completo
+`zte_sensor_sensitivity` continuou ativo com a versão de origem e o SHA-256
+esperados. O módulo IMEM do Magisk foi preservado.
+
+A assinatura do arquivo ativo foi verificada criptograficamente com o
+[certificado público do projeto](../validation/certificates/nx809j-sensor-candidate.pem).
+O certificado é autoassinado e tem a impressão SHA-256
+`3aa590721fe8a7ad926c956d9747eaa23ea4ef37138722ca3978af8a04ff4f67`.
+A assinatura não estabelece confiança pelo fabricante. O Lab recebeu eventos
+de ambos os sensores após a remoção. O modo Probe do jogo depende da variante
+isolada removida e ficará indisponível até ser adaptado.
+
+[Verificação após reiniciar](../validation/sensor-after-magisk-removal.json)
+
+
 O NX809J iniciou no slot A com o candidato reconstruído
 `zte_sensor_sensitivity`. A versão de origem carregada foi
 `8D2754D43224F18C8707F94`. O hash do arquivo no aparelho conferiu com o
@@ -34,6 +52,15 @@ foi acessado por USB e as imagens de teste foram verificadas após a gravação.
 Mantenha os backups privados e fora do aparelho.
 
 ## English
+
+After the isolated Magisk probe was removed and the phone rebooted, the full
+driver remained live with the expected source version and file hash. The IMEM
+Magisk module was preserved. The active file signature was verified with the
+[public project certificate](../validation/certificates/nx809j-sensor-candidate.pem).
+It is a self-signed project certificate, without OEM trust. Both sensors
+delivered events after removal. The game’s Probe mode requires the removed
+isolated module and is unavailable until adapted.
+
 
 The NX809J booted from slot A with the reconstructed
 `zte_sensor_sensitivity` candidate. The loaded source version and module file
