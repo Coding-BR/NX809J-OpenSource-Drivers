@@ -1,0 +1,26 @@
+{
+  "samples_per_path": 60,
+  "unit": "ns",
+  "operation": "open_read_close",
+  "paths": [
+    {
+      "path": "/sys/class/sensors_sensitivity/gyro/gyro_x",
+      "errors": 0,
+      "median": 6719,
+      "p95": 9271,
+      "max": 66354
+    },
+    {
+      "path": "/sys/class/nx809j_sensor_probe/nx809j_probe_gyro/gyro_x",
+      "errors": 0,
+      "median": 5104,
+      "p95": 5417,
+      "max": 26563
+    }
+  ],
+  "scope": "Live stock and isolated probe gyro_x reads; not full replacement or sensor event latency",
+  "device": "NX809J Android 16, kernel 6.12.23",
+  "stock_module_sha256": "1f1340bea19dddf3aa5d5b48028c47611f8a222f025b43dde883950573c64032",
+  "candidate_source_sha256": "dc7c6455482d60143f8ac9c27e896dcade3b4ce0c50efe460d2d148f7e2cded8",
+  "probe_source_sha256": "b677934241cb4923019e23cb42a4f8acba4df3ee5d357bf8c2fbad35d90ab93a"
+}
