@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Em análise** · [Auditoria de ABI do zte_power_supply](docs/zte-power-supply-abi.md) · Variante local ainda incompatível com 23 CRCs. O original permanece ativo.
+**Em análise** · [Auditoria de ABI do zte_power_supply](docs/zte-power-supply-abi.md) · [28 CRCs coletados do aparelho](docs/zte-power-supply-device-crcs.md) · Variante local ainda incompatível com 23 CRCs. O original permanece ativo.
 
 ### Estado no smartphone
 
@@ -64,7 +64,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-**Under review** · [zte_power_supply ABI audit](docs/zte-power-supply-abi.md) · The local draft still differs on 23 CRCs. The original remains active.
+**Under review** · [zte_power_supply ABI audit](docs/zte-power-supply-abi.md) · [28 device CRCs collected](docs/zte-power-supply-device-crcs.md) · The local draft still differs on 23 CRCs. The original remains active.
 
 **Latest NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 
