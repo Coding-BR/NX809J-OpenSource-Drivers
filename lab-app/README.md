@@ -6,7 +6,7 @@
 
 A versão 0.3.2 funciona como serviço local de diagnóstico, sem tela, ícone no lançador ou botão de ativação. O Android exige uma notificação de serviço em primeiro plano. O aplicativo não solicita permissão de notificações.
 
-O serviço recebe o evento de inicialização do Android e o evento de atualização do aplicativo. A ROM do NX809J bloqueou o início por autoinicialização durante uma atualização. Por isso, o cliente USB também inicia o serviço automaticamente, quando necessário, por uma atividade sem janela. A inicialização após reiniciar o aparelho ainda não foi validada. A política de autoinicialização da ROM pode impedir o início até a conexão USB.
+O serviço recebe o evento de inicialização do Android e o evento de atualização do aplicativo. A ROM do NX809J bloqueou o início por autoinicialização durante uma atualização. Por isso, o cliente USB também inicia o serviço automaticamente, quando necessário, por uma atividade sem janela. No teste de reinicialização, o Android concluiu a partida e desbloqueou o usuário, mas o serviço permaneceu parado durante 55 segundos de observação. O cliente USB o reativou com sucesso. A causa exata da falha no boot não foi confirmada.
 
 ### Consultar
 
@@ -42,7 +42,7 @@ Os [testes da versão 0.2.0](../validation/lab-app-device-tests.txt) incluíam e
 
 Version 0.3.2 runs as a local diagnostic service without a screen, launcher icon or activation button. Android requires a foreground-service notification. The app does not request notification permission.
 
-The service handles Android boot and package-update broadcasts. The NX809J ROM blocked autostart during an update. The USB client therefore starts the service automatically through a windowless activity when needed. Startup after a device reboot remains unverified. The ROM's autostart policy may defer startup until USB connection.
+The service handles Android boot and package-update broadcasts. The NX809J ROM blocked autostart during an update. The USB client therefore starts the service automatically through a windowless activity when needed. In the reboot test, Android completed startup and the user was unlocked, but the service remained stopped for 55 seconds of observation. The USB client restored it. The exact boot failure cause remains unconfirmed.
 
 Use the commands above to check root and information availability, read known attributes and sample Android sensors. `information_available` checks whether root can read the original `gyro_x` attribute. The service is read-only, with no arbitrary commands or attribute writes. The USB client uses an authenticated local socket and removes its ADB forwarding when done.
 
