@@ -8,7 +8,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente mostra o sensor assinado Coding-BR, os arquivos originais ativos e os módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md).
+A coleta mais recente mostra o sensor assinado Coding-BR, os arquivos originais ativos e os módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
 
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
@@ -43,7 +43,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-[Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [Refresh guide](docs/device-status-refresh.md)
+[Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
 
 This repository centralizes the driver inventory, reconstruction pipeline, validation records and links to both apps.
 
