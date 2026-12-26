@@ -221,16 +221,18 @@ static void test_init_cleanup_paths(void)
 
 	reset_fake();
 	fake.mkdir_fail = 1;
-	EXPECT(init_module() == 0);
+	EXPECT(init_module() == -EIO);
 	cleanup_module();
 	EXPECT(fake.create_calls == 0 && fake.remove_calls == 0);
 
 	for (failure = 0; failure < 4; failure++) {
 		reset_fake();
 		fake.create_fail_at = failure;
-		EXPECT(init_module() == 0);
+		EXPECT(init_module() == -EIO);
 		cleanup_module();
 		EXPECT(fake.remove_calls == failure + 1);
+		for (int i = 0; i < failure; i++)
+			EXPECT(!strcmp(fake.removed[i], fake.created[failure - 1 - i]));
 		EXPECT(!strcmp(fake.removed[fake.remove_calls - 1], "vendor_imem"));
 	}
 }

@@ -24,6 +24,7 @@
 #ifdef ZTE_IMEM_INFO_HOST_TEST
 #include "tests/host_stubs.h"
 #else
+#include <linux/errno.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/init.h>
@@ -231,7 +232,7 @@ static int proc_ready;
 static int __init zte_imem_info_init(void)
 {
 	if (!proc_mkdir("vendor_imem", NULL))
-		return 0;
+		return -EIO;
 
 	if (!proc_create("vendor_imem/ddr_id", 0444, NULL, &ddr_id_proc_fops))
 		goto err_ddr;
@@ -256,7 +257,7 @@ err_board:
 	remove_proc_entry("vendor_imem/ddr_id", NULL);
 err_ddr:
 	remove_proc_entry("vendor_imem", NULL);
-	return 0;
+	return -EIO;
 }
 
 static void __exit zte_imem_info_exit(void)

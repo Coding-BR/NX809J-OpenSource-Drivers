@@ -25,7 +25,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 - [Auditoria da reconstrução e latência](docs/sensor-reconstruction-audit.md)
 - [Integração do jogo com a variante isolada](docs/game-probe-integration.md)
 - [Investigação dos sensores](docs/consumer-investigation.md) e [variante isolada](docs/sensor-sensitivity.md)
-- [Validação do IMEM](docs/imem.md) e [evidências](validation/)
+- [Validação do IMEM](docs/imem.md), [substituto completo assinado](docs/imem-full-candidate.md) e [evidências](validation/)
 - [Correção da inicialização do Lab](docs/boot-autostart.md) e [resultado do boot](validation/boot-autostart.json)
 
 O Lab iniciou sozinho após reinicialização com o auxiliar Magisk instalado. A ROM bloqueou o evento de boot do aplicativo. A causa e a remoção do auxiliar estão documentadas no guia. O consumidor original foi identificado em `libsensorservice.so`. O serviço Android aplica ganho aos eventos do giroscópio. O jogo também permite testar ganho local. A [integração do jogo com a variante isolada](docs/game-probe-integration.md) foi validada em escala local. A substituição da HAL continua sem validação.
@@ -78,7 +78,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zlog_exception](drivers/zlog_exception/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
-| [zte_imem_info](drivers/zte_imem_info/) | PASS | Logic tested in Android userspace |
+| [zte_imem_info](drivers/zte_imem_info/) | PASS | [Signed full candidate](docs/imem-full-candidate.md), device replacement untested |
 | [zte_ir](drivers/zte_ir/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_led](drivers/zte_led/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_misc](drivers/zte_misc/) | PASS | Experimental build, candidate untested on hardware |
@@ -124,7 +124,7 @@ O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlk
 
 Ainda precisamos inventariar as imagens de inicialização, identificar os fontes disponíveis para cada módulo e comparar os resultados de compilação com os binários originais. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
 
-As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O substituto completo zte_imem_info permanece sem ensaio no kernel.
+As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O [substituto completo zte_imem_info](docs/imem-full-candidate.md) está assinado e permanece sem ensaio no kernel.
 
 | Fonte | Teste local | Estado |
 |---|---|---|
@@ -133,7 +133,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zlog_exception](drivers/zlog_exception/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zte_imem_info](drivers/zte_imem_info/) | PASS | Lógica testada no Android em espaço de usuário |
+| [zte_imem_info](drivers/zte_imem_info/) | PASS | [Candidato completo assinado](docs/imem-full-candidate.md), substituição sem ensaio |
 | [zte_ir](drivers/zte_ir/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_led](drivers/zte_led/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_misc](drivers/zte_misc/) | PASS | Compilação experimental, sem ensaio físico do candidato |
