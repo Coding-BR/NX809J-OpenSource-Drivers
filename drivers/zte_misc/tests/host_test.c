@@ -170,7 +170,7 @@ static int test_get(char *buffer, const void *priv)
 static int test_show(char *buffer, const void *priv)
 { (void)buffer; (void)priv; return 0; }
 
-static struct zte_misc_cb callback = {
+static struct zte_misc_ops callback = {
 	.name = "screen_on",
 	.set = test_set,
 	.get = test_get,
@@ -188,7 +188,7 @@ static void register_test_callback(void)
 
 static void test_registry_and_values(void)
 {
-	struct zte_misc_cb unknown = { .name = "missing" };
+	struct zte_misc_ops unknown = { .name = "missing" };
 	char value[64];
 	struct kernel_param parameter = { .name = "screen_on" };
 

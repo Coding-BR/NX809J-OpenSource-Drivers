@@ -35,7 +35,7 @@
  * Structures and Globals
  * ====================================================================== */
 
-struct zte_misc_cb {
+struct zte_misc_ops {
 	const char *name;
 	int (*set)(const char *buf, const void *priv);
 	int (*get)(char *buf, const void *priv);
@@ -60,7 +60,7 @@ int battery_vendor_id[] = { 2, 3, 4, 17, 10, 12, 15, 20, 20 };
 int resistance_kohm[] = { 10, 20, 33, 82, 180, 240, 330, 430, 470 };
 
 /* ZTE node property table populated by callbacks from peer vendor modules. */
-struct zte_misc_cb node_ops_list[] = {
+struct zte_misc_ops node_ops_list[] = {
 	{ "enable_to_shutdown" },
 	{ "enable_to_dump_reg" },
 	{ "demo_charging_policy" },
@@ -105,7 +105,7 @@ struct zte_misc_cb node_ops_list[] = {
  * Registered Callbacks & Node Values API
  * ====================================================================== */
 
-int zte_misc_register_callback(const struct zte_misc_cb *callback, void *priv)
+int zte_misc_register_callback(struct zte_misc_ops *callback, void *priv)
 {
 	const char *name;
 	int ret = 0;

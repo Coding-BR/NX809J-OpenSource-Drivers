@@ -1,0 +1,241 @@
+{
+  "match": true,
+  "cases": {
+    "zlog_0": {
+      "match": true,
+      "stock": {
+        "node": "zlog_enable_test",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "0",
+        "policy_byte": 0,
+        "zlog_flag": 0
+      },
+      "candidate": {
+        "node": "zlog_enable_test",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "0",
+        "policy_byte": 0,
+        "zlog_flag": 0
+      }
+    },
+    "zlog_1": {
+      "match": true,
+      "stock": {
+        "node": "zlog_enable_test",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "1",
+        "policy_byte": 1,
+        "zlog_flag": 1
+      },
+      "candidate": {
+        "node": "zlog_enable_test",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "1",
+        "policy_byte": 1,
+        "zlog_flag": 1
+      }
+    },
+    "policy_0": {
+      "match": true,
+      "stock": {
+        "node": "demo_charging_policy",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "0",
+        "policy_byte": 0,
+        "zlog_flag": null
+      },
+      "candidate": {
+        "node": "demo_charging_policy",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            0
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "0",
+        "policy_byte": 0,
+        "zlog_flag": null
+      }
+    },
+    "policy_1": {
+      "match": true,
+      "stock": {
+        "node": "demo_charging_policy",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "1",
+        "policy_byte": 1,
+        "zlog_flag": null
+      },
+      "candidate": {
+        "node": "demo_charging_policy",
+        "calls": [
+          [
+            "zte_misc_register_callback",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_set",
+            0
+          ],
+          [
+            "zte_misc_get_node_val",
+            1
+          ],
+          [
+            "zte_misc_common_callback_get",
+            1
+          ]
+        ],
+        "buffer": "1",
+        "policy_byte": 1,
+        "zlog_flag": null
+      }
+    }
+  }
+}

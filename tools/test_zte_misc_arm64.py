@@ -11,7 +11,7 @@ import struct
 from elftools.elf.elffile import ELFFile
 from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE
 from unicorn.arm64_const import (UC_ARM64_REG_X0, UC_ARM64_REG_X1,
-                                 UC_ARM64_REG_X2, UC_ARM64_REG_LR,
+                                 UC_ARM64_REG_X2, UC_ARM64_REG_X3, UC_ARM64_REG_LR,
                                  UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_SP_EL0)
 
 X0, X1, X2 = UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2
@@ -41,18 +41,23 @@ class Machine:
         self.get_result = 3
         self.set_result = 0
         self.symbols = {}
-        self.sections = {}
+        self.load_module(path, 0x1000000)
+        self.uc.hook_add(UC_HOOK_CODE, self.on_code)
+
+    def load_module(self, path, address):
+        """Load another relocatable module into a separate address range."""
+        sections = {}
+        module_symbols = {}
         with open(path, 'rb') as stream:
             elf = ELFFile(stream)
             if elf['e_machine'] != 'EM_AARCH64' or elf['e_type'] != 'ET_REL':
                 raise ValueError('Expected AArch64 relocatable ELF')
-            address = 0x1000000
             for i, section in enumerate(elf.iter_sections()):
                 if not section['sh_flags'] & 2 or not section['sh_size']:
                     continue
                 size = (section['sh_size'] + 4095) & ~4095
                 self.uc.mem_map(address, size)
-                self.sections[i] = address
+                sections[i] = address
                 if section['sh_type'] != 'SHT_NOBITS':
                     self.uc.mem_write(address, section.data())
                 address += size
@@ -61,24 +66,25 @@ class Machine:
             values = []
             for sym in symbols:
                 idx = sym['st_shndx']
-                if isinstance(idx, int) and idx in self.sections:
-                    addr = self.sections[idx] + sym['st_value']
+                if isinstance(idx, int) and idx in sections:
+                    addr = sections[idx] + sym['st_value']
                 elif idx == 'SHN_UNDEF' and sym.name:
                     addr = self.stub(sym.name)
                 else:
                     addr = 0
                 values.append(addr)
                 if sym.name and addr:
-                    self.symbols[sym.name] = addr
+                    module_symbols[sym.name] = addr
+                    self.symbols.setdefault(sym.name, addr)
             for section in elf.iter_sections():
-                if section['sh_type'] != 'SHT_RELA' or section['sh_info'] not in self.sections:
+                if section['sh_type'] != 'SHT_RELA' or section['sh_info'] not in sections:
                     continue
-                base = self.sections[section['sh_info']]
+                base = sections[section['sh_info']]
                 for rel in section.iter_relocations():
                     p = base + rel['r_offset']
                     s = values[rel['r_info_sym']] + rel['r_addend']
                     self.relocate(rel['r_info_type'], p, s)
-        self.uc.hook_add(UC_HOOK_CODE, self.on_code)
+        return module_symbols
 
     def stub(self, name):
         if name not in self.external:
@@ -151,6 +157,14 @@ class Machine:
                 result = int(bool(m))
             else:
                 raise ValueError(f'Unsupported sscanf format {fmt!r}')
+        elif name == 'snprintf':
+            fmt = self.string(c)
+            if fmt not in (b'%d', b'%d\n', b'%d\t', b'%d\x0a'):
+                raise ValueError(f'Unsupported snprintf format {fmt!r}')
+            value = fmt % signed32(uc.reg_read(UC_ARM64_REG_X3))
+            if b:
+                uc.mem_write(a, value[:b - 1] + b'\0')
+            result = len(value)
         elif name in ('_printk', 'printk', '_dev_warn'):
             result = 0
         elif name == 'test_get':

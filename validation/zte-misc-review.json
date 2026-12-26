@@ -1,9 +1,8 @@
 {
   "driver": "zte_misc",
   "status": "local_review_abi_blocked",
-  "source_sha256": "588ccda2ce6f65af956b0fbb409f7cb664a46fd7e1daf229577f1ad9bfac387e",
+  "source_sha256": "30f00077f5fa0a2c58137073ec7557cda9e62b7f075b1a40af9503f147478acf",
   "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
-  "candidate_unsigned_sha256": "2261c386cfcfb777e4cee279fb609c10ee18c987651dfa71124ce4a681e1bd50",
   "imports": {
     "stock_count": 27,
     "candidate_count": 30,
@@ -47,7 +46,7 @@
   "exports": {
     "zte_misc_register_callback": {
       "stock": "0xfd820cec",
-      "candidate": "0xd194dcf7",
+      "candidate": "0x61afab7e",
       "matches": false
     },
     "zte_misc_get_node_val": {
@@ -73,7 +72,10 @@
     "arm64_emulation_selected_paths": true,
     "consumer_cfi_prefixes_match": true,
     "header_experiment_crc": "0x77b0f751",
-    "header_experiment_incorporated": false
+    "header_experiment_incorporated": false,
+    "export_kcfi_prefixes_match": true,
+    "real_consumer_emulation": true,
+    "charger_policy_arm64_build": true
   },
   "analysis": {
     "provider": "REA / Ghidra 12.2",
@@ -86,11 +88,14 @@
       "battery_vendor": "ev_8fc3a711a02d27e278182e0f726757dd0abf85a9b7b549e6959d010f7414c163"
     },
     "emulation_record": "zte-misc-arm64-emulation.json",
-    "consumer_cfi_record": "zte-misc-consumer-cfi.json"
+    "consumer_cfi_record": "zte-misc-consumer-cfi.json",
+    "export_kcfi_record": "zte-misc-export-kcfi.json",
+    "real_consumer_record": "zte-misc-real-consumers-arm64.json"
   },
   "blockers": [
-    "Export CRC mismatch for zte_misc_register_callback.",
-    "Callback lifetime and compatibility with live dependent modules remain unverified.",
+    "Export CRC mismatch for zte_misc_register_callback remains despite matching KCFI prefix.",
+    "Callback lifetime and concurrency with live dependent modules remain unverified.",
     "Battery vendor input source is unresolved; stock decompilation also shows parsing a zero-initialized local buffer."
-  ]
+  ],
+  "candidate_unsigned_sha256": "2d81d53bf9b21a084c7d925a4a352d63214edc22275e8f34739aeb67e996cb8d"
 }

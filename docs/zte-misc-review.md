@@ -8,7 +8,7 @@
 
 A análise do módulo original identificou entradas de 40 bytes no registro e três funções exportadas. A compilação candidata manteve os 27 imports originais e adicionou três funções de suporte. A tabela de símbolos usada é diagnóstica e o kernel base não tem Module.symvers disponível.
 
-Os CRCs de `zte_misc_get_node_val` e `zte_poweroff_charging_status` coincidem. O de `zte_misc_register_callback` difere, conforme o registro. Ainda precisamos recuperar a declaração original e verificar a compatibilidade com os consumidores, inclusive CFI e duração dos callbacks. O CRC sozinho não comprova compatibilidade.
+Os CRCs de `zte_misc_get_node_val` e `zte_poweroff_charging_status` coincidem. O de `zte_misc_register_callback` difere, conforme o registro. A assinatura KCFI da função de registro agora coincide com a original após usar o tipo `struct zte_misc_ops *` sem `const`, seguido de `void *`. A declaração foi inferida por compilação e comparação dos prefixos KCFI. O CRC continua divergente. A duração dos callbacks e a concorrência permanecem sem validação no kernel.
 
 Os testes locais cobrem registro, leitura, erros, limites de nomes, classificação de resistência simulada e ciclo de vida dos GPIOs. A limpeza dos nomes de GPIO foi corrigida e protegida por mutex. A origem real da resistência usada pelo getter de bateria continua sem confirmação. A simulação fornece um valor artificial.
 
@@ -20,7 +20,7 @@ A compilação ARM64, os testes com sanitizadores e a suíte local passaram. Nen
 
 Stock analysis identified 40-byte registry entries and three exports. The candidate retained all 27 original imports and added three support functions. The symbol table is diagnostic and the base kernel Module.symvers is unavailable.
 
-The CRCs of `zte_misc_get_node_val` and `zte_poweroff_charging_status` match. The CRC of `zte_misc_register_callback` differs. The original declaration, consumer compatibility, CFI and callback lifetime still need investigation. A CRC alone cannot prove compatibility.
+The CRCs of `zte_misc_get_node_val` and `zte_poweroff_charging_status` match. The CRC of `zte_misc_register_callback` differs. The registration function now has the same KCFI prefix as stock after using `struct zte_misc_ops *` without `const`, followed by `void *`. The declaration was inferred by compilation and KCFI prefix comparison. The CRC still differs. Callback lifetime and concurrency remain unverified in the kernel.
 
 Local tests cover registration, reads, errors, name bounds, simulated resistance classification and GPIO lifecycle. GPIO label cleanup was fixed and protected by a mutex. The real source of battery resistance remains unconfirmed. The simulation supplies an artificial value.
 
@@ -32,13 +32,19 @@ Cinco cenários foram executados com os binários original e candidato em emula�
 
 A inspeção dos descritores de 40 bytes dos consumidores encontrou os identificadores CFI esperados nos slots de escrita e leitura. Foram observados 6 e 7 callbacks em `zte_charger_policy`, 1 e 1 em `zlog_test`, e 1 e 2 em `qti_battery_charger`. A seleção usa nome e tamanho dos descritores. O resultado não verifica duração dos callbacks ou concorrência.
 
-O gerador de versões considera privada a estrutura definida em `.c`. Um experimento com a mesma declaração em cabeçalho mudou o CRC candidato de `0xd194dcf7` para `0x77b0f751`. O original permanece em `0xfd820cec`. A declaração original ainda precisa ser identificada. O experimento não foi incorporado à fonte.
+O gerador de versões considera privada a estrutura definida em `.c`. O candidato atual produz `0x61afab7e` e o original `0xfd820cec`. Um experimento anterior com o tipo `zte_misc_cb` em cabeçalho produziu `0x77b0f751`. A declaração completa usada para gerar o CRC original continua desconhecida.
 
 Five scenarios ran against both ARM64 binaries in local emulation. Results matched for invalid and repeated registration, reads, writes, fallback private data, callback errors, invalid numbers and missing callbacks. Stubs simulate kernel functions and callbacks. The emulator does not run the module loader, the real kernel or physical tests.
 
 Inspection of the consumers’ 40-byte descriptors found the expected CFI identifiers in the write and read slots. Counts were 6 and 7 in `zte_charger_policy`, 1 and 1 in `zlog_test`, and 1 and 2 in `qti_battery_charger`. Descriptor selection uses name and size. Callback lifetime and concurrency remain unverified.
 
-The version generator treats structures defined in `.c` as private. Moving the same declaration into a header in a local experiment changed the candidate CRC from `0xd194dcf7` to `0x77b0f751`. Stock remains `0xfd820cec`. The original declaration still needs identification. The experiment was not incorporated into the source.
+The version generator treats structures defined in `.c` as private. The current candidate produces `0x61afab7e` and stock produces `0xfd820cec`. An earlier experiment with `zte_misc_cb` in a header produced `0x77b0f751`. The complete declaration used to generate the stock CRC remains unknown.
+
+A emulação adicional carregou os módulos originais de `zlog_test` e `zte_charger_policy` junto de cada variante de `zte_misc`. Quatro cenários com valores 0 e 1 exercitaram os callbacks reais de leitura e escrita. A escrita manteve o valor existente para evitar ações externas. Os resultados coincidiram. A compilação local de `zte_charger_policy` também passou.
+
+Additional emulation loaded the stock `zlog_test` and `zte_charger_policy` modules alongside each `zte_misc` variant. Four scenarios with values 0 and 1 exercised real read and write callbacks. Writes kept the existing value to avoid external actions. Results matched. The local `zte_charger_policy` build also passed.
+
+[Prefixos das exportações / Export prefixes](../validation/zte-misc-export-kcfi.json) · [Callbacks reais / Real callbacks](../validation/zte-misc-real-consumers-arm64.json)
 
 [Emulação / Emulation](../validation/zte-misc-arm64-emulation.json) · [CFI dos consumidores / Consumer CFI](../validation/zte-misc-consumer-cfi.json)
 
@@ -66,4 +72,12 @@ python3 -m venv /tmp/zte-misc-venv
   --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko
 /tmp/zte-misc-venv/bin/python tools/check_zte_misc_consumers.py \
   /path/to/zte_charger_policy.ko /path/to/zlog_test.ko /path/to/qti_battery_charger.ko
+~~~
+
+~~~sh
+/tmp/zte-misc-venv/bin/python tools/check_zte_misc_kcfi.py \
+  --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko
+/tmp/zte-misc-venv/bin/python tools/test_zte_misc_consumers_arm64.py \
+  --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko \
+  --zlog /path/to/zlog_test.ko --policy /path/to/zte_charger_policy.ko
 ~~~

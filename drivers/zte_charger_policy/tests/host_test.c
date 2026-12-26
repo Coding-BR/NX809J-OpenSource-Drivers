@@ -202,7 +202,7 @@ int zte_power_supply_get_property(struct zte_power_supply *psy, enum power_suppl
 int zte_power_supply_set_property(struct zte_power_supply *psy, enum power_supply_property prop, const union power_supply_propval *value)
 { if (host.fail_zte_property) return -EIO; psy->values[prop] = value->intval; return 0; }
 int zte_poweroff_charging_status(void) { return host.poweroff_charging; }
-int zte_misc_register_callback(const struct zte_misc_cb *cb, void *priv)
+int zte_misc_register_callback(struct zte_misc_ops *cb, void *priv)
 { CHECK(cb != NULL); CHECK(priv != NULL); host.misc_register_calls++; return 0; }
 
 static void init_policy(struct charger_policy_info *policy)
