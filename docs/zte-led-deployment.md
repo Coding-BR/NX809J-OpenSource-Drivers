@@ -8,9 +8,9 @@ O candidato Coding-BR foi gravado com autorização no slot A do NX809J. O Andro
 
 Os efeitos RGB falharam. O log do kernel mostrou tentativas de escrita I²C, reset do controlador, falha de E/S na pré-verificação do firmware com programação ignorada e erro `-22` na aplicação de configurações. A causa exata segue em investigação. A programação de flash estava desabilitada. Não foi executado teste manual de brilho.
 
-Com autorização, o par anterior foi restaurado pelo TWRP. Os hashes de ambas as partições foram conferidos antes do reinício. O Android voltou a concluir o boot no slot A. A leitura posterior confirmou o módulo anterior, seu Build ID, os hashes das partições e o vínculo `5-006a -> aw22xxx_led`. Esse par inclui as alterações anteriores do projeto. A restauração não valida fisicamente os efeitos RGB.
+Com autorização, o par anterior foi restaurado pelo TWRP. Os hashes de ambas as partições foram conferidos antes do reinício. O Android voltou a concluir o boot no slot A. A leitura posterior confirmou o módulo anterior, seu Build ID, os hashes das partições e o vínculo `5-006a -> aw22xxx_led`. Esse par inclui as alterações anteriores do projeto. O usuário confirmou que a luz voltou a funcionar após a restauração.
 
-O candidato LED permanece experimental e não deve ser contado como driver Coding-BR ativo. Uma nova tentativa exige correção, revisão e autorização específica para gravação.
+O candidato LED permanece experimental e não deve ser contado como driver Coding-BR ativo. Uma correção local está em [investigação e teste simulado](zte-led-wake-fix.md). Uma nova tentativa exige revisão e autorização específica para gravação.
 
 ## English
 
@@ -18,6 +18,6 @@ The Coding-BR candidate was installed with authorization on NX809J slot A. Andro
 
 RGB effects failed. Kernel logs showed I²C write retries, a controller reset, firmware precheck I/O failure with programming skipped, and error `-22` when applying configurations. The exact cause remains under investigation. Flash programming was disabled. No manual brightness test was performed.
 
-With authorization, the previous pair was restored through TWRP. Both partition hashes were verified before reboot. Android completed boot on slot A. Read-only checks confirmed the previous module, its Build ID, partition hashes and binding `5-006a -> aw22xxx_led`. The pair includes earlier project changes. Physical RGB behavior after restoration was not tested.
+With authorization, the previous pair was restored through TWRP. Both partition hashes were verified before reboot. Android completed boot on slot A. Read-only checks confirmed the previous module, its Build ID, partition hashes and binding `5-006a -> aw22xxx_led`. The pair includes earlier project changes. The user confirmed the light works after restoration.
 
-The LED candidate remains experimental and is excluded from active Coding-BR drivers. A new attempt requires a fix, review and specific authorization for partition writes.
+The LED candidate remains experimental and is excluded from active Coding-BR drivers. A [local fix and simulated test](zte-led-wake-fix.md) are available. A new attempt requires review and specific authorization for partition writes.

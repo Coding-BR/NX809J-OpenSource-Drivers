@@ -1,0 +1,33 @@
+{
+  "driver": "zte_led",
+  "status": "local_fix_simulated_only",
+  "original_module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+  "failed_trial_module_sha256": "ca3017464f9f853755d39de352887987dc9ef55930308d6f67f5da83cafdbe47",
+  "source_sha256": "e62a62a945ce87eb9807efaee7b952358c96729d457e4165829cbb4f26456a1d",
+  "unsigned_arm64_build_sha256": "de8294dc4da341beda6bc88bb5695e56ae84b9f44e600cc6ecb3299e535bebae",
+  "hypothesis": "Reset held low at firmware precheck; original write helper raises reset on repeated failure and caller continues, checked reconstruction aborts.",
+  "confidence": "static difference and simulated reproduction confirmed; physical cause unconfirmed",
+  "stock_analysis": {
+    "provider": "REA / Ghidra 12.2",
+    "evidence_ids": {
+      "aw22xxx_i2c_probe": "ev_8653189bf44276a02e767b24d06b369ed03fdb5b0afa01f4f0fb160f1cd956e7",
+      "aw22xxx_i2c_write": "ev_783c4aaafaf6dc8651c3f0db30db21f05b6322d81de8065c0cdec4f717d1e461",
+      "aw22xxx_fw_init": "ev_17290c4ad5536fdb4a332bb899a589d200b387ef9313e01100bbbdaf2a94aefe",
+      "aw22xxx_fw_loaded": "ev_a4d7c61988f9338225c66049a9f6e05779593a1314cc0fd06f603cfb2bdc61df",
+      "aw22xxx_hw_reset": "ev_3156f5368f46e95c5a23c8b2e75509283b302073f304c0eca0275c3f7bd240d0"
+    }
+  },
+  "checks": {
+    "old_source_regression_failed": true,
+    "new_source_simulated_test_passed": true,
+    "gpio_failure_no_bus_io": true,
+    "flash_erase_disabled_in_wake_test": true,
+    "asan_ubsan_threaded_host_tests_passed": true,
+    "repository_host_tests_passed": true,
+    "arm64_build_passed": true,
+    "kernel_build_warning": "Base kernel Module.symvers missing; diagnostic symbol table used.",
+    "device_installation": false,
+    "physical_validation_of_fix": false
+  },
+  "device_state": "Previous pair restored. User reports RGB works with previous driver."
+}

@@ -29,6 +29,9 @@ void host_mutex_lock(struct mutex *lock)
 struct host_state {
 	int failures;
 	int send_failures;
+	int bus_requires_reset_high;
+	int gpio_direction_error;
+	int bus_calls;
 	int recv_failures;
 	int allocation_fail_after;
 	int allocations;
@@ -131,6 +134,9 @@ int i2c_master_send(struct i2c_client *client, const void *buffer, int count)
 {
 	const u8 *bytes = buffer;
 	(void)client;
+	host.bus_calls++;
+	if (host.bus_requires_reset_high && !gpio_descs[7].value)
+		return -EIO;
 #ifdef ZTE_LED_THREADED_TEST
 	if (race_io_lock && count > 2 && bytes[0] == 35) {
 		pthread_mutex_lock(&race_lock);
@@ -167,6 +173,9 @@ int i2c_master_send(struct i2c_client *client, const void *buffer, int count)
 int i2c_master_recv(struct i2c_client *client, void *buffer, int count)
 {
 	(void)client;
+	host.bus_calls++;
+	if (host.bus_requires_reset_high && !gpio_descs[7].value)
+		return -EIO;
 	if (host.recv_failures > 0) {
 		host.recv_failures--;
 		return -EIO;
@@ -222,6 +231,8 @@ int gpiod_get_raw_value(struct gpio_desc *desc) { return desc->value; }
 void gpiod_set_raw_value_cansleep(struct gpio_desc *desc, int value) { desc->value = value; }
 int gpiod_direction_output_raw(struct gpio_desc *desc, int value)
 {
+	if (host.gpio_direction_error)
+		return host.gpio_direction_error;
 	desc->value = value;
 	return 0;
 }
@@ -793,6 +804,40 @@ static void test_parameter_page_limit(void)
 	write_idx = 0;
 }
 
+/* Reproduce the probe's reset-low state and a bus that only responds when awake. */
+static void test_firmware_wakes_controller(void)
+{
+	u8 data[44] = { 0 };
+	struct firmware fw = { sizeof(data), data };
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+
+	host_reset();
+	init_aw(&aw, &client);
+	data[34] = 0xab;
+	data[35] = 0xcd;
+	data[39] = 4;
+	set_test_fw_checksum(data, sizeof(data));
+	host.boot_status_override = 1;
+	host.registers[37] = 0xcd;
+	host.registers[38] = 0xab;
+	host.bus_requires_reset_high = 1;
+	allow_firmware_flash = false;
+	CHECK(gpio_to_desc(7)->value == 0);
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(gpio_to_desc(7)->value == 1);
+	CHECK(aw.container_update_state == 2 && host.flash_erase_commands == 0);
+
+	host_reset();
+	init_aw(&aw, &client);
+	host.bus_requires_reset_high = 1;
+	host.gpio_direction_error = -EIO;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3);
+	CHECK(host.bus_calls == 0 && host.flash_erase_commands == 0);
+}
+
 static void test_firmware_and_configuration(void)
 {
 	static const u8 cfg_data[] = { 255, 1, 16, 0xaa, 17, 0xbb, 255, 0, 2, 1 };
@@ -1128,6 +1173,7 @@ int main(void)
 {
 	test_i2c_hardware_irq();
 	test_firmware_bounds();
+	test_firmware_wakes_controller();
 	test_external_firmware();
 	test_configuration_policy();
 	test_external_configurations();

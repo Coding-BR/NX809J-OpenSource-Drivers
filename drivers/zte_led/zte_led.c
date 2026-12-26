@@ -811,6 +811,27 @@ static bool aw22xxx_fw_loaded_locked(const struct firmware *fw, struct aw22xxx *
 	memcpy(fw_buf + 4, fw->data + 40, fields[0]);
 	release_firmware(fw);
 
+	/*
+	 * Probe leaves reset low. The original write helper raises it after
+	 * two failed transfers, then the firmware callback continues. Wake
+	 * the controller explicitly before the checked preflight so the
+	 * first expected transfer cannot be lost to that recovery path.
+	 */
+	{
+		struct gpio_desc *reset = gpio_to_desc(aw22xxx->reset_gpio);
+		int level = reset ? gpiod_get_raw_value(reset) : -EINVAL;
+
+		if (level < 0 ||
+		    (!level && gpiod_direction_output_raw(reset, 1))) {
+			pr_err("aw22xxx: firmware wake failed; programming skipped\n");
+			aw22xxx->container_update_state = 3;
+			kfree(fw_buf);
+			return false;
+		}
+		if (!level)
+			usleep_range(1000, 1500);
+	}
+
 	if (__aw22xxx_i2c_write(aw22xxx, 1, 85) != 2)
 		goto precheck_failed;
 	usleep_range(2000, 3000);
