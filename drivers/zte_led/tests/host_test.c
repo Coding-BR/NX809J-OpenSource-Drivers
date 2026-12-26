@@ -1,6 +1,14 @@
 #define ZTE_LED_HOST_TEST
 #include "../zte_led.c"
 
+#ifdef ZTE_LED_THREADED_TEST
+#include <pthread.h>
+static pthread_mutex_t race_lock = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t race_cond = PTHREAD_COND_INITIALIZER;
+static struct work_struct *race_work;
+static bool request_entered, cancel_entered, request_released, worker_done, removed;
+#endif
+
 struct host_state {
 	int failures;
 	int send_failures;
@@ -8,8 +16,15 @@ struct host_state {
 	int allocation_fail_after;
 	int allocations;
 	int firmware_error;
-	int firmware_nowait_calls;
+	int firmware_requests;
 	int firmware_releases;
+	int work_cancels;
+	int timer_cancels;
+	int task_refs;
+	int task_stops;
+	int zlog_unregisters;
+	int flash_erase_commands;
+	int boot_status_override;
 	int scheduled_work;
 	int gpio_requests;
 	int irq_requests;
@@ -56,18 +71,6 @@ static void host_reset(void)
 	memset(gpio_descs, 0, sizeof(gpio_descs));
 }
 
-static void free_cfg_names(void)
-{
-	int i;
-
-	if (!aw22xxx_cfg_name)
-		return;
-	for (i = 0; i < 11; i++)
-		free(aw22xxx_cfg_name[i]);
-	free(aw22xxx_cfg_name);
-	aw22xxx_cfg_name = NULL;
-}
-
 void host_log(const char *format, ...)
 {
 	(void)format;
@@ -112,6 +115,8 @@ int i2c_master_send(struct i2c_client *client, const void *buffer, int count)
 	}
 	if (count > 0)
 		host.last_reg = bytes[0];
+	if (count == 2 && bytes[0] == 48 && bytes[1] == 3)
+		host.flash_erase_commands++;
 	if (count == 2 && !(bytes[0] == 1 && bytes[1] == 85))
 		host.registers[bytes[0]] = bytes[1];
 	return count;
@@ -125,7 +130,8 @@ int i2c_master_recv(struct i2c_client *client, void *buffer, int count)
 		return -EIO;
 	}
 	if (count > 0)
-		((u8 *)buffer)[0] = host.registers[host.last_reg & 0xff];
+		((u8 *)buffer)[0] = host.boot_status_override && host.last_reg == 36
+			? 5 : host.registers[host.last_reg & 0xff];
 	return count;
 }
 
@@ -286,24 +292,21 @@ int request_firmware(const struct firmware **firmware, const char *name,
 {
 	(void)name;
 	(void)device;
+	host.firmware_requests++;
+#ifdef ZTE_LED_THREADED_TEST
+	if (race_work) {
+		pthread_mutex_lock(&race_lock);
+		request_entered = true;
+		pthread_cond_broadcast(&race_cond);
+		while (!request_released)
+			pthread_cond_wait(&race_cond, &race_lock);
+		pthread_mutex_unlock(&race_lock);
+	}
+#endif
 	if (host.firmware_error)
 		return host.firmware_error;
 	*firmware = host.firmware;
 	return 0;
-}
-int request_firmware_nowait(void *module, int action, const char *name,
-			    struct device *device, gfp_t flags, void *context,
-			    void (*callback)(const struct firmware *, void *))
-{
-	(void)module;
-	(void)action;
-	(void)name;
-	(void)device;
-	(void)flags;
-	(void)context;
-	(void)callback;
-	host.firmware_nowait_calls++;
-	return host.firmware_error;
 }
 void release_firmware(const struct firmware *firmware)
 {
@@ -320,10 +323,34 @@ int schedule_work(struct work_struct *work)
 	host.scheduled_work++;
 	return 1;
 }
+int cancel_work_sync(struct work_struct *work)
+{
+	int pending = work->pending;
+#ifdef ZTE_LED_THREADED_TEST
+	if (work == race_work) {
+		pthread_mutex_lock(&race_lock);
+		cancel_entered = true;
+		pthread_cond_broadcast(&race_cond);
+		while (!worker_done)
+			pthread_cond_wait(&race_cond, &race_lock);
+		pthread_mutex_unlock(&race_lock);
+	}
+#endif
+	work->pending = 0;
+	host.work_cancels++;
+	return pending;
+}
 void hrtimer_init(struct hrtimer *timer, int clock_id, int mode)
 { (void)clock_id; (void)mode; memset(timer, 0, sizeof(*timer)); }
 int hrtimer_start(struct hrtimer *timer, long long expires, int mode)
 { (void)expires; (void)mode; timer->active = 1; return 0; }
+int hrtimer_cancel(struct hrtimer *timer)
+{
+	int active = timer->active;
+	timer->active = 0;
+	host.timer_cancels++;
+	return active;
+}
 long long ns_to_ktime(long long nanoseconds) { return nanoseconds; }
 long long ktime_set(long seconds, unsigned long nanoseconds)
 { return seconds * 1000000000LL + (long long)nanoseconds; }
@@ -339,6 +366,12 @@ struct task_struct *kthread_create(int (*thread_function)(void *), void *data,
 }
 int wake_up_process(struct task_struct *task) { task->running = 1; return 1; }
 bool kthread_should_stop(void) { return false; }
+int kthread_stop(struct task_struct *task)
+{ task->running = 0; host.task_stops++; return 0; }
+void get_task_struct(struct task_struct *task)
+{ (void)task; host.task_refs++; }
+void put_task_struct(struct task_struct *task)
+{ (void)task; host.task_refs--; }
 
 struct proc_dir_entry *proc_create(const char *name, unsigned short mode,
 				   struct proc_dir_entry *parent,
@@ -368,6 +401,8 @@ ssize_t simple_read_from_buffer(void *to, size_t count, loff_t *position,
 
 void *zlog_register_client(struct zlog_module_info *module_info)
 { (void)module_info; return &host; }
+void zlog_unregister_client(void *client)
+{ (void)client; host.zlog_unregisters++; }
 void zlog_client_record(void *client, const char *format, ...)
 { (void)client; (void)format; host.zlog_records++; }
 void zlog_client_notify(void *client, u32 event)
@@ -386,11 +421,8 @@ static void init_aw(struct aw22xxx *aw, struct i2c_client *client)
 	host_led_device.driver_data = &aw->cdev;
 	host_led_device.kobj.dev = &host_led_device;
 	mutex_init(&aw->cfg_lock);
-	INIT_WORK(&aw->brightness_work, aw22xxx_brightness_work);
-	INIT_WORK(&aw->task_work, aw22xxx_task_work);
-	INIT_WORK(&aw->fw_work, aw22xxx_fw_work_routine);
-	INIT_WORK(&aw->cfg_work, aw22xxx_cfg_work_routine);
-	INIT_WORK(&aw->recover_work, aw22xxx_recover_work_routine);
+	mutex_init(&aw->play_lock);
+	aw22xxx_async_init(aw);
 }
 
 static void test_i2c_hardware_irq(void)
@@ -495,6 +527,46 @@ static void test_firmware_bounds(void)
 	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
 }
 
+static void test_flash_policy(void)
+{
+	u8 data[44] = { 0 };
+	struct firmware fw = { sizeof(data), data };
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+
+	host_reset();
+	init_aw(&aw, &client);
+	data[34] = 0xab;
+	data[35] = 0xcd;
+	data[39] = 4;
+	set_test_fw_checksum(data, sizeof(data));
+	allow_firmware_flash = false;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
+
+	/* A matching controller is accepted without erasing it. */
+	host.boot_status_override = 1;
+	host.registers[37] = 0xcd;
+	host.registers[38] = 0xab;
+	host.firmware = &fw;
+	aw22xxx_fw_work_routine(&aw.fw_work);
+	CHECK(host.firmware_requests == 1);
+	CHECK(aw.container_update_state == 2 && host.flash_erase_commands == 0);
+
+	/* Bus errors must stop programming even with the test opt-in set. */
+	host.boot_status_override = 0;
+	allow_firmware_flash = true;
+	host.send_failures = 2;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3 && host.flash_erase_commands == 0);
+
+	/* Exercise the explicit opt-in only against the simulated I2C bus. */
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(host.flash_erase_commands > 0);
+	allow_firmware_flash = false;
+}
+
 static void test_parameter_page_limit(void)
 {
 	struct {
@@ -527,9 +599,7 @@ static void test_firmware_and_configuration(void)
 	struct aw22xxx aw;
 
 	host_reset();
-	free_cfg_names();
 	init_aw(&aw, &client);
-	CHECK(aw22xxx_alloc_name_array() == 0);
 	CHECK(aw22xxx_get_fwname(4) == 0 && !strcmp(aw22xxx_dyn_name, "lamps_init.bin"));
 	CHECK(aw22xxx_get_fwname(0x01002003) == 0);
 	CHECK(aw22xxx_get_fwname(0x02002003) == 0);
@@ -560,7 +630,6 @@ static void test_firmware_and_configuration(void)
 	host.firmware = &cfg_fw;
 	aw22xxx_cfg_recover_update_wait(&aw);
 	CHECK(aw.task_irq == 1);
-	free_cfg_names();
 }
 
 static void test_work_timer_and_pattern(void)
@@ -577,12 +646,14 @@ static void test_work_timer_and_pattern(void)
 	aw.task0 = 0x41;
 	aw.task1 = 2;
 	aw22xxx_task_work(&aw.task_work);
+	host.firmware_error = -ENOENT;
 	aw22xxx_fw_work_routine(&aw.fw_work);
-	CHECK(aw.container_update_state == 1 && host.firmware_nowait_calls == 1);
+	CHECK(aw.container_update_state == 3 && host.firmware_requests == 1);
 	aw.container_update_state = 2;
 	aw.effect = 2;
 	aw22xxx_cfg_work_routine(&aw.cfg_work);
-	CHECK(host.firmware_nowait_calls == 2);
+	CHECK(host.firmware_requests == 2);
+	host.firmware_error = 0;
 	lamp_effect = 4;
 	fan_effect = 2;
 	aw22xxx_recover_work_routine(&aw.recover_work);
@@ -595,8 +666,8 @@ static void test_work_timer_and_pattern(void)
 	memcpy(user_para_data, pattern, sizeof(pattern));
 	write_idx = 1;
 	read_idx = 0;
-	kthread_status = 1;
-	CHECK(aw22xxx_play(&aw) == 0 && kthread_status == 0);
+	aw.play_running = true;
+	CHECK(aw22xxx_play(&aw) == 0 && !aw.play_running);
 }
 
 static void test_sysfs_and_proc(void)
@@ -610,9 +681,7 @@ static void test_sysfs_and_proc(void)
 	const char *values = "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25";
 
 	host_reset();
-	free_cfg_names();
 	init_aw(&aw, &client);
-	CHECK(aw22xxx_alloc_name_array() == 0);
 	aw.effect = 4;
 	CHECK(aw22xxx_cfg_show(&host_led_device, NULL, buffer) > 0);
 	CHECK(aw22xxx_cfg_store(&host_led_device, NULL, "3", 1) == 1);
@@ -645,7 +714,6 @@ static void test_sysfs_and_proc(void)
 	CHECK(aw22xxx_create_proc_entry() == 0);
 	host.proc_error = 1;
 	CHECK(aw22xxx_create_proc_entry() == -ENOMEM);
-	free_cfg_names();
 }
 
 static void test_parse_probe_lifecycle(void)
@@ -663,7 +731,6 @@ static void test_parse_probe_lifecycle(void)
 	struct aw22xxx aw;
 
 	host_reset();
-	free_cfg_names();
 	client.dev.of_node = &root;
 	client.dev.kobj.dev = &client.dev;
 	init_aw(&aw, &client);
@@ -671,13 +738,18 @@ static void test_parse_probe_lifecycle(void)
 	CHECK(aw.cdev.brightness_set == aw22xxx_set_brightness);
 	aw22xxx_set_brightness(&aw.cdev, LED_FULL);
 	CHECK(aw.brightness_work.pending);
-	free_cfg_names();
 	CHECK(aw22xxx_i2c_probe(&client) == 0);
 	CHECK(client.data != NULL && host.irq_requests == 1);
 	if (client.data)
 		aw22xxx_i2c_remove(&client);
-	client.data = NULL;
-	free_cfg_names();
+	CHECK(client.data == NULL && host.irq_frees == 1);
+	CHECK(host.work_cancels == 5 && host.timer_cancels == 1);
+	CHECK(host.zlog_unregisters == 1);
+	host_reset();
+	host.sysfs_error = -EIO;
+	CHECK(aw22xxx_i2c_probe(&client) == -EIO);
+	CHECK(client.data == NULL && host.irq_frees == 1);
+	CHECK(host.work_cancels == 5 && host.timer_cancels == 1);
 	host_reset();
 	adapter.functional = 0;
 	CHECK(aw22xxx_i2c_probe(&client) == -EIO);
@@ -686,18 +758,97 @@ static void test_parse_probe_lifecycle(void)
 	CHECK(host.del_driver_calls == 1);
 }
 
+static void test_play_shutdown(void)
+{
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+
+	host_reset();
+	init_aw(&aw, &client);
+	write_idx = 1;
+	CHECK(aw22xxx_multi_breath_pattern_store(&host_led_device, NULL, "1", 1) == 1);
+	CHECK(aw.play_task && aw.play_running && host.task_refs == 1);
+	aw.fw_work.pending = 1;
+	aw.cfg_work.pending = 1;
+	aw22xxx_fw_init(&aw);
+	aw22xxx_quiesce(&aw);
+	CHECK(!aw.play_task && !aw.play_running && host.task_refs == 0);
+	CHECK(host.task_stops == 1 && !aw.timer.active);
+	CHECK(!aw.fw_work.pending && !aw.cfg_work.pending && host.work_cancels == 5);
+	write_idx = 0;
+}
+
+#ifdef ZTE_LED_THREADED_TEST
+static void *run_firmware_worker(void *data)
+{
+	aw22xxx_fw_work_routine(data);
+	pthread_mutex_lock(&race_lock);
+	worker_done = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	return NULL;
+}
+
+static void *run_quiesce(void *data)
+{
+	aw22xxx_quiesce(data);
+	pthread_mutex_lock(&race_lock);
+	removed = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	return NULL;
+}
+
+static void test_remove_waits_for_firmware(void)
+{
+	struct i2c_adapter adapter = { .functional = 1 };
+	struct i2c_client client = { .adapter = &adapter };
+	struct aw22xxx aw;
+	pthread_t worker, remover;
+
+	host_reset();
+	init_aw(&aw, &client);
+	host.firmware_error = -ENOENT;
+	race_work = &aw.fw_work;
+	if (pthread_create(&worker, NULL, run_firmware_worker, race_work))
+		abort();
+	pthread_mutex_lock(&race_lock);
+	while (!request_entered)
+		pthread_cond_wait(&race_cond, &race_lock);
+	pthread_mutex_unlock(&race_lock);
+	if (pthread_create(&remover, NULL, run_quiesce, &aw))
+		abort();
+	pthread_mutex_lock(&race_lock);
+	while (!cancel_entered)
+		pthread_cond_wait(&race_cond, &race_lock);
+	CHECK(!removed && !worker_done);
+	request_released = true;
+	pthread_cond_broadcast(&race_cond);
+	pthread_mutex_unlock(&race_lock);
+	pthread_join(worker, NULL);
+	pthread_join(remover, NULL);
+	CHECK(removed && worker_done && aw.container_update_state == 3);
+	race_work = NULL;
+}
+#endif
+
 int main(void)
 {
 	test_i2c_hardware_irq();
 	test_firmware_bounds();
+	test_flash_policy();
 	test_parameter_page_limit();
 	test_firmware_and_configuration();
 	test_work_timer_and_pattern();
 	test_sysfs_and_proc();
 	test_parse_probe_lifecycle();
-	free_cfg_names();
+	test_play_shutdown();
+#ifdef ZTE_LED_THREADED_TEST
+	test_remove_waits_for_firmware();
+#endif
 	if (host.failures)
 		return 1;
-	puts("PASS zte_led host tests: 58/58 reconstructed functions covered");
+	puts("PASS zte_led host tests");
 	return 0;
 }

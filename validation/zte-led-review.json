@@ -1,8 +1,8 @@
 {
   "driver": "zte_led",
-  "status": "local_candidate_lifecycle_review_required",
-  "candidate_unsigned_sha256": "8e6e92adbc60249225fe1836ebc261dc0eb4eaee60b75c9134a348f635443c2e",
-  "candidate_signed_sha256": "fc0c9d49a4b225e664142d2f20de67c5ef1c5dbb3545ebcd958272ef527be365",
+  "status": "local_lifecycle_review_passed_hardware_blocked",
+  "candidate_unsigned_sha256": "182d3cd45d0b04e45db68f4ba33d8b29a5844446f6ab086a492cba2a846e5f9b",
+  "candidate_signed_sha256": "418d84e2bb71c5345f65d852f11f0316c37d5eed57323938c7207fc5c57b7c1b",
   "certificate": {
     "subject_cn": "Coding-BR zte_led reconstruction",
     "sha256_fingerprint": "47:25:CB:15:EA:57:3D:61:52:EA:24:2D:FE:80:DE:E4:D9:A7:E0:F7:33:30:F8:C0:72:11:F5:F0:88:66:03:50",
@@ -12,10 +12,10 @@
   },
   "symbol_versions": {
     "stock_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
-    "candidate_sha256": "8e6e92adbc60249225fe1836ebc261dc0eb4eaee60b75c9134a348f635443c2e",
+    "candidate_sha256": "182d3cd45d0b04e45db68f4ba33d8b29a5844446f6ab086a492cba2a846e5f9b",
     "imports": {
       "stock_count": 62,
-      "candidate_count": 63,
+      "candidate_count": 71,
       "matching": [
         "__fortify_panic",
         "__kmalloc_cache_noprof",
@@ -64,7 +64,6 @@
         "release_firmware",
         "remove_proc_entry",
         "request_firmware",
-        "request_firmware_nowait",
         "simple_read_from_buffer",
         "snprintf",
         "sprintf",
@@ -80,9 +79,20 @@
         "zlog_client_record",
         "zlog_register_client"
       ],
-      "stock_only": [],
+      "stock_only": [
+        "request_firmware_nowait"
+      ],
       "candidate_only": [
-        "scnprintf"
+        "__put_task_struct",
+        "alt_cb_patch_nops",
+        "cancel_work_sync",
+        "hrtimer_cancel",
+        "kthread_should_stop",
+        "kthread_stop",
+        "param_ops_bool",
+        "refcount_warn_saturate",
+        "scnprintf",
+        "zlog_unregister_client"
       ],
       "crc_differences": {}
     },
@@ -99,13 +109,22 @@
     "host_suite": "14 passed, zte_tpd has no harness",
     "zte_led_asan_ubsan": "pass",
     "hardware_candidate_tested": false,
-    "installed": false
+    "installed": false,
+    "zte_led_threaded_simulation": "pass",
+    "flash_policy_and_precheck_faults": "pass",
+    "probe_failure_cleanup": "pass"
   },
   "limitations": [
     "Diagnostic symbol table includes zlog bridge; full vendor Module.symvers unavailable",
     "Compiler and vermagic differ from stock; vmlinux unavailable for BTF",
-    "Removal does not drain timer, work or outstanding firmware callbacks",
-    "Firmware path may erase and program LED controller flash",
-    "No functional equivalence or kernel signature trust established"
-  ]
+    "Host concurrency test uses simulated kernel primitives",
+    "Optional flash programming still needs error handling and serialization review",
+    "Raw register and configuration interfaces can write to the controller",
+    "No device test or kernel signature trust established"
+  ],
+  "flash_policy": {
+    "default_enabled": false,
+    "load_parameter": "allow_firmware_flash",
+    "all_controller_writes_blocked": false
+  }
 }

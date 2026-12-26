@@ -68,6 +68,10 @@ static inline int scnprintf(char *buf, size_t size, const char *fmt, ...)
 #define MODULE_AUTHOR(value)
 #define MODULE_DESCRIPTION(value)
 #define MODULE_LICENSE(value)
+#define module_param(name, type, permissions)
+#define MODULE_PARM_DESC(name, description)
+#define READ_ONCE(value) __atomic_load_n(&(value), __ATOMIC_RELAXED)
+#define WRITE_ONCE(value, data) __atomic_store_n(&(value), (data), __ATOMIC_RELAXED)
 #define module_init(function) static __used int init_module(void) { return function(); }
 #define module_exit(function) static __used void cleanup_module(void) { function(); }
 
@@ -218,16 +222,15 @@ void sysfs_remove_group(struct kobject *kobject, const struct attribute_group *g
 
 int request_firmware(const struct firmware **firmware, const char *name,
 		     struct device *device);
-int request_firmware_nowait(void *module, int action, const char *name,
-			    struct device *device, gfp_t flags, void *context,
-			    void (*callback)(const struct firmware *, void *));
 void release_firmware(const struct firmware *firmware);
 
 void msleep(unsigned int milliseconds);
 void usleep_range(unsigned int minimum, unsigned int maximum);
 int schedule_work(struct work_struct *work);
+int cancel_work_sync(struct work_struct *work);
 void hrtimer_init(struct hrtimer *timer, int clock_id, int mode);
 int hrtimer_start(struct hrtimer *timer, long long expires, int mode);
+int hrtimer_cancel(struct hrtimer *timer);
 long long ns_to_ktime(long long nanoseconds);
 long long ktime_set(long seconds, unsigned long nanoseconds);
 
@@ -235,6 +238,9 @@ struct task_struct *kthread_create(int (*thread_function)(void *), void *data,
 				   const char *name);
 int wake_up_process(struct task_struct *task);
 bool kthread_should_stop(void);
+int kthread_stop(struct task_struct *task);
+void get_task_struct(struct task_struct *task);
+void put_task_struct(struct task_struct *task);
 
 struct proc_dir_entry *proc_create(const char *name, unsigned short mode,
 				   struct proc_dir_entry *parent,
@@ -244,6 +250,7 @@ ssize_t simple_read_from_buffer(void *to, size_t count, loff_t *position,
 				const void *from, size_t available);
 
 void *zlog_register_client(struct zlog_module_info *module_info);
+void zlog_unregister_client(void *client);
 void zlog_client_record(void *client, const char *format, ...);
 void zlog_client_notify(void *client, u32 event);
 

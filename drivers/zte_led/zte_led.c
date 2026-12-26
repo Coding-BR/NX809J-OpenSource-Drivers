@@ -28,6 +28,7 @@
 #include <linux/delay.h>
 #include <linux/workqueue.h>
 #include <linux/kthread.h>
+#include <linux/sched/task.h>
 #include <linux/hrtimer.h>
 #include <linux/string.h>
 #include <linux/build_bug.h>
@@ -72,6 +73,14 @@ struct aw22xxx {
 	u8 need_update;                      /* 0x348 */
 	u8 reserved_349[7];
 	void *zlog_client;                   /* 0x350 */
+	/* Local lifetime management, appended after the recovered layout. */
+	struct mutex play_lock;
+	struct task_struct *play_task;
+	bool play_running;
+	bool irq_requested;
+	bool led_registered;
+	bool proc_created;
+	int irq;
 };
 
 static_assert(offsetof(struct aw22xxx, brightness_work) == 0x1d0);
@@ -97,7 +106,7 @@ static_assert(offsetof(struct aw22xxx, rgb_val) == 0x30c);
 static_assert(offsetof(struct aw22xxx, pinctrl) == 0x330);
 static_assert(offsetof(struct aw22xxx, need_update) == 0x348);
 static_assert(offsetof(struct aw22xxx, zlog_client) == 0x350);
-static_assert(sizeof(struct aw22xxx) == 0x358);
+static_assert(offsetof(struct aw22xxx, play_lock) == 0x358);
 
 struct zlog_module_info {
 	u32 module_id;
@@ -112,6 +121,7 @@ struct zlog_module_info {
 static_assert(sizeof(struct zlog_module_info) == 48);
 
 extern void *zlog_register_client(struct zlog_module_info *module_info);
+extern void zlog_unregister_client(void *client);
 extern void zlog_client_record(void *client, const char *format, ...);
 extern void zlog_client_notify(void *client, u32 event);
 
@@ -129,7 +139,6 @@ static char aw22xxx_dyn_name[64];
 u32 multicolor_led;
 static u32 g_ver_var = 11;
 static u32 g_custom_en = 0;
-static u32 g_cfgarray_count = 4500;
 static u8 init_flag = 0;
 static u8 g_init_flg = 0;
 static u8 g_cfg_cur_state = 0;
@@ -144,9 +153,17 @@ static int write_idx = 0;
 static int read_idx = 0;
 static int user_para_data[25000];
 static u8 duration = 0;
-static struct task_struct *cfg_update_kthread = NULL;
-static int kthread_status = 0;
-static char **aw22xxx_cfg_name = NULL;
+static const char * const aw22xxx_cfg_name[] = {
+	"m_led_off.bin", "fan_led_on.bin", "fan_led_off.bin", "touch_led_off.bin",
+	"lamps_init.bin", "nubia_all_rgb_red.bin", "nubia_all_rgb_green.bin",
+	"nubia_all_rgb_blue.bin", "nubia_all_rgb_red.bin",
+	"nubia_all_rgb_green.bin", "nubia_all_rgb_blue.bin",
+};
+
+/* A failed controller checksum must not silently erase its flash. */
+static bool allow_firmware_flash;
+module_param(allow_firmware_flash, bool, 0400);
+MODULE_PARM_DESC(allow_firmware_flash, "Allow experimental LED controller flash programming");
 
 static const u8 aw22xxx_imax_code[13] = {
 	0x08, 0x00, 0x09, 0x01, 0x02, 0x0b, 0x03, 0x0c, 0x04, 0x0e, 0x05, 0x06, 0x07
@@ -349,10 +366,12 @@ static noinline irqreturn_t aw22xxx_irq(int irq, void *data)
 	if (status & 0x10) {
 		schedule_work(&aw22xxx->recover_work);
 		pr_warn("aw22xxx: watchdog recovery count=%u\n", aw22xxx->task_irq);
-		zlog_client_record(aw22xxx->zlog_client,
-				   "LED WATCHDOG recover cfg warnning,count:%d\n",
-				   aw22xxx->task_irq);
-		zlog_client_notify(aw22xxx->zlog_client, 0x400259);
+		if (aw22xxx->zlog_client) {
+			zlog_client_record(aw22xxx->zlog_client,
+					   "LED WATCHDOG recover cfg warnning,count:%d\n",
+					   aw22xxx->task_irq);
+			zlog_client_notify(aw22xxx->zlog_client, 0x400259);
+		}
 	}
 	pr_info("aw22xxx: %s exit\n", __func__);
 	return IRQ_HANDLED;
@@ -478,7 +497,7 @@ static noinline int aw22xxx_get_fwname(u32 index)
 	} else if (mode == 3) {
 		sprintf(aw22xxx_dyn_name, "aw_fan%x_%x.bin", v3, v4);
 		barrier();
-	} else if (mode == 0 && v4 < 11 && aw22xxx_cfg_name) {
+	} else if (mode == 0 && index < ARRAY_SIZE(aw22xxx_cfg_name)) {
 		name = aw22xxx_cfg_name[index];
 		len = strlen(name) + 1;
 		memcpy(aw22xxx_dyn_name, name, len);
@@ -605,35 +624,42 @@ static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
 	release_firmware(fw);
 
 	pr_info("aw22xxx: starting bootloader precheck\n"); /* +8 */
-	aw22xxx_i2c_write(aw22xxx, 1, 85);
+	if (aw22xxx_i2c_write(aw22xxx, 1, 85) != 2)
+		goto precheck_failed;
 	usleep_range(2000, 3000);
 
-	aw22xxx_i2c_read(aw22xxx, 2, &val);
+	if (aw22xxx_i2c_read(aw22xxx, 2, &val) != 1)
+		goto precheck_failed;
 	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 2, val);
+	if (aw22xxx_i2c_write(aw22xxx, 2, val) != 2)
+		goto precheck_failed;
 	usleep_range(2000, 3000);
 
-	aw22xxx_i2c_read(aw22xxx, 4, &val);
+	if (aw22xxx_i2c_read(aw22xxx, 4, &val) != 1)
+		goto precheck_failed;
 	val |= 1;
-	aw22xxx_i2c_write(aw22xxx, 4, val);
-
-	aw22xxx_i2c_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xFF);
-	aw22xxx_i2c_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xFF);
-	aw22xxx_i2c_write(aw22xxx, 36, 7);
+	if (aw22xxx_i2c_write(aw22xxx, 4, val) != 2 ||
+	    aw22xxx_i2c_write(aw22xxx, 34, ((fw_buf[0] - 1) >> 8) & 0xFF) != 2 ||
+	    aw22xxx_i2c_write(aw22xxx, 33, (fw_buf[0] - 1) & 0xFF) != 2 ||
+	    aw22xxx_i2c_write(aw22xxx, 36, 7) != 2)
+		goto precheck_failed;
 	usleep_range(5000, 6500);
 
-	aw22xxx_i2c_read(aw22xxx, 36, &val);
+	if (aw22xxx_i2c_read(aw22xxx, 36, &val) != 1)
+		goto precheck_failed;
 	if (val == 5) {
 		pr_info("aw22xxx: bootloader status ready\n"); /* +9 */
 		u8 check_val1 = 0, check_val2 = 0;
-		aw22xxx_i2c_read(aw22xxx, 37, &check_val1);
-		aw22xxx_i2c_read(aw22xxx, 38, &check_val2);
+		if (aw22xxx_i2c_read(aw22xxx, 37, &check_val1) != 1 ||
+		    aw22xxx_i2c_read(aw22xxx, 38, &check_val2) != 1)
+			goto precheck_failed;
 		if ((check_val1 | (check_val2 << 8)) == fw_buf[2]) {
 			pr_info("aw22xxx: fw boot loaded ok\n");
 			if (!aw22xxx->init_flag) {
 				pr_info("aw22xxx: existing firmware accepted\n"); /* +10 */
+				if (aw22xxx_i2c_write(aw22xxx, 36, 0) != 2)
+					goto precheck_failed;
 				kfree(fw_buf);
-				aw22xxx_i2c_write(aw22xxx, 36, 0);
 				aw22xxx_led_init(aw22xxx);
 				aw22xxx->container_update_state = 2;
 				return;
@@ -645,7 +671,14 @@ static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
 		pr_err("aw22xxx: boot loader status error: %d\n", val);
 	}
 
-	aw22xxx_i2c_write(aw22xxx, 36, 0);
+	if (aw22xxx_i2c_write(aw22xxx, 36, 0) != 2)
+		goto precheck_failed;
+	if (!allow_firmware_flash) {
+		pr_warn("aw22xxx: firmware flash disabled; programming skipped\n");
+		aw22xxx->container_update_state = 3;
+		kfree(fw_buf);
+		return;
+	}
 	pr_info("aw22xxx: entering full firmware update\n"); /* +11 */
 	aw22xxx_i2c_write(aw22xxx, 255, 0);
 	aw22xxx_i2c_write(aw22xxx, 1, 85);
@@ -774,6 +807,13 @@ static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
 	aw22xxx_led_init(aw22xxx);
 	pr_info("aw22xxx: firmware update complete\n"); /* +16 */
 	pr_info("aw22xxx: firmware callback leaving\n");
+	return;
+
+precheck_failed:
+	pr_err("aw22xxx: firmware precheck I/O failed; programming skipped\n");
+	aw22xxx_i2c_write(aw22xxx, 36, 0);
+	aw22xxx->container_update_state = 3;
+	kfree(fw_buf);
 }
 
 static noinline int aw22xxx_cfg_update_wait_from_dyn_name(struct aw22xxx *aw22xxx)
@@ -859,7 +899,7 @@ static noinline void aw22xxx_cfg_recover_update_wait(struct aw22xxx *aw22xxx)
 	if ((aw22xxx->effect & ~1U) == 2)
 		fan_effect = aw22xxx->effect;
 	pr_info("aw22xxx: %s fan=%u\n", __func__, fan_effect); /* 3 */
-	if (aw22xxx->effect >= g_cfgarray_count || !aw22xxx_cfg_name) {
+	if (aw22xxx->effect >= ARRAY_SIZE(aw22xxx_cfg_name)) {
 		pr_err("aw22xxx: %s effect outside cfg array\n", __func__); /* 4 */
 		return;
 	}
@@ -1026,16 +1066,27 @@ static void aw22xxx_task_work(struct work_struct *work)
 static void aw22xxx_fw_work_routine(struct work_struct *work)
 {
 	struct aw22xxx *aw22xxx = container_of(work, struct aw22xxx, fw_work);
+	const struct firmware *fw = NULL;
+	int ret;
+
 	pr_info("aw22xxx: %s\n", __func__);
 	pr_info("aw22xxx: firmware update requested\n");
 	aw22xxx->container_update_state = 1;
-	request_firmware_nowait(THIS_MODULE, 1, aw22xxx_fw_name, aw22xxx->dev,
-				GFP_KERNEL, aw22xxx, aw22xxx_fw_loaded);
+	/* The work item owns the request until its callback has returned. */
+	ret = request_firmware(&fw, aw22xxx_fw_name, aw22xxx->dev);
+	if (ret) {
+		aw22xxx->container_update_state = 3;
+		pr_err("aw22xxx: firmware request failed: %d\n", ret);
+		return;
+	}
+	aw22xxx_fw_loaded(fw, aw22xxx);
 }
 
 static void aw22xxx_cfg_work_routine(struct work_struct *work)
 {
 	struct aw22xxx *aw22xxx = container_of(work, struct aw22xxx, cfg_work);
+	const struct firmware *fw = NULL;
+	int ret;
 	pr_info("aw22xxx: %s\n", __func__);
 	pr_info("aw22xxx: dynamic configuration update\n");
 
@@ -1056,8 +1107,12 @@ static void aw22xxx_cfg_work_routine(struct work_struct *work)
 		aw22xxx_init_cfg_update_array(aw22xxx);
 	}
 
-	request_firmware_nowait(THIS_MODULE, 1, aw22xxx_dyn_name, aw22xxx->dev,
-				GFP_KERNEL, aw22xxx, aw22xxx_cfg_loaded);
+	ret = request_firmware(&fw, aw22xxx_dyn_name, aw22xxx->dev);
+	if (ret) {
+		pr_err("aw22xxx: configuration request failed: %d\n", ret);
+		return;
+	}
+	aw22xxx_cfg_loaded(fw, aw22xxx);
 }
 
 static void aw22xxx_recover_work_routine(struct work_struct *work)
@@ -1101,56 +1156,22 @@ static enum hrtimer_restart aw22xxx_fw_timer_func(struct hrtimer *timer)
 	return HRTIMER_NORESTART;
 }
 
-static void aw22xxx_fw_init(struct aw22xxx *aw22xxx)
+static void aw22xxx_async_init(struct aw22xxx *aw22xxx)
 {
 	hrtimer_init(&aw22xxx->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 	aw22xxx->timer.function = aw22xxx_fw_timer_func;
 
+	INIT_WORK(&aw22xxx->brightness_work, aw22xxx_brightness_work);
+	INIT_WORK(&aw22xxx->task_work, aw22xxx_task_work);
 	INIT_WORK(&aw22xxx->fw_work, aw22xxx_fw_work_routine);
 	INIT_WORK(&aw22xxx->cfg_work, aw22xxx_cfg_work_routine);
-
-	if (g_ver_var == 11) {
-		INIT_WORK(&aw22xxx->recover_work, aw22xxx_recover_work_routine);
-	}
-
-	pr_info("aw22xxx: %s starting timer\n", __func__);
-	hrtimer_start(&aw22xxx->timer, ktime_set(1, 0), HRTIMER_MODE_REL);
+	INIT_WORK(&aw22xxx->recover_work, aw22xxx_recover_work_routine);
 }
 
-static int aw22xxx_alloc_name_array(void)
+static void aw22xxx_fw_init(struct aw22xxx *aw22xxx)
 {
-	int i;
-	pr_info("aw22xxx: %s\n", __func__);
-	aw22xxx_cfg_name = kmalloc_array(11, sizeof(char *), GFP_KERNEL);
-	if (!aw22xxx_cfg_name)
-		return -ENOMEM;
-
-	for (i = 0; i < 11; i++) {
-		aw22xxx_cfg_name[i] = kmalloc(64, GFP_KERNEL);
-		if (!aw22xxx_cfg_name[i])
-			goto err;
-	}
-
-	strcpy(aw22xxx_cfg_name[0], "m_led_off.bin");
-	strcpy(aw22xxx_cfg_name[1], "fan_led_on.bin");
-	strcpy(aw22xxx_cfg_name[2], "fan_led_off.bin");
-	strcpy(aw22xxx_cfg_name[3], "touch_led_off.bin");
-	strcpy(aw22xxx_cfg_name[4], "lamps_init.bin");
-	strcpy(aw22xxx_cfg_name[5], "nubia_all_rgb_red.bin");
-	strcpy(aw22xxx_cfg_name[6], "nubia_all_rgb_green.bin");
-	strcpy(aw22xxx_cfg_name[7], "nubia_all_rgb_blue.bin");
-	strcpy(aw22xxx_cfg_name[8], "nubia_all_rgb_red.bin");
-	strcpy(aw22xxx_cfg_name[9], "nubia_all_rgb_green.bin");
-	strcpy(aw22xxx_cfg_name[10], "nubia_all_rgb_blue.bin");
-	pr_info("aw22xxx: %s complete\n", __func__);
-	return 0;
-
-err:
-	while (--i >= 0)
-		kfree(aw22xxx_cfg_name[i]);
-	kfree(aw22xxx_cfg_name);
-	aw22xxx_cfg_name = NULL;
-	return -ENOMEM;
+	pr_info("aw22xxx: %s starting timer\n", __func__);
+	hrtimer_start(&aw22xxx->timer, ktime_set(1, 0), HRTIMER_MODE_REL);
 }
 
 static ssize_t aw22xxx_set_breath_data(struct aw22xxx *aw22xxx, const u8 *a2)
@@ -1201,13 +1222,14 @@ static int aw22xxx_play(void *data)
 	aw22xxx_init_cfg_update_array(aw22xxx);
 	aw22xxx_set_breath_data(aw22xxx, (const u8 *)user_para_data);
 
-	while (kthread_status) {
+	while (READ_ONCE(aw22xxx->play_running) && !kthread_should_stop()) {
 		msleep(duration / 30);
 		if (read_idx == write_idx) {
-			kthread_status = 0;
+			WRITE_ONCE(aw22xxx->play_running, false);
 			read_idx = 0;
 			write_idx = 0;
-			schedule_work(&aw22xxx->cfg_work);
+			if (!kthread_should_stop())
+				schedule_work(&aw22xxx->cfg_work);
 			pr_info("aw22xxx: %s finished playing patterns\n", __func__);
 			break;
 		}
@@ -1219,14 +1241,24 @@ static int aw22xxx_play(void *data)
 		read_idx++;
 	}
 
-	if (!kthread_status) {
-		aw22xxx_i2c_write(aw22xxx, 255, 0);
-		aw22xxx_i2c_write(aw22xxx, 5, 0);
-		aw22xxx_i2c_write(aw22xxx, 4, 1);
-		aw22xxx_i2c_write(aw22xxx, 2, 0);
-	}
+	WRITE_ONCE(aw22xxx->play_running, false);
+	aw22xxx_i2c_write(aw22xxx, 255, 0);
+	aw22xxx_i2c_write(aw22xxx, 5, 0);
+	aw22xxx_i2c_write(aw22xxx, 4, 1);
+	aw22xxx_i2c_write(aw22xxx, 2, 0);
 
 	return 0;
+}
+
+/* Called with play_lock held, after blocking new sysfs operations on removal. */
+static void aw22xxx_stop_play_locked(struct aw22xxx *aw22xxx)
+{
+	WRITE_ONCE(aw22xxx->play_running, false);
+	if (aw22xxx->play_task) {
+		kthread_stop(aw22xxx->play_task);
+		put_task_struct(aw22xxx->play_task);
+		aw22xxx->play_task = NULL;
+	}
 }
 
 /* ======================================================================
@@ -1637,17 +1669,20 @@ static ssize_t aw22xxx_multi_breath_pattern_store(struct device *dev, struct dev
 
 	aw22xxx->multi_breath_pattern = val;
 
+	mutex_lock(&aw22xxx->play_lock);
 	if (val) {
 		if (val == 1) {
 			read_idx = 0;
-			if (!kthread_status && write_idx) {
-				cfg_update_kthread = kthread_create(aw22xxx_play, aw22xxx, "aw22xxx_play");
-				if (!IS_ERR(cfg_update_kthread)) {
-					wake_up_process(cfg_update_kthread);
-					kthread_status = 1;
+			if (!READ_ONCE(aw22xxx->play_running) && write_idx) {
+				aw22xxx_stop_play_locked(aw22xxx);
+				aw22xxx->play_task = kthread_create(aw22xxx_play, aw22xxx, "aw22xxx_play");
+				if (!IS_ERR(aw22xxx->play_task)) {
+					get_task_struct(aw22xxx->play_task);
+					WRITE_ONCE(aw22xxx->play_running, true);
+					wake_up_process(aw22xxx->play_task);
 					pr_info("aw22xxx: kthread_create done\n");
 				} else {
-					kthread_status = 0;
+					aw22xxx->play_task = NULL;
 					pr_err("aw22xxx: kthread_create error\n");
 				}
 			}
@@ -1655,14 +1690,13 @@ static ssize_t aw22xxx_multi_breath_pattern_store(struct device *dev, struct dev
 	} else {
 		read_idx = 0;
 		write_idx = 0;
-		if (kthread_status == 1) {
-			kthread_status = 0;
-		}
+		aw22xxx_stop_play_locked(aw22xxx);
 		aw22xxx_i2c_write(aw22xxx, 255, 0);
 		aw22xxx_i2c_write(aw22xxx, 5, 0);
 		aw22xxx_i2c_write(aw22xxx, 4, 1);
 		aw22xxx_i2c_write(aw22xxx, 2, 0);
 	}
+	mutex_unlock(&aw22xxx->play_lock);
 	return count;
 }
 
@@ -1751,8 +1785,6 @@ static noinline int aw22xxx_parse_led_cdev(struct aw22xxx *aw22xxx,
 		child = of_get_next_child(np, child);
 	}
 
-	INIT_WORK(&aw22xxx->brightness_work, aw22xxx_brightness_work);
-	INIT_WORK(&aw22xxx->task_work, aw22xxx_task_work);
 	aw22xxx->cdev.brightness_set = aw22xxx_set_brightness;
 	ret = led_classdev_register_ext(aw22xxx->dev, &aw22xxx->cdev, NULL);
 	if (ret) {
@@ -1806,6 +1838,37 @@ static int aw22xxx_create_proc_entry(void)
 	return -ENOMEM;
 }
 
+/* Stop producers before draining work. Firmware requests run inside work items. */
+static void aw22xxx_quiesce(struct aw22xxx *aw22xxx)
+{
+	if (aw22xxx->proc_created) {
+		remove_proc_entry("driver/colorleds_id", NULL);
+		aw22xxx->proc_created = false;
+	}
+	if (aw22xxx->led_registered) {
+		sysfs_remove_group(&aw22xxx->cdev.dev->kobj, &aw22xxx_attribute_group);
+		led_classdev_unregister(&aw22xxx->cdev);
+		aw22xxx->led_registered = false;
+	}
+	if (aw22xxx->irq_requested) {
+		devm_free_irq(aw22xxx->dev, aw22xxx->irq, aw22xxx);
+		aw22xxx->irq_requested = false;
+	}
+	hrtimer_cancel(&aw22xxx->timer);
+	mutex_lock(&aw22xxx->play_lock);
+	aw22xxx_stop_play_locked(aw22xxx);
+	mutex_unlock(&aw22xxx->play_lock);
+	cancel_work_sync(&aw22xxx->fw_work);
+	cancel_work_sync(&aw22xxx->cfg_work);
+	cancel_work_sync(&aw22xxx->recover_work);
+	cancel_work_sync(&aw22xxx->task_work);
+	cancel_work_sync(&aw22xxx->brightness_work);
+	if (aw22xxx->zlog_client) {
+		zlog_unregister_client(aw22xxx->zlog_client);
+		aw22xxx->zlog_client = NULL;
+	}
+}
+
 /* ======================================================================
  * Probe & Remove
  * ====================================================================== */
@@ -1835,6 +1898,8 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 	i2c_set_clientdata(client, aw22xxx);
 
 	mutex_init(&aw22xxx->cfg_lock);
+	mutex_init(&aw22xxx->play_lock);
+	aw22xxx_async_init(aw22xxx);
 	aw22xxx->cfg_custom_en = 1;
 
 	aw22xxx->pinctrl = devm_pinctrl_get(dev);
@@ -1921,7 +1986,6 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 		devm_gpio_request_one(dev, aw22xxx->irq_gpio, GPIOF_OUT_INIT_LOW,
 				      "aw22xxx_int");
 		multicolor_led = 0;
-		g_cfgarray_count = g_custom_en ? 11 : 4500;
 		return 0;
 	}
 
@@ -1930,6 +1994,10 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 		dev_err(dev, "read_chipid failed\n");
 		goto put_pinctrl;
 	}
+
+	aw22xxx->zlog_client = zlog_register_client(&zlog_aw22xxx_dev);
+	if (!aw22xxx->zlog_client)
+		pr_err("aw22xxx: zlog registration failed\n");
 
 	if (gpio_is_valid(aw22xxx->irq_gpio) && !aw22xxx->no_interrupt) {
 		aw22xxx_interrupt_setup(aw22xxx);
@@ -1948,6 +2016,8 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 			dev_err(dev, "failed to request IRQ %d: %d\n", irq, ret);
 			goto put_pinctrl;
 		}
+		aw22xxx->irq = irq;
+		aw22xxx->irq_requested = true;
 	} else {
 		aw22xxx->no_interrupt |= 1;
 	}
@@ -1958,12 +2028,7 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 		dev_err(dev, "failed to create LED class device\n");
 		goto put_pinctrl;
 	}
-
-	ret = aw22xxx_alloc_name_array();
-	if (ret < 0) {
-		dev_err(dev, "failed to allocate configuration names\n");
-		goto put_pinctrl;
-	}
+	aw22xxx->led_registered = true;
 
 	strcpy(aw22xxx_fw_name, "aw22xxx_fw.bin");
 	aw22xxx_fw_init(aw22xxx);
@@ -1972,18 +2037,17 @@ static int aw22xxx_i2c_probe(struct i2c_client *client)
 	ret = gpiod_direction_output_raw(gpio_to_desc(aw22xxx->reset_gpio), 0);
 	if (ret)
 		pr_err("aw22xxx: failed to disable reset output\n");
-	aw22xxx->zlog_client = zlog_register_client(&zlog_aw22xxx_dev);
-	if (!aw22xxx->zlog_client)
-		pr_err("aw22xxx: zlog registration failed\n");
 	pr_info("aw22xxx: registering proc identity\n");
-	aw22xxx_create_proc_entry();
+	aw22xxx->proc_created = !aw22xxx_create_proc_entry();
 
 	return 0;
 
 put_pinctrl:
+	aw22xxx_quiesce(aw22xxx);
 	devm_pinctrl_put(aw22xxx->pinctrl);
 	aw22xxx->pinctrl = NULL;
 free_device:
+	i2c_set_clientdata(client, NULL);
 	devm_kfree(dev, aw22xxx);
 	return ret;
 }
@@ -1991,17 +2055,13 @@ free_device:
 static void aw22xxx_i2c_remove(struct i2c_client *client)
 {
 	struct aw22xxx *aw22xxx = i2c_get_clientdata(client);
-	int irq;
 
 	pr_info("aw22xxx: %s\n", __func__);
-	remove_proc_entry("driver/colorleds_id", NULL);
-	pr_info("aw22xxx: proc entry removed\n");
-	sysfs_remove_group(&aw22xxx->cdev.dev->kobj, &aw22xxx_attribute_group);
-	led_classdev_unregister(&aw22xxx->cdev);
-	irq = gpiod_to_irq(gpio_to_desc(aw22xxx->irq_gpio));
-	devm_free_irq(&client->dev, irq, aw22xxx);
+	if (!aw22xxx)
+		return;
+	aw22xxx_quiesce(aw22xxx);
+	i2c_set_clientdata(client, NULL);
 	devm_kfree(&client->dev, aw22xxx);
-	g_cfgarray_count = g_custom_en ? 11 : 4500;
 }
 
 static const struct of_device_id aw22xxx_dt_match[] = {
