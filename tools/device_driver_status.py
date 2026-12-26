@@ -60,6 +60,10 @@ def collect(adb):
                            "/sys/module/zlog_common/notes/.note.gnu.build-id"],
                           capture_output=True).stdout
     common_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    note = subprocess.run([adb, "exec-out", "cat",
+                           "/sys/module/zte_ir/notes/.note.gnu.build-id"],
+                          capture_output=True).stdout
+    ir_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -73,6 +77,7 @@ def collect(adb):
         "zlog_build_id": zlog_id,
         "zlog_common_build_id": common_id,
         "stats_build_id": stats_id,
+        "zte_ir_build_id": ir_id,
     }
 
 
@@ -84,6 +89,7 @@ def render(data):
     zlog = json.loads((ROOT / "validation/zlog-exception-deployment.json").read_text())
     stats = json.loads((ROOT / "validation/zte-stats-info-deployment.json").read_text())
     common = json.loads((ROOT / "validation/zlog-common-deployment.json").read_text())
+    ir = json.loads((ROOT / "validation/zte-ir-deployment.json").read_text())
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -109,7 +115,10 @@ def render(data):
         common_match = (name == common["driver"] and hashes[file] == common["module_sha256"]
                         and data.get("zlog_common_build_id") == common["module_build_id"]
                         and common["signature_verified_with_project_certificate"])
-        if state == "Live" and (sensor_match or imem_match or zlog_match or stats_match or common_match):
+        ir_match = (name == ir["driver"] and hashes[file] == ir["module_sha256"]
+                    and data.get("zte_ir_build_id") == ir["module_build_id"]
+                    and ir["signature_verified_with_project_certificate"])
+        if state == "Live" and (sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -131,6 +140,8 @@ def render(data):
         }
         candidate = ("Parcial / partial" if row["reconstruction"] == "partial"
                      else "Fonte candidata / candidate" if source != "?" else "—")
+        if ir_match:
+            candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?":

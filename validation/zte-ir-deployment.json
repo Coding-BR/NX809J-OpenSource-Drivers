@@ -1,0 +1,53 @@
+{
+  "driver": "zte_ir",
+  "status": "live_open_ioctl_checked_physical_unverified",
+  "collected_at_utc": "2026-12-26T18:16:47+00:00",
+  "module_sha256": "483228e8cbb670f2e98eed59d4fe8e0e76ba50825d75726072d5056a4f2c5b2f",
+  "module_build_id": "0e942fe2991d3a9a607acd469ceb5117965e4a36",
+  "signature_verified_with_project_certificate": true,
+  "certificate": "certificates/coding-br-zte-ir.pem",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "slot": "a",
+  "installed_images": {
+    "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+    "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7"
+  },
+  "recovery_images": {
+    "vendor_dlkm_sha256": "6124a389bd49122b846a4519c0836dba389aad5c071c41046e20d2fc9c52325c",
+    "vbmeta_sha256": "e47143d22cd9835eb361a82f7ceb715df7d2e05bd0aeab3acb4a33085cfa0727"
+  },
+  "checks": {
+    "twrp_preflight": true,
+    "both_partitions_written_and_verified": true,
+    "android_boot_completed": true,
+    "runtime_build_id_matched": true,
+    "spi_bound": true,
+    "open_close_passed": true,
+    "unsupported_ioctl_errno": "ENOTTY",
+    "refcount_after": 0,
+    "temporary_probe_removed": true,
+    "zlog_common_identity_preserved": true,
+    "physical_transmission_tested": false
+  },
+  "device_check": {
+    "device": "NX809J",
+    "slot": "_a",
+    "boot_completed": "1",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "selinux": "Enforcing",
+    "initstate": "live",
+    "spi_driver": "../../../../../../../../bus/spi/drivers/zte_ir",
+    "node": "present",
+    "module_sha256": "483228e8cbb670f2e98eed59d4fe8e0e76ba50825d75726072d5056a4f2c5b2f",
+    "build_id": "0e942fe2991d3a9a607acd469ceb5117965e4a36",
+    "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+    "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7",
+    "signature_enforced": "N",
+    "refcount": "0"
+  },
+  "limits": [
+    "Physical waveform and timing unverified",
+    "Candidate has stricter input and carrier limits than stock",
+    "Full equivalence and kernel trust in the self-signed certificate not established"
+  ]
+}

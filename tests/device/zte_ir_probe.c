@@ -24,8 +24,27 @@ int main(int argc, char **argv)
 	int carrier, fd, send;
 	ssize_t written;
 
+	if (argc == 2 && !strcmp(argv[1], "--inspect")) {
+		int result, saved_errno;
+		fd = open("/dev/zte_ir", O_RDONLY | O_CLOEXEC);
+		if (fd < 0) {
+			perror("open /dev/zte_ir");
+			return 1;
+		}
+		errno = 0;
+		result = ioctl(fd, 0, 0);
+		saved_errno = errno;
+		close(fd);
+		if (result != -1 || saved_errno != ENOTTY) {
+			fprintf(stderr, "Unexpected unsupported ioctl result %d errno %d\n",
+			        result, saved_errno);
+			return 1;
+		}
+		puts("PASS open, unsupported ioctl (ENOTTY), close; no transmission");
+		return 0;
+	}
 	if (argc != 4 || (strcmp(argv[1], "--check") && strcmp(argv[1], "--send"))) {
-		fprintf(stderr, "Usage: %s --check|--send pulses-u32le.bin carrier-hz\n", argv[0]);
+		fprintf(stderr, "Usage: %s --inspect | --check|--send pulses-u32le.bin carrier-hz\n", argv[0]);
 		return 2;
 	}
 	send = !strcmp(argv[1], "--send");

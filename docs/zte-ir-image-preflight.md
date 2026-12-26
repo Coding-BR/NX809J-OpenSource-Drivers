@@ -1,5 +1,7 @@
 # zte_ir · Preparação de imagem / Image preflight
 
+> **Atualização / Update** · [O substituto está ativo e passou nos testes de vínculo e controle / The replacement is live and passed binding and control checks](zte-ir-deployment.md). As notas abaixo registram a etapa anterior / The notes below describe the earlier stage.
+
 [Registro / Record](../validation/zte-ir-image-preflight.json) · [Revisão / Review](zte-ir-review.md)
 
 ## Português

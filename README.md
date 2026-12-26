@@ -8,7 +8,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente mostra cinco drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
+A coleta mais recente mostra seis drivers Coding-BR ativos, além dos originais ativos e dos módulos não listados em execução. O painel inclui a data, os fontes candidatos e a variante IMEM. [Como atualizar](docs/device-status-refresh.md). [Exibir assinaturas no Termux](docs/termux-driver-signatures.md).
 
 Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os fontes disponíveis, o inventário, a ordem de trabalho e as evidências. Os aplicativos têm seus próprios guias nos links abaixo.
 
@@ -19,6 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Verificação funcional atual e remoção da sonda Magisk](docs/live-functional-check.md)
 - [zlog_common ativo e teste funcional no kernel](docs/zlog-common-deployment.md) · [Notificação aprovada](docs/zlog-common-notification-test.md) · [Concorrência e entrega aprovadas](docs/zlog-common-concurrency-delivery.md) · [Notificações concorrentes](docs/zlog-common-notify-concurrency.md) · [Ensaio prolongado e falhas](docs/zlog-common-soak-faults.md) · [Preparação do teste e recuperação](docs/zlog-common-kernel-preflight.md) · [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
+- [zte_ir ativo no aparelho](docs/zte-ir-deployment.md), [testes e limites](docs/zte-ir-review.md)
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
@@ -41,7 +42,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception, o zlog_common e o zte_stats_info foram substituídos e passaram pelos testes registrados. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception, o zlog_common, o zte_stats_info e o zte_ir foram substituídos. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -53,6 +54,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
+- [Live zte_ir replacement](docs/zte-ir-deployment.md) · binding and control tested, physical transmission unverified
 - [Live zte_stats_info replacement](docs/zte-stats-info-deployment.md) · [Equivalence tests and limits](docs/zte-stats-info-equivalence.md)
 - [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
@@ -74,7 +76,7 @@ The device inventory found **305 kernel module files** in `vendor_dlkm` and **10
 
 We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
 
-The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md), [zlog_exception replacement](docs/zlog-exception-deployment.md), [zlog_common replacement](docs/zlog-common-deployment.md) and [zte_stats_info replacement](docs/zte-stats-info-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
+The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md), [zlog_exception replacement](docs/zlog-exception-deployment.md), [zlog_common replacement](docs/zlog-common-deployment.md), [zte_stats_info replacement](docs/zte-stats-info-deployment.md) and [zte_ir replacement](docs/zte-ir-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
 
 | Source | Host test | Status |
 |---|---|---|
@@ -84,7 +86,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
-| [zte_ir](drivers/zte_ir/) | PASS | [Signed candidate and 89 emulated cases](docs/zte-ir-review.md) · [Image preflight](docs/zte-ir-image-preflight.md), hardware untested |
+| [zte_ir](drivers/zte_ir/) | PASS | [Live replacement](docs/zte-ir-deployment.md) · [89 emulated cases](docs/zte-ir-review.md), physical transmission untested |
 | [zte_led](drivers/zte_led/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_misc](drivers/zte_misc/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Experimental build, candidate untested on hardware |
@@ -139,7 +141,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |
-| [zte_ir](drivers/zte_ir/) | PASS | [Candidato assinado e 89 casos emulados](docs/zte-ir-review.md) · [Preparação de imagem](docs/zte-ir-image-preflight.md), sem ensaio físico |
+| [zte_ir](drivers/zte_ir/) | PASS | [Substituto ativo](docs/zte-ir-deployment.md) · [89 casos emulados](docs/zte-ir-review.md), emissão física pendente |
 | [zte_led](drivers/zte_led/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_misc](drivers/zte_misc/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |

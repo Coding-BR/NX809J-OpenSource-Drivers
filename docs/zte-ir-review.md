@@ -1,5 +1,7 @@
 # zte_ir · Revisão do candidato / Candidate review
 
+> **Atualização / Update** · [O substituto está ativo e passou nos testes de vínculo e controle / The replacement is live and passed binding and control checks](zte-ir-deployment.md). As notas abaixo registram a etapa anterior / The notes below describe the earlier stage.
+
 [Preparação de imagem / Image preflight](zte-ir-image-preflight.md) · [Dados de validação / Validation data](../validation/zte-ir-review.json) · [Fonte / Source](../drivers/zte_ir/) · [Certificado público / Public certificate](../certificates/coding-br-zte-ir.pem)
 
 ## Português
