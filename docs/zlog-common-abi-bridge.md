@@ -1,6 +1,6 @@
 # zlog_common · Ponte experimental de ABI / Experimental ABI bridge
 
-[Evidências / Evidence](../validation/zlog-common-abi-bridge.json) · [Revisão inicial / Initial review](zlog-common-review.md) · [Fonte / Source](../drivers/zlog_common/)
+[Evidências / Evidence](../validation/zlog-common-abi-bridge.json) · [Revisão inicial / Initial review](zlog-common-review.md) · [Fonte / Source](../drivers/zlog_common/) · [Emulação / Emulation](zlog-common-lifecycle-emulation.md)
 
 ## Português
 
