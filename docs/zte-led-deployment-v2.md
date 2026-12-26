@@ -2,6 +2,8 @@
 
 [Registro / Record](../validation/zte-led-deployment-v2.json) · [Correção e hashes / Fix and hashes](../validation/zte-led-wake-fix.json) · [Ensaio anterior / Previous trial](zte-led-deployment.md)
 
+[Ensaio da luz do cooler / Cooler light test](zte-led-fan-light.md)
+
 ## Português
 
 **Instalado e ativo.** Com autorização, as duas partições do slot A foram gravadas pelo TWRP e conferidas por SHA-256. O Android concluiu o boot com SELinux enforcing. O módulo `zte_led` está ativo e o dispositivo `5-006a` está vinculado a ele.
