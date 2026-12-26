@@ -548,63 +548,60 @@ static void aw22xxx_cfg_loaded(const struct firmware *fw, void *context)
 	pr_info("aw22xxx: %s complete\n", __func__);
 }
 
+/* Firmware headers contain big-endian fields at unaligned offsets. */
+static u16 aw22xxx_be16(const u8 *p)
+{
+	return ((u16)p[0] << 8) | p[1];
+}
+
+static int aw22xxx_parse_fw(const struct firmware *fw, u32 fields[4])
+{
+	const u8 *data;
+	u16 checksum = 0;
+	size_t i;
+
+	if (!fw || !fw->data || fw->size < 40)
+		return -EINVAL;
+	data = fw->data;
+	for (i = 2; i + 1 < fw->size; i += 2)
+		checksum += aw22xxx_be16(data + i);
+	if (checksum != aw22xxx_be16(data))
+		return -EINVAL;
+
+	fields[0] = aw22xxx_be16(data + 38);
+	if (!fields[0] || fields[0] > fw->size - 40)
+		return -EINVAL;
+	fields[1] = ((u32)data[27] << 24) | ((u32)data[28] << 16) |
+		    ((u32)data[29] << 8) | data[30];
+	fields[2] = aw22xxx_be16(data + 34);
+	fields[3] = data[36];
+	return 0;
+}
+
 static void aw22xxx_fw_loaded(const struct firmware *fw, void *context)
 {
 	struct aw22xxx *aw22xxx = context;
-	size_t size;
-	const u16 *fw_words;
-	u16 checksum = 0;
-	size_t i;
+	u32 fields[4];
 	u32 *fw_buf;
-	size_t fw_buf_size;
 	u8 val = 0;
 
 	pr_info("aw22xxx: %s\n", __func__);
-	pr_info("aw22xxx: firmware callback entered\n");
-	if (!fw) {
-		pr_err("aw22xxx: fw firmware NULL\n");
+	if (aw22xxx_parse_fw(fw, fields)) {
+		pr_err("aw22xxx: invalid firmware header or checksum\n");
+		aw22xxx->container_update_state = 3;
 		release_firmware(fw);
 		return;
 	}
 
-	size = fw->size;
-	pr_info("aw22xxx: firmware size=%zu\n", size); /* +1 */
-	fw_words = (const u16 *)fw->data;
-
-	if (size < 3) {
-		checksum = 0;
-	} else {
-		for (i = 1; i < size / 2; i++) {
-			checksum += be16_to_cpu(fw_words[i]);
-		}
-	}
-	pr_info("aw22xxx: firmware checksum calculated\n"); /* +2 */
-
-	if (checksum != be16_to_cpu(fw_words[0])) {
-		pr_err("aw22xxx: fw checksum mismatch\n");
-		release_firmware(fw);
-		pr_info("aw22xxx: firmware rejected\n"); /* +3 */
-		return;
-	}
-
-	pr_info("aw22xxx: fw checksum valid\n");
-	fw_buf_size = size + 16;
-	pr_info("aw22xxx: allocating firmware container\n"); /* +4 */
-	fw_buf = kzalloc(fw_buf_size, GFP_KERNEL);
+	fw_buf = kzalloc(16 + fields[0], GFP_KERNEL);
 	if (!fw_buf) {
 		release_firmware(fw);
-		pr_err("aw22xxx: firmware allocation cleanup\n"); /* +5 */
+		aw22xxx->container_update_state = 3;
+		pr_err("aw22xxx: firmware allocation failed\n");
 		return;
 	}
-
-	fw_buf[1] = be32_to_cpup((const __be32 *)(fw->data + 27));
-	fw_buf[2] = swab16(*(u16 *)(fw->data + 34));
-	fw_buf[3] = *(u8 *)(fw->data + 36);
-	fw_buf[0] = swab16(*(u16 *)(fw->data + 38));
-	pr_info("aw22xxx: firmware metadata parsed\n"); /* +6 */
-
-	memcpy(fw_buf + 4, fw->data + 40, fw_buf[0]);
-	pr_info("aw22xxx: firmware payload copied\n"); /* +7 */
+	memcpy(fw_buf, fields, sizeof(fields));
+	memcpy(fw_buf + 4, fw->data + 40, fields[0]);
 	release_firmware(fw);
 
 	pr_info("aw22xxx: starting bootloader precheck\n"); /* +8 */
@@ -1431,19 +1428,15 @@ static ssize_t aw22xxx_imax_store(struct device *dev, struct device_attribute *a
 static ssize_t aw22xxx_para_show(struct device *dev, struct device_attribute *attr, char *buf)
 {
 	size_t len = 0;
-	int i;
+	int i, entries = min_t(int, write_idx, 1000);
 
-	if (!write_idx)
-		return 0;
-
-	#pragma clang loop unroll(disable)
-	for (i = 0; i < 25 * write_idx; i++) {
-		if (i > 0 && (i % 25) == 0) {
-			len += snprintf(buf + len, PAGE_SIZE - len, "\r\n");
-		}
-		len += snprintf(buf + len, PAGE_SIZE - len, "%d  ", user_para_data[i]);
+	for (i = 0; i < 25 * entries && len < PAGE_SIZE - 1; i++) {
+		if (i > 0 && (i % 25) == 0)
+			len += scnprintf(buf + len, PAGE_SIZE - len, "\r\n");
+		len += scnprintf(buf + len, PAGE_SIZE - len, "%d  ", user_para_data[i]);
 	}
-	len += snprintf(buf + len, PAGE_SIZE - len, "\r\n");
+	if (len && len < PAGE_SIZE - 1)
+		len += scnprintf(buf + len, PAGE_SIZE - len, "\r\n");
 	return len;
 }
 
@@ -2054,6 +2047,6 @@ static void __exit aw22xxx_driver_exit(void)
 module_init(aw22xxx_driver_init);
 module_exit(aw22xxx_driver_exit);
 
-MODULE_AUTHOR("Antigravity <google-deepmind>");
+MODULE_INFO(reconstruction, "Coding-BR");
 MODULE_DESCRIPTION("Awinic AW22XXX RGB LED smart controller driver reconstruction");
 MODULE_LICENSE("GPL v2");

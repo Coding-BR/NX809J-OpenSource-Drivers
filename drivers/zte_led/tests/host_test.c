@@ -442,6 +442,80 @@ static void test_i2c_hardware_irq(void)
 	CHECK(aw22xxx_init_cfg_update_array(&aw) == 0);
 }
 
+static void set_test_fw_checksum(u8 *data, size_t size)
+{
+	u16 sum = 0;
+	size_t i;
+
+	for (i = 2; i + 1 < size; i += 2)
+		sum += aw22xxx_be16(data + i);
+	data[0] = sum >> 8;
+	data[1] = sum & 0xff;
+}
+
+static void test_firmware_bounds(void)
+{
+	u8 data[44] = { 0 };
+	struct firmware fw = { sizeof(data), data };
+	struct aw22xxx aw = { 0 };
+	u32 fields[4];
+
+	host_reset();
+	CHECK(aw22xxx_parse_fw(NULL, fields) == -EINVAL);
+	fw.size = 1;
+	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
+	fw.size = 39;
+	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
+	fw.size = sizeof(data);
+	data[27] = 0x12;
+	data[28] = 0x34;
+	data[29] = 0x56;
+	data[30] = 0x78;
+	data[34] = 0xab;
+	data[35] = 0xcd;
+	data[36] = 0x42;
+	data[39] = 4;
+	data[40] = 0x11;
+	data[41] = 0x22;
+	data[42] = 0x33;
+	data[43] = 0x44;
+	set_test_fw_checksum(data, sizeof(data));
+	CHECK(aw22xxx_parse_fw(&fw, fields) == 0);
+	CHECK(fields[0] == 4 && fields[1] == 0x12345678 &&
+	      fields[2] == 0xabcd && fields[3] == 0x42);
+	data[39] = 5;
+	set_test_fw_checksum(data, sizeof(data));
+	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
+	aw.container_update_state = 1;
+	aw22xxx_fw_loaded(&fw, &aw);
+	CHECK(aw.container_update_state == 3 && host.firmware_releases == 1);
+	data[39] = 4;
+	set_test_fw_checksum(data, sizeof(data));
+	data[0] ^= 1;
+	CHECK(aw22xxx_parse_fw(&fw, fields) == -EINVAL);
+}
+
+static void test_parameter_page_limit(void)
+{
+	struct {
+		char page[PAGE_SIZE];
+		unsigned char guard[16];
+	} output;
+	ssize_t count;
+	size_t i;
+
+	memset(&output, 0x5a, sizeof(output));
+	write_idx = 1000;
+	for (i = 0; i < ARRAY_SIZE(user_para_data); i++)
+		user_para_data[i] = -2147483647;
+	count = aw22xxx_para_show(NULL, NULL, output.page);
+	CHECK(count > 0 && count < PAGE_SIZE);
+	CHECK(output.page[count] == '\0');
+	for (i = 0; i < sizeof(output.guard); i++)
+		CHECK(output.guard[i] == 0x5a);
+	write_idx = 0;
+}
+
 static void test_firmware_and_configuration(void)
 {
 	static const u8 cfg_data[] = { 255, 1, 16, 0xaa, 17, 0xbb, 255, 0, 2, 1 };
@@ -471,7 +545,8 @@ static void test_firmware_and_configuration(void)
 	host.firmware = &invalid_fw;
 	aw22xxx_fw_loaded(&invalid_fw, &aw);
 	aw22xxx_fw_loaded(NULL, &aw);
-	CHECK(host.firmware_releases >= 4);
+	CHECK(host.firmware_releases >= 4 && aw.container_update_state == 3);
+	aw.container_update_state = 2;
 	host.firmware = &cfg_fw;
 	strcpy(aw22xxx_dyn_name, "cfg.bin");
 	CHECK(aw22xxx_cfg_update_wait_from_dyn_name(&aw) == 0);
@@ -614,6 +689,8 @@ static void test_parse_probe_lifecycle(void)
 int main(void)
 {
 	test_i2c_hardware_irq();
+	test_firmware_bounds();
+	test_parameter_page_limit();
 	test_firmware_and_configuration();
 	test_work_timer_and_pattern();
 	test_sysfs_and_proc();

@@ -140,6 +140,8 @@ def render(data):
         }
         candidate = ("Parcial / partial" if row["reconstruction"] == "partial"
                      else "Fonte candidata / candidate" if source != "?" else "—")
+        if name == "zte_led":
+            candidate = "[Revisão local, teste no aparelho pendente / local review, device test pending](../docs/zte-led-review.md)"
         if ir_match:
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"

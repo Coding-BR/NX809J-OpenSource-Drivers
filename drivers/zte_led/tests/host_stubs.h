@@ -28,6 +28,18 @@ typedef irqreturn_t (*irq_handler_t)(int, void *);
 #define GFP_KERNEL 0
 #define THIS_MODULE ((void *)0x1)
 #define PAGE_SIZE 4096
+static inline int scnprintf(char *buf, size_t size, const char *fmt, ...)
+{
+	va_list args;
+	int n;
+	if (!size)
+		return 0;
+	va_start(args, fmt);
+	n = vsnprintf(buf, size, fmt, args);
+	va_end(args);
+	return n < 0 ? 0 : (size_t)n >= size ? (int)size - 1 : n;
+}
+
 #define IRQ_HANDLED 1
 #define IRQF_TRIGGER_FALLING 0x2u
 #define IRQF_ONESHOT 0x2000u
@@ -52,6 +64,7 @@ typedef irqreturn_t (*irq_handler_t)(int, void *);
 #define IS_ERR_OR_NULL(pointer) (!(pointer) || IS_ERR(pointer))
 
 #define MODULE_DEVICE_TABLE(type, name)
+#define MODULE_INFO(key, value)
 #define MODULE_AUTHOR(value)
 #define MODULE_DESCRIPTION(value)
 #define MODULE_LICENSE(value)
