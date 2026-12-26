@@ -1,6 +1,6 @@
 # zte_led · Auditoria de firmware / Firmware audit
 
-[Dados / Data](../validation/zte-led-review.json) · [Firmware](../validation/zte-led-firmware-audit.json) · [Traces](../validation/zte-led-flash-trace.json) · [Fonte / Source](../drivers/zte_led/) · [Certificado / Certificate](../certificates/coding-br-zte-led.pem)
+[Dados / Data](../validation/zte-led-review.json) · [Firmware](../validation/zte-led-firmware-audit.json) · [Traces](../validation/zte-led-flash-trace.json) · [Fonte / Source](../drivers/zte_led/) · [Certificado / Certificate](../certificates/coding-br-zte-led.pem) · [Imagem / Image](zte-led-image-preflight.md)
 
 ## Português
 

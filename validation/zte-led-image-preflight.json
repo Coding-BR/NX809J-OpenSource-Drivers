@@ -1,0 +1,62 @@
+{
+  "status": "offline_images_verified_no_installation",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "slot": "a",
+  "baseline": {
+    "module_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+    "build_id": "526935f233a5964f8834536022988af509e36a57",
+    "vendor_dlkm_sha256": "c6d4210b9a889dbf2ecfbabc1838f107f6612fcdddb8080d9244f74626c3f7b4",
+    "vbmeta_sha256": "efa59a0488b4a5b3dcf8605effe70346e122c493ebda521ef205c55e20f7e2e7"
+  },
+  "candidate": {
+    "module_sha256": "ca3017464f9f853755d39de352887987dc9ef55930308d6f67f5da83cafdbe47",
+    "build_id": "17de766473e84578717c425117b6aebb92c14b9b",
+    "vendor_dlkm_sha256": "5db1cdfa70984ac4e926f552365b2ba21590e82f227e5ba5f6dcb2a4ddc1fed2",
+    "vbmeta_sha256": "3c21338db65b66280259a73743925dffc5eb1359bce79dab249e759e17fb9b63"
+  },
+  "partition_sizes": {
+    "vendor_dlkm": 27422720,
+    "vbmeta": 65536
+  },
+  "checks": {
+    "cms_verified": true,
+    "erofs_metadata_paths": 319,
+    "only_changed_file": "lib/modules/zte_led.ko",
+    "avb_hashtree_verified": true,
+    "vbmeta_signature_verified": true,
+    "other_descriptors_unchanged": 23,
+    "same_avb_key_and_rollback_settings": true,
+    "byte_identical_rebuild": true,
+    "erofs_compression": "lz4hc,12; 8192-byte physical clusters",
+    "partition_writes": false,
+    "candidate_loaded": false,
+    "physical_test": false,
+    "device_baseline_verified_read_only": true,
+    "probe_android_arm64_built": true,
+    "probe_simulated_tests_passed": true,
+    "probe_installed": false
+  },
+  "device_read_only": {
+    "model": "NX809J",
+    "boot_completed": true,
+    "binding": "5-006a",
+    "driver": "aw22xxx_led",
+    "module_state": "live",
+    "refcount": 0,
+    "holders": 0,
+    "zlog_common": "live",
+    "selinux": "Enforcing",
+    "signature_enforce": "N",
+    "verified_boot_state": "orange",
+    "verity_mode": "enforcing",
+    "trigger": "none",
+    "brightness": 128,
+    "max_brightness": 255
+  },
+  "limits": [
+    "Runtime acceptance of 8 KiB EROFS big pclusters and the candidate module is unverified",
+    "Recovery images verified locally only; no write or boot test",
+    "Firmware programming remains disabled by default",
+    "Physical LED behavior unverified"
+  ]
+}
