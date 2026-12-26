@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-12-26T15:51:56+00:00",
+  "status": "offline_prepared_not_installed",
+  "slot": "a",
+  "partition_sizes": {
+    "vendor_dlkm": 27422720,
+    "vbmeta": 65536
+  },
+  "test_sha256": {
+    "vendor_dlkm": "9ab9bbd788bfc78a630653b70d58caffde7c451a2e2c7d9ea1cad2d5ef811bba",
+    "vbmeta": "357eb413f40d23436f4896b089e424e7a8bd4bfaa17dcd42d320a3e9aac35f38"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm": "b496931630157e734a4753fdd8cd1c0ca54ca902adb2a29be64c713712219f08",
+    "vbmeta": "e4b2f0656ac511a11f522ff3ce66f30746b846b29295151ab31833e43273613a"
+  },
+  "recovery_matches_live_partitions": true,
+  "changed_files": [
+    "lib/modules/zte_stats_info.ko"
+  ],
+  "signed_module_sha256": "41c018d08e782cf012a2c6145b4a28da60da7dc56e1fdc4b98e3cb393fd153fb",
+  "candidate_build_id": "95a5ed7375ee03c5125d5e2a70d7adc472755bf4",
+  "erofs_metadata_paths_verified": 319,
+  "file_contents_verified": 315,
+  "avb_hashtree_verified": true,
+  "vbmeta_signature_verified": true,
+  "unchanged_non_vendor_descriptors": 23,
+  "fec": false,
+  "stock_runtime_probe": {
+    "result": "PASS",
+    "family": "ZTE_TASKSTATS",
+    "pid_version": 10,
+    "tgid_version": 10,
+    "reply_bytes": 352,
+    "scope": "calling process only"
+  },
+  "full_equivalence_proven": false,
+  "device_partition_written": false,
+  "temporary_probe_used_and_removed": true
+}

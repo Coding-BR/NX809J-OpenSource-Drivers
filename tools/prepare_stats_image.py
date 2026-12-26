@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Prepare and verify a local zte_stats_info image pair. Never accesses a device."""
+import argparse
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+from compare_erofs_metadata import metadata
+from sign_sensor_candidate import split_signature
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(*args):
+    subprocess.run([str(arg) for arg in args], check=True)
+
+
+def file_hashes(root):
+    return {str(p.relative_to(root)): sha(p) for p in root.rglob("*") if p.is_file()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("previous-vendor", "previous-vbmeta", "candidate", "avb-key",
+                 "avbtool", "erofs-bin", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--expected-vendor-sha256", required=True)
+    parser.add_argument("--expected-vbmeta-sha256", required=True)
+    args = parser.parse_args()
+    record = json.loads((ROOT / "validation/zte-stats-info-candidate.json").read_text())
+    if sha(args.previous_vendor) != args.expected_vendor_sha256 or \
+       sha(args.previous_vbmeta) != args.expected_vbmeta_sha256:
+        raise SystemExit("Baseline image hash mismatch")
+    if sha(args.candidate) != record["candidate_sha256"]:
+        raise SystemExit("Candidate hash mismatch")
+    payload, signature = split_signature(args.candidate.read_bytes())
+    if not signature:
+        raise SystemExit("Candidate lacks a module signature")
+    cert = ROOT / "validation/certificates/coding-br-stats-info.pem"
+    args.output.mkdir(parents=True, exist_ok=False)
+    out = args.output.resolve()
+    (out / "payload").write_bytes(payload)
+    (out / "signature.der").write_bytes(signature)
+    run("openssl", "cms", "-verify", "-binary", "-inform", "DER",
+        "-in", out / "signature.der", "-content", out / "payload",
+        "-certfile", cert, "-nointern", "-CAfile", cert, "-purpose", "any",
+        "-out", "/dev/null")
+    (out / "payload").unlink()
+    (out / "signature.der").unlink()
+
+    # Read the hashtree parameters from the supplied baseline.
+    spec = importlib.util.spec_from_file_location("avbtool", args.avbtool)
+    avb = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = avb
+    spec.loader.exec_module(avb)
+    image = avb.ImageHandler(str(args.previous_vendor), read_only=True)
+    _, _, descriptors, _ = avb.Avb()._parse_image(image)
+    trees = [d for d in descriptors if isinstance(d, avb.AvbHashtreeDescriptor)
+             and d.partition_name == "vendor_dlkm"]
+    if len(trees) != 1:
+        raise SystemExit("Expected one vendor_dlkm hashtree")
+    tree = trees[0]
+    if (tree.data_block_size != 4096 or tree.hash_block_size != 4096 or
+            tree.hash_algorithm != "sha256" or tree.fec_num_roots or tree.flags):
+        raise SystemExit("Unsupported baseline hashtree parameters")
+
+    erofs = args.erofs_bin.resolve()
+    info = subprocess.check_output([str(erofs / "dump.erofs"), "-s",
+                                    str(args.previous_vendor)], text=True)
+    uuid = re.search(r"Filesystem UUID:\s*([0-9a-fA-F-]{36})", info)
+    if not uuid:
+        raise SystemExit("Cannot identify baseline EROFS UUID")
+    source = out / "tree"
+    run(erofs / "fsck.erofs", "--extract=" + str(source), args.previous_vendor)
+    original = file_hashes(source)
+    paths = ["/"] + ["/" + str(p.relative_to(source)) for p in source.rglob("*")]
+    attrs = metadata(args.previous_vendor, erofs / "dump.erofs", paths)
+    contexts = []
+    for path, (_, uid, gid, values) in sorted(attrs.items()):
+        labels = [v[len(b"selinux"):].decode() for i, v in values
+                  if i == 6 and v.startswith(b"selinux")]
+        if uid or gid or len(values) != 1 or len(labels) != 1:
+            raise SystemExit("Unsupported ownership or xattrs for " + path)
+        full = "/vendor_dlkm" + ("" if path == "/" else path)
+        contexts.append(re.escape(full) + " " + labels[0])
+    context_file = out / "file_contexts"
+    context_file.write_text("\n".join(contexts) + "\n")
+    target = source / "lib/modules/zte_stats_info.ko"
+    if sha(target) != record["stock_sha256"]:
+        raise SystemExit("Baseline does not contain the expected original module")
+    shutil.copyfile(args.candidate, target)
+
+    test, recovery = out / "test", out / "recovery"
+    test.mkdir()
+    recovery.mkdir()
+    shutil.copyfile(args.previous_vendor, recovery / "vendor_dlkm.img")
+    shutil.copyfile(args.previous_vbmeta, recovery / "vbmeta.img")
+    vendor = test / "vendor_dlkm.img"
+    run(erofs / "mkfs.erofs", "--all-root", "--preserve-mtime", "-z", "lz4hc",
+        "-U", uuid.group(1),
+        "--mount-point=/vendor_dlkm", "--file-contexts=" + str(context_file),
+        vendor, source)
+    run(sys.executable, args.avbtool, "add_hashtree_footer", "--image", vendor,
+        "--partition_size", args.previous_vendor.stat().st_size, "--partition_name",
+        "vendor_dlkm", "--hash_algorithm", tree.hash_algorithm, "--salt",
+        tree.salt.hex(), "--do_not_generate_fec")
+    run(sys.executable, args.avbtool, "make_vbmeta_image", "--output",
+        test / "vbmeta.img", "--padding_size", args.previous_vbmeta.stat().st_size,
+        "--algorithm", "SHA256_RSA4096", "--key", args.avb_key,
+        "--include_descriptors_from_image", recovery / "vbmeta.img",
+        "--include_descriptors_from_image", vendor)
+    run(sys.executable, ROOT / "tools/compare_erofs_metadata.py", "--previous",
+        recovery / "vendor_dlkm.img", "--test", vendor, "--tree", source,
+        "--dump", erofs / "dump.erofs")
+    run(sys.executable, ROOT / "tools/verify_imem_avb.py", "--avbtool", args.avbtool,
+        "--previous-vbmeta", recovery / "vbmeta.img", "--test-vbmeta",
+        test / "vbmeta.img", "--test-vendor", vendor)
+    check = out / "check"
+    run(erofs / "fsck.erofs", "--extract=" + str(check), vendor)
+    actual = file_hashes(check)
+    expected = dict(original)
+    expected["lib/modules/zte_stats_info.ko"] = record["candidate_sha256"]
+    if actual != expected:
+        raise SystemExit("Extracted file contents differ from expected")
+    print("PASS local images verified")
+    for path in (test / "vendor_dlkm.img", test / "vbmeta.img",
+                 recovery / "vendor_dlkm.img", recovery / "vbmeta.img"):
+        print(sha(path), path)
+
+
+if __name__ == "__main__":
+    main()

@@ -2,6 +2,8 @@
 
 [Registro de validação / Validation record](../validation/zte-stats-info-candidate.json) · [Fonte / Source](../drivers/zte_stats_info/) · [Certificado / Certificate](../validation/certificates/coding-br-stats-info.pem)
 
+[Preparação do teste / Test preparation](zte-stats-info-image-preflight.md)
+
 ## Português
 
 O candidato ARM64 foi compilado e assinado localmente como **Coding-BR**. A assinatura PKCS#7 foi verificada com o certificado público do projeto. O módulo original continua ativo no NX809J. O candidato ainda não foi instalado ou executado no kernel.
