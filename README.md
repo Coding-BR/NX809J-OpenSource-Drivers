@@ -13,6 +13,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
+- [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
 - [Preparação da substituição completa](docs/sensor-full-replacement-test.md)
 - [Auditoria da reconstrução e latência](docs/sensor-reconstruction-audit.md)
@@ -40,6 +41,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
+- [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
 - [Full sensor replacement preflight](docs/sensor-full-replacement-test.md)
 - [Sensor reconstruction audit and latency](docs/sensor-reconstruction-audit.md)
