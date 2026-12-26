@@ -58,3 +58,13 @@ An Android NDK sensor client collected 478 accelerometer and 476 gyroscope event
 The sample confirms that Android delivered physical sensor events during the observation. The isolated probe stores its own sysfs values. No connection between those values and the sensor HAL has been established. Physical calibration response remains unverified. No original sysfs settings were changed.
 
 Um cliente NDK coletou 478 eventos do acelerômetro e 476 do giroscópio em cerca de oito segundos. A magnitude média da aceleração foi 9,8148 m/s² e a da velocidade angular foi 0,0011 rad/s. A coleta confirma a entrega de eventos físicos pelo Android durante a observação. A variante guarda valores sysfs próprios. Ainda não foi demonstrada uma ligação desses valores com a HAL. A resposta da calibração física continua sem validação. Nenhuma configuração sysfs original foi alterada.
+
+## HAL and sysfs investigation / Investigação da HAL e sysfs
+
+The vendor init script grants system ownership and mode 0664 to the eight original attributes at post-fs-data. This establishes access permissions. The sensor HAL uses sensors.qsh.so. A 12-second openat trace of the running multihal process, including a sensor sampling session, showed no opens of these attributes. A static search of selected vendor sensor libraries and factory tools found no literal references to the class or enable attributes. The search does not cover every application or boot-time access. No consumer or calibration effect has been established.
+
+O script init do fornecedor atribui os oito atributos originais ao usuário e grupo system com modo 0664 em post-fs-data. Isso estabelece as permissões de acesso. A HAL utiliza sensors.qsh.so. Um rastreamento openat de 12 segundos do processo multihal durante a coleta não mostrou abertura desses atributos. A busca estática em bibliotecas e ferramentas selecionadas não encontrou referências literais à classe ou aos atributos enable. A busca não cobre todos os aplicativos ou acessos durante o boot. Nenhum consumidor ou efeito de calibração foi confirmado.
+
+The original module's imported functions include sysfs creation, allocation, parsing and locking. The reconstructed probe holds independent values. The next investigation is to locate a system process that reads or writes the original attributes and establish how it passes settings to the sensor stack. Avoid assuming that changing the probe affects physical sensors.
+
+Os imports do módulo original incluem criação de sysfs, alocação, conversão de valores e bloqueios. A variante guarda valores independentes. A próxima investigação é localizar o processo que lê ou escreve os atributos originais e verificar como transmite as configurações à pilha de sensores.
