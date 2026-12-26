@@ -1,0 +1,110 @@
+{
+  "match": true,
+  "cases": {
+    "sequential": {
+      "match": true,
+      "stock": {
+        "returns": [
+          0,
+          -14
+        ],
+        "fields": [
+          4368,
+          4384,
+          0,
+          4400
+        ]
+      },
+      "candidate": {
+        "returns": [
+          0,
+          -14
+        ],
+        "fields": [
+          4368,
+          4384,
+          0,
+          4400
+        ]
+      }
+    },
+    "interleaved": {
+      "match": true,
+      "stock": {
+        "returns": [
+          0,
+          0
+        ],
+        "fields": [
+          4368,
+          4384,
+          0,
+          4400
+        ]
+      },
+      "candidate": {
+        "returns": [
+          0,
+          0
+        ],
+        "fields": [
+          4368,
+          4384,
+          0,
+          4400
+        ]
+      }
+    },
+    "partial_publication": {
+      "match": true,
+      "stock": {
+        "partial_state_observed": true,
+        "read_result": 42,
+        "callback_events": [
+          [
+            "get",
+            0
+          ]
+        ],
+        "expected_arg": 4400
+      },
+      "candidate": {
+        "partial_state_observed": true,
+        "read_result": 42,
+        "callback_events": [
+          [
+            "get",
+            0
+          ]
+        ],
+        "expected_arg": 4400
+      }
+    },
+    "retired_owner": {
+      "match": true,
+      "stock": {
+        "registration": 0,
+        "read_result": 42,
+        "callback_invoked_after_simulated_retirement": true,
+        "events": [
+          [
+            "get",
+            4400
+          ]
+        ]
+      },
+      "candidate": {
+        "registration": 0,
+        "read_result": 42,
+        "callback_invoked_after_simulated_retirement": true,
+        "events": [
+          [
+            "get",
+            4400
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "Synthetic interleaving only. No kernel unload or device test."
+}

@@ -28,6 +28,7 @@ The build uses diagnostic symbols. Candidate vermagic matches the running kernel
 - [KCFI](../validation/zte-misc-current-kcfi.json)
 - [Dependências / Dependencies](../validation/zte-misc-current-dependencies.json)
 - [Emulação / Emulation](../validation/zte-misc-current-emulation.json)
+- [Ciclo de vida / Lifetime](zte-misc-callback-lifetime.md)
 - [Bateria / Battery](../validation/zte-misc-current-battery.json)
 - [Consumidores / Consumers](../validation/zte-misc-current-consumers.json)
 - [Identificação da compilação / Build identity](zte-misc-build-identity.md)

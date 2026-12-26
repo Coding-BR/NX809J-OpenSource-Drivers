@@ -1,0 +1,46 @@
+{
+  "observed_at_utc": "2026-12-26T21:44:14Z",
+  "stock_zte_misc_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+  "stock_policy_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+  "candidate_sha256": "f05547ffc40483ffa7a853b324d40abb293dee84204ef01af13ae6cd5504606a",
+  "stock_exports": [
+    "zte_misc_register_callback",
+    "zte_misc_get_node_val",
+    "zte_poweroff_charging_status"
+  ],
+  "stock_policy_remove_observation": {
+    "calls": [
+      "_printk",
+      "power_supply_unreg_notifier",
+      "wakeup_source_unregister",
+      "devm_kfree"
+    ],
+    "zte_misc_unregister_call_observed": false
+  },
+  "device_read_only": {
+    "zte_misc": {
+      "refcnt": 3,
+      "holders": [
+        "qti_battery_charger",
+        "zlog_test",
+        "zte_charger_policy"
+      ]
+    },
+    "zte_charger_policy": {
+      "refcnt": 0
+    },
+    "zlog_test": {
+      "refcnt": 0
+    },
+    "qti_battery_charger": {
+      "refcnt": 2
+    }
+  },
+  "limitations": [
+    "Reference counts are a point-in-time observation.",
+    "No module or platform device was removed. No real concurrent execution was tested.",
+    "The ARM64 emulator used synthetic callback addresses and explicit instruction interleaving.",
+    "A retained callback does not prove that a particular live consumer has been removed or has caused a fault."
+  ],
+  "device_writes": false
+}
