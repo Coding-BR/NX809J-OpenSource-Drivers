@@ -84,7 +84,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Coding-BR replacement live](docs/imem-deployment-result.md) |
-| [zte_ir](drivers/zte_ir/) | PASS | [Signed candidate and 89 emulated cases](docs/zte-ir-review.md), hardware untested |
+| [zte_ir](drivers/zte_ir/) | PASS | [Signed candidate and 89 emulated cases](docs/zte-ir-review.md) · [Image preflight](docs/zte-ir-image-preflight.md), hardware untested |
 | [zte_led](drivers/zte_led/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_misc](drivers/zte_misc/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Experimental build, candidate untested on hardware |
@@ -139,7 +139,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_charger_policy](drivers/zte_charger_policy/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_fingerprint](drivers/zte_fingerprint/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_imem_info](drivers/zte_imem_info/) | PASS | [Substituto Coding-BR ativo](docs/imem-deployment-result.md) |
-| [zte_ir](drivers/zte_ir/) | PASS | [Candidato assinado e 89 casos emulados](docs/zte-ir-review.md), sem ensaio físico |
+| [zte_ir](drivers/zte_ir/) | PASS | [Candidato assinado e 89 casos emulados](docs/zte-ir-review.md) · [Preparação de imagem](docs/zte-ir-image-preflight.md), sem ensaio físico |
 | [zte_led](drivers/zte_led/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_misc](drivers/zte_misc/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_power_supply](drivers/zte_power_supply/) | PASS | Compilação experimental, sem ensaio físico do candidato |

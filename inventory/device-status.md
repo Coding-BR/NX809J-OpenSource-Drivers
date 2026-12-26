@@ -28,7 +28,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T16:54:17+00:00` · Kernel `6.12.23-android
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | [Candidato assinado, teste físico pendente / signed candidate, hardware pending](../docs/zte-ir-review.md) |
+| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | [Candidato assinado, imagem preparada / signed candidate, image prepared](../docs/zte-ir-image-preflight.md) |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
@@ -338,7 +338,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T16:54:17+00:00` · Kernel `6.12.23-android
 | [zte_charger_policy](../drivers/zte_charger_policy/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | [Candidato assinado, teste físico pendente / signed candidate, hardware pending](../docs/zte-ir-review.md) |
+| [zte_ir](../drivers/zte_ir/) | 🔵 Original · ativo / live | [Candidato assinado, imagem preparada / signed candidate, image prepared](../docs/zte-ir-image-preflight.md) |
 | [zte_led](../drivers/zte_led/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |

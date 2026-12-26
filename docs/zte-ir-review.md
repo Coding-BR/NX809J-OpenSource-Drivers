@@ -1,6 +1,6 @@
 # zte_ir · Revisão do candidato / Candidate review
 
-[Dados de validação / Validation data](../validation/zte-ir-review.json) · [Fonte / Source](../drivers/zte_ir/) · [Certificado público / Public certificate](../certificates/coding-br-zte-ir.pem)
+[Preparação de imagem / Image preflight](zte-ir-image-preflight.md) · [Dados de validação / Validation data](../validation/zte-ir-review.json) · [Fonte / Source](../drivers/zte_ir/) · [Certificado público / Public certificate](../certificates/coding-br-zte-ir.pem)
 
 ## Português
 
