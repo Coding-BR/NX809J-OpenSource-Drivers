@@ -1,10 +1,10 @@
 {
   "driver": "zte_misc",
   "status": "local_crc_matched_device_untested",
-  "source_sha256": "bb144d95ff7d5ebb082cfd2222b38cb204d04d2ec1f0ada9f114b0f740c5d286",
+  "source_sha256": "80fb28883709ff1fc60d821bb6b4c9e67fc766966332d8ac894971134d1157ff",
   "header_sha256": "ff8c3511cd09b37cefee7cdce60a4fc57710e015867bb4b8e1a80d6024328204",
   "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
-  "candidate_unsigned_sha256": "acd5eb2c0168c20901cf7d28f2144986c3ba5a445269d5e7aa5f92bfea170d2c",
+  "candidate_unsigned_sha256": "f05547ffc40483ffa7a853b324d40abb293dee84204ef01af13ae6cd5504606a",
   "imports": {
     "stock_count": 27,
     "candidate_count": 30,
@@ -75,8 +75,9 @@
     "physical_test": false,
     "base_kernel_symvers_available": false,
     "diagnostic_symbol_table_used": true,
-    "vermagic_matches_device": false,
-    "btf_generated": false
+    "vermagic_matches_device": true,
+    "btf_generated": false,
+    "battery_arm64_emulation": true
   },
   "records": {
     "versions": "zte-misc-current-versions.json",
@@ -84,12 +85,14 @@
     "dependencies": "zte-misc-current-dependencies.json",
     "emulation": "zte-misc-current-emulation.json",
     "consumers": "zte-misc-current-consumers.json",
-    "previous": "zte-misc-review-before-types.json"
+    "previous": "zte-misc-review-before-types.json",
+    "build_identity": "zte-misc-build-identity.json",
+    "battery": "zte-misc-current-battery.json"
   },
   "blockers": [
-    "Vermagic differs from the running kernel release.",
     "Diagnostic symbol table and incomplete base kernel build artifacts.",
     "Callback lifetime, concurrency and physical behavior remain unverified.",
-    "Battery vendor input source remains unresolved."
-  ]
+    "The stock and candidate battery vendor callback parse an empty buffer. A usable resistance input remains unidentified."
+  ],
+  "identity_note": "The previous candidate also matched the running kernel release. The archived stock file reports 6.12.23-maybe-dirty-4k. See the build identity audit."
 }

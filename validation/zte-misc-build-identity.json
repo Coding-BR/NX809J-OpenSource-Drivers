@@ -1,0 +1,197 @@
+{
+  "running_kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "stock": {
+    "sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+    "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+    "signer": "",
+    "signature_marker": false,
+    "export_crcs": {
+      "zte_poweroff_charging_status": "0x7851be11",
+      "zte_misc_register_callback": "0xfd820cec",
+      "zte_misc_get_node_val": "0x61792b78"
+    },
+    "export_metadata": {
+      "zte_poweroff_charging_status": {
+        "section": "__ksymtab",
+        "namespace": ""
+      },
+      "zte_misc_register_callback": {
+        "section": "__ksymtab",
+        "namespace": ""
+      },
+      "zte_misc_get_node_val": {
+        "section": "__ksymtab",
+        "namespace": ""
+      }
+    }
+  },
+  "candidate": {
+    "sha256": "f05547ffc40483ffa7a853b324d40abb293dee84204ef01af13ae6cd5504606a",
+    "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+    "signer": "",
+    "signature_marker": false,
+    "export_crcs": {
+      "zte_misc_register_callback": "0xfd820cec",
+      "zte_misc_get_node_val": "0x61792b78",
+      "zte_poweroff_charging_status": "0x7851be11"
+    },
+    "export_metadata": {
+      "zte_misc_register_callback": {
+        "section": "__ksymtab",
+        "namespace": ""
+      },
+      "zte_misc_get_node_val": {
+        "section": "__ksymtab",
+        "namespace": ""
+      },
+      "zte_poweroff_charging_status": {
+        "section": "__ksymtab",
+        "namespace": ""
+      }
+    }
+  },
+  "candidate_release_matches_running": true,
+  "stock_release_matches_running": false,
+  "export_crcs_match": true,
+  "export_metadata_match": true,
+  "observed_module_count": 15,
+  "candidate_import_count": 30,
+  "observed_matching_imports": [
+    "__fortify_panic",
+    "__platform_driver_register",
+    "__stack_chk_fail",
+    "_dev_warn",
+    "_printk",
+    "kfree",
+    "kstrdup",
+    "kstrtoint",
+    "kstrtoll",
+    "module_layout",
+    "mutex_lock",
+    "mutex_unlock",
+    "of_find_node_opts_by_path",
+    "of_find_property",
+    "of_get_named_gpio",
+    "of_get_next_child",
+    "of_get_property",
+    "of_property_read_string",
+    "param_ops_int",
+    "platform_driver_unregister",
+    "power_supply_get_by_name",
+    "power_supply_get_property",
+    "power_supply_put",
+    "snprintf",
+    "sscanf",
+    "strcmp",
+    "strlen",
+    "strncmp",
+    "strnlen",
+    "strstr"
+  ],
+  "unobserved_imports": [],
+  "conflicting_imports": {},
+  "candidate_only_vs_stock": {
+    "kfree": {
+      "candidate": "0x31359e90",
+      "observed": {
+        "0x31359e90": [
+          "zlog_common.ko",
+          "zlog_exception.ko",
+          "zte_ir.ko",
+          "zte_led.ko",
+          "zte_power_supply.ko",
+          "zte_reboot_ext.ko",
+          "zte_sensor_sensitivity.ko",
+          "zte_stats_info.ko",
+          "zte_tpd.ko"
+        ]
+      }
+    },
+    "mutex_lock": {
+      "candidate": "0x995658e3",
+      "observed": {
+        "0x995658e3": [
+          "fp_goodix.ko",
+          "panel_event_notifier.ko",
+          "zlog_common.ko",
+          "zlog_exception.ko",
+          "zte_fingerprint.ko",
+          "zte_ir.ko",
+          "zte_led.ko",
+          "zte_sensor_sensitivity.ko",
+          "zte_tpd.ko"
+        ]
+      }
+    },
+    "mutex_unlock": {
+      "candidate": "0x995658e3",
+      "observed": {
+        "0x995658e3": [
+          "fp_goodix.ko",
+          "panel_event_notifier.ko",
+          "zlog_common.ko",
+          "zlog_exception.ko",
+          "zte_fingerprint.ko",
+          "zte_ir.ko",
+          "zte_led.ko",
+          "zte_power_supply.ko",
+          "zte_sensor_sensitivity.ko",
+          "zte_tpd.ko"
+        ]
+      }
+    }
+  },
+  "device_config_sha256": "b69f1bdde82c25eaf2b93136181f6ee9a3b52b63f9f34b0a3d0d75619c60f1e2",
+  "device_config_selected": [
+    "CONFIG_CFI_CLANG=y",
+    "# CONFIG_MODULE_FORCE_LOAD is not set",
+    "CONFIG_MODVERSIONS=y",
+    "CONFIG_GENDWARFKSYMS=y",
+    "CONFIG_MODULE_SIG=y",
+    "# CONFIG_MODULE_SIG_FORCE is not set",
+    "CONFIG_MODULE_SIG_PROTECT_LIST=\"protected_module_names_list\"",
+    "CONFIG_MODULE_SIG_PROTECT=y",
+    "CONFIG_TRIM_UNUSED_KSYMS=y"
+  ],
+  "limitations": [
+    "Observed module imports are evidence of requested CRCs, not a full kernel symvers.",
+    "Matching metadata does not establish loader acceptance, signatures or runtime behavior."
+  ],
+  "live_observation": {
+    "config_matches_archived_copy": true,
+    "module_state": "live",
+    "module_sig_enforce": "N",
+    "selinux": "Enforcing",
+    "modules_disabled": false,
+    "device_writes": false,
+    "note": "The installed file hash matched the archived stock file. The live module name was observed; its in-memory bytes were not compared.",
+    "battery_parameter_read": "EPERM",
+    "design_capacity_read": "7500"
+  },
+  "build_context": {
+    "compiler": "Android clang 19.0.1 r530567e (NDK 28.2.13676358)",
+    "reference_kernel_compiler": "Ubuntu clang 18.1.3 (local kernel configuration)",
+    "running_kernel_compiler": "Android clang 19.0.1 r536225",
+    "diagnostic_symvers": true,
+    "base_kernel_symvers_available": false,
+    "btf_generated": false,
+    "local_config_differences": [
+      "CONFIG_MODULE_SIG_PROTECT is unavailable in the local reference tree",
+      "CONFIG_MODULE_SIG_PROTECT_LIST is empty locally",
+      "CONFIG_TRIM_UNUSED_KSYMS is disabled locally"
+    ],
+    "note": "Candidate imports were populated using diagnostic symbol versions and independently compared against collected module imports."
+  },
+  "local_tests": {
+    "candidate_sha256": "f05547ffc40483ffa7a853b324d40abb293dee84204ef01af13ae6cd5504606a",
+    "kcfi_match": true,
+    "arm64_emulation_match": true,
+    "consumer_emulation_match": true,
+    "battery_emulation_match": true,
+    "battery_cases": 79,
+    "consumer_versions_match": true,
+    "host_suite_passed": true,
+    "asan_ubsan_passed": true,
+    "physical_test": false
+  }
+}

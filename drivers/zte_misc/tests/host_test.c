@@ -262,9 +262,16 @@ static void test_battery_vendor(void)
 	fake.resistance_raw = 33000;
 	EXPECT(battery_module_pack_vendor_get(output, &parameter) == 2);
 	EXPECT(!strcmp(output, " 4"));
-	fake.resistance_raw = 470000;
+	fake.resistance_raw = 430000;
 	EXPECT(battery_module_pack_vendor_get(output, &parameter) == 2);
 	EXPECT(!strcmp(output, "20"));
+	fake.resistance_raw = 470000;
+	EXPECT(battery_module_pack_vendor_get(output, &parameter) == 2);
+	EXPECT(!strcmp(output, " 0"));
+	fake.resistance_raw = 512000;
+	EXPECT(battery_module_pack_vendor_get(output, &parameter) == 2);
+	fake.resistance_raw = 513000;
+	EXPECT(battery_module_pack_vendor_get(output, &parameter) == -1);
 	fake.resistance_raw = 1000000;
 	EXPECT(battery_module_pack_vendor_get(output, &parameter) == -1);
 }

@@ -275,7 +275,8 @@ output:
 	return snprintf(buf, PAGE_SIZE, "%2d", vendor);
 
 check_remaining:
-	for (i = 1; i < ARRAY_SIZE(resistance_kohm); i++) {
+	/* The final entry bounds the range in the stock implementation. */
+	for (i = 1; i < ARRAY_SIZE(resistance_kohm) - 1; i++) {
 		if (temp_resistance < resistance_kohm[i] * 109 / 100 &&
 		    temp_resistance > resistance_kohm[i] * 91 / 100)
 			goto matched;

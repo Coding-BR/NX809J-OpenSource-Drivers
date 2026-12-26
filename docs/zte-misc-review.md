@@ -12,7 +12,7 @@ O driver registra callbacks de componentes de energia. O header compartilhado re
 
 Os três CRCs e prefixos KCFI coincidem. Os consumidores originais aceitam as versões na comparação local. Os testes de host, sanitizadores e cenários ARM64 em emulação passaram. Os callbacks de dois consumidores reais foram exercitados em emulação.
 
-O build usa símbolos diagnósticos. O vermagic difere do aparelho. A duração dos callbacks, a concorrência e o comportamento físico continuam pendentes. Nenhum módulo foi instalado nesta etapa.
+O build usa símbolos diagnósticos. O vermagic do candidato coincide com o kernel em execução. A duração dos callbacks, a concorrência e o comportamento físico continuam pendentes. Nenhum módulo foi instalado nesta etapa.
 
 ## English
 
@@ -20,7 +20,7 @@ The driver registers callbacks for power components. The shared header represent
 
 All three CRCs and KCFI prefixes match. Original consumer versions pass the local comparison. Host tests, sanitizers and selected ARM64 emulation scenarios passed, including callbacks from two real consumers.
 
-The build uses diagnostic symbols. Vermagic differs from the device. Callback lifetime, concurrency and physical behavior remain unverified. No modules were installed in this step.
+The build uses diagnostic symbols. Candidate vermagic matches the running kernel. Callback lifetime, concurrency and physical behavior remain unverified. No modules were installed in this step.
 
 ## Evidências / Evidence
 
@@ -28,7 +28,9 @@ The build uses diagnostic symbols. Vermagic differs from the device. Callback li
 - [KCFI](../validation/zte-misc-current-kcfi.json)
 - [Dependências / Dependencies](../validation/zte-misc-current-dependencies.json)
 - [Emulação / Emulation](../validation/zte-misc-current-emulation.json)
+- [Bateria / Battery](../validation/zte-misc-current-battery.json)
 - [Consumidores / Consumers](../validation/zte-misc-current-consumers.json)
+- [Identificação da compilação / Build identity](zte-misc-build-identity.md)
 - [Revisão anterior / Previous review](../validation/zte-misc-review-before-types.json)
 
 ## Compilar / Build
@@ -59,3 +61,12 @@ python3 -m venv /tmp/zte-misc-venv
   --stock "$STOCK" --candidate "$CANDIDATE" \
   --consumer "$POLICY" --consumer "$ZLOG" --consumer "$BATTERY"
 ~~~
+
+Para comparar a bateria com o binário original / To compare battery paths with the original binary
+
+~~~sh
+/tmp/zte-misc-venv/bin/python tools/test_zte_misc_battery_arm64.py \
+  --stock "$STOCK" --candidate "$CANDIDATE"
+~~~
+
+Os valores de resistência injetados exercitam os limites da tabela e são sintéticos. / Injected resistance values exercise table boundaries and are synthetic.
