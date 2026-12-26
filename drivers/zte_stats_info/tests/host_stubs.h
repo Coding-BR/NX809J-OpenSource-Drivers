@@ -202,7 +202,12 @@ struct nlattr { u16 length; u16 type; unsigned char data[512]; };
 #define NLA_U32 3
 #define NLA_STRING 5
 #define nla_len(attribute) ((unsigned int)((attribute)->length - 4))
-#define nla_get_u32(attribute) (*(u32 *)(attribute)->data)
+static inline u32 nla_get_u32(const struct nlattr *attribute)
+{
+	u32 value;
+	memcpy(&value, attribute->data, sizeof(value));
+	return value;
+}
 int nla_strscpy(char *destination, const struct nlattr *attribute, size_t size);
 int bitmap_parselist(const char *text, unsigned long *mask, unsigned int bits);
 

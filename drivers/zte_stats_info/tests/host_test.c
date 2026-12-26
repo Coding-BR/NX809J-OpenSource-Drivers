@@ -22,6 +22,7 @@ struct fake_state {
 	int register_calls;
 	int mmput_calls;
 	int put_task_calls;
+	unsigned int last_parse_bits;
 	u32 last_portid;
 	u32 last_sequence;
 	u8 last_command;
@@ -34,6 +35,7 @@ struct fake_state {
 };
 
 static struct fake_state fake;
+static int total_failures;
 struct cpumask fake_cpu_possible_mask = { .bits = { 0xf } };
 unsigned int nr_cpu_ids = ZTE_FAKE_CPUS;
 struct pid_namespace init_pid_ns = { .id = 1 };
@@ -45,11 +47,13 @@ struct task_struct *current = &current_task;
 	if (!(condition)) { \
 		fprintf(stderr, "FAIL %s:%d: %s\n", __func__, __LINE__, #condition); \
 		fake.failures++; \
+		total_failures++; \
 	} \
 } while (0)
 
 static void reset_fake(void)
 {
+	free(fake.last_skb);
 	memset(&fake, 0, sizeof(fake));
 	memset(&current_task, 0, sizeof(current_task));
 	current_task.active_ns = &init_pid_ns;
@@ -131,11 +135,13 @@ int nla_strscpy(char *destination, const struct nlattr *attribute, size_t size)
 
 int bitmap_parselist(const char *text, unsigned long *mask, unsigned int bits)
 {
-	(void)bits;
+	fake.last_parse_bits = bits;
 	if (!strcmp(text, "0-1")) {
 		*mask = 3;
 		return 0;
 	}
+	if (!strcmp(text, "32"))
+		return bits > 32 ? 0 : -ERANGE;
 	return -EINVAL;
 }
 
@@ -241,6 +247,7 @@ int genlmsg_unicast(struct net *net, struct sk_buff *skb, u32 portid)
 	(void)skb;
 	fake.unicast_calls++;
 	fake.last_portid = portid;
+	skb->freed = 1;
 	return 0;
 }
 
@@ -290,6 +297,13 @@ static void test_parse(void)
 	attribute = make_string_attribute("0-1");
 	EXPECT(zte_parse(&attribute, &mask) == 0);
 	EXPECT(mask == 3);
+	nr_cpu_ids = 65;
+	EXPECT(zte_parse(&attribute, &mask) == 0);
+	EXPECT(fake.last_parse_bits == ZTE_TASKSTATS_LISTENER_CPUS);
+	attribute = make_string_attribute("32");
+	EXPECT(zte_parse(&attribute, &mask) == -ERANGE);
+	nr_cpu_ids = ZTE_FAKE_CPUS;
+	attribute = make_string_attribute("0-1");
 	fake.allocation_fail_after = fake.allocations;
 	EXPECT(zte_parse(&attribute, &mask) == -ENOMEM);
 }
@@ -301,18 +315,18 @@ static void test_listener_registry(void)
 
 	reset_fake();
 	EXPECT(init_module() == 0);
-	EXPECT(zte_add_del_listener(42, &mask, 0) == 0);
+	EXPECT(zte_add_del_listener(42, mask, 0) == 0);
 	EXPECT(listener_count(0) == 1 && listener_count(1) == 1);
-	EXPECT(zte_add_del_listener(42, &mask, 0) == 0);
+	EXPECT(zte_add_del_listener(42, mask, 0) == 0);
 	EXPECT(listener_count(0) == 1 && listener_count(1) == 1);
-	EXPECT(zte_add_del_listener(42, &mask, 1) == 0);
+	EXPECT(zte_add_del_listener(42, mask, 1) == 0);
 	EXPECT(listener_count(0) == 0 && listener_count(1) == 0);
-	EXPECT(zte_add_del_listener(42, &invalid_mask, 0) == -EINVAL);
+	EXPECT(zte_add_del_listener(42, invalid_mask, 0) == -EINVAL);
 	current_task.active_ns = &foreign_pid_ns;
-	EXPECT(zte_add_del_listener(42, &mask, 0) == -EINVAL);
+	EXPECT(zte_add_del_listener(42, mask, 0) == -EINVAL);
 	current_task.active_ns = &init_pid_ns;
 	fake.allocation_fail_after = fake.allocations + 1;
-	EXPECT(zte_add_del_listener(42, &mask, 0) == -ENOMEM);
+	EXPECT(zte_add_del_listener(42, mask, 0) == -ENOMEM);
 	EXPECT(listener_count(0) == 0 && listener_count(1) == 0);
 }
 
@@ -329,6 +343,7 @@ static void test_netlink_builders(void)
 	EXPECT(fake.last_command == TASKSTATS_CMD_NEW);
 	stats = zte_mk_reply(skb, TASKSTATS_TYPE_PID, 123);
 	EXPECT(stats != NULL && fake.nest_end_calls == 1);
+	EXPECT((uintptr_t)stats % 8 == 4);
 
 	reset_fake();
 	EXPECT(zte_prepare_reply(NULL, &skb, 0x170) == 0);
@@ -484,7 +499,8 @@ int main(void)
 	test_netlink_builders();
 	test_taskstats_commands();
 	test_lifecycle_and_lock();
-	if (fake.failures)
+	free(fake.last_skb);
+	if (total_failures)
 		return 1;
 	puts("PASS zte_stats_info host tests");
 	return 0;

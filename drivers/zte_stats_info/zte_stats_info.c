@@ -31,6 +31,7 @@
 #define ZTE_TASKSTATS_NAME "ZTE_TASKSTATS"
 #define ZTE_TASKSTATS_VERSION 1
 #define ZTE_TASKSTATS_CPUMASK_MAXLEN 0x124
+#define ZTE_TASKSTATS_LISTENER_CPUS 32U
 #define ZTE_KB 1024
 #define ZTE_KB_MASK (~(ZTE_KB - 1))
 
@@ -133,25 +134,31 @@ static int zte_parse(struct nlattr *attribute, unsigned long *mask)
 	if (!data)
 		return -ENOMEM;
 	nla_strscpy(data, attribute, length);
-	ret = bitmap_parselist(data, mask, nr_cpu_ids);
+	/* The stock listener interface only uses the low 32 bits. */
+	ret = bitmap_parselist(data, mask,
+			       nr_cpu_ids < ZTE_TASKSTATS_LISTENER_CPUS ?
+			       nr_cpu_ids : ZTE_TASKSTATS_LISTENER_CPUS);
 	kfree(data);
 	return ret;
 }
 
-static int zte_add_del_listener(pid_t pid, const u32 *mask, int is_del)
+static int zte_add_del_listener(pid_t pid, u32 mask, int is_del)
 {
 	struct zte_listener_cpu *listeners;
 	struct zte_listener *listener, *next, *existing;
 	unsigned int cpu;
 	int ret = 0;
 
-	if ((*mask & ~*(const u32 *)cpumask_bits(cpu_possible_mask)) != 0)
+	if (mask & ~(u32)cpumask_bits(cpu_possible_mask)[0])
 		return -EINVAL;
 	if (task_active_pid_ns(current) != &init_pid_ns)
 		return -EINVAL;
 
 	if (!is_del) {
-		for_each_cpu(cpu, to_cpumask((unsigned long *)mask)) {
+		for (cpu = 0; cpu < nr_cpu_ids &&
+		     cpu < ZTE_TASKSTATS_LISTENER_CPUS; cpu++) {
+			if (!(mask & (1U << cpu)))
+				continue;
 			listener = kmalloc_node(sizeof(*listener), GFP_KERNEL, 0);
 			if (!listener) {
 				ret = -ENOMEM;
@@ -176,7 +183,10 @@ exists:
 	}
 
 cleanup:
-	for_each_cpu(cpu, to_cpumask((unsigned long *)mask)) {
+	for (cpu = 0; cpu < nr_cpu_ids &&
+	     cpu < ZTE_TASKSTATS_LISTENER_CPUS; cpu++) {
+		if (!(mask & (1U << cpu)))
+			continue;
 		listeners = per_cpu_ptr(&zte_listener_array, cpu);
 		down_write(&listeners->sem);
 		list_for_each_entry_safe(listener, next, &listeners->list, list) {
@@ -310,7 +320,7 @@ static int zte_taskstats_user_cmd(struct sk_buff *skb, struct genl_info *info)
 				&cpu_mask);
 		if (ret >= 0)
 			ret = zte_add_del_listener(info->snd_portid,
-						   (const u32 *)&cpu_mask, 0);
+						   (u32)cpu_mask, 0);
 		return ret;
 	}
 	if (info->attrs[TASKSTATS_CMD_ATTR_DEREGISTER_CPUMASK]) {
@@ -320,7 +330,7 @@ static int zte_taskstats_user_cmd(struct sk_buff *skb, struct genl_info *info)
 				&cpu_mask);
 		if (ret >= 0)
 			ret = zte_add_del_listener(info->snd_portid,
-						   (const u32 *)&cpu_mask, 1);
+						   (u32)cpu_mask, 1);
 		return ret;
 	}
 

@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-12-26T15:44:04+00:00",
+  "driver": "zte_stats_info",
+  "stock_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+  "candidate_sha256": "41c018d08e782cf012a2c6145b4a28da60da7dc56e1fdc4b98e3cb393fd153fb",
+  "candidate_build_id": "95a5ed7375ee03c5125d5e2a70d7adc472755bf4",
+  "certificate_sha256": "138c831090c2335149904c9073cc08d6171b5fa1335a39e9f43f52819ef98dbe",
+  "signature_verified_with_project_certificate": true,
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "stock_modversion_count": 45,
+  "candidate_modversion_count": 45,
+  "matching_modversions": 45,
+  "stock_only": [],
+  "candidate_only": [],
+  "crc_differences": {},
+  "source_sha256": {
+    "drivers/zte_stats_info/Makefile": "99863772423f472fdd2c8ddabba0984fd49def7b361b2dea7e6d76652157f8b4",
+    "drivers/zte_stats_info/tests/Makefile": "bd91e462ab532d238065fd38608240f9fd497ed02ef10dbe54e8505602908d2f",
+    "drivers/zte_stats_info/tests/abi_probe.c": "9af43055d4e6eee735c1d8af8d7b5133da5f188deedbdb7f962d5605a2d1724c",
+    "drivers/zte_stats_info/tests/host_stubs.h": "42388aac7a9b0b23d1f6cc7766d51bc29ffee70760ae1456f7c75b1e775ab9a5",
+    "drivers/zte_stats_info/tests/host_test.c": "ca2f04f9339a2e05aa208ab88d8737004d6ec517684b31fd1014904a2bc70397",
+    "drivers/zte_stats_info/zte_stats_info.c": "073f787c8b8ec0efb7189524c3868d80aa45eb0f2eeb08da72c69d951b422718",
+    "drivers/zte_stats_info/zte_stats_info_abi.h": "de2f2c434534d3700a35e915d61bbae47205817df704149647bde13828e69393"
+  },
+  "tests": {
+    "host": "PASS",
+    "address_undefined_sanitizers": "PASS",
+    "arm64_build": "PASS",
+    "device_runtime": "not tested",
+    "installed": false
+  },
+  "limitations": [
+    "Diagnostic symbol CRC table derived from device modules, with provisional export types.",
+    "Kernel build lacks a complete Module.symvers and vmlinux for BTF.",
+    "Full ABI and behavioral equivalence remain unproven.",
+    "No module exit is provided, matching the observed stock lifecycle."
+  ],
+  "analysis": {
+    "provider": "Ghidra 12.2 via REA",
+    "functions_reviewed": [
+      "zte_parse",
+      "zte_add_del_listener",
+      "zte_taskstats_user_cmd",
+      "zte_prepare_reply",
+      "zte_mk_reply",
+      "init_module"
+    ]
+  }
+}

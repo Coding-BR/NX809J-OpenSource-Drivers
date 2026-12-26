@@ -19,6 +19,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
+- [Candidato zte_stats_info assinado](docs/zte-stats-info-candidate.md)
 - [zlog_exception ativo no aparelho](docs/zlog-exception-deployment.md), [auditoria](docs/zlog-exception-candidate.md) e [preparação da imagem](docs/zlog-exception-image-preflight.md)
 - [Assinatura Coding-BR e método de gravação](docs/coding-br-signature-and-safe-install.md)
 - [Resultado da substituição completa](docs/sensor-full-replacement-result.md)
@@ -50,6 +51,7 @@ This repository centralizes the driver inventory, reconstruction pipeline, valid
 
 - [NX809J Lab source and guide](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/main/lab-app) provides a headless read-only diagnostic service.
 - [NX809J Sensor Game](https://github.com/Coding-BR/NX809J-Sensor-Game) records sensor events and applies local game gain.
+- [Signed zte_stats_info candidate](docs/zte-stats-info-candidate.md)
 - [Coding-BR signature and safe installation method](docs/coding-br-signature-and-safe-install.md)
 - [Full sensor replacement result](docs/sensor-full-replacement-result.md)
 - [Full sensor replacement preflight](docs/sensor-full-replacement-test.md)
@@ -87,7 +89,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
-| [zte_stats_info](drivers/zte_stats_info/) | PASS | Experimental build, candidate untested on hardware |
+| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Signed candidate](docs/zte-stats-info-candidate.md), device test pending |
 | [zte_tpd](drivers/zte_tpd/) | No test suite | Partial reconstruction |
 
 ### Sensor investigation
@@ -142,7 +144,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
-| [zte_stats_info](drivers/zte_stats_info/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_stats_info](drivers/zte_stats_info/) | PASS | [Candidato assinado](docs/zte-stats-info-candidate.md), teste no aparelho pendente |
 | [zte_tpd](drivers/zte_tpd/) | Sem suíte | Reconstrução parcial |
 
 ### Investigação dos sensores

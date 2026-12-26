@@ -7,7 +7,7 @@
 #include <linux/types.h>
 #endif
 
-/* Exact 352-byte taskstats v10 payload observed in the stock module. */
+/* Netlink payloads may be only 4-byte aligned on ARM64. */
 struct zte_taskstats_v10 {
 	__u16 version;
 	__u8 reserved_0002[2];
@@ -59,9 +59,10 @@ struct zte_taskstats_v10 {
 	__u64 thrashing_count;
 	__u64 thrashing_delay_total;
 	__u64 ac_btime64;
-};
+} __attribute__((packed, aligned(4)));
 
 static_assert(sizeof(struct zte_taskstats_v10) == 0x160, "taskstats v10 size");
+static_assert(__alignof__(struct zte_taskstats_v10) == 4, "netlink alignment");
 static_assert(offsetof(struct zte_taskstats_v10, ac_comm) == 0x50, "ac_comm offset");
 static_assert(offsetof(struct zte_taskstats_v10, ac_uid) == 0x78, "ac_uid offset");
 static_assert(offsetof(struct zte_taskstats_v10, ac_pid) == 0x80, "ac_pid offset");
