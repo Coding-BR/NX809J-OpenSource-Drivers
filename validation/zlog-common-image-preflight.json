@@ -1,0 +1,67 @@
+{
+  "status": "prepared_offline_recovery_read_verified_not_installed",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "slot": "a",
+  "partition_sizes": {
+    "vendor_dlkm": 27422720,
+    "vbmeta": 65536
+  },
+  "stock": {
+    "module_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+    "build_id": "76ea53e4592201a822912d2ee02dbf336cadd9fe",
+    "vendor_dlkm_sha256": "9ab9bbd788bfc78a630653b70d58caffde7c451a2e2c7d9ea1cad2d5ef811bba",
+    "vbmeta_sha256": "357eb413f40d23436f4896b089e424e7a8bd4bfaa17dcd42d320a3e9aac35f38"
+  },
+  "candidate": {
+    "payload_sha256": "a375ee2c96d3503f1c5510866ea8e1395127f7dcd25aca8a6b960859f931d54e",
+    "module_sha256": "2fff0a615a91c0c4a2cca94a7d395bb557d25cb1560e1e4bbb494ed13553a9da",
+    "build_id": "0d539d285eb94d7916833f660e2311f0d63bf26c",
+    "vendor_dlkm_sha256": "6124a389bd49122b846a4519c0836dba389aad5c071c41046e20d2fc9c52325c",
+    "vbmeta_sha256": "e47143d22cd9835eb361a82f7ceb715df7d2e05bd0aeab3acb4a33085cfa0727"
+  },
+  "signer": "Coding-BR",
+  "certificate_sha256": "f7094d90e7ef5e7c2c5d0cbfd32c5879dc83f3c67b15212422b9035434bd7744",
+  "required_holders": [
+    "fp_goodix",
+    "qcom_q6v5",
+    "qti_battery_charger",
+    "st54jnfc",
+    "zlog_test",
+    "zte_led",
+    "zte_tpd"
+  ],
+  "checks": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "twrp_root": true,
+    "target_unmounted": true,
+    "target_blockdev_readonly": false,
+    "recovery_hashes_match_twrp_and_android": true,
+    "android_reboot_completed": true,
+    "partition_writes": false,
+    "signature_cms_verified": true,
+    "erofs_metadata_paths": 319,
+    "changed_files": [
+      "lib/modules/zlog_common.ko"
+    ],
+    "avb_hashtree_verified": true,
+    "vbmeta_signature_verified": true,
+    "unchanged_non_vendor_descriptors": 23,
+    "full_equivalence_proven": false
+  },
+  "smoke_test": {
+    "status": "arm64_built_signed_not_loaded",
+    "sha256": "a10b3f0aa13a32afc11351fbced6c147188570b0345bacc8775d5156f16484aa",
+    "signer": "Coding-BR",
+    "zlog_import_crcs_match": true,
+    "functions": [
+      "zlog_client_record",
+      "zlog_register_client",
+      "zlog_reset_client",
+      "zlog_unregister_client"
+    ],
+    "notification_tested": false,
+    "build_warnings": [
+      "Kbuild lacks full kernel Module.symvers and BTF; diagnostic symbol table supplied"
+    ]
+  }
+}

@@ -18,7 +18,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 | NX809J Sensor Game | Jogo de teste com sensores e ganho local a partir da variante isolada | [Repositório e guia](https://github.com/Coding-BR/NX809J-Sensor-Game) |
 
 - [Verificação funcional atual e remoção da sonda Magisk](docs/live-functional-check.md)
-- [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
+- [Preparação do teste no kernel e recuperação do zlog_common](docs/zlog-common-kernel-preflight.md) · [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
@@ -47,7 +47,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-[zlog_common lifecycle emulation](docs/zlog-common-lifecycle-emulation.md) · [zlog_common experimental ABI bridge](docs/zlog-common-abi-bridge.md) · [Candidate review](docs/zlog-common-review.md) · [Live functional checks and Magisk probe removal](docs/live-functional-check.md) · [Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
+[zlog_common kernel test preparation](docs/zlog-common-kernel-preflight.md) · [zlog_common lifecycle emulation](docs/zlog-common-lifecycle-emulation.md) · [zlog_common experimental ABI bridge](docs/zlog-common-abi-bridge.md) · [Candidate review](docs/zlog-common-review.md) · [Live functional checks and Magisk probe removal](docs/live-functional-check.md) · [Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
 
 This repository centralizes the driver inventory, reconstruction pipeline, validation records and links to both apps.
 
