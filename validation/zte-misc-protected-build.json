@@ -1,0 +1,110 @@
+{
+  "status": "local_protected_variant_built_device_untested",
+  "source_baseline_preserved": true,
+  "sources_sha256": {
+    "variants/protected/zte_charger_policy/Makefile": "8b798acf0737a18d724689a75398a1d02255e013e5cf7f8d807f8cfc1d187ec9",
+    "variants/protected/zte_charger_policy/tests/host_test.c": "3afae68701a40d0814eff81f83267db93349be8d6a3b70cf49d4b83ad12f1fa4",
+    "variants/protected/zte_charger_policy/tests/protected_host_stubs.h": "a5f1041ed56a2969f3e204a97aed9426d3b63d1aa685577382a091348b8da995",
+    "variants/protected/zte_charger_policy/zte_charger_policy.c": "9d95bbd3d6981e950b8c364dfe6a526a1aef0106df808d726e191da26566c303",
+    "variants/protected/zte_misc/Makefile": "2fcb054d8bb53161c4fb15a678bc40f4c53c6cbff76c962d4aee81387a3d3eae",
+    "variants/protected/zte_misc/tests/registry_test.c": "9fdf63494cb609a7da251c2750c6db1bce0446320646bde3396b0c4e9f2299a9",
+    "variants/protected/zte_misc/zte_misc.c": "631d073301977c46c6b114b4aff34927d25de584144b6ce896f55357b4c43ee2",
+    "variants/protected/zte_misc/zte_misc_owned.h": "3dd73cfc513c2da1b75576f04f9c2fe7439912c8d1c7c9a93a24803a6061d438",
+    "variants/protected/zte_misc/zte_misc_registry.inc": "f14bc8652b9440884f0bb25c8c643b2bd5d7873cd3150886f3efb020705f3937"
+  },
+  "modules": {
+    "zte_misc": {
+      "sha256": "ddbfb950871603a39059c8336ca996e0f1d986b9b420e6ee6b4065c9f762fe37"
+    },
+    "zte_charger_policy": {
+      "sha256": "37fff91d513750b17cd5338ed996fb8ba2e0151276365b92d35530ee9e21e5a0"
+    }
+  },
+  "legacy_export_crcs": {
+    "zte_misc_register_callback": {
+      "stock": "0xfd820cec",
+      "candidate": "0xfd820cec",
+      "matches": true
+    },
+    "zte_misc_get_node_val": {
+      "stock": "0x61792b78",
+      "candidate": "0x61792b78",
+      "matches": true
+    },
+    "zte_poweroff_charging_status": {
+      "stock": "0x7851be11",
+      "candidate": "0x7851be11",
+      "matches": true
+    }
+  },
+  "legacy_kcfi_prefixes": {
+    "zte_misc_register_callback": {
+      "stock": "0x1946ceb2",
+      "candidate": "0x1946ceb2",
+      "match": true
+    },
+    "zte_misc_get_node_val": {
+      "stock": "0x7d0afc77",
+      "candidate": "0x7d0afc77",
+      "match": true
+    },
+    "zte_poweroff_charging_status": {
+      "stock": "0x6fbb3035",
+      "candidate": "0x6fbb3035",
+      "match": true
+    }
+  },
+  "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "arm64_kbuild": true,
+    "registry_pthread_tests": true,
+    "registry_stress_runs": 100,
+    "policy_host_tests": true,
+    "asan_ubsan": true,
+    "baseline_host_suite": true,
+    "policy_rollback_at_each_registration": true,
+    "device_installation": false,
+    "kernel_runtime_tests": false
+  },
+  "imports": {
+    "provider": {
+      "total": 37,
+      "observed": 37,
+      "local_provider": 0,
+      "kernel_image": 0,
+      "unobserved": {},
+      "conflicts": {}
+    },
+    "consumer": {
+      "total": 45,
+      "observed": 39,
+      "local_provider": 3,
+      "kernel_image": 3,
+      "unobserved": {},
+      "conflicts": {}
+    }
+  },
+  "observed_module_count": 17,
+  "additional_live_witnesses": {
+    "stm_core.ko": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+    "repeater.ko": "db75e2e90da0b464fb7c1cf0147af104cf1926441b44bae4e39d8c3b920b95d0"
+  },
+  "stock_direct_registration_callsites": {
+    "zte_charger_policy": "charger_policy_probe_work",
+    "zlog_test": "init_module",
+    "qti_battery_charger": "battery_chg_probe"
+  },
+  "build_context": {
+    "compiler": "Android NDK 28.2.13676358 clang 19.0.1 r530567e",
+    "symbol_table": "Diagnostic table corrected for three imports using the matching active boot image; 337 independent kernel import CRC witnesses matched.",
+    "full_device_kernel_symvers": false,
+    "btf": false,
+    "local_config_differs_from_device": true
+  },
+  "limitations": [
+    "Legacy consumers have no owner or unregister contract and remain partially protected.",
+    "Host SRCU/workqueue models do not validate kernel memory ordering or hardware behavior.",
+    "Module signing and symbol protection acceptance are unverified.",
+    "No modules were installed or removed from the device."
+  ]
+}

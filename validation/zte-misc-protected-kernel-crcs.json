@@ -1,0 +1,38 @@
+{
+  "elf_sha256": "683c091645733b2d8b68c16521c2b36026136c085443734973c1d64ac991ebdd",
+  "kernel_image_sha256": "4c2157b18e2286491f9737b32c36c39fdc4869939d5fa6216acf20c22c4a9e0d",
+  "selected": {
+    "alarm_cancel": {
+      "crc": "0xefa2bcf5",
+      "class": "EXPORT_SYMBOL_GPL",
+      "entry_image_offset": "0x187ab94",
+      "crc_image_offset": "0x188a900"
+    },
+    "power_supply_register": {
+      "crc": "0x492e2f3a",
+      "class": "EXPORT_SYMBOL_GPL",
+      "entry_image_offset": "0x1881140",
+      "crc_image_offset": "0x188cae4"
+    },
+    "power_supply_unregister": {
+      "crc": "0xc5d0024b",
+      "class": "EXPORT_SYMBOL_GPL",
+      "entry_image_offset": "0x1881164",
+      "crc_image_offset": "0x188caf0"
+    }
+  },
+  "witnesses": {
+    "checked": 337,
+    "mismatches": []
+  },
+  "provenance": {
+    "boot_sha256": "42e7e7b3ae2b9021f1dd65040233aa8f01fd35fe064a69598b80d8e6d383d2f1",
+    "live_partition": "boot_a",
+    "live_partition_sha256": "42e7e7b3ae2b9021f1dd65040233aa8f01fd35fe064a69598b80d8e6d383d2f1",
+    "active_slot": "_a",
+    "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "recovery_tool": "vmlinux-to-elf 1.4.0",
+    "method": "Local boot v4 backup matched live active boot partition via read-only SHA-256; raw Image recovered to ELF. PREL32 table bounds and embedded export names checked.",
+    "device_writes": false
+  }
+}

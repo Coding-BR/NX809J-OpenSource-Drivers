@@ -1,0 +1,58 @@
+{
+  "observed_at_utc": "2026-12-26T21:56:43.313785+00:00",
+  "root_uid": "0",
+  "model": "NX809J",
+  "build_type": "userdebug",
+  "kernel_release": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "selinux": "Enforcing",
+  "modules_disabled": "0",
+  "sig_enforce": "N",
+  "config": [
+    "CONFIG_TREE_SRCU=y",
+    "CONFIG_CFI_CLANG=y",
+    "CONFIG_MODULE_UNLOAD=y",
+    "CONFIG_MODVERSIONS=y",
+    "CONFIG_GENDWARFKSYMS=y",
+    "CONFIG_MODULE_SIG_PROTECT_LIST=\"protected_module_names_list\"",
+    "CONFIG_MODULE_SIG_PROTECT=y",
+    "CONFIG_KASAN=y",
+    "CONFIG_KASAN_HW_TAGS=y",
+    "CONFIG_KASAN_VMALLOC=y",
+    "# CONFIG_PROVE_LOCKING is not set",
+    "# CONFIG_DEBUG_LOCK_ALLOC is not set"
+  ],
+  "modules": {
+    "zte_misc": {
+      "initstate": "live",
+      "refcnt": "3",
+      "taint": "O",
+      "holders": [
+        "qti_battery_charger",
+        "zlog_test",
+        "zte_charger_policy"
+      ]
+    },
+    "zte_charger_policy": {
+      "initstate": "live",
+      "refcnt": "0",
+      "taint": "O",
+      "holders": []
+    },
+    "zlog_test": {
+      "initstate": "live",
+      "refcnt": "0",
+      "taint": "O",
+      "holders": []
+    },
+    "qti_battery_charger": {
+      "initstate": "live",
+      "refcnt": "2",
+      "taint": "O",
+      "holders": [
+        "leds_qcom_flash",
+        "swr_haptics_dlkm"
+      ]
+    }
+  },
+  "device_writes": false
+}

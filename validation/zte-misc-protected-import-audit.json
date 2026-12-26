@@ -1,0 +1,127 @@
+{
+  "observed_module_count": 17,
+  "modules": {
+    "provider": {
+      "sha256": "ddbfb950871603a39059c8336ca996e0f1d986b9b420e6ee6b4065c9f762fe37",
+      "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+      "import_count": 37,
+      "observed_matches": {
+        "__kmalloc_cache_noprof": "0x6cc46e45",
+        "__platform_driver_register": "0x26d0cf2d",
+        "__srcu_read_lock": "0xf7e0d6d8",
+        "__srcu_read_unlock": "0x46080920",
+        "__stack_chk_fail": "0xd272d446",
+        "_dev_warn": "0x6b10178d",
+        "_printk": "0x16b5b21d",
+        "delayed_work_timer_fn": "0xb0f9b474",
+        "kfree": "0x31359e90",
+        "kmalloc_caches": "0xd6ce5659",
+        "kstrdup": "0x3accfef3",
+        "kstrtoint": "0x8a4521ee",
+        "kstrtoll": "0x43dff603",
+        "mem_alloc_profiling_key": "0x8ee1928d",
+        "memset": "0x110f4d3a",
+        "module_layout": "0xe976b219",
+        "module_put": "0x648e225c",
+        "mutex_lock": "0x995658e3",
+        "mutex_unlock": "0x995658e3",
+        "of_find_node_opts_by_path": "0xbcf52949",
+        "of_find_property": "0x9a0c7532",
+        "of_get_named_gpio": "0x08f8b82c",
+        "of_get_next_child": "0xf2308994",
+        "of_get_property": "0x25eb83ce",
+        "of_property_read_string": "0xfc9f25c0",
+        "param_ops_int": "0xfc32a8b7",
+        "platform_driver_unregister": "0x8af50346",
+        "power_supply_get_by_name": "0x4c5ea0f6",
+        "power_supply_get_property": "0xb7cfc328",
+        "power_supply_put": "0xc5d0024b",
+        "snprintf": "0xf4386284",
+        "sscanf": "0xf5197fd4",
+        "strcmp": "0xf5df0401",
+        "strncmp": "0xd6761c95",
+        "strstr": "0x719e716c",
+        "synchronize_srcu": "0xd6eb2fc9",
+        "try_module_get": "0x8b4800b3"
+      },
+      "local_provider": {},
+      "kernel_image_matches": {},
+      "unobserved": {},
+      "conflicts": {}
+    },
+    "consumer": {
+      "sha256": "37fff91d513750b17cd5338ed996fb8ba2e0151276365b92d35530ee9e21e5a0",
+      "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+      "import_count": 45,
+      "observed_matches": {
+        "__platform_driver_register": "0x26d0cf2d",
+        "__pm_relax": "0xa2abfdcd",
+        "__pm_stay_awake": "0xa2abfdcd",
+        "__stack_chk_fail": "0xd272d446",
+        "_printk": "0x16b5b21d",
+        "alarm_init": "0xf61597b3",
+        "alarm_start_relative": "0xe4d5dbb6",
+        "alarm_try_to_cancel": "0xefa2bcf5",
+        "alloc_workqueue": "0xc531e61f",
+        "cancel_delayed_work_sync": "0x22a4e35b",
+        "delayed_work_timer_fn": "0xb0f9b474",
+        "destroy_workqueue": "0xc3325950",
+        "devm_kfree": "0x963fe25e",
+        "devm_kmalloc": "0xd1263f9d",
+        "init_timer_key": "0x534026f3",
+        "ktime_get_with_offset": "0x9d1dd621",
+        "module_layout": "0xe976b219",
+        "ns_to_timespec64": "0xb219cb65",
+        "of_property_read_string": "0xfc9f25c0",
+        "of_property_read_variable_u32_array": "0x5de0294f",
+        "platform_driver_unregister": "0x8af50346",
+        "power_supply_changed": "0xc5d0024b",
+        "power_supply_get_by_name": "0x4c5ea0f6",
+        "power_supply_get_drvdata": "0x8d332884",
+        "power_supply_get_property": "0xb7cfc328",
+        "power_supply_put": "0xc5d0024b",
+        "power_supply_reg_notifier": "0x0a227d4d",
+        "power_supply_set_property": "0x9bda58c6",
+        "power_supply_unreg_notifier": "0x8c705ff7",
+        "queue_delayed_work_on": "0xbb4f284a",
+        "snprintf": "0xf4386284",
+        "sscanf": "0xf5197fd4",
+        "strcmp": "0xf5df0401",
+        "wakeup_source_register": "0x6f3ab219",
+        "wakeup_source_unregister": "0xa2abfdcd",
+        "zte_power_supply_get_by_name": "0x2442e63e",
+        "zte_power_supply_get_property": "0x99e4d443",
+        "zte_power_supply_put": "0x37f3a7b5",
+        "zte_power_supply_set_property": "0xa1d8d1c7"
+      },
+      "local_provider": {
+        "zte_misc_register_owned": {
+          "requested": "0xd686c194",
+          "provider": "0xd686c194",
+          "match": true
+        },
+        "zte_misc_unregister_owned": {
+          "requested": "0xd686c194",
+          "provider": "0xd686c194",
+          "match": true
+        },
+        "zte_poweroff_charging_status": {
+          "requested": "0x7851be11",
+          "provider": "0x7851be11",
+          "match": true
+        }
+      },
+      "kernel_image_matches": {
+        "alarm_cancel": "0xefa2bcf5",
+        "power_supply_register": "0x492e2f3a",
+        "power_supply_unregister": "0xc5d0024b"
+      },
+      "unobserved": {},
+      "conflicts": {}
+    }
+  },
+  "limitations": [
+    "Unobserved CRCs require independent verification.",
+    "Matching imports do not establish loader acceptance."
+  ]
+}
