@@ -48,6 +48,18 @@ Additional emulation loaded the stock `zlog_test` and `zte_charger_policy` modul
 
 [Emulação / Emulation](../validation/zte-misc-arm64-emulation.json) · [CFI dos consumidores / Consumer CFI](../validation/zte-misc-consumer-cfi.json)
 
+## Verificação do CRC com consumidores / Consumer CRC check
+
+Os três módulos consumidores coletados solicitam `0xfd820cec` para `zte_misc_register_callback`. O candidato fornece `0x61afab7e`. A verificação local rejeita o candidato e aceita o original como controle. A análise segue a comparação de versões do código GKI de referência. O carregador do aparelho não foi executado.
+
+Uma experiência com 64 combinações de qualificadores de ponteiros em cada uma de duas formas de declaração manteve o KCFI igual ao original em todos os casos. Nenhuma combinação reproduziu o CRC original com os nomes de parâmetros `callback` e `priv`. Os resultados mostram que a coincidência KCFI não determina a declaração completa. A definição original e os dados de build continuam necessários para confirmar a origem da diferença.
+
+All three collected consumer modules request `0xfd820cec` for `zte_misc_register_callback`. The candidate supplies `0x61afab7e`. The local check rejects the candidate and accepts stock as a control. The comparison follows the reference GKI version check. The device loader was not run.
+
+An experiment tested 64 top-level pointer qualifier combinations for each of two declaration forms. All matched the stock KCFI prefix. None matched the stock CRC with parameter names `callback` and `priv` held fixed. KCFI agreement does not establish the full declaration. The original definition and build information remain needed to confirm the cause of the difference.
+
+[Versões dos consumidores / Consumer versions](../validation/zte-misc-dependency-versions.json) · [Experimento / Experiment](../validation/zte-misc-qualifier-probe.json)
+
 ## Reproduzir / Reproduce
 
 ~~~sh
@@ -81,3 +93,15 @@ python3 -m venv /tmp/zte-misc-venv
   --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko \
   --zlog /path/to/zlog_test.ko --policy /path/to/zte_charger_policy.ko
 ~~~
+
+~~~sh
+/tmp/zte-misc-venv/bin/python tools/check_zte_misc_dependency_versions.py \
+  --stock /path/to/zte_misc-stock.ko --candidate /path/to/zte_misc-candidate.ko \
+  --consumer /path/to/zte_charger_policy.ko --consumer /path/to/zlog_test.ko \
+  --consumer /path/to/qti_battery_charger.ko
+/tmp/zte-misc-venv/bin/python tools/probe_zte_misc_qualifiers.py \
+  --clang /path/to/clang --gendwarfksyms /path/to/gendwarfksyms \
+  --stock /path/to/zte_misc-stock.ko
+~~~
+
+O primeiro comando retorna código 1 quando há divergência. / The first command exits with code 1 on a mismatch.
