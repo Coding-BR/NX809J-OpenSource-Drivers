@@ -1,8 +1,10 @@
 {
   "driver": "zte_misc",
-  "status": "local_review_abi_blocked",
-  "source_sha256": "30f00077f5fa0a2c58137073ec7557cda9e62b7f075b1a40af9503f147478acf",
+  "status": "local_crc_matched_device_untested",
+  "source_sha256": "bb144d95ff7d5ebb082cfd2222b38cb204d04d2ec1f0ada9f114b0f740c5d286",
+  "header_sha256": "ff8c3511cd09b37cefee7cdce60a4fc57710e015867bb4b8e1a80d6024328204",
   "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+  "candidate_unsigned_sha256": "acd5eb2c0168c20901cf7d28f2144986c3ba5a445269d5e7aa5f92bfea170d2c",
   "imports": {
     "stock_count": 27,
     "candidate_count": 30,
@@ -46,8 +48,8 @@
   "exports": {
     "zte_misc_register_callback": {
       "stock": "0xfd820cec",
-      "candidate": "0x61afab7e",
-      "matches": false
+      "candidate": "0xfd820cec",
+      "matches": true
     },
     "zte_misc_get_node_val": {
       "stock": "0x61792b78",
@@ -62,47 +64,32 @@
   },
   "checks": {
     "arm64_build": true,
+    "charger_policy_arm64_build": true,
     "host_asan_ubsan": true,
     "repository_host_suite": true,
-    "device_read_only": true,
+    "selected_arm64_emulation": true,
+    "real_consumer_emulation": true,
+    "consumer_version_gate_passed": true,
+    "export_kcfi_prefixes_match": true,
     "device_installation": false,
     "physical_test": false,
     "base_kernel_symvers_available": false,
     "diagnostic_symbol_table_used": true,
-    "arm64_emulation_selected_paths": true,
-    "consumer_cfi_prefixes_match": true,
-    "header_experiment_crc": "0x77b0f751",
-    "header_experiment_incorporated": false,
-    "export_kcfi_prefixes_match": true,
-    "real_consumer_emulation": true,
-    "charger_policy_arm64_build": true,
-    "consumer_version_gate_passed": false,
-    "qualifier_probe_variants": 128,
-    "device_dwarf_available": false,
-    "device_module_btf_available": false
+    "vermagic_matches_device": false,
+    "btf_generated": false
   },
-  "analysis": {
-    "provider": "REA / Ghidra 12.2",
-    "evidence_ids": {
-      "register_callback": "ev_ce5c715f7643c3617ee2032079f710f19f86f1d62dd1d0420dbcdda740663937",
-      "get_node_val": "ev_65ed2ac8f0eb54875bf10465fad1ea71ff31434d647598aa2e732f3b816eef81",
-      "common_get": "ev_4b7bd73bfc85e222b7b45442ac6328c01a4e02445c9464f36151271a0249d09c",
-      "common_set": "ev_e249564c4c1d20bf933fb07e174626ede1d47e999703bdf196e41d4080f68b65",
-      "probe": "ev_d22f0256e1238963aec4914dd19649d92961e69a7cf12a5feae3e17e1eea6ab7",
-      "battery_vendor": "ev_8fc3a711a02d27e278182e0f726757dd0abf85a9b7b549e6959d010f7414c163"
-    },
-    "emulation_record": "zte-misc-arm64-emulation.json",
-    "consumer_cfi_record": "zte-misc-consumer-cfi.json",
-    "export_kcfi_record": "zte-misc-export-kcfi.json",
-    "real_consumer_record": "zte-misc-real-consumers-arm64.json",
-    "dependency_versions_record": "zte-misc-dependency-versions.json",
-    "qualifier_probe_record": "zte-misc-qualifier-probe.json",
-    "device_abi_probe_record": "zte-misc-device-abi-probe.json"
+  "records": {
+    "versions": "zte-misc-current-versions.json",
+    "kcfi": "zte-misc-current-kcfi.json",
+    "dependencies": "zte-misc-current-dependencies.json",
+    "emulation": "zte-misc-current-emulation.json",
+    "consumers": "zte-misc-current-consumers.json",
+    "previous": "zte-misc-review-before-types.json"
   },
   "blockers": [
-    "Export CRC mismatch for zte_misc_register_callback remains despite matching KCFI prefix.",
-    "Callback lifetime and concurrency with live dependent modules remain unverified.",
-    "Battery vendor input source is unresolved; stock decompilation also shows parsing a zero-initialized local buffer."
-  ],
-  "candidate_unsigned_sha256": "2d81d53bf9b21a084c7d925a4a352d63214edc22275e8f34739aeb67e996cb8d"
+    "Vermagic differs from the running kernel release.",
+    "Diagnostic symbol table and incomplete base kernel build artifacts.",
+    "Callback lifetime, concurrency and physical behavior remain unverified.",
+    "Battery vendor input source remains unresolved."
+  ]
 }

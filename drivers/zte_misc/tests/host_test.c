@@ -36,8 +36,8 @@ static void reset_fake(void)
 	for (i = 0; i < NODE_OPS_COUNT; i++) {
 		node_ops_list[i].set = NULL;
 		node_ops_list[i].get = NULL;
-		node_ops_list[i].show = NULL;
-		node_ops_list[i].priv = NULL;
+		node_ops_list[i].free = NULL;
+		node_ops_list[i].arg = NULL;
 	}
 	memset(&fake, 0, sizeof(fake));
 	memset(zte_gpios, 0, sizeof(zte_gpios));
@@ -167,16 +167,41 @@ static int test_get(char *buffer, const void *priv)
 	return callback_result;
 }
 
-static int test_show(char *buffer, const void *priv)
-{ (void)buffer; (void)priv; return 0; }
+static void test_free(void *arg)
+{
+	/* Registration and lookup must not take ownership of this argument. */
+	EXPECT(0);
+}
 
 static struct zte_misc_ops callback = {
-	.name = "screen_on",
+	.node_name = "screen_on",
 	.set = test_set,
 	.get = test_get,
-	.show = test_show,
-	.priv = NULL,
+	.free = test_free,
 };
+
+static void test_registry_layout(void)
+{
+	struct zte_misc_ops only_free = {
+		.node_name = "enable_to_shutdown",
+		.free = test_free,
+	};
+	struct zte_misc_ops fallback = {
+		.node_name = "enable_to_dump_reg",
+		.arg = &callback_set_value,
+	};
+
+	_Static_assert(sizeof(struct zte_misc_ops) == 5 * sizeof(void *), "registry size");
+	_Static_assert(offsetof(struct zte_misc_ops, free) == 3 * sizeof(void *), "free slot");
+	_Static_assert(offsetof(struct zte_misc_ops, arg) == 4 * sizeof(void *), "arg slot");
+	reset_fake();
+	EXPECT(zte_misc_register_callback(&only_free, NULL) == 0);
+	EXPECT(node_ops_list[0].free == test_free);
+	EXPECT(node_ops_list[0].arg == NULL);
+	EXPECT(zte_misc_register_callback(&only_free, NULL) == -EFAULT);
+	EXPECT(zte_misc_register_callback(&fallback, NULL) == 0);
+	EXPECT(node_ops_list[1].arg == fallback.arg);
+}
 
 static void register_test_callback(void)
 {
@@ -188,7 +213,7 @@ static void register_test_callback(void)
 
 static void test_registry_and_values(void)
 {
-	struct zte_misc_ops unknown = { .name = "missing" };
+	struct zte_misc_ops unknown = { .node_name = "missing" };
 	char value[64];
 	struct kernel_param parameter = { .name = "screen_on" };
 
@@ -325,6 +350,7 @@ static void test_lifecycle(void)
 
 int main(void)
 {
+	test_registry_layout();
 	test_registry_and_values();
 	test_battery_vendor();
 	test_design_capacity();

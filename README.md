@@ -20,6 +20,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 - [Verificação funcional atual e remoção da sonda Magisk](docs/live-functional-check.md)
 - [zlog_common ativo e teste funcional no kernel](docs/zlog-common-deployment.md) · [Notificação aprovada](docs/zlog-common-notification-test.md) · [Concorrência e entrega aprovadas](docs/zlog-common-concurrency-delivery.md) · [Notificações concorrentes](docs/zlog-common-notify-concurrency.md) · [Ensaio prolongado e falhas](docs/zlog-common-soak-faults.md) · [Preparação do teste e recuperação](docs/zlog-common-kernel-preflight.md) · [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
 - [zte_ir ativo no aparelho](docs/zte-ir-deployment.md), [transferência SPI aprovada](docs/zte-ir-transmission.md) e [testes e limites](docs/zte-ir-review.md)
+- [zte_misc · CRC local compatível e plano de validação](docs/zte-misc-crc-plan.md)
 - [Pipeline de reconstrução](docs/pipeline.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)

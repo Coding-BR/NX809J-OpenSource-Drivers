@@ -1,0 +1,56 @@
+{
+  "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+  "candidate_sha256": "acd5eb2c0168c20901cf7d28f2144986c3ba5a445269d5e7aa5f92bfea170d2c",
+  "imports": {
+    "stock_count": 27,
+    "candidate_count": 30,
+    "matching": [
+      "__fortify_panic",
+      "__platform_driver_register",
+      "__stack_chk_fail",
+      "_dev_warn",
+      "_printk",
+      "kstrdup",
+      "kstrtoint",
+      "kstrtoll",
+      "module_layout",
+      "of_find_node_opts_by_path",
+      "of_find_property",
+      "of_get_named_gpio",
+      "of_get_next_child",
+      "of_get_property",
+      "of_property_read_string",
+      "param_ops_int",
+      "platform_driver_unregister",
+      "power_supply_get_by_name",
+      "power_supply_get_property",
+      "power_supply_put",
+      "snprintf",
+      "sscanf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "strnlen",
+      "strstr"
+    ],
+    "stock_only": [],
+    "candidate_only": [
+      "kfree",
+      "mutex_lock",
+      "mutex_unlock"
+    ],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 3,
+    "candidate_count": 3,
+    "matching": [
+      "zte_misc_get_node_val",
+      "zte_misc_register_callback",
+      "zte_poweroff_charging_status"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {}
+  }
+}

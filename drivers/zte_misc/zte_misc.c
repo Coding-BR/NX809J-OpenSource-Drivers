@@ -25,6 +25,8 @@
 #include <linux/string.h>
 #endif
 
+#include "zte_misc.h"
+
 #define DRV_NAME "zte-misc"
 
 /* Control flow integrity signature / hash value matching original binary checks */
@@ -34,14 +36,6 @@
 /* ======================================================================
  * Structures and Globals
  * ====================================================================== */
-
-struct zte_misc_ops {
-	const char *name;
-	int (*set)(const char *buf, const void *priv);
-	int (*get)(char *buf, const void *priv);
-	int (*show)(char *buf, const void *priv);
-	void *priv;
-};
 
 struct zte_gpio_entry {
 	int gpio;
@@ -105,36 +99,35 @@ struct zte_misc_ops node_ops_list[] = {
  * Registered Callbacks & Node Values API
  * ====================================================================== */
 
-int zte_misc_register_callback(struct zte_misc_ops *callback, void *priv)
+int zte_misc_register_callback(struct zte_misc_ops *node_ops, void *arg)
 {
 	const char *name;
 	int ret = 0;
 	int i;
 
-	if (!callback)
+	if (!node_ops)
 		return -EINVAL;
 
-	name = callback->name;
+	name = node_ops->node_name;
 	if (!name)
 		return -EINVAL;
 
 	for (i = 0; i < NODE_OPS_COUNT; i++) {
-		if (strncmp(node_ops_list[i].name, name, strlen(name)) == 0) {
-			if (strlen(node_ops_list[i].name) == strlen(name)) {
+		if (strncmp(node_ops_list[i].node_name, name, strlen(name)) == 0) {
+			if (strlen(node_ops_list[i].node_name) == strlen(name)) {
 				pr_info("%s: name[%d]: %s\n", __func__, i,
-					node_ops_list[i].name);
+					node_ops_list[i].node_name);
 
 				if (node_ops_list[i].get || node_ops_list[i].set ||
-				    node_ops_list[i].show || node_ops_list[i].priv) {
+				    node_ops_list[i].free || node_ops_list[i].arg) {
 					pr_info("%s: register name[%d]: %s failed!!!\n",
-						__func__, i, node_ops_list[i].name);
+						__func__, i, node_ops_list[i].node_name);
 					ret = -EFAULT;
 				} else {
-					node_ops_list[i].get = callback->get;
-					node_ops_list[i].set = callback->set;
-					node_ops_list[i].show = callback->show;
-					node_ops_list[i].priv = priv ? priv :
-						callback->priv;
+					node_ops_list[i].get = node_ops->get;
+					node_ops_list[i].set = node_ops->set;
+					node_ops_list[i].free = node_ops->free;
+					node_ops_list[i].arg = arg ? arg : node_ops->arg;
 				}
 				break;
 			}
@@ -162,8 +155,8 @@ int zte_misc_get_node_val(const char *node_name)
 	len = strlen(node_name);
 
 	for (i = 0; i < NODE_OPS_COUNT; i++) {
-		if (strncmp(node_ops_list[i].name, node_name, len) == 0) {
-			if (strlen(node_ops_list[i].name) == strlen(node_name)) {
+		if (strncmp(node_ops_list[i].node_name, node_name, len) == 0) {
+			if (strlen(node_ops_list[i].node_name) == strlen(node_name)) {
 				if (node_ops_list[i].get)
 					break;
 			}
@@ -176,7 +169,7 @@ int zte_misc_get_node_val(const char *node_name)
 	}
 
 	/* Invoke get callback with security signature check (represented here by type verification) */
-	if (node_ops_list[i].get(buf, node_ops_list[i].priv) >= 0) {
+	if (node_ops_list[i].get(buf, node_ops_list[i].arg) >= 0) {
 		if (sscanf(buf, "%d", &val) == 1)
 			return val;
 		pr_err("sscanf result failed\n");
@@ -207,10 +200,10 @@ int zte_misc_common_callback_get(char *buffer, const struct kernel_param *kp)
 
 	ret = 0;
 	for (i = 0; i < NODE_OPS_COUNT; i++) {
-		if (!strncmp(node_ops_list[i].name, name_buf, strlen(name_buf)) &&
-		    strlen(node_ops_list[i].name) == strlen(name_buf) &&
+		if (!strncmp(node_ops_list[i].node_name, name_buf, strlen(name_buf)) &&
+		    strlen(node_ops_list[i].node_name) == strlen(name_buf) &&
 		    node_ops_list[i].get) {
-			ret = node_ops_list[i].get(buffer, node_ops_list[i].priv);
+			ret = node_ops_list[i].get(buffer, node_ops_list[i].arg);
 			if (ret < 0)
 				break;
 		}
@@ -236,10 +229,10 @@ int zte_misc_common_callback_set(const char *value,
 
 	ret = 0;
 	for (i = 0; i < NODE_OPS_COUNT; i++) {
-		if (!strncmp(node_ops_list[i].name, name_buf, strlen(name_buf)) &&
-		    strlen(node_ops_list[i].name) == strlen(name_buf) &&
+		if (!strncmp(node_ops_list[i].node_name, name_buf, strlen(name_buf)) &&
+		    strlen(node_ops_list[i].node_name) == strlen(name_buf) &&
 		    node_ops_list[i].set) {
-			ret = node_ops_list[i].set(value, node_ops_list[i].priv);
+			ret = node_ops_list[i].set(value, node_ops_list[i].arg);
 			if (ret < 0)
 				break;
 		}

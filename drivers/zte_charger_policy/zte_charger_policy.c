@@ -18,6 +18,8 @@
 #include <linux/delay.h>
 #endif
 
+#include "../zte_misc/zte_misc.h"
+
 /* Forward declarations */
 struct charger_policy_info;
 struct zte_power_supply;
@@ -31,18 +33,6 @@ extern int zte_power_supply_get_property(struct zte_power_supply *psy,
 extern int zte_power_supply_set_property(struct zte_power_supply *psy,
 					 enum power_supply_property psp,
 					 const union power_supply_propval *val);
-extern int zte_poweroff_charging_status(void);
-
-struct zte_misc_ops {
-	const char *name;
-	int (*set)(const char *val, const void *priv);
-	int (*get)(char *val, const void *priv);
-	int (*show)(char *val, const void *priv);
-	void *priv;
-};
-
-extern int zte_misc_register_callback(struct zte_misc_ops *cb, void *priv);
-
 /* Layout of struct charger_policy_info aligned 1:1 with binary (544 bytes) */
 struct charger_policy_info {
 	union {
@@ -1083,42 +1073,42 @@ static int charger_policy_enable_status_get(char *buf, const void *priv)
 
 /* zte_misc node structure registrations */
 static struct zte_misc_ops demo_charging_policy_node = {
-	.name = "demo_charging_policy",
+	.node_name = "demo_charging_policy",
 	.set = charger_policy_demo_sts_set,
 	.get = charger_policy_demo_sts_get,
 };
 
 static struct zte_misc_ops expired_charging_policy_node = {
-	.name = "expired_charging_policy",
+	.node_name = "expired_charging_policy",
 	.get = charger_policy_expired_sts_get,
 };
 
 static struct zte_misc_ops charging_time_sec_node = {
-	.name = "charging_time_sec",
+	.node_name = "charging_time_sec",
 	.set = charger_policy_expired_sec_set,
 	.get = charger_policy_expired_sec_get,
 };
 
 static struct zte_misc_ops force_disching_sec_node = {
-	.name = "force_disching_sec",
+	.node_name = "force_disching_sec",
 	.set = charger_policy_force_disching_sec_set,
 	.get = charger_policy_force_disching_sec_get,
 };
 
 static struct zte_misc_ops policy_cap_min_node = {
-	.name = "policy_cap_min",
+	.node_name = "policy_cap_min",
 	.set = charger_policy_cap_min_set,
 	.get = charger_policy_cap_min_get,
 };
 
 static struct zte_misc_ops policy_cap_max_node = {
-	.name = "policy_cap_max",
+	.node_name = "policy_cap_max",
 	.set = charger_policy_cap_max_set,
 	.get = charger_policy_cap_max_get,
 };
 
 static struct zte_misc_ops policy_enable_node = {
-	.name = "policy_enable",
+	.node_name = "policy_enable",
 	.set = charger_policy_enable_status_set,
 	.get = charger_policy_enable_status_get,
 };
