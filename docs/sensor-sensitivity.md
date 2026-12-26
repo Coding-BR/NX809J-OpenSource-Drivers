@@ -78,3 +78,13 @@ This confirms the tracing worked for the deliberate read. It leaves the consumer
 Kprobes temporários monitoraram os 16 callbacks show/store do sysfs original em uma instância isolada. Duas execuções de 10 segundos registraram apenas a leitura de teste de accel_x. A segunda incluiu coleta de acelerômetro e giroscópio pelo Android. As sondas e a instância foram removidas. Os valores originais permaneceram 0 para enable e 100 para os eixos.
 
 O rastreamento funcionou para a leitura de controle. O consumidor continua desconhecido durante a janela observada. Pode haver acesso no boot ou pela interface do usuário. O ensaio físico A/B ficou pendente enquanto o consumidor e o efeito esperado permanecem desconhecidos.
+
+## Boot observation / Observação no boot
+
+A temporary Magisk post-fs-data script registered the 16 callbacks and enabled a separate tracing instance. The service stopped tracing 15 seconds after boot completion and removed the probes. The captured trace contained no callback events. Android boot completed and both sensor modules remained live. The temporary Magisk module was removed.
+
+This covers the interval after Magisk post-fs-data setup. Earlier vendor init and kernel initialization are outside the capture. No consumer was identified. The capture has no independent positive control during boot.
+
+Um script temporário do Magisk registrou os 16 callbacks e habilitou uma instância separada de rastreamento. O serviço encerrou a captura 15 segundos após a conclusão do boot e removeu as sondas. A captura não registrou eventos dos callbacks. O Android iniciou e os dois módulos continuaram ativos. O módulo temporário foi removido.
+
+A janela começa após a preparação post-fs-data do Magisk. O init anterior do fornecedor e a inicialização do kernel ficam fora da captura. Nenhum consumidor foi identificado. Não houve controle positivo independente durante o boot.
