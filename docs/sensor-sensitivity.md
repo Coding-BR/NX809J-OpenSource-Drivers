@@ -22,3 +22,13 @@ A compilação diagnóstica ARM64 passou com a configuração registrada e vers�
 clang -std=gnu11 -O2 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-missing-field-initializers -Wno-sign-compare drivers/zte_sensor_sensitivity/tests/host_test.c -o host-test
 ./host-test
 ```
+
+## Isolated probe / Variante isolada
+
+The [nx809j_sensor_probe](../drivers/nx809j_sensor_probe/) variant uses the class and device names nx809j_sensor_probe, nx809j_probe_accel and nx809j_probe_gyro. It preserves the original attribute names within the new devices. Values are independent of the original driver. No hardware calibration or sensor HAL integration has been validated.
+
+A variante usa classe e dispositivos próprios para evitar colisões com o original. Os valores são independentes. A calibração física e a integração com a HAL de sensores continuam sem validação.
+
+The diagnostic ARM64 build and host tests passed. See [build summary](../validation/sensor-probe.json). Loading in the kernel and Magisk packaging remain pending. A future test must confirm the active Build ID, compare initial values and exercise writes only in the isolated namespace.
+
+A compilação diagnóstica ARM64 e os testes locais passaram. A carga no kernel e o pacote Magisk permanecem pendentes. O ensaio futuro deve confirmar o Build ID ativo, comparar valores iniciais e testar escritas somente nos dispositivos isolados.

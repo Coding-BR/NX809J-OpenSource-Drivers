@@ -8,7 +8,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "drivers"
 OUT = ROOT / ".build"
-NAMES = """nx809j_imem_probe zlog_common zlog_exception zte_charger_policy zte_fingerprint
+NAMES = """nx809j_sensor_probe nx809j_imem_probe zlog_common zlog_exception zte_charger_policy zte_fingerprint
 zte_imem_info zte_ir zte_led zte_misc zte_power_supply zte_ramdisk_reboot
 zte_reboot_ext zte_sensor_sensitivity zte_stats_info zte_tpd""".split()
 
