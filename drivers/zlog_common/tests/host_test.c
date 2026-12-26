@@ -6,6 +6,8 @@ struct timezone sys_tz;
 int host_fail_alloc;
 int host_fail_copy;
 int host_fail_misc;
+int host_fail_workqueue;
+int host_destroy_workqueue_calls;
 int host_fail_vsnprintf;
 int host_cancel_calls;
 int host_queue_calls;
@@ -71,10 +73,17 @@ static struct zlog_mod_info module_info(unsigned int module_no,
 
 static void reset_host(void)
 {
+	unsigned int i;
+
+	for (i = 0; i < ZLOG_CLIENT_MAX; i++)
+		free(g_zlog_server.client_list[i].record_buffer);
+	free((void *)g_zlog_server.miscdev.name);
 	memset(&g_zlog_server, 0, sizeof(g_zlog_server));
 	host_fail_alloc = 0;
 	host_fail_copy = 0;
 	host_fail_misc = 0;
+	host_fail_workqueue = 0;
+	host_destroy_workqueue_calls = 0;
 	host_fail_vsnprintf = 0;
 	host_cancel_calls = 0;
 	host_queue_calls = 0;
@@ -110,8 +119,20 @@ static bool test_init_and_control_device(void)
 
 	reset_host();
 	host_fail_misc = 1;
-	REQUIRE(zlog_common_init() == 0);
-	REQUIRE(g_zlog_server.init_finished == 1);
+	REQUIRE(zlog_common_init() == -EINVAL);
+	REQUIRE(g_zlog_server.init_finished == 0);
+	REQUIRE(g_zlog_server.workqueue == NULL);
+	REQUIRE(g_zlog_server.miscdev.name == NULL);
+	REQUIRE(host_destroy_workqueue_calls == 1);
+	reset_host();
+	host_fail_workqueue = 1;
+	REQUIRE(zlog_common_init() == -ENOMEM);
+	REQUIRE(g_zlog_server.init_finished == 0);
+	REQUIRE(host_misc_calls == 0);
+	reset_host();
+	host_fail_alloc = 1;
+	REQUIRE(zlog_common_init() == -ENOMEM);
+	REQUIRE(host_destroy_workqueue_calls == 1);
 	return true;
 }
 
@@ -239,21 +260,19 @@ static bool test_command_file_operations(void)
 	return true;
 }
 
-static bool test_unregister_stock_semantics(void)
+static bool test_unregister_and_lifecycle(void)
 {
 	struct zlog_mod_info module = module_info(23, "unregister");
 	struct zlog_client *client;
-	char *released_buffer;
 
 	reset_host();
 	REQUIRE(zlog_common_init() == 0);
 	client = zlog_register_client(&module);
 	REQUIRE(client != NULL);
 	client->event_no = 99;
-	released_buffer = client->record_buffer;
 	zlog_unregister_client(client);
 	REQUIRE(host_kfree_calls == 1);
-	REQUIRE(client->record_buffer == released_buffer);
+	REQUIRE(client->record_buffer == NULL);
 	REQUIRE(client->module_no == 23);
 	REQUIRE(client->event_no == 99);
 	REQUIRE(client->record_capacity == ZLOG_RECORD_SIZE);
@@ -263,6 +282,32 @@ static bool test_unregister_stock_semantics(void)
 	REQUIRE(client->ic_name[0] == '\0');
 	REQUIRE(client->module_name[0] == '\0');
 	REQUIRE(client->flags & (1UL << ZLOG_FLAG_UNREGISTER));
+	zlog_unregister_client(client);
+	zlog_unregister_client(NULL);
+	REQUIRE(host_kfree_calls == 1);
+	REQUIRE(zlog_client_record(client, "released") == 0);
+	zlog_reset_client(client);
+	zlog_client_notify(client, 3);
+	REQUIRE(host_queue_calls == 0);
+	return true;
+}
+
+static bool test_optional_names_and_reuse(void)
+{
+	struct zlog_mod_info module = {
+		.module_no = 42, .client_name = "optional",
+	};
+	struct zlog_client *client;
+
+	reset_host();
+	REQUIRE(zlog_common_init() == 0);
+	REQUIRE(zlog_register_client(&(struct zlog_mod_info){0}) == NULL);
+	client = zlog_register_client(&module);
+	REQUIRE(client != NULL);
+	REQUIRE(zlog_register_client(&module) == client);
+	zlog_unregister_client(client);
+	REQUIRE(zlog_register_client(&module) == client);
+	REQUIRE(zlog_client_record(client, "again") == 5);
 	return true;
 }
 
@@ -286,13 +331,18 @@ static bool test_worker_allocation_failure(void)
 
 int main(void)
 {
-	REQUIRE(test_init_and_control_device());
-	REQUIRE(test_register_record_notify_and_worker());
-	REQUIRE(test_record_failures());
-	REQUIRE(test_registration_limits_and_allocation());
-	REQUIRE(test_command_file_operations());
-	REQUIRE(test_unregister_stock_semantics());
-	REQUIRE(test_worker_allocation_failure());
+	if (!test_init_and_control_device() ||
+	    !test_register_record_notify_and_worker() ||
+	    !test_record_failures() ||
+	    !test_registration_limits_and_allocation() ||
+	    !test_command_file_operations() ||
+	    !test_unregister_and_lifecycle() ||
+	    !test_optional_names_and_reuse() ||
+	    !test_worker_allocation_failure()) {
+		reset_host();
+		return 1;
+	}
+	reset_host();
 	puts("PASS zlog_common host tests");
 	return 0;
 }

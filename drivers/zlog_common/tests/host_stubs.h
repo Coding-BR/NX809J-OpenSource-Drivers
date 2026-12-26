@@ -12,6 +12,9 @@
 #include <string.h>
 #include <sys/types.h>
 #include <time.h>
+#ifdef ZLOG_COMMON_THREAD_TEST
+#include <pthread.h>
+#endif
 
 typedef uint8_t u8;
 typedef uint32_t u32;
@@ -28,7 +31,13 @@ typedef uint64_t u64;
 #define __always_inline inline __attribute__((always_inline))
 #endif
 
-struct mutex { int initialized; int depth; };
+struct mutex {
+	int initialized;
+	int depth;
+#ifdef ZLOG_COMMON_THREAD_TEST
+	pthread_mutex_t native;
+#endif
+};
 typedef struct { int value; } atomic_t;
 struct inode { int unused; };
 struct file { int unused; };
@@ -71,6 +80,8 @@ extern struct timezone sys_tz;
 extern int host_fail_alloc;
 extern int host_fail_copy;
 extern int host_fail_misc;
+extern int host_fail_workqueue;
+extern int host_destroy_workqueue_calls;
 extern int host_fail_vsnprintf;
 extern int host_cancel_calls;
 extern int host_queue_calls;
@@ -79,12 +90,23 @@ extern unsigned long host_queue_delay;
 extern int host_misc_calls;
 extern int host_kfree_calls;
 
+#ifdef ZLOG_COMMON_THREAD_TEST
+#define DEFINE_MUTEX(name) struct mutex name = { 1, 0, PTHREAD_MUTEX_INITIALIZER }
+static inline void mutex_init(struct mutex *lock)
+{ lock->initialized = 1; lock->depth = 0; pthread_mutex_init(&lock->native, NULL); }
+static inline void mutex_lock(struct mutex *lock)
+{ pthread_mutex_lock(&lock->native); lock->depth++; }
+static inline void mutex_unlock(struct mutex *lock)
+{ lock->depth--; pthread_mutex_unlock(&lock->native); }
+#else
+#define DEFINE_MUTEX(name) struct mutex name = { 1, 0 }
 static inline void mutex_init(struct mutex *lock)
 { lock->initialized = 1; lock->depth = 0; }
 static inline void mutex_lock(struct mutex *lock)
 { lock->depth++; }
 static inline void mutex_unlock(struct mutex *lock)
 { lock->depth--; }
+#endif
 static inline void atomic_set(atomic_t *value, int next)
 { value->value = next; }
 static inline void atomic_inc(atomic_t *value)
@@ -120,7 +142,7 @@ static inline void *host_kzalloc(size_t size)
 }
 #define kzalloc(size, flags) host_kzalloc(size)
 static inline void host_kfree(const void *pointer)
-{ if (pointer) host_kfree_calls++; }
+{ if (pointer) { host_kfree_calls++; free((void *)pointer); } }
 #define kfree(pointer) host_kfree(pointer)
 static inline char *host_kstrdup(const char *source)
 {
@@ -173,8 +195,12 @@ static inline int queue_delayed_work_on(int cpu, struct workqueue_struct *queue,
 static inline struct workqueue_struct *host_alloc_workqueue(void)
 {
 	static struct workqueue_struct queue = { 1 };
+	if (host_fail_workqueue)
+		return NULL;
 	return &queue;
 }
+static inline void destroy_workqueue(struct workqueue_struct *queue)
+{ (void)queue; host_destroy_workqueue_calls++; }
 #define alloc_workqueue(format, flags, max_active, ...) host_alloc_workqueue()
 #define INIT_DELAYED_WORK(delayed, function) ((delayed)->work.callback = (function))
 

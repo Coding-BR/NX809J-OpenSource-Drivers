@@ -1,0 +1,130 @@
+{
+  "reviewed_at_utc": "2026-12-26T16:23:43+00:00",
+  "driver": "zlog_common",
+  "status": "host_tested_arm64_built_abi_blocked",
+  "abi": {
+    "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+    "candidate_sha256": "5d8de6f8dcc837670a20f1acd0d53b88f8853d2b376d716c56c1751aaaa1d858",
+    "imports": {
+      "stock_count": 32,
+      "candidate_count": 33,
+      "matching": [
+        "__arch_copy_from_user",
+        "__fortify_panic",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_noprof",
+        "__mutex_init",
+        "__stack_chk_fail",
+        "_printk",
+        "alloc_workqueue",
+        "alt_cb_patch_nops",
+        "cancel_delayed_work",
+        "delayed_work_timer_fn",
+        "init_timer_key",
+        "kfree",
+        "kmalloc_caches",
+        "kstrdup",
+        "ktime_get_real_ts64",
+        "mem_alloc_profiling_key",
+        "memcpy",
+        "memset",
+        "misc_register",
+        "module_layout",
+        "mutex_lock",
+        "mutex_unlock",
+        "queue_delayed_work_on",
+        "rtc_time64_to_tm",
+        "snprintf",
+        "sprintf",
+        "strncmp",
+        "strncpy",
+        "sys_tz",
+        "vsnprintf",
+        "zlog_write_internal"
+      ],
+      "stock_only": [],
+      "candidate_only": [
+        "destroy_workqueue"
+      ],
+      "crc_differences": {}
+    },
+    "exports": {
+      "stock_count": 5,
+      "candidate_count": 5,
+      "matching": [],
+      "stock_only": [],
+      "candidate_only": [],
+      "crc_differences": {
+        "zlog_client_notify": {
+          "stock": "0xd8fcc09c",
+          "candidate": "0xc0f08c3b"
+        },
+        "zlog_client_record": {
+          "stock": "0x6935e881",
+          "candidate": "0x50306264"
+        },
+        "zlog_register_client": {
+          "stock": "0x4da5b954",
+          "candidate": "0xf579bffc"
+        },
+        "zlog_reset_client": {
+          "stock": "0x5256c993",
+          "candidate": "0xa6a4265f"
+        },
+        "zlog_unregister_client": {
+          "stock": "0x5256c993",
+          "candidate": "0xa6a4265f"
+        }
+      }
+    }
+  },
+  "build": {
+    "architecture": "arm64",
+    "depends": [
+      "zlog_exception"
+    ],
+    "symbol_versions": "diagnostic table derived from device modules",
+    "complete_kernel_module_symvers": false,
+    "btf_generated": false,
+    "export_crc_override": false,
+    "signed": false
+  },
+  "tests": {
+    "host": "PASS",
+    "address_undefined_sanitizers": "PASS",
+    "concurrent_registry": {
+      "result": "PASS",
+      "threads": 8,
+      "cycles": 16000,
+      "sanitized": true
+    }
+  },
+  "device_read_only": {
+    "stock_live": true,
+    "stock_sha256_matches": true,
+    "holders": [
+      "fp_goodix",
+      "qcom_q6v5",
+      "qti_battery_charger",
+      "st54jnfc",
+      "zlog_test",
+      "zte_led",
+      "zte_tpd"
+    ]
+  },
+  "installed": false,
+  "device_writes": false,
+  "limitations": [
+    "All five exported symbol CRCs differ from stock.",
+    "Concurrent host tests cover registry operations, not all callbacks or kernel scheduling.",
+    "Candidate initialization and invalid lifecycle handling intentionally differ from stock.",
+    "Full ABI and behavioral equivalence are unproven."
+  ],
+  "source_sha256": {
+    "drivers/zlog_common/zlog_common.c": "9ff5d9e501ba915f61a1d2ac4c330e100f25b73ce0fd391d30bbadcd4d0d9a46",
+    "drivers/zlog_common/zlog_common.h": "8603e698b4774323634c15478bb6b22cd664ea4f12411cbe81220316fc5de534",
+    "drivers/zlog_common/tests/host_test.c": "4850ea0368718227a90e4a8006b5b5d8e3af58e8a3ee08e82c1412d866086353",
+    "drivers/zlog_common/tests/thread_test.c": "f75c42b118554899f497f9634aca9e8b86bbcb7368c4614fec9e52ec906940f7",
+    "drivers/zlog_common/tests/host_stubs.h": "0e2b0f8f40e8b063335ffe61d2d0c1ee2bf4522e231663ad128bcab376dce789"
+  }
+}

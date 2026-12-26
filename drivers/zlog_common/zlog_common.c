@@ -23,9 +23,10 @@
 extern ssize_t zlog_write_internal(const char *buffer, size_t count);
 
 static struct zlog_server g_zlog_server;
+static DEFINE_MUTEX(zlog_registry_lock);
 
 static void zlog_handle_work(struct work_struct *work);
-static noinline void __init zlog_comm_create_ctrl_dev(void);
+static noinline int __init zlog_comm_create_ctrl_dev(void);
 
 void zlog_client_notify(struct zlog_client *client, int event)
 {
@@ -37,6 +38,10 @@ void zlog_client_notify(struct zlog_client *client, int event)
 		message = KERN_ERR "ZLOG_COMM: %s: %s no client to record\n";
 	} else {
 		mutex_lock(&client->client_lock);
+		if (!client->registered) {
+			mutex_unlock(&client->client_lock);
+			return;
+		}
 		client->event_no = event;
 		set_bit(ZLOG_FLAG_NOTIFY, &client->flags);
 		mutex_unlock(&client->client_lock);
@@ -66,6 +71,8 @@ int zlog_client_record(struct zlog_client *client, const char *format, ...)
 	}
 
 	mutex_lock(&client->client_lock);
+	if (!client->registered || !client->record_buffer)
+		goto out_unlock;
 	if (client->record_length >= ZLOG_RECORD_SIZE) {
 		pr_err("ZLOG_COMM: %s: %s no buffer to record\n",
 		       __func__, __func__);
@@ -94,14 +101,19 @@ out_unlock:
 }
 EXPORT_SYMBOL(zlog_client_record);
 
+static bool zlog_name_matches(const char *stored, const char *name, size_t limit)
+{
+	return !strncmp(stored, name ? name : "", limit);
+}
+
 static bool zlog_same_client(const struct zlog_client *client,
 			     struct zlog_mod_info *module)
 {
 	return client->registered && client->module_no == module->module_no &&
-		!strncmp(client->client_name, module->client_name, 31) &&
-		!strncmp(client->device_name, module->device_name, 31) &&
-		!strncmp(client->ic_name, module->ic_name, 63) &&
-		!strncmp(client->module_name, module->module_name, 31);
+		zlog_name_matches(client->client_name, module->client_name, 31) &&
+		zlog_name_matches(client->device_name, module->device_name, 31) &&
+		zlog_name_matches(client->ic_name, module->ic_name, 63) &&
+		zlog_name_matches(client->module_name, module->module_name, 31);
 }
 
 static __always_inline int
@@ -147,7 +159,7 @@ static __always_inline int zlog_get_unused_client(void)
 	return client_id;
 }
 
-struct zlog_client *zlog_register_client(struct zlog_mod_info *module)
+static struct zlog_client *zlog_register_client_locked(struct zlog_mod_info *module)
 {
 	struct zlog_client *client;
 	int client_id;
@@ -157,7 +169,7 @@ struct zlog_client *zlog_register_client(struct zlog_mod_info *module)
 		       __func__, __func__);
 		return NULL;
 	}
-	if (!module) {
+	if (!module || !module->client_name) {
 		pr_err("ZLOG_COMM: %s: mod_info clients is NULL\n", __func__);
 		return NULL;
 	}
@@ -216,26 +228,39 @@ struct zlog_client *zlog_register_client(struct zlog_mod_info *module)
 		__func__, client->client_name, client->client_id);
 	return client;
 }
+
+struct zlog_client *zlog_register_client(struct zlog_mod_info *module)
+{
+	struct zlog_client *client;
+
+	mutex_lock(&zlog_registry_lock);
+	client = zlog_register_client_locked(module);
+	mutex_unlock(&zlog_registry_lock);
+	return client;
+}
 EXPORT_SYMBOL(zlog_register_client);
 
-void zlog_unregister_client(struct zlog_client *client)
+static void zlog_unregister_client_locked(struct zlog_client *client)
 {
-	int client_id = client->client_id;
+	int client_id;
 
 	if (!g_zlog_server.init_finished) {
 		pr_err("ZLOG_COMM: %s: %s g_zlog_server not init_finished\n",
 		       __func__, __func__);
 		return;
 	}
-	if (client_id < 0) {
-		pr_err("ZLOG_COMM: %s: clients unregister failed, client_id %d\n",
-		       __func__, client_id);
+	if (!client)
 		return;
-	}
 
 	mutex_lock(&client->client_lock);
+	if (!client->registered) {
+		mutex_unlock(&client->client_lock);
+		return;
+	}
+	client_id = client->client_id;
 	if (client->record_buffer)
 		kfree(client->record_buffer);
+	client->record_buffer = NULL;
 	client->reserved_f0 = 0;
 	client->record_length = 0;
 	client->record_capacity = ZLOG_RECORD_SIZE;
@@ -243,13 +268,19 @@ void zlog_unregister_client(struct zlog_client *client)
 	memset(client->device_name, 0, sizeof(client->device_name));
 	memset(client->ic_name, 0, sizeof(client->ic_name));
 	memset(client->module_name, 0, sizeof(client->module_name));
-	memset(client->device_name, 0, sizeof(client->device_name));
 	client->client_id = 0;
 	client->ops = NULL;
 	client->registered = false;
 	set_bit(ZLOG_FLAG_UNREGISTER, &client->flags);
 	mutex_unlock(&client->client_lock);
 	pr_info("ZLOG_COMM: %s: client %d unregister success\n", __func__, client_id);
+}
+
+void zlog_unregister_client(struct zlog_client *client)
+{
+	mutex_lock(&zlog_registry_lock);
+	zlog_unregister_client_locked(client);
+	mutex_unlock(&zlog_registry_lock);
 }
 EXPORT_SYMBOL(zlog_unregister_client);
 
@@ -266,6 +297,10 @@ void zlog_reset_client(struct zlog_client *client)
 	}
 
 	mutex_lock(&client->client_lock);
+	if (!client->registered || !client->record_buffer) {
+		mutex_unlock(&client->client_lock);
+		return;
+	}
 	client->event_no = 0;
 	client->reserved_f0 = 0;
 	client->record_length = 0;
@@ -296,26 +331,26 @@ static void zlog_handle_work(struct work_struct *work)
 	pr_info("ZLOG_COMM: %s: %s enter\n", __func__, __func__);
 	for (i = 0; i < ZLOG_CLIENT_MAX; i++) {
 		client = &g_zlog_server.client_list[i];
-		if (!client->registered)
-			continue;
-
 		mutex_lock(&client->client_lock);
+		if (!client->registered || !client->record_buffer) {
+			mutex_unlock(&client->client_lock);
+			continue;
+		}
 		pr_info("ZLOG_COMM: %s: No.%d client name %s flag 0x%lx\n",
 			__func__, i, client->client_name, client->flags);
 		ret = test_and_clear_bit(ZLOG_FLAG_NOTIFY, &client->flags);
-		mutex_unlock(&client->client_lock);
-		if (!ret)
+		if (!ret) {
+			mutex_unlock(&client->client_lock);
 			continue;
-
-		mutex_lock(&client->client_lock);
+		}
 		event_capacity = client->record_length + ZLOG_EVENT_OVERHEAD;
-		mutex_unlock(&client->client_lock);
 		event_buffer = zlog_create_event(event_capacity);
 		if (!event_buffer) {
 			pr_err("ZLOG_COMM: %s: kmalloc event_buff failed\n",
 			       "zlog_create_event");
 			pr_err("ZLOG_COMM: %s: zlog_create_event failed\n",
 			       "zlog_report_event");
+			mutex_unlock(&client->client_lock);
 			goto finish_client;
 		}
 
@@ -323,7 +358,6 @@ static void zlog_handle_work(struct work_struct *work)
 		struct rtc_time tm;
 		char timestamp[128];
 
-		mutex_lock(&client->client_lock);
 		ktime_get_real_ts64(&now);
 		now.tv_sec -= sys_tz.tz_minuteswest * 60;
 		rtc_time64_to_tm(now.tv_sec, &tm);
@@ -442,36 +476,48 @@ static const struct file_operations zlog_comm_fops = {
 	.release = zlog_comm_release,
 };
 
-static noinline void __init zlog_comm_create_ctrl_dev(void)
+static noinline int __init zlog_comm_create_ctrl_dev(void)
 {
 	int ret;
 
 	g_zlog_server.miscdev.minor = MISC_DYNAMIC_MINOR;
 	g_zlog_server.miscdev.name = kstrdup("zlog_comm", GFP_KERNEL);
 	if (!g_zlog_server.miscdev.name)
-		return;
+		return -ENOMEM;
 	g_zlog_server.miscdev.fops = &zlog_comm_fops;
 	g_zlog_server.miscdev.parent = NULL;
 	ret = misc_register(&g_zlog_server.miscdev);
-	if (ret)
+	if (ret) {
 		pr_err("ZLOG_COMM: %s: failed to register misc device for log '%s'!\n",
 		       __func__, g_zlog_server.miscdev.name);
-	else
+		kfree(g_zlog_server.miscdev.name);
+		g_zlog_server.miscdev.name = NULL;
+	} else {
 		pr_info("ZLOG_COMM: %s: created zlog '%s'\n",
 			__func__, g_zlog_server.miscdev.name);
+	}
+	return ret;
 }
 
 static int __init zlog_common_init(void)
 {
 	unsigned int i;
+	int ret;
 
 	memset(&g_zlog_server, 0, sizeof(g_zlog_server));
 	for (i = 0; i < ZLOG_CLIENT_MAX; i++)
 		mutex_init(&g_zlog_server.client_list[i].client_lock);
-	zlog_comm_create_ctrl_dev();
 	g_zlog_server.workqueue = alloc_workqueue("%s", 0x6000a, 1,
 						  "zlog_handle_service");
+	if (!g_zlog_server.workqueue)
+		return -ENOMEM;
 	INIT_DELAYED_WORK(&g_zlog_server.report_work, zlog_handle_work);
+	ret = zlog_comm_create_ctrl_dev();
+	if (ret) {
+		destroy_workqueue(g_zlog_server.workqueue);
+		g_zlog_server.workqueue = NULL;
+		return ret;
+	}
 	atomic_set(&g_zlog_server.use_count, 0);
 	g_zlog_server.init_flags = 1;
 	pr_info("ZLOG_COMM: %s: %s called\n", __func__, __func__);
