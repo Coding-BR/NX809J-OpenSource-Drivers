@@ -1,5 +1,7 @@
 # zlog_common · Teste de notificação / Notification test
 
+> [Concorrência e entrega aprovadas posteriormente / Subsequent concurrency and delivery tests](zlog-common-concurrency-delivery.md).
+
 [Registro / Record](../validation/zlog-common-deployment.json) · [Fonte da sonda / Probe source](../tests/kernel/zlog_notify/coding_br_zlog_notify.c) · [Resultado anterior / Previous test](zlog-common-deployment.md)
 
 ## Português
