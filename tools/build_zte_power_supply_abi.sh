@@ -18,6 +18,15 @@ cp "$ROOT/variants/abi/zte_power_supply/"{Makefile,zte_power_supply.c} "$OUT/mod
 modprobe --show-exports "$STOCK" | awk '{print $2}' > "$OUT/stock-exports.txt"
 awk 'NR==FNR {omit[$1]=1; next} !($2 in omit)' \
   "$OUT/stock-exports.txt" "$SYMVERS" > "$OUT/kernel-filtered.symvers"
-make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
+# Android kABI stability rules are applied by gendwarfksyms when enabled.
+# Set STABLE=0 to reproduce the earlier diagnostic build.
+STABLE="${STABLE:-1}"
+stable_args=()
+case "$STABLE" in
+  1) stable_args+=(KBUILD_GENDWARFKSYMS_STABLE=1) ;;
+  0) ;;
+  *) echo "STABLE must be 0 or 1" >&2; exit 1 ;;
+esac
+make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 "${stable_args[@]}" \
   M="$OUT/module" KBUILD_SYMTYPES=1 \
   KBUILD_EXTRA_SYMBOLS="$OUT/kernel-filtered.symvers" modules 2>&1 | tee "$OUT/build.log"

@@ -1,5 +1,7 @@
 # zte_power_supply ABI audit
 
+[Latest stable kABI investigation](zte-power-supply-kabi.md) · This report records the earlier default-mode build.
+
 [English](#english) · [Português](#português)
 
 ## English
@@ -23,7 +25,7 @@ A separate correction allocates the supply-name array at its required length. Th
 
 ### Reproduce
 
-The build needs a prepared arm64 kernel source and output tree, an LLVM toolchain, and diagnostic symbol versions. Set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, and `OUT` before running [the build script](../tools/build_zte_power_supply_abi.sh). `OUT` must be a new directory. The script filters the stock module's own exports from the supplied symbol versions. The recorded build used Android NDK r28c Clang 19 and the locally prepared kernel. The base kernel `Module.symvers` was missing, so modpost used the provided diagnostic versions. BTF was not generated. This is not a production build.
+The build needs a prepared arm64 kernel source and output tree, an LLVM toolchain, and diagnostic symbol versions. Set `STABLE=0` to reproduce the default-mode results in this report. Set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, and `OUT` before running [the build script](../tools/build_zte_power_supply_abi.sh). `OUT` must be a new directory. The script filters the stock module's own exports from the supplied symbol versions. The recorded build used Android NDK r28c Clang 19 and the locally prepared kernel. The base kernel `Module.symvers` was missing, so modpost used the provided diagnostic versions. BTF was not generated. This is not a production build.
 
 ~~~sh
 tools/test_zte_power_supply_abi.sh
