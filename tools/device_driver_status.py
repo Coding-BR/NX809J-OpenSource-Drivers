@@ -152,6 +152,8 @@ def render(data):
         }
         candidate = ("Parcial / partial" if row["reconstruction"] == "partial"
                      else "Fonte candidata / candidate" if source != "?" else "—")
+        if name == "zte_misc":
+            candidate = "[Revisão local, ABI pendente / local review, ABI pending](../docs/zte-misc-review.md)"
         if name == "zte_led":
             candidate = "[Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md)"
         if led_match and state == "Live":

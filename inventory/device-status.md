@@ -30,7 +30,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T19:28:00+00:00` · Kernel `6.12.23-android
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
-| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | [Revisão local, ABI pendente / local review, ABI pending](../docs/zte-misc-review.md) |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
@@ -340,7 +340,7 @@ Coleta UTC / Snapshot UTC `2026-12-26T19:28:00+00:00` · Kernel `6.12.23-android
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
-| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_misc](../drivers/zte_misc/) | 🔵 Original · ativo / live | [Revisão local, ABI pendente / local review, ABI pending](../docs/zte-misc-review.md) |
 | [zte_power_supply](../drivers/zte_power_supply/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |

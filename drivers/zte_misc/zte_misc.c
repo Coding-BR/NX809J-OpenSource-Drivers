@@ -20,6 +20,7 @@
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/slab.h>
+#include <linux/mutex.h>
 #include <linux/power_supply.h>
 #include <linux/string.h>
 #endif
@@ -34,7 +35,7 @@
  * Structures and Globals
  * ====================================================================== */
 
-struct zte_misc_ops {
+struct zte_misc_cb {
 	const char *name;
 	int (*set)(const char *buf, const void *priv);
 	int (*get)(char *buf, const void *priv);
@@ -49,6 +50,7 @@ struct zte_gpio_entry {
 
 /* 16 entries max per probe logic limits */
 struct zte_gpio_entry zte_gpios[16];
+static DEFINE_MUTEX(zte_gpio_lock);
 
 int zte_timezone;
 unsigned int zte_poweroff_charging;
@@ -58,7 +60,7 @@ int battery_vendor_id[] = { 2, 3, 4, 17, 10, 12, 15, 20, 20 };
 int resistance_kohm[] = { 10, 20, 33, 82, 180, 240, 330, 430, 470 };
 
 /* ZTE node property table populated by callbacks from peer vendor modules. */
-struct zte_misc_ops node_ops_list[] = {
+struct zte_misc_cb node_ops_list[] = {
 	{ "enable_to_shutdown" },
 	{ "enable_to_dump_reg" },
 	{ "demo_charging_policy" },
@@ -103,7 +105,7 @@ struct zte_misc_ops node_ops_list[] = {
  * Registered Callbacks & Node Values API
  * ====================================================================== */
 
-int zte_misc_register_callback(struct zte_misc_ops *callback, void *priv)
+int zte_misc_register_callback(const struct zte_misc_cb *callback, void *priv)
 {
 	const char *name;
 	int ret = 0;
@@ -195,7 +197,9 @@ int zte_misc_common_callback_get(char *buffer, const struct kernel_param *kp)
 	int i;
 
 	memset(name_buf, 0, sizeof(name_buf));
-	ret = sscanf(kp->name, "%s", name_buf);
+	if (!buffer || !kp || !kp->name)
+		return -EINVAL;
+	ret = sscanf(kp->name, "%63s", name_buf);
 	if (ret != 1) {
 		pr_info("sscanf node_name failed\n");
 		return -EINVAL;
@@ -222,7 +226,9 @@ int zte_misc_common_callback_set(const char *value,
 	int i;
 
 	memset(name_buf, 0, sizeof(name_buf));
-	ret = sscanf(kp->name, "%s", name_buf);
+	if (!value || !kp || !kp->name)
+		return -EINVAL;
+	ret = sscanf(kp->name, "%63s", name_buf);
 	if (ret != 1) {
 		pr_info("sscanf node_name failed\n");
 		return -EINVAL;
@@ -276,7 +282,7 @@ output:
 	return snprintf(buf, PAGE_SIZE, "%2d", vendor);
 
 check_remaining:
-	for (i = 1; i < ARRAY_SIZE(resistance_kohm) - 1; i++) {
+	for (i = 1; i < ARRAY_SIZE(resistance_kohm); i++) {
 		if (temp_resistance < resistance_kohm[i] * 109 / 100 &&
 		    temp_resistance > resistance_kohm[i] * 91 / 100)
 			goto matched;
@@ -327,6 +333,8 @@ int __init zte_timezone_setup(const char *val)
 
 int __init zte_poweroff_charging_handle(const char *val)
 {
+	if (!val)
+		return -EINVAL;
 	zte_poweroff_charging = (strncmp(val, "charger", 7) == 0);
 	pr_info("zte_misc: setup mode, %s[%d]\n", val,
 		zte_poweroff_charging);
@@ -344,13 +352,19 @@ EXPORT_SYMBOL(zte_poweroff_charging_status);
 unsigned int get_sysnumber_byname(const char *name)
 {
 	int i;
+	unsigned int gpio = 0;
 
-	for (i = 0; i < 16; i++) {
+	if (!name)
+		return 0;
+	mutex_lock(&zte_gpio_lock);
+	for (i = 0; i < ARRAY_SIZE(zte_gpios); i++) {
 		if (zte_gpios[i].label && strcmp(zte_gpios[i].label, name) == 0) {
-			return zte_gpios[i].gpio;
+			gpio = zte_gpios[i].gpio;
+			break;
 		}
 	}
-	return 0;
+	mutex_unlock(&zte_gpio_lock);
+	return gpio;
 }
 
 /* ======================================================================
@@ -421,6 +435,17 @@ DEFINE_NODE_PARAM(zlog_enable_test);
  * Platform Driver Probe & Remove
  * ====================================================================== */
 
+static void zte_misc_clear_gpios(void)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(zte_gpios); i++) {
+		kfree(zte_gpios[i].label);
+		zte_gpios[i].label = NULL;
+		zte_gpios[i].gpio = 0;
+	}
+}
+
 static int zte_misc_probe(struct platform_device *pdev)
 {
 	pr_info("%s into\n", __func__);
@@ -445,6 +470,7 @@ static int zte_misc_probe(struct platform_device *pdev)
 	}
 
 	if (of_property_read_string(chosen, "bootargs", &bootargs) < 0) {
+		of_node_put(chosen);
 		pr_err("zte_misc: %s get bootargs failed!\n",
 		       "zte_poweroff_charging_handle_init");
 		goto bootargs_done;
@@ -461,7 +487,7 @@ bootargs_done:
 parse_bootargs:
 	p = strstr(bootargs, "kmparam.mode=");
 	if (p) {
-		sscanf(p, "kmparam.mode=%s", mode_buf);
+		sscanf(p, "kmparam.mode=%127s", mode_buf);
 		zte_poweroff_charging_param =
 			!strncmp(mode_buf, "charger", 7);
 		pr_info("zte_misc: poweroff_charging_param: %d, val_buf=%s\n",
@@ -469,10 +495,13 @@ parse_bootargs:
 	} else {
 		pr_err("zte_misc: can't find kmparam.mode\n");
 	}
+	of_node_put(chosen);
 	goto bootargs_done;
 
 	/* Parse child nodes for GPIO mappings */
 parse_gpios:
+	mutex_lock(&zte_gpio_lock);
+	zte_misc_clear_gpios();
 	gpio_base = zte_gpios;
 	for_each_child_of_node(np, child) {
 		const char *label;
@@ -485,6 +514,7 @@ parse_gpios:
 
 		if (gpio_idx == 15) {
 			pr_err("zte_gpio count out of range.\n");
+			of_node_put(child);
 			break;
 		}
 
@@ -492,11 +522,18 @@ parse_gpios:
 		label = of_get_property(child, "label", NULL);
 		entry = gpio_base + gpio_idx;
 		entry->label = kstrdup(label, GFP_KERNEL);
+		if (!entry->label) {
+			of_node_put(child);
+			zte_misc_clear_gpios();
+			mutex_unlock(&zte_gpio_lock);
+			return -ENOMEM;
+		}
 		gpio = of_get_named_gpio(child, "zte-misc", 0);
 		entry->gpio = gpio;
 		pr_info("zte_misc: sys_number=%d name=%s\n", gpio,
 			entry->label);
 	}
+	mutex_unlock(&zte_gpio_lock);
 
 	pr_info("%s end\n", __func__);
 	return 0;
@@ -504,6 +541,9 @@ parse_gpios:
 
 static void zte_misc_remove(struct platform_device *pdev)
 {
+	mutex_lock(&zte_gpio_lock);
+	zte_misc_clear_gpios();
+	mutex_unlock(&zte_gpio_lock);
 }
 
 static const struct of_device_id zte_misc_match_table[] = {

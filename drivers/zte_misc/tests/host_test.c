@@ -15,6 +15,7 @@ struct fake_state {
 	int register_result;
 	int register_calls;
 	int unregister_calls;
+	int allocation_failure;
 	struct platform_driver *registered_driver;
 };
 
@@ -132,7 +133,7 @@ int of_get_named_gpio(const struct device_node *node, const char *name, int inde
 }
 
 char *kstrdup(const char *text, unsigned int flags)
-{ (void)flags; return text ? strdup(text) : NULL; }
+{ (void)flags; return text && !fake.allocation_failure ? strdup(text) : NULL; }
 
 int platform_driver_register(struct platform_driver *driver)
 {
@@ -169,7 +170,7 @@ static int test_get(char *buffer, const void *priv)
 static int test_show(char *buffer, const void *priv)
 { (void)buffer; (void)priv; return 0; }
 
-static struct zte_misc_ops callback = {
+static struct zte_misc_cb callback = {
 	.name = "screen_on",
 	.set = test_set,
 	.get = test_get,
@@ -187,7 +188,7 @@ static void register_test_callback(void)
 
 static void test_registry_and_values(void)
 {
-	struct zte_misc_ops unknown = { .name = "missing" };
+	struct zte_misc_cb unknown = { .name = "missing" };
 	char value[64];
 	struct kernel_param parameter = { .name = "screen_on" };
 
@@ -206,6 +207,22 @@ static void test_registry_and_values(void)
 	EXPECT(!strcmp(value, "31"));
 	callback_result = -EIO;
 	EXPECT(zte_misc_common_callback_set("32", &parameter) == -EIO);
+	EXPECT(zte_misc_get_node_val("policy_enable") == -EINVAL);
+	EXPECT(zte_misc_common_callback_get(NULL, &parameter) == -EINVAL);
+	EXPECT(zte_misc_common_callback_get(value, NULL) == -EINVAL);
+	EXPECT(zte_misc_common_callback_set(NULL, &parameter) == -EINVAL);
+	EXPECT(zte_misc_common_callback_set("1", NULL) == -EINVAL);
+	parameter.name = NULL;
+	EXPECT(zte_misc_common_callback_get(value, &parameter) == -EINVAL);
+	EXPECT(zte_misc_common_callback_set("1", &parameter) == -EINVAL);
+	{
+		char long_name[1024];
+		memset(long_name, 'x', sizeof(long_name) - 1);
+		long_name[sizeof(long_name) - 1] = 0;
+		parameter.name = long_name;
+		EXPECT(zte_misc_common_callback_get(value, &parameter) == 0);
+		EXPECT(zte_misc_common_callback_set("1", &parameter) == 0);
+	}
 }
 
 static void test_battery_vendor(void)
@@ -222,7 +239,7 @@ static void test_battery_vendor(void)
 	EXPECT(!strcmp(output, " 4"));
 	fake.resistance_raw = 470000;
 	EXPECT(battery_module_pack_vendor_get(output, &parameter) == 2);
-	EXPECT(!strcmp(output, " 0"));
+	EXPECT(!strcmp(output, "20"));
 	fake.resistance_raw = 1000000;
 	EXPECT(battery_module_pack_vendor_get(output, &parameter) == -1);
 }
@@ -253,6 +270,8 @@ static void test_power_and_timezone(void)
 	EXPECT(zte_poweroff_charging_handle("charger") == 0);
 	EXPECT(zte_poweroff_charging_status() == 1);
 	EXPECT(zte_poweroff_charging_handle("normal") == 0);
+	EXPECT(zte_poweroff_charging_handle(NULL) == -EINVAL);
+	EXPECT(get_sysnumber_byname(NULL) == 0);
 	zte_poweroff_charging_param = true;
 	EXPECT(zte_poweroff_charging_status() == 1);
 	fake.timezone_value = -180;
@@ -280,7 +299,14 @@ static void test_probe_and_gpio_lookup(void)
 	EXPECT(get_sysnumber_byname("charge_en") == 23);
 	EXPECT(get_sysnumber_byname("missing") == 0);
 	zte_misc_remove(&device);
+	EXPECT(get_sysnumber_byname("charge_en") == 0);
+	fake.allocation_failure = 1;
+	EXPECT(zte_misc_probe(&device) == -ENOMEM);
+	EXPECT(get_sysnumber_byname("charge_en") == 0);
+	fake.allocation_failure = 0;
+	EXPECT(zte_misc_probe(&device) == 0);
 	EXPECT(get_sysnumber_byname("charge_en") == 23);
+	zte_misc_remove(&device);
 	EXPECT(zte_misc_probe(&missing) == -ENODEV);
 }
 

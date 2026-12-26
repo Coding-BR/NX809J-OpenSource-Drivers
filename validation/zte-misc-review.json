@@ -1,0 +1,90 @@
+{
+  "driver": "zte_misc",
+  "status": "local_review_abi_blocked",
+  "source_sha256": "588ccda2ce6f65af956b0fbb409f7cb664a46fd7e1daf229577f1ad9bfac387e",
+  "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+  "candidate_unsigned_sha256": "2261c386cfcfb777e4cee279fb609c10ee18c987651dfa71124ce4a681e1bd50",
+  "imports": {
+    "stock_count": 27,
+    "candidate_count": 30,
+    "matching": [
+      "__fortify_panic",
+      "__platform_driver_register",
+      "__stack_chk_fail",
+      "_dev_warn",
+      "_printk",
+      "kstrdup",
+      "kstrtoint",
+      "kstrtoll",
+      "module_layout",
+      "of_find_node_opts_by_path",
+      "of_find_property",
+      "of_get_named_gpio",
+      "of_get_next_child",
+      "of_get_property",
+      "of_property_read_string",
+      "param_ops_int",
+      "platform_driver_unregister",
+      "power_supply_get_by_name",
+      "power_supply_get_property",
+      "power_supply_put",
+      "snprintf",
+      "sscanf",
+      "strcmp",
+      "strlen",
+      "strncmp",
+      "strnlen",
+      "strstr"
+    ],
+    "stock_only": [],
+    "candidate_only": [
+      "kfree",
+      "mutex_lock",
+      "mutex_unlock"
+    ],
+    "crc_differences": {}
+  },
+  "exports": {
+    "zte_misc_register_callback": {
+      "stock": "0xfd820cec",
+      "candidate": "0xd194dcf7",
+      "matches": false
+    },
+    "zte_misc_get_node_val": {
+      "stock": "0x61792b78",
+      "candidate": "0x61792b78",
+      "matches": true
+    },
+    "zte_poweroff_charging_status": {
+      "stock": "0x7851be11",
+      "candidate": "0x7851be11",
+      "matches": true
+    }
+  },
+  "checks": {
+    "arm64_build": true,
+    "host_asan_ubsan": true,
+    "repository_host_suite": true,
+    "device_read_only": true,
+    "device_installation": false,
+    "physical_test": false,
+    "base_kernel_symvers_available": false,
+    "diagnostic_symbol_table_used": true
+  },
+  "analysis": {
+    "provider": "REA / Ghidra 12.2",
+    "evidence_ids": {
+      "register_callback": "ev_ce5c715f7643c3617ee2032079f710f19f86f1d62dd1d0420dbcdda740663937",
+      "get_node_val": "ev_65ed2ac8f0eb54875bf10465fad1ea71ff31434d647598aa2e732f3b816eef81",
+      "common_get": "ev_4b7bd73bfc85e222b7b45442ac6328c01a4e02445c9464f36151271a0249d09c",
+      "common_set": "ev_e249564c4c1d20bf933fb07e174626ede1d47e999703bdf196e41d4080f68b65",
+      "probe": "ev_d22f0256e1238963aec4914dd19649d92961e69a7cf12a5feae3e17e1eea6ab7",
+      "battery_vendor": "ev_8fc3a711a02d27e278182e0f726757dd0abf85a9b7b549e6959d010f7414c163"
+    }
+  },
+  "blockers": [
+    "Export CRC mismatch for zte_misc_register_callback.",
+    "Callback lifetime and compatibility with live dependent modules remain unverified.",
+    "Battery vendor input source is unresolved; stock decompilation also shows parsing a zero-initialized local buffer."
+  ]
+}

@@ -18,6 +18,11 @@ typedef int32_t s32;
 #define GFP_KERNEL 0x0cc0u
 #define PAGE_SIZE 4096u
 #define ARRAY_SIZE(array) (sizeof(array) / sizeof((array)[0]))
+#define DEFINE_MUTEX(name) int name
+#define mutex_lock(lock) ((void)(lock))
+#define mutex_unlock(lock) ((void)(lock))
+#define kfree(pointer) free((void *)(pointer))
+#define of_node_put(node) ((void)(node))
 #define EXPORT_SYMBOL(symbol)
 #define MODULE_DEVICE_TABLE(type, table)
 #define MODULE_DESCRIPTION(value)
