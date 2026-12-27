@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 33 |
+| 🟡 Comparação offline aprovada / offline match | 35 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 22 |
 | 🔎 Pista de fonte / source lead | 77 |
-| ⚪ Sem pista neste índice / no lead in this index | 117 |
+| ⚪ Sem pista neste índice / no lead in this index | 115 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -245,8 +245,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_mem.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `rmnet_offload.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_perf.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `rmnet_perf_tether.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `rmnet_sch.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_perf_tether.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_perf_tether-candidate.json) |
+| `rmnet_sch.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_sch-candidate.json) |
 | `rmnet_shs.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_wlan.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `rproc_qcom_common.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

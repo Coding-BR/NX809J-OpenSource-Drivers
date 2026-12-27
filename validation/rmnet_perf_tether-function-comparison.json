@@ -1,0 +1,280 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b4a8ed1d4d5a85d52bd8e14141c81e680746574a7779d96f49faeefb8e34bcb5",
+      "size": 56
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b4a8ed1d4d5a85d52bd8e14141c81e680746574a7779d96f49faeefb8e34bcb5",
+      "size": 56
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "register_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b4a8ed1d4d5a85d52bd8e14141c81e680746574a7779d96f49faeefb8e34bcb5",
+      "size": 56
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "register_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b4a8ed1d4d5a85d52bd8e14141c81e680746574a7779d96f49faeefb8e34bcb5",
+      "size": 56
+    }
+  },
+  "rmnet_perf_populate_node": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "ac0c1ca0b5f9579ab386be95cafd08e9ced8aab62f9bfa05975fba7c9c1cc3e1",
+      "size": 216
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "ac0c1ca0b5f9579ab386be95cafd08e9ced8aab62f9bfa05975fba7c9c1cc3e1",
+      "size": 216
+    }
+  },
+  "rmnet_perf_tether_cmd": {
+    "candidate": {
+      "external_branches": {
+        "__alloc_skb": 1,
+        "dev_get_by_name": 1,
+        "preempt_schedule_notrace": 1,
+        "rmnet_qmap_send": 1,
+        "skb_put": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "71a95b0a1894e2f6fd20575a299db20af435690a58748728f0cf22e6c60a809d",
+      "size": 300
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__alloc_skb": 1,
+        "dev_get_by_name": 1,
+        "preempt_schedule_notrace": 1,
+        "rmnet_qmap_send": 1,
+        "skb_put": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "71a95b0a1894e2f6fd20575a299db20af435690a58748728f0cf22e6c60a809d",
+      "size": 300
+    }
+  },
+  "rmnet_perf_tether_egress": {
+    "candidate": {
+      "external_branches": {
+        "__dev_get_by_index": 1,
+        "__list_del_entry_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "914f42631045650433087ac80c58a48b7b6cd1b4bae0fdcf6ef54e0f20954a4d",
+      "size": 532
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__dev_get_by_index": 1,
+        "__list_del_entry_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "914f42631045650433087ac80c58a48b7b6cd1b4bae0fdcf6ef54e0f20954a4d",
+      "size": 532
+    }
+  },
+  "rmnet_perf_tether_get_hash_from_skb": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6524744e67ca16bd534a5b3ef8a52c90ed249908e8b070367ef9de4daca6d26d",
+      "size": 932
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6524744e67ca16bd534a5b3ef8a52c90ed249908e8b070367ef9de4daca6d26d",
+      "size": 932
+    }
+  },
+  "rmnet_perf_tether_ingress": {
+    "candidate": {
+      "external_branches": {
+        "__list_add_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "638d51775232e011b45f79d9bb8df08b92230941ad10cc6c4ff131c42d444b45",
+      "size": 860
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_add_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "638d51775232e011b45f79d9bb8df08b92230941ad10cc6c4ff131c42d444b45",
+      "size": 860
+    }
+  },
+  "rmnet_perf_tether_set_hooks": {
+    "candidate": {
+      "external_branches": {
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b5573bfab1af82a692007a0ab2c1b0689a98dd44048a3e9dd9d6aa621f687187",
+      "size": 40
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b5573bfab1af82a692007a0ab2c1b0689a98dd44048a3e9dd9d6aa621f687187",
+      "size": 40
+    }
+  },
+  "rmnet_perf_tether_state_free": {
+    "candidate": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "kfree": 3,
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "e37ca4ffa5b848c6285a8922844e83332e502d72cb535d4e7fa3f6a829078006",
+      "size": 276
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "kfree": 3,
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "e37ca4ffa5b848c6285a8922844e83332e502d72cb535d4e7fa3f6a829078006",
+      "size": 276
+    }
+  },
+  "rmnet_perf_tether_state_init": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 4,
+        "__list_add_valid_or_report": 1,
+        "_printk": 1,
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "52741177015594cbfba0a186943cabb6cd2675100e4e1481576b11b7d1ad795c",
+      "size": 360
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 4,
+        "__list_add_valid_or_report": 1,
+        "_printk": 1,
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "52741177015594cbfba0a186943cabb6cd2675100e4e1481576b11b7d1ad795c",
+      "size": 360
+    }
+  },
+  "rmnet_perf_tether_state_notifier": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 3,
+        "strncmp": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3defab0c376f5c36237868e1d038178a13a1294523ac44a0ed98ccc0726eaabb",
+      "size": 236
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 3,
+        "strncmp": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3defab0c376f5c36237868e1d038178a13a1294523ac44a0ed98ccc0726eaabb",
+      "size": 236
+    }
+  },
+  "rmnet_perf_tether_unset_hooks": {
+    "candidate": {
+      "external_branches": {
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "22710ad3e760487e9bf65ba2a0be83a4dbf28ae5491da06bf999ba008ec05184",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "22710ad3e760487e9bf65ba2a0be83a4dbf28ae5491da06bf999ba008ec05184",
+      "size": 44
+    }
+  }
+}

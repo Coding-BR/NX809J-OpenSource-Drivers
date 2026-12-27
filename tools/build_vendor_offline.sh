@@ -9,6 +9,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ rmnet_perf_tether) rel=datarmnet-ext/perf_tether; config= ;;
+ rmnet_sch) rel=datarmnet-ext/sch; config= ;;
  msm-mmrm) rel=mmrm-driver/driver; config=CONFIG_MSM_MMRM ;;
  cnss_plat_ipc_qmi_svc) rel=wlan/platform/cnss_utils; config=CONFIG_CNSS_PLAT_IPC_QMI_SVC ;;
  wlan_firmware_service) rel=wlan/platform/cnss_utils; config= ;;

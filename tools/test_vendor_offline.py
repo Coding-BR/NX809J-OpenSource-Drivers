@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "rmnet_perf_tether": ("rmnet_perf_tether_main.c", ("rmnet_perf_mangle_syn_ack",)),
+    "rmnet_sch": ("rmnet_sch_main.c", ("rmnet_sch_next_to_drop", "rmnet_sch_set_quota", "rmnet_sch_set_qlen", "rmnet_sch_next_to_dequeue")),
     "msm-mmrm": ("src/mmrm_clk_rsrc_mgr_sw.c", ("mmrm_sw_get_req_level",)),
     "cnss_plat_ipc_qmi_svc": ("cnss_plat_ipc_qmi.c", ("cnss_plat_ipc_init_file_data", "cnss_plat_ipc_deinit_file_data")),
     "wlan_firmware_service": ("wlan_firmware_service_v01.c", ()),
@@ -64,6 +66,14 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver == "rmnet_sch":
+            arrays = []
+            for name in ("bytes_limit", "pkts_limit", "qlen_ratio"):
+                match = re.search(r"static const int " + name + r"\[[^\]]+\]\s*=\s*\{[^}]+\};", source)
+                if not match:
+                    raise ValueError(name)
+                arrays.append(match.group())
+            (out / "arrays.inc").write_text("\n".join(arrays))
         if args.driver == "msm-mmrm":
             header = (base / "src/mmrm_clk_rsrc_mgr.h").read_text()
             levels = header[header.index("enum mmrm_sw_vdd_levels {"):

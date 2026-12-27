@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Dois candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_sch](docs/rmnet-sch-reconstruction.md) · [rmnet_perf_tether](docs/rmnet-perf-tether-reconstruction.md).
+
 **Novo candidato MMRM offline.** `msm-mmrm` passou nas comparações locais e na verificação de assinatura. [Reconstrução](docs/msm-mmrm-reconstruction.md).
 
 **Novo candidato CNSS IPC offline.** `cnss_plat_ipc_qmi_svc` passou nas comparações e na verificação de assinatura. [Reconstrução](docs/cnss-plat-ipc-qmi-svc-reconstruction.md).
@@ -117,6 +119,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Two offline RMNET candidates.** Comparisons and signatures verified. [rmnet_sch](docs/rmnet-sch-reconstruction.md#english) · [rmnet_perf_tether](docs/rmnet-perf-tether-reconstruction.md#english).
 
 **New offline MMRM candidate.** `msm-mmrm` passed local comparisons and signature verification. [Reconstruction](docs/msm-mmrm-reconstruction.md#english).
 

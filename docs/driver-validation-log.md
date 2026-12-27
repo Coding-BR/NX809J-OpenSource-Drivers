@@ -4,6 +4,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `rmnet_sch` | 🟡 Offline, 9/9 CRCs e 9/9 funções / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-sch/SOURCE.md) · [Código](../drivers/rmnet_sch/) | [Auditoria](rmnet-sch-reconstruction.md) |
+| `rmnet_perf_tether` | 🟡 Offline, 27/27 CRCs e 12/12 funções / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-tether/SOURCE.md) · [Código](../drivers/rmnet_perf_tether/) | [Auditoria](rmnet-perf-tether-reconstruction.md) |
 | `msm-mmrm` | 🟡 Offline, 44/44 CRCs, 51/51 funções e 7/7 exportações / Offline | [OnePlus e LineageOS](../references/oneplus-sm8850-mmrm/SOURCE.md) · [Código](../drivers/msm-mmrm/) | [Auditoria](msm-mmrm-reconstruction.md) |
 | `cnss_plat_ipc_qmi_svc` | 🟡 Offline, 36/36 CRCs, 16/16 funções e 15/15 exportações / Offline | [LineageOS e Android MSM](../references/lineage-sm8650-cnss-ipc/SOURCE.md) · [Código](../drivers/cnss_plat_ipc_qmi_svc/) | [Auditoria](cnss-plat-ipc-qmi-svc-reconstruction.md) |
 | `wlan_firmware_service` | 🟡 Offline, 4/4 CRCs, 1/1 função e 123/123 exportações / Offline | [LineageOS](../references/lineage-sm8750-wlan-firmware/SOURCE.md) · [Código](../drivers/wlan_firmware_service/) | [Auditoria](wlan-firmware-service-reconstruction.md) |
