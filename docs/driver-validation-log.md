@@ -4,6 +4,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `pinctrl-spmi-mpp` | 🟡 Offline, 39/39 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-pinctrl-spmi-mpp/SOURCE.md) · [Código](../drivers/pinctrl_spmi_mpp/) | [Auditoria](pinctrl-spmi-mpp-reconstruction.md) |
+| `qcom-pon` | 🟡 Offline, 11/11 CRCs e 4/4 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pon/SOURCE.md) · [Código](../drivers/qcom_pon/) | [Auditoria](qcom-pon-reconstruction.md) |
+| `qcom_smd` | 🟡 Offline, 66/66 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-qcom-smd/SOURCE.md) · [Código](../drivers/qcom_smd/) | [Auditoria](qcom-smd-reconstruction.md) |
 | `leds-qcom-lpg` | 🟠 Offline, 23/24 funções iguais e desenrolamento pendente / Scoped comparison | [Linux v6.15](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código](../drivers/leds_qcom_lpg/) | [Auditoria](leds-qcom-lpg-reconstruction.md) |
 | `qcom_pd_mapper` | 🟡 Offline, 31/31 CRCs e 8/8 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pd-mapper/SOURCE.md) · [Código](../drivers/qcom_pd_mapper/) | [Auditoria](qcom-pd-mapper-reconstruction.md) |
 | `qcom_pdr_msg` | 🟡 Offline, 12/12 exportações de dados / Offline | [Linux v6.12.23](../references/linux-qcom-pdr-msg/SOURCE.md) · [Código](../drivers/qcom_pdr_msg/) | [Auditoria](qcom-pdr-msg-reconstruction.md) |

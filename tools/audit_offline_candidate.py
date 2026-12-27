@@ -72,6 +72,9 @@ def main():
         "PASS: 7 simulated Bluetooth regulator status checks",
         "PASS: 5 simulated protection-domain registration checks",
         "PASS: 12 simulated QMI schema checks",
+        "PASS: 10 ARM64 MPP compatible and pin-count checks",
+        "PASS: 10 simulated Qualcomm PON checks",
+        "PASS: 6 simulated Qualcomm SMD checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
