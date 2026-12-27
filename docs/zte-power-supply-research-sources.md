@@ -8,6 +8,55 @@ Este registro reúne as fontes utilizadas para investigar o módulo do NX809J, o
 
 The pinned U30 Air GPL source is a reference, not the NX809J source. The stock NX809J ELF and device observations are the primary evidence for this target. The search inventory lists all 99 default-branch header checks, including negative results. The [current candidate](zte-power-supply-crc-result.md#english) matches all 28 CRCs and passed isolated ARM64 tests. The stock driver remains active. See the linked reports and reproducibility instructions below.
 
+## Origem dos arquivos usados nesta etapa
+
+Esta seção identifica a procedência dos arquivos de entrada e dos resultados locais. O código exato do NX809J não foi recuperado. A variante testada combina a referência U30 Air, a análise do binário do NX809J e comparações com o NX769J. Os arquivos do NX769J pertencem a outro aparelho e foram usados em uma compilação separada de referência.
+
+### Fontes do fabricante e espelhos
+
+O pacote oficial [NX769J Android 14 / kernel 6.1.25](https://download.ztedevices.com/device/global/support/opensource/2/20240408_02/NX769J-Android14-kernel%286.1.25%29.tar.gz) foi lido em fluxo. O [manifesto local da coleta do pacote oficial](../references/zte-nx769j/official.json) registra o hash do pacote e de cada entrada. A tabela usa caminhos relativos a `kernel_platform/msm-kernel/`. Os links apontam para o espelho BotchedRPR na revisão fixa; a coluna de hash vem do pacote oficial.
+
+| Arquivo no pacote oficial | SHA-256 oficial | Igual ao espelho |
+|---|---|---|
+| [include/vendor/comdef/zlog_common_base.h](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/include/vendor/comdef/zlog_common_base.h) | `f31f8293d9a23b587c5177c1bd8b004ed2655c6f442f7fa8a1f405747f072755` | Não |
+| [include/vendor/common/zte_misc.h](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/include/vendor/common/zte_misc.h) | `e1da2dd1c72a02a2945cc5a242a831c7319f4ceb976d4476c509d21fc0a048ef` | Sim |
+| [include/vendor/common/zte_power_supply.h](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/include/vendor/common/zte_power_supply.h) | `1d783ade884005b8b86bf28856abfa397cce6013072dcbec6235ff23755e2aeb` | Sim |
+| [drivers/vendor/common/power/charger_policy/charger_policy_service.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/charger_policy/charger_policy_service.c) | `9d5c5f8f6929da8a8908cb5d3022e72bfae210ff244b54667ed3f7f50fc98304` | Sim |
+| [drivers/vendor/common/power/misc/zte_misc.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/misc/zte_misc.c) | `afd9496c0935ef5e27a420c4e91360d77915747f33b2497b25322b3dfab7f69b` | Sim |
+| [drivers/vendor/common/power/zte_supply/zte_power_supply_hwmon.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_hwmon.c) | `d9fa70ff846325df1933f6ba143a994838ce86c91dc664f5b50996050daad62a` | Sim |
+| [drivers/vendor/common/power/zte_supply/zte_power_supply_core.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_core.c) | `5668e87a453a963952b1134998bab074da0359f4c7dee9d511984a0d9efbca4d` | Sim |
+| [drivers/vendor/common/power/zte_supply/Kconfig](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/Kconfig) | `d34b867e86c6549cfa1d0bb4fe8e1b503ef22ed4b8f757aa139be9fb9edf82e2` | Sim |
+| [drivers/vendor/common/power/zte_supply/zte_power_supply_leds.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_leds.c) | `62f445e7038275adf85392161ff1a133fb8cd7cddfa99fc4abecd3e76a79860c` | Sim |
+| [drivers/vendor/common/power/zte_supply/zte_power_supply_sysfs.c](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_sysfs.c) | `bf59e582882ab876920d6309aea7b842b6765fd93ba538b8bc1dd28fb8a0d2e1` | Sim |
+| [drivers/vendor/common/power/zte_supply/Makefile](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/Makefile) | `f71c9b98379a16651c1105b12cf41a7b28d241fdd8fb319b1988bc4952968d64` | Sim |
+
+O [inventário dos espelhos](../references/zte-nx769j/mirrors.json) inclui URLs raw fixadas, revisão, Git blob, tamanho e SHA-256. Atenção ao `zlog_common_base.h`, que difere no espelho acima. A comparação de compilação usa somente núcleo e sysfs, com o cabeçalho do subsistema.
+
+### Arquivos preservados e código da reconstrução
+
+Os três arquivos do U30 Air foram obtidos do [repositório Enceka na revisão fixa](https://github.com/Enceka/android_kernel_zte_ums9620_mifi_u30air/tree/b50db5b6224c11db42a246e8fcdaad1e1d59f478). As cópias e hashes estão em [references/zte-u30-air](../references/zte-u30-air/) e no [manifesto](../references/zte-u30-air/source.json). As licenças originais foram preservadas.
+
+| Arquivo local | Origem e uso | SHA-256 atual |
+|---|---|---|
+| [`references/zte-u30-air/include/linux/zte_power_supply.h`](../references/zte-u30-air/include/linux/zte_power_supply.h) | Cópia da referência U30 Air | `1e20a64d2a986f411aaec8cd53971f293e15b171ec6652893955ef57a2e82534` |
+| [`references/zte-u30-air/drivers/power/zte_supply/zte_power_supply_core.c`](../references/zte-u30-air/drivers/power/zte_supply/zte_power_supply_core.c) | Cópia da referência U30 Air | `4873f8c08cb94b5f9ff78734a00b55bae841951b571b3433df9c74a94259fa20` |
+| [`references/zte-u30-air/drivers/power/zte_supply/zte_power_supply_sysfs.c`](../references/zte-u30-air/drivers/power/zte_supply/zte_power_supply_sysfs.c) | Cópia da referência U30 Air | `8ef1f8fb3fda1febaca00ba86fab6ee71e012ae2ceaa8e70cd0af6ac0f66b54a` |
+| [`variants/u30-reference/zte_power_supply/zte_power_supply.c`](../variants/u30-reference/zte_power_supply/zte_power_supply.c) | Implementação adaptada localmente com base nas referências e na análise do binário | `fc96a289a0435fde7d160be68b46c5d70fe72eda19b59d9b95d01c56d44369bd` |
+| [`variants/u30-reference/zte_power_supply/zte_power_supply_types.h`](../variants/u30-reference/zte_power_supply/zte_power_supply_types.h) | Declarações adaptadas para a ABI observada e o build 6.12 | `53766049fa7738fc5651c35dca5f0548bffc7f670c171ab8f0cea894d0d02c8d` |
+| [`variants/u30-reference/zte_power_supply/Makefile`](../variants/u30-reference/zte_power_supply/Makefile) | Arquivo local de compilação | `fc8428c3214ace00a35ac39e0daa31e1a5072916edf98e9641c1e22bea4b92f4` |
+
+### Evidências e arquivos gerados
+
+- O `zte_power_supply.ko` original foi lido do aparelho por ADB com root e mantido localmente em `.build/zte-power-supply-live-20261226/`. Seu SHA-256 é `2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8`. O arquivo bruto não está neste repositório.
+- Os CRCs e identificadores do original e dos consumidores estão na [coleta inicial](../validation/zte-power-supply-device-crcs.json) e na [verificação posterior](../validation/zte-power-supply-device-recheck.json). O [procedimento de coleta](zte-power-supply-device-crcs.md) explica a origem dos dados.
+- O BTF bruto veio de `/sys/kernel/btf/vmlinux` no aparelho e ficou em `.build/zte-power-supply-upstream/device-vmlinux.btf`. A [comparação BTF](../validation/zte-power-supply-btf.json) é publicada, sem o arquivo bruto.
+- A árvore de kernel usada na compilação diagnóstica foi preparada separadamente em `/tmp/nx809j-full-build.4aQEXq/kernel`, a partir do projeto local do NX809J. Os arquivos de saída ficaram em `/tmp/nx809j-full-build.4aQEXq/build`. Esses caminhos são específicos da máquina e podem deixar de existir após limpeza de temporários.
+- Os [CRCs da compilação](../validation/zte-power-supply-abi-complete.json), a [comparação com NX769J](../validation/zte-power-supply-nx769j.json), o [rastreamento DWARF](../validation/zte-power-supply-type-trace.json) e os [testes QEMU](../validation/zte-power-supply-qemu.json) são resultados gerados localmente. O módulo candidato não foi instalado no aparelho nesta etapa.
+
+### English file provenance
+
+The U30 Air files are preserved upstream references. The NX769J official archive and pinned mirrors were used for a separate reference build. The NX809J stock module and device observations are target evidence. The candidate files are locally adapted code. The JSON reports are generated results. The tables above link each file and record its SHA-256. The exact NX809J source has not been recovered.
+
 ## Nubia NX769J
 
 **[Resultado atual do NX809J](zte-power-supply-crc-result.md)** · [Código testado](../variants/u30-reference/zte_power_supply/) · [Experimento com o código do fabricante](../tools/compare_zte_nx769j_reference.py)
