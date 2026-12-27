@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato QMI helpers offline.** [qmi_helpers](docs/qmi-helpers-reconstruction.md) coincide em 21/21 funções, 38/38 CRCs e 13/13 exportações. Oito cenários simulados passaram. Nada foi instalado.
+
 **Novo candidato MHI satellite offline.** [mhi_dev_satellite](docs/mhi-dev-satellite-reconstruction.md) coincide em 11/11 funções e 51/51 CRCs. Sete cenários simulados passaram. Nada foi instalado.
 
 **Novo candidato de refrigeração QMI offline.** [qti_qmi_cdev](docs/qti-qmi-cdev-reconstruction.md) coincide em 13/13 funções e 37/37 CRCs. Onze cenários simulados passaram. Nada foi instalado.
@@ -315,6 +317,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline QMI helpers candidate.** [qmi_helpers](docs/qmi-helpers-reconstruction.md#english) matches 21/21 functions, 38/38 CRCs and 13/13 exports. Eight simulated cases passed. Nothing was installed.
 
 **New offline MHI satellite candidate.** [mhi_dev_satellite](docs/mhi-dev-satellite-reconstruction.md#english) matches 11/11 functions and 51/51 CRCs. Seven simulated cases passed. Nothing was installed.
 
