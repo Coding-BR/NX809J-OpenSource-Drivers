@@ -32,15 +32,15 @@ coresight-cti.ko,trial_partial,references/nx809j-batch-review/results.json,commo
 coresight-dummy.ko,trial_partial,validation/coresight-dummy-trial.json,common/drivers/hwtracing/coresight/coresight-dummy.c,built
 coresight-funnel.ko,offline_match,validation/coresight-funnel-candidate.json,common/drivers/hwtracing/coresight/coresight-funnel.c,built
 coresight-qmi.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-qmi.c,build_failed
-coresight-remote-etm.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-remote-etm.c,build_failed
+coresight-remote-etm.ko,offline_match,validation/coresight-remote-etm-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-remote-etm.c,build_failed
 coresight-replicator.ko,offline_match,validation/coresight-replicator-candidate.json,common/drivers/hwtracing/coresight/coresight-replicator.c,built
 coresight-stm.ko,trial_partial,references/nx809j-batch-review/supplemental.json,common/drivers/hwtracing/coresight/coresight-stm.c,built
 coresight-tgu.ko,offline_match,validation/coresight-tgu-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-tgu.c,build_failed
-coresight-tmc-sec.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-tmc-sec.c,build_failed
+coresight-tmc-sec.ko,abi_review,validation/coresight-tmc-sec-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-tmc-sec.c,build_failed
 coresight-tmc.ko,trial_failed,references/nx809j-batch-review/results.json,common/drivers/hwtracing/coresight/coresight-tmc-etr.c,failed
 coresight-tpda.ko,offline_match,validation/coresight-tpda-candidate.json,common/drivers/hwtracing/coresight/coresight-tpda.c,
 coresight-tpdm.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/hwtracing/coresight/coresight-tpdm.c,built
-coresight-trace-noc.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-trace-noc.c,build_failed
+coresight-trace-noc.ko,offline_match,validation/coresight-trace-noc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-trace-noc.c,build_failed
 coresight-uetm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/base/memory.c,
 coresight.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/hwtracing/coresight/coresight-core.c,
 cpu_hotplug.ko,offline_match,validation/cpu_hotplug-candidate.json,,build_failed
@@ -110,7 +110,7 @@ mhi_dev_satellite.ko,offline_match,validation/mhi-dev-satellite-candidate.json,,
 mhi_dev_uci.ko,offline_match,validation/mhi-dev-uci-candidate.json,common/drivers/net/wwan/mhi_wwan_ctrl.c,
 microdump_collector.ko,offline_match,validation/microdump-collector-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/microdump_collector.c,built
 mpam.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam.c,build_failed
-mpam_msc.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc.c,build_failed
+mpam_msc.ko,offline_match,validation/mpam-msc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc.c,build_failed
 mpam_msc_slc.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc_slc.c,build_failed
 msm-eva.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/video-driver/driver/vidc/src/venus_hfi.c,
 msm-mmrm.ko,offline_match,validation/msm-mmrm-candidate.json,vendor/qcom/opensource/camera-kernel/drivers/cam_utils/cam_soc_util.c,
@@ -232,7 +232,7 @@ rmnet_wlan.ko,offline_match,validation/rmnet_wlan-candidate.json,common/net/blue
 rproc_qcom_common.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/remoteproc/qcom_common.c,
 sdca_registers_dlkm.ko,offline_match,validation/sdca-registers-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca-registers-api.c,
 simple_amp_dlkm.ko,offline_match,validation/simple_amp_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp.c,
-slc_mpam.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/slc_mpam.c,build_failed
+slc_mpam.ko,offline_match,validation/slc-mpam-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/slc_mpam.c,build_failed
 slc_perfmon.ko,unmapped,,,
 slim-qcom-ngd-ctrl.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/slimbus/qcom-ngd-ctrl.c,built
 slimbus.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/slimbus/core.c,built
