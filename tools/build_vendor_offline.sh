@@ -18,6 +18,7 @@ case "${1:-}" in
  simple_amp_dlkm) rel=audio-kernel/asoc/codecs/sdca; config= ;;
  spf_core_dlkm) rel=audio-kernel/dsp; config= ;;
  lpass_cdc_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config= ;;
+ lpass_cdc_rx_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  lpass_cdc_tx_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  lpass_cdc_va_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  lpass_cdc_wsa_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;

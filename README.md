@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**LPASS RX offline.** [lpass_cdc_rx_macro_dlkm](docs/lpass-cdc-rx-macro-dlkm-reconstruction.md).
+
 **Monitoramento offline.** [hwmon](docs/hwmon-reconstruction.md).
 
 **Codec WCD offline.** [wcd9xxx_dlkm](docs/wcd9xxx-dlkm-reconstruction.md).
@@ -151,6 +153,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline LPASS RX.** [lpass_cdc_rx_macro_dlkm](docs/lpass-cdc-rx-macro-dlkm-reconstruction.md#english).
 
 **Offline monitoring.** [hwmon](docs/hwmon-reconstruction.md#english).
 

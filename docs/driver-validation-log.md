@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `lpass_cdc_rx_macro_dlkm` | 🟡 Offline, 93/93 CRCs, 64/64 funções e 1/1 exportação / Offline | [NX809J](../references/nx809j-lpass-rx/SOURCE.md) · [Código](../drivers/lpass_cdc_rx_macro_dlkm/) | [Auditoria](lpass-cdc-rx-macro-dlkm-reconstruction.md) |
 | `hwmon` | 🟡 Offline, 65/65 CRCs, 47/47 funções e 11/11 exportações / Offline | [NX809J e Android](../references/nx809j-hwmon/SOURCE.md) · [Código](../drivers/hwmon/) | [Auditoria](hwmon-reconstruction.md) |
 | `wcd9xxx_dlkm` | 🟡 Offline, 33/33 CRCs, 31/31 funções e 5/5 exportações / Offline | [NX809J](../references/nx809j-wcd9xxx/SOURCE.md) · [Código](../drivers/wcd9xxx_dlkm/) | [Auditoria](wcd9xxx-dlkm-reconstruction.md) |
 | `mbhc_dlkm` | 🟡 Offline, 42/42 CRCs, 37/37 funções e 15/15 exportações / Offline | [NX809J](../references/nx809j-mbhc/SOURCE.md) · [Código](../drivers/mbhc_dlkm/) | [Auditoria](mbhc-dlkm-reconstruction.md) |

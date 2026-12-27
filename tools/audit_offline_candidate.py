@@ -63,6 +63,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated LPASS RX ear mode checks",
         "PASS: 4 simulated hwmon attribute base checks",
         "PASS: 5 simulated WCD calibration lookup checks",
         "PASS: 8 simulated MBHC button mask checks",

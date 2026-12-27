@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 66 |
+| 🟡 Comparação offline aprovada / offline match | 67 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 28 |
+| 🟠 Build exploratório divergente / exploratory build differs | 27 |
 | 🔴 Build exploratório falhou / exploratory build failed | 16 |
 | 🔎 Pista de fonte / source lead | 62 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
@@ -113,7 +113,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lmh_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `lpass_bt_swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_bt_swr_dlkm-candidate.json) |
 | `lpass_cdc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_dlkm-candidate.json) |
-| `lpass_cdc_rx_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-offline-round-review/results.json) |
+| `lpass_cdc_rx_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_rx_macro_dlkm-candidate.json) |
 | `lpass_cdc_tx_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_tx_macro_dlkm-candidate.json) |
 | `lpass_cdc_va_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_va_macro_dlkm-candidate.json) |
 | `lpass_cdc_wsa2_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_wsa2_macro_dlkm-candidate.json) |
