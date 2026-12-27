@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
 | 🟡 Comparação offline aprovada / offline match | 137 |
-| 🟠 ABI pendente / ABI review | 20 |
+| 🟠 ABI pendente / ABI review | 21 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
-| 🔴 Build exploratório falhou / exploratory build failed | 38 |
+| 🔴 Build exploratório falhou / exploratory build failed | 37 |
 | 🔎 Pista de fonte / source lead | 40 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -141,7 +141,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_hw_fence.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_kgsl.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_memshare.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `msm_performance.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `msm_performance.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-performance-candidate.json) |
 | `msm_sharedmem.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm_sharedmem-candidate.json) |
 | `msm_show_epoch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_show_resume_irq.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |

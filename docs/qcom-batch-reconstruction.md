@@ -7,6 +7,7 @@
 | Módulo | Funções | CRCs de importação | Exportações | Estado |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI pendente |
+| `msm_performance` | 23/23 | 53/53 | 1 | ABI pendente |
 | `thermal_pause` | 13/13 | 34/34 | 3 | ABI pendente |
 | `coresight-stm` | 29/29 | 54/54 | 0 | Correspondência offline |
 | `coresight-qmi` | 10/10 | 23/23 | 4 | Correspondência offline |
@@ -24,6 +25,8 @@
 As comparações cobrem código, seções de execução, relocações, exportações e metadados. Duas compilações limpas de cada candidata produziram arquivos idênticos. Para os provedores locais, os CRCs foram conferidos nos módulos originais. Os provedores ausentes foram inferidos a partir das dependências e dos símbolos e mantêm revisão de ABI pendente.
 
 O CoreSight QMI usa o cabeçalho QMI da árvore de origem. O cabeçalho local contém um campo adicional na estrutura de transação. O CRC dos provedores locais foi conferido. Em mem-hooks, a opção `CONFIG_CMA_BEST_FIT` reproduziu o código original.
+
+Em msm_performance, as opções de escalonamento e PMU reproduziram o código original. Os provedores qcom-pmu-lib e sched-walt permanecem inferidos.
 
 Em thermal_pause, os dois registros de pausa e retomada usam nível informativo, conforme as mensagens do módulo original. O provedor sched-walt permanece inferido.
 
@@ -43,6 +46,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | `mem-hooks` | [JSON](../validation/mem-hooks-candidate.json) · [2 builds](../validation/mem-hooks-reproducibility.json) |
 | `coresight-stm` | [JSON](../validation/coresight-stm-candidate.json) · [2 builds](../validation/coresight-stm-reproducibility.json) |
 | `thermal_pause` | [JSON](../validation/thermal-pause-candidate.json) · [2 builds](../validation/thermal-pause-reproducibility.json) |
+| `msm_performance` | [JSON](../validation/msm-performance-candidate.json) · [2 builds](../validation/msm-performance-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
@@ -59,6 +63,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | Module | Functions | Import CRCs | Exports | Status |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI review |
+| `msm_performance` | 23/23 | 53/53 | 1 | ABI review |
 | `thermal_pause` | 13/13 | 34/34 | 3 | ABI review |
 | `coresight-stm` | 29/29 | 54/54 | 0 | Offline match |
 | `coresight-qmi` | 10/10 | 23/23 | 4 | Offline match |
@@ -76,6 +81,8 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 The comparisons cover code, runtime sections, relocations, exports and metadata. Two clean builds of each candidate produced identical files. Original local provider CRCs were checked. Missing providers were inferred from dependencies and symbols and remain under ABI review.
 
 CoreSight QMI uses the source tree QMI header. The local header contains an additional transaction structure field. Local provider CRCs were checked. For mem-hooks, `CONFIG_CMA_BEST_FIT` reproduced the original code.
+
+For msm_performance, scheduler and PMU options reproduced the original code. The qcom-pmu-lib and sched-walt providers remain inferred.
 
 In thermal_pause, the pause and resume messages use the info level to match the original module. The sched-walt provider remains inferred.
 
@@ -95,6 +102,7 @@ To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR`
 | `mem-hooks` | [JSON](../validation/mem-hooks-candidate.json) · [2 builds](../validation/mem-hooks-reproducibility.json) |
 | `coresight-stm` | [JSON](../validation/coresight-stm-candidate.json) · [2 builds](../validation/coresight-stm-reproducibility.json) |
 | `thermal_pause` | [JSON](../validation/thermal-pause-candidate.json) · [2 builds](../validation/thermal-pause-reproducibility.json) |
+| `msm_performance` | [JSON](../validation/msm-performance-candidate.json) · [2 builds](../validation/msm-performance-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |

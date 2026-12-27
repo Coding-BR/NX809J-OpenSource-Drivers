@@ -322,6 +322,32 @@
       ],
       "git_blob": "ea0a277353ada2209808c1ae2cc95eb7ca2fc100",
       "sha256": "83174fef80fdc176343a8696b9e38e0175b738d3804b0d263fb4baa3af139456"
+    },
+    "msm_performance": {
+      "path": "references/nx809j-offline-qcom-batch/msm_performance-oneplus.c",
+      "source": "msm_performance.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/soc/qcom",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/msm_performance.c",
+      "defines": [
+        "CONFIG_MSM_PERFORMANCE=1",
+        "CONFIG_SCHED_WALT=1",
+        "CONFIG_QCOM_PMU_LIB=1"
+      ],
+      "coresight_preinclude": false,
+      "providers": [],
+      "inferred": {
+        "qcom-pmu-lib": [
+          "qcom_pmu_event_supported",
+          "qcom_pmu_read"
+        ],
+        "sched-walt": [
+          "core_ctl_notifier_register",
+          "core_ctl_notifier_unregister"
+        ]
+      },
+      "git_blob": "4d8bdd64d7c1ae3d8620afd995c7c946484534a6",
+      "sha256": "00366b61cc21cc2b7a81fabcbd53b5fe8e0e44c8ea04de91c4fbd9527ce592f5"
     }
   },
   "headers": [
@@ -450,6 +476,24 @@
       "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/sched/walt.h",
       "git_blob": "5de4394ac53a4d69f02a69e5e4f944b641d72b4e",
       "sha256": "f6d537eec3e6f3f76b51fcacbd1a3d6524a0b3608b0ecb367d001c72801981fa"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/soc/qcom/msm_performance.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/msm_performance.h",
+      "git_blob": "e5c3a0caf000adac1f4dd2d8b57b2d25fceaffef",
+      "sha256": "242b3aa73d5df0c107670ce01d500ef93ebf152e73648b09433a4a887cb40ea2"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/soc/qcom/pmu_lib.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/pmu_lib.h",
+      "git_blob": "f3066464885dc53746406e85156d6a0a98c5ac47",
+      "sha256": "a8ec64a550415dcd6e74a99e3ff6615cbf21d76b26a8ea5a8990fd76c1ca24c3"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/scmi_pmu.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/scmi_pmu.h",
+      "git_blob": "d0d049bc3234d39a3c36425c157ee7ac71b71a79",
+      "sha256": "eb8b903c65f8dfd3a11f87c68365986ed577014cd0d1642e85a7476d27f82135"
     }
   ]
 }
