@@ -399,8 +399,10 @@ static int __zte_power_supply_populate_supplied_from(struct device *dev, void *d
 				 target->desc->name, psy->desc->name);
 			target->supplied_from[index] = (char *)psy->desc->name;
 			target->num_supplies++;
+			of_node_put(args.np);
 			return 0;
 		}
+		of_node_put(args.np);
 	} while (true);
 }
 
@@ -420,6 +422,7 @@ static noinline int zte_power_supply_check_supplies(struct zte_power_supply *psy
 		count++;
 		ret = class_for_each_device(zte_power_supply_class, NULL, args.np,
 					    __zte_power_supply_find_supply_from_node);
+		of_node_put(args.np);
 		if (ret == 1)
 			ret = 0;
 		else if (!ret)
@@ -706,6 +709,7 @@ static int zte_power_supply_match_device_node_array(struct device *dev,
 	if (param->psy_count >= param->psy_size)
 		return -EOVERFLOW;
 
+	get_device(dev);
 	param->psy[param->psy_count] = dev_get_drvdata(dev);
 	atomic_inc(&param->psy[param->psy_count]->use_cnt);
 	param->psy_count++;
@@ -718,7 +722,9 @@ int zte_power_supply_get_by_phandle_array(struct device_node *np, const char *pr
 	struct zte_match_device_node_array_param param;
 	struct device_node *target_np;
 
-	if (!psy || !size)
+	int ret;
+
+	if (!psy || size <= 0)
 		return -EINVAL;
 
 	target_np = of_parse_phandle(np, property, 0);
@@ -729,9 +735,14 @@ int zte_power_supply_get_by_phandle_array(struct device_node *np, const char *pr
 	param.psy = psy;
 	param.psy_size = size;
 	param.psy_count = 0;
-	class_for_each_device(zte_power_supply_class, NULL, &param,
-			      zte_power_supply_match_device_node_array);
+	ret = class_for_each_device(zte_power_supply_class, NULL, &param,
+				    zte_power_supply_match_device_node_array);
 	of_node_put(target_np);
+	if (ret < 0) {
+		while (param.psy_count)
+			zte_power_supply_put(psy[--param.psy_count]);
+		return ret;
+	}
 	return param.psy_count;
 }
 EXPORT_SYMBOL(zte_power_supply_get_by_phandle_array);

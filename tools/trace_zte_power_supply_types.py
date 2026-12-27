@@ -96,7 +96,8 @@ def main():
     end = source.index("EXPORT_SYMBOL(" + ARRAY + ")", start)
     old_body = source[start:end]
     for fragment, earlier in (("**psy,", "**psy_array,"), ("!psy ||", "!psy_array ||"),
-                              ("param.psy = psy;", "param.psy = psy_array;")):
+                              ("param.psy = psy;", "param.psy = psy_array;"),
+                              ("psy[--param.psy_count]", "psy_array[--param.psy_count]")):
         if old_body.count(fragment) != 1:
             parser.error("Source changed, review control edits before comparing")
         old_body = old_body.replace(fragment, earlier)

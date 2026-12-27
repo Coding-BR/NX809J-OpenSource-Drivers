@@ -43,7 +43,10 @@ class PowerSupplyEvidence(unittest.TestCase):
             self.assertEqual(item["stock_elf"], item["candidate_elf"])
         self.assertEqual(audit["matching_function_kcfi"], 26)
         self.assertEqual(audit["stock_import_count"], 66)
-        self.assertEqual(audit["import_differences"], {})
+        # The reference-lifetime fix adds get_device, corroborated by other device modules.
+        self.assertEqual(audit["import_differences"], {
+            "get_device": {"stock": None, "candidate": "0x2d56d2a6"}})
+        self.assertEqual(audit["candidate_import_count"], 67)
         self.assertEqual(set(audit["consumers"]), {"qti_battery_charger.ko", "zte_charger_policy.ko"})
         self.assertEqual(sum(len(v["imports"]) for v in audit["consumers"].values()), 6)
         for name, consumer in audit["consumers"].items():

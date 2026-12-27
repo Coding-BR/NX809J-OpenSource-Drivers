@@ -307,6 +307,7 @@ int class_for_each_device(struct class *class_value, struct device *start,
 void device_initialize(struct device *dev);
 int device_add(struct device *dev);
 void device_unregister(struct device *dev);
+struct device *get_device(struct device *dev);
 void put_device(struct device *dev);
 int dev_set_name(struct device *dev, const char *format, ...);
 int device_init_wakeup(struct device *dev, bool enabled);

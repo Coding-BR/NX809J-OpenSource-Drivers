@@ -8,6 +8,8 @@ struct host_state {
 	int device_adds;
 	int device_unregisters;
 	int device_releases;
+	int device_gets;
+	int borrowed_puts;
 	int devm_allocs;
 	int devm_frees;
 	int devres_adds;
@@ -176,8 +178,16 @@ void device_unregister(struct device *dev)
 	}
 }
 
+struct device *get_device(struct device *dev)
+{
+	host.device_gets++;
+	return dev;
+}
+
 void put_device(struct device *dev)
 {
+	if (dev->added)
+		host.borrowed_puts++;
 	if (!dev->added && dev->type && dev->type->release) {
 		host.device_releases++;
 		dev->type->release(dev);

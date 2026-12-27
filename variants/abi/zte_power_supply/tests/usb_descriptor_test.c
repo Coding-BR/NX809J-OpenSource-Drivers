@@ -122,6 +122,27 @@ static void test_multiple_supplies(void)
 	two = zte_power_supply_register(&parent, &second_desc, &b);
 	CHECK(!IS_ERR(one) && !IS_ERR(two));
 	if (!IS_ERR(one) && !IS_ERR(two)) {
+#ifdef ZTE_POWER_SUPPLY_U30_TEST
+		struct device_node parent_node = { .id = 34 };
+		struct device_node lookup = { .power_supplies = { &parent_node },
+					      .power_supply_count = 1 };
+		struct zte_power_supply *found[2] = { 0 };
+		int gets = host.device_gets, puts = host.borrowed_puts;
+
+		parent.of_node = &parent_node;
+		CHECK(zte_power_supply_get_by_phandle_array(&lookup, "power-supplies", found, -1) == -EINVAL);
+		CHECK(zte_power_supply_get_by_phandle_array(&lookup, "power-supplies", found, 1) == -EOVERFLOW);
+		CHECK(host.device_gets == gets + 1 && host.borrowed_puts == puts + 1);
+		CHECK(atomic_read(&one->use_cnt) == 1 && atomic_read(&two->use_cnt) == 1);
+		CHECK(zte_power_supply_get_by_phandle_array(&lookup, "power-supplies", found, 2) == 2);
+		CHECK(found[0] == one && found[1] == two);
+		if (found[0])
+			zte_power_supply_put(found[0]);
+		if (found[1])
+			zte_power_supply_put(found[1]);
+		CHECK(host.device_gets == gets + 3 && host.borrowed_puts == puts + 3);
+		CHECK(atomic_read(&one->use_cnt) == 1 && atomic_read(&two->use_cnt) == 1);
+#endif
 		consumer = zte_power_supply_register(&parent, &battery_desc, &c);
 		CHECK(!IS_ERR(consumer));
 		if (!IS_ERR(consumer)) {

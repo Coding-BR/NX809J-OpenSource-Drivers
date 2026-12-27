@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**zte_power_supply · 28/28 CRCs · 20/20 ciclos em QEMU ARM64.** Os seis símbolos exigidos pelos dois dependentes coincidem. O original continua ativo no NX809J. [Resultado e reprodução](docs/zte-power-supply-crc-result.md) · [Fontes da pesquisa](docs/zte-power-supply-research-sources.md) · [Código testado](variants/u30-reference/zte_power_supply/)
+**zte_power_supply · 28/28 CRCs · 20/20 ciclos em QEMU ARM64.** Os seis símbolos exigidos pelos dois dependentes coincidem. O original continua ativo no NX809J. [Resultado e reprodução](docs/zte-power-supply-crc-result.md) · [Ensaio físico preparado](docs/zte-power-supply-device-trial.md) · [Fontes da pesquisa](docs/zte-power-supply-research-sources.md) · [Código testado](variants/u30-reference/zte_power_supply/)
 
 ### Estado no smartphone
 
@@ -64,7 +64,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-**zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The stock driver remains active on the NX809J. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
+**zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The stock driver remains active on the NX809J. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial preparation](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
 **Latest NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 
