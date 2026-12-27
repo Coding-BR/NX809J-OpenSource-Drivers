@@ -7,6 +7,7 @@
 | Módulo | Funções | CRCs de importação | Exportações | Estado |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI pendente |
+| `gh_irq_lend` | 15/15 | 21/21 | 10 | ABI pendente |
 | `gh_rm_booster` | 9/9 | 30/30 | 0 | ABI pendente |
 | `memlat` | 51/51 | 60/60 | 0 | ABI pendente |
 | `gh_ctrl` | 18/18 | 18/18 | 1 | Correspondência offline |
@@ -29,7 +30,7 @@ As comparações cobrem código, seções de execução, relocações, exportaç
 
 O CoreSight QMI usa o cabeçalho QMI da árvore de origem. O cabeçalho local contém um campo adicional na estrutura de transação. O CRC dos provedores locais foi conferido. Em mem-hooks, a opção `CONFIG_CMA_BEST_FIT` reproduziu o código original.
 
-Os provedores de gh_rm_booster e memlat foram inferidos. Seus CRCs não foram conferidos em binários de provedores locais.
+O provedor de gh_irq_lend também foi inferido. Os provedores de gh_rm_booster e memlat foram inferidos. Seus CRCs não foram conferidos em binários de provedores locais.
 
 Em msm_performance, as opções de escalonamento e PMU reproduziram o código original. Os provedores qcom-pmu-lib e sched-walt permanecem inferidos.
 
@@ -55,6 +56,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | `gh_ctrl` | [JSON](../validation/gh-ctrl-candidate.json) · [2 builds](../validation/gh-ctrl-reproducibility.json) |
 | `gh_rm_booster` | [JSON](../validation/gh-rm-booster-candidate.json) · [2 builds](../validation/gh-rm-booster-reproducibility.json) |
 | `memlat` | [JSON](../validation/memlat-candidate.json) · [2 builds](../validation/memlat-reproducibility.json) |
+| `gh_irq_lend` | [JSON](../validation/gh-irq-lend-candidate.json) · [2 builds](../validation/gh-irq-lend-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
@@ -71,6 +73,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | Module | Functions | Import CRCs | Exports | Status |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI review |
+| `gh_irq_lend` | 15/15 | 21/21 | 10 | ABI review |
 | `gh_rm_booster` | 9/9 | 30/30 | 0 | ABI review |
 | `memlat` | 51/51 | 60/60 | 0 | ABI review |
 | `gh_ctrl` | 18/18 | 18/18 | 1 | Offline match |
@@ -93,7 +96,7 @@ The comparisons cover code, runtime sections, relocations, exports and metadata.
 
 CoreSight QMI uses the source tree QMI header. The local header contains an additional transaction structure field. Local provider CRCs were checked. For mem-hooks, `CONFIG_CMA_BEST_FIT` reproduced the original code.
 
-The providers for gh_rm_booster and memlat were inferred. Their CRCs could not be checked against local provider binaries.
+The provider for gh_irq_lend was also inferred. The providers for gh_rm_booster and memlat were inferred. Their CRCs could not be checked against local provider binaries.
 
 For msm_performance, scheduler and PMU options reproduced the original code. The qcom-pmu-lib and sched-walt providers remain inferred.
 
@@ -119,6 +122,7 @@ To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR`
 | `gh_ctrl` | [JSON](../validation/gh-ctrl-candidate.json) · [2 builds](../validation/gh-ctrl-reproducibility.json) |
 | `gh_rm_booster` | [JSON](../validation/gh-rm-booster-candidate.json) · [2 builds](../validation/gh-rm-booster-reproducibility.json) |
 | `memlat` | [JSON](../validation/memlat-candidate.json) · [2 builds](../validation/memlat-reproducibility.json) |
+| `gh_irq_lend` | [JSON](../validation/gh-irq-lend-candidate.json) · [2 builds](../validation/gh-irq-lend-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |

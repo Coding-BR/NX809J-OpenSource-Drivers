@@ -13,6 +13,6 @@ endif
 ifeq ($(MODULE),gh_ctrl)
 ccflags-y += -I$(src)/include/linux/gunyah
 endif
-ifeq ($(MODULE),gh_rm_booster)
+ifneq ($(filter gh_rm_booster gh_irq_lend,$(MODULE)),)
 ccflags-y += -I$(src)/include/linux/gunyah
 endif
