@@ -63,6 +63,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 4 simulated QFPROM read checks",
         "PASS: 7 simulated AMOLED panel event checks",
         "PASS: 7 simulated CNSS pool table checks",
         "PASS: 7 offline heap memory QMI schema checks",

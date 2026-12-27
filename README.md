@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**QFPROM offline.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md). Nenhum módulo instalado.
+
 **CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI em revisão.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
 
 **Tabelas QMI offline.** [heap_mem_ext_v01](docs/heap-mem-ext-v01-reconstruction.md). Nenhum módulo instalado.
@@ -175,6 +177,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Offline QFPROM.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md#english). No module installed.
 
 **Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **ABI under review.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
 

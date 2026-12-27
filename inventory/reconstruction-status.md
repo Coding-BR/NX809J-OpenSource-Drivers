@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 84 |
+| 🟡 Comparação offline aprovada / offline match | 85 |
 | 🟠 ABI pendente / ABI review | 4 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 44 |
+| 🟠 Build exploratório divergente / exploratory build differs | 43 |
 | 🔴 Build exploratório falhou / exploratory build failed | 65 |
 | 🔎 Pista de fonte / source lead | 52 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -149,7 +149,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_video.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `nb7vpq904m.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `nubia_hw_version.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `nvmem_qfprom.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `nvmem_qfprom.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nvmem_qfprom-candidate.json) |
 | `panel_event_notifier.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pcie-pdc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |

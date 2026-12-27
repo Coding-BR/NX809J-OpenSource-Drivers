@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `nvmem_qfprom` | 🟡 Offline, 45/45 CRCs, 9/9 funções / Offline | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟡 Offline, 19/19 CRCs, 9/9 funções, 7/7 exportações / Offline | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Auditoria](cnss-prealloc-reconstruction.md) |
 | `qti_amoled_ecm` | 🟠 Offline, 16/16 funções, ABI pendente / ABI review | [Xiaomi](../references/nx809j-qti-amoled-ecm/SOURCE.md) · [Código](../drivers/qti_amoled_ecm/) | [Auditoria](qti-amoled-ecm-reconstruction.md) |
 | `heap_mem_ext_v01` | 🟡 Offline, 2/2 CRCs, 7/7 exportações, dados QMI / QMI data | [Xiaomi](../references/nx809j-heap_mem_ext_v01/SOURCE.md) · [Código](../drivers/heap_mem_ext_v01/) | [Auditoria](heap-mem-ext-v01-reconstruction.md) |

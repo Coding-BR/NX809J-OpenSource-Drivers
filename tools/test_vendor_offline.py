@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "nvmem_qfprom": ("qfprom.c", ("qfprom_reg_read",)),
     "qti_amoled_ecm": ("qti_amoled_ecm.c", ("panel_event_notifier_callback",)),
     "cnss_prealloc": ("cnss_prealloc.c", ("cnss_pool_alloc_threshold", "wcnss_find_pool_table_slot", "wcnss_free_pool_table_slot")),
     "heap_mem_ext_v01": ("heap_mem_ext_v01.c", ()),
