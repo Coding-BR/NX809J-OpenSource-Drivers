@@ -191,6 +191,8 @@ def main():
     p.add_argument("--candidate", required=True)
     p.add_argument("--symbol-map", help="JSON mapping of verified candidate symbol names to stock names")
     p.add_argument("--codetag-lines", action="store_true", help="Compare allocation tags with line differences reported")
+    p.add_argument("--named-bss", action="store_true",
+                   help="Compare BSS objects by name and require zero padding")
     p.add_argument("--rodata-prefix-bytes", type=int, default=0,
                    help="Compare an explicitly sized unnamed .rodata prefix byte for byte")
     p.add_argument("--rodata-suffix-bytes", type=int, default=0,
@@ -212,16 +214,19 @@ def main():
                                    a.rodata_prefix_bytes, a.rodata_suffix_bytes, anonymous)
     data = compare_named_objects(a.stock, a.candidate, ".data", aliases,
                                  anonymous_rodata=anonymous) if a.symbol_map else {"match": False}
+    bss = compare_named_objects(a.stock, a.candidate, ".bss", aliases) if a.named_bss else {"match": False}
     tags = compare_codetag_lines(a.stock, a.candidate, aliases) if a.codetag_lines else {"match": False}
     normalized = (all(x["match"] for x in result.values()) and
                   all(match for name, match in contents.items() if name != ".rodata" and
                       not (name == ".data" and data["match"]) and
+                      not (name == ".bss" and bss["match"]) and
                       not (name == ".codetag.alloc_tags" and tags["match"])) and
                   (contents.get(".rodata", True) or rodata["match"]))
     print(json.dumps({"stock_sha256": hashlib.sha256(Path(a.stock).read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(Path(a.candidate).read_bytes()).hexdigest(),
                       "match": all(x["match"] for x in result.values()) and all(contents.values()),
-                      "named_rodata": rodata, "named_data": data, "allocation_tags": tags, "symbol_map": aliases,
+                      "named_rodata": rodata, "named_data": data, "named_bss": bss,
+                      "allocation_tags": tags, "symbol_map": aliases,
                       "object_normalized_match": normalized,
                       "content_sections": contents, "sections": result}, indent=2))
 

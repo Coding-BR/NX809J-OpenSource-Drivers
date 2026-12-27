@@ -1,0 +1,49 @@
+--- a/qmi_cooling.c
++++ b/qmi_cooling.c
+@@ -12,7 +12,7 @@
+ #include <linux/err.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
+-#include <linux/soc/qcom/qmi.h>
++#include "qmi-target.h"
+ #include <linux/net.h>
+ 
+ #include "thermal_mitigation_device_service_v01.h"
+@@ -118,6 +118,8 @@
+ 	{"mmw3_sub1_dsc"},
+ 	{"mmw_ific_sub1_dsc"},
+ 	{"bcl"},
++	{"modem_nr_1rx_dsc"},
++	{"modem_nr_2rx_dsc"},
+ };
+ 
+ static int qmi_get_max_state(struct thermal_cooling_device *cdev,
+@@ -196,7 +198,7 @@
+ 		goto qmi_send_exit;
+ 	}
+ 	ret = 0;
+-	pr_debug("Requested qmi state:%d for %s\n", state, qmi_cdev->cdev_name);
++	pr_info("Requested qmi state:%d for %s\n", state, qmi_cdev->cdev_name);
+ 
+ qmi_send_exit:
+ 	mutex_unlock(&tmd->mutex);
+@@ -588,11 +590,9 @@
+ 	return ret;
+ }
+ 
+-static int qmi_device_remove(struct platform_device *pdev)
++static void qmi_device_remove(struct platform_device *pdev)
+ {
+ 	qmi_tmd_cleanup();
+-
+-	return 0;
+ }
+ 
+ static const struct of_device_id qmi_device_match[] = {
+@@ -623,3 +623,6 @@
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("QTI QMI cooling device driver");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-qti-qmi-cdev");

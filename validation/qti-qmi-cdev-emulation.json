@@ -1,0 +1,220 @@
+{
+  "stock_sha256": "70f330a49a9e9e1a43792e3cde135e122748c02d2b7d70ecb0d3c83b1dd1d591",
+  "candidate_sha256": "6cc42e76b2df94f66a170002ce7e9365317fef499b7233799f691a22ba5ffee5",
+  "match": true,
+  "case_count": 11,
+  "cases": [
+    {
+      "case": "max",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 2,
+        "output": 5,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 2,
+        "output": 5,
+        "events": []
+      }
+    },
+    {
+      "case": "current",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 2,
+        "output": 2,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 2,
+        "output": 2,
+        "events": []
+      }
+    },
+    {
+      "case": "max_null",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "current_null",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_null",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_over_limit",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "state": 2,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_same",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 2,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 2,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_disconnected",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_success",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            3
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "set_failure",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            3
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "case": "set_zero",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 0,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "state": 0,
+        "output": 0,
+        "events": [
+          [
+            "send_state",
+            true,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}
