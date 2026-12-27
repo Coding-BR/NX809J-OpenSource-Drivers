@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "wsa884x_dlkm": ("wsa884x.c", ("is_swr_slave_reg_readable",)),
+    "wsa883x_dlkm": ("wsa883x.c", ("is_swr_slave_reg_readable",)),
     "audio_pkt_dlkm": ("audio-pkt.c", ("audpkt_chk_and_update_handle",)),
     "pinctrl_lpi_dlkm": ("pinctrl-lpi.c", ("lpi_drive_to_regval", "lpi_regval_to_drive")),
     "q6_notifier_dlkm": ("audio_notifier.c", ("audio_notifier_get_default_service", "audio_notifier_is_service_enabled")),

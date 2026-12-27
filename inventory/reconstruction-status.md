@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 46 |
+| 🟡 Comparação offline aprovada / offline match | 48 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
-| 🔎 Pista de fonte / source lead | 71 |
+| 🔎 Pista de fonte / source lead | 69 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -306,8 +306,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wlan_firmware_service.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wlan_firmware_service-candidate.json) |
-| `wsa883x_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `wsa884x_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wsa883x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wsa883x_dlkm-candidate.json) |
+| `wsa884x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wsa884x_dlkm-candidate.json) |
 | `zlog_common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_exception.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

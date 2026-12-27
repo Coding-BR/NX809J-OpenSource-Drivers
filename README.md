@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Amplificadores offline.** [wsa884x_dlkm](docs/wsa884x-dlkm-reconstruction.md) · [wsa883x_dlkm](docs/wsa883x-dlkm-reconstruction.md).
+
 **Pacotes de áudio offline.** [audio_pkt_dlkm](docs/audio-pkt-dlkm-reconstruction.md).
 
 **Dois candidatos de áudio offline.** [q6_notifier_dlkm](docs/q6-notifier-dlkm-reconstruction.md) · [pinctrl_lpi_dlkm](docs/pinctrl-lpi-dlkm-reconstruction.md).
@@ -133,6 +135,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline amplifiers.** [wsa884x_dlkm](docs/wsa884x-dlkm-reconstruction.md#english) · [wsa883x_dlkm](docs/wsa883x-dlkm-reconstruction.md#english).
 
 **Offline audio packets.** [audio_pkt_dlkm](docs/audio-pkt-dlkm-reconstruction.md#english).
 

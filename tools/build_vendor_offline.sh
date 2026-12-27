@@ -9,6 +9,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ wsa884x_dlkm) rel=audio-kernel/asoc/codecs/wsa884x; config=CONFIG_SND_SOC_WSA884X ;;
+ wsa883x_dlkm) rel=audio-kernel/asoc/codecs/wsa883x; config=CONFIG_SND_SOC_WSA883X ;;
  audio_pkt_dlkm) rel=audio-kernel/ipc; config= ;;
  pinctrl_lpi_dlkm) rel=audio-kernel/soc; config= ;;
  q6_notifier_dlkm) rel=audio-kernel/dsp; config= ;;
@@ -66,6 +68,7 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == wsa884x_dlkm || $driver == wsa883x_dlkm ]]; then extra+=(-DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi
 if [[ $driver == audio_pkt_dlkm ]]; then extra+=(-DCONFIG_IPC_LOGGING=1 -DCONFIG_AUDIO_PKT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1); fi
 if [[ $driver == pinctrl_lpi_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1 -DCONFIG_PINCTRL_LPI=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1); fi
 if [[ $driver == q6_notifier_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_MSM_QDSP6_SSR=1 -DCONFIG_MSM_QDSP6_PDR=1 -DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_SND_EVENT=1); fi
