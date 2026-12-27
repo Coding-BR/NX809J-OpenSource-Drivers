@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `redriver` | 🟡 Offline, 8/8 CRCs, 10/10 funções e 10/10 exportações / Offline | [LineageOS](../references/lineage-sm8650-redriver/SOURCE.md) · [Código](../drivers/redriver/) | [Auditoria](redriver-reconstruction.md) |
 | `repeater` | 🟡 Offline, 18/18 CRCs, 8/8 funções e 7/7 exportações / Offline | [LineageOS](../references/lineage-sm8650-repeater/SOURCE.md) · [Código](../drivers/repeater/) | [Auditoria](repeater-reconstruction.md) |
 | `swr_dlkm` | 🟡 Offline, 42/42 CRCs, 44/44 funções e 30/30 exportações / Offline | [Fornecedor / Vendor](../references/coding-br-swr/SOURCE.md) · [Código](../drivers/swr_dlkm/) | [Auditoria](swr-dlkm-reconstruction.md) |
 | `adsp_loader_dlkm` | 🟡 Offline, 38/38 CRCs e 7/7 funções / Offline | [Fornecedor / Vendor](../references/coding-br-adsp-loader/SOURCE.md) · [Código](../drivers/adsp_loader_dlkm/) | [Auditoria](adsp-loader-dlkm-reconstruction.md) |

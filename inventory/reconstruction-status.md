@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 22 |
+| 🟡 Comparação offline aprovada / offline match | 23 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 32 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 81 |
-| ⚪ Sem pista neste índice / no lead in this index | 127 |
+| ⚪ Sem pista neste índice / no lead in this index | 126 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -236,7 +236,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `radio-i2c-rtc6226-qca.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `rdbg.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `reboot-mode.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `redriver.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `redriver.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/redriver-candidate.json) |
 | `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/repeater-candidate.json) |
 | `rmnet_aps.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

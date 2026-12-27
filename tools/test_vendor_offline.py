@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "redriver": ("redriver.c", ("usb_redriver_release_lanes", "usb_redriver_notify_connect", "usb_redriver_notify_disconnect", "usb_redriver_gadget_pullup_enter", "usb_redriver_gadget_pullup_exit", "usb_redriver_host_powercycle")),
     "repeater": ("repeater.c", ("usb_put_repeater",)),
     "swr_dlkm": ("soundwire.c", ("swr_read", "swr_write", "swr_bulk_write")),
     "adsp_loader_dlkm": ("adsp-loader.c", ("adsp_boot_store",)),

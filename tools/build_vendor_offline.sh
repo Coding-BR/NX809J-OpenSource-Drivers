@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ redriver) rel=redriver; config=CONFIG_USB_REDRIVER; prefix=../drivers/usb/redriver ;;
  repeater) rel=repeater; config=CONFIG_USB_REPEATER; prefix=../drivers/usb/repeater ;;
  swr_dlkm) rel=audio-kernel/soc; config=CONFIG_SOUNDWIRE ;;
  adsp_loader_dlkm) rel=audio-kernel/dsp; config=CONFIG_MSM_ADSP_LOADER ;;

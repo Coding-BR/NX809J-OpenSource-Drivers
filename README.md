@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Novo candidato USB offline.** `redriver` passou nas comparações selecionadas e na verificação de assinatura. [Reconstrução](docs/redriver-reconstruction.md).
+
 **Novo candidato USB offline.** `repeater` passou nas comparações selecionadas e na verificação de assinatura. [Reconstrução](docs/repeater-reconstruction.md).
 
 
@@ -105,6 +107,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline USB candidate.** `redriver` passed selected comparisons and signature verification. [Reconstruction](docs/redriver-reconstruction.md#english).
 
 **New offline USB candidate.** `repeater` passed selected comparisons and signature verification. [Reconstruction](docs/repeater-reconstruction.md#english).
 

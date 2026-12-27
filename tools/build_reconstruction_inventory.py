@@ -68,7 +68,7 @@ def main():
                      "source_lead": leads.get(key, ""), "trial": trials.get(key, "")})
     target = INV / "reconstruction-status.csv"
     with target.open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     counts = Counter(r["state"] for r in rows)
