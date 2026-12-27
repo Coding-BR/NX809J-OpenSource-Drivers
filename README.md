@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato QRTR offline.** `qrtr-smd` coincide em 6/6 funções e 23/23 CRCs de importação. Três CRCs do provedor continuam em revisão. Nada foi instalado. [Auditoria](docs/qrtr-smd-reconstruction.md).
+
 **Novo candidato EDAC offline.** `qcom_edac` passou em seis funções exatas e seis cenários simulados. A ABI do provedor LLCC permanece pendente. Nada foi instalado. [Auditoria](docs/qcom-edac-reconstruction.md).
 
 **Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` passou a coincidir em 14/14 funções com Clang 12833971. O `leds-qcom-lpg` tem bytes de desenrolamento diferentes, com regras semânticas verificadas posteriormente. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
@@ -283,6 +285,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline QRTR candidate.** `qrtr-smd` matches 6/6 functions and 23/23 import CRCs. Three provider CRCs remain under review. Nothing was installed. [Audit](docs/qrtr-smd-reconstruction.md#english).
 
 **New offline EDAC candidate.** `qcom_edac` matches six functions exactly and passes six simulated scenarios. The LLCC provider ABI remains pending. Nothing was installed. [Audit](docs/qcom-edac-reconstruction.md#english).
 

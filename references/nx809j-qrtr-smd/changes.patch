@@ -1,0 +1,18 @@
+--- upstream/smd.c
++++ candidate/smd.c
+@@ -8,7 +8,7 @@
+ #include <linux/module.h>
+ #include <linux/skbuff.h>
+ #include <linux/rpmsg.h>
+-#include <linux/rpmsg/qcom_glink.h>
++#include "qcom_glink_vendor.h"
+ #include <linux/of.h>
+ 
+ #include "qrtr.h"
+@@ -144,3 +144,6 @@
+ MODULE_ALIAS("rpmsg:IPCRTR");
+ MODULE_DESCRIPTION("Qualcomm IPC-Router SMD interface driver");
+ MODULE_LICENSE("GPL v2");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-qrtr-smd");

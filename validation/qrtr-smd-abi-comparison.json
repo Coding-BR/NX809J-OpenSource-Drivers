@@ -1,0 +1,33 @@
+{
+  "matching": 2,
+  "probe_symvers_sha256": "a27afd72b3a200bbfe6df9c97192bc8eea03139ba8f9ad1eeef6d22608cdd11f",
+  "scope": "Local public-header probe; provider ABI remains unverified.",
+  "stock_sha256": "ffb1f9aab9149a38b8a96c250b88c12dd92073aeedde66f6f80f222e5ba9db2c",
+  "symbols": {
+    "qcom_glink_is_wakeup": {
+      "match": true,
+      "probe": "0xeb5ed000",
+      "stock": "0xeb5ed000"
+    },
+    "qrtr_endpoint_post": {
+      "match": false,
+      "probe": "0x0f4c7b80",
+      "stock": "0x0acf70bf"
+    },
+    "qrtr_endpoint_register": {
+      "match": false,
+      "probe": "0xf6977bff",
+      "stock": "0x0af04991"
+    },
+    "qrtr_endpoint_unregister": {
+      "match": false,
+      "probe": "0x52c54a00",
+      "stock": "0xe9f01881"
+    },
+    "qrtr_print_wakeup_reason": {
+      "match": true,
+      "probe": "0xdd03cecf",
+      "stock": "0xdd03cecf"
+    }
+  }
+}
