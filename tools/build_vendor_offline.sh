@@ -10,6 +10,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
  snd_event_dlkm) rel=audio-kernel/soc; config=CONFIG_SND_EVENT ;;
+ hdmi_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_MSM_EXT_DISPLAY ;;
+ swr_dmic_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_SND_SOC_WCD939X ;;
  q6_pdr_dlkm) rel=audio-kernel/dsp; config=CONFIG_MSM_QDSP6_PDR ;;
  wcd939x_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd939x; config=CONFIG_SND_SOC_WCD939X_SLAVE ;;
  sync_fence) rel=mm-drivers/sync_fence/src; config=CONFIG_QCOM_SPEC_SYNC_MODULE ;;
@@ -34,13 +36,23 @@ own = {line.split()[1] for line in r.stdout.splitlines()}
 dest.write_text("\n".join(line for line in source.read_text().splitlines()
                          if len(line.split()) < 2 or line.split()[1] not in own) + "\n")
 PY
+extra=()
+if [[ $driver == hdmi_dlkm || $driver == swr_dmic_dlkm ]]; then
+ extra+=(-DCONFIG_MSM_CDC_PINCTRL=1)
+fi
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
- KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/$rel -D$config=1" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/$rel -D$config=1 ${extra[*]}" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$OUT/module/$driver.ko"
 python3 "$ROOT/tools/test_vendor_offline.py" "$driver" | tee "$OUT/host-test.txt"
-"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"
+compare_args=()
+if [[ -f "$ROOT/drivers/$driver/symbol-map.json" ]]; then
+ compare_args+=(--symbol-map "$ROOT/drivers/$driver/symbol-map.json")
+fi
+if [[ $driver == hdmi_dlkm ]]; then compare_args+=(--rodata-suffix-bytes 8); fi
+"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines \
+ "${compare_args[@]}" > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"
 modprobe --show-modversions "$STOCK" | sort > "$OUT/stock-versions.txt"
 modprobe --show-modversions "$CANDIDATE" | sort > "$OUT/candidate-versions.txt"

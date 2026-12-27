@@ -1,0 +1,291 @@
+[
+  {
+    "module": "pinctrl_lpi_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/pinctrl-lpi.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/soc/pinctrl-lpi.c",
+    "license": "GPL-2.0-only",
+    "sha256": "c51bdbbc9c69bc729ac4f1844027217945e2f1f0d1462b4c87e59566bd67246c",
+    "result": {
+      "status": "built",
+      "stock_functions": 30,
+      "matching_functions": 3,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "c51bdbbc9c69bc729ac4f1844027217945e2f1f0d1462b4c87e59566bd67246c"
+    }
+  },
+  {
+    "module": "audpkt_ion_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/msm_audio_ion.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/dsp/msm_audio_ion.c",
+    "license": "GPL-2.0-only",
+    "sha256": "3f090f0bbd58813c879fac496650724b1d7fc7effc9be2bf699326a676e7fe4c",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "'linux/msm_ion.h' file not found"
+      ]
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "3f090f0bbd58813c879fac496650724b1d7fc7effc9be2bf699326a676e7fe4c"
+    }
+  },
+  {
+    "module": "swr_haptics_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-haptics.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-haptics.c",
+    "license": "GPL-2.0-only",
+    "sha256": "cab57bbec9094e95aa5a76d9568a0f38c3fca71243240576294131d7342874f5",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "'linux/soc/qcom/battery_charger.h' file not found"
+      ],
+      "retry": "Built with a historical battery charger header and CONFIG_QTI_BATTERY_CHARGER. 19/21 stock functions matched; CRCs and normalized runtime differed."
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": false,
+      "sha256": "2f78eed623c4f7969090baba3284d0703ac042198524fb3d0faa39696c94a25c"
+    }
+  },
+  {
+    "module": "lpass_bt_swr_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c",
+    "license": "GPL-2.0-only",
+    "sha256": "2a4c140436d7ddc0cbf3ae630e6182c99f7c28ebf9fea8a5501f5adeee084655",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "unused function 'msm_cdc_pinctrl_set_wakeup_capable' [-Werror,-Wunused-function]"
+      ]
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": false,
+      "sha256": "2f96fb654732bef928baf7534cc7aebf0c22471149622690d2ba8d8c3f4a9a2a"
+    }
+  },
+  {
+    "module": "q6_notifier_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/audio_notifier.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/dsp/audio_notifier.c",
+    "license": "GPL-2.0-only",
+    "sha256": "8741bddd76bdf6fde1a9cf30770b840578cecc7f7c2ce4647007eafadf5f0499",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "incompatible pointer to integer conversion passing 'const char *' to parameter of type 'int' [-Wint-conversion]"
+      ],
+      "note": "The attempted composite also included dsp/audio_ssr.c."
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "8741bddd76bdf6fde1a9cf30770b840578cecc7f7c2ce4647007eafadf5f0499"
+    }
+  },
+  {
+    "module": "lpass_bt_swr_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c",
+    "license": "GPL-2.0-only",
+    "sha256": "2a4c140436d7ddc0cbf3ae630e6182c99f7c28ebf9fea8a5501f5adeee084655",
+    "result": {
+      "status": "built",
+      "stock_functions": 13,
+      "matching_functions": 8,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": false,
+      "sha256": "2f96fb654732bef928baf7534cc7aebf0c22471149622690d2ba8d8c3f4a9a2a"
+    }
+  },
+  {
+    "module": "qce50_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c",
+    "license": "GPL-2.0-only",
+    "sha256": "2fc5b22030f8763b54c877c07d129e22de2602ad692262c2c9e9d7d9ba7e8eaf",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "'soc/qcom/socinfo.h' file not found"
+      ],
+      "note": "Historical SPS header retry built with inferred declarations but only 37 of 59 stock functions matched. External SPS ABI unresolved; no accepted candidate.",
+      "retry": "Built with a historical SPS header and inferred declarations. 37/59 stock functions matched; ABI unresolved."
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "2fc5b22030f8763b54c877c07d129e22de2602ad692262c2c9e9d7d9ba7e8eaf"
+    }
+  },
+  {
+    "module": "qmi_helpers",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/soc/qcom/qmi_encdec.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": "prepared-kernel/drivers/soc/qcom/qmi_encdec.c",
+    "license": "GPL-2.0",
+    "sha256": "bb2d15fbe02506701b2f0ec1b3621ec7c13400260a1fcc527186f23ec5e1c9cf",
+    "result": {
+      "status": "built",
+      "stock_functions": 21,
+      "matching_functions": 14,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "bb2d15fbe02506701b2f0ec1b3621ec7c13400260a1fcc527186f23ec5e1c9cf"
+    }
+  },
+  {
+    "module": "qmi_helpers",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/soc/qcom/qmi_interface.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": "prepared-kernel/drivers/soc/qcom/qmi_interface.c",
+    "license": "GPL-2.0",
+    "sha256": "8d8e9cc53ff61a446b740697f56ab9929dcb2c3098b27c6b5d350ee802a98bac",
+    "result": {
+      "status": "built",
+      "stock_functions": 21,
+      "matching_functions": 14,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "8d8e9cc53ff61a446b740697f56ab9929dcb2c3098b27c6b5d350ee802a98bac"
+    }
+  },
+  {
+    "module": "qti-fixed-regulator",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/fixed.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": "prepared-kernel/drivers/regulator/fixed.c",
+    "license": "GPL-2.0-or-later",
+    "sha256": "3504ca45851de7348c06743ee7ae441288a049945f4020581a81459bcf443bcc",
+    "result": {
+      "status": "built",
+      "stock_functions": 9,
+      "matching_functions": 8,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "3504ca45851de7348c06743ee7ae441288a049945f4020581a81459bcf443bcc"
+    }
+  },
+  {
+    "module": "qrtr-mhi",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/net/qrtr/mhi.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": "prepared-kernel/net/qrtr/mhi.c",
+    "license": "GPL-2.0",
+    "sha256": "887525af6785c7cb04e3b40ff21d88314b3ae17636b8a9d142cb95098c5e6ff3",
+    "result": {
+      "status": "built",
+      "stock_functions": 9,
+      "matching_functions": 3,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "887525af6785c7cb04e3b40ff21d88314b3ae17636b8a9d142cb95098c5e6ff3"
+    }
+  },
+  {
+    "module": "zsmalloc",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/zsmalloc.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": "prepared-kernel/mm/zsmalloc.c",
+    "license": "No SPDX in first 1500 bytes; inspect copyright notice",
+    "sha256": "e69f9240fc50424cb6b36eaeada3eaf685520e1d69407113ac3a875b05cfc654",
+    "result": {
+      "status": "failed",
+      "errors": [
+        "cannot open /home/adrianojr59/Documents/Codex/2026-12-25/ok-entao-eu-quero-que-ele/nx809j-imem-magisk/.build/common-composite-review/zsmalloc/module/zsmalloc.o: No such file or dir"
+      ],
+      "note": "A wrapper fixed the circular Makefile dependency on retry. Modpost then reported duplicate built-in exports and unresolved Android tracepoints.",
+      "retry": "Failed at modpost after fixing the circular Makefile dependency. Duplicate built-in exports and unresolved Android tracepoints."
+    },
+    "usage": "review only",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "e69f9240fc50424cb6b36eaeada3eaf685520e1d69407113ac3a875b05cfc654"
+    }
+  },
+  {
+    "module": "qce50_dlkm",
+    "url": "https://android.googlesource.com/kernel/msm/+/d616c9a54122060c1d23b0de1302746b362dd4b2/include/linux/msm-sps.h",
+    "revision": "d616c9a54122060c1d23b0de1302746b362dd4b2",
+    "local_review_path": ".build/vendor-source-review/secure-builds/qce50-retry/headers/d616c9a54122060c1d23b0de1302746b362dd4b2/linux/msm-sps.h",
+    "license": "GPL-2.0 (see file notice)",
+    "sha256": "1b2300dca5426113b53446d5d581f20d83ac7fc1fe24957f4e335af91aea17f8",
+    "usage": "historical SPS header review only; no accepted ABI"
+  },
+  {
+    "module": "qce50_dlkm",
+    "url": "https://android.googlesource.com/kernel/msm/+/39678c35b29436c507bb5b5082a86cb583da1584/include/linux/msm-sps.h",
+    "revision": "39678c35b29436c507bb5b5082a86cb583da1584",
+    "local_review_path": ".build/vendor-source-review/secure-builds/qce50-retry/headers/39678c35b29436c507bb5b5082a86cb583da1584/linux/msm-sps.h",
+    "license": "GPL-2.0 (see file notice)",
+    "sha256": "6b27eb7a8e83ed8966e77791fc579a6229fd2a6e3e73380f3066b1b20663daa9",
+    "usage": "historical SPS header review only; no accepted ABI"
+  },
+  {
+    "module": "qce50_dlkm",
+    "url": "https://android.googlesource.com/kernel/msm/+/7f13b6cc685e859739d2a20603cc8280aa27f84a/include/linux/msm-sps.h",
+    "revision": "7f13b6cc685e859739d2a20603cc8280aa27f84a",
+    "local_review_path": ".build/vendor-source-review/secure-builds/qce50-retry/headers/7f13b6cc685e859739d2a20603cc8280aa27f84a/linux/msm-sps.h",
+    "license": "GPL-2.0 (see file notice)",
+    "sha256": "490ae9b03e5e39512e42f66260c9582160b2e6f8ca2ad800e08dbbe109726b12",
+    "usage": "historical SPS header review only; no accepted ABI"
+  },
+  {
+    "module": "swr_haptics_dlkm",
+    "url": "https://github.com/LineageOS/android_kernel_qcom_sm8550/blob/728aeb6d971b5935f39f01952da181c9ede66c37/include/linux/soc/qcom/battery_charger.h",
+    "revision": "728aeb6d971b5935f39f01952da181c9ede66c37",
+    "local_review_path": ".build/swr-haptics-retry/headers/linux/soc/qcom/battery_charger.h",
+    "license": "GPL-2.0-only",
+    "sha256": "18ebabd0a46e0660430154014ba3ca32949196294a7a96b6dd8c4531d069cc37",
+    "usage": "Historical header for exploratory build only; no accepted candidate"
+  },
+  {
+    "module": "q6_notifier_dlkm",
+    "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/audio_ssr.c",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "local_review_path": ".build/vendor-source-review/vendor/qcom/opensource/audio-kernel/dsp/audio_ssr.c",
+    "license": "GPL-2.0-only",
+    "sha256": "7eb74b5a65e7d753f443d418f75659c7690cbc246d9bcbfa66f9c83e657199e5",
+    "usage": "Additional object in failed exploratory build",
+    "public_comparison": {
+      "byte_identical": true,
+      "sha256": "7eb74b5a65e7d753f443d418f75659c7690cbc246d9bcbfa66f9c83e657199e5"
+    }
+  }
+]

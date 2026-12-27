@@ -81,6 +81,10 @@ def main():
         "PASS: 4 simulated sound event lookup checks",
         "PASS: 5 simulated audio PDR checks",
         "PASS: 4 simulated WCD939x notification checks",
+        "PASS: 2 simulated HDMI control metadata checks",
+        "PASS: 5 simulated SWR DMIC control checks",
+        "PASS: 17 simulated QCrypto byte conversion checks",
+        "PASS: 3 simulated QRNG control checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

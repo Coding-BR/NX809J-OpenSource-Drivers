@@ -8,6 +8,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "hdmi_dlkm": ("msm_hdmi_codec_rx.c", ("msm_ext_disp_device_ctl_info",)),
+    "swr_dmic_dlkm": ("swr-dmic.c", ("swr_dmic_tx_master_port_get",)),
+    "qcrypto-msm_dlkm": ("qcrypto.c", ("_byte_stream_to_words", "_words_to_byte_stream")),
+    "qrng_dlkm": ("msm_rng.c", ("msm_rng_read", "qrng_reset")),
     "snd_event_dlkm": ("snd_event.c", ("find_snd_event_client",)),
     "q6_pdr_dlkm": ("audio_pdr.c", ("audio_pdr_service_register", "audio_pdr_service_deregister")),
     "wcd939x_slave_dlkm": ("wcd939x-slave.c", ("wcd939x_slave_register_notify",)),

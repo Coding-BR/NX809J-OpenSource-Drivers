@@ -4,6 +4,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `hdmi_dlkm` | 🟡 Offline, 24/24 CRCs e 16/16 funções / Offline | [Fornecedor / Vendor](../references/coding-br-hdmi/SOURCE.md) · [Código](../drivers/hdmi_dlkm/) | [Auditoria](hdmi-dlkm-reconstruction.md) |
+| `swr_dmic_dlkm` | 🟡 Offline, 43/43 CRCs e 15/15 funções / Offline | [Fornecedor / Vendor](../references/coding-br-swr-dmic/SOURCE.md) · [Código](../drivers/swr_dmic_dlkm/) | [Auditoria](swr-dmic-dlkm-reconstruction.md) |
+| `qcrypto-msm_dlkm` | 🟡 Offline, 89/89 CRCs e 130/130 funções / Offline | [Fornecedor / Vendor](../references/coding-br-qcrypto/SOURCE.md) · [Código](../drivers/qcrypto-msm_dlkm/) | [Auditoria](qcrypto-msm-dlkm-reconstruction.md) |
+| `qrng_dlkm` | 🟡 Offline, 44/44 CRCs e 13/13 funções / Offline | [Fornecedor / Vendor](../references/coding-br-qrng/SOURCE.md) · [Código](../drivers/qrng_dlkm/) | [Auditoria](qrng-dlkm-reconstruction.md) |
 | `snd_event_dlkm` | 🟡 Offline, 13/13 CRCs e 8/8 funções / Offline | [Fornecedor / Vendor](../references/coding-br-snd-event/SOURCE.md) · [Código](../drivers/snd_event_dlkm/) | [Auditoria](snd-event-dlkm-reconstruction.md) |
 | `q6_pdr_dlkm` | 🟡 Offline, 5/5 CRCs e 4/4 funções / Offline | [Fornecedor / Vendor](../references/coding-br-q6-pdr/SOURCE.md) · [Código](../drivers/q6_pdr_dlkm/) | [Auditoria](q6-pdr-dlkm-reconstruction.md) |
 | `wcd939x_slave_dlkm` | 🟡 Offline, 29/29 CRCs e 14/14 funções / Offline | [Fornecedor / Vendor](../references/coding-br-wcd939x-slave/SOURCE.md) · [Código](../drivers/wcd939x_slave_dlkm/) | [Auditoria](wcd939x-slave-dlkm-reconstruction.md) |

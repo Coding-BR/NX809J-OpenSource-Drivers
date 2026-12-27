@@ -4,6 +4,13 @@
 
 ## Painel do projeto
 
+[Revisão adicional de fontes e tentativas](references/nx809j-additional-review/SOURCE.md).
+
+**Dois novos candidatos de áudio offline.** `hdmi_dlkm` e `swr_dmic_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [HDMI](docs/hdmi-dlkm-reconstruction.md) · [SWR DMIC](docs/swr-dmic-dlkm-reconstruction.md).
+
+
+**Dois novos candidatos Qualcomm offline.** `qcrypto-msm_dlkm` e `qrng_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. O hardware permanece sem teste. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md) · [QRNG](docs/qrng-dlkm-reconstruction.md).
+
 **Três novos candidatos de áudio offline.** `snd_event_dlkm`, `q6_pdr_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
 
 **Mais três candidatos offline do fornecedor.** `sync_fence`, `sdca_registers_dlkm` e `smartpa_stat_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Sync](docs/sync-fence-reconstruction.md) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md) · [Pesquisa](references/nx809j-vendor-build-review/SOURCE.md).
@@ -87,6 +94,13 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+[Additional source and attempt review](references/nx809j-additional-review/SOURCE.md).
+
+**Two new offline audio candidates.** `hdmi_dlkm` and `swr_dmic_dlkm` passed selected comparisons and signature verification. Neither was installed. [HDMI](docs/hdmi-dlkm-reconstruction.md#english) · [SWR DMIC](docs/swr-dmic-dlkm-reconstruction.md#english).
+
+
+**Two new offline Qualcomm candidates.** `qcrypto-msm_dlkm` and `qrng_dlkm` passed selected comparisons and signature verification. Hardware remains untested. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md#english) · [QRNG](docs/qrng-dlkm-reconstruction.md#english).
 
 **Three new offline audio candidates.** `snd_event_dlkm`, `q6_pdr_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
 

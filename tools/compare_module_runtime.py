@@ -115,13 +115,18 @@ def compare_named_objects(stock, candidate, section, aliases=None, prefix_bytes=
     try:
         first = named_objects(stock, section, prefix_bytes=prefix_bytes, suffix_bytes=suffix_bytes)
         second = named_objects(candidate, section, aliases, prefix_bytes, suffix_bytes)
-        return {"match": first == second, "objects": len(first["objects"]) if first else 0}
+        same = (first is None and second is None) or bool(first and second and
+                all(first[k] == second[k] for k in ("objects", "prefix", "suffix")))
+        return {"match": same, "objects": len(first["objects"]) if first else 0,
+                "zero_padding_bytes": [first["padding_size"] if first else 0,
+                                       second["padding_size"] if second else 0]}
     except ValueError as exc:
         return {"match": False, "reason": str(exc)}
 
-def compare_codetag_lines(stock, candidate):
+def compare_codetag_lines(stock, candidate, aliases=None):
     """Compare 64-bit alloc tags while reporting source-line differences."""
-    def tags(path):
+    aliases = aliases or {}
+    def tags(path, symbol_aliases):
         with open(path, "rb") as f:
             elf = ELFFile(f)
             section = elf.get_section_by_name(".codetag.alloc_tags")
@@ -135,18 +140,21 @@ def compare_codetag_lines(stock, candidate):
                 start, size = sym["st_value"], sym["st_size"]
                 if size != 40 or not re.search(r"\._alloc_tag(?:\.\d+)?$", sym.name):
                     raise ValueError("Unexpected allocation tag layout")
-                if start + size > len(data) or any(covered[start:start + size]) or sym.name in result:
+                if start + size > len(data) or any(covered[start:start + size]):
                     raise ValueError("Overlapping allocation tags")
                 item = bytearray(data[start:start + size])
                 line = struct.unpack_from("<I", item, 4)[0]
                 item[4:8] = b"\0" * 4
-                result[sym.name] = (bytes(item).hex(), line)
+                name = symbol_aliases.get(sym.name, sym.name)
+                if name in result:
+                    raise ValueError("Duplicate allocation tag alias")
+                result[name] = (bytes(item).hex(), line)
                 covered[start:start + size] = b"\1" * size
             if any(value for i, value in enumerate(data) if not covered[i]):
                 raise ValueError("Unidentified allocation tag bytes")
             return result
     try:
-        a, b = tags(stock), tags(candidate)
+        a, b = tags(stock, {}), tags(candidate, aliases)
         same = a.keys() == b.keys() and all(a[k][0] == b[k][0] for k in a)
         return {"match": same, "line_differences": [
             {"symbol": k, "stock": a[k][1], "candidate": b[k][1]}
@@ -177,7 +185,7 @@ def main():
     rodata = compare_named_objects(a.stock, a.candidate, ".rodata", aliases,
                                    a.rodata_prefix_bytes, a.rodata_suffix_bytes)
     data = compare_named_objects(a.stock, a.candidate, ".data", aliases) if a.symbol_map else {"match": False}
-    tags = compare_codetag_lines(a.stock, a.candidate) if a.codetag_lines else {"match": False}
+    tags = compare_codetag_lines(a.stock, a.candidate, aliases) if a.codetag_lines else {"match": False}
     normalized = (all(x["match"] for x in result.values()) and
                   all(match for name, match in contents.items() if name != ".rodata" and
                       not (name == ".data" and data["match"]) and
