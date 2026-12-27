@@ -1,0 +1,54 @@
+--- a/mhi.c
++++ b/mhi.c
+@@ -91,10 +91,11 @@
+ 	int rc;
+ 
+ 	do {
+-		reinit_completion(&qdev->ringfull);
+ 		rc = __qcom_mhi_qrtr_send(ep, skb);
+-		if (rc == -EAGAIN)
++		if (rc == -EAGAIN) {
++			reinit_completion(&qdev->ringfull);
+ 			wait_for_completion(&qdev->ringfull);
++		}
+ 	} while (rc == -EAGAIN);
+ 
+ 	return rc;
+@@ -182,6 +183,22 @@
+ };
+ MODULE_DEVICE_TABLE(mhi, qcom_mhi_qrtr_id_table);
+ 
++/* The NX809J module's system sleep callbacks return zero. */
++static int __maybe_unused qcom_mhi_qrtr_pm_suspend_late(struct device *dev)
++{
++	return 0;
++}
++
++static int __maybe_unused qcom_mhi_qrtr_pm_resume_early(struct device *dev)
++{
++	return 0;
++}
++
++static const struct dev_pm_ops qcom_mhi_qrtr_pm_ops = {
++	SET_LATE_SYSTEM_SLEEP_PM_OPS(qcom_mhi_qrtr_pm_suspend_late,
++				     qcom_mhi_qrtr_pm_resume_early)
++};
++
+ static struct mhi_driver qcom_mhi_qrtr_driver = {
+ 	.probe = qcom_mhi_qrtr_probe,
+ 	.remove = qcom_mhi_qrtr_remove,
+@@ -190,6 +207,7 @@
+ 	.id_table = qcom_mhi_qrtr_id_table,
+ 	.driver = {
+ 		.name = "qcom_mhi_qrtr",
++		.pm = &qcom_mhi_qrtr_pm_ops,
+ 	},
+ };
+ 
+@@ -199,3 +217,6 @@
+ MODULE_AUTHOR("Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>");
+ MODULE_DESCRIPTION("Qualcomm IPC-Router MHI interface driver");
+ MODULE_LICENSE("GPL v2");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-qrtr-mhi");

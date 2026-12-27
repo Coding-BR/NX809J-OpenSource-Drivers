@@ -1,0 +1,448 @@
+{
+  "stock_sha256": "563d39285cae3b99dedd55835b111da1f1516d4ed4ff5897c2ca9f515c1c4314",
+  "candidate_sha256": "201694c301aff09260c7991258ae35fb5f62c1196816247300bdc3b8e8b87291",
+  "match": true,
+  "case_count": 13,
+  "cases": [
+    {
+      "case": "send_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "send_retry",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ],
+          [
+            "wait_for_completion",
+            true,
+            0
+          ],
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ],
+          [
+            "wait_for_completion",
+            true,
+            0
+          ],
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "send_interrupted",
+      "match": true,
+      "stock": {
+        "return": -4,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -4,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "send_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "pull_error",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "__pskb_pull_tail",
+            true,
+            32
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "__pskb_pull_tail",
+            true,
+            32
+          ],
+          [
+            "sk_skb_reason_drop",
+            true,
+            true,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "pull_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "__pskb_pull_tail",
+            true,
+            32
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "wait_for_completion_interruptible",
+            true
+          ],
+          [
+            "__pskb_pull_tail",
+            true,
+            32
+          ],
+          [
+            "mhi_queue_skb",
+            true,
+            1,
+            true,
+            128,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dl_ok",
+      "match": true,
+      "stock": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_post",
+            true,
+            true,
+            64
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_post",
+            true,
+            true,
+            64
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dl_invalid",
+      "match": true,
+      "stock": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_post",
+            true,
+            true,
+            64
+          ],
+          [
+            "_dev_err"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_post",
+            true,
+            true,
+            64
+          ],
+          [
+            "_dev_err"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dl_reset",
+      "match": true,
+      "stock": {
+        "return": null,
+        "events": []
+      },
+      "candidate": {
+        "return": null,
+        "events": []
+      }
+    },
+    {
+      "case": "ul",
+      "match": true,
+      "stock": {
+        "return": null,
+        "events": [
+          [
+            "consume_skb",
+            true
+          ],
+          [
+            "complete_all",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "events": [
+          [
+            "consume_skb",
+            true
+          ],
+          [
+            "complete_all",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "remove",
+      "match": true,
+      "stock": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_unregister",
+            true
+          ],
+          [
+            "mhi_unprepare_from_transfer",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "events": [
+          [
+            "qrtr_endpoint_unregister",
+            true
+          ],
+          [
+            "mhi_unprepare_from_transfer",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "suspend",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "resume",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "events": []
+      }
+    }
+  ]
+}
