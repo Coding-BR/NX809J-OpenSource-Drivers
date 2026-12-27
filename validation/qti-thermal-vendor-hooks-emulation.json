@@ -1,0 +1,145 @@
+{
+  "stock_sha256": "b366e814ffa29fd42323a5331ff73e57fc07ff373e732b26b6aae3820d0f0016",
+  "candidate_sha256": "20d724ea3186101851e79fe4d2bf637acf315b74cf1e4dbba5144a277c7b0dd9",
+  "match": true,
+  "cases": [
+    {
+      "function": "qti_thermal_pm_notify",
+      "input": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      }
+    },
+    {
+      "function": "qti_thermal_pm_notify",
+      "input": 1,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      }
+    },
+    {
+      "function": "qti_thermal_pm_notify",
+      "input": 4294967295,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "value": 1,
+        "events": []
+      }
+    },
+    {
+      "function": "init_module",
+      "input": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_register",
+            true,
+            true,
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_register",
+            true,
+            true,
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "function": "init_module",
+      "input": -12,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_register",
+            true,
+            true,
+            true
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_register",
+            true,
+            true,
+            true
+          ],
+          [
+            "_printk"
+          ]
+        ]
+      }
+    },
+    {
+      "function": "cleanup_module",
+      "input": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_unregister",
+            true,
+            true,
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "value": 0,
+        "events": [
+          [
+            "tracepoint_probe_unregister",
+            true,
+            true,
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}

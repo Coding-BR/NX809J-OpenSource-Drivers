@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato térmico offline.** [qti_thermal_vendor_hooks](docs/qti-thermal-vendor-hooks-reconstruction.md) coincide em 3/3 funções e 5/5 CRCs. Seis cenários emulados passaram. Nada foi instalado.
+
 **Novo candidato PIL offline.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md) coincide em 5/5 funções, 17/17 CRCs de importação e duas exportações. A ordem das strings difere. Nada foi instalado.
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
@@ -291,6 +293,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline thermal candidate.** [qti_thermal_vendor_hooks](docs/qti-thermal-vendor-hooks-reconstruction.md#english) matches 3/3 functions and 5/5 CRCs. Six emulated cases passed. Nothing was installed.
 
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 

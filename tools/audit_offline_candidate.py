@@ -148,6 +148,7 @@ def main():
         "PASS: 5 simulated SWR DMIC control checks",
         "PASS: 17 simulated QCrypto byte conversion checks",
         "PASS: 3 simulated QRNG control checks",
+        "PASS: 6 simulated thermal hook checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
