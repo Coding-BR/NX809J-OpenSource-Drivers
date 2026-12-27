@@ -28,6 +28,7 @@ class Touch:
     services = SERVICES
     extra_data = ()
     extra_sections = ()
+    stub_stride = 4
 
     def __init__(self, path):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
@@ -73,7 +74,7 @@ class Touch:
                     if sym.name == 'jiffies':
                         target = TICKS
                     elif sym.name in self.services:
-                        target = STUB + 4 * len(self.stubs)
+                        target = STUB + self.stub_stride * len(self.stubs)
                         self.stubs[target] = sym.name
                     else:
                         target = bases[sym['st_shndx']] + sym['st_value'] + rel['r_addend']
@@ -91,7 +92,7 @@ class Touch:
                     else:
                         raise ValueError(f'Unsupported relocation {kind}')
                     uc.mem_write(pc, struct.pack('<I', word))
-        uc.mem_write(STUB, struct.pack('<I', 0xd65f03c0) * len(self.stubs))
+        uc.mem_write(STUB, struct.pack('<I', 0xd65f03c0) * (self.stub_stride // 4 * len(self.stubs)))
         uc.hook_add(UC_HOOK_CODE, self.service, begin=STUB, end=STUB + 4095)
 
     def service(self, uc, pc, size, ctx):

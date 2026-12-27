@@ -82,3 +82,7 @@ Control and reset calls were compared with the stock ELF in the linked ioctl and
 O [envio de comandos](../../validation/zte-tpd-tcm-command.json) foi comparado com o ELF original usando transporte e cópia de buffer simulados. A assinatura do callback foi obtida da interface identificada no módulo original.
 
 The linked command tests compare the stock ELF with simulated transport and buffer copy. The callback type follows the interface identified in the stock module.
+
+O [processamento da fila](../../validation/zte-tpd-reports.json) foi comparado com o ELF original em 17.712 casos com serviços simulados. O [controle anterior](../../validation/zte-tpd-reports-before.json) registra a interrupção da emulação na verificação KCFI do callback de IRQ.
+
+The linked FIFO tests compare the stock ELF in 17,712 cases with simulated services. The prior candidate stopped at the IRQ callback KCFI check.

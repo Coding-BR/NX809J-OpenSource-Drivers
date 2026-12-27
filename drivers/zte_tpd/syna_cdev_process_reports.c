@@ -28,7 +28,6 @@ int syna_cdev_process_reports(unsigned char a1, const unsigned char *payload,
   __int64 *v32; // x1
   unsigned int v33; // w9
   unsigned int v34; // w8
-  _DWORD *v35; // x8
   __int64 v36; // x0
   int v37; // w20
   unsigned int v38; // w23
@@ -244,13 +243,10 @@ LABEL_48:
             *((_DWORD *)a4 + 316) = v33;
             if ( v34 < v33 )
             {
-              v35 = (_DWORD *)v5[8];
-              if ( v35 )
-              {
-                if ( *(v35 - 1) != 875454897 )
-                  __break(0x8228u);
-                ((void (__fastcall *)(_QWORD *, _QWORD))v35)(v5 + 1, 0);
-              }
+              struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v5;
+
+              if ( hw_if->tcm_platform.enable_irq )
+                hw_if->tcm_platform.enable_irq(&hw_if->tcm_platform, false);
             }
             mutex_unlock(&qword_316D0);
             v36 = _wake_up(a4 + 161, 1, 1, 0);
