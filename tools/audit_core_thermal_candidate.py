@@ -11,7 +11,7 @@ from compare_ledtrig_functions import inspect as functions
 from compare_module_runtime import compare_codetag_lines, compare_contents, inspect as relocations
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("--module", choices=("coresight-tgu", "coresight-tpda", "qcom-spmi-temp-alarm"), required=True)
+p.add_argument("--module", choices=("coresight-tgu", "coresight-tpda", "bcl_soc", "qcom-spmi-temp-alarm"), required=True)
 p.add_argument("--stock", type=Path, required=True)
 p.add_argument("--candidate", type=Path, required=True)
 p.add_argument("--provider", type=Path, action="append", default=[])
@@ -42,7 +42,8 @@ checks = dict(providers=deps == providers.keys(), imports=sv == cv, exports=expo
               export_sections=all(se[n] == ce[n] for n in EXPORT_SECTIONS), metadata=all(metadata.values()),
               vermagic_suffix=sm.partition(" ")[2] == cm.partition(" ")[2])
 passed = all(checks.values())
-paths = {"coresight-tpda": "drivers/hwtracing/coresight/coresight-tpda.c",
+paths = {"bcl_soc": "drivers/thermal/qcom/bcl_soc.c",
+         "coresight-tpda": "drivers/hwtracing/coresight/coresight-tpda.c",
          "coresight-tgu": "drivers/hwtracing/coresight/coresight-tgu.c",
          "qcom-spmi-temp-alarm": "drivers/thermal/qcom/qcom-spmi-temp-alarm.c"}
 report = dict(status="OFFLINE_RUNTIME_MATCH" if passed else "REVIEW_REQUIRED",

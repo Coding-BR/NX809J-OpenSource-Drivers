@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 119 |
+| 🟡 Comparação offline aprovada / offline match | 120 |
 | 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 29 |
-| 🔴 Build exploratório falhou / exploratory build failed | 57 |
+| 🔴 Build exploratório falhou / exploratory build failed | 56 |
 | 🔎 Pista de fonte / source lead | 44 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -31,7 +31,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `awp1921.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `bam_dma.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `bcl_pmic5.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `bcl_soc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `bcl_soc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/bcl-soc-candidate.json) |
 | `boot_stats.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `bt_fm_swr.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `btfm_slim_codec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btfm-slim-codec-candidate.json) |

@@ -13,6 +13,7 @@ case "$MODULE" in
  coresight-tpda) DIR=coresight_tpda; : "${PROVIDER:?Set original coresight.ko}" ;;
  coresight-tgu) DIR=coresight_tgu; : "${PROVIDER:?Set original coresight.ko}" ;;
  qcom-spmi-temp-alarm) DIR=qcom_spmi_temp_alarm ;;
+ bcl_soc) DIR=bcl_soc ;;
  *) echo "Unknown module" >&2; exit 1 ;;
 esac
 [[ ! -e "$OUT" ]] || { echo "OUT already exists" >&2; exit 1; }

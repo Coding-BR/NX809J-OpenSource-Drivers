@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**BCL SoC offline.** [bcl_soc](docs/bcl-soc-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
+
 **CoreSight TPDA offline.** [coresight-tpda](docs/core-thermal-reconstruction.md) coincide em 29/29 funções e 34/34 CRCs. Nada foi instalado.
 
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
@@ -253,6 +255,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**BCL SoC offline match.** [bcl_soc](docs/bcl-soc-reconstruction.md#english) matches 10/10 functions and 20/20 CRCs after adapting the thermal header. Nothing was installed.
 
 **CoreSight TPDA offline match.** [coresight-tpda](docs/core-thermal-reconstruction.md#english) matches 29/29 functions and 34/34 CRCs. Nothing was installed.
 
