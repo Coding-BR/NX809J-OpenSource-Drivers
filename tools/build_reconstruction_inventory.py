@@ -29,6 +29,11 @@ def main():
             if "🟢 Coding-BR · ativo / live" in line
             and (m := re.search(r"^\| \[([^\]]+)\]", line))}
     audits = {}
+    trial_reports = {}
+    for path in sorted(VAL.glob("*-trial.json")):
+        obj = read_json(path)
+        if obj.get("status") == "REVIEW_REQUIRED" and obj.get("stock_sha256"):
+            trial_reports[obj["stock_sha256"]] = path.relative_to(ROOT).as_posix()
     priority = {"OFFLINE_RUNTIME_MATCH": 3, "OFFLINE_MATCH_ABI_REVIEW": 2, "OFFLINE_SCOPED_MATCH": 1}
     for path in sorted(VAL.glob("*candidate.json")):
         obj = read_json(path)
@@ -107,6 +112,8 @@ def main():
                 evidence = round_review
             if key in tree_trials and key not in round_trials and key not in sm8850_trials and key not in extra_trials:
                 evidence = "references/nx809j-public-tree-review/trials.json"
+        if item["sha256"] in trial_reports:
+            state, evidence = "trial_partial", trial_reports[item["sha256"]]
         if item["sha256"] in audits:
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",

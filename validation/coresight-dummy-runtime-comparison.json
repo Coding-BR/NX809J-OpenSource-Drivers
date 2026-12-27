@@ -1,0 +1,739 @@
+{
+  "stock_sha256": "fa1180942b07c60ab039d50ed0d74cd77a26816294d16e30734593d2d5e0db12",
+  "candidate_sha256": "c4db353cab507a9d09a8739a7dc314de054be7d6b71cc3c35e1309a3a1deaa6d",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "objects": 5,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": true,
+    "objects": 7,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "qmi_assign_dummy_source_atid._alloc_tag",
+        "stock": 73,
+        "candidate": 74
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": false,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 67,
+      "candidate_count": 69,
+      "stock_only": [
+        [
+          "dummy_probe+100",
+          283,
+          "devm_kmalloc+0"
+        ],
+        [
+          "dummy_probe+120",
+          283,
+          "coresight_register+0"
+        ],
+        [
+          "dummy_probe+168",
+          283,
+          "pm_runtime_enable+0"
+        ],
+        [
+          "dummy_probe+16c",
+          275,
+          "string:61726d2c636f726573696768742d64756d6d792d736f75726365"
+        ],
+        [
+          "dummy_probe+170",
+          277,
+          "string:61726d2c636f726573696768742d64756d6d792d736f75726365"
+        ],
+        [
+          "dummy_probe+178",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+184",
+          275,
+          "string:61746964"
+        ],
+        [
+          "dummy_probe+188",
+          277,
+          "string:61746964"
+        ],
+        [
+          "dummy_probe+19c",
+          283,
+          "of_property_read_variable_u32_array+0"
+        ],
+        [
+          "dummy_probe+1c0",
+          275,
+          "string:4465766963652074797065206e6f74207365740a"
+        ],
+        [
+          "dummy_probe+1c4",
+          277,
+          "string:4465766963652074797065206e6f74207365740a"
+        ],
+        [
+          "dummy_probe+1cc",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_probe+1d8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "dummy_probe+58",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+60",
+          275,
+          "source_devs+0"
+        ],
+        [
+          "dummy_probe+64",
+          277,
+          "source_devs+0"
+        ],
+        [
+          "dummy_probe+6c",
+          283,
+          "coresight_alloc_device_name+0"
+        ],
+        [
+          "dummy_probe+80",
+          275,
+          "dummy_source_cs_ops+0"
+        ],
+        [
+          "dummy_probe+84",
+          277,
+          "dummy_source_cs_ops+0"
+        ],
+        [
+          "dummy_probe+90",
+          275,
+          "dummy_source_attr_grps+0"
+        ],
+        [
+          "dummy_probe+94",
+          277,
+          "dummy_source_attr_grps+0"
+        ],
+        [
+          "dummy_probe+a0",
+          275,
+          "string:61726d2c636f726573696768742d64756d6d792d73696e6b"
+        ],
+        [
+          "dummy_probe+a4",
+          277,
+          "string:61726d2c636f726573696768742d64756d6d792d73696e6b"
+        ],
+        [
+          "dummy_probe+ac",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+b4",
+          275,
+          "sink_devs+0"
+        ],
+        [
+          "dummy_probe+b8",
+          277,
+          "sink_devs+0"
+        ],
+        [
+          "dummy_probe+c0",
+          283,
+          "coresight_alloc_device_name+0"
+        ],
+        [
+          "dummy_probe+d4",
+          275,
+          "dummy_sink_cs_ops+0"
+        ],
+        [
+          "dummy_probe+d8",
+          277,
+          "dummy_sink_cs_ops+0"
+        ],
+        [
+          "dummy_probe+e4",
+          283,
+          "coresight_get_platform_data+0"
+        ],
+        [
+          "dummy_source_enable+11c",
+          275,
+          "string:74726163652d6e616d65"
+        ],
+        [
+          "dummy_source_enable+120",
+          277,
+          "string:74726163652d6e616d65"
+        ],
+        [
+          "dummy_source_enable+130",
+          283,
+          "of_property_read_string+0"
+        ],
+        [
+          "dummy_source_enable+13c",
+          275,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+148",
+          286,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+14c",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "dummy_source_enable+164",
+          283,
+          "strnlen+0"
+        ],
+        [
+          "dummy_source_enable+188",
+          283,
+          "sized_strscpy+0"
+        ],
+        [
+          "dummy_source_enable+1a8",
+          283,
+          "coresight_qmi_assign_atid+0"
+        ],
+        [
+          "dummy_source_enable+1c4",
+          283,
+          "coresight_csr_set_etr_atid+0"
+        ],
+        [
+          "dummy_source_enable+214",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "dummy_source_enable+224",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "dummy_source_enable+230",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "dummy_source_enable+234",
+          275,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+240",
+          286,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+244",
+          275,
+          "qmi_assign_dummy_source_atid._alloc_tag+0"
+        ],
+        [
+          "dummy_source_enable+248",
+          277,
+          "qmi_assign_dummy_source_atid._alloc_tag+0"
+        ],
+        [
+          "dummy_source_enable+258",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "dummy_source_enable+270",
+          283,
+          "coresight_trace_id_put_system_id+0"
+        ],
+        [
+          "dummy_source_enable+27c",
+          275,
+          "string:41737369676e2064756d6d7920736f757263652061746964206661696c0a"
+        ],
+        [
+          "dummy_source_enable+280",
+          277,
+          "string:41737369676e2064756d6d7920736f757263652061746964206661696c0a"
+        ],
+        [
+          "dummy_source_enable+288",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_source_enable+8c",
+          283,
+          "coresight_trace_id_reserve_id+0"
+        ],
+        [
+          "dummy_source_enable+9c",
+          275,
+          "string:5265736572766520617469643a202564206661696c0a"
+        ],
+        [
+          "dummy_source_enable+a0",
+          277,
+          "string:5265736572766520617469643a202564206661696c0a"
+        ],
+        [
+          "dummy_source_enable+b4",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_source_enable+c0",
+          283,
+          "coresight_trace_id_get_system_id+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "dummy_probe+104",
+          283,
+          "devm_kmalloc+0"
+        ],
+        [
+          "dummy_probe+124",
+          283,
+          "coresight_register+0"
+        ],
+        [
+          "dummy_probe+16c",
+          283,
+          "pm_runtime_enable+0"
+        ],
+        [
+          "dummy_probe+170",
+          275,
+          "string:61726d2c636f726573696768742d64756d6d792d736f75726365"
+        ],
+        [
+          "dummy_probe+174",
+          277,
+          "string:61726d2c636f726573696768742d64756d6d792d736f75726365"
+        ],
+        [
+          "dummy_probe+17c",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+188",
+          275,
+          "string:61746964"
+        ],
+        [
+          "dummy_probe+18c",
+          277,
+          "string:61746964"
+        ],
+        [
+          "dummy_probe+1a0",
+          283,
+          "of_property_read_variable_u32_array+0"
+        ],
+        [
+          "dummy_probe+1c4",
+          275,
+          "string:4465766963652074797065206e6f74207365740a"
+        ],
+        [
+          "dummy_probe+1c8",
+          277,
+          "string:4465766963652074797065206e6f74207365740a"
+        ],
+        [
+          "dummy_probe+1d0",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_probe+1dc",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "dummy_probe+5c",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+64",
+          275,
+          "source_devs+0"
+        ],
+        [
+          "dummy_probe+68",
+          277,
+          "source_devs+0"
+        ],
+        [
+          "dummy_probe+70",
+          283,
+          "coresight_alloc_device_name+0"
+        ],
+        [
+          "dummy_probe+84",
+          275,
+          "dummy_source_cs_ops+0"
+        ],
+        [
+          "dummy_probe+88",
+          277,
+          "dummy_source_cs_ops+0"
+        ],
+        [
+          "dummy_probe+94",
+          275,
+          "dummy_source_attr_grps+0"
+        ],
+        [
+          "dummy_probe+98",
+          277,
+          "dummy_source_attr_grps+0"
+        ],
+        [
+          "dummy_probe+a4",
+          275,
+          "string:61726d2c636f726573696768742d64756d6d792d73696e6b"
+        ],
+        [
+          "dummy_probe+a8",
+          277,
+          "string:61726d2c636f726573696768742d64756d6d792d73696e6b"
+        ],
+        [
+          "dummy_probe+b0",
+          283,
+          "of_device_is_compatible+0"
+        ],
+        [
+          "dummy_probe+b8",
+          275,
+          "sink_devs+0"
+        ],
+        [
+          "dummy_probe+bc",
+          277,
+          "sink_devs+0"
+        ],
+        [
+          "dummy_probe+c4",
+          283,
+          "coresight_alloc_device_name+0"
+        ],
+        [
+          "dummy_probe+d8",
+          275,
+          "dummy_sink_cs_ops+0"
+        ],
+        [
+          "dummy_probe+dc",
+          277,
+          "dummy_sink_cs_ops+0"
+        ],
+        [
+          "dummy_probe+e8",
+          283,
+          "coresight_get_platform_data+0"
+        ],
+        [
+          "dummy_source_enable+120",
+          275,
+          "string:74726163652d6e616d65"
+        ],
+        [
+          "dummy_source_enable+124",
+          277,
+          "string:74726163652d6e616d65"
+        ],
+        [
+          "dummy_source_enable+134",
+          283,
+          "of_property_read_string+0"
+        ],
+        [
+          "dummy_source_enable+140",
+          275,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+14c",
+          286,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+150",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "dummy_source_enable+168",
+          283,
+          "strnlen+0"
+        ],
+        [
+          "dummy_source_enable+18c",
+          283,
+          "sized_strscpy+0"
+        ],
+        [
+          "dummy_source_enable+1ac",
+          283,
+          "coresight_qmi_assign_atid+0"
+        ],
+        [
+          "dummy_source_enable+1b8",
+          283,
+          "kfree+0"
+        ],
+        [
+          "dummy_source_enable+1d4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "dummy_source_enable+1e8",
+          283,
+          "coresight_csr_set_etr_atid+0"
+        ],
+        [
+          "dummy_source_enable+22c",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "dummy_source_enable+23c",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "dummy_source_enable+248",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "dummy_source_enable+24c",
+          275,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+258",
+          286,
+          "kmalloc_caches+30"
+        ],
+        [
+          "dummy_source_enable+25c",
+          275,
+          "qmi_assign_dummy_source_atid._alloc_tag+0"
+        ],
+        [
+          "dummy_source_enable+260",
+          277,
+          "qmi_assign_dummy_source_atid._alloc_tag+0"
+        ],
+        [
+          "dummy_source_enable+270",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "dummy_source_enable+288",
+          283,
+          "coresight_trace_id_put_system_id+0"
+        ],
+        [
+          "dummy_source_enable+294",
+          275,
+          "string:41737369676e2064756d6d7920736f757263652061746964206661696c0a"
+        ],
+        [
+          "dummy_source_enable+298",
+          277,
+          "string:41737369676e2064756d6d7920736f757263652061746964206661696c0a"
+        ],
+        [
+          "dummy_source_enable+2a0",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_source_enable+90",
+          283,
+          "coresight_trace_id_reserve_id+0"
+        ],
+        [
+          "dummy_source_enable+a0",
+          275,
+          "string:5265736572766520617469643a202564206661696c0a"
+        ],
+        [
+          "dummy_source_enable+a4",
+          277,
+          "string:5265736572766520617469643a202564206661696c0a"
+        ],
+        [
+          "dummy_source_enable+b8",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "dummy_source_enable+c4",
+          283,
+          "coresight_trace_id_get_system_id+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [
+        [
+          "__jump_table+0",
+          261,
+          "dummy_source_enable+138"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "dummy_source_enable+234"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+0",
+          261,
+          "dummy_source_enable+13c"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "dummy_source_enable+24c"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 9,
+      "candidate_count": 9,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}
