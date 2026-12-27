@@ -1,0 +1,87 @@
+--- upstream/smp2p_sleepstate.c
++++ candidate/smp2p_sleepstate.c
+@@ -11,12 +11,25 @@
+ #include <linux/of_irq.h>
+ #include <linux/of.h>
+ #include <linux/pm_wakeup.h>
++#include <linux/soc/qcom/smem.h>
++#include <asm/arch_timer.h>
+ 
+ #define PROC_AWAKE_ID 12 /* 12th bit */
+ #define AWAKE_BIT BIT(PROC_AWAKE_ID)
+ static struct qcom_smem_state *state;
+ static struct wakeup_source *notify_ws;
+ 
++/* Provisional shared record layout inferred from the stock module. */
++struct power_state_notification {
++	u64 initialized;
++	u32 state;
++	u32 reserved;
++	u64 resume_counter;
++	u64 suspend_counter;
++};
++static struct power_state_notification *power_state;
++
++
+ /**
+  * sleepstate_pm_notifier() - PM notifier callback function.
+  * @nb:		Pointer to the notifier block.
+@@ -31,10 +44,20 @@
+ {
+ 	switch (event) {
+ 	case PM_SUSPEND_PREPARE:
++		if (power_state) {
++			power_state->state = 2;
++			power_state->suspend_counter = __arch_counter_get_cntvct();
++			mb();
++		}
+ 		qcom_smem_state_update_bits(state, AWAKE_BIT, 0);
+ 		break;
+ 
+ 	case PM_POST_SUSPEND:
++		if (power_state) {
++			power_state->state = 1;
++			power_state->resume_counter = __arch_counter_get_cntvct();
++			mb();
++		}
+ 		qcom_smem_state_update_bits(state, AWAKE_BIT, AWAKE_BIT);
+ 		break;
+ 	}
+@@ -65,6 +88,24 @@
+ 		return PTR_ERR(state);
+ 	qcom_smem_state_update_bits(state, AWAKE_BIT, AWAKE_BIT);
+ 
++	ret = qcom_smem_alloc(QCOM_SMEM_HOST_ANY, 512, sizeof(*power_state));
++	if (ret < 0 && ret != -EEXIST) {
++		pr_err("Unable to allocate memory for power state notif err %d\n", ret);
++	} else {
++		power_state = qcom_smem_get(QCOM_SMEM_HOST_ANY, 512, NULL);
++		if (IS_ERR(power_state)) {
++			power_state = NULL;
++			pr_err("Unable to acquire shared memory power state notif\n");
++		} else {
++			power_state->initialized = 1;
++			power_state->state = 1;
++			power_state->resume_counter = __arch_counter_get_cntvct();
++			mb();
++		}
++		pr_info("%s: Allocated shared memory for power state notif\n", __func__);
++	}
++
++
+ 	ret = register_pm_notifier(&sleepstate_pm_nb);
+ 	if (ret) {
+ 		dev_err(dev, "%s: power state notif error %d\n", __func__, ret);
+@@ -130,3 +171,12 @@
+ module_init(smp2p_sleepstate_init);
+ MODULE_DESCRIPTION("SMP2P SLEEP STATE");
+ MODULE_LICENSE("GPL");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-smp2p-sleepstate");
++
++/* The shared record is inferred from the stock module and requires ABI review. */
++static_assert(sizeof(struct power_state_notification) == 32);
++static_assert(offsetof(struct power_state_notification, state) == 8);
++static_assert(offsetof(struct power_state_notification, resume_counter) == 16);
++static_assert(offsetof(struct power_state_notification, suspend_counter) == 24);

@@ -1,0 +1,29 @@
+# smp2p_sleepstate · Reconstrução / Reconstruction
+
+[Português](#português) · [English](#english)
+
+## Português
+
+**Candidato offline com revisão de ABI pendente.** As quatro funções e as seções e relocações comparadas coincidem. Os 16 CRCs de importação coincidem com a tabela diagnóstica. A assinatura PKCS#7 local foi verificada. Oito cenários de emulação do notificador compararam atualizações SMEM e gravações no registro sintético.
+
+A fonte pública foi adaptada com as operações observadas no módulo original. A estrutura compartilhada de 32 bytes e os nomes de campos foram inferidos. O contrato com o firmware remoto permanece sem confirmação. A sondagem local reproduziu 3/4 CRCs SMEM. O CRC de `qcom_smem_state_get` difere. O prefixo de release de `vermagic` difere. Nada foi instalado ou carregado.
+
+[Fontes](../references/nx809j-smp2p-sleepstate/SOURCE.md) · [Código](../drivers/smp2p_sleepstate/) · [Auditoria](../validation/smp2p-sleepstate-candidate.json) · [Funções](../validation/smp2p-sleepstate-function-comparison.json) · [Seções](../validation/smp2p-sleepstate-runtime-comparison.json) · [Emulação](../validation/smp2p-sleepstate-notifier-emulation.json) · [CRC dos provedores](../validation/smp2p-sleepstate-abi-comparison.json) · [Certificado](../certificates/coding-br-smp2p-sleepstate.pem).
+
+## English
+
+**Offline candidate with ABI review pending.** All four functions and the compared sections and relocations match. All 16 import CRCs match the diagnostic table. The local PKCS#7 signature was verified. Eight notifier emulation cases compared SMEM updates and writes to a synthetic record.
+
+The public source was adapted with operations observed in the stock module. The 32-byte shared structure and field names are inferred. The remote firmware contract remains unverified. The local probe reproduced 3/4 SMEM CRCs. The `qcom_smem_state_get` CRC differs. The release prefix of `vermagic` differs. Nothing was installed or loaded.
+
+[Sources](../references/nx809j-smp2p-sleepstate/SOURCE.md) · [Code](../drivers/smp2p_sleepstate/) · [Audit](../validation/smp2p-sleepstate-candidate.json) · [Functions](../validation/smp2p-sleepstate-function-comparison.json) · [Sections](../validation/smp2p-sleepstate-runtime-comparison.json) · [Emulation](../validation/smp2p-sleepstate-notifier-emulation.json) · [Provider CRCs](../validation/smp2p-sleepstate-abi-comparison.json) · [Certificate](../certificates/coding-br-smp2p-sleepstate.pem).
+
+## Build
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
+STOCK=/path/smp2p_sleepstate.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
+bash tools/build_smp2p_sleepstate.sh
+~~~
+
+Use Android Clang 12833971 and Python with pyelftools and Unicorn. The private signing key stays local.
