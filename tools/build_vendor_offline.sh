@@ -9,6 +9,9 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ rmnet_wlan) rel=datarmnet-ext/wlan; config= ;;
+ rmnet_shs) rel=datarmnet-ext/shs; config= ;;
+ rmnet_mem) rel=datarmnet-ext/mem; config= ;;
  rmnet_aps) rel=datarmnet-ext/aps; config= ;;
  rmnet_offload) rel=datarmnet-ext/offload; config= ;;
  rmnet_perf) rel=datarmnet-ext/perf; config= ;;
@@ -58,6 +61,7 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == rmnet_shs ]]; then extra+=(-DCONFIG_SCHED_WALT=1); fi
 if [[ $driver == cnss_utils ]]; then extra+=(-DCONFIG_FEATURE_SMEM_MAILBOX=1); fi
 if [[ $driver == cnss_plat_ipc_qmi_svc ]]; then extra+=(-DCONFIG_IPC_LOGGING=1); fi
 if [[ $driver == hdmi_dlkm || $driver == swr_dmic_dlkm ]]; then

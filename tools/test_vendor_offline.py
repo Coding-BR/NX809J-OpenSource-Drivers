@@ -8,6 +8,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "rmnet_wlan": ("rmnet_wlan_fragment.c", ("rmnet_wlan_fragment_match",)),
+    "rmnet_shs": ("rmnet_shs_common.c", ("rmnet_shs_get_mask_len", "rmnet_shs_idx_from_cpu")),
+    "rmnet_mem": ("rmnet_mem_main.c", ("rmnet_mem_get_pool_size",)),
     "rmnet_aps": ("rmnet_aps_main.c", ("rmnet_aps_cal_skb_prio",)),
     "rmnet_offload": ("rmnet_offload_engine.c", ("rmnet_offload_engine_optimize_protocol",)),
     "rmnet_perf": ("rmnet_perf_main.c", ("rmnet_perf_is_quic_packet",)),

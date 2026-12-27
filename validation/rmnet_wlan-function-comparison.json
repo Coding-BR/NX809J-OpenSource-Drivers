@@ -1,0 +1,1624 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 4,
+        "genl_unregister_family": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "365b5b39349635d24e3b0c16f6a84be20500783361ba8d4ddcbea1441a7cb341",
+      "size": 144
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 4,
+        "genl_unregister_family": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "365b5b39349635d24e3b0c16f6a84be20500783361ba8d4ddcbea1441a7cb341",
+      "size": 144
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 5,
+        "genl_register_family": 1,
+        "genl_unregister_family": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2e93dcd3f869a6df1d379f81a447bb80cb80d2e019d982e0b55def17be7e9893",
+      "size": 224
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 5,
+        "genl_register_family": 1,
+        "genl_unregister_family": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2e93dcd3f869a6df1d379f81a447bb80cb80d2e019d982e0b55def17be7e9893",
+      "size": 224
+    }
+  },
+  "ipv6_addr_cmp": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "ce2f321c8333862f5875b4c04dddfc0b1e14510f7cfdf03869feda73b0c0468e",
+      "size": 72
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "ce2f321c8333862f5875b4c04dddfc0b1e14510f7cfdf03869feda73b0c0468e",
+      "size": 72
+    }
+  },
+  "neigh_release": {
+    "candidate": {
+      "external_branches": {
+        "neigh_destroy": 1,
+        "refcount_warn_saturate": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "c329a7a440c9a8c7dfd14ab882e7bdb2328b15c309e8d43da6d39ab30edb08a6",
+      "size": 120
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "neigh_destroy": 1,
+        "refcount_warn_saturate": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "c329a7a440c9a8c7dfd14ab882e7bdb2328b15c309e8d43da6d39ab30edb08a6",
+      "size": 120
+    }
+  },
+  "rmnet_wlan_act_encap_port_drop": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6df7ecd054a81de37bee8ab62dd71776d55860f03b81d07398a489eefb8347b7",
+      "size": 316
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6df7ecd054a81de37bee8ab62dd71776d55860f03b81d07398a489eefb8347b7",
+      "size": 316
+    }
+  },
+  "rmnet_wlan_act_encap_port_pass_through": {
+    "candidate": {
+      "external_branches": {
+        "kvfree_call_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bbfa7320bc1d041b86f3a25914d319fcfb05babd4e61214b7d538d2d3e730eac",
+      "size": 124
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "kvfree_call_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bbfa7320bc1d041b86f3a25914d319fcfb05babd4e61214b7d538d2d3e730eac",
+      "size": 124
+    }
+  },
+  "rmnet_wlan_add_fwd_info": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 3,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "register_netdevice_notifier": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7747d434c1277027da2eaec8484ad2704a273fab04757324af67729afc0677fc",
+      "size": 564
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 3,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "register_netdevice_notifier": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7747d434c1277027da2eaec8484ad2704a273fab04757324af67729afc0677fc",
+      "size": 564
+    }
+  },
+  "rmnet_wlan_add_ll_tuple": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "5ab9dec1346389de7eb9b326c2901740a09fa1b1d0070dbf250a0351983ec1e4",
+      "size": 248
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "5ab9dec1346389de7eb9b326c2901740a09fa1b1d0070dbf250a0351983ec1e4",
+      "size": 248
+    }
+  },
+  "rmnet_wlan_add_tuples": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "04754eb940bc7f4658f8d8e7a2fbfafd36f7b90c3bc7bf818d9dcaf5daea6be6",
+      "size": 516
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "04754eb940bc7f4658f8d8e7a2fbfafd36f7b90c3bc7bf818d9dcaf5daea6be6",
+      "size": 516
+    }
+  },
+  "rmnet_wlan_cleanup": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "kvfree_call_rcu": 3,
+        "mutex_lock": 4,
+        "mutex_unlock": 4,
+        "synchronize_rcu": 1,
+        "unregister_netdevice_notifier": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bccee96f7aa5eea5ff51976ff284ea39bd88836fa19d3c0c87bfc7b7cd2e01b3",
+      "size": 528
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "kvfree_call_rcu": 3,
+        "mutex_lock": 4,
+        "mutex_unlock": 4,
+        "synchronize_rcu": 1,
+        "unregister_netdevice_notifier": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bccee96f7aa5eea5ff51976ff284ea39bd88836fa19d3c0c87bfc7b7cd2e01b3",
+      "size": 528
+    }
+  },
+  "rmnet_wlan_connection_deinit": {
+    "candidate": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6b16178bde2265632e0e15e5d4c0585f9b56598adce23e660802e43e3c5f9d38",
+      "size": 92
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6b16178bde2265632e0e15e5d4c0585f9b56598adce23e660802e43e3c5f9d38",
+      "size": 92
+    }
+  },
+  "rmnet_wlan_connection_find": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "3f55ce9c27992ce521972fad55355fbc2b7b34c135ed1edb192282eb96d72926",
+      "size": 168
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "3f55ce9c27992ce521972fad55355fbc2b7b34c135ed1edb192282eb96d72926",
+      "size": 168
+    }
+  },
+  "rmnet_wlan_connection_flush": {
+    "candidate": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27f843273888ac1e77ddca498c71e8fcaf2153d68943f7db7f8a3446fd4f5ba8",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27f843273888ac1e77ddca498c71e8fcaf2153d68943f7db7f8a3446fd4f5ba8",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_connection_init": {
+    "candidate": {
+      "external_branches": {
+        "init_timer_key": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "258f91f79c0c089a686f7dd20886b31ecf5a3381cda1cd94abe7a2b91a240f52",
+      "size": 96
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "init_timer_key": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "258f91f79c0c089a686f7dd20886b31ecf5a3381cda1cd94abe7a2b91a240f52",
+      "size": 96
+    }
+  },
+  "rmnet_wlan_connection_work_process": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kvfree_call_rcu": 1,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "58e13473ead3ef73f1a9bffdcaedeed291be305b14aa6ee163e4a98f6f415186",
+      "size": 284
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kvfree_call_rcu": 1,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "58e13473ead3ef73f1a9bffdcaedeed291be305b14aa6ee163e4a98f6f415186",
+      "size": 284
+    }
+  },
+  "rmnet_wlan_deinit": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "c297d8aded1ed5d2ce040d4dad799ac623889c21f5941294cace5397d729ec4d",
+      "size": 28
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "c297d8aded1ed5d2ce040d4dad799ac623889c21f5941294cace5397d729ec4d",
+      "size": 28
+    }
+  },
+  "rmnet_wlan_del_fwd_info": {
+    "candidate": {
+      "external_branches": {
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 3,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "a1ff7439f65cf9ad806a3eeb02ecc5b55e59e10add3cda6369fe2de6ef89ddd2",
+      "size": 680
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 3,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "a1ff7439f65cf9ad806a3eeb02ecc5b55e59e10add3cda6369fe2de6ef89ddd2",
+      "size": 680
+    }
+  },
+  "rmnet_wlan_del_ll_tuple": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "13d3332be6f939f39549a10111f195bd3646c15a879d4015a549f2b3a4e8025a",
+      "size": 116
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "13d3332be6f939f39549a10111f195bd3646c15a879d4015a549f2b3a4e8025a",
+      "size": 116
+    }
+  },
+  "rmnet_wlan_del_tuples": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "caa1c36644e52cce3457ea5f1e521deadba99bc3fa18dc36d8fc576c32c51841",
+      "size": 348
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "caa1c36644e52cce3457ea5f1e521deadba99bc3fa18dc36d8fc576c32c51841",
+      "size": 348
+    }
+  },
+  "rmnet_wlan_deliver_skb": {
+    "candidate": {
+      "external_branches": {
+        "__dev_queue_xmit": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7d5bf475ec05daa517486533aee0f97c980501023da72bec876a09fff4c244f9",
+      "size": 96
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__dev_queue_xmit": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7d5bf475ec05daa517486533aee0f97c980501023da72bec876a09fff4c244f9",
+      "size": 96
+    }
+  },
+  "rmnet_wlan_device_notifier": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "netdev_rx_handler_register": 1,
+        "netdev_rx_handler_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "367e4fafc6fed025b18c2d9a6b9c0ccafb42b44c4801c5774965a45c19ecc79e",
+      "size": 624
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "netdev_rx_handler_register": 1,
+        "netdev_rx_handler_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "367e4fafc6fed025b18c2d9a6b9c0ccafb42b44c4801c5774965a45c19ecc79e",
+      "size": 624
+    }
+  },
+  "rmnet_wlan_flush_fragment_node": {
+    "candidate": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "b80d6cca3bc2d60bc84da4197d11af701a1f4714e4375e82bbc49fe9b7abeefa",
+      "size": 324
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "b80d6cca3bc2d60bc84da4197d11af701a1f4714e4375e82bbc49fe9b7abeefa",
+      "size": 324
+    }
+  },
+  "rmnet_wlan_forward_stats_update": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7e4c4752c4e80b2ed0f1925b3abaf32b4a39fd2434a1f9653eb30f4dfbb2f523",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7e4c4752c4e80b2ed0f1925b3abaf32b4a39fd2434a1f9653eb30f4dfbb2f523",
+      "size": 32
+    }
+  },
+  "rmnet_wlan_fragment_del_fwd_info": {
+    "candidate": {
+      "external_branches": {
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "c082c7cb26480ddeaadaa824aefa6c2146e7c5d3cba2177ed8350d6a1c6efab7",
+      "size": 116
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "c082c7cb26480ddeaadaa824aefa6c2146e7c5d3cba2177ed8350d6a1c6efab7",
+      "size": 116
+    }
+  },
+  "rmnet_wlan_fragment_handle": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 3,
+        "queue_delayed_work_on": 1,
+        "sk_skb_reason_drop": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7fad6b18e39753c1a22aea11fbede374ca3f48d79230892aa51b5a43164bf57f",
+      "size": 1088
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 3,
+        "queue_delayed_work_on": 1,
+        "sk_skb_reason_drop": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7fad6b18e39753c1a22aea11fbede374ca3f48d79230892aa51b5a43164bf57f",
+      "size": 1088
+    }
+  },
+  "rmnet_wlan_fragment_init": {
+    "candidate": {
+      "external_branches": {
+        "init_timer_key": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "258f91f79c0c089a686f7dd20886b31ecf5a3381cda1cd94abe7a2b91a240f52",
+      "size": 96
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "init_timer_key": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "258f91f79c0c089a686f7dd20886b31ecf5a3381cda1cd94abe7a2b91a240f52",
+      "size": 96
+    }
+  },
+  "rmnet_wlan_fragment_v4": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "d2a5b9513ea6548e44896f78c8bffd9416d970a14c8828664b8fbcf44d56fe5b",
+      "size": 220
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "d2a5b9513ea6548e44896f78c8bffd9416d970a14c8828664b8fbcf44d56fe5b",
+      "size": 220
+    }
+  },
+  "rmnet_wlan_fragment_v6": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "ipv6_ext_hdr": 2,
+        "skb_copy_bits": 4
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "00dab25ed0bee05e96240283e443ed8bf8c6fc9047ac9e1bdece7107a47f7707",
+      "size": 780
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "ipv6_ext_hdr": 2,
+        "skb_copy_bits": 4
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "00dab25ed0bee05e96240283e443ed8bf8c6fc9047ac9e1bdece7107a47f7707",
+      "size": 780
+    }
+  },
+  "rmnet_wlan_fragment_work_process": {
+    "candidate": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "__netif_rx": 2,
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 2,
+        "kvfree_call_rcu": 1,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2f145b638e655faf95f52b2539ecd5473a5977937ae969d62e4fe24bf8e4b6a5",
+      "size": 504
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "__netif_rx": 2,
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 2,
+        "kvfree_call_rcu": 1,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2f145b638e655faf95f52b2539ecd5473a5977937ae969d62e4fe24bf8e4b6a5",
+      "size": 504
+    }
+  },
+  "rmnet_wlan_fragments_remove": {
+    "candidate": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27f843273888ac1e77ddca498c71e8fcaf2153d68943f7db7f8a3446fd4f5ba8",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "cancel_delayed_work_sync": 2,
+        "queue_delayed_work_on": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27f843273888ac1e77ddca498c71e8fcaf2153d68943f7db7f8a3446fd4f5ba8",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_fwd_info_find": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9c5d8672d0fa0709390c8721bbb256c8d58716ff80b9d81719d988ef278a61a1",
+      "size": 108
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9c5d8672d0fa0709390c8721bbb256c8d58716ff80b9d81719d988ef278a61a1",
+      "size": 108
+    }
+  },
+  "rmnet_wlan_fwd_info_notifier": {
+    "candidate": {
+      "external_branches": {
+        "preempt_schedule_notrace": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "dfc3ad65e2de38f75d7d72d706a08a7e8bb68ba5467cfb85ed7e5624ad66cf4d",
+      "size": 580
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "preempt_schedule_notrace": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "dfc3ad65e2de38f75d7d72d706a08a7e8bb68ba5467cfb85ed7e5624ad66cf4d",
+      "size": 580
+    }
+  },
+  "rmnet_wlan_genl_act_encap_port_drop": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_genl_act_encap_port_pass_through": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_genl_add_fwd_info": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_get_by_name": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 1,
+        "in6_pton": 1,
+        "preempt_schedule_notrace": 1,
+        "strchr": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2aa0fb0fb89b7465574399e538633ae3e1aca1dcbae990f1f039a6d8c15d314b",
+      "size": 444
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_get_by_name": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 1,
+        "in6_pton": 1,
+        "preempt_schedule_notrace": 1,
+        "strchr": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2aa0fb0fb89b7465574399e538633ae3e1aca1dcbae990f1f039a6d8c15d314b",
+      "size": 444
+    }
+  },
+  "rmnet_wlan_genl_add_ll_tuple": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 2,
+        "in6_pton": 2,
+        "strchr": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2a08500741048a8bdc431f57fd94e97dad211889077fbe53a0646dcd0a9b4f70",
+      "size": 472
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 2,
+        "in6_pton": 2,
+        "strchr": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2a08500741048a8bdc431f57fd94e97dad211889077fbe53a0646dcd0a9b4f70",
+      "size": 472
+    }
+  },
+  "rmnet_wlan_genl_add_tuples": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 1,
+        "__kmalloc_noprof": 2,
+        "__nla_parse": 1,
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 4,
+        "kfree": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "40d391492ec6d1ef8794b3315e4bc03e9c3d355b83782559f706e500783684c6",
+      "size": 776
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 1,
+        "__kmalloc_noprof": 2,
+        "__nla_parse": 1,
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 4,
+        "kfree": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "40d391492ec6d1ef8794b3315e4bc03e9c3d355b83782559f706e500783684c6",
+      "size": 776
+    }
+  },
+  "rmnet_wlan_genl_del_fwd_info": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_get_by_name": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 1,
+        "in6_pton": 1,
+        "preempt_schedule_notrace": 1,
+        "strchr": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2aa0fb0fb89b7465574399e538633ae3e1aca1dcbae990f1f039a6d8c15d314b",
+      "size": 444
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_get_by_name": 1,
+        "do_trace_netlink_extack": 1,
+        "in4_pton": 1,
+        "in6_pton": 1,
+        "preempt_schedule_notrace": 1,
+        "strchr": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2aa0fb0fb89b7465574399e538633ae3e1aca1dcbae990f1f039a6d8c15d314b",
+      "size": 444
+    }
+  },
+  "rmnet_wlan_genl_del_ll_tuple": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9791cf1758f9df969bb54f0eba62299895ea175e703a2b055908ce9d6b5bf150",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9791cf1758f9df969bb54f0eba62299895ea175e703a2b055908ce9d6b5bf150",
+      "size": 32
+    }
+  },
+  "rmnet_wlan_genl_del_tuples": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 1,
+        "__kmalloc_noprof": 2,
+        "__nla_parse": 1,
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 4,
+        "kfree": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff4c32f5ee73da994775298dd9f73dc237c369c24d3749024bff1b322e029736",
+      "size": 672
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 1,
+        "__kmalloc_noprof": 2,
+        "__nla_parse": 1,
+        "__stack_chk_fail": 1,
+        "do_trace_netlink_extack": 4,
+        "kfree": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff4c32f5ee73da994775298dd9f73dc237c369c24d3749024bff1b322e029736",
+      "size": 672
+    }
+  },
+  "rmnet_wlan_genl_get_tuple": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "netlink_unicast": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6ff61f0b7b15f112ced110b56df54851987416446e817dd20864cc0a332bd03b",
+      "size": 148
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "netlink_unicast": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6ff61f0b7b15f112ced110b56df54851987416446e817dd20864cc0a332bd03b",
+      "size": 148
+    }
+  },
+  "rmnet_wlan_genl_reset": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9791cf1758f9df969bb54f0eba62299895ea175e703a2b055908ce9d6b5bf150",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "9791cf1758f9df969bb54f0eba62299895ea175e703a2b055908ce9d6b5bf150",
+      "size": 32
+    }
+  },
+  "rmnet_wlan_genl_set_device": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7f3ce369224677072d77eeeb8b19ecebb9b1a5557fce8ce22f04efd6fbadc71d",
+      "size": 136
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7f3ce369224677072d77eeeb8b19ecebb9b1a5557fce8ce22f04efd6fbadc71d",
+      "size": 136
+    }
+  },
+  "rmnet_wlan_genl_set_encap_port": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_genl_unset_device": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4dc026c6c05d18bedaec79f43ac52c56533e067eac777d575224d6963a7f3827",
+      "size": 200
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4dc026c6c05d18bedaec79f43ac52c56533e067eac777d575224d6963a7f3827",
+      "size": 200
+    }
+  },
+  "rmnet_wlan_genl_unset_encap_port": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ad9a192c85a4fed7c6c8c24afc3fb90933270b7a96a2cd50c1d6b60efce5bb70",
+      "size": 88
+    }
+  },
+  "rmnet_wlan_get_dev": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "db2b58402fe32d4e081fccfc34e7e9d87a83a2e5d76d6564732d1495333707bd",
+      "size": 12
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "db2b58402fe32d4e081fccfc34e7e9d87a83a2e5d76d6564732d1495333707bd",
+      "size": 12
+    }
+  },
+  "rmnet_wlan_get_tuples": {
+    "candidate": {
+      "external_branches": {
+        "__alloc_skb": 1,
+        "genlmsg_put": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "nla_put": 3,
+        "skb_trim": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "cac746e60fefd56cf791b1efd7f9211f66e65a6f3555e1c0dbf172916c7c5f39",
+      "size": 480
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__alloc_skb": 1,
+        "genlmsg_put": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "nla_put": 3,
+        "skb_trim": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "cac746e60fefd56cf791b1efd7f9211f66e65a6f3555e1c0dbf172916c7c5f39",
+      "size": 480
+    }
+  },
+  "rmnet_wlan_inet_proto_csum_replace4": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "819e5eee1971b6042063342325f27cff4f51ab69f90cb788f006024fcefdd766",
+      "size": 192
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "819e5eee1971b6042063342325f27cff4f51ab69f90cb788f006024fcefdd766",
+      "size": 192
+    }
+  },
+  "rmnet_wlan_ingress_rx_handler": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__pskb_pull_tail": 1,
+        "__rcu_read_lock": 2,
+        "__rcu_read_unlock": 3,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "dev_get_by_name_rcu": 8,
+        "dst_release": 2,
+        "ip_route_output_flow": 5,
+        "ipv6_skip_exthdr": 1,
+        "neigh_destroy": 1,
+        "neigh_resolve_output": 2,
+        "queue_delayed_work_on": 1,
+        "refcount_warn_saturate": 1,
+        "sk_skb_reason_drop": 1,
+        "skb_copy_bits": 10,
+        "xfrm_lookup": 4
+      },
+      "indirect_calls": 11,
+      "raw_sha256": "f8395b02970c13f2cd6bd75a646b4eed99a139422dda07d1353ed1d410e87e0e",
+      "size": 4096
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__pskb_pull_tail": 1,
+        "__rcu_read_lock": 2,
+        "__rcu_read_unlock": 3,
+        "__stack_chk_fail": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1,
+        "dev_get_by_name_rcu": 8,
+        "dst_release": 2,
+        "ip_route_output_flow": 5,
+        "ipv6_skip_exthdr": 1,
+        "neigh_destroy": 1,
+        "neigh_resolve_output": 2,
+        "queue_delayed_work_on": 1,
+        "refcount_warn_saturate": 1,
+        "sk_skb_reason_drop": 1,
+        "skb_copy_bits": 10,
+        "xfrm_lookup": 4
+      },
+      "indirect_calls": 11,
+      "raw_sha256": "f8395b02970c13f2cd6bd75a646b4eed99a139422dda07d1353ed1d410e87e0e",
+      "size": 4096
+    }
+  },
+  "rmnet_wlan_ll_tuple_match": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "skb_copy_bits": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "df613c97229ea69ca61fa64137f781f52ce85636bcc5707cadf3d25573da5bea",
+      "size": 456
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "skb_copy_bits": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "df613c97229ea69ca61fa64137f781f52ce85636bcc5707cadf3d25573da5bea",
+      "size": 456
+    }
+  },
+  "rmnet_wlan_reset": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "d5a1e03eeb8aa7196c87dda700fa9c999a5a5df9eb55ef0b33f460852efda5fd",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "d5a1e03eeb8aa7196c87dda700fa9c999a5a5df9eb55ef0b33f460852efda5fd",
+      "size": 32
+    }
+  },
+  "rmnet_wlan_rx_handler": {
+    "candidate": {
+      "external_branches": {
+        "__dev_queue_xmit": 1,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 1,
+        "__stack_chk_fail": 1,
+        "dev_get_by_name_rcu": 1,
+        "ipv6_skip_exthdr": 1,
+        "sk_skb_reason_drop": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1a4f62b189f55f3154892cd9dc7015ec9fdaa0343f2cf5ffa3713472c22ef151",
+      "size": 948
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__dev_queue_xmit": 1,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 1,
+        "__stack_chk_fail": 1,
+        "dev_get_by_name_rcu": 1,
+        "ipv6_skip_exthdr": 1,
+        "sk_skb_reason_drop": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1a4f62b189f55f3154892cd9dc7015ec9fdaa0343f2cf5ffa3713472c22ef151",
+      "size": 948
+    }
+  },
+  "rmnet_wlan_set_device": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "do_trace_netlink_extack": 3,
+        "register_netdevice_notifier": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "53ab89884a66f938b7f86aa7a733cead3b0e52b985d849dabf5e21920f8c5003",
+      "size": 660
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "do_trace_netlink_extack": 3,
+        "register_netdevice_notifier": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1,
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "53ab89884a66f938b7f86aa7a733cead3b0e52b985d849dabf5e21920f8c5003",
+      "size": 660
+    }
+  },
+  "rmnet_wlan_set_encap_port": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "fce093a849fb7122556fc5a7525d7a974a49f922cf8eff4b0402c863d61091ab",
+      "size": 344
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 2,
+        "__rcu_read_lock": 1,
+        "__rcu_read_unlock": 2,
+        "do_trace_netlink_extack": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "fce093a849fb7122556fc5a7525d7a974a49f922cf8eff4b0402c863d61091ab",
+      "size": 344
+    }
+  },
+  "rmnet_wlan_set_hooks": {
+    "candidate": {
+      "external_branches": {
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7658caca8bf43f174fbf97b295046d930ed7d795a53e82ff4aa47e5827df8adb",
+      "size": 40
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "rmnet_module_hook_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7658caca8bf43f174fbf97b295046d930ed7d795a53e82ff4aa47e5827df8adb",
+      "size": 40
+    }
+  },
+  "rmnet_wlan_stats_update": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "4898e7a0e0f12e2da9094f8bcee3023aa4a2ab5667427c6862f5fdb5b26edcc0",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "4898e7a0e0f12e2da9094f8bcee3023aa4a2ab5667427c6862f5fdb5b26edcc0",
+      "size": 32
+    }
+  },
+  "rmnet_wlan_strlcmp": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "d210b7ecdbaf32ea39a8cfb2559c6d00e791b34c5696d654b5434af2814afbb5",
+      "size": 48
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "d210b7ecdbaf32ea39a8cfb2559c6d00e791b34c5696d654b5434af2814afbb5",
+      "size": 48
+    }
+  },
+  "rmnet_wlan_tcp_mss_clamp": {
+    "candidate": {
+      "external_branches": {
+        "__pskb_pull_tail": 1,
+        "__stack_chk_fail": 1,
+        "ipv6_skip_exthdr": 1,
+        "pskb_expand_head": 2,
+        "skb_copy_bits": 4,
+        "skb_put": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "973fc482be5dd69e3267e1309a0445f80f4679132594a85afef2037d6cd2d0dd",
+      "size": 1364
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__pskb_pull_tail": 1,
+        "__stack_chk_fail": 1,
+        "ipv6_skip_exthdr": 1,
+        "pskb_expand_head": 2,
+        "skb_copy_bits": 4,
+        "skb_put": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "973fc482be5dd69e3267e1309a0445f80f4679132594a85afef2037d6cd2d0dd",
+      "size": 1364
+    }
+  },
+  "rmnet_wlan_tuple_present": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "b7441ed91614ef5453523b6c37c4dec4e026c0d871b1e4552ef392d4cdf9edb1",
+      "size": 132
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "b7441ed91614ef5453523b6c37c4dec4e026c0d871b1e4552ef392d4cdf9edb1",
+      "size": 132
+    }
+  },
+  "rmnet_wlan_udp_encap_check": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "skb_copy_bits": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3ca70e2c9b73a4452e524a57d200915804d53a700fdbe32dae4d3be3f4c798da",
+      "size": 328
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "skb_copy_bits": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3ca70e2c9b73a4452e524a57d200915804d53a700fdbe32dae4d3be3f4c798da",
+      "size": 328
+    }
+  },
+  "rmnet_wlan_udp_encap_drop_check": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "35422024cdec2a4446609330b899a67885178675bd4a7e039c325948452fae2f",
+      "size": 64
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "35422024cdec2a4446609330b899a67885178675bd4a7e039c325948452fae2f",
+      "size": 64
+    }
+  },
+  "rmnet_wlan_unset_device": {
+    "candidate": {
+      "external_branches": {
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4f10102bd5a6b4cfd5708a41a9d193d88ce5a8e7b2d2ba46c4632c8e2f4eee7b",
+      "size": 72
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "unregister_netdevice_notifier": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4f10102bd5a6b4cfd5708a41a9d193d88ce5a8e7b2d2ba46c4632c8e2f4eee7b",
+      "size": 72
+    }
+  },
+  "rmnet_wlan_unset_encap_port": {
+    "candidate": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "668699b8ed87b8fc0c8fa883fbb062055a7b0a0244cafe0c202fd319a0614ac5",
+      "size": 200
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "do_trace_netlink_extack": 1,
+        "kvfree_call_rcu": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "668699b8ed87b8fc0c8fa883fbb062055a7b0a0244cafe0c202fd319a0614ac5",
+      "size": 200
+    }
+  },
+  "rmnet_wlan_unset_hooks": {
+    "candidate": {
+      "external_branches": {
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "416c3d07681ff6c31141959aeaccd6e83bb44b96c8c7fa5442d3339e82699d59",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "rmnet_module_hook_unregister_no_sync": 1,
+        "synchronize_rcu": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "416c3d07681ff6c31141959aeaccd6e83bb44b96c8c7fa5442d3339e82699d59",
+      "size": 44
+    }
+  },
+  "rmnet_wwan_get_dev": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "db2b58402fe32d4e081fccfc34e7e9d87a83a2e5d76d6564732d1495333707bd",
+      "size": 12
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "db2b58402fe32d4e081fccfc34e7e9d87a83a2e5d76d6564732d1495333707bd",
+      "size": 12
+    }
+  },
+  "rmnet_wwan_set_device": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "do_trace_netlink_extack": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7663bf12d3382739df180862e511af14cf3bd5e18cbb50d68a178f9711665643",
+      "size": 536
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 2,
+        "do_trace_netlink_extack": 1,
+        "sized_strscpy": 1,
+        "strnlen": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "7663bf12d3382739df180862e511af14cf3bd5e18cbb50d68a178f9711665643",
+      "size": 536
+    }
+  },
+  "rmnet_wwan_unset_device": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "fce9b15cb8c7514a406aa4c34562d8c34186863275a3e8a5492c21b433c2b863",
+      "size": 16
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "fce9b15cb8c7514a406aa4c34562d8c34186863275a3e8a5492c21b433c2b863",
+      "size": 16
+    }
+  },
+  "skb_header_pointer": {
+    "candidate": {
+      "external_branches": {
+        "skb_copy_bits": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1e8498ebb88758c8908c93c3621c16b8ecde11826caeb7b967700bce1a1bc7e5",
+      "size": 96
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "skb_copy_bits": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1e8498ebb88758c8908c93c3621c16b8ecde11826caeb7b967700bce1a1bc7e5",
+      "size": 96
+    }
+  }
+}

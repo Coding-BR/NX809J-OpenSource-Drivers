@@ -1,0 +1,15 @@
+# Fonte rmnet_mem / rmnet_mem source
+
+Revisão / Revision `4c03af1d6d462b9573a7a9f85b983c6bae49497a`. Licença do módulo / Module license GPL-2.0-only. Fonte usada / Source used.
+
+| Arquivo local / Local file | Origem / Origin | Git blob | SHA-256 original |
+|---|---|---|---|
+| `drivers/rmnet_mem/include/uapi/linux/rmnet_mem_uapi.h` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/include/uapi/linux/rmnet_mem_uapi.h) | `a0b6da2f255a3c423611afe7f557ea4c503bf51a` | `837819806d415ec8b1b4b08275c98487a0d82ccb2475243bf0089e24833b3f6c` |
+| `drivers/rmnet_mem/rmnet_mem.h` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem.h) | `11c93a084deeb54c44260736eb95e35fe4d82e3b` | `e79df5c147bf986992d75107e0b0b754a40067f1f0cc474057515be5cd143f87` |
+| `drivers/rmnet_mem/rmnet_mem_main.c` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem_main.c) | `aa77db7c9a04d5e7b126d95b8091cd200eb910e3` | `01208288fa7c812ecd364b59d2ec573a65ed409777b2113b53f6cdb50a88ddf0` |
+| `drivers/rmnet_mem/rmnet_mem_nl.c` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem_nl.c) | `fdb2c30292cec9962b5e3f56031f4859d954d276` | `efa30dc6a3d8559816e1579a544dc15b664e1654aa7ec30c7fc21a509ffed6e6` |
+| `drivers/rmnet_mem/rmnet_mem_nl.h` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem_nl.h) | `f869b8afaa9b987ec61e3a51c3030a081fcf9000` | `6e3863745a9e4f14835b89894729d63ba813c47a4f49f75e25c76081aaa7f6ef` |
+| `drivers/rmnet_mem/rmnet_mem_pool.c` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem_pool.c) | `ea7d1013379cb249215ee12aef3a55c59209fe84` | `76700567472d2613da862ded9ff54ec4a942559c6065aaaefe86211f99e2a772` |
+| `drivers/rmnet_mem/rmnet_mem_priv.h` | [OnePlus](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/datarmnet-ext/mem/rmnet_mem_priv.h) | `31b2a4e9baeb813fa31c2d6a72d511842621ab1e` | `6a101735b3b0cee859b09b7704cfb42e7979671b592fb596ee9a633e54a1a3f7` |
+
+Metadados Coding-BR acrescentados ao arquivo principal. A ordem de linkedição foi ajustada para corresponder ao objeto original. / Coding-BR metadata was appended to the main file. Link order was adjusted to match the original object.

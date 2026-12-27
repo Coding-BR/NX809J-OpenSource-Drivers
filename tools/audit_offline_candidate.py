@@ -63,6 +63,9 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 8 simulated RMNET fragment matching checks",
+        "PASS: 2304 simulated RMNET CPU mask checks",
+        "PASS: 7 simulated RMNET memory pool checks",
         "PASS: 24 simulated RMNET priority checks",
         "PASS: 12 simulated RMNET offload protocol checks",
         "PASS: 6 simulated RMNET QUIC port checks",

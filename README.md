@@ -4,6 +4,10 @@
 
 ## Painel do projeto
 
+**Dois candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_wlan](docs/rmnet-wlan-reconstruction.md) ·  [rmnet_shs](docs/rmnet-shs-reconstruction.md).
+
+**Novo candidato RMNET offline.** Comparações e assinaturas verificadas. [rmnet_mem](docs/rmnet-mem-reconstruction.md).
+
 **Três candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_aps](docs/rmnet-aps-reconstruction.md) ·  [rmnet_offload](docs/rmnet-offload-reconstruction.md) ·  [rmnet_perf](docs/rmnet-perf-reconstruction.md).
 
 **Dois candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_sch](docs/rmnet-sch-reconstruction.md) · [rmnet_perf_tether](docs/rmnet-perf-tether-reconstruction.md).
@@ -121,6 +125,10 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Two offline RMNET candidates.** Comparisons and signatures verified. [rmnet_wlan](docs/rmnet-wlan-reconstruction.md#english) · [rmnet_shs](docs/rmnet-shs-reconstruction.md#english).
+
+**New offline RMNET candidate.** Comparisons and signatures verified. [rmnet_mem](docs/rmnet-mem-reconstruction.md#english).
 
 **Three offline RMNET candidates.** Comparisons and signatures verified. [rmnet_aps](docs/rmnet-aps-reconstruction.md#english) · [rmnet_offload](docs/rmnet-offload-reconstruction.md#english) · [rmnet_perf](docs/rmnet-perf-reconstruction.md#english).
 
