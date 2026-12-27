@@ -1,0 +1,23 @@
+# PM8941 power key — source record / registro de fontes
+
+## Base used / Base utilizada
+
+- [Pinned Nubia common source](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/input/misc/pm8941-pwrkey.c)
+- Revision / revisão `efee6f411184886b0fbdaf63fc9db36b3ed96036`
+- License / licença `GPL-2.0-only`
+- Local copy / cópia local [pm8941-pwrkey-common.c](pm8941-pwrkey-common.c)
+- Git blob `bab710023d8f1c2bbd04ca02d1571fddafc89006`
+- SHA-256 `a6294dcb20e933aa7d8f2a878283111e5ac9b592575e393455d4ed624655df20`
+
+The local original and pinned GitHub blob agree. The [candidate](../../drivers/pm8941_pwrkey/) adapts the common source using the locally available stock module and behavioral references. O original local coincide com o arquivo da revisão fixada. A candidata adapta essa base com base no módulo original e nas referências de comportamento.
+
+## Reviewed / Consultadas
+
+- [OnePlus SM8650 source](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8650/blob/e39bf7032e38c547d588372a11a5dd55eb714860/drivers/input/misc/pm8941-pwrkey.c), revision `e39bf7032e38c547d588372a11a5dd55eb714860`, GPL-2.0-only, Git blob `4b513b1a9709872a53b4d072c186f0417bb9bd71`, SHA-256 `e1083f2e9de05f17d3c9b7031b590ecccf2295faf96a6750ab0e97efbc06f151`. Reviewed for hardware initialization and power management. Local research copy `.build/pm8941-research/oneplus.c`.
+- [Behavioral references](decompiled-references.json) from the pinned Nubia repository, with individual URLs, Git blob IDs and SHA-256 hashes. The decompiled files were reviewed only. Their license was not established and they are not redistributed here. As cópias de análise ficam em `.build/pm8941-research/decompiled/`.
+- [Linux v6.12 power-key driver](https://github.com/torvalds/linux/blob/v6.12/drivers/input/misc/pm8941-pwrkey.c), GPL-2.0-only, and [managed resource documentation](https://github.com/torvalds/linux/blob/v6.12/Documentation/driver-api/driver-model/devres.rst). Reviewed for common behavior and resource lifetime.
+- [Linux device-tree binding](https://linux.googlesource.com/linux/kernel/git/tip/tip/%2B/refs/heads/perf/urgent/Documentation/devicetree/bindings/input/qcom%2Cpm8941-pwrkey.yaml) was reviewed for device-tree properties. The branch is moving and the document was not copied.
+
+## Stock evidence / Evidência original
+
+The stock `pm8941-pwrkey.ko` used for emulation has SHA-256 `4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6`. It was read from the existing local module collection. No phone was accessed during this reconstruction. Os CRCs foram obtidos da tabela diagnóstica local usada no build.

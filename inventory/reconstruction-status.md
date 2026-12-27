@@ -165,7 +165,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
 | `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |
 | `platform_mpam.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
 | `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pmic-glink-debug.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `q6_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-dlkm-candidate.json) |

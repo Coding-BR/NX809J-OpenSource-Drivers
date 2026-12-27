@@ -1,0 +1,23 @@
+{
+  "scope": "ARM64 emulation with mocked kernel services",
+  "stock_sha256": "4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6",
+  "candidate_sha256": "fae400f6072798ec9d36e9a2c7f962ddf4f89a75c9226ddf2b9820b8b13e3b28",
+  "passed": {
+    "hardware_init": 64,
+    "irq": 64,
+    "reboot_notifier": 32,
+    "longpress_timer": 2,
+    "power_management": 32,
+    "timer_work_dispatch": 2,
+    "longpress_work": 144,
+    "probe_success_and_optional_pbs": 64,
+    "probe_failures": 15,
+    "probe_debounce_and_codes": 36,
+    "candidate_cleanup_failure": 1
+  },
+  "total": 456,
+  "limitations": [
+    "No real workqueue, suspend or hardware execution",
+    "No kernel loading"
+  ]
+}

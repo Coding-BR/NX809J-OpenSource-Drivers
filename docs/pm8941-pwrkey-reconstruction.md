@@ -1,0 +1,31 @@
+# pm8941-pwrkey · Reconstrução / Reconstruction
+
+[Português](#português) · [English](#english)
+
+## Português
+
+**Parcial, sem instalação.** O driver recebe eventos da tecla de energia e da tecla resin do PMIC. A candidata inclui inicialização, interrupções, notificação de reinício, gerenciamento de energia e a política Nubia de pressão longa.
+
+- Os 48 CRCs de importação do original coincidem com a candidata compilada usando a tabela diagnóstica local. Os aliases e a licença coincidem.
+- Foram aprovados 455 cenários comparativos em emulação ARM64 com serviços do kernel simulados. Eles cobrem inicialização, interrupções, notificações, energia, pressão longa e caminhos de sucesso e falha do probe. Um teste adicional verifica a limpeza da candidata quando o registro da ação falha.
+- 10/15 funções originais têm bytes idênticos na comparação bruta. Essa comparação não normaliza relocations. As seções de código e strings ainda diferem.
+- A candidata acrescenta limpeza gerenciada do timer e do trabalho assíncrono após a liberação da interrupção. Isso adiciona três importações. Os metadados de dependência e `vermagic` diferem do original.
+- A aceitação pelo kernel, a concorrência real, a suspensão física e o comportamento no aparelho continuam sem validação. Não houve assinatura ou instalação.
+
+[Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) · [Auditoria](../validation/pm8941-pwrkey-trial.json) · [Emulação](../validation/pm8941-pwrkey-emulation.json) · [Reprodução](../validation/pm8941-pwrkey-reproducibility.json)
+
+Para repetir localmente, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PYTHON` e `OUT` e execute `tools/build_pm8941_pwrkey.sh`. Use uma pasta de saída nova. O script não acessa o smartphone.
+
+## English
+
+**Partial, without installation.** This driver reports PMIC power and resin key events. The candidate includes initialization, interrupts, reboot notification, power management and Nubia's long-press policy.
+
+- All 48 stock import CRCs match the candidate built against the local diagnostic symbol table. Aliases and license match.
+- 455 comparative ARM64 scenarios passed with mocked kernel services. They cover initialization, interrupts, notifications, power, long presses and probe success and failure paths. One additional test checks candidate cleanup when action registration fails.
+- 10/15 stock functions have identical raw bytes. This comparison does not normalize relocations. Code and string sections still differ.
+- The candidate adds managed timer and work cleanup after IRQ release. This adds three imports. Dependency metadata and `vermagic` differ from stock.
+- Kernel acceptance, real concurrency, physical suspend and device behavior remain untested. No signing or installation occurred.
+
+[Sources](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Code](../drivers/pm8941_pwrkey/) · [Audit](../validation/pm8941-pwrkey-trial.json) · [Emulation](../validation/pm8941-pwrkey-emulation.json) · [Reproducibility](../validation/pm8941-pwrkey-reproducibility.json)
+
+To repeat locally, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PYTHON` and `OUT`, then run `tools/build_pm8941_pwrkey.sh` with a new output directory. The script does not access the phone.

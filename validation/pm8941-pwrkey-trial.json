@@ -1,0 +1,103 @@
+{
+  "candidate_functions": 16,
+  "candidate_imports": 51,
+  "candidate_only_functions": [
+    "pm8941_longpress_cleanup"
+  ],
+  "candidate_sha256": "fae400f6072798ec9d36e9a2c7f962ddf4f89a75c9226ddf2b9820b8b13e3b28",
+  "device_access": false,
+  "differing_content_sections": [
+    ".init.eh_frame",
+    ".rodata.str1.1",
+    ".text"
+  ],
+  "differing_import_versions": {},
+  "emulated_cases": {
+    "candidate_cleanup_failure": 1,
+    "hardware_init": 64,
+    "irq": 64,
+    "longpress_timer": 2,
+    "longpress_work": 144,
+    "power_management": 32,
+    "probe_debounce_and_codes": 36,
+    "probe_failures": 15,
+    "probe_success_and_optional_pbs": 64,
+    "reboot_notifier": 32,
+    "timer_work_dispatch": 2
+  },
+  "emulated_total": 456,
+  "extra_imports": {
+    "__devm_add_action": "0xa95661ff",
+    "cancel_work_sync": "0x35480a5b",
+    "timer_shutdown_sync": "0x5f54576f"
+  },
+  "hardware_tested": false,
+  "kernel_acceptance_tested": false,
+  "matching_import_versions": 48,
+  "metadata": {
+    "alias": [
+      [
+        "of:N*T*Cqcom,pm8941-pwrkey",
+        "of:N*T*Cqcom,pm8941-pwrkeyC*",
+        "of:N*T*Cqcom,pm8941-resin",
+        "of:N*T*Cqcom,pm8941-resinC*",
+        "of:N*T*Cqcom,pmk8350-pwrkey",
+        "of:N*T*Cqcom,pmk8350-pwrkeyC*",
+        "of:N*T*Cqcom,pmk8350-resin",
+        "of:N*T*Cqcom,pmk8350-resinC*"
+      ],
+      [
+        "of:N*T*Cqcom,pm8941-pwrkey",
+        "of:N*T*Cqcom,pm8941-pwrkeyC*",
+        "of:N*T*Cqcom,pm8941-resin",
+        "of:N*T*Cqcom,pm8941-resinC*",
+        "of:N*T*Cqcom,pmk8350-pwrkey",
+        "of:N*T*Cqcom,pmk8350-pwrkeyC*",
+        "of:N*T*Cqcom,pmk8350-resin",
+        "of:N*T*Cqcom,pmk8350-resinC*"
+      ]
+    ],
+    "depends": [
+      [
+        "kmparam"
+      ],
+      []
+    ],
+    "license": [
+      [
+        "GPL v2"
+      ],
+      [
+        "GPL v2"
+      ]
+    ],
+    "vermagic": [
+      [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      [
+        "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    ]
+  },
+  "missing_imports": {},
+  "raw_identical_functions": [
+    "cleanup_module",
+    "init_module",
+    "pm8941_pwrkey_freeze",
+    "pm8941_pwrkey_hw_init",
+    "pm8941_pwrkey_remove",
+    "pm8941_pwrkey_suspend",
+    "pm8941_reboot_notify",
+    "pwrkey_poweroff",
+    "pwrkey_timer",
+    "vendor_mod_ponreg"
+  ],
+  "reconstruction_stage": "PARTIAL",
+  "source_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/input/misc/pm8941-pwrkey.c",
+  "status": "REVIEW_REQUIRED",
+  "stock_functions": 15,
+  "stock_imports": 48,
+  "stock_only_functions": [],
+  "stock_sha256": "4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6"
+}

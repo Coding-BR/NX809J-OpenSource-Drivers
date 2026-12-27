@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
 | `phy-qcom-qmp-combo` | 🟠 Parcial, 61/61 CRCs, 1.821 cenários emulados / Partial | [Fontes](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código](../drivers/phy_qcom_qmp_combo/) | [Auditoria](phy-qcom-qmp-combo-reconstruction.md) |
 | `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.178 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟡 Offline, 46/46 CRCs, 21/21 funções / Offline | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Auditoria](mem-offline-reconstruction.md) |
