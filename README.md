@@ -230,7 +230,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ## English
 
-**Touchscreen reconstruction in progress.** [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 812 control and reset cases on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
+**Touchscreen reconstruction in progress.** [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 
 **Four fixes verified offline.** All 47 functions, 95 import CRCs and 2,497 ARM64 cases matched. The NX809J still runs the four original modules. [SM8850 sources and reproduction](references/oneplus-sm8850-recovery/SOURCE.md#english) · [All 305 modules](inventory/reconstruction-status.md).
 
@@ -450,7 +450,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
-| [zte_tpd](drivers/zte_tpd/) | [4,242 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
+| [zte_tpd](drivers/zte_tpd/) | [6,546 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
 
 ### Sensor investigation
 
@@ -505,7 +505,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
-| [zte_tpd](drivers/zte_tpd/) | [4.242 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
+| [zte_tpd](drivers/zte_tpd/) | [6.546 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
 
 ### Investigação dos sensores
 

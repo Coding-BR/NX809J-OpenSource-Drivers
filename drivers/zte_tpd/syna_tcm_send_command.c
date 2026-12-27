@@ -7,7 +7,6 @@ __int64 __fastcall syna_tcm_send_command(
         __int64 a6,
         unsigned int a7)
 {
-  _DWORD *v11; // x8
   __int64 result; // x0
   __int64 v13; // x1
   unsigned int v14; // w20
@@ -50,10 +49,9 @@ __int64 __fastcall syna_tcm_send_command(
       a4 = v24;
     }
   }
-  v11 = *(_DWORD **)(a1 + 920);
-  if ( *(v11 - 1) != 606091918 )
-    __break(0x8228u);
-  result = ((__int64 (__fastcall *)(__int64, _QWORD, __int64, __int64, _BYTE *, _QWORD))v11)(a1, a2, a3, a4, v26, a7);
+  /* Use the transport's declared callback type for the kernel CFI check. */
+  result = ((struct tcm_dev *)a1)->write_message((struct tcm_dev *)a1,
+      (u8)a2, (u8 *)a3, (u32)a4, v26, a7);
   if ( (result & 0x80000000) == 0 )
   {
     if ( !a5 )

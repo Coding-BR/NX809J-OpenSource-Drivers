@@ -38,6 +38,8 @@ done
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-tcm-reset.json"
 "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_ioctls.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-ioctls.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_tcm_command.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-tcm-command.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

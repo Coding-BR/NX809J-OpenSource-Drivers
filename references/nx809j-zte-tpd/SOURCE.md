@@ -78,3 +78,7 @@ The stock module identified in [device.json](device.json) supplied the limit off
 As chamadas de controle e reinício também foram comparadas com o ELF original nos [ioctls](../../validation/zte-tpd-ioctls.json) e no [reinício TouchComm](../../validation/zte-tpd-tcm-reset.json). Os callbacks foram simulados.
 
 Control and reset calls were compared with the stock ELF in the linked ioctl and TouchComm reset tests. The callbacks were simulated.
+
+O [envio de comandos](../../validation/zte-tpd-tcm-command.json) foi comparado com o ELF original usando transporte e cópia de buffer simulados. A assinatura do callback foi obtida da interface identificada no módulo original.
+
+The linked command tests compare the stock ELF with simulated transport and buffer copy. The callback type follows the interface identified in the stock module.
