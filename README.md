@@ -4,6 +4,10 @@
 
 ## Painel do projeto
 
+**Três novos candidatos de áudio offline.** `snd_event_dlkm`, `q6_pdr_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
+
+**Mais três candidatos offline do fornecedor.** `sync_fence`, `sdca_registers_dlkm` e `smartpa_stat_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Sync](docs/sync-fence-reconstruction.md) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md) · [Pesquisa](references/nx809j-vendor-build-review/SOURCE.md).
+
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
 **Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` teve uma função diferente com argumentos equivalentes em emulação. O `leds-qcom-lpg` tem uma diferença de desenrolamento pendente. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
@@ -83,6 +87,10 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Three new offline audio candidates.** `snd_event_dlkm`, `q6_pdr_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
+
+**Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 

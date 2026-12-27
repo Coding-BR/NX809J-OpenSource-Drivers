@@ -4,6 +4,12 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `snd_event_dlkm` | 🟡 Offline, 13/13 CRCs e 8/8 funções / Offline | [Fornecedor / Vendor](../references/coding-br-snd-event/SOURCE.md) · [Código](../drivers/snd_event_dlkm/) | [Auditoria](snd-event-dlkm-reconstruction.md) |
+| `q6_pdr_dlkm` | 🟡 Offline, 5/5 CRCs e 4/4 funções / Offline | [Fornecedor / Vendor](../references/coding-br-q6-pdr/SOURCE.md) · [Código](../drivers/q6_pdr_dlkm/) | [Auditoria](q6-pdr-dlkm-reconstruction.md) |
+| `wcd939x_slave_dlkm` | 🟡 Offline, 29/29 CRCs e 14/14 funções / Offline | [Fornecedor / Vendor](../references/coding-br-wcd939x-slave/SOURCE.md) · [Código](../drivers/wcd939x_slave_dlkm/) | [Auditoria](wcd939x-slave-dlkm-reconstruction.md) |
+| `sync_fence` | 🟡 Offline, 55/55 CRCs e 8/8 funções / Offline | [Fornecedor / Vendor](../references/coding-br-sync-fence/SOURCE.md) · [Código](../drivers/sync_fence/) | [Auditoria](sync-fence-reconstruction.md) |
+| `sdca_registers_dlkm` | 🟡 Offline, 18/18 CRCs e 8/8 funções / Offline | [Fornecedor / Vendor](../references/coding-br-sdca-registers/SOURCE.md) · [Código](../drivers/sdca_registers_dlkm/) | [Auditoria](sdca-registers-dlkm-reconstruction.md) |
+| `smartpa_stat_dlkm` | 🟡 Offline, 9/9 CRCs e 6/6 funções / Offline | [Fornecedor / Vendor](../references/coding-br-smartpa-stat/SOURCE.md) · [Código](../drivers/smartpa_stat_dlkm/) | [Auditoria](smartpa-stat-dlkm-reconstruction.md) |
 | `pinctrl-spmi-mpp` | 🟡 Offline, 39/39 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-pinctrl-spmi-mpp/SOURCE.md) · [Código](../drivers/pinctrl_spmi_mpp/) | [Auditoria](pinctrl-spmi-mpp-reconstruction.md) |
 | `qcom-pon` | 🟡 Offline, 11/11 CRCs e 4/4 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pon/SOURCE.md) · [Código](../drivers/qcom_pon/) | [Auditoria](qcom-pon-reconstruction.md) |
 | `qcom_smd` | 🟡 Offline, 66/66 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-qcom-smd/SOURCE.md) · [Código](../drivers/qcom_smd/) | [Auditoria](qcom-smd-reconstruction.md) |

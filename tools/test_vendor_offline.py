@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Run selected vendor source functions against host-side kernel API stubs."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = {
+    "snd_event_dlkm": ("snd_event.c", ("find_snd_event_client",)),
+    "q6_pdr_dlkm": ("audio_pdr.c", ("audio_pdr_service_register", "audio_pdr_service_deregister")),
+    "wcd939x_slave_dlkm": ("wcd939x-slave.c", ("wcd939x_slave_register_notify",)),
+    "sync_fence": ("qcom_sync_file.c", ("spec_sync_wait_bind_array",)),
+    "sdca_registers_dlkm": ("sdca-registers-api.c", ("codec_debug_address_write",)),
+    "smartpa_stat_dlkm": ("smartpa_stat.c", ("smartpa_count_add_t", "smartpa_stat_update_t", "smartpa_stat_t_show")),
+}
+
+
+def extract(source, name):
+    match = re.search(r"(?m)^(?:static )?[^\n;{}]*\b" + re.escape(name) + r"\(", source)
+    if not match:
+        raise ValueError(name)
+    opening = source.index("{", match.end())
+    depth = 0
+    for i in range(opening, len(source)):
+        depth += (source[i] == "{") - (source[i] == "}")
+        if not depth:
+            return source[match.start():i + 1]
+    raise ValueError(name)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("driver", choices=CASES)
+    args = p.parse_args()
+    base = ROOT / "drivers" / args.driver
+    filename, names = CASES[args.driver]
+    source = (base / filename).read_text()
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        (out / "functions.inc").write_text("\n\n".join(extract(source, n) for n in names))
+        subprocess.run(["cc", "-std=gnu11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
+                        "-fsanitize=undefined", "-I", tmp, str(base / "tests/host_test.c"),
+                        "-o", str(out / "test")], check=True)
+        subprocess.run([str(out / "test")], check=True)
+
+
+if __name__ == "__main__":
+    main()

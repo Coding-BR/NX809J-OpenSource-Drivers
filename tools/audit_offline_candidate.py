@@ -75,6 +75,12 @@ def main():
         "PASS: 10 ARM64 MPP compatible and pin-count checks",
         "PASS: 10 simulated Qualcomm PON checks",
         "PASS: 6 simulated Qualcomm SMD checks",
+        "PASS: 5 simulated speculative fence checks",
+        "PASS: 6 simulated SDCA address checks",
+        "PASS: 4 simulated SmartPA status checks",
+        "PASS: 4 simulated sound event lookup checks",
+        "PASS: 5 simulated audio PDR checks",
+        "PASS: 4 simulated WCD939x notification checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

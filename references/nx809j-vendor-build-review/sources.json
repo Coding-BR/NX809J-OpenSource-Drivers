@@ -1,0 +1,142 @@
+{
+  "scope": "Single source exploratory builds. Some targets require additional objects or configurations. Candidate results are documented separately.",
+  "sources": [
+    {
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/mm-drivers/sync_fence/src/qcom_sync_file.c",
+      "matching_functions": 8,
+      "module": "sync_fence",
+      "normalized_runtime_match": true,
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "cc8cbaf6b7c8b666a4fa780a8c9f18731fbe72ff1fef8d6b12fbaabc74d2d34d",
+      "source": "src/qcom_sync_file.c",
+      "status": "built",
+      "stock_functions": 8,
+      "tree": "mm-drivers/sync_fence",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/sync_fence/src/qcom_sync_file.c",
+      "usage": "used for offline candidate",
+      "versions_match": true
+    },
+    {
+      "errors": [
+        "<build>/snd_event.c:178:5: error: redefinition of 'snd_event_client_register'",
+        "<build>/snd_event.c:225:5: error: redefinition of 'snd_event_client_deregister'",
+        "<build>/snd_event.c:292:6: error: redefinition of 'snd_event_mstr_add_client'"
+      ],
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/audio-kernel/soc/snd_event.c",
+      "module": "snd_event_dlkm",
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "f6d67165d1a1d204b0162d63d8b3a23353860e5175e461489beb8c78eef2fa00",
+      "source": "soc/snd_event.c",
+      "status": "failed",
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/snd_event.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/audio-kernel/dsp/audio_prm.c",
+      "matching_functions": 11,
+      "module": "audio_prm_dlkm",
+      "normalized_runtime_match": false,
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "614f466af28c4ee34ad1f20a48cf3217b5e7c0b54db4571f3a2740e0ea212d76",
+      "source": "dsp/audio_prm.c",
+      "status": "built",
+      "stock_functions": 14,
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/audio_prm.c",
+      "usage": "reviewed only",
+      "versions_match": false
+    },
+    {
+      "license_tag": "No SPDX tag found in header",
+      "local_path": "vendor/qcom/opensource/audio-kernel/ipc/gpr-lite.c",
+      "matching_functions": 14,
+      "module": "gpr_dlkm",
+      "normalized_runtime_match": false,
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "5b1282875b0eb14ea8e96ffb5ea196e0dedad665b9339db5d9b8de5477b3cd11",
+      "source": "ipc/gpr-lite.c",
+      "status": "built",
+      "stock_functions": 23,
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/ipc/gpr-lite.c",
+      "usage": "reviewed only",
+      "versions_match": false
+    },
+    {
+      "errors": [
+        "<build>/msm-audio-event-notify.c:15:5: error: redefinition of 'msm_aud_evt_register_client'",
+        "<build>/msm-audio-event-notify.c:25:5: error: redefinition of 'msm_aud_evt_unregister_client'",
+        "<build>/msm-audio-event-notify.c:35:5: error: redefinition of 'msm_aud_evt_notifier_call_chain'"
+      ],
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/audio-kernel/dsp/msm-audio-event-notify.c",
+      "module": "q6_dlkm",
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "6f4b33fb5c1d62d06d0eb2493b686b56dfd925b36325c0c96b30638995c6b5f4",
+      "source": "dsp/msm-audio-event-notify.c",
+      "status": "failed",
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/msm-audio-event-notify.c",
+      "usage": "reviewed only"
+    },
+    {
+      "errors": [
+        "ERROR: modpost: missing MODULE_LICENSE() in <build>/qmp_dlkm.o"
+      ],
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/audio-kernel/asoc/codecs/qmp1000/qmp-aggregator.c",
+      "module": "qmp_dlkm",
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "5b3c1db7a628cee609e0d70afd528aaaf39c9b625f3b1c583cbf6222ea6dbaa3",
+      "source": "asoc/codecs/qmp1000/qmp-aggregator.c",
+      "status": "failed",
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/qmp1000/qmp-aggregator.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0-only",
+      "local_path": "vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca-registers-api.c",
+      "matching_functions": 8,
+      "module": "sdca_registers_dlkm",
+      "normalized_runtime_match": true,
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "fc1dfffe7cb37adac90c75cd9075e53da7994808281acdad93ef63291a1b5f37",
+      "source": "asoc/codecs/sdca-registers-api.c",
+      "status": "built",
+      "stock_functions": 8,
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca-registers-api.c",
+      "usage": "used for offline candidate",
+      "versions_match": true
+    },
+    {
+      "license_tag": "No SPDX tag found in header",
+      "local_path": "vendor/qcom/opensource/audio-kernel/dsp/sound/smartpa_stat.c",
+      "matching_functions": 6,
+      "module": "smartpa_stat_dlkm",
+      "normalized_runtime_match": true,
+      "public_matches": true,
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "726799f28484422859d13e6163e75749c6093c87499c1ea7cfcd86fd4f750e39",
+      "source": "dsp/sound/smartpa_stat.c",
+      "status": "built",
+      "stock_functions": 6,
+      "tree": "audio-kernel",
+      "url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/sound/smartpa_stat.c",
+      "usage": "used for offline candidate",
+      "versions_match": true
+    }
+  ]
+}

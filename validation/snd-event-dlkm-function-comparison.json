@@ -1,0 +1,218 @@
+{
+  "check_and_update_fwk_state": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 2,
+        "_dev_err": 2
+      },
+      "indirect_calls": 5,
+      "raw_sha256": "40803bcff49c9ddeb022ea8c530cb8ad3bae78878b94a9c5fe5952fa5fdaa214",
+      "size": 852
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 2,
+        "_dev_err": 2
+      },
+      "indirect_calls": 5,
+      "raw_sha256": "40803bcff49c9ddeb022ea8c530cb8ad3bae78878b94a9c5fe5952fa5fdaa214",
+      "size": 852
+    }
+  },
+  "snd_event_client_deregister": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__list_del_entry_valid_or_report": 1,
+        "_printk": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3021173545c63b3812d43d7e8f613efa6b7991da050a94d3cb41e0cfee4217e6",
+      "size": 420
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__list_del_entry_valid_or_report": 1,
+        "_printk": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3021173545c63b3812d43d7e8f613efa6b7991da050a94d3cb41e0cfee4217e6",
+      "size": 420
+    }
+  },
+  "snd_event_client_register": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "_printk": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6499daba74f706f65a5963d8d2c5b54cb694927a7667a99cfd2e2dd669fa60cd",
+      "size": 360
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "_printk": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6499daba74f706f65a5963d8d2c5b54cb694927a7667a99cfd2e2dd669fa60cd",
+      "size": 360
+    }
+  },
+  "snd_event_find_clients": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "_printk": 1
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "9d1b8474fa900798304751af6b16bb0319ea93f65e8c0c1e728d9ddcc3b436c3",
+      "size": 308
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "_printk": 1
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "9d1b8474fa900798304751af6b16bb0319ea93f65e8c0c1e728d9ddcc3b436c3",
+      "size": 308
+    }
+  },
+  "snd_event_master_deregister": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "_printk": 1,
+        "kfree": 3,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3ec297a48aafd9639ada04fd1bb66698bb92bff4a8c94d9781b93f59f0579bbc",
+      "size": 236
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "_printk": 1,
+        "kfree": 3,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3ec297a48aafd9639ada04fd1bb66698bb92bff4a8c94d9781b93f59f0579bbc",
+      "size": 236
+    }
+  },
+  "snd_event_master_register": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 2,
+        "_dev_err": 2,
+        "_printk": 1,
+        "mutex_lock": 2,
+        "mutex_unlock": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "d2f3c650c164755bb98da399cee2962f6f82a99d4625559399e77d666fbbb8ae",
+      "size": 416
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 2,
+        "_dev_err": 2,
+        "_printk": 1,
+        "mutex_lock": 2,
+        "mutex_unlock": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "d2f3c650c164755bb98da399cee2962f6f82a99d4625559399e77d666fbbb8ae",
+      "size": 416
+    }
+  },
+  "snd_event_mstr_add_client": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 4,
+        "_printk": 1,
+        "krealloc_noprof": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6563204fa3ec5936002e7162fc2952e0bf0a2103a8ebf9c059bba6be6b115d20",
+      "size": 492
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 1,
+        "__kmalloc_cache_noprof": 4,
+        "_printk": 1,
+        "krealloc_noprof": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "6563204fa3ec5936002e7162fc2952e0bf0a2103a8ebf9c059bba6be6b115d20",
+      "size": 492
+    }
+  },
+  "snd_event_notify": {
+    "candidate": {
+      "external_branches": {
+        "___ratelimit": 3,
+        "_dev_err": 2,
+        "_printk": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "99834370286177939cfefecd5e833dc3126dd47e4168d949ef85a04cc5f046e0",
+      "size": 400
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "___ratelimit": 3,
+        "_dev_err": 2,
+        "_printk": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "99834370286177939cfefecd5e833dc3126dd47e4168d949ef85a04cc5f046e0",
+      "size": 400
+    }
+  }
+}

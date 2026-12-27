@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Offline vendor builds and comparisons. No device access.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+: "${KERNEL_SOURCE:?Set KERNEL_SOURCE}"
+: "${KERNEL_OUT:?Set KERNEL_OUT}"
+: "${SYMVERS:?Set SYMVERS to the diagnostic symbol table}"
+: "${STOCK:?Set STOCK to the original module}"
+: "${OUT:?Set OUT to a new directory}"
+: "${TEST_PYTHON:=python3}"
+case "${1:-}" in
+ snd_event_dlkm) rel=audio-kernel/soc; config=CONFIG_SND_EVENT ;;
+ q6_pdr_dlkm) rel=audio-kernel/dsp; config=CONFIG_MSM_QDSP6_PDR ;;
+ wcd939x_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd939x; config=CONFIG_SND_SOC_WCD939X_SLAVE ;;
+ sync_fence) rel=mm-drivers/sync_fence/src; config=CONFIG_QCOM_SPEC_SYNC_MODULE ;;
+ sdca_registers_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_SND_SOC_SDCA_REGISTERS_MODULE ;;
+ smartpa_stat_dlkm) rel=audio-kernel/dsp/sound; config=CONFIG_SMARTPA_STAT_MODULE ;;
+ *) echo "Select a documented vendor driver" >&2; exit 1 ;;
+esac
+driver=$1
+[[ ! -e "$OUT" ]] || { echo "OUT already exists" >&2; exit 1; }
+mkdir -p "$OUT/module"
+OUT=$(cd "$OUT" && pwd)
+cp -a "$ROOT/drivers/$driver/." "$OUT/module/"
+printf 'ccflags-y += -I%s/module/include -I%s/module/include/uapi -I%s/module\n' "$OUT" "$OUT" "$OUT" >> "$OUT/module/Makefile"
+python3 - "$SYMVERS" "$STOCK" "$OUT/providers.symvers" <<'PY'
+import subprocess, sys
+from pathlib import Path
+source, stock, dest = map(Path, sys.argv[1:])
+r = subprocess.run(["modprobe", "--show-exports", str(stock)], text=True, capture_output=True)
+if r.returncode and not (not r.stdout and "No data available" in r.stderr):
+    raise SystemExit(r.stderr)
+own = {line.split()[1] for line in r.stdout.splitlines()}
+dest.write_text("\n".join(line for line in source.read_text().splitlines()
+                         if len(line.split()) < 2 or line.split()[1] not in own) + "\n")
+PY
+make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
+ KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/$rel -D$config=1" \
+ KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
+CANDIDATE="$OUT/module/$driver.ko"
+python3 "$ROOT/tools/test_vendor_offline.py" "$driver" | tee "$OUT/host-test.txt"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"
+modprobe --show-modversions "$STOCK" | sort > "$OUT/stock-versions.txt"
+modprobe --show-modversions "$CANDIDATE" | sort > "$OUT/candidate-versions.txt"
+diff -u "$OUT/"{stock,candidate}-versions.txt
+"$TEST_PYTHON" - "$OUT" <<'PY'
+import json,sys
+from pathlib import Path
+p=Path(sys.argv[1])
+assert json.loads((p/"runtime.json").read_text())["object_normalized_match"]
+f=json.loads((p/"functions.json").read_text())
+assert all(v["stock"] and v["candidate"] and v["stock"]["raw_sha256"]==v["candidate"]["raw_sha256"] for v in f.values())
+PY
+echo "Offline checks passed."

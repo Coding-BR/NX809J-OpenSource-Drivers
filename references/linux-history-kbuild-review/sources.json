@@ -1,0 +1,523 @@
+{
+  "scope": "Six Linux release tags, six modules. Identical source hashes were built once. Builds use the prepared 6.12 kernel headers and diagnostic symbol tables; failures can reflect API differences. No candidates were accepted from this review.",
+  "sources": [
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom_edac.c:89:4: error: field designator 'synd_reg' does not refer to any field in type 'const struct llcc_edac_reg_data'",
+          "<build>/qcom_edac.c:90:4: error: field designator 'count_status_reg' does not refer to any field in type 'const struct llcc_edac_reg_data'",
+          "<build>/qcom_edac.c:91:4: error: field designator 'ways_status_reg' does not refer to any field in type 'const struct llcc_edac_reg_data'"
+        ]
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.1/qcom_edac.c",
+      "sha256": "b611a2cf0971ebf6bda241ae10de9fa23d2c456db0ad08d6a74173c95bcea052",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom_edac.c:352:18: error: too many arguments to function call, expected 7, have 9",
+          "<build>/qcom_edac.c:411:12: error: incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+        ]
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.6/qcom_edac.c",
+      "sha256": "12ff5462b6e6728361591210030038e78993134a290c095337e639dca93e9ad0",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom_edac.c:352:18: error: too many arguments to function call, expected 7, have 9"
+        ]
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.8/qcom_edac.c",
+      "sha256": "634e72a5d8d2335ee82968f08a615fb947ef902d165bea7cf3c0f9221d7ca79d",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 5,
+        "normalized_runtime_match": false,
+        "stock_functions": 7,
+        "versions_match": true
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.10/qcom_edac.c",
+      "sha256": "b39262ff46acb9980b4eac270202b252c2f16caa8a654b568d89444c16c5d0d3",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.11/qcom_edac.c",
+      "same_source_as": "v6.10",
+      "sha256": "b39262ff46acb9980b4eac270202b252c2f16caa8a654b568d89444c16c5d0d3",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 5,
+        "normalized_runtime_match": false,
+        "stock_functions": 7,
+        "versions_match": true
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_edac",
+      "path": ".build/older-source-review/qcom_edac/v6.12/qcom_edac.c",
+      "sha256": "4fe871c79c0403e02719832b293a0ba7f8b29f9e268abb381183ec5f9ce1692d",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/edac/qcom_edac.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 6,
+        "normalized_runtime_match": false,
+        "stock_functions": 33,
+        "versions_match": true
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.1/qcom-vadc-common.c",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.6/qcom-vadc-common.c",
+      "same_source_as": "v6.1",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.8/qcom-vadc-common.c",
+      "same_source_as": "v6.1",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.10/qcom-vadc-common.c",
+      "same_source_as": "v6.1",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.11/qcom-vadc-common.c",
+      "same_source_as": "v6.1",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom-vadc-common",
+      "path": ".build/older-source-review/qcom-vadc-common/v6.12/qcom-vadc-common.c",
+      "same_source_as": "v6.1",
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/iio/adc/qcom-vadc-common.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom-spmi-temp-alarm.c:272:16: error: call to undeclared function 'of_thermal_get_trip_points'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/qcom-spmi-temp-alarm.c:272:14: error: incompatible integer to pointer conversion assigning to 'const struct thermal_trip *' from 'int' [-Wint-conversion]",
+          "<build>/qcom-spmi-temp-alarm.c:288:19: error: incompatible function pointer types initializing 'int (*)(struct thermal_zone_device *, const struct thermal_trip *, int)' with an expression of type 'int (struct thermal_zone_device *, int, int)' [-Wincompatible-function-pointer-types]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.1/qcom-spmi-temp-alarm.c",
+      "sha256": "6dabcf3f2708ab4eee49c216dddb6f45774aa1a4b325bf40d4d6aad877ea0ef2",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom-spmi-temp-alarm.c:271:8: error: call to undeclared function '__thermal_zone_get_trip'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/qcom-spmi-temp-alarm.c:287:19: error: incompatible function pointer types initializing 'int (*)(struct thermal_zone_device *, const struct thermal_trip *, int)' with an expression of type 'int (struct thermal_zone_device *, int, int)' [-Wincompatible-function-pointer-types]",
+          "<build>/qcom-spmi-temp-alarm.c:304:18: error: call to undeclared function 'thermal_zone_get_num_trips'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.6/qcom-spmi-temp-alarm.c",
+      "sha256": "5ab2e39c7b4d41dc69416dc93859ff31044be257a0084b5d244453893aab1cb2",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.8/qcom-spmi-temp-alarm.c",
+      "same_source_as": "v6.6",
+      "sha256": "5ab2e39c7b4d41dc69416dc93859ff31044be257a0084b5d244453893aab1cb2",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom-spmi-temp-alarm.c:270:8: error: call to undeclared function '__thermal_zone_get_trip'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/qcom-spmi-temp-alarm.c:286:19: error: incompatible function pointer types initializing 'int (*)(struct thermal_zone_device *, const struct thermal_trip *, int)' with an expression of type 'int (struct thermal_zone_device *, int, int)' [-Wincompatible-function-pointer-types]",
+          "<build>/qcom-spmi-temp-alarm.c:303:18: error: call to undeclared function 'thermal_zone_get_num_trips'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.10/qcom-spmi-temp-alarm.c",
+      "sha256": "b709c8c29baa4271a142c5fb1d989d4c696ca4c896347977d4ff945deb64277b",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom-spmi-temp-alarm.c:299:18: error: call to undeclared function 'thermal_zone_get_num_trips'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/qcom-spmi-temp-alarm.c:301:9: error: call to undeclared function 'thermal_zone_get_trip'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.11/qcom-spmi-temp-alarm.c",
+      "sha256": "e1e7a237c4ae5c03c93e93ef72be35cb047b8ad2a62cee3e74328bce4c4403b0",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 3,
+        "normalized_runtime_match": false,
+        "stock_functions": 20,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "qcom-spmi-temp-alarm",
+      "path": ".build/older-source-review/qcom-spmi-temp-alarm/v6.12/qcom-spmi-temp-alarm.c",
+      "sha256": "da0b171c023651929113d976b86e9d30ffab7d66184a296c051cb08968d34dd8",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/pinctrl-spmi-gpio.c:673:2: error: call to undeclared function 'seq_printf'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/pinctrl-spmi-gpio.c:678:3: error: call to undeclared function 'seq_puts'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+          "<build>/pinctrl-spmi-gpio.c:699:4: error: call to undeclared function 'seq_puts'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.1/pinctrl-spmi-gpio.c",
+      "sha256": "08e78441cb7c890726fa260a58d667e0c8eac891462aa333bec80b701854d03a",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/pinctrl-spmi-gpio.c:1268:12: error: incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+        ]
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.6/pinctrl-spmi-gpio.c",
+      "sha256": "272cd05570e3de1ce2822694f8f70d0498dd6a5d03d21eb7940ac757ae4969d0",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 20,
+        "normalized_runtime_match": false,
+        "stock_functions": 31,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.8/pinctrl-spmi-gpio.c",
+      "sha256": "55500f7767847a5179baea02008c1b50211895507dfd809a35b4a01fc589119b",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 20,
+        "normalized_runtime_match": false,
+        "stock_functions": 31,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.10/pinctrl-spmi-gpio.c",
+      "sha256": "398791675fe735b1fceacc8ae68f076ab9b5e01383bb0409a3e775020cb1b269",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 20,
+        "normalized_runtime_match": false,
+        "stock_functions": 31,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.11/pinctrl-spmi-gpio.c",
+      "sha256": "5b410d9972e1d3ac1ff99002e6d74db21397ea552beee00b9c2d3c9f486415bc",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0-only",
+      "module": "pinctrl-spmi-gpio",
+      "path": ".build/older-source-review/pinctrl-spmi-gpio/v6.12/pinctrl-spmi-gpio.c",
+      "same_source_as": "v6.11",
+      "sha256": "5b410d9972e1d3ac1ff99002e6d74db21397ea552beee00b9c2d3c9f486415bc",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "failed",
+        "errors": [
+          "<build>/qcom_sysmon.c:391:2: error: call to undeclared library function 'strlcpy' with type 'unsigned long (char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+        ]
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.1/qcom_sysmon.c",
+      "sha256": "3e4af27f8b9bb23a9dda8eb65563edc64c63f1458b9f40ba329413450165eb5d",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 4,
+        "normalized_runtime_match": false,
+        "stock_functions": 21,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.6/qcom_sysmon.c",
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.8/qcom_sysmon.c",
+      "same_source_as": "v6.6",
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.10/qcom_sysmon.c",
+      "same_source_as": "v6.6",
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.11/qcom_sysmon.c",
+      "same_source_as": "v6.6",
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_sysmon",
+      "path": ".build/older-source-review/qcom_sysmon/v6.12/qcom_sysmon.c",
+      "same_source_as": "v6.6",
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/remoteproc/qcom_sysmon.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 0,
+        "normalized_runtime_match": false,
+        "stock_functions": 22,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.1/qcom_q6v5.c",
+      "sha256": "6b9b193220dc8d5df9107049206315ab8bfab21850b4130628af86d90aa532ff",
+      "status": "fetched",
+      "tag": "v6.1",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.1/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    },
+    {
+      "build": {
+        "build": "built",
+        "matching_functions": 0,
+        "normalized_runtime_match": false,
+        "stock_functions": 22,
+        "versions_match": false
+      },
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.6/qcom_q6v5.c",
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "status": "fetched",
+      "tag": "v6.6",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.6/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.8/qcom_q6v5.c",
+      "same_source_as": "v6.6",
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "status": "fetched",
+      "tag": "v6.8",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.8/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.10/qcom_q6v5.c",
+      "same_source_as": "v6.6",
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "status": "fetched",
+      "tag": "v6.10",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.10/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.11/qcom_q6v5.c",
+      "same_source_as": "v6.6",
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "status": "fetched",
+      "tag": "v6.11",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.11/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    },
+    {
+      "license_tag": "GPL-2.0",
+      "module": "qcom_q6v5",
+      "path": ".build/older-source-review/qcom_q6v5/v6.12/qcom_q6v5.c",
+      "same_source_as": "v6.6",
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "status": "fetched",
+      "tag": "v6.12",
+      "url": "https://raw.githubusercontent.com/gregkh/linux/v6.12/drivers/remoteproc/qcom_q6v5.c",
+      "usage": "reviewed only"
+    }
+  ]
+}
