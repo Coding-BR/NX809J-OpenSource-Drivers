@@ -150,6 +150,8 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
+**GLINK SMEM com revisão de ABI pendente.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md) coincide em 13/13 funções e 35 CRCs. Dois provedores foram inferidos. Nada foi instalado.
+
 **SMP2P com revisão de ABI pendente.** [smp2p](docs/smp2p-reconstruction.md) coincide em 19/19 funções e 60 CRCs. A origem de dois provedores foi inferida. Nada foi instalado.
 
 **MPAM com correspondência offline.** [platform_mpam](docs/platform-mpam-reconstruction.md) coincide em 11/11 funções e 34 CRCs. Nada foi instalado.
@@ -393,6 +395,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
+
+**GLINK SMEM ABI review pending.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md#english) matches 13/13 functions and 35 CRCs. Two providers were inferred. Nothing was installed.
 
 **SMP2P ABI review pending.** [smp2p](docs/smp2p-reconstruction.md#english) matches 19/19 functions and 60 CRCs. Two provider identities were inferred. Nothing was installed.
 

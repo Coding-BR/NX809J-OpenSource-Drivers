@@ -10,9 +10,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
 | 🟡 Comparação offline aprovada / offline match | 116 |
-| 🟠 ABI pendente / ABI review | 7 |
+| 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 30 |
+| 🟠 Build exploratório divergente / exploratory build differs | 29 |
 | 🔴 Build exploratório falhou / exploratory build failed | 59 |
 | 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
@@ -189,7 +189,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_edac.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-edac-candidate.json) |
 | `qcom_fdcvs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-fdcvs-candidate.json) |
 | `qcom_glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `qcom_glink_smem.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `qcom_glink_smem.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-glink-smem-candidate.json) |
 | `qcom_glink_spss.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom_glink_spss-candidate.json) |
 | `qcom_lpm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `qcom_lpm_monitor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

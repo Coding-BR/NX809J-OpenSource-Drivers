@@ -1,0 +1,58 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 13,
+  "candidate_imports": 35,
+  "candidate_sha256": "fce6ad853cf8b167ccbd463efce66ee68e7e3cab8dde55adbcb634f5207dd897",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "export_sections": true,
+    "export_versions": true,
+    "functions": true,
+    "import_versions": true,
+    "metadata": true,
+    "provider": true,
+    "runtime_contents": true,
+    "runtime_relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data..percpu": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.eh_frame": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "kernel_acceptance_tested": false,
+  "matching_function_bytes": 13,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "provider_ownership": "qcom_glink verified from stock exports; smem and qcom_ipc_logging inferred from stock metadata and API names",
+  "provider_sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+  "provider_symbols": {
+    "qcom_glink_early_ssr_notify": "0x5021396c",
+    "qcom_glink_native_probe": "0xa2d47d63",
+    "qcom_glink_native_remove": "0x86ba69ee",
+    "qcom_glink_native_rx": "0x86ba69ee",
+    "qcom_glink_native_start": "0x1bba26c4"
+  },
+  "signed": false,
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/rpmsg/qcom_glink_smem.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 4,
+  "stock_functions": 13,
+  "stock_imports": 35,
+  "stock_sha256": "1672e0bc1eb501270a2c485fadf704034ca56d24638ea33384aab4a2ec9250bd",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
