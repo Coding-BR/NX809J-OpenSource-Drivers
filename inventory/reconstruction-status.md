@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 32 |
+| 🟡 Comparação offline aprovada / offline match | 33 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 33 |
+| 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 22 |
-| 🔎 Pista de fonte / source lead | 78 |
-| ⚪ Sem pista neste índice / no lead in this index | 118 |
+| 🔎 Pista de fonte / source lead | 77 |
+| ⚪ Sem pista neste índice / no lead in this index | 117 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -45,7 +45,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cnss_nl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_nl-candidate.json) |
 | `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
-| `cnss_prealloc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_prealloc.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-sm8850-trial-review/results.json) |
 | `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
 | `coresight-csr.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -133,7 +133,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mpam_msc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `mpam_msc_slc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `msm-eva.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `msm-mmrm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm-mmrm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-mmrm-candidate.json) |
 | `msm_drm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_ext_display.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-ext-display-candidate.json) |
 | `msm_geni_serial.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

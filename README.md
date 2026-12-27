@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Novo candidato MMRM offline.** `msm-mmrm` passou nas comparações locais e na verificação de assinatura. [Reconstrução](docs/msm-mmrm-reconstruction.md).
+
 **Novo candidato CNSS IPC offline.** `cnss_plat_ipc_qmi_svc` passou nas comparações e na verificação de assinatura. [Reconstrução](docs/cnss-plat-ipc-qmi-svc-reconstruction.md).
 
 **Novo candidato WLAN offline.** `wlan_firmware_service` passou nas comparações locais e na verificação de assinatura. [Reconstrução](docs/wlan-firmware-service-reconstruction.md).
@@ -115,6 +117,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline MMRM candidate.** `msm-mmrm` passed local comparisons and signature verification. [Reconstruction](docs/msm-mmrm-reconstruction.md#english).
 
 **New offline CNSS IPC candidate.** `cnss_plat_ipc_qmi_svc` passed comparisons and signature verification. [Reconstruction](docs/cnss-plat-ipc-qmi-svc-reconstruction.md#english).
 

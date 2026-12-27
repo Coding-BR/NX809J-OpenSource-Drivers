@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "msm-mmrm": ("src/mmrm_clk_rsrc_mgr_sw.c", ("mmrm_sw_get_req_level",)),
     "cnss_plat_ipc_qmi_svc": ("cnss_plat_ipc_qmi.c", ("cnss_plat_ipc_init_file_data", "cnss_plat_ipc_deinit_file_data")),
     "wlan_firmware_service": ("wlan_firmware_service_v01.c", ()),
     "smem-mailbox": ("smem-mailbox.c", ("free_bytes",)),
@@ -63,6 +64,11 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver == "msm-mmrm":
+            header = (base / "src/mmrm_clk_rsrc_mgr.h").read_text()
+            levels = header[header.index("enum mmrm_sw_vdd_levels {"):
+                            header.index("#define MMRM_SW_CLIENTS_NUM_MAX")]
+            (out / "levels.inc").write_text(levels)
         (out / "functions.inc").write_text("\n\n".join(extract(source, n) for n in names))
         subprocess.run(["cc", "-std=gnu11", "-Wall", "-Wextra", "-Werror", "-Wno-unused-parameter",
                         "-fsanitize=undefined", "-I", tmp, str(base / "tests/host_test.c"),

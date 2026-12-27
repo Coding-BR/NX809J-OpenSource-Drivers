@@ -49,6 +49,9 @@ def main():
     extra_review = "references/nx809j-zte-reconstruction-review/results.json"
     extra_trials = {norm(row["module"]): row["status"] for row in read_json(ROOT / extra_review)}
     trials.update(extra_trials)
+    sm8850_review = "references/nx809j-sm8850-trial-review/results.json"
+    sm8850_trials = {norm(row["module"]): row["status"] for row in read_json(ROOT / sm8850_review)}
+    trials.update(sm8850_trials)
     index = read_json(REF / "nx809j-function-index/index.json")["modules"]
     leads = {norm(name): rows[0]["source_id"] for name, rows in index.items() if rows}
     rows = []
@@ -62,6 +65,8 @@ def main():
             evidence = "references/nx809j-batch-review/supplemental.json" if key not in {norm(r["module"]) for r in batch} else "references/nx809j-batch-review/results.json"
             if key in extra_trials:
                 evidence = extra_review
+            if key in sm8850_trials:
+                evidence = sm8850_review
         if item["sha256"] in audits:
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",
