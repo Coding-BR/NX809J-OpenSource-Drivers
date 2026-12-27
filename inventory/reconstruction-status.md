@@ -11,11 +11,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
 | 🟡 Comparação offline aprovada / offline match | 103 |
 | 🟠 ABI pendente / ABI review | 7 |
-| 🟠 Comparação parcial / scoped comparison | 2 |
+| 🟠 Comparação parcial / scoped comparison | 3 |
 | 🟠 Build exploratório divergente / exploratory build differs | 35 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
 | 🔎 Pista de fonte / source lead | 48 |
-| ⚪ Sem pista neste índice / no lead in this index | 32 |
+| ⚪ Sem pista neste índice / no lead in this index | 31 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -225,7 +225,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_btl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qti_cpufreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_cpufreq_cdev-candidate.json) |
 | `qti_devfreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-devfreq-cdev-candidate.json) |
-| `qti_dynamic_hw_trip.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_dynamic_hw_trip.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/qti-dynamic-hw-trip-candidate.json) |
 | `qti_pmic_glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti_power_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qti_ptd_share.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
