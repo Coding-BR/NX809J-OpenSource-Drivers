@@ -1,0 +1,34 @@
+--- a/ddr_cdev.c
++++ b/ddr_cdev.c
+@@ -8,6 +8,7 @@
+ #include <linux/err.h>
+ #include <linux/slab.h>
+ #include <linux/of_device.h>
++#include <linux/platform_device.h>
+ #include <linux/interconnect.h>
+ 
+ #define DDR_CDEV_NAME "ddr-cdev"
+@@ -195,7 +196,7 @@
+ 	return ret;
+ }
+ 
+-static int ddr_cdev_remove(struct platform_device *pdev)
++static void ddr_cdev_remove(struct platform_device *pdev)
+ {
+ 	struct ddr_cdev *ddr_cdev =
+ 		(struct ddr_cdev *)dev_get_drvdata(&pdev->dev);
+@@ -206,7 +207,6 @@
+ 		ddr_cdev->icc_path = NULL;
+ 	}
+ 
+-	return 0;
+ }
+ 
+ static const struct of_device_id ddr_cdev_match[] = {
+@@ -224,3 +224,6 @@
+ };
+ module_platform_driver(ddr_cdev_driver);
+ MODULE_LICENSE("GPL");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-ddr-cdev");

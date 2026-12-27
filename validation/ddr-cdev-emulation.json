@@ -1,0 +1,181 @@
+{
+  "stock_sha256": "c11b1f1f07e5511b25208b9aeb590f367ba3599b2a4a2227c7a4e2b0f0ca34de",
+  "candidate_sha256": "5b114b0a62dc0b23e286c7b1346634441cf88e7b8c85ca70d5f5269ff6f5bcca",
+  "match": true,
+  "cases": [
+    {
+      "operation": "get_cur",
+      "value": 1,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 1,
+        "output": 1,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 1,
+        "output": 1,
+        "events": []
+      }
+    },
+    {
+      "operation": "get_max",
+      "value": 1,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 1,
+        "output": 3,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 1,
+        "output": 3,
+        "events": []
+      }
+    },
+    {
+      "operation": "set",
+      "value": 4,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": -22,
+        "state": 1,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "state": 1,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "operation": "set",
+      "value": 1,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 1,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "state": 1,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "operation": "set",
+      "value": 2,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 2,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            200
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "state": 2,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            200
+          ]
+        ]
+      }
+    },
+    {
+      "operation": "set",
+      "value": 3,
+      "icc_result": 0,
+      "match": true,
+      "stock": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            100
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "state": 3,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            100
+          ]
+        ]
+      }
+    },
+    {
+      "operation": "set",
+      "value": 2,
+      "icc_result": -5,
+      "match": true,
+      "stock": {
+        "return": -5,
+        "state": 1,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            200
+          ],
+          [
+            "_dev_err"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "state": 1,
+        "output": 0,
+        "events": [
+          [
+            "icc_set_bw",
+            2117632,
+            0,
+            200
+          ],
+          [
+            "_dev_err"
+          ]
+        ]
+      }
+    }
+  ]
+}
