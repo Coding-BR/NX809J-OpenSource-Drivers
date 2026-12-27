@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+[Candidatos pendentes e fontes consultadas](references/nx809j-offline-round-review/SOURCE.md).
+
 **Quatro módulos LPASS offline.** [TX](docs/lpass-cdc-tx-macro-dlkm-reconstruction.md) · [VA](docs/lpass-cdc-va-macro-dlkm-reconstruction.md) · [WSA](docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md) · [WSA2](docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md).
 
 **Memória e codec offline.** [audpkt_ion_dlkm](docs/audpkt-ion-dlkm-reconstruction.md) · [wcd939x_dlkm](docs/wcd939x-dlkm-reconstruction.md).
@@ -141,6 +143,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+[Pending candidates and consulted sources](references/nx809j-offline-round-review/SOURCE.md#english).
 
 **Four offline LPASS modules.** [TX](docs/lpass-cdc-tx-macro-dlkm-reconstruction.md#english) · [VA](docs/lpass-cdc-va-macro-dlkm-reconstruction.md#english) · [WSA](docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md#english) · [WSA2](docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md#english).
 
