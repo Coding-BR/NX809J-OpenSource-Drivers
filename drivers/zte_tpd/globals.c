@@ -938,7 +938,23 @@ struct spi_driver syna_spi_driver = {
 __int64 tpd_cdev = 0;
 int zte_touch_deinit_ztp_release = 0;
 __int64 p_device = 0;
-struct syna_hw_interface syna_spi_hw_if;
+int syna_spi_read(struct tcm_hw_platform *, u8 *, unsigned int);
+int syna_spi_write(struct tcm_hw_platform *, u8 *, unsigned int);
+int syna_spi_power_on(struct syna_hw_interface *, bool);
+int syna_spi_enable_irq(struct tcm_hw_platform *, bool);
+struct syna_hw_interface syna_spi_hw_if = {
+	.tcm_platform = {
+		.bus_type = 2,
+		.rd_chunk_size = 2048,
+		.wr_chunk_size = 1024,
+		.reserved_0014 = { 1 },
+		.read = syna_spi_read,
+		.write = syna_spi_write,
+		.enable_irq = syna_spi_enable_irq,
+	},
+	.power_on = syna_spi_power_on,
+	.hw_reset = syna_spi_hw_reset,
+};
 
 // Forward declarations for sysfs functions
 extern ssize_t syna_sysfs_info_show(struct kobject *kobj,

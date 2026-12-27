@@ -44,6 +44,8 @@ struct poll_table_struct;
 #include "zte_tpd_testing_layout.h"
 #include "zte_tpd_syna_device_api.h"
 
+int syna_spi_alloc_mem(unsigned int count, unsigned int length);
+
 #undef _inline_copy_from_user
 
 

@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Touchscreen em reconstrução.** O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria e 3 testes de filas em ARM64. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
+**Touchscreen em reconstrução.** O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas e 94 ensaios SPI em ARM64, além de 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
 
 **Quatro correções verificadas offline.** Os quatro módulos somam 47/47 funções idênticas, 95/95 CRCs de importação e 2.497 cenários ARM64 aprovados. O NX809J continua usando os quatro originais. [Fontes SM8850 e reprodução](references/oneplus-sm8850-recovery/SOURCE.md) · [Inventário de 305 módulos](inventory/reconstruction-status.md).
 
@@ -230,7 +230,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ## English
 
-**Touchscreen reconstruction in progress.** [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks and 3 workqueue checks on emulated ARM64. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
+**Touchscreen reconstruction in progress.** [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks and 94 SPI tests on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 
 **Four fixes verified offline.** All 47 functions, 95 import CRCs and 2,497 ARM64 cases matched. The NX809J still runs the four original modules. [SM8850 sources and reproduction](references/oneplus-sm8850-recovery/SOURCE.md#english) · [All 305 modules](inventory/reconstruction-status.md).
 
@@ -450,7 +450,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
-| [zte_tpd](drivers/zte_tpd/) | [499 + 182 + 3 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
+| [zte_tpd](drivers/zte_tpd/) | [791 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
 
 ### Sensor investigation
 
@@ -505,7 +505,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
-| [zte_tpd](drivers/zte_tpd/) | [499 + 182 + 3 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
+| [zte_tpd](drivers/zte_tpd/) | [791 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
 
 ### Investigação dos sensores
 

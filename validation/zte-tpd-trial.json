@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "0ea2558e28c78f9a135b2ca0baafb9331d5fb9513c33a32e1f27ff367e17e72f",
+  "candidate_sha256": "3bcaeef9ad9df314f2588ca53af5c5537c8bf92b79ac34e68dbe8e5381ee2ad7",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "737da87a7967e6184270584e95f7f2c8aac20133",
+  "candidate_build_id": "dc69cc6e6d068abfce18ece1e0e7510d83cbb43c",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -19,7 +19,11 @@
     "edge": true,
     "gestures": true,
     "charger": true,
-    "queues": true
+    "queues": true,
+    "spi-layout": true,
+    "spi-power": true,
+    "spi-probe": true,
+    "spi-transfer": true
   },
   "offline_cases": {
     "resets": 8,
@@ -27,7 +31,11 @@
     "edge": 200,
     "gestures": 281,
     "charger": 182,
-    "queues": 3
+    "queues": 3,
+    "spi-layout": 13,
+    "spi-power": 36,
+    "spi-probe": 10,
+    "spi-transfer": 48
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -305,7 +313,7 @@
   },
   "raw_code": {
     "unique_stock_names": 353,
-    "unique_candidate_names": 507,
+    "unique_candidate_names": 510,
     "duplicate_names_excluded": [
       [
         "syna_pal_mem_cpy",
@@ -320,7 +328,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 122,
+    "identical": 121,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -397,6 +405,7 @@
       "syna_recovery_game_mode_after_reset",
       "syna_release",
       "syna_spi_alloc_mem",
+      "syna_spi_get_gpio",
       "syna_spi_power_on",
       "syna_spi_probe",
       "syna_spi_read",

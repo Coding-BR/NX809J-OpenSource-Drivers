@@ -22,6 +22,8 @@
 | `ufp_notifier_cb` | `0xc10db7d3` | comum / ordinary |
 | `ufp_report_lcd_state` | `0xd272d446` | comum / ordinary |
 
+6. **Transporte SPI.** A interface de 400 bytes agora contém os cinco callbacks e os valores iniciais do original. A inicialização lê as propriedades da árvore de dispositivos, configura SPI e libera recursos nas falhas. A leitura e a escrita usam a mesma rotina tipada de transferência. O tratamento de entradas inválidas e a liberação de recursos foram reforçados. O [registro do aparelho](../references/nx809j-zte-tpd/spi-device-tree.json) foi obtido por leitura de `spi19.0`.
+
 ### Testes e limitações
 
 | Ensaio ARM64 | Resultado | O que foi observado |
@@ -32,15 +34,19 @@
 | [Sequências](../validation/zte-tpd-gestures.json) | 281/281 | Compara eventos e memória após cada passo. Inclui arraste, bordas, cantos, quatro rotações, dois dedos e dez dedos. A pressão é um caso sintético. |
 | [Observador de carga](../validation/zte-tpd-charger.json) | 182/182 | Só o candidato, com um modelo de comportamento. Inclui 168 combinações de estado e 14 verificações de registro, falha e encerramento. |
 | [Filas de trabalho](../validation/zte-tpd-queues.json) | 3/3 | Só o candidato. Simula falhas nas duas alocações e verifica as 16 funções agendadas, cancelamento e encerramento repetido. |
+| [Estrutura SPI](../validation/zte-tpd-spi-layout.json) | 13/13 | Compara tamanho, valores iniciais, relocações e tipos dos cinco callbacks nos ELF. |
+| [Potência SPI](../validation/zte-tpd-spi-power.json) | 36/36 | Compara sequências de reguladores, GPIO e atrasos em serviços simulados. |
+| [Inicialização SPI](../validation/zte-tpd-spi-probe.json) | 10/10 | Só o candidato. Usa a árvore registrada, dados sintéticos e falhas de recursos. |
+| [Transferências SPI](../validation/zte-tpd-spi-transfer.json) | 48/48 | Compara mensagens, dados e retorno com sucesso e falhas simuladas de alocação e barramento. |
 
-As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. As outras 185 verificações são exclusivas do candidato. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos usam duas versões anteriores distintas, identificadas por hash.
+As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. Os 36 ensaios de potência e 48 de transferência também comparam os dois módulos em ARM64. Os 182 testes da bateria, 3 de filas e 10 de inicialização usam apenas o candidato. Os 13 critérios de layout são verificações estáticas dos ELF. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos usam duas versões anteriores distintas, identificadas por hash.
 
 ### O que ainda impede a instalação
 
-- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **609 diagnósticos em 82 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
-- Entre 353 nomes únicos compartilhados, 122 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
+- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **467 diagnósticos em 75 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
+- Entre 353 nomes únicos compartilhados, 121 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
 - As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
-- A prioridade seguinte é conferir as declarações de funções e os tipos de ponteiros em `syna_dev_probe`, SPI, interrupções e leitura dos pacotes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
+- A prioridade seguinte é conferir as declarações de funções e os tipos de ponteiros em `syna_cdev_ioctls`, `syna_tcm_v1_read_message`, `syna_dev_probe`, interrupções e leitura dos pacotes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
 
 ### Fila de revisão / Review queue
 
@@ -48,7 +54,6 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 
 | Arquivo / File | Diagnósticos / Diagnostics |
 |---|---:|
-| [syna_spi_probe.c](../drivers/zte_tpd/syna_spi_probe.c) | 117 |
 | [syna_cdev_ioctls.c](../drivers/zte_tpd/syna_cdev_ioctls.c) | 42 |
 | [syna_tcm_v1_read_message.c](../drivers/zte_tpd/syna_tcm_v1_read_message.c) | 36 |
 | [syna_dev_probe.c](../drivers/zte_tpd/syna_dev_probe.c) | 30 |
@@ -56,6 +61,7 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 | [syna_tcm_read_flash_area.c](../drivers/zte_tpd/syna_tcm_read_flash_area.c) | 18 |
 | [syna_tcm_update_flash_block.c](../drivers/zte_tpd/syna_tcm_update_flash_block.c) | 16 |
 | [syna_tcm_read_flash_boot_cs_config.c](../drivers/zte_tpd/syna_tcm_read_flash_boot_cs_config.c) | 15 |
+| [syna_tcm_v1_detect.c](../drivers/zte_tpd/syna_tcm_v1_detect.c) | 14 |
 
 ## English
 
@@ -65,9 +71,9 @@ The old 3,664-byte allocation mixed two device layouts. The corrected 4,104-byte
 
 The new battery observer uses Linux power supply APIs for a balanced reference and notification cleanup. The marker tracks charging and full states for touch noise compensation. It does not change charging power. Three additional imported versions were checked against other device modules. The workqueue setup now handles allocation failure and teardown cancels pending work.
 
-The first four suites compare both ARM64 modules in 499 cases. Two candidate-only suites check 182 battery observer cases and three workqueue lifecycles. These are simulated checks. They cannot establish hardware latency, stability or compatibility. The diagnostic build uses a partial symbol table. BTF is unavailable and vermagic prefixes differ. Of 353 shared unique function names, 122 have equal raw bytes before relocation. This is not a completion percentage.
+The first four suites compare both ARM64 modules in 499 cases. SPI tests compare 36 power sequences and 48 transfers, check 13 ELF layout criteria and run 10 candidate-only probe cases. Candidate-only suites also check 182 battery observer cases and three workqueue lifecycles. These are simulated checks. They cannot establish hardware latency, stability or compatibility. The diagnostic build uses a partial symbol table. BTF is unavailable and vermagic prefixes differ. Of 353 shared unique function names, 121 have equal raw bytes before relocation. This is not a completion percentage.
 
-The stricter build still reports **609 diagnostics in 82 files**. Next steps include fixing the Synaptics types, SPI and IRQ handlers, packet parsing, placeholder data, concurrency and power transitions. Keep the original installed.
+The stricter build still reports **467 diagnostics in 75 files**. Next steps include fixing the ioctl dispatcher, packet parsing, device probe and IRQ handlers, placeholder data, concurrency and power transitions. SPI tests use mocked kernel services and do not establish hardware compatibility. Keep the original installed.
 
 ## Reprodução / Reproduction
 

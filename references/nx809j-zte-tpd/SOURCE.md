@@ -1,6 +1,6 @@
 # zte_tpd · Fontes e evidências / Sources and evidence
 
-[Relatório / Report](../../docs/zte-tpd-reconstruction.md) · [Manifesto de 26 arquivos / 26-file manifest](sources.json) · [Referência do telefone / Device reference](device.json)
+[Relatório / Report](../../docs/zte-tpd-reconstruction.md) · [Manifesto de fontes / Source manifest](sources.json) · [Referência do telefone / Device reference](device.json)
 
 ## Português
 
@@ -53,3 +53,18 @@ The Nubia 8550 code informed the public signatures and touch behavior. UMS9620, 
 | [drivers/vendor/common/touchscreen_v2/ztp_ufp.c](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_ufp.c) | `8de9d7cd9c27` | nubia-8550-kernel |
 | [drivers/vendor/common/touchscreen_v2/ztp_ufp.h](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_ufp.h) | `8de9d7cd9c27` | nubia-8550-kernel |
 | [drivers/panel_event_notifier/panel_event_notifier.h](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/959ac255753705c040cfd5bbf9e472120300c856/drivers/panel_event_notifier/panel_event_notifier.h) | `959ac2557537` | Coding-BR |
+
+## SPI e árvore de dispositivos / SPI and device tree
+
+O [registro SPI](spi-device-tree.json) contém propriedades lidas de `/sys/bus/spi/devices/spi19.0/of_node/` no NX809J. Os valores GPIO preservam as três células originais em ordem. A reconstrução usa o ELF original e essa coleta. Nenhum módulo foi instalado.
+
+The [SPI record](spi-device-tree.json) contains properties read from the NX809J device tree. GPIO arrays preserve the three original cells. The implementation uses the stock ELF and this record.
+
+A referência [Synaptics TouchComm do Google](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/%2B/refs/heads/android-gs-bluejay-5.10-android13-qpr2/syna_tcm2_platform_spi.c) foi consultada para comparar conceitos da interface SPI. O código não foi incorporado. The Google source was reviewed for SPI interface concepts and was not incorporated.
+
+
+### Referências adicionais do Google Akita
+
+A revisão [fe9383677e7a711ad540e080e11df876baa5f3f6](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/) contém versões do [protocolo v1](upstream-akita/syna_gtd/tcm/synaptics_touchcom_core_v1.c), [ioctl](upstream-akita/syna_gtd/syna_tcm2_cdev.c) e [SPI](upstream-akita/syna_gtd/syna_tcm2_platform_spi.c). Os arquivos são mantidos com seus avisos de licença e hashes no manifesto. Foram consultados para comparação. As diferenças de versão e de layout exigem validação contra o ELF do NX809J antes de adaptar qualquer rotina.
+
+The pinned Google Akita files are preserved with their license notices and hashes in the manifest. They were reviewed for comparison. Differences in protocol and layout require verification against the NX809J ELF before adapting routines.

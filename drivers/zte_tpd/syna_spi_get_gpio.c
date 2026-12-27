@@ -6,7 +6,7 @@ int syna_spi_get_gpio(unsigned int gpio, int output, unsigned int state,
 #else
 	const char *message;
 #endif
-	__int64 descriptor;
+	struct gpio_desc *descriptor;
 	int result;
 
 	result = scnprintf(label, 16, "tcm_gpio_%d\n", gpio);
@@ -29,6 +29,7 @@ int syna_spi_get_gpio(unsigned int gpio, int output, unsigned int state,
 		result = gpiod_direction_input(descriptor);
 	if (result >= 0)
 		return 0;
+	gpio_free(gpio);
 	message = "\0013[error] %s: Fail to set GPIO %d direction\n";
 
 log_gpio_error:

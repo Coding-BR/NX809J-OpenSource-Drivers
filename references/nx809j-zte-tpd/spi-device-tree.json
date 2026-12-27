@@ -1,0 +1,29 @@
+{
+  "device": "spi19.0",
+  "driver": "synaptics_tcm_spi",
+  "source": "/sys/bus/spi/devices/spi19.0/of_node/",
+  "properties": {
+    "compatible": "synaptics,tcm-spi",
+    "spi-max-frequency": 10000000,
+    "synaptics,avdd-name": "avdd",
+    "synaptics,irq-gpio": [
+      51,
+      158,
+      8200
+    ],
+    "synaptics,irq-on-state": 0,
+    "synaptics,power-delay-ms": 200,
+    "synaptics,reset-active-ms": 20,
+    "synaptics,reset-delay-ms": 200,
+    "synaptics,reset-gpio": [
+      51,
+      66,
+      0
+    ],
+    "synaptics,reset-on-state": 0,
+    "synaptics,spi-block-delay-us": 0,
+    "synaptics,spi-byte-delay-us": 0,
+    "synaptics,spi-mode": 0,
+    "synaptics,vdd-name": "vdd"
+  }
+}

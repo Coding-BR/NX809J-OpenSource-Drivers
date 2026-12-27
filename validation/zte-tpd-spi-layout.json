@@ -1,0 +1,114 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "3bcaeef9ad9df314f2588ca53af5c5537c8bf92b79ac34e68dbe8e5381ee2ad7",
+  "match": true,
+  "case_count": 13,
+  "passed": 13,
+  "checks": {
+    "size": true,
+    "defaults": true,
+    "relocation_count": true,
+    "syna_spi_read_target": true,
+    "syna_spi_read_kcfi": true,
+    "syna_spi_write_target": true,
+    "syna_spi_write_kcfi": true,
+    "syna_spi_enable_irq_target": true,
+    "syna_spi_enable_irq_kcfi": true,
+    "syna_spi_power_on_target": true,
+    "syna_spi_power_on_kcfi": true,
+    "syna_spi_hw_reset_target": true,
+    "syna_spi_hw_reset_kcfi": true
+  },
+  "stock": {
+    "section": ".data",
+    "size": 400,
+    "defaults_sha256": "f6aed332929ea727e4b15fc734fabb5535d5beda676378b60b2121687f9d30d1",
+    "nonzero_bytes": {
+      "0x10": 2,
+      "0x15": 8,
+      "0x19": 4,
+      "0x1c": 1
+    },
+    "relocations": [
+      {
+        "offset": "0x28",
+        "type": 257,
+        "callback": "syna_spi_read"
+      },
+      {
+        "offset": "0x30",
+        "type": 257,
+        "callback": "syna_spi_write"
+      },
+      {
+        "offset": "0x40",
+        "type": 257,
+        "callback": "syna_spi_enable_irq"
+      },
+      {
+        "offset": "0x180",
+        "type": 257,
+        "callback": "syna_spi_power_on"
+      },
+      {
+        "offset": "0x188",
+        "type": 257,
+        "callback": "syna_spi_hw_reset"
+      }
+    ],
+    "kcfi": {
+      "syna_spi_read": "0x28a4201f",
+      "syna_spi_write": "0x28a4201f",
+      "syna_spi_enable_irq": "0x342e61b1",
+      "syna_spi_power_on": "0x5f30282b",
+      "syna_spi_hw_reset": "0x2b3cba1b"
+    }
+  },
+  "candidate": {
+    "section": ".data",
+    "size": 400,
+    "defaults_sha256": "f6aed332929ea727e4b15fc734fabb5535d5beda676378b60b2121687f9d30d1",
+    "nonzero_bytes": {
+      "0x10": 2,
+      "0x15": 8,
+      "0x19": 4,
+      "0x1c": 1
+    },
+    "relocations": [
+      {
+        "offset": "0x28",
+        "type": 257,
+        "callback": "syna_spi_read"
+      },
+      {
+        "offset": "0x30",
+        "type": 257,
+        "callback": "syna_spi_write"
+      },
+      {
+        "offset": "0x40",
+        "type": 257,
+        "callback": "syna_spi_enable_irq"
+      },
+      {
+        "offset": "0x180",
+        "type": 257,
+        "callback": "syna_spi_power_on"
+      },
+      {
+        "offset": "0x188",
+        "type": 257,
+        "callback": "syna_spi_hw_reset"
+      }
+    ],
+    "kcfi": {
+      "syna_spi_read": "0x28a4201f",
+      "syna_spi_write": "0x28a4201f",
+      "syna_spi_enable_irq": "0x342e61b1",
+      "syna_spi_power_on": "0x5f30282b",
+      "syna_spi_hw_reset": "0x2b3cba1b"
+    }
+  },
+  "device_access": false,
+  "hardware_tested": false
+}

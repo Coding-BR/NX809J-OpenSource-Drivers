@@ -11,7 +11,7 @@ from audit_offline_candidate import build_id, run
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / 'references/nx809j-zte-tpd'
-SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3}
+SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3, 'spi-layout': 13, 'spi-power': 36, 'spi-probe': 10, 'spi-transfer': 48}
 
 
 def functions(path):

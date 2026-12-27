@@ -14,6 +14,7 @@
 
 struct tcm_dev;
 struct spi_device;
+struct regulator;
 struct syna_hw_interface;
 
 /*
@@ -50,7 +51,15 @@ struct syna_hw_attn_data {
 struct syna_hw_interface {
 	struct spi_device *spi;
 	struct tcm_hw_platform tcm_platform;
-	u8 reserved_0048[0x60];
+	u8 reserved_0048[0x18];
+	u32 spi_mode;
+	u32 spi_byte_delay_us;
+	u32 spi_block_delay_us;
+	u32 reserved_006c;
+	struct mutex bus_mutex;
+	u8 reserved_after_bus[0xa0 - 0x70 - sizeof(struct mutex)];
+	int io_switch_gpio;
+	u32 io_switch_state;
 	union {
 		struct syna_hw_attn_data bdata_attn;
 		struct {
@@ -67,8 +76,32 @@ struct syna_hw_interface {
 	int reset_on_state;
 	u32 reset_delay_ms;
 	u32 reset_active_ms;
-	u8 reserved_0100[0x80];
-	void *power_on;
+	u32 vdd_control;
+	u32 reserved_0104;
+	const char *vdd_name;
+	struct regulator *vdd_reg;
+	int vdd_gpio;
+	u32 reserved_011c;
+	u32 vdd_on_delay_ms;
+	u32 vdd_off_delay_ms;
+	u32 avdd_control;
+	u32 reserved_012c;
+	const char *avdd_name;
+	struct regulator *avdd_reg;
+	int avdd_gpio;
+	u32 reserved_0144;
+	u32 avdd_on_delay_ms;
+	u32 avdd_off_delay_ms;
+	u32 power_on_state;
+	u32 power_delay_ms;
+	u32 command_timeout_ms;
+	u32 command_polling_ms;
+	u32 command_turnaround_us[2];
+	u32 command_retry_ms;
+	u32 fw_switch_delay_ms;
+	u32 flash_access_delay_us[3];
+	u32 reserved_017c;
+	int (*power_on)(struct syna_hw_interface *hw_if, bool on);
 	void (*hw_reset)(struct syna_hw_interface *hw_if);
 };
 
@@ -166,6 +199,15 @@ static_assert(offsetof(struct syna_hw_interface, tcm_platform) == 0x08);
 static_assert(offsetof(struct syna_hw_interface, tcm_platform.read) == 0x28);
 static_assert(offsetof(struct syna_hw_interface, tcm_platform.write) == 0x30);
 static_assert(offsetof(struct syna_hw_interface, tcm_platform.enable_irq) == 0x40);
+static_assert(offsetof(struct syna_hw_interface, spi_mode) == 0x60);
+static_assert(offsetof(struct syna_hw_interface, bus_mutex) == 0x70);
+static_assert(offsetof(struct syna_hw_interface, io_switch_gpio) == 0xa0);
+static_assert(offsetof(struct syna_hw_interface, vdd_control) == 0x100);
+static_assert(offsetof(struct syna_hw_interface, vdd_name) == 0x108);
+static_assert(offsetof(struct syna_hw_interface, avdd_control) == 0x128);
+static_assert(offsetof(struct syna_hw_interface, avdd_name) == 0x130);
+static_assert(offsetof(struct syna_hw_interface, power_on_state) == 0x150);
+static_assert(offsetof(struct syna_hw_interface, flash_access_delay_us) == 0x170);
 static_assert(offsetof(struct syna_hw_interface, irq_gpio) == 0xa8);
 static_assert(offsetof(struct syna_hw_interface, irq_on_state) == 0xac);
 static_assert(offsetof(struct syna_hw_interface, irq_flags) == 0xb0);

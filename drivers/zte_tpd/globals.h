@@ -856,11 +856,7 @@ extern __int64 tpd_cdev;
 extern int zte_touch_deinit_ztp_release;
 extern __int64 p_device;
 
-#ifdef GLOBALS_C
 extern struct syna_hw_interface syna_spi_hw_if;
-#else
-extern __int64 syna_spi_hw_if;
-#endif
 
 extern struct attribute_group attr_group;
 extern struct attribute_group attr_debug_group;
