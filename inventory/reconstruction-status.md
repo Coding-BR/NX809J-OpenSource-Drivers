@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 110 |
+| 🟡 Comparação offline aprovada / offline match | 111 |
 | 🟠 ABI pendente / ABI review | 6 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 37 |
+| 🟠 Build exploratório divergente / exploratory build differs | 36 |
 | 🔴 Build exploratório falhou / exploratory build failed | 59 |
 | 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
@@ -182,7 +182,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-rng.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-rng-candidate.json) |
 | `qcom-spmi-adc5-gen3.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qcom-spmi-temp-alarm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qcom-vadc-common.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom-vadc-common.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-vadc-common-candidate.json) |
 | `qcom_cache_allocation.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `qcom_dynamic_ramoops.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom_dynamic_ramoops-candidate.json) |

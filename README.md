@@ -150,6 +150,8 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
+**Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
+
 **Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
@@ -381,6 +383,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
+
+**ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
 
 **Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
 
