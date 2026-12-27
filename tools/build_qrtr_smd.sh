@@ -37,4 +37,9 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_EXTRA_SYMBOLS="$OUT/probe-providers.symvers" modules 2>&1 | tee "$OUT/probe-build.log"
 "$TEST_PYTHON" "$ROOT/tools/compare_qrtr_smd_abi.py" --stock "$STOCK" \
  --symvers "$OUT/probe/Module.symvers" > "$OUT/abi-comparison.json"
+for variant in crisp lineage; do
+ OUT="$OUT/provider-$variant" bash "$ROOT/tools/build_qrtr_provider_probe.sh" "$variant"
+done
+"$TEST_PYTHON" "$ROOT/tools/compare_qrtr_provider_probes.py" --stock "$STOCK" \
+ --crisp "$OUT/provider-crisp/Module.symvers" --lineage "$OUT/provider-lineage/Module.symvers" > "$OUT/provider-comparison.json"
 echo "Offline comparisons generated. Review the provider ABI differences."
