@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**`stm_console` preparado localmente.** 6/6 CRCs, código e dados comparados, assinatura Coding-BR verificada e imagens locais prontas. Ainda não instalado. [Reconstrução e ensaio](docs/stm-console-reconstruction.md).
+**`stm_console` ativo no NX809J.** Boot, identidade Coding-BR e dependência `stm_core` confirmados. A fonte STM está registrada e sem vínculo. [Resultado físico](docs/stm-console-device-trial.md).
 
 **`msm_show_epoch` ativo no NX809J.** Boot e identidade Coding-BR confirmados. Os hooks de suspensão e retomada ainda precisam de observação. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Resultado físico](docs/msm-show-epoch-device-trial.md).
 
@@ -16,7 +16,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente confirmou 12 módulos Coding-BR ativos, 290 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 13 módulos Coding-BR ativos, 289 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -64,7 +64,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 12 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 13 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -72,7 +72,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The Coding-BR candidate is active on the NX809J after a verified boot. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial result](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
-**Latest NX809J trial** · [msm_show_epoch is live](docs/msm-show-epoch-device-trial.md#english). Boot and identity passed. Physical hook behavior remains unverified.
+**Latest NX809J trial** · [stm_console is live](docs/stm-console-device-trial.md#english). Boot and identity passed. The STM source is registered and unlinked.
+
+[msm_show_epoch is live](docs/msm-show-epoch-device-trial.md#english). Boot and identity passed. Physical hook behavior remains unverified.
 
 [boot_stats is live](docs/boot-stats-device-trial.md) with the expected Coding-BR build ID. Boot passed, while physical KPI accuracy remains unverified.
 

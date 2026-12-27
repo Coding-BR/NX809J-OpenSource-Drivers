@@ -4,7 +4,7 @@
 
 ## Português
 
-**Candidato Coding-BR preparado para ensaio físico.** O original continua ativo no NX809J. Nenhuma partição foi gravada nesta etapa.
+**Boot e identidade aprovados no NX809J.** O candidato Coding-BR está ativo. A entrega de mensagens via STM permanece sem teste físico. [Resultado do ensaio](stm-console-device-trial.md).
 
 O `stm_console` encaminha mensagens do console do kernel para um dispositivo STM quando ligado. Depende de `stm_core`. O aparelho informou os dois módulos ativos. Na coleta, `stm_console` estava listado como fonte STM e não em `/proc/consoles`.
 
@@ -16,7 +16,7 @@ O `stm_console` encaminha mensagens do console do kernel para um dispositivo STM
 - A simulação ARM64 comparou registro, vínculo, escrita, desvínculo, saída e falha de registro. [Resultados](../validation/stm-console-arm64.json).
 - A assinatura PKCS#7 foi verificada localmente com o [certificado Coding-BR](../certificates/coding-br-stm-console.pem). [Auditoria](../validation/stm-console-candidate.json).
 
-O compilador e o release do build diferem dos usados pelo fabricante. O build de diagnóstico não dispõe do `Module.symvers` completo nem de `vmlinux` para BTF. A aceitação da assinatura pelo kernel e a entrega real de mensagens via STM continuam sem teste.
+O compilador e o release do build diferem dos usados pelo fabricante. O build de diagnóstico não dispõe do `Module.symvers` completo nem de `vmlinux` para BTF. O carregamento foi confirmado sob a política atual. A confiança na chave e a entrega real de mensagens via STM continuam sem comprovação.
 
 ### Imagens locais
 
@@ -40,8 +40,8 @@ O Python de teste precisa de `unicorn` e `pyelftools`. O script trabalha localme
 
 ## English
 
-The Coding-BR candidate is prepared for a physical trial. The stock module remains active. No device partitions were written.
+The Coding-BR candidate passed boot and identity checks on the NX809J. Actual STM trace delivery remains unverified. See the [physical trial](stm-console-device-trial.md#english).
 
 All six imported CRCs match. The build preserves the `stm_core` dependency by correcting the provider name in the diagnostic symbol list. Code, data, strings and normalized relocations match stock. Simulated ARM64 registration, link, write, unlink, exit and registration failure checks passed. The CMS signature was verified locally.
 
-Two local image builds produced identical test and recovery pairs. The read-only preflight matched the active slot A pair. Kernel signature trust, module loading and actual STM trace delivery remain unverified. A physical trial requires specific authorization for partition writes and reboot, with TWRP and the recovery pair revalidated first.
+Two local image builds produced identical test and recovery pairs. The read-only preflight matched the active slot A pair. Module loading was observed. Kernel trust in the key and actual STM trace delivery remain unverified. A physical trial requires specific authorization for partition writes and reboot, with TWRP and the recovery pair revalidated first.

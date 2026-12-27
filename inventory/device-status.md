@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-27T02:38:18+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-27T02:47:35+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 12 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 290 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 13 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 289 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -25,6 +25,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T02:38:18+00:00` · Kernel `6.12.23-android
 |---|---|---|
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
+| [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
@@ -297,7 +298,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T02:38:18+00:00` · Kernel `6.12.23-android
 | `spss_utils` | 🔵 Original · ativo / live | — |
 | `st54jese` | 🔵 Original · ativo / live | — |
 | `st54jnfc` | 🔵 Original · ativo / live | — |
-| `stm_console` | 🔵 Original · ativo / live | — |
+| [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | `stm_core` | 🔵 Original · ativo / live | — |
 | `stm_ftrace` | 🔵 Original · ativo / live | — |
 | `stm_heartbeat` | 🔵 Original · ativo / live | — |
