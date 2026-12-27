@@ -25,6 +25,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 |---|---|---|
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
+| [reboot-mode](../drivers/reboot_mode/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
@@ -263,7 +264,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 | `qti_userspace_cdev` | 🔵 Original · ativo / live | — |
 | `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |
 | `rdbg` | 🔵 Original · ativo / live | — |
-| `reboot-mode` | 🔵 Original · ativo / live | — |
+| [reboot-mode](../drivers/reboot_mode/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md) |
 | `redriver` | 🔵 Original · ativo / live | — |
 | `repeater-qti-pmic-eusb2` | 🔵 Original · ativo / live | — |
 | `repeater` | 🔵 Original · ativo / live | — |

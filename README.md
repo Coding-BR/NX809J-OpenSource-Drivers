@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Próximo candidato — `reboot-mode`.** 16/16 CRCs de entrada, 4/4 de saída e nove cenários locais aprovados. Ainda não instalado. [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
+
 **`stm_p_ost` ativo no NX809J.** Boot e identidade Coding-BR confirmados. [Ensaio físico](docs/stm-p-ost-device-trial.md) · [Fontes e limites](docs/stm-p-ost-reconstruction.md).
 
 **`stm_heartbeat` ativo no NX809J.** Boot e identidade Coding-BR confirmados. As quatro fontes STM estão sem vínculo. [Ensaio físico](docs/stm-heartbeat-device-trial.md) · [Reconstrução](docs/stm-heartbeat-reconstruction.md).
@@ -75,6 +77,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Next candidate — `reboot-mode`.** All 16 imported and four exported CRCs match. Nine host scenarios passed. Installation is pending. [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
 
 **`stm_p_ost` is live.** Boot and Coding-BR identity passed. [Physical trial](docs/stm-p-ost-device-trial.md#english) · [Sources and limits](docs/stm-p-ost-reconstruction.md#english).
 

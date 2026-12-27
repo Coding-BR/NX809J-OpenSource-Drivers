@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -231,6 +231,9 @@ def render(data):
         if name == "stm_p_ost":
             link = "[stm_p_ost](../drivers/stm_p_ost/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md)"
+        if name == "reboot-mode":
+            link = "[reboot-mode](../drivers/reboot_mode/)"
+            candidate = "[Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md)"
         if name == "boot_stats":
             link = "[boot_stats](../drivers/boot_stats/)"
             candidate = "[Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md)"
@@ -245,7 +248,7 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"
