@@ -236,6 +236,9 @@ def render(data):
         if name == "stm_p_ost":
             link = "[stm_p_ost](../drivers/stm_p_ost/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md)"
+        if name == "ledtrig-pattern":
+            link = "[ledtrig-pattern](../drivers/ledtrig_pattern/)"
+            candidate = "[Candidato local, ensaio pendente / Local candidate, trial pending](../docs/ledtrig-pattern-reconstruction.md)"
         if name == "reboot-mode":
             link = "[reboot-mode](../drivers/reboot_mode/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md)"
@@ -253,7 +256,7 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

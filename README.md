@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**`ledtrig-pattern` é o próximo candidato local.** 28/28 CRCs coincidentes e 11 cenários locais aprovados. A comparação ELF apresentou diferenças e o ensaio no aparelho está pendente. [Fontes e limites](docs/ledtrig-pattern-reconstruction.md).
+
 **`reboot-mode` ativo no NX809J.** Boot e identidade Coding-BR confirmados com `qcom_pon` ativo. [Ensaio físico](docs/reboot-mode-device-trial.md) · [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
 
 **`stm_p_ost` ativo no NX809J.** Boot e identidade Coding-BR confirmados. [Ensaio físico](docs/stm-p-ost-device-trial.md) · [Fontes e limites](docs/stm-p-ost-reconstruction.md).
@@ -77,6 +79,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**`ledtrig-pattern` is the next local candidate.** All 28 CRCs match and 11 host scenarios passed. ELF differences remain and the device trial is pending. [Sources and limits](docs/ledtrig-pattern-reconstruction.md#english).
 
 **`reboot-mode` is live.** Boot and Coding-BR identity passed with `qcom_pon` live. [Physical trial](docs/reboot-mode-device-trial.md#english) · [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
 
