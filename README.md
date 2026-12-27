@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Ajuste de tensão em revisão offline.** [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md) tem 8/10 funções idênticas, 24/24 CRCs de importação e 2/2 de exportação. Os 337 cenários simulados passaram. A comparação estrita permanece pendente.
+
 **Novo candidato FDCVS offline.** [qcom_fdcvs](docs/qcom-fdcvs-reconstruction.md) coincide em 8/8 funções e 18/18 CRCs. Dezenove cenários simulados passaram. Nada foi instalado.
 
 **Novo candidato de sensores térmicos QMI offline.** [qti_qmi_sensor_v2](docs/qti-qmi-sensor-v2-reconstruction.md) coincide em 18/18 funções e 41/41 CRCs. Dez cenários simulados passaram. Nada foi instalado.
@@ -321,6 +323,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**Voltage adjustment under offline review.** [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md#english) has 8/10 identical functions, 24/24 import CRCs and 2/2 export CRCs. All 337 simulated cases passed. Strict comparison remains pending.
 
 **New offline FDCVS candidate.** [qcom_fdcvs](docs/qcom-fdcvs-reconstruction.md#english) matches 8/8 functions and 18/18 CRCs. Nineteen simulated cases passed. Nothing was installed.
 

@@ -163,6 +163,7 @@ def main():
         "PASS: 8 simulated QMI decoding checks",
         "PASS: 10 simulated QMI thermal callback checks",
         "PASS: 19 simulated FDCVS profile checks",
+        "PASS: 337 simulated voltage adjustment checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

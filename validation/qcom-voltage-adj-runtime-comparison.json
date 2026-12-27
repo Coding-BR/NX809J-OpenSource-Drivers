@@ -1,0 +1,219 @@
+{
+  "stock_sha256": "6273b4439c18feffde38a10b06ef4d76bd770b4b98ff1831dd3ef97fb5ea98a5",
+  "candidate_sha256": "c02c063beac84fff3c7210d04c477fe8e2a6cd39c45c156a9cac532b672afe8a",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 3,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": true,
+    "objects": 1,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 2,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {
+    "__mod_of__qvadj_table_device_table": "qvadj_table"
+  },
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 81,
+      "candidate_count": 81,
+      "stock_only": [
+        [
+          "qvadj_set_next_voltage_overrides+38",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "qvadj_set_next_voltage_overrides+3c",
+          286,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_overrides+14",
+          275,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_overrides+24",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "qvadj_set_overrides+28",
+          286,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_overrides+64",
+          275,
+          "string:0133736574206e65787420766f6c74616765206f7665727269646573206661696c65643a2025640a"
+        ],
+        [
+          "qvadj_set_overrides+68",
+          277,
+          "string:0133736574206e65787420766f6c74616765206f7665727269646573206661696c65643a2025640a"
+        ],
+        [
+          "qvadj_set_overrides+6c",
+          283,
+          "_printk+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "qvadj_set_next_voltage_overrides+2c",
+          286,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_next_voltage_overrides+30",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "qvadj_set_overrides+10",
+          275,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_overrides+18",
+          286,
+          "pd+0"
+        ],
+        [
+          "qvadj_set_overrides+1c",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "qvadj_set_overrides+60",
+          275,
+          "string:0133736574206e65787420766f6c74616765206f7665727269646573206661696c65643a2025640a"
+        ],
+        [
+          "qvadj_set_overrides+64",
+          277,
+          "string:0133736574206e65787420766f6c74616765206f7665727269646573206661696c65643a2025640a"
+        ],
+        [
+          "qvadj_set_overrides+68",
+          283,
+          "_printk+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 10,
+      "candidate_count": 10,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 10,
+      "candidate_count": 10,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

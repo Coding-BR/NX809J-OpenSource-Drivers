@@ -128,3 +128,4 @@ Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, 
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
 | `qcom_fdcvs` | 🟡 Offline, 8/8 funções, 18/18 CRCs, 19 cenários / Offline | [Análise do binário](../references/nx809j-qcom-fdcvs/SOURCE.md) · [Código](../drivers/qcom_fdcvs/) | [Auditoria](qcom-fdcvs-reconstruction.md) |
+| `qcom_voltage_adj` | 🟠 Offline parcial, 8/10 funções, 24/24 CRCs, 2/2 exportações, 337 cenários / Scoped offline | [Análise do binário](../references/nx809j-qcom-voltage-adj/SOURCE.md) · [Código](../drivers/qcom_voltage_adj/) | [Auditoria](qcom-voltage-adj-reconstruction.md) |

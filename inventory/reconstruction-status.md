@@ -11,11 +11,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
 | 🟡 Comparação offline aprovada / offline match | 103 |
 | 🟠 ABI pendente / ABI review | 7 |
-| 🟠 Comparação parcial / scoped comparison | 1 |
+| 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 35 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
 | 🔎 Pista de fonte / source lead | 48 |
-| ⚪ Sem pista neste índice / no lead in this index | 33 |
+| ⚪ Sem pista neste índice / no lead in this index | 32 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -205,7 +205,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_stats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qcom_sysmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_va_minidump.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qcom_voltage_adj.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_voltage_adj.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/qcom-voltage-adj-candidate.json) |
 | `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |
 | `qmi_helpers.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmi-helpers-candidate.json) |
 | `qmp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmp_dlkm-candidate.json) |
