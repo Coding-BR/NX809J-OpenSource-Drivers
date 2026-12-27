@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Auxiliares Qualcomm offline.** [Quatro candidatas](docs/qcom-helpers-reconstruction.md) coincidem nas comparações. DCC e VA Minidump mantêm revisão de ABI pendente. Nada foi instalado.
+
 **CoreSight e MPAM offline.** [Cinco candidatas](docs/extended-reconstruction.md) foram comparadas. TMC mantém uma revisão de ABI pendente. Nada foi instalado.
 
 **Quatro candidatas de exibição e diagnóstico.** [Relatório offline](docs/display-debug-reconstruction.md) cobre LT9611UXC, SPMI, configuração térmica e EUD. EUD tem revisão de ABI pendente. Nada foi instalado.
@@ -261,6 +263,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Qualcomm helpers offline.** [Four candidates](docs/qcom-helpers-reconstruction.md#english) match in the comparisons. DCC and VA Minidump remain under ABI review. Nothing was installed.
 
 **CoreSight and MPAM offline.** [Five candidates](docs/extended-reconstruction.md#english) were compared. TMC has an ABI review pending. Nothing was installed.
 

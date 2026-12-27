@@ -27,7 +27,7 @@ cnss_nl.ko,offline_match,validation/cnss_nl-candidate.json,,
 cnss_plat_ipc_qmi_svc.ko,offline_match,validation/cnss_plat_ipc_qmi_svc-candidate.json,,
 cnss_prealloc.ko,offline_match,validation/cnss_prealloc-candidate.json,,built
 cnss_utils.ko,offline_match,validation/cnss_utils-candidate.json,,
-coresight-csr.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-csr.c,build_failed
+coresight-csr.ko,offline_match,validation/coresight-csr-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-csr.c,build_failed
 coresight-cti.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/hwtracing/coresight/coresight-cti-sysfs.c,built
 coresight-dummy.ko,trial_partial,validation/coresight-dummy-trial.json,common/drivers/hwtracing/coresight/coresight-dummy.c,built
 coresight-funnel.ko,offline_match,validation/coresight-funnel-candidate.json,common/drivers/hwtracing/coresight/coresight-funnel.c,built
@@ -44,10 +44,10 @@ coresight-trace-noc.ko,offline_match,validation/coresight-trace-noc-candidate.js
 coresight-uetm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/base/memory.c,
 coresight.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/hwtracing/coresight/coresight-core.c,
 cpu_hotplug.ko,offline_match,validation/cpu_hotplug-candidate.json,,build_failed
-cpu_mpam.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/cpu_mpam.c,build_failed
+cpu_mpam.ko,offline_match,validation/cpu-mpam-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/cpu_mpam.c,build_failed
 cpucp_log.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/cpucp_log.c,build_failed
 cpuss_telemetry.ko,unmapped,,,
-dcc_v2.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,common/drivers/s390/crypto/ap_card.c,build_failed
+dcc_v2.ko,abi_review,validation/dcc-v2-candidate.json,common/drivers/s390/crypto/ap_card.c,build_failed
 ddr_cdev.ko,offline_match,validation/ddr-cdev-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/ddr_cdev.c,build_failed
 debugcc-alor.ko,unmapped,,,
 dmesg_dumper.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,common/arch/arm/mm/dma-mapping.c,build_failed
@@ -184,7 +184,7 @@ qcom_smd.ko,offline_match,validation/qcom-smd-candidate.json,common/drivers/rpms
 qcom_spss.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/remoteproc/qcom_spss.c,build_failed
 qcom_stats.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/soc/qcom/qcom_stats.c,
 qcom_sysmon.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/remoteproc/qcom_sysmon.c,built
-qcom_va_minidump.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,vendor/qcom/opensource/graphics-kernel/kgsl_util.c,build_failed
+qcom_va_minidump.ko,abi_review,validation/qcom-va-minidump-candidate.json,vendor/qcom/opensource/graphics-kernel/kgsl_util.c,build_failed
 qcom_voltage_adj.ko,offline_match,validation/qcom-voltage-adj-candidate.json,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_voltage_adj.c,
 qcrypto-msm_dlkm.ko,offline_match,validation/qcrypto-msm-dlkm-candidate.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qcrypto.c,
 qmi_helpers.ko,offline_match,validation/qmi-helpers-candidate.json,common/drivers/soc/qcom/qmi_interface.c,

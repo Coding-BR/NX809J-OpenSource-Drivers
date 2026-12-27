@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 129 |
-| 🟠 ABI pendente / ABI review | 10 |
+| 🟡 Comparação offline aprovada / offline match | 131 |
+| 🟠 ABI pendente / ABI review | 12 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 28 |
-| 🔴 Build exploratório falhou / exploratory build failed | 47 |
+| 🔴 Build exploratório falhou / exploratory build failed | 43 |
 | 🔎 Pista de fonte / source lead | 43 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -47,7 +47,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
 | `cnss_prealloc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_prealloc-candidate.json) |
 | `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
-| `coresight-csr.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `coresight-csr.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-csr-candidate.json) |
 | `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-dummy.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/coresight-dummy-trial.json) |
 | `coresight-funnel.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-funnel-candidate.json) |
@@ -64,10 +64,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-uetm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cpu_hotplug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu_hotplug-candidate.json) |
-| `cpu_mpam.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `cpu_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu-mpam-candidate.json) |
 | `cpucp_log.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `cpuss_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `dcc_v2.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
 | `ddr_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ddr-cdev-candidate.json) |
 | `debugcc-alor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `dmesg_dumper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
@@ -204,7 +204,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_spss.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qcom_stats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qcom_sysmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `qcom_va_minidump.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qcom_va_minidump.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-va-minidump-candidate.json) |
 | `qcom_voltage_adj.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-voltage-adj-candidate.json) |
 | `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |
 | `qmi_helpers.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmi-helpers-candidate.json) |

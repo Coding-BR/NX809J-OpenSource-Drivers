@@ -62,3 +62,7 @@ drivers/tmecom_intf_dlkm/tmecom.c whitespace=-blank-at-eof
 
 # Preserve the upstream RAM dump source and its trailing blank line.
 drivers/qcom_ramdump/qcom_ramdump.c whitespace=-blank-at-eof
+
+# Preserve pinned upstream QCOM helper source bytes.
+drivers/offline_qcom_helpers/*.c -whitespace
+drivers/offline_qcom_helpers/**/*.h -whitespace
