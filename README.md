@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Pacotes de áudio offline.** [audio_pkt_dlkm](docs/audio-pkt-dlkm-reconstruction.md).
+
 **Dois candidatos de áudio offline.** [q6_notifier_dlkm](docs/q6-notifier-dlkm-reconstruction.md) · [pinctrl_lpi_dlkm](docs/pinctrl-lpi-dlkm-reconstruction.md).
 
 **Novo candidato de áudio offline.** Comparações e assinatura verificadas. [audio_prm_dlkm](docs/audio-prm-dlkm-reconstruction.md).
@@ -131,6 +133,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline audio packets.** [audio_pkt_dlkm](docs/audio-pkt-dlkm-reconstruction.md#english).
 
 **Two offline audio candidates.** [q6_notifier_dlkm](docs/q6-notifier-dlkm-reconstruction.md#english) · [pinctrl_lpi_dlkm](docs/pinctrl-lpi-dlkm-reconstruction.md#english).
 

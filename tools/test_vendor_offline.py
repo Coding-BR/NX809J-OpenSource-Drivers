@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "audio_pkt_dlkm": ("audio-pkt.c", ("audpkt_chk_and_update_handle",)),
     "pinctrl_lpi_dlkm": ("pinctrl-lpi.c", ("lpi_drive_to_regval", "lpi_regval_to_drive")),
     "q6_notifier_dlkm": ("audio_notifier.c", ("audio_notifier_get_default_service", "audio_notifier_is_service_enabled")),
     "audio_prm_dlkm": ("audio_prm.c", ("audio_prm_set_lpi_logging_status", "audio_prm_set_vote_against_sleep")),
