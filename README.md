@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Próximo ensaio preparado — `stm_heartbeat`.** 11/11 CRCs coincidem e a assinatura Coding-BR foi verificada localmente. O candidato ainda não foi instalado. [Reconstrução e limites](docs/stm-heartbeat-reconstruction.md) · [Pré-teste somente leitura](validation/stm-heartbeat-preflight.json).
+**`stm_heartbeat` ativo no NX809J.** Boot e identidade Coding-BR confirmados. As quatro fontes STM estão sem vínculo. [Ensaio físico](docs/stm-heartbeat-device-trial.md) · [Reconstrução](docs/stm-heartbeat-reconstruction.md).
 
 **`stm_ftrace` ativo no NX809J.** Boot e identidade Coding-BR confirmados. A fonte STM permanece sem vínculo. [Resultado físico](docs/stm-ftrace-device-trial.md).
 
@@ -20,7 +20,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente confirmou 14 módulos Coding-BR ativos, 288 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 15 módulos Coding-BR ativos, 287 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -68,17 +68,17 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 14 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 15 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
 
-**Next trial prepared — `stm_heartbeat`.** All 11 CRCs match and the Coding-BR signature was verified locally. The candidate has not been installed. [Reconstruction and limits](docs/stm-heartbeat-reconstruction.md#english).
+**stm_heartbeat is live.** Boot and Coding-BR identity passed. All four STM sources remain unlinked. [Physical trial](docs/stm-heartbeat-device-trial.md#english) · [Reconstruction](docs/stm-heartbeat-reconstruction.md#english).
 
 **zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The Coding-BR candidate is active on the NX809J after a verified boot. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial result](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
-**Latest NX809J trial** · [stm_ftrace is live](docs/stm-ftrace-device-trial.md#english). Boot and identity passed. The STM source remains unlinked.
+[stm_ftrace is live](docs/stm-ftrace-device-trial.md#english). Boot and identity passed. The STM source remains unlinked.
 
 [stm_console is live](docs/stm-console-device-trial.md#english). Boot and identity passed. The STM source is registered and unlinked.
 
@@ -110,7 +110,7 @@ The Lab passed a reboot test using a standalone Magisk boot helper after the ROM
 
 13 same-name candidates · 292 without a matching candidate in this repository.
 
-**Driver reconstruction is incomplete.** The 14 candidates listed below cover only part of the NX809J. Work on `zte_tpd` is still partial. The isolated IMEM probe is a test variant of one candidate.
+**Driver reconstruction is incomplete.** The historical candidate list below covers only part of the NX809J. See the [current dashboard](inventory/device-status.md) for live identities. Work on `zte_tpd` is still partial. The isolated IMEM probe is a test variant of one candidate.
 
 The device inventory found **305 kernel module files** in `vendor_dlkm` and **103** in `system_dlkm`. These counts exclude modules in boot images. They do not tell us how many drivers require reconstruction. Some may already have public source code in Linux, Android GKI or Qualcomm projects.
 
@@ -165,7 +165,7 @@ To contribute a driver, create drivers/NAME with source, Makefile and tests. Upd
 
 13 candidatos com o mesmo nome · 292 sem candidato correspondente neste repositório.
 
-**A reconstrução dos drivers está incompleta.** Os 14 candidatos listados abaixo cobrem apenas parte do NX809J. A reconstrução do `zte_tpd` ainda é parcial. A variante isolada do IMEM serve para testar um desses candidatos.
+**A reconstrução dos drivers está incompleta.** A lista histórica abaixo cobre apenas parte do NX809J. Consulte o [painel atual](inventory/device-status.md) para as identidades ativas. A reconstrução do `zte_tpd` ainda é parcial. A variante isolada do IMEM serve para testar um desses candidatos.
 
 O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlkm` e **103** em `system_dlkm`. Essas contagens excluem os módulos das imagens de inicialização. Parte dos módulos pode já ter código-fonte público em projetos do Linux, do Android GKI ou da Qualcomm.
 

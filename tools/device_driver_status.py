@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -129,6 +129,11 @@ def render(data):
             json.loads((ROOT / "validation/stm-ftrace-candidate.json").read_text()),
             json.loads((ROOT / "validation/stm-ftrace-device-result.json").read_text()),
             json.loads((ROOT / "validation/stm-ftrace-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "stm_heartbeat": (
+            json.loads((ROOT / "validation/stm-heartbeat-candidate.json").read_text()),
+            json.loads((ROOT / "validation/stm-heartbeat-device-result.json").read_text()),
+            json.loads((ROOT / "validation/stm-heartbeat-trial-images.json").read_text())["candidate_build_id"],
             "candidate_signed_sha256"),
         "zte_power_supply": (
             json.loads((ROOT / "validation/zte-power-supply-trial-signature.json").read_text()),
@@ -215,6 +220,9 @@ def render(data):
         if name == "stm_ftrace":
             link = "[stm_ftrace](../drivers/stm_ftrace/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md)"
+        if name == "stm_heartbeat":
+            link = "[stm_heartbeat](../drivers/stm_heartbeat/)"
+            candidate = "[Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md)"
         if name == "boot_stats":
             link = "[boot_stats](../drivers/boot_stats/)"
             candidate = "[Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md)"
@@ -229,7 +237,7 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"
