@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**`stm_ftrace` preparado localmente.** 9/9 CRCs e código comparados, cinco cenários ARM64 aprovados e imagens prontas. Ainda não instalado. [Reconstrução e ensaio](docs/stm-ftrace-reconstruction.md).
+
 **`stm_console` ativo no NX809J.** Boot, identidade Coding-BR e dependência `stm_core` confirmados. A fonte STM está registrada e sem vínculo. [Resultado físico](docs/stm-console-device-trial.md).
 
 **`msm_show_epoch` ativo no NX809J.** Boot e identidade Coding-BR confirmados. Os hooks de suspensão e retomada ainda precisam de observação. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Resultado físico](docs/msm-show-epoch-device-trial.md).
