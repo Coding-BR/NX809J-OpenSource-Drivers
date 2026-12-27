@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Codecs offline.** [wcd938x_dlkm](docs/wcd938x-dlkm-reconstruction.md) · [wcd9378_dlkm](docs/wcd9378-dlkm-reconstruction.md).
+
 **Amplificadores offline.** [wsa884x_dlkm](docs/wsa884x-dlkm-reconstruction.md) · [wsa883x_dlkm](docs/wsa883x-dlkm-reconstruction.md).
 
 **Pacotes de áudio offline.** [audio_pkt_dlkm](docs/audio-pkt-dlkm-reconstruction.md).
@@ -135,6 +137,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline codecs.** [wcd938x_dlkm](docs/wcd938x-dlkm-reconstruction.md#english) · [wcd9378_dlkm](docs/wcd9378-dlkm-reconstruction.md#english).
 
 **Offline amplifiers.** [wsa884x_dlkm](docs/wsa884x-dlkm-reconstruction.md#english) · [wsa883x_dlkm](docs/wsa883x-dlkm-reconstruction.md#english).
 

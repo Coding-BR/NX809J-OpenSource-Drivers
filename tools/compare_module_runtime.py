@@ -19,7 +19,7 @@ SECTIONS = (".rela.text", ".rela.init.text", ".rela.exit.text", ".rela.data",
             ".rela.altinstructions", ".rela.gnu.linkonce.this_module")
 
 
-def inspect(path, aliases=None):
+def inspect(path, aliases=None, anonymous_rodata=None):
     aliases = aliases or {}
     with open(path, "rb") as f:
         elf = ELFFile(f)
@@ -35,6 +35,11 @@ def inspect(path, aliases=None):
 
         def identity(idx, offset):
             section = elf.get_section(idx)
+            if section.name == ".rodata" and anonymous_rodata:
+                for entry in anonymous_rodata:
+                    start = entry["candidate_offset"]
+                    if start <= offset < start + entry["size"]:
+                        return f".rodata+{entry['stock_offset'] + offset - start:x}"
             if section.name == ".rodata.str1.1":
                 data = section.data()
                 end = data.find(b"\0", offset)
@@ -77,7 +82,8 @@ def compare_contents(stock, candidate):
             result[name] = bool(x and y and x.data() == y.data())
         return result
 
-def named_objects(path, section_name, aliases=None, prefix_bytes=0, suffix_bytes=0):
+def named_objects(path, section_name, aliases=None, prefix_bytes=0, suffix_bytes=0,
+                  anonymous_ranges=None, group_duplicates=False):
     """Canonicalize named objects only when all remaining bytes are zero padding."""
     aliases = aliases or {}
     with open(path, "rb") as f:
@@ -94,16 +100,27 @@ def named_objects(path, section_name, aliases=None, prefix_bytes=0, suffix_bytes
         if suffix_bytes:
             covered[-suffix_bytes:] = b"\1" * suffix_bytes
         objects = {}
+        for number, (start, size) in enumerate(anonymous_ranges or []):
+            if start < 0 or size <= 0 or start + size > len(data) or any(covered[start:start + size]):
+                raise ValueError("Invalid anonymous range in " + section_name)
+            objects[f"@anonymous:{number}"] = data[start:start + size].hex()
+            covered[start:start + size] = b"\1" * size
         for sym in elf.get_section_by_name(".symtab").iter_symbols():
             if (sym["st_shndx"] != index or sym["st_info"]["type"] != "STT_OBJECT"
                     or not sym["st_size"] or not sym.name):
                 continue
             start, size = sym["st_value"], sym["st_size"]
             name = aliases.get(sym.name, sym.name)
-            if start + size > len(data) or any(covered[start:start + size]) or name in objects:
+            if start + size > len(data) or any(covered[start:start + size]) or (name in objects and not group_duplicates):
                 raise ValueError("Overlapping, duplicate or invalid " + section_name + " object")
-            objects[name] = data[start:start + size].hex()
+            if group_duplicates:
+                objects.setdefault(name, []).append(data[start:start + size].hex())
+            else:
+                objects[name] = data[start:start + size].hex()
             covered[start:start + size] = b"\1" * size
+        if group_duplicates:
+            objects = {name: sorted(value) if isinstance(value, list) else value
+                       for name, value in objects.items()}
         padding = bytes(value for i, value in enumerate(data) if not covered[i])
         if any(padding):
             raise ValueError("Unidentified nonzero bytes in " + section_name)
@@ -111,10 +128,16 @@ def named_objects(path, section_name, aliases=None, prefix_bytes=0, suffix_bytes
                 "prefix": data[:prefix_bytes].hex(),
                 "suffix": data[len(data) - suffix_bytes:].hex() if suffix_bytes else ""}
 
-def compare_named_objects(stock, candidate, section, aliases=None, prefix_bytes=0, suffix_bytes=0):
+def compare_named_objects(stock, candidate, section, aliases=None, prefix_bytes=0, suffix_bytes=0,
+                          anonymous_rodata=None):
     try:
-        first = named_objects(stock, section, prefix_bytes=prefix_bytes, suffix_bytes=suffix_bytes)
-        second = named_objects(candidate, section, aliases, prefix_bytes, suffix_bytes)
+        ranges = anonymous_rodata if section == ".rodata" else None
+        old_ranges = [(r["stock_offset"], r["size"]) for r in ranges or []]
+        new_ranges = [(r["candidate_offset"], r["size"]) for r in ranges or []]
+        first = named_objects(stock, section, prefix_bytes=prefix_bytes, suffix_bytes=suffix_bytes,
+                              anonymous_ranges=old_ranges, group_duplicates=anonymous_rodata is not None)
+        second = named_objects(candidate, section, aliases, prefix_bytes, suffix_bytes,
+                               new_ranges, anonymous_rodata is not None)
         same = (first is None and second is None) or bool(first and second and
                 all(first[k] == second[k] for k in ("objects", "prefix", "suffix")))
         return {"match": same, "objects": len(first["objects"]) if first else 0,
@@ -172,9 +195,12 @@ def main():
                    help="Compare an explicitly sized unnamed .rodata prefix byte for byte")
     p.add_argument("--rodata-suffix-bytes", type=int, default=0,
                    help="Compare an explicitly sized unnamed .rodata suffix byte for byte")
+    p.add_argument("--anonymous-rodata-map",
+                   help="JSON ranges of anonymous .rodata verified byte for byte at both offsets")
     a = p.parse_args()
     aliases = json.loads(Path(a.symbol_map).read_text()) if a.symbol_map else {}
-    stock, candidate = inspect(a.stock), inspect(a.candidate, aliases)
+    anonymous = json.loads(Path(a.anonymous_rodata_map).read_text()) if a.anonymous_rodata_map else None
+    stock, candidate = inspect(a.stock), inspect(a.candidate, aliases, anonymous)
     result = {}
     for name in SECTIONS:
         old, new = stock[name], candidate[name]
@@ -183,8 +209,9 @@ def main():
                         "candidate_only": sorted(set(new) - set(old))}
     contents = compare_contents(a.stock, a.candidate)
     rodata = compare_named_objects(a.stock, a.candidate, ".rodata", aliases,
-                                   a.rodata_prefix_bytes, a.rodata_suffix_bytes)
-    data = compare_named_objects(a.stock, a.candidate, ".data", aliases) if a.symbol_map else {"match": False}
+                                   a.rodata_prefix_bytes, a.rodata_suffix_bytes, anonymous)
+    data = compare_named_objects(a.stock, a.candidate, ".data", aliases,
+                                 anonymous_rodata=anonymous) if a.symbol_map else {"match": False}
     tags = compare_codetag_lines(a.stock, a.candidate, aliases) if a.codetag_lines else {"match": False}
     normalized = (all(x["match"] for x in result.values()) and
                   all(match for name, match in contents.items() if name != ".rodata" and

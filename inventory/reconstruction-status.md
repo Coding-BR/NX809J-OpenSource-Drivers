@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 48 |
+| 🟡 Comparação offline aprovada / offline match | 50 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
-| 🔴 Build exploratório falhou / exploratory build failed | 21 |
+| 🔴 Build exploratório falhou / exploratory build failed | 19 |
 | 🔎 Pista de fonte / source lead | 69 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
@@ -296,9 +296,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `usb_f_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `usb_f_gsi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `usb_f_qdss.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `wcd9378_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd9378_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9378_dlkm-candidate.json) |
 | `wcd9378_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9378_slave_dlkm-candidate.json) |
-| `wcd938x_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd938x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_dlkm-candidate.json) |
 | `wcd938x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_slave_dlkm-candidate.json) |
 | `wcd939x_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `wcd939x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x-slave-dlkm-candidate.json) |

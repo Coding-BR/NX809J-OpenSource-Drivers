@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "wcd938x_dlkm": ("wcd938x.c", ("wcd938x_get_clk_rate",)),
+    "wcd9378_dlkm": ("wcd9378.c", ("wcd9378_get_clk_rate",)),
     "wsa884x_dlkm": ("wsa884x.c", ("is_swr_slave_reg_readable",)),
     "wsa883x_dlkm": ("wsa883x.c", ("is_swr_slave_reg_readable",)),
     "audio_pkt_dlkm": ("audio-pkt.c", ("audpkt_chk_and_update_handle",)),
@@ -79,6 +81,13 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver in ("wcd938x_dlkm", "wcd9378_dlkm"):
+            enum = re.search(r"enum \{\s*ADC_MODE_INVALID\s*=\s*0,[^}]+\};", source)
+            if not enum:
+                raise ValueError("ADC mode enum")
+            header = (base / "include/soc/soundwire.h").read_text()
+            rates = re.findall(r"^#define SWR_CLK_RATE_(?:0P6|1P2|4P8|9P6)MHZ\s+\d+", header, re.M)
+            (out / "constants.inc").write_text(enum.group() + "\n" + "\n".join(rates) + "\n")
         if args.driver == "rmnet_sch":
             arrays = []
             for name in ("bytes_limit", "pkts_limit", "qlen_ratio"):
