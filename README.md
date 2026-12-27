@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Em preparação · `boot_stats`.** Candidato Coding-BR assinado localmente, 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. Ainda não instalado no aparelho. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json)
+**Em preparação · `boot_stats`.** Candidato Coding-BR assinado localmente, 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. Ainda não instalado no aparelho. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Imagens para ensaio](docs/boot-stats-device-trial.md)
 
 **zte_power_supply · 28/28 CRCs · 20/20 ciclos em QEMU ARM64.** Os seis símbolos exigidos pelos dois dependentes coincidem. O candidato Coding-BR está ativo no NX809J após boot validado. [Resultado e reprodução](docs/zte-power-supply-crc-result.md) · [Resultado físico](docs/zte-power-supply-device-trial.md) · [Fontes da pesquisa](docs/zte-power-supply-research-sources.md) · [Código testado](variants/u30-reference/zte_power_supply/)
 

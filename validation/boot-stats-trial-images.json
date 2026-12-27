@@ -1,0 +1,27 @@
+{
+  "status": "local_images_verified_no_device_writes",
+  "device_writes": false,
+  "test_sha256": {
+    "vendor_dlkm.img": "162cd2449761fb1efb0df1c748bb1d15c918b2ea128bee6fb45e754e0c8f556b",
+    "vbmeta.img": "2471b65e02b0b111f9c659675580ae830eb95f22e821d7ad3e4524544ae2be9b"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "c7bc6b853725231bdf4b91b1fc1a5b4f7a0a779600bf16b125230d313ad625b8",
+    "vbmeta.img": "8780c763f9b81ecf44f1ffee0d24e7a851d7f92cb15fd40492d7c7df65e07103"
+  },
+  "candidate_build_id": "c0ee541f2a984cd2024d8ff487e6d048a681f650",
+  "checks": {
+    "cms_verified": true,
+    "only_target_module_changed": true,
+    "erofs_metadata_paths": 319,
+    "hashtree_verified": true,
+    "vbmeta_signature_verified": true,
+    "same_avb_key_and_rollback": true,
+    "other_descriptors_unchanged": 23,
+    "recovery_matches_active_device_read": true,
+    "twrp_revalidated": false,
+    "kernel_loader_acceptance": false,
+    "physical_function_test": false,
+    "byte_identical_rebuild": true
+  }
+}
