@@ -20,6 +20,7 @@ def main():
                    "python", "tools", "output"):
         p.add_argument("--" + option, type=Path, required=True)
     p.add_argument("--build", action="store_true", help="Run builds. Without this flag, list the plan.")
+    p.add_argument("--cflag", action="append", default=[], help="Additional compiler flag, recorded in the result")
     a = p.parse_args()
     plan = json.loads(a.plan.read_text())
     index = json.loads(a.index.read_text())["files"]
@@ -72,13 +73,14 @@ def main():
             if len(line.split()) < 2 or line.split()[1] not in own) + "\n")
         prefix = ("../soc-repo/" if label == "common" else "../vendor/") + str(Path(rel).parent)
         define = config + ("_MODULE" if label == "common" else "")
-        flags = f"-fmacro-prefix-map={module.resolve()}={prefix} -D{define}=1"
+        flags = f"-fmacro-prefix-map={module.resolve()}={prefix} -D{define}=1 " + " ".join(a.cflag)
         cmd = ["make", "-s", "-C", str(a.common.resolve()), "O=" + str(a.kernel_out.resolve()),
                "ARCH=arm64", "LLVM=1", "KBUILD_GENDWARFKSYMS_STABLE=1",
                "M=" + str(module.resolve()), "KCFLAGS=" + flags,
                "KBUILD_EXTRA_SYMBOLS=" + str(providers.resolve()), "modules"]
         rec = dict(row, source_sha256=index[sid]["sha256"],
-                   license=index[sid]["license_tag"], public_url=index[sid]["possible_public_url"])
+                   license=index[sid]["license_tag"], public_url=index[sid]["possible_public_url"],
+                   additional_cflags=a.cflag)
         try:
             run = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
             (dest / "build.log").write_bytes(run.stdout)

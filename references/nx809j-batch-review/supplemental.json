@@ -390,5 +390,116 @@
       "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
       "public_identical": true
     }
+  ],
+  "configured_lpass_retries": [
+    {
+      "module": "lpass_cdc_tx_macro_dlkm",
+      "source_sha256": "6bfd33b88ab9a4245ad02b27f43fb8a9331cbe053ccf9b3128be356cf6a4a445",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-tx-macro.c",
+      "license": "GPL-2.0-only",
+      "additional_cflags": [
+        "-Wno-unused-function",
+        "-DCONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "status": "built",
+      "stock_functions": 36,
+      "matching_functions": 2,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    {
+      "module": "lpass_cdc_va_macro_dlkm",
+      "source_sha256": "5f41a01c83b8acd2379258c9fd5bd006277576104e0f42fef65d926ac8b38151",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c",
+      "license": "GPL-2.0-only",
+      "additional_cflags": [
+        "-Wno-unused-function",
+        "-DCONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "status": "built",
+      "stock_functions": 35,
+      "matching_functions": 3,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    {
+      "module": "lpass_cdc_wsa2_macro_dlkm",
+      "source_sha256": "c667e84f46d70585044f326eaa451f190876de13c314a22c79a7f64fb8e92511",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa2-macro.c",
+      "license": "GPL-2.0-only",
+      "additional_cflags": [
+        "-Wno-unused-function",
+        "-DCONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "status": "built",
+      "stock_functions": 66,
+      "matching_functions": 2,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    },
+    {
+      "module": "lpass_cdc_wsa_macro_dlkm",
+      "source_sha256": "214f38dd73f2b727a151b41e7f190ef1dc58f3577112f4ffca38c4cf8749b358",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.c",
+      "license": "GPL-2.0-only",
+      "additional_cflags": [
+        "-Wno-unused-function",
+        "-DCONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "status": "built",
+      "stock_functions": 60,
+      "matching_functions": 2,
+      "versions_match": false,
+      "normalized_runtime_match": false
+    }
+  ],
+  "kbuild_retries": [
+    {
+      "module": "qcom_pil_info",
+      "state": "unmapped",
+      "root": "common",
+      "kbuild": "drivers/remoteproc/Makefile",
+      "config": "CONFIG_QCOM_PIL_INFO",
+      "sources": [
+        "drivers/remoteproc/qcom_pil_info.c"
+      ],
+      "unresolved_objects": 0,
+      "source": "drivers/remoteproc/qcom_pil_info.c",
+      "source_sha256": "18fb7e5d8c1c0fed21b2a083aa63833f28de6bddb67ed334802b3dc46e82068a",
+      "license": "See notice",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/remoteproc/qcom_pil_info.c",
+      "status": "built",
+      "stock_functions": 5,
+      "matching_functions": 1,
+      "versions_match": false,
+      "normalized_runtime_match": false,
+      "public_comparison": {
+        "sha256": "18fb7e5d8c1c0fed21b2a083aa63833f28de6bddb67ed334802b3dc46e82068a",
+        "identical_to_local": true
+      }
+    },
+    {
+      "module": "ipanetm",
+      "state": "unmapped",
+      "root": "vendor",
+      "kbuild": "qcom/opensource/dataipa/drivers/platform/msm/ipa/Kbuild",
+      "config": "CONFIG_IPA3",
+      "sources": [
+        "qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c"
+      ],
+      "unresolved_objects": 0,
+      "source": "qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+      "source_sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f",
+      "license": "See notice",
+      "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+      "status": "failed",
+      "public_comparison": {
+        "sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f",
+        "identical_to_local": true
+      },
+      "build_errors": [
+        "'ipa.h' file not found"
+      ]
+    }
   ]
 }

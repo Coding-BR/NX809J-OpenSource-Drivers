@@ -1,0 +1,326 @@
+# Reconstrução dos 305 módulos / Reconstruction status
+
+Snapshot do aparelho / Device snapshot `2026-12-27T04:14:26+00:00`.
+
+[CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
+
+A comparação offline não comprova aceitação pelo kernel ou funcionamento físico. As pistas são heurísticas. / Offline comparison does not establish kernel acceptance or hardware behavior. Leads are heuristic.
+
+| Estado / State | Quantidade / Count |
+|---|---:|
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
+| 🟡 Comparação offline aprovada / offline match | 22 |
+| 🟠 ABI pendente / ABI review | 3 |
+| 🟠 Comparação parcial / scoped comparison | 1 |
+| 🟠 Build exploratório divergente / exploratory build differs | 32 |
+| 🔴 Build exploratório falhou / exploratory build failed | 21 |
+| 🔎 Pista de fonte / source lead | 81 |
+| ⚪ Sem pista neste índice / no lead in this index | 127 |
+
+| Módulo / Module | Estado / State | Evidência / Evidence |
+|---|---|---|
+| `adsp_loader_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/adsp-loader-dlkm-candidate.json) |
+| `adsp_sleepmon.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `altmode-glink.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `audio_pkt_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `audio_prm_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `audpkt_ion_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `aw86320.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `aw882xx_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `awp1921.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `bam_dma.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `bcl_pmic5.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `bcl_soc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `boot_stats.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `bt_fm_swr.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `btfm_slim_codec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btfm-slim-codec-candidate.json) |
+| `btfmcodec.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `btpower.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btpower-candidate.json) |
+| `bwmon.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `camera.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `cdsprm.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cfg80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `charger-ulog-glink.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `cnss_nl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_plat_ipc_qmi_svc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_prealloc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_utils.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-csr.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-dummy.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-funnel.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-qmi.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-remote-etm.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-replicator.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-stm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `coresight-tgu.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-tmc-sec.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-tpda.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `coresight-tpdm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-trace-noc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `coresight-uetm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `cpu_hotplug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cpu_mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cpucp_log.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cpuss_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `dcc_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `ddr_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `debugcc-alor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `dmesg_dumper.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `drm_display_helper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `dwc3-msm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `eud.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `f_fs_ipc_log.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `fp_goodix.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `ftmmod.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `gh_ctrl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `gh_irq_lend.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gh_panic_notifier.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gh_rm_booster.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `gh_tlmm_vm_mem_access.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `glink_pkt.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `glink_probe.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `governor_gpubw_mon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/governor-gpubw-mon-candidate.json) |
+| `governor_msm_adreno_ro.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `governor_msm_adreno_tz.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/governor-msm-adreno-tz-candidate.json) |
+| `gpio_keys_nubia.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gpr_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gsim.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `gunyah_trace.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `haptic_86938.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `hdcp_qseecom_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `hdmi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hdmi-dlkm-candidate.json) |
+| `heap_mem_ext_v01.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `hung_task_enh.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `hvc_gunyah.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `hwmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `i3c-master-msm-geni.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `ipanetm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `ipclite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `ipclite_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `leds-qcom-flash.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `leds-qcom-lpg.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `leds-qpnp-vibrator-ldo.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `ledtrig-pattern.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `llcc_heuristics.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `lmh_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `lpass_bt_swr_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `lpass_cdc_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lpass_cdc_rx_macro_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `lpass_cdc_tx_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lpass_cdc_va_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lpass_cdc_wsa2_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lpass_cdc_wsa_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lt9611uxc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `mbhc_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `mem-hooks.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mem-offline.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `memlat.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `mhi_dev_satellite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mhi_dev_uci.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `microdump_collector.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mpam_msc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mpam_msc_slc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `msm-eva.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm-mmrm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_drm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_ext_display.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-ext-display-candidate.json) |
+| `msm_geni_serial.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_hfi_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_hw_fence.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_kgsl.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_memshare.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `msm_performance.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `msm_sharedmem.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `msm_show_epoch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `msm_show_resume_irq.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `msm_sysstats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_video.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `nb7vpq904m.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `nubia_hw_version.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `nvmem_qfprom.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `panel_event_notifier.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pcie-pdc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pdr_interface.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `phy-generic.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/phy-generic-candidate.json) |
+| `phy-msm-m31-eusb2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `phy-msm-ssusb-qmp.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `phy-qcom-emu.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `phy-qcom-eusb2-repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-eusb2-repeater-candidate.json) |
+| `phy-qcom-m31-eusb2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `phy-qcom-qmp-combo.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `pinctrl-spmi-gpio.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
+| `pinctrl_lpi_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `platform_mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pmic-glink-debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `q6_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `q6_notifier_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
+| `qbt_handler.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qce50_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qcedev-mod_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom-amoled-regulator.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom-i2c-pmic.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom-pmic-ecid.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom-pon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pon-candidate.json) |
+| `qcom-rng.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-rng-candidate.json) |
+| `qcom-spmi-adc5-gen3.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom-spmi-temp-alarm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qcom-vadc-common.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_cache_allocation.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_cpuss_sleep_stats_v4.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_dynamic_ramoops.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_edac.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_fdcvs.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_glink_smem.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `qcom_glink_spss.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_lpm.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_lpm_monitor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_pd_mapper.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pd-mapper-candidate.json) |
+| `qcom_pdr_msg.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pdr-msg-candidate.json) |
+| `qcom_pil_info.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_q6v5_pas.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_ramdump.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qcom_sdei.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_smd.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-smd-candidate.json) |
+| `qcom_spss.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcom_stats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qcom_sysmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_va_minidump.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qcom_voltage_adj.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |
+| `qmi_helpers.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qmp_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qptf.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qrng_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qrng-dlkm-candidate.json) |
+| `qrtr-gunyah.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qrtr-mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qrtr-smd.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qsee_ipc_irq_bridge.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti-fixed-regulator.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qti-glink-adc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti-ocp-notifier.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_amoled_ecm.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_battery_charger.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qti_battery_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_btl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_cpufreq_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_devfreq_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_dynamic_hw_trip.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_pmic_glink.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qti_power_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_ptd_share.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_qmi_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_qmi_sensor_v2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_thermal_vendor_hooks.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_userspace_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `radio-i2c-rtc6226-qca.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `rdbg.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `reboot-mode.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `redriver.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/repeater-candidate.json) |
+| `rmnet_aps.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_mem.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `rmnet_offload.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_perf.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_perf_tether.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_sch.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_shs.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_wlan.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `rproc_qcom_common.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `sdca_registers_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sdca-registers-dlkm-candidate.json) |
+| `simple_amp_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `slc_mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `slc_perfmon.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `slimbus.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `smartpa_stat_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smartpa-stat-dlkm-candidate.json) |
+| `smcinvoke_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `smem-mailbox.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `smmu_proxy_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `smp2p.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `smp2p_sleepstate.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `snd-usb-audio-qmi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `snd_event_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/snd-event-dlkm-candidate.json) |
+| `soc_fan.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `spcom.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `spf_core_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `spi-msm-geni.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `spmi-pmic-arb-debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `spss_utils.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `st54jese.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `st54jnfc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `stm_console.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `stm_core.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `stm_ftrace.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `stm_heartbeat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `stm_p_ost.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `stub_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `swr_ctrl_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dlkm-candidate.json) |
+| `swr_dmic_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dmic-dlkm-candidate.json) |
+| `swr_haptics_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `sync_fence.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sync-fence-candidate.json) |
+| `synx-driver.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `sys_pm_vx.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `sysmon_subsystem_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `thermal_config.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `thermal_pause.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `tmecom-intf_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `tz_log_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `ucsi_qti_glink.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `usb_f_ccid.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `usb_f_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `usb_f_gsi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `usb_f_qdss.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `wcd9378_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd9378_slave_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wcd938x_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd938x_slave_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wcd939x_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd939x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x-slave-dlkm-candidate.json) |
+| `wcd9xxx_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wlan_firmware_service.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `wsa883x_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wsa884x_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `zlog_common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zlog_exception.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zlog_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zram.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `zsmalloc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `zte_charger_policy.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_fingerprint.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zte_imem_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_ir.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_led.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_misc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_power_supply.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_reboot_ext.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zte_sensor_sensitivity.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_stats_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
+| `zte_tpd.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

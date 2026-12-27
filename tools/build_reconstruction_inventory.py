@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Summarize local reconstruction evidence without accessing a device."""
+import csv
+import json
+from pathlib import Path
+import re
+from collections import Counter
+
+ROOT = Path(__file__).resolve().parents[1]
+INV = ROOT / "inventory"
+VAL = ROOT / "validation"
+REF = ROOT / "references"
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def norm(name):
+    return name.removesuffix(".ko").replace("-", "_")
+
+
+def main():
+    with (INV / "vendor_dlkm.csv").open(newline="") as f:
+        inventory = list(csv.DictReader(f))
+    snapshot = read_json(VAL / "device-driver-status.json")
+    dashboard = (INV / "device-status.md").read_text()
+    live = {norm(m.group(1)) for line in dashboard.splitlines()
+            if "🟢 Coding-BR · ativo / live" in line
+            and (m := re.search(r"^\| \[([^\]]+)\]", line))}
+    audits = {}
+    priority = {"OFFLINE_RUNTIME_MATCH": 3, "OFFLINE_MATCH_ABI_REVIEW": 2, "OFFLINE_SCOPED_MATCH": 1}
+    for path in sorted(VAL.glob("*candidate.json")):
+        obj = read_json(path)
+        sha, state = obj.get("stock_sha256"), obj.get("status")
+        if sha and state in priority:
+            if sha not in audits or priority[state] > priority[audits[sha][0]]:
+                audits[sha] = (state, path.relative_to(ROOT).as_posix())
+    batch = read_json(REF / "nx809j-batch-review/results.json")
+    supplemental = read_json(REF / "nx809j-batch-review/supplemental.json")
+    trials = {}
+    for row in [*batch, *supplemental.get("common_trials", []),
+                *supplemental.get("composite_trials", []),
+                *supplemental.get("configured_lpass_retries", []),
+                *supplemental.get("kbuild_retries", [])]:
+        key = norm(row["module"])
+        if row.get("status") == "built" or key not in trials:
+            trials[key] = row.get("status", "review")
+    index = read_json(REF / "nx809j-function-index/index.json")["modules"]
+    leads = {norm(name): rows[0]["source_id"] for name, rows in index.items() if rows}
+    rows = []
+    for item in inventory:
+        key = norm(item["file"])
+        state, evidence = "unmapped", ""
+        if key in leads:
+            state, evidence = "source_lead", "references/nx809j-function-index/index.json"
+        if key in trials:
+            state = "trial_partial" if trials[key] == "built" else "trial_failed"
+            evidence = "references/nx809j-batch-review/supplemental.json" if key not in {norm(r["module"]) for r in batch} else "references/nx809j-batch-review/results.json"
+        if item["sha256"] in audits:
+            audit_state, evidence = audits[item["sha256"]]
+            state = {"OFFLINE_RUNTIME_MATCH": "offline_match",
+                     "OFFLINE_MATCH_ABI_REVIEW": "abi_review",
+                     "OFFLINE_SCOPED_MATCH": "scoped_review"}[audit_state]
+        if key in live:
+            state, evidence = "device_coding_br_live", "inventory/device-status.md"
+        rows.append({"file": item["file"], "state": state, "evidence": evidence,
+                     "source_lead": leads.get(key, ""), "trial": trials.get(key, "")})
+    target = INV / "reconstruction-status.csv"
+    with target.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+    counts = Counter(r["state"] for r in rows)
+    labels = {
+        "device_coding_br_live": ("🟢", "Coding-BR ativo no snapshot / live in snapshot"),
+        "offline_match": ("🟡", "Comparação offline aprovada / offline match"),
+        "abi_review": ("🟠", "ABI pendente / ABI review"),
+        "scoped_review": ("🟠", "Comparação parcial / scoped comparison"),
+        "trial_partial": ("🟠", "Build exploratório divergente / exploratory build differs"),
+        "trial_failed": ("🔴", "Build exploratório falhou / exploratory build failed"),
+        "source_lead": ("🔎", "Pista de fonte / source lead"),
+        "unmapped": ("⚪", "Sem pista neste índice / no lead in this index"),
+    }
+    lines = ["# Reconstrução dos 305 módulos / Reconstruction status", "",
+             f"Snapshot do aparelho / Device snapshot `{snapshot['collected_at_utc']}`.", "",
+             "[CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)", "",
+             "A comparação offline não comprova aceitação pelo kernel ou funcionamento físico. As pistas são heurísticas. / Offline comparison does not establish kernel acceptance or hardware behavior. Leads are heuristic.", "",
+             "| Estado / State | Quantidade / Count |", "|---|---:|"]
+    for key, (icon, label) in labels.items():
+        lines.append(f"| {icon} {label} | {counts[key]} |")
+    lines += ["", "| Módulo / Module | Estado / State | Evidência / Evidence |", "|---|---|---|"]
+    for row in rows:
+        icon, label = labels[row["state"]]
+        evidence = f"[Registro / Record](../{row['evidence']})" if row["evidence"] else "—"
+        lines.append(f"| `{row['file']}` | {icon} {label} | {evidence} |")
+    (INV / "reconstruction-status.md").write_text("\n".join(lines) + "\n")
+    print("Snapshot", snapshot["collected_at_utc"], "Modules", len(rows), dict(sorted(counts.items())))
+
+
+if __name__ == "__main__":
+    main()

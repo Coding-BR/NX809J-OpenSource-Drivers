@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "repeater": ("repeater.c", ("usb_put_repeater",)),
     "swr_dlkm": ("soundwire.c", ("swr_read", "swr_write", "swr_bulk_write")),
     "adsp_loader_dlkm": ("adsp-loader.c", ("adsp_boot_store",)),
     "hdmi_dlkm": ("msm_hdmi_codec_rx.c", ("msm_ext_disp_device_ctl_info",)),

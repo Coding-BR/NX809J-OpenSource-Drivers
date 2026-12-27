@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Offline vendor builds and comparisons. No device access.
+# Documented offline builds and comparisons. No device access.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${KERNEL_SOURCE:?Set KERNEL_SOURCE}"
@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ repeater) rel=repeater; config=CONFIG_USB_REPEATER; prefix=../drivers/usb/repeater ;;
  swr_dlkm) rel=audio-kernel/soc; config=CONFIG_SOUNDWIRE ;;
  adsp_loader_dlkm) rel=audio-kernel/dsp; config=CONFIG_MSM_ADSP_LOADER ;;
  snd_event_dlkm) rel=audio-kernel/soc; config=CONFIG_SND_EVENT ;;
@@ -22,6 +23,7 @@ case "${1:-}" in
  *) echo "Select a documented vendor driver" >&2; exit 1 ;;
 esac
 driver=$1
+prefix=${prefix:-../vendor/qcom/opensource/$rel}
 [[ ! -e "$OUT" ]] || { echo "OUT already exists" >&2; exit 1; }
 mkdir -p "$OUT/module"
 OUT=$(cd "$OUT" && pwd)
@@ -44,7 +46,7 @@ if [[ $driver == hdmi_dlkm || $driver == swr_dmic_dlkm ]]; then
 fi
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
- KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/$rel -D$config=1 ${extra[*]}" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=$prefix -D$config=1 ${extra[*]}" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$OUT/module/$driver.ko"
 python3 "$ROOT/tools/test_vendor_offline.py" "$driver" | tee "$OUT/host-test.txt"
