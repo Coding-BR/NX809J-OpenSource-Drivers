@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 95 |
+| 🟡 Comparação offline aprovada / offline match | 96 |
 | 🟠 ABI pendente / ABI review | 7 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 36 |
+| 🟠 Build exploratório divergente / exploratory build differs | 35 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
 | 🔎 Pista de fonte / source lead | 51 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -217,7 +217,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qrtr-smd.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qrtr-smd-candidate.json) |
 | `qsee_ipc_irq_bridge.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti-fixed-regulator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-fixed-regulator-candidate.json) |
-| `qti-glink-adc.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `qti-glink-adc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-glink-adc-candidate.json) |
 | `qti-ocp-notifier.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-ocp-notifier-candidate.json) |
 | `qti_amoled_ecm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti_amoled_ecm-candidate.json) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |

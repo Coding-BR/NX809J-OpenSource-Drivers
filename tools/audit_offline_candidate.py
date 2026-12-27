@@ -155,6 +155,7 @@ def main():
         "PASS: 105 simulated PCIe PDC checks",
         "PASS: 15 simulated microdump collector checks",
         "PASS: 18 simulated OCP notifier checks",
+        "PASS: 14 simulated Glink ADC checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
