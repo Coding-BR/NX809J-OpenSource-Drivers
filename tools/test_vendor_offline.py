@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "gpr_dlkm": ("gpr-lite.c", ("gpr_get_q6_state", "gpr_get_modem_state", "gpr_set_modem_state", "gpr_set_q6_state")),
     "rmnet_wlan": ("rmnet_wlan_fragment.c", ("rmnet_wlan_fragment_match",)),
     "rmnet_shs": ("rmnet_shs_common.c", ("rmnet_shs_get_mask_len", "rmnet_shs_idx_from_cpu")),
     "rmnet_mem": ("rmnet_mem_main.c", ("rmnet_mem_get_pool_size",)),

@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Novo candidato GPR offline.** Comparações e assinatura verificadas. [gpr_dlkm](docs/gpr-dlkm-reconstruction.md).
+
 **Dois candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_wlan](docs/rmnet-wlan-reconstruction.md) ·  [rmnet_shs](docs/rmnet-shs-reconstruction.md).
 
 **Novo candidato RMNET offline.** Comparações e assinaturas verificadas. [rmnet_mem](docs/rmnet-mem-reconstruction.md).
@@ -125,6 +127,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline GPR candidate.** Comparisons and signature verified. [gpr_dlkm](docs/gpr-dlkm-reconstruction.md#english).
 
 **Two offline RMNET candidates.** Comparisons and signatures verified. [rmnet_wlan](docs/rmnet-wlan-reconstruction.md#english) · [rmnet_shs](docs/rmnet-shs-reconstruction.md#english).
 

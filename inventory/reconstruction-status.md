@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 41 |
+| 🟡 Comparação offline aprovada / offline match | 42 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 22 |
-| 🔎 Pista de fonte / source lead | 75 |
+| 🔎 Pista de fonte / source lead | 74 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -89,7 +89,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `governor_msm_adreno_ro.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `governor_msm_adreno_tz.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/governor-msm-adreno-tz-candidate.json) |
 | `gpio_keys_nubia.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `gpr_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gpr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gpr_dlkm-candidate.json) |
 | `gsim.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `gunyah_trace.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `haptic_86938.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
