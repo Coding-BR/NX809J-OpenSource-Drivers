@@ -25,7 +25,8 @@ def main():
               and len(same) == len(sf) == len(cf) == 4 and runtime["object_normalized_match"]
               and runtime["stock_sha256"] == emu["stock_sha256"] == abi["stock_sha256"] == old_sha
               and runtime["candidate_sha256"] == emu["candidate_sha256"] == new_sha
-              and emu["match"] and len(emu["cases"]) == 8 and abi["matching"] == 3
+              and emu["match"] and len(emu["cases"]) == 8 and abi["matching"] == 4
+              and "provider_symvers_sha256" in abi
               and len(abi["symbols"]) == 4)
     print(json.dumps({"status": "OFFLINE_MATCH_ABI_REVIEW" if passed else "REVIEW_REQUIRED",
                       "stock_sha256": old_sha, "candidate_signed_sha256": new_sha,
@@ -39,6 +40,7 @@ def main():
                       "candidate_functions": len(cf), "runtime_sections_match": runtime["object_normalized_match"],
                       "notifier_emulation_cases": len(emu["cases"]), "notifier_emulation_passed": emu["match"],
                       "provider_probe_matching": abi["matching"], "provider_probe_total": len(abi["symbols"]),
+                      "full_provider_source_compiled": "provider_symvers_sha256" in abi,
                       "shared_firmware_layout_verified": False, "cms_verified": True,
                       "device_writes": False, "kernel_acceptance_tested": False, "hardware_tested": False},
                      indent=2, sort_keys=True))

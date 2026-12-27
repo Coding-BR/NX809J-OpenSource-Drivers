@@ -1,7 +1,14 @@
 {
-  "matching": 3,
-  "probe_symvers_sha256": "8804422addad0e6175d3a6fb33c2cc5a943751b5361ef92a1df65e9ae2f1be48",
-  "scope": "Local header probe; remote firmware shared-memory ABI remains unverified.",
+  "header_probe": {
+    "qcom_smem_alloc": "0xabdd305c",
+    "qcom_smem_get": "0x869bde71",
+    "qcom_smem_state_get": "0x7240e7f3",
+    "qcom_smem_state_update_bits": "0xabfcb568"
+  },
+  "matching": 4,
+  "probe_symvers_sha256": "df6fbcda2631f2076230753baebe2a9ff8b7bfee9a82006c86ff46ed30ed1fdb",
+  "provider_symvers_sha256": "fb6c6ddbbd4079da00010c47c18fc1e64ad70b02bac60386ced064a4b750e1dd",
+  "scope": "Local CRC comparison; remote firmware shared-memory ABI remains unverified.",
   "stock_sha256": "8a3da4e66f3990750b707fa87a5a092c4a5b79a00eb81169e028dc483b3d833e",
   "symbols": {
     "qcom_smem_alloc": {
@@ -15,8 +22,8 @@
       "stock": "0x869bde71"
     },
     "qcom_smem_state_get": {
-      "match": false,
-      "probe": "0x7240e7f3",
+      "match": true,
+      "probe": "0x0e5e7e55",
       "stock": "0x0e5e7e55"
     },
     "qcom_smem_state_update_bits": {

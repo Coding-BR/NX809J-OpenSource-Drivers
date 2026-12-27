@@ -33,6 +33,7 @@ awk '$2 !~ /^(qcom_smem_alloc|qcom_smem_get|qcom_smem_state_get|qcom_smem_state_
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/probe" \
  KBUILD_EXTRA_SYMBOLS="$OUT/probe-providers.symvers" modules 2>&1 | tee "$OUT/probe-build.log"
+OUT="$OUT/provider" bash "$ROOT/tools/build_smem_state_provider_probe.sh"
 "$TEST_PYTHON" "$ROOT/tools/compare_smp2p_sleepstate_abi.py" --stock "$STOCK" \
- --symvers "$OUT/probe/Module.symvers" > "$OUT/abi-comparison.json"
-echo "Offline comparisons generated. Shared-memory ABI review remains pending."
+ --symvers "$OUT/probe/Module.symvers" --provider-symvers "$OUT/provider/Module.symvers" > "$OUT/abi-comparison.json"
+echo "Offline comparisons generated. Remote firmware ABI remains unverified."

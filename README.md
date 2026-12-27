@@ -150,7 +150,7 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
-**Novo candidato SMP2P offline.** `smp2p_sleepstate` coincide em 4/4 funções e 16/16 CRCs de importação. A memória compartilhada e um CRC de provedor exigem revisão. Nada foi instalado. [Auditoria](docs/smp2p-sleepstate-reconstruction.md).
+**Novo candidato SMP2P offline.** `smp2p_sleepstate` coincide em 4/4 funções e 16/16 CRCs de importação. Os 4/4 CRCs SMEM dos provedores foram reproduzidos. O contrato de memória com o firmware exige revisão. Nada foi instalado. [Auditoria](docs/smp2p-sleepstate-reconstruction.md).
 
 **Novo candidato QRTR offline.** `qrtr-smd` coincide em 6/6 funções e 23/23 CRCs de importação. Três CRCs do provedor continuam em revisão. Nada foi instalado. [Auditoria](docs/qrtr-smd-reconstruction.md).
 
@@ -378,7 +378,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
 
-**New offline SMP2P candidate.** `smp2p_sleepstate` matches 4/4 functions and 16/16 import CRCs. Shared memory and one provider CRC need review. Nothing was installed. [Audit](docs/smp2p-sleepstate-reconstruction.md#english).
+**New offline SMP2P candidate.** `smp2p_sleepstate` matches 4/4 functions and 16/16 import CRCs. All four SMEM provider CRCs were reproduced. The remote firmware memory contract still needs review. Nothing was installed. [Audit](docs/smp2p-sleepstate-reconstruction.md#english).
 
 **New offline QRTR candidate.** `qrtr-smd` matches 6/6 functions and 23/23 import CRCs. Three provider CRCs remain under review. Nothing was installed. [Audit](docs/qrtr-smd-reconstruction.md#english).
 
