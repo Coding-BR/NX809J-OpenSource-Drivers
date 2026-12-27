@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Quatro módulos LPASS offline.** [TX](docs/lpass-cdc-tx-macro-dlkm-reconstruction.md) · [VA](docs/lpass-cdc-va-macro-dlkm-reconstruction.md) · [WSA](docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md) · [WSA2](docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md).
+
 **Memória e codec offline.** [audpkt_ion_dlkm](docs/audpkt-ion-dlkm-reconstruction.md) · [wcd939x_dlkm](docs/wcd939x-dlkm-reconstruction.md).
 
 **Codecs offline.** [wcd938x_dlkm](docs/wcd938x-dlkm-reconstruction.md) · [wcd9378_dlkm](docs/wcd9378-dlkm-reconstruction.md).
@@ -139,6 +141,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Four offline LPASS modules.** [TX](docs/lpass-cdc-tx-macro-dlkm-reconstruction.md#english) · [VA](docs/lpass-cdc-va-macro-dlkm-reconstruction.md#english) · [WSA](docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md#english) · [WSA2](docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md#english).
 
 **Offline memory and codec.** [audpkt_ion_dlkm](docs/audpkt-ion-dlkm-reconstruction.md#english) · [wcd939x_dlkm](docs/wcd939x-dlkm-reconstruction.md#english).
 

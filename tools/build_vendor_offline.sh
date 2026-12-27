@@ -9,6 +9,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ lpass_cdc_tx_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
+ lpass_cdc_va_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
+ lpass_cdc_wsa_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
+ lpass_cdc_wsa2_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  audpkt_ion_dlkm) rel=audio-kernel/dsp; config=CONFIG_SPF_CORE ;;
  wcd939x_dlkm) rel=audio-kernel/asoc/codecs/wcd939x; config=CONFIG_SND_SOC_WCD939X ;;
  wcd938x_dlkm) rel=audio-kernel/asoc/codecs/wcd938x; config=CONFIG_SND_SOC_WCD938X ;;
@@ -72,6 +76,7 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == lpass_cdc_*_macro_dlkm ]]; then extra+=(-DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1); fi
 if [[ $driver == wcd939x_dlkm ]]; then extra+=(-DCONFIG_QCOM_WCD_USBSS_I2C=1); fi
 if [[ $driver == wcd939x_dlkm || $driver == wcd938x_dlkm || $driver == wcd9378_dlkm ]]; then extra+=(-DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_SDCA_REGISTERS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_WCD9XXX_CODEC_CORE_V2=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi
 if [[ $driver == wsa884x_dlkm || $driver == wsa883x_dlkm ]]; then extra+=(-DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi

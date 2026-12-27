@@ -8,6 +8,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "lpass_cdc_tx_macro_dlkm": ("lpass-cdc-tx-macro.c", ("lpass_cdc_tx_macro_path_get",)),
+    "lpass_cdc_va_macro_dlkm": ("lpass-cdc-va-macro.c", ("lpass_cdc_va_macro_path_get",)),
+    "lpass_cdc_wsa_macro_dlkm": ("lpass-cdc-wsa-macro.c", ("lpass_cdc_wsa_macro_interp_get_primary_reg",)),
+    "lpass_cdc_wsa2_macro_dlkm": ("lpass-cdc-wsa2-macro.c", ("lpass_cdc_wsa2_macro_interp_get_primary_reg",)),
+
     "audpkt_ion_dlkm": ("msm_audio_ion.c", ("msm_audio_get_phy_addr", "msm_audio_set_hyp_assign", "msm_audio_get_handle_from_phy_addr")),
     "wcd939x_dlkm": ("wcd939x.c", ("wcd939x_get_clk_rate",)),
     "wcd938x_dlkm": ("wcd938x.c", ("wcd938x_get_clk_rate",)),
@@ -83,6 +88,12 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver in ("lpass_cdc_wsa_macro_dlkm", "lpass_cdc_wsa2_macro_dlkm"):
+            kind = "WSA2" if "wsa2" in args.driver else "WSA"
+            header = (base / "lpass-cdc-registers.h").read_text()
+            lines = [line for line in header.splitlines() if re.match(
+                r"#define (?:WSA2?_START_OFFSET|LPASS_CDC_" + kind + r"_RX[01]_RX_PATH_(?:CTL|MIX_CTL))\b", line)]
+            (out / "constants.inc").write_text("\n".join(lines) + "\n")
         if args.driver in ("wcd939x_dlkm", "wcd938x_dlkm", "wcd9378_dlkm"):
             enum = re.search(r"enum \{\s*ADC_MODE_INVALID\s*=\s*0,[^}]+\};", source)
             if not enum:
