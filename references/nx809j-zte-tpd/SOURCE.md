@@ -86,3 +86,7 @@ The linked command tests compare the stock ELF with simulated transport and buff
 O [processamento da fila](../../validation/zte-tpd-reports.json) foi comparado com o ELF original em 17.712 casos com serviços simulados. O [controle anterior](../../validation/zte-tpd-reports-before.json) registra a interrupção da emulação na verificação KCFI do callback de IRQ.
 
 The linked FIFO tests compare the stock ELF in 17,712 cases with simulated services. The prior candidate stopped at the IRQ callback KCFI check.
+
+A [desconexão](../../validation/zte-tpd-disconnect.json) foi comparada em 1.920 cenários. O [controle anterior](../../validation/zte-tpd-disconnect-before.json) registra falhas de tipo nos callbacks de energia e IRQ. A limpeza adicional do observador e da fila é verificada separadamente.
+
+The linked disconnect tests compare 1,920 scenarios. The previous candidate failed the power and IRQ callback type checks. Additional observer and queue cleanup is checked separately.

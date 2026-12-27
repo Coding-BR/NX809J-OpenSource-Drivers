@@ -4,12 +4,9 @@ int syna_dev_disconnect(struct syna_tcm *tcm)
   void *v3; // x0
   __int64 v4; // x20
   __int64 v5; // x19
-  _DWORD *v6; // x8
   __int64 v7; // x21
   struct device *v8;
   void *v10; // x0
-  _DWORD *v11; // x8
-  struct device *v12;
 
   /* Stop the producer before unregistering the charger observer. */
   if (*(_QWORD *)(a1 + 1072)) {
@@ -25,19 +22,10 @@ int syna_dev_disconnect(struct syna_tcm *tcm)
     if ( *(_DWORD *)(a1 + 1404) == 3 )
     {
       printk(unk_398C3, "syna_dev_disconnect");
-      v6 = *(_DWORD **)(v4 + 384);
-      if ( !v6 )
-      {
-LABEL_24:
-        v3 = unk_3604B;
-        *(_DWORD *)(v5 + 1404) = 0;
-        *(_BYTE *)(v5 + 1410) = 0;
-        goto LABEL_25;
-      }
-LABEL_21:
-      if ( *(v6 - 1) != 1596991531 )
-        __break(0x8228u);
-      ((void (__fastcall *)(__int64, _QWORD))v6)(v4, 0);
+      struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v4;
+
+      if ( hw_if->power_on )
+        hw_if->power_on(hw_if, false);
       goto LABEL_24;
     }
     if ( *(_DWORD *)(v4 + 184) )
@@ -48,15 +36,11 @@ LABEL_21:
       {
         if ( *(int *)(v7 + 184) < 1 )
           goto LABEL_18;
-        v11 = *(_DWORD **)(v7 + 64);
-        if ( v11 )
-        {
-          v12 = v8;
-          if ( *(v11 - 1) != 875454897 )
-            __break(0x8228u);
-          ((void (__fastcall *)(__int64, _QWORD))v11)(v7 + 8, 0);
-          v8 = v12;
-        }
+        struct tcm_hw_platform *platform =
+            &((struct syna_hw_interface *)v7)->tcm_platform;
+
+        if ( platform->enable_irq )
+          platform->enable_irq(platform, false);
         devm_free_irq((struct device *)v8, *(unsigned int *)(v7 + 184), (void *)v5);
         v10 = unk_36071;
         *(_DWORD *)(v7 + 184) = 0;
@@ -76,10 +60,17 @@ LABEL_18:
     }
     *(_QWORD *)(v5 + 952) = 0;
     *(_DWORD *)(v5 + 960) = 0;
-    v6 = *(_DWORD **)(v4 + 384);
-    if ( !v6 )
-      goto LABEL_24;
-    goto LABEL_21;
+    {
+      struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v4;
+
+      if ( hw_if->power_on )
+        hw_if->power_on(hw_if, false);
+    }
+LABEL_24:
+    v3 = unk_3604B;
+    *(_DWORD *)(v5 + 1404) = 0;
+    *(_BYTE *)(v5 + 1410) = 0;
+    goto LABEL_25;
   }
   v3 = unk_34798;
 LABEL_25:
