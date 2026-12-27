@@ -54,10 +54,12 @@ def generated_objects(path):
         for sym in elf.get_section_by_name(".symtab").iter_symbols():
             if not isinstance(sym["st_shndx"], int) or sym["st_info"]["type"] != "STT_OBJECT":
                 continue
-            match = re.fullmatch(r"(.+\.(?:_alloc_tag_cntr|__already_done|__key|_rs)|\.compoundliteral)(?:\.\d+)?", sym.name)
+            match = re.fullmatch(r"(.+\.(?:_alloc_tag_cntr|__already_done|__key|__msg|_rs)|\.compoundliteral)(?:\.\d+)?", sym.name)
             if match:
                 section = elf.get_section(sym["st_shndx"])
-                groups[match.group(1)].append((section.name, sym["st_value"], sym["st_size"], sym.name))
+                start, size = sym["st_value"], sym["st_size"]
+                content = section.data()[start:start + size] if match.group(1).endswith(".__msg") else None
+                groups[match.group(1)].append((section.name, start, size, sym.name, content))
         return {key: sorted(values) for key, values in groups.items()}
 
 
@@ -85,7 +87,7 @@ def main():
         if len(old) != len(new):
             raise ValueError("Different generated object count for " + key)
         for a, b in zip(old, new):
-            if a[0] != b[0] or a[2] != b[2]:
+            if a[0] != b[0] or a[2] != b[2] or a[4] != b[4]:
                 raise ValueError("Different generated object layout for " + key)
             if a[3] != b[3]:
                 aliases[b[3]] = a[3]

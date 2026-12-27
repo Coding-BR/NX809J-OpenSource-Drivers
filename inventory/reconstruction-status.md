@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 35 |
+| 🟡 Comparação offline aprovada / offline match | 38 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 22 |
 | 🔎 Pista de fonte / source lead | 77 |
-| ⚪ Sem pista neste índice / no lead in this index | 115 |
+| ⚪ Sem pista neste índice / no lead in this index | 112 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -239,12 +239,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `redriver.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/redriver-candidate.json) |
 | `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/repeater-candidate.json) |
-| `rmnet_aps.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_aps.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_aps-candidate.json) |
 | `rmnet_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_mem.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `rmnet_offload.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `rmnet_perf.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_offload.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_offload-candidate.json) |
+| `rmnet_perf.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_perf-candidate.json) |
 | `rmnet_perf_tether.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_perf_tether-candidate.json) |
 | `rmnet_sch.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_sch-candidate.json) |
 | `rmnet_shs.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

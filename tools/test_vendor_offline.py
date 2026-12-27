@@ -8,6 +8,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "rmnet_aps": ("rmnet_aps_main.c", ("rmnet_aps_cal_skb_prio",)),
+    "rmnet_offload": ("rmnet_offload_engine.c", ("rmnet_offload_engine_optimize_protocol",)),
+    "rmnet_perf": ("rmnet_perf_main.c", ("rmnet_perf_is_quic_packet",)),
     "rmnet_perf_tether": ("rmnet_perf_tether_main.c", ("rmnet_perf_mangle_syn_ack",)),
     "rmnet_sch": ("rmnet_sch_main.c", ("rmnet_sch_next_to_drop", "rmnet_sch_set_quota", "rmnet_sch_set_qlen", "rmnet_sch_next_to_dequeue")),
     "msm-mmrm": ("src/mmrm_clk_rsrc_mgr_sw.c", ("mmrm_sw_get_req_level",)),

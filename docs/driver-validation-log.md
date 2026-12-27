@@ -4,6 +4,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `rmnet_aps` | 🟡 Offline, 61/61 CRCs, 27/27 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-aps/SOURCE.md) · [Código](../drivers/rmnet_aps/) | [Auditoria](rmnet-aps-reconstruction.md) |
+| `rmnet_offload` | 🟡 Offline, 33/33 CRCs, 38/38 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-offload/SOURCE.md) · [Código](../drivers/rmnet_offload/) | [Auditoria](rmnet-offload-reconstruction.md) |
+| `rmnet_perf` | 🟡 Offline, 66/66 CRCs, 48/48 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-perf/SOURCE.md) · [Código](../drivers/rmnet_perf/) | [Auditoria](rmnet-perf-reconstruction.md) |
 | `rmnet_sch` | 🟡 Offline, 9/9 CRCs e 9/9 funções / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-sch/SOURCE.md) · [Código](../drivers/rmnet_sch/) | [Auditoria](rmnet-sch-reconstruction.md) |
 | `rmnet_perf_tether` | 🟡 Offline, 27/27 CRCs e 12/12 funções / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-tether/SOURCE.md) · [Código](../drivers/rmnet_perf_tether/) | [Auditoria](rmnet-perf-tether-reconstruction.md) |
 | `msm-mmrm` | 🟡 Offline, 44/44 CRCs, 51/51 funções e 7/7 exportações / Offline | [OnePlus e LineageOS](../references/oneplus-sm8850-mmrm/SOURCE.md) · [Código](../drivers/msm-mmrm/) | [Auditoria](msm-mmrm-reconstruction.md) |

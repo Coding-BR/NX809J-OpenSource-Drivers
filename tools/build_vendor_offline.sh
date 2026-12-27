@@ -9,6 +9,9 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ rmnet_aps) rel=datarmnet-ext/aps; config= ;;
+ rmnet_offload) rel=datarmnet-ext/offload; config= ;;
+ rmnet_perf) rel=datarmnet-ext/perf; config= ;;
  rmnet_perf_tether) rel=datarmnet-ext/perf_tether; config= ;;
  rmnet_sch) rel=datarmnet-ext/sch; config= ;;
  msm-mmrm) rel=mmrm-driver/driver; config=CONFIG_MSM_MMRM ;;
