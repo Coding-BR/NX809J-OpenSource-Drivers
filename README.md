@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Regulador offline.** [qti-fixed-regulator](docs/qti-fixed-regulator-reconstruction.md).
+
 **CDSP offline.** [cdsprm](docs/cdsprm-reconstruction.md).
 
 [Pesquisa de fontes antigas e ensaios](references/nx809j-legacy-source-review/SOURCE.md).
@@ -163,6 +165,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Offline regulator.** [qti-fixed-regulator](docs/qti-fixed-regulator-reconstruction.md#english).
 
 **Offline CDSP.** [cdsprm](docs/cdsprm-reconstruction.md#english).
 

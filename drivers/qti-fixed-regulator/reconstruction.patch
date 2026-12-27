@@ -1,0 +1,45 @@
+--- a/fixed.c
++++ b/fixed.c
+@@ -29,0 +30,4 @@
++#ifdef QTI_FIXED_REGULATOR
++#include <linux/regulator/debug-regulator.h>
++#include <linux/regulator/proxy-consumer.h>
++#endif
+@@ -221,0 +226,18 @@
++#ifdef QTI_FIXED_REGULATOR
++static void qti_reg_fixed_voltage_init(struct device *dev,
++				       struct regulator_dev *rdev)
++{
++	int ret;
++
++	ret = devm_regulator_proxy_consumer_register(dev, dev->of_node);
++	if (ret)
++		dev_err(dev, "failed to register proxy consumer, ret=%d\n",
++			ret);
++
++	ret = devm_regulator_debug_register(dev, rdev);
++	if (ret)
++		dev_err(dev, "failed to register debug regulator, ret=%d\n",
++			ret);
++}
++#endif
++
+@@ -340,0 +363,3 @@
++#ifdef QTI_FIXED_REGULATOR
++	qti_reg_fixed_voltage_init(dev, drvdata->dev);
++#endif
+@@ -365,0 +391,6 @@
++#ifdef QTI_FIXED_REGULATOR
++	{
++		.compatible = "qti-regulator-fixed",
++		.data = &fixed_voltage_data,
++	},
++#endif
+@@ -387 +418,6 @@
+-		.name		= "reg-fixed-voltage",
++		#ifdef QTI_FIXED_REGULATOR
++		.name = "qti-reg-fixed-voltage",
++		.sync_state = regulator_proxy_consumer_sync_state,
++#else
++		.name = "reg-fixed-voltage",
++#endif

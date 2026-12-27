@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "qti-fixed-regulator": ("fixed.c", ("reg_clock_enable", "reg_clock_disable", "reg_domain_enable", "reg_domain_disable", "reg_is_enabled")),
     "cdsprm": ("cdsprm.c", ("dcvs_clients_show",)),
     "qcom_glink_spss": ("qcom_glink_spss.c", ("glink_spss_rx_avail", "glink_spss_rx_advance", "glink_spss_tx_avail", "glink_spss_tx_write_one")),
     "qti_cpufreq_cdev": ("qti_cpufreq_cdev.c", ("state_to_cpufreq", "cpufreq_cdev_set_state", "cpufreq_cdev_get_state", "cpufreq_cdev_get_max_state")),

@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 72 |
+| 🟡 Comparação offline aprovada / offline match | 73 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 39 |
+| 🟠 Build exploratório divergente / exploratory build differs | 38 |
 | 🔴 Build exploratório falhou / exploratory build failed | 44 |
 | 🔎 Pista de fonte / source lead | 52 |
 | ⚪ Sem pista neste índice / no lead in this index | 76 |
@@ -216,7 +216,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qrtr-mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qrtr-smd.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qsee_ipc_irq_bridge.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qti-fixed-regulator.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qti-fixed-regulator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-fixed-regulator-candidate.json) |
 | `qti-glink-adc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qti-ocp-notifier.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti_amoled_ecm.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

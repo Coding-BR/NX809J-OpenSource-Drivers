@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ qti-fixed-regulator) rel=drivers/regulator; config=CONFIG_REGULATOR_PROXY_CONSUMER; prefix=../soc-repo/drivers/regulator ;;
  cdsprm) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/soc/qcom ;;
  qcom_glink_spss) rel=drivers/rpmsg; config=; prefix=../soc-repo/drivers/rpmsg ;;
  qti_cpufreq_cdev) rel=drivers/thermal/qcom; config=; prefix=../soc-repo/drivers/thermal/qcom ;;
@@ -91,6 +92,7 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == qti-fixed-regulator ]]; then extra+=(-DCONFIG_REGULATOR_DEBUG_CONTROL=1); fi
 if [[ $driver == wcd9xxx_dlkm ]]; then
  extra+=(-DCONFIG_AUDIO_PRM=1 -DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_LPASS_CDC=1 -DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_SWRM_VER_2P0=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1 -DCONFIG_SND_EVENT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SPF_CORE=1 -DCONFIG_QCOM_RPROC_COMMON=1)
 fi
