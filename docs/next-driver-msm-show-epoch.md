@@ -1,6 +1,6 @@
 # Próximo candidato · msm_show_epoch
 
-**Recomendação para análise e reconstrução local.** O módulo original está ativo no NX809J. Nenhuma alteração foi feita no aparelho durante esta avaliação.
+**Avaliação inicial concluída.** Consulte a [reconstrução local](msm-show-epoch-reconstruction.md) para os testes e limites atuais. **Recomendação para análise e reconstrução local.** O módulo original está ativo no NX809J. Nenhuma alteração foi feita no aparelho durante esta avaliação.
 
 ## Evidências
 

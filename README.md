@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Próximo candidato · `msm_show_epoch`.** Fonte pública relacionada e cinco CRCs de importação conferidos. O original é permanente. [Análise e riscos](docs/next-driver-msm-show-epoch.md).
+**`msm_show_epoch` preparado localmente.** Cinco CRCs coincidentes, testes ARM64 simulados e assinatura Coding-BR verificada. Ainda não instalado. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Análise inicial](docs/next-driver-msm-show-epoch.md).
 
 **`boot_stats` ativo no NX809J.** Boot e identidade Coding-BR confirmados, com 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. A precisão dos KPIs físicos continua sem confirmação. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Resultado físico](docs/boot-stats-device-trial.md)
 

@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Verify local msm_show_epoch versions and the signed module's CMS signature."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+from sign_sensor_candidate import split_signature
+
+
+def command(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+
+def versions(path):
+    return dict((name, crc) for crc, name in
+                (line.split() for line in command("modprobe", "--show-modversions", str(path)).splitlines()))
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("stock", "candidate", "certificate", "arm64-result"):
+        p.add_argument("--" + name, type=Path, required=True)
+    a = p.parse_args()
+    stock, candidate = versions(a.stock), versions(a.candidate)
+    payload, sig = split_signature(a.candidate.read_bytes())
+    if not sig:
+        raise SystemExit("Missing module signature")
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "payload").write_bytes(payload)
+        (d / "signature").write_bytes(sig)
+        subprocess.run(["openssl", "cms", "-verify", "-binary", "-inform", "DER",
+                        "-in", str(d / "signature"), "-content", str(d / "payload"),
+                        "-certfile", str(a.certificate), "-nointern", "-CAfile",
+                        str(a.certificate), "-purpose", "any", "-out", "/dev/null"],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    arm = json.loads(a.arm64_result.read_text())
+    passed = (stock == candidate and arm["callback_kcfi_ids_match"]
+              and all(c["match"] for c in arm["success_cases"])
+              and arm["candidate_failure_cases_passed"] == 2)
+    report = {
+        "stock_sha256": sha(a.stock.read_bytes()),
+        "candidate_signed_sha256": sha(a.candidate.read_bytes()),
+        "candidate_payload_sha256": sha(payload),
+        "certificate_sha256": command("openssl", "x509", "-in", str(a.certificate),
+                                      "-noout", "-fingerprint", "-sha256").split("=")[-1],
+        "candidate_signer": command("modinfo", "-F", "signer", str(a.candidate)),
+        "candidate_version": command("modinfo", "-F", "version", str(a.candidate)),
+        "stock_vermagic": command("modinfo", "-F", "vermagic", str(a.stock)),
+        "candidate_vermagic": command("modinfo", "-F", "vermagic", str(a.candidate)),
+        "stock_versions": stock, "candidate_versions": candidate,
+        "versions_match": stock == candidate,
+        "cms_verified_locally": True,
+        "arm64_simulation_pass": passed,
+        "device_installation_checked_by_audit": False,
+    }
+    print(json.dumps(report, indent=2, sort_keys=True))
+    if not passed:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
