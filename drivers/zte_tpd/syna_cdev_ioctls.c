@@ -3,7 +3,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   _QWORD *v5; // x20
   size_t v6; // x22
   __int64 v7; // x9
-  __int64 (__fastcall *v8)(__int64, __int64); // x8
+  int (*v8)(struct tcm_hw_platform *, bool);
   __int64 v9; // x0
   __int64 v10; // x1
   unsigned __int64 StatusReg; // x26
@@ -25,7 +25,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   const char *v32; // x1
   __int64 v33; // x2
   __int64 v34; // x2
-  __int64 (__fastcall *v35)(_QWORD); // x8
+  int (*v35)(struct syna_tcm *);
   void *v36; // x0
   char v37; // w8
   unsigned __int64 v38; // x8
@@ -93,7 +93,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   _QWORD *v109; // x8
   __int64 v110; // x9
   unsigned int v111; // w8
-  void (__fastcall *v112)(__int64, __int64); // x8
+  int (*v112)(struct tcm_hw_platform *, bool);
   __int64 *v113; // x0
   int v114; // w0
   __int64 v115; // x2
@@ -125,8 +125,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v144; // x8
   unsigned __int64 v146; // x9
   int v147; // w8
-  void (*v148)(void); // x8
-  __int64 (__fastcall *v149)(_QWORD); // x8
+  int (*v149)(struct syna_tcm *);
   __int64 v150; // x2
   __int64 v151; // x22
   unsigned int v152; // w23
@@ -180,7 +179,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v205; // x9
   unsigned __int64 v206; // x8
   unsigned __int64 v208; // x9
-  _DWORD *v209; // x8
+  int (*v209)(struct tcm_hw_platform *, bool);
   int v210; // w0
   __int64 v211; // x2
   void *v212; // x0
@@ -210,7 +209,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   void *v242; // x20
   __int64 v243; // x0
   __int64 v244; // x2
-  void (__fastcall *v245)(_QWORD); // x8
   unsigned int v246; // w8
   unsigned int v247; // w20
   __int64 v248; // x2
@@ -235,11 +233,11 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v270; // x1
   __int64 v271; // x0
   const char *v272; // x2
-  __int64 (__fastcall *v273)(__int64, __int64); // x8
+  int (*v273)(struct tcm_hw_platform *, bool);
   int v274; // w0
   int v275; // w8
   void *v276; // x0
-  __int64 (__fastcall *v277)(__int64, __int64); // x8
+  int (*v277)(struct tcm_hw_platform *, bool);
   __int64 v278; // x0
   __int64 v279; // x0
   __int64 v280; // x0
@@ -308,7 +306,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
       if ( a2 )
       {
         v7 = v5[78];
-        v8 = *(__int64 (__fastcall **)(__int64, __int64))(v7 + 64);
+        v8 = ((struct syna_hw_interface *)v7)->tcm_platform.enable_irq;
         if ( v8 )
         {
           if ( a3 == 1 )
@@ -322,8 +320,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
             v9 = v7 + 8;
             v10 = 0;
 LABEL_44:
-            /* CFI check removed */
-            LODWORD(v6) = v8(v9, v10);
+            LODWORD(v6) = v8((struct tcm_hw_platform *)v9, v10 != 0);
             goto LABEL_357;
           }
           goto LABEL_356;
@@ -342,10 +339,8 @@ LABEL_44:
         {
           if ( *(_BYTE *)(*v5 + 9LL) != 1 )
             goto LABEL_357;
-          v35 = (__int64 (__fastcall *)(_QWORD))v5[215];
-          if ( *((_DWORD *)v35 - 1) != -1373616356 )
-            __break(0x8228u);
-          LODWORD(v6) = v35(v5);
+          v35 = (int (*)(struct syna_tcm *))v5[215];
+          LODWORD(v6) = v35((struct syna_tcm *)v5);
           if ( (v6 & 0x80000000) == 0 )
             goto LABEL_357;
           v36 = unk_324EB;
@@ -508,9 +503,8 @@ LABEL_292:
               {
                 if ( (*(_BYTE *)(v5[78] + 188LL) & 1) != 0 )
                   goto LABEL_302;
-                v277 = *(__int64 (__fastcall **)(__int64, __int64))(v29 + 64);
-                /* CFI check removed */
-                v274 = v277(v29 + 8, 1);
+                v277 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
+                v274 = v277((struct tcm_hw_platform *)(v29 + 8), true);
                 if ( (v274 & 0x80000000) == 0 )
                 {
                   printk(unk_3B187, "syna_cdev_ioctl_enable_irq", v211);
@@ -525,10 +519,8 @@ LABEL_292:
                 {
                   if ( *(_BYTE *)(v5[78] + 188LL) == 1 )
                   {
-                    v209 = *(_DWORD **)(v29 + 64);
-                    if ( *(v209 - 1) != 875454897 )
-                      __break(0x8228u);
-                    v210 = ((__int64 (__fastcall *)(__int64, _QWORD))v209)(v29 + 8, 0);
+                    v209 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
+                    v210 = v209((struct tcm_hw_platform *)(v29 + 8), false);
                     if ( v210 < 0 )
                     {
                       LODWORD(v6) = v210;
@@ -593,9 +585,8 @@ LABEL_302:
                   LODWORD(v6) = 0;
                   goto LABEL_350;
                 }
-                v273 = *(__int64 (__fastcall **)(__int64, __int64))(v29 + 64);
-                /* CFI check removed */
-                v274 = v273(v29 + 8, 1);
+                v273 = ((struct syna_hw_interface *)v29)->tcm_platform.enable_irq;
+                v274 = v273((struct tcm_hw_platform *)(v29 + 8), true);
                 if ( (v274 & 0x80000000) == 0 )
                 {
                   v275 = (int)src;
@@ -821,11 +812,10 @@ LABEL_145:
             *((_DWORD *)v5 + 316) = --v111;
           if ( v111 < (unsigned int)qword_31708 && (*(_BYTE *)(v5[78] + 188LL) & 1) == 0 )
           {
-            v112 = *(void (__fastcall **)(__int64, __int64))(v81 + 64);
+            v112 = ((struct syna_hw_interface *)v81)->tcm_platform.enable_irq;
             if ( v112 )
             {
-              /* CFI check removed */
-              v112(v81 + 8, 1);
+              v112((struct tcm_hw_platform *)(v81 + 8), true);
             }
           }
           v113 = &qword_316D0;
@@ -1550,9 +1540,8 @@ LABEL_466:
             *(_DWORD *)(v5[78] + 252LL) = *(unsigned __int16 *)((char *)&u_src + 1);
           if ( v147 )
             *(_DWORD *)(v5[78] + 248LL) = v147;
-          v148 = *(void (**)(void))(v5[78] + 392LL);
-          /* CFI check removed */
-          v148();
+          ((struct syna_hw_interface *)v5[78])->hw_reset(
+              (struct syna_hw_interface *)v5[78]);
           *(_DWORD *)(v5[78] + 252LL) = v139;
           _ZF = (unsigned __int8)src == 1;
           *(_DWORD *)(v5[78] + 248LL) = v6;
@@ -1562,10 +1551,8 @@ LABEL_466:
               syna_tcm_get_event_data(*v5, (unsigned __int8 *)&v284, 0);
             if ( *(_BYTE *)(*v5 + 9LL) == 1 )
             {
-              v149 = (__int64 (__fastcall *)(_QWORD))v5[215];
-              if ( *((_DWORD *)v149 - 1) != -1373616356 )
-                __break(0x8228u);
-              LODWORD(v6) = v149(v5);
+              v149 = (int (*)(struct syna_tcm *))v5[215];
+              LODWORD(v6) = v149((struct syna_tcm *)v5);
               if ( (v6 & 0x80000000) != 0 )
                 printk(unk_31FD1, "syna_cdev_ioctl_do_hw_reset", v150);
               goto LABEL_350;
@@ -1677,9 +1664,8 @@ LABEL_345:
                 if ( !v196 )
                 {
 LABEL_337:
-                  v245 = *(void (__fastcall **)(_QWORD))(v151 + 936);
-                  /* CFI check removed */
-                  v245(v151);
+                  ((struct tcm_dev *)v151)->set_up_max_rw_size(
+                      (struct tcm_dev *)v151, *(u16 *)(v193 + 2), *(u16 *)(v193 + 4));
                 }
 LABEL_340:
                 v246 = *(unsigned __int16 *)(v193 + 8);

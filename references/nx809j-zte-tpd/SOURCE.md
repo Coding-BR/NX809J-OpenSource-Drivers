@@ -74,3 +74,7 @@ The pinned Google Akita files are preserved with their license notices and hashe
 O módulo original identificado em [device.json](device.json) forneceu os deslocamentos dos limites e os tipos dos callbacks. A [referência Google Akita](upstream-akita/syna_gtd/tcm/synaptics_touchcom_core_v1.c) foi consultada para interpretar o protocolo. As correções locais foram conferidas por comparação ARM64 com transporte simulado. Os [limites](../../validation/zte-tpd-v1-limits.json), a [leitura](../../validation/zte-tpd-v1-read.json), a [escrita](../../validation/zte-tpd-v1-write.json) e as [mensagens](../../validation/zte-tpd-v1-read-message.json) têm relatórios próprios.
 
 The stock module identified in [device.json](device.json) supplied the limit offsets and callback types. The Google Akita reference was reviewed to interpret the protocol. Local changes were compared with the stock ARM64 code using simulated transport. The linked reports cover limits, reads, writes and messages.
+
+As chamadas de controle e reinício também foram comparadas com o ELF original nos [ioctls](../../validation/zte-tpd-ioctls.json) e no [reinício TouchComm](../../validation/zte-tpd-tcm-reset.json). Os callbacks foram simulados.
+
+Control and reset calls were compared with the stock ELF in the linked ioctl and TouchComm reset tests. The callbacks were simulated.

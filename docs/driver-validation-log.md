@@ -4,7 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
-| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 3.430 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
+| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 4.242 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟡 Offline, 46/46 CRCs, 21/21 funções / Offline | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟡 Offline, 45/45 CRCs, 9/9 funções / Offline | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟡 Offline, 19/19 CRCs, 9/9 funções, 7/7 exportações / Offline | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Auditoria](cnss-prealloc-reconstruction.md) |
