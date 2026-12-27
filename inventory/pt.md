@@ -91,7 +91,7 @@ ipanetm.ko|IPA late init module|modinfo|?|?|?|?|P3|ipam, qcom_ipc_logging
 ipclite.ko|IPCLite Driver|modinfo|?|?|?|?|P2|—
 ipclite_test.ko|IPC Lite tests|estimativa|?|?|?|?|P3|ipclite
 leds-qcom-flash.ko|QCOM Flash LED driver|modinfo|?|?|?|?|P2|qti_battery_charger
-leds-qcom-lpg.ko|Qualcomm LPG LED driver|modinfo|?|?|?|?|P3|—
+leds-qcom-lpg.ko|Qualcomm LPG LED driver|modinfo|[C](../drivers/leds_qcom_lpg/)|candidato|?|?|P1|—
 leds-qpnp-vibrator-ldo.ko|QPNP Vibrator-LDO driver|modinfo|?|?|?|?|P3|—
 ledtrig-pattern.ko|LED Pattern trigger|modinfo|?|?|?|?|P3|—
 llcc_heuristics.ko|QCOM HEURISTICS SCID driver|modinfo|?|?|?|?|P3|qcom_scmi_client

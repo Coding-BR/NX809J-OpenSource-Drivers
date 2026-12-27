@@ -28,6 +28,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | [btpower](../drivers/btpower/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btpower-reconstruction.md) |
 | [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-gpubw-mon-reconstruction.md) |
 | [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
+| [leds-qcom-lpg](../drivers/leds_qcom_lpg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/leds-qcom-lpg-reconstruction.md) |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
 | [msm_ext_display](../drivers/msm_ext_display/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/msm-ext-display-reconstruction.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
@@ -146,7 +147,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `ipclite` | 🔵 Original · ativo / live | — |
 | `ipclite_test` | ⚪ Não listado / not listed | — |
 | `leds-qcom-flash` | 🔵 Original · ativo / live | — |
-| `leds-qcom-lpg` | 🔵 Original · ativo / live | — |
+| [leds-qcom-lpg](../drivers/leds_qcom_lpg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/leds-qcom-lpg-reconstruction.md) |
 | `leds-qpnp-vibrator-ldo` | 🔵 Original · ativo / live | — |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
 | `llcc_heuristics` | 🔵 Original · ativo / live | — |

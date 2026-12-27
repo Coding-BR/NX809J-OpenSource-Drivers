@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `leds-qcom-lpg` | 🟠 Offline, 23/24 funções iguais e desenrolamento pendente / Scoped comparison | [Linux v6.15](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código](../drivers/leds_qcom_lpg/) | [Auditoria](leds-qcom-lpg-reconstruction.md) |
 | `qcom_pd_mapper` | 🟡 Offline, 31/31 CRCs e 8/8 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pd-mapper/SOURCE.md) · [Código](../drivers/qcom_pd_mapper/) | [Auditoria](qcom-pd-mapper-reconstruction.md) |
 | `qcom_pdr_msg` | 🟡 Offline, 12/12 exportações de dados / Offline | [Linux v6.12.23](../references/linux-qcom-pdr-msg/SOURCE.md) · [Código](../drivers/qcom_pdr_msg/) | [Auditoria](qcom-pdr-msg-reconstruction.md) |
 | `btpower` | 🟠 Offline, ABI CNSS/pinctrl pendente / CNSS and pinctrl ABI review | [Fontes](../references/coding-br-btpower/SOURCE.md) · [Código](../drivers/btpower/) | [Auditoria](btpower-reconstruction.md) |

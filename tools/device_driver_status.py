@@ -266,6 +266,7 @@ def render(data):
             "btfm_slim_codec": "btfm-slim-codec",
             "btpower": "btpower",
             "qcom_pd_mapper": "qcom-pd-mapper",
+            "leds-qcom-lpg": "leds-qcom-lpg",
             "qcom_pdr_msg": "qcom-pdr-msg",
             "governor_msm_adreno_tz": "governor-msm-adreno-tz",
             "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",

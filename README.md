@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Dez candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` teve uma função diferente com argumentos equivalentes em emulação. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
+**Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` teve uma função diferente com argumentos equivalentes em emulação. O `leds-qcom-lpg` tem uma diferença de desenrolamento pendente. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
 
 **`ledtrig-pattern` Coding-BR está ativo no NX809J.** Boot, identidade e registro do gatilho aprovados. O padrão físico dos LEDs permanece sem teste. [Ensaio](docs/ledtrig-pattern-device-trial.md) · [Reconstrução](docs/ledtrig-pattern-reconstruction.md).
 
@@ -82,7 +82,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-**Ten offline candidates in this round.** Selected local comparisons are recorded. `btfm_slim_codec`, `btpower` and `governor_msm_adreno_tz` need ABI review. One `phy-generic` function differs and its arguments matched in emulation. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
+**Eleven offline candidates in this round.** Selected local comparisons are recorded. `btfm_slim_codec`, `btpower` and `governor_msm_adreno_tz` need ABI review. One `phy-generic` function differs and its arguments matched in emulation. `leds-qcom-lpg` has an unresolved unwind difference. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
 
 **`ledtrig-pattern` is live.** Boot, identity and trigger registration passed. Physical LED patterns remain untested. [Trial](docs/ledtrig-pattern-device-trial.md#english) · [Reconstruction](docs/ledtrig-pattern-reconstruction.md#english).
 
