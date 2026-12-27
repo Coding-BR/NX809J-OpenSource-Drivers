@@ -4,6 +4,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qcom_glink_spss` | 🟡 Offline, 40/40 CRCs, 13/13 funções, 2/2 exportações / Offline | [Xiaomi](../references/nx809j-qcom-glink-spss/SOURCE.md) · [Código](../drivers/qcom_glink_spss/) | [Auditoria](qcom-glink-spss-reconstruction.md) |
+| `qti_cpufreq_cdev` | 🟡 Offline, 29/29 CRCs, 9/9 funções, 0 exportações / Offline | [Fonte](../references/nx809j-qti-cpufreq-cdev/SOURCE.md) · [Código](../drivers/qti_cpufreq_cdev/) | [Auditoria](qti-cpufreq-cdev-reconstruction.md) |
+| `qti_userspace_cdev` | 🟡 Offline, 12/12 CRCs, 6/6 funções, 0 exportações / Offline | [Fonte](../references/nx809j-qti-userspace-cdev/SOURCE.md) · [Código](../drivers/qti_userspace_cdev/) | [Auditoria](qti-userspace-cdev-reconstruction.md) |
+| `cpu_hotplug` | 🟡 Offline, 28/28 CRCs, 10/10 funções, 0 exportações / Offline | [Android MSM](../references/nx809j-cpu-hotplug/SOURCE.md) · [Código](../drivers/cpu_hotplug/) | [Auditoria](cpu-hotplug-reconstruction.md) |
 | `lpass_cdc_rx_macro_dlkm` | 🟡 Offline, 93/93 CRCs, 64/64 funções e 1/1 exportação / Offline | [NX809J](../references/nx809j-lpass-rx/SOURCE.md) · [Código](../drivers/lpass_cdc_rx_macro_dlkm/) | [Auditoria](lpass-cdc-rx-macro-dlkm-reconstruction.md) |
 | `hwmon` | 🟡 Offline, 65/65 CRCs, 47/47 funções e 11/11 exportações / Offline | [NX809J e Android](../references/nx809j-hwmon/SOURCE.md) · [Código](../drivers/hwmon/) | [Auditoria](hwmon-reconstruction.md) |
 | `wcd9xxx_dlkm` | 🟡 Offline, 33/33 CRCs, 31/31 funções e 5/5 exportações / Offline | [NX809J](../references/nx809j-wcd9xxx/SOURCE.md) · [Código](../drivers/wcd9xxx_dlkm/) | [Auditoria](wcd9xxx-dlkm-reconstruction.md) |

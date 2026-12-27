@@ -8,6 +8,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "qcom_glink_spss": ("qcom_glink_spss.c", ("glink_spss_rx_avail", "glink_spss_rx_advance", "glink_spss_tx_avail", "glink_spss_tx_write_one")),
+    "qti_cpufreq_cdev": ("qti_cpufreq_cdev.c", ("state_to_cpufreq", "cpufreq_cdev_set_state", "cpufreq_cdev_get_state", "cpufreq_cdev_get_max_state")),
+    "qti_userspace_cdev": ("qti_userspace_cdev.c", ("userspace_get_max_state", "userspace_get_cur_state", "userspace_set_cur_state")),
+    "cpu_hotplug": ("cpu_hotplug.c", ("cpu_hot_get_max_state", "cpu_hot_get_cur_state", "cpu_hot_set_cur_state")),
     "lpass_cdc_rx_macro_dlkm": ("lpass-cdc-rx-macro.c", ("lpass_cdc_rx_macro_get_ear_mode", "lpass_cdc_rx_macro_put_ear_mode")),
     "hwmon": ("hwmon.c", ("hwmon_attr_base",)),
     "wcd9xxx_dlkm": ("wcdcal-hwdep.c", ("wcdcal_get_fw_cal",)),

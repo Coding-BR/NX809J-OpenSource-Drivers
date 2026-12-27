@@ -1,0 +1,12 @@
+--- a/cpu_hotplug.c
++++ b/cpu_hotplug.c
+@@ -253 +253 @@
+-static int cpu_hot_remove(struct platform_device *pdev)
++static void cpu_hot_remove(struct platform_device *pdev)
+@@ -279,2 +278,0 @@
+-
+-	return 0;
+@@ -298,0 +297,3 @@
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-cpu_hotplug-review");

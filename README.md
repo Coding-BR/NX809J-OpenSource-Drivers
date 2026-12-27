@@ -4,6 +4,16 @@
 
 ## Painel do projeto
 
+[Pesquisa de fontes antigas e ensaios](references/nx809j-legacy-source-review/SOURCE.md).
+
+**GLINK SPSS offline.** [qcom_glink_spss](docs/qcom-glink-spss-reconstruction.md).
+
+**Controle térmico offline.** [qti_cpufreq_cdev](docs/qti-cpufreq-cdev-reconstruction.md).
+
+**Controle térmico offline.** [qti_userspace_cdev](docs/qti-userspace-cdev-reconstruction.md).
+
+**CPU hotplug offline.** [cpu_hotplug](docs/cpu-hotplug-reconstruction.md).
+
 **LPASS RX offline.** [lpass_cdc_rx_macro_dlkm](docs/lpass-cdc-rx-macro-dlkm-reconstruction.md).
 
 **Monitoramento offline.** [hwmon](docs/hwmon-reconstruction.md).
@@ -151,6 +161,16 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+[Legacy source research and trials](references/nx809j-legacy-source-review/SOURCE.md).
+
+**Offline GLINK SPSS.** [qcom_glink_spss](docs/qcom-glink-spss-reconstruction.md#english).
+
+**Offline thermal control.** [qti_cpufreq_cdev](docs/qti-cpufreq-cdev-reconstruction.md#english).
+
+**Offline thermal control.** [qti_userspace_cdev](docs/qti-userspace-cdev-reconstruction.md#english).
+
+**Offline CPU hotplug.** [cpu_hotplug](docs/cpu-hotplug-reconstruction.md#english).
 
 ### Project overview
 

@@ -63,6 +63,10 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 10 simulated GLINK SPSS FIFO checks",
+        "PASS: 12 simulated CPU frequency cooling checks",
+        "PASS: 9 simulated userspace cooling checks",
+        "PASS: 10 simulated CPU hotplug cooling checks",
         "PASS: 6 simulated LPASS RX ear mode checks",
         "PASS: 4 simulated hwmon attribute base checks",
         "PASS: 5 simulated WCD calibration lookup checks",

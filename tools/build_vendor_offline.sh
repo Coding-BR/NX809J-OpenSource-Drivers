@@ -9,6 +9,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ qcom_glink_spss) rel=drivers/rpmsg; config=; prefix=../soc-repo/drivers/rpmsg ;;
+ qti_cpufreq_cdev) rel=drivers/thermal/qcom; config=; prefix=../soc-repo/drivers/thermal/qcom ;;
+ qti_userspace_cdev) rel=drivers/thermal/qcom; config=; prefix=../drivers/thermal/qcom ;;
+ cpu_hotplug) rel=drivers/thermal; config=; prefix=../drivers/thermal ;;
  wcd9xxx_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
  hwmon) rel=drivers/hwmon; config=CONFIG_HWMON_MODULE; prefix=../soc-repo/drivers/hwmon ;;
  mbhc_dlkm) rel=audio-kernel/asoc/codecs; config= ;;

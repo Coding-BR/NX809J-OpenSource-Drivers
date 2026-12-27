@@ -57,12 +57,28 @@ def main():
     trials.update(round_trials)
     index = read_json(REF / "nx809j-function-index/index.json")["modules"]
     leads = {norm(name): rows[0]["source_id"] for name, rows in index.items() if rows}
+    legacy_root = REF / "nx809j-legacy-source-review"
+    legacy_names = {norm(x["module"]): x["url"] for x in read_json(legacy_root / "name-leads.json")["matches"]}
+    legacy_trials = {}
+    for row in read_json(legacy_root / "trials.json"):
+        if row["status"] not in ("built", "built_partial", "build_failed"):
+            continue
+        key = norm(row["module"])
+        previous = legacy_trials.get(key)
+        if previous is None or (row["status"].startswith("built") and
+                not previous["status"].startswith("built")):
+            legacy_trials[key] = row
     rows = []
     for item in inventory:
         key = norm(item["file"])
         state, evidence = "unmapped", ""
         if key in leads:
             state, evidence = "source_lead", "references/nx809j-function-index/index.json"
+        if key in legacy_names and key not in leads:
+            state, evidence = "source_lead", "references/nx809j-legacy-source-review/name-leads.json"
+        if key in legacy_trials and key not in trials:
+            state = "trial_partial" if legacy_trials[key]["status"].startswith("built") else "trial_failed"
+            evidence = "references/nx809j-legacy-source-review/trials.json"
         if key in trials:
             state = "trial_partial" if trials[key] == "built" else "trial_failed"
             evidence = "references/nx809j-batch-review/supplemental.json" if key not in {norm(r["module"]) for r in batch} else "references/nx809j-batch-review/results.json"
@@ -80,7 +96,8 @@ def main():
         if key in live:
             state, evidence = "device_coding_br_live", "inventory/device-status.md"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
-                     "source_lead": leads.get(key, ""), "trial": trials.get(key, "")})
+                     "source_lead": leads.get(key, legacy_names.get(key, "")),
+                     "trial": trials.get(key, legacy_trials.get(key, {}).get("status", ""))})
     target = INV / "reconstruction-status.csv"
     with target.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
