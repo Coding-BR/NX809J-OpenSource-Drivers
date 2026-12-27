@@ -8,6 +8,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "smem-mailbox": ("smem-mailbox.c", ("free_bytes",)),
+    "cnss_nl": ("cnss_nl.c", ("register_cld_cmd_cb", "deregister_cld_cmd_cb")),
+    "cnss_utils": ("cnss_utils.c", ("cnss_utils_increment_driver_load_cnt", "cnss_utils_get_driver_load_cnt", "cnss_utils_set_cc_source", "cnss_utils_get_cc_source")),
+    "qbt_handler": ("qbt_handler.c", ("qbt_touch_filter_aoi_region",)),
     "wcd938x_slave_dlkm": ("wcd938x-slave.c", ("is_swr_slv_reg_readable",)),
     "wcd9378_slave_dlkm": ("wcd9378-slave.c", ("is_swr_slv_reg_readable",)),
     "stub_dlkm": ("msm_stub.c", ("msm_stub_dev_probe",)),

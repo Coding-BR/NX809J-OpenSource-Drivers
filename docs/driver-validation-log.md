@@ -4,6 +4,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `smem-mailbox` | 🟡 Offline, 21/21 CRCs, 12/12 funções e 4/4 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/smem-mailbox/) | [Auditoria](smem-mailbox-reconstruction.md) |
+| `cnss_nl` | 🟡 Offline, 7/7 CRCs, 7/7 funções e 3/3 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/cnss_nl/) | [Auditoria](cnss-nl-reconstruction.md) |
+| `cnss_utils` | 🟡 Offline, 35/35 CRCs, 21/21 funções e 16/16 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/cnss_utils/) | [Auditoria](cnss-utils-reconstruction.md) |
+| `qbt_handler` | 🟡 Offline, 68/68 CRCs, 28/28 funções e 0/0 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/qbt_handler/) | [Auditoria](qbt-handler-reconstruction.md) |
 | `wcd938x_slave_dlkm` | 🟡 Offline, 29/29 CRCs e 12/12 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/wcd938x_slave_dlkm/) | [Auditoria](wcd938x-slave-dlkm-reconstruction.md) |
 | `wcd9378_slave_dlkm` | 🟡 Offline, 30/30 CRCs e 11/11 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/wcd9378_slave_dlkm/) | [Auditoria](wcd9378-slave-dlkm-reconstruction.md) |
 | `stub_dlkm` | 🟡 Offline, 5/5 CRCs e 4/4 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/stub_dlkm/) | [Auditoria](stub-dlkm-reconstruction.md) |

@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 26 |
+| 🟡 Comparação offline aprovada / offline match | 30 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 32 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 78 |
-| ⚪ Sem pista neste índice / no lead in this index | 126 |
+| ⚪ Sem pista neste índice / no lead in this index | 122 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -43,10 +43,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cfg80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `charger-ulog-glink.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `cnss_nl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_nl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_nl-candidate.json) |
 | `cnss_plat_ipc_qmi_svc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `cnss_prealloc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `cnss_utils.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
 | `coresight-csr.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-dummy.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -171,7 +171,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `q6_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `q6_notifier_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
-| `qbt_handler.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qbt_handler.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qbt_handler-candidate.json) |
 | `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qce50_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qcedev-mod_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -258,7 +258,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `slimbus.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `smartpa_stat_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smartpa-stat-dlkm-candidate.json) |
 | `smcinvoke_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `smem-mailbox.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `smem-mailbox.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smem-mailbox-candidate.json) |
 | `smmu_proxy_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `smp2p.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `smp2p_sleepstate.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

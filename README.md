@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Quatro candidatos offline.** Comparações e assinaturas verificadas. Nenhum foi instalado. [smem-mailbox](docs/smem-mailbox-reconstruction.md) · [cnss_nl](docs/cnss-nl-reconstruction.md) · [cnss_utils](docs/cnss-utils-reconstruction.md) · [qbt_handler](docs/qbt-handler-reconstruction.md).
+
 **Três candidatos de áudio offline.** Comparações locais e assinaturas verificadas. Nenhum foi instalado. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md) · [stub_dlkm](docs/stub-dlkm-reconstruction.md).
 
 **Novo candidato USB offline.** `redriver` passou nas comparações selecionadas e na verificação de assinatura. [Reconstrução](docs/redriver-reconstruction.md).
@@ -109,6 +111,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Four offline candidates.** Comparisons and signatures verified. None were installed. [smem-mailbox](docs/smem-mailbox-reconstruction.md#english) · [cnss_nl](docs/cnss-nl-reconstruction.md#english) · [cnss_utils](docs/cnss-utils-reconstruction.md#english) · [qbt_handler](docs/qbt-handler-reconstruction.md#english).
 
 **Three offline audio candidates.** Local comparisons and signatures verified. None were installed. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md#english) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md#english) · [stub_dlkm](docs/stub-dlkm-reconstruction.md#english).
 

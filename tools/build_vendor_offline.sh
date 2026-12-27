@@ -9,6 +9,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ smem-mailbox) rel=data-kernel/drivers/smem-mailbox; config= ;;
+ cnss_nl) rel=wlan/platform/cnss_genl; config=CONFIG_CNSS_OUT_OF_TREE ;;
+ cnss_utils) rel=wlan/platform/cnss_utils; config=CONFIG_CNSS_OUT_OF_TREE ;;
+ qbt_handler) rel=fingerprint; config= ;;
  wcd938x_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd938x; config=CONFIG_SND_SOC_WCD938X_SLAVE ;;
  wcd9378_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd9378; config=CONFIG_SND_SOC_WCD9378_SLAVE ;;
  stub_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_SND_SOC_MSM_STUB ;;
@@ -45,12 +49,14 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
                          if len(line.split()) < 2 or line.split()[1] not in own) + "\n")
 PY
 extra=()
+if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == cnss_utils ]]; then extra+=(-DCONFIG_FEATURE_SMEM_MAILBOX=1); fi
 if [[ $driver == hdmi_dlkm || $driver == swr_dmic_dlkm ]]; then
  extra+=(-DCONFIG_MSM_CDC_PINCTRL=1)
 fi
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
- KCFLAGS="-fmacro-prefix-map=$OUT/module=$prefix -D$config=1 ${extra[*]}" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=$prefix ${extra[*]}" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$OUT/module/$driver.ko"
 python3 "$ROOT/tools/test_vendor_offline.py" "$driver" | tee "$OUT/host-test.txt"
