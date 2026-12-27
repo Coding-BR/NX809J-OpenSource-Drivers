@@ -4,6 +4,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qcom_pd_mapper` | 🟡 Offline, 31/31 CRCs e 8/8 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pd-mapper/SOURCE.md) · [Código](../drivers/qcom_pd_mapper/) | [Auditoria](qcom-pd-mapper-reconstruction.md) |
+| `qcom_pdr_msg` | 🟡 Offline, 12/12 exportações de dados / Offline | [Linux v6.12.23](../references/linux-qcom-pdr-msg/SOURCE.md) · [Código](../drivers/qcom_pdr_msg/) | [Auditoria](qcom-pdr-msg-reconstruction.md) |
 | `btpower` | 🟠 Offline, ABI CNSS/pinctrl pendente / CNSS and pinctrl ABI review | [Fontes](../references/coding-br-btpower/SOURCE.md) · [Código](../drivers/btpower/) | [Auditoria](btpower-reconstruction.md) |
 | `governor_msm_adreno_tz` | 🟠 Offline, ABI SCM/QTEE pendente / SCM/QTEE ABI review | [Fontes](../references/coding-br-governor-msm-adreno-tz/SOURCE.md) · [Código](../drivers/governor_msm_adreno_tz/) | [Auditoria](governor-msm-adreno-tz-reconstruction.md) |
 | `governor_gpubw_mon` | 🟡 Offline, 15/15 CRCs e 9/9 funções / Offline | [NX809J](../references/coding-br-governor-gpubw-mon/SOURCE.md) · [Código](../drivers/governor_gpubw_mon/) | [Auditoria](governor-gpubw-mon-reconstruction.md) |

@@ -4,10 +4,12 @@
 
 ## Português
 
-Nenhum módulo foi instalado ou carregado no smartphone nesta rodada. O painel físico mantém 18 variantes Coding-BR ativas conforme a última coleta registrada. Os oito candidatos abaixo existem apenas como builds locais.
+Nenhum módulo foi instalado ou carregado no smartphone nesta rodada. O painel físico mantém 18 variantes Coding-BR ativas conforme a última coleta registrada. Os dez candidatos abaixo existem apenas como builds locais.
 
 | Candidato | Evidência local | Limite |
 |---|---|---|
+| [qcom_pd_mapper](qcom-pd-mapper-reconstruction.md) | 31/31 CRCs, 8/8 funções iguais, 5 verificações simuladas | Integração QMI sem teste |
+| [qcom_pdr_msg](qcom-pdr-msg-reconstruction.md) | 2/2 entradas de versão, 12/12 exportações, 12 esquemas verificados | Módulo de dados, integração QMI sem teste |
 | [btpower](btpower-reconstruction.md) | 97/97 CRCs, 2/2 exportações, 55/55 funções iguais, 7 verificações simuladas | ABI CNSS e pinctrl pendente |
 | [governor_msm_adreno_tz](governor-msm-adreno-tz-reconstruction.md) | 34/34 CRCs, 1/1 exportação, 14/14 funções iguais, 5 verificações simuladas | ABI SCM/QTEE pendente, dois números de linha normalizados |
 | [governor_gpubw_mon](governor-gpubw-mon-reconstruction.md) | 15/15 CRCs, 9/9 funções iguais, 8 verificações simuladas | Votação real da GPU sem teste |
@@ -34,13 +36,15 @@ Os relatórios de [Bluetooth](btpower-reconstruction.md), [Adreno TZ](governor-m
 
 As [fontes do fornecedor revisadas](../references/nx809j-vendor-review/sources.json) incluem o arquivo local de `governor_msm_adreno_tz`, `btpower`, `msm_hw_fence` e o arquivo homônimo de `btfm_slim_codec`. O candidato `btpower` usa uma declaração CNSS inferida e um cabeçalho pinctrl histórico. A ABI exige confirmação. O governador TZ foi compilado com declarações de [SCM](https://android.googlesource.com/kernel/msm/+/09e6f5604512255af760fd9178bc110dd9425b47/include/linux/qcom_scm.h) e [QTEE](https://android.googlesource.com/kernel/msm/+/f120c6c609d844320043e04a841c97bcced252f4/include/soc/qcom/qtee_shmbridge.h) históricas. A ABI ainda não foi validada para o NX809J.
 
+O [levantamento de builds do kernel](../references/nx809j-common-build-review/sources.json) registra dez tentativas locais e as diferenças de versões e funções. O mapeador foi ajustado pela tabela ELF. O módulo de mensagens contém dados exportados e nenhuma função própria. / The [kernel build review](../references/nx809j-common-build-review/sources.json) records ten local attempts and their version and function differences. The mapper table was adapted from the original ELF. The messages module contains exported data and no functions of its own.
+
 ### Próximas etapas
 
 Priorizar fontes que correspondam aos símbolos e CRCs de cada original. Para diferenças de configuração, reconstruir o ambiente de compilação. Para funções adicionais do fabricante, procurar revisões e árvores compatíveis e revisar o binário. Registrar cada diferença ainda sem explicação. Qualquer ensaio físico exige autorização específica.
 
 ## English
 
-No module was installed or loaded on the phone in this round. The physical dashboard retains 18 active Coding-BR variants from the last recorded snapshot. The eight candidates above are local builds only.
+No module was installed or loaded on the phone in this round. The physical dashboard retains 18 active Coding-BR variants from the last recorded snapshot. The ten candidates above are local builds only.
 
 The GPU bandwidth and external display candidates passed selected comparisons. The Adreno TZ, Bluetooth power and SLIMbus candidates need kernel ABI review. Adreno TZ matched all 14 function byte sequences after normalizing two allocation-tag line numbers in the section comparison. The RNG and eUSB2 candidates passed the selected local runtime comparisons. The eUSB2 read-only objects are reordered. The generic PHY has one differently generated function whose registration arguments matched in scoped emulation. Its unwind data also differs. Hardware behavior and kernel acceptance remain untested.
 

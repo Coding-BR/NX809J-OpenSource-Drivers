@@ -70,6 +70,8 @@ def main():
         "PASS: 256 simulated SLIM port classification checks",
         "PASS: 5 simulated SCM dispatch checks",
         "PASS: 7 simulated Bluetooth regulator status checks",
+        "PASS: 5 simulated protection-domain registration checks",
+        "PASS: 12 simulated QMI schema checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

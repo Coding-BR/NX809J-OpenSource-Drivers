@@ -265,6 +265,8 @@ def render(data):
             "msm_ext_display": "msm-ext-display",
             "btfm_slim_codec": "btfm-slim-codec",
             "btpower": "btpower",
+            "qcom_pd_mapper": "qcom-pd-mapper",
+            "qcom_pdr_msg": "qcom-pdr-msg",
             "governor_msm_adreno_tz": "governor-msm-adreno-tz",
             "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",
             "phy-generic": "phy-generic",

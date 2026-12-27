@@ -178,8 +178,8 @@ qcom_glink_smem.ko|Qualcomm GLINK SMEM driver|modinfo|?|?|?|?|P2|smem, qcom_glin
 qcom_glink_spss.ko|QTI GLINK SPSS driver|modinfo|?|?|?|?|P2|smem, qcom_glink
 qcom_lpm.ko|Qualcomm Technologies, Inc. cpuidle LPM governor|modinfo|?|?|?|?|P3|sched-walt
 qcom_lpm_monitor.ko|Qualcomm Technologies, Inc. (QTI) QLPMM driver|modinfo|?|?|?|?|P3|qmi_helpers
-qcom_pd_mapper.ko|Qualcomm Protection Domain Mapper|modinfo|?|?|?|?|P3|qmi_helpers, qcom_pdr_msg
-qcom_pdr_msg.ko|Qualcomm Protection Domain messages data|modinfo|?|?|?|?|P2|qmi_helpers
+qcom_pd_mapper.ko|Qualcomm Protection Domain Mapper|modinfo|[C](../drivers/qcom_pd_mapper/)|candidato|?|?|P1|qmi_helpers, qcom_pdr_msg
+qcom_pdr_msg.ko|Qualcomm Protection Domain messages data|modinfo|[C](../drivers/qcom_pdr_msg/)|candidato|?|?|P1|qmi_helpers
 qcom_pil_info.ko|Qualcomm PIL relocation info|modinfo|?|?|?|?|P2|—
 qcom_q6v5.ko|Qualcomm Peripheral Image Loader for Q6V5|modinfo|?|?|?|?|P2|qcom_aoss, qcom_sysmon, zlog_common, smem, rproc_qcom_common
 qcom_q6v5_pas.ko|Qualcomm Hexagon v5 Peripheral Authentication Service driver|modinfo|?|?|?|?|P2|qcom-scm, qcom_q6v5, rproc_qcom_common, qcom_sysmon, qcom_ramdump, mdt_loader, qcom_pil_info, smem

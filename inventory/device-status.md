@@ -34,6 +34,8 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
 | [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
+| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pd-mapper-reconstruction.md) |
+| [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pdr-msg-reconstruction.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
@@ -231,8 +233,8 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `qcom_glink_spss` | 🔵 Original · ativo / live | — |
 | `qcom_lpm` | 🔵 Original · ativo / live | — |
 | `qcom_lpm_monitor` | 🔵 Original · ativo / live | — |
-| `qcom_pd_mapper` | 🔵 Original · ativo / live | — |
-| `qcom_pdr_msg` | 🔵 Original · ativo / live | — |
+| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pd-mapper-reconstruction.md) |
+| [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pdr-msg-reconstruction.md) |
 | `qcom_pil_info` | 🔵 Original · ativo / live | — |
 | `qcom_q6v5` | 🔵 Original · ativo / live | — |
 | `qcom_q6v5_pas` | 🔵 Original · ativo / live | — |
