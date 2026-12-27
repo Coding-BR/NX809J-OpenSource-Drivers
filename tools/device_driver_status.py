@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -145,6 +145,21 @@ def render(data):
             json.loads((ROOT / "validation/ledtrig-pattern-device-result.json").read_text()),
             json.loads((ROOT / "validation/ledtrig-pattern-trial-images.json").read_text())["candidate_build_id"],
             "candidate_signed_sha256"),
+        "stub_dlkm": (
+            json.loads((ROOT / "validation/stub_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/stub-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/stub-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom-pmic-ecid": (
+            json.loads((ROOT / "validation/qcom-pmic-ecid-managed-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pmic-ecid-managed-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pmic-ecid-managed-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "heap_mem_ext_v01": (
+            json.loads((ROOT / "validation/heap_mem_ext_v01-candidate.json").read_text()),
+            json.loads((ROOT / "validation/heap_mem_ext_v01-device-result.json").read_text()),
+            json.loads((ROOT / "validation/heap_mem_ext_v01-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
         "reboot-mode": (
             json.loads((ROOT / "validation/reboot-mode-candidate.json").read_text()),
             json.loads((ROOT / "validation/reboot-mode-device-result.json").read_text()),
@@ -197,7 +212,7 @@ def render(data):
         trial_match = False
         if name in trials:
             audit, result, build_id, hash_key = trials[name]
-            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY", "PASS_BOOT_IDENTITY_AND_REGISTRATION")
+            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY", "PASS_BOOT_IDENTITY_AND_REGISTRATION", "PASS_BOOT_IDENTITY_AND_ATTRIBUTES")
                            and hashes[file] == audit[hash_key]
                            and data.get("trial_build_ids", {}).get(norm(name)) == build_id
                            and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
@@ -244,6 +259,15 @@ def render(data):
         if name == "ledtrig-pattern":
             link = "[ledtrig-pattern](../drivers/ledtrig_pattern/)"
             candidate = "[Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md)"
+        if name == "stub_dlkm":
+            link = "[stub_dlkm](../drivers/stub_dlkm/)"
+            candidate = "[Boot, identidade e ALSA / Boot, identity and ALSA](../docs/stub-dlkm-device-trial.md)"
+        if name == "qcom-pmic-ecid":
+            link = "[qcom-pmic-ecid](../variants/managed/qcom-pmic-ecid/)"
+            candidate = "[Boot, identidade e atributos / Boot, identity and attributes](../docs/qcom-pmic-ecid-managed-device-trial.md)"
+        if name == "heap_mem_ext_v01":
+            link = "[heap_mem_ext_v01](../drivers/heap_mem_ext_v01/)"
+            candidate = "[Boot, identidade e consumidor / Boot, identity and consumer](../docs/heap-mem-ext-v01-device-trial.md)"
         if name == "reboot-mode":
             link = "[reboot-mode](../drivers/reboot_mode/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md)"
@@ -286,7 +310,7 @@ def render(data):
             candidate = f"[Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/{report}-reconstruction.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

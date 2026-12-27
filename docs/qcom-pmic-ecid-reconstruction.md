@@ -1,5 +1,7 @@
 # qcom-pmic-ecid · Reconstrução / Reconstruction
 
+> **Atualização / Update** Uma variante corrigida foi preparada localmente. / A corrected variant was prepared locally. [Correção e pré-verificação / Fix and preflight](qcom-pmic-ecid-managed-preflight.md). [Ensaio posterior / Subsequent trial](qcom-pmic-ecid-managed-device-trial.md) confirmou a variante ativa. / The corrected variant is live.
+
 ## Português
 
 **Correspondência offline.** Exposição do identificador ECID do PMIC. Coincidiram 5/5 funções, 22/22 CRCs e 0/0 exportações. As seções e relocações normalizadas coincidiram. O teste simulado e a assinatura local Coding-BR PKCS#7 foram verificados.

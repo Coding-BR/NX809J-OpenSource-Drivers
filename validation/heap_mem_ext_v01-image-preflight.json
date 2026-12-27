@@ -1,0 +1,36 @@
+{
+  "status": "PASS_LOCAL_IMAGE_PREFLIGHT",
+  "observed_utc": "2026-12-27T23:27:19.057754+00:00",
+  "device": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot_completed": "1",
+    "selinux": "Enforcing",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "sig_enforce": "N",
+    "stock_build_id": "a9abf7d4970eb277b260b21c60ddd0d8e02bb663",
+    "refcnt": 1,
+    "holder": "msm_memshare",
+    "active_partition_hashes_match_recovery": true
+  },
+  "candidate_signed_sha256": "83ef9103e820419bd540979778ff9d0f57bd8f82e833f2b823da5aa183bf5064",
+  "test_sha256": {
+    "vbmeta.img": "d906c17ef50e9db136dc83fe3a72032b19e06ae0d985d73dfc1914d8af3b7c79",
+    "vendor_dlkm.img": "57b2e3ed313fd4250be4d3f91ba78d3b60a6543361373259e8866854ed209957"
+  },
+  "recovery_sha256": {
+    "vbmeta.img": "cf7064de9d8dd33a6daf338054d3fa8ab384f10db1cf284df455df1d124a4560",
+    "vendor_dlkm.img": "5dbd05afeab20e75f483b2e327485edaa2d05ce02c035686c486cef6c1c00ad2"
+  },
+  "checks": {
+    "module_pkcs7_local": true,
+    "metadata_paths_equal": 319,
+    "unchanged_non_target_files": true,
+    "avb_hashtree_verified": true,
+    "vbmeta_key_and_rollback_preserved": true,
+    "other_avb_descriptors_unchanged": 23
+  },
+  "device_writes": false,
+  "kernel_acceptance_tested": false,
+  "physical_function_tested": false
+}

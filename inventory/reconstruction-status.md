@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-27T16:25:40+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-27T23:53:11+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 138 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 21 |
+| 🟡 Comparação offline aprovada / offline match | 135 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -95,7 +95,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `haptic_86938.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `hdcp_qseecom_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `hdmi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hdmi-dlkm-candidate.json) |
-| `heap_mem_ext_v01.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/heap_mem_ext_v01-candidate.json) |
+| `heap_mem_ext_v01.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hung_task_enh.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hung-task-enh-candidate.json) |
 | `hvc_gunyah.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `hwmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hwmon-candidate.json) |
@@ -177,7 +177,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcedev-mod_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom-amoled-regulator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-amoled-regulator-candidate.json) |
 | `qcom-i2c-pmic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-i2c-pmic-candidate.json) |
-| `qcom-pmic-ecid.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pmic-ecid-candidate.json) |
+| `qcom-pmic-ecid.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-pon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pon-candidate.json) |
 | `qcom-rng.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-rng-candidate.json) |
 | `qcom-spmi-adc5-gen3.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
@@ -278,7 +278,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `stm_ftrace.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_heartbeat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_p_ost.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `stub_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/stub_dlkm-candidate.json) |
+| `stub_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `swr_ctrl_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_ctrl_dlkm-candidate.json) |
 | `swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dlkm-candidate.json) |
 | `swr_dmic_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dmic-dlkm-candidate.json) |

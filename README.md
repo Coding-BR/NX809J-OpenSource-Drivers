@@ -34,7 +34,9 @@
 
 **CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI em revisão.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
 
-**Tabelas QMI offline.** [heap_mem_ext_v01](docs/heap-mem-ext-v01-reconstruction.md). Nenhum módulo instalado.
+**`heap_mem_ext_v01` Coding-BR ativo.** [Boot, identidade e vínculo com o consumidor aprovados](docs/heap-mem-ext-v01-device-trial.md). A troca de mensagens QMI permanece sem teste físico.
+
+**`qcom-pmic-ecid` Coding-BR ativo.** [Boot, identidade e dez atributos conferidos](docs/qcom-pmic-ecid-managed-device-trial.md).
 
 **Dois candidatos offline.** [rdbg](docs/rdbg-reconstruction.md) · [leds-qpnp-vibrator-ldo](docs/leds-qpnp-vibrator-ldo-reconstruction.md). Nenhum foi instalado.
 
@@ -99,6 +101,8 @@
 **Novo candidato WLAN offline.** `wlan_firmware_service` passou nas comparações locais e na verificação de assinatura. [Reconstrução](docs/wlan-firmware-service-reconstruction.md).
 
 **Quatro candidatos offline.** Comparações e assinaturas verificadas. Nenhum foi instalado. [smem-mailbox](docs/smem-mailbox-reconstruction.md) · [cnss_nl](docs/cnss-nl-reconstruction.md) · [cnss_utils](docs/cnss-utils-reconstruction.md) · [qbt_handler](docs/qbt-handler-reconstruction.md).
+
+**`stub_dlkm` Coding-BR ativo.** [Boot, identidade e ALSA conferidos](docs/stub-dlkm-device-trial.md). O áudio físico permanece sem teste.
 
 **Três candidatos de áudio offline.** Comparações locais e assinaturas verificadas. Nenhum foi instalado. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md) · [stub_dlkm](docs/stub-dlkm-reconstruction.md).
 
@@ -294,7 +298,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **ABI under review.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
 
-**Offline QMI tables.** [heap_mem_ext_v01](docs/heap-mem-ext-v01-reconstruction.md#english). No module installed.
+**`heap_mem_ext_v01` Coding-BR is live.** [Boot, identity and consumer binding passed](docs/heap-mem-ext-v01-device-trial.md#english). Physical QMI message exchange remains untested.
+
+**`qcom-pmic-ecid` Coding-BR is live.** [Boot, identity and ten attributes verified](docs/qcom-pmic-ecid-managed-device-trial.md#english).
 
 **Two offline candidates.** [rdbg](docs/rdbg-reconstruction.md#english) · [leds-qpnp-vibrator-ldo](docs/leds-qpnp-vibrator-ldo-reconstruction.md#english). Neither was installed.
 
@@ -361,6 +367,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline WLAN candidate.** `wlan_firmware_service` passed local comparisons and signature verification. [Reconstruction](docs/wlan-firmware-service-reconstruction.md#english).
 
 **Four offline candidates.** Comparisons and signatures verified. None were installed. [smem-mailbox](docs/smem-mailbox-reconstruction.md#english) · [cnss_nl](docs/cnss-nl-reconstruction.md#english) · [cnss_utils](docs/cnss-utils-reconstruction.md#english) · [qbt_handler](docs/qbt-handler-reconstruction.md#english).
+
+**`stub_dlkm` Coding-BR is live.** [Boot, identity and ALSA verified](docs/stub-dlkm-device-trial.md#english). Physical audio remains untested.
 
 **Three offline audio candidates.** Local comparisons and signatures verified. None were installed. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md#english) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md#english) · [stub_dlkm](docs/stub-dlkm-reconstruction.md#english).
 
