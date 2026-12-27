@@ -259,6 +259,9 @@ def render(data):
         if name == "ledtrig-pattern":
             link = "[ledtrig-pattern](../drivers/ledtrig_pattern/)"
             candidate = "[Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md)"
+        if name == "qcom_pdr_msg":
+            link = "[qcom_pdr_msg](../drivers/qcom_pdr_msg/)"
+            candidate = "[Imagens preparadas, ensaio pendente / Images prepared, trial pending](../docs/qcom-pdr-msg-image-preflight.md)"
         if name == "stub_dlkm":
             link = "[stub_dlkm](../drivers/stub_dlkm/)"
             candidate = "[Boot, identidade e ALSA / Boot, identity and ALSA](../docs/stub-dlkm-device-trial.md)"
@@ -310,7 +313,7 @@ def render(data):
             candidate = f"[Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/{report}-reconstruction.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

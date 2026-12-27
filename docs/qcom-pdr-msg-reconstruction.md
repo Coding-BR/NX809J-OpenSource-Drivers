@@ -1,5 +1,7 @@
 # qcom_pdr_msg · Reconstrução / Reconstruction
 
+> **Atualização / Update** [Imagens e pré-verificação / Images and preflight](qcom-pdr-msg-image-preflight.md) preparados localmente. O original continua ativo. / Prepared locally. The original remains live.
+
 [Português](#português) · [English](#english)
 
 ## Português

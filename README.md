@@ -102,6 +102,8 @@
 
 **Quatro candidatos offline.** Comparações e assinaturas verificadas. Nenhum foi instalado. [smem-mailbox](docs/smem-mailbox-reconstruction.md) · [cnss_nl](docs/cnss-nl-reconstruction.md) · [cnss_utils](docs/cnss-utils-reconstruction.md) · [qbt_handler](docs/qbt-handler-reconstruction.md).
 
+**Próximo ensaio preparado.** [qcom_pdr_msg](docs/qcom-pdr-msg-image-preflight.md) tem imagens verificadas localmente. O original continua ativo.
+
 **`stub_dlkm` Coding-BR ativo.** [Boot, identidade e ALSA conferidos](docs/stub-dlkm-device-trial.md). O áudio físico permanece sem teste.
 
 **Três candidatos de áudio offline.** Comparações locais e assinaturas verificadas. Nenhum foi instalado. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md) · [stub_dlkm](docs/stub-dlkm-reconstruction.md).
@@ -367,6 +369,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline WLAN candidate.** `wlan_firmware_service` passed local comparisons and signature verification. [Reconstruction](docs/wlan-firmware-service-reconstruction.md#english).
 
 **Four offline candidates.** Comparisons and signatures verified. None were installed. [smem-mailbox](docs/smem-mailbox-reconstruction.md#english) · [cnss_nl](docs/cnss-nl-reconstruction.md#english) · [cnss_utils](docs/cnss-utils-reconstruction.md#english) · [qbt_handler](docs/qbt-handler-reconstruction.md#english).
+
+**Next trial prepared.** [qcom_pdr_msg](docs/qcom-pdr-msg-image-preflight.md#english) has locally verified images. The original remains live.
 
 **`stub_dlkm` Coding-BR is live.** [Boot, identity and ALSA verified](docs/stub-dlkm-device-trial.md#english). Physical audio remains untested.
 
