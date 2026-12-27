@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 93 |
+| 🟡 Comparação offline aprovada / offline match | 94 |
 | 🟠 ABI pendente / ABI review | 7 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 38 |
+| 🟠 Build exploratório divergente / exploratory build differs | 37 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
 | 🔎 Pista de fonte / source lead | 51 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -128,7 +128,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `mhi_dev_satellite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `mhi_dev_uci.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `microdump_collector.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `microdump_collector.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/microdump-collector-candidate.json) |
 | `mpam.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `mpam_msc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `mpam_msc_slc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
