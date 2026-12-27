@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-27T03:36:09+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 16 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 286 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 17 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 285 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -25,7 +25,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 |---|---|---|
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
-| [reboot-mode](../drivers/reboot_mode/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md) |
+| [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
@@ -33,7 +33,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -104,7 +104,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | ⚪ Não listado / not listed | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -264,7 +264,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 | `qti_userspace_cdev` | 🔵 Original · ativo / live | — |
 | `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |
 | `rdbg` | 🔵 Original · ativo / live | — |
-| [reboot-mode](../drivers/reboot_mode/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md) |
+| [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | `redriver` | 🔵 Original · ativo / live | — |
 | `repeater-qti-pmic-eusb2` | 🔵 Original · ativo / live | — |
 | `repeater` | 🔵 Original · ativo / live | — |
@@ -343,7 +343,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:24:18+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |

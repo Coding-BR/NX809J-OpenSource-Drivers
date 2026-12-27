@@ -140,6 +140,11 @@ def render(data):
             json.loads((ROOT / "validation/stm-p-ost-device-result.json").read_text()),
             json.loads((ROOT / "validation/stm-p-ost-trial-images.json").read_text())["candidate_build_id"],
             "candidate_signed_sha256"),
+        "reboot-mode": (
+            json.loads((ROOT / "validation/reboot-mode-candidate.json").read_text()),
+            json.loads((ROOT / "validation/reboot-mode-device-result.json").read_text()),
+            json.loads((ROOT / "validation/reboot-mode-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
         "zte_power_supply": (
             json.loads((ROOT / "validation/zte-power-supply-trial-signature.json").read_text()),
             json.loads((ROOT / "validation/zte-power-supply-device-result.json").read_text()),
@@ -189,7 +194,7 @@ def render(data):
             audit, result, build_id, hash_key = trials[name]
             trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY")
                            and hashes[file] == audit[hash_key]
-                           and data.get("trial_build_ids", {}).get(name) == build_id
+                           and data.get("trial_build_ids", {}).get(norm(name)) == build_id
                            and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
         if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
             key = "coding"
@@ -233,7 +238,7 @@ def render(data):
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md)"
         if name == "reboot-mode":
             link = "[reboot-mode](../drivers/reboot_mode/)"
-            candidate = "[Candidato local, ensaio pendente / Local candidate, trial pending](../docs/reboot-mode-reconstruction.md)"
+            candidate = "[Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md)"
         if name == "boot_stats":
             link = "[boot_stats](../drivers/boot_stats/)"
             candidate = "[Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md)"

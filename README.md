@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Próximo candidato — `reboot-mode`.** 16/16 CRCs de entrada, 4/4 de saída e nove cenários locais aprovados. Ainda não instalado. [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
+**`reboot-mode` ativo no NX809J.** Boot e identidade Coding-BR confirmados com `qcom_pon` ativo. [Ensaio físico](docs/reboot-mode-device-trial.md) · [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
 
 **`stm_p_ost` ativo no NX809J.** Boot e identidade Coding-BR confirmados. [Ensaio físico](docs/stm-p-ost-device-trial.md) · [Fontes e limites](docs/stm-p-ost-reconstruction.md).
 
@@ -24,7 +24,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente confirmou 16 módulos Coding-BR ativos, 286 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 17 módulos Coding-BR ativos, 285 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -72,13 +72,13 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 16 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 17 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
 
-**Next candidate — `reboot-mode`.** All 16 imported and four exported CRCs match. Nine host scenarios passed. Installation is pending. [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
+**`reboot-mode` is live.** Boot and Coding-BR identity passed with `qcom_pon` live. [Physical trial](docs/reboot-mode-device-trial.md#english) · [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
 
 **`stm_p_ost` is live.** Boot and Coding-BR identity passed. [Physical trial](docs/stm-p-ost-device-trial.md#english) · [Sources and limits](docs/stm-p-ost-reconstruction.md#english).
 
