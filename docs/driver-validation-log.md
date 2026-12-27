@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `pinctrl-spmi-gpio` | 🟡 Offline, 31/31 funções, 41/41 CRCs / Offline | [Fontes](../references/nx809j-pinctrl-spmi-gpio/SOURCE.md) · [Código](../drivers/pinctrl_spmi_gpio/) | [Auditoria](pinctrl-spmi-gpio-reconstruction.md) |
 | `qcom_cpuss_sleep_stats_v4` | 🟡 Offline, 17/17 funções, 22/22 CRCs / Offline | [Fontes](../references/nx809j-qcom-cpuss-sleep-stats-v4/SOURCE.md) · [Código](../drivers/qcom_cpuss_sleep_stats_v4/) | [Auditoria](qcom-cpuss-sleep-stats-v4-reconstruction.md) |
 | `qcom-vadc-common` | 🟡 Offline, 33/33 funções, 11/11 exportações / Offline | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Auditoria](qcom-vadc-common-reconstruction.md) |
 | `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
