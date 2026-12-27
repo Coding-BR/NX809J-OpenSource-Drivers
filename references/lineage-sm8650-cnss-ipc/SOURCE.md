@@ -1,0 +1,22 @@
+# Fontes CNSS IPC / CNSS IPC sources
+
+| Arquivo / File | Origem / Origin | Revisão / Revision | Licença / License | Git blob | SHA-256 original | Caminho local / Local path |
+|---|---|---|---|---|---|---|
+| `cnss_plat_ipc_qmi.c` | [SM8650](https://github.com/LineageOS/android_kernel_qcom_sm8650-modules/blob/d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_qmi.c) | `d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199` | GPL-2.0-only | `1e1e927b164673ed8d2ea999a8041d614a065d15` | `5877eaee1fd4b0dc5ff88b5b14a1a18af1d31aaf3092866243ac5595b50db24c` | `drivers/cnss_plat_ipc_qmi_svc/cnss_plat_ipc_qmi.c` |
+| `cnss_plat_ipc_qmi.h` | [SM8650](https://github.com/LineageOS/android_kernel_qcom_sm8650-modules/blob/d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_qmi.h) | `d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199` | GPL-2.0-only | `ce443d9bd4e97111af48c489d255282e132d50ed` | `cd80366f6c0b7fdcc9a71397ec0f9903dea895af0fb88a70fc7a1ce4dea63fbb` | `drivers/cnss_plat_ipc_qmi_svc/cnss_plat_ipc_qmi.h` |
+| `cnss_plat_ipc_service_v01.c` | [SM8650](https://github.com/LineageOS/android_kernel_qcom_sm8650-modules/blob/d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_service_v01.c) | `d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199` | GPL-2.0-only | `c3a106c7798d6a80093f89a75900c952fa8fcca5` | `de454c0d44a540a6c6f0735b3a2fc87ceb846fd6e247e85d4960242cf1e7db6d` | `drivers/cnss_plat_ipc_qmi_svc/cnss_plat_ipc_service_v01.c` |
+| `cnss_plat_ipc_service_v01.h` | [SM8650](https://github.com/LineageOS/android_kernel_qcom_sm8650-modules/blob/d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_service_v01.h) | `d6f5ba0552e8a0b2c47a1e8f3c56d67a1820d199` | GPL-2.0-only | `b4a9c6410ca9f3d749828c0dcb3a0597c5b480df` | `de5224cc072a93faff7472915942f38d46e612daf386ab05c2d09f64a228f8c0` | `drivers/cnss_plat_ipc_qmi_svc/cnss_plat_ipc_service_v01.h` |
+| `ipc_logging.h` | [Android MSM](https://android.googlesource.com/kernel/msm/+/3242618979ee08bc3b7fdac5d3950f7d702be0cd/include/linux/ipc_logging.h) | `3242618979ee08bc3b7fdac5d3950f7d702be0cd` | GPL-2.0-only | `5bc8b6a930053a9ae443d86f4f4f8a0a2b6da48e` | `c95374cb04dc42dc2b9c1d11a24fac62dee8c7362c82c1d4f7c8637b1b83cff9` | `drivers/cnss_plat_ipc_qmi_svc/include/linux/ipc_logging.h` |
+
+O arquivo `cnss_plat_ipc_qmi.c` recebeu somente os metadados Coding-BR. O cabeçalho histórico fornece as declarações IPC usadas nesta compilação. A comparação de código e relocações passou com a configuração documentada. / Only Coding-BR metadata was appended to `cnss_plat_ipc_qmi.c`. The historical header supplies the IPC declarations used in this build. Code and relocation comparison passed with the documented configuration.
+
+## Comparação alternativa / Alternative comparison
+
+A versão SM8750 foi compilada antes da SM8650 e obteve 5/17 funções iguais. / The SM8750 version was built before SM8650 and matched 5/17 functions.
+
+| Arquivo / File | Origem / Origin | Revisão / Revision | Licença / License | SHA-256 |
+|---|---|---|---|---|
+| `cnss_plat_ipc_qmi.c` | [SM8750](https://github.com/LineageOS/android_kernel_qcom_sm8750-modules/blob/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_qmi.c) | `19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5` | GPL-2.0-only | `c48ef44abee0ddc6bc02854b6d5cfa9b1f26caa291cfbf6517c317a2214c14f9` |
+| `cnss_plat_ipc_qmi.h` | [SM8750](https://github.com/LineageOS/android_kernel_qcom_sm8750-modules/blob/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_qmi.h) | `19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5` | GPL-2.0-only | `2695ed51fdc304968898088977c109eef9a2a33317294513ab3c50b124075d7f` |
+| `cnss_plat_ipc_service_v01.c` | [SM8750](https://github.com/LineageOS/android_kernel_qcom_sm8750-modules/blob/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_service_v01.c) | `19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5` | GPL-2.0-only | `de454c0d44a540a6c6f0735b3a2fc87ceb846fd6e247e85d4960242cf1e7db6d` |
+| `cnss_plat_ipc_service_v01.h` | [SM8750](https://github.com/LineageOS/android_kernel_qcom_sm8750-modules/blob/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/cnss_utils/cnss_plat_ipc_service_v01.h) | `19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5` | GPL-2.0-only | `de5224cc072a93faff7472915942f38d46e612daf386ab05c2d09f64a228f8c0` |

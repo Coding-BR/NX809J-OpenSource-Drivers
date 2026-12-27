@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "cnss_plat_ipc_qmi_svc": ("cnss_plat_ipc_qmi.c", ("cnss_plat_ipc_init_file_data", "cnss_plat_ipc_deinit_file_data")),
     "wlan_firmware_service": ("wlan_firmware_service_v01.c", ()),
     "smem-mailbox": ("smem-mailbox.c", ("free_bytes",)),
     "cnss_nl": ("cnss_nl.c", ("register_cld_cmd_cb", "deregister_cld_cmd_cb")),
@@ -34,7 +35,7 @@ CASES = {
 
 
 def extract(source, name):
-    pattern = r"(?m)^(?:static )?[^\n;{}]*\b" + re.escape(name) + r"\("
+    pattern = r"(?m)^(?:static )?[A-Za-z_][^\n;{}]*\b" + re.escape(name) + r"\("
     for match in re.finditer(pattern, source):
         opening = source.find("{", match.end())
         semicolon = source.find(";", match.end())

@@ -46,6 +46,9 @@ def main():
         key = norm(row["module"])
         if row.get("status") == "built" or key not in trials:
             trials[key] = row.get("status", "review")
+    extra_review = "references/nx809j-zte-reconstruction-review/results.json"
+    extra_trials = {norm(row["module"]): row["status"] for row in read_json(ROOT / extra_review)}
+    trials.update(extra_trials)
     index = read_json(REF / "nx809j-function-index/index.json")["modules"]
     leads = {norm(name): rows[0]["source_id"] for name, rows in index.items() if rows}
     rows = []
@@ -57,6 +60,8 @@ def main():
         if key in trials:
             state = "trial_partial" if trials[key] == "built" else "trial_failed"
             evidence = "references/nx809j-batch-review/supplemental.json" if key not in {norm(r["module"]) for r in batch} else "references/nx809j-batch-review/results.json"
+            if key in extra_trials:
+                evidence = extra_review
         if item["sha256"] in audits:
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",

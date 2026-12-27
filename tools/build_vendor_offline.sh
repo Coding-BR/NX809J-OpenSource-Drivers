@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ cnss_plat_ipc_qmi_svc) rel=wlan/platform/cnss_utils; config=CONFIG_CNSS_PLAT_IPC_QMI_SVC ;;
  wlan_firmware_service) rel=wlan/platform/cnss_utils; config= ;;
  smem-mailbox) rel=data-kernel/drivers/smem-mailbox; config= ;;
  cnss_nl) rel=wlan/platform/cnss_genl; config=CONFIG_CNSS_OUT_OF_TREE ;;
@@ -52,6 +53,7 @@ PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
 if [[ $driver == cnss_utils ]]; then extra+=(-DCONFIG_FEATURE_SMEM_MAILBOX=1); fi
+if [[ $driver == cnss_plat_ipc_qmi_svc ]]; then extra+=(-DCONFIG_IPC_LOGGING=1); fi
 if [[ $driver == hdmi_dlkm || $driver == swr_dmic_dlkm ]]; then
  extra+=(-DCONFIG_MSM_CDC_PINCTRL=1)
 fi

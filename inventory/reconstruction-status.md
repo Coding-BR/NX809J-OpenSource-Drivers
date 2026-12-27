@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 31 |
+| 🟡 Comparação offline aprovada / offline match | 32 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 32 |
-| 🔴 Build exploratório falhou / exploratory build failed | 21 |
+| 🟠 Build exploratório divergente / exploratory build differs | 33 |
+| 🔴 Build exploratório falhou / exploratory build failed | 22 |
 | 🔎 Pista de fonte / source lead | 78 |
-| ⚪ Sem pista neste índice / no lead in this index | 121 |
+| ⚪ Sem pista neste índice / no lead in this index | 118 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -44,7 +44,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `charger-ulog-glink.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cnss_nl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_nl-candidate.json) |
-| `cnss_plat_ipc_qmi_svc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
 | `cnss_prealloc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
 | `coresight-csr.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
@@ -314,13 +314,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `zram.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `zsmalloc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `zte_charger_policy.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `zte_fingerprint.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zte_fingerprint.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-zte-reconstruction-review/results.json) |
 | `zte_imem_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_ir.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_led.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_misc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_power_supply.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `zte_reboot_ext.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zte_reboot_ext.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-zte-reconstruction-review/results.json) |
 | `zte_sensor_sensitivity.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_stats_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_tpd.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
