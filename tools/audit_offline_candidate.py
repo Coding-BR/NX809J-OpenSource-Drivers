@@ -83,6 +83,8 @@ def main():
         "PASS: 4 simulated WCD939x notification checks",
         "PASS: 4 simulated USB repeater reference checks",
         "PASS: 18 simulated USB redriver callback checks",
+        "PASS: 12 simulated SoundWire register boundary checks",
+        "PASS: 2 simulated MSM stub registration checks",
         "PASS: 8 simulated SoundWire dispatch checks",
         "PASS: 4 simulated ADSP loader control checks",
         "PASS: 2 simulated HDMI control metadata checks",

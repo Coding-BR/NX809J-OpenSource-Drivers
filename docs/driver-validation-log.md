@@ -4,6 +4,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `wcd938x_slave_dlkm` | 🟡 Offline, 29/29 CRCs e 12/12 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/wcd938x_slave_dlkm/) | [Auditoria](wcd938x-slave-dlkm-reconstruction.md) |
+| `wcd9378_slave_dlkm` | 🟡 Offline, 30/30 CRCs e 11/11 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/wcd9378_slave_dlkm/) | [Auditoria](wcd9378-slave-dlkm-reconstruction.md) |
+| `stub_dlkm` | 🟡 Offline, 5/5 CRCs e 4/4 funções / Offline | [SM8850](../references/nx809j-codec-source-review/SOURCE.md) · [Código](../drivers/stub_dlkm/) | [Auditoria](stub-dlkm-reconstruction.md) |
 | `redriver` | 🟡 Offline, 8/8 CRCs, 10/10 funções e 10/10 exportações / Offline | [LineageOS](../references/lineage-sm8650-redriver/SOURCE.md) · [Código](../drivers/redriver/) | [Auditoria](redriver-reconstruction.md) |
 | `repeater` | 🟡 Offline, 18/18 CRCs, 8/8 funções e 7/7 exportações / Offline | [LineageOS](../references/lineage-sm8650-repeater/SOURCE.md) · [Código](../drivers/repeater/) | [Auditoria](repeater-reconstruction.md) |
 | `swr_dlkm` | 🟡 Offline, 42/42 CRCs, 44/44 funções e 30/30 exportações / Offline | [Fornecedor / Vendor](../references/coding-br-swr/SOURCE.md) · [Código](../drivers/swr_dlkm/) | [Auditoria](swr-dlkm-reconstruction.md) |

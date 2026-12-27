@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Três candidatos de áudio offline.** Comparações locais e assinaturas verificadas. Nenhum foi instalado. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md) · [stub_dlkm](docs/stub-dlkm-reconstruction.md).
+
 **Novo candidato USB offline.** `redriver` passou nas comparações selecionadas e na verificação de assinatura. [Reconstrução](docs/redriver-reconstruction.md).
 
 **Novo candidato USB offline.** `repeater` passou nas comparações selecionadas e na verificação de assinatura. [Reconstrução](docs/repeater-reconstruction.md).
@@ -107,6 +109,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Three offline audio candidates.** Local comparisons and signatures verified. None were installed. [wcd938x_slave_dlkm](docs/wcd938x-slave-dlkm-reconstruction.md#english) · [wcd9378_slave_dlkm](docs/wcd9378-slave-dlkm-reconstruction.md#english) · [stub_dlkm](docs/stub-dlkm-reconstruction.md#english).
 
 **New offline USB candidate.** `redriver` passed selected comparisons and signature verification. [Reconstruction](docs/redriver-reconstruction.md#english).
 

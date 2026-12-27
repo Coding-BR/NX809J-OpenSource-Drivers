@@ -9,6 +9,9 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ wcd938x_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd938x; config=CONFIG_SND_SOC_WCD938X_SLAVE ;;
+ wcd9378_slave_dlkm) rel=audio-kernel/asoc/codecs/wcd9378; config=CONFIG_SND_SOC_WCD9378_SLAVE ;;
+ stub_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_SND_SOC_MSM_STUB ;;
  redriver) rel=redriver; config=CONFIG_USB_REDRIVER; prefix=../drivers/usb/redriver ;;
  repeater) rel=repeater; config=CONFIG_USB_REPEATER; prefix=../drivers/usb/repeater ;;
  swr_dlkm) rel=audio-kernel/soc; config=CONFIG_SOUNDWIRE ;;

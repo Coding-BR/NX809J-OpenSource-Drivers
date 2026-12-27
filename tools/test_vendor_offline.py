@@ -8,6 +8,9 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "wcd938x_slave_dlkm": ("wcd938x-slave.c", ("is_swr_slv_reg_readable",)),
+    "wcd9378_slave_dlkm": ("wcd9378-slave.c", ("is_swr_slv_reg_readable",)),
+    "stub_dlkm": ("msm_stub.c", ("msm_stub_dev_probe",)),
     "redriver": ("redriver.c", ("usb_redriver_release_lanes", "usb_redriver_notify_connect", "usb_redriver_notify_disconnect", "usb_redriver_gadget_pullup_enter", "usb_redriver_gadget_pullup_exit", "usb_redriver_host_powercycle")),
     "repeater": ("repeater.c", ("usb_put_repeater",)),
     "swr_dlkm": ("soundwire.c", ("swr_read", "swr_write", "swr_bulk_write")),
