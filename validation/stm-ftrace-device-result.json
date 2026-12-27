@@ -1,0 +1,39 @@
+{
+  "status": "PASS_BOOT_AND_IDENTITY",
+  "read_only": true,
+  "mode": "trial",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "link": "<none>",
+    "core": "live",
+    "state": "live",
+    "version": "coding-br-stm-ftrace-1",
+    "vendor": "25caa00430c723a2915b4be56d2ae5c155b647ab3efecf3da96b470026c9128f",
+    "vbmeta": "a4b714c55e5afb80bdfe4c50bd571861731158192beb2dcb5674485a616aaa6a",
+    "module": "ab0778f72610cadd638787223c47b7adff9be20815fa34cb71f01c0b9f1ca852",
+    "note": "040000001400000003000000474e5500dfb376755301b95502bb69dc63774cd581f2eebc"
+  },
+  "failures": [],
+  "error_markers": [],
+  "limitation": "STM ftrace linking and trace delivery require a separate functional test.",
+  "observed_utc": "2026-12-27T02:54:29.185651+00:00",
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "reboot_completed": true,
+  "rollback_required": false,
+  "recovery_verified_before_write": true,
+  "srcversion": "68C609522D6F80EF4729C2A",
+  "module_taint": "O",
+  "source_registered": true,
+  "trace_export_linked": false,
+  "trace_delivery_verified": false,
+  "limitations": [
+    "The ftrace STM source is registered but unlinked. No physical trace delivery was tested."
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## Português
 
-**Candidato Coding-BR preparado para ensaio físico.** O original continua ativo no NX809J. Nenhuma partição foi gravada nesta etapa.
+**Boot e identidade aprovados no NX809J.** O candidato Coding-BR está ativo. A entrega real de eventos permanece sem teste. [Resultado físico](stm-ftrace-device-trial.md).
 
 O `stm_ftrace` registra uma fonte STM que pode encaminhar eventos de ftrace quando vinculada a um dispositivo STM. Depende de `stm_core`. O aparelho informou os dois módulos ativos e a fonte `ftrace` sem vínculo.
 
@@ -16,7 +16,7 @@ O `stm_ftrace` registra uma fonte STM que pode encaminhar eventos de ftrace quan
 - Cinco cenários ARM64 simulados passaram. Eles cobrem diferentes máscaras de CPUs, escrita, desvínculo e falhas de registro da fonte e do exportador. [Resultados](../validation/stm-ftrace-arm64.json).
 - A assinatura PKCS#7 foi verificada localmente com o [certificado Coding-BR](../certificates/coding-br-stm-ftrace.pem). [Auditoria](../validation/stm-ftrace-candidate.json).
 
-O compilador e o release do build diferem dos usados pelo fabricante. O build de diagnóstico não dispõe do `Module.symvers` completo nem de `vmlinux` para BTF. O carregamento e a entrega de eventos em hardware continuam sem teste.
+O compilador e o release do build diferem dos usados pelo fabricante. O build de diagnóstico não dispõe do `Module.symvers` completo nem de `vmlinux` para BTF. O carregamento foi confirmado. A entrega de eventos em hardware continua sem teste.
 
 ### Imagens locais
 
@@ -42,8 +42,8 @@ O Python de teste precisa de `unicorn` e `pyelftools`. O script trabalha localme
 
 ## English
 
-The Coding-BR candidate is prepared for a physical trial. The stock module remains active. No device partitions were written.
+Boot and loaded identity passed on the NX809J. The Coding-BR candidate is active. [Physical trial](stm-ftrace-device-trial.md#english).
 
 All nine imported CRCs match. The build preserves the `stm_core` dependency. Code, data, strings and normalized relocations match stock. Five simulated ARM64 scenarios passed, including registration failures. The CMS signature was verified locally.
 
-Two local image builds produced identical test and recovery pairs. The read-only preflight matched the active slot A pair. Kernel signature trust, module loading and actual trace delivery remain unverified. Linking the source can expose kernel trace events and affect performance. A physical trial requires specific authorization for partition writes and reboot, with TWRP and the recovery pair revalidated first.
+Two local image builds produced identical test and recovery pairs. The read-only preflight matched the active slot A pair. Module loading was observed. Kernel trust in the key and actual trace delivery remain unverified. Linking the source can expose kernel trace events and affect performance. A physical trial requires specific authorization for partition writes and reboot, with TWRP and the recovery pair revalidated first.
