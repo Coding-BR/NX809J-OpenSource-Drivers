@@ -1,6 +1,6 @@
 int syna_dev_resume(struct device *dev)
 {
-  __int64 a1 = (__int64)dev;
+  struct syna_tcm *tcm = dev_get_drvdata(dev);
   _QWORD *v3; // x19
   __int64 v4; // x21
   unsigned int v5; // w20
@@ -17,7 +17,7 @@ int syna_dev_resume(struct device *dev)
   __int64 v26; // [xsp+8h] [xbp-8h]
 
   v26 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v3 = *(_QWORD **)(a1 + 152);
+  v3 = (_QWORD *)tcm;
   if ( !v3 )
   {
     result = -22;
@@ -66,7 +66,7 @@ int syna_dev_resume(struct device *dev)
   if ( *((_DWORD *)v3 + 373) && HIBYTE(word_314C0) | (unsigned __int8)word_314C0 )
   {
     printk(unk_360CF, "syna_dev_resume");
-    if ( (syna_dev_enter_normal_sensing(v3) & 0x80000000) != 0 )
+    if ( (syna_dev_enter_normal_sensing(tcm) & 0x80000000) != 0 )
     {
       v13 = unk_3BF10;
       goto LABEL_37;
@@ -82,52 +82,52 @@ int syna_dev_resume(struct device *dev)
       v11(v4);
       if ( (*(_BYTE *)(v4 + 188) & 1) == 0 )
       {
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
           goto LABEL_31;
         if ( v25[0] == 16 )
           goto LABEL_35;
         msleep(50);
-        if ( (syna_tcm_get_event_data(*v3, v25, 0) & 0x80000000) != 0 )
+        if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
         {
 LABEL_31:
           v13 = unk_329B7;
@@ -169,12 +169,12 @@ LABEL_40:
 LABEL_44:
   *((_BYTE *)v3 + 1408) = 0;
   printk(unk_36A84, "syna_dev_set_screen_on_fp_mode");
-  if ( (syna_tcm_set_dynamic_config(*v3, 212, 3, v5) & 0x80000000) != 0 )
+  if ( (syna_tcm_set_dynamic_config(tcm->tcm_dev, 212, 3, v5) & 0x80000000) != 0 )
   {
     printk(unk_3B058, "syna_dev_set_screen_on_fp_mode");
     printk(unk_354E1, "syna_dev_resume");
   }
-  if ( syna_usb_detect_flag == 1 &&
+  if ( READ_ONCE(syna_usb_detect_flag) &&
        (unsigned int)syna_dev_set_charger_mode((struct syna_tcm *)v3, 1u, v5) )
     printk(unk_3D102, "syna_dev_resume");
   syna_dev_set_display_rotation((struct syna_tcm *)v3,

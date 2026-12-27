@@ -1,0 +1,55 @@
+# zte_tpd · Fontes e evidências / Sources and evidence
+
+[Relatório / Report](../../docs/zte-tpd-reconstruction.md) · [Manifesto de 26 arquivos / 26-file manifest](sources.json) · [Referência do telefone / Device reference](device.json)
+
+## Português
+
+**Usados.** A base local é a [reconstrução histórica](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/6c9bcd4c123530ec86dc1e69ab87820621fad512/drivers/zte_tpd). A compilação usa os cabeçalhos do NX809J e uma cópia temporária do [cabeçalho adaptado de painel](../nx809j-panel-event-notifier/SOURCE.md). A tabela abaixo fixa os arquivos consultados do kernel, o código do painel e as referências externas. Os seis arquivos consultados da árvore local do kernel coincidem com os do repositório Coding-BR na revisão indicada.
+
+A referência de execução é o módulo original em `/vendor_dlkm/lib/modules/zte_tpd.ko`. A coleta somente de leitura conferiu o SHA-256 do arquivo, o Build ID em `/sys/module/zte_tpd/notes/.note.gnu.build-id`, o estado e os drivers registrados. O nome e os limites dos eixos vieram das capacidades de entrada. Nenhum toque pessoal foi gravado. As associações de símbolos aos três provedores vieram dos nomes em `/proc/kallsyms`. As versões vieram dos ELF coletados. Há [registros dos consumidores](power-imports.json) para as três importações extras.
+
+O [mapa da migração](layout-migration.json) registra 172 locais de acesso, 73 campos e 38 gravações de callbacks verificadas contra o arquivo original. Os hashes de entrada e saída e os números de linha são da etapa intermediária, anterior à conversão de outros acessos para campos tipados. Para o estado final use [o código](../../drivers/zte_tpd/) e a [auditoria](../../validation/zte-tpd-trial.json).
+
+**Revisados.** O código Nubia 8550 ajudou a recuperar declarações públicas e a interpretação das rotinas de toque. O código UMS9620 e o TCM2 da Synaptics serviram para comparação. Os relatórios de terceiros descrevem tentativas de compilação. Nenhum desses arquivos foi incorporado ao driver. A marca `review-cache` identifica caminhos relativos no cache temporário da pesquisa. O manifesto fornece URL, revisão, licença observada, caminho, SHA-256 e objeto Git de cada arquivo. Não inferimos licenças individuais a partir do módulo.
+
+## English
+
+The historical Coding-BR reconstruction, local NX809J kernel and adapted panel header were the build inputs. The device reference records an installed-file SHA-256 and an independently read running Build ID, input capabilities and provider names. Module versions came from collected ELF files. No personal input was recorded. The layout map describes the intermediate offset migration, including original instruction evidence and callback relocations. Later typed edits move source lines and change file hashes.
+
+The Nubia 8550 code informed the public signatures and touch behavior. UMS9620, Synaptics and the third-party reconstruction reports were reviewed for comparison. They are not distributed here. Paths beginning with `review-cache` name temporary research copies. Each external file was checked against a pinned revision or Git blob. The manifest records individual licensing evidence.
+
+## Referências / References
+
+- [Linux · DWARF module versioning](https://docs.kernel.org/kbuild/gendwarfksyms.html)
+- [Linux · Building external modules](https://docs.kernel.org/kbuild/modules.html)
+- [Linux · Multi-touch protocol](https://docs.kernel.org/input/multi-touch-protocol.html)
+- [Linux · Power supply class](https://docs.kernel.org/power/power_supply_class.html)
+
+| Arquivo / File | Revisão / Revision | Origem / Source |
+|---|---|---|
+| [drivers/vendor/common/touchscreen_v2/ztp_core.c](https://github.com/weikaizhi4/android_kernel_ums9620/blob/dfab7ff34200ccb596babf90e228290ee9fa06b5/drivers/vendor/common/touchscreen_v2/ztp_core.c) | `dfab7ff34200` | weikaizhi4 |
+| [drivers/vendor/common/touchscreen_v2/ztp_report_algo.c](https://github.com/weikaizhi4/android_kernel_ums9620/blob/dfab7ff34200ccb596babf90e228290ee9fa06b5/drivers/vendor/common/touchscreen_v2/ztp_report_algo.c) | `dfab7ff34200` | weikaizhi4 |
+| [drivers/vendor/common/touchscreen_v2/Makefile](https://github.com/weikaizhi4/android_kernel_ums9620/blob/dfab7ff34200ccb596babf90e228290ee9fa06b5/drivers/vendor/common/touchscreen_v2/Makefile) | `dfab7ff34200` | weikaizhi4 |
+| [sources/synaptics_tcm2/syna_tcm2.c](https://github.com/SYNA-TouchSW/tcm-v2/blob/294ffa2339415a1ce2dbf5959578535106e40dc9/sources/synaptics_tcm2/syna_tcm2.c) | `294ffa233941` | SYNA-TouchSW |
+| [nx809j/README.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/README.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/RESULTS.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/RESULTS.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/DEVICE-MODULES.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/DEVICE-MODULES.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/THERMAL-CONTROL.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/THERMAL-CONTROL.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/qcom/followup/README.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/followup/README.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/qcom/bulk/README.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/bulk/README.md) | `bd08b97c8af0` | austineyoung2000 |
+| [nx809j/qcom/remaining/README.md](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/blob/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/remaining/README.md) | `bd08b97c8af0` | austineyoung2000 |
+| [kernel_platform/common/include/linux/input.h](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/include/linux/input.h) | `efee6f411184` | Coding-BR |
+| [kernel_platform/common/include/linux/input/mt.h](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/include/linux/input/mt.h) | `efee6f411184` | Coding-BR |
+| [kernel_platform/common/include/linux/power_supply.h](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/include/linux/power_supply.h) | `efee6f411184` | Coding-BR |
+| [kernel_platform/common/drivers/power/supply/power_supply_core.c](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/power/supply/power_supply_core.c) | `efee6f411184` | Coding-BR |
+| [kernel_platform/common/Documentation/kbuild/gendwarfksyms.rst](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/Documentation/kbuild/gendwarfksyms.rst) | `efee6f411184` | Coding-BR |
+| [kernel_platform/common/include/linux/export.h](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/include/linux/export.h) | `efee6f411184` | Coding-BR |
+| [drivers/vendor/common/touchscreen_v2/Makefile](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/Makefile) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_common.h](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_common.h) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_core.c](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_core.c) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_core.h](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_core.h) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_report_algo.c](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_report_algo.c) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_state_change.c](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_state_change.c) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_ufp.c](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_ufp.c) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/vendor/common/touchscreen_v2/ztp_ufp.h](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/blob/8de9d7cd9c27d419b33569e2d0480a40911afb68/drivers/vendor/common/touchscreen_v2/ztp_ufp.h) | `8de9d7cd9c27` | nubia-8550-kernel |
+| [drivers/panel_event_notifier/panel_event_notifier.h](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/959ac255753705c040cfd5bbf9e472120300c856/drivers/panel_event_notifier/panel_event_notifier.h) | `959ac2557537` | Coding-BR |

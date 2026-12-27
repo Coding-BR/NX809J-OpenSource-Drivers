@@ -9,8 +9,6 @@ ssize_t tp_test_read(struct file *file, char __user *buffer, size_t count, loff_
   __int64 v5; // x8
   __int64 v8; // x22
   __int64 v10; // x1
-  __int64 v11; // x1
-  __int64 v12; // x2
   int v13; // w3
   int v14; // w0
   char s[32]; // [xsp+8h] [xbp-18h] BYREF
@@ -25,18 +23,18 @@ ssize_t tp_test_read(struct file *file, char __user *buffer, size_t count, loff_
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(unsigned __int8 *)(tpd_cdev + 2632);
+    v10 = *(unsigned __int8 *)(tpd_cdev + ZTP_OFFSET(probe_fail_chip_id));
     if ( (_DWORD)v10 == 255 )
     {
       printk(unk_3CABE, *(unsigned __int8 *)(tpd_cdev + 1094), a3);
       if ( (*(_BYTE *)(v8 + 29) & 1) != 0 )
       {
-        printk(unk_37549, v11, v12);
+        printk("%s", (const char *)unk_37549);
         v13 = 0;
       }
       else
       {
-        printk(unk_39294, v11, v12);
+        printk("%s", unk_39294);
         v13 = 2;
       }
     }

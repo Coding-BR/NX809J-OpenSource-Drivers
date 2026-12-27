@@ -34,7 +34,7 @@ ssize_t tp_sensibility_level_write(struct file *file, const char __user *buffer,
     v7 = (unsigned __int8)v10;
     *(_BYTE *)(v4 + 64) = v10;
     printk(unk_3343E, "tp_sensibility_level_write", v7);
-    v8 = *(void (__fastcall **)(__int64, __int64))(v4 + 3504);
+    v8 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_sensibility_level));
     if ( v8 )
     {
       v9 = v10;

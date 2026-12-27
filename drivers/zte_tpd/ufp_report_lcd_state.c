@@ -1,28 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-only
 void ufp_report_lcd_state(void)
 {
-  __int64 v3; // x19
-  void *v4; // x0
-  __int64 result; // x0
-  _QWORD v6[3]; // [xsp+8h] [xbp-18h] BYREF
+	struct platform_device *pdev = ufp_tp_ops.pdev;
+	char *env[2];
 
-  v6[2] = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v3 = (__int64)ufp_tp_ops.pdev;
-  if ( ufp_tp_ops.pdev )
-  {
-    v6[0] = "aod=true";
-    v6[1] = 0;
-    printk(unk_35F05);
-    result = kobject_uevent_env(v3 + 16, 2, v6);
-    if ( !(_DWORD)result )
-      goto LABEL_5;
-    v4 = unk_37CDC;
-  }
-  else
-  {
-    v4 = unk_37C83;
-  }
-  result = printk(v4);
-LABEL_5:
-  _ReadStatusReg(SP_EL0);
-  return;
+	if (!pdev) {
+		pr_err("tpd: LCD notification device unavailable\n");
+		return;
+	}
+	env[0] = "aod=true";
+	env[1] = NULL;
+	pr_info("tpd: sending LCD notification\n");
+	if (kobject_uevent_env(&pdev->dev.kobj, KOBJ_CHANGE, env))
+		pr_err("tpd: LCD notification failed\n");
 }
+EXPORT_SYMBOL(ufp_report_lcd_state);

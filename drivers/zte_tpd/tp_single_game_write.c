@@ -29,7 +29,7 @@ ssize_t tp_single_game_write(struct file *file, const char __user *buffer, size_
       v6 = 0;
     v9 = v6;
     printk(unk_374F7, "tp_single_game_write", v6);
-    v7 = *(void (__fastcall **)(__int64, __int64))(v4 + 3368);
+    v7 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_singlegamegesture));
     if ( v7 )
     {
       v8 = v9;

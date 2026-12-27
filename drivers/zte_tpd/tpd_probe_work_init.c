@@ -1,12 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
 void tpd_probe_work_init(void)
 {
-  _QWORD *v3; // x19
+	struct ztp_device *ztp = (struct ztp_device *)tpd_cdev;
 
-  v3 = (_QWORD *)tpd_cdev;
-  printk(unk_322AA, "tpd_probe_work_init");
-  v3[282] = 0xFFFFFFFE00000LL;
-  v3[283] = v3 + 283;
-  v3[284] = v3 + 283;
-  v3[285] = ztp_probe_work;
-  init_timer_key(v3 + 286, &delayed_work_timer_fn, 0x200000, 0, 0);
+	INIT_DELAYED_WORK(&ztp->probe_work, ztp_probe_work);
 }

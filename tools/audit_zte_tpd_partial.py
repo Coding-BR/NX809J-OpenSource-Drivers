@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Audit the scoped results. A passing check still requires driver review."""
+import argparse
+from collections import defaultdict
+import json
+from pathlib import Path
+from elftools.elf.elffile import ELFFile
+from audit_zte_power_supply_abi import sha256, versions, elf_exports
+from audit_offline_candidate import build_id, run
+
+ROOT = Path(__file__).resolve().parents[1]
+REF = ROOT / 'references/nx809j-zte-tpd'
+SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3}
+
+
+def functions(path):
+    with path.open('rb') as stream:
+        elf = ELFFile(stream)
+        found = defaultdict(list)
+        sections = {}
+        for symbol in elf.get_section_by_name('.symtab').iter_symbols():
+            if symbol['st_info']['type'] != 'STT_FUNC' or not symbol['st_size']:
+                continue
+            idx = symbol['st_shndx']
+            if idx not in sections:
+                sections[idx] = elf.get_section(idx).data()
+            start = symbol['st_value']
+            found[symbol.name].append(sections[idx][start:start+symbol['st_size']])
+    return {k: v[0] for k, v in found.items() if len(v) == 1}, sorted(k for k, v in found.items() if len(v) != 1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ('stock', 'candidate', 'reports'):
+        parser.add_argument('--' + arg, type=Path, required=True)
+    args = parser.parse_args()
+    files = (args.stock, args.candidate)
+    layout = json.loads((REF / 'layout-migration.json').read_text())
+    reference = json.loads((REF / 'device.json').read_text())
+    hashes = dict(stock_sha256=sha256(args.stock), candidate_sha256=sha256(args.candidate))
+    checks = {'stock_reference': hashes['stock_sha256'] == layout['stock_sha256'] == reference['installed_sha256']
+              and build_id(args.stock) == reference['running_build_id']}
+    imports = [versions(p, '--show-modversions') for p in files]
+    exports = [versions(p, '--show-exports') for p in files]
+    callbacks = {x['callback'] for x in layout['accesses'] if 'callback' in x}
+    names = exports[0].keys() | exports[1].keys()
+    old, new = (elf_exports(p, names | callbacks) for p in files)
+
+    def prefix(name):
+        return bool(old[name] and new[name] and old[name]['kcfi'] and old[name]['kcfi'] == new[name]['kcfi'])
+
+    evidence = json.loads((REF / 'power-imports.json').read_text())['imports']
+    extras = {k: v for k, v in imports[1].items() if k not in imports[0]}
+    checks.update(imports=len(imports[0]) == 153 and imports[0].items() <= imports[1].items(),
+                  power_imports=extras == {k: v['crc'] for k, v in evidence.items()},
+                  exports=len(names) == 5 and exports[0] == exports[1],
+                  export_types=all(prefix(n) and old[n] == new[n] for n in names),
+                  callback_types=len(callbacks) == 38 and all(prefix(n) for n in callbacks))
+    providers = [sorted(run('modinfo', '-F', 'depends', str(p)).split(',')) for p in files]
+    checks['providers'] = providers[0] == providers[1] == sorted(set(reference['owners'].values()))
+    a, adup = functions(args.stock)
+    b, bdup = functions(args.candidate)
+    common = sorted(a.keys() & b.keys())
+    checks['all_unique_stock_functions_present'] = a.keys() <= b.keys()
+    focus = sorted(names | {'ghost_check_reset', 'point_report_reset', 'edge_long_press_up', 'tpd_touch_report'})
+    checks['reset_code'] = all(a[n] == b[n] for n in ('ghost_check_reset', 'tpd_clean_all_event'))
+    tests = {}
+    for suite, count in SUITES.items():
+        result = json.loads((args.reports / f'zte-tpd-{suite}.json').read_text())
+        checks[suite] = (result['match'] is True and result['device_access'] is False and
+                         result['passed'] == result['case_count'] == count and
+                         all(result[k] == v for k, v in hashes.items()))
+        tests[suite] = result['passed']
+    signed = bool(run('modinfo', '-F', 'signer', str(args.candidate)))
+    report = dict(status='REVIEW_REQUIRED', **hashes, stock_build_id=build_id(args.stock),
+                  candidate_build_id=build_id(args.candidate), checks=checks, offline_cases=tests,
+                  device_tested=False, approved_for_installation=False, signed=signed,
+                  vermagic=[run('modinfo', '-F', 'vermagic', str(p)) for p in files],
+                  stock_and_candidate_providers=providers, diagnostic_imports=list(map(len, imports)),
+                  additional_imports=extras,
+                  exports={n: dict(stock=exports[0].get(n), candidate=exports[1].get(n),
+                                   stock_type=old[n], candidate_type=new[n]) for n in sorted(names)},
+                  callbacks={n: dict(stock=old[n]['kcfi'], candidate=new[n]['kcfi']) for n in sorted(callbacks)},
+                  raw_code=dict(unique_stock_names=len(a), unique_candidate_names=len(b),
+                                duplicate_names_excluded=[adup, bdup], shared=len(common),
+                                identical=sum(a[n] == b[n] for n in common),
+                                different=[n for n in common if a[n] != b[n]],
+                                selected={n: dict(stock_length=len(a[n]), candidate_length=len(b[n]),
+                                                  equal=a[n] == b[n]) for n in focus}),
+                  limitations=['Import versions come from the diagnostic table.',
+                               'Raw bytes do not account for relocations or establish behavioral equivalence.',
+                               'Callback KCFI prefixes are not a complete layout or call audit.',
+                               'SPI, interrupts, firmware, power transitions and latency need review.'])
+    print(json.dumps(report, indent=2))
+    if not all(checks.values()):
+        raise SystemExit('Failed: ' + ', '.join(k for k, ok in checks.items() if not ok))
+
+
+if __name__ == '__main__':
+    main()

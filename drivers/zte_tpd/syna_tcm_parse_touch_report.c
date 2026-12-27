@@ -1,5 +1,8 @@
-__int64 __fastcall syna_tcm_parse_touch_report(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+int syna_tcm_parse_touch_report(struct tcm_dev *tcm, const u8 *report,
+				unsigned int length, void *touch_data)
 {
+  __int64 a1 = (__int64)tcm, a2 = (__int64)report;
+  __int64 a3 = length, a4 = (__int64)touch_data;
   _BYTE *v6; // x24
   unsigned int v7; // w28
   __int64 v8; // x2
@@ -315,7 +318,7 @@ LABEL_398:
   {
     printk(unk_37AB9, "syna_tcm_parse_touch_report", a3);
     v7 = 21;
-    v6 = &default_custom_touch_format;
+    v6 = default_custom_touch_format;
   }
   memset(s, 0, 0x208u);
   v9 = *(_DWORD *)(a1 + 484);

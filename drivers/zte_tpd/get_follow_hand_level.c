@@ -23,7 +23,7 @@ ssize_t get_follow_hand_level(struct file *file, char __user *buffer, size_t cou
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3440);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_get_follow_hand_level));
     if ( v10 )
     {
       v11 = tpd_cdev;

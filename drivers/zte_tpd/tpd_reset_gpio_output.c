@@ -4,7 +4,7 @@ void tpd_reset_gpio_output(unsigned char value)
 {
   tpd_gpio_output_fn callback; // x8
 
-  callback = *(tpd_gpio_output_fn *)(tpd_cdev + 3320);
+  callback = *(tpd_gpio_output_fn *)(tpd_cdev + ZTP_OFFSET(slot_reset_gpio));
   if ( callback )
   {
     if ( *((_DWORD *)callback - 1) != (unsigned int)-1560483463 )

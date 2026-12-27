@@ -1,9 +1,11 @@
-__int64 tpd_touch_release(__int64 result, unsigned __int16 a2, int a3)
+void tpd_touch_release(struct input_dev *input, u16 id)
 {
+  __int64 result = (__int64)input;
+  u16 a2 = id;
+  struct ztp_device *ztp = (struct ztp_device *)tpd_cdev;
   unsigned __int16 *v3; // x19
   __int64 v4; // x27
   unsigned int v5; // w20
-  __int64 v7; // x26
   __int64 v8; // x28
   __int64 v9; // x25
   __int64 v10; // x8
@@ -22,12 +24,8 @@ __int64 tpd_touch_release(__int64 result, unsigned __int16 a2, int a3)
   int v23; // w10
   int v24; // w8
   int v25; // w8
-  __int64 v26; // x1
-  __int64 v27; // x2
   __int64 v28; // x22
-  __int64 v29; // x2
   void *v30; // x0
-  __int64 v31; // x1
   __int64 v32; // x8
   unsigned __int64 v33; // x22
   unsigned __int16 v34; // w8
@@ -36,30 +34,23 @@ __int64 tpd_touch_release(__int64 result, unsigned __int16 a2, int a3)
   unsigned int v37; // w26
   unsigned int v38; // w23
   unsigned int v39; // w24
-  __int64 v40; // x1
-  __int64 v41; // x2
 
   v5 = a2;
-  if ( a2 >= 0xBu )
-  {
-    __break(0x5512u);
-LABEL_83:
-    __break(1u);
-    goto LABEL_84;
-  }
+  /* A bad slot must never reach the delayed-work path. */
+  if (id >= ARRAY_SIZE(point_report_info))
+    return;
   if ( !result )
-    return printk(unk_3A160, "tpd_touch_release", a2);
-  a3 = a2;
-  if ( a2 == 10 )
-    goto LABEL_83;
-  v7 = a2;
+  {
+    printk(unk_3A160, "tpd_touch_release", a2);
+    return;
+  }
   v8 = tpd_cdev;
   v9 = 136LL * a2;
   v3 = (unsigned __int16 *)((char *)&point_report_info + v9);
   if ( *((_BYTE *)&point_report_info + v9 + 83) == 1 )
   {
     v15 = result;
-    mutex_lock(tpd_cdev + 2776);
+    mutex_lock(tpd_cdev + ZTP_OFFSET(report_mutex));
     input_event(v15, 3, 47, v5);
     input_mt_report_slot_state(v15, 0, 0);
     v16 = jiffies_to_msecs(jiffies - *((_QWORD *)v3 + 12));
@@ -110,21 +101,19 @@ LABEL_83:
         }
       }
     }
-    result = mutex_unlock(v8 + 2776);
+    result = mutex_unlock(v8 + ZTP_OFFSET(report_mutex));
     if ( *((_QWORD *)v3 + 15) < (unsigned __int64)*(unsigned __int8 *)(v8 + 1173) && (v3[45] & 1) == 0 )
     {
       if ( (*(_BYTE *)(v8 + 1160) & 1) == 0 )
       {
-        printk(unk_3D033, v26, v27);
-        v31 = *(_QWORD *)(v8 + 1200);
         *(_BYTE *)(v8 + 1160) = 1;
-        queue_delayed_work_on(32, v31, v8 + 2360, 500);
+        queue_delayed_work(ztp->control_queue, &ztp->ghost_work, 500);
       }
       v32 = 1169;
       if ( *(int *)(v8 + 1164) > 2 )
         v32 = 1170;
       v33 = *(unsigned __int8 *)(v8 + v32);
-      if ( (ghost_check_area((char *)&point_report_info + v9) & 1) != 0 )
+      if ( (ghost_check_area(&point_report_info[id]) & 1) != 0 )
       {
         v34 = v3[47] + 1;
         if ( *((_QWORD *)v3 + 15) < v33 )
@@ -151,31 +140,25 @@ LABEL_83:
   {
     v30 = unk_3CAE7;
 LABEL_54:
-    result = printk(v30, "edge_point_report", v29);
+    result = printk("%s", (const char *)v30);
     goto LABEL_9;
   }
-  if ( (byte_30EFB & 1) != 0
-    || (byte_30F83 & 1) != 0
-    || (byte_3100B & 1) != 0
-    || (byte_31093 & 1) != 0
-    || (byte_3111B & 1) != 0
-    || (byte_311A3 & 1) != 0
-    || (byte_3122B & 1) != 0
-    || (byte_312B3 & 1) != 0
-    || (byte_3133B & 1) != 0
-    || byte_313C3 == 1 )
+  if ( (point_report_info[0].field_83 & 1) != 0
+    || (point_report_info[1].field_83 & 1) != 0
+    || (point_report_info[2].field_83 & 1) != 0
+    || (point_report_info[3].field_83 & 1) != 0
+    || (point_report_info[4].field_83 & 1) != 0
+    || (point_report_info[5].field_83 & 1) != 0
+    || (point_report_info[6].field_83 & 1) != 0
+    || (point_report_info[7].field_83 & 1) != 0
+    || (point_report_info[8].field_83 & 1) != 0
+    || point_report_info[9].field_83 == 1 )
   {
     v30 = unk_3B713;
     goto LABEL_54;
   }
   v4 = v28;
-  mutex_lock(v28 + 2776);
-  a3 = (136 * v7) | 4;
-  if ( ((136 * v7) | 4uLL) > 0x550 )
-    goto LABEL_83;
-  a3 = v9 | 4;
-  if ( (v9 | 4uLL) > 0x550 )
-    goto LABEL_83;
+  mutex_lock(v28 + ZTP_OFFSET(report_mutex));
   v35 = *((_QWORD *)v3 + 16);
   v36 = *v3;
   v37 = v3[2];
@@ -193,81 +176,8 @@ LABEL_54:
   input_event(*((_QWORD *)v3 + 16), 0, 0, 0);
   *((_BYTE *)v3 + 84) = 1;
   printk(unk_35994, "edge_point_report", v5);
-  mutex_unlock(v4 + 2776);
-  a3 = a2;
-  if ( a2 <= 4u )
-  {
-    if ( a2 > 1u )
-    {
-      switch ( a2 )
-      {
-        case 2u:
-          v40 = *(_QWORD *)(v4 + 1208);
-          v41 = v4 + 1424;
-          goto LABEL_96;
-        case 3u:
-          v40 = *(_QWORD *)(v4 + 1208);
-          v41 = v4 + 1528;
-          goto LABEL_96;
-        case 4u:
-          v40 = *(_QWORD *)(v4 + 1208);
-          v41 = v4 + 1632;
-LABEL_96:
-          result = queue_delayed_work_on(32, v40, v41, 13);
-          goto LABEL_9;
-      }
-      goto LABEL_97;
-    }
-LABEL_84:
-    if ( !a3 )
-    {
-      v40 = *(_QWORD *)(v4 + 1208);
-      v41 = v4 + 1216;
-      goto LABEL_96;
-    }
-    if ( a3 == 1 )
-    {
-      v40 = *(_QWORD *)(v4 + 1208);
-      v41 = v4 + 1320;
-      goto LABEL_96;
-    }
-    goto LABEL_97;
-  }
-  if ( a2 <= 6u )
-  {
-    if ( a2 == 5 )
-    {
-      v40 = *(_QWORD *)(v4 + 1208);
-      v41 = v4 + 1736;
-      goto LABEL_96;
-    }
-    if ( a2 == 6 )
-    {
-      v40 = *(_QWORD *)(v4 + 1208);
-      v41 = v4 + 1840;
-      goto LABEL_96;
-    }
-  }
-  else
-  {
-    switch ( a2 )
-    {
-      case 7u:
-        v40 = *(_QWORD *)(v4 + 1208);
-        v41 = v4 + 1944;
-        goto LABEL_96;
-      case 8u:
-        v40 = *(_QWORD *)(v4 + 1208);
-        v41 = v4 + 2048;
-        goto LABEL_96;
-      case 9u:
-        v40 = *(_QWORD *)(v4 + 1208);
-        v41 = v4 + 2152;
-        goto LABEL_96;
-    }
-  }
-LABEL_97:
-  result = printk(unk_340BD, "edge_point_report", v5);
+  mutex_unlock(v4 + ZTP_OFFSET(report_mutex));
+  queue_delayed_work(ztp->report_queue, &ztp->edge_release[id], 13);
 LABEL_9:
   v11 = is_screen_off_awake_mode;
   v12 = is_fake_sleep_mode;
@@ -284,5 +194,6 @@ LABEL_9:
     *((_DWORD *)v3 + 16) = v13;
     *((_QWORD *)v3 + 9) = v14;
   }
-  return result;
+  return;
 }
+EXPORT_SYMBOL_GPL(tpd_touch_release);

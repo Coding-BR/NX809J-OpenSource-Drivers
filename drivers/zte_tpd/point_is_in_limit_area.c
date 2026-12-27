@@ -26,16 +26,16 @@ bool __fastcall point_is_in_limit_area(unsigned __int16 a1, unsigned __int16 a2)
   if ( !v2
     && (a1 < (3 * (unsigned int)*(unsigned __int8 *)(tpd_cdev + 52)) >> 1
      || (int)(v5 - ((3 * (unsigned int)*(unsigned __int8 *)(tpd_cdev + 53)) >> 1)) < a1)
-    && ((byte_30EFB & 1) != 0
-     || (byte_30F83 & 1) != 0
-     || (byte_3100B & 1) != 0
-     || (byte_31093 & 1) != 0
-     || (byte_3111B & 1) != 0
-     || (byte_311A3 & 1) != 0
-     || (byte_3122B & 1) != 0
-     || (byte_312B3 & 1) != 0
-     || (byte_3133B & 1) != 0
-     || byte_313C3 == 1) )
+    && ((point_report_info[0].field_83 & 1) != 0
+     || (point_report_info[1].field_83 & 1) != 0
+     || (point_report_info[2].field_83 & 1) != 0
+     || (point_report_info[3].field_83 & 1) != 0
+     || (point_report_info[4].field_83 & 1) != 0
+     || (point_report_info[5].field_83 & 1) != 0
+     || (point_report_info[6].field_83 & 1) != 0
+     || (point_report_info[7].field_83 & 1) != 0
+     || (point_report_info[8].field_83 & 1) != 0
+     || point_report_info[9].field_83 == 1) )
   {
     printk(unk_353E5, a1, a2);
     return 1;

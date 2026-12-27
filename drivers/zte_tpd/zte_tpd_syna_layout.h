@@ -5,6 +5,7 @@
 #include <linux/build_bug.h>
 #include <linux/completion.h>
 #include <linux/mutex.h>
+#include <linux/notifier.h>
 #include <linux/platform_device.h>
 #include <linux/stddef.h>
 #include <linux/types.h>
@@ -85,8 +86,7 @@ struct syna_delayed_work_layout {
 
 /*
  * Partial Synaptics application-device overlay. The object is allocated as
- * 0x6d0 bytes by the stock probe; this overlay stops at the last field used
- * by the current reconstruction group.
+ * 0x6d0 bytes by the stock probe. Unverified fields remain opaque.
  */
 struct syna_tcm {
 	struct tcm_dev *tcm_dev;
@@ -100,7 +100,10 @@ struct syna_tcm {
 	struct kobject *sysfs_dir;
 	struct kobject *utility_dir;
 	struct kobject *testing_dir;
-	u8 reserved_03b0[0x98];
+	struct input_dev *input;
+	u32 max_x;
+	u32 max_y;
+	u8 reserved_03c0[0x88];
 	wait_queue_head_t frame_wait;
 	u8 reserved_0460[0x08];
 	u32 frame_available;
@@ -109,6 +112,11 @@ struct syna_tcm {
 	u8 pm_resume_wait_enabled;
 	u8 reserved_0579[0x03];
 	u32 pm_resume_wait_bypass;
+	u8 reserved_0580[0xa0];
+	struct delayed_work charger_work;
+	struct workqueue_struct *charger_queue;
+	struct notifier_block charger_notifier;
+	u8 reserved_06a8[0x28];
 };
 
 struct ufp_tp_ops_struct {
@@ -185,7 +193,13 @@ static_assert(offsetof(struct syna_tcm, frame_available) == 0x468);
 static_assert(offsetof(struct syna_tcm, pm_resume_completion) == 0x558);
 static_assert(offsetof(struct syna_tcm, pm_resume_wait_enabled) == 0x578);
 static_assert(offsetof(struct syna_tcm, pm_resume_wait_bypass) == 0x57c);
-static_assert(sizeof(struct syna_tcm) == 0x580);
+static_assert(offsetof(struct syna_tcm, input) == 0x3b0);
+static_assert(offsetof(struct syna_tcm, max_x) == 0x3b8);
+static_assert(offsetof(struct syna_tcm, max_y) == 0x3bc);
+static_assert(offsetof(struct syna_tcm, charger_work) == 0x620);
+static_assert(offsetof(struct syna_tcm, charger_queue) == 0x688);
+static_assert(offsetof(struct syna_tcm, charger_notifier) == 0x690);
+static_assert(sizeof(struct syna_tcm) == 0x6d0);
 
 static_assert(offsetof(struct syna_delayed_work_layout, wq) == 0x68);
 static_assert(offsetof(struct syna_delayed_work_layout, work_entry) == 0x08);

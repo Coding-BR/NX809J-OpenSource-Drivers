@@ -6,32 +6,38 @@
 
 #include <linux/module.h>
 #include <linux/kernel.h>
-#include <linux/soc/qcom/panel_event_notifier.h>
 #include <linux/init.h>
 #include <linux/platform_device.h>
 #include <linux/device.h>
-#include <linux/spi/spi.h>
-#include <linux/of.h>
-#include <linux/of_gpio.h>
 #include <linux/gpio.h>
 #include <linux/input.h>
 #include <linux/delay.h>
 #include <linux/slab.h>
-#include <linux/interrupt.h>
 #include <linux/proc_fs.h>
-#include <linux/seq_file.h>
 #include <linux/uaccess.h>
-#include <linux/kthread.h>
 #include <linux/workqueue.h>
 #include <linux/input/mt.h>
 #include <linux/vmalloc.h>
 #include <linux/firmware.h>
-#include <linux/cdev.h>
-#include <linux/fs.h>
-#include <linux/poll.h>
 #include <linux/timekeeping.h>
-#include <linux/pm_wakeup.h>
 #include <linux/notifier.h>
+#include <linux/irqreturn.h>
+
+#ifndef ZTE_TPD_INPUT_ALGORITHM
+#include <linux/soc/qcom/panel_event_notifier.h>
+#include <linux/spi/spi.h>
+#include <linux/of.h>
+#include <linux/of_gpio.h>
+#include <linux/interrupt.h>
+#include <linux/cdev.h>
+#include <linux/poll.h>
+#include <linux/fs.h>
+#include <linux/seq_file.h>
+#include <linux/pm_wakeup.h>
+#include <linux/kthread.h>
+#else
+struct poll_table_struct;
+#endif
 
 #include "zte_tpd_tcm_layout.h"
 #include "zte_tpd_syna_layout.h"
@@ -67,6 +73,8 @@ int syna_dev_module_init(void);
 int syna_hw_interface_init(void);
 int tpd_report_work_init(void);
 int tpd_workqueue_init(void);
+void zte_touch_deinit(void);
+int syna_dev_enter_normal_sensing(struct syna_tcm *tcm);
 int ufp_get_lcdstate(void);
 int ufp_mac_init(void);
 int zte_touch_init(void);
@@ -167,8 +175,6 @@ int zte_touch_pdev_register(void);
 #undef mutex_unlock
 #define mutex_unlock(lock) mutex_unlock((struct mutex *)(lock))
 
-#undef mutex_init
-#define mutex_init(lock) mutex_init((struct mutex *)(lock))
 
 #define _mutex_init(lock, name, key) __mutex_init((struct mutex *)(lock), name, key)
 
@@ -342,7 +348,7 @@ extern int syna_dev_set_screen_on_fp_mode(struct syna_tcm *tcm,
 					  unsigned int enable);
 extern void ufp_report_gesture_uevent(char *event);
 
-extern int syna_usb_detect_flag;
+extern bool syna_usb_detect_flag;
 struct drm_panel;
 extern struct drm_panel *active_panel;
 extern struct file_operations zte_fops;
@@ -424,7 +430,8 @@ static inline int wrap_gpio_free(unsigned int gpio) {
 extern int syna_cdev_push_data_to_fifo_pre_remaining_frames;
 extern void one_key_report(int active, int x, int y, int finger_id);
 extern void uf_touch_report(int active, int x, int y, int finger_id);
-extern __int64 syna_get_charger_status_batt_psy;
+void syna_charger_start(struct syna_tcm *tcm);
+void syna_charger_stop(struct syna_tcm *tcm);
 extern char DEVICE_NODE_NAME[100];
 
 // Missing function forward declarations
@@ -444,7 +451,13 @@ extern int syna_tcm_run_production_test(struct tcm_dev *tcm_dev,
 extern int syna_tcm_sleep(struct tcm_dev *tcm, bool enable,
 			  unsigned int delay_ms);
 extern __int64 syna_dev_enable_lowpwr_gesture(_QWORD *a1, char a2, unsigned int a3);
-extern __int64 tpd_touch_release(__int64 result, unsigned __int16 a2, int a3);
+void tpd_touch_press(struct input_dev *input, u16 x, u16 y, u16 id,
+                     u8 touch_major, u8 pressure);
+void tpd_touch_release(struct input_dev *input, u16 id);
+int ufp_notifier_cb(int in_lp);
+void ghost_check_reset(void);
+int syna_tcm_parse_touch_report(struct tcm_dev *tcm, const u8 *report,
+				unsigned int length, void *touch_data);
 extern struct ufp_tp_ops_struct ufp_tp_ops;
 
 /* KCFI recovered the stock tag as enum lcdchange (0..3). */
@@ -460,8 +473,10 @@ extern char panel_enter_low_power;
 extern int get_tp_algo_item_id(char *name);
 extern void change_tp_state(enum lcdchange state);
 extern int set_gpio_mode(u8 mode);
+#ifndef ZTE_TPD_INPUT_ALGORITHM
 extern void syna_ts_panel_notifier_callback(enum panel_event_notifier_tag tag, struct panel_event_notification *notification, void *client_data);
-extern int syna_work_charger_detect_work_status;
+#endif
+extern bool syna_work_charger_detect_work_status;
 
 struct point_info_struct {
     int x;                         /* 0x00 */
@@ -491,8 +506,13 @@ struct point_info_struct {
 
 static_assert(offsetof(struct point_info_struct, down_x) == 0x18);
 static_assert(offsetof(struct point_info_struct, up_x) == 0x24);
+static_assert(offsetof(struct point_info_struct, field_80) == 0x50);
+static_assert(offsetof(struct point_info_struct, field_83) == 0x53);
+static_assert(offsetof(struct point_info_struct, reserved_0055) == 0x55);
 static_assert(offsetof(struct point_info_struct, ghost_count) == 0x5c);
 static_assert(offsetof(struct point_info_struct, ghost_active) == 0x5e);
+static_assert(offsetof(struct point_info_struct, field_84) == 0x54);
+static_assert(offsetof(struct point_info_struct, input) == 0x80);
 static_assert(sizeof(struct point_info_struct) == 0x88);
 
 struct tpd_firmware_data {
@@ -503,7 +523,12 @@ struct tpd_firmware_data {
 
 static_assert(offsetof(struct tpd_firmware_data, data) == 0x08);
 static_assert(sizeof(struct tpd_firmware_data) == 0x18);
-extern __int64 edge_long_press_up(struct input_dev *input, int index);
+void edge_long_press_up(struct input_dev *input, u16 index);
+void point_report_reset(int id);
+bool point_is_in_limit_area(u16 x, u16 y);
+bool ghost_check_area(const struct point_info_struct *point);
+void tpd_touch_report(struct input_dev *input, u16 x, u16 y, u16 id,
+                      u8 touch_major, u8 pressure);
 
 extern int large_area_ignore_count;
 extern int large_area_uevent_count;

@@ -29,9 +29,8 @@ int syna_dev_process_touch_report(unsigned char a1, const unsigned char *a2,
   __int64 v34; // x2
   __int64 v35; // [xsp+8h] [xbp-28h]
   __int64 v36; // [xsp+10h] [xbp-20h]
-  _QWORD v37[3]; // [xsp+18h] [xbp-18h] BYREF
+  char *v37[2];
 
-  v37[2] = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
   if ( !a4 )
   {
     printk(unk_3411A, "syna_dev_process_touch_report");
@@ -61,7 +60,7 @@ int syna_dev_process_touch_report(unsigned char a1, const unsigned char *a2,
     a2 = v6;
     a3 = v5;
   }
-  v8 = syna_tcm_parse_touch_report(*(_QWORD *)a4, a2, a3, a4 + 16);
+  v8 = syna_tcm_parse_touch_report(((struct syna_tcm *)context)->tcm_dev, a2, a3, (u8 *)context + 16);
   if ( (v8 & 0x80000000) != 0 )
   {
     v33 = v8;
@@ -168,7 +167,7 @@ LABEL_18:
             v27 = *v19;
           else
             v27 = *(v19 - 1);
-          tpd_touch_press(v10, v22, v25, v16, v27, 0);
+          tpd_touch_press((struct input_dev *)v10, v22, v25, v16, v27, 0);
           one_key_report(1, v22, v25, v16);
         }
         else
@@ -204,7 +203,7 @@ LABEL_45:
         }
         else
         {
-          tpd_touch_release(v10, v16, v26);
+          tpd_touch_release((struct input_dev *)v10, v16);
           one_key_report(0, -1, -1, v16);
         }
       }

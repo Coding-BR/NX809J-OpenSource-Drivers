@@ -8,7 +8,7 @@ int tpd_set_follow_hand_level(struct ztp_device *cdev, int a2)
   int v8; // w1
   void *v10; // x0
 
-  v3 = *(_QWORD **)(a1 + 3072);
+  v3 = *(_QWORD **)(a1 + ZTP_OFFSET(syna));
   printk(unk_34878, "tpd_set_follow_hand_level");
   if ( v3 )
   {

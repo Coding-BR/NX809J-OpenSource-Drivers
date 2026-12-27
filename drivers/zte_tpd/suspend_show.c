@@ -25,7 +25,7 @@ ssize_t suspend_show(struct file *file, char __user *buffer, size_t count, loff_
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3232);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(slot_suspend_read));
     if ( v10 )
     {
       v11 = tpd_cdev;

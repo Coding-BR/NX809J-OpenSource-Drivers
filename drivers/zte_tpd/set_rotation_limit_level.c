@@ -23,7 +23,7 @@ ssize_t set_rotation_limit_level(struct file *file, const char __user *buffer, s
   else
   {
     printk(unk_374F7, "set_rotation_limit_level", v8);
-    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + 3272);
+    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_rotation_limit_level));
     if ( v6 )
     {
       v7 = v8;

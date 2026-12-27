@@ -1,4 +1,4 @@
-__int64 __fastcall ghost_check_area(__int64 a1, __int64 a2, __int64 a3)
+bool ghost_check_area(const struct point_info_struct *point)
 {
   int v3; // w9
   int v4; // w12
@@ -12,11 +12,11 @@ __int64 __fastcall ghost_check_area(__int64 a1, __int64 a2, __int64 a3)
   void *v12; // x0
   int v13; // w8
 
-  v3 = *(unsigned __int16 *)(a1 + 24);
+  v3 = (u16)point->down_x;
   v4 = *(_DWORD *)(tpd_cdev + 16);
   if ( (v4 | 2) == 3 )
   {
-    v5 = *(unsigned __int16 *)(a1 + 28);
+    v5 = (u16)point->down_y;
     v6 = *(_DWORD *)(tpd_cdev + 1180);
     if ( v6 > v5
       || *(unsigned __int16 *)(tpd_cdev + 1092) - v6 < v5
@@ -26,7 +26,7 @@ __int64 __fastcall ghost_check_area(__int64 a1, __int64 a2, __int64 a3)
 LABEL_21:
       v12 = unk_323DB;
 LABEL_29:
-      printk(v12, a2, a3);
+      printk("%s", (const char *)v12);
       return 0;
     }
   }
@@ -38,7 +38,7 @@ LABEL_29:
     v7 = *(unsigned __int16 *)(tpd_cdev + 1090);
     if ( v7 - v8 < v3 )
       goto LABEL_21;
-    v5 = *(unsigned __int16 *)(a1 + 28);
+    v5 = (u16)point->down_y;
   }
   result = 1;
   if ( v4 > 1 )

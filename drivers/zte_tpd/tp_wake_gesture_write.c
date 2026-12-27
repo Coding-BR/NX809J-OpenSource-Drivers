@@ -24,9 +24,8 @@ ssize_t tp_wake_gesture_write(struct file *file, const char __user *buffer, size
   else
   {
     v6 = v9;
-    v9 = v9;
     printk(unk_328A8, "tp_wake_gesture_write", v6);
-    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + 3192);
+    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(cb_enable_wakegesture));
     if ( v7 )
     {
       v8 = v9;

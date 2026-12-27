@@ -4,16 +4,6 @@
 #include "defs.h"
 
 // qwords definitions
-uint64_t qword_30F28 = 0;
-uint64_t qword_30FB0 = 0;
-uint64_t qword_31038 = 0;
-uint64_t qword_310C0 = 0;
-uint64_t qword_31148 = 0;
-uint64_t qword_311D0 = 0;
-uint64_t qword_31258 = 0;
-uint64_t qword_312E0 = 0;
-uint64_t qword_31368 = 0;
-uint64_t qword_313F0 = 0;
 uint64_t qword_31430 = 0;
 uint64_t qword_31438 = 0;
 uint64_t qword_31440 = 0;
@@ -54,26 +44,6 @@ uint64_t qword_D40 = 0;
 uint64_t qword_D50 = 0;
 
 // dwords definitions
-uint32_t dword_30EFF = 0;
-uint32_t dword_30F04 = 0;
-uint32_t dword_30F87 = 0;
-uint32_t dword_30F8C = 0;
-uint32_t dword_3100F = 0;
-uint32_t dword_31014 = 0;
-uint32_t dword_31097 = 0;
-uint32_t dword_3109C = 0;
-uint32_t dword_3111F = 0;
-uint32_t dword_31124 = 0;
-uint32_t dword_311A7 = 0;
-uint32_t dword_311AC = 0;
-uint32_t dword_3122F = 0;
-uint32_t dword_31234 = 0;
-uint32_t dword_312B7 = 0;
-uint32_t dword_312BC = 0;
-uint32_t dword_3133F = 0;
-uint32_t dword_31344 = 0;
-uint32_t dword_313C7 = 0;
-uint32_t dword_313CC = 0;
 uint32_t dword_31428 = 0;
 struct completion dword_314A0;
 uint32_t dword_C40 = 0;
@@ -106,16 +76,6 @@ uint32_t dword_D58 = 0;
 uint16_t word_314C0 = 0;
 
 // bytes definitions
-uint8_t byte_30EFB = 0;
-uint8_t byte_30F83 = 0;
-uint8_t byte_3100B = 0;
-uint8_t byte_31093 = 0;
-uint8_t byte_3111B = 0;
-uint8_t byte_311A3 = 0;
-uint8_t byte_3122B = 0;
-uint8_t byte_312B3 = 0;
-uint8_t byte_3133B = 0;
-uint8_t byte_313C3 = 0;
 uint8_t byte_314C2 = 0;
 uint8_t byte_3F0 = 0;
 uint8_t byte_400 = 0;
@@ -135,16 +95,6 @@ uint8_t byte_4E0 = 0;
 uint8_t byte_4F0 = 0;
 
 // unk as variables definitions
-uint64_t unk_30EF8 = 0;
-uint64_t unk_30F80 = 0;
-uint64_t unk_31008 = 0;
-uint64_t unk_31090 = 0;
-uint64_t unk_31118 = 0;
-uint64_t unk_311A0 = 0;
-uint64_t unk_31228 = 0;
-uint64_t unk_312B0 = 0;
-uint64_t unk_31338 = 0;
-uint64_t unk_313C0 = 0;
 
 // unk as format strings definitions
 char unk_31000[256] = "zte_tpd_log";
@@ -1167,7 +1117,7 @@ struct lock_class_key dummy_lock_key;
 struct ufp_tp_ops_struct ufp_tp_ops = {0};
 int current_lcd_state = 0;
 char panel_enter_low_power = 0;
-int syna_work_charger_detect_work_status = 0;
+bool syna_work_charger_detect_work_status;
 int large_area_ignore_count = 0;
 int large_area_uevent_count = 0;
 uint32_t is_fake_sleep_mode = 0;
@@ -2061,8 +2011,7 @@ const unsigned char pt01_limits[16] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-int syna_usb_detect_flag = 0;
-__int64 syna_get_charger_status_batt_psy = 0;
+bool syna_usb_detect_flag;
 char DEVICE_NODE_NAME[100] = {0};
 
 // proc_ops structures definition

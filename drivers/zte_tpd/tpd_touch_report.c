@@ -1,25 +1,18 @@
-__int64 __fastcall tpd_touch_report(
-        __int64 a1,
-        unsigned __int16 a2,
-        unsigned __int16 a3,
-        unsigned __int16 a4,
-        unsigned __int8 a5,
-        unsigned __int8 a6)
+// SPDX-License-Identifier: GPL-2.0-only
+void tpd_touch_report(struct input_dev *input, u16 x, u16 y, u16 id,
+		      u8 touch_major, u8 pressure)
 {
-  __int64 v8; // x25
-  unsigned int v12; // w21
+	struct ztp_device *ztp = (struct ztp_device *)tpd_cdev;
 
-  v8 = tpd_cdev;
-  v12 = a6;
-  mutex_lock(tpd_cdev + 2776);
-  input_event(a1, 3, 47, a4);
-  input_mt_report_slot_state(a1, 0, 1);
-  input_event(a1, 1, 330, 1);
-  input_event(a1, 3, 53, a2);
-  input_event(a1, 3, 54, a3);
-  if ( v12 )
-    input_event(a1, 3, 58, v12);
-  if ( a5 )
-    input_event(a1, 3, 48, a5);
-  return mutex_unlock(v8 + 2776);
+	mutex_lock(&ztp->report_mutex);
+	input_mt_slot(input, id);
+	input_mt_report_slot_state(input, MT_TOOL_FINGER, true);
+	input_report_key(input, BTN_TOUCH, 1);
+	input_report_abs(input, ABS_MT_POSITION_X, x);
+	input_report_abs(input, ABS_MT_POSITION_Y, y);
+	if (pressure)
+		input_report_abs(input, ABS_MT_PRESSURE, pressure);
+	if (touch_major)
+		input_report_abs(input, ABS_MT_TOUCH_MAJOR, touch_major);
+	mutex_unlock(&ztp->report_mutex);
 }

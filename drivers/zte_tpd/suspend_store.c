@@ -25,14 +25,14 @@ ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count
     v6 = v8 != 0;
     v8 = v8 != 0;
     printk(unk_328A8, "suspend_store", v6);
-    mutex_lock(v4 + 2728);
+    mutex_lock(v4 + ZTP_OFFSET(cmd_mutex));
     if ( v8 == *(unsigned __int8 *)(v4 + 22) )
     {
       printk(unk_3C9F3, "suspend_store", v8);
     }
     else
     {
-      v7 = *(_DWORD **)(v4 + 3240);
+      v7 = *(_DWORD **)(v4 + ZTP_OFFSET(slot_suspend_write));
       *(_BYTE *)(v4 + 22) = v8 != 0;
       if ( v7 )
       {
@@ -41,7 +41,7 @@ ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count
         ((void (__fastcall *)(__int64, _QWORD))v7)(v4, 0);
       }
     }
-    mutex_unlock(v4 + 2728);
+    mutex_unlock(v4 + ZTP_OFFSET(cmd_mutex));
   }
   _ReadStatusReg(SP_EL0);
   return v3;

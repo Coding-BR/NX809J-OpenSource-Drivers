@@ -1,0 +1,611 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "0ea2558e28c78f9a135b2ca0baafb9331d5fb9513c33a32e1f27ff367e17e72f",
+  "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
+  "candidate_build_id": "737da87a7967e6184270584e95f7f2c8aac20133",
+  "checks": {
+    "stock_reference": true,
+    "imports": true,
+    "power_imports": true,
+    "exports": true,
+    "export_types": true,
+    "callback_types": true,
+    "providers": true,
+    "all_unique_stock_functions_present": true,
+    "reset_code": true,
+    "resets": true,
+    "workers": true,
+    "edge": true,
+    "gestures": true,
+    "charger": true,
+    "queues": true
+  },
+  "offline_cases": {
+    "resets": 8,
+    "workers": 10,
+    "edge": 200,
+    "gestures": 281,
+    "charger": 182,
+    "queues": 3
+  },
+  "device_tested": false,
+  "approved_for_installation": false,
+  "signed": false,
+  "vermagic": [
+    "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+    "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+  ],
+  "stock_and_candidate_providers": [
+    [
+      "kmparam",
+      "panel_event_notifier",
+      "zlog_common"
+    ],
+    [
+      "kmparam",
+      "panel_event_notifier",
+      "zlog_common"
+    ]
+  ],
+  "diagnostic_imports": [
+    153,
+    156
+  ],
+  "additional_imports": {
+    "power_supply_get_property": "0xb7cfc328",
+    "power_supply_put": "0xc5d0024b",
+    "power_supply_unreg_notifier": "0x8c705ff7"
+  },
+  "exports": {
+    "tpd_clean_all_event": {
+      "stock": "0xd272d446",
+      "candidate": "0xd272d446",
+      "stock_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0xe5c47d60"
+      },
+      "candidate_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0xe5c47d60"
+      }
+    },
+    "tpd_touch_press": {
+      "stock": "0x7f055298",
+      "candidate": "0x7f055298",
+      "stock_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0x73b3656d"
+      },
+      "candidate_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0x73b3656d"
+      }
+    },
+    "tpd_touch_release": {
+      "stock": "0x3c3943d1",
+      "candidate": "0x3c3943d1",
+      "stock_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0xdb725fb0"
+      },
+      "candidate_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab_gpl",
+        "kcfi": "0xdb725fb0"
+      }
+    },
+    "ufp_notifier_cb": {
+      "stock": "0xc10db7d3",
+      "candidate": "0xc10db7d3",
+      "stock_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab",
+        "kcfi": "0xcdde824b"
+      },
+      "candidate_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab",
+        "kcfi": "0xcdde824b"
+      }
+    },
+    "ufp_report_lcd_state": {
+      "stock": "0xd272d446",
+      "candidate": "0xd272d446",
+      "stock_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab",
+        "kcfi": "0xe5c47d60"
+      },
+      "candidate_type": {
+        "type": "STT_FUNC",
+        "binding": "STB_GLOBAL",
+        "object_size": null,
+        "export_section": "__ksymtab",
+        "kcfi": "0xe5c47d60"
+      }
+    }
+  },
+  "callbacks": {
+    "syna_ghost_check_reset": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_enable_wakegesture": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_get_fake_sleep": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_follow_hand_level": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_frame_data": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_one_key": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_palm_mode": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_play_game": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_rotation_limit_level": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_screen_off_awake": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_sensibility_level": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_singleaodgesture": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_singlefpgesture": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_singlegamegesture": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_stability_level": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_tp_report_rate": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_get_wakegesture": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_goodix_ts_resume": {
+      "stock": "0xc069e464",
+      "candidate": "0xc069e464"
+    },
+    "tpd_goodix_ts_suspend": {
+      "stock": "0xc069e464",
+      "candidate": "0xc069e464"
+    },
+    "tpd_init_tpinfo": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    },
+    "tpd_set_display_rotation": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_fake_sleep": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_follow_hand_level": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_frame_data": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_game_partition": {
+      "stock": "0x64f25fb2",
+      "candidate": "0x64f25fb2"
+    },
+    "tpd_set_one_key": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_palm_mode": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_play_game": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_rotation_limit_level": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_screen_off_awake": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_sensibility_level": {
+      "stock": "0xe1d63dc1",
+      "candidate": "0xe1d63dc1"
+    },
+    "tpd_set_singleaodgesture": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_singlefpgesture": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_singlegamegesture": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_stability_level": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_set_tp_report_rate": {
+      "stock": "0x6af8b499",
+      "candidate": "0x6af8b499"
+    },
+    "tpd_test_cmd_show": {
+      "stock": "0x64f25fb2",
+      "candidate": "0x64f25fb2"
+    },
+    "tpd_test_cmd_store": {
+      "stock": "0x73fc0d79",
+      "candidate": "0x73fc0d79"
+    }
+  },
+  "raw_code": {
+    "unique_stock_names": 353,
+    "unique_candidate_names": 507,
+    "duplicate_names_excluded": [
+      [
+        "syna_pal_mem_cpy",
+        "syna_pal_mem_free",
+        "syna_tcm_buf_alloc",
+        "syna_tcm_buf_copy",
+        "syna_tcm_buf_unlock",
+        "syna_tcm_testing_check_frame_data"
+      ],
+      [
+        "syna_tcm_buf_copy"
+      ]
+    ],
+    "shared": 353,
+    "identical": 122,
+    "different": [
+      "change_tp_state",
+      "display_rotation_show",
+      "edge_long_press_up",
+      "get_fake_sleep",
+      "get_finger_lock_flag",
+      "get_follow_hand_level",
+      "get_one_key",
+      "get_play_game",
+      "get_rotation_limit_level",
+      "get_screen_off_awake",
+      "get_stability_level",
+      "get_tp_report_rate",
+      "ghost_check_area",
+      "ghost_debug_read",
+      "ghost_debug_write",
+      "headset_state_show",
+      "headset_state_store",
+      "init_module",
+      "one_key_report",
+      "point_is_in_limit_area",
+      "point_report_reset",
+      "report_ufp_uevent",
+      "set_display_rotation",
+      "set_fake_sleep",
+      "set_finger_lock_flag",
+      "set_follow_hand_level",
+      "set_gpio_mode",
+      "set_one_key",
+      "set_play_game",
+      "set_rotation_limit_level",
+      "set_screen_off_awake",
+      "set_stability_level",
+      "set_tp_report_rate",
+      "string_change",
+      "suspend_show",
+      "suspend_store",
+      "suspend_tp_need_awake",
+      "syna_cdev_create",
+      "syna_cdev_ioctl_raw_read",
+      "syna_cdev_ioctl_raw_write",
+      "syna_cdev_ioctls",
+      "syna_cdev_open",
+      "syna_cdev_process_reports",
+      "syna_cdev_read",
+      "syna_cdev_release",
+      "syna_cdev_remove",
+      "syna_cdev_write",
+      "syna_charger_notify_call",
+      "syna_dev_connect",
+      "syna_dev_disconnect",
+      "syna_dev_enable_lowpwr_gesture",
+      "syna_dev_enter_normal_sensing",
+      "syna_dev_free_input_events",
+      "syna_dev_helper_work",
+      "syna_dev_probe",
+      "syna_dev_process_touch_report",
+      "syna_dev_process_unexpected_reset",
+      "syna_dev_reflash_startup_work",
+      "syna_dev_remove",
+      "syna_dev_resume",
+      "syna_dev_set_charger_mode",
+      "syna_dev_set_follow_hand_level",
+      "syna_dev_set_sensibility_level",
+      "syna_dev_set_stability_level",
+      "syna_dev_set_tp_report_rate",
+      "syna_dev_set_up_app_fw",
+      "syna_dev_set_up_input_device",
+      "syna_dev_shutdown",
+      "syna_dev_suspend",
+      "syna_mmap",
+      "syna_open",
+      "syna_pal_mem_alloc",
+      "syna_recovery_game_mode_after_reset",
+      "syna_release",
+      "syna_spi_alloc_mem",
+      "syna_spi_power_on",
+      "syna_spi_probe",
+      "syna_spi_read",
+      "syna_spi_remove",
+      "syna_spi_write",
+      "syna_sysfs_fw_update_store",
+      "syna_sysfs_get_delta_show",
+      "syna_sysfs_info_show",
+      "syna_sysfs_irq_en_store",
+      "syna_sysfs_reset_store",
+      "syna_tcm_allocate_device",
+      "syna_tcm_buf_lock",
+      "syna_tcm_check_flash_block",
+      "syna_tcm_clear_command_processing",
+      "syna_tcm_do_fw_update",
+      "syna_tcm_do_fw_update_ex",
+      "syna_tcm_erase_mtp_data",
+      "syna_tcm_get_static_config",
+      "syna_tcm_identify",
+      "syna_tcm_parse_fw_image",
+      "syna_tcm_parse_touch_report",
+      "syna_tcm_preserve_touch_report_config",
+      "syna_tcm_read_cs_data",
+      "syna_tcm_read_flash",
+      "syna_tcm_read_flash_address",
+      "syna_tcm_read_flash_area",
+      "syna_tcm_read_flash_boot_config",
+      "syna_tcm_read_flash_boot_cs_config",
+      "syna_tcm_read_flash_mtp_config",
+      "syna_tcm_read_mtp_data",
+      "syna_tcm_remove_device",
+      "syna_tcm_reset",
+      "syna_tcm_rezero",
+      "syna_tcm_run_production_test",
+      "syna_tcm_send_command",
+      "syna_tcm_set_game_partition_config",
+      "syna_tcm_set_static_config",
+      "syna_tcm_set_touch_report_config",
+      "syna_tcm_set_up_flash_access",
+      "syna_tcm_testing_0001_check_device_id",
+      "syna_tcm_testing_0002_check_config_id",
+      "syna_tcm_testing_0100_check_data",
+      "syna_tcm_testing_build_id",
+      "syna_tcm_testing_check_array_data",
+      "syna_tcm_testing_config_id",
+      "syna_tcm_testing_full_raw",
+      "syna_tcm_testing_noise",
+      "syna_tcm_testing_trx_trx_short",
+      "syna_tcm_update_cs_config",
+      "syna_tcm_update_flash_block",
+      "syna_tcm_update_lockdown_config",
+      "syna_tcm_update_mtp_data",
+      "syna_tcm_v1_detect",
+      "syna_tcm_v1_parse_idinfo",
+      "syna_tcm_v1_read",
+      "syna_tcm_v1_read_message",
+      "syna_tcm_v1_write_message",
+      "syna_tcm_wait_for_report",
+      "syna_tcm_write_flash",
+      "syna_testing_check_config_id_show",
+      "syna_testing_check_dev_id_show",
+      "syna_testing_pt01_show",
+      "syna_testing_pt05_show",
+      "syna_testing_pt05_zte",
+      "syna_testing_pt0a_show",
+      "syna_testing_pt0a_zte",
+      "syna_tpd_register_fw_class",
+      "syna_ts_check_dt",
+      "syna_ts_panel_notifier_callback",
+      "syna_ts_register_for_panel_events",
+      "syna_work_charger_detect_work",
+      "tp_BBAT_test_read",
+      "tp_edge_report_limit_read",
+      "tp_edge_report_limit_write",
+      "tp_fold_state_read",
+      "tp_fold_state_write",
+      "tp_frame_data_read",
+      "tp_frame_data_write",
+      "tp_game_partition_read",
+      "tp_game_partition_write",
+      "tp_ghost_check",
+      "tp_ghost_check_work",
+      "tp_glove_read",
+      "tp_glove_write",
+      "tp_module_info_read",
+      "tp_palm_mode_read",
+      "tp_palm_mode_write",
+      "tp_pen_only_read",
+      "tp_pen_only_write",
+      "tp_sensibility_level_read",
+      "tp_sensibility_level_write",
+      "tp_single_aod_read",
+      "tp_single_aod_write",
+      "tp_single_game_read",
+      "tp_single_game_write",
+      "tp_single_tap_read",
+      "tp_single_tap_write",
+      "tp_smart_cover_read",
+      "tp_smart_cover_write",
+      "tp_test_read",
+      "tp_wake_gesture_read",
+      "tp_wake_gesture_write",
+      "tp_zlog_debug_write",
+      "tpd_goodix_ts_resume",
+      "tpd_goodix_ts_suspend",
+      "tpd_id0_report_work",
+      "tpd_id1_report_work",
+      "tpd_id2_report_work",
+      "tpd_id3_report_work",
+      "tpd_id4_report_work",
+      "tpd_id5_report_work",
+      "tpd_id6_report_work",
+      "tpd_id7_report_work",
+      "tpd_id8_report_work",
+      "tpd_id9_report_work",
+      "tpd_init_tpinfo",
+      "tpd_probe_work_init",
+      "tpd_report_uevent",
+      "tpd_report_work_deinit",
+      "tpd_report_work_init",
+      "tpd_reset_gpio_output",
+      "tpd_resume_work",
+      "tpd_resume_work_deinit",
+      "tpd_resume_work_init",
+      "tpd_set_display_rotation",
+      "tpd_set_follow_hand_level",
+      "tpd_set_frame_data",
+      "tpd_set_play_game",
+      "tpd_set_rotation_limit_level",
+      "tpd_set_sensibility_level",
+      "tpd_set_singleaodgesture",
+      "tpd_set_singlegamegesture",
+      "tpd_set_stability_level",
+      "tpd_set_tp_report_rate",
+      "tpd_suspend_work",
+      "tpd_sysfs_fwimage_show",
+      "tpd_test_cmd_store",
+      "tpd_touch_press",
+      "tpd_touch_release",
+      "tpd_workqueue_deinit",
+      "tpd_workqueue_init",
+      "tpd_zlog_check",
+      "tpd_zlog_record_notify",
+      "tpd_zlog_register",
+      "trim",
+      "uf_touch_report",
+      "ufp_mac_exit",
+      "ufp_mac_init",
+      "zlog_register_work",
+      "zlog_register_work_deinit",
+      "zlog_register_work_init",
+      "zte_touch_deinit",
+      "zte_touch_init",
+      "zte_touch_pdev_unregister",
+      "zte_touch_probe",
+      "zte_touch_remove"
+    ],
+    "selected": {
+      "edge_long_press_up": {
+        "stock_length": 624,
+        "candidate_length": 588,
+        "equal": false
+      },
+      "ghost_check_reset": {
+        "stock_length": 52,
+        "candidate_length": 52,
+        "equal": true
+      },
+      "point_report_reset": {
+        "stock_length": 216,
+        "candidate_length": 200,
+        "equal": false
+      },
+      "tpd_clean_all_event": {
+        "stock_length": 164,
+        "candidate_length": 164,
+        "equal": true
+      },
+      "tpd_touch_press": {
+        "stock_length": 2116,
+        "candidate_length": 2004,
+        "equal": false
+      },
+      "tpd_touch_release": {
+        "stock_length": 1596,
+        "candidate_length": 1344,
+        "equal": false
+      },
+      "tpd_touch_report": {
+        "stock_length": 252,
+        "candidate_length": 252,
+        "equal": true
+      },
+      "ufp_notifier_cb": {
+        "stock_length": 40,
+        "candidate_length": 40,
+        "equal": true
+      },
+      "ufp_report_lcd_state": {
+        "stock_length": 160,
+        "candidate_length": 160,
+        "equal": true
+      }
+    }
+  },
+  "limitations": [
+    "Import versions come from the diagnostic table.",
+    "Raw bytes do not account for relocations or establish behavioral equivalence.",
+    "Callback KCFI prefixes are not a complete layout or call audit.",
+    "SPI, interrupts, firmware, power transitions and latency need review."
+  ]
+}

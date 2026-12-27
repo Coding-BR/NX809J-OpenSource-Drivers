@@ -1,33 +1,19 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* The NX809J clears eleven flags, leaving the byte at 0x5b untouched. */
 void tpd_clean_all_event(void)
 {
-  unk_31008 = 0;
-  dword_3100F = 0;
-  unk_31090 = 0;
-  dword_31097 = 0;
-  dword_3111F = 0;
-  dword_311A7 = 0;
-  unk_31228 = 0;
-  dword_3122F = 0;
-  dword_30F04 = 0;
-  dword_30F8C = 0;
-  dword_31014 = 0;
-  dword_3109C = 0;
-  dword_31124 = 0;
-  dword_311AC = 0;
-  dword_31234 = 0;
-  dword_312BC = 0;
-  dword_31344 = 0;
-  dword_313CC = 0;
-  unk_30EF8 = 0;
-  dword_30EFF = 0;
-  unk_30F80 = 0;
-  dword_30F87 = 0;
-  unk_31118 = 0;
-  unk_311A0 = 0;
-  unk_312B0 = 0;
-  dword_312B7 = 0;
-  unk_31338 = 0;
-  unk_313C0 = 0;
-  dword_3133F = 0;
-  dword_313C7 = 0;
+	for (unsigned int i = 0; i < ARRAY_SIZE(point_report_info); i++) {
+		struct point_info_struct *p = &point_report_info[i];
+
+		p->field_80 = 0;
+		p->reserved_0051[0] = 0;
+		p->reserved_0051[1] = 0;
+		p->field_83 = 0;
+		p->field_84 = 0;
+		for (int j = 0; j < 6; j++)
+			p->reserved_0055[j] = 0;
+		p->ghost_count = 0;
+		p->ghost_active = 0;
+	}
 }
+EXPORT_SYMBOL_GPL(tpd_clean_all_event);

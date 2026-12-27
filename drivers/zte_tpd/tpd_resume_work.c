@@ -6,10 +6,10 @@ void tpd_resume_work(struct work_struct *work)
   __int64 v2; // x0
 
   v0 = tpd_cdev;
-  v1 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3152);
+  v1 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(resume_cb));
   if ( v1 )
   {
-    v2 = *(_QWORD *)(tpd_cdev + 3104);
+    v2 = *(_QWORD *)(tpd_cdev + ZTP_OFFSET(pm_context));
     if ( *((_DWORD *)v1 - 1) != -1066802076 )
       __break(0x8228u);
     v1(v2);

@@ -1,0 +1,40 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock": {
+    "tpd_touch_press": "0x7f055298",
+    "tpd_touch_release": "0x3c3943d1"
+  },
+  "combined_headers": {
+    "tpd_touch_press": {
+      "crc": "0xc55a5eef",
+      "stock_match": false,
+      "records": 576,
+      "type_set_sha256": "03bca910b0203885a3e9f8f4993bcd8f4922936e573993a443c0787dc6526512",
+      "signature": "tpd_touch_press subprogram ( formal_parameter pointer_type { s#input_dev } input , formal_parameter t#u16 x , formal_parameter t#u16 y , formal_parameter t#u16 id , formal_parameter t#u8 touch_major , formal_parameter t#u8 pressure ) -> base_type void"
+    },
+    "tpd_touch_release": {
+      "crc": "0xf215b743",
+      "stock_match": false,
+      "records": 576,
+      "type_set_sha256": "aefbbc97bd8ba661f52810db6e28d871e59b97ac4435239a55ed897e181ec1b9",
+      "signature": "tpd_touch_release subprogram ( formal_parameter pointer_type { s#input_dev } input , formal_parameter t#u16 id ) -> base_type void"
+    }
+  },
+  "input_algorithm": {
+    "tpd_touch_press": {
+      "crc": "0x7f055298",
+      "stock_match": true,
+      "records": 526,
+      "type_set_sha256": "6a2031ebf1ce4f447ce05d0e91255a1b9b0338361b0d3768e29710c92b55356e",
+      "signature": "tpd_touch_press subprogram ( formal_parameter pointer_type { s#input_dev } input , formal_parameter t#u16 x , formal_parameter t#u16 y , formal_parameter t#u16 id , formal_parameter t#u8 touch_major , formal_parameter t#u8 pressure ) -> base_type void"
+    },
+    "tpd_touch_release": {
+      "crc": "0x3c3943d1",
+      "stock_match": true,
+      "records": 526,
+      "type_set_sha256": "95139e443ed0034ea8644fc5cecb13c5c509f3b917fd2bb3a4e48eb7d2a2c96d",
+      "signature": "tpd_touch_release subprogram ( formal_parameter pointer_type { s#input_dev } input , formal_parameter t#u16 id ) -> base_type void"
+    }
+  },
+  "same_signatures": true
+}

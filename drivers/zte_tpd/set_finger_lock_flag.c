@@ -23,7 +23,6 @@ ssize_t set_finger_lock_flag(struct file *file, const char __user *buffer, size_
   else
   {
     v6 = v8;
-    v8 = v8;
     printk(unk_374F7, "set_finger_lock_flag", v6);
     v7 = v8;
     *(_DWORD *)(v4 + 1140) = v8;

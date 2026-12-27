@@ -9,7 +9,7 @@ int tpd_set_rotation_limit_level(struct ztp_device *cdev, int a2)
   __int64 result; // x0
   void *v11; // x0
 
-  v4 = *(_QWORD **)(a1 + 3072);
+  v4 = *(_QWORD **)(a1 + ZTP_OFFSET(syna));
   printk(unk_34878, "tpd_set_rotation_limit_level");
   if ( !v4 )
     return -22;

@@ -1,0 +1,188 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "0ea2558e28c78f9a135b2ca0baafb9331d5fb9513c33a32e1f27ff367e17e72f",
+  "case_count": 8,
+  "passed": 8,
+  "match": true,
+  "slot_count": 10,
+  "stride": 136,
+  "device_access": false,
+  "cases": [
+    {
+      "function": "ghost_check_reset",
+      "pattern": "ones",
+      "expected_reset_bytes": 40,
+      "stock": {
+        "points_sha256": "aac1eed50706b18b1d71f2000f7e6cca4e571737c574dbc224c5f63d259de176",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "aac1eed50706b18b1d71f2000f7e6cca4e571737c574dbc224c5f63d259de176",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "ghost_check_reset",
+      "pattern": "ascending",
+      "expected_reset_bytes": 40,
+      "stock": {
+        "points_sha256": "f4618d7e705b766eb7395a0d7b80335b95040775b5b8c770c03b4f10283de1fa",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "f4618d7e705b766eb7395a0d7b80335b95040775b5b8c770c03b4f10283de1fa",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "ghost_check_reset",
+      "pattern": "per_slot",
+      "expected_reset_bytes": 40,
+      "stock": {
+        "points_sha256": "00f0e6538c302a7ba483a146c639d85f5fcbc55d3d5d12484307a94fac315697",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "00f0e6538c302a7ba483a146c639d85f5fcbc55d3d5d12484307a94fac315697",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "ghost_check_reset",
+      "pattern": "cleared",
+      "expected_reset_bytes": 40,
+      "stock": {
+        "points_sha256": "e5fa86d863f367b89108b44b23ea6b051f772ee32636442cc4dc9f5de35c44d7",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "e5fa86d863f367b89108b44b23ea6b051f772ee32636442cc4dc9f5de35c44d7",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "tpd_clean_all_event",
+      "pattern": "ones",
+      "expected_reset_bytes": 150,
+      "stock": {
+        "points_sha256": "87dd2c0b58ebd07580416839d1fb95fa6b4ea3685366775fe96f2c22c49a720e",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "87dd2c0b58ebd07580416839d1fb95fa6b4ea3685366775fe96f2c22c49a720e",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "tpd_clean_all_event",
+      "pattern": "ascending",
+      "expected_reset_bytes": 150,
+      "stock": {
+        "points_sha256": "3a976dfad4857fa05960e61118468fa80b2d9caba929bcef93e06ecd0d4966e5",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "3a976dfad4857fa05960e61118468fa80b2d9caba929bcef93e06ecd0d4966e5",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "tpd_clean_all_event",
+      "pattern": "per_slot",
+      "expected_reset_bytes": 150,
+      "stock": {
+        "points_sha256": "677704b734a00b173f0ffea4a5ec321bf42e616bbc6444b7387f8d1a8c8ca210",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "677704b734a00b173f0ffea4a5ec321bf42e616bbc6444b7387f8d1a8c8ca210",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    },
+    {
+      "function": "tpd_clean_all_event",
+      "pattern": "cleared",
+      "expected_reset_bytes": 150,
+      "stock": {
+        "points_sha256": "e5fa86d863f367b89108b44b23ea6b051f772ee32636442cc4dc9f5de35c44d7",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "candidate": {
+        "points_sha256": "e5fa86d863f367b89108b44b23ea6b051f772ee32636442cc4dc9f5de35c44d7",
+        "layout_matches": true,
+        "other_fields_preserved": true,
+        "guards_preserved": true,
+        "unexpected_bytes_written": 0,
+        "ok": true
+      },
+      "match": true
+    }
+  ]
+}

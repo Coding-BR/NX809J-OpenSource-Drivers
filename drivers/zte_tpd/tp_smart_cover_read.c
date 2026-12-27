@@ -23,7 +23,7 @@ ssize_t tp_smart_cover_read(struct file *file, char __user *buffer, size_t count
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3200);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(slot_smart_cover_read));
     if ( v10 )
     {
       v11 = tpd_cdev;

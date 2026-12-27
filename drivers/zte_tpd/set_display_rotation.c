@@ -34,7 +34,7 @@ ssize_t set_display_rotation(struct file *file, const char __user *buffer, size_
     v7 = v10;
     *(_DWORD *)(v4 + 16) = v10;
     printk(unk_31DC4, "set_display_rotation", v7);
-    v8 = *(void (__fastcall **)(__int64, __int64))(v4 + 3288);
+    v8 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_display_rotation));
     if ( v8 )
     {
       v9 = v10;

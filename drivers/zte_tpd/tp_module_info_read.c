@@ -25,7 +25,7 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
   if ( !*a4 )
   {
     v7 = tpd_cdev;
-    v9 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3176);
+    v9 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_init_tpinfo));
     memset(v21, 0, 200);
     if ( v9 )
     {
@@ -33,12 +33,12 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
       /* CFI check removed */
       v9(v10);
     }
-    v11 = snprintf((char *)v21, 0xC8u, "TP module: %s(0x%x)\n", (const char *)(v7 + 2952), *(_DWORD *)(v7 + 2884));
+    v11 = snprintf((char *)v21, 0xC8u, "TP module: %s(0x%x)\n", (const char *)(v7 + ZTP_OFFSET(module_name)), *(_DWORD *)(v7 + ZTP_OFFSET(module_id)));
     if ( v11 <= 0xC8 )
     {
       v12 = v11;
-      v13 = snprintf((char *)v21 + v11, 200LL - v11, "IC type : %s\n", (const char *)(v7 + 2912));
-      v14 = *(_DWORD *)(v7 + 2900);
+      v13 = snprintf((char *)v21 + v11, 200LL - v11, "IC type : %s\n", (const char *)(v7 + ZTP_OFFSET(chip_name)));
+      v14 = *(_DWORD *)(v7 + ZTP_OFFSET(i2c_address));
       v15 = v12 + v13;
       if ( v14 )
       {
@@ -46,7 +46,7 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
           goto LABEL_29;
         v15 += snprintf((char *)v21 + v15, 200 - v15, "I2C address: 0x%x\n", v14);
       }
-      v16 = *(_DWORD *)(v7 + 2908);
+      v16 = *(_DWORD *)(v7 + ZTP_OFFSET(spi_number));
       if ( v16 )
       {
         if ( v15 > 0xC8 )
@@ -55,8 +55,8 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
       }
       if ( v15 <= 0xC8 )
       {
-        v17 = snprintf((char *)v21 + v15, 200 - v15, "Firmware version : %d\n", *(_DWORD *)(v7 + 2888));
-        v18 = *(_DWORD *)(v7 + 2892);
+        v17 = snprintf((char *)v21 + v15, 200 - v15, "Firmware version : %d\n", *(_DWORD *)(v7 + ZTP_OFFSET(firmware_version)));
+        v18 = *(_DWORD *)(v7 + ZTP_OFFSET(config_version));
         v19 = v15 + v17;
         if ( v18 )
         {
@@ -64,20 +64,20 @@ ssize_t tp_module_info_read(struct file *file, char __user *buffer, size_t count
             goto LABEL_29;
           v19 += snprintf((char *)v21 + v19, 200 - v19, "Config version:0x%x\n", v18);
         }
-        v20 = *(_DWORD *)(v7 + 2896);
+        v20 = *(_DWORD *)(v7 + ZTP_OFFSET(display_version));
         if ( v20 )
         {
           if ( v19 > 0xC8 )
             goto LABEL_29;
           v19 += snprintf((char *)v21 + v19, 200 - v19, "Display version:0x%x\n", v20);
         }
-        if ( *(_BYTE *)(v7 + 2992) )
+        if ( *(_BYTE *)(v7 + ZTP_OFFSET(chip_hw_version)) )
         {
           if ( v19 > 0xC8 )
             goto LABEL_29;
-          v19 += snprintf((char *)v21 + v19, 200 - v19, "Chip hard version:%s\n", (const char *)(v7 + 2992));
+          v19 += snprintf((char *)v21 + v19, 200 - v19, "Chip hard version:%s\n", (const char *)(v7 + ZTP_OFFSET(chip_hw_version)));
         }
-        if ( !*(_BYTE *)(v7 + 3032) )
+        if ( !*(_BYTE *)(v7 + ZTP_OFFSET(fw_update_status)) )
         {
 LABEL_27:
           result = simple_read_from_buffer(a2, a3, a4, v21, v19);
@@ -85,7 +85,7 @@ LABEL_27:
         }
         if ( v19 <= 0xC8 )
         {
-          v19 += snprintf((char *)v21 + v19, 200 - v19, "fw update status:%s\n", (const char *)(v7 + 3032));
+          v19 += snprintf((char *)v21 + v19, 200 - v19, "fw update status:%s\n", (const char *)(v7 + ZTP_OFFSET(fw_update_status)));
           goto LABEL_27;
         }
       }

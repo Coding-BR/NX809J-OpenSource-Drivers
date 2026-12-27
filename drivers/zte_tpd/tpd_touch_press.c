@@ -1,11 +1,8 @@
-__int64 __fastcall tpd_touch_press(
-        __int64 a1,
-        unsigned int a2,
-        unsigned int a3,
-        unsigned int a4,
-        unsigned int a5,
-        unsigned int a6)
+void tpd_touch_press(struct input_dev *input, u16 x, u16 y, u16 id,
+                     u8 touch_major, u8 pressure)
 {
+  __int64 a1 = (__int64)input;
+  unsigned int a2 = x, a3 = y, a4 = id, a5 = touch_major, a6 = pressure;
   int v6; // w8
   __int64 v7; // x27
   int v8; // w10
@@ -30,7 +27,6 @@ __int64 __fastcall tpd_touch_press(
   unsigned __int64 v31; // x20
   __int64 v32; // x1
   __int64 v33; // x2
-  __int64 v34; // x0
   int v35; // w9
   int v36; // w8
   int v37; // w9
@@ -64,12 +60,15 @@ __int64 __fastcall tpd_touch_press(
   else
     v11 = a2;
   if ( !a1 || (unsigned __int16)a4 >= 0xAu )
-    return printk(unk_3A160, "tpd_touch_press", (unsigned __int16)a4);
+  {
+    printk(unk_3A160, "tpd_touch_press", (unsigned __int16)a4);
+    return;
+  }
   v49 = (unsigned __int16)a4;
   v16 = 136LL * (unsigned __int16)a4;
   v17 = (unsigned int *)((char *)&point_report_info + v16);
   v18 = *((unsigned __int8 *)&point_report_info + v16 + 80);
-  *(_QWORD *)((char *)&point_report_info + v16 + 128) = a1;
+  point_report_info[id].input = input;
   if ( v18 == 1 )
   {
     if ( !*(_BYTE *)(v7 + 37) || (*((_BYTE *)v17 + 89) & 1) != 0 || (*(_DWORD *)(v7 + 16) | 2) == 3 )
@@ -129,9 +128,9 @@ LABEL_125:
               v48 = (unsigned __int16)v10 - v17[13];
             if ( v48 < 21 )
             {
-              result = tpd_touch_release(*((_QWORD *)v17 + 16), a4, 0);
+              tpd_touch_release(((struct point_info_struct *)v17)->input, id);
               *((_BYTE *)v17 + 88) = 0;
-              return result;
+              return;
             }
           }
           else
@@ -168,7 +167,7 @@ LABEL_89:
               point_report_reset(v49);
               printk(unk_37C4E, v49, *v17);
 LABEL_92:
-              tpd_touch_report(a1, *v17, v17[1], a4, a5, a6);
+              tpd_touch_report(input, *v17, v17[1], a4, a5, a6);
               input_event(a1, 0, 0, 0);
               usleep_range_state(1000, 1500, 2);
               if ( (*((_BYTE *)v17 + 83) & 1) != 0 )
@@ -176,14 +175,13 @@ LABEL_92:
 LABEL_93:
                 v32 = v17[3];
                 v33 = v17[4];
-                v34 = a1;
 LABEL_109:
-                result = tpd_touch_report(v34, v32, v33, a4, a5, (unsigned int)v16);
+                tpd_touch_report(input, v32, v33, a4, a5, (unsigned int)v16);
 LABEL_110:
                 *((_BYTE *)v17 + 82) = 0;
                 v17[9] = (unsigned __int16)v11;
                 v17[10] = (unsigned __int16)v10;
-                return result;
+                return;
               }
 LABEL_115:
               *((_BYTE *)v17 + 83) = 1;
@@ -226,7 +224,7 @@ LABEL_114:
               if ( v37 > v36 )
               {
 LABEL_106:
-                result = tpd_touch_report(a1, v11, v10, a4, a5, a6);
+                tpd_touch_report(input, v11, v10, a4, a5, a6);
                 *((_BYTE *)v17 + 87) = 0;
               }
               goto LABEL_110;
@@ -249,7 +247,6 @@ LABEL_106:
           if ( (*((_BYTE *)v17 + 83) & 1) != 0 )
           {
 LABEL_108:
-            v34 = a1;
             v32 = v11;
             v33 = v10;
             goto LABEL_109;
@@ -372,7 +369,7 @@ LABEL_75:
       v17[1] = (unsigned __int16)v10;
       *((_BYTE *)v17 + 9) = a6;
       *((_BYTE *)v17 + 81) = 1;
-      return result;
+      return;
     }
     goto LABEL_114;
   }
@@ -388,16 +385,16 @@ LABEL_62:
     *((_QWORD *)v17 + 14) = jiffies;
     result = printk(unk_3A806, v49, (unsigned __int16)v11);
   }
-  if ( (byte_30EFB & 1) == 0
-    && (byte_30F83 & 1) == 0
-    && (byte_3100B & 1) == 0
-    && (byte_31093 & 1) == 0
-    && (byte_3111B & 1) == 0
-    && (byte_311A3 & 1) == 0
-    && (byte_3122B & 1) == 0
-    && (byte_312B3 & 1) == 0
-    && (byte_3133B & 1) == 0
-    && byte_313C3 != 1 )
+  if ( (point_report_info[0].field_83 & 1) == 0
+    && (point_report_info[1].field_83 & 1) == 0
+    && (point_report_info[2].field_83 & 1) == 0
+    && (point_report_info[3].field_83 & 1) == 0
+    && (point_report_info[4].field_83 & 1) == 0
+    && (point_report_info[5].field_83 & 1) == 0
+    && (point_report_info[6].field_83 & 1) == 0
+    && (point_report_info[7].field_83 & 1) == 0
+    && (point_report_info[8].field_83 & 1) == 0
+    && point_report_info[9].field_83 != 1 )
   {
     goto LABEL_78;
   }
@@ -417,5 +414,6 @@ LABEL_79:
     v29 = (unsigned __int16)v10 - v17[1];
   if ( v29 >= 101 )
     goto LABEL_86;
-  return result;
+  return;
 }
+EXPORT_SYMBOL_GPL(tpd_touch_press);

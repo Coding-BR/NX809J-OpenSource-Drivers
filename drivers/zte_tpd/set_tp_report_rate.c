@@ -23,7 +23,7 @@ ssize_t set_tp_report_rate(struct file *file, const char __user *buffer, size_t 
   else
   {
     printk(unk_374F7, "set_tp_report_rate", v8);
-    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + 3416);
+    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_tp_report_rate));
     if ( v6 )
     {
       v7 = v8;

@@ -1,14 +1,10 @@
-int syna_dev_set_charger_mode(struct syna_tcm *tcm, int value,
-                              unsigned int delay_ms)
+// SPDX-License-Identifier: GPL-2.0-only
+int syna_dev_set_charger_mode(struct syna_tcm *tcm, int value, unsigned int delay_ms)
 {
-  _QWORD *a1 = (_QWORD *)tcm;
-  unsigned int a2 = (unsigned int)value;
-  unsigned int a3 = delay_ms;
-  int v6; // w0
+	int ret;
 
-  printk(unk_35F27, "syna_dev_set_charger_mode", a2);
-  if ( !a1 )
-    return -22;
-  v6 = syna_tcm_set_dynamic_config(*a1, 7, a2, a3);
-  return v6 & (unsigned int)(v6 >> 31);
+	if (!tcm)
+		return -EINVAL;
+	ret = syna_tcm_set_dynamic_config(tcm->tcm_dev, 7, value, delay_ms);
+	return ret < 0 ? ret : 0;
 }

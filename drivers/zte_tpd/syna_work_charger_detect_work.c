@@ -1,62 +1,64 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/power_supply.h>
+
+/* Observe the battery. The touch controller needs charging-noise compensation. */
+static bool syna_charger_connected(void)
+{
+	struct power_supply *battery;
+	union power_supply_propval value = {};
+	int ret;
+
+	battery = power_supply_get_by_name("battery");
+	if (!battery)
+		return false;
+	ret = power_supply_get_property(battery, POWER_SUPPLY_PROP_STATUS, &value);
+	power_supply_put(battery);
+	return !ret && (value.intval == POWER_SUPPLY_STATUS_CHARGING ||
+			value.intval == POWER_SUPPLY_STATUS_FULL);
+}
+
 void syna_work_charger_detect_work(struct work_struct *work)
 {
-  __int64 result = (__int64)work;
-  _QWORD *v3; // x19
-  __int64 v4; // x9
-  __int64 v5; // x23
-  unsigned int v6; // w20
-  __int64 v7; // x0
-  void (*v8)(void); // x8
-  int v9; // w8
-  char v10; // w8
+	struct syna_tcm *tcm = container_of(to_delayed_work(work),
+					    struct syna_tcm, charger_work);
+	bool connected = syna_charger_connected();
+	unsigned int delay;
 
-  v3 = (_QWORD *)(result - 1568);
-  _ReadStatusReg(SP_EL0);
-  if ( result == 1568 )
-    goto LABEL_2;
-  v4 = *(_QWORD *)(result - 944);
-  if ( *(_DWORD *)(v4 + 184) && (*(_BYTE *)(v4 + 188) & 1) != 0 )
-  {
-    v5 = result;
-    v6 = 0;
-  }
-  else
-  {
-    v6 = *(_DWORD *)(*v3 + 524LL);
-    v5 = result;
-  }
-  printk(unk_35219, "syna_work_charger_detect_work");
-  v7 = syna_get_charger_status_batt_psy;
-  if ( syna_get_charger_status_batt_psy
-    || (v7 = power_supply_get_by_name("battery"), (syna_get_charger_status_batt_psy = v7) != 0) )
-  {
-    v8 = *(void (**)(void))(*(_QWORD *)v7 + 40LL);
-    if ( *((_DWORD *)v8 - 1) != -392622893 )
-      __break(0x8228u);
-    v8();
-    result = printk(unk_3A676, "syna_get_charger_status", 0);
-    syna_usb_detect_flag = 0;
-  }
-  else
-  {
-    result = printk(unk_3A676, "syna_get_charger_status", 0);
-    syna_usb_detect_flag = 0;
-  }
-  v9 = *(_DWORD *)(v5 - 164);
-  if ( v9 == 1 && (syna_work_charger_detect_work_status & 1) != 0 )
-  {
-    result = syna_dev_set_charger_mode((struct syna_tcm *)v3, 0, v6);
-LABEL_16:
-    syna_work_charger_detect_work_status = 0;
-    goto LABEL_2;
-  }
-  if ( v9 == 1 )
-    v10 = 0;
-  else
-    v10 = syna_work_charger_detect_work_status;
-  if ( (v10 & 1) != 0 )
-    goto LABEL_16;
-LABEL_2:
-  _ReadStatusReg(SP_EL0);
-  return;
+	WRITE_ONCE(syna_usb_detect_flag, connected);
+	if (connected == syna_work_charger_detect_work_status)
+		return;
+	if (tcm->pm_resume_wait_bypass == 1) {
+		delay = tcm->hw_if->irq_id && tcm->hw_if->irq_enabled ?
+			0 : tcm->tcm_dev->command_delay_ms;
+		syna_dev_set_charger_mode(tcm, connected, delay);
+	}
+	syna_work_charger_detect_work_status = connected;
+}
+
+void syna_charger_start(struct syna_tcm *tcm)
+{
+	if (tcm->charger_queue)
+		return;
+	tcm->charger_queue = alloc_ordered_workqueue("syna_charger_detect", WQ_MEM_RECLAIM);
+	if (!tcm->charger_queue)
+		return;
+	WRITE_ONCE(syna_usb_detect_flag, syna_charger_connected());
+	INIT_DELAYED_WORK(&tcm->charger_work, syna_work_charger_detect_work);
+	tcm->charger_notifier.notifier_call = syna_charger_notify_call;
+	if (power_supply_reg_notifier(&tcm->charger_notifier)) {
+		destroy_workqueue(tcm->charger_queue);
+		tcm->charger_queue = NULL;
+	}
+}
+
+void syna_charger_stop(struct syna_tcm *tcm)
+{
+	if (!tcm->charger_queue)
+		return;
+	power_supply_unreg_notifier(&tcm->charger_notifier);
+	cancel_delayed_work_sync(&tcm->charger_work);
+	destroy_workqueue(tcm->charger_queue);
+	tcm->charger_queue = NULL;
+	syna_work_charger_detect_work_status = false;
+	WRITE_ONCE(syna_usb_detect_flag, false);
 }

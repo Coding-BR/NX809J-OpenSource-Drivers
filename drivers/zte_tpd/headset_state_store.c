@@ -32,9 +32,8 @@ ssize_t headset_state_store(struct file *file, const char __user *buffer, size_t
   else
   {
     v7 = v10;
-    v10 = v10;
     printk(unk_31DA7, "headset_state_store", v7);
-    v8 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + 3256);
+    v8 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(slot_headset_write));
     if ( v8 )
     {
       v9 = v10;

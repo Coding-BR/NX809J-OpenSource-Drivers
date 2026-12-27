@@ -28,3 +28,8 @@ ccflags-y := -ffile-prefix-map=$(src)=/zte_tpd \
 	-Wno-incompatible-library-redeclaration -Wno-return-type \
 	-Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-label \
 	-Wframe-larger-than=8192
+ccflags-y += -I$(src)/include -DCONFIG_QCOM_PANEL_EVENT_NOTIFIER=1
+
+# Keep the two public touch callbacks independent of the SPI and panel drivers.
+CFLAGS_tpd_touch_press.o += -DZTE_TPD_INPUT_ALGORITHM
+CFLAGS_tpd_touch_release.o += -DZTE_TPD_INPUT_ALGORITHM

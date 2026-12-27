@@ -1,11 +1,7 @@
-void ufp_report_lcd_state_delayed_work(unsigned int a1)
+// SPDX-License-Identifier: GPL-2.0-only
+void ufp_report_lcd_state_delayed_work(unsigned int delay_ms)
 {
-  __int64 v0; // x20
-  __int64 v1; // x19
-  __int64 v2; // x0
+	struct ztp_device *ztp = (struct ztp_device *)tpd_cdev;
 
-  v0 = tpd_cdev;
-  v1 = *(_QWORD *)(tpd_cdev + 1200);
-  v2 = msecs_to_jiffies(a1);
-  mod_delayed_work_on(32, v1, v0 + 2528, v2);
+	mod_delayed_work(ztp->control_queue, &ztp->lcd_work, msecs_to_jiffies(delay_ms));
 }

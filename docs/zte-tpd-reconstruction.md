@@ -1,0 +1,82 @@
+# zte_tpd · NX809J · Android 16 · Linux 6.12.23
+
+[Português](#português) · [English](#english) · [Código / Code](../drivers/zte_tpd/) · [Fontes / Sources](../references/nx809j-zte-tpd/SOURCE.md) · [Auditoria / Audit](../validation/zte-tpd-trial.json)
+
+## Português
+
+**Parcial, sem autorização de instalação.** O [registro de leitura](../references/nx809j-zte-tpd/device.json) identificou o módulo original ativo no telefone. O SHA-256 do arquivo instalado e o Build ID do módulo em execução coincidem com a referência usada nos testes. Não houve instalação, assinatura do candidato, escrita em partição ou reinicialização. O candidato não deve ser usado no aparelho neste estágio.
+
+### O que estava errado
+
+1. **Memória do dispositivo.** A reconstrução misturava duas versões da estrutura central. Alocava 3.664 bytes mesmo acessando campos até o deslocamento 0x1000. A versão corrigida aloca 4.104 bytes e verifica tamanho e posições na compilação. O mutex de relatório saiu da região dos contadores ZLOG, de 0xad8 para 0xc90. O ponteiro Synaptics saiu de 0xc00 para 0xdb8. O [mapa intermediário](../references/nx809j-zte-tpd/layout-migration.json) documenta a conferência de 172 acessos e 38 atribuições de callbacks. Os identificadores de tipo KCFI dessas 38 funções coincidem com os do original.
+2. **Dez contatos.** A limpeza escrevia em variáveis separadas dos registros reais. A entrega adiada da liberação usava dez ponteiros independentes inicialmente nulos. Agora as duas rotinas de limpeza e as dez de liberação usam a mesma tabela. Cada registro tem 136 bytes e guarda o dispositivo de entrada em 0x80. Uma liberação com índice inválido retorna sem acessar a tabela. Esse tratamento defensivo difere do caminho de interrupção do original.
+3. **Versões dos símbolos.** As cinco funções públicas voltaram a ser exportadas. O [ensaio com os mesmos fontes](../validation/zte-tpd-type-trace.json) isolou os dois CRCs pendentes. As definições de SPI, painel e outros subsistemas tornavam tipos adicionais visíveis ao compilador do algoritmo de toque. As assinaturas textuais permaneceram iguais e o número de registros de tipos por função caiu de 576 para 526. O Kbuild gerou os CRCs das exportações a partir de DWARF. Retiramos os cinco símbolos próprios da tabela de entrada.
+4. **Carregamento.** O código antigo chamava um ponteiro de função sem os argumentos esperados e sempre gravava zero. O observador agora consulta o estado da bateria pela API do Linux. Quando a bateria está carregando ou cheia, o touchscreen ativa a compensação de ruído. A alteração não controla potência de carga. A implementação libera a referência e desfaz o registro antes de destruir a fila. O candidato usa [três importações adicionais](../references/nx809j-zte-tpd/power-imports.json). Seus CRCs apareceram em seis, seis e três módulos, respectivamente para leitura, liberação e remoção de notificações.
+5. **Inicialização e encerramento.** O código usa inicialização do kernel para mutexes, trabalhos e temporizadores. A falha de criação da segunda fila agora libera a primeira. As rotinas de encerramento cancelam os trabalhos antes de destruir as filas. A integração completa com o ciclo de vida físico ainda requer revisão.
+
+| Exportação | CRC gerado e original | Classe |
+|---|---|---|
+| `tpd_touch_press` | `0x7f055298` | GPL |
+| `tpd_touch_release` | `0x3c3943d1` | GPL |
+| `tpd_clean_all_event` | `0xd272d446` | GPL |
+| `ufp_notifier_cb` | `0xc10db7d3` | comum / ordinary |
+| `ufp_report_lcd_state` | `0xd272d446` | comum / ordinary |
+
+### Testes e limitações
+
+| Ensaio ARM64 | Resultado | O que foi observado |
+|---|---:|---|
+| [Limpeza](../validation/zte-tpd-resets.json) | 8/8 | [Antes, 0/8](../validation/zte-tpd-resets-before.json). Compara escritas, campos preservados e limites da tabela. |
+| [Liberação adiada](../validation/zte-tpd-workers.json) | 10/10 | [Antes, 0/10](../validation/zte-tpd-workers-before.json). Confere índice e ponteiro para cada contato. |
+| [Toque na borda](../validation/zte-tpd-edge.json) | 200/200 | Inclui 180 pares, o último dedo e a ausência de contato. Confere trava, eventos, sincronização e estado final. |
+| [Sequências](../validation/zte-tpd-gestures.json) | 281/281 | Compara eventos e memória após cada passo. Inclui arraste, bordas, cantos, quatro rotações, dois dedos e dez dedos. A pressão é um caso sintético. |
+| [Observador de carga](../validation/zte-tpd-charger.json) | 182/182 | Só o candidato, com um modelo de comportamento. Inclui 168 combinações de estado e 14 verificações de registro, falha e encerramento. |
+| [Filas de trabalho](../validation/zte-tpd-queues.json) | 3/3 | Só o candidato. Simula falhas nas duas alocações e verifica as 16 funções agendadas, cancelamento e encerramento repetido. |
+
+As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. As outras 185 verificações são exclusivas do candidato. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos usam duas versões anteriores distintas, identificadas por hash.
+
+### O que ainda impede a instalação
+
+- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **609 diagnósticos em 82 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
+- Entre 353 nomes únicos compartilhados, 122 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
+- As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
+- A prioridade seguinte é conferir as declarações de funções e os tipos de ponteiros em `syna_dev_probe`, SPI, interrupções e leitura dos pacotes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
+
+### Fila de revisão / Review queue
+
+[Lista completa por arquivo e linha / Complete file and line list](../validation/zte-tpd-strict.json)
+
+| Arquivo / File | Diagnósticos / Diagnostics |
+|---|---:|
+| [syna_spi_probe.c](../drivers/zte_tpd/syna_spi_probe.c) | 117 |
+| [syna_cdev_ioctls.c](../drivers/zte_tpd/syna_cdev_ioctls.c) | 42 |
+| [syna_tcm_v1_read_message.c](../drivers/zte_tpd/syna_tcm_v1_read_message.c) | 36 |
+| [syna_dev_probe.c](../drivers/zte_tpd/syna_dev_probe.c) | 30 |
+| [syna_cdev_process_reports.c](../drivers/zte_tpd/syna_cdev_process_reports.c) | 19 |
+| [syna_tcm_read_flash_area.c](../drivers/zte_tpd/syna_tcm_read_flash_area.c) | 18 |
+| [syna_tcm_update_flash_block.c](../drivers/zte_tpd/syna_tcm_update_flash_block.c) | 16 |
+| [syna_tcm_read_flash_boot_cs_config.c](../drivers/zte_tpd/syna_tcm_read_flash_boot_cs_config.c) | 15 |
+
+## English
+
+**Partial reconstruction. The original touchscreen module remains live.** Its running Build ID and installed file hash match the test reference. The candidate is unsigned and has not been installed. There were no partition writes or reboots.
+
+The old 3,664-byte allocation mixed two device layouts. The corrected 4,104-byte layout separates the report mutex from ZLOG counters and moves the Synaptics pointer away from the probe status. Both resets and all ten delayed callbacks now use the actual 136-byte contact records. An invalid release ID returns early. Separating the input algorithm from unrelated driver headers resolved both remaining generated export CRCs without supplying export versions. All five export classes, CRCs and type prefixes match. The 38 registered callback prefixes also match.
+
+The new battery observer uses Linux power supply APIs for a balanced reference and notification cleanup. The marker tracks charging and full states for touch noise compensation. It does not change charging power. Three additional imported versions were checked against other device modules. The workqueue setup now handles allocation failure and teardown cancels pending work.
+
+The first four suites compare both ARM64 modules in 499 cases. Two candidate-only suites check 182 battery observer cases and three workqueue lifecycles. These are simulated checks. They cannot establish hardware latency, stability or compatibility. The diagnostic build uses a partial symbol table. BTF is unavailable and vermagic prefixes differ. Of 353 shared unique function names, 122 have equal raw bytes before relocation. This is not a completion percentage.
+
+The stricter build still reports **609 diagnostics in 82 files**. Next steps include fixing the Synaptics types, SPI and IRQ handlers, packet parsing, placeholder data, concurrency and power transitions. Keep the original installed.
+
+## Reprodução / Reproduction
+
+Use a prepared NX809J ARM64 kernel tree, Android Clang, kmod, Python 3.12, pyelftools 0.33 and Unicorn 2.1.2. Set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS` (diagnostic table), `STOCK` (original zte_tpd.ko), `MODDIR` (collected modules) and `OUT` (a new path). The last check is expected to exit with a failure while issues remain. The scripts do not access a device.
+
+```bash
+export TEST_PYTHON=python3.12
+"$TEST_PYTHON" tools/verify_zte_tpd_imports.py --modules "$MODDIR"
+bash tools/build_zte_tpd_partial.sh
+"$TEST_PYTHON" tools/trace_zte_tpd_types.py --stock "$STOCK" --build "$OUT" --out "$OUT-types"
+"$TEST_PYTHON" tools/check_zte_tpd_strict.py --build "$OUT" --out "$OUT-strict"
+```

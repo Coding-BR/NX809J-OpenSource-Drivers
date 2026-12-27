@@ -6,7 +6,6 @@ int syna_dev_set_up_app_fw(struct syna_tcm *tcm)
   unsigned int v3; // w20
   __int64 v4; // x2
   unsigned int app_info; // w0
-  __int64 v6; // x2
   void *v8; // x8
   unsigned int v9; // w19
 
@@ -32,7 +31,7 @@ int syna_dev_set_up_app_fw(struct syna_tcm *tcm)
     v8 = unk_3298B;
 LABEL_16:
     v9 = app_info;
-    printk(v8, "syna_dev_set_up_app_fw", v6);
+    printk("%s", (const char *)v8);
     return v9;
   }
   app_info = syna_tcm_preserve_touch_report_config((struct tcm_dev *)v2, v3);

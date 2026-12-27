@@ -29,7 +29,7 @@ void tpd_report_uevent(unsigned char value)
     v4 = "single_tap=true";
   }
   v6[0] = v4;
-  kobject_uevent_env(*(_QWORD *)(v3 + 3096) + 16LL, 2, v6);
+  kobject_uevent_env(*(_QWORD *)(v3 + ZTP_OFFSET(touch_pdev)) + 16LL, 2, v6);
 LABEL_9:
   _ReadStatusReg(SP_EL0);
 }

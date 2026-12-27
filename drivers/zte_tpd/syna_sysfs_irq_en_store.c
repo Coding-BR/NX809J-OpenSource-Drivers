@@ -8,10 +8,8 @@ ssize_t syna_sysfs_irq_en_store(struct kobject *kobj,
   __int64 v5; // x9
   __int64 v6; // x20
   __int64 v7; // x21
-  __int64 v8; // x2
   __int64 (*v9)(void); // x8
   int v10; // w0
-  __int64 v11; // x2
   int v12; // w20
   void *v13; // x0
   int v14; // w0
@@ -34,12 +32,12 @@ ssize_t syna_sysfs_irq_en_store(struct kobject *kobj,
     }
     if ( (*(_BYTE *)(v6 + 1410) & 1) == 0 )
     {
-      printk(unk_35C01, "syna_sysfs_irq_en_store", v8);
+      printk("%s", (const char *)unk_35C01);
       goto LABEL_19;
     }
     if ( *(_DWORD *)(v6 + 1404) == 3 )
     {
-      printk(unk_382A7, "syna_sysfs_irq_en_store", v8);
+      printk("%s", unk_382A7);
     }
     else if ( v16 == 1 )
     {
@@ -67,7 +65,7 @@ ssize_t syna_sysfs_irq_en_store(struct kobject *kobj,
         v12 = v10;
         v13 = unk_33001;
 LABEL_24:
-        printk(v13, "syna_sysfs_irq_en_store", v11);
+        printk("%s", (const char *)v13);
         goto LABEL_18;
       }
     }

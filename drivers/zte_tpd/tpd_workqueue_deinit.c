@@ -1,15 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-only
 void tpd_workqueue_deinit(void)
 {
-  __int64 v3; // x21
-  __int64 v6; // x20
+	struct ztp_device *ztp = (struct ztp_device *)tpd_cdev;
 
-  v3 = tpd_cdev;
-  printk(unk_322AA, "tpd_workqueue_deinit");
-  tpd_report_work_deinit();
-  tpd_resume_work_deinit();
-  v6 = tpd_cdev;
-  printk(unk_322AA, "tpd_probe_work_deinit");
-  cancel_delayed_work_sync(v6 + 2256);
-  zlog_register_work_deinit();
-  cancel_delayed_work_sync(v3 + 2360);
+	if (!ztp->control_queue)
+		return;
+	cancel_delayed_work_sync(&ztp->probe_work);
+	tpd_resume_work_deinit();
+	tpd_report_work_deinit();
+	cancel_delayed_work_sync(&ztp->ghost_work);
+	zlog_register_work_deinit();
+	destroy_workqueue(ztp->report_queue);
+	ztp->report_queue = NULL;
+	destroy_workqueue(ztp->control_queue);
+	ztp->control_queue = NULL;
 }

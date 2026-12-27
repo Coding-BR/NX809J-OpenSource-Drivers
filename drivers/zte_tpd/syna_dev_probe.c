@@ -191,9 +191,9 @@ LABEL_22:
   syna_ts_register_for_panel_events(v12);
   printk(unk_393AC, "tpd_resume_suspend_register", v36);
   v37 = tpd_cdev;
-  *(_QWORD *)(tpd_cdev + 3152) = tpd_goodix_ts_resume;
-  *(_QWORD *)(v37 + 3104) = v12;
-  *(_QWORD *)(v37 + 3160) = tpd_goodix_ts_suspend;
+  *(_QWORD *)(tpd_cdev + ZTP_OFFSET(resume_cb)) = tpd_goodix_ts_resume;
+  *(_QWORD *)(v37 + ZTP_OFFSET(pm_context)) = v12;
+  *(_QWORD *)(v37 + ZTP_OFFSET(suspend_cb)) = tpd_goodix_ts_suspend;
   *(_DWORD *)(v12 + 1368) = 0;
   _init_swait_queue_head(v12 + 1376, "&x->wait", &init_completion___key_1);
   *(_BYTE *)(v12 + 1400) = 0;

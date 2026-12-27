@@ -23,7 +23,7 @@ ssize_t get_one_key(struct file *file, char __user *buffer, size_t count, loff_t
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3384);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_get_one_key));
     if ( v10 )
     {
       v11 = tpd_cdev;

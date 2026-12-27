@@ -9,8 +9,6 @@ ssize_t tp_BBAT_test_read(struct file *file, char __user *buffer, size_t count, 
   __int64 v5; // x8
   __int64 (*v9)(void); // x8
   int v10; // w0
-  __int64 v11; // x1
-  __int64 v12; // x2
   int v13; // w3
   int v14; // w0
   int v15; // w22
@@ -25,7 +23,7 @@ ssize_t tp_BBAT_test_read(struct file *file, char __user *buffer, size_t count, 
   *(_QWORD *)s = 0;
   if ( !v5 )
   {
-    v9 = *(__int64 (**)(void))(tpd_cdev + 3632);
+    v9 = *(__int64 (**)(void))(tpd_cdev + ZTP_OFFSET(slot_bbat_read));
     if ( v9 )
     {
       /* CFI check removed */
@@ -33,7 +31,7 @@ ssize_t tp_BBAT_test_read(struct file *file, char __user *buffer, size_t count, 
       if ( v10 )
       {
         v15 = v10;
-        printk(unk_3CAA2, v11, v12);
+        printk("%s", (const char *)unk_3CAA2);
         v13 = v15;
       }
       else

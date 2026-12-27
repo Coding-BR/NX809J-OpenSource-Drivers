@@ -4,7 +4,6 @@ void syna_dev_free_input_events(struct syna_tcm *tcm)
   __int64 v1; // x20
   __int64 v2; // x19
   unsigned int i; // w21
-  int v4; // w8
 
   v1 = *(_QWORD *)(result + 944);
   if ( v1 )
@@ -15,7 +14,7 @@ void syna_dev_free_input_events(struct syna_tcm *tcm)
     {
       input_event(v1, 3, 47, i);
       input_mt_report_slot_state(v1, 0, 0);
-      tpd_touch_release(v1, i, v4);
+      tpd_touch_release((struct input_dev *)v1, i);
       one_key_report(0, -1, -1, i);
     }
     input_event(v1, 1, 330, 0);

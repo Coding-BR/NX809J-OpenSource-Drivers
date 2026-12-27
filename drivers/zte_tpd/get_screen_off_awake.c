@@ -23,7 +23,7 @@ ssize_t get_screen_off_awake(struct file *file, char __user *buffer, size_t coun
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3616);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_get_screen_off_awake));
     if ( v10 )
     {
       v11 = tpd_cdev;

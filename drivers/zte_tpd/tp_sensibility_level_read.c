@@ -23,7 +23,7 @@ ssize_t tp_sensibility_level_read(struct file *file, char __user *buffer, size_t
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3496);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_get_sensibility_level));
     if ( v10 )
     {
       v11 = tpd_cdev;

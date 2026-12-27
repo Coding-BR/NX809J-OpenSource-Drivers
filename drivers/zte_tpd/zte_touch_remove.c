@@ -1,5 +1,3 @@
-extern void zte_touch_deinit(void);
-
 void zte_touch_remove(struct platform_device *pdev)
 {
 	(void)pdev;

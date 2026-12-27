@@ -3,7 +3,7 @@ int tpd_enable_wakegesture(struct ztp_device *cdev, int a2)
   unsigned long a1 = (unsigned long)cdev;
   __int64 v3; // x8
 
-  v3 = *(_QWORD *)(a1 + 3072);
+  v3 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
   if ( *(_DWORD *)(v3 + 1404) == 1 )
   {
     *(_DWORD *)(v3 + 1476) = a2;

@@ -20,6 +20,8 @@ int ufp_mac_init(void)
 	struct workqueue_struct *wq;
 
 	wq = alloc_workqueue("%s", 0x6000a, 1, "single_tap_cancel");
+	if (!wq)
+		return -ENOMEM;
 	barrier_data(ops_base);
 	WRITE_ONCE(layout->work_data, 0xfffffffe00000UL);
 	barrier_data(work_entry);
@@ -49,7 +51,7 @@ int ufp_mac_init(void)
 	lock_name = NULL;
 #endif
 	WRITE_ONCE(layout->work_func, work_fn);
-	init_timer_key(timer, timer_fn, timer_flags, lock_key, lock_name);
+	init_timer_key(timer, timer_fn, timer_flags, lock_name, lock_key);
 	*(int *)ops_base = 0;
 	wakeup_source_add(&tp_wakeup);
 	init_completion(&ufp_tp_ops.gesture_complete);

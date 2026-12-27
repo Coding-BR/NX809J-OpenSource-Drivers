@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-2.0-only
+# Diagnostic build only. Never load, package, sign or install this partial driver.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+: "${KERNEL_SOURCE:?Set KERNEL_SOURCE}" "${KERNEL_OUT:?Set KERNEL_OUT}"
+: "${STOCK:?Set STOCK to the original zte_tpd.ko}"
+: "${SYMVERS:?Set SYMVERS to the diagnostic symbol table}"
+: "${OUT:?Set OUT to a new directory}"
+: "${TEST_PYTHON:=python3}"
+[[ ! -e "$OUT" ]] || { echo "OUT already exists" >&2; exit 1; }
+[[ -r "$STOCK" && -r "$SYMVERS" ]] || { echo "Missing module or symbol table" >&2; exit 1; }
+mkdir -p "$OUT/module/include/linux/soc/qcom"
+OUT=$(cd "$OUT" && pwd)
+cp "$ROOT/drivers/zte_tpd/"*.{c,h} "$ROOT/drivers/zte_tpd/Makefile" "$OUT/module/"
+cp "$ROOT/drivers/panel_event_notifier/panel_event_notifier.h" "$OUT/module/include/linux/soc/qcom/"
+# Restore the owners observed on the phone. Do not supply this driver's exports.
+awk 'BEGIN { FS=OFS="\t" }
+     $2 ~ /^(tpd_clean_all_event|tpd_touch_press|tpd_touch_release|ufp_report_lcd_state|ufp_notifier_cb)$/ { next }
+     $2 == "zte_get_boot_mode" { $3="kmparam" }
+     $2 ~ /^panel_event_notifier_(un)?register$/ { $3="panel_event_notifier" }
+     $2 ~ /^zlog_(register_client|client_record|client_notify)$/ { $3="zlog_common" }
+     $2 ~ /^power_supply_(unreg_notifier|reg_notifier|get_property|get_by_name|put)$/ { $4="EXPORT_SYMBOL_GPL" }
+     { print }' "$SYMVERS" > "$OUT/resolved.symvers"
+make -j"${JOBS:-8}" -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
+  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
+  KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo/drivers/input/touchscreen/zte -fdebug-prefix-map=$OUT/module=../soc-repo/drivers/input/touchscreen/zte" \
+  KBUILD_EXTRA_SYMBOLS="$OUT/resolved.symvers" modules 2>&1 | tee "$OUT/build.log"
+for suite in resets workers edge gestures charger queues; do
+  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_$suite.py" --stock "$STOCK" \
+    --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-$suite.json"
+done
+"$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
+echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

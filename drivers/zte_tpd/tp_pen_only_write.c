@@ -32,10 +32,9 @@ ssize_t tp_pen_only_write(struct file *file, const char __user *buffer, size_t c
   else
   {
     v7 = v10;
-    v10 = v10;
     *(_BYTE *)(v4 + 1089) = v7;
     printk(unk_3CFF8, "tp_pen_only_write", v7);
-    v8 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + 3536);
+    v8 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(slot_pen_only_write));
     if ( v8 )
     {
       v9 = v10;

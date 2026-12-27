@@ -23,7 +23,7 @@ ssize_t tp_wake_gesture_read(struct file *file, char __user *buffer, size_t coun
   if ( !v5 )
   {
     v8 = (unsigned int *)tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + 3184);
+    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(cb_get_wakegesture));
     if ( v10 )
     {
       v11 = tpd_cdev;

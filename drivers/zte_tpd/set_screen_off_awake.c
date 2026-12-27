@@ -24,9 +24,8 @@ ssize_t set_screen_off_awake(struct file *file, const char __user *buffer, size_
   else
   {
     v6 = v9;
-    v9 = v9;
     printk(unk_374F7, "set_screen_off_awake", v6);
-    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + 3624);
+    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(cb_set_screen_off_awake));
     if ( v7 )
     {
       v8 = v9;

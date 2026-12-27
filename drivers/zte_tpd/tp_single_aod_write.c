@@ -29,7 +29,7 @@ ssize_t tp_single_aod_write(struct file *file, const char __user *buffer, size_t
       v6 = 0;
     v9 = v6;
     printk(unk_374F7, "tp_single_aod_write", v6);
-    v7 = *(void (__fastcall **)(__int64, __int64))(v4 + 3352);
+    v7 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_singleaodgesture));
     if ( v7 )
     {
       v8 = v9;

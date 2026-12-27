@@ -253,6 +253,8 @@ def render(data):
         if name == "zte_power_supply":
             link = "[zte_power_supply](../variants/u30-reference/zte_power_supply/)"
             candidate = "[Ensaio físico / Physical trial](../docs/zte-power-supply-device-trial.md)"
+        if name == "zte_tpd":
+            candidate = "[Parcial, testes offline / Partial, offline tests](../docs/zte-tpd-reconstruction.md)"
         if name == "zte_led":
             candidate = "[Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md)"
         if led_match and state == "Live":

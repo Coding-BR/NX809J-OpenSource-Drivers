@@ -1,13 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0-only
 void ghost_check_reset(void)
 {
-  dword_30F04 = 0;
-  dword_30F8C = 0;
-  dword_31014 = 0;
-  dword_3109C = 0;
-  dword_31124 = 0;
-  dword_311AC = 0;
-  dword_31234 = 0;
-  dword_312BC = 0;
-  dword_31344 = 0;
-  dword_313CC = 0;
+	for (unsigned int i = 0; i < ARRAY_SIZE(point_report_info); i++) {
+		point_report_info[i].ghost_count = 0;
+		point_report_info[i].ghost_active = 0;
+	}
 }

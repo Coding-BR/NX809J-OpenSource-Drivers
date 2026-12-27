@@ -23,7 +23,7 @@ ssize_t set_play_game(struct file *file, const char __user *buffer, size_t count
   else
   {
     printk(unk_374F7, "set_play_game", v8);
-    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + 3408);
+    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_play_game));
     if ( v6 )
     {
       v7 = v8;

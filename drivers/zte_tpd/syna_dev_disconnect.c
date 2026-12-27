@@ -6,12 +6,18 @@ int syna_dev_disconnect(struct syna_tcm *tcm)
   __int64 v5; // x19
   _DWORD *v6; // x8
   __int64 v7; // x21
-  __int64 v8; // x0
-  __int64 v9; // x2
+  struct device *v8;
   void *v10; // x0
   _DWORD *v11; // x8
-  __int64 v12; // x22
+  struct device *v12;
 
+  /* Stop the producer before unregistering the charger observer. */
+  if (*(_QWORD *)(a1 + 1072)) {
+    cancel_delayed_work_sync(a1 + 968);
+    destroy_workqueue(*(_QWORD *)(a1 + 1072));
+    *(_QWORD *)(a1 + 1072) = 0;
+  }
+  syna_charger_stop(tcm);
   if ( *(_BYTE *)(a1 + 1410) )
   {
     v4 = *(_QWORD *)(a1 + 624);
@@ -33,13 +39,6 @@ LABEL_21:
         __break(0x8228u);
       ((void (__fastcall *)(__int64, _QWORD))v6)(v4, 0);
       goto LABEL_24;
-    }
-    if ( *(_QWORD *)(a1 + 1072) )
-    {
-      cancel_delayed_work_sync(a1 + 968);
-      _flush_workqueue(*(_QWORD *)(v5 + 1072));
-      destroy_workqueue(*(_QWORD *)(v5 + 1072));
-      *(_QWORD *)(v5 + 1072) = 0;
     }
     if ( *(_DWORD *)(v4 + 184) )
     {
@@ -67,7 +66,7 @@ LABEL_21:
       {
         v10 = unk_3BE43;
       }
-      printk(v10, "syna_dev_release_irq", v9);
+      printk("%s", (const char *)v10);
     }
 LABEL_18:
     if ( *(_QWORD *)(v5 + 944) )

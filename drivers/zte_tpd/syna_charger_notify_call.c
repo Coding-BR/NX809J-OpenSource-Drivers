@@ -1,18 +1,16 @@
-#include "defs.h"
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/power_supply.h>
 
 int syna_charger_notify_call(struct notifier_block *notifier,
-                             unsigned long event, void *data)
+			     unsigned long event, void *data)
 {
-  const char *name;
+	struct syna_tcm *tcm = container_of(notifier, struct syna_tcm, charger_notifier);
+	struct power_supply *psy = data;
 
-  if (event)
-    return 0;
-  name = *(const char * const *)*(const void * const *)data;
-  if (!strcmp(name, "usb") ||
-      (name[0] == 'a' && name[1] == 'c' && name[2] == '\0'))
-    queue_delayed_work_on(32,
-                          *(struct workqueue_struct **)((char *)notifier - 8),
-                          (struct delayed_work *)((char *)notifier - 112),
-                          125);
-  return 0;
+	if (event != PSY_EVENT_PROP_CHANGED || !psy || !psy->desc || !psy->desc->name)
+		return NOTIFY_DONE;
+	if (!strcmp(psy->desc->name, "usb") || !strcmp(psy->desc->name, "ac"))
+		queue_delayed_work(tcm->charger_queue, &tcm->charger_work,
+				   msecs_to_jiffies(500));
+	return NOTIFY_DONE;
 }

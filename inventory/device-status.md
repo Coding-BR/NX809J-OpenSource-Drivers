@@ -58,7 +58,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T16:25:40+00:00` · Kernel `6.12.23-android
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
+| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | [Parcial, testes offline / Partial, offline tests](../docs/zte-tpd-reconstruction.md) |
 
 ## Todos os módulos vendor_dlkm / All vendor_dlkm modules
 
@@ -368,7 +368,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T16:25:40+00:00` · Kernel `6.12.23-android
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | Parcial / partial |
+| [zte_tpd](../drivers/zte_tpd/) | 🔵 Original · ativo / live | [Parcial, testes offline / Partial, offline tests](../docs/zte-tpd-reconstruction.md) |
 
 O estado usa o nome normalizado do arquivo e /proc/modules. O hash compara o arquivo em vendor_dlkm ao inventário original. Para Coding-BR, a assinatura do arquivo foi verificada previamente e a srcversion ou o Build ID ativo corresponde ao registro. Esses dados não medem a memória do kernel nem comprovam todas as funções do driver. Não listado pode significar módulo sob demanda, embutido ou nome interno diferente. Fonte candidata não comprova funcionamento. A coleta não é monitoramento contínuo.
 

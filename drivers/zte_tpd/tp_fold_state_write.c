@@ -24,9 +24,8 @@ ssize_t tp_fold_state_write(struct file *file, const char __user *buffer, size_t
   else
   {
     v6 = v9;
-    v9 = v9;
     printk(unk_374F7, "tp_fold_state_write", v6);
-    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + 3592);
+    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(slot_fold_state_write));
     if ( v7 )
     {
       v8 = v9;

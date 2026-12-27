@@ -6,7 +6,7 @@ int tpd_set_singlefpgesture(struct ztp_device *cdev, int a2)
   int v5; // w9
   __int64 v6; // x2
 
-  v3 = *(_DWORD **)(a1 + 3072);
+  v3 = *(_DWORD **)(a1 + ZTP_OFFSET(syna));
   if ( v3[351] == 1 )
   {
     v4 = v3[365];

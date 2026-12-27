@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 110 |
 | 🟠 ABI pendente / ABI review | 6 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 35 |
+| 🟠 Build exploratório divergente / exploratory build differs | 36 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
-| 🔎 Pista de fonte / source lead | 46 |
+| 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -323,4 +323,4 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `zte_reboot_ext.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-zte-reconstruction-review/results.json) |
 | `zte_sensor_sensitivity.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_stats_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `zte_tpd.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `zte_tpd.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/zte-tpd-trial.json) |

@@ -8,7 +8,7 @@ int tpd_test_cmd_store(struct ztp_device *cdev)
   __int64 v7; // x2
   unsigned int v9; // w0
 
-  v3 = *(_QWORD *)(a1 + 3072);
+  v3 = *(_QWORD *)(a1 + ZTP_OFFSET(syna));
   if ( *(_DWORD *)(v3 + 1404) == 1 )
   {
     printk(unk_34878, "tpd_test_cmd_store");

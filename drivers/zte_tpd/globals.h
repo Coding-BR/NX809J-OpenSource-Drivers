@@ -4,16 +4,6 @@
 #include <linux/types.h>
 
 // qwords
-extern uint64_t qword_30F28;
-extern uint64_t qword_30FB0;
-extern uint64_t qword_31038;
-extern uint64_t qword_310C0;
-extern uint64_t qword_31148;
-extern uint64_t qword_311D0;
-extern uint64_t qword_31258;
-extern uint64_t qword_312E0;
-extern uint64_t qword_31368;
-extern uint64_t qword_313F0;
 extern uint64_t qword_31430;
 extern uint64_t qword_31438;
 extern uint64_t qword_31440;
@@ -54,26 +44,6 @@ extern uint64_t qword_D40;
 extern uint64_t qword_D50;
 
 // dwords
-extern uint32_t dword_30EFF;
-extern uint32_t dword_30F04;
-extern uint32_t dword_30F87;
-extern uint32_t dword_30F8C;
-extern uint32_t dword_3100F;
-extern uint32_t dword_31014;
-extern uint32_t dword_31097;
-extern uint32_t dword_3109C;
-extern uint32_t dword_3111F;
-extern uint32_t dword_31124;
-extern uint32_t dword_311A7;
-extern uint32_t dword_311AC;
-extern uint32_t dword_3122F;
-extern uint32_t dword_31234;
-extern uint32_t dword_312B7;
-extern uint32_t dword_312BC;
-extern uint32_t dword_3133F;
-extern uint32_t dword_31344;
-extern uint32_t dword_313C7;
-extern uint32_t dword_313CC;
 extern uint32_t dword_31428;
 struct completion;
 extern struct completion dword_314A0;
@@ -107,16 +77,6 @@ extern uint32_t dword_D58;
 extern uint16_t word_314C0;
 
 // bytes
-extern uint8_t byte_30EFB;
-extern uint8_t byte_30F83;
-extern uint8_t byte_3100B;
-extern uint8_t byte_31093;
-extern uint8_t byte_3111B;
-extern uint8_t byte_311A3;
-extern uint8_t byte_3122B;
-extern uint8_t byte_312B3;
-extern uint8_t byte_3133B;
-extern uint8_t byte_313C3;
 extern uint8_t byte_314C2;
 extern uint8_t byte_3F0;
 extern uint8_t byte_400;
@@ -136,16 +96,6 @@ extern uint8_t byte_4E0;
 extern uint8_t byte_4F0;
 
 // unk as variables
-extern uint64_t unk_30EF8;
-extern uint64_t unk_30F80;
-extern uint64_t unk_31008;
-extern uint64_t unk_31090;
-extern uint64_t unk_31118;
-extern uint64_t unk_311A0;
-extern uint64_t unk_31228;
-extern uint64_t unk_312B0;
-extern uint64_t unk_31338;
-extern uint64_t unk_313C0;
 
 // unk as format strings
 extern char unk_31000[];

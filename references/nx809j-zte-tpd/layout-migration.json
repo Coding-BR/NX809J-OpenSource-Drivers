@@ -1,0 +1,2231 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "scope": "Source-level migration only. Same-function ARM64 immediates and callback relocations checked against the specified ELF. No kernel load, functional or hardware validation.",
+  "stock_allocation": {
+    "old": 3664,
+    "new": 4104,
+    "instruction": "1fa0: 52820101 mov w1, #0x1008",
+    "call": "1fa8: R_AARCH64_CALL26 devm_kmalloc"
+  },
+  "sites": 172,
+  "fields": 73,
+  "callback_stores": 38,
+  "changed_files": {
+    "edge_long_press_up.c": {
+      "old_sha256": "1874d10bc36693216985c1fccd01ea15795738b1f6d2dd8828ab736f64d18f66",
+      "new_sha256": "792c3f0a370ae451002c3eaf88a755dbe5e63e9e364b5ea63f7149da8c3b63f2"
+    },
+    "get_fake_sleep.c": {
+      "old_sha256": "f52af7b16e99ae62149ed7efff839ccf96cb442bb7e61c2dff3526237536380b",
+      "new_sha256": "e30b50e2c153efcbe5a62732e1f435624b5031b84ee6c8d2fcb1829dc424a7ca"
+    },
+    "get_follow_hand_level.c": {
+      "old_sha256": "4c0a866ad689a14d38ecd8d4156baf98212668bc0b01943eba5555a0dbd85235",
+      "new_sha256": "da4566a3881099bf500d5cb6203489cc4b41581910c9aaabc394f3bc654d8249"
+    },
+    "get_one_key.c": {
+      "old_sha256": "227262de2309d522ca4a8ea8dc8c9f7987e63c29294ae7d9a185c837bf1d1494",
+      "new_sha256": "7fbe4e4812c2476cfb51318c9344eb74c9b2db12516342de7f1d488795d2a79b"
+    },
+    "get_play_game.c": {
+      "old_sha256": "81649fd02313dd570032e775c27d3d68db855428054f9c739bfaa0f1517bb42c",
+      "new_sha256": "e2e1c220e9335205b572a5ec263f80cc48b702bbaf857a0b320fcfb130209b2a"
+    },
+    "get_rotation_limit_level.c": {
+      "old_sha256": "a1e225713965b1cb3ce96a2fad71304bacbaeb66d553feb64d12796ad2972171",
+      "new_sha256": "712fe62eb1dd7528afef8b4b4af4c48c9346e027b1a7aa19dda3d93d229186ed"
+    },
+    "get_screen_off_awake.c": {
+      "old_sha256": "e7223a4a2a5ac917770b4abac9081896898fbeaf22dc50beaee321b8bed1f29e",
+      "new_sha256": "01657bab41c105a370f0a66ac56586f6bbe70b6c3b1dc2a6b31fc97959dde3c6"
+    },
+    "get_stability_level.c": {
+      "old_sha256": "1eed54e4c61480af18d9f9c2c16d86a5a6043ffc6bd2e00aa2de0dd82ea95fde",
+      "new_sha256": "6ab7382bbe6f90a0d2d44b4c9098817d7b2c511cfe0efd8433cc806afade7e5c"
+    },
+    "get_tp_report_rate.c": {
+      "old_sha256": "065ad9a61cb7f89b4979dbd6f59839fcd92bc87429a8bc6bfa19248b07ebc352",
+      "new_sha256": "d6beb90ca891177ed8198f83fa202104ba755b113b9c0c680542dbcfb7cb6936"
+    },
+    "headset_state_show.c": {
+      "old_sha256": "49e4c8044a88a8aafb2543a48e466eaccfb0210569a73185bcc90a53caf84639",
+      "new_sha256": "96bf4099bd2cee3cb648da2bfdd3dfdff5a0e21bfef21161942d05b6540b0bf1"
+    },
+    "headset_state_store.c": {
+      "old_sha256": "af9d33d4436a4c39f216bf9ca78f8bc7dfaa56f7202179730cc428b727e629ca",
+      "new_sha256": "283b02f1fe578aef470a3e7ad42456a152c213cf0aed44c4c24387dcfc1d7fa8"
+    },
+    "point_report_reset.c": {
+      "old_sha256": "a3f42cae7ec74d4bdb94e4c1c86c8b1809b2d86084692c9436e4a50cee0ea0a7",
+      "new_sha256": "a803cf3767551bb3aaa6d176435e6cb434e4b3698c70bcc808e4e532b189aaab"
+    },
+    "set_display_rotation.c": {
+      "old_sha256": "3375e033379c30c1c07210a8b47d79a9c9d3e947fde4502091765fe4f4a6f92e",
+      "new_sha256": "80d25860054dfbccf4edc9b17564b7dfead786e76fd23a81b69e3b0b9bbf88e1"
+    },
+    "set_fake_sleep.c": {
+      "old_sha256": "281438a2f20e39bd08eed16d4b2e5a2ee2772957f1451028e5415cd8d88dfcd7",
+      "new_sha256": "9672e88b37f272921d3f627cf79be2050255e14c4208e4cf63dd6d53c3f86e99"
+    },
+    "set_follow_hand_level.c": {
+      "old_sha256": "1a5082d7acfbf7a30e3b03bd9f9d6c43b51e20ef7ffd33aa4b1401a21e8cf62a",
+      "new_sha256": "b093ccf148c04d395bdbb7311340d082b3c0e3afe44445f0691ff81e63540a91"
+    },
+    "set_one_key.c": {
+      "old_sha256": "6fd39f065b2b1580511627edac76fd6d797d4b90e79ab6179cd084ee758657cf",
+      "new_sha256": "b31165ca468f2d42ed3b4b66b06aeb734d130c7970890e44749249ffb961eed7"
+    },
+    "set_play_game.c": {
+      "old_sha256": "d025e4758a0945ee0faa458d858692635c2fe981b3fbf215e91a1c0b1affc088",
+      "new_sha256": "fb540685932722360cb6fbcbe3927dc81889f557bcebdaebdb78d3f25fb8406a"
+    },
+    "set_rotation_limit_level.c": {
+      "old_sha256": "e96be6cbfb3727db6d120901e54a65c320ef54944f2d07e0be9db92c41072a12",
+      "new_sha256": "05a874657bf40c3eda76e35750555295231302c5382bd5762df6d0b87f06e1cb"
+    },
+    "set_screen_off_awake.c": {
+      "old_sha256": "be1380bc6ced9fce05f59ea9f530ad8ee678364cd3c0d14452c603e256436a71",
+      "new_sha256": "d11e0918f9e7464674692a0e19ea30d7d8940338de3051fc427a870b2f769a39"
+    },
+    "set_stability_level.c": {
+      "old_sha256": "540711d0fa6d6fd167c323bcbb032769298c13983ab2787f18bbc687131ebc62",
+      "new_sha256": "5ed341b2dc8c83ec0f45092ab6b805db74948523d059a507f47f2c30c144916b"
+    },
+    "set_tp_report_rate.c": {
+      "old_sha256": "d927b51511a847c4515e666d92cf79fbe8dcc1d0d6b3fcbab747ebff7304e0d9",
+      "new_sha256": "39424ba0712fbdc2e01d9eaff04e90de71e106656d3d87021dc6658bb56e120b"
+    },
+    "suspend_show.c": {
+      "old_sha256": "8ff08e14a524014c06b803b636925b7587c50655058b2b2c4fac9b7628d47524",
+      "new_sha256": "1150be381156dc59710e8149bf02e915cf49f5c5886210939d84d83a2ffbd210"
+    },
+    "suspend_store.c": {
+      "old_sha256": "fb9cd2920855dc8358bc03fd1f07da5d2e4e9328421c846692acd1fdd1ef1844",
+      "new_sha256": "7109e9ff8d0ae7abbef19dfccba2cd6f25ec79eb3bb7dfca2d5a7e4b981a9f49"
+    },
+    "suspend_tp_need_awake.c": {
+      "old_sha256": "4c71415c0bd3169322530b4d89828a3b6a4c0c238992728b01d8e168a98896e2",
+      "new_sha256": "08cbb6f5b45c34fe7c0cc795d7da7978a2b043fb5ae449b32ac26e85827e4fe3"
+    },
+    "syna_dev_probe.c": {
+      "old_sha256": "a499f12641e99b76e0df5b27889be91f889ff327d502ac9afb410a3bef5f514e",
+      "new_sha256": "972abaff1933c9cd343773726e0e9c682072be88dba7e86297f193330297db08"
+    },
+    "syna_ghost_check_reset.c": {
+      "old_sha256": "b38287d98d4396a5dd9d77f70cb7fffdb2844b01a29b8cb53bec34034cafa3b2",
+      "new_sha256": "da8517b9a0c30efce257777efd7930deddb37b74d65dbd6de27e2a3517bfa38e"
+    },
+    "syna_tpd_register_fw_class.c": {
+      "old_sha256": "08a74aa115ec6329ef73bec4c81f62099987911dc2db31c4c3c5f288a3f2e77e",
+      "new_sha256": "14bbb043d61313782a526f350f691e0739106fdbdfcd43ecea3ac53048508fb5"
+    },
+    "tp_BBAT_test_read.c": {
+      "old_sha256": "9d21a7801cb5c33fab06963857c01e79dcefe9a25e5c14d4f86c5448c863ddc4",
+      "new_sha256": "f00d2e85216578653379da654023bf409884df634e19286d08c8fc19af1c236a"
+    },
+    "tp_fold_state_read.c": {
+      "old_sha256": "dc94a44614e52be10b4ce83c7e75cbc338bfaf822c3dac92d57d5aa72726ac2c",
+      "new_sha256": "6685560f4c1f16f45955d580134ee182ebf2d356601b046bea0817bb2f86d808"
+    },
+    "tp_fold_state_write.c": {
+      "old_sha256": "185ca9878f479218bc82da2fb05555f3a2a20e1a1c65d68a3a9dd73145157804",
+      "new_sha256": "92033c56b6c5cf80ac405899bf977f724781c7c0c3435fdc6bc5a74282285514"
+    },
+    "tp_frame_data_read.c": {
+      "old_sha256": "1a8447f10beaf0b0468d045f7c89ae7b51f6e04f307075cb0cd5ff90546b8a92",
+      "new_sha256": "de80ecead6a703be9e42004a2992e1d0c095ea0d1cbff9f9d3dbf69701ad0808"
+    },
+    "tp_frame_data_write.c": {
+      "old_sha256": "7447908e21bdbd95f48769ebc65b8558c44a4a15f462c4f450841dc9e3179222",
+      "new_sha256": "f5a487682f1def42fb0fc95764fd476d9c880872b477ae66840f839edf0a6613"
+    },
+    "tp_game_partition_write.c": {
+      "old_sha256": "ee05d78aebadac992ed2794cfd60c5920b60f1277ba846d29a7bd2a94f3b99d7",
+      "new_sha256": "7acbf121c19eb71f9e81e10b5755d337c80052452e5bec331af3ee99a847faae"
+    },
+    "tp_glove_read.c": {
+      "old_sha256": "2aec92d1b8489a244f7be2fe1b7da562d56c8731616292bd1670b044ef916418",
+      "new_sha256": "a610c0a6fe88694f579fcf518a7c9433fe60bce5dd92a5416b9681cf342107b3"
+    },
+    "tp_glove_write.c": {
+      "old_sha256": "3a77e6e7d9d820deebe8095044b12de798dc84178c443e7d2dcb2b7af6b72c82",
+      "new_sha256": "79fff0e4c043296ea69792f328c83bc4e5544a4b410ae07d7b7293be2266d3d5"
+    },
+    "tp_module_info_read.c": {
+      "old_sha256": "6dd72d4d5cc343d4d42e02a7dbb0ea7f4916dbdcc957aa72e1c589681e5ddeb8",
+      "new_sha256": "499147c23d5b94557712c98d13c2b572736e270f19efc5c1e9fa5f025fa0a945"
+    },
+    "tp_palm_mode_read.c": {
+      "old_sha256": "cedf549b3761349cf6a5dfc20077cb2e17f5bd59f8418a79a98019a657f69e48",
+      "new_sha256": "4964f67ca9e05daf3b06b9bdc112d19aeff98691622ba3d44025a4b43a95f19b"
+    },
+    "tp_palm_mode_write.c": {
+      "old_sha256": "ae552a9d70295be620f2d3743b2d5a0f35a9d4d681e569996861541ac2886f81",
+      "new_sha256": "f1e3506aaa0920c62dda4c4dc20db4628ab595137abcc9d2ecc3b531696d4be7"
+    },
+    "tp_pen_only_read.c": {
+      "old_sha256": "fa9a7e865ad2501596d3f3652017fa2e3d6589fdd9f3f6e2c9a140dccfe6d157",
+      "new_sha256": "b3d172dde9903c31823d4acdaaa16ef8b4d7b095a08f97a588b6708ad60a6967"
+    },
+    "tp_pen_only_write.c": {
+      "old_sha256": "e4f782f5a58c5deb2a3417123b9ef40b7d96da0fd1000d353dcd381bb3b3c5a4",
+      "new_sha256": "cef07609cf14a9a91ebc134abffed830c80bc7dabd78519178a8b14c5e6332f5"
+    },
+    "tp_sensibility_level_read.c": {
+      "old_sha256": "31ae3a34ebd064365f6206e7e7ad8a8e8da22f9a3114d034d20cf47dcafd3661",
+      "new_sha256": "975358613e6a2c64776b42c973196fa29e0a698724210b5493f004b5d829980b"
+    },
+    "tp_sensibility_level_write.c": {
+      "old_sha256": "03903fe0a7ed3ea786e2684e9713b01bb3d65a7a8ce155ff28f62073b954621f",
+      "new_sha256": "5cafb172178ec3b2e315375f59b8d7b5ba5e8f3d3999b444dfcf60a42bfa1ebb"
+    },
+    "tp_single_aod_read.c": {
+      "old_sha256": "dca3fbfbbae9199d13d717f4911483346d300a70b7b08f887613783304f62094",
+      "new_sha256": "ab08cd7592d7391450d1e42ff8dc55ae8e97740a17c4844290d898841bd63271"
+    },
+    "tp_single_aod_write.c": {
+      "old_sha256": "bbabea627e1238ccea1b3d2708d3f8617996ab8bfea2b5c87904f671cd85e773",
+      "new_sha256": "df718ee8e5903293188595dcf93d1f59599fcae814292b7aadc5fb3954d24587"
+    },
+    "tp_single_game_read.c": {
+      "old_sha256": "fa7e7229e395a0012372f783c02f2c8aef7f8503a8ac7f7d28631421978cfa23",
+      "new_sha256": "c3b6fe5a73affa1ac1e40d7b21f7a4ca7c9cdb489b7a501266520d2d7e43f9ca"
+    },
+    "tp_single_game_write.c": {
+      "old_sha256": "839cd357af9ec98d03604366b1001314463205dd563d5bb4fecd87e991652e89",
+      "new_sha256": "385e4b3f06f44796a96dd9dd9a150477b1b5bbf1e2565bc2cb70c0b0f29b6624"
+    },
+    "tp_single_tap_read.c": {
+      "old_sha256": "91627fa0993afe9b9f58aa25c7ed238f99b531b75f414da0b266706612b57727",
+      "new_sha256": "8a2fac697058fbf1ea0a7739bb4ec111e50f38eb01e1c0bd6b22119f660ec884"
+    },
+    "tp_single_tap_write.c": {
+      "old_sha256": "11977145a6806932b05f8149669a62dad9b3cb313bd612d76adc3f675eec7e34",
+      "new_sha256": "5f75877de6dc7fd2cca648a0cd0f835de071a46783828b19b666d25c8cb5f375"
+    },
+    "tp_smart_cover_read.c": {
+      "old_sha256": "e0830abd02a14cfb11be3ca2e41792a47f244e73f4867c62fa50f51789a21559",
+      "new_sha256": "37e3c9b675be766e9fa6def144758fd7d727088a2124d513663b98ed816e833f"
+    },
+    "tp_smart_cover_write.c": {
+      "old_sha256": "53b9100b5221f3a50d235f84d23f5b928ef671062b9d872c9e04817ca9d46b78",
+      "new_sha256": "566a4fb912c8809beca959d2db11d0c7bad22229059e5879e7f83d130611f493"
+    },
+    "tp_test_read.c": {
+      "old_sha256": "ffed41a3b2a20357363a184ccd8aaaed9cb2529ad1d38e555e1f6cb5df614260",
+      "new_sha256": "0ba98fd00f358eac9b887a70c4e3cc98ffb7e6fd7ff1273be25353315e1780a3"
+    },
+    "tp_wake_gesture_read.c": {
+      "old_sha256": "8b4f2ebc6e8909161760eb608ba535e8b02e77776b83e664f48f2017d4847994",
+      "new_sha256": "82b654d8d609efb867f37dec71e7a3f596724bb7c8acd5b2b103f3897e0fdf25"
+    },
+    "tp_wake_gesture_write.c": {
+      "old_sha256": "b52a9a56b7a46f046d20a2b0aeed627a8e90bce2f24bd04764c32f235eee0a4b",
+      "new_sha256": "9363026d551a40d7ea03380e825c79013ad6a8d073c79be2da94be8cf7a9006e"
+    },
+    "tpd_enable_wakegesture.c": {
+      "old_sha256": "b43b2dbaa2dbbe13720998debaded5411e78ee155ce890da7698e7a4b248ffc6",
+      "new_sha256": "e11558eab0ea7957203e17bd853e5785775e6f02a62738767f60ccfc5ec0f2e0"
+    },
+    "tpd_get_fake_sleep.c": {
+      "old_sha256": "e43c6c4d891881ab5864f13087f63c3aca5667a2cd78053f7f7c924e063e00c3",
+      "new_sha256": "45bbf15b14a99ab3cd06c4f60292404a6f156f2fe78fda4589e63d1354919d39"
+    },
+    "tpd_get_follow_hand_level.c": {
+      "old_sha256": "06991b506c7db6f77304741937231eab4e282f92097575db4243217ae87dacda",
+      "new_sha256": "d4003dbd4a1403956575b0e423b7b731531b67aeb584977cbb9857e348ccea1b"
+    },
+    "tpd_get_frame_data.c": {
+      "old_sha256": "e1e378b608c16fc09cdd18bf48c021bf89b4b5b3edb12c6c0d3c575de5406e4a",
+      "new_sha256": "add7ca8ac321866168f9100775a95848896772c70e86be2108bc297993aa42e9"
+    },
+    "tpd_get_one_key.c": {
+      "old_sha256": "66d1189a97adac4e47a0b4a7ded3f25a0b4c9bf593d2b69100e0217234f3a8d4",
+      "new_sha256": "211f79b051f2d1fea23f411d4f83142bbe13e8e7129863d48143e340f2881391"
+    },
+    "tpd_get_palm_mode.c": {
+      "old_sha256": "f1b1b43c643438d974748490b6a988120b0e00af6f69df73e832fc6283c88591",
+      "new_sha256": "e3c7ab5bb3d47ca66d519f76b23fa9931527c7f46b5051321790455834dba0af"
+    },
+    "tpd_get_play_game.c": {
+      "old_sha256": "45c002cf9b9d67162eb88d7680874356aa9ba5c594b3a3823e9f7b692b0d530f",
+      "new_sha256": "0ed2489de007e35bf5ae7fb8cb8775d41695a8303e67a109eb0ae7fddf496b35"
+    },
+    "tpd_get_rotation_limit_level.c": {
+      "old_sha256": "25dabbff232bd0c988afa2f557cf6cdb4e206c81567114203abf39ef772012b2",
+      "new_sha256": "3aa0d0f26780a25decfbff0391ed1748621182f3228e01b7180c465575979ea3"
+    },
+    "tpd_get_screen_off_awake.c": {
+      "old_sha256": "4fb05b5c4f1a36bf39b3609a5c6e614a7de83ed49a38606a149387f28f436eed",
+      "new_sha256": "09b2157b1cfc4a9186f5decf6cbff0360b32a1c03079c427a3ba5d7181e2caf9"
+    },
+    "tpd_get_sensibility_level.c": {
+      "old_sha256": "a155fc019a67f62fac5a0a953b0ccc9df85388fcef81f86f9ae05879a06f0796",
+      "new_sha256": "aae7b502d19fde722291d275352715ec54ec689bf5bcd020639ef868e9dc1984"
+    },
+    "tpd_get_singleaodgesture.c": {
+      "old_sha256": "5e1a516fb4d70f6a846bb81047b893c3b8587d43585ab971d61cbed42c1a52ae",
+      "new_sha256": "39b667eaac6209f4e0e37de1c3be92aad46279f5cd4623f950e31519c1d6b708"
+    },
+    "tpd_get_singlefpgesture.c": {
+      "old_sha256": "8a1be3da39a318619762b25e218cc8bc39b501e7170bb661ba8e1fe1e8ac57ab",
+      "new_sha256": "69a93581478324643d99e8fda6f44e8d03b4c5edf024183ffb36f3926a5f6df6"
+    },
+    "tpd_get_singlegamegesture.c": {
+      "old_sha256": "bd5fea23ace185907d5a21fd37c5963b569e4698358f9691dfae6095536b94a8",
+      "new_sha256": "9954f505a005de32a1810898b4a9f2b27d4591f701caa4bb83c17833c45ed168"
+    },
+    "tpd_get_stability_level.c": {
+      "old_sha256": "3e63ee317c93f0a4a91d082264268fe143fc79c0197f7637151971c736a0da57",
+      "new_sha256": "c5132f9c7d7e5491794ab557fa01c09b714cdd58bd664a2f1ff3a79391befad8"
+    },
+    "tpd_get_tp_report_rate.c": {
+      "old_sha256": "1ab7d88786f8b4bfa13549d7bf3e34a0f249747131656d24fee28772928d3f0a",
+      "new_sha256": "b381c69a10002ef226d129914d02d2fbebb7b95a5fdea7517d5a68e410b0d4c1"
+    },
+    "tpd_get_wakegesture.c": {
+      "old_sha256": "908c79fc91549eca255c7afb92aa6047facc0a09d76f0d336ad73db9e9a779d7",
+      "new_sha256": "a460c3f1c73f8b674cd992f9184d9487cd6c705f1aec576c8f5b2e29aee55be5"
+    },
+    "tpd_init_tpinfo.c": {
+      "old_sha256": "a4323dd11bb5e7fb8a1c1dda7e0c6e60138d588ddb4d685a5f0a9186b6d7b0c7",
+      "new_sha256": "20352e74e5d39df153ebc711ee1fbaaeb81fb11cab43051c8fbe8bc5cfdc5cef"
+    },
+    "tpd_report_uevent.c": {
+      "old_sha256": "7429d327f573f68585e21bb1d74837c844ebc2ccbc8beccfd303093316878a2a",
+      "new_sha256": "ec9a74a4c1e5da3b0106320bac4a13825a891143b800d1b1c021b9e561231c5d"
+    },
+    "tpd_reset_gpio_output.c": {
+      "old_sha256": "497f6ffca113e7e1f366a8a781a1e2b4c5bc230512b86babd101a305574224ec",
+      "new_sha256": "653a60dd99a33582e3c399374ba1be35e10b52fc213893c9beee8c9dd33b4e88"
+    },
+    "tpd_resume_work.c": {
+      "old_sha256": "ab394a329bdd188c89282229b0df6983cb514e49e1b129a8bceb83308c6f2190",
+      "new_sha256": "7de3c0373498961adf00b0bbcbd85b8228f57a777225b715ed9e0d9af4d158e2"
+    },
+    "tpd_set_display_rotation.c": {
+      "old_sha256": "bf043798b1b5c14313c25b1c893460dd9e41d0e4fe1644c021fccc649bbf7c56",
+      "new_sha256": "75d8decbf826636036f5a967d0f6b2e403795a1bf4277ecfa5ec78c6972d0068"
+    },
+    "tpd_set_fake_sleep.c": {
+      "old_sha256": "4e49be572d022f2a2461a1b91a76b3b31c883753ddb2b17d1c7c8038a022d67a",
+      "new_sha256": "5dbb287f3091c5945447fe5bd47644601527a660cc0acd66306cf4ff1c57ad07"
+    },
+    "tpd_set_follow_hand_level.c": {
+      "old_sha256": "f5b507776354422923aab3874c9bc5ab6d77df39ed997f2975e9c962a4ae1900",
+      "new_sha256": "71a46d2ee6ccc0271631d31a8946b2e39ffd0fe1e82147b7e6ec6fe85d43ceff"
+    },
+    "tpd_set_frame_data.c": {
+      "old_sha256": "a913a1c210cebec629df2d613ac1f2551c68ae6ed299176d46fb2cf21faf3e1f",
+      "new_sha256": "6de6fbc901de499471b12b37cf433fe335cb11e418c079371f617f128d73b5e5"
+    },
+    "tpd_set_one_key.c": {
+      "old_sha256": "8459b701e3a3be9eb73f8589de0668d17dafb4196f86dfe8cc25ed6659de9c09",
+      "new_sha256": "614ffa877ec7dfe5c3de2e767d8c67513d7f5ba56bb98cb0f62f4174b1ff5294"
+    },
+    "tpd_set_palm_mode.c": {
+      "old_sha256": "ea024f75035962891b2abd712f018614247534d0bac57494fbe16ae0dce34a5b",
+      "new_sha256": "eb09ea1c6ce77a7ddb51575894a60601f10fe618caff39342a678f93680a5520"
+    },
+    "tpd_set_play_game.c": {
+      "old_sha256": "ea39eda18e0ea2a67d6aca0a42a58f5ab8960f047de5763ab1d5fc2ff0c375a6",
+      "new_sha256": "22815df77b8af36e0ac303a5fcf07c569dc195daab5a0fe62a64990e283cec0b"
+    },
+    "tpd_set_rotation_limit_level.c": {
+      "old_sha256": "32ee0f03481e760d958e5c7a77a640416ddcd01f0f88d1cc5678c81cbbf9cd62",
+      "new_sha256": "2bb2b6eb749109bfd2f415ef91888ee709d9bfde5fe062e6158d139beaebf51e"
+    },
+    "tpd_set_screen_off_awake.c": {
+      "old_sha256": "30ff0ca15b47d05302b7fd1bdedd4807441ffb97b71cb4536f05d2cc6e564d40",
+      "new_sha256": "02d0d664b9e8b99919492b6c830e3a6f1a8eabfb0b5ca3c4a4bcbd417b1f9f4e"
+    },
+    "tpd_set_sensibility_level.c": {
+      "old_sha256": "abe4fd7d9761afd5189c881bce47ce848dede0b51efa368abc82552069520430",
+      "new_sha256": "f2b9827912fb54ffc9d0c2cea0403ed7a9a1296c3d04252339741f8334d22ecf"
+    },
+    "tpd_set_singleaodgesture.c": {
+      "old_sha256": "12e53c54e1f16e002693169c04f4aeba8a2bafdb1f7129145c7ced2e2be17360",
+      "new_sha256": "7ee495fe6bfde8493a2a7d0fd67e5aa84c9dd4fde9bfb2114818ad1019f780d8"
+    },
+    "tpd_set_singlefpgesture.c": {
+      "old_sha256": "3a1bd812bc521e181c9e279216173031cb2610f1c9fcd3f0eecb60da8e377aef",
+      "new_sha256": "27e8581847c0265670934ca7e7704af235497db8eb59b8c4f251759661b94277"
+    },
+    "tpd_set_singlegamegesture.c": {
+      "old_sha256": "eb6a93c5b3c453ac99b02bd51c81cfbc69a4525fadb3ddc48eae85fe65404606",
+      "new_sha256": "ff76fb6610597d2310626c131234e829cd5ce233431dc7f7a26763c881f1b16c"
+    },
+    "tpd_set_stability_level.c": {
+      "old_sha256": "b2bc836b601ede2361a5dedc22914220862d84b9ec85944fce53fc76e712c73c",
+      "new_sha256": "7636d0e5dcae2466da8b91593cec0fc15a14c686011d7fcd99bbec2a645faba4"
+    },
+    "tpd_set_tp_report_rate.c": {
+      "old_sha256": "2435c6542aa991479b200f1f6effce1b9dde605c6d707e75a18e55426b68beb4",
+      "new_sha256": "a2a079792110156c9c3ebae0a88595c13b0de65ab508e90e87fa08a9938020f4"
+    },
+    "tpd_suspend_work.c": {
+      "old_sha256": "1072fed29b4e8bea4fc17c95414d81379b11218fd3b9f8daccf7e09dd8b1e6c8",
+      "new_sha256": "23fb6a97d1692e7512103c9494e0ea75acd1a77a3c05ebc6479dcc4ba79539e5"
+    },
+    "tpd_test_cmd_store.c": {
+      "old_sha256": "832cf9b152714a1e623624b662a0f3817c354088a0e8be393d61038547948a2c",
+      "new_sha256": "19e1cbdb689e39c8ec04dd6fc76cd6aeacdfa7891e2c9b30987684bba1981aa5"
+    },
+    "tpd_touch_release.c": {
+      "old_sha256": "95d73194c579024a5d5f80324fec2161efce4e97ff5a2785498bd2686e5b44ba",
+      "new_sha256": "579135df869cc61151e410808481c72372f6ec5b8759f9bc40f4d28e0693a0f9"
+    },
+    "tpd_touch_report.c": {
+      "old_sha256": "f0322a3a54c48fe0bad06375e30e4c033be48c188d5841745aa83430a1b4d7db",
+      "new_sha256": "111c558ee554e35205697770c1c670c8afd7a9a9583881610030e505c6c52e4b"
+    },
+    "zte_touch_deinit.c": {
+      "old_sha256": "a2f18d67302176f25a781858c16d51408cb151fe4b1eb149fdbe0aa19d6fb3b8",
+      "new_sha256": "096468054ff1096eab4ea83cb4bf7365a18ae0c045bb221e7c907c1e3f2f4b5b"
+    },
+    "zte_touch_pdev_unregister.c": {
+      "old_sha256": "d9795019610870aaf67438bc31b87f395cf6a5ee3d92070716ff2eaac0ac3e1f",
+      "new_sha256": "c40a1a2eb2a54493379e7294f17a9038ef5b851dfed6c017243af72644681c1b"
+    },
+    "zte_touch_probe.c": {
+      "old_sha256": "1b1e573b121f23f1cb3dc46713fb23b89cf3d1f8781833f626a8410098921d32",
+      "new_sha256": "380e0f416a51ef8324ab47ad4202afb1c5d0fe97166dbe8c02f298e20b45f7bc"
+    },
+    "zte_tpd_zlog.h": {
+      "old_sha256": "e13dd10b4485399a4eb305750589abded4cc323d68de28adbc90c98ccf97452d",
+      "new_sha256": "2b88b915b320dd1e700efea20cf520d9e9733170de9cb01cd1e2dd0419c2f180"
+    }
+  },
+  "accesses": [
+    {
+      "function": "edge_long_press_up",
+      "line": 25,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "9898: 91324320 add x0, x25, #0xc90",
+        "9a58: 91324320 add x0, x25, #0xc90"
+      ]
+    },
+    {
+      "function": "edge_long_press_up",
+      "line": 51,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "9898: 91324320 add x0, x25, #0xc90",
+        "9a58: 91324320 add x0, x25, #0xc90"
+      ]
+    },
+    {
+      "function": "get_fake_sleep",
+      "line": 26,
+      "old": "0xe10",
+      "new": "0xfc8",
+      "field": "cb_get_fake_sleep",
+      "stock_instructions": [
+        "6868: f947e6c8 ldr x8, [x22, #0xfc8]"
+      ]
+    },
+    {
+      "function": "get_follow_hand_level",
+      "line": 26,
+      "old": "0xd70",
+      "new": "0xf28",
+      "field": "cb_get_follow_hand_level",
+      "stock_instructions": [
+        "577c: f94796c8 ldr x8, [x22, #0xf28]"
+      ]
+    },
+    {
+      "function": "get_one_key",
+      "line": 26,
+      "old": "0xd38",
+      "new": "0xef0",
+      "field": "cb_get_one_key",
+      "stock_instructions": [
+        "523c: f9477ac8 ldr x8, [x22, #0xef0]"
+      ]
+    },
+    {
+      "function": "get_play_game",
+      "line": 26,
+      "old": "0xd48",
+      "new": "0xf00",
+      "field": "cb_get_play_game",
+      "stock_instructions": [
+        "5404: f94782c8 ldr x8, [x22, #0xf00]"
+      ]
+    },
+    {
+      "function": "get_rotation_limit_level",
+      "line": 26,
+      "old": "0xcd0",
+      "new": "0xe88",
+      "field": "cb_get_rotation_limit_level",
+      "stock_instructions": [
+        "3eb0: f94746c8 ldr x8, [x22, #0xe88]"
+      ]
+    },
+    {
+      "function": "get_screen_off_awake",
+      "line": 26,
+      "old": "0xe20",
+      "new": "0xfd8",
+      "field": "cb_get_screen_off_awake",
+      "stock_instructions": [
+        "6a30: f947eec8 ldr x8, [x22, #0xfd8]"
+      ]
+    },
+    {
+      "function": "get_stability_level",
+      "line": 26,
+      "old": "0xd80",
+      "new": "0xf38",
+      "field": "cb_get_stability_level",
+      "stock_instructions": [
+        "5938: f9479ec8 ldr x8, [x22, #0xf38]"
+      ]
+    },
+    {
+      "function": "get_tp_report_rate",
+      "line": 26,
+      "old": "0xd60",
+      "new": "0xf18",
+      "field": "cb_get_tp_report_rate",
+      "stock_instructions": [
+        "55c0: f9478ec8 ldr x8, [x22, #0xf18]"
+      ]
+    },
+    {
+      "function": "headset_state_show",
+      "line": 28,
+      "old": "0xcc0",
+      "new": "0xe78",
+      "field": "slot_headset_read",
+      "stock_instructions": [
+        "3bb8: f9473ec8 ldr x8, [x22, #0xe78]"
+      ]
+    },
+    {
+      "function": "headset_state_store",
+      "line": 37,
+      "old": "0xcb8",
+      "new": "0xe70",
+      "field": "slot_headset_write",
+      "stock_instructions": [
+        "3d0c: f9473a88 ldr x8, [x20, #0xe70]"
+      ]
+    },
+    {
+      "function": "point_report_reset",
+      "line": 25,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8284: 913242a0 add x0, x21, #0xc90",
+        "82c8: 913242a0 add x0, x21, #0xc90"
+      ]
+    },
+    {
+      "function": "point_report_reset",
+      "line": 29,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8284: 913242a0 add x0, x21, #0xc90",
+        "82c8: 913242a0 add x0, x21, #0xc90"
+      ]
+    },
+    {
+      "function": "set_display_rotation",
+      "line": 37,
+      "old": "0xcd8",
+      "new": "0xe90",
+      "field": "cb_set_display_rotation",
+      "stock_instructions": [
+        "419c: f9474a88 ldr x8, [x20, #0xe90]"
+      ]
+    },
+    {
+      "function": "set_fake_sleep",
+      "line": 29,
+      "old": "0xe18",
+      "new": "0xfd0",
+      "field": "cb_set_fake_sleep",
+      "stock_instructions": [
+        "6980: f947ea88 ldr x8, [x20, #0xfd0]"
+      ]
+    },
+    {
+      "function": "set_follow_hand_level",
+      "line": 26,
+      "old": "0xd68",
+      "new": "0xf20",
+      "field": "cb_set_follow_hand_level",
+      "stock_instructions": [
+        "5888: f9479288 ldr x8, [x20, #0xf20]"
+      ]
+    },
+    {
+      "function": "set_one_key",
+      "line": 29,
+      "old": "0xd40",
+      "new": "0xef8",
+      "field": "cb_set_one_key",
+      "stock_instructions": [
+        "5354: f9477e88 ldr x8, [x20, #0xef8]"
+      ]
+    },
+    {
+      "function": "set_play_game",
+      "line": 26,
+      "old": "0xd50",
+      "new": "0xf08",
+      "field": "cb_set_play_game",
+      "stock_instructions": [
+        "5510: f9478688 ldr x8, [x20, #0xf08]"
+      ]
+    },
+    {
+      "function": "set_rotation_limit_level",
+      "line": 26,
+      "old": "0xcc8",
+      "new": "0xe80",
+      "field": "cb_set_rotation_limit_level",
+      "stock_instructions": [
+        "3fbc: f9474288 ldr x8, [x20, #0xe80]"
+      ]
+    },
+    {
+      "function": "set_screen_off_awake",
+      "line": 29,
+      "old": "0xe28",
+      "new": "0xfe0",
+      "field": "cb_set_screen_off_awake",
+      "stock_instructions": [
+        "6b48: f947f288 ldr x8, [x20, #0xfe0]"
+      ]
+    },
+    {
+      "function": "set_stability_level",
+      "line": 26,
+      "old": "0xd78",
+      "new": "0xf30",
+      "field": "cb_set_stability_level",
+      "stock_instructions": [
+        "5a44: f9479a88 ldr x8, [x20, #0xf30]"
+      ]
+    },
+    {
+      "function": "set_tp_report_rate",
+      "line": 26,
+      "old": "0xd58",
+      "new": "0xf10",
+      "field": "cb_set_tp_report_rate",
+      "stock_instructions": [
+        "56cc: f9478a88 ldr x8, [x20, #0xf10]"
+      ]
+    },
+    {
+      "function": "suspend_show",
+      "line": 28,
+      "old": "0xca0",
+      "new": "0xe58",
+      "field": "slot_suspend_read",
+      "stock_instructions": [
+        "39a8: f9472ec8 ldr x8, [x22, #0xe58]"
+      ]
+    },
+    {
+      "function": "suspend_store",
+      "line": 28,
+      "old": "0xaa8",
+      "new": "0xc60",
+      "field": "cmd_mutex",
+      "stock_instructions": [
+        "3ac0: 91318280 add x0, x20, #0xc60",
+        "3b10: 91318280 add x0, x20, #0xc60"
+      ]
+    },
+    {
+      "function": "suspend_store",
+      "line": 35,
+      "old": "0xca8",
+      "new": "0xe60",
+      "field": "slot_suspend_write",
+      "stock_instructions": [
+        "3adc: f9473288 ldr x8, [x20, #0xe60]"
+      ]
+    },
+    {
+      "function": "suspend_store",
+      "line": 44,
+      "old": "0xaa8",
+      "new": "0xc60",
+      "field": "cmd_mutex",
+      "stock_instructions": [
+        "3ac0: 91318280 add x0, x20, #0xc60",
+        "3b10: 91318280 add x0, x20, #0xc60"
+      ]
+    },
+    {
+      "function": "suspend_tp_need_awake",
+      "line": 7,
+      "old": "0xcb0",
+      "new": "0xe68",
+      "field": "slot_need_awake",
+      "stock_instructions": [
+        "9c1c: f9473408 ldr x8, [x0, #0xe68]"
+      ]
+    },
+    {
+      "function": "syna_dev_probe",
+      "line": 194,
+      "old": "0xc50",
+      "new": "0xe08",
+      "field": "resume_cb",
+      "stock_instructions": [
+        "bbb0: f9070509 str x9, [x8, #0xe08]"
+      ],
+      "callback": "tpd_goodix_ts_resume",
+      "stock_relocation_target": ".text+0xe1bc"
+    },
+    {
+      "function": "syna_dev_probe",
+      "line": 195,
+      "old": "0xc20",
+      "new": "0xdd8",
+      "field": "pm_context",
+      "stock_instructions": [
+        "bbbc: f906ed13 str x19, [x8, #0xdd8]"
+      ]
+    },
+    {
+      "function": "syna_dev_probe",
+      "line": 196,
+      "old": "0xc58",
+      "new": "0xe10",
+      "field": "suspend_cb",
+      "stock_instructions": [
+        "bbc0: f9070909 str x9, [x8, #0xe10]"
+      ],
+      "callback": "tpd_goodix_ts_suspend",
+      "stock_relocation_target": ".text+0xe1e4"
+    },
+    {
+      "function": "syna_ghost_check_reset",
+      "line": 8,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "260c8: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 42,
+      "old": "0xc68",
+      "new": "0xe20",
+      "field": "cb_init_tpinfo",
+      "stock_instructions": [
+        "24e58: f9071109 str x9, [x8, #0xe20]"
+      ],
+      "callback": "tpd_init_tpinfo",
+      "stock_relocation_target": ".text+0x25224"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 43,
+      "old": "0xc70",
+      "new": "0xe28",
+      "field": "cb_get_wakegesture",
+      "stock_instructions": [
+        "24e64: f9071509 str x9, [x8, #0xe28]"
+      ],
+      "callback": "tpd_get_wakegesture",
+      "stock_relocation_target": ".text+0x252a8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 44,
+      "old": "0xc78",
+      "new": "0xe30",
+      "field": "cb_enable_wakegesture",
+      "stock_instructions": [
+        "24e70: f9071909 str x9, [x8, #0xe30]"
+      ],
+      "callback": "tpd_enable_wakegesture",
+      "stock_relocation_target": ".text+0x252c4"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 45,
+      "old": "0xd20",
+      "new": "0xed8",
+      "field": "cb_get_singlegamegesture",
+      "stock_instructions": [
+        "24e7c: f9076d09 str x9, [x8, #0xed8]"
+      ],
+      "callback": "tpd_get_singlegamegesture",
+      "stock_relocation_target": ".text+0x25314"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 46,
+      "old": "0xd28",
+      "new": "0xee0",
+      "field": "cb_set_singlegamegesture",
+      "stock_instructions": [
+        "24e88: f9077109 str x9, [x8, #0xee0]"
+      ],
+      "callback": "tpd_set_singlegamegesture",
+      "stock_relocation_target": ".text+0x2537c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 47,
+      "old": "0xd10",
+      "new": "0xec8",
+      "field": "cb_get_singleaodgesture",
+      "stock_instructions": [
+        "24e94: f9076509 str x9, [x8, #0xec8]"
+      ],
+      "callback": "tpd_get_singleaodgesture",
+      "stock_relocation_target": ".text+0x25444"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 48,
+      "old": "0xd18",
+      "new": "0xed0",
+      "field": "cb_set_singleaodgesture",
+      "stock_instructions": [
+        "24ea0: f9076909 str x9, [x8, #0xed0]"
+      ],
+      "callback": "tpd_set_singleaodgesture",
+      "stock_relocation_target": ".text+0x254a8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 49,
+      "old": "0xd00",
+      "new": "0xeb8",
+      "field": "cb_get_singlefpgesture",
+      "stock_instructions": [
+        "24eac: f9075d09 str x9, [x8, #0xeb8]"
+      ],
+      "callback": "tpd_get_singlefpgesture",
+      "stock_relocation_target": ".text+0x2555c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 50,
+      "old": "0xd08",
+      "new": "0xec0",
+      "field": "cb_set_singlefpgesture",
+      "stock_instructions": [
+        "24eb8: f9076109 str x9, [x8, #0xec0]"
+      ],
+      "callback": "tpd_set_singlefpgesture",
+      "stock_relocation_target": ".text+0x255c0"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 51,
+      "old": "0xd40",
+      "new": "0xef8",
+      "field": "cb_set_one_key",
+      "stock_instructions": [
+        "24ec4: f9077d09 str x9, [x8, #0xef8]"
+      ],
+      "callback": "tpd_set_one_key",
+      "stock_relocation_target": ".text+0x25674"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 52,
+      "old": "0xd38",
+      "new": "0xef0",
+      "field": "cb_get_one_key",
+      "stock_instructions": [
+        "24ed0: f9077909 str x9, [x8, #0xef0]"
+      ],
+      "callback": "tpd_get_one_key",
+      "stock_relocation_target": ".text+0x256d8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 53,
+      "old": "0xde8",
+      "new": "0xfa0",
+      "field": "cb_test_cmd_store",
+      "stock_instructions": [
+        "24edc: f907d109 str x9, [x8, #0xfa0]"
+      ],
+      "callback": "tpd_test_cmd_store",
+      "stock_relocation_target": ".text+0x256f4"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 54,
+      "old": "0xde0",
+      "new": "0xf98",
+      "field": "cb_test_cmd_show",
+      "stock_instructions": [
+        "24ee8: f907cd09 str x9, [x8, #0xf98]"
+      ],
+      "callback": "tpd_test_cmd_show",
+      "stock_relocation_target": ".text+0x257c8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 55,
+      "old": "0xd60",
+      "new": "0xf18",
+      "field": "cb_get_tp_report_rate",
+      "stock_instructions": [
+        "24ef4: f9078d09 str x9, [x8, #0xf18]"
+      ],
+      "callback": "tpd_get_tp_report_rate",
+      "stock_relocation_target": ".text+0x25828"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 56,
+      "old": "0xd58",
+      "new": "0xf10",
+      "field": "cb_set_tp_report_rate",
+      "stock_instructions": [
+        "24f00: f9078909 str x9, [x8, #0xf10]"
+      ],
+      "callback": "tpd_set_tp_report_rate",
+      "stock_relocation_target": ".text+0x25844"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 57,
+      "old": "0xda8",
+      "new": "0xf60",
+      "field": "cb_get_sensibility_level",
+      "stock_instructions": [
+        "24f0c: f907b109 str x9, [x8, #0xf60]"
+      ],
+      "callback": "tpd_get_sensibility_level",
+      "stock_relocation_target": ".text+0x25904"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 58,
+      "old": "0xdb0",
+      "new": "0xf68",
+      "field": "cb_set_sensibility_level",
+      "stock_instructions": [
+        "24f18: f907b509 str x9, [x8, #0xf68]"
+      ],
+      "callback": "tpd_set_sensibility_level",
+      "stock_relocation_target": ".text+0x25920"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 59,
+      "old": "0xd70",
+      "new": "0xf28",
+      "field": "cb_get_follow_hand_level",
+      "stock_instructions": [
+        "24f24: f9079509 str x9, [x8, #0xf28]"
+      ],
+      "callback": "tpd_get_follow_hand_level",
+      "stock_relocation_target": ".text+0x259e4"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 60,
+      "old": "0xd68",
+      "new": "0xf20",
+      "field": "cb_set_follow_hand_level",
+      "stock_instructions": [
+        "24f30: f9079109 str x9, [x8, #0xf20]"
+      ],
+      "callback": "tpd_set_follow_hand_level",
+      "stock_relocation_target": ".text+0x25a00"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 61,
+      "old": "0xd80",
+      "new": "0xf38",
+      "field": "cb_get_stability_level",
+      "stock_instructions": [
+        "24f3c: f9079d09 str x9, [x8, #0xf38]"
+      ],
+      "callback": "tpd_get_stability_level",
+      "stock_relocation_target": ".text+0x25ac0"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 62,
+      "old": "0xd78",
+      "new": "0xf30",
+      "field": "cb_set_stability_level",
+      "stock_instructions": [
+        "24f48: f9079909 str x9, [x8, #0xf30]"
+      ],
+      "callback": "tpd_set_stability_level",
+      "stock_relocation_target": ".text+0x25adc"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 63,
+      "old": "0xcd0",
+      "new": "0xe88",
+      "field": "cb_get_rotation_limit_level",
+      "stock_instructions": [
+        "24f54: f9074509 str x9, [x8, #0xe88]"
+      ],
+      "callback": "tpd_get_rotation_limit_level",
+      "stock_relocation_target": ".text+0x25b9c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 64,
+      "old": "0xcc8",
+      "new": "0xe80",
+      "field": "cb_set_rotation_limit_level",
+      "stock_instructions": [
+        "24f60: f9074109 str x9, [x8, #0xe80]"
+      ],
+      "callback": "tpd_set_rotation_limit_level",
+      "stock_relocation_target": ".text+0x25bb8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 65,
+      "old": "0xcd8",
+      "new": "0xe90",
+      "field": "cb_set_display_rotation",
+      "stock_instructions": [
+        "24f6c: f9074909 str x9, [x8, #0xe90]"
+      ],
+      "callback": "tpd_set_display_rotation",
+      "stock_relocation_target": ".text+0x25c84"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 66,
+      "old": "0xd48",
+      "new": "0xf00",
+      "field": "cb_get_play_game",
+      "stock_instructions": [
+        "24f78: f9078109 str x9, [x8, #0xf00]"
+      ],
+      "callback": "tpd_get_play_game",
+      "stock_relocation_target": ".text+0x25e44"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 67,
+      "old": "0xd50",
+      "new": "0xf08",
+      "field": "cb_set_play_game",
+      "stock_instructions": [
+        "24f84: f9078509 str x9, [x8, #0xf08]"
+      ],
+      "callback": "tpd_set_play_game",
+      "stock_relocation_target": ".text+0x25e60"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 68,
+      "old": "0xd98",
+      "new": "0xf50",
+      "field": "cb_set_game_partition",
+      "stock_instructions": [
+        "24f90: f907a909 str x9, [x8, #0xf50]"
+      ],
+      "callback": "tpd_set_game_partition",
+      "stock_relocation_target": ".text+0x25f3c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 69,
+      "old": "0xe48",
+      "new": "0x1000",
+      "field": "cb_get_frame_data",
+      "stock_instructions": [
+        "24f9c: f9080109 str x9, [x8, #0x1000]"
+      ],
+      "callback": "tpd_get_frame_data",
+      "stock_relocation_target": ".text+0x25f74"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 70,
+      "old": "0xe40",
+      "new": "0xff8",
+      "field": "cb_set_frame_data",
+      "stock_instructions": [
+        "24fa8: f907fd09 str x9, [x8, #0xff8]"
+      ],
+      "callback": "tpd_set_frame_data",
+      "stock_relocation_target": ".text+0x25f90"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 71,
+      "old": "0xdf0",
+      "new": "0xfa8",
+      "field": "cb_get_palm_mode",
+      "stock_instructions": [
+        "24fb4: f907d509 str x9, [x8, #0xfa8]"
+      ],
+      "callback": "tpd_get_palm_mode",
+      "stock_relocation_target": ".text+0x2605c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 72,
+      "old": "0xdf8",
+      "new": "0xfb0",
+      "field": "cb_set_palm_mode",
+      "stock_instructions": [
+        "24fc0: f907d909 str x9, [x8, #0xfb0]"
+      ],
+      "callback": "tpd_set_palm_mode",
+      "stock_relocation_target": ".text+0x26078"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 73,
+      "old": "0xe38",
+      "new": "0xff0",
+      "field": "cb_syna_ghost_check_reset",
+      "stock_instructions": [
+        "24fcc: f907f909 str x9, [x8, #0xff0]"
+      ],
+      "callback": "syna_ghost_check_reset",
+      "stock_relocation_target": ".text+0x260b8"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 74,
+      "old": "0xe18",
+      "new": "0xfd0",
+      "field": "cb_set_fake_sleep",
+      "stock_instructions": [
+        "24fd8: f907e909 str x9, [x8, #0xfd0]"
+      ],
+      "callback": "tpd_set_fake_sleep",
+      "stock_relocation_target": ".text+0x2611c"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 75,
+      "old": "0xe10",
+      "new": "0xfc8",
+      "field": "cb_get_fake_sleep",
+      "stock_instructions": [
+        "24fe4: f907e509 str x9, [x8, #0xfc8]"
+      ],
+      "callback": "tpd_get_fake_sleep",
+      "stock_relocation_target": ".text+0x26178"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 76,
+      "old": "0xe28",
+      "new": "0xfe0",
+      "field": "cb_set_screen_off_awake",
+      "stock_instructions": [
+        "24ff0: f907f109 str x9, [x8, #0xfe0]"
+      ],
+      "callback": "tpd_set_screen_off_awake",
+      "stock_relocation_target": ".text+0x26194"
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 77,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "24ffc: f906dd13 str x19, [x8, #0xdb8]"
+      ]
+    },
+    {
+      "function": "syna_tpd_register_fw_class",
+      "line": 78,
+      "old": "0xe20",
+      "new": "0xfd8",
+      "field": "cb_get_screen_off_awake",
+      "stock_instructions": [
+        "25000: f907ed09 str x9, [x8, #0xfd8]"
+      ],
+      "callback": "tpd_get_screen_off_awake",
+      "stock_relocation_target": ".text+0x261f0"
+    },
+    {
+      "function": "tp_BBAT_test_read",
+      "line": 28,
+      "old": "0xe30",
+      "new": "0xfe8",
+      "field": "slot_bbat_read",
+      "stock_instructions": [
+        "7254: f947f408 ldr x8, [x0, #0xfe8]"
+      ]
+    },
+    {
+      "function": "tp_fold_state_read",
+      "line": 26,
+      "old": "0xe00",
+      "new": "0xfb8",
+      "field": "slot_fold_state_read",
+      "stock_instructions": [
+        "66a0: f947dec8 ldr x8, [x22, #0xfb8]"
+      ]
+    },
+    {
+      "function": "tp_fold_state_write",
+      "line": 29,
+      "old": "0xe08",
+      "new": "0xfc0",
+      "field": "slot_fold_state_write",
+      "stock_instructions": [
+        "67b8: f947e288 ldr x8, [x20, #0xfc0]"
+      ]
+    },
+    {
+      "function": "tp_frame_data_read",
+      "line": 26,
+      "old": "0xe48",
+      "new": "0x1000",
+      "field": "cb_get_frame_data",
+      "stock_instructions": [
+        "7504: f94802c8 ldr x8, [x22, #0x1000]"
+      ]
+    },
+    {
+      "function": "tp_frame_data_write",
+      "line": 29,
+      "old": "0xe40",
+      "new": "0xff8",
+      "field": "cb_set_frame_data",
+      "stock_instructions": [
+        "761c: f947fe88 ldr x8, [x20, #0xff8]"
+      ]
+    },
+    {
+      "function": "tp_game_partition_write",
+      "line": 33,
+      "old": "0xd98",
+      "new": "0xf50",
+      "field": "cb_set_game_partition",
+      "stock_instructions": [
+        "5df0: f947aa88 ldr x8, [x20, #0xf50]"
+      ]
+    },
+    {
+      "function": "tp_glove_read",
+      "line": 26,
+      "old": "0xc90",
+      "new": "0xe48",
+      "field": "slot_glove_read",
+      "stock_instructions": [
+        "35a8: f94726c8 ldr x8, [x22, #0xe48]"
+      ]
+    },
+    {
+      "function": "tp_glove_write",
+      "line": 29,
+      "old": "0xc98",
+      "new": "0xe50",
+      "field": "slot_glove_write",
+      "stock_instructions": [
+        "36c0: f9472a88 ldr x8, [x20, #0xe50]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 28,
+      "old": "0xc68",
+      "new": "0xe20",
+      "field": "cb_init_tpinfo",
+      "stock_instructions": [
+        "2f54: f94712c8 ldr x8, [x22, #0xe20]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 36,
+      "old": "0xb88",
+      "new": "0xd40",
+      "field": "module_name",
+      "stock_instructions": [
+        "2fb8: 913502c3 add x3, x22, #0xd40"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 36,
+      "old": "0xb44",
+      "new": "0xcfc",
+      "field": "module_id",
+      "stock_instructions": [
+        "2fa8: b94cfec4 ldr w4, [x22, #0xcfc]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 40,
+      "old": "0xb60",
+      "new": "0xd18",
+      "field": "chip_name",
+      "stock_instructions": [
+        "2fe8: 913462c3 add x3, x22, #0xd18"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 41,
+      "old": "0xb54",
+      "new": "0xd0c",
+      "field": "i2c_address",
+      "stock_instructions": [
+        "2ff0: b94d0ec3 ldr w3, [x22, #0xd0c]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 49,
+      "old": "0xb5c",
+      "new": "0xd14",
+      "field": "spi_number",
+      "stock_instructions": [
+        "3024: b94d16c3 ldr w3, [x22, #0xd14]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 58,
+      "old": "0xb48",
+      "new": "0xd00",
+      "field": "firmware_version",
+      "stock_instructions": [
+        "3060: b94d02c3 ldr w3, [x22, #0xd00]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 59,
+      "old": "0xb4c",
+      "new": "0xd04",
+      "field": "config_version",
+      "stock_instructions": [
+        "307c: b94d06c3 ldr w3, [x22, #0xd04]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 67,
+      "old": "0xb50",
+      "new": "0xd08",
+      "field": "display_version",
+      "stock_instructions": [
+        "30b0: b94d0ac3 ldr w3, [x22, #0xd08]"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 74,
+      "old": "0xbb0",
+      "new": "0xd68",
+      "field": "chip_hw_version",
+      "stock_instructions": [
+        "30e0: 3975a2c8 ldrb w8, [x22, #0xd68]",
+        "3108: 9135a2c3 add x3, x22, #0xd68"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 78,
+      "old": "0xbb0",
+      "new": "0xd68",
+      "field": "chip_hw_version",
+      "stock_instructions": [
+        "30e0: 3975a2c8 ldrb w8, [x22, #0xd68]",
+        "3108: 9135a2c3 add x3, x22, #0xd68"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 80,
+      "old": "0xbd8",
+      "new": "0xd90",
+      "field": "fw_update_status",
+      "stock_instructions": [
+        "3114: 397642c8 ldrb w8, [x22, #0xd90]",
+        "313c: 913642c3 add x3, x22, #0xd90"
+      ]
+    },
+    {
+      "function": "tp_module_info_read",
+      "line": 88,
+      "old": "0xbd8",
+      "new": "0xd90",
+      "field": "fw_update_status",
+      "stock_instructions": [
+        "3114: 397642c8 ldrb w8, [x22, #0xd90]",
+        "313c: 913642c3 add x3, x22, #0xd90"
+      ]
+    },
+    {
+      "function": "tp_palm_mode_read",
+      "line": 26,
+      "old": "0xdf0",
+      "new": "0xfa8",
+      "field": "cb_get_palm_mode",
+      "stock_instructions": [
+        "64d8: f947d6c8 ldr x8, [x22, #0xfa8]"
+      ]
+    },
+    {
+      "function": "tp_palm_mode_write",
+      "line": 29,
+      "old": "0xdf8",
+      "new": "0xfb0",
+      "field": "cb_set_palm_mode",
+      "stock_instructions": [
+        "65f0: f947da88 ldr x8, [x20, #0xfb0]"
+      ]
+    },
+    {
+      "function": "tp_pen_only_read",
+      "line": 26,
+      "old": "0xdc8",
+      "new": "0xf80",
+      "field": "slot_pen_only_read",
+      "stock_instructions": [
+        "5f14: f947c2c8 ldr x8, [x22, #0xf80]"
+      ]
+    },
+    {
+      "function": "tp_pen_only_write",
+      "line": 38,
+      "old": "0xdd0",
+      "new": "0xf88",
+      "field": "slot_pen_only_write",
+      "stock_instructions": [
+        "606c: f947c688 ldr x8, [x20, #0xf88]"
+      ]
+    },
+    {
+      "function": "tp_sensibility_level_read",
+      "line": 26,
+      "old": "0xda8",
+      "new": "0xf60",
+      "field": "cb_get_sensibility_level",
+      "stock_instructions": [
+        "5af4: f947b2c8 ldr x8, [x22, #0xf60]"
+      ]
+    },
+    {
+      "function": "tp_sensibility_level_write",
+      "line": 37,
+      "old": "0xdb0",
+      "new": "0xf68",
+      "field": "cb_set_sensibility_level",
+      "stock_instructions": [
+        "5c44: f947b688 ldr x8, [x20, #0xf68]"
+      ]
+    },
+    {
+      "function": "tp_single_aod_read",
+      "line": 26,
+      "old": "0xd10",
+      "new": "0xec8",
+      "field": "cb_get_singleaodgesture",
+      "stock_instructions": [
+        "4418: f94766c8 ldr x8, [x22, #0xec8]"
+      ]
+    },
+    {
+      "function": "tp_single_aod_write",
+      "line": 32,
+      "old": "0xd18",
+      "new": "0xed0",
+      "field": "cb_set_singleaodgesture",
+      "stock_instructions": [
+        "4534: f9476a88 ldr x8, [x20, #0xed0]"
+      ]
+    },
+    {
+      "function": "tp_single_game_read",
+      "line": 26,
+      "old": "0xd20",
+      "new": "0xed8",
+      "field": "cb_get_singlegamegesture",
+      "stock_instructions": [
+        "45e4: f9476ec8 ldr x8, [x22, #0xed8]"
+      ]
+    },
+    {
+      "function": "tp_single_game_write",
+      "line": 32,
+      "old": "0xd28",
+      "new": "0xee0",
+      "field": "cb_set_singlegamegesture",
+      "stock_instructions": [
+        "4700: f9477288 ldr x8, [x20, #0xee0]"
+      ]
+    },
+    {
+      "function": "tp_single_tap_read",
+      "line": 26,
+      "old": "0xd00",
+      "new": "0xeb8",
+      "field": "cb_get_singlefpgesture",
+      "stock_instructions": [
+        "424c: f9475ec8 ldr x8, [x22, #0xeb8]"
+      ]
+    },
+    {
+      "function": "tp_single_tap_write",
+      "line": 32,
+      "old": "0xd08",
+      "new": "0xec0",
+      "field": "cb_set_singlefpgesture",
+      "stock_instructions": [
+        "4368: f9476288 ldr x8, [x20, #0xec0]"
+      ]
+    },
+    {
+      "function": "tp_smart_cover_read",
+      "line": 26,
+      "old": "0xc80",
+      "new": "0xe38",
+      "field": "slot_smart_cover_read",
+      "stock_instructions": [
+        "33e0: f9471ec8 ldr x8, [x22, #0xe38]"
+      ]
+    },
+    {
+      "function": "tp_smart_cover_write",
+      "line": 29,
+      "old": "0xc88",
+      "new": "0xe40",
+      "field": "slot_smart_cover_write",
+      "stock_instructions": [
+        "34f8: f9472288 ldr x8, [x20, #0xe40]"
+      ]
+    },
+    {
+      "function": "tp_test_read",
+      "line": 28,
+      "old": "0xa48",
+      "new": "0xc00",
+      "field": "probe_fail_chip_id",
+      "stock_instructions": [
+        "73c0: 397002c1 ldrb w1, [x22, #0xc00]"
+      ]
+    },
+    {
+      "function": "tp_wake_gesture_read",
+      "line": 26,
+      "old": "0xc70",
+      "new": "0xe28",
+      "field": "cb_get_wakegesture",
+      "stock_instructions": [
+        "3218: f94716c8 ldr x8, [x22, #0xe28]"
+      ]
+    },
+    {
+      "function": "tp_wake_gesture_write",
+      "line": 29,
+      "old": "0xc78",
+      "new": "0xe30",
+      "field": "cb_enable_wakegesture",
+      "stock_instructions": [
+        "3330: f9471a88 ldr x8, [x20, #0xe30]"
+      ]
+    },
+    {
+      "function": "tpd_enable_wakegesture",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "252c4: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_fake_sleep",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "26178: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_follow_hand_level",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "259e4: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_frame_data",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25f74: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_one_key",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "256d8: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_palm_mode",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "2605c: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_play_game",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25e44: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_rotation_limit_level",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25b9c: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_screen_off_awake",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "261f0: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_sensibility_level",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25904: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_singleaodgesture",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25454: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_singlefpgesture",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "2556c: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_singlegamegesture",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25324: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_stability_level",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25ac0: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_tp_report_rate",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25828: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_get_wakegesture",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "252a8: f946dc09 ldr x9, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 7,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25238: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 9,
+      "old": "0xb38",
+      "new": "0xcf0",
+      "field": "ic_type",
+      "stock_instructions": [
+        "25260: b90cf269 str w9, [x19, #0xcf0]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 10,
+      "old": "0xb60",
+      "new": "0xd18",
+      "field": "chip_name",
+      "stock_instructions": [
+        "2526c: f9068e6a str x10, [x19, #0xd18]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 12,
+      "old": "0xb5c",
+      "new": "0xd14",
+      "field": "spi_number",
+      "stock_instructions": [
+        "2527c: b90d1669 str w9, [x19, #0xd14]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 13,
+      "old": "0xb48",
+      "new": "0xd00",
+      "field": "firmware_version",
+      "stock_instructions": [
+        "25280: b90d0268 str w8, [x19, #0xd00]"
+      ]
+    },
+    {
+      "function": "tpd_init_tpinfo",
+      "line": 14,
+      "old": "0xb4c",
+      "new": "0xd04",
+      "field": "config_version",
+      "stock_instructions": [
+        "25290: b90d0668 str w8, [x19, #0xd04]"
+      ]
+    },
+    {
+      "function": "tpd_report_uevent",
+      "line": 32,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "1ac8: f946ea68 ldr x8, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "tpd_reset_gpio_output",
+      "line": 7,
+      "old": "0xcf8",
+      "new": "0xeb0",
+      "field": "slot_reset_gpio",
+      "stock_instructions": [
+        "9d58: f9475908 ldr x8, [x8, #0xeb0]"
+      ]
+    },
+    {
+      "function": "tpd_resume_work",
+      "line": 9,
+      "old": "0xc50",
+      "new": "0xe08",
+      "field": "resume_cb",
+      "stock_instructions": [
+        "9edc: f9470668 ldr x8, [x19, #0xe08]"
+      ]
+    },
+    {
+      "function": "tpd_resume_work",
+      "line": 12,
+      "old": "0xc20",
+      "new": "0xdd8",
+      "field": "pm_context",
+      "stock_instructions": [
+        "9ee4: f946ee60 ldr x0, [x19, #0xdd8]"
+      ]
+    },
+    {
+      "function": "tpd_set_display_rotation",
+      "line": 10,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25c9c: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_fake_sleep",
+      "line": 7,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "2611c: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_follow_hand_level",
+      "line": 11,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25a10: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_frame_data",
+      "line": 10,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25fa4: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_one_key",
+      "line": 6,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "2568c: f946dc15 ldr x21, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_palm_mode",
+      "line": 4,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "26084: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_play_game",
+      "line": 9,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25e78: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_rotation_limit_level",
+      "line": 12,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25bd0: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_screen_off_awake",
+      "line": 7,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "26194: f946dc08 ldr x8, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_sensibility_level",
+      "line": 11,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25930: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_singleaodgesture",
+      "line": 9,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "254b8: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_singlefpgesture",
+      "line": 9,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "255d0: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_singlegamegesture",
+      "line": 9,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "2538c: f946dc14 ldr x20, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_stability_level",
+      "line": 11,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25aec: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_set_tp_report_rate",
+      "line": 11,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25854: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_suspend_work",
+      "line": 7,
+      "old": "0xc58",
+      "new": "0xe10",
+      "field": "suspend_cb",
+      "stock_instructions": [
+        "9f24: f9470928 ldr x8, [x9, #0xe10]"
+      ]
+    },
+    {
+      "function": "tpd_suspend_work",
+      "line": 10,
+      "old": "0xc20",
+      "new": "0xdd8",
+      "field": "pm_context",
+      "stock_instructions": [
+        "9f38: f946ed20 ldr x0, [x9, #0xdd8]"
+      ]
+    },
+    {
+      "function": "tpd_test_cmd_store",
+      "line": 11,
+      "old": "0xc00",
+      "new": "0xdb8",
+      "field": "syna",
+      "stock_instructions": [
+        "25704: f946dc13 ldr x19, [x0, #0xdb8]"
+      ]
+    },
+    {
+      "function": "tpd_touch_release",
+      "line": 58,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8508: 91324380 add x0, x28, #0xc90",
+        "8664: 91324380 add x0, x28, #0xc90",
+        "8800: 913242c0 add x0, x22, #0xc90",
+        "8904: 91324360 add x0, x27, #0xc90"
+      ]
+    },
+    {
+      "function": "tpd_touch_release",
+      "line": 109,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8508: 91324380 add x0, x28, #0xc90",
+        "8664: 91324380 add x0, x28, #0xc90",
+        "8800: 913242c0 add x0, x22, #0xc90",
+        "8904: 91324360 add x0, x27, #0xc90"
+      ]
+    },
+    {
+      "function": "tpd_touch_release",
+      "line": 168,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8508: 91324380 add x0, x28, #0xc90",
+        "8664: 91324380 add x0, x28, #0xc90",
+        "8800: 913242c0 add x0, x22, #0xc90",
+        "8904: 91324360 add x0, x27, #0xc90"
+      ]
+    },
+    {
+      "function": "tpd_touch_release",
+      "line": 186,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8508: 91324380 add x0, x28, #0xc90",
+        "8664: 91324380 add x0, x28, #0xc90",
+        "8800: 913242c0 add x0, x22, #0xc90",
+        "8904: 91324360 add x0, x27, #0xc90"
+      ]
+    },
+    {
+      "function": "tpd_touch_report",
+      "line": 14,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8324: 91324320 add x0, x25, #0xc90",
+        "83c0: 91324320 add x0, x25, #0xc90"
+      ]
+    },
+    {
+      "function": "tpd_touch_report",
+      "line": 24,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "8324: 91324320 add x0, x25, #0xc90",
+        "83c0: 91324320 add x0, x25, #0xc90"
+      ]
+    },
+    {
+      "function": "zte_touch_deinit",
+      "line": 28,
+      "old": "0xa98",
+      "new": "0xc50",
+      "field": "fw_kobj",
+      "stock_instructions": [
+        "7944: f9462a60 ldr x0, [x19, #0xc50]",
+        "7958: f9462a60 ldr x0, [x19, #0xc50]"
+      ]
+    },
+    {
+      "function": "zte_touch_deinit",
+      "line": 32,
+      "old": "0xa98",
+      "new": "0xc50",
+      "field": "fw_kobj",
+      "stock_instructions": [
+        "7944: f9462a60 ldr x0, [x19, #0xc50]",
+        "7958: f9462a60 ldr x0, [x19, #0xc50]"
+      ]
+    },
+    {
+      "function": "zte_touch_deinit",
+      "line": 35,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "7964: f946ea68 ldr x8, [x19, #0xdd0]",
+        "7994: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_deinit",
+      "line": 37,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "7964: f946ea68 ldr x8, [x19, #0xdd0]",
+        "7994: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_deinit",
+      "line": 38,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "7964: f946ea68 ldr x8, [x19, #0xdd0]",
+        "7994: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_pdev_unregister",
+      "line": 4,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "1b44: f946ea68 ldr x8, [x19, #0xdd0]",
+        "1b74: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_pdev_unregister",
+      "line": 6,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "1b44: f946ea68 ldr x8, [x19, #0xdd0]",
+        "1b74: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_pdev_unregister",
+      "line": 7,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "1b44: f946ea68 ldr x8, [x19, #0xdd0]",
+        "1b74: f946ea60 ldr x0, [x19, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 153,
+      "old": "0xc10",
+      "new": "0xdc8",
+      "field": "pdev",
+      "stock_instructions": [
+        "1fc8: f906e414 str x20, [x0, #0xdc8]"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 295,
+      "old": "0xaa8",
+      "new": "0xc60",
+      "field": "cmd_mutex",
+      "stock_instructions": [
+        "2418: 91318260 add x0, x19, #0xc60"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 296,
+      "old": "0xad8",
+      "new": "0xc90",
+      "field": "report_mutex",
+      "stock_instructions": [
+        "2430: 91324260 add x0, x19, #0xc90"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 297,
+      "old": "0xb08",
+      "new": "0xcc0",
+      "field": "tp_resume_mutex",
+      "stock_instructions": [
+        "2448: 91330260 add x0, x19, #0xcc0"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 374,
+      "old": "0xc18",
+      "new": "0xdd0",
+      "field": "touch_pdev",
+      "stock_instructions": [
+        "2890: f946ea88 ldr x8, [x20, #0xdd0]"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 378,
+      "old": "0xa98",
+      "new": "0xc50",
+      "field": "fw_kobj",
+      "stock_instructions": [
+        "28a8: f9062a80 str x0, [x20, #0xc50]",
+        "2d94: f9462a80 ldr x0, [x20, #0xc50]"
+      ]
+    },
+    {
+      "function": "zte_touch_probe",
+      "line": 385,
+      "old": "0xa98",
+      "new": "0xc50",
+      "field": "fw_kobj",
+      "stock_instructions": [
+        "28a8: f9062a80 str x0, [x20, #0xc50]",
+        "2d94: f9462a80 ldr x0, [x20, #0xc50]"
+      ]
+    }
+  ]
+}

@@ -4,10 +4,8 @@ int tpd_set_display_rotation(struct ztp_device *cdev, int a2)
   _QWORD *v4; // x20
   __int64 v7; // x9
   unsigned int v8; // w21
-  __int64 v9; // x2
-  __int64 v10; // x2
 
-  v4 = *(_QWORD **)(a1 + 3072);
+  v4 = *(_QWORD **)(a1 + ZTP_OFFSET(syna));
   printk(unk_34878, "tpd_set_display_rotation");
   if ( !v4 )
     return -22;
@@ -39,7 +37,7 @@ int tpd_set_display_rotation(struct ztp_device *cdev, int a2)
           {
             printk(unk_3C397, "tpd_set_display_rotation", 4);
             msleep(200);
-            printk(unk_38BA1, "tpd_set_display_rotation", v10);
+            printk("%s", (const char *)unk_38BA1);
             return -22;
           }
         }
@@ -48,6 +46,6 @@ int tpd_set_display_rotation(struct ztp_device *cdev, int a2)
   }
   if ( (syna_dev_set_display_rotation((struct syna_tcm *)v4,
                                       *(_DWORD *)(a1 + 16), v8) & 0x80000000) != 0 )
-    printk(unk_36936, "tpd_set_display_rotation", v9);
+    printk("%s", (const char *)unk_36936);
   return *(unsigned int *)(a1 + 16);
 }
