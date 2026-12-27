@@ -1,0 +1,19 @@
+# simple_amp_dlkm · Fontes / Sources
+
+Pacote original NX809J local, conferido com a revisão pública indicada em cada link. Arquivos divergentes estão identificados pelo caminho original e hash. / Local NX809J original package, checked against the linked public revision. Divergent files are identified by original path and hash. GPL-2.0-only.
+
+| Arquivo local / Local file | Origem / Origin | Git blob | SHA-256 original |
+|---|---|---|---|
+| drivers/simple_amp_dlkm/include/asoc/bolero-slave-internal.h | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/asoc/bolero-slave-internal.h) | d9ec507801ef268e8461213723872115df12561b | a511306cb0caed758ae9c536a2837c0bd7b2d0ce5a337bb2696532e87e28410a |
+| drivers/simple_amp_dlkm/include/bindings/audio-codec-port-types.h | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/bindings/audio-codec-port-types.h) | 2b4ac0c611cfb23df5f2b1ad9bd715cbbe4f37aa | 0fdf6dd9e9896044da28ded367389d36316b6aff068e25ac6f2b40a08a04d584 |
+| drivers/simple_amp_dlkm/include/soc/audio_mod_devicetable.h | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/soc/audio_mod_devicetable.h) | 8b8efb4c1ea91c7b274a5b964ca5a18e515497fc | 1b5bd7024846b7744a3dc50a9121ffe2c8b13d80105ddda8fef022a6df26823f |
+| drivers/simple_amp_dlkm/include/soc/soundwire.h | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/soc/soundwire.h) | db9da0d52c3965e80196b99a4570b71375491e3c | 7ab62ca8660eff14842e911adda2b7e241a987a0fc315b5ac151d2db2ac916cb |
+| drivers/simple_amp_dlkm/simple-amp-regdump.c | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp-regdump.c) | a3f062a76790936aeac312be4b8f4ee972acc51e | fdc5e7ea54020f3ae6fac6a344564602e102ee7042a5ffd9d4a1089758c39983 |
+| drivers/simple_amp_dlkm/simple-amp.c | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp.c) | 827423460ac6e6b9cd107e894fe3a594f2aff2fa | a1b09b78b6ec66282743a80c6d7e5673d4c821e1e22e8d4f8e015640bcede523 |
+| drivers/simple_amp_dlkm/simple-amp.h | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp.h) | 85fef2dc01ae37c1fc35bad25b0f37026ea31128 | 924068888c7a3faa4e38a4276980132016d41c4fe3d803de09234213bf18de44 |
+| drivers/simple_amp_dlkm/wsa8855-xu.c | [NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/wsa8855-xu.c) | e7d8c2ef98b84ec06707cd4216ddab0638ce5e12 | bc589194ed2c1ac7882bf8e046bbc832153d89e5d7e9fa5b8871b179a007eef2 |
+| drivers/simple_amp_dlkm/include/linux/qti-regmap-debugfs.h | [Android MSM](https://android.googlesource.com/kernel/msm.git/+/48497677f223bd018ce409aaeb4124df6ebcb07d/include/linux/qti-regmap-debugfs.h) | 63d65ab7beb7ed52c334670ceff0465a2679bc06 | 9ea374b3dbaae8986a965211c2d4cc0e5c9988a1229b07040ee7b78ba1850185 |
+
+Metadados Coding-BR acrescentados ao C principal. / Coding-BR metadata was appended to the main C file.
+
+Arquivos com linhas vazias finais foram normalizados para uma quebra de linha. Os hashes acima identificam a origem. / Trailing blank lines were reduced to one newline. Hashes above identify the originals.

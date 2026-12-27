@@ -91,8 +91,8 @@ leds-qpnp-vibrator-ldo.ko,unmapped,,,
 ledtrig-pattern.ko,device_coding_br_live,inventory/device-status.md,common/drivers/leds/trigger/ledtrig-pattern.c,
 llcc_heuristics.ko,unmapped,,,
 lmh_stats.ko,unmapped,,,
-lpass_bt_swr_dlkm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c,
-lpass_cdc_dlkm.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.c,failed
+lpass_bt_swr_dlkm.ko,offline_match,validation/lpass_bt_swr_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-bt-swr.c,
+lpass_cdc_dlkm.ko,offline_match,validation/lpass_cdc_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.c,failed
 lpass_cdc_rx_macro_dlkm.ko,trial_partial,references/nx809j-offline-round-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-rx-macro.c,built
 lpass_cdc_tx_macro_dlkm.ko,offline_match,validation/lpass_cdc_tx_macro_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-tx-macro.c,built
 lpass_cdc_va_macro_dlkm.ko,offline_match,validation/lpass_cdc_va_macro_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c,built
@@ -101,7 +101,7 @@ lpass_cdc_wsa_macro_dlkm.ko,offline_match,validation/lpass_cdc_wsa_macro_dlkm-ca
 lt9611uxc.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/gpu/drm/bridge/lontium-lt9611uxc.c,
 mac80211.ko,source_lead,references/nx809j-function-index/index.json,common/net/mac80211/cfg.c,
 machine_dlkm.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/msm_common.c,failed
-mbhc_dlkm.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c,failed
+mbhc_dlkm.ko,offline_match,validation/mbhc_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c,failed
 mem-hooks.ko,unmapped,,,
 mem-offline.ko,unmapped,,,
 memlat.ko,unmapped,,,
@@ -188,7 +188,7 @@ qcom_va_minidump.ko,source_lead,references/nx809j-function-index/index.json,vend
 qcom_voltage_adj.ko,unmapped,,,
 qcrypto-msm_dlkm.ko,offline_match,validation/qcrypto-msm-dlkm-candidate.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qcrypto.c,
 qmi_helpers.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/soc/qcom/qmi_interface.c,
-qmp_dlkm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/qmp1000/qmp-dmic.c,
+qmp_dlkm.ko,offline_match,validation/qmp_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/qmp1000/qmp-dmic.c,
 qpace_drv.ko,unmapped,,,
 qptf.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/powercap/dtpm.c,
 qrng_dlkm.ko,offline_match,validation/qrng-dlkm-candidate.json,vendor/qcom/opensource/securemsm-kernel/qrng/msm_rng.c,
@@ -231,7 +231,7 @@ rmnet_shs.ko,offline_match,validation/rmnet_shs-candidate.json,,
 rmnet_wlan.ko,offline_match,validation/rmnet_wlan-candidate.json,common/net/bluetooth/6lowpan.c,
 rproc_qcom_common.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/remoteproc/qcom_common.c,
 sdca_registers_dlkm.ko,offline_match,validation/sdca-registers-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca-registers-api.c,
-simple_amp_dlkm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp.c,
+simple_amp_dlkm.ko,offline_match,validation/simple_amp_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/sdca/simple-amp.c,
 slc_mpam.ko,unmapped,,,
 slc_perfmon.ko,unmapped,,,
 slim-qcom-ngd-ctrl.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/slimbus/qcom-ngd-ctrl.c,built
@@ -246,7 +246,7 @@ snd-usb-audio-qmi.ko,source_lead,references/nx809j-function-index/index.json,com
 snd_event_dlkm.ko,offline_match,validation/snd-event-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/soc/snd_event.c,
 soc_fan.ko,unmapped,,,
 spcom.ko,unmapped,,,
-spf_core_dlkm.ko,trial_partial,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/dsp/spf-core.c,built
+spf_core_dlkm.ko,offline_match,validation/spf_core_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/spf-core.c,built
 spi-msm-geni.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/spi/spi-geni-qcom.c,
 spmi-pmic-arb-debug.ko,unmapped,,,
 sps_drv.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c,
@@ -259,10 +259,10 @@ stm_ftrace.ko,device_coding_br_live,inventory/device-status.md,common/drivers/hw
 stm_heartbeat.ko,device_coding_br_live,inventory/device-status.md,common/drivers/hwtracing/stm/heartbeat.c,
 stm_p_ost.ko,device_coding_br_live,inventory/device-status.md,,
 stub_dlkm.ko,offline_match,validation/stub_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/msm_stub.c,
-swr_ctrl_dlkm.ko,trial_partial,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c,built
+swr_ctrl_dlkm.ko,offline_match,validation/swr_ctrl_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c,built
 swr_dlkm.ko,offline_match,validation/swr-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/soc/soundwire.c,built
 swr_dmic_dlkm.ko,offline_match,validation/swr-dmic-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-dmic.c,
-swr_haptics_dlkm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-haptics.c,
+swr_haptics_dlkm.ko,offline_match,validation/swr_haptics_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-haptics.c,
 sync_fence.ko,offline_match,validation/sync-fence-candidate.json,vendor/qcom/opensource/mm-drivers/sync_fence/src/qcom_sync_file.c,
 synx-driver.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/display-drivers/msm/sde/sde_fence.c,
 sys_pm_vx.ko,unmapped,,,
@@ -282,7 +282,7 @@ wcd938x_dlkm.ko,offline_match,validation/wcd938x_dlkm-candidate.json,vendor/qcom
 wcd938x_slave_dlkm.ko,offline_match,validation/wcd938x_slave_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd938x/wcd938x-slave.c,
 wcd939x_dlkm.ko,offline_match,validation/wcd939x_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c,failed
 wcd939x_slave_dlkm.ko,offline_match,validation/wcd939x-slave-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x-slave.c,
-wcd9xxx_dlkm.ko,trial_partial,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c,built
+wcd9xxx_dlkm.ko,offline_match,validation/wcd9xxx_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c,built
 wcd_core_dlkm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c,
 wcd_usbss_i2c.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x-mbhc.c,
 wlan_firmware_service.ko,offline_match,validation/wlan_firmware_service-candidate.json,,

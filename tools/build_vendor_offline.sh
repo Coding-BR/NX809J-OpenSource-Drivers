@@ -9,6 +9,14 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ wcd9xxx_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
+ mbhc_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
+ lpass_bt_swr_dlkm|swr_haptics_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
+ swr_ctrl_dlkm) rel=audio-kernel/soc; config= ;;
+ qmp_dlkm) rel=audio-kernel/asoc/codecs/qmp1000; config= ;;
+ simple_amp_dlkm) rel=audio-kernel/asoc/codecs/sdca; config= ;;
+ spf_core_dlkm) rel=audio-kernel/dsp; config= ;;
+ lpass_cdc_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config= ;;
  lpass_cdc_tx_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  lpass_cdc_va_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
  lpass_cdc_wsa_macro_dlkm) rel=audio-kernel/asoc/codecs/lpass-cdc; config=CONFIG_SND_SOC_LPASS_CDC ;;
@@ -76,6 +84,18 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == wcd9xxx_dlkm ]]; then
+ extra+=(-DCONFIG_AUDIO_PRM=1 -DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_LPASS_CDC=1 -DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_SWRM_VER_2P0=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1 -DCONFIG_SND_EVENT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SPF_CORE=1 -DCONFIG_QCOM_RPROC_COMMON=1)
+fi
+if [[ $driver == mbhc_dlkm ]]; then
+ extra+=(-DCONFIG_QCOM_WCD_USBSS_I2C=1 -DCONFIG_SND_SOC_WCD_MBHC_ADC=1 -DCONFIG_SND_SOC_LPASS_CDC=1 -DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_SWRM_VER_2P0=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1 -DCONFIG_SND_EVENT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SPF_CORE=1 -DCONFIG_QCOM_RPROC_COMMON=1)
+fi
+if [[ $driver == lpass_bt_swr_dlkm || $driver == swr_haptics_dlkm || $driver == swr_ctrl_dlkm ]]; then
+ extra+=(-DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_QTI_BATTERY_CHARGER=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_SWRM_VER_2P0=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1 -DCONFIG_SND_EVENT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1)
+fi
+if [[ $driver == qmp_dlkm || $driver == simple_amp_dlkm || $driver == spf_core_dlkm || $driver == lpass_cdc_dlkm ]]; then
+ extra+=(-DCONFIG_SND_SOC_LPASS_CDC=1 -DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_SWRM_VER_2P0=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1 -DCONFIG_SND_EVENT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SPF_CORE=1 -DCONFIG_QCOM_RPROC_COMMON=1)
+fi
 if [[ $driver == lpass_cdc_*_macro_dlkm ]]; then extra+=(-DCONFIG_BOLERO_VER_2P85=1 -DCONFIG_SOUNDWIRE_MSTR_CTRL=1 -DCONFIG_SOUNDWIRE_WCD_CTRL=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1); fi
 if [[ $driver == wcd939x_dlkm ]]; then extra+=(-DCONFIG_QCOM_WCD_USBSS_I2C=1); fi
 if [[ $driver == wcd939x_dlkm || $driver == wcd938x_dlkm || $driver == wcd9378_dlkm ]]; then extra+=(-DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_SDCA_REGISTERS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_WCD9XXX_CODEC_CORE_V2=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi

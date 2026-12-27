@@ -63,6 +63,15 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 5 simulated WCD calibration lookup checks",
+        "PASS: 8 simulated MBHC button mask checks",
+        "PASS: 6 simulated LPASS Bluetooth vote checks",
+        "PASS: 7 simulated SoundWire haptics register checks",
+        "PASS: 8 simulated SoundWire clock divider checks",
+        "PASS: 6 simulated QMP port mapping checks",
+        "PASS: 5 simulated SDCA entity label checks",
+        "PASS: 6 simulated CDC clock vote checks",
+        "PASS: 5 simulated LPASS device matching checks",
         "PASS: 8 simulated LPASS path parsing checks",
         "PASS: 5 simulated LPASS interpolator register checks",
         "PASS: 9 simulated audio DMA lookup checks",

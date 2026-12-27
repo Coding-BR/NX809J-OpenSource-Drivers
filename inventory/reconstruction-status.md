@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 56 |
+| 🟡 Comparação offline aprovada / offline match | 65 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 32 |
-| 🔴 Build exploratório falhou / exploratory build failed | 18 |
-| 🔎 Pista de fonte / source lead | 66 |
+| 🟠 Build exploratório divergente / exploratory build differs | 29 |
+| 🔴 Build exploratório falhou / exploratory build failed | 16 |
+| 🔎 Pista de fonte / source lead | 62 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -111,8 +111,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ledtrig-pattern.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `llcc_heuristics.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `lmh_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `lpass_bt_swr_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `lpass_cdc_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `lpass_bt_swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_bt_swr_dlkm-candidate.json) |
+| `lpass_cdc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_dlkm-candidate.json) |
 | `lpass_cdc_rx_macro_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-offline-round-review/results.json) |
 | `lpass_cdc_tx_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_tx_macro_dlkm-candidate.json) |
 | `lpass_cdc_va_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_va_macro_dlkm-candidate.json) |
@@ -121,7 +121,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lt9611uxc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `mbhc_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `mbhc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mbhc_dlkm-candidate.json) |
 | `mem-hooks.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `mem-offline.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `memlat.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
@@ -208,7 +208,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_voltage_adj.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |
 | `qmi_helpers.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `qmp_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qmp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmp_dlkm-candidate.json) |
 | `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qptf.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qrng_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qrng-dlkm-candidate.json) |
@@ -251,7 +251,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_wlan.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_wlan-candidate.json) |
 | `rproc_qcom_common.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `sdca_registers_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sdca-registers-dlkm-candidate.json) |
-| `simple_amp_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `simple_amp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/simple_amp_dlkm-candidate.json) |
 | `slc_mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `slc_perfmon.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -266,7 +266,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `snd_event_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/snd-event-dlkm-candidate.json) |
 | `soc_fan.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `spcom.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `spf_core_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `spf_core_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spf_core_dlkm-candidate.json) |
 | `spi-msm-geni.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `spmi-pmic-arb-debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
@@ -279,10 +279,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `stm_heartbeat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_p_ost.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stub_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/stub_dlkm-candidate.json) |
-| `swr_ctrl_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `swr_ctrl_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_ctrl_dlkm-candidate.json) |
 | `swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dlkm-candidate.json) |
 | `swr_dmic_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dmic-dlkm-candidate.json) |
-| `swr_haptics_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `swr_haptics_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_haptics_dlkm-candidate.json) |
 | `sync_fence.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sync-fence-candidate.json) |
 | `synx-driver.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `sys_pm_vx.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
@@ -302,7 +302,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd938x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_slave_dlkm-candidate.json) |
 | `wcd939x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x_dlkm-candidate.json) |
 | `wcd939x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x-slave-dlkm-candidate.json) |
-| `wcd9xxx_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd9xxx_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9xxx_dlkm-candidate.json) |
 | `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wlan_firmware_service.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wlan_firmware_service-candidate.json) |

@@ -8,6 +8,15 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "wcd9xxx_dlkm": ("wcdcal-hwdep.c", ("wcdcal_get_fw_cal",)),
+    "mbhc_dlkm": ("wcd-mbhc-v2.c", ("wcd_mbhc_get_button_mask",)),
+    "lpass_bt_swr_dlkm": ("lpass-bt-swr.c", ("lpass_bt_swr_check_core_votes", "lpass_bt_swr_core_vote")),
+    "swr_haptics_dlkm": ("swr-haptics.c", ("swr_hap_volatile_register", "swr_hap_readable_register", "swr_hap_writeable_register")),
+    "swr_ctrl_dlkm": ("swr-mstr-ctrl.c", ("swrm_get_clk_div",)),
+    "qmp_dlkm": ("qmp-dmic.c", ("qmp_get_function_number", "dai_id_to_port_id")),
+    "simple_amp_dlkm": ("simple-amp.c", ("get_id_by_label",)),
+    "spf_core_dlkm": ("digital-cdc-rsc-mgr.c", ("digital_cdc_rsc_mgr_hw_vote_enable", "digital_cdc_rsc_mgr_hw_vote_disable", "digital_cdc_rsc_mgr_hw_vote_reset")),
+    "lpass_cdc_dlkm": ("lpass-cdc.c", ("lpass_cdc_is_valid_child_dev", "lpass_cdc_is_valid_codec_dev")),
     "lpass_cdc_tx_macro_dlkm": ("lpass-cdc-tx-macro.c", ("lpass_cdc_tx_macro_path_get",)),
     "lpass_cdc_va_macro_dlkm": ("lpass-cdc-va-macro.c", ("lpass_cdc_va_macro_path_get",)),
     "lpass_cdc_wsa_macro_dlkm": ("lpass-cdc-wsa-macro.c", ("lpass_cdc_wsa_macro_interp_get_primary_reg",)),
@@ -88,6 +97,21 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver == "swr_haptics_dlkm":
+            macro_names = "SWR_HAP_ACCESS_BASE|FIFO_WR_READY_REG|NUM_PAT_SMPL_REG|SWR_WR_ACCESS_REG|CAL_TLRA_STATUS_MSB_REG|CAL_TLRA_STATUS_LSB_REG|AUTO_RES_CAL_DONE_REG|SWR_READ_DATA_REG|SWR_PLAY_REG|SWR_VMAX_REG"
+            lines = re.findall(r"^#define (?:" + macro_names + r")\b[^\n]*", source, re.M)
+            (out / "constants.inc").write_text("\n".join(lines) + "\n")
+        if args.driver == "qmp_dlkm":
+            enums = re.findall(r"enum \{\s*QMP_(?:SDCA_NORMAL_PORT|DAI_NORMAL),[^}]+\};", source)
+            header = (base / "qmp-dmic.h").read_text()
+            defines = re.findall(r"^#define FUNC_NUM_SMP_MIC[12]\b[^\n]*", header, re.M)
+            (out / "constants.inc").write_text("\n".join(enums + defines) + "\n")
+        if args.driver == "simple_amp_dlkm":
+            enums = re.search(r"enum entity_indices \{[^}]+\};", source)
+            table = re.search(r"static const struct entity_idx_table entity_idx_table\[\]\s*=\s*\{.*?\};", source, re.S)
+            if not enums or not table:
+                raise ValueError("entity table")
+            (out / "constants.inc").write_text(enums.group() + "\n" + table.group() + "\n")
         if args.driver in ("lpass_cdc_wsa_macro_dlkm", "lpass_cdc_wsa2_macro_dlkm"):
             kind = "WSA2" if "wsa2" in args.driver else "WSA"
             header = (base / "lpass-cdc-registers.h").read_text()

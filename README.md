@@ -4,6 +4,12 @@
 
 ## Painel do projeto
 
+**Codec WCD offline.** [wcd9xxx_dlkm](docs/wcd9xxx-dlkm-reconstruction.md).
+
+**Detecção de fones offline.** [mbhc_dlkm](docs/mbhc-dlkm-reconstruction.md).
+
+**Sete candidatos de áudio offline.** [lpass_bt_swr_dlkm](docs/lpass-bt-swr-dlkm-reconstruction.md) · [swr_haptics_dlkm](docs/swr-haptics-dlkm-reconstruction.md) · [swr_ctrl_dlkm](docs/swr-ctrl-dlkm-reconstruction.md) · [qmp_dlkm](docs/qmp-dlkm-reconstruction.md) · [simple_amp_dlkm](docs/simple-amp-dlkm-reconstruction.md) · [spf_core_dlkm](docs/spf-core-dlkm-reconstruction.md) · [lpass_cdc_dlkm](docs/lpass-cdc-dlkm-reconstruction.md).
+
 [Candidatos pendentes e fontes consultadas](references/nx809j-offline-round-review/SOURCE.md).
 
 **Quatro módulos LPASS offline.** [TX](docs/lpass-cdc-tx-macro-dlkm-reconstruction.md) · [VA](docs/lpass-cdc-va-macro-dlkm-reconstruction.md) · [WSA](docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md) · [WSA2](docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md).
@@ -143,6 +149,12 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline WCD codec.** [wcd9xxx_dlkm](docs/wcd9xxx-dlkm-reconstruction.md#english).
+
+**Offline headset detection.** [mbhc_dlkm](docs/mbhc-dlkm-reconstruction.md#english).
+
+**Seven offline audio candidates.** [lpass_bt_swr_dlkm](docs/lpass-bt-swr-dlkm-reconstruction.md#english) · [swr_haptics_dlkm](docs/swr-haptics-dlkm-reconstruction.md#english) · [swr_ctrl_dlkm](docs/swr-ctrl-dlkm-reconstruction.md#english) · [qmp_dlkm](docs/qmp-dlkm-reconstruction.md#english) · [simple_amp_dlkm](docs/simple-amp-dlkm-reconstruction.md#english) · [spf_core_dlkm](docs/spf-core-dlkm-reconstruction.md#english) · [lpass_cdc_dlkm](docs/lpass-cdc-dlkm-reconstruction.md#english).
 
 [Pending candidates and consulted sources](references/nx809j-offline-round-review/SOURCE.md#english).
 

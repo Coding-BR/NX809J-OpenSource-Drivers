@@ -4,6 +4,15 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `wcd9xxx_dlkm` | 🟡 Offline, 33/33 CRCs, 31/31 funções e 5/5 exportações / Offline | [NX809J](../references/nx809j-wcd9xxx/SOURCE.md) · [Código](../drivers/wcd9xxx_dlkm/) | [Auditoria](wcd9xxx-dlkm-reconstruction.md) |
+| `mbhc_dlkm` | 🟡 Offline, 42/42 CRCs, 37/37 funções e 15/15 exportações / Offline | [NX809J](../references/nx809j-mbhc/SOURCE.md) · [Código](../drivers/mbhc_dlkm/) | [Auditoria](mbhc-dlkm-reconstruction.md) |
+| `lpass_bt_swr_dlkm` | 🟡 Offline, 48/48 CRCs, 13/13 funções e 0/0 exportações / Offline | [NX809J](../references/nx809j-lpass-bt-swr/SOURCE.md) · [Código](../drivers/lpass_bt_swr_dlkm/) | [Auditoria](lpass-bt-swr-dlkm-reconstruction.md) |
+| `swr_haptics_dlkm` | 🟡 Offline, 41/41 CRCs, 21/21 funções e 0/0 exportações / Offline | [NX809J](../references/nx809j-swr-haptics/SOURCE.md) · [Código](../drivers/swr_haptics_dlkm/) | [Auditoria](swr-haptics-dlkm-reconstruction.md) |
+| `swr_ctrl_dlkm` | 🟡 Offline, 101/101 CRCs, 61/61 funções e 1/1 exportações / Offline | [NX809J](../references/nx809j-swr-ctrl/SOURCE.md) · [Código](../drivers/swr_ctrl_dlkm/) | [Auditoria](swr-ctrl-dlkm-reconstruction.md) |
+| `qmp_dlkm` | 🟡 Offline, 55/55 CRCs, 32/32 funções e 4/4 exportações / Offline | [NX809J](../references/nx809j-qmp/SOURCE.md) · [Código](../drivers/qmp_dlkm/) | [Auditoria](qmp-dlkm-reconstruction.md) |
+| `simple_amp_dlkm` | 🟡 Offline, 75/75 CRCs, 47/47 funções e 0/0 exportações / Offline | [NX809J](../references/nx809j-simple-amp/SOURCE.md) · [Código](../drivers/simple_amp_dlkm/) | [Auditoria](simple-amp-dlkm-reconstruction.md) |
+| `spf_core_dlkm` | 🟡 Offline, 36/36 CRCs, 15/15 funções e 5/5 exportações / Offline | [NX809J](../references/nx809j-spf-core/SOURCE.md) · [Código](../drivers/spf_core_dlkm/) | [Auditoria](spf-core-dlkm-reconstruction.md) |
+| `lpass_cdc_dlkm` | 🟡 Offline, 82/82 CRCs, 58/58 funções e 26/26 exportações / Offline | [NX809J](../references/nx809j-lpass-cdc/SOURCE.md) · [Código](../drivers/lpass_cdc_dlkm/) | [Auditoria](lpass-cdc-dlkm-reconstruction.md) |
 | `rmnet_aps` | 🟡 Offline, 61/61 CRCs, 27/27 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-aps/SOURCE.md) · [Código](../drivers/rmnet_aps/) | [Auditoria](rmnet-aps-reconstruction.md) |
 | `rmnet_offload` | 🟡 Offline, 33/33 CRCs, 38/38 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-offload/SOURCE.md) · [Código](../drivers/rmnet_offload/) | [Auditoria](rmnet-offload-reconstruction.md) |
 | `rmnet_perf` | 🟡 Offline, 66/66 CRCs, 48/48 funções e 0/0 exportações / Offline | [OnePlus](../references/oneplus-sm8850-rmnet-perf/SOURCE.md) · [Código](../drivers/rmnet_perf/) | [Auditoria](rmnet-perf-reconstruction.md) |
