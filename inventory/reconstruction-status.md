@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 116 |
+| 🟡 Comparação offline aprovada / offline match | 118 |
 | 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 29 |
-| 🔴 Build exploratório falhou / exploratory build failed | 59 |
+| 🔴 Build exploratório falhou / exploratory build failed | 57 |
 | 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -55,7 +55,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-remote-etm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `coresight-replicator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-replicator-candidate.json) |
 | `coresight-stm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
-| `coresight-tgu.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `coresight-tgu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tgu-candidate.json) |
 | `coresight-tmc-sec.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-tpda.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
@@ -181,7 +181,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-pon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pon-candidate.json) |
 | `qcom-rng.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-rng-candidate.json) |
 | `qcom-spmi-adc5-gen3.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qcom-spmi-temp-alarm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qcom-spmi-temp-alarm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-spmi-temp-alarm-candidate.json) |
 | `qcom-vadc-common.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-vadc-common-candidate.json) |
 | `qcom_cache_allocation.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cpuss-sleep-stats-v4-candidate.json) |

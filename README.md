@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
+
 **Touchscreen em reconstrução.** O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, além de 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
 
 **Quatro correções verificadas offline.** Os quatro módulos somam 47/47 funções idênticas, 95/95 CRCs de importação e 2.497 cenários ARM64 aprovados. O NX809J continua usando os quatro originais. [Fontes SM8850 e reprodução](references/oneplus-sm8850-recovery/SOURCE.md) · [Inventário de 305 módulos](inventory/reconstruction-status.md).
@@ -249,6 +251,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
 
 **Touchscreen reconstruction in progress.** [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases 17,712 report FIFO cases and 1,920 disconnect cases on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 

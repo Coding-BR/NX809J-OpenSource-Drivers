@@ -4,6 +4,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `coresight-tgu` | 🟡 Offline, 9/9 funções, 17/17 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/coresight_tgu/) | [Auditoria](core-thermal-reconstruction.md) |
+| `qcom-spmi-temp-alarm` | 🟡 Offline, 20/20 funções, 27/27 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/qcom_spmi_temp_alarm/) | [Auditoria](core-thermal-reconstruction.md) |
 | `qcom_glink_smem` | 🟠 ABI pendente, 13/13 funções, 35/35 CRCs, 4/4 exportações / ABI review | [Fontes](../references/nx809j-qcom-glink-smem/SOURCE.md) · [Código](../drivers/qcom_glink_smem/) | [Auditoria](qcom-glink-smem-reconstruction.md) |
 | `smp2p` | 🟠 ABI pendente, 19/19 funções, 60/60 CRCs / ABI review | [Fontes](../references/nx809j-smp2p/SOURCE.md) · [Código](../drivers/smp2p/) | [Auditoria](smp2p-reconstruction.md) |
 | `platform_mpam` | 🟡 Offline, 11/11 funções, 34/34 CRCs / Offline | [Fontes](../references/nx809j-platform-mpam/SOURCE.md) · [Código](../drivers/platform_mpam/) | [Auditoria](platform-mpam-reconstruction.md) |
