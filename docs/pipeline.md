@@ -30,6 +30,8 @@ Ao localizar uma nova fonte, atualize o registro de fontes com URL, revisão, li
 
 ### Ordem de trabalho
 
+O candidato local atual é [ledtrig-pattern](ledtrig-pattern-reconstruction.md). A assinatura e os testes locais passaram. A comparação binária e o ensaio físico continuam pendentes.
+
 Começar por fornecedores compartilhados como `zlog_exception` e `zlog_common`, depois revisar clientes e dependências. IMEM e sensibilidade dos sensores já têm variantes ou testes específicos. Os demais candidatos continuam sujeitos à revisão individual. A compilação ou um teste simulado não certificam substituição do módulo original.
 
 Preserve os arquivos originais e registre hashes, comandos e resultados em [validation](../validation/). Não carregue, remova ou substitua módulos sem autorização específica. Registre a estratégia de recuperação antes de qualquer ensaio no hardware.
