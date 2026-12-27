@@ -1,5 +1,7 @@
 # NX809J Open Source Drivers
 
+[![Doar / Donate via PayPal](https://img.shields.io/badge/Doar%20%2F%20Donate-PayPal-00457C?logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=adrianojr59%40gmail.com&no_recurring=0&item_name=NX809J%20Kernel%20Driver%20Reconstruction&currency_code=USD)
+
 [English](#english) · [Português](#portugues)
 
 ## Painel do projeto
