@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 120 |
+| 🟡 Comparação offline aprovada / offline match | 122 |
 | 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 29 |
-| 🔴 Build exploratório falhou / exploratory build failed | 56 |
+| 🔴 Build exploratório falhou / exploratory build failed | 54 |
 | 🔎 Pista de fonte / source lead | 44 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -96,7 +96,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `hdcp_qseecom_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `hdmi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hdmi-dlkm-candidate.json) |
 | `heap_mem_ext_v01.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/heap_mem_ext_v01-candidate.json) |
-| `hung_task_enh.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `hung_task_enh.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hung-task-enh-candidate.json) |
 | `hvc_gunyah.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `hwmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hwmon-candidate.json) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
@@ -198,7 +198,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
 | `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_q6v5_pas.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `qcom_ramdump.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qcom_ramdump.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-ramdump-candidate.json) |
 | `qcom_sdei.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_smd.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-smd-candidate.json) |
 | `qcom_spss.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
