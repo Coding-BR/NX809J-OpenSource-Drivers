@@ -4,7 +4,7 @@
 
 ## Português
 
-**Candidato preparado localmente e assinado como Coding-BR. Ainda não instalado.** O aparelho continua com o módulo original. O painel mantém 15 módulos Coding-BR ativos.
+**Boot e identidade aprovados no NX809J.** O candidato Coding-BR está ativo. [Ensaio físico](stm-p-ost-device-trial.md).
 
 O `stm_p_ost` registra o protocolo MIPI Open System Trace em `stm_core`. Ele forma mensagens STP para fontes de rastreamento. A operação depende da configuração da entidade e do dispositivo de destino.
 
@@ -22,9 +22,9 @@ Dez cenários ARM64 simulados compararam inicialização, configuração de enti
 
 Duas construções locais produziram imagens idênticas. Somente `stm_p_ost.ko` foi alterado na extração. Foram verificados os metadados EROFS de 319 caminhos, a árvore de hashes, a assinatura AVB, a chave e os parâmetros de rollback e os outros 23 descritores. [Relatório](../validation/stm-p-ost-trial-images.json).
 
-O [pré-teste somente leitura](../validation/stm-p-ost-preflight.json) confirmou que o par de recuperação corresponde ao slot A ativo. As imagens estão em `.build/stm-p-ost-trial-images/`, nos diretórios `test` e `recovery`. O TWRP ainda precisa ser revalidado. A gravação de `vendor_dlkm_a` e `vbmeta_a` e o reinício exigem autorização específica. Uma falha pode impedir o boot e exigir restauração pelo TWRP.
+O [pré-teste somente leitura](../validation/stm-p-ost-preflight.json) confirmou que o par de recuperação corresponde ao slot A ativo. As imagens estão em `.build/stm-p-ost-trial-images/`, nos diretórios `test` e `recovery`. O TWRP foi revalidado no ensaio autorizado. As duas partições foram gravadas e verificadas. O Android iniciou sem necessidade de restauração.
 
-O ensaio de boot deve manter as fontes sem vínculo. A entrega OST exige teste separado e controlado, pois os registros podem incluir identificadores de processos e horários.
+O ensaio de boot manteve as fontes sem vínculo. A entrega OST exige teste separado e controlado, pois os registros podem incluir identificadores de processos e horários.
 
 ### Reprodução local
 
@@ -42,10 +42,10 @@ O Python de teste precisa de `unicorn` e `pyelftools`. O script trabalha localme
 
 ## English
 
-**Signed candidate prepared locally. Installation is pending.** The original module remains on the phone. The dashboard still records 15 active Coding-BR modules.
+**Boot and identity passed.** The Coding-BR candidate is live. [Physical trial](stm-p-ost-device-trial.md#english).
 
 The driver registers MIPI Open System Trace with `stm_core`. The [reference record](../references/qualcomm-stm-p-ost/SOURCE.md) links the Qualcomm patches and Linux header. Binary analysis showed separate FTRACE and DIAG framing. FTRACE includes a 24-byte header and DIAG skips it.
 
 All 15 imported CRCs match. The Coding-BR signature was verified locally. Ten ARM64 emulation cases matched selected stock paths, including error handling. The candidate bounds the entity input and unlocks the mutex on parse failure. The compiler and module metadata differ from stock. The diagnostic build lacks BTF.
 
-Two local image builds were byte-identical. EROFS metadata and AVB checks passed. The read-only preflight matched the recovery pair to active slot A. TWRP revalidation, kernel acceptance and physical OST delivery remain pending. A separately authorized partition write and reboot can prevent boot and require TWRP recovery. Linking a source can expose process IDs and timestamps.
+Two local image builds were byte-identical. EROFS metadata and AVB checks passed. The read-only preflight matched the recovery pair to active slot A. The authorized TWRP trial passed boot and identity. Physical OST delivery remains unverified. Linking a source can expose process IDs and timestamps.

@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Próximo candidato — `stm_p_ost`.** 15/15 CRCs e dez cenários ARM64 simulados coincidem. O candidato está assinado e ainda não foi instalado. [Reconstrução e limites](docs/stm-p-ost-reconstruction.md).
+**`stm_p_ost` ativo no NX809J.** Boot e identidade Coding-BR confirmados. [Ensaio físico](docs/stm-p-ost-device-trial.md) · [Fontes e limites](docs/stm-p-ost-reconstruction.md).
 
 **`stm_heartbeat` ativo no NX809J.** Boot e identidade Coding-BR confirmados. As quatro fontes STM estão sem vínculo. [Ensaio físico](docs/stm-heartbeat-device-trial.md) · [Reconstrução](docs/stm-heartbeat-reconstruction.md).
 
@@ -22,7 +22,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente confirmou 15 módulos Coding-BR ativos, 287 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 16 módulos Coding-BR ativos, 286 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -48,7 +48,7 @@ Este é o ponto central do NX809J Android 16, kernel 6.12.23. Aqui ficam os font
 - [zlog_common ativo e teste funcional no kernel](docs/zlog-common-deployment.md) · [Notificação aprovada](docs/zlog-common-notification-test.md) · [Concorrência e entrega aprovadas](docs/zlog-common-concurrency-delivery.md) · [Notificações concorrentes](docs/zlog-common-notify-concurrency.md) · [Ensaio prolongado e falhas](docs/zlog-common-soak-faults.md) · [Preparação do teste e recuperação](docs/zlog-common-kernel-preflight.md) · [Emulação do ciclo de vida do zlog_common](docs/zlog-common-lifecycle-emulation.md) · [Ponte experimental de ABI](docs/zlog-common-abi-bridge.md) · [revisão inicial](docs/zlog-common-review.md)
 - [zte_ir ativo no aparelho](docs/zte-ir-deployment.md), [transferência SPI aprovada](docs/zte-ir-transmission.md) e [testes e limites](docs/zte-ir-review.md)
 - [zte_misc · CRC local compatível e plano de validação](docs/zte-misc-crc-plan.md)
-- [Pipeline de reconstrução](docs/pipeline.md)
+- [Pipeline de reconstrução](docs/pipeline.md) · [Registro de drivers e fontes](docs/driver-validation-log.md)
 - [Inventário dos módulos](inventory/pt.md) e [método](inventory/README.md)
 - [zte_stats_info ativo no aparelho](docs/zte-stats-info-deployment.md), [comparação e limites](docs/zte-stats-info-equivalence.md) e [auditoria](docs/zte-stats-info-candidate.md)
 - [zlog_exception ativo no aparelho](docs/zlog-exception-deployment.md), [auditoria](docs/zlog-exception-candidate.md) e [preparação da imagem](docs/zlog-exception-image-preflight.md)
@@ -70,13 +70,13 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 15 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 16 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
 
-**Next candidate — `stm_p_ost`.** All 15 CRCs and ten simulated ARM64 cases match. The signed candidate has not been installed. [Reconstruction and limits](docs/stm-p-ost-reconstruction.md#english).
+**`stm_p_ost` is live.** Boot and Coding-BR identity passed. [Physical trial](docs/stm-p-ost-device-trial.md#english) · [Sources and limits](docs/stm-p-ost-reconstruction.md#english).
 
 **stm_heartbeat is live.** Boot and Coding-BR identity passed. All four STM sources remain unlinked. [Physical trial](docs/stm-heartbeat-device-trial.md#english) · [Reconstruction](docs/stm-heartbeat-reconstruction.md#english).
 

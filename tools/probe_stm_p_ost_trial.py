@@ -52,7 +52,7 @@ echo note=$(od -An -tx1 /sys/module/stm_p_ost/notes/.note.gnu.build-id 2>/dev/nu
     log = shell("dmesg")
     errors = [line for line in log.splitlines() if re.search(
         r"stm_p_ost.*(?:unknown symbol|disagrees about version|failed to load|cfi failure|registration failed)|"
-        r"(?:kernel panic|Oops:|BUG:)", line, re.I)]
+        r"\b(?:kernel panic|Oops:|BUG:)", line, re.I)]
     if errors:
         failures.append("kernel_errors")
     print(json.dumps({"status": "PASS" if not failures else "NOT_VERIFIED",

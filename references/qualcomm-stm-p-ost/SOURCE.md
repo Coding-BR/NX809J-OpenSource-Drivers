@@ -11,4 +11,14 @@ Both files carry GPL-2.0-only notices and Qualcomm attribution. The [v4 patch](h
 
 The private `stm.h` in [the driver directory](../../drivers/stm_p_ost/) comes from [Linux stable v6.12.23](https://github.com/gregkh/linux/blob/v6.12.23/drivers/hwtracing/stm/stm.h). It supplies the internal STM protocol interface.
 
+- Local path `drivers/stm_p_ost/stm.h`
+- Git blob `85dda6e0d10c5df77c17b311a8a80e3ee8bb548b`
+- SHA-256 `3270f8d66c878f48c78626e7d85e97b7d3e05ce8ac5c1009baf6aebe2dfcbcd5`
+- License GPL-2.0
+
+SHA-256 for the patch files
+
+- `p_ost-v2.c` — `60e36af5279533ad2b225790d8e38977f10bee894524ed1094091d4164ade105`
+- `p_ost-v3.c` — `064d2d5f78c44308c368e1973e741e716053d5674c8243c0e020e4531d7f398b`
+
 The NX809J module differs from both public patches. The candidate adapts the sources using the device binary and local emulation. See [the reconstruction record](../../docs/stm-p-ost-reconstruction.md).
