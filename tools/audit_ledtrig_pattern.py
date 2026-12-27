@@ -29,6 +29,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for field in ("stock", "candidate", "certificate", "elf-result", "host-result"):
         p.add_argument("--" + field, required=True, type=Path)
+    p.add_argument("--normalized-result", type=Path)
     a = p.parse_args()
     payload, sig = split_signature(a.candidate.read_bytes())
     if not sig:
@@ -59,6 +60,12 @@ def main():
         "elf_match": elf["match"], "elf_sections": elf["sections"],
         "host_result": host, "device_installation_checked_by_audit": False,
     }
+    if a.normalized_result:
+        normalized = json.loads(a.normalized_result.read_text())
+        if (normalized["stock_sha256"] != report["stock_sha256"] or
+                normalized["candidate_sha256"] != report["candidate_signed_sha256"]):
+            raise ValueError("Normalized comparison refers to different artifacts")
+        report["normalized_elf_match"] = normalized["match"]
     print(json.dumps(report, indent=2, sort_keys=True))
     if stock != candidate or host != "ledtrig_pattern: 11 host scenarios passed":
         raise SystemExit(1)

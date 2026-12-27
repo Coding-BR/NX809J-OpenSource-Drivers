@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-27T03:45:41+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-27T04:04:44+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -24,7 +24,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:45:41+00:00` · Kernel `6.12.23-android
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
-| [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/ledtrig-pattern-reconstruction.md) |
+| [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🔵 Original · ativo / live | [Imagens locais verificadas, ensaio pendente / Images verified, trial pending](../docs/ledtrig-pattern-reconstruction.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
@@ -138,7 +138,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:45:41+00:00` · Kernel `6.12.23-android
 | `leds-qcom-flash` | 🔵 Original · ativo / live | — |
 | `leds-qcom-lpg` | 🔵 Original · ativo / live | — |
 | `leds-qpnp-vibrator-ldo` | 🔵 Original · ativo / live | — |
-| [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/ledtrig-pattern-reconstruction.md) |
+| [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🔵 Original · ativo / live | [Imagens locais verificadas, ensaio pendente / Images verified, trial pending](../docs/ledtrig-pattern-reconstruction.md) |
 | `llcc_heuristics` | 🔵 Original · ativo / live | — |
 | `lmh_stats` | 🔵 Original · ativo / live | — |
 | `lpass_bt_swr_dlkm` | 🔵 Original · ativo / live | — |

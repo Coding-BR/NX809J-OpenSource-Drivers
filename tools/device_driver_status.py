@@ -238,7 +238,7 @@ def render(data):
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md)"
         if name == "ledtrig-pattern":
             link = "[ledtrig-pattern](../drivers/ledtrig_pattern/)"
-            candidate = "[Candidato local, ensaio pendente / Local candidate, trial pending](../docs/ledtrig-pattern-reconstruction.md)"
+            candidate = "[Imagens locais verificadas, ensaio pendente / Images verified, trial pending](../docs/ledtrig-pattern-reconstruction.md)"
         if name == "reboot-mode":
             link = "[reboot-mode](../drivers/reboot_mode/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md)"

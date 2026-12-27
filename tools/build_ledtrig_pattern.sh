@@ -32,4 +32,8 @@ if (( status > 1 )) || [[ ! -s "$OUT/elf-comparison.json" ]]; then
   echo "ELF comparison failed to run" >&2; exit 1
 fi
 "$TEST_PYTHON" -c 'import json,sys; json.load(open(sys.argv[1]))' "$OUT/elf-comparison.json"
-echo "CRC and host checks passed. Review ELF differences before any device trial."
+"$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" \
+  --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/function-comparison.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_relocations.py" \
+  --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/relocation-comparison.json"
+echo "CRC and host checks passed. Review binary comparisons before any device trial."

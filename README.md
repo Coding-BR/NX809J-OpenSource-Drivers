@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**`ledtrig-pattern` é o próximo candidato local.** 28/28 CRCs coincidentes, 11 cenários locais aprovados e assinatura verificada. O código e as relocações ainda diferem. O original segue ativo no aparelho. [Relatório](docs/ledtrig-pattern-reconstruction.md) · [Auditoria](validation/ledtrig-pattern-candidate.json) · [Fontes](references/linux-ledtrig-pattern/SOURCE.md).
+**`ledtrig-pattern` está preparado para ensaio.** 17/17 funções idênticas, relocações normalizadas coincidentes e imagens locais verificadas. O original segue ativo no aparelho. [Relatório](docs/ledtrig-pattern-reconstruction.md) · [Auditoria](validation/ledtrig-pattern-candidate.json) · [Fontes](references/linux-ledtrig-pattern/SOURCE.md).
 
 **`reboot-mode` ativo no NX809J.** Boot e identidade Coding-BR confirmados com `qcom_pon` ativo. [Ensaio físico](docs/reboot-mode-device-trial.md) · [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
 
@@ -80,7 +80,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ### Project overview
 
-**`ledtrig-pattern` is the next local candidate.** All 28 CRCs match, 11 host scenarios passed, and the signature was verified. Code and relocation differences remain. The original is still live. [Report](docs/ledtrig-pattern-reconstruction.md#english) · [Audit](validation/ledtrig-pattern-candidate.json) · [Sources](references/linux-ledtrig-pattern/SOURCE.md).
+**`ledtrig-pattern` is ready for a trial.** All 17 compared functions match, normalized relocations match, and local images passed verification. The original remains live. [Report](docs/ledtrig-pattern-reconstruction.md#english) · [Audit](validation/ledtrig-pattern-candidate.json) · [Sources](references/linux-ledtrig-pattern/SOURCE.md).
 
 **`reboot-mode` is live.** Boot and Coding-BR identity passed with `qcom_pon` live. [Physical trial](docs/reboot-mode-device-trial.md#english) · [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
 
