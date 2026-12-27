@@ -1,0 +1,340 @@
+{
+  "stock_sha256": "6d068960d7c7d87098ac1eefc87e4f27b3eaae1cf8e6150eb9c8f9defd75980d",
+  "candidate_sha256": "32934b3c09baae9a6de566054c1045eedcb7e3780c1f50847ad717f4ff983487",
+  "match": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case": [
+        "msm_aud_evt_register_client",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_chain_register",
+            "atomic",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_chain_register",
+            "atomic",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_register_client",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_chain_register",
+            "atomic",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_chain_register",
+            "atomic",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_unregister_client",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_chain_unregister",
+            "atomic",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_chain_unregister",
+            "atomic",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_unregister_client",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_chain_unregister",
+            "atomic",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_chain_unregister",
+            "atomic",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_notifier_call_chain",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_call_chain",
+            "atomic",
+            4660,
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "atomic_notifier_call_chain",
+            "atomic",
+            4660,
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_notifier_call_chain",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_call_chain",
+            "atomic",
+            4660,
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "atomic_notifier_call_chain",
+            "atomic",
+            4660,
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_register_client",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_chain_register",
+            "blocking",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_chain_register",
+            "blocking",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_register_client",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_chain_register",
+            "blocking",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_chain_register",
+            "blocking",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_unregister_client",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_chain_unregister",
+            "blocking",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_chain_unregister",
+            "blocking",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_unregister_client",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_chain_unregister",
+            "blocking",
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_chain_unregister",
+            "blocking",
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_notifier_call_chain",
+        0
+      ],
+      "match": true,
+      "stock": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_call_chain",
+            "blocking",
+            4660,
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "events": [
+          [
+            "blocking_notifier_call_chain",
+            "blocking",
+            4660,
+            2293760
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "msm_aud_evt_blocking_notifier_call_chain",
+        -22
+      ],
+      "match": true,
+      "stock": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_call_chain",
+            "blocking",
+            4660,
+            2293760
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "events": [
+          [
+            "blocking_notifier_call_chain",
+            "blocking",
+            4660,
+            2293760
+          ]
+        ]
+      }
+    }
+  ]
+}
