@@ -1,0 +1,69 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 16,
+  "candidate_imports": 31,
+  "candidate_sha256": "8bde568c637ca82ec50a4a3b2405a6c2fb36125645dbd402cbb77b9dad34a0be",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {
+    "qcom_scmi_client": [
+      "get_qcom_scmi_device"
+    ]
+  },
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "mpam_msc": {
+      "sha256": "f6baad459b692c81cfb6492989e9f5bb3477dc3d897a50654acc30c5c899a8d0",
+      "symbols": {
+        "attach_mpam_msc": "0xe52ba935",
+        "detach_mpam_msc": "0xd1396ca1",
+        "msc_system_get_device_capability": "0x883549b2",
+        "msc_system_get_mpam_version": "0xd2fc5b24"
+      }
+    }
+  },
+  "signed": false,
+  "source_replacements": [],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mpam/mpam_msc_slc.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 0,
+  "stock_functions": 16,
+  "stock_imports": 31,
+  "stock_sha256": "e88de8f070758d79a946a8cdaaedefc39fbd0640b1e4a2c7b9509a7c7afb25b7",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

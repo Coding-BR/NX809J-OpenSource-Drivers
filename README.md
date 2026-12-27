@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Dez candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Sete permanecem com revisão de ABI pendente. Nada foi instalado.
+
 **Auxiliares Qualcomm offline.** [Quatro candidatas](docs/qcom-helpers-reconstruction.md) coincidem nas comparações. DCC e VA Minidump mantêm revisão de ABI pendente. Nada foi instalado.
 
 **CoreSight e MPAM offline.** [Cinco candidatas](docs/extended-reconstruction.md) foram comparadas. TMC mantém uma revisão de ABI pendente. Nada foi instalado.
@@ -263,6 +265,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Ten Qualcomm and peripheral candidates.** [Offline comparison](docs/qcom-batch-reconstruction.md#english) completed. Seven remain under ABI review. Nothing was installed.
 
 **Qualcomm helpers offline.** [Four candidates](docs/qcom-helpers-reconstruction.md#english) match in the comparisons. DCC and VA Minidump remain under ABI review. Nothing was installed.
 

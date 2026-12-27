@@ -1,0 +1,71 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 10,
+  "candidate_imports": 37,
+  "candidate_sha256": "68919b9848e4a9104a8a82865d93e0f4d97357b21e61a37e917d69a3b7fdd17f",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".data..percpu": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {
+    "qcom_ipc_logging": [
+      "ipc_log_context_create",
+      "ipc_log_context_destroy",
+      "ipc_log_string"
+    ]
+  },
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "rproc_qcom_common": {
+      "sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686",
+      "symbols": {
+        "qcom_register_ssr_notifier": "0xeb954a17",
+        "qcom_unregister_ssr_notifier": "0x52d99790"
+      }
+    }
+  },
+  "signed": false,
+  "source_replacements": [],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qsee_ipc_irq_bridge.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 0,
+  "stock_functions": 10,
+  "stock_imports": 37,
+  "stock_sha256": "16c09dd288c005909e3ca0187fe3bd7533f0635689e4dd43dd316be7c18e2244",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

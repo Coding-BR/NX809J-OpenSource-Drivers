@@ -1,6 +1,6 @@
 file,state,evidence,source_lead,trial
 adsp_loader_dlkm.ko,offline_match,validation/adsp-loader-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/adsp-loader.c,built
-adsp_sleepmon.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/adsp_sleepmon.c,build_failed
+adsp_sleepmon.ko,abi_review,validation/adsp-sleepmon-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/adsp_sleepmon.c,build_failed
 altmode-glink.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,vendor/qcom/opensource/display-drivers/msm/dp/dp_altmode.c,build_failed
 audio_pkt_dlkm.ko,offline_match,validation/audio_pkt_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/ipc/audio-pkt.c,failed
 audio_prm_dlkm.ko,offline_match,validation/audio_prm_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/audio_prm.c,
@@ -29,7 +29,7 @@ cnss_prealloc.ko,offline_match,validation/cnss_prealloc-candidate.json,,built
 cnss_utils.ko,offline_match,validation/cnss_utils-candidate.json,,
 coresight-csr.ko,offline_match,validation/coresight-csr-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-csr.c,build_failed
 coresight-cti.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/hwtracing/coresight/coresight-cti-sysfs.c,built
-coresight-dummy.ko,trial_partial,validation/coresight-dummy-trial.json,common/drivers/hwtracing/coresight/coresight-dummy.c,built
+coresight-dummy.ko,offline_match,validation/coresight-dummy-candidate.json,common/drivers/hwtracing/coresight/coresight-dummy.c,built
 coresight-funnel.ko,offline_match,validation/coresight-funnel-candidate.json,common/drivers/hwtracing/coresight/coresight-funnel.c,built
 coresight-qmi.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-qmi.c,build_failed
 coresight-remote-etm.ko,offline_match,validation/coresight-remote-etm-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-remote-etm.c,build_failed
@@ -41,7 +41,7 @@ coresight-tmc.ko,trial_failed,references/nx809j-batch-review/results.json,common
 coresight-tpda.ko,offline_match,validation/coresight-tpda-candidate.json,common/drivers/hwtracing/coresight/coresight-tpda.c,
 coresight-tpdm.ko,trial_partial,references/nx809j-batch-review/results.json,common/drivers/hwtracing/coresight/coresight-tpdm.c,built
 coresight-trace-noc.ko,offline_match,validation/coresight-trace-noc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-trace-noc.c,build_failed
-coresight-uetm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/base/memory.c,
+coresight-uetm.ko,abi_review,validation/coresight-uetm-candidate.json,common/drivers/base/memory.c,
 coresight.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/hwtracing/coresight/coresight-core.c,
 cpu_hotplug.ko,offline_match,validation/cpu_hotplug-candidate.json,,build_failed
 cpu_mpam.ko,offline_match,validation/cpu-mpam-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/cpu_mpam.c,build_failed
@@ -54,7 +54,7 @@ dmesg_dumper.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,
 drm_display_helper.ko,trial_failed,references/nx809j-batch-review/results.json,common/drivers/gpu/drm/display/drm_dp_helper.c,failed
 dwc3-msm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/usb/musb/musb_core.c,
 eud.ko,abi_review,validation/eud-candidate.json,common/drivers/acpi/cppc_acpi.c,build_failed
-f_fs_ipc_log.ko,trial_partial,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/gadget/function/f_fs_ipc_log.c,built
+f_fs_ipc_log.ko,abi_review,validation/f-fs-ipc-log-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/gadget/function/f_fs_ipc_log.c,built
 fp_goodix.ko,unmapped,,,
 frpc-adsprpc.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/misc/fastrpc.c,
 ftmmod.ko,unmapped,,,
@@ -63,7 +63,7 @@ gh_irq_lend.ko,source_lead,references/nx809j-function-index/index.json,vendor/qc
 gh_panic_notifier.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/remoteproc/remoteproc_sysfs.c,
 gh_rm_booster.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/virt/gunyah/gh_rm_booster.c,build_failed
 gh_tlmm_vm_mem_access.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/gh_tlmm_vm_mem_access.c,build_failed
-glink_pkt.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/glink_pkt.c,build_failed
+glink_pkt.ko,abi_review,validation/glink-pkt-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/glink_pkt.c,build_failed
 glink_probe.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/glink_probe.c,build_failed
 governor_gpubw_mon.ko,offline_match,validation/governor-gpubw-mon-candidate.json,vendor/qcom/opensource/graphics-kernel/governor_gpubw_mon.c,
 governor_msm_adreno_ro.ko,offline_match,validation/governor-msm-adreno-ro-candidate.json,,
@@ -85,7 +85,7 @@ ipam.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/open
 ipanetm.ko,trial_failed,references/nx809j-batch-review/supplemental.json,,failed
 ipclite.ko,unmapped,,,
 ipclite_test.ko,unmapped,,,
-leds-qcom-flash.ko,trial_partial,references/nx809j-batch-review/supplemental.json,common/drivers/leds/flash/leds-qcom-flash.c,built
+leds-qcom-flash.ko,offline_match,validation/leds-qcom-flash-candidate.json,common/drivers/leds/flash/leds-qcom-flash.c,built
 leds-qcom-lpg.ko,offline_match,validation/leds-qcom-lpg-candidate.json,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/leds/rgb/leds-qcom-lpg.c,
 leds-qpnp-vibrator-ldo.ko,offline_match,validation/leds-qpnp-vibrator-ldo-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/leds/leds-qpnp-vibrator-ldo.c,build_failed
 ledtrig-pattern.ko,device_coding_br_live,inventory/device-status.md,common/drivers/leds/trigger/ledtrig-pattern.c,
@@ -111,7 +111,7 @@ mhi_dev_uci.ko,offline_match,validation/mhi-dev-uci-candidate.json,common/driver
 microdump_collector.ko,offline_match,validation/microdump-collector-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/microdump_collector.c,built
 mpam.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam.c,build_failed
 mpam_msc.ko,offline_match,validation/mpam-msc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc.c,build_failed
-mpam_msc_slc.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc_slc.c,build_failed
+mpam_msc_slc.ko,abi_review,validation/mpam-msc-slc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc_slc.c,build_failed
 msm-eva.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/video-driver/driver/vidc/src/venus_hfi.c,
 msm-mmrm.ko,offline_match,validation/msm-mmrm-candidate.json,vendor/qcom/opensource/camera-kernel/drivers/cam_utils/cam_soc_util.c,
 msm_drm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/display-drivers/msm/dsi/dsi_display.c,
@@ -127,7 +127,7 @@ msm_show_epoch.ko,device_coding_br_live,inventory/device-status.md,,
 msm_show_resume_irq.ko,trial_partial,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/irqchip/msm_show_resume_irq.c,built
 msm_sysstats.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/graphics-kernel/kgsl.c,
 msm_video.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/video-driver/driver/vidc/src/msm_vidc_driver.c,
-nb7vpq904m.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/usb/typec/mux/nb7vpq904m.c,
+nb7vpq904m.ko,offline_match,validation/nb7vpq904m-candidate.json,common/drivers/usb/typec/mux/nb7vpq904m.c,
 nubia_hw_version.ko,unmapped,,,
 nvmem_qfprom.ko,offline_match,validation/nvmem_qfprom-candidate.json,common/drivers/nvmem/qfprom.c,built
 panel_event_notifier.ko,offline_match,validation/panel-event-notifier-candidate.json,vendor/qcom/opensource/touch-drivers/atmel_mxt/atmel_mxt_ts.c,build_failed
@@ -195,7 +195,7 @@ qrng_dlkm.ko,offline_match,validation/qrng-dlkm-candidate.json,vendor/qcom/opens
 qrtr-gunyah.ko,unmapped,,,
 qrtr-mhi.ko,offline_match,validation/qrtr-mhi-candidate.json,common/net/qrtr/mhi.c,
 qrtr-smd.ko,abi_review,validation/qrtr-smd-candidate.json,common/net/qrtr/smd.c,built
-qsee_ipc_irq_bridge.ko,trial_partial,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/qsee_ipc_irq_bridge.c,built
+qsee_ipc_irq_bridge.ko,abi_review,validation/qsee-ipc-irq-bridge-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/qsee_ipc_irq_bridge.c,built
 qti-fixed-regulator.ko,offline_match,validation/qti-fixed-regulator-candidate.json,common/drivers/regulator/fixed.c,built
 qti-glink-adc.ko,offline_match,validation/qti-glink-adc-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/iio/adc/qti-glink-adc.c,built
 qti-ocp-notifier.ko,offline_match,validation/qti-ocp-notifier-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/regulator/qti-ocp-notifier.c,built
@@ -247,7 +247,7 @@ snd_event_dlkm.ko,offline_match,validation/snd-event-dlkm-candidate.json,vendor/
 soc_fan.ko,unmapped,,,
 spcom.ko,source_lead,references/nx809j-legacy-source-review/name-leads.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spcom.c,
 spf_core_dlkm.ko,offline_match,validation/spf_core_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/spf-core.c,built
-spi-msm-geni.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/spi/spi-geni-qcom.c,
+spi-msm-geni.ko,abi_review,validation/spi-msm-geni-candidate.json,common/drivers/spi/spi-geni-qcom.c,
 spmi-pmic-arb-debug.ko,offline_match,validation/spmi-pmic-arb-debug-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/spmi/spmi-pmic-arb-debug.c,built
 sps_drv.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c,
 spss_utils.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spss_utils.c,build_failed

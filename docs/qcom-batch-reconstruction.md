@@ -1,0 +1,79 @@
+# Candidatas Qualcomm e periféricos
+
+[Português](#português) · [English](#english)
+
+## Português
+
+| Módulo | Funções | CRCs de importação | Exportações | Estado |
+|---|---:|---:|---:|---|
+| `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI pendente |
+| `coresight-dummy` | 9/9 | 29/29 | 0 | Correspondência offline |
+| `coresight-uetm` | 42/42 | 24/24 | 0 | ABI pendente |
+| `f_fs_ipc_log` | 46/46 | 21/21 | 0 | ABI pendente |
+| `glink_pkt` | 30/30 | 98/98 | 0 | ABI pendente |
+| `leds-qcom-flash` | 16/16 | 26/26 | 1 | Correspondência offline |
+| `mpam_msc_slc` | 16/16 | 31/31 | 0 | ABI pendente |
+| `nb7vpq904m` | 33/33 | 39/39 | 0 | Correspondência offline |
+| `qsee_ipc_irq_bridge` | 10/10 | 37/37 | 0 | ABI pendente |
+| `spi-msm-geni` | 49/49 | 107/107 | 0 | ABI pendente |
+
+As comparações cobrem código, seções de execução, relocações, exportações e metadados. Duas compilações limpas de cada candidata produziram arquivos idênticos. Para os provedores locais, os CRCs foram conferidos nos módulos originais. Os provedores ausentes foram inferidos a partir das dependências e dos símbolos e mantêm revisão de ABI pendente.
+
+No SPI, os valores de timeout foram ajustados de 6000 para 1500 ms e de 6000 para 250 no deslocamento. Os valores foram identificados nas instruções do módulo original. As substituições constam do manifesto e são verificadas antes da compilação.
+
+O prefixo de `vermagic` difere. Nenhuma candidata foi assinada ou instalada. A aceitação pelo kernel e o funcionamento físico continuam sem teste.
+
+[Fontes e hashes](../references/nx809j-offline-qcom-batch/sources.json) · [Código](../drivers/offline_qcom_batch/)
+
+Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR` e `OUT`. Execute `python3 tools/build_qcom_batch.py NOME` com uma saída nova.
+
+| Module | Audit |
+|---|---|
+| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
+| `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
+| `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
+| `f_fs_ipc_log` | [JSON](../validation/f-fs-ipc-log-candidate.json) · [2 builds](../validation/f-fs-ipc-log-reproducibility.json) |
+| `glink_pkt` | [JSON](../validation/glink-pkt-candidate.json) · [2 builds](../validation/glink-pkt-reproducibility.json) |
+| `leds-qcom-flash` | [JSON](../validation/leds-qcom-flash-candidate.json) · [2 builds](../validation/leds-qcom-flash-reproducibility.json) |
+| `mpam_msc_slc` | [JSON](../validation/mpam-msc-slc-candidate.json) · [2 builds](../validation/mpam-msc-slc-reproducibility.json) |
+| `nb7vpq904m` | [JSON](../validation/nb7vpq904m-candidate.json) · [2 builds](../validation/nb7vpq904m-reproducibility.json) |
+| `qsee_ipc_irq_bridge` | [JSON](../validation/qsee-ipc-irq-bridge-candidate.json) · [2 builds](../validation/qsee-ipc-irq-bridge-reproducibility.json) |
+| `spi-msm-geni` | [JSON](../validation/spi-msm-geni-candidate.json) · [2 builds](../validation/spi-msm-geni-reproducibility.json) |
+
+## English
+
+| Module | Functions | Import CRCs | Exports | Status |
+|---|---:|---:|---:|---|
+| `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI review |
+| `coresight-dummy` | 9/9 | 29/29 | 0 | Offline match |
+| `coresight-uetm` | 42/42 | 24/24 | 0 | ABI review |
+| `f_fs_ipc_log` | 46/46 | 21/21 | 0 | ABI review |
+| `glink_pkt` | 30/30 | 98/98 | 0 | ABI review |
+| `leds-qcom-flash` | 16/16 | 26/26 | 1 | Offline match |
+| `mpam_msc_slc` | 16/16 | 31/31 | 0 | ABI review |
+| `nb7vpq904m` | 33/33 | 39/39 | 0 | Offline match |
+| `qsee_ipc_irq_bridge` | 10/10 | 37/37 | 0 | ABI review |
+| `spi-msm-geni` | 49/49 | 107/107 | 0 | ABI review |
+
+The comparisons cover code, runtime sections, relocations, exports and metadata. Two clean builds of each candidate produced identical files. Original local provider CRCs were checked. Missing providers were inferred from dependencies and symbols and remain under ABI review.
+
+For SPI, the timeout values were changed from 6000 to 1500 ms and from 6000 to 250 for the offset. The values were identified in the original module instructions. The manifest records the replacements and verifies them before building.
+
+The `vermagic` prefix differs. No candidate was signed or installed. Kernel acceptance and physical behavior remain untested.
+
+[Sources and hashes](../references/nx809j-offline-qcom-batch/sources.json) · [Code](../drivers/offline_qcom_batch/)
+
+To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR` and `OUT`. Run `python3 tools/build_qcom_batch.py NAME` with a new output directory.
+
+| Module | Audit |
+|---|---|
+| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
+| `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
+| `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
+| `f_fs_ipc_log` | [JSON](../validation/f-fs-ipc-log-candidate.json) · [2 builds](../validation/f-fs-ipc-log-reproducibility.json) |
+| `glink_pkt` | [JSON](../validation/glink-pkt-candidate.json) · [2 builds](../validation/glink-pkt-reproducibility.json) |
+| `leds-qcom-flash` | [JSON](../validation/leds-qcom-flash-candidate.json) · [2 builds](../validation/leds-qcom-flash-reproducibility.json) |
+| `mpam_msc_slc` | [JSON](../validation/mpam-msc-slc-candidate.json) · [2 builds](../validation/mpam-msc-slc-reproducibility.json) |
+| `nb7vpq904m` | [JSON](../validation/nb7vpq904m-candidate.json) · [2 builds](../validation/nb7vpq904m-reproducibility.json) |
+| `qsee_ipc_irq_bridge` | [JSON](../validation/qsee-ipc-irq-bridge-candidate.json) · [2 builds](../validation/qsee-ipc-irq-bridge-reproducibility.json) |
+| `spi-msm-geni` | [JSON](../validation/spi-msm-geni-candidate.json) · [2 builds](../validation/spi-msm-geni-reproducibility.json) |
