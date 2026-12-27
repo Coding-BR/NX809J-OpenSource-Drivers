@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 50 |
+| 🟡 Comparação offline aprovada / offline match | 52 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
-| 🔴 Build exploratório falhou / exploratory build failed | 19 |
-| 🔎 Pista de fonte / source lead | 69 |
+| 🔴 Build exploratório falhou / exploratory build failed | 18 |
+| 🔎 Pista de fonte / source lead | 68 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -24,7 +24,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `altmode-glink.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `audio_pkt_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_pkt_dlkm-candidate.json) |
 | `audio_prm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_prm_dlkm-candidate.json) |
-| `audpkt_ion_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `audpkt_ion_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audpkt_ion_dlkm-candidate.json) |
 | `aw86320.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `aw882xx_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
@@ -300,7 +300,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd9378_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9378_slave_dlkm-candidate.json) |
 | `wcd938x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_dlkm-candidate.json) |
 | `wcd938x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_slave_dlkm-candidate.json) |
-| `wcd939x_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `wcd939x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x_dlkm-candidate.json) |
 | `wcd939x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x-slave-dlkm-candidate.json) |
 | `wcd9xxx_dlkm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

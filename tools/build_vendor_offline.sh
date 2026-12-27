@@ -9,6 +9,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ audpkt_ion_dlkm) rel=audio-kernel/dsp; config=CONFIG_SPF_CORE ;;
+ wcd939x_dlkm) rel=audio-kernel/asoc/codecs/wcd939x; config=CONFIG_SND_SOC_WCD939X ;;
  wcd938x_dlkm) rel=audio-kernel/asoc/codecs/wcd938x; config=CONFIG_SND_SOC_WCD938X ;;
  wcd9378_dlkm) rel=audio-kernel/asoc/codecs/wcd9378; config=CONFIG_SND_SOC_WCD9378 ;;
  wsa884x_dlkm) rel=audio-kernel/asoc/codecs/wsa884x; config=CONFIG_SND_SOC_WSA884X ;;
@@ -70,7 +72,8 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
-if [[ $driver == wcd938x_dlkm || $driver == wcd9378_dlkm ]]; then extra+=(-DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_SDCA_REGISTERS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_WCD9XXX_CODEC_CORE_V2=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi
+if [[ $driver == wcd939x_dlkm ]]; then extra+=(-DCONFIG_QCOM_WCD_USBSS_I2C=1); fi
+if [[ $driver == wcd939x_dlkm || $driver == wcd938x_dlkm || $driver == wcd9378_dlkm ]]; then extra+=(-DCONFIG_SND_SOC_WCD_MBHC=1 -DCONFIG_SND_SOC_SDCA_REGISTERS=1 -DCONFIG_SND_SOC_WCD9XXX_V2=1 -DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_WCD9XXX_CODEC_CORE_V2=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi
 if [[ $driver == wsa884x_dlkm || $driver == wsa883x_dlkm ]]; then extra+=(-DCONFIG_WCD9XXX_CODEC_CORE=1 -DCONFIG_MSM_CDC_PINCTRL=1 -DCONFIG_REGMAP_QTI_DEBUGFS=1); fi
 if [[ $driver == audio_pkt_dlkm ]]; then extra+=(-DCONFIG_IPC_LOGGING=1 -DCONFIG_AUDIO_PKT=1 -DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1); fi
 if [[ $driver == pinctrl_lpi_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1 -DCONFIG_PINCTRL_LPI=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1); fi

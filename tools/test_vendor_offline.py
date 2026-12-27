@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "audpkt_ion_dlkm": ("msm_audio_ion.c", ("msm_audio_get_phy_addr", "msm_audio_set_hyp_assign", "msm_audio_get_handle_from_phy_addr")),
+    "wcd939x_dlkm": ("wcd939x.c", ("wcd939x_get_clk_rate",)),
     "wcd938x_dlkm": ("wcd938x.c", ("wcd938x_get_clk_rate",)),
     "wcd9378_dlkm": ("wcd9378.c", ("wcd9378_get_clk_rate",)),
     "wsa884x_dlkm": ("wsa884x.c", ("is_swr_slave_reg_readable",)),
@@ -81,7 +83,7 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
-        if args.driver in ("wcd938x_dlkm", "wcd9378_dlkm"):
+        if args.driver in ("wcd939x_dlkm", "wcd938x_dlkm", "wcd9378_dlkm"):
             enum = re.search(r"enum \{\s*ADC_MODE_INVALID\s*=\s*0,[^}]+\};", source)
             if not enum:
                 raise ValueError("ADC mode enum")

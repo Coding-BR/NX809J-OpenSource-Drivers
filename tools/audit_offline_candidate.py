@@ -63,6 +63,8 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 9 simulated audio DMA lookup checks",
+        "PASS: 8 simulated WCD939x clock mode checks",
         "PASS: 8 simulated WCD938x clock mode checks",
         "PASS: 6 simulated WCD9378 clock mode checks",
         "PASS: 4 simulated audio packet handle checks",

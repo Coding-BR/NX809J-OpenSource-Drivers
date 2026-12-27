@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Memória e codec offline.** [audpkt_ion_dlkm](docs/audpkt-ion-dlkm-reconstruction.md) · [wcd939x_dlkm](docs/wcd939x-dlkm-reconstruction.md).
+
 **Codecs offline.** [wcd938x_dlkm](docs/wcd938x-dlkm-reconstruction.md) · [wcd9378_dlkm](docs/wcd9378-dlkm-reconstruction.md).
 
 **Amplificadores offline.** [wsa884x_dlkm](docs/wsa884x-dlkm-reconstruction.md) · [wsa883x_dlkm](docs/wsa883x-dlkm-reconstruction.md).
@@ -137,6 +139,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline memory and codec.** [audpkt_ion_dlkm](docs/audpkt-ion-dlkm-reconstruction.md#english) · [wcd939x_dlkm](docs/wcd939x-dlkm-reconstruction.md#english).
 
 **Offline codecs.** [wcd938x_dlkm](docs/wcd938x-dlkm-reconstruction.md#english) · [wcd9378_dlkm](docs/wcd9378-dlkm-reconstruction.md#english).
 
