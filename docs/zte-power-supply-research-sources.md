@@ -59,6 +59,8 @@ The U30 Air files are preserved upstream references. The NX769J official archive
 
 ## Nubia NX769J
 
+**[Arquivos NX769J preservados](../references/zte-nx769j/source/) · [Manifesto dos arquivos](../references/zte-nx769j/source.json)**
+
 **[Resultado atual do NX809J](zte-power-supply-crc-result.md)** · [Código testado](../variants/u30-reference/zte_power_supply/) · [Experimento com o código do fabricante](../tools/compare_zte_nx769j_reference.py)
 
 A busca inicial cobria `include/linux`. A fonte relevante para os Nubia mais recentes estava em **`kernel_platform/msm-kernel/include/vendor/common/zte_power_supply.h`** e **`drivers/vendor/common/power/zte_supply/`**. Ampliar os caminhos de pesquisa foi essencial.

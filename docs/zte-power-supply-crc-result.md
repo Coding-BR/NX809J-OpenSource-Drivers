@@ -67,7 +67,7 @@ The host tests and both ARM64 QEMU runs passed. Ten cycles per guest exercised s
 
 Run `python3 tests/test_zte_power_supply_evidence.py` for an offline consistency check of the published source hashes, device IDs, CRCs and guest reports.
 
-Use the [prepared kernel and build inputs](zte-power-supply-abi.md) with Android NDK r28c LLVM on PATH. Set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `COLLECTED_MODULES`, `DEVICE_BTF` and `OUT`. Use a fresh output directory. Python needs pyelftools for the ELF comparisons. The BTF comparison uses pahole and bpftool. `NX769J_MSM` points to the extracted `kernel_platform/msm-kernel` directory from the [ZTE distribution](zte-power-supply-research-sources.md#nubia-nx769j).
+Use the [prepared kernel and build inputs](zte-power-supply-abi.md) with Android NDK r28c LLVM on PATH. Set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `COLLECTED_MODULES`, `DEVICE_BTF` and `OUT`. Use a fresh output directory. Python needs pyelftools for the ELF comparisons. The BTF comparison uses pahole and bpftool. `NX769J_MSM` can point to the [preserved NX769J source directory](../references/zte-nx769j/source/) or the extracted `kernel_platform/msm-kernel` directory from the [ZTE distribution](zte-power-supply-research-sources.md#nubia-nx769j).
 
 ~~~sh
 tools/test_zte_power_supply_abi.sh
