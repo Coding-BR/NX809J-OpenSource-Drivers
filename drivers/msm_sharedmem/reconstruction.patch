@@ -1,0 +1,8 @@
+--- a/msm_sharedmem.c
++++ b/msm_sharedmem.c
+@@ -219 +219 @@
+-static int msm_sharedmem_remove(struct platform_device *pdev)
++static void msm_sharedmem_remove(struct platform_device *pdev)
+@@ -225 +225 @@
+-	return 0;
++	return;

@@ -1,0 +1,8 @@
+--- a/qcom-pmic-ecid.c
++++ b/qcom-pmic-ecid.c
+@@ -128 +128 @@
+-static int pmic_ecid_remove(struct platform_device *pdev)
++static void pmic_ecid_remove(struct platform_device *pdev)
+@@ -137 +137 @@
+-	return 0;
++	return;

@@ -68,6 +68,21 @@ def main():
         if previous is None or (row["status"].startswith("built") and
                 not previous["status"].startswith("built")):
             legacy_trials[key] = row
+    tree_root = REF / "nx809j-public-tree-review"
+    tree_names = {}
+    for row in read_json(tree_root / "name-matches.json"):
+        url = f"https://github.com/{row['repository']}/blob/{row['revision']}/{row['path']}"
+        tree_names.setdefault(norm(row["module"]), url)
+    tree_trials = {}
+    for row in read_json(tree_root / "trials.json"):
+        if row["status"] not in ("built", "build_failed"):
+            continue
+        key = norm(row["module"])
+        if key not in tree_trials or row["status"] == "built":
+            tree_trials[key] = row["status"]
+    for key, status in tree_trials.items():
+        if key not in trials:
+            trials[key] = status
     rows = []
     for item in inventory:
         key = norm(item["file"])
@@ -76,6 +91,8 @@ def main():
             state, evidence = "source_lead", "references/nx809j-function-index/index.json"
         if key in legacy_names and key not in leads:
             state, evidence = "source_lead", "references/nx809j-legacy-source-review/name-leads.json"
+        if key in tree_names and key not in leads and key not in legacy_names:
+            state, evidence = "source_lead", "references/nx809j-public-tree-review/name-matches.json"
         if key in legacy_trials and key not in trials:
             state = "trial_partial" if legacy_trials[key]["status"].startswith("built") else "trial_failed"
             evidence = "references/nx809j-legacy-source-review/trials.json"
@@ -88,6 +105,8 @@ def main():
                 evidence = sm8850_review
             if key in round_trials:
                 evidence = round_review
+            if key in tree_trials and key not in round_trials and key not in sm8850_trials and key not in extra_trials:
+                evidence = "references/nx809j-public-tree-review/trials.json"
         if item["sha256"] in audits:
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",
@@ -96,7 +115,7 @@ def main():
         if key in live:
             state, evidence = "device_coding_br_live", "inventory/device-status.md"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
-                     "source_lead": leads.get(key, legacy_names.get(key, "")),
+                     "source_lead": leads.get(key, legacy_names.get(key, tree_names.get(key, ""))),
                      "trial": trials.get(key, legacy_trials.get(key, {}).get("status", ""))})
     target = INV / "reconstruction-status.csv"
     with target.open("w", newline="") as f:

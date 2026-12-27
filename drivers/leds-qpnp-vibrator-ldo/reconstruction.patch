@@ -1,0 +1,11 @@
+--- a/leds-qpnp-vibrator-ldo.c
++++ b/leds-qpnp-vibrator-ldo.c
+@@ -8,0 +9,2 @@
++#include <linux/platform_device.h>
++#include <linux/of.h>
+@@ -399 +401 @@
+-static int qpnp_vibrator_ldo_remove(struct platform_device *pdev)
++static void qpnp_vibrator_ldo_remove(struct platform_device *pdev)
+@@ -410 +412 @@
+-	return 0;
++	return;

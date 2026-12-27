@@ -1,0 +1,126 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__platform_driver_register": 1,
+        "_printk": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "37d8b53b3acc74cd7685228bdeb7a8d454848b8863db1131097b292b7d9d707f",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__platform_driver_register": 1,
+        "_printk": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "37d8b53b3acc74cd7685228bdeb7a8d454848b8863db1131097b292b7d9d707f",
+      "size": 88
+    }
+  },
+  "msm_sharedmem_probe": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 4,
+        "__stack_chk_fail": 1,
+        "__uio_register_device": 1,
+        "_printk": 7,
+        "devm_kmalloc": 1,
+        "dma_alloc_attrs": 1,
+        "kfree": 1,
+        "of_find_property": 2,
+        "of_property_read_variable_u32_array": 1,
+        "platform_get_resource": 1,
+        "qcom_scm_assign_mem": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "82caa83579f246d840fa4f58bbade4e17375faf67b1ada31490e20dc0d417e72",
+      "size": 996
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_cache_noprof": 4,
+        "__stack_chk_fail": 1,
+        "__uio_register_device": 1,
+        "_printk": 7,
+        "devm_kmalloc": 1,
+        "dma_alloc_attrs": 1,
+        "kfree": 1,
+        "of_find_property": 2,
+        "of_property_read_variable_u32_array": 1,
+        "platform_get_resource": 1,
+        "qcom_scm_assign_mem": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "82caa83579f246d840fa4f58bbade4e17375faf67b1ada31490e20dc0d417e72",
+      "size": 996
+    }
+  },
+  "msm_sharedmem_remove": {
+    "candidate": {
+      "external_branches": {
+        "uio_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4f0bdf71a11573eb50d34eb227cf44a52ceac2e71c24d8aa6fdf8722bf503729",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "uio_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "4f0bdf71a11573eb50d34eb227cf44a52ceac2e71c24d8aa6fdf8722bf503729",
+      "size": 32
+    }
+  },
+  "sharedmem_mmap": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 3,
+        "remap_pfn_range": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "09c5ad8fa33720ddb178ad232ebaee96b38e0a6a9abdb9f5501ee3e2b73857c6",
+      "size": 248
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 3,
+        "remap_pfn_range": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "09c5ad8fa33720ddb178ad232ebaee96b38e0a6a9abdb9f5501ee3e2b73857c6",
+      "size": 248
+    }
+  }
+}

@@ -4,6 +4,15 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `leds-qpnp-vibrator-ldo` | 🟡 Offline, 29/29 CRCs, 13/13 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-leds-qpnp-vibrator-ldo/SOURCE.md) · [Código](../drivers/leds-qpnp-vibrator-ldo/) | [Auditoria](leds-qpnp-vibrator-ldo-reconstruction.md) |
+| `rdbg` | 🟡 Offline, 36/36 CRCs, 8/8 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-rdbg/SOURCE.md) · [Código](../drivers/rdbg/) | [Auditoria](rdbg-reconstruction.md) |
+| `qcom-amoled-regulator` | 🟡 Offline, 23/23 CRCs, 22/22 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-qcom-amoled-regulator/SOURCE.md) · [Código](../drivers/qcom-amoled-regulator/) | [Auditoria](qcom-amoled-regulator-reconstruction.md) |
+| `qcom-i2c-pmic` | 🟡 Offline, 39/39 CRCs, 16/16 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-qcom-i2c-pmic/SOURCE.md) · [Código](../drivers/qcom-i2c-pmic/) | [Auditoria](qcom-i2c-pmic-reconstruction.md) |
+| `msm_sharedmem` | 🟡 Offline, 18/18 CRCs, 5/5 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-msm_sharedmem/SOURCE.md) · [Código](../drivers/msm_sharedmem/) | [Auditoria](msm-sharedmem-reconstruction.md) |
+| `llcc_heuristics` | 🟡 Offline, 11/11 CRCs, 6/6 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-llcc_heuristics/SOURCE.md) · [Código](../drivers/llcc_heuristics/) | [Auditoria](llcc-heuristics-reconstruction.md) |
+| `qcom-pmic-ecid` | 🟡 Offline, 22/22 CRCs, 5/5 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-qcom-pmic-ecid/SOURCE.md) · [Código](../drivers/qcom-pmic-ecid/) | [Auditoria](qcom-pmic-ecid-reconstruction.md) |
+| `qcom_dynamic_ramoops` | 🟡 Offline, 11/11 CRCs, 5/5 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-qcom_dynamic_ramoops/SOURCE.md) · [Código](../drivers/qcom_dynamic_ramoops/) | [Auditoria](qcom-dynamic-ramoops-reconstruction.md) |
+| `phy-qcom-emu` | 🟡 Offline, 20/20 CRCs, 7/7 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-phy-qcom-emu/SOURCE.md) · [Código](../drivers/phy-qcom-emu/) | [Auditoria](phy-qcom-emu-reconstruction.md) |
 | `qti-fixed-regulator` | 🟡 Offline, 29/29 CRCs, 9/9 funções, 0 exportações / Offline | [NX809J e Peridot](../references/nx809j-qti-fixed-regulator/SOURCE.md) · [Código](../drivers/qti-fixed-regulator/) | [Auditoria](qti-fixed-regulator-reconstruction.md) |
 | `cdsprm` | 🟡 Offline, 68/68 CRCs, 41/41 funções, 10/10 exportações / Offline | [Xiaomi e análise do binário](../references/nx809j-cdsprm/SOURCE.md) · [Código](../drivers/cdsprm/) | [Auditoria](cdsprm-reconstruction.md) |
 | `qcom_glink_spss` | 🟡 Offline, 40/40 CRCs, 13/13 funções, 2/2 exportações / Offline | [Xiaomi](../references/nx809j-qcom-glink-spss/SOURCE.md) · [Código](../drivers/qcom_glink_spss/) | [Auditoria](qcom-glink-spss-reconstruction.md) |

@@ -63,6 +63,15 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated RDBG block map checks",
+        "PASS: 6 simulated vibrator voltage checks",
+        "PASS: 6 simulated AMOLED spur capability checks",
+        "PASS: 6 simulated PMIC interrupt type checks",
+        "PASS: 6 simulated USB emulation PHY checks",
+        "PASS: 5 simulated ramoops property checks",
+        "PASS: 3 simulated PMIC ECID formatting checks",
+        "PASS: 2 simulated LLCC SCMI dispatch checks",
+        "PASS: 4 simulated UIO mapping index checks",
         "PASS: 10 simulated fixed regulator checks",
         "PASS: 4 simulated CDSP DCVS reporting checks",
         "PASS: 10 simulated GLINK SPSS FIFO checks",

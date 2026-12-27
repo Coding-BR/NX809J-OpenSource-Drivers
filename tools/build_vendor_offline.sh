@@ -9,6 +9,15 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ rdbg) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/char ;;
+ leds-qpnp-vibrator-ldo) rel=drivers/leds; config=; prefix=../soc-repo/drivers/leds ;;
+ qcom-amoled-regulator) rel=drivers/regulator; config=CONFIG_REGULATOR_DEBUG_CONTROL; prefix=../soc-repo/drivers/regulator ;;
+ qcom-i2c-pmic) rel=drivers/mfd; config=CONFIG_REGMAP_QTI_DEBUGFS; prefix=../soc-repo/drivers/mfd ;;
+ phy-qcom-emu) rel=drivers/usb/phy; config=; prefix=../soc-repo/drivers/usb/phy ;;
+ qcom_dynamic_ramoops) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/soc/qcom ;;
+ qcom-pmic-ecid) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/soc/qcom ;;
+ llcc_heuristics) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/soc/qcom ;;
+ msm_sharedmem) rel=drivers/uio/msm_sharedmem; config=; prefix=../soc-repo/drivers/uio/msm_sharedmem ;;
  qti-fixed-regulator) rel=drivers/regulator; config=CONFIG_REGULATOR_PROXY_CONSUMER; prefix=../soc-repo/drivers/regulator ;;
  cdsprm) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/soc/qcom ;;
  qcom_glink_spss) rel=drivers/rpmsg; config=; prefix=../soc-repo/drivers/rpmsg ;;

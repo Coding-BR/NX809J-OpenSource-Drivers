@@ -1,0 +1,8 @@
+--- a/phy-qcom-emu.c
++++ b/phy-qcom-emu.c
+@@ -160 +160 @@
+-static int qcusb_emu_phy_remove(struct platform_device *pdev)
++static void qcusb_emu_phy_remove(struct platform_device *pdev)
+@@ -166 +166 @@
+-	return 0;
++	return;

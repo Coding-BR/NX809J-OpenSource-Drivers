@@ -4,6 +4,12 @@
 
 ## Painel do projeto
 
+**Dois candidatos offline.** [rdbg](docs/rdbg-reconstruction.md) · [leds-qpnp-vibrator-ldo](docs/leds-qpnp-vibrator-ldo-reconstruction.md). Nenhum foi instalado.
+
+**Sete candidatos offline.** Comparações e assinaturas locais verificadas. [phy-qcom-emu](docs/phy-qcom-emu-reconstruction.md) · [qcom_dynamic_ramoops](docs/qcom-dynamic-ramoops-reconstruction.md) · [qcom-pmic-ecid](docs/qcom-pmic-ecid-reconstruction.md) · [llcc_heuristics](docs/llcc-heuristics-reconstruction.md) · [msm_sharedmem](docs/msm-sharedmem-reconstruction.md) · [qcom-i2c-pmic](docs/qcom-i2c-pmic-reconstruction.md) · [qcom-amoled-regulator](docs/qcom-amoled-regulator-reconstruction.md). Nenhum foi instalado.
+
+[Pesquisa nas árvores públicas](references/nx809j-public-tree-review/SOURCE.md).
+
 **Regulador offline.** [qti-fixed-regulator](docs/qti-fixed-regulator-reconstruction.md).
 
 **CDSP offline.** [cdsprm](docs/cdsprm-reconstruction.md).
@@ -165,6 +171,12 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Two offline candidates.** [rdbg](docs/rdbg-reconstruction.md#english) · [leds-qpnp-vibrator-ldo](docs/leds-qpnp-vibrator-ldo-reconstruction.md#english). Neither was installed.
+
+**Seven offline candidates.** Comparisons and local signatures verified. [phy-qcom-emu](docs/phy-qcom-emu-reconstruction.md#english) · [qcom_dynamic_ramoops](docs/qcom-dynamic-ramoops-reconstruction.md#english) · [qcom-pmic-ecid](docs/qcom-pmic-ecid-reconstruction.md#english) · [llcc_heuristics](docs/llcc-heuristics-reconstruction.md#english) · [msm_sharedmem](docs/msm-sharedmem-reconstruction.md#english) · [qcom-i2c-pmic](docs/qcom-i2c-pmic-reconstruction.md#english) · [qcom-amoled-regulator](docs/qcom-amoled-regulator-reconstruction.md#english). None were installed.
+
+[Public tree research](references/nx809j-public-tree-review/SOURCE.md#english).
 
 **Offline regulator.** [qti-fixed-regulator](docs/qti-fixed-regulator-reconstruction.md#english).
 

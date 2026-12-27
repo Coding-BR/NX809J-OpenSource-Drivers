@@ -8,6 +8,15 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "rdbg": ("rdbg.c", ("smq_blockmap_get", "smq_blockmap_put", "smq_blockmap_reset")),
+    "leds-qpnp-vibrator-ldo": ("leds-qpnp-vibrator-ldo.c", ("qpnp_vib_ldo_set_voltage",)),
+    "qcom-amoled-regulator": ("qcom-amoled-regulator.c", ("is_spur_mitigation_supported",)),
+    "qcom-i2c-pmic": ("qcom-i2c-pmic.c", ("i2c_pmic_irq_set_type",)),
+    "phy-qcom-emu": ('phy-qcom-emu.c', ('qcusb_emu_phy_init',)),
+    "qcom_dynamic_ramoops": ('qcom_dynamic_ramoops.c', ('ramoops_parse_dt_u32',)),
+    "qcom-pmic-ecid": ('qcom-pmic-ecid.c', ('store_ecid_info',)),
+    "llcc_heuristics": ('llcc_heuristics.c', ('qcom_llcc_set_params', 'qcom_llcc_set_params_v2')),
+    "msm_sharedmem": ('msm_sharedmem.c', ('uio_get_mem_index',)),
     "qti-fixed-regulator": ("fixed.c", ("reg_clock_enable", "reg_clock_disable", "reg_domain_enable", "reg_domain_disable", "reg_is_enabled")),
     "cdsprm": ("cdsprm.c", ("dcvs_clients_show",)),
     "qcom_glink_spss": ("qcom_glink_spss.c", ("glink_spss_rx_avail", "glink_spss_rx_advance", "glink_spss_tx_avail", "glink_spss_tx_write_one")),
@@ -105,6 +114,22 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver == "qcom-amoled-regulator":
+            enums = re.findall(r"enum (?:ibb_subtype|ibb_rev4) \{[^}]+\};", source)
+            if len(enums) != 2:
+                raise ValueError("AMOLED subtype enums")
+            (out / "constants.inc").write_text("\n".join(enums) + "\n")
+        if args.driver == "rdbg":
+            enum = re.search(r"enum SMQ_STATUS \{[^}]+\};", source)
+            if not enum:
+                raise ValueError("SMQ status enum")
+            (out / "constants.inc").write_text(enum.group() + "\n")
+        if args.driver == "leds-qpnp-vibrator-ldo":
+            lines = re.findall(r"^#define (?:QPNP_VIB_LDO_VOLT_STEP_UV|QPNP_VIB_LDO_REG_VSET_LB)\b[^\n]*", source, re.M)
+            (out / "constants.inc").write_text("\n".join(lines) + "\n")
+        if args.driver == "phy-qcom-emu":
+            lines = re.findall(r"^#define (?:HS_PHY_CTRL_REG|SW_SESSVLD_SEL|HS2_LOCAL_RESET_REG_ADDR|HS2_CLK_STATUS_ADDR|HS2_CLK_STATUS_SEL_ADDR|HS2_USB30_CTRL_ADDR|HS2_USB30_PHY_POWER_OFF)\b[^\n]*", source, re.M)
+            (out / "constants.inc").write_text("\n".join(lines) + "\n")
         if args.driver == "swr_haptics_dlkm":
             macro_names = "SWR_HAP_ACCESS_BASE|FIFO_WR_READY_REG|NUM_PAT_SMPL_REG|SWR_WR_ACCESS_REG|CAL_TLRA_STATUS_MSB_REG|CAL_TLRA_STATUS_LSB_REG|AUTO_RES_CAL_DONE_REG|SWR_READ_DATA_REG|SWR_PLAY_REG|SWR_VMAX_REG"
             lines = re.findall(r"^#define (?:" + macro_names + r")\b[^\n]*", source, re.M)

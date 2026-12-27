@@ -1,0 +1,1242 @@
+[
+  {
+    "module": "qti_thermal_vendor_hooks.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/thermal/qcom/qti_thermal_vendor_hooks.c",
+    "git_blob": "ace7bc0f44aea5f72f546486a2693138bed4818c",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/thermal/qcom/qti_thermal_vendor_hooks.c",
+    "source_sha256": "d76a9476978c08baea6b20933979c522a89ec3c70f2c70998e9b139ec964168d",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'register_trace_android_vh_disable_thermal_cooling_stats'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: call to undeclared function 'unregister_trace_android_vh_disable_thermal_cooling_stats'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]"
+    ]
+  },
+  {
+    "module": "heap_mem_ext_v01.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/memshare/heap_mem_ext_v01.c",
+    "git_blob": "51456ecc9d594cdaad221a681dd3bea4a4a1613a",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/memshare/heap_mem_ext_v01.c",
+    "source_sha256": "023e0a46c4d811306db13f0f32ea9035864d9e1a34f5aeb9cafae86db4fb6607",
+    "headers": {
+      "drivers/soc/qcom/memshare/heap_mem_ext_v01.h": "150556210f19728236f55d0e1461c09ae1e4061cc6a3c45a82071be527dcc181"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 0,
+    "candidate_functions": 0,
+    "matching_functions": 0
+  },
+  {
+    "module": "phy-qcom-emu.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/usb/phy/phy-qcom-emu.c",
+    "git_blob": "2128815b6987aeef5e0a727cb1aafcc7277b33d1",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-qcom-emu.c",
+    "source_sha256": "06c78b3b1cef278bd2866a11f2fcc1a0ebb682e6a85357ef333c1e8b88961c78",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 7,
+    "candidate_functions": 7,
+    "matching_functions": 7
+  },
+  {
+    "module": "qcom_dynamic_ramoops.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/qcom_dynamic_ramoops.c",
+    "git_blob": "482686d261c5a3e3833d4f4ccdf2bc9d484147a9",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/qcom_dynamic_ramoops.c",
+    "source_sha256": "cbb5731545a008e10164add0bba3dec272ebf3c6f8a8d07cbe368d857436f1db",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 5,
+    "candidate_functions": 5,
+    "matching_functions": 5
+  },
+  {
+    "module": "pcie-pdc.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/pcie-pdc.c",
+    "git_blob": "3392b267ac4b3b7dadaad2299438d272a7265a7f",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/pcie-pdc.c",
+    "source_sha256": "aa8c37435d084c4c6fd13603a610b63b8dcd3c217dfc4d615bd007b779036095",
+    "headers": {
+      "include/soc/qcom/pcie-pdc.h": "c18b4d994170186a6035d393aeebab5f02783144182df1e9aa2d80ddfff61396"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'pcie_pdc_cfg_irq'",
+      "error: declaration of 'struct platform_device' will not be visible outside of this function [-Werror,-Wvisibility]",
+      "error: call to undeclared function 'devm_platform_ioremap_resource'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "qcom-pmic-ecid.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/qcom-pmic-ecid.c",
+    "git_blob": "cd32ce12094b38a296bef844d3047d4b10e79366",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/qcom-pmic-ecid.c",
+    "source_sha256": "c06ceab1d903f0f6fece291bad7674d4ff10a98f573c22a866ed563fbea9f93f",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 5,
+    "candidate_functions": 5,
+    "matching_functions": 5
+  },
+  {
+    "module": "llcc_heuristics.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/llcc_heuristics.c",
+    "git_blob": "b415979355153566cc676eeb2baed46c16c3c9ea",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/llcc_heuristics.c",
+    "source_sha256": "c6241411d3cffe18efec9a8148cf6822513a0f41769a2af2e51c68dd627ede24",
+    "headers": {
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "include/soc/qcom/llcc_heuristics.h": "b02390d19ef59f04195498b0bfbae66a6e9478539dd8af1eb3a199f01faae377"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 6,
+    "candidate_functions": 6,
+    "matching_functions": 6
+  },
+  {
+    "module": "qti-glink-adc.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/iio/adc/qti-glink-adc.c",
+    "git_blob": "21f2e208303f83ee2a20d6ed3f46c032221d0bb9",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/iio/adc/qti-glink-adc.c",
+    "source_sha256": "0ff79fcfebaf25d2e221cded46498ccf3847579311cd5598f384f21c33db9e0f",
+    "headers": {
+      "include/linux/soc/qcom/qti_pmic_glink.h": "a1d6a70007391059ed6c9f42c9279256d1dfadb36ab807715a72393d00dd13a9"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 8,
+    "candidate_functions": 4,
+    "matching_functions": 2
+  },
+  {
+    "module": "msm_sharedmem.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/uio/msm_sharedmem/msm_sharedmem.c",
+    "git_blob": "84dafa706b28edd10051ab3960d67c9ed6105c40",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/uio/msm_sharedmem/msm_sharedmem.c",
+    "source_sha256": "d3fc6d9d65bb4b98bf04cd18d5ba8e4aee485c32c9fabea1c6e650ae38f18c34",
+    "headers": {
+      "include/soc/qcom/secure_buffer.h": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 5,
+    "candidate_functions": 5,
+    "matching_functions": 5
+  },
+  {
+    "module": "coresight-tgu.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-tgu.c",
+    "git_blob": "705db7d74d8eefa1626bbd78a09cab516bf4f00f",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-tgu.c",
+    "source_sha256": "736f7e907aa30fb7e7d3ad20222651c81b78d7bb43ff2edf0da4cc44790ea1c0",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "94b95031a3c76dee5536871bd7c347cd0b50c2ace20968adf55571a12f7d613d"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": []
+  },
+  {
+    "module": "hvc_gunyah.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/tty/hvc/hvc_gunyah.c",
+    "git_blob": "eb18ed8a795eabdc307852fc82d70947c67d8835",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/tty/hvc/hvc_gunyah.c",
+    "source_sha256": "7a074e75a12ceac1e417716193534c27c9215c27db2ebee8d4fc671d9dd67955",
+    "headers": {
+      "include/linux/gunyah/gh_msgq.h": "fd306a45b0faffcead64ed093147847bfb38372b9bb85d039939ff98c4a6dc4d"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'gh_common.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-remote-etm.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-remote-etm.c",
+    "git_blob": "26fa5f881c73aad9187ac6cb9e53a338ae7598f7",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-remote-etm.c",
+    "source_sha256": "fa111e77174dbd0d4c89c44aca61bf3363441a90a0f109b720351213a6729e36",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-qmi.h": "3e608706c1870cea1b968ad0dbf1844c474112b4ed10cb9e252b64e87400214b",
+      "drivers/hwtracing/coresight/coresight-trace-id.h": "75163925c25ceb10f4fcc5ac6ef8fa6a115f927641abe085834f62d9f04c03f1",
+      "drivers/hwtracing/coresight/coresight-common.h": "fd2c386e674772c322afed0887c6735216a09c6bd74ab184d5768bad4021edda"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'coresight_trace_id_map'",
+      "error: incompatible function pointer types initializing 'int (*)(struct coresight_device *, struct perf_event *, enum cs_mode, struct coresight_trace_id_map *)' with an expression of type 'int (struct coresight_device *,",
+      "error: call to undeclared function 'coresight_enable'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "gh_ctrl.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/virt/gunyah/gh_ctrl.c",
+    "git_blob": "0b610ce192fc5f0cb1931778e53f0efd89be5e35",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/virt/gunyah/gh_ctrl.c",
+    "source_sha256": "da5503561d7ad4e4dd53d67934d77baebc788ae604211ef13afdeaa64764b5d3",
+    "headers": {
+      "include/linux/gunyah/gh_errno.h": "f9a68d76aa4c56a17fda7b5a14212e953a4c9cb53314c08a09e085d919d454fd",
+      "drivers/virt/gunyah/hcall_ctrl.h": "a6b704f96a595d487135780c9c89c0d80c119a618cc39802369053dcdd9d502e",
+      "include/linux/gunyah/hcall_common.h": "5cdb6be093f410cfd75a232ed8081cf29affca3e9e16065bf4bf09a0d11f35a0",
+      "include/linux/gunyah/gh_common.h": "8e4c01a5fec2e333697e56ab59b53a70b302fbd38c3bac2a6625fcd25d80720e"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'asm/gunyah/hcall.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-trace-noc.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-trace-noc.c",
+    "git_blob": "dab504d6a060965bfd3f0d424c1ffb98cc34d5f0",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-trace-noc.c",
+    "source_sha256": "be145483b0e9c6fe69915b4d8a1db518987e0c3520060c1ee29db96cd095df56",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "94b95031a3c76dee5536871bd7c347cd0b50c2ace20968adf55571a12f7d613d",
+      "drivers/hwtracing/coresight/coresight-common.h": "fd2c386e674772c322afed0887c6735216a09c6bd74ab184d5768bad4021edda",
+      "drivers/hwtracing/coresight/coresight-trace-noc.h": "5830985c043d4867d08e9fda1eb753f034699d83705c72c9db426d2e13d9317a",
+      "drivers/hwtracing/coresight/coresight-trace-id.h": "75163925c25ceb10f4fcc5ac6ef8fa6a115f927641abe085834f62d9f04c03f1"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'coresight_trace_id_map'"
+    ]
+  },
+  {
+    "module": "gh_rm_booster.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/virt/gunyah/gh_rm_booster.c",
+    "git_blob": "56e19400d9965bcef27aa7c0b1236b46a740cfc9",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/virt/gunyah/gh_rm_booster.c",
+    "source_sha256": "a8c48382d09521a268b960c4c9cb181820a45dde5c4364028794345fbd5fec83",
+    "headers": {
+      "include/linux/gunyah/gh_errno.h": "f9a68d76aa4c56a17fda7b5a14212e953a4c9cb53314c08a09e085d919d454fd"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'asm/gunyah/hcall.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-qmi.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-qmi.c",
+    "git_blob": "0f81299e308c0523018b204292f17f164f3fcf1e",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-qmi.c",
+    "source_sha256": "cba6ec72add16302ed7bb1e3fc886273c49555d13e2bb17bed20d9bb8b09a019",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-qmi.h": "3e608706c1870cea1b968ad0dbf1844c474112b4ed10cb9e252b64e87400214b",
+      "drivers/hwtracing/coresight/coresight-priv.h": "94b95031a3c76dee5536871bd7c347cd0b50c2ace20968adf55571a12f7d613d"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'coresight_qmi_remote_etm_enable'",
+      "error: redefinition of 'coresight_qmi_remote_etm_disable'",
+      "error: redefinition of 'coresight_qmi_etr_assign'"
+    ]
+  },
+  {
+    "module": "leds-qpnp-vibrator-ldo.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/leds/leds-qpnp-vibrator-ldo.c",
+    "git_blob": "72513207075a24aff19c8f5130bf56993a4e58a1",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/leds/leds-qpnp-vibrator-ldo.c",
+    "source_sha256": "e0f52da90ea859373ddc9a3c3f867f02fbb7c7b1d93b9fc4afe37c91c7135a45",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'of_property_read_u32'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: call to undeclared function 'of_property_read_bool'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: call to undeclared function 'of_find_property'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "mpam.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/mpam.c",
+    "git_blob": "e8899e16e64b03b8a8444887abeb8ef943d4d1a2",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam.c",
+    "source_sha256": "347b934a8c5e4a6da5c46081f5fd87196f86c781c8dcb4672609e6c33a8e7a0c",
+    "headers": {
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "include/soc/qcom/mpam.h": "32ea4c6e77d178fee6cce5dced6f3766ce30b077abdbdb2aa3a375c684376d31"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'qcom_mpam_set_cache_partition'",
+      "error: redefinition of 'qcom_mpam_get_version'",
+      "error: redefinition of 'qcom_mpam_get_cache_partition'"
+    ]
+  },
+  {
+    "module": "mpam_msc.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/mpam_msc.c",
+    "git_blob": "f1d5a1b0159e32dd3ed8b4328fb191ca5709984a",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc.c",
+    "source_sha256": "46a5b33298c35e48bb0f5df0095014b0c837263aebe443bc25a26885d9b7136a",
+    "headers": {
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "include/soc/qcom/mpam_msc.h": "ab5371ed4f45805fc1c5f7b4df148dbcfb01b03b23c5cc967dc79843191d51b1",
+      "include/soc/qcom/mpam_slc.h": "a25516eb9193b825ae249bb0b3a83be69c509d34f18e3ce2549a7397a23b42b8"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: expected identifier or '('",
+      "error: expected identifier or '('",
+      "error: expected identifier or '('"
+    ]
+  },
+  {
+    "module": "platform_mpam.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/platform_mpam.c",
+    "git_blob": "349003f20b79fd5b931fecfbf3b46f69d3626260",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/platform_mpam.c",
+    "source_sha256": "bab8a8b3a4e782bb82bf40e51b602e71b550e4260d3d77982b030f9204ed287b",
+    "headers": {
+      "include/soc/qcom/mpam.h": "32ea4c6e77d178fee6cce5dced6f3766ce30b077abdbdb2aa3a375c684376d31"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 11,
+    "candidate_functions": 5,
+    "matching_functions": 4
+  },
+  {
+    "module": "qcom_cpuss_sleep_stats_v4.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/qcom_cpuss_sleep_stats_v4.c",
+    "git_blob": "b0ab4ee8ed16072f2bcf6a2f22ec8590092d5393",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/qcom_cpuss_sleep_stats_v4.c",
+    "source_sha256": "d23cecafa6bc60f194f9c27f9088a8b802fe228a1d822d378f643e18ad41daa3",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 17,
+    "candidate_functions": 9,
+    "matching_functions": 7
+  },
+  {
+    "module": "slc_mpam.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/slc_mpam.c",
+    "git_blob": "dc3650bfe90f4c31886899089bb4d7f9780c686b",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/slc_mpam.c",
+    "source_sha256": "7ba0adbfd5f4b74b6c4245409b0c4b923d763e4011334e9e262fe540bf193942",
+    "headers": {
+      "include/soc/qcom/mpam.h": "32ea4c6e77d178fee6cce5dced6f3766ce30b077abdbdb2aa3a375c684376d31",
+      "include/soc/qcom/mpam_msc.h": "ab5371ed4f45805fc1c5f7b4df148dbcfb01b03b23c5cc967dc79843191d51b1",
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "include/soc/qcom/mpam_slc.h": "a25516eb9193b825ae249bb0b3a83be69c509d34f18e3ce2549a7397a23b42b8"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: expected identifier or '('",
+      "error: expected identifier or '('",
+      "error: expected identifier or '('"
+    ]
+  },
+  {
+    "module": "ucsi_qti_glink.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/usb/typec/ucsi/ucsi_qti_glink.c",
+    "git_blob": "263e1f9b1afa432217ba878b87432247ccbf7809",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/typec/ucsi/ucsi_qti_glink.c",
+    "source_sha256": "14292aba854a1956f0b759336d5b61ada20eda40b38a08c99bff47397b520392",
+    "headers": {
+      "include/linux/ipc_logging.h": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "include/linux/soc/qcom/qti_pmic_glink.h": "a1d6a70007391059ed6c9f42c9279256d1dfadb36ab807715a72393d00dd13a9",
+      "include/linux/usb/ucsi_glink.h": "9373eca2be8a2068f5ff6d5f28b32aedbdca6ab2420f99c02dcdbf9420a5040d",
+      "drivers/usb/typec/ucsi/ucsi.h": "fe567f1ea87a2c95a62979c4212d80e34a90f4272357c990726c8db7b554dce7"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'register_ucsi_glink_notifier'",
+      "error: redefinition of 'unregister_ucsi_glink_notifier'",
+      "error: incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "qcom-amoled-regulator.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/regulator/qcom-amoled-regulator.c",
+    "git_blob": "f202fded1a81586103eda9804f1c77df00b2b40f",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/regulator/qcom-amoled-regulator.c",
+    "source_sha256": "5703840dcbcc157602a58335cb60fb0ffdbd56012439544a9f3cd0b0908ee9f3",
+    "headers": {
+      "include/linux/regulator/debug-regulator.h": "a9510e4a15452c34b0c16457a66fd428f095f37002c32c221b5790d6ab3ab1ad"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 22,
+    "candidate_functions": 22,
+    "matching_functions": 20
+  },
+  {
+    "module": "coresight-tmc-sec.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-tmc-sec.c",
+    "git_blob": "0e95664479048f6f1c2e153cad31903f5585575a",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-tmc-sec.c",
+    "source_sha256": "c7aa6a5af0fce6756bd2d48252747fbffd2803979e3acaee267b4b5f44688a0a",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "94b95031a3c76dee5536871bd7c347cd0b50c2ace20968adf55571a12f7d613d",
+      "drivers/hwtracing/coresight/coresight-common.h": "fd2c386e674772c322afed0887c6735216a09c6bd74ab184d5768bad4021edda",
+      "drivers/hwtracing/coresight/coresight-tmc.h": "d47277ec212553a3682eaed0cb309dcca59b3ac5c23c3662b82660e72a0d2d68",
+      "drivers/hwtracing/coresight/coresight-byte-cntr.h": "c75f04bad38a978ffe7cfc99db5b250937c0af1eb92a9d41b05e22d22c043ffd",
+      "drivers/hwtracing/coresight/coresight-tmc-usb.h": "3baf7f123325bf32920d12d4fe2a6786593fb150a1cdfb26ec1a7e7f93af51a9",
+      "include/linux/usb/usb_qdss.h": "9169a01e7f55afbb2fe1ddcc3a7919a5b08a567be29530cd5ee1aacff29ba4a7",
+      "drivers/hwtracing/coresight/coresight-qmi.h": "3e608706c1870cea1b968ad0dbf1844c474112b4ed10cb9e252b64e87400214b"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'coresight-qmi.h' file not found"
+    ]
+  },
+  {
+    "module": "qcom-i2c-pmic.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/mfd/qcom-i2c-pmic.c",
+    "git_blob": "2011ead9d25bfd6ef328e348d45e1e621f4d9c52",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/mfd/qcom-i2c-pmic.c",
+    "source_sha256": "72c195b7437218c4e91413dd0d776eed74c15a0ee263954ad6c4ce3ec02643fa",
+    "headers": {
+      "include/linux/qti-regmap-debugfs.h": "92f541421966c25689ec454806e5b01164fd99481431fe5e3bd37de90e9f2a69"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 16,
+    "candidate_functions": 16,
+    "matching_functions": 15
+  },
+  {
+    "module": "msm_show_resume_irq.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/irqchip/msm_show_resume_irq.c",
+    "git_blob": "b60c565cafdfb8a14b18bec0bf4036586743d739",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/irqchip/msm_show_resume_irq.c",
+    "source_sha256": "e3db0c985b3a7629d7cd41de7754d332ce8638b96ef54fa8eb15fd06864989a3",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 20,
+    "candidate_functions": 8,
+    "matching_functions": 6
+  },
+  {
+    "module": "phy-msm-m31-eusb2.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/usb/phy/phy-msm-m31-eusb2.c",
+    "git_blob": "9e7308b1e36f679da290b41ecbfd48e766e6d969",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-msm-m31-eusb2.c",
+    "source_sha256": "db0f0561eb55885b8569b90feaff40ffe061207fbeea4c0eaa683829b5020de1",
+    "headers": {
+      "include/linux/usb/dwc3-msm.h": "4a56e7ca479e4b149e6311740cedf252de4adcfc65f5bbbb7417fa5c41e1e379",
+      "include/linux/usb/repeater.h": "a5c335c30ae96f7e192ca5a32af290b9f338bed086d4873be2390d47e2517ff2"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 16,
+    "candidate_functions": 11,
+    "matching_functions": 4
+  },
+  {
+    "module": "mpam_msc_slc.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/mpam_msc_slc.c",
+    "git_blob": "a2940e078932fed33ab28673da56aebfad353149",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/mpam_msc_slc.c",
+    "source_sha256": "92113f742786c201df25537dea1d2a1922ebee1e0a91a02fed853bea584a4415",
+    "headers": {
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "include/soc/qcom/mpam_msc.h": "ab5371ed4f45805fc1c5f7b4df148dbcfb01b03b23c5cc967dc79843191d51b1",
+      "include/soc/qcom/mpam_slc.h": "a25516eb9193b825ae249bb0b3a83be69c509d34f18e3ce2549a7397a23b42b8"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: expected identifier or '('",
+      "error: expected identifier or '('",
+      "error: expected identifier or '('"
+    ]
+  },
+  {
+    "module": "rdbg.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/char/rdbg.c",
+    "git_blob": "26d2735914a0e0549b5880584dcbe24a93c28a0e",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/char/rdbg.c",
+    "source_sha256": "a9e7bafbad445c161906c62026cadd1bc3eb0934653f6cff65c9e422c3419bbe",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incomplete definition of type 'struct platform_device'",
+      "error: variable has incomplete type 'struct platform_driver'",
+      "error: call to undeclared function 'platform_driver_register'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "qti_amoled_ecm.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwmon/qti_amoled_ecm.c",
+    "git_blob": "18f1670658364081dbdbd8df103c479148d51373",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwmon/qti_amoled_ecm.c",
+    "source_sha256": "b6d9c76783a8241943d2b8a1b78c2fd3d76531c7037bd9e5522da34da2e69602",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "phy-msm-ssusb-qmp.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/usb/phy/phy-msm-ssusb-qmp.c",
+    "git_blob": "78d494b209e8aa4e20a6277cca8cbf01c6a954c0",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-msm-ssusb-qmp.c",
+    "source_sha256": "0022f044ec3b74a95d3e3d3f22d360c8d36b9d73b3d17f99f35d0afb9b55f630",
+    "headers": {
+      "include/linux/usb/dwc3-msm.h": "4a56e7ca479e4b149e6311740cedf252de4adcfc65f5bbbb7417fa5c41e1e379"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 14,
+    "candidate_functions": 20,
+    "matching_functions": 4
+  },
+  {
+    "module": "cpu_mpam.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/mpam/cpu_mpam.c",
+    "git_blob": "dc395deaa1ba1921a3be3edfa54aabb2ce74b2c5",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mpam/cpu_mpam.c",
+    "source_sha256": "537285be34d79bdaccacb8673ecd1628ae185b0877c51c266ff9e1c24731183b",
+    "headers": {
+      "include/linux/sched/walt.h": "83777beeacd4b504a36d1d9acba591c78adec8c97f453bc47e6ad49e84cef267",
+      "include/soc/qcom/mpam.h": "32ea4c6e77d178fee6cce5dced6f3766ce30b077abdbdb2aa3a375c684376d31"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: incomplete definition of type 'struct walt_task_struct'",
+      "error: incomplete definition of type 'struct walt_task_struct'",
+      "error: incomplete definition of type 'struct walt_task_struct'"
+    ]
+  },
+  {
+    "module": "coresight-csr.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/hwtracing/coresight/coresight-csr.c",
+    "git_blob": "e6a8bd0a98374e2070b768ae708e44d21fbc9599",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwtracing/coresight/coresight-csr.c",
+    "source_sha256": "c9f09b8305af26a0277d618fea1afb462c58c44febac126354ce170610391b3d",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "94b95031a3c76dee5536871bd7c347cd0b50c2ace20968adf55571a12f7d613d",
+      "drivers/hwtracing/coresight/coresight-common.h": "fd2c386e674772c322afed0887c6735216a09c6bd74ab184d5768bad4021edda"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'msm_qdss_csr_enable_bam_to_usb'",
+      "error: redefinition of 'msm_qdss_csr_disable_bam_to_usb'",
+      "error: redefinition of 'msm_qdss_csr_disable_flush'"
+    ]
+  },
+  {
+    "module": "cpucp_log.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/cpucp_log.c",
+    "git_blob": "5d445bb9631ed92f13a2d20aa69e860fa17b6833",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/cpucp_log.c",
+    "source_sha256": "af17f0ee2b20442651eacfa8b53f8896330a1cac672d1a9f3ac03afeef98f06f",
+    "headers": {
+      "include/linux/ipc_logging.h": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "include/linux/qcom_scmi_vendor.h": "d9bd915109e14505123bd8c3887a7c497f24b1e7c60992cb50c25277ed009e21",
+      "drivers/soc/qcom/trace_cpucp.h": "5bf13310970196bf680477367029723d4d7e8e5694c63848399c5d7af57d617c"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: too many arguments provided to function-like macro invocation",
+      "error: use of undeclared identifier '__assign_str'",
+      "error: too many arguments provided to function-like macro invocation"
+    ]
+  },
+  {
+    "module": "msm_memshare.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/soc/qcom/memshare/msm_memshare.c",
+    "git_blob": "63f1946464e15ed5404e8aab3b229a9625d46192",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/memshare/msm_memshare.c",
+    "source_sha256": "80f118f37ce5efffe64e7a738545060ee81e9f51af43960194e5ef1fbaf98a0c",
+    "headers": {
+      "drivers/soc/qcom/memshare/msm_memshare.h": "8bc3843c2eb04b9951aa51d45d93185088bf5934bbda1a89524306c8e380f3d1",
+      "drivers/soc/qcom/memshare/heap_mem_ext_v01.h": "150556210f19728236f55d0e1461c09ae1e4061cc6a3c45a82071be527dcc181",
+      "include/soc/qcom/secure_buffer.h": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+      "include/trace/events/rproc_qcom.h": "0ed0949fdc54b27784daf5ffdb7693becd2003054fbcc5d4cafc0a00d1990382",
+      "include/soc/qcom/qcom_ramdump.h": "d8843e70e49cfa6c400940ddce68558eed5d818a3690415846dd403da5dd5686"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'qcom_glink_mem_entry_init'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: incompatible integer to pointer conversion assigning to 'struct qcom_glink_mem_entry *' from 'int' [-Wint-conversion]",
+      "error: call to undeclared function 'qcom_glink_mem_entry_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "f_fs_ipc_log.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/usb/gadget/function/f_fs_ipc_log.c",
+    "git_blob": "d31dee9570e546d412590ca6b9e3a41907b71a22",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/gadget/function/f_fs_ipc_log.c",
+    "source_sha256": "423b6021b026466a91067e93fc7651a9e23a12026927563898207f207dac2f98",
+    "headers": {
+      "include/linux/ipc_logging.h": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "drivers/usb/gadget/function/u_fs.h": "2205f575fc420ca10c7b6b6dea88b7957e9fc193ba9e0126db2d7d036d9769d4"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 46,
+    "candidate_functions": 46,
+    "matching_functions": 2
+  },
+  {
+    "module": "qcom_lpm.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/cpuidle/governors/qcom-lpm.c",
+    "git_blob": "d1cb97a567013d4dd6e38eb166cb1d655e16784a",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/cpuidle/governors/qcom-lpm.c",
+    "source_sha256": "1fceae86414d2b107a56d733101bfc392dcff8c8403a8a2adc89b90925e1a52e",
+    "headers": {
+      "drivers/cpuidle/governors/qcom-lpm.h": "cd60a1b71e69cbee6bf039620ccf65dbc1775753f3196aef812f9ae90f0714a4",
+      "drivers/cpuidle/governors/trace-qcom-lpm.h": "b7b6ff8f0f30603d9d6dae7f6902409acb62e6a69e6b761fc614554a922dbe6f"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": []
+  },
+  {
+    "module": "i3c-master-msm-geni.ko",
+    "state": "unmapped",
+    "repository": "Crisp-los/android_kernel_xiaomi_sm8750",
+    "revision": "e3790eee85fb8ebee9df53b6fe198980b5a76467",
+    "path": "drivers/i3c/master/i3c-master-msm-geni.c",
+    "git_blob": "4036581f5400af7b0a4c75bf4fe74548f1079d22",
+    "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/i3c/master/i3c-master-msm-geni.c",
+    "source_sha256": "f8dc8c303fdb627acba227eeb54e2e431629532634958f2ea7414e2189e0a38d",
+    "headers": {
+      "include/linux/qcom-geni-se-common.h": "956f31a9aa71aa2da828d045e609565c472e08f89298972ee88ab159b20b17eb",
+      "include/linux/ipc_logging.h": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "include/linux/msm_gpi.h": "e87defe53e716106a919a4c2712b33ad184a6a933df71c9fc5f96315870a8e94",
+      "include/linux/pinctrl/qcom-pinctrl.h": "470ed345e17188f80ea25a86445cd57f6300d893b4bd395e664ed2ef2d4bcd4e",
+      "drivers/i3c/master/i3c-qup-trace.h": "2a11c29f1242f15a5281309a491dde9a93dec5b46ce49db4bf42191c4a32f44f"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: too many arguments provided to function-like macro invocation",
+      "error: use of undeclared identifier '__assign_str'",
+      "error: too many arguments provided to function-like macro invocation"
+    ]
+  },
+  {
+    "module": "heap_mem_ext_v01.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/soc/qcom/memshare/heap_mem_ext_v01.c",
+    "git_blob": "6e585504f6e79585624923bd7d9b0c87eadd7a34",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/memshare/heap_mem_ext_v01.c",
+    "source_sha256": "c5caabbeae401b0bd99401d750e557d7fcbcf246cc0e027417da457e4205dc26",
+    "headers": {
+      "drivers/soc/qcom/memshare/heap_mem_ext_v01.h": "150556210f19728236f55d0e1461c09ae1e4061cc6a3c45a82071be527dcc181"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 0,
+    "candidate_functions": 0,
+    "matching_functions": 0
+  },
+  {
+    "module": "phy-qcom-emu.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/usb/phy/phy-qcom-emu.c",
+    "git_blob": "9c270ffea03dd2df3a3ec7716b9cac835f93e9b1",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/usb/phy/phy-qcom-emu.c",
+    "source_sha256": "d122381ec39591a321e5601d00b36dfda288b16a823a73dcabeeb9b753d66a42",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 7,
+    "candidate_functions": 7,
+    "matching_functions": 7
+  },
+  {
+    "module": "pcie-pdc.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/soc/qcom/pcie-pdc.c",
+    "git_blob": "cdaf45e25afc76a6d10d6c7f3f7b0f75ccf56af7",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/pcie-pdc.c",
+    "source_sha256": "36da20285c2bedebd1e9e76200dc66e9602c3207c97821de0317a01345323977",
+    "headers": {
+      "include/soc/qcom/pcie-pdc.h": "babbb0cffd0a5fa9bfc7a047c0e4567c1457fedb3eb7bfedbb3c683225d5dd07"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'pcie_pdc_cfg_irq'",
+      "error: declaration of 'struct platform_device' will not be visible outside of this function [-Werror,-Wvisibility]",
+      "error: call to undeclared function 'devm_platform_ioremap_resource'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "qti-glink-adc.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/iio/adc/qti-glink-adc.c",
+    "git_blob": "860a7c4c27536ca14fbf1df7d1a6e89ba4c47774",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/iio/adc/qti-glink-adc.c",
+    "source_sha256": "53f5a3a573a6cb4b8c485ed134af4d649ae0b3d24fe71df1fc13d8a04126b111",
+    "headers": {},
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'pmic_glink_write'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: variable has incomplete type 'struct pmic_glink_client_data'",
+      "error: call to undeclared function 'pmic_glink_register_client'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "msm_sharedmem.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/uio/msm_sharedmem/msm_sharedmem.c",
+    "git_blob": "098a1d2b25f36737a021d5eea0d210f9ea4f9321",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/uio/msm_sharedmem/msm_sharedmem.c",
+    "source_sha256": "10e72025237999684e89a46b39f8fb1761f479d022edef2f9ca58c0c5f057dae",
+    "headers": {
+      "include/linux/qcom_scm.h": "17b4032de51bf56854fc18728a65030fe073dc19c981af1ab76ae05f1e30e959",
+      "include/soc/qcom/secure_buffer.h": "104f30913972c02cc1374a1fdc5c1baf37dea3f3c4fc7142b9642614ebddb0ef"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 5,
+    "candidate_functions": 6,
+    "matching_functions": 4
+  },
+  {
+    "module": "coresight-tgu.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwtracing/coresight/coresight-tgu.c",
+    "git_blob": "34df8278a915b0ab875c1f2095306c93a3d1a54f",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwtracing/coresight/coresight-tgu.c",
+    "source_sha256": "2e36a8ce957f49cea427cf2aaeee56132db26cd6c6aa433a6f87f4ffd6d1c956",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "dd3503c5b5d07641bff169218b51fd6a8825d14a718f35dfef6c1f5d49d4b623"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'cs_mode'",
+      "error: redefinition of enumerator 'CS_MODE_DISABLED'",
+      "error: redefinition of enumerator 'CS_MODE_SYSFS'"
+    ]
+  },
+  {
+    "module": "hvc_gunyah.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/tty/hvc/hvc_gunyah.c",
+    "git_blob": "a33b1a01fc2410c56854447d686752503187f6d4",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/tty/hvc/hvc_gunyah.c",
+    "source_sha256": "57089b6c7aadf75134d76e93177ea4041135da12ec4c3648d290a8f54d5551f5",
+    "headers": {
+      "include/linux/gunyah/gh_msgq.h": "7b7cf76c95cc57920b0398caacb326495aa8a0ad7468c4cfb9047ae569329302"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'gh_common.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-remote-etm.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwtracing/coresight/coresight-remote-etm.c",
+    "git_blob": "d7b66b8d11e4467ea635739f2f13c36916351084",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwtracing/coresight/coresight-remote-etm.c",
+    "source_sha256": "1c5eb6cc3c59219a9629540224e15a41e2b6e13279d1ef80f013f0868c41b166",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-qmi.h": "5f8ace2aad1ae94b1b190800598ee9475f9c99f1b64b5b42838f0363fb8b2ed8",
+      "drivers/hwtracing/coresight/coresight-priv.h": "dd3503c5b5d07641bff169218b51fd6a8825d14a718f35dfef6c1f5d49d4b623"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'cs_mode'",
+      "error: redefinition of enumerator 'CS_MODE_DISABLED'",
+      "error: redefinition of enumerator 'CS_MODE_SYSFS'"
+    ]
+  },
+  {
+    "module": "gh_ctrl.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/virt/gunyah/gh_ctrl.c",
+    "git_blob": "49d10c6bf7679ff09cba2d779efe5bad3ab19e3f",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/virt/gunyah/gh_ctrl.c",
+    "source_sha256": "8ae4e67b63db763615413717ad6fb09e7ca04e134ea5f134732231338db89a61",
+    "headers": {
+      "drivers/virt/gunyah/hcall_ctrl.h": "6aea6ece1e3bb3a8861c67209683dcf1c4add5bdaaebd8809346b2e7ed46724a",
+      "include/linux/gunyah/hcall_common.h": "acbcc952b2ffd033a03f6f48ff79e5025c4a9b08395af36a8784d3e7c7187d42",
+      "include/linux/gunyah/gh_common.h": "c039bf7be02ca7bed112d6f920834cdfcbfb6ead948ff6e5c51be1b6e8fc8e1c"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'asm/gunyah/hcall.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-trace-noc.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwtracing/coresight/coresight-trace-noc.c",
+    "git_blob": "d40576fa1d44517d711ceb988a076d06118ee71f",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwtracing/coresight/coresight-trace-noc.c",
+    "source_sha256": "6fc06588407ad9fec810a48948f1f18d76886427b166fa43abb8b06a185813a0",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "dd3503c5b5d07641bff169218b51fd6a8825d14a718f35dfef6c1f5d49d4b623",
+      "drivers/hwtracing/coresight/coresight-common.h": "ab2c34468e0301853e0238f9b68edbf09cd5bba0b8a2235a41619436e0f8a853",
+      "drivers/hwtracing/coresight/coresight-trace-noc.h": "69499ebfbe14ce0e5776571718038c8f170e866e2df098cc3b1110fc47683e35"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'cs_mode'",
+      "error: redefinition of enumerator 'CS_MODE_DISABLED'",
+      "error: redefinition of enumerator 'CS_MODE_SYSFS'"
+    ]
+  },
+  {
+    "module": "gh_rm_booster.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/virt/gunyah/gh_rm_booster.c",
+    "git_blob": "a17431076b56aaaed5a6535bcc93b0bb5b7a6a74",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/virt/gunyah/gh_rm_booster.c",
+    "source_sha256": "f0d24d4c1aff04314d360a3896f6ee1f61c2f3c536bc3cf8c38176876eeea70e",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'asm/gunyah/hcall.h' file not found"
+    ]
+  },
+  {
+    "module": "leds-qpnp-vibrator-ldo.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/leds/leds-qpnp-vibrator-ldo.c",
+    "git_blob": "58ca819d396ef128f0479ae280167c6a2c968009",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/leds/leds-qpnp-vibrator-ldo.c",
+    "source_sha256": "d72884c5c86fe0ef37974a4a36b7fcda2e9cc5f8d3bda99ba2818f337b41d4d0",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'of_property_read_u32'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: call to undeclared function 'of_property_read_bool'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: call to undeclared function 'of_find_property'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "mpam.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/soc/qcom/dcvs/mpam.c",
+    "git_blob": "2f78b859a791f8367c262b2118fc9a65f8a2d7bd",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/dcvs/mpam.c",
+    "source_sha256": "3f6fe1df0e087da41344ee2ed4a8c121714bd1e48147a8500daf62e4ec52c2c8",
+    "headers": {
+      "include/linux/qcom_scmi_vendor.h": "c93c0677fa9722e7790f4599e535d32d0eb7ada4d23766930fa8b9add950c90c",
+      "include/soc/qcom/mpam.h": "0b8783a0fc3904759f526b8014a40aab28b198f7cba0090429d5b187bf2a24ec"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'qcom_mpam_set_cache_portion'",
+      "error: redefinition of 'qcom_mpam_get_cache_portion'"
+    ]
+  },
+  {
+    "module": "coresight-tmc-sec.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwtracing/coresight/coresight-tmc-sec.c",
+    "git_blob": "eceea6a56bcfea0481795ce74361c99f34dd29d7",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwtracing/coresight/coresight-tmc-sec.c",
+    "source_sha256": "77904fc3036f86fc29517a18b09aba49743812a8c3c1213b3563ad10053e2e98",
+    "headers": {
+      "include/linux/qcom_scm.h": "17b4032de51bf56854fc18728a65030fe073dc19c981af1ab76ae05f1e30e959",
+      "drivers/hwtracing/coresight/coresight-priv.h": "dd3503c5b5d07641bff169218b51fd6a8825d14a718f35dfef6c1f5d49d4b623",
+      "drivers/hwtracing/coresight/coresight-common.h": "ab2c34468e0301853e0238f9b68edbf09cd5bba0b8a2235a41619436e0f8a853",
+      "drivers/hwtracing/coresight/coresight-tmc.h": "e6a989862eb8a12946a8d378ece3aaeeb38a4dfa458f56a0c0aea46d0192415d",
+      "drivers/hwtracing/coresight/coresight-byte-cntr.h": "aff47b6a1e69e45087909ef3aaf6e5be33a1a1e65137cd38016ef4c4a3ee07b6",
+      "drivers/hwtracing/coresight/coresight-tmc-usb.h": "5a754fc70646ab9fa2bcc0f92ad19f21792438dd36f1f8215d51247b0e109ae6",
+      "include/linux/usb/usb_qdss.h": "25f3ef553aa0d33cd43582ba74e48a33d85c58509ba8a8e53495cbce1288920a"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'cs_mode'",
+      "error: redefinition of enumerator 'CS_MODE_DISABLED'",
+      "error: redefinition of enumerator 'CS_MODE_SYSFS'"
+    ]
+  },
+  {
+    "module": "qcom-i2c-pmic.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/mfd/qcom-i2c-pmic.c",
+    "git_blob": "e42705be1cefcb5615283ac49e7795788b2dda37",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/mfd/qcom-i2c-pmic.c",
+    "source_sha256": "18b61628033a6288678a11aafa43d9602d2e212770b2b4bc119f82915cf9f021",
+    "headers": {
+      "include/linux/qti-regmap-debugfs.h": "1579912bc66ece4fc806a3e6175c9b3dbe2c0ca551d66b51fc70c5a77cd0cd8d"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incompatible function pointer types initializing 'int (*)(struct i2c_client *)' with an expression of type 'int (struct i2c_client *, const struct i2c_device_id *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "msm_show_resume_irq.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/irqchip/msm_show_resume_irq.c",
+    "git_blob": "b34dac8298d83fd68319cda192923c80dc15286a",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/irqchip/msm_show_resume_irq.c",
+    "source_sha256": "e64f750872895965b2bd2334a7991faf6c5b6490d5d996cb3e86d559dfe0c419",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incomplete definition of type 'struct gic_chip_data_v3'",
+      "error: incomplete definition of type 'struct gic_chip_data_v3'",
+      "error: incomplete definition of type 'struct gic_chip_data_v3'"
+    ]
+  },
+  {
+    "module": "rdbg.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/char/rdbg.c",
+    "git_blob": "b4a40d419c5e19b69e7a868762bb8ae5f1e925b6",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/char/rdbg.c",
+    "source_sha256": "1ab443c90a0ccaae06805e9a03f8205c2a601c7853ee6fd3f3412167c34911dd",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incomplete definition of type 'struct platform_device'",
+      "error: variable has incomplete type 'struct platform_driver'",
+      "error: call to undeclared function 'platform_driver_register'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "qti_amoled_ecm.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwmon/qti_amoled_ecm.c",
+    "git_blob": "8713e80846e631bdfbe3db746dfd20890930ca6c",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwmon/qti_amoled_ecm.c",
+    "source_sha256": "b3d5e165fe7f69baea8d1182f3018d38a3cc7a87980dfdf4a231b28ebd23faee",
+    "headers": {},
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "phy-msm-ssusb-qmp.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/usb/phy/phy-msm-ssusb-qmp.c",
+    "git_blob": "3474a7ea80457d61effce31a284e108dfd4fcc9b",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/usb/phy/phy-msm-ssusb-qmp.c",
+    "source_sha256": "02a63fcd24b3db44ea5e7ec6ff6702aa2224160753acac9615f5592f5dfee068",
+    "headers": {
+      "include/linux/usb/dwc3-msm.h": "d5123e13d635f5b2c4891c6351bd3c392d99632f2098ff3bae139ade7a6ae587"
+    },
+    "adapted_remove": true,
+    "status": "built",
+    "stock_functions": 14,
+    "candidate_functions": 18,
+    "matching_functions": 4
+  },
+  {
+    "module": "coresight-csr.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/hwtracing/coresight/coresight-csr.c",
+    "git_blob": "3092ca7b82ae48c4b30d6d52a0059524c65b9931",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/hwtracing/coresight/coresight-csr.c",
+    "source_sha256": "ccc3225ed7e66604f5939deca5cc9acd633f65e9db07b489fe3322bbe43e4219",
+    "headers": {
+      "drivers/hwtracing/coresight/coresight-priv.h": "dd3503c5b5d07641bff169218b51fd6a8825d14a718f35dfef6c1f5d49d4b623",
+      "drivers/hwtracing/coresight/coresight-common.h": "ab2c34468e0301853e0238f9b68edbf09cd5bba0b8a2235a41619436e0f8a853"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: redefinition of 'cs_mode'",
+      "error: redefinition of enumerator 'CS_MODE_DISABLED'",
+      "error: redefinition of enumerator 'CS_MODE_SYSFS'"
+    ]
+  },
+  {
+    "module": "cpucp_log.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/soc/qcom/cpucp_log.c",
+    "git_blob": "32e366472fe76ac8fd9a7e0b41d1e591251044bd",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/cpucp_log.c",
+    "source_sha256": "9f55aeff2ae1cbae4d83a41b01732ca73891c2958b5d6ca615ec468601fadad7",
+    "headers": {
+      "include/linux/ipc_logging.h": "b8ffef85309682f6cc0c79d967ccf3945c093ba9f992d0cd31169b93a29cdb87",
+      "drivers/soc/qcom/trace_cpucp.h": "c585c593c951a680eca56a530a7fdb079e93fb265f5a8088c1bf6e10fc5ee69b"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: too many arguments provided to function-like macro invocation",
+      "error: use of undeclared identifier '__assign_str'",
+      "error: too many arguments provided to function-like macro invocation"
+    ]
+  },
+  {
+    "module": "msm_memshare.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/soc/qcom/memshare/msm_memshare.c",
+    "git_blob": "2c1c3cd9299f1f5b981d5381138622edf84adbd9",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/memshare/msm_memshare.c",
+    "source_sha256": "9e4e9c0570242ffda0ed7871d629342a9cbe4f4aff57bd761345577b39705c10",
+    "headers": {
+      "include/linux/qcom_scm.h": "17b4032de51bf56854fc18728a65030fe073dc19c981af1ab76ae05f1e30e959",
+      "drivers/soc/qcom/memshare/msm_memshare.h": "efa2e6fab00a1b305c62c04f0999b46ce5ef1e16ddb11c8ab44371d99161927c",
+      "drivers/soc/qcom/memshare/heap_mem_ext_v01.h": "150556210f19728236f55d0e1461c09ae1e4061cc6a3c45a82071be527dcc181",
+      "include/soc/qcom/secure_buffer.h": "104f30913972c02cc1374a1fdc5c1baf37dea3f3c4fc7142b9642614ebddb0ef",
+      "include/trace/events/rproc_qcom.h": "0ed0949fdc54b27784daf5ffdb7693becd2003054fbcc5d4cafc0a00d1990382"
+    },
+    "adapted_remove": true,
+    "status": "build_failed",
+    "errors": [
+      "error: call to undeclared function 'qcom_glink_mem_entry_init'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error: incompatible integer to pointer conversion assigning to 'struct qcom_glink_mem_entry *' from 'int' [-Wint-conversion]",
+      "error: call to undeclared function 'qcom_glink_mem_entry_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+    ]
+  },
+  {
+    "module": "f_fs_ipc_log.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/usb/gadget/function/f_fs_ipc_log.c",
+    "git_blob": "90586b84114fac2a2d6666c9318f7fc4fcec6244",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/usb/gadget/function/f_fs_ipc_log.c",
+    "source_sha256": "ea6e385dd880e4cc44422c5f67137bcfeb6acea747390b3cf79d5dec6d1e7b06",
+    "headers": {
+      "include/linux/ipc_logging.h": "b8ffef85309682f6cc0c79d967ccf3945c093ba9f992d0cd31169b93a29cdb87",
+      "drivers/usb/gadget/function/u_fs.h": "80a61e5aa9acdb48c5b20b68f145194044eb7ca781a52f8ef6a920d228da5df4"
+    },
+    "adapted_remove": false,
+    "status": "built",
+    "stock_functions": 46,
+    "candidate_functions": 46,
+    "matching_functions": 2
+  },
+  {
+    "module": "qcom_lpm.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/cpuidle/governors/qcom-lpm.c",
+    "git_blob": "213448d6943537a59fa655b7e1c3614f582141e1",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/cpuidle/governors/qcom-lpm.c",
+    "source_sha256": "119212f05012dd84c3bc14e6dcab7ed6019c947f7892e9e756abcbf22e4f56c5",
+    "headers": {
+      "drivers/cpuidle/governors/qcom-lpm.h": "023be11cced31f6cf0ee2d6580922404cff9be27696549ededb7378cecdbecdc",
+      "drivers/cpuidle/governors/trace-qcom-lpm.h": "200ffaedec1365510a638ee4d041dbb00aa185fd484854b22d147b62b1ebfc08"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": []
+  },
+  {
+    "module": "i3c-master-msm-geni.ko",
+    "state": "unmapped",
+    "repository": "Peridot-Development/kernel_xiaomi_peridot",
+    "revision": "062233df735dd3db2e20aea2f7d3f87c0b1ffde2",
+    "path": "drivers/i3c/master/i3c-master-msm-geni.c",
+    "git_blob": "55051a725e524cdfcdcb1916bf948411aebc6186",
+    "source_url": "https://github.com/Peridot-Development/kernel_xiaomi_peridot/blob/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/i3c/master/i3c-master-msm-geni.c",
+    "source_sha256": "a7874ce2ce7f35f907d7803853f2f7e63450a9ad8c60924835af58204ad8c31d",
+    "headers": {
+      "include/linux/qcom-geni-se-common.h": "06af9b89ee53bcb1662f00263809f76b508e9765b77a64dcfe9cb8bc3dffc768",
+      "include/linux/ipc_logging.h": "b8ffef85309682f6cc0c79d967ccf3945c093ba9f992d0cd31169b93a29cdb87",
+      "include/linux/msm_gpi.h": "eb072ee170325482c5c15ccb4f85cbe8bf7447d308ceca6ec02a08c4c39f149f",
+      "include/linux/pinctrl/qcom-pinctrl.h": "cd1f4e244c98b2d37b12ef137781d0894d253c1c1fc240147ca70a09878562ea",
+      "drivers/i3c/master/i3c-qup-trace.h": "d1519aea86605157d8c25ac889e10ba17a79ca13a4d8f875880c86e2c38db77d"
+    },
+    "adapted_remove": false,
+    "status": "build_failed",
+    "errors": [
+      "error: 'SE_DMA_RX_LEN_IN' macro redefined [-Werror,-Wmacro-redefined]",
+      "error: too many arguments provided to function-like macro invocation",
+      "error: use of undeclared identifier '__assign_str'"
+    ]
+  }
+]

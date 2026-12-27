@@ -1,0 +1,33 @@
+[
+  {
+    "module": "qcom-i2c-pmic.ko",
+    "change": "CONFIG_REGMAP_QTI_DEBUGFS=1",
+    "matching_functions": 16,
+    "stock_functions": 16
+  },
+  {
+    "module": "qcom-amoled-regulator.ko",
+    "change": "CONFIG_REGULATOR_DEBUG_CONTROL=1 and restrict spur mitigation to PM8350B rev4 >= 2 as indicated by original instructions",
+    "matching_functions": 22,
+    "stock_functions": 22
+  },
+  {
+    "module": "rdbg.ko",
+    "change": "explicit linux/platform_device.h include",
+    "matching_functions": 8,
+    "stock_functions": 8
+  },
+  {
+    "module": "leds-qpnp-vibrator-ldo.ko",
+    "change": "explicit linux/platform_device.h and linux/of.h includes; void remove",
+    "matching_functions": 13,
+    "stock_functions": 13
+  },
+  {
+    "module": "qti_amoled_ecm.ko",
+    "change": "void remove and discard unregister return during exploratory build",
+    "matching_functions": 11,
+    "stock_functions": 16,
+    "status": "not promoted"
+  }
+]

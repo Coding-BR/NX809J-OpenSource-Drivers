@@ -1,0 +1,11 @@
+--- a/qcom_dynamic_ramoops.c
++++ b/qcom_dynamic_ramoops.c
+@@ -94 +94 @@
+-	ramoops_pdev = platform_device_register_data(NULL, "ramoops", -1,
++	ramoops_pdev = platform_device_register_data(NULL, "qcom-ramoops", -1,
+@@ -107 +107 @@
+-static int qcom_ramoops_remove(struct platform_device *pdev)
++static void qcom_ramoops_remove(struct platform_device *pdev)
+@@ -114 +114 @@
+-	return 0;
++	return;
