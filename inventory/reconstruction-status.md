@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 83 |
-| 🟠 ABI pendente / ABI review | 3 |
+| 🟡 Comparação offline aprovada / offline match | 84 |
+| 🟠 ABI pendente / ABI review | 4 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 45 |
-| 🔴 Build exploratório falhou / exploratory build failed | 66 |
+| 🟠 Build exploratório divergente / exploratory build differs | 44 |
+| 🔴 Build exploratório falhou / exploratory build failed | 65 |
 | 🔎 Pista de fonte / source lead | 52 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
 
@@ -45,7 +45,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cnss_nl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_nl-candidate.json) |
 | `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
-| `cnss_prealloc.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-sm8850-trial-review/results.json) |
+| `cnss_prealloc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_prealloc-candidate.json) |
 | `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
 | `coresight-csr.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -219,7 +219,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti-fixed-regulator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-fixed-regulator-candidate.json) |
 | `qti-glink-adc.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `qti-ocp-notifier.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qti_amoled_ecm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `qti_amoled_ecm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti_amoled_ecm-candidate.json) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti_battery_debug.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti_btl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

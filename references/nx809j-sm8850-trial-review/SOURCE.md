@@ -11,3 +11,7 @@ A versão OnePlus SM8850 compilou e coincidiu em 8/9 funções. `cnss_initialize
 As fontes SM8650 e SM8750 também foram avaliadas. A SM8650 precisou desabilitar o caminho de rastreamento de pilha para compilar com os provedores disponíveis e obteve 4/10 funções. A SM8750 usava código de rastreamento com símbolo indisponível. / SM8650 and SM8750 were also evaluated. SM8650 needed stack-trace paths disabled to build with the available providers and matched 4/10 functions. SM8750 used an unavailable stack-trace symbol.
 
 [Resultados estruturados / Structured results](results.json). Nenhuma versão foi instalada. / No version was installed.
+
+## Atualização / Update
+
+O ensaio histórico de CNSS foi resolvido com Android Clang 12833971. Consulte a [auditoria posterior](../../docs/cnss-prealloc-reconstruction.md). / The historical CNSS discrepancy was resolved with Android Clang 12833971. See the later audit.

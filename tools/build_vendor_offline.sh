@@ -9,6 +9,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ qti_amoled_ecm) rel=drivers/hwmon; config=CONFIG_QCOM_PANEL_EVENT_NOTIFIER; prefix=../soc-repo/drivers/hwmon ;;
+ cnss_prealloc) rel=wlan/platform/cnss_prealloc; config=CONFIG_CNSS_OUT_OF_TREE ;;
  heap_mem_ext_v01) rel=drivers/soc/qcom/memshare; config=; prefix=../soc-repo/drivers/soc/qcom/memshare ;;
  rdbg) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/char ;;
  leds-qpnp-vibrator-ldo) rel=drivers/leds; config=; prefix=../soc-repo/drivers/leds ;;

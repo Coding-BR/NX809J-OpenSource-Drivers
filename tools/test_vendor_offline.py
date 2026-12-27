@@ -8,6 +8,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "qti_amoled_ecm": ("qti_amoled_ecm.c", ("panel_event_notifier_callback",)),
+    "cnss_prealloc": ("cnss_prealloc.c", ("cnss_pool_alloc_threshold", "wcnss_find_pool_table_slot", "wcnss_free_pool_table_slot")),
     "heap_mem_ext_v01": ("heap_mem_ext_v01.c", ()),
     "rdbg": ("rdbg.c", ("smq_blockmap_get", "smq_blockmap_put", "smq_blockmap_reset")),
     "leds-qpnp-vibrator-ldo": ("leds-qpnp-vibrator-ldo.c", ("qpnp_vib_ldo_set_voltage",)),
@@ -118,6 +120,12 @@ def main():
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)
+        if args.driver == "qti_amoled_ecm":
+            header = (base / "panel_event_notifier.h").read_text()
+            enum = re.findall(r"enum panel_event_(?:notifier_tag|notification_type) \{[^}]+\};", header)
+            if not enum:
+                raise ValueError("panel event enum")
+            (out / "constants.inc").write_text("\n".join(enum) + "\n")
         if args.driver == "qcom-amoled-regulator":
             enums = re.findall(r"enum (?:ibb_subtype|ibb_rev4) \{[^}]+\};", source)
             if len(enums) != 2:

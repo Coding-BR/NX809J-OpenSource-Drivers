@@ -1,0 +1,204 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "110f46b5b35c069160560c6ad6786f647dd44e8760a52a46fc22dbbcd7630b91",
+      "size": 4
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "110f46b5b35c069160560c6ad6786f647dd44e8760a52a46fc22dbbcd7630b91",
+      "size": 4
+    }
+  },
+  "cnss_deinitialize_prealloc_pool": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "kfree": 1,
+        "kmem_cache_destroy": 1,
+        "mempool_destroy": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b64d38cecbd4ed1369fabc7d36fc7ad00a1edbf9c035e49653fdd0cb774148ff",
+      "size": 216
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "kfree": 1,
+        "kmem_cache_destroy": 1,
+        "mempool_destroy": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "b64d38cecbd4ed1369fabc7d36fc7ad00a1edbf9c035e49653fdd0cb774148ff",
+      "size": 216
+    }
+  },
+  "cnss_initialize_prealloc_pool": {
+    "candidate": {
+      "external_branches": {
+        "__kmalloc_noprof": 2,
+        "__kmem_cache_create_args": 1,
+        "__stack_chk_fail": 1,
+        "_printk": 5,
+        "kmem_cache_destroy": 1,
+        "mempool_create_node_noprof": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2ee518813e55314170815916520251c9e809d34904e0246312c5b53b8002d2ba",
+      "size": 784
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__kmalloc_noprof": 2,
+        "__kmem_cache_create_args": 1,
+        "__stack_chk_fail": 1,
+        "_printk": 5,
+        "kmem_cache_destroy": 1,
+        "mempool_create_node_noprof": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "2ee518813e55314170815916520251c9e809d34904e0246312c5b53b8002d2ba",
+      "size": 784
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "of_device_is_available": 1,
+        "of_find_node_with_property": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "e165f9fdc3a0bc720ecc69947bd8054febeaa376a721b4cb1b60f7d41c1cd06a",
+      "size": 108
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "of_device_is_available": 1,
+        "of_find_node_with_property": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "e165f9fdc3a0bc720ecc69947bd8054febeaa376a721b4cb1b60f7d41c1cd06a",
+      "size": 108
+    }
+  },
+  "wcnss_check_pool_lists": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 3
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "8e30fa11678d88a81b847d94bf53f3528f57c8b27c2d4e1409e7b8d359e58d8c",
+      "size": 232
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 3
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "8e30fa11678d88a81b847d94bf53f3528f57c8b27c2d4e1409e7b8d359e58d8c",
+      "size": 232
+    }
+  },
+  "wcnss_pre_alloc_reset": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7ab117ba7456608c19678ac939867da92e63149a6cc2abc9ec7b22183a9ea3af",
+      "size": 8
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7ab117ba7456608c19678ac939867da92e63149a6cc2abc9ec7b22183a9ea3af",
+      "size": 8
+    }
+  },
+  "wcnss_prealloc_check_memory_leak": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "110f46b5b35c069160560c6ad6786f647dd44e8760a52a46fc22dbbcd7630b91",
+      "size": 4
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "110f46b5b35c069160560c6ad6786f647dd44e8760a52a46fc22dbbcd7630b91",
+      "size": 4
+    }
+  },
+  "wcnss_prealloc_get": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 2,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2,
+        "krealloc_noprof": 2,
+        "mempool_alloc_noprof": 2,
+        "mempool_free": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "fcfc8ebd27c33a4a48f1d02bc3f5997374d38b81b4752be0a5cd37bddafc37b3",
+      "size": 692
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 2,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2,
+        "krealloc_noprof": 2,
+        "mempool_alloc_noprof": 2,
+        "mempool_free": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "fcfc8ebd27c33a4a48f1d02bc3f5997374d38b81b4752be0a5cd37bddafc37b3",
+      "size": 692
+    }
+  },
+  "wcnss_prealloc_put": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2,
+        "mempool_free": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "22fa0756b2d16c3df809042fa2d84c12a00d986d9b20a7c5fde712e98d1098d2",
+      "size": 316
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2,
+        "mempool_free": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "22fa0756b2d16c3df809042fa2d84c12a00d986d9b20a7c5fde712e98d1098d2",
+      "size": 316
+    }
+  }
+}
