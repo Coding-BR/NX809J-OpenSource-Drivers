@@ -1,0 +1,108 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    }
+  },
+  "pcie_pdc_cfg_irq": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "aadcbc5d9863ffb72428cfcb05b1eced1a3338635b2042acb2afde832ee00adc",
+      "size": 292
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "aadcbc5d9863ffb72428cfcb05b1eced1a3338635b2042acb2afde832ee00adc",
+      "size": 292
+    }
+  },
+  "qcom_pcie_pdc_probe": {
+    "candidate": {
+      "external_branches": {
+        "devm_platform_ioremap_resource": 1,
+        "of_device_get_match_data": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "485ef1bfcd380295777c5e803ee39a37463f878d7a93e6a0f232baaba8fe4d7f",
+      "size": 92
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "devm_platform_ioremap_resource": 1,
+        "of_device_get_match_data": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "485ef1bfcd380295777c5e803ee39a37463f878d7a93e6a0f232baaba8fe4d7f",
+      "size": 92
+    }
+  },
+  "writel_relaxed": {
+    "candidate": {
+      "external_branches": {
+        "log_post_write_mmio": 1,
+        "log_write_mmio": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "50ed121830cf28734ae21390b00914dc59ebc5a53993e19c7dce474870c9f486",
+      "size": 120
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "log_post_write_mmio": 1,
+        "log_write_mmio": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "50ed121830cf28734ae21390b00914dc59ebc5a53993e19c7dce474870c9f486",
+      "size": 120
+    }
+  }
+}

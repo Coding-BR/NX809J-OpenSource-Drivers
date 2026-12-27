@@ -1,0 +1,80 @@
+--- a/pcie-pdc.c
++++ b/pcie-pdc.c
+@@ -11,10 +11,10 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
++#include <linux/platform_device.h>
+ #include <linux/spinlock.h>
+ #include <linux/types.h>
+ 
+-#include <soc/qcom/pcie-pdc.h>
+ 
+ #define IRQ_i_CFG		0x110
+ #define IRQ_i_CFG_IRQ_ENABLE	BIT(3)
+@@ -168,46 +168,32 @@
+ 	.irq_select_offset = 0x4900,
+ };
+ 
+-static const struct irq_map tuna_irq_map[] = {
+-	{ 118, 69, 10 },
++static const struct irq_map canoe_irq_map[] = {
++	{ 103, 63, 10 },
+ };
+ 
+-static const struct pdc_match_data tuna_pdc_match_data = {
+-	.map = tuna_irq_map,
+-	.size = ARRAY_SIZE(tuna_irq_map),
++static const struct pdc_match_data canoe_pdc_match_data = {
++	.map = canoe_irq_map,
++	.size = ARRAY_SIZE(canoe_irq_map),
+ 	.irq_select_offset = 0x4800,
+ };
+ 
+-static const struct irq_map kera_irq_map[] = {
+-	{ 52, 81, 10 },
+-	{ 80, 90, 11 },
++static const struct irq_map alor_irq_map[] = {
++	{ 103, 63, 10 },
+ };
+ 
+-static const struct pdc_match_data kera_pdc_match_data = {
+-	.map = kera_irq_map,
+-	.size = ARRAY_SIZE(kera_irq_map),
++static const struct pdc_match_data alor_pdc_match_data = {
++	.map = alor_irq_map,
++	.size = ARRAY_SIZE(alor_irq_map),
+ 	.irq_select_offset = 0x4800,
+ };
+ 
+-static const struct irq_map sdxkova_irq_map[] = {
+-	{ 43, 9, 10 },
+-	{ 124, 33, 11 },
+-	{ 121, 31, 12 },
+-};
+-
+-static const struct pdc_match_data sdxkova_pdc_match_data = {
+-	.map = sdxkova_irq_map,
+-	.size = ARRAY_SIZE(sdxkova_irq_map),
+-	.irq_select_offset = 0x4900,
+-};
+-
+ static const struct of_device_id qcom_pcie_pdc_match_table[] = {
+ 	{ .compatible = "qcom,sun-pcie-pdc", .data = &sun_pdc_match_data },
+ 	{ .compatible = "qcom,pineapple-pcie-pdc", .data = &pineapple_pdc_match_data },
+ 	{ .compatible = "qcom,cliffs-pcie-pdc", .data = &cliffs_pdc_match_data },
+-	{ .compatible = "qcom,tuna-pcie-pdc", .data = &tuna_pdc_match_data },
+-	{ .compatible = "qcom,kera-pcie-pdc", .data = &kera_pdc_match_data },
+-	{ .compatible = "qcom,sdxkova-pcie-pdc", .data = &sdxkova_pdc_match_data },
++	{ .compatible = "qcom,canoe-pcie-pdc", .data = &canoe_pdc_match_data },
++	{ .compatible = "qcom,alor-pcie-pdc", .data = &alor_pdc_match_data },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, qcom_pcie_pdc_match_table);
+@@ -223,3 +209,6 @@
+ module_platform_driver(qcom_pcie_pdc_driver);
+ MODULE_DESCRIPTION("Qualcomm Technologies, Inc. Power Domain Controller for PCIe");
+ MODULE_LICENSE("GPL");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-pcie-pdc");

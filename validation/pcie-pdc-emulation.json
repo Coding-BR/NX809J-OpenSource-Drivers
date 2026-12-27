@@ -1,0 +1,9691 @@
+{
+  "stock_sha256": "8fc3cdcc6ce2c6209e23ab451c4cbf122c31194560597460586b99cae57bbff0",
+  "candidate_sha256": "c469bef80e951776ee8695a835bf5003a24588dbbcebc9c0a3f6a735464f407b",
+  "match": true,
+  "case_count": 105,
+  "cases": [
+    {
+      "case": [
+        "unprobed",
+        0,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": null,
+        "config": -19,
+        "events": []
+      },
+      "candidate": {
+        "probe": null,
+        "config": -19,
+        "events": []
+      }
+    },
+    {
+      "case": [
+        "no_resource",
+        0,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": -6,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": -6,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "no_match",
+        0,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": -22,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": -22,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "error_resource",
+        0,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": null,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            64
+          ],
+          [
+            "log_post_write_mmio",
+            64,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        103,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "sun",
+        999,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            67
+          ],
+          [
+            "log_post_write_mmio",
+            67,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        95,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "mmio_write",
+            18708,
+            4,
+            50
+          ],
+          [
+            "log_post_write_mmio",
+            50,
+            32,
+            18708
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            316
+          ],
+          [
+            "mmio_write",
+            316,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            316
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        98,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "pineapple",
+        999,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "mmio_write",
+            18688,
+            4,
+            95
+          ],
+          [
+            "log_post_write_mmio",
+            95,
+            32,
+            18688
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        118,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "cliffs",
+        999,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        103,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "canoe",
+        999,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        1,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            6
+          ],
+          [
+            "log_post_write_mmio",
+            6,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            14
+          ],
+          [
+            "log_post_write_mmio",
+            14,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        2,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            2
+          ],
+          [
+            "log_post_write_mmio",
+            2,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        2,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            10
+          ],
+          [
+            "log_post_write_mmio",
+            10,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        3,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            7
+          ],
+          [
+            "log_post_write_mmio",
+            7,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        3,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            15
+          ],
+          [
+            "log_post_write_mmio",
+            15,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        4,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            4
+          ],
+          [
+            "log_post_write_mmio",
+            4,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        4,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            12
+          ],
+          [
+            "log_post_write_mmio",
+            12,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        8,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            0
+          ],
+          [
+            "log_post_write_mmio",
+            0,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        8,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": 0,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "_raw_spin_lock_irqsave",
+            true
+          ],
+          [
+            "log_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "mmio_write",
+            18432,
+            4,
+            63
+          ],
+          [
+            "log_post_write_mmio",
+            63,
+            32,
+            18432
+          ],
+          [
+            "log_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "mmio_write",
+            312,
+            4,
+            8
+          ],
+          [
+            "log_post_write_mmio",
+            8,
+            32,
+            312
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            true,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        0,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        0,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        5,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        5,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        16,
+        false
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        103,
+        16,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ],
+          [
+            "warn_on"
+          ]
+        ]
+      }
+    },
+    {
+      "case": [
+        "alor",
+        999,
+        1,
+        true
+      ],
+      "match": true,
+      "stock": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "probe": 0,
+        "config": -22,
+        "events": [
+          [
+            "devm_platform_ioremap_resource",
+            true,
+            0
+          ],
+          [
+            "of_device_get_match_data",
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}
