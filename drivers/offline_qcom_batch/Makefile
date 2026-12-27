@@ -4,3 +4,6 @@ ccflags-y += -I$(src)/include -I$(src)/private -I$(srctree) $(addprefix -D,$(DEF
 ifeq ($(CORESIGHT_PREINCLUDE),1)
 ccflags-y += -include $(src)/private/coresight-trace-id.h -include $(src)/include/linux/coresight.h
 endif
+ifeq ($(MODULE),coresight-qmi)
+ccflags-y += -include $(src)/private/qmi-legacy.h
+endif

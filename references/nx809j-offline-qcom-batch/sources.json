@@ -224,6 +224,47 @@
       ],
       "git_blob": "84e30ee2230dedd1e8dad0859e724706cf9d2797",
       "sha256": "bb848584a81aac09d2450a0d8c77e935178bf4571352d6274c57658a4765c5d9"
+    },
+    "coresight-qmi": {
+      "path": "references/nx809j-offline-qcom-batch/coresight-qmi-oneplus.c",
+      "source": "coresight-qmi.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/hwtracing/coresight",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-qmi.c",
+      "defines": [
+        "CONFIG_CORESIGHT_QMI=1",
+        "CONFIG_CORESIGHT_CSR=1",
+        "CONFIG_CORESIGHT_SOURCE_ETM3X=1",
+        "CONFIG_USB_F_QDSS=1",
+        "CONFIG_CORESIGHT_CSR=1",
+        "CONFIG_CORESIGHT_QMI=1"
+      ],
+      "coresight_preinclude": true,
+      "legacy_qmi_header": true,
+      "providers": [
+        "qmi_helpers",
+        "coresight"
+      ],
+      "inferred": {},
+      "git_blob": "4443fa416ea8e01c888d71533f177bf68e794781",
+      "sha256": "ebd4494de1951d70b6b0196d14e1d734f638d9f8e81ca67079d058d30b329eec"
+    },
+    "mem-hooks": {
+      "path": "references/nx809j-offline-qcom-batch/mem-hooks-oneplus.c",
+      "source": "mem-hooks.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/soc/qcom",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mem-hooks.c",
+      "defines": [
+        "CONFIG_CMA_BEST_FIT=1",
+        "CONFIG_CMA_BEST_FIT=1"
+      ],
+      "coresight_preinclude": false,
+      "legacy_qmi_header": false,
+      "providers": [],
+      "inferred": {},
+      "git_blob": "faa7d886d73a3a2d2a5709c78557e4036efc7254",
+      "sha256": "372310266f460fa688b03903e2e8ed7f3e0471521bd335b1f3abafa288028bf9"
     }
   },
   "headers": [
@@ -340,6 +381,12 @@
       "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/spi/spi-qup-trace.h",
       "git_blob": "c7015a1efaba76b032a53cb4117534fb259349ad",
       "sha256": "b524bc7db1fdd3b41ea4e71276d625d156092bbaa4cea396ede81f6f47976c24"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/private/qmi-legacy.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/qmi.h",
+      "git_blob": "e0d8115a4b2c6394d4f2426eb05739862674aecf",
+      "sha256": "04da25600622dd5a760cf130eb04a1361e18ada2c0de65ed98a288e5bc367033"
     }
   ]
 }
