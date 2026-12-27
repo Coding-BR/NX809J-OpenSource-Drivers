@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `cdsprm` | 🟡 Offline, 68/68 CRCs, 41/41 funções, 10/10 exportações / Offline | [Xiaomi e análise do binário](../references/nx809j-cdsprm/SOURCE.md) · [Código](../drivers/cdsprm/) | [Auditoria](cdsprm-reconstruction.md) |
 | `qcom_glink_spss` | 🟡 Offline, 40/40 CRCs, 13/13 funções, 2/2 exportações / Offline | [Xiaomi](../references/nx809j-qcom-glink-spss/SOURCE.md) · [Código](../drivers/qcom_glink_spss/) | [Auditoria](qcom-glink-spss-reconstruction.md) |
 | `qti_cpufreq_cdev` | 🟡 Offline, 29/29 CRCs, 9/9 funções, 0 exportações / Offline | [Fonte](../references/nx809j-qti-cpufreq-cdev/SOURCE.md) · [Código](../drivers/qti_cpufreq_cdev/) | [Auditoria](qti-cpufreq-cdev-reconstruction.md) |
 | `qti_userspace_cdev` | 🟡 Offline, 12/12 CRCs, 6/6 funções, 0 exportações / Offline | [Fonte](../references/nx809j-qti-userspace-cdev/SOURCE.md) · [Código](../drivers/qti_userspace_cdev/) | [Auditoria](qti-userspace-cdev-reconstruction.md) |

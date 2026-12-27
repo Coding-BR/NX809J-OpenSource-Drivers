@@ -1,0 +1,27 @@
+--- a/cdsprm.c
++++ b/cdsprm.c
+@@ -15,0 +16 @@
++#include <linux/proc_fs.h>
+@@ -1789,0 +1791,9 @@
++static struct proc_dir_entry *proc_entry_dcvs_clients;
++
++static const struct proc_ops cdsp_zte_dcvs_fops = {
++	.proc_open = dcvs_clients_open,
++	.proc_read = seq_read,
++	.proc_lseek = seq_lseek,
++	.proc_release = single_release,
++};
++
+@@ -2066,0 +2077,5 @@
++	proc_entry_dcvs_clients = proc_create("dcvs_clients", 0, NULL,
++					     &cdsp_zte_dcvs_fops);
++	if (!proc_entry_dcvs_clients)
++		pr_err("Failed to create /proc/dcvs_clients\n");
++
+@@ -2314,0 +2330,2 @@
++	remove_proc_entry("dcvs_clients", NULL);
++	pr_info("Removed /proc/dcvs_clients\n");
+@@ -2336,0 +2354,3 @@
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-cdsprm-review");
