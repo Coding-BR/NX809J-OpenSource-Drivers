@@ -10,3 +10,9 @@ endif
 ifeq ($(MODULE),coresight-stm)
 ccflags-y += -I$(srctree)/drivers/hwtracing/coresight
 endif
+ifeq ($(MODULE),gh_ctrl)
+ccflags-y += -I$(src)/include/linux/gunyah
+endif
+ifeq ($(MODULE),gh_rm_booster)
+ccflags-y += -I$(src)/include/linux/gunyah
+endif

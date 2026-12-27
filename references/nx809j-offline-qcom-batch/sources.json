@@ -348,6 +348,80 @@
       },
       "git_blob": "4d8bdd64d7c1ae3d8620afd995c7c946484534a6",
       "sha256": "00366b61cc21cc2b7a81fabcbd53b5fe8e0e44c8ea04de91c4fbd9527ce592f5"
+    },
+    "gh_ctrl": {
+      "path": "references/nx809j-offline-qcom-batch/gh_ctrl-oneplus.c",
+      "source": "gh_ctrl.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/virt/gunyah",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_ctrl.c",
+      "defines": [],
+      "coresight_preinclude": false,
+      "providers": [],
+      "inferred": {},
+      "git_blob": "0483874ec8d03636750c724ac7b84544256241a0",
+      "sha256": "63b7bef54c5dd1c414cdf7c9fe9bb214e25ff682652dbe6ddb7669118459ca8e"
+    },
+    "gh_rm_booster": {
+      "path": "references/nx809j-offline-qcom-batch/gh_rm_booster-oneplus.c",
+      "source": "gh_rm_booster.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/virt/gunyah",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_rm_booster.c",
+      "defines": [
+        "CONFIG_GH_RM_DRV=1",
+        "CONFIG_GH_ARM64_DRV=1",
+        "CONFIG_GH_PANIC_NOTIFIER=1",
+        "CONFIG_ARCH_QTI_VM=1",
+        "CONFIG_QTVM_WITH_AVF=1",
+        "CONFIG_HVC_GUNYAH_CONSOLE=1"
+      ],
+      "coresight_preinclude": false,
+      "providers": [],
+      "inferred": {
+        "gh_rm_drv": [
+          "gh_rm_register_notifier",
+          "gh_rm_unregister_notifier",
+          "gh_rm_vm_get_hyp_res"
+        ]
+      },
+      "git_blob": "f72fd86a52f1db7126a403d3e4229bef94638b8c",
+      "sha256": "7b2e460f11f6c358e12586af88b0feff7a98eff2cac0a5456e5d3ee6656033ca"
+    },
+    "memlat": {
+      "path": "references/nx809j-offline-qcom-batch/memlat-oneplus.c",
+      "source": "memlat.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/soc/qcom/dcvs",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/dcvs/memlat.c",
+      "defines": [
+        "CONFIG_QTI_SCMI_VENDOR_PROTOCOL=1",
+        "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+        "CONFIG_QCOM_PMU_LIB=1",
+        "CONFIG_QCOM_DCVS=1"
+      ],
+      "coresight_preinclude": false,
+      "providers": [],
+      "inferred": {
+        "qcom_scmi_client": [
+          "get_qcom_scmi_device"
+        ],
+        "qcom-dcvs": [
+          "qcom_dcvs_get_ddr_child_node",
+          "qcom_dcvs_hw_minmax_get",
+          "qcom_dcvs_kobject_get",
+          "qcom_dcvs_register_voter",
+          "qcom_dcvs_update_votes"
+        ],
+        "qcom-pmu-lib": [
+          "qcom_get_cpucp_id",
+          "qcom_pmu_event_supported",
+          "qcom_pmu_idle_register",
+          "qcom_pmu_read_all_local"
+        ]
+      },
+      "git_blob": "1c441a7a1aaeb54c40c6a469c961543307edfa47",
+      "sha256": "029834fe8837d5c36bb24b2791b8827d0420b0dd98806a65065a77833f3314f7"
     }
   },
   "headers": [
@@ -494,6 +568,78 @@
       "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/scmi_pmu.h",
       "git_blob": "d0d049bc3234d39a3c36425c157ee7ac71b71a79",
       "sha256": "eb8b903c65f8dfd3a11f87c68365986ed577014cd0d1642e85a7476d27f82135"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/gunyah/gh_errno.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_errno.h",
+      "git_blob": "b2fe40eadac3cb95192767f73e0f79bbc4950855",
+      "sha256": "f9a68d76aa4c56a17fda7b5a14212e953a4c9cb53314c08a09e085d919d454fd"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/gunyah/gh_ctrl.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_ctrl.h",
+      "git_blob": "b8a2eb010537d96e3635b12acbf9f6bfd4591191",
+      "sha256": "7b4e96aa52371005a4b68e0afdb053943ea033ac29891c97d6700dbdd3ed0bbf"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/private/hcall_ctrl.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/hcall_ctrl.h",
+      "git_blob": "14f15145fec6e94f0a15df06e22cbc50af102423",
+      "sha256": "a6b704f96a595d487135780c9c89c0d80c119a618cc39802369053dcdd9d502e"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/gunyah/hcall_common.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/hcall_common.h",
+      "git_blob": "847dcaeb2246d152f1db71d923c95fb1e1e5a788",
+      "sha256": "5cdb6be093f410cfd75a232ed8081cf29affca3e9e16065bf4bf09a0d11f35a0"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/gunyah/gh_common.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_common.h",
+      "git_blob": "ee94c3245d0ad4a95aabd87f9e0f89f35dce7e74",
+      "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/asm/gunyah/hcall.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/arch/arm64/include/asm/gunyah/hcall.h",
+      "git_blob": "125b51c09d204eedc8dd7a46aae2bd9d2b7cee2a",
+      "sha256": "9deb6066351926dff56a7125246fa6f7177abee79fecde2c09464313e4fdb4b0"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/private/gh_rm_booster.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_rm_booster.h",
+      "git_blob": "52b61fdc31b95c5611ceaded6fed098328512f46",
+      "sha256": "4d22b9354c60e91f3f31dd98bd42b3a6078d980fc76875351723d7ab22d5ea84"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/private/gh_rm_drv_private.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_rm_drv_private.h",
+      "git_blob": "f6684cfdc83453b972f5d9cde03817d25510bd6e",
+      "sha256": "7684d3e32f2f99d457b5c0502200e4b47ffaf4680669603c806942347020b1e0"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/gunyah/gh_rm_drv.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_rm_drv.h",
+      "git_blob": "2dac943be1b87c494200ef4e3946d176ca332d9c",
+      "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/soc/qcom/dcvs.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/dcvs.h",
+      "git_blob": "48b64cd6dd9fd741e038b11abd14e3c0a46683d9",
+      "sha256": "f45e765fc3c9fd5fe5523149c180bc8b050cb1bc79967470a0baadff1f706335"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/private/trace-dcvs.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/dcvs/trace-dcvs.h",
+      "git_blob": "ca5a17c6cded3a8e4df3fc8513f8f23f9be4e2b7",
+      "sha256": "ecbab809386a51fe12408527cc41650412f4b8780675d5a32d5c3c9d288df159"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/cpu_phys_log_map.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/cpu_phys_log_map.h",
+      "git_blob": "18e92f006b86865d18d4d8cd85a60c52ca71ac7e",
+      "sha256": "09c8ca0ef296bdd32fc1377d2ab64e52b0c8f33d66b114d374f57f63c348199b"
     }
   ]
 }

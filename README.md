@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**Quinze candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Nove permanecem com revisão de ABI pendente. Nada foi instalado.
+**Dezoito candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Onze permanecem com revisão de ABI pendente. Nada foi instalado.
 
 **Auxiliares Qualcomm offline.** [Quatro candidatas](docs/qcom-helpers-reconstruction.md) coincidem nas comparações. DCC e VA Minidump mantêm revisão de ABI pendente. Nada foi instalado.
 
@@ -266,7 +266,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 ## English
 
-**Fifteen Qualcomm and peripheral candidates.** [Offline comparison](docs/qcom-batch-reconstruction.md#english) completed. Nine remain under ABI review. Nothing was installed.
+**Eighteen Qualcomm and peripheral candidates.** [Offline comparison](docs/qcom-batch-reconstruction.md#english) completed. Eleven remain under ABI review. Nothing was installed.
 
 **Qualcomm helpers offline.** [Four candidates](docs/qcom-helpers-reconstruction.md#english) match in the comparisons. DCC and VA Minidump remain under ABI review. Nothing was installed.
 

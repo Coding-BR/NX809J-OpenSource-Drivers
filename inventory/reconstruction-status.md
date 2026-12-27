@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 137 |
-| 🟠 ABI pendente / ABI review | 21 |
+| 🟡 Comparação offline aprovada / offline match | 138 |
+| 🟠 ABI pendente / ABI review | 23 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
-| 🔴 Build exploratório falhou / exploratory build failed | 37 |
+| 🔴 Build exploratório falhou / exploratory build failed | 34 |
 | 🔎 Pista de fonte / source lead | 40 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -78,10 +78,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `fp_goodix.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ftmmod.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `gh_ctrl.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `gh_ctrl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gh-ctrl-candidate.json) |
 | `gh_irq_lend.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `gh_panic_notifier.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `gh_rm_booster.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `gh_rm_booster.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-rm-booster-candidate.json) |
 | `gh_tlmm_vm_mem_access.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `glink_pkt.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-pkt-candidate.json) |
 | `glink_probe.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
@@ -124,7 +124,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mbhc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mbhc_dlkm-candidate.json) |
 | `mem-hooks.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-hooks-candidate.json) |
 | `mem-offline.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-offline-candidate.json) |
-| `memlat.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `memlat.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/memlat-candidate.json) |
 | `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `mhi_dev_satellite.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mhi-dev-satellite-candidate.json) |
 | `mhi_dev_uci.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mhi-dev-uci-candidate.json) |
