@@ -223,6 +223,9 @@ def render(data):
         if name == "stm_heartbeat":
             link = "[stm_heartbeat](../drivers/stm_heartbeat/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md)"
+        if name == "stm_p_ost":
+            link = "[stm_p_ost](../drivers/stm_p_ost/)"
+            candidate = "[Candidato local, ensaio pendente / Local candidate, trial pending](../docs/stm-p-ost-reconstruction.md)"
         if name == "boot_stats":
             link = "[boot_stats](../drivers/boot_stats/)"
             candidate = "[Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md)"
@@ -237,7 +240,7 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

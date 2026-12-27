@@ -28,6 +28,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:10:03+00:00` · Kernel `6.12.23-android
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
+| [stm_p_ost](../drivers/stm_p_ost/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/stm-p-ost-reconstruction.md) |
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
@@ -304,7 +305,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T03:10:03+00:00` · Kernel `6.12.23-android
 | `stm_core` | 🔵 Original · ativo / live | — |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
-| `stm_p_ost` | 🔵 Original · ativo / live | — |
+| [stm_p_ost](../drivers/stm_p_ost/) | 🔵 Original · ativo / live | [Candidato local, ensaio pendente / Local candidate, trial pending](../docs/stm-p-ost-reconstruction.md) |
 | `stub_dlkm` | 🔵 Original · ativo / live | — |
 | `swr_ctrl_dlkm` | 🔵 Original · ativo / live | — |
 | `swr_dlkm` | 🔵 Original · ativo / live | — |

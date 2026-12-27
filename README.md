@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Próximo candidato — `stm_p_ost`.** 15/15 CRCs e dez cenários ARM64 simulados coincidem. O candidato está assinado e ainda não foi instalado. [Reconstrução e limites](docs/stm-p-ost-reconstruction.md).
+
 **`stm_heartbeat` ativo no NX809J.** Boot e identidade Coding-BR confirmados. As quatro fontes STM estão sem vínculo. [Ensaio físico](docs/stm-heartbeat-device-trial.md) · [Reconstrução](docs/stm-heartbeat-reconstruction.md).
 
 **`stm_ftrace` ativo no NX809J.** Boot e identidade Coding-BR confirmados. A fonte STM permanece sem vínculo. [Resultado físico](docs/stm-ftrace-device-trial.md).
@@ -73,6 +75,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Next candidate — `stm_p_ost`.** All 15 CRCs and ten simulated ARM64 cases match. The signed candidate has not been installed. [Reconstruction and limits](docs/stm-p-ost-reconstruction.md#english).
 
 **stm_heartbeat is live.** Boot and Coding-BR identity passed. All four STM sources remain unlinked. [Physical trial](docs/stm-heartbeat-device-trial.md#english) · [Reconstruction](docs/stm-heartbeat-reconstruction.md#english).
 
