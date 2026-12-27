@@ -9,9 +9,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 86 |
+| 🟡 Comparação offline aprovada / offline match | 87 |
 | 🟠 ABI pendente / ABI review | 4 |
-| 🟠 Comparação parcial / scoped comparison | 2 |
+| 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 42 |
 | 🔴 Build exploratório falhou / exploratory build failed | 65 |
 | 🔎 Pista de fonte / source lead | 51 |
@@ -154,7 +154,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pcie-pdc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `pdr_interface.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
-| `phy-generic.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/phy-generic-candidate.json) |
+| `phy-generic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-generic-candidate.json) |
 | `phy-msm-m31-eusb2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `phy-msm-ssusb-qmp.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `phy-qcom-emu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-emu-candidate.json) |

@@ -34,13 +34,15 @@ def main():
     text_diff = runtime["sections"][".rela.text"]
     rels = text_diff["stock_only"] + text_diff["candidate_only"]
     magic_old, magic_new = run("modinfo", "-F", "vermagic", str(a.stock)), run("modinfo", "-F", "vermagic", str(a.candidate))
+    exact = (not changed and not contents and not relocations and sf.keys() == cf.keys()
+             and runtime["object_normalized_match"])
+    scoped = (changed == ["usb_phy_generic_register"] and contents == [".init.eh_frame", ".text"]
+              and relocations == [".rela.text"] and all(r[0].startswith("usb_phy_generic_register+") for r in rels))
     passed = (old == new and old_exports == new_exports and bool(old)
               and magic_old.partition(" ")[2] == magic_new.partition(" ")[2]
-              and changed == ["usb_phy_generic_register"] and emu["match"]
-              and contents == [".init.eh_frame", ".text"] and relocations == [".rela.text"]
-              and all(r[0].startswith("usb_phy_generic_register+") for r in rels))
+              and emu["match"] and (exact or scoped))
     report = {
-        "status": "OFFLINE_SCOPED_MATCH" if passed else "REVIEW_REQUIRED",
+        "status": ("OFFLINE_RUNTIME_MATCH" if exact else "OFFLINE_SCOPED_MATCH") if passed else "REVIEW_REQUIRED",
         "stock_sha256": stock_sha, "candidate_signed_sha256": candidate_sha,
         "candidate_payload_sha256": sha(payload), "certificate_sha256": sha(a.certificate.read_bytes()),
         "candidate_build_id": build_id(a.candidate), "candidate_version": run("modinfo", "-F", "version", str(a.candidate)),
