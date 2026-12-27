@@ -127,3 +127,4 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
+| `qcom_fdcvs` | 🟡 Offline, 8/8 funções, 18/18 CRCs, 19 cenários / Offline | [Análise do binário](../references/nx809j-qcom-fdcvs/SOURCE.md) · [Código](../drivers/qcom_fdcvs/) | [Auditoria](qcom-fdcvs-reconstruction.md) |

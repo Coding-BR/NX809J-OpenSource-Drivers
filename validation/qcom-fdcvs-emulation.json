@@ -1,0 +1,984 @@
+{
+  "stock_sha256": "50d128d11a41e17de6c37898a62e657cc50661275fdd98b138087da6c348e214",
+  "candidate_sha256": "f8843c054ed02ee401b5106c6a1bc09f8dd222959e099bf1ab49255ff76f594d",
+  "match": true,
+  "case_count": 19,
+  "cases": [
+    {
+      "case": "probe_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "data": [
+          0,
+          0,
+          250,
+          0,
+          0
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_get"
+          ],
+          [
+            "__mutex_init",
+            "&pd->lock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "data": [
+          0,
+          0,
+          250,
+          0,
+          0
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_get"
+          ],
+          [
+            "__mutex_init",
+            "&pd->lock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_alloc_fail",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_index_fail",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "_dev_err",
+            "failed: create profile index entry\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "_dev_err",
+            "failed: create profile index entry\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_interval_fail",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "_dev_err",
+            "failed: create profile interval entry\n"
+          ],
+          [
+            "device_remove_file",
+            "profile_index"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "_dev_err",
+            "failed: create profile interval entry\n"
+          ],
+          [
+            "device_remove_file",
+            "profile_index"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "probe_qmp_fail",
+      "match": true,
+      "stock": {
+        "return": -517,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_get"
+          ],
+          [
+            "device_remove_file",
+            "profile_interval"
+          ],
+          [
+            "device_remove_file",
+            "profile_index"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -517,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "devm_kmalloc",
+            88,
+            3520
+          ],
+          [
+            "device_create_file",
+            "profile_index"
+          ],
+          [
+            "device_create_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_get"
+          ],
+          [
+            "device_remove_file",
+            "profile_interval"
+          ],
+          [
+            "device_remove_file",
+            "profile_index"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "remove",
+      "match": true,
+      "stock": {
+        "return": null,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "device_remove_file",
+            "profile_index"
+          ],
+          [
+            "device_remove_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_put",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "device_remove_file",
+            "profile_index"
+          ],
+          [
+            "device_remove_file",
+            "profile_interval"
+          ],
+          [
+            "qmp_put",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_show",
+      "match": true,
+      "stock": {
+        "return": 2,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": "2\n",
+        "events": []
+      },
+      "candidate": {
+        "return": 2,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": "2\n",
+        "events": []
+      }
+    },
+    {
+      "case": "interval_show",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": "250\n",
+        "events": []
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": "250\n",
+        "events": []
+      }
+    },
+    {
+      "case": "interval_ok",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          2,
+          2,
+          17,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          2,
+          2,
+          17,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "interval_invalid",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": []
+      }
+    },
+    {
+      "case": "index_invalid",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": []
+      }
+    },
+    {
+      "case": "index_range",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "_printk",
+            "\u00013profile index out of range\n",
+            0
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "_printk",
+            "\u00013profile index out of range\n",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_same",
+      "match": true,
+      "stock": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Error the same profile with same config as last time\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Error the same profile with same config as last time\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_wait",
+      "match": true,
+      "stock": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Retry after profile interval passed\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Retry after profile interval passed\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_enable",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          3,
+          3,
+          250,
+          2000001000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          3,
+          3,
+          250,
+          2000001000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_change",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          3,
+          3,
+          250,
+          2000001000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          3,
+          3,
+          250,
+          2000001000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_disable",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          0,
+          0,
+          250,
+          1000000000,
+          2000001000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 0}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          0,
+          0,
+          250,
+          1000000000,
+          2000001000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 0}",
+            100
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_send_fail",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "data": [
+          3,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "_printk",
+            "\u00013Error sending qmp message: %d\n",
+            4294967291
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 4,
+        "data": [
+          3,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "qmp_send",
+            "{class: fdcvs, profile_index: 3}",
+            100
+          ],
+          [
+            "_printk",
+            "\u00013Error sending qmp message: %d\n",
+            4294967291
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "index_same_wait",
+      "match": true,
+      "stock": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Retry after profile interval passed\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -16,
+        "data": [
+          2,
+          2,
+          250,
+          1000000000,
+          1000000000
+        ],
+        "driver_data_set": true,
+        "output": null,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "_printk",
+            "\u00013Retry after profile interval passed\n",
+            0
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ]
+      }
+    }
+  ]
+}
