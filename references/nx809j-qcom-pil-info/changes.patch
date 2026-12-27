@@ -1,0 +1,128 @@
+--- a/qcom_pil_info.c
++++ b/qcom_pil_info.c
+@@ -27,37 +27,66 @@
+ static struct pil_reloc _reloc __read_mostly;
+ static DEFINE_MUTEX(pil_reloc_lock);
+ 
+-static int qcom_pil_info_init(void)
++static void __iomem *pil_timeout_base;
++
++static void __iomem *qcom_map_pil_imem_resource(const char *name,
++					       struct resource *res)
+ {
+ 	struct device_node *np;
+-	struct resource imem;
+ 	void __iomem *base;
+ 	int ret;
+ 
+-	/* Already initialized? */
+-	if (_reloc.base)
+-		return 0;
+-
+-	np = of_find_compatible_node(NULL, NULL, "qcom,pil-reloc-info");
+-	if (!np)
+-		return -ENOENT;
+-
+-	ret = of_address_to_resource(np, 0, &imem);
++	np = of_find_compatible_node(NULL, NULL, name);
++	if (!np) {
++		pr_err("failed to find %s\n", name);
++		return ERR_PTR(-ENOENT);
++	}
++	ret = of_address_to_resource(np, 0, res);
+ 	of_node_put(np);
+ 	if (ret < 0)
+-		return ret;
++		return ERR_PTR(ret);
++	base = ioremap(res->start, resource_size(res));
++	if (!base) {
++		pr_err("failed to map %s region\n", name);
++		return ERR_PTR(-ENOMEM);
++	}
++	return base;
++}
++
++bool qcom_pil_timeouts_disabled(void)
++{
++	struct resource res = { 0 };
++	void __iomem *base = pil_timeout_base;
+ 
+-	base = ioremap(imem.start, resource_size(&imem));
+ 	if (!base) {
+-		pr_err("failed to map PIL relocation info region\n");
+-		return -ENOMEM;
++		base = qcom_map_pil_imem_resource("qcom,msm-imem-pil-disable-timeout", &res);
++		if (IS_ERR(base))
++			return false;
++		pil_timeout_base = base;
++	}
++	if (__raw_readl(base) == 0x53444247) {
++		pr_info("pil-imem set to disable pil timeouts\n");
++		return true;
+ 	}
++	return false;
++}
++EXPORT_SYMBOL_GPL(qcom_pil_timeouts_disabled);
+ 
+-	memset_io(base, 0, resource_size(&imem));
++static int qcom_pil_info_init(void)
++{
++	struct resource imem;
++	void __iomem *base;
+ 
++	if (_reloc.base)
++		return 0;
++	barrier();
++	memset(&imem, 0, sizeof(imem));
++	base = qcom_map_pil_imem_resource("qcom,pil-reloc-info", &imem);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++	memset_io(base, 0, resource_size(&imem));
+ 	_reloc.base = base;
+ 	_reloc.num_entries = (u32)resource_size(&imem) / PIL_RELOC_ENTRY_SIZE;
+-
+ 	return 0;
+ }
+ 
+@@ -71,7 +100,7 @@
+  */
+ int qcom_pil_info_store(const char *image, phys_addr_t base, size_t size)
+ {
+-	char buf[PIL_RELOC_NAME_LEN];
++	char buf[PIL_RELOC_NAME_LEN] = { 0 };
+ 	void __iomem *entry;
+ 	int ret;
+ 	int i;
+@@ -104,7 +133,7 @@
+ 	return -ENOMEM;
+ 
+ found_unused:
+-	memcpy_toio(entry, image, strnlen(image, PIL_RELOC_NAME_LEN));
++	memcpy_toio(entry, image, min_t(size_t, strlen(image), PIL_RELOC_ENTRY_SIZE - 1));
+ found_existing:
+ 	/* Use two writel() as base is only aligned to 4 bytes on odd entries */
+ 	writel(base, entry + PIL_RELOC_NAME_LEN);
+@@ -122,8 +151,13 @@
+ 	iounmap(_reloc.base);
+ 	_reloc.base = NULL;
+ 	mutex_unlock(&pil_reloc_lock);
++	iounmap(pil_timeout_base);
++	pil_timeout_base = NULL;
+ }
+ module_exit(pil_reloc_exit);
+ 
+ MODULE_DESCRIPTION("Qualcomm PIL relocation info");
+ MODULE_LICENSE("GPL v2");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-qcom-pil-info");
+--- a/qcom_pil_info.h
++++ b/qcom_pil_info.h
+@@ -4,6 +4,7 @@
+ 
+ #include <linux/types.h>
+ 
++bool qcom_pil_timeouts_disabled(void);
+ int qcom_pil_info_store(const char *image, phys_addr_t base, size_t size);
+ 
+ #endif

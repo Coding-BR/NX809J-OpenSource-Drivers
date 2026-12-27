@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 87 |
+| 🟡 Comparação offline aprovada / offline match | 88 |
 | 🟠 ABI pendente / ABI review | 7 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 39 |
+| 🟠 Build exploratório divergente / exploratory build differs | 38 |
 | 🔴 Build exploratório falhou / exploratory build failed | 65 |
 | 🔎 Pista de fonte / source lead | 51 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -195,7 +195,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_lpm_monitor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_pd_mapper.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pd-mapper-candidate.json) |
 | `qcom_pdr_msg.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pdr-msg-candidate.json) |
-| `qcom_pil_info.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
 | `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_q6v5_pas.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_ramdump.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
