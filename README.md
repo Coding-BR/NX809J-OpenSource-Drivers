@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Próximo candidato · `msm_show_epoch`.** Fonte pública relacionada e cinco CRCs de importação conferidos. O original é permanente. [Análise e riscos](docs/next-driver-msm-show-epoch.md).
+
 **`boot_stats` ativo no NX809J.** Boot e identidade Coding-BR confirmados, com 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. A precisão dos KPIs físicos continua sem confirmação. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Resultado físico](docs/boot-stats-device-trial.md)
 
 **zte_power_supply · 28/28 CRCs · 20/20 ciclos em QEMU ARM64.** Os seis símbolos exigidos pelos dois dependentes coincidem. O candidato Coding-BR está ativo no NX809J após boot validado. [Resultado e reprodução](docs/zte-power-supply-crc-result.md) · [Resultado físico](docs/zte-power-supply-device-trial.md) · [Fontes da pesquisa](docs/zte-power-supply-research-sources.md) · [Código testado](variants/u30-reference/zte_power_supply/)
