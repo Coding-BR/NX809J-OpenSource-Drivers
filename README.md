@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato OCP offline.** [qti-ocp-notifier](docs/qti-ocp-notifier-reconstruction.md) coincide em 8/8 funções e 23/23 CRCs. Dezoito cenários simulados passaram. Nada foi instalado.
+
 **Novo candidato microdump offline.** [microdump_collector](docs/microdump-collector-reconstruction.md) coincide em 4/4 funções e 14/14 CRCs. Quinze cenários simulados passaram. O ciclo de saída ainda requer revisão antes de uso real.
 
 **Novo candidato PCIe PDC offline.** [pcie-pdc](docs/pcie-pdc-reconstruction.md) coincide em 5/5 funções e 9/9 CRCs. Passaram 105 cenários simulados. A limitação herdada no tratamento de erro de mapeamento está documentada.
@@ -303,6 +305,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline OCP candidate.** [qti-ocp-notifier](docs/qti-ocp-notifier-reconstruction.md#english) matches 8/8 functions and 23/23 CRCs. Eighteen simulated cases passed. Nothing was installed.
 
 **New offline microdump candidate.** [microdump_collector](docs/microdump-collector-reconstruction.md#english) matches 4/4 functions and 14/14 CRCs. Fifteen simulated cases passed. The exit lifecycle needs review before real use.
 
