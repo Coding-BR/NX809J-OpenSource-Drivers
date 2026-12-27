@@ -8,7 +8,7 @@ Nenhum módulo foi instalado ou carregado no smartphone nesta rodada. O painel f
 
 | Candidato | Evidência local | Limite |
 |---|---|---|
-| [leds-qcom-lpg](leds-qcom-lpg-reconstruction.md) | 38/38 CRCs, 23/24 funções iguais, retorno comparado por fluxo de controle | Desenrolamento diferente e LEDs físicos sem teste |
+| [leds-qcom-lpg](leds-qcom-lpg-reconstruction.md) | 38/38 CRCs, 24/24 funções e desenrolamento idênticos com o fonte SM8850 | LEDs físicos sem teste |
 | [qcom_pd_mapper](qcom-pd-mapper-reconstruction.md) | 31/31 CRCs, 8/8 funções iguais, 5 verificações simuladas | Integração QMI sem teste |
 | [qcom_pdr_msg](qcom-pdr-msg-reconstruction.md) | 2/2 entradas de versão, 12/12 exportações, 12 esquemas verificados | Módulo de dados, integração QMI sem teste |
 | [btpower](btpower-reconstruction.md) | 97/97 CRCs, 2/2 exportações, 55/55 funções iguais, 7 verificações simuladas | ABI CNSS e pinctrl pendente |
@@ -49,6 +49,6 @@ Priorizar fontes que correspondam aos símbolos e CRCs de cada original. Para di
 
 No module was installed or loaded on the phone in this round. The physical dashboard retains 18 active Coding-BR variants from the last recorded snapshot. The eleven candidates above are local builds only.
 
-The GPU bandwidth and external display candidates passed selected comparisons. The Adreno TZ, Bluetooth power and SLIMbus candidates need kernel ABI review. The LPG candidate uses Linux v6.15, with one return block checked by instruction and branch mapping. Unwind bytes remain unvalidated. Adreno TZ matched all 14 function byte sequences after normalizing two allocation-tag line numbers in the section comparison. The RNG and eUSB2 candidates passed the selected local runtime comparisons. The eUSB2 read-only objects are reordered. The generic PHY has one differently generated function whose registration arguments matched in scoped emulation. Its unwind data also differs. Hardware behavior and kernel acceptance remain untested.
+The GPU bandwidth and external display candidates passed selected comparisons. The Adreno TZ, Bluetooth power and SLIMbus candidates need kernel ABI review. The [SM8850 LPG build](leds-qcom-lpg-reconstruction.md#english) now matches all 24 functions and unwind bytes. Adreno TZ matched all 14 function byte sequences after normalizing two allocation-tag line numbers in the section comparison. The RNG and eUSB2 candidates passed the selected local runtime comparisons. The eUSB2 read-only objects are reordered. The generic PHY has one differently generated function whose registration arguments matched in scoped emulation. Its unwind data also differs. Hardware behavior and kernel acceptance remain untested.
 
 The [source manifests](../references/linux-v6.12.23-review/sources.json) and [later-version snapshots](../references/linux-later-review/sources.json) identify sources used or reviewed. The [review results](../validation/offline-source-review.json) retain rejected builds and unresolved differences. Continue by matching original symbols and configuration, then researching vendor changes where needed. A physical trial requires specific authorization.

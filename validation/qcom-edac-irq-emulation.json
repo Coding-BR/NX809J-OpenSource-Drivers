@@ -1,65 +1,8 @@
 {
-  "function": "llcc_ecc_irq_handler",
-  "unicorn_version": "2.1.2",
-  "stock_sha256": "17fbc975929d9db7d452a0803290fc8ef4cf873e8c774c1b965d9a6f523951a0",
-  "candidate_sha256": "921b309f5c50e981f14634f3d6af576832035a2bdfdadf5acff8d89ba237b983",
+  "candidate_sha256": "2c19411d6d183a441602a85e97034e23d82bf7a0eefb2d40495c45234a8cd2d1",
   "cases": {
-    "no_banks": {
-      "match": true,
-      "stock": {
-        "return": 0,
-        "events": []
-      },
-      "candidate": {
-        "return": 0,
-        "events": []
-      }
-    },
-    "no_errors": {
-      "match": true,
-      "stock": {
-        "return": 1,
-        "events": [
-          [
-            "regmap_read",
-            0,
-            2748,
-            0,
-            0
-          ],
-          [
-            "regmap_read",
-            0,
-            3567,
-            0,
-            0
-          ]
-        ]
-      },
-      "candidate": {
-        "return": 1,
-        "events": [
-          [
-            "regmap_read",
-            0,
-            2748,
-            0,
-            0
-          ],
-          [
-            "regmap_read",
-            0,
-            3567,
-            0,
-            0
-          ]
-        ]
-      }
-    },
     "data_single": {
-      "match": true,
-      "stock": {
-        "return": 1,
+      "candidate": {
         "events": [
           [
             "regmap_read",
@@ -85,10 +28,11 @@
             0,
             0
           ]
-        ]
+        ],
+        "return": 1
       },
-      "candidate": {
-        "return": 1,
+      "match": true,
+      "stock": {
         "events": [
           [
             "regmap_read",
@@ -114,74 +58,86 @@
             0,
             0
           ]
-        ]
-      }
-    },
-    "tag_double": {
-      "match": true,
-      "stock": {
-        "return": 1,
-        "events": [
-          [
-            "regmap_read",
-            0,
-            2748,
-            0,
-            0
-          ],
-          [
-            "regmap_read",
-            0,
-            3567,
-            0,
-            2
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            3,
-            0
-          ]
-        ]
-      },
-      "candidate": {
-        "return": 1,
-        "events": [
-          [
-            "regmap_read",
-            0,
-            2748,
-            0,
-            0
-          ],
-          [
-            "regmap_read",
-            0,
-            3567,
-            0,
-            2
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            3,
-            0
-          ]
-        ]
+        ],
+        "return": 1
       }
     },
     "mixed_banks": {
+      "candidate": {
+        "events": [
+          [
+            "regmap_read",
+            0,
+            2748,
+            0,
+            2
+          ],
+          [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Double Bit Error detected in Data RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            1,
+            0
+          ],
+          [
+            "regmap_read",
+            0,
+            3567,
+            0,
+            1
+          ],
+          [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Single Bit Error detected in Tag RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            2,
+            0
+          ],
+          [
+            "regmap_read",
+            1,
+            2748,
+            0,
+            1
+          ],
+          [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Single Bit Error detected in Data RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            0,
+            1
+          ],
+          [
+            "regmap_read",
+            1,
+            3567,
+            0,
+            2
+          ],
+          [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            3,
+            1
+          ]
+        ],
+        "return": 1
+      },
       "match": true,
       "stock": {
-        "return": 1,
         "events": [
           [
             "regmap_read",
@@ -251,26 +207,29 @@
             3,
             1
           ]
-        ]
-      },
+        ],
+        "return": 1
+      }
+    },
+    "no_banks": {
       "candidate": {
-        "return": 1,
+        "events": [],
+        "return": 0
+      },
+      "match": true,
+      "stock": {
+        "events": [],
+        "return": 0
+      }
+    },
+    "no_errors": {
+      "candidate": {
         "events": [
           [
             "regmap_read",
             0,
             2748,
             0,
-            2
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Double Bit Error detected in Data RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            1,
             0
           ],
           [
@@ -278,59 +237,68 @@
             0,
             3567,
             0,
-            1
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Single Bit Error detected in Tag RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            2,
             0
-          ],
+          ]
+        ],
+        "return": 1
+      },
+      "match": true,
+      "stock": {
+        "events": [
           [
             "regmap_read",
-            1,
+            0,
             2748,
             0,
-            1
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Single Bit Error detected in Data RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            0,
-            1
+            0
           ],
           [
             "regmap_read",
-            1,
+            0,
             3567,
             0,
-            2
-          ],
-          [
-            "_printk",
-            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
-          ],
-          [
-            "dump_syn_reg",
-            true,
-            3,
-            1
+            0
           ]
-        ]
+        ],
+        "return": 1
       }
     },
     "read_failures": {
+      "candidate": {
+        "events": [
+          [
+            "regmap_read",
+            0,
+            2748,
+            -5,
+            0
+          ],
+          [
+            "regmap_read",
+            0,
+            3567,
+            -5,
+            0
+          ],
+          [
+            "regmap_read",
+            1,
+            2748,
+            0,
+            0
+          ],
+          [
+            "regmap_read",
+            1,
+            3567,
+            -5,
+            0
+          ]
+        ],
+        "return": 1
+      },
       "match": true,
       "stock": {
-        "return": 1,
         "events": [
           [
             "regmap_read",
@@ -360,43 +328,75 @@
             -5,
             0
           ]
-        ]
-      },
+        ],
+        "return": 1
+      }
+    },
+    "tag_double": {
       "candidate": {
-        "return": 1,
         "events": [
           [
             "regmap_read",
             0,
             2748,
-            -5,
+            0,
             0
           ],
           [
             "regmap_read",
             0,
             3567,
-            -5,
-            0
+            0,
+            2
           ],
           [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            3,
+            0
+          ]
+        ],
+        "return": 1
+      },
+      "match": true,
+      "stock": {
+        "events": [
+          [
             "regmap_read",
-            1,
+            0,
             2748,
             0,
             0
           ],
           [
             "regmap_read",
-            1,
+            0,
             3567,
-            -5,
+            0,
+            2
+          ],
+          [
+            "_printk",
+            "\u00012EDAC qcom_llcc: Double Bit Error detected in Tag RAM\n"
+          ],
+          [
+            "dump_syn_reg",
+            true,
+            3,
             0
           ]
-        ]
+        ],
+        "return": 1
       }
     }
   },
+  "function": "llcc_ecc_irq_handler",
   "match": true,
-  "scope": "Synthetic LLCC data and mocked calls only. No kernel or hardware execution."
+  "scope": "Synthetic LLCC data and mocked calls only. No kernel or hardware execution.",
+  "stock_sha256": "17fbc975929d9db7d452a0803290fc8ef4cf873e8c774c1b965d9a6f523951a0",
+  "unicorn_version": "2.1.2"
 }

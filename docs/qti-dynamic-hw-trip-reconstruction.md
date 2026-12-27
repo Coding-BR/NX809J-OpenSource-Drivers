@@ -4,26 +4,22 @@
 
 ## Português
 
-**Validação offline parcial.** O candidato controla limites térmicos por cluster através de um protocolo SCMI de fornecedor. Os 16 CRCs de importação coincidem e não há exportações. Cinco das seis funções têm bytes idênticos. A inicialização ainda apresenta diferenças nas instruções e relocações.
+**Comparação offline aprovada.** As 6/6 funções, os 16/16 CRCs de importação, os bytes das seções de execução verificadas e as relocações coincidem. Duas compilações independentes produziram o mesmo arquivo antes da assinatura Coding-BR. A assinatura PKCS#7 foi validada e passaram 18 cenários ARM64.
 
-Os 18 cenários ARM64 simulados passaram, incluindo erros de propriedade, alocação, SCMI, registro da zona e leitura e escrita de limites. Os tipos dos callbacks foram inferidos com apoio dos identificadores KCFI. A assinatura local PKCS#7 foi verificada. A aceitação pelo kernel e o comportamento térmico físico continuam sem teste. Nenhum módulo foi instalado ou carregado.
+A inicialização agora lê o identificador do cluster pelo objeto do dispositivo e usa o cabeçalho SCMI do fornecedor. Isso corrige a sexta função, os destinos das relocações e os dois provedores que faltavam. A dependência antecipada de `qcom_scmi_client` também coincide. Os testes simulam SCMI, falhas de inicialização, registro de zona e acesso a limites. Nenhum limite térmico real foi alterado.
 
-[Fontes](../references/nx809j-qti-dynamic-hw-trip/SOURCE.md) · [Código](../drivers/qti_dynamic_hw_trip/) · [Auditoria parcial](../validation/qti-dynamic-hw-trip-candidate.json) · [Revisão estrita](../validation/qti-dynamic-hw-trip-strict-review.json) · [Funções](../validation/qti-dynamic-hw-trip-function-comparison.json) · [Seções](../validation/qti-dynamic-hw-trip-runtime-comparison.json) · [Emulação](../validation/qti-dynamic-hw-trip-emulation.json) · [Certificado](../certificates/coding-br-qti-dynamic-hw-trip.pem) · [Reprodução](../validation/qti-dynamic-hw-trip-reproducibility.json)
+O SHA-256 do arquivo no NX809J e o Build ID em execução correspondem ao original. A versão recompilada usa o prefixo de kernel em execução e o original usa `6.12.23-maybe-dirty-4k`. As demais opções de `vermagic` coincidem. Os CRCs importados vêm da tabela diagnóstica. O novo arquivo não foi carregado. A aceitação pelo kernel e o funcionamento físico continuam pendentes.
 
 ## English
 
-**Scoped offline validation.** The candidate controls per-cluster thermal thresholds through a vendor SCMI protocol. All 16 import CRCs match and there are no exports. Five of six functions have identical bytes. Initialization still differs in instructions and relocations.
+**Offline comparison passed.** All 6/6 functions, 16/16 import CRCs, selected runtime section bytes and relocations match. Two independent builds produced identical unsigned files. The Coding-BR PKCS#7 signature was verified and 18 ARM64 cases passed.
 
-All 18 simulated ARM64 cases passed, including property, allocation, SCMI, zone registration and threshold read/write errors. Callback types were inferred with the aid of KCFI identifiers. The local PKCS#7 signature was verified. Kernel acceptance and physical thermal behavior remain untested. No module was installed or loaded.
+Probe now reads the cluster ID from device data and uses the vendor SCMI header. This resolves the sixth function, relocation targets and both missing providers. The soft dependency on `qcom_scmi_client` matches as well. Tests simulate SCMI, initialization errors, zone registration and thresholds. No physical threshold was changed.
 
-[Sources](../references/nx809j-qti-dynamic-hw-trip/SOURCE.md) · [Code](../drivers/qti_dynamic_hw_trip/) · [Scoped audit](../validation/qti-dynamic-hw-trip-candidate.json) · [Strict review](../validation/qti-dynamic-hw-trip-strict-review.json) · [Functions](../validation/qti-dynamic-hw-trip-function-comparison.json) · [Sections](../validation/qti-dynamic-hw-trip-runtime-comparison.json) · [Emulation](../validation/qti-dynamic-hw-trip-emulation.json) · [Certificate](../certificates/coding-br-qti-dynamic-hw-trip.pem) · [Reproduction](../validation/qti-dynamic-hw-trip-reproducibility.json)
+The installed file hash and running build ID match the original. The rebuild uses the running kernel release prefix while the original uses `6.12.23-maybe-dirty-4k`. Other vermagic flags match. Import CRCs use the diagnostic symbol table. The rebuilt file was never loaded. Kernel acceptance and hardware functionality remain untested.
 
-## Build
+## Evidências / Evidence
 
-~~~sh
-KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
-STOCK=/path/qti_dynamic_hw_trip.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
-bash tools/build_qti_dynamic_hw_trip.sh
-~~~
+[Fontes / Sources](../references/nx809j-qti-dynamic-hw-trip/SOURCE.md) · [Código / Code](../drivers/qti_dynamic_hw_trip/) · [Referência no aparelho / Device reference](../references/oneplus-sm8850-recovery/device-reference.json) · [Compilação / Build](../tools/build_qti_dynamic_hw_trip.sh) · [Reprodução / Reproduction](../references/oneplus-sm8850-recovery/SOURCE.md)
 
-Android Clang 12833971, pyelftools e Unicorn / Android Clang 12833971, pyelftools and Unicorn.
+[Auditoria / Audit](../validation/qti-dynamic-hw-trip-candidate.json) · [Funções / Functions](../validation/qti-dynamic-hw-trip-function-comparison.json) · [Seções / Sections](../validation/qti-dynamic-hw-trip-runtime-comparison.json) · [Dependências / Dependencies](../validation/qti-dynamic-hw-trip-checks.json) · [Emulação / Emulation](../validation/qti-dynamic-hw-trip-emulation.json) · [Repetição / Repeat builds](../validation/qti-dynamic-hw-trip-reproducibility.json) · [Certificado / Certificate](../certificates/coding-br-qti-dynamic-hw-trip.pem) · [Versão anterior / Previous result](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/1d0926a8b108ab0a0fe7bbfd534e28b151284879/docs/qti-dynamic-hw-trip-reconstruction.md)

@@ -1,0 +1,161 @@
+{
+  "candidate_sha256": "01af293434d9ce89d7ef3c6640065efc54589653741a15f26485ec1f7e7060da",
+  "case_count": 2124,
+  "coverage": {
+    "hi_res_pwm": {
+      "case_count": 1722,
+      "clamp_ns": 24576000000000,
+      "minimum_ns": 3321,
+      "samples": [
+        {
+          "requested_ns": 0,
+          "return": -22,
+          "settings": null
+        },
+        {
+          "requested_ns": 3320,
+          "return": -22,
+          "settings": null
+        },
+        {
+          "requested_ns": 3321,
+          "return": 0,
+          "settings": [
+            3321,
+            4,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "requested_ns": 1000000,
+          "return": 0,
+          "settings": [
+            853308,
+            4,
+            0,
+            1,
+            7
+          ]
+        },
+        {
+          "requested_ns": 24576000000000,
+          "return": 0,
+          "settings": [
+            10239375000000,
+            1,
+            2,
+            7,
+            6
+          ]
+        },
+        {
+          "requested_ns": 24576000000001,
+          "return": 0,
+          "settings": [
+            10239375000000,
+            1,
+            2,
+            7,
+            6
+          ]
+        },
+        {
+          "requested_ns": 18446744073709551615,
+          "return": 0,
+          "settings": [
+            10239375000000,
+            1,
+            2,
+            7,
+            6
+          ]
+        }
+      ]
+    },
+    "pwm": {
+      "case_count": 402,
+      "clamp_ns": 384000000000,
+      "minimum_ns": 3282,
+      "samples": [
+        {
+          "requested_ns": 0,
+          "return": -22,
+          "settings": null
+        },
+        {
+          "requested_ns": 3281,
+          "return": -22,
+          "settings": null
+        },
+        {
+          "requested_ns": 3282,
+          "return": 0,
+          "settings": [
+            3282,
+            3,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "requested_ns": 1000000,
+          "return": 0,
+          "settings": [
+            851667,
+            3,
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "requested_ns": 384000000000,
+          "return": 0,
+          "settings": [
+            5988281250,
+            2,
+            1,
+            7,
+            1
+          ]
+        },
+        {
+          "requested_ns": 384000000001,
+          "return": 0,
+          "settings": [
+            5988281250,
+            2,
+            1,
+            7,
+            1
+          ]
+        },
+        {
+          "requested_ns": 18446744073709551615,
+          "return": 0,
+          "settings": [
+            5988281250,
+            2,
+            1,
+            7,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "function": "lpg_calc_freq",
+  "match": true,
+  "settings_order": [
+    "period_ns",
+    "clock_index",
+    "divider_index",
+    "exponent",
+    "resolution_index"
+  ],
+  "stock_sha256": "5dc850b9e78582a539f229fc55928fc0a9a0af849930902cae3f9eb1aef147af"
+}

@@ -1,19 +1,74 @@
 {
-  "stock_sha256": "56b0bbd669d5648d4c251853d6917ed09d23187de0d4ab88ea5ccdb7b50d24b5",
-  "candidate_sha256": "bec4715020cfdc4b5d4c81917fa58a79fc414bc8399a3a086516c304d83e47ba",
-  "match": true,
+  "candidate_sha256": "bbd75d620be54e2508bd00e40046bc73ba1f29eb9a3e16beffc1bd59ad223040",
   "case_count": 18,
   "cases": [
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "protocol",
+            true,
+            128
+          ],
+          [
+            "snprintf",
+            "cpu-hw-trip-%d",
+            3
+          ],
+          [
+            "ipc_log_context_create",
+            2,
+            "cpu-hw-trip-3",
+            0
+          ],
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ],
+          [
+            "thermal_zone_device_register_with_trips",
+            "cpu-hw-trip-3",
+            1,
+            true,
+            72000,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "probe_ok",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -67,81 +122,35 @@
             0,
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "protocol",
-            true,
-            128
-          ],
-          [
-            "snprintf",
-            "cpu-hw-trip-%d",
-            3
-          ],
-          [
-            "ipc_log_context_create",
-            2,
-            "cpu-hw-trip-3",
-            0
-          ],
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ],
-          [
-            "thermal_zone_device_register_with_trips",
-            "cpu-hw-trip-3",
-            1,
-            true,
-            72000,
-            0,
-            1,
-            1,
-            0,
-            0
-          ]
-        ]
+        "out": 0,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -19,
+        "zone_set": false
+      },
       "case": "probe_property_error",
       "match": true,
       "stock": {
-        "return": -19,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -149,35 +158,40 @@
             1,
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": -19,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ]
-        ]
+        "out": 0,
+        "return": -19,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -12,
+        "zone_set": false
+      },
       "case": "probe_alloc_error",
       "match": true,
       "stock": {
-        "return": -12,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -190,40 +204,44 @@
             96,
             3520
           ]
-        ]
-      },
-      "candidate": {
-        "return": -12,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ]
-        ]
+        "out": 0,
+        "return": -12,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -517,
+        "zone_set": false
+      },
       "case": "probe_defer",
       "match": true,
       "stock": {
-        "return": -517,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -240,44 +258,48 @@
             "platform_get_qcom_scmi_device",
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": -517,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ]
-        ]
+        "out": 0,
+        "return": -517,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "_dev_err",
+            "Error getting scmi_dev for cpu_cluster_%d ret=%d\n"
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -19,
+        "zone_set": false
+      },
       "case": "probe_scmi_error",
       "match": true,
       "stock": {
-        "return": -19,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -298,48 +320,53 @@
             "_dev_err",
             "Error getting scmi_dev for cpu_cluster_%d ret=%d\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -19,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "_dev_err",
-            "Error getting scmi_dev for cpu_cluster_%d ret=%d\n"
-          ]
-        ]
+        "out": 0,
+        "return": -19,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "protocol",
+            true,
+            128
+          ],
+          [
+            "_dev_err",
+            "Error getting vendor protocol ops: %d\n"
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -22,
+        "zone_set": false
+      },
       "case": "probe_protocol_error",
       "match": true,
       "stock": {
-        "return": -22,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -365,53 +392,85 @@
             "_dev_err",
             "Error getting vendor protocol ops: %d\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -22,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "protocol",
-            true,
-            128
-          ],
-          [
-            "_dev_err",
-            "Error getting vendor protocol ops: %d\n"
-          ]
-        ]
+        "out": 0,
+        "return": -22,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "protocol",
+            true,
+            128
+          ],
+          [
+            "snprintf",
+            "cpu-hw-trip-%d",
+            3
+          ],
+          [
+            "ipc_log_context_create",
+            2,
+            "cpu-hw-trip-3",
+            0
+          ],
+          [
+            "_dev_err",
+            "%s: unable to create IPC Logging for %s\n"
+          ],
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ],
+          [
+            "thermal_zone_device_register_with_trips",
+            "cpu-hw-trip-3",
+            1,
+            true,
+            72000,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "probe_log_error",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -469,85 +528,85 @@
             0,
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "protocol",
-            true,
-            128
-          ],
-          [
-            "snprintf",
-            "cpu-hw-trip-%d",
-            3
-          ],
-          [
-            "ipc_log_context_create",
-            2,
-            "cpu-hw-trip-3",
-            0
-          ],
-          [
-            "_dev_err",
-            "%s: unable to create IPC Logging for %s\n"
-          ],
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ],
-          [
-            "thermal_zone_device_register_with_trips",
-            "cpu-hw-trip-3",
-            1,
-            true,
-            72000,
-            0,
-            1,
-            1,
-            0,
-            0
-          ]
-        ]
+        "out": 0,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "protocol",
+            true,
+            128
+          ],
+          [
+            "snprintf",
+            "cpu-hw-trip-%d",
+            3
+          ],
+          [
+            "ipc_log_context_create",
+            2,
+            "cpu-hw-trip-3",
+            0
+          ],
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ],
+          [
+            "_dev_err",
+            "Error to get dyntj trip for %s ret=%d\n"
+          ],
+          [
+            "thermal_zone_device_register_with_trips",
+            "cpu-hw-trip-3",
+            1,
+            true,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "probe_get_error",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -605,85 +664,81 @@
             0,
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "protocol",
-            true,
-            128
-          ],
-          [
-            "snprintf",
-            "cpu-hw-trip-%d",
-            3
-          ],
-          [
-            "ipc_log_context_create",
-            2,
-            "cpu-hw-trip-3",
-            0
-          ],
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ],
-          [
-            "_dev_err",
-            "Error to get dyntj trip for %s ret=%d\n"
-          ],
-          [
-            "thermal_zone_device_register_with_trips",
-            "cpu-hw-trip-3",
-            1,
-            true,
-            0,
-            0,
-            1,
-            1,
-            0,
-            0
-          ]
-        ]
+        "out": 0,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": false,
+        "events": [
+          [
+            "of_property_read_variable_u32_array",
+            "qcom,cpu-cluster-type",
+            1,
+            0
+          ],
+          [
+            "devm_kmalloc",
+            96,
+            3520
+          ],
+          [
+            "platform_get_qcom_scmi_device",
+            0
+          ],
+          [
+            "protocol",
+            true,
+            128
+          ],
+          [
+            "snprintf",
+            "cpu-hw-trip-%d",
+            3
+          ],
+          [
+            "ipc_log_context_create",
+            2,
+            "cpu-hw-trip-3",
+            0
+          ],
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ],
+          [
+            "thermal_zone_device_register_with_trips",
+            "cpu-hw-trip-3",
+            1,
+            true,
+            72000,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -22,
+        "zone_set": false
+      },
       "case": "probe_zone_error",
       "match": true,
       "stock": {
-        "return": -22,
-        "out": 0,
         "driver_data_set": false,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "of_property_read_variable_u32_array",
@@ -737,81 +792,38 @@
             0,
             0
           ]
-        ]
-      },
-      "candidate": {
-        "return": -22,
-        "out": 0,
-        "driver_data_set": false,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "of_property_read_variable_u32_array",
-            "qcom,cpu-cluster-type",
-            1,
-            0
-          ],
-          [
-            "devm_kmalloc",
-            96,
-            3520
-          ],
-          [
-            "platform_get_qcom_scmi_device",
-            0
-          ],
-          [
-            "protocol",
-            true,
-            128
-          ],
-          [
-            "snprintf",
-            "cpu-hw-trip-%d",
-            3
-          ],
-          [
-            "ipc_log_context_create",
-            2,
-            "cpu-hw-trip-3",
-            0
-          ],
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ],
-          [
-            "thermal_zone_device_register_with_trips",
-            "cpu-hw-trip-3",
-            1,
-            true,
-            72000,
-            0,
-            1,
-            1,
-            0,
-            0
-          ]
-        ]
+        "out": 0,
+        "return": -22,
+        "zone_set": false
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 72000,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "get_ok",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 72000,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "get",
@@ -822,38 +834,42 @@
             4,
             3
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 72000,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ]
-        ]
+        "out": 72000,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "get",
+            true,
+            457219930468,
+            1,
+            4,
+            4,
+            3
+          ],
+          [
+            "_dev_err",
+            "Error to get dyntj trip for %s ret=%d\n"
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -5,
+        "zone_set": true
+      },
       "case": "get_error",
       "match": true,
       "stock": {
-        "return": -5,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "get",
@@ -868,64 +884,67 @@
             "_dev_err",
             "Error to get dyntj trip for %s ret=%d\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -5,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "get",
-            true,
-            457219930468,
-            1,
-            4,
-            4,
-            3
-          ],
-          [
-            "_dev_err",
-            "Error to get dyntj trip for %s ret=%d\n"
-          ]
-        ]
+        "out": 0,
+        "return": -5,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -1,
+        "zone_set": true
+      },
       "case": "get_no_ops",
       "match": true,
       "stock": {
-        "return": -1,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
+        "events": [],
         "last_temp": 0,
         "last_time": 0,
-        "events": []
-      },
-      "candidate": {
-        "return": -1,
         "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
-        "events": []
+        "return": -1,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "set",
+            true,
+            457219930468,
+            1,
+            8,
+            3,
+            81000
+          ],
+          [
+            "ipc_log_string",
+            "[%s] Dynamic threshold request for %s: %d\n",
+            "test-task",
+            "cpu-hw-trip-3",
+            81000
+          ]
+        ],
+        "last_temp": 81000,
+        "last_time": 987654321,
+        "out": 0,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "set_ok",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 81000,
-        "last_time": 987654321,
         "events": [
           [
             "set",
@@ -943,45 +962,42 @@
             "cpu-hw-trip-3",
             81000
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 81000,
         "last_time": 987654321,
-        "events": [
-          [
-            "set",
-            true,
-            457219930468,
-            1,
-            8,
-            3,
-            81000
-          ],
-          [
-            "ipc_log_string",
-            "[%s] Dynamic threshold request for %s: %d\n",
-            "test-task",
-            "cpu-hw-trip-3",
-            81000
-          ]
-        ]
+        "out": 0,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "set",
+            true,
+            457219930468,
+            1,
+            8,
+            3,
+            81000
+          ],
+          [
+            "_dev_err",
+            "Error to set dyntj for trip:%d for %s ret=%d\n"
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -5,
+        "zone_set": true
+      },
       "case": "set_error",
       "match": true,
       "stock": {
-        "return": -5,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "set",
@@ -996,64 +1012,60 @@
             "_dev_err",
             "Error to set dyntj for trip:%d for %s ret=%d\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -5,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "set",
-            true,
-            457219930468,
-            1,
-            8,
-            3,
-            81000
-          ],
-          [
-            "_dev_err",
-            "Error to set dyntj for trip:%d for %s ret=%d\n"
-          ]
-        ]
+        "out": 0,
+        "return": -5,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": -1,
+        "zone_set": true
+      },
       "case": "set_no_ops",
       "match": true,
       "stock": {
-        "return": -1,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
+        "events": [],
         "last_temp": 0,
         "last_time": 0,
-        "events": []
-      },
-      "candidate": {
-        "return": -1,
         "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
-        "events": []
+        "return": -1,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "set",
+            true,
+            457219930468,
+            1,
+            8,
+            3,
+            81000
+          ]
+        ],
+        "last_temp": 81000,
+        "last_time": 987654321,
+        "out": 0,
+        "return": 0,
+        "zone_set": true
+      },
       "case": "set_no_log",
       "match": true,
       "stock": {
-        "return": 0,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 81000,
-        "last_time": 987654321,
         "events": [
           [
             "set",
@@ -1064,38 +1076,37 @@
             3,
             81000
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 81000,
         "last_time": 987654321,
-        "events": [
-          [
-            "set",
-            true,
-            457219930468,
-            1,
-            8,
-            3,
-            81000
-          ]
-        ]
+        "out": 0,
+        "return": 0,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "thermal_zone_device_unregister",
+            true
+          ],
+          [
+            "ipc_log_context_destroy",
+            true
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": null,
+        "zone_set": true
+      },
       "case": "remove",
       "match": true,
       "stock": {
-        "return": null,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": true,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "thermal_zone_device_unregister",
@@ -1105,58 +1116,47 @@
             "ipc_log_context_destroy",
             true
           ]
-        ]
-      },
-      "candidate": {
-        "return": null,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": true,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "thermal_zone_device_unregister",
-            true
-          ],
-          [
-            "ipc_log_context_destroy",
-            true
-          ]
-        ]
+        "out": 0,
+        "return": null,
+        "zone_set": true
       }
     },
     {
+      "candidate": {
+        "driver_data_set": true,
+        "events": [
+          [
+            "ipc_log_context_destroy",
+            true
+          ]
+        ],
+        "last_temp": 0,
+        "last_time": 0,
+        "out": 0,
+        "return": null,
+        "zone_set": false
+      },
       "case": "remove_no_zone",
       "match": true,
       "stock": {
-        "return": null,
-        "out": 0,
         "driver_data_set": true,
-        "zone_set": false,
-        "last_temp": 0,
-        "last_time": 0,
         "events": [
           [
             "ipc_log_context_destroy",
             true
           ]
-        ]
-      },
-      "candidate": {
-        "return": null,
-        "out": 0,
-        "driver_data_set": true,
-        "zone_set": false,
+        ],
         "last_temp": 0,
         "last_time": 0,
-        "events": [
-          [
-            "ipc_log_context_destroy",
-            true
-          ]
-        ]
+        "out": 0,
+        "return": null,
+        "zone_set": false
       }
     }
-  ]
+  ],
+  "match": true,
+  "stock_sha256": "56b0bbd669d5648d4c251853d6917ed09d23187de0d4ab88ea5ccdb7b50d24b5"
 }

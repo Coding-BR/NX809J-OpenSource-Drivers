@@ -1,22 +1,12 @@
-# qcom_edac · Source / Fonte
+# qcom_edac · Fontes / Sources
 
-## Used / Usada
+A compilação atual usa os arquivos da revisão [OnePlusOSS d56830f69fa7](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2). O código do fornecedor foi preservado. / The current build uses the unchanged vendor files from this pinned revision.
 
-| File | Source | Revision | License | Git blob | SHA-256 |
-|---|---|---|---|---|---|
-| `qcom_edac.c` | [Linux upstream](https://github.com/torvalds/linux/blob/98f7e32f20d28ec452afb208f9cffc08448a2652/drivers/edac/qcom_edac.c) | v6.11, `98f7e32f20d28ec452afb208f9cffc08448a2652` | GPL-2.0 | `d3cd4cc54ace9d31e8af583e8e75bd6d3cf5d81b` | `b39262ff46acb9980b4eac270202b252c2f16caa8a654b568d89444c16c5d0d3` |
+| Arquivo usado / File used | Licença / License | Git blob | SHA-256 |
+|---|---|---|---|
+| [drivers/qcom_edac/qcom_edac.c](../../drivers/qcom_edac/qcom_edac.c) · [GitHub](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/edac/qcom_edac.c) | GPL-2.0 | `a4299f761d5cc2f702ce6d3fe58ad9066a9f770e` | `c3f63b4765e82fd46680c7fcb87fc70c00eebc870ab0439daa64c8375b3470bc` |
+| [drivers/qcom_edac/include/linux/soc/qcom/llcc-qcom.h](../../drivers/qcom_edac/include/linux/soc/qcom/llcc-qcom.h) · [GitHub](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/llcc-qcom.h) | GPL-2.0 | `f97f01ff3fe4fad92205ac4e6c1e8a3e03091765` | `b18b40e8baafe2b1eb729fc161be6febf068afb0ad767c6691f97ea46bab5f80` |
 
-Local copy / Cópia local `references/linux-qcom-edac/qcom_edac.c`.
-The [candidate](../../drivers/qcom_edac/qcom_edac.c) changes the common interrupt register member to `cmn_interrupt_0_enable`, uses the unconditional setup from v6.11, and adds Coding-BR metadata. Its provisional bank-count accessor reads offset `0x64`, as observed in the stock module. This is an inferred private layout and must be checked against the actual LLCC provider before any deployment. [Patch](changes.patch).
+O [teste de layout](../../drivers/qcom_edac/check_layout.h) é local. Os cabeçalhos comuns do NX809J são `drivers/edac/edac_device.h` (SHA-256 `fcd0a4c00ab00b69223e37579d8e98b2526dd29738674c7cd9b2f7092fae2f42`) e `drivers/edac/edac_mc.h` (SHA-256 `eb90d4777c66fff98003f8841bf142bb1819a2e6cbb6154e8d53d04567ce314c`). / The layout check is local. The two common headers come from the supplied NX809J tree.
 
-O [candidato](../../drivers/qcom_edac/qcom_edac.c) usa `cmn_interrupt_0_enable`, mantém a configuração incondicional do v6.11 e acrescenta metadados Coding-BR. O acesso provisório à contagem de bancos lê o deslocamento `0x64` observado no módulo original. A disposição privada foi inferida e precisa ser verificada no provedor LLCC antes de qualquer implantação.
-
-## Build input / Entrada de compilação
-
-The prepared user-supplied kernel tree supplied `include/linux/soc/qcom/llcc-qcom.h` (GPL-2.0, SHA-256 `a50b0a22804440c59c496f16a602276422eb8172895d90315d6a9b86db2976f9`) and the EDAC headers. The header is not evidence of the running provider layout. The [diagnostic symbol table](../../docs/qcom-edac-reconstruction.md) supplies import CRCs.
-
-A árvore de kernel fornecida forneceu o cabeçalho acima e os cabeçalhos EDAC. O cabeçalho não comprova a disposição do provedor em execução. A tabela diagnóstica fornece os CRCs de importação.
-
-## Reviewed / Consultada
-
-[Linux v6.12](https://github.com/torvalds/linux/blob/v6.12/drivers/edac/qcom_edac.c) and the local kernel's `drivers/edac/qcom_edac.c` were reviewed. Their conditional setup differs from the stock probe. The stock module was read from the existing local device-evidence extraction, SHA-256 `17fbc975929d9db7d452a0803290fc8ef4cf873e8c774c1b965d9a6f523951a0`. No device access was performed.
+[Reprodução e origem dos CRCs / Reproduction and CRC provenance](../oneplus-sm8850-recovery/SOURCE.md) · [Referências da tentativa anterior / Previous investigation](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/1d0926a8b108ab0a0fe7bbfd534e28b151284879/references/linux-qcom-edac/SOURCE.md) · [Resultado atual / Current result](../../docs/qcom-edac-reconstruction.md)

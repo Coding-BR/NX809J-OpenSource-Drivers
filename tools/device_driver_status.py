@@ -267,6 +267,10 @@ def render(data):
             "btpower": "btpower",
             "qcom_pd_mapper": "qcom-pd-mapper",
             "leds-qcom-lpg": "leds-qcom-lpg",
+            "qcom_edac": "qcom-edac",
+            "qcom_voltage_adj": "qcom-voltage-adj",
+            "qti_dynamic_hw_trip": "qti-dynamic-hw-trip",
+            "tmecom-intf_dlkm": "tmecom-intf",
             "qcom_pdr_msg": "qcom-pdr-msg",
             "governor_msm_adreno_tz": "governor-msm-adreno-tz",
             "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",
@@ -274,6 +278,9 @@ def render(data):
         }
         if name in offline_reports:
             report = offline_reports[name]
+            if source == "?" and (ROOT / "drivers" / norm(name)).is_dir():
+                source = f"drivers/{norm(name)}"
+                link = f"[{name}](../{source}/)"
             candidate = f"[Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/{report}-reconstruction.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)

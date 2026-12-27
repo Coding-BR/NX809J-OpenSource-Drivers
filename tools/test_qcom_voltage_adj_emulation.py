@@ -15,7 +15,9 @@ CASES = ("get_valid", "get_disabled", "get_read_error", "get_null_global", "get_
          "debug_set", "debug_set_error", "show", "probe_ok", "probe_alloc_fail",
          "probe_no_regmap", "remove")
 SWEEP = tuple(f"get_val_{v:02x}" for v in range(256)) + tuple(
-    f"set_pair_{g}_{c}" for g in range(8) for c in range(8))
+    f"set_pair_{g}_{c}" for g in range(8) for c in range(8)) + tuple(
+    f"debug_set_val_{v:x}" for v in (0, 7, 8, 0x70, 0x77, 0x80, 0x88, 0xff, 0x100,
+                                    0xffffffff, 1 << 63, (1 << 64) - 1))
 
 
 def exercise(path, case):
@@ -84,10 +86,12 @@ def exercise(path, case):
             sym = syms.get_symbol_by_name(name)[0]
             return addresses[sym["st_shndx"]] + sym["st_value"]
 
-        w64(symbol("pd"), data)
-        w64(data + 0x30, regmap)
-        w64(data + 0x38, root)
-        w64(dev + 0x98, data)
+        # A probe must establish its own links in zeroed memory.
+        if not case.startswith("probe"):
+            w64(symbol("pd"), data)
+            w64(data + 0x30, regmap)
+            w64(data + 0x38, root)
+            w64(dev + 0x98, data)
         w64(task + 0x710, 0x12345678)
         uc.mem_write(out1, b"\xaa")
         uc.mem_write(out2, b"\xbb")
@@ -154,7 +158,9 @@ def exercise(path, case):
                     {"set_zero": (0, 0), "set_max": (7, 7), "set_invalid_global": (8, 0),
                      "set_invalid_cpu": (0, 255), "set_write_error": (2, 3)}[case])
         elif case.startswith("debug_set"):
-            fn, args = "qvadj_set_overrides", (0, 0x123)
+            value = (int(case.removeprefix("debug_set_val_"), 16)
+                     if case.startswith("debug_set_val_") else 0x123)
+            fn, args = "qvadj_set_overrides", (0, value)
         elif case == "show":
             fn, args = "qvadj_get_overrides_show", (0x280000, 0)
         elif case.startswith("probe"):
@@ -166,11 +172,16 @@ def exercise(path, case):
         uc.reg_write(arm.UC_ARM64_REG_SP, 0x2f0000)
         uc.reg_write(arm.UC_ARM64_REG_X30, 0x400000)
         uc.emu_start(symbol(fn), 0x400000, count=30000)
+        if uc.reg_read(arm.UC_ARM64_REG_PC) != 0x400000:
+            raise ValueError(f"{case} did not return")
         result = uc.reg_read(arm.UC_ARM64_REG_W0)
         if result & 0x80000000:
             result -= 1 << 32
         return {"return": None if case == "remove" else result, "outputs": [byte(out1), byte(out2)],
-                "driver_data_set": r64(dev + 0x98) == data, "events": events}
+                "driver_data_set": r64(dev + 0x98) == data,
+                "global_set": r64(symbol("pd")) == data,
+                "regmap_set": r64(data + 0x30) == regmap,
+                "debugfs_set": r64(data + 0x38) == root, "events": events}
 
 
 def main():
@@ -190,6 +201,10 @@ def main():
     passed &= result["set_invalid_global"]["return"] == -22
     passed &= result["set_write_error"]["return"] == -5
     passed &= result["debug_set_error"]["return"] == 0
+    passed &= result["probe_ok"]["return"] == 0
+    passed &= all(result["probe_ok"][k] for k in ("driver_data_set", "global_set", "regmap_set", "debugfs_set"))
+    for case, code in (("probe_alloc_fail", -12), ("probe_no_regmap", -19)):
+        passed &= result[case]["return"] == code and not result[case]["driver_data_set"]
     sweep_digest = hashlib.sha256()
     failures = []
     for case in SWEEP:
@@ -200,6 +215,10 @@ def main():
             value = int(case.removeprefix("get_val_"), 16)
             passed &= old["outputs"] == [value & 7 if value & 8 else 0,
                                           (value >> 4) & 7 if value & 128 else 0]
+        elif case.startswith("debug_set_val_"):
+            value = int(case.removeprefix("debug_set_val_"), 16)
+            passed &= old["return"] == 0
+            passed &= ["regmap_write", True, 0x7151, (value & 0x77) | 0x88] in old["events"]
         else:
             g, c = map(int, case.removeprefix("set_pair_").split("_"))
             passed &= ["regmap_write", True, 0x7151, g | (c << 4) | 0x88] in old["events"]

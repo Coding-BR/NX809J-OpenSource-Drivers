@@ -4,30 +4,22 @@
 
 ## Português
 
-**Validação offline parcial.** O candidato compila e os 24 CRCs de importação e dois CRCs de exportação coincidem. Oito das dez funções têm bytes idênticos. As funções `qvadj_set_next_voltage_overrides` e `qvadj_set_overrides` ainda diferem nas instruções e relocações. O conteúdo de `.init.eh_frame` também difere.
+**Comparação offline aprovada.** As 10/10 funções, os 24/24 CRCs de importação, os bytes das seções de execução verificadas e as relocações coincidem. Duas compilações independentes produziram o mesmo arquivo antes da assinatura Coding-BR. A assinatura PKCS#7 foi validada e passaram 349 cenários ARM64.
 
-Os 337 cenários simulados passaram, incluindo todos os 256 valores de um byte lido, as 64 combinações válidas dos índices e caminhos de erro. A assinatura PKCS#7 local foi verificada. A comparação estrita continua pendente.
+Os dois caminhos de escrita agora passam pela mesma função, que prepara os índices antes de adquirir o mutex. Os dois CRCs de exportação e as classes GPL coincidem. A emulação cobre todos os 256 valores de leitura, 64 pares de índices, 12 valores adicionais de debugfs e 17 cenários básicos. O teste de inicialização parte da memória zerada. Como no original, o callback debugfs retorna zero mesmo quando a escrita falha. Nenhum registrador físico foi acessado.
 
-O driver controla ajustes de tensão por regmap e debugfs. Não houve acesso ao registrador físico. A aceitação pelo kernel e o comportamento no aparelho permanecem sem teste. Nenhum módulo foi instalado ou carregado.
-
-[Fontes](../references/nx809j-qcom-voltage-adj/SOURCE.md) · [Código](../drivers/qcom_voltage_adj/) · [Auditoria parcial](../validation/qcom-voltage-adj-candidate.json) · [Revisão estrita](../validation/qcom-voltage-adj-strict-review.json) · [Funções](../validation/qcom-voltage-adj-function-comparison.json) · [Seções](../validation/qcom-voltage-adj-runtime-comparison.json) · [Emulação](../validation/qcom-voltage-adj-emulation.json) · [Certificado](../certificates/coding-br-qcom-voltage-adj.pem)
+O SHA-256 do arquivo no NX809J e o Build ID em execução correspondem ao original. A versão recompilada usa o prefixo de kernel em execução e o original usa `6.12.23-maybe-dirty-4k`. As demais opções de `vermagic` coincidem. Os CRCs importados vêm da tabela diagnóstica. O novo arquivo não foi carregado. A aceitação pelo kernel e o funcionamento físico continuam pendentes.
 
 ## English
 
-**Scoped offline validation.** The candidate builds and all 24 import CRCs and two export CRCs match. Eight of ten functions have identical bytes. `qvadj_set_next_voltage_overrides` and `qvadj_set_overrides` still differ in instructions and relocations. The `.init.eh_frame` content also differs.
+**Offline comparison passed.** All 10/10 functions, 24/24 import CRCs, selected runtime section bytes and relocations match. Two independent builds produced identical unsigned files. The Coding-BR PKCS#7 signature was verified and 349 ARM64 cases passed.
 
-All 337 simulated cases passed, including all 256 byte values read, the 64 valid index combinations and error paths. The local PKCS#7 signature was verified. Strict comparison remains pending.
+Both write paths now share a function that packs the indices before acquiring the mutex. Both export CRCs and GPL export classes match. Emulation covers all 256 read values, 64 valid index pairs, 12 additional debugfs inputs and 17 base cases. Probe starts with zeroed memory. As in stock, the debugfs callback returns zero even on a write error. No hardware register was accessed.
 
-The driver controls voltage adjustments through regmap and debugfs. No physical register was accessed. Kernel acceptance and device behavior remain untested. No module was installed or loaded.
+The installed file hash and running build ID match the original. The rebuild uses the running kernel release prefix while the original uses `6.12.23-maybe-dirty-4k`. Other vermagic flags match. Import CRCs use the diagnostic symbol table. The rebuilt file was never loaded. Kernel acceptance and hardware functionality remain untested.
 
-[Sources](../references/nx809j-qcom-voltage-adj/SOURCE.md) · [Code](../drivers/qcom_voltage_adj/) · [Scoped audit](../validation/qcom-voltage-adj-candidate.json) · [Strict review](../validation/qcom-voltage-adj-strict-review.json) · [Functions](../validation/qcom-voltage-adj-function-comparison.json) · [Sections](../validation/qcom-voltage-adj-runtime-comparison.json) · [Emulation](../validation/qcom-voltage-adj-emulation.json) · [Certificate](../certificates/coding-br-qcom-voltage-adj.pem)
+## Evidências / Evidence
 
-## Build
+[Fontes / Sources](../references/nx809j-qcom-voltage-adj/SOURCE.md) · [Código / Code](../drivers/qcom_voltage_adj/) · [Referência no aparelho / Device reference](../references/oneplus-sm8850-recovery/device-reference.json) · [Compilação / Build](../tools/build_qcom_voltage_adj.sh) · [Reprodução / Reproduction](../references/oneplus-sm8850-recovery/SOURCE.md)
 
-~~~sh
-KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
-STOCK=/path/qcom_voltage_adj.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
-bash tools/build_qcom_voltage_adj.sh
-~~~
-
-Use Android Clang 12833971 and Python with pyelftools and Unicorn. The script produces an unsigned local candidate. The private signing key remains local.
+[Auditoria / Audit](../validation/qcom-voltage-adj-candidate.json) · [Funções / Functions](../validation/qcom-voltage-adj-function-comparison.json) · [Seções / Sections](../validation/qcom-voltage-adj-runtime-comparison.json) · [Dependências / Dependencies](../validation/qcom-voltage-adj-checks.json) · [Emulação / Emulation](../validation/qcom-voltage-adj-emulation.json) · [Repetição / Repeat builds](../validation/qcom-voltage-adj-reproducibility.json) · [Certificado / Certificate](../certificates/coding-br-qcom-voltage-adj.pem) · [Versão anterior / Previous result](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/1d0926a8b108ab0a0fe7bbfd534e28b151284879/docs/qcom-voltage-adj-reconstruction.md)

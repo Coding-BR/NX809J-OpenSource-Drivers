@@ -1,18 +1,36 @@
 {
-  "stock_sha256": "6273b4439c18feffde38a10b06ef4d76bd770b4b98ff1831dd3ef97fb5ea98a5",
-  "candidate_sha256": "c02c063beac84fff3c7210d04c477fe8e2a6cd39c45c156a9cac532b672afe8a",
-  "match": true,
+  "candidate_sha256": "b8da531a273f87f03ca278eafbe39dffaa90216c582b9e0abeed9d902210d258",
   "case_count": 17,
   "cases": [
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_read",
+            true,
+            29009
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          5,
+          3
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "get_valid",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          5,
-          3
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -26,39 +44,53 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           5,
           3
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_read",
-            true,
-            29009
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_read",
+            true,
+            29009
+          ],
+          [
+            "mutex_unlock"
+          ],
+          [
+            "_printk",
+            "\u00013get global rails overrides failed\n"
+          ],
+          [
+            "_printk",
+            "\u00013get cpu rails overrides failed\n"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          0,
+          0
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "get_disabled",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          0,
-          0
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -80,47 +112,57 @@
             "_printk",
             "\u00013get cpu rails overrides failed\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           0,
           0
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_read",
-            true,
-            29009
-          ],
-          [
-            "mutex_unlock"
-          ],
-          [
-            "_printk",
-            "\u00013get global rails overrides failed\n"
-          ],
-          [
-            "_printk",
-            "\u00013get cpu rails overrides failed\n"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_read",
+            true,
+            29009
+          ],
+          [
+            "_printk",
+            "\u00013get current voltage overrides failed: %d\n"
+          ],
+          [
+            "mutex_unlock"
+          ],
+          [
+            "_printk",
+            "\u00013get global rails overrides failed\n"
+          ],
+          [
+            "_printk",
+            "\u00013get cpu rails overrides failed\n"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          0,
+          0
+        ],
+        "regmap_set": true,
+        "return": -5
+      },
       "case": "get_read_error",
       "match": true,
       "stock": {
-        "return": -5,
-        "outputs": [
-          0,
-          0
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -146,95 +188,102 @@
             "_printk",
             "\u00013get cpu rails overrides failed\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -5,
+        ],
+        "global_set": true,
         "outputs": [
           0,
           0
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_read",
-            true,
-            29009
-          ],
-          [
-            "_printk",
-            "\u00013get current voltage overrides failed: %d\n"
-          ],
-          [
-            "mutex_unlock"
-          ],
-          [
-            "_printk",
-            "\u00013get global rails overrides failed\n"
-          ],
-          [
-            "_printk",
-            "\u00013get cpu rails overrides failed\n"
-          ]
-        ]
+        "regmap_set": true,
+        "return": -5
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": -22
+      },
       "case": "get_null_global",
       "match": true,
       "stock": {
-        "return": -22,
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": []
-      },
-      "candidate": {
-        "return": -22,
-        "outputs": [
-          170,
-          187
-        ],
-        "driver_data_set": true,
-        "events": []
+        "regmap_set": true,
+        "return": -22
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": -22
+      },
       "case": "get_null_cpu",
       "match": true,
       "stock": {
-        "return": -22,
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": []
-      },
-      "candidate": {
-        "return": -22,
-        "outputs": [
-          170,
-          187
-        ],
-        "driver_data_set": true,
-        "events": []
+        "regmap_set": true,
+        "return": -22
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_write",
+            true,
+            29009,
+            136
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "set_zero",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -249,40 +298,46 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_write",
-            true,
-            29009,
-            136
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_write",
+            true,
+            29009,
+            255
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "set_max",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -297,104 +352,126 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_write",
-            true,
-            29009,
-            255
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "_printk",
+            "\u00013set next voltage overrides failed. Invalid argument\n"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": -22
+      },
       "case": "set_invalid_global",
       "match": true,
       "stock": {
-        "return": -22,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
             "_printk",
             "\u00013set next voltage overrides failed. Invalid argument\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -22,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "_printk",
-            "\u00013set next voltage overrides failed. Invalid argument\n"
-          ]
-        ]
+        "regmap_set": true,
+        "return": -22
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "_printk",
+            "\u00013set next voltage overrides failed. Invalid argument\n"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": -22
+      },
       "case": "set_invalid_cpu",
       "match": true,
       "stock": {
-        "return": -22,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
             "_printk",
             "\u00013set next voltage overrides failed. Invalid argument\n"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -22,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "_printk",
-            "\u00013set next voltage overrides failed. Invalid argument\n"
-          ]
-        ]
+        "regmap_set": true,
+        "return": -22
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_write",
+            true,
+            29009,
+            186
+          ],
+          [
+            "_printk",
+            "\u00013set next voltage overrides failed: %d\n"
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": -5
+      },
       "case": "set_write_error",
       "match": true,
       "stock": {
-        "return": -5,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -413,44 +490,46 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -5,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_write",
-            true,
-            29009,
-            186
-          ],
-          [
-            "_printk",
-            "\u00013set next voltage overrides failed: %d\n"
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": -5
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_write",
+            true,
+            29009,
+            171
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "debug_set",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -465,40 +544,50 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_write",
-            true,
-            29009,
-            171
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_write",
+            true,
+            29009,
+            171
+          ],
+          [
+            "_printk",
+            "\u00013set next voltage overrides failed: %d\n"
+          ],
+          [
+            "mutex_unlock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "debug_set_error",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -517,44 +606,55 @@
           [
             "mutex_unlock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_write",
-            true,
-            29009,
-            171
-          ],
-          [
-            "_printk",
-            "\u00013set next voltage overrides failed: %d\n"
-          ],
-          [
-            "mutex_unlock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "mutex_lock"
+          ],
+          [
+            "regmap_read",
+            true,
+            29009
+          ],
+          [
+            "mutex_unlock"
+          ],
+          [
+            "seq_printf",
+            "CPUSS rails index: %u\n",
+            3
+          ],
+          [
+            "seq_printf",
+            "Global rails index: %u\n",
+            5
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "show",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -578,49 +678,62 @@
             "Global rails index: %u\n",
             5
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "mutex_lock"
-          ],
-          [
-            "regmap_read",
-            true,
-            29009
-          ],
-          [
-            "mutex_unlock"
-          ],
-          [
-            "seq_printf",
-            "CPUSS rails index: %u\n",
-            3
-          ],
-          [
-            "seq_printf",
-            "Global rails index: %u\n",
-            5
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "devm_kmalloc",
+            64,
+            3520
+          ],
+          [
+            "dev_get_regmap"
+          ],
+          [
+            "debugfs_create_dir",
+            "qcom_voltage_adj"
+          ],
+          [
+            "debugfs_create_file",
+            "get_overrides",
+            256,
+            true
+          ],
+          [
+            "debugfs_create_file",
+            "set_overrides",
+            384,
+            true
+          ],
+          [
+            "__mutex_init",
+            "&pd->lock"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": 0
+      },
       "case": "probe_ok",
       "match": true,
       "stock": {
-        "return": 0,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
@@ -651,91 +764,83 @@
             "__mutex_init",
             "&pd->lock"
           ]
-        ]
-      },
-      "candidate": {
-        "return": 0,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "devm_kmalloc",
-            64,
-            3520
-          ],
-          [
-            "dev_get_regmap"
-          ],
-          [
-            "debugfs_create_dir",
-            "qcom_voltage_adj"
-          ],
-          [
-            "debugfs_create_file",
-            "get_overrides",
-            256,
-            true
-          ],
-          [
-            "debugfs_create_file",
-            "set_overrides",
-            384,
-            true
-          ],
-          [
-            "__mutex_init",
-            "&pd->lock"
-          ]
-        ]
+        "regmap_set": true,
+        "return": 0
       }
     },
     {
+      "candidate": {
+        "debugfs_set": false,
+        "driver_data_set": false,
+        "events": [
+          [
+            "devm_kmalloc",
+            64,
+            3520
+          ]
+        ],
+        "global_set": false,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": false,
+        "return": -12
+      },
       "case": "probe_alloc_fail",
       "match": true,
       "stock": {
-        "return": -12,
-        "outputs": [
-          170,
-          187
-        ],
-        "driver_data_set": true,
+        "debugfs_set": false,
+        "driver_data_set": false,
         "events": [
           [
             "devm_kmalloc",
             64,
             3520
           ]
-        ]
-      },
-      "candidate": {
-        "return": -12,
+        ],
+        "global_set": false,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "devm_kmalloc",
-            64,
-            3520
-          ]
-        ]
+        "regmap_set": false,
+        "return": -12
       }
     },
     {
+      "candidate": {
+        "debugfs_set": false,
+        "driver_data_set": false,
+        "events": [
+          [
+            "devm_kmalloc",
+            64,
+            3520
+          ],
+          [
+            "dev_get_regmap"
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": false,
+        "return": -19
+      },
       "case": "probe_no_regmap",
       "match": true,
       "stock": {
-        "return": -19,
-        "outputs": [
-          170,
-          187
-        ],
-        "driver_data_set": true,
+        "debugfs_set": false,
+        "driver_data_set": false,
         "events": [
           [
             "devm_kmalloc",
@@ -745,61 +850,58 @@
           [
             "dev_get_regmap"
           ]
-        ]
-      },
-      "candidate": {
-        "return": -19,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "devm_kmalloc",
-            64,
-            3520
-          ],
-          [
-            "dev_get_regmap"
-          ]
-        ]
+        "regmap_set": false,
+        "return": -19
       }
     },
     {
+      "candidate": {
+        "debugfs_set": true,
+        "driver_data_set": true,
+        "events": [
+          [
+            "debugfs_remove",
+            true
+          ]
+        ],
+        "global_set": true,
+        "outputs": [
+          170,
+          187
+        ],
+        "regmap_set": true,
+        "return": null
+      },
       "case": "remove",
       "match": true,
       "stock": {
-        "return": null,
-        "outputs": [
-          170,
-          187
-        ],
+        "debugfs_set": true,
         "driver_data_set": true,
         "events": [
           [
             "debugfs_remove",
             true
           ]
-        ]
-      },
-      "candidate": {
-        "return": null,
+        ],
+        "global_set": true,
         "outputs": [
           170,
           187
         ],
-        "driver_data_set": true,
-        "events": [
-          [
-            "debugfs_remove",
-            true
-          ]
-        ]
+        "regmap_set": true,
+        "return": null
       }
     }
   ],
-  "sweep_count": 320,
-  "sweep_sha256": "0f3d1cb1f26ee6cf7ec58d82e7311a13f1c0848298c145fb9ef71a75a5f7fc14",
-  "sweep_failures": []
+  "match": true,
+  "stock_sha256": "6273b4439c18feffde38a10b06ef4d76bd770b4b98ff1831dd3ef97fb5ea98a5",
+  "sweep_count": 332,
+  "sweep_failures": [],
+  "sweep_sha256": "ed361995fc74f53f9348fb2b22235fe69b5735c4fb8f784a3576927cb970c472"
 }

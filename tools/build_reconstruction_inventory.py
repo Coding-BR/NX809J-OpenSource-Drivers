@@ -88,6 +88,9 @@ def main():
     for key, status in tree_trials.items():
         if key not in trials:
             trials[key] = status
+    for item in read_json(REF / "oneplus-sm8850-recovery/sources.json"):
+        if item["file"].endswith(".c"):
+            leads[norm(Path(item["file"]).parent.name)] = item["url"]
     rows = []
     for item in inventory:
         key = norm(item["file"])

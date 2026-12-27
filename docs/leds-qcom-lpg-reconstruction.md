@@ -4,37 +4,22 @@
 
 ## Português
 
-**Candidato offline com equivalência limitada à análise descrita.** O driver LPG apresentou 38/38 entradas de versão e 23/24 funções com bytes idênticos. Em `lpg_probe`, o compilador compartilhou um bloco de retorno. A comparação verifica as instruções e os destinos de desvio desse bloco e das funções em `.text`.
+**Comparação offline aprovada.** As 24/24 funções, os 38/38 CRCs de importação, os bytes das seções de execução verificadas e as relocações coincidem. Duas compilações independentes produziram o mesmo arquivo antes da assinatura Coding-BR. A assinatura PKCS#7 foi validada e passaram 2124 cenários ARM64.
 
-Os 27 objetos nomeados de `.rodata` e as relocações selecionadas coincidem após mapear os nomes gerados pelo compilador. O preenchimento com zeros difere em tamanho. Os bytes de desenrolamento em `.init.eh_frame` diferem. A comparação semântica verificou CFA, registradores e estado de assinatura do endereço de retorno em 24 quadros e 2.639 posições de instrução. O teste local cobre oito cenários simulados de frequência PWM.
+O fonte SM8850 usa liberação explícita dos nós da árvore de dispositivos nos caminhos de erro. A inicialização, os 27 objetos constantes, o preenchimento e os dados de desenrolamento agora coincidem. Além de oito verificações em C, a emulação testa 402 períodos de PWM normal e 1.722 de alta resolução. Ambos os binários preservam a limitação do cálculo de erro em 32 bits para períodos longos. Para uma solicitação de 24.576 segundos em alta resolução, ambos retornam 10.239,375 segundos. Os LEDs físicos não foram acionados.
 
-A assinatura PKCS#7 foi verificada localmente com o certificado público Coding-BR. Os CRCs de importação vieram da tabela diagnóstica dos módulos originais. O prefixo de release de vermagic difere. A aceitação pelo kernel, o controle físico dos LEDs e a confiança no certificado permanecem sem teste. Nenhum módulo foi instalado ou carregado.
-
-[Fontes](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código](../drivers/leds_qcom_lpg/) · [Auditoria atualizada](../validation/leds-qcom-lpg-candidate.json) · [Funções](../validation/leds-qcom-lpg-function-comparison.json) · [Teste local](../validation/leds-qcom-lpg-host-test.txt) · [Certificado](../certificates/coding-br-leds-qcom-lpg.pem).
-
-Para reproduzir, prepare a [toolchain](../references/android-clang-r536225/SOURCE.md), o kernel e a tabela diagnóstica. Use um diretório de saída novo
-
-~~~sh
-KERNEL_SOURCE=/caminho/kernel KERNEL_OUT=/caminho/build \
-SYMVERS=/caminho/simbolos-diagnosticos.symvers STOCK=/caminho/leds-qcom-lpg.ko \
-OUT=/caminho/saida-nova TEST_PYTHON=/caminho/venv/bin/python \
-bash tools/build_leds_qcom_lpg.sh
-~~~
-
-A auditoria atual também executa a comparação de desenrolamento por meio de [compare_lpg_unwind.py](../tools/compare_lpg_unwind.py). Os bytes originais continuam diferentes.
-
-Após assinar localmente, execute `tools/audit_lpg_scoped.py` com o original, candidato assinado, certificado, mapa de símbolos e resultado do teste local. O Python requer pyelftools. As chaves privadas não são publicadas.
+O SHA-256 do arquivo no NX809J e o Build ID em execução correspondem ao original. A versão recompilada usa o prefixo de kernel em execução e o original usa `6.12.23-maybe-dirty-4k`. As demais opções de `vermagic` coincidem. Os CRCs importados vêm da tabela diagnóstica. O novo arquivo não foi carregado. A aceitação pelo kernel e o funcionamento físico continuam pendentes.
 
 ## English
 
-**Offline candidate with scoped equivalence.** The LPG driver matched 38/38 version entries and 23/24 function byte sequences. In `lpg_probe`, the compiler shares a return block. The comparison checks instructions and branch destinations for that block and the functions in `.text`.
+**Offline comparison passed.** All 24/24 functions, 38/38 import CRCs, selected runtime section bytes and relocations match. Two independent builds produced identical unsigned files. The Coding-BR PKCS#7 signature was verified and 2124 ARM64 cases passed.
 
-The 27 named `.rodata` objects and selected relocations match after mapping compiler-generated names. Zero padding differs in size. Unwind bytes in `.init.eh_frame` differ. A semantic comparison verified CFA, register and return-address signing state across 24 frames and 2,639 instruction positions. Eight simulated checks cover PWM frequency calculation.
+The SM8850 code releases device-tree nodes explicitly on error. Probe, all 27 constant objects, padding and unwind data now match. Eight C checks supplement 402 regular and 1,722 high-resolution PWM cases. Both binaries retain the 32-bit error calculation limitation at long periods. For a high-resolution request of 24,576 seconds, both return 10,239.375 seconds. No physical LEDs were exercised.
 
-The local PKCS#7 signature was verified with the public Coding-BR certificate. Import CRCs came from the diagnostic table of original modules. The vermagic release prefix differs. Kernel acceptance, physical LED control and kernel trust in the certificate remain untested. No module was installed or loaded.
+The installed file hash and running build ID match the original. The rebuild uses the running kernel release prefix while the original uses `6.12.23-maybe-dirty-4k`. Other vermagic flags match. Import CRCs use the diagnostic symbol table. The rebuilt file was never loaded. Kernel acceptance and hardware functionality remain untested.
 
-[Sources](../references/linux-leds-qcom-lpg/SOURCE.md) · [Code](../drivers/leds_qcom_lpg/) · [Updated audit](../validation/leds-qcom-lpg-candidate.json) · [Functions](../validation/leds-qcom-lpg-function-comparison.json) · [Host test](../validation/leds-qcom-lpg-host-test.txt) · [Certificate](../certificates/coding-br-leds-qcom-lpg.pem).
+## Evidências / Evidence
 
-The audit also runs [compare_lpg_unwind.py](../tools/compare_lpg_unwind.py). The original unwind bytes still differ.
+[Fontes / Sources](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código / Code](../drivers/leds_qcom_lpg/) · [Referência no aparelho / Device reference](../references/oneplus-sm8850-recovery/device-reference.json) · [Compilação / Build](../tools/build_leds_qcom_lpg.sh) · [Reprodução / Reproduction](../references/oneplus-sm8850-recovery/SOURCE.md)
 
-The command above builds locally. After signing locally, run `tools/audit_lpg_scoped.py` with the original, signed candidate, certificate, symbol map and host test result. Python requires pyelftools. Private keys are not published.
+[Auditoria / Audit](../validation/leds-qcom-lpg-candidate.json) · [Funções / Functions](../validation/leds-qcom-lpg-function-comparison.json) · [Seções / Sections](../validation/leds-qcom-lpg-runtime-comparison.json) · [Dependências / Dependencies](../validation/leds-qcom-lpg-checks.json) · [Emulação / Emulation](../validation/leds-qcom-lpg-emulation.json) · [Repetição / Repeat builds](../validation/leds-qcom-lpg-reproducibility.json) · [Certificado / Certificate](../certificates/coding-br-leds-qcom-lpg.pem) · [Versão anterior / Previous result](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/1d0926a8b108ab0a0fe7bbfd534e28b151284879/docs/leds-qcom-lpg-reconstruction.md)

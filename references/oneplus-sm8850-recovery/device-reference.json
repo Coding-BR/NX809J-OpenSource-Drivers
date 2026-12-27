@@ -1,0 +1,75 @@
+{
+  "build_type": "userdebug",
+  "captured_utc": "2026-12-27T16:16:30+00:00",
+  "device_writes": false,
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "model": "NX809J",
+  "modules": {
+    "leds-qcom-lpg": {
+      "installed_file": "/vendor_dlkm/lib/modules/leds-qcom-lpg.ko",
+      "installed_sha256": "5dc850b9e78582a539f229fc55928fc0a9a0af849930902cae3f9eb1aef147af",
+      "providers": [],
+      "reference_build_id_match": true,
+      "reference_sha256_match": true,
+      "registered_drivers": [
+        "platform:qcom-spmi-lpg"
+      ],
+      "running_build_id": "256b6107516ed27d3f32196c5fb5ca71fcab4682"
+    },
+    "qcom_edac": {
+      "installed_file": "/vendor_dlkm/lib/modules/qcom_edac.ko",
+      "installed_sha256": "17fbc975929d9db7d452a0803290fc8ef4cf873e8c774c1b965d9a6f523951a0",
+      "providers": [],
+      "reference_build_id_match": true,
+      "reference_sha256_match": true,
+      "registered_drivers": [
+        "platform:qcom_llcc_edac"
+      ],
+      "running_build_id": "f514d778f51fa8b31218745a11d71a7dd21bd14a"
+    },
+    "qcom_voltage_adj": {
+      "installed_file": "/vendor_dlkm/lib/modules/qcom_voltage_adj.ko",
+      "installed_sha256": "6273b4439c18feffde38a10b06ef4d76bd770b4b98ff1831dd3ef97fb5ea98a5",
+      "providers": [],
+      "reference_build_id_match": true,
+      "reference_sha256_match": true,
+      "registered_drivers": [
+        "platform:qcom_voltage_adj"
+      ],
+      "running_build_id": "fc9239b34502d154ee5eb734a527d2c998abc960"
+    },
+    "qti_dynamic_hw_trip": {
+      "installed_file": "/vendor_dlkm/lib/modules/qti_dynamic_hw_trip.ko",
+      "installed_sha256": "56b0bbd669d5648d4c251853d6917ed09d23187de0d4ab88ea5ccdb7b50d24b5",
+      "providers": [
+        "qcom_ipc_logging",
+        "qcom_scmi_client"
+      ],
+      "reference_build_id_match": true,
+      "reference_sha256_match": true,
+      "registered_drivers": [
+        "platform:qcom,thermal-hw-trip"
+      ],
+      "running_build_id": "ff283ab497d62c41c29075ef1212c55ed4012860"
+    }
+  },
+  "observation_sources": [
+    "/vendor_dlkm/lib/modules/*.ko",
+    "/sys/module/*/notes/.note.gnu.build-id",
+    "/sys/module/*/drivers",
+    "/sys/module/*/holders",
+    "/sys/module/*/sections",
+    "/proc/kallsyms (four symbols, names and owners only)"
+  ],
+  "purpose": "Read-only identification of the installed reference modules. No tests of rebuilt drivers on device.",
+  "thermal_provider_export_sections": {
+    "qcom_ipc_logging": "__ksymtab",
+    "qcom_scmi_client": "__ksymtab_gpl"
+  },
+  "thermal_symbol_providers": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "platform_get_qcom_scmi_device": "qcom_scmi_client"
+  }
+}

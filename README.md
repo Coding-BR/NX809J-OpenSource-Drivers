@@ -4,6 +4,10 @@
 
 ## Painel do projeto
 
+**Quatro correções verificadas offline.** Os quatro módulos somam 47/47 funções idênticas, 95/95 CRCs de importação e 2.497 cenários ARM64 aprovados. O NX809J continua usando os quatro originais. [Fontes SM8850 e reprodução](references/oneplus-sm8850-recovery/SOURCE.md) · [Inventário de 305 módulos](inventory/reconstruction-status.md).
+
+[qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md) · [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md) · [leds-qcom-lpg](docs/leds-qcom-lpg-reconstruction.md) · [qcom_edac](docs/qcom-edac-reconstruction.md)
+
 **Memória offline.** [mem-offline](docs/mem-offline-reconstruction.md). Nenhum módulo instalado.
 
 **QFPROM offline.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md). Nenhum módulo instalado.
@@ -104,10 +108,6 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
-**Ajuste de tensão em revisão offline.** [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md) tem 8/10 funções idênticas, 24/24 CRCs de importação e 2/2 de exportação. Os 337 cenários simulados passaram. A comparação estrita permanece pendente.
-
-**Limites térmicos em revisão offline.** [qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md) tem 5/6 funções idênticas, 16/16 CRCs e 18 cenários simulados aprovados. A inicialização permanece em revisão.
-
 **Governador Adreno offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md) tem 6/6 funções, 4/4 CRCs e 12 cenários simulados aprovados. Nenhum módulo instalado.
 
 **TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md) passou em 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação e 17 cenários simulados. A comunicação com o firmware permanece sem teste físico.
@@ -152,9 +152,7 @@
 
 **Novo candidato QRTR offline.** `qrtr-smd` coincide em 6/6 funções e 23/23 CRCs de importação. Três CRCs do provedor continuam em revisão. Nada foi instalado. [Auditoria](docs/qrtr-smd-reconstruction.md).
 
-**Novo candidato EDAC offline.** `qcom_edac` passou em seis funções exatas e seis cenários simulados. A ABI do provedor LLCC permanece pendente. Nada foi instalado. [Auditoria](docs/qcom-edac-reconstruction.md).
-
-**Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` passou a coincidir em 14/14 funções com Clang 12833971. O `leds-qcom-lpg` tem bytes de desenrolamento diferentes, com regras semânticas verificadas posteriormente. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
+**Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` passou a coincidir em 14/14 funções com Clang 12833971. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
 
 **`ledtrig-pattern` Coding-BR está ativo no NX809J.** Boot, identidade e registro do gatilho aprovados. O padrão físico dos LEDs permanece sem teste. [Ensaio](docs/ledtrig-pattern-device-trial.md) · [Reconstrução](docs/ledtrig-pattern-reconstruction.md).
 
@@ -229,6 +227,10 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Four fixes verified offline.** All 47 functions, 95 import CRCs and 2,497 ARM64 cases matched. The NX809J still runs the four original modules. [SM8850 sources and reproduction](references/oneplus-sm8850-recovery/SOURCE.md#english) · [All 305 modules](inventory/reconstruction-status.md).
+
+[qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md#english) · [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md#english) · [leds-qcom-lpg](docs/leds-qcom-lpg-reconstruction.md#english) · [qcom_edac](docs/qcom-edac-reconstruction.md#english)
 
 **Offline memory driver.** [mem-offline](docs/mem-offline-reconstruction.md#english). No module installed.
 
@@ -332,10 +334,6 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 
-**Voltage adjustment under offline review.** [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md#english) has 8/10 identical functions, 24/24 import CRCs and 2/2 export CRCs. All 337 simulated cases passed. Strict comparison remains pending.
-
-**Thermal thresholds under offline review.** [qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md#english) has 5/6 identical functions, 16/16 CRCs and 18 passing simulated cases. Initialization remains under review.
-
 **Adreno governor offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md#english) has 6/6 functions, 4/4 CRCs and 12 passing simulated cases. No module installed.
 
 **TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md#english) matches 8/8 functions, 27/27 import CRCs and 2/2 export CRCs. All 17 simulated cases passed. Real firmware communication remains untested.
@@ -380,9 +378,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **New offline QRTR candidate.** `qrtr-smd` matches 6/6 functions and 23/23 import CRCs. Three provider CRCs remain under review. Nothing was installed. [Audit](docs/qrtr-smd-reconstruction.md#english).
 
-**New offline EDAC candidate.** `qcom_edac` matches six functions exactly and passes six simulated scenarios. The LLCC provider ABI remains pending. Nothing was installed. [Audit](docs/qcom-edac-reconstruction.md#english).
-
-**Eleven offline candidates in this round.** Selected local comparisons are recorded. `btfm_slim_codec`, `btpower` and `governor_msm_adreno_tz` need ABI review. `phy-generic` now matches 14/14 functions with Clang 12833971. `leds-qcom-lpg` has different unwind bytes, with semantic rules subsequently checked. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
+**Eleven offline candidates in this round.** Selected local comparisons are recorded. `btfm_slim_codec`, `btpower` and `governor_msm_adreno_tz` need ABI review. `phy-generic` now matches 14/14 functions with Clang 12833971. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
 
 **`ledtrig-pattern` is live.** Boot, identity and trigger registration passed. Physical LED patterns remain untested. [Trial](docs/ledtrig-pattern-device-trial.md#english) · [Reconstruction](docs/ledtrig-pattern-reconstruction.md#english).
 

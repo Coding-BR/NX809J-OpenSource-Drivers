@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-27T16:25:40+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -35,13 +35,17 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
 | [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
+| [qcom_edac](../drivers/qcom_edac/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-edac-reconstruction.md) |
 | [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pd-mapper-reconstruction.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pdr-msg-reconstruction.md) |
+| [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
+| [qti_dynamic_hw_trip](../drivers/qti_dynamic_hw_trip/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qti-dynamic-hw-trip-reconstruction.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
 | [stm_p_ost](../drivers/stm_p_ost/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md) |
+| [tmecom-intf_dlkm](../drivers/tmecom_intf_dlkm/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/tmecom-intf-reconstruction.md) |
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
@@ -227,7 +231,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `qcom_cache_allocation` | 🔵 Original · ativo / live | — |
 | `qcom_cpuss_sleep_stats_v4` | 🔵 Original · ativo / live | — |
 | `qcom_dynamic_ramoops` | 🔵 Original · ativo / live | — |
-| `qcom_edac` | 🔵 Original · ativo / live | — |
+| [qcom_edac](../drivers/qcom_edac/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-edac-reconstruction.md) |
 | `qcom_fdcvs` | 🔵 Original · ativo / live | — |
 | `qcom_glink` | 🔵 Original · ativo / live | — |
 | `qcom_glink_smem` | 🔵 Original · ativo / live | — |
@@ -246,7 +250,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `qcom_stats` | 🔵 Original · ativo / live | — |
 | `qcom_sysmon` | 🔵 Original · ativo / live | — |
 | `qcom_va_minidump` | 🔵 Original · ativo / live | — |
-| `qcom_voltage_adj` | 🔵 Original · ativo / live | — |
+| [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
 | `qcrypto-msm_dlkm` | 🔵 Original · ativo / live | — |
 | `qmi_helpers` | 🔵 Original · ativo / live | — |
 | `qmp_dlkm` | 🔵 Original · ativo / live | — |
@@ -266,7 +270,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `qti_btl` | 🔵 Original · ativo / live | — |
 | `qti_cpufreq_cdev` | 🔵 Original · ativo / live | — |
 | `qti_devfreq_cdev` | 🔵 Original · ativo / live | — |
-| `qti_dynamic_hw_trip` | 🔵 Original · ativo / live | — |
+| [qti_dynamic_hw_trip](../drivers/qti_dynamic_hw_trip/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qti-dynamic-hw-trip-reconstruction.md) |
 | `qti_pmic_glink` | 🔵 Original · ativo / live | — |
 | `qti_power_telemetry` | 🔵 Original · ativo / live | — |
 | `qti_ptd_share` | 🔵 Original · ativo / live | — |
@@ -330,7 +334,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `sysmon_subsystem_stats` | 🔵 Original · ativo / live | — |
 | `thermal_config` | 🔵 Original · ativo / live | — |
 | `thermal_pause` | 🔵 Original · ativo / live | — |
-| `tmecom-intf_dlkm` | 🔵 Original · ativo / live | — |
+| [tmecom-intf_dlkm](../drivers/tmecom_intf_dlkm/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/tmecom-intf-reconstruction.md) |
 | `tz_log_dlkm` | 🔵 Original · ativo / live | — |
 | `ucsi_qti_glink` | 🔵 Original · ativo / live | — |
 | `usb_f_ccid` | 🔵 Original · ativo / live | — |

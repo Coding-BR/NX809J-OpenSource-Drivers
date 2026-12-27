@@ -1369,6 +1369,7 @@ static int lpg_add_led(struct lpg *lpg, struct device_node *np)
 {
 	struct led_init_data init_data = {};
 	struct led_classdev *cdev;
+	struct device_node *child;
 	struct mc_subled *info;
 	struct lpg_led *led;
 	const char *state;
@@ -1399,10 +1400,12 @@ static int lpg_add_led(struct lpg *lpg, struct device_node *np)
 		if (!info)
 			return -ENOMEM;
 		i = 0;
-		for_each_available_child_of_node_scoped(np, child) {
+		for_each_available_child_of_node(np, child) {
 			ret = lpg_parse_channel(lpg, child, &led->channels[i]);
-			if (ret < 0)
+			if (ret < 0) {
+				of_node_put(child);
 				return ret;
+			}
 
 			info[i].color_index = led->channels[i]->color;
 			info[i].intensity = 0;
@@ -1598,6 +1601,7 @@ static int lpg_init_sdam(struct lpg *lpg)
 
 static int lpg_probe(struct platform_device *pdev)
 {
+	struct device_node *np;
 	struct lpg *lpg;
 	int ret;
 	int i;
@@ -1637,10 +1641,12 @@ static int lpg_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
-	for_each_available_child_of_node_scoped(pdev->dev.of_node, np) {
+	for_each_available_child_of_node(pdev->dev.of_node, np) {
 		ret = lpg_add_led(lpg, np);
-		if (ret)
+		if (ret) {
+			of_node_put(np);
 			return ret;
+		}
 	}
 
 	for (i = 0; i < lpg->num_channels; i++)
@@ -1797,6 +1803,8 @@ static const struct lpg_data pm8150l_lpg_data = {
 };
 
 static const struct lpg_data pm8350c_pwm_data = {
+	.lut_size = 122,
+
 	.triled_base = 0xef00,
 
 	.lut_size = 122,
@@ -1847,6 +1855,3 @@ module_platform_driver(lpg_driver);
 
 MODULE_DESCRIPTION("Qualcomm LPG LED driver");
 MODULE_LICENSE("GPL v2");
-
-MODULE_AUTHOR("Coding-BR");
-MODULE_VERSION("coding-br-leds-qcom-lpg-offline-1");

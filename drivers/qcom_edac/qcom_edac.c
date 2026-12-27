@@ -11,8 +11,8 @@
 #include <linux/regmap.h>
 #include <linux/soc/qcom/llcc-qcom.h>
 
-#include "edac_mc.h"
-#include "edac_device.h"
+#include "drivers/edac/edac_mc.h"
+#include "drivers/edac/edac_device.h"
 
 #define EDAC_LLCC                       "qcom_llcc"
 
@@ -85,14 +85,6 @@ static const struct llcc_edac_reg_data edac_reg_data[] = {
 		.ways_shift = ECC_DB_ERR_WAYS_SHIFT,
 	},
 };
-
-/* Stock qcom_edac reads the bank count at offset 0x64. This offset is
- * provisional until the LLCC provider layout is independently verified.
- */
-static u32 nx809j_llcc_num_banks(const struct llcc_drv_data *drv)
-{
-	return READ_ONCE(*(const u32 *)((const u8 *)drv + 0x64));
-}
 
 static int qcom_llcc_core_setup(struct llcc_drv_data *drv, struct regmap *llcc_bcast_regmap)
 {
@@ -302,7 +294,7 @@ static irqreturn_t llcc_ecc_irq_handler(int irq, void *edev_ctl)
 	int ret;
 
 	/* Iterate over the banks and look for Tag RAM or Data RAM errors */
-	for (i = 0; i < nx809j_llcc_num_banks(drv); i++) {
+	for (i = 0; i < drv->num_banks; i++) {
 		ret = regmap_read(drv->regmaps[i], drv->edac_reg_offset->drp_interrupt_status,
 				  &drp_error);
 
@@ -356,7 +348,7 @@ static int qcom_llcc_edac_probe(struct platform_device *pdev)
 
 	/* Allocate edac control info */
 	edev_ctl = edac_device_alloc_ctl_info(0, "qcom-llcc", 1, "bank",
-					      nx809j_llcc_num_banks(llcc_driv_data), 1,
+					      llcc_driv_data->num_banks, 1,
 					      edac_device_alloc_index());
 
 	if (!edev_ctl)
@@ -423,6 +415,3 @@ module_platform_driver(qcom_llcc_edac_driver);
 
 MODULE_DESCRIPTION("QCOM EDAC driver");
 MODULE_LICENSE("GPL v2");
-
-MODULE_AUTHOR("Coding-BR");
-MODULE_VERSION("coding-br-qcom-edac-abi-review");

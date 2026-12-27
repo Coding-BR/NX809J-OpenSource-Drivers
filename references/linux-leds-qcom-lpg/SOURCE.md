@@ -1,11 +1,9 @@
 # leds-qcom-lpg · Fontes / Sources
 
-A fonte usada é [Linux v6.15](https://github.com/gregkh/linux/blob/v6.15/drivers/leds/rgb/leds-qcom-lpg.c), GPL-2.0-only.
+A compilação atual usa os arquivos da revisão [OnePlusOSS d56830f69fa7](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2). O código do fornecedor foi preservado. / The current build uses the unchanged vendor files from this pinned revision.
 
-The source used is [Linux v6.15](https://github.com/gregkh/linux/blob/v6.15/drivers/leds/rgb/leds-qcom-lpg.c), GPL-2.0-only.
+| Arquivo usado / File used | Licença / License | Git blob | SHA-256 |
+|---|---|---|---|
+| [drivers/leds_qcom_lpg/leds-qcom-lpg.c](../../drivers/leds_qcom_lpg/leds-qcom-lpg.c) · [GitHub](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/leds/rgb/leds-qcom-lpg.c) | GPL-2.0-only | `9261dfe3320354ca543fc7e8fd7c9a4d5747d9b0` | `5b7e9558f69ed3f35ca6d31fb81591ec07d686074403b2b930a48a01e14a7183` |
 
-Git blob `4f2a178e3d265a2cc88e651d3e2ca6ae3dfac2e2` · SHA-256 `067203dfe29ced006a856742eea5d277dff68e7e468ade8d666e1d37f126d883`.
-
-A [pesquisa de versões](sources.json) compara 6.12.23 a 6.18. A versão 6.15 foi a primeira examinada com 23/24 funções idênticas. O candidato acrescenta metadados Coding-BR. A compilação usa `../soc-repo/drivers/leds/rgb` nas macros de caminho. O [mapa de símbolos](../../drivers/leds_qcom_lpg/symbol-map.json) associa literais compostos gerados pelo compilador a objetos correspondentes do original. As associações são verificadas pelas relocações e pelo conteúdo de cada objeto.
-
-The [version review](sources.json) compares 6.12.23 through 6.18. Version 6.15 was the first reviewed with 23/24 identical functions. The candidate adds Coding-BR metadata. The build maps file macros to `../soc-repo/drivers/leds/rgb`. The symbol map associates compiler-generated compound literals with original objects. Relocations and object contents check those associations.
+[Reprodução e origem dos CRCs / Reproduction and CRC provenance](../oneplus-sm8850-recovery/SOURCE.md) · [Referências da tentativa anterior / Previous investigation](https://github.com/Coding-BR/NX809J-OpenSource-Drivers/blob/1d0926a8b108ab0a0fe7bbfd534e28b151284879/references/linux-leds-qcom-lpg/SOURCE.md) · [Resultado atual / Current result](../../docs/leds-qcom-lpg-reconstruction.md)

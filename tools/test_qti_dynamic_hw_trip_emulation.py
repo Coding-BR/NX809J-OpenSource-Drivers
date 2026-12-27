@@ -177,6 +177,8 @@ def exercise(path, case):
         uc.reg_write(arm.UC_ARM64_REG_SP, 0x2f0000)
         uc.reg_write(arm.UC_ARM64_REG_X30, 0x400000)
         uc.emu_start(symbol(fn), 0x400000, count=30000)
+        if uc.reg_read(arm.UC_ARM64_REG_PC) != 0x400000:
+            raise ValueError(f"{case} did not return")
         result = uc.reg_read(arm.UC_ARM64_REG_W0)
         if result & 0x80000000: result -= 1 << 32
         return {"return": None if case.startswith("remove") else result,
@@ -199,6 +201,13 @@ def main():
     passed &= result["probe_ok"]["return"] == 0 and result["get_ok"]["out"] == 72000
     passed &= result["set_ok"]["last_temp"] == 81000 and result["set_error"]["return"] == -5
     passed &= result["probe_defer"]["return"] == -517 and result["get_no_ops"]["return"] == -1
+    passed &= result["probe_ok"]["driver_data_set"] and result["probe_ok"]["zone_set"]
+    for case, code in (("probe_property_error", -19), ("probe_alloc_error", -12),
+                       ("probe_scmi_error", -19), ("probe_protocol_error", -22), ("probe_zone_error", -22)):
+        passed &= result[case]["return"] == code and not result[case]["driver_data_set"]
+    for case, initial in (("probe_ok", 72000), ("probe_log_error", 72000), ("probe_get_error", 0)):
+        zones = [e for e in result[case]["events"] if e[0] == "thermal_zone_device_register_with_trips"]
+        passed &= len(zones) == 1 and zones[0][1:5] == ["cpu-hw-trip-3", 1, True, initial]
     digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     print(json.dumps({"stock_sha256": digest(a.stock), "candidate_sha256": digest(a.candidate),
                       "match": bool(passed), "case_count": len(cases), "cases": cases}, indent=2))
