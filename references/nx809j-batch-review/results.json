@@ -1,0 +1,1007 @@
+[
+  {
+    "module": "adsp_loader_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/dsp/adsp-loader.c",
+    "config": "CONFIG_MSM_ADSP_LOADER",
+    "rule_dir": "qcom/opensource/audio-kernel/dsp",
+    "matched_leads": 5,
+    "stock_named_functions": 7,
+    "source_sha256": "adbf18f7d836b41b97a047599da1b707c1643e009af28b05066995a129ea0058",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/adsp-loader.c",
+    "status": "built",
+    "stock_functions": 7,
+    "matching_functions": 7,
+    "versions_match": true,
+    "normalized_runtime_match": true,
+    "public_comparison": {
+      "sha256": "adbf18f7d836b41b97a047599da1b707c1643e009af28b05066995a129ea0058",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "audio_pkt_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/ipc/audio-pkt.c",
+    "config": "CONFIG_AUDIO_PKT",
+    "rule_dir": "qcom/opensource/audio-kernel/ipc",
+    "matched_leads": 14,
+    "stock_named_functions": 17,
+    "source_sha256": "3b7d0547a4272b41026ea0ecc7cd0a07b9600af4dd621e10356f5182d0db22ca",
+    "license": "No SPDX tag found in header",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/ipc/audio-pkt.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "3b7d0547a4272b41026ea0ecc7cd0a07b9600af4dd621e10356f5182d0db22ca",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/ipc_logging.h' file not found"
+    ]
+  },
+  {
+    "module": "bam_dma",
+    "root": "common",
+    "source": "drivers/dma/qcom/bam_dma.c",
+    "config": "CONFIG_QCOM_BAM_DMA",
+    "rule_dir": "drivers/dma/qcom",
+    "matched_leads": 22,
+    "stock_named_functions": 33,
+    "source_sha256": "f58acbed38d782228fb9888a539f07caf849e6f3d60e06fb0621b940408064cd",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/dma/qcom/bam_dma.c",
+    "status": "built",
+    "stock_functions": 33,
+    "matching_functions": 8,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "f58acbed38d782228fb9888a539f07caf849e6f3d60e06fb0621b940408064cd",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "bt_fm_swr",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/soundwire/btfm_swr_hw_interface.c",
+    "config": "CONFIG_BTFM_SWR",
+    "rule_dir": "qcom/opensource/bt-kernel/soundwire",
+    "matched_leads": 23,
+    "stock_named_functions": 28,
+    "source_sha256": "6424aceb23002b1487b4ee84184263f951db090aaa79aea2a2cf57a6e5234b09",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/bt-kernel/soundwire/btfm_swr_hw_interface.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "6424aceb23002b1487b4ee84184263f951db090aaa79aea2a2cf57a6e5234b09",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'bindings/audio-codec-port-types.h' file not found"
+    ]
+  },
+  {
+    "module": "btfmcodec",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/btfmcodec/btfm_codec_interface.c",
+    "config": "CONFIG_BTFM_CODEC",
+    "rule_dir": "qcom/opensource/bt-kernel/btfmcodec",
+    "matched_leads": 33,
+    "stock_named_functions": 59,
+    "source_sha256": "0cc7c09698b1b6ab2cfcfefbf8593561a4ddca0f7dbb069a0aef5268de55470b",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/bt-kernel/btfmcodec/btfm_codec_interface.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "0cc7c09698b1b6ab2cfcfefbf8593561a4ddca0f7dbb069a0aef5268de55470b",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'btfm_codec.h' file not found"
+    ]
+  },
+  {
+    "module": "coresight-cti",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-cti-sysfs.c",
+    "config": "CONFIG_CORESIGHT_CTI",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 47,
+    "stock_named_functions": 88,
+    "source_sha256": "5bae46b5d0edd0df616a64536ff70a9137934209b4c67ac2fcf1b1e2127a1e93",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-sysfs.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "5bae46b5d0edd0df616a64536ff70a9137934209b4c67ac2fcf1b1e2127a1e93",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "missing MODULE_LICENSE() in <build-path>",
+      "\"cti_enable\" [<build-path>",
+      "\"cti_disable\" [<build-path>"
+    ]
+  },
+  {
+    "module": "coresight-dummy",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-dummy.c",
+    "config": "CONFIG_CORESIGHT_DUMMY",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 6,
+    "stock_named_functions": 9,
+    "source_sha256": "fb434d08cc651c8654c7b90ef72537804f7c7195c9238246d9dd22219fdfdb14",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-dummy.c",
+    "status": "built",
+    "stock_functions": 9,
+    "matching_functions": 5,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "fb434d08cc651c8654c7b90ef72537804f7c7195c9238246d9dd22219fdfdb14",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "coresight-funnel",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-funnel.c",
+    "config": "CONFIG_CORESIGHT_LINKS_AND_SINKS",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 12,
+    "stock_named_functions": 22,
+    "source_sha256": "302430324cae25708ca2916c576b995e4b8af54357995d4e899bebf32a003c04",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-funnel.c",
+    "status": "built",
+    "stock_functions": 22,
+    "matching_functions": 6,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "302430324cae25708ca2916c576b995e4b8af54357995d4e899bebf32a003c04",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "coresight-replicator",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-replicator.c",
+    "config": "CONFIG_CORESIGHT_LINKS_AND_SINKS",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 8,
+    "stock_named_functions": 19,
+    "source_sha256": "2aec8ff739089d50ce6e769ef534ef8318c51adf3651cb7c3c213be1da764641",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-replicator.c",
+    "status": "built",
+    "stock_functions": 19,
+    "matching_functions": 4,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "2aec8ff739089d50ce6e769ef534ef8318c51adf3651cb7c3c213be1da764641",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "coresight-tmc",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-tmc-etr.c",
+    "config": "CONFIG_CORESIGHT_LINK_AND_SINK_TMC",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 44,
+    "stock_named_functions": 108,
+    "source_sha256": "e65ba30412b69f8c417ac062058f9e293b49cc42ffb60c015393fc50884e2d20",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-etr.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "e65ba30412b69f8c417ac062058f9e293b49cc42ffb60c015393fc50884e2d20",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "missing MODULE_LICENSE() in <build-path>",
+      "\"tmc_flush_and_stop\" [<build-path>",
+      "\"tmc_disable_hw\" [<build-path>"
+    ]
+  },
+  {
+    "module": "coresight-tpdm",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-tpdm.c",
+    "config": "CONFIG_CORESIGHT_TPDM",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 32,
+    "stock_named_functions": 50,
+    "source_sha256": "53b312837ddb843bc63c386a6f4d9f8903cd2fe8be2f286245b49d1246bb9e7d",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-tpdm.c",
+    "status": "built",
+    "stock_functions": 50,
+    "matching_functions": 28,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "53b312837ddb843bc63c386a6f4d9f8903cd2fe8be2f286245b49d1246bb9e7d",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "drm_display_helper",
+    "root": "common",
+    "source": "drivers/gpu/drm/display/drm_dp_helper.c",
+    "config": "CONFIG_DRM_DISPLAY_HELPER",
+    "rule_dir": "drivers/gpu/drm/display",
+    "matched_leads": 113,
+    "stock_named_functions": 219,
+    "source_sha256": "2bdfd43582062a5bf978c163c303faa4898ba72728ac699fd600849a38729695",
+    "license": "No SPDX tag found in header",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_dp_helper.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "2bdfd43582062a5bf978c163c303faa4898ba72728ac699fd600849a38729695",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "missing MODULE_LICENSE() in <build-path>",
+      "\"drm_dp_mst_dpcd_read\" [<build-path>",
+      "\"drm_dp_mst_dpcd_write\" [<build-path>"
+    ]
+  },
+  {
+    "module": "gsim",
+    "root": "vendor",
+    "source": "qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.c",
+    "config": "CONFIG_GSI",
+    "rule_dir": "qcom/opensource/dataipa/drivers/platform/msm/gsi",
+    "matched_leads": 128,
+    "stock_named_functions": 213,
+    "source_sha256": "0064015bc3bf32c9fc9e0b292780406c451a2c0145b0e1d1610c3619d0183fd0",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "0064015bc3bf32c9fc9e0b292780406c451a2c0145b0e1d1610c3619d0183fd0",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/msm_gsi.h' file not found"
+    ]
+  },
+  {
+    "module": "hdcp_qseecom_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/hdcp/hdcp_qseecom.c",
+    "config": "CONFIG_HDCP_QSEECOM",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 31,
+    "stock_named_functions": 72,
+    "source_sha256": "4d6cabe4c340dc7348ab75d496119ff4422c415643461b6f9045eb804706a08c",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/hdcp/hdcp_qseecom.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "4d6cabe4c340dc7348ab75d496119ff4422c415643461b6f9045eb804706a08c",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/hdcp_qseecom.h' file not found"
+    ]
+  },
+  {
+    "module": "hwmon",
+    "root": "common",
+    "source": "drivers/hwmon/hwmon.c",
+    "config": "CONFIG_HWMON",
+    "rule_dir": "drivers/hwmon",
+    "matched_leads": 28,
+    "stock_named_functions": 47,
+    "source_sha256": "6b7a3b3a58fe75d044aa4686a906e06b1f6b2603c5110968878acf37c40dda75",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwmon/hwmon.c",
+    "status": "built",
+    "stock_functions": 47,
+    "matching_functions": 42,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "6b7a3b3a58fe75d044aa4686a906e06b1f6b2603c5110968878acf37c40dda75",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "lpass_cdc_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.c",
+    "config": "CONFIG_SND_SOC_LPASS_CDC",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 38,
+    "stock_named_functions": 56,
+    "source_sha256": "113feab0182e3e06078044b01726442fe8c691cfeaca7143966aee1f48a26fe8",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "113feab0182e3e06078044b01726442fe8c691cfeaca7143966aee1f48a26fe8",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/qti-regmap-debugfs.h' file not found"
+    ]
+  },
+  {
+    "module": "lpass_cdc_tx_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-tx-macro.c",
+    "config": "CONFIG_LPASS_CDC_TX_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 34,
+    "stock_named_functions": 36,
+    "source_sha256": "6bfd33b88ab9a4245ad02b27f43fb8a9331cbe053ccf9b3128be356cf6a4a445",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-tx-macro.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "6bfd33b88ab9a4245ad02b27f43fb8a9331cbe053ccf9b3128be356cf6a4a445",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "unused function 'msm_cdc_pinctrl_set_wakeup_capable' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_info_create_codec_entry' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_wsa_pa_on' [-Werror,-Wunused-function]"
+    ]
+  },
+  {
+    "module": "lpass_cdc_va_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c",
+    "config": "CONFIG_LPASS_CDC_VA_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 33,
+    "stock_named_functions": 35,
+    "source_sha256": "5f41a01c83b8acd2379258c9fd5bd006277576104e0f42fef65d926ac8b38151",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "5f41a01c83b8acd2379258c9fd5bd006277576104e0f42fef65d926ac8b38151",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "unused function 'lpass_cdc_is_va_macro_registered' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_info_create_codec_entry' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_wsa_pa_on' [-Werror,-Wunused-function]"
+    ]
+  },
+  {
+    "module": "lpass_cdc_wsa2_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa2-macro.c",
+    "config": "CONFIG_LPASS_CDC_WSA2_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 62,
+    "stock_named_functions": 64,
+    "source_sha256": "c667e84f46d70585044f326eaa451f190876de13c314a22c79a7f64fb8e92511",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa2-macro.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "c667e84f46d70585044f326eaa451f190876de13c314a22c79a7f64fb8e92511",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "unused function 'lpass_cdc_info_create_codec_entry' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_notify_wcd_rx_clk' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_get_version' [-Werror,-Wunused-function]"
+    ]
+  },
+  {
+    "module": "lpass_cdc_wsa_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.c",
+    "config": "CONFIG_LPASS_CDC_WSA_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 56,
+    "stock_named_functions": 58,
+    "source_sha256": "214f38dd73f2b727a151b41e7f190ef1dc58f3577112f4ffca38c4cf8749b358",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "214f38dd73f2b727a151b41e7f190ef1dc58f3577112f4ffca38c4cf8749b358",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "unused function 'lpass_cdc_info_create_codec_entry' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_notify_wcd_rx_clk' [-Werror,-Wunused-function]",
+      "unused function 'lpass_cdc_get_version' [-Werror,-Wunused-function]"
+    ]
+  },
+  {
+    "module": "machine_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/msm_common.c",
+    "config": "CONFIG_SND_SOC_SM8150",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc",
+    "matched_leads": 26,
+    "stock_named_functions": 42,
+    "source_sha256": "6085c942e94795dca80c8535ccfa643610838863995b08dc92db70a65def0e04",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/msm_common.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "6085c942e94795dca80c8535ccfa643610838863995b08dc92db70a65def0e04",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/msm_ion.h' file not found"
+    ]
+  },
+  {
+    "module": "mbhc_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c",
+    "config": "CONFIG_SND_SOC_WCD_MBHC",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs",
+    "matched_leads": 28,
+    "stock_named_functions": 37,
+    "source_sha256": "1732a77150fd57500e279151f9f3ed2e65079ff2d5e0f6d27f545911a87956a8",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "1732a77150fd57500e279151f9f3ed2e65079ff2d5e0f6d27f545911a87956a8",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'sound/msmcal-hwdep.h' file not found"
+    ]
+  },
+  {
+    "module": "nvmem_qfprom",
+    "root": "common",
+    "source": "drivers/nvmem/qfprom.c",
+    "config": "CONFIG_NVMEM_QCOM_QFPROM",
+    "rule_dir": "drivers/nvmem",
+    "matched_leads": 4,
+    "stock_named_functions": 7,
+    "source_sha256": "3ab4ca6c2b92ec11bbb4bcc9bde1143d802a25c6495def02e8ae679837de2ff3",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/nvmem/qfprom.c",
+    "status": "built",
+    "stock_functions": 9,
+    "matching_functions": 6,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "3ab4ca6c2b92ec11bbb4bcc9bde1143d802a25c6495def02e8ae679837de2ff3",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "phy-qcom-qmp-combo",
+    "root": "common",
+    "source": "drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+    "config": "CONFIG_PHY_QCOM_QMP_COMBO",
+    "rule_dir": "drivers/phy/qualcomm",
+    "matched_leads": 35,
+    "stock_named_functions": 37,
+    "source_sha256": "94145609361671d5889f222cd606ab6c35059313c3c4a984b80acb7117f18e77",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "94145609361671d5889f222cd606ab6c35059313c3c4a984b80acb7117f18e77",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "\"__devm_reset_control_bulk_get\" [<build-path>",
+      "\"reset_control_bulk_assert\" [<build-path>",
+      "\"reset_control_bulk_deassert\" [<build-path>"
+    ]
+  },
+  {
+    "module": "pm8941-pwrkey",
+    "root": "common",
+    "source": "drivers/input/misc/pm8941-pwrkey.c",
+    "config": "CONFIG_INPUT_PM8941_PWRKEY",
+    "rule_dir": "drivers/input/misc",
+    "matched_leads": 6,
+    "stock_named_functions": 15,
+    "source_sha256": "a6294dcb20e933aa7d8f2a878283111e5ac9b592575e393455d4ed624655df20",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/input/misc/pm8941-pwrkey.c",
+    "status": "built",
+    "stock_functions": 15,
+    "matching_functions": 4,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "a6294dcb20e933aa7d8f2a878283111e5ac9b592575e393455d4ed624655df20",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcedev-mod_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/crypto-qti/qcedev.c",
+    "config": "CONFIG_CRYPTO_DEV_QCEDEV",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 38,
+    "stock_named_functions": 46,
+    "source_sha256": "dde555099c751b27b51b896a21da5454b08dbf91f64218e5add39add597764d1",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/crypto-qti/qcedev.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "dde555099c751b27b51b896a21da5454b08dbf91f64218e5add39add597764d1",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'qcedev.h' file not found"
+    ]
+  },
+  {
+    "module": "qcom-vadc-common",
+    "root": "common",
+    "source": "drivers/iio/adc/qcom-vadc-common.c",
+    "config": "CONFIG_QCOM_VADC_COMMON",
+    "rule_dir": "drivers/iio/adc",
+    "matched_leads": 16,
+    "stock_named_functions": 33,
+    "source_sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/iio/adc/qcom-vadc-common.c",
+    "status": "built",
+    "stock_functions": 33,
+    "matching_functions": 6,
+    "versions_match": true,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcom_edac",
+    "root": "common",
+    "source": "drivers/edac/qcom_edac.c",
+    "config": "CONFIG_EDAC_QCOM",
+    "rule_dir": "drivers/edac",
+    "matched_leads": 5,
+    "stock_named_functions": 7,
+    "source_sha256": "894d4a1dd7adc461894c1ba32f86eab20f6bb13838979af857ea5026d683a874",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/edac/qcom_edac.c",
+    "status": "built",
+    "stock_functions": 7,
+    "matching_functions": 5,
+    "versions_match": true,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "894d4a1dd7adc461894c1ba32f86eab20f6bb13838979af857ea5026d683a874",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcom_glink",
+    "root": "common",
+    "source": "drivers/rpmsg/qcom_glink_native.c",
+    "config": "CONFIG_RPMSG_QCOM_GLINK",
+    "rule_dir": "drivers/rpmsg",
+    "matched_leads": 25,
+    "stock_named_functions": 50,
+    "source_sha256": "06a958bc89d2a0ce6fed15aab2451416ff65f50f91449eca847dd8601e419d18",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rpmsg/qcom_glink_native.c",
+    "status": "built",
+    "stock_functions": 50,
+    "matching_functions": 3,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "06a958bc89d2a0ce6fed15aab2451416ff65f50f91449eca847dd8601e419d18",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcom_q6v5",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_q6v5.c",
+    "config": "CONFIG_QCOM_Q6V5_COMMON",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 12,
+    "stock_named_functions": 22,
+    "source_sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/remoteproc/qcom_q6v5.c",
+    "status": "built",
+    "stock_functions": 22,
+    "matching_functions": 0,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "5f1f5974b8f142b1894e8defc557723e60f585bbf766e2b417c265bf9797caf2",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcom_q6v5_pas",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_q6v5_pas.c",
+    "config": "CONFIG_QCOM_Q6V5_PAS",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 17,
+    "stock_named_functions": 35,
+    "source_sha256": "227a12040e1b977926799c035e3044e17e506a68a15d9db74ebdd5b4b3ceb220",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/remoteproc/qcom_q6v5_pas.c",
+    "status": "built",
+    "stock_functions": 36,
+    "matching_functions": 2,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "227a12040e1b977926799c035e3044e17e506a68a15d9db74ebdd5b4b3ceb220",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qcom_sysmon",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_sysmon.c",
+    "config": "CONFIG_QCOM_SYSMON",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 15,
+    "stock_named_functions": 21,
+    "source_sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/remoteproc/qcom_sysmon.c",
+    "status": "built",
+    "stock_functions": 21,
+    "matching_functions": 4,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "qrtr-smd",
+    "root": "common",
+    "source": "net/qrtr/smd.c",
+    "config": "CONFIG_QRTR_SMD",
+    "rule_dir": "net/qrtr",
+    "matched_leads": 4,
+    "stock_named_functions": 6,
+    "source_sha256": "47e959455b8b988e30f41c8d91182b61dd31d2fdf46f39025e7a3bd297835219",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/net/qrtr/smd.c",
+    "status": "built",
+    "stock_functions": 6,
+    "matching_functions": 3,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "47e959455b8b988e30f41c8d91182b61dd31d2fdf46f39025e7a3bd297835219",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "radio-i2c-rtc6226-qca",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/rtc6226/radio-rtc6226-common.c",
+    "config": "CONFIG_I2C_RTC6226_QCA",
+    "rule_dir": "qcom/opensource/bt-kernel/rtc6226",
+    "matched_leads": 36,
+    "stock_named_functions": 53,
+    "source_sha256": "97f13dbeafa6116e538dd92001819c89f591db6f121a4b22baad9ab3db0a2844",
+    "license": "No SPDX tag found in header",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/bt-kernel/rtc6226/radio-rtc6226-common.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "97f13dbeafa6116e538dd92001819c89f591db6f121a4b22baad9ab3db0a2844",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "missing MODULE_LICENSE() in <build-path>",
+      "\"rtc6226_set_register\" [<build-path>",
+      "\"rtc6226_get_register\" [<build-path>"
+    ]
+  },
+  {
+    "module": "slim-qcom-ngd-ctrl",
+    "root": "common",
+    "source": "drivers/slimbus/qcom-ngd-ctrl.c",
+    "config": "CONFIG_SLIM_QCOM_NGD_CTRL",
+    "rule_dir": "drivers/slimbus",
+    "matched_leads": 28,
+    "stock_named_functions": 42,
+    "source_sha256": "253ef04b9949163667fa3509b2db0327c241b2c42fb9df31b7ab400e9c270fb7",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/slimbus/qcom-ngd-ctrl.c",
+    "status": "built",
+    "stock_functions": 44,
+    "matching_functions": 7,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "253ef04b9949163667fa3509b2db0327c241b2c42fb9df31b7ab400e9c270fb7",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "slimbus",
+    "root": "common",
+    "source": "drivers/slimbus/core.c",
+    "config": "CONFIG_SLIMBUS",
+    "rule_dir": "drivers/slimbus",
+    "matched_leads": 19,
+    "stock_named_functions": 38,
+    "source_sha256": "bc1ece6545ddbb7bf4249b5c4d73a17ab4a93f02c397f2bd41b8548bf7d9b48e",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/slimbus/core.c",
+    "status": "built",
+    "stock_functions": 38,
+    "matching_functions": 15,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "bc1ece6545ddbb7bf4249b5c4d73a17ab4a93f02c397f2bd41b8548bf7d9b48e",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "smmu_proxy_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/smmu-proxy/qti-smmu-proxy-pvm.c",
+    "config": "CONFIG_QTI_SMMU_PROXY",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 9,
+    "stock_named_functions": 11,
+    "source_sha256": "c035bafeae628e259d4bcc79792afb0937f9212c2bd0e666badcae449a60bd60",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/smmu-proxy/qti-smmu-proxy-pvm.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "c035bafeae628e259d4bcc79792afb0937f9212c2bd0e666badcae449a60bd60",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/mem-buf.h' file not found"
+    ]
+  },
+  {
+    "module": "smp2p",
+    "root": "common",
+    "source": "drivers/soc/qcom/smp2p.c",
+    "config": "CONFIG_QCOM_SMP2P",
+    "rule_dir": "drivers/soc/qcom",
+    "matched_leads": 11,
+    "stock_named_functions": 17,
+    "source_sha256": "372f7eca2129e779693843e032facbb62b245c526446414d19cbb4ee3cb3f465",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/soc/qcom/smp2p.c",
+    "status": "built",
+    "stock_functions": 19,
+    "matching_functions": 7,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "372f7eca2129e779693843e032facbb62b245c526446414d19cbb4ee3cb3f465",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "spf_core_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/dsp/spf-core.c",
+    "config": "CONFIG_SPF_CORE",
+    "rule_dir": "qcom/opensource/audio-kernel/dsp",
+    "matched_leads": 10,
+    "stock_named_functions": 15,
+    "source_sha256": "6d2effc89ebad8da5664eebd2d89a0e234e8f9ee92f3707bc795b2b607b265fb",
+    "license": "No SPDX tag found in header",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/spf-core.c",
+    "status": "built",
+    "stock_functions": 15,
+    "matching_functions": 8,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "6d2effc89ebad8da5664eebd2d89a0e234e8f9ee92f3707bc795b2b607b265fb",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "stm_core",
+    "root": "common",
+    "source": "drivers/hwtracing/stm/core.c",
+    "config": "CONFIG_STM",
+    "rule_dir": "drivers/hwtracing/stm",
+    "matched_leads": 39,
+    "stock_named_functions": 54,
+    "source_sha256": "c4ba47742f68ab958b514b56f6fb6d0ff27bbdadb4936e78d36055b792f66a81",
+    "license": "GPL-2.0",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/stm/core.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "c4ba47742f68ab958b514b56f6fb6d0ff27bbdadb4936e78d36055b792f66a81",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "\"get_policy_node_type\" [<build-path>",
+      "\"stp_policy_unbind\" [<build-path>",
+      "\"stp_configfs_init\" [<build-path>"
+    ]
+  },
+  {
+    "module": "swr_ctrl_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
+    "config": "CONFIG_SOUNDWIRE_WCD_CTRL",
+    "rule_dir": "qcom/opensource/audio-kernel/soc",
+    "matched_leads": 56,
+    "stock_named_functions": 59,
+    "source_sha256": "9066cf7d65cd8ead9993ab9ed6787125389febf3b7167f2ffa876d18d1aeb77a",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
+    "status": "built",
+    "stock_functions": 61,
+    "matching_functions": 23,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "9066cf7d65cd8ead9993ab9ed6787125389febf3b7167f2ffa876d18d1aeb77a",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "swr_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/soc/soundwire.c",
+    "config": "CONFIG_SOUNDWIRE",
+    "rule_dir": "qcom/opensource/audio-kernel/soc",
+    "matched_leads": 36,
+    "stock_named_functions": 44,
+    "source_sha256": "9bd9de8a599aaa8284e78a246343b32583d74ae0f9a8f07ad6630b3d07a20d61",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/soundwire.c",
+    "status": "built",
+    "stock_functions": 44,
+    "matching_functions": 38,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "9bd9de8a599aaa8284e78a246343b32583d74ae0f9a8f07ad6630b3d07a20d61",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "tz_log_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/tz_log/tz_log.c",
+    "config": "CONFIG_QTI_TZ_LOG",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 16,
+    "stock_named_functions": 19,
+    "source_sha256": "5c322015ffa6a8445197b75bab05fc5e98e64e6c8b4fecbef17c7b572dcdaa3b",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/tz_log/tz_log.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "5c322015ffa6a8445197b75bab05fc5e98e64e6c8b4fecbef17c7b572dcdaa3b",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/msm_ion.h' file not found"
+    ]
+  },
+  {
+    "module": "wcd9378_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378.c",
+    "config": "CONFIG_SND_SOC_WCD9378",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd9378",
+    "matched_leads": 80,
+    "stock_named_functions": 121,
+    "source_sha256": "64ee1fc21fc3f1fa9cb5ac7bb88633abfb0d7d4f5f2138f029c84e41e21b1fc5",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "64ee1fc21fc3f1fa9cb5ac7bb88633abfb0d7d4f5f2138f029c84e41e21b1fc5",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'linux/qti-regmap-debugfs.h' file not found"
+    ]
+  },
+  {
+    "module": "wcd938x_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd938x/wcd938x.c",
+    "config": "CONFIG_SND_SOC_WCD938X",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd938x",
+    "matched_leads": 80,
+    "stock_named_functions": 116,
+    "source_sha256": "6739240020cb1d0b4940cc699e5f89a2285d855608cd3c5052c83cf3e6cdb95d",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd938x/wcd938x.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "6739240020cb1d0b4940cc699e5f89a2285d855608cd3c5052c83cf3e6cdb95d",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'sound/msmcal-hwdep.h' file not found"
+    ]
+  },
+  {
+    "module": "wcd939x_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c",
+    "config": "CONFIG_SND_SOC_WCD939X",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd939x",
+    "matched_leads": 101,
+    "stock_named_functions": 147,
+    "source_sha256": "a77e25ebfbbbdf9e6a2034fd6671f16675360c20a5d415d64f44494b640945f7",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "a77e25ebfbbbdf9e6a2034fd6671f16675360c20a5d415d64f44494b640945f7",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "'sound/msmcal-hwdep.h' file not found"
+    ]
+  },
+  {
+    "module": "wcd9xxx_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c",
+    "config": "CONFIG_SND_SOC_WCD9XXX_V2",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs",
+    "matched_leads": 15,
+    "stock_named_functions": 30,
+    "source_sha256": "62daa1329705ccb19042b1ca4bfbaadcd8404921eba5554e436725d76c763fde",
+    "license": "GPL-2.0-only",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c",
+    "status": "built",
+    "stock_functions": 31,
+    "matching_functions": 15,
+    "versions_match": false,
+    "normalized_runtime_match": false,
+    "public_comparison": {
+      "sha256": "62daa1329705ccb19042b1ca4bfbaadcd8404921eba5554e436725d76c763fde",
+      "identical_to_local": true
+    }
+  },
+  {
+    "module": "zram",
+    "root": "common",
+    "source": "drivers/block/zram/zram_drv.c",
+    "config": "CONFIG_ZRAM",
+    "rule_dir": "drivers/block/zram",
+    "matched_leads": 45,
+    "stock_named_functions": 58,
+    "source_sha256": "5633c7150651602587dc206bd1a2c060eca7c666a23e77407b475f4fb9418c0f",
+    "license": "No SPDX tag found in header",
+    "public_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/block/zram/zram_drv.c",
+    "status": "failed",
+    "public_comparison": {
+      "sha256": "5633c7150651602587dc206bd1a2c060eca7c666a23e77407b475f4fb9418c0f",
+      "identical_to_local": true
+    },
+    "build_errors": [
+      "\"zcomp_cpu_up_prepare\" [<build-path>",
+      "\"zcomp_cpu_dead\" [<build-path>",
+      "\"zcomp_destroy\" [<build-path>"
+    ]
+  }
+]

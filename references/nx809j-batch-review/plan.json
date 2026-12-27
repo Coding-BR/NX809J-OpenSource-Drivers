@@ -1,0 +1,434 @@
+[
+  {
+    "module": "adsp_loader_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/dsp/adsp-loader.c",
+    "config": "CONFIG_MSM_ADSP_LOADER",
+    "rule_dir": "qcom/opensource/audio-kernel/dsp",
+    "matched_leads": 5,
+    "stock_named_functions": 7
+  },
+  {
+    "module": "audio_pkt_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/ipc/audio-pkt.c",
+    "config": "CONFIG_AUDIO_PKT",
+    "rule_dir": "qcom/opensource/audio-kernel/ipc",
+    "matched_leads": 14,
+    "stock_named_functions": 17
+  },
+  {
+    "module": "bam_dma",
+    "root": "common",
+    "source": "drivers/dma/qcom/bam_dma.c",
+    "config": "CONFIG_QCOM_BAM_DMA",
+    "rule_dir": "drivers/dma/qcom",
+    "matched_leads": 22,
+    "stock_named_functions": 33
+  },
+  {
+    "module": "bt_fm_swr",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/soundwire/btfm_swr_hw_interface.c",
+    "config": "CONFIG_BTFM_SWR",
+    "rule_dir": "qcom/opensource/bt-kernel/soundwire",
+    "matched_leads": 23,
+    "stock_named_functions": 28
+  },
+  {
+    "module": "btfmcodec",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/btfmcodec/btfm_codec_interface.c",
+    "config": "CONFIG_BTFM_CODEC",
+    "rule_dir": "qcom/opensource/bt-kernel/btfmcodec",
+    "matched_leads": 33,
+    "stock_named_functions": 59
+  },
+  {
+    "module": "coresight-cti",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-cti-sysfs.c",
+    "config": "CONFIG_CORESIGHT_CTI",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 47,
+    "stock_named_functions": 88
+  },
+  {
+    "module": "coresight-dummy",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-dummy.c",
+    "config": "CONFIG_CORESIGHT_DUMMY",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 6,
+    "stock_named_functions": 9
+  },
+  {
+    "module": "coresight-funnel",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-funnel.c",
+    "config": "CONFIG_CORESIGHT_LINKS_AND_SINKS",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 12,
+    "stock_named_functions": 22
+  },
+  {
+    "module": "coresight-replicator",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-replicator.c",
+    "config": "CONFIG_CORESIGHT_LINKS_AND_SINKS",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 8,
+    "stock_named_functions": 19
+  },
+  {
+    "module": "coresight-tmc",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-tmc-etr.c",
+    "config": "CONFIG_CORESIGHT_LINK_AND_SINK_TMC",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 44,
+    "stock_named_functions": 108
+  },
+  {
+    "module": "coresight-tpdm",
+    "root": "common",
+    "source": "drivers/hwtracing/coresight/coresight-tpdm.c",
+    "config": "CONFIG_CORESIGHT_TPDM",
+    "rule_dir": "drivers/hwtracing/coresight",
+    "matched_leads": 32,
+    "stock_named_functions": 50
+  },
+  {
+    "module": "drm_display_helper",
+    "root": "common",
+    "source": "drivers/gpu/drm/display/drm_dp_helper.c",
+    "config": "CONFIG_DRM_DISPLAY_HELPER",
+    "rule_dir": "drivers/gpu/drm/display",
+    "matched_leads": 113,
+    "stock_named_functions": 219
+  },
+  {
+    "module": "gsim",
+    "root": "vendor",
+    "source": "qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.c",
+    "config": "CONFIG_GSI",
+    "rule_dir": "qcom/opensource/dataipa/drivers/platform/msm/gsi",
+    "matched_leads": 128,
+    "stock_named_functions": 213
+  },
+  {
+    "module": "hdcp_qseecom_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/hdcp/hdcp_qseecom.c",
+    "config": "CONFIG_HDCP_QSEECOM",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 31,
+    "stock_named_functions": 72
+  },
+  {
+    "module": "hwmon",
+    "root": "common",
+    "source": "drivers/hwmon/hwmon.c",
+    "config": "CONFIG_HWMON",
+    "rule_dir": "drivers/hwmon",
+    "matched_leads": 28,
+    "stock_named_functions": 47
+  },
+  {
+    "module": "lpass_cdc_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.c",
+    "config": "CONFIG_SND_SOC_LPASS_CDC",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 38,
+    "stock_named_functions": 56
+  },
+  {
+    "module": "lpass_cdc_tx_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-tx-macro.c",
+    "config": "CONFIG_LPASS_CDC_TX_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 34,
+    "stock_named_functions": 36
+  },
+  {
+    "module": "lpass_cdc_va_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c",
+    "config": "CONFIG_LPASS_CDC_VA_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 33,
+    "stock_named_functions": 35
+  },
+  {
+    "module": "lpass_cdc_wsa2_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa2-macro.c",
+    "config": "CONFIG_LPASS_CDC_WSA2_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 62,
+    "stock_named_functions": 64
+  },
+  {
+    "module": "lpass_cdc_wsa_macro_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.c",
+    "config": "CONFIG_LPASS_CDC_WSA_MACRO",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc",
+    "matched_leads": 56,
+    "stock_named_functions": 58
+  },
+  {
+    "module": "machine_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/msm_common.c",
+    "config": "CONFIG_SND_SOC_SM8150",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc",
+    "matched_leads": 26,
+    "stock_named_functions": 42
+  },
+  {
+    "module": "mbhc_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c",
+    "config": "CONFIG_SND_SOC_WCD_MBHC",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs",
+    "matched_leads": 28,
+    "stock_named_functions": 37
+  },
+  {
+    "module": "nvmem_qfprom",
+    "root": "common",
+    "source": "drivers/nvmem/qfprom.c",
+    "config": "CONFIG_NVMEM_QCOM_QFPROM",
+    "rule_dir": "drivers/nvmem",
+    "matched_leads": 4,
+    "stock_named_functions": 7
+  },
+  {
+    "module": "phy-qcom-qmp-combo",
+    "root": "common",
+    "source": "drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+    "config": "CONFIG_PHY_QCOM_QMP_COMBO",
+    "rule_dir": "drivers/phy/qualcomm",
+    "matched_leads": 35,
+    "stock_named_functions": 37
+  },
+  {
+    "module": "pm8941-pwrkey",
+    "root": "common",
+    "source": "drivers/input/misc/pm8941-pwrkey.c",
+    "config": "CONFIG_INPUT_PM8941_PWRKEY",
+    "rule_dir": "drivers/input/misc",
+    "matched_leads": 6,
+    "stock_named_functions": 15
+  },
+  {
+    "module": "qcedev-mod_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/crypto-qti/qcedev.c",
+    "config": "CONFIG_CRYPTO_DEV_QCEDEV",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 38,
+    "stock_named_functions": 46
+  },
+  {
+    "module": "qcom-vadc-common",
+    "root": "common",
+    "source": "drivers/iio/adc/qcom-vadc-common.c",
+    "config": "CONFIG_QCOM_VADC_COMMON",
+    "rule_dir": "drivers/iio/adc",
+    "matched_leads": 16,
+    "stock_named_functions": 33
+  },
+  {
+    "module": "qcom_edac",
+    "root": "common",
+    "source": "drivers/edac/qcom_edac.c",
+    "config": "CONFIG_EDAC_QCOM",
+    "rule_dir": "drivers/edac",
+    "matched_leads": 5,
+    "stock_named_functions": 7
+  },
+  {
+    "module": "qcom_glink",
+    "root": "common",
+    "source": "drivers/rpmsg/qcom_glink_native.c",
+    "config": "CONFIG_RPMSG_QCOM_GLINK",
+    "rule_dir": "drivers/rpmsg",
+    "matched_leads": 25,
+    "stock_named_functions": 50
+  },
+  {
+    "module": "qcom_q6v5",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_q6v5.c",
+    "config": "CONFIG_QCOM_Q6V5_COMMON",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 12,
+    "stock_named_functions": 22
+  },
+  {
+    "module": "qcom_q6v5_pas",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_q6v5_pas.c",
+    "config": "CONFIG_QCOM_Q6V5_PAS",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 17,
+    "stock_named_functions": 35
+  },
+  {
+    "module": "qcom_sysmon",
+    "root": "common",
+    "source": "drivers/remoteproc/qcom_sysmon.c",
+    "config": "CONFIG_QCOM_SYSMON",
+    "rule_dir": "drivers/remoteproc",
+    "matched_leads": 15,
+    "stock_named_functions": 21
+  },
+  {
+    "module": "qrtr-smd",
+    "root": "common",
+    "source": "net/qrtr/smd.c",
+    "config": "CONFIG_QRTR_SMD",
+    "rule_dir": "net/qrtr",
+    "matched_leads": 4,
+    "stock_named_functions": 6
+  },
+  {
+    "module": "radio-i2c-rtc6226-qca",
+    "root": "vendor",
+    "source": "qcom/opensource/bt-kernel/rtc6226/radio-rtc6226-common.c",
+    "config": "CONFIG_I2C_RTC6226_QCA",
+    "rule_dir": "qcom/opensource/bt-kernel/rtc6226",
+    "matched_leads": 36,
+    "stock_named_functions": 53
+  },
+  {
+    "module": "slim-qcom-ngd-ctrl",
+    "root": "common",
+    "source": "drivers/slimbus/qcom-ngd-ctrl.c",
+    "config": "CONFIG_SLIM_QCOM_NGD_CTRL",
+    "rule_dir": "drivers/slimbus",
+    "matched_leads": 28,
+    "stock_named_functions": 42
+  },
+  {
+    "module": "slimbus",
+    "root": "common",
+    "source": "drivers/slimbus/core.c",
+    "config": "CONFIG_SLIMBUS",
+    "rule_dir": "drivers/slimbus",
+    "matched_leads": 19,
+    "stock_named_functions": 38
+  },
+  {
+    "module": "smmu_proxy_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/smmu-proxy/qti-smmu-proxy-pvm.c",
+    "config": "CONFIG_QTI_SMMU_PROXY",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 9,
+    "stock_named_functions": 11
+  },
+  {
+    "module": "smp2p",
+    "root": "common",
+    "source": "drivers/soc/qcom/smp2p.c",
+    "config": "CONFIG_QCOM_SMP2P",
+    "rule_dir": "drivers/soc/qcom",
+    "matched_leads": 11,
+    "stock_named_functions": 17
+  },
+  {
+    "module": "spf_core_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/dsp/spf-core.c",
+    "config": "CONFIG_SPF_CORE",
+    "rule_dir": "qcom/opensource/audio-kernel/dsp",
+    "matched_leads": 10,
+    "stock_named_functions": 15
+  },
+  {
+    "module": "stm_core",
+    "root": "common",
+    "source": "drivers/hwtracing/stm/core.c",
+    "config": "CONFIG_STM",
+    "rule_dir": "drivers/hwtracing/stm",
+    "matched_leads": 39,
+    "stock_named_functions": 54
+  },
+  {
+    "module": "swr_ctrl_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
+    "config": "CONFIG_SOUNDWIRE_WCD_CTRL",
+    "rule_dir": "qcom/opensource/audio-kernel/soc",
+    "matched_leads": 56,
+    "stock_named_functions": 59
+  },
+  {
+    "module": "swr_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/soc/soundwire.c",
+    "config": "CONFIG_SOUNDWIRE",
+    "rule_dir": "qcom/opensource/audio-kernel/soc",
+    "matched_leads": 36,
+    "stock_named_functions": 44
+  },
+  {
+    "module": "tz_log_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/securemsm-kernel/tz_log/tz_log.c",
+    "config": "CONFIG_QTI_TZ_LOG",
+    "rule_dir": "qcom/opensource/securemsm-kernel",
+    "matched_leads": 16,
+    "stock_named_functions": 19
+  },
+  {
+    "module": "wcd9378_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378.c",
+    "config": "CONFIG_SND_SOC_WCD9378",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd9378",
+    "matched_leads": 80,
+    "stock_named_functions": 121
+  },
+  {
+    "module": "wcd938x_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd938x/wcd938x.c",
+    "config": "CONFIG_SND_SOC_WCD938X",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd938x",
+    "matched_leads": 80,
+    "stock_named_functions": 116
+  },
+  {
+    "module": "wcd939x_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c",
+    "config": "CONFIG_SND_SOC_WCD939X",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs/wcd939x",
+    "matched_leads": 101,
+    "stock_named_functions": 147
+  },
+  {
+    "module": "wcd9xxx_dlkm",
+    "root": "vendor",
+    "source": "qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c",
+    "config": "CONFIG_SND_SOC_WCD9XXX_V2",
+    "rule_dir": "qcom/opensource/audio-kernel/asoc/codecs",
+    "matched_leads": 15,
+    "stock_named_functions": 30
+  },
+  {
+    "module": "zram",
+    "root": "common",
+    "source": "drivers/block/zram/zram_drv.c",
+    "config": "CONFIG_ZRAM",
+    "rule_dir": "drivers/block/zram",
+    "matched_leads": 45,
+    "stock_named_functions": 58
+  }
+]

@@ -4,6 +4,9 @@
 
 ## Painel do projeto
 
+**Novo candidato ADSP offline.** `adsp_loader_dlkm` passou nas comparações selecionadas e na verificação de assinatura. O aparelho permanece sem alterações. [Reconstrução](docs/adsp-loader-dlkm-reconstruction.md) · [Revisão em lote](references/nx809j-batch-review/SOURCE.md).
+
+
 [Revisão adicional de fontes e tentativas](references/nx809j-additional-review/SOURCE.md).
 
 **Dois novos candidatos de áudio offline.** `hdmi_dlkm` e `swr_dmic_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [HDMI](docs/hdmi-dlkm-reconstruction.md) · [SWR DMIC](docs/swr-dmic-dlkm-reconstruction.md).
@@ -94,6 +97,9 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline ADSP candidate.** `adsp_loader_dlkm` passed selected comparisons and signature verification. The phone remains unchanged. [Reconstruction](docs/adsp-loader-dlkm-reconstruction.md#english) · [Batch review](references/nx809j-batch-review/SOURCE.md).
+
 
 [Additional source and attempt review](references/nx809j-additional-review/SOURCE.md).
 

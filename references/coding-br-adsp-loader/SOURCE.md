@@ -1,0 +1,11 @@
+# Fontes / Sources
+
+| Arquivo / File | Origem / Origin | Revisão / Revision | Licença / License | Git blob | SHA-256 |
+|---|---|---|---|---|---|
+| `adsp-loader.c` | [NX809J vendor](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/dsp/adsp-loader.c) | `efee6f411184886b0fbdaf63fc9db36b3ed96036` | GPL-2.0-only | `1aad1bdaffb1b3397f6fba837d1d174447dfd2f4` | `adbf18f7d836b41b97a047599da1b707c1643e009af28b05066995a129ea0058` |
+| `spf-core.h` | [NX809J vendor](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/dsp/spf-core.h) | `efee6f411184886b0fbdaf63fc9db36b3ed96036` | GPL-2.0-only | `61f8aea9201ca82052789ae5d78d1a46819fc210` | `1510a00867426d36e66728b107df1697a18c72ecdf93b36c6de953586c0ebb56` |
+| `gpr-lite.h` | [NX809J vendor](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/ipc/gpr-lite.h) | `efee6f411184886b0fbdaf63fc9db36b3ed96036` | GPL-2.0-only | `e4b47a300dd1edae6c4eba77b0a4c5c736d63adb` | `2f7169f33cb936a49df53f1734ed6ed4468bdd143d1a32b535a8c252aad97710` |
+| `qcom,gpr.h` | [NX809J vendor](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/bindings/qcom,gpr.h) | `efee6f411184886b0fbdaf63fc9db36b3ed96036` | GPL-2.0-only | `7180e927e5cf3abb53f370bb4b11e4f05bf7a392` | `6071cbde9db5820c0c2611b9789a8823725e0d54a9782d40e45bcb8318df8916` |
+| `audio_mod_devicetable.h` | [NX809J vendor](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/include/soc/audio_mod_devicetable.h) | `efee6f411184886b0fbdaf63fc9db36b3ed96036` | GPL-2.0-only | `8b8efb4c1ea91c7b274a5b964ca5a18e515497fc` | `1b5bd7024846b7744a3dc50a9121ffe2c8b13d80105ddda8fef022a6df26823f` |
+
+Os arquivos coincidem com a revisão pública e o projeto original. O candidato acrescenta metadados Coding-BR ao fonte C. / Files match the public revision and original project. The candidate adds Coding-BR metadata to the C source.

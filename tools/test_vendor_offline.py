@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "adsp_loader_dlkm": ("adsp-loader.c", ("adsp_boot_store",)),
     "hdmi_dlkm": ("msm_hdmi_codec_rx.c", ("msm_ext_disp_device_ctl_info",)),
     "swr_dmic_dlkm": ("swr-dmic.c", ("swr_dmic_tx_master_port_get",)),
     "qcrypto-msm_dlkm": ("qcrypto.c", ("_byte_stream_to_words", "_words_to_byte_stream")),
@@ -22,10 +23,14 @@ CASES = {
 
 
 def extract(source, name):
-    match = re.search(r"(?m)^(?:static )?[^\n;{}]*\b" + re.escape(name) + r"\(", source)
-    if not match:
+    pattern = r"(?m)^(?:static )?[^\n;{}]*\b" + re.escape(name) + r"\("
+    for match in re.finditer(pattern, source):
+        opening = source.find("{", match.end())
+        semicolon = source.find(";", match.end())
+        if opening >= 0 and (semicolon < 0 or opening < semicolon):
+            break
+    else:
         raise ValueError(name)
-    opening = source.index("{", match.end())
     depth = 0
     for i in range(opening, len(source)):
         depth += (source[i] == "{") - (source[i] == "}")
