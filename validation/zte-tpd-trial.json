@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "3bcaeef9ad9df314f2588ca53af5c5537c8bf92b79ac34e68dbe8e5381ee2ad7",
+  "candidate_sha256": "f6965b57d133dd89de6ac50219a630bf40d80a8638eead4f0f7ac1de18c41078",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "dc69cc6e6d068abfce18ece1e0e7510d83cbb43c",
+  "candidate_build_id": "9b07dcba5a6838c61d23e5bd2e4352a6531e9716",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -23,7 +23,11 @@
     "spi-layout": true,
     "spi-power": true,
     "spi-probe": true,
-    "spi-transfer": true
+    "spi-transfer": true,
+    "v1-read": true,
+    "v1-write": true,
+    "v1-read-message": true,
+    "v1-limits": true
   },
   "offline_cases": {
     "resets": 8,
@@ -35,7 +39,11 @@
     "spi-layout": 13,
     "spi-power": 36,
     "spi-probe": 10,
-    "spi-transfer": 48
+    "spi-transfer": 48,
+    "v1-read": 11,
+    "v1-write": 180,
+    "v1-read-message": 720,
+    "v1-limits": 1728
   },
   "device_tested": false,
   "approved_for_installation": false,

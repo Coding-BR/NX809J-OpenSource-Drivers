@@ -30,7 +30,7 @@ for suite in resets workers edge gestures charger queues; do
   "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_$suite.py" --stock "$STOCK" \
     --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-$suite.json"
 done
-for suite in spi-layout spi-power spi-probe spi-transfer; do
+for suite in spi-layout spi-power spi-probe spi-transfer v1-read v1-write v1-read-message v1-limits; do
   "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_${suite//-/_}.py" --stock "$STOCK" \
     --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-$suite.json"
 done

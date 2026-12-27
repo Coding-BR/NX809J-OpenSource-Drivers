@@ -3,6 +3,7 @@
 #define _ZTE_TPD_TCM_LAYOUT_H
 
 struct tcm_dev;
+struct tcm_hw_platform;
 
 typedef u64 tcm_unaligned_u64
 	__attribute__((aligned(1), may_alias));
@@ -62,7 +63,11 @@ struct tcm_data_duplicator_slot {
 struct tcm_transport_overlay {
 	u8 reserved_0000[0x14];
 	u8 flags;
+	u8 reserved_0015[0x0b];
+	int (*read)(struct tcm_hw_platform *platform, u8 *data, u32 length);
 };
+static_assert(offsetof(struct tcm_transport_overlay, flags) == 0x14);
+static_assert(offsetof(struct tcm_transport_overlay, read) == 0x20);
 
 /*
  * TCM protocol payloads. Multi-byte wire values remain byte arrays because
@@ -140,10 +145,10 @@ struct tcm_dev {
 	u32 num_of_image_cols;
 	u8 customer_config_id[0x10];
 	u8 reserved_0034[0x04];
-	u32 max_read_size;
 	u32 max_write_size;
-	u32 host_max_read_size;
+	u32 max_read_size;
 	u32 host_max_write_size;
+	u32 host_max_read_size;
 	struct tcm_transport_overlay *transport;
 	u8 reserved_0050[0x30];
 	union {
@@ -203,10 +208,10 @@ static_assert(offsetof(struct tcm_dev, max_objects) == 0x18);
 static_assert(offsetof(struct tcm_dev, num_of_image_rows) == 0x1c);
 static_assert(offsetof(struct tcm_dev, num_of_image_cols) == 0x20);
 static_assert(offsetof(struct tcm_dev, customer_config_id) == 0x24);
-static_assert(offsetof(struct tcm_dev, max_read_size) == 0x38);
-static_assert(offsetof(struct tcm_dev, max_write_size) == 0x3c);
-static_assert(offsetof(struct tcm_dev, host_max_read_size) == 0x40);
-static_assert(offsetof(struct tcm_dev, host_max_write_size) == 0x44);
+static_assert(offsetof(struct tcm_dev, max_write_size) == 0x38);
+static_assert(offsetof(struct tcm_dev, max_read_size) == 0x3c);
+static_assert(offsetof(struct tcm_dev, host_max_write_size) == 0x40);
+static_assert(offsetof(struct tcm_dev, host_max_read_size) == 0x44);
 static_assert(offsetof(struct tcm_dev, transport) == 0x48);
 static_assert(offsetof(struct tcm_dev, protocol_version) == 0x80);
 static_assert(offsetof(struct tcm_dev, identify_max_write_size) == 0x96);

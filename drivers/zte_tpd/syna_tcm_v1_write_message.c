@@ -9,7 +9,6 @@ int syna_tcm_v1_write_message(
   __int64 a1 = (__int64)tcm;
   __int64 v10; // x2
   __int64 v11; // x20
-  _DWORD *v12; // x8
   int v13; // w20
   _BOOL4 v14; // w14
   int v15; // w9
@@ -57,7 +56,6 @@ int syna_tcm_v1_write_message(
   unsigned int v57; // w20
   _WORD *v58; // x8
   __int64 v59; // x0
-  __int64 (*v60)(void); // x8
   unsigned int v61; // w26
   __int64 v62; // x0
   int v63; // w8
@@ -73,10 +71,9 @@ int syna_tcm_v1_write_message(
   unsigned int v73; // w20
   int v74; // w21
   unsigned int v75; // w1
-  void (*v76)(void); // x8
+  void *v76; // x8
   __int64 v77; // x0
   __int64 v78; // x20
-  void (__fastcall *v79)(__int64, __int64); // x8
   int v81; // [xsp+8h] [xbp-38h]
   _BOOL4 v82; // [xsp+Ch] [xbp-34h]
   _BYTE *v83; // [xsp+10h] [xbp-30h]
@@ -112,10 +109,8 @@ LABEL_94:
       if ( *(_QWORD *)(v11 + 56) )
       {
         mutex_lock(a1 + 80);
-        v12 = *(_DWORD **)(v11 + 56);
-        if ( *(v12 - 1) != 875454897 )
-          __break(0x8228u);
-        v13 = ((__int64 (__fastcall *)(__int64, _QWORD))v12)(v11, 0);
+        v13 = ((struct tcm_hw_platform *)v11)->enable_irq(
+            (struct tcm_hw_platform *)v11, false);
         mutex_unlock(a1 + 80);
       }
       else
@@ -335,15 +330,14 @@ LABEL_98:
       printk(unk_34F7B, "syna_tcm_v1_write", v57);
       goto LABEL_112;
     }
-    v60 = *(__int64 (**)(void))(v59 + 40);
-    if ( !v60 )
+    if ( !((struct tcm_hw_platform *)v59)->write )
     {
       v61 = -245;
       v66 = unk_37E2D;
       goto LABEL_97;
     }
-    /* CFI check removed */
-    v61 = v60();
+    v61 = ((struct tcm_hw_platform *)v59)->write(
+        (struct tcm_hw_platform *)v59, *(u8 **)(a1 + 648), v57);
     if ( (v61 & 0x80000000) != 0 )
       goto LABEL_98;
     if ( !v40 )
@@ -427,12 +421,12 @@ LABEL_112:
       else
       {
         v75 = *(_DWORD *)(a1 + 520);
-        v76 = *(void (**)(void))(*(_QWORD *)(a1 + 72) + 48LL);
+        v76 = ((struct tcm_hw_platform *)*(_QWORD *)(a1 + 72))->wait_irq;
         v74 = v75 >> 2;
         if ( v76 )
         {
-          /* CFI check removed */
-          v76();
+          ((int (*)(struct tcm_hw_platform *, int))v76)(
+              (struct tcm_hw_platform *)*(_QWORD *)(a1 + 72), v75);
         }
         else
         {
@@ -476,9 +470,8 @@ LABEL_132:
       if ( *(_QWORD *)(v78 + 56) )
       {
         mutex_lock(a1 + 80);
-        v79 = *(void (__fastcall **)(__int64, __int64))(v78 + 56);
-        /* CFI check removed */
-        v79(v78, 1);
+        ((struct tcm_hw_platform *)v78)->enable_irq(
+            (struct tcm_hw_platform *)v78, true);
         mutex_unlock(a1 + 80);
       }
     }

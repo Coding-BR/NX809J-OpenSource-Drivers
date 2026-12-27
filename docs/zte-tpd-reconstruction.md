@@ -24,6 +24,8 @@
 
 6. **Transporte SPI.** A interface de 400 bytes agora contém os cinco callbacks e os valores iniciais do original. A inicialização lê as propriedades da árvore de dispositivos, configura SPI e libera recursos nas falhas. A leitura e a escrita usam a mesma rotina tipada de transferência. O tratamento de entradas inválidas e a liberação de recursos foram reforçados. O [registro do aparelho](../references/nx809j-zte-tpd/spi-device-tree.json) foi obtido por leitura de `spi19.0`.
 
+7. **TouchComm v1.** A leitura e a escrita agora passam o dispositivo, o buffer e o tamanho aos callbacks SPI. Os limites de leitura e escrita seguem as posições do módulo original. As chamadas de duplicação e despacho de relatórios usam assinaturas tipadas compatíveis com KCFI. Os ensaios abaixo cobrem mensagens simuladas e caminhos de erro.
+
 ### Testes e limitações
 
 | Ensaio ARM64 | Resultado | O que foi observado |
@@ -38,12 +40,16 @@
 | [Potência SPI](../validation/zte-tpd-spi-power.json) | 36/36 | Compara sequências de reguladores, GPIO e atrasos em serviços simulados. |
 | [Inicialização SPI](../validation/zte-tpd-spi-probe.json) | 10/10 | Só o candidato. Usa a árvore registrada, dados sintéticos e falhas de recursos. |
 | [Transferências SPI](../validation/zte-tpd-spi-transfer.json) | 48/48 | Compara mensagens, dados e retorno com sucesso e falhas simuladas de alocação e barramento. |
+| [Leitura v1](../validation/zte-tpd-v1-read.json) | 11/11 | Confere limites, erros e marcador com transporte simulado. |
+| [Escrita v1](../validation/zte-tpd-v1-write.json) | 180/180 | Compara fragmentação, CRC, interrupções, espera e falhas de escrita. |
+| [Mensagens v1](../validation/zte-tpd-v1-read-message.json) | 720/720 | Compara cabeçalhos, continuação, callbacks, leitura prevista, CRC e falhas de leitura. |
+| [Limites v1](../validation/zte-tpd-v1-limits.json) | 1.728/1.728 | Compara configuração de limites e valores de identificação. [Antes da correção](../validation/zte-tpd-v1-limits-before.json), 21 casos divergiam. |
 
-As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. Os 36 ensaios de potência e 48 de transferência também comparam os dois módulos em ARM64. Os 182 testes da bateria, 3 de filas e 10 de inicialização usam apenas o candidato. Os 13 critérios de layout são verificações estáticas dos ELF. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos usam duas versões anteriores distintas, identificadas por hash.
+As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. Os 36 ensaios de potência e 48 de transferência também comparam os dois módulos em ARM64. Os 182 testes da bateria, 3 de filas e 10 de inicialização usam apenas o candidato. Os 911 ensaios adicionais do TouchComm v1 e as 1.728 combinações de limites comparam os dois módulos com transporte simulado. Os 13 critérios de layout são verificações estáticas dos ELF. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos identificam versões anteriores por hash, incluindo a correção dos limites de transferência.
 
 ### O que ainda impede a instalação
 
-- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **467 diagnósticos em 75 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
+- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **466 diagnósticos em 75 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
 - Entre 353 nomes únicos compartilhados, 121 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
 - As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
 - A prioridade seguinte é conferir as declarações de funções e os tipos de ponteiros em `syna_cdev_ioctls`, `syna_tcm_v1_read_message`, `syna_dev_probe`, interrupções e leitura dos pacotes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
@@ -55,7 +61,7 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 | Arquivo / File | Diagnósticos / Diagnostics |
 |---|---:|
 | [syna_cdev_ioctls.c](../drivers/zte_tpd/syna_cdev_ioctls.c) | 42 |
-| [syna_tcm_v1_read_message.c](../drivers/zte_tpd/syna_tcm_v1_read_message.c) | 36 |
+| [syna_tcm_v1_read_message.c](../drivers/zte_tpd/syna_tcm_v1_read_message.c) | 35 |
 | [syna_dev_probe.c](../drivers/zte_tpd/syna_dev_probe.c) | 30 |
 | [syna_cdev_process_reports.c](../drivers/zte_tpd/syna_cdev_process_reports.c) | 19 |
 | [syna_tcm_read_flash_area.c](../drivers/zte_tpd/syna_tcm_read_flash_area.c) | 18 |
@@ -71,9 +77,11 @@ The old 3,664-byte allocation mixed two device layouts. The corrected 4,104-byte
 
 The new battery observer uses Linux power supply APIs for a balanced reference and notification cleanup. The marker tracks charging and full states for touch noise compensation. It does not change charging power. Three additional imported versions were checked against other device modules. The workqueue setup now handles allocation failure and teardown cancels pending work.
 
+TouchComm v1 reads and writes now pass the transport arguments. The read limits and callback types were corrected against the stock module. Another 911 emulated cases compare v1 reads, writes and message processing, including CRC, interrupt handling and simulated errors. The 1,728 transfer-limit cases also compare both modules. The earlier build differed in 21 cases.
+
 The first four suites compare both ARM64 modules in 499 cases. SPI tests compare 36 power sequences and 48 transfers, check 13 ELF layout criteria and run 10 candidate-only probe cases. Candidate-only suites also check 182 battery observer cases and three workqueue lifecycles. These are simulated checks. They cannot establish hardware latency, stability or compatibility. The diagnostic build uses a partial symbol table. BTF is unavailable and vermagic prefixes differ. Of 353 shared unique function names, 121 have equal raw bytes before relocation. This is not a completion percentage.
 
-The stricter build still reports **467 diagnostics in 75 files**. Next steps include fixing the ioctl dispatcher, packet parsing, device probe and IRQ handlers, placeholder data, concurrency and power transitions. SPI tests use mocked kernel services and do not establish hardware compatibility. Keep the original installed.
+The stricter build still reports **466 diagnostics in 75 files**. Next steps include fixing the ioctl dispatcher, packet parsing, device probe and IRQ handlers, placeholder data, concurrency and power transitions. SPI tests use mocked kernel services and do not establish hardware compatibility. Keep the original installed.
 
 ## Reprodução / Reproduction
 

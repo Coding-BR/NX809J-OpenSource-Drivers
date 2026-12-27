@@ -31,7 +31,7 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
   void *v30; // x22
   int v31; // w24
   __int64 v32; // x0
-  __int64 (*v33)(void); // x8
+  int (*v33)(struct tcm_hw_platform *, u8 *, u32);
   __int64 v34; // x0
   unsigned int v35; // w23
   unsigned int v36; // w9
@@ -113,7 +113,6 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
   char v112; // w8
   __int64 v113; // x22
   __int64 v114; // x9
-  void (*v115)(void); // x11
   __int64 v116; // x2
   char v117; // w8
   size_t v118; // x23
@@ -165,7 +164,6 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
   __int64 v164; // x8
   __int64 *v165; // x20
   __int64 v166; // x3
-  _DWORD *v167; // x9
   __int64 v168; // x2
   __int64 v169; // x1
   __int64 v170; // x2
@@ -329,7 +327,7 @@ LABEL_260:
     goto LABEL_261;
   }
 LABEL_29:
-  v19 = syna_tcm_v1_read(a1, v7, *(_QWORD *)(a1 + 576), *(unsigned int *)(a1 + 584));
+  v19 = syna_tcm_v1_read(tcm_dev, v7, tcm_dev->message_buf.data, tcm_dev->message_buf.buf_size);
   if ( (v19 & 0x80000000) != 0 )
   {
     v35 = v19;
@@ -391,11 +389,10 @@ LABEL_29:
             v32 = *(_QWORD *)(a1 + 72);
             if ( !v32 )
               goto LABEL_279;
-            v33 = *(__int64 (**)(void))(v32 + 32);
+            v33 = ((struct tcm_hw_platform *)v32)->read;
             if ( !v33 )
               break;
-            /* CFI check removed */
-            if ( (v33() & 0x80000000) != 0 )
+            if ( v33((struct tcm_hw_platform *)v32, (u8 *)v29, v24) < 0 )
               goto LABEL_280;
             if ( *(_BYTE *)(v29 + 1) )
             {
@@ -511,10 +508,10 @@ LABEL_157:
       mutex_lock(a1 + 592);
       v114 = a1 + 5080 + 16LL * *(unsigned __int8 *)(a1 + 509);
       ++*(_BYTE *)(a1 + 640);
-      v115 = *(void (**)(void))(v114 + 8);
-      if ( *((_DWORD *)v115 - 1) != -1617705974 )
-        __break(0x822Bu);
-      v115();
+      ((struct tcm_data_duplicator_slot *)v114)->callback(
+          *(u8 *)(a1 + 509), *(u8 **)(a1 + 576) + 4,
+          *(_DWORD *)(a1 + 512),
+          ((struct tcm_data_duplicator_slot *)v114)->callback_data);
       v116 = *(unsigned __int8 *)(a1 + 640);
       if ( (_DWORD)v116 == 1 )
       {
@@ -632,13 +629,11 @@ LABEL_253:
                     printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a1 + 320));
                   mutex_lock(a1 + 272);
                   v166 = *v165;
-                  v167 = (_DWORD *)v165[1];
                   v168 = *(unsigned int *)(a1 + 268);
                   v169 = *(_QWORD *)(a1 + 256);
                   ++*(_BYTE *)(a1 + 320);
-                  if ( *(v167 - 1) != -1617705974 )
-                    __break(0x8229u);
-                  ((void (__fastcall *)(_QWORD, __int64, __int64, __int64))v167)((unsigned int)v113, v169, v168, v166);
+                  ((struct tcm_report_dispatcher_slot *)v165)->callback(
+                      (u8)v113, (const u8 *)v169, v168, (void *)v166);
 LABEL_311:
                   v186 = *(unsigned __int8 *)(a1 + 320);
                   if ( (_DWORD)v186 == 1 )
@@ -1180,7 +1175,7 @@ LABEL_127:
         usleep_range_state(v88, v90, 2);
       }
     }
-    if ( (syna_tcm_v1_read(a1, v80, *(_QWORD *)(a1 + 720), *(unsigned int *)(a1 + 728)) & 0x80000000) != 0 )
+    if ( (syna_tcm_v1_read(tcm_dev, v80, (u8 *)*(_QWORD *)(a1 + 720), *(unsigned int *)(a1 + 728)) & 0x80000000) != 0 )
     {
       printk(unk_37206, "syna_tcm_v1_continued_read", v80);
     }

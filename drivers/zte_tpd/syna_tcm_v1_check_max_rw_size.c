@@ -23,7 +23,7 @@ int syna_tcm_v1_check_max_rw_size(struct tcm_dev *tcm)
     goto error;
   }
 
-  host_max_read_size = tcm->host_max_read_size;
+  host_max_read_size = tcm->host_max_write_size;
   OPTIMIZER_HIDE_VAR(identify_max_write_size);
   OPTIMIZER_HIDE_VAR(host_max_read_size);
   selected_read_size = identify_max_write_size < host_max_read_size
@@ -31,12 +31,12 @@ int syna_tcm_v1_check_max_rw_size(struct tcm_dev *tcm)
                            : host_max_read_size;
   if (host_max_read_size)
     identify_max_write_size = selected_read_size;
-  if (tcm->max_read_size != identify_max_write_size)
-    tcm->max_read_size = identify_max_write_size;
+  if (tcm->max_write_size != identify_max_write_size)
+    tcm->max_write_size = identify_max_write_size;
 
   if (host_max_read_size &&
-      tcm->max_write_size > tcm->host_max_write_size)
-    tcm->max_write_size = tcm->host_max_write_size;
+      tcm->max_read_size > tcm->host_max_read_size)
+    tcm->max_read_size = tcm->host_max_read_size;
   goto exit;
 
 error:

@@ -27,6 +27,7 @@ class Touch:
     functions = FUNCTIONS
     services = SERVICES
     extra_data = ()
+    extra_sections = ()
 
     def __init__(self, path):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
@@ -40,11 +41,11 @@ class Touch:
                 raise ValueError('Expected a little-endian AArch64 module')
             syms = elf.get_section_by_name('.symtab')
             bases = {}
-            for name, addr in [('.text', TEXT), ('.bss', BSS), ('.data', DATA), ('.rodata.str1.1', STRINGS)]:
+            for name, addr in [('.text', TEXT), ('.bss', BSS), ('.data', DATA), ('.rodata.str1.1', STRINGS), *self.extra_sections]:
                 section = elf.get_section_by_name(name)
                 bases[elf.get_section_index(name)] = addr
                 uc.mem_map(addr, (section['sh_size'] + 4095) & ~4095)
-                if addr in (DATA, STRINGS):
+                if addr in (DATA, STRINGS) or (name, addr) in self.extra_sections:
                     uc.mem_write(addr, section.data())
 
             def symbol(name):

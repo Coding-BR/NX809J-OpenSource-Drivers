@@ -68,3 +68,9 @@ A referência [Synaptics TouchComm do Google](https://android.googlesource.com/k
 A revisão [fe9383677e7a711ad540e080e11df876baa5f3f6](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/) contém versões do [protocolo v1](upstream-akita/syna_gtd/tcm/synaptics_touchcom_core_v1.c), [ioctl](upstream-akita/syna_gtd/syna_tcm2_cdev.c) e [SPI](upstream-akita/syna_gtd/syna_tcm2_platform_spi.c). Os arquivos são mantidos com seus avisos de licença e hashes no manifesto. Foram consultados para comparação. As diferenças de versão e de layout exigem validação contra o ELF do NX809J antes de adaptar qualquer rotina.
 
 The pinned Google Akita files are preserved with their license notices and hashes in the manifest. They were reviewed for comparison. Differences in protocol and layout require verification against the NX809J ELF before adapting routines.
+
+### Verificação do TouchComm v1 / TouchComm v1 verification
+
+O módulo original identificado em [device.json](device.json) forneceu os deslocamentos dos limites e os tipos dos callbacks. A [referência Google Akita](upstream-akita/syna_gtd/tcm/synaptics_touchcom_core_v1.c) foi consultada para interpretar o protocolo. As correções locais foram conferidas por comparação ARM64 com transporte simulado. Os [limites](../../validation/zte-tpd-v1-limits.json), a [leitura](../../validation/zte-tpd-v1-read.json), a [escrita](../../validation/zte-tpd-v1-write.json) e as [mensagens](../../validation/zte-tpd-v1-read-message.json) têm relatórios próprios.
+
+The stock module identified in [device.json](device.json) supplied the limit offsets and callback types. The Google Akita reference was reviewed to interpret the protocol. Local changes were compared with the stock ARM64 code using simulated transport. The linked reports cover limits, reads, writes and messages.
