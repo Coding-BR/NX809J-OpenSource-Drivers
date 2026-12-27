@@ -4,7 +4,7 @@
 
 ## Português
 
-**Candidato local assinado e testado.** A versão `coding-br-show-epoch-1` foi compilada para ARM64. Os cinco CRCs importados coincidem com os do original. O candidato ainda não foi instalado no smartphone.
+**Candidato local assinado e testado.** A versão `coding-br-show-epoch-1` foi compilada para ARM64. Os cinco CRCs importados coincidem com os do original. O boot e a identidade foram confirmados no smartphone. [Resultado físico](msm-show-epoch-device-trial.md).
 
 O driver registra callbacks de tracepoints de suspensão e retomada para imprimir contadores de época. A [referência pública GPL](../references/qcom-show-epoch/SOURCE.md) foi comparada com os símbolos, as mensagens e a inicialização do binário NX809J. Os IDs de tipo KCFI dos dois callbacks coincidem com os do original.
 
@@ -19,7 +19,7 @@ O driver registra callbacks de tracepoints de suspensão e retomada para imprimi
 
 O original não fornece saída de módulo. O candidato também permanece carregado após o registro. Se o primeiro registro falhar, a inicialização retorna o erro. Se o segundo falhar, o primeiro callback permanece ativo e a falha é registrada no log. A inicialização retorna sucesso nesse caso para manter o código do callback residente. Essa diferença exige conferir os logs antes de considerar ambos os hooks ativos.
 
-A compilação usou a árvore de diagnóstico preparada e um compilador diferente do fabricante. O build avisou sobre a ausência do `Module.symvers` completo e de `vmlinux` para BTF. O vermagic difere no release. Duas construções tiveram seções alocadas iguais, exceto o Build ID, e arquivos ELF completos diferentes. A equivalência física e o carregamento no aparelho continuam pendentes.
+A compilação usou a árvore de diagnóstico preparada e um compilador diferente do fabricante. O build avisou sobre a ausência do `Module.symvers` completo e de `vmlinux` para BTF. O vermagic difere no release. Duas construções tiveram seções alocadas iguais, exceto o Build ID, e arquivos ELF completos diferentes. O carregamento foi confirmado no aparelho. A equivalência física dos hooks continua pendente.
 
 ### Reprodução local
 
@@ -43,4 +43,4 @@ The local ARM64 candidate `coding-br-show-epoch-1` is signed and tested. All fiv
 
 The driver is permanent after registration, as is the stock module. A first registration failure returns an error. A second registration failure is logged and leaves the first callback resident, with initialization returning success to preserve its code. Check the logs before treating both hooks as active.
 
-The diagnostic build differs from the vendor build in compiler and release. The complete kernel symbol table and BTF input were unavailable. Two builds differed in ELF metadata and Build ID. The device has not been modified or tested with this candidate. Run the local build command above to reproduce the checks.
+The diagnostic build differs from the vendor build in compiler and release. The complete kernel symbol table and BTF input were unavailable. Two builds differed in ELF metadata and Build ID. Boot and loaded identity were verified on the device. Physical hook behavior remains unverified. See the [trial result](msm-show-epoch-device-trial.md#english). Run the local build command above to reproduce the checks.

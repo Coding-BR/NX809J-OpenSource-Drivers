@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**`msm_show_epoch` preparado localmente.** Cinco CRCs coincidentes, testes ARM64 simulados e assinatura Coding-BR verificada. Ainda não instalado. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Imagens de teste e recuperação](docs/msm-show-epoch-device-trial.md).
+**`msm_show_epoch` ativo no NX809J.** Boot e identidade Coding-BR confirmados. Os hooks de suspensão e retomada ainda precisam de observação. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Resultado físico](docs/msm-show-epoch-device-trial.md).
 
 **`boot_stats` ativo no NX809J.** Boot e identidade Coding-BR confirmados, com 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. A precisão dos KPIs físicos continua sem confirmação. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Resultado físico](docs/boot-stats-device-trial.md)
 
@@ -14,7 +14,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta de 27/12/2026 às 02:24 UTC confirmou 11 módulos Coding-BR ativos, 291 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 12 módulos Coding-BR ativos, 290 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -62,7 +62,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 11 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 12 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -70,7 +70,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The Coding-BR candidate is active on the NX809J after a verified boot. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial result](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
-**Latest NX809J trial** · [boot_stats is live](docs/boot-stats-device-trial.md) with the expected Coding-BR build ID. Boot passed, while physical KPI accuracy remains unverified.
+**Latest NX809J trial** · [msm_show_epoch is live](docs/msm-show-epoch-device-trial.md#english). Boot and identity passed. Physical hook behavior remains unverified.
+
+[boot_stats is live](docs/boot-stats-device-trial.md) with the expected Coding-BR build ID. Boot passed, while physical KPI accuracy remains unverified.
 
 **Earlier NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 
