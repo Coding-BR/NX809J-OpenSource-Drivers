@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Dois candidatos de áudio offline.** [q6_notifier_dlkm](docs/q6-notifier-dlkm-reconstruction.md) · [pinctrl_lpi_dlkm](docs/pinctrl-lpi-dlkm-reconstruction.md).
+
 **Novo candidato de áudio offline.** Comparações e assinatura verificadas. [audio_prm_dlkm](docs/audio-prm-dlkm-reconstruction.md).
 
 **Novo candidato GPR offline.** Comparações e assinatura verificadas. [gpr_dlkm](docs/gpr-dlkm-reconstruction.md).
@@ -129,6 +131,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Two offline audio candidates.** [q6_notifier_dlkm](docs/q6-notifier-dlkm-reconstruction.md#english) · [pinctrl_lpi_dlkm](docs/pinctrl-lpi-dlkm-reconstruction.md#english).
 
 **New offline audio candidate.** Comparisons and signature verified. [audio_prm_dlkm](docs/audio-prm-dlkm-reconstruction.md#english).
 

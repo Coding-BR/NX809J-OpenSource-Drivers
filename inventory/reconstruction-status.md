@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 43 |
+| 🟡 Comparação offline aprovada / offline match | 45 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 34 |
 | 🔴 Build exploratório falhou / exploratory build failed | 22 |
-| 🔎 Pista de fonte / source lead | 73 |
+| 🔎 Pista de fonte / source lead | 71 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -163,13 +163,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-qcom-qmp-combo.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `pinctrl-spmi-gpio.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
 | `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
-| `pinctrl_lpi_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |
 | `platform_mpam.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pmic-glink-debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `q6_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `q6_notifier_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `q6_notifier_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6_notifier_dlkm-candidate.json) |
 | `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
 | `qbt_handler.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qbt_handler-candidate.json) |
 | `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

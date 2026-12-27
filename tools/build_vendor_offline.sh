@@ -9,6 +9,8 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ pinctrl_lpi_dlkm) rel=audio-kernel/soc; config= ;;
+ q6_notifier_dlkm) rel=audio-kernel/dsp; config= ;;
  audio_prm_dlkm) rel=audio-kernel/dsp; config= ;;
  gpr_dlkm) rel=audio-kernel/ipc; config= ;;
  rmnet_wlan) rel=datarmnet-ext/wlan; config= ;;
@@ -63,6 +65,8 @@ dest.write_text("\n".join(line for line in source.read_text().splitlines()
 PY
 extra=()
 if [[ -n $config ]]; then extra+=("-D$config=1"); fi
+if [[ $driver == pinctrl_lpi_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1 -DCONFIG_PINCTRL_LPI=1 -DCONFIG_DIGITAL_CDC_RSC_MGR=1); fi
+if [[ $driver == q6_notifier_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_MSM_QDSP6_SSR=1 -DCONFIG_MSM_QDSP6_PDR=1 -DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_SND_EVENT=1); fi
 if [[ $driver == audio_prm_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1 -DCONFIG_AUDIO_PRM=1 -DCONFIG_AUDIO_PKT_ION=1 -DCONFIG_PINCTRL_LPI=1); fi
 if [[ $driver == gpr_dlkm ]]; then extra+=(-DCONFIG_MSM_QDSP6_NOTIFIER=1 -DCONFIG_SND_EVENT=1); fi
 if [[ $driver == rmnet_shs ]]; then extra+=(-DCONFIG_SCHED_WALT=1); fi
