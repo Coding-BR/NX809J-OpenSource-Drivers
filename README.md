@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Novo candidato de áudio offline.** Comparações e assinatura verificadas. [audio_prm_dlkm](docs/audio-prm-dlkm-reconstruction.md).
+
 **Novo candidato GPR offline.** Comparações e assinatura verificadas. [gpr_dlkm](docs/gpr-dlkm-reconstruction.md).
 
 **Dois candidatos RMNET offline.** Comparações e assinaturas verificadas. [rmnet_wlan](docs/rmnet-wlan-reconstruction.md) ·  [rmnet_shs](docs/rmnet-shs-reconstruction.md).
@@ -127,6 +129,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline audio candidate.** Comparisons and signature verified. [audio_prm_dlkm](docs/audio-prm-dlkm-reconstruction.md#english).
 
 **New offline GPR candidate.** Comparisons and signature verified. [gpr_dlkm](docs/gpr-dlkm-reconstruction.md#english).
 
