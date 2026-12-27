@@ -1,0 +1,19 @@
+--- a/mhi_uci.c
++++ b/mhi_uci.c
+@@ -16,7 +16,8 @@
+ #include <linux/types.h>
+ #include <linux/wait.h>
+ #include <linux/uaccess.h>
+-#include <linux/mhi.h>
++#include <linux/mod_devicetable.h>
++#include "mhi-target.h"
+ #include <linux/mhi_misc.h>
+ 
+ #define MHI_UCI_DRIVER_NAME "mhi_uci"
+@@ -823,3 +824,6 @@
+ MODULE_LICENSE("GPL");
+ MODULE_ALIAS("MHI_UCI");
+ MODULE_DESCRIPTION("MHI UCI Driver");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-mhi-dev-uci");

@@ -1,0 +1,588 @@
+{
+  "stock_sha256": "ca615ea688910694836e179e36e9fde7a32bdf4ee433b21a2405429f681d947b",
+  "candidate_sha256": "690cf94420c90e2f81a6f1bc8db2dca5eed4a36dec16daa023f00aa2525d70e5",
+  "match": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case": "get",
+      "match": true,
+      "stock": {
+        "return": 18,
+        "tiocm": 18,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 18,
+        "tiocm": 18,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "disabled",
+      "match": true,
+      "stock": {
+        "return": -515,
+        "tiocm": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -515,
+        "tiocm": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "ioctl_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "tiocm": 53,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mhi_device_ioctl",
+            true,
+            4660,
+            22136
+          ],
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "tiocm": 53,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mhi_device_ioctl",
+            true,
+            4660,
+            22136
+          ],
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "ioctl_error",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "tiocm": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mhi_device_ioctl",
+            true,
+            4660,
+            22136
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "tiocm": 0,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mhi_device_ioctl",
+            true,
+            4660,
+            22136
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_disabled",
+      "match": true,
+      "stock": {
+        "return": 8,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 8,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_empty",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_read",
+      "match": true,
+      "stock": {
+        "return": 65,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 65,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_priority",
+      "match": true,
+      "stock": {
+        "return": 2,
+        "tiocm": 18,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 2,
+        "tiocm": 18,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_write",
+      "match": true,
+      "stock": {
+        "return": 260,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 260,
+        "tiocm": 0,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "poll_all",
+      "match": true,
+      "stock": {
+        "return": 327,
+        "tiocm": 18,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 327,
+        "tiocm": 18,
+        "events": [
+          [
+            "_raw_spin_lock_bh",
+            232
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            232
+          ],
+          [
+            "_raw_spin_lock_bh",
+            120
+          ],
+          [
+            "mhi_get_free_desc_count",
+            true,
+            1
+          ],
+          [
+            "_raw_spin_unlock_bh",
+            120
+          ]
+        ]
+      }
+    },
+    {
+      "case": "status_dtr",
+      "match": true,
+      "stock": {
+        "return": null,
+        "tiocm": 53,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            232
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            232
+          ],
+          [
+            "__wake_up",
+            208,
+            3,
+            1
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "tiocm": 53,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            232
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            232
+          ],
+          [
+            "__wake_up",
+            208,
+            3,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "case": "status_other",
+      "match": true,
+      "stock": {
+        "return": null,
+        "tiocm": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": null,
+        "tiocm": 0,
+        "events": []
+      }
+    }
+  ]
+}

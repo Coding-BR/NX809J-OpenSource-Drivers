@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato MHI UCI offline.** [mhi_dev_uci](docs/mhi-dev-uci-reconstruction.md) coincide em 15/15 funções e 52/52 CRCs. Doze cenários simulados passaram. Nada foi instalado.
+
 **Novo candidato QRTR offline.** [qrtr-mhi](docs/qrtr-mhi-reconstruction.md) coincide em 9/9 funções e 25/25 CRCs. Treze cenários simulados passaram. Nada foi instalado.
 
 **Novo candidato ADC offline.** [qti-glink-adc](docs/qti-glink-adc-reconstruction.md) coincide em 8/8 funções e 22/22 CRCs. Quatorze cenários simulados passaram. Nada foi instalado.
@@ -309,6 +311,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline MHI UCI candidate.** [mhi_dev_uci](docs/mhi-dev-uci-reconstruction.md#english) matches 15/15 functions and 52/52 CRCs. Twelve simulated cases passed. Nothing was installed.
 
 **New offline QRTR candidate.** [qrtr-mhi](docs/qrtr-mhi-reconstruction.md#english) matches 9/9 functions and 25/25 import CRCs. Thirteen simulated cases passed. Nothing was installed.
 
