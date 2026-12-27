@@ -4,7 +4,15 @@
 
 ## Português
 
-**Preparação local concluída. O candidato ainda não foi instalado no NX809J.** A verificação por USB encontrou o original ativo, com dois dependentes, no slot A. O aparelho iniciou com SELinux enforcing. A bateria estava cheia e saudável na leitura. O [registro prévio](../validation/zte-power-supply-trial-preflight.json) contém os dados observados.
+**Ensaio físico concluído com boot e identidade do candidato validados.** O Coding-BR está ativo no slot A. O [resultado pós-boot](../validation/zte-power-supply-device-result.json) registra os identificadores, as três leituras e os limites. Antes da gravação, o original estava ativo com dois dependentes. O [registro prévio](../validation/zte-power-supply-trial-preflight.json) contém os dados observados.
+
+### Resultado no aparelho
+
+Com autorização, reiniciamos no TWRP, verificamos os hashes e a ausência de montagens dos alvos, gravamos `vendor_dlkm_a` e `vbmeta_a` e conferimos os dois hashes. O Android iniciou com SELinux enforcing. Não foi necessária restauração.
+
+O Build ID carregado `8b9ad415024d779db8bcd9468b3abc722daa34fb` coincide com o candidato. O módulo expôs `coding-br-power-supply-1` e srcversion `86E115CBCA65EC9F738A80D`. Os dependentes `qti_battery_charger` e `zte_charger_policy` estavam presentes, assim como `zte_battery` e `zte_usb`. O verificador de leitura passou e não encontrou marcadores de erro relacionados nos logs consultados.
+
+Nas três leituras, a bateria estava em 100%, saúde Good, temperatura de 35 °C, estado Charging e corrente informada de 0. A carga efetiva, as transições de carga, suspensão, retomada e estabilidade prolongada continuam sem comprovação.
 
 ### Correções e verificações
 
@@ -43,8 +51,8 @@ O verificador foi executado no aparelho antes da instalação e identificou corr
 
 ## English
 
-**Local preparation is complete. The candidate is not installed on the NX809J.** The test and recovery image pairs are under `.build/zte-power-supply-trial-images/`. Both builds were byte-identical, and the recovery pair matches the active partitions read over USB. The [image report](../validation/zte-power-supply-trial-images.json) records the hashes.
+**The physical boot and module identity checks passed. The Coding-BR candidate is active on slot A.** The [post-boot report](../validation/zte-power-supply-device-result.json) records the matching build ID, two live consumers, and three battery readings. The test and recovery image pairs are under `.build/zte-power-supply-trial-images/`. Both builds were byte-identical, and the recovery pair matches the active partitions read over USB. The [image report](../validation/zte-power-supply-trial-images.json) records the hashes.
 
 The candidate passed 28 export CRC checks and 20 simulated ARM64 cycles. The CMS signature was verified locally. Kernel trust and physical charging behavior remain unverified. The device has two live consumers of the original provider.
 
-A physical trial requires specific authorization to write `vendor_dlkm_a` and `vbmeta_a`, reboot and restore the previous pair if needed. Revalidate TWRP access, slot, mappings, sizes, unmounted partitions and hashes before any write. Verify both test hashes before boot. After boot, run the read-only probe above, observe charging and check logs. Restore the verified previous pair if boot or functionality fails.
+The authorized trial wrote `vendor_dlkm_a` and `vbmeta_a`, reboot after revalidating TWRP access, slot, mappings, sizes, unmounted partitions and hashes. Both hashes were verified before boot. No rollback was needed. Battery was already full and current_now read zero. Charging transitions, suspend/resume, thermal behavior and long-term operation remain unverified.

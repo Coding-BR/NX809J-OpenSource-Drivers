@@ -1,0 +1,74 @@
+{
+  "observed_utc": "2026-12-27T01:56:49.944031+00:00",
+  "read_only_postboot": true,
+  "candidate_build_id": "8b9ad415024d779db8bcd9468b3abc722daa34fb",
+  "loaded_build_id": "8b9ad415024d779db8bcd9468b3abc722daa34fb",
+  "srcversion": "86E115CBCA65EC9F738A80D",
+  "samples": [
+    {
+      "state": "live",
+      "version": "coding-br-power-supply-1",
+      "srcversion": "86E115CBCA65EC9F738A80D",
+      "holders": "qti_battery_charger,zte_charger_policy,",
+      "supplies": "zte_battery,zte_usb,",
+      "battery.status": "Charging",
+      "battery.capacity": "100",
+      "battery.health": "Good",
+      "battery.temp": "350",
+      "battery.voltage_now": "4419000",
+      "battery.current_now": "0"
+    },
+    {
+      "state": "live",
+      "version": "coding-br-power-supply-1",
+      "srcversion": "86E115CBCA65EC9F738A80D",
+      "holders": "qti_battery_charger,zte_charger_policy,",
+      "supplies": "zte_battery,zte_usb,",
+      "battery.status": "Charging",
+      "battery.capacity": "100",
+      "battery.health": "Good",
+      "battery.temp": "350",
+      "battery.voltage_now": "4419000",
+      "battery.current_now": "0"
+    },
+    {
+      "state": "live",
+      "version": "coding-br-power-supply-1",
+      "srcversion": "86E115CBCA65EC9F738A80D",
+      "holders": "qti_battery_charger,zte_charger_policy,",
+      "supplies": "zte_battery,zte_usb,",
+      "battery.status": "Charging",
+      "battery.capacity": "100",
+      "battery.health": "Good",
+      "battery.temp": "350",
+      "battery.voltage_now": "4419000",
+      "battery.current_now": "0"
+    }
+  ],
+  "relevant_error_markers": [],
+  "status": "PASS_BOOT_AND_IDENTITY",
+  "device_writes": true,
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "slot": "_a",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "verified_partition_sha256": {
+    "vbmeta.img": "8780c763f9b81ecf44f1ffee0d24e7a851d7f92cb15fd40492d7c7df65e07103",
+    "vendor_dlkm.img": "c7bc6b853725231bdf4b91b1fc1a5b4f7a0a779600bf16b125230d313ad625b8"
+  },
+  "recovery_sha256": {
+    "vbmeta.img": "d57528d121da3ae805ab18a9b865a49b7d824bc96b55968b28060407cc305434",
+    "vendor_dlkm.img": "c83d6132e7c298fd820785393b85eca510ffaf39819bee6d43472ed9b7b676c5"
+  },
+  "recovery_verified_before_write": true,
+  "reboot_completed": true,
+  "rollback_required": false,
+  "postboot_probe": "PASS",
+  "limitations": [
+    "Battery was already at 100%; reported current_now was 0 in all three samples.",
+    "Charging transitions, suspend/resume, thermal behavior and long-term operation remain unverified.",
+    "Local CMS verification does not establish trust in the signing key."
+  ]
+}

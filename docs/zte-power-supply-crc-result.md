@@ -4,7 +4,7 @@
 
 ## Português
 
-**O candidato Coding-BR reproduziu os 28 CRCs exportados pelo original. O NX809J continua usando o módulo original.** A [coleta de 27 de dezembro de 2026, 01:22 UTC](../validation/zte-power-supply-device-recheck.json) foi feita em modo de leitura. Os Build IDs dos três módulos carregados coincidiram com os arquivos lidos. Os valores vieram dos arquivos ELF em `vendor_dlkm`. O kernel expôs os 28 nomes de símbolos, sem leitura dos valores diretamente da memória.
+**O candidato Coding-BR reproduziu os 28 CRCs exportados e foi carregado no NX809J.** Consulte o [resultado físico](zte-power-supply-device-trial.md). A [coleta de 27 de dezembro de 2026, 01:22 UTC](../validation/zte-power-supply-device-recheck.json) foi feita em modo de leitura. Os Build IDs dos três módulos carregados coincidiram com os arquivos lidos. Os valores vieram dos arquivos ELF em `vendor_dlkm`. O kernel expôs os 28 nomes de símbolos, sem leitura dos valores diretamente da memória.
 
 ### Como os CRCs foram recuperados
 
@@ -51,17 +51,17 @@ A [auditoria de 305 arquivos](../validation/zte-power-supply-abi-complete.json) 
 
 O [teste ARM64 em QEMU](../tests/kernel/zte_power_supply/) passou em 10 ciclos no kernel mínimo e 10 com CFI e MODVERSIONS. Verificou registro, permissões, leitura, escrita, rejeição de valores, notificações, busca, remoção imediata e descarga dos módulos. A simulação usa bateria e USB em memória. O callback USB simulado rejeita a escrita em `usb_suspend` mesmo com modo 0644. Nenhuma escrita em atributos do aparelho foi realizada. O [relatório do QEMU](../validation/zte-power-supply-qemu.json) identifica os artefatos. O módulo foi recompilado para cada kernel virtual, com verificações de layout exclusivas do NX809J desativadas apenas no convidado. O convidado com versões usa genksyms.
 
-### Antes de um teste físico
+### Preparação e limites do teste físico
 
-O candidato tem autor Coding-BR e versão `coding-br-power-supply-1` nos metadados. Recebeu assinatura CMS local com o certificado Coding-BR do projeto. Consulte o [ensaio preparado](zte-power-supply-device-trial.md). O original tem `vermagic` iniciado por `6.12.23-maybe-dirty-4k`, enquanto o candidato usa o release observado no aparelho. A árvore preparada registra Clang 18 e o módulo foi compilado com Clang 19 do Android. O build não tinha o `Module.symvers` completo do kernel nem o `vmlinux` necessário para incorporar BTF. O BTF separado usado na análise foi gerado com pahole.
+O candidato tem autor Coding-BR e versão `coding-br-power-supply-1` nos metadados. Recebeu assinatura CMS local com o certificado Coding-BR do projeto. Consulte o [ensaio realizado](zte-power-supply-device-trial.md). O original tem `vermagic` iniciado por `6.12.23-maybe-dirty-4k`, enquanto o candidato usa o release observado no aparelho. A árvore preparada registra Clang 18 e o módulo foi compilado com Clang 19 do Android. O build não tinha o `Module.symvers` completo do kernel nem o `vmlinux` necessário para incorporar BTF. O BTF separado usado na análise foi gerado com pahole.
 
-Antes de qualquer troca, revisar as diferenças de registro, tabelas de bateria, notificações e referências, confirmar os artefatos e a política de carregamento do kernel e preparar a recuperação. Carga física, temperatura, suspensão, retomada e funcionamento prolongado continuam sem validação do candidato. Nenhuma partição ou módulo do telefone foi alterado nesta etapa.
+O boot e a identidade do candidato foram validados após a troca autorizada. A bateria estava cheia, com corrente informada de zero. Transições reais de carga, suspensão, retomada, temperatura sob carga e funcionamento prolongado continuam sem validação. Consulte o [resultado pós-boot](../validation/zte-power-supply-device-result.json).
 
 ## English
 
-The [candidate](../variants/u30-reference/zte_power_supply/) matches all 28 export CRCs and all six versions requested by the two consumers. The stock provider remains live. The thermal header restored 19 matches. Restoring the public parameter name `psy` in the phandle array function resolved the last mismatch. No export CRC was overridden. The separate NX769J reference build produced the same 559 type records and 28 expansions. The kernel BTF check matched 299 shared layouts and could not compare five private types.
+The [candidate](../variants/u30-reference/zte_power_supply/) matches all 28 export CRCs and all six versions requested by the two consumers. The Coding-BR provider is live after the [physical trial](zte-power-supply-device-trial.md#english). The thermal header restored 19 matches. Restoring the public parameter name `psy` in the phandle array function resolved the last mismatch. No export CRC was overridden. The separate NX769J reference build produced the same 559 type records and 28 expansions. The kernel BTF check matched 299 shared layouts and could not compare five private types.
 
-The host tests and both ARM64 QEMU runs passed. Ten cycles per guest exercised simulated USB and battery callbacks, sysfs permissions, events and removal. The guest binaries differ from the diagnostic Android build. Imported symbol versions depend on the diagnostic inputs. The candidate has a locally verified CMS signature, its vermagic differs from stock and 22 of 47 function bodies differ in the raw byte comparison. Physical charging, suspend/resume, thermal behavior and loader acceptance remain unverified. No device changes were made.
+The host tests and both ARM64 QEMU runs passed. Ten cycles per guest exercised simulated USB and battery callbacks, sysfs permissions, events and removal. The guest binaries differ from the diagnostic Android build. Imported symbol versions depend on the diagnostic inputs. The candidate has a locally verified CMS signature, its vermagic differs from stock and 22 of 47 function bodies differ in the raw byte comparison. The authorized boot and module identity checks passed. Charging transitions, suspend/resume, thermal behavior under load and long-term operation remain unverified.
 
 ## Reproduction
 

@@ -6,7 +6,7 @@ Este registro reúne as fontes utilizadas para investigar o módulo do NX809J, o
 
 ## English summary
 
-The pinned U30 Air GPL source is a reference, not the NX809J source. The stock NX809J ELF and device observations are the primary evidence for this target. The search inventory lists all 99 default-branch header checks, including negative results. The [current candidate](zte-power-supply-crc-result.md#english) matches all 28 CRCs and passed isolated ARM64 tests. The stock driver remains active. See the linked reports and reproducibility instructions below.
+The pinned U30 Air GPL source is a reference, not the NX809J source. The stock NX809J ELF and device observations are the primary evidence for this target. The search inventory lists all 99 default-branch header checks, including negative results. The [current candidate](zte-power-supply-crc-result.md#english) matches all 28 CRCs and passed isolated ARM64 tests. The stock binary was collected before the [successful candidate boot](zte-power-supply-device-trial.md#english). See the linked reports and reproducibility instructions below.
 
 ## Origem dos arquivos usados nesta etapa
 
@@ -51,7 +51,7 @@ Os três arquivos do U30 Air foram obtidos do [repositório Enceka na revisão f
 - Os CRCs e identificadores do original e dos consumidores estão na [coleta inicial](../validation/zte-power-supply-device-crcs.json) e na [verificação posterior](../validation/zte-power-supply-device-recheck.json). O [procedimento de coleta](zte-power-supply-device-crcs.md) explica a origem dos dados.
 - O BTF bruto veio de `/sys/kernel/btf/vmlinux` no aparelho e ficou em `.build/zte-power-supply-upstream/device-vmlinux.btf`. A [comparação BTF](../validation/zte-power-supply-btf.json) é publicada, sem o arquivo bruto.
 - A árvore de kernel usada na compilação diagnóstica foi preparada separadamente em `/tmp/nx809j-full-build.4aQEXq/kernel`, a partir do projeto local do NX809J. Os arquivos de saída ficaram em `/tmp/nx809j-full-build.4aQEXq/build`. Esses caminhos são específicos da máquina e podem deixar de existir após limpeza de temporários.
-- Os [CRCs da compilação](../validation/zte-power-supply-abi-complete.json), a [comparação com NX769J](../validation/zte-power-supply-nx769j.json), o [rastreamento DWARF](../validation/zte-power-supply-type-trace.json) e os [testes QEMU](../validation/zte-power-supply-qemu.json) são resultados gerados localmente. O módulo candidato não foi instalado no aparelho nesta etapa.
+- Os [CRCs da compilação](../validation/zte-power-supply-abi-complete.json), a [comparação com NX769J](../validation/zte-power-supply-nx769j.json), o [rastreamento DWARF](../validation/zte-power-supply-type-trace.json) e os [testes QEMU](../validation/zte-power-supply-qemu.json) são resultados gerados localmente. A instalação posterior está registrada no [ensaio físico](zte-power-supply-device-trial.md).
 
 ### English file provenance
 

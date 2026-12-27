@@ -71,6 +71,22 @@ class PowerSupplyEvidence(unittest.TestCase):
         self.assertIn("STRUCT zte_power_supply", btf["absent_in_device_vmlinux"])
         self.assertTrue(btf["passed_shared_layout_check"])
 
+    def test_physical_trial_identity(self):
+        result = read("device-result")
+        images = read("trial-images")
+        self.assertEqual(result["status"], "PASS_BOOT_AND_IDENTITY")
+        self.assertEqual(result["candidate_build_id"], result["loaded_build_id"])
+        self.assertEqual(result["verified_partition_sha256"], images["test_sha256"])
+        self.assertEqual(result["recovery_sha256"], images["recovery_sha256"])
+        self.assertTrue(result["reboot_completed"])
+        self.assertFalse(result["rollback_required"])
+        self.assertEqual(result["relevant_error_markers"], [])
+        self.assertEqual(len(result["samples"]), 3)
+        for sample in result["samples"]:
+            self.assertEqual(sample["state"], "live")
+            self.assertEqual(sample["version"], "coding-br-power-supply-1")
+            self.assertEqual(sample["srcversion"], result["srcversion"])
+
     def test_guest_and_diagnostic_sources(self):
         qemu = read("qemu")
         self.assertEqual(set(qemu["runs"]), {"minimal", "cfi_modversions"})
