@@ -1,0 +1,48 @@
+{
+  "limitation": "Matching candidate CRCs were supplied to modpost. This is not independent proof of kernel ABI or functional equivalence. module_layout is included in the 28 entries.",
+  "method": "Build supplied the existing diagnostic provider table via KBUILD_EXTRA_SYMBOLS. The prior device table independently contains the same entries; tools/imem_diagnostic_symvers.py collects version entries from local .ko files.",
+  "stock_entries": {
+    "__kmalloc_large_noprof": "0x27865ec7",
+    "__msecs_to_jiffies": "0x7162a662",
+    "__mutex_init": "0x81d49dc6",
+    "__stack_chk_fail": "0xd272d446",
+    "_dev_warn": "0x6b10178d",
+    "add_timer": "0x3413379a",
+    "hrtimer_cancel": "0xf42c304c",
+    "hrtimer_forward": "0x4ef7e12b",
+    "hrtimer_init": "0x80684a2f",
+    "hrtimer_start_range_ns": "0xafb2b6c9",
+    "init_timer_key": "0x534026f3",
+    "jiffies": "0xf2a4b08a",
+    "kfree": "0x31359e90",
+    "kstrtoint": "0x8a4521ee",
+    "led_get_default_pattern": "0x83d4c797",
+    "led_set_brightness": "0x3df26814",
+    "led_trigger_register": "0x5909579c",
+    "led_trigger_unregister": "0x122283ca",
+    "mem_alloc_profiling_key": "0x8ee1928d",
+    "mod_timer": "0x03dbf6a5",
+    "module_layout": "0xe976b219",
+    "mutex_lock": "0x995658e3",
+    "mutex_unlock": "0x995658e3",
+    "scnprintf": "0xf4386284",
+    "sscanf": "0xf5197fd4",
+    "sysfs_emit": "0x69b7acda",
+    "timer_delete_sync": "0x5f54576f",
+    "timer_shutdown_sync": "0x5f54576f"
+  },
+  "tables": {
+    "build_input": {
+      "local_path": ".build/reboot-mode-final-v2/providers.symvers",
+      "matching_stock_entries": 28,
+      "sha256": "4a76ca9e825933afad956ac4247505aa016a7a1046bcae0b3234373dabe76266",
+      "total_stock_entries": 28
+    },
+    "prior_device_table": {
+      "local_path": ".build/imem-audit/device.symvers",
+      "matching_stock_entries": 28,
+      "sha256": "31d37ce7cd940356298063093bbac986e13b69f9d6af0dfb322bcc97dafe1416",
+      "total_stock_entries": 28
+    }
+  }
+}
