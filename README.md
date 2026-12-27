@@ -150,6 +150,8 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
+**CoreSight com correspondência offline.** [Replicator e funnel](docs/coresight-pm-reconstruction.md) coincidem em 19/19 e 22/22 funções, respectivamente. As dependências foram conferidas. Nada foi instalado.
+
 **GPIO com correspondência offline.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-reconstruction.md) coincide em 31/31 funções e 41 CRCs. Nada foi instalado.
 
 **Estatísticas CPUSS com correspondência offline.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md) coincide em 17/17 funções, 22 CRCs e dependência de telemetria. Nada foi instalado.
@@ -387,6 +389,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
+
+**CoreSight offline runtime match.** [Replicator and funnel](docs/coresight-pm-reconstruction.md#english) match 19/19 and 22/22 functions respectively. Dependencies were checked. Nothing was installed.
 
 **GPIO offline runtime match.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-reconstruction.md#english) matches 31/31 functions and 41 CRCs. Nothing was installed.
 

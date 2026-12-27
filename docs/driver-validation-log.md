@@ -4,6 +4,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `coresight-replicator` | 🟡 Offline, 19/19 funções, 54/54 CRCs / Offline | [Fontes](../references/nx809j-coresight-pm/SOURCE.md) · [Código](../drivers/coresight_pm/) | [Auditoria](coresight-pm-reconstruction.md) |
+| `coresight-funnel` | 🟡 Offline, 22/22 funções, 59/59 CRCs / Offline | [Fontes](../references/nx809j-coresight-pm/SOURCE.md) · [Código](../drivers/coresight_pm/) | [Auditoria](coresight-pm-reconstruction.md) |
 | `pinctrl-spmi-gpio` | 🟡 Offline, 31/31 funções, 41/41 CRCs / Offline | [Fontes](../references/nx809j-pinctrl-spmi-gpio/SOURCE.md) · [Código](../drivers/pinctrl_spmi_gpio/) | [Auditoria](pinctrl-spmi-gpio-reconstruction.md) |
 | `qcom_cpuss_sleep_stats_v4` | 🟡 Offline, 17/17 funções, 22/22 CRCs / Offline | [Fontes](../references/nx809j-qcom-cpuss-sleep-stats-v4/SOURCE.md) · [Código](../drivers/qcom_cpuss_sleep_stats_v4/) | [Auditoria](qcom-cpuss-sleep-stats-v4-reconstruction.md) |
 | `qcom-vadc-common` | 🟡 Offline, 33/33 funções, 11/11 exportações / Offline | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Auditoria](qcom-vadc-common-reconstruction.md) |
