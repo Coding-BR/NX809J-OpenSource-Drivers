@@ -39,6 +39,8 @@ As [fontes do fornecedor revisadas](../references/nx809j-vendor-review/sources.j
 
 O [levantamento de builds do kernel](../references/nx809j-common-build-review/sources.json) registra dez tentativas locais e as diferenças de versões e funções. O mapeador foi ajustado pela tabela ELF. O módulo de mensagens contém dados exportados e nenhuma função própria. / The [kernel build review](../references/nx809j-common-build-review/sources.json) records ten local attempts and their version and function differences. The mapper table was adapted from the original ELF. The messages module contains exported data and no functions of its own.
 
+A [pesquisa adicional de versões](../references/nx809j-common-history-review/SOURCE.md) registrou 28 builds de sete módulos. Nenhum atingiu correspondência completa de funções e CRCs. / The [additional version review](../references/nx809j-common-history-review/SOURCE.md) recorded 28 builds of seven modules. None matched all functions and CRCs.
+
 ### Próximas etapas
 
 Priorizar fontes que correspondam aos símbolos e CRCs de cada original. Para diferenças de configuração, reconstruir o ambiente de compilação. Para funções adicionais do fabricante, procurar revisões e árvores compatíveis e revisar o binário. Registrar cada diferença ainda sem explicação. Qualquer ensaio físico exige autorização específica.
