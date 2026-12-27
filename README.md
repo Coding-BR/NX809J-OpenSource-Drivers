@@ -150,6 +150,8 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
+**PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
+
 **Novo candidato SMP2P offline.** `smp2p_sleepstate` coincide em 4/4 funções e 16/16 CRCs de importação. Os 4/4 CRCs SMEM dos provedores foram reproduzidos. O contrato de memória com o firmware exige revisão. Nada foi instalado. [Auditoria](docs/smp2p-sleepstate-reconstruction.md).
 
 **Novo candidato QRTR offline.** `qrtr-smd` coincide em 6/6 funções e 23/23 CRCs de importação. Três CRCs do provedor continuam em revisão. Nada foi instalado. [Auditoria](docs/qrtr-smd-reconstruction.md).
@@ -377,6 +379,8 @@ python3 lab-app/client.py sample both --seconds 8
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
+
+**USB/DP PHY reconstruction in progress.** [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md#english) matches 61/61 import CRCs and 117 USB entries and passed 1,821 emulated scenarios. DisplayPort, power and other paths remain under review. Nothing was installed.
 
 **New offline SMP2P candidate.** `smp2p_sleepstate` matches 4/4 functions and 16/16 import CRCs. All four SMEM provider CRCs were reproduced. The remote firmware memory contract still needs review. Nothing was installed. [Audit](docs/smp2p-sleepstate-reconstruction.md#english).
 

@@ -12,8 +12,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 110 |
 | 🟠 ABI pendente / ABI review | 6 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 36 |
-| 🔴 Build exploratório falhou / exploratory build failed | 60 |
+| 🟠 Build exploratório divergente / exploratory build differs | 37 |
+| 🔴 Build exploratório falhou / exploratory build failed | 59 |
 | 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -160,7 +160,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-qcom-emu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-emu-candidate.json) |
 | `phy-qcom-eusb2-repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-eusb2-repeater-candidate.json) |
 | `phy-qcom-m31-eusb2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `phy-qcom-qmp-combo.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `phy-qcom-qmp-combo.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/phy-qcom-qmp-combo-trial.json) |
 | `pinctrl-spmi-gpio.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
 | `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
 | `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |

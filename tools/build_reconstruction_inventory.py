@@ -124,9 +124,15 @@ def main():
                      "OFFLINE_SCOPED_MATCH": "scoped_review"}[audit_state]
         if key in live:
             state, evidence = "device_coding_br_live", "inventory/device-status.md"
+        source_lead = leads.get(key, legacy_names.get(key, tree_names.get(key, "")))
+        trial = trials.get(key, legacy_trials.get(key, {}).get("status", ""))
+        if item["sha256"] in trial_reports:
+            report = read_json(ROOT / trial_reports[item["sha256"]])
+            if report.get("reconstruction_stage") == "PARTIAL":
+                trial = "built_partial"
+                source_lead = report.get("source_url", source_lead)
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
-                     "source_lead": leads.get(key, legacy_names.get(key, tree_names.get(key, ""))),
-                     "trial": trials.get(key, legacy_trials.get(key, {}).get("status", ""))})
+                     "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
     with target.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
