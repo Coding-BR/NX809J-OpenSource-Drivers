@@ -1,0 +1,848 @@
+{
+  "stock_sha256": "614176185f2363dae9064fba6af478d5a61658cd09c430ae5c1cbb4837ee0b87",
+  "candidate_sha256": "9dbe5a30c138d6265d5f943779791f325a55e71856c69d07ae30f093d3dd6bae",
+  "match": true,
+  "case_count": 17,
+  "cases": [
+    {
+      "case": "no_device",
+      "match": true,
+      "stock": {
+        "return": -19,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmecom: [%s][%d]:%s: tmecom dev is NULL\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -19,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmecom: [%s][%d]:%s: tmecom dev is NULL\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "no_request",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "empty_request",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "large_request",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid reqbuf or reqsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "no_response",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "no_size",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "large_response",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 1025,
+        "response": "0000000000000000",
+        "log_size": 1025,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 1025,
+        "response": "0000000000000000",
+        "log_size": 1025,
+        "events": [
+          [
+            "_dev_err",
+            "invalid respbuf or respsize\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "send_error",
+      "match": true,
+      "stock": {
+        "return": -11,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_err",
+            "failed to send qmp message\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -11,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_err",
+            "failed to send qmp message\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "timeout",
+      "match": true,
+      "stock": {
+        "return": -110,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "init_wait_entry"
+          ],
+          [
+            "prepare_to_wait_event"
+          ],
+          [
+            "schedule_timeout"
+          ],
+          [
+            "prepare_to_wait_event"
+          ],
+          [
+            "finish_wait"
+          ],
+          [
+            "_dev_err",
+            "request timed out\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -110,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "init_wait_entry"
+          ],
+          [
+            "prepare_to_wait_event"
+          ],
+          [
+            "schedule_timeout"
+          ],
+          [
+            "prepare_to_wait_event"
+          ],
+          [
+            "finish_wait"
+          ],
+          [
+            "_dev_err",
+            "request timed out\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "bad_packet",
+      "match": true,
+      "stock": {
+        "return": -71,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "_dev_err",
+            "invalid pkt.size received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -71,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "_dev_err",
+            "invalid pkt.size received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "success",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response_size": 8,
+        "response": "7265706c79313233",
+        "log_size": 8,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "response_size": 8,
+        "response": "7265706c79313233",
+        "log_size": 8,
+        "events": [
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            16
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_no_buffer",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Invalid input parameters\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Invalid input parameters\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_no_size",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Invalid input parameters\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Invalid input parameters\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_success",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "response_size": 123,
+        "response": "0000000000000000",
+        "log_size": 123,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "response_size": 123,
+        "response": "0000000000000000",
+        "log_size": 123,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_send_error",
+      "match": true,
+      "stock": {
+        "return": -11,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_err",
+            "failed to send qmp message\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Tme log request failed, ret: %d\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -11,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_err",
+            "failed to send qmp message\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Tme log request failed, ret: %d\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_bad_length",
+      "match": true,
+      "stock": {
+        "return": -74,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Tme Log failed with invalid length: %zu, %ld\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -74,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "mutex_lock",
+            true
+          ],
+          [
+            "mbox_send_message",
+            false,
+            20
+          ],
+          [
+            "_dev_info",
+            "response received\n"
+          ],
+          [
+            "mutex_unlock",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Tme Log failed with invalid length: %zu, %ld\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "log_alloc_error",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            false
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Memory allocation failed!\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "response_size": 16,
+        "response": "0000000000000000",
+        "log_size": 16,
+        "events": [
+          [
+            "__kmalloc_cache_noprof",
+            false
+          ],
+          [
+            "__kmalloc_cache_noprof",
+            true
+          ],
+          [
+            "_printk",
+            "\u00013tmelog: [%s][%d]:Memory allocation failed!\n"
+          ],
+          [
+            "kfree",
+            true
+          ],
+          [
+            "kfree",
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}

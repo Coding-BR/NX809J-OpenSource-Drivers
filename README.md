@@ -110,6 +110,8 @@
 
 **Governador Adreno offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md) tem 6/6 funções, 4/4 CRCs e 12 cenários simulados aprovados. Nenhum módulo instalado.
 
+**TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md) passou em 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação e 17 cenários simulados. A comunicação com o firmware permanece sem teste físico.
+
 **Notificadores Q6 offline.** [q6_dlkm](docs/q6-dlkm-reconstruction.md) tem 8/8 funções, 7/7 CRCs de importação, 6/6 de exportação e 12 cenários simulados aprovados.
 
 **Novo candidato FDCVS offline.** [qcom_fdcvs](docs/qcom-fdcvs-reconstruction.md) coincide em 8/8 funções e 18/18 CRCs. Dezenove cenários simulados passaram. Nada foi instalado.
@@ -335,6 +337,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Thermal thresholds under offline review.** [qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md#english) has 5/6 identical functions, 16/16 CRCs and 18 passing simulated cases. Initialization remains under review.
 
 **Adreno governor offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md#english) has 6/6 functions, 4/4 CRCs and 12 passing simulated cases. No module installed.
+
+**TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md#english) matches 8/8 functions, 27/27 import CRCs and 2/2 export CRCs. All 17 simulated cases passed. Real firmware communication remains untested.
 
 **Q6 notifiers offline.** [q6_dlkm](docs/q6-dlkm-reconstruction.md#english) has 8/8 functions, 7/7 import CRCs, 6/6 export CRCs and 12 passing simulated cases.
 
