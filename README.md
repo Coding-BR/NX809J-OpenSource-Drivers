@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Monitoramento offline.** [hwmon](docs/hwmon-reconstruction.md).
+
 **Codec WCD offline.** [wcd9xxx_dlkm](docs/wcd9xxx-dlkm-reconstruction.md).
 
 **Detecção de fones offline.** [mbhc_dlkm](docs/mbhc-dlkm-reconstruction.md).
@@ -149,6 +151,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Offline monitoring.** [hwmon](docs/hwmon-reconstruction.md#english).
 
 **Offline WCD codec.** [wcd9xxx_dlkm](docs/wcd9xxx-dlkm-reconstruction.md#english).
 

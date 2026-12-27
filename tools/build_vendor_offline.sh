@@ -10,6 +10,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
  wcd9xxx_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
+ hwmon) rel=drivers/hwmon; config=CONFIG_HWMON_MODULE; prefix=../soc-repo/drivers/hwmon ;;
  mbhc_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
  lpass_bt_swr_dlkm|swr_haptics_dlkm) rel=audio-kernel/asoc/codecs; config= ;;
  swr_ctrl_dlkm) rel=audio-kernel/soc; config= ;;

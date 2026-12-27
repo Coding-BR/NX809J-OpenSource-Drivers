@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 65 |
+| 🟡 Comparação offline aprovada / offline match | 66 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 29 |
+| 🟠 Build exploratório divergente / exploratory build differs | 28 |
 | 🔴 Build exploratório falhou / exploratory build failed | 16 |
 | 🔎 Pista de fonte / source lead | 62 |
 | ⚪ Sem pista neste índice / no lead in this index | 111 |
@@ -98,7 +98,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `heap_mem_ext_v01.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `hung_task_enh.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `hvc_gunyah.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `hwmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `hwmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hwmon-candidate.json) |
 | `i3c-master-msm-geni.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "hwmon": ("hwmon.c", ("hwmon_attr_base",)),
     "wcd9xxx_dlkm": ("wcdcal-hwdep.c", ("wcdcal_get_fw_cal",)),
     "mbhc_dlkm": ("wcd-mbhc-v2.c", ("wcd_mbhc_get_button_mask",)),
     "lpass_bt_swr_dlkm": ("lpass-bt-swr.c", ("lpass_bt_swr_check_core_votes", "lpass_bt_swr_core_vote")),

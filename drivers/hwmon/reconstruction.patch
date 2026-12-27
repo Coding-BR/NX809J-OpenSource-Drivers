@@ -1,0 +1,25 @@
+--- a/hwmon.c
++++ b/hwmon.c
+@@ -1190,0 +1191,18 @@
++static int devm_hwmon_match(struct device *dev, void *res, void *data)
++{
++	struct device **hwdev = res;
++
++	return *hwdev == data;
++}
++
++/**
++ * devm_hwmon_device_unregister - removes a previously registered hwmon device
++ *
++ * @dev: the parent device of the device to unregister
++ */
++void devm_hwmon_device_unregister(struct device *dev)
++{
++	WARN_ON(devres_release(dev, devm_hwmon_release, devm_hwmon_match, dev));
++}
++EXPORT_SYMBOL_GPL(devm_hwmon_device_unregister);
++
+@@ -1297,0 +1316,3 @@
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-hwmon-review");
