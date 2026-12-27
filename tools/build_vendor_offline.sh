@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ wlan_firmware_service) rel=wlan/platform/cnss_utils; config= ;;
  smem-mailbox) rel=data-kernel/drivers/smem-mailbox; config= ;;
  cnss_nl) rel=wlan/platform/cnss_genl; config=CONFIG_CNSS_OUT_OF_TREE ;;
  cnss_utils) rel=wlan/platform/cnss_utils; config=CONFIG_CNSS_OUT_OF_TREE ;;

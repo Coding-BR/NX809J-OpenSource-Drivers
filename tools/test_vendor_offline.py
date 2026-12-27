@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "wlan_firmware_service": ("wlan_firmware_service_v01.c", ()),
     "smem-mailbox": ("smem-mailbox.c", ("free_bytes",)),
     "cnss_nl": ("cnss_nl.c", ("register_cld_cmd_cb", "deregister_cld_cmd_cb")),
     "cnss_utils": ("cnss_utils.c", ("cnss_utils_increment_driver_load_cnt", "cnss_utils_get_driver_load_cnt", "cnss_utils_set_cc_source", "cnss_utils_get_cc_source")),
@@ -54,6 +55,9 @@ def main():
     p.add_argument("driver", choices=CASES)
     args = p.parse_args()
     base = ROOT / "drivers" / args.driver
+    if args.driver == "wlan_firmware_service":
+        subprocess.run(["python3", str(base / "tests/schema_test.py")], check=True)
+        return
     filename, names = CASES[args.driver]
     source = (base / filename).read_text()
     with tempfile.TemporaryDirectory() as tmp:

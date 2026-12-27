@@ -83,6 +83,7 @@ def main():
         "PASS: 4 simulated WCD939x notification checks",
         "PASS: 4 simulated USB repeater reference checks",
         "PASS: 18 simulated USB redriver callback checks",
+        "PASS: 4 offline WLAN QMI schema checks",
         "PASS: 6 simulated SMEM ring space checks",
         "PASS: 6 simulated CNSS command registration checks",
         "PASS: 6 simulated CNSS utility state checks",

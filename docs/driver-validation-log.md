@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `wlan_firmware_service` | 🟡 Offline, 4/4 CRCs, 1/1 função e 123/123 exportações / Offline | [LineageOS](../references/lineage-sm8750-wlan-firmware/SOURCE.md) · [Código](../drivers/wlan_firmware_service/) | [Auditoria](wlan-firmware-service-reconstruction.md) |
 | `smem-mailbox` | 🟡 Offline, 21/21 CRCs, 12/12 funções e 4/4 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/smem-mailbox/) | [Auditoria](smem-mailbox-reconstruction.md) |
 | `cnss_nl` | 🟡 Offline, 7/7 CRCs, 7/7 funções e 3/3 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/cnss_nl/) | [Auditoria](cnss-nl-reconstruction.md) |
 | `cnss_utils` | 🟡 Offline, 35/35 CRCs, 21/21 funções e 16/16 exportações / Offline | [LineageOS](../references/lineage-sm8750-module-review/SOURCE.md) · [Código](../drivers/cnss_utils/) | [Auditoria](cnss-utils-reconstruction.md) |
