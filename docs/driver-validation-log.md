@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `smp2p` | 🟠 ABI pendente, 19/19 funções, 60/60 CRCs / ABI review | [Fontes](../references/nx809j-smp2p/SOURCE.md) · [Código](../drivers/smp2p/) | [Auditoria](smp2p-reconstruction.md) |
 | `platform_mpam` | 🟡 Offline, 11/11 funções, 34/34 CRCs / Offline | [Fontes](../references/nx809j-platform-mpam/SOURCE.md) · [Código](../drivers/platform_mpam/) | [Auditoria](platform-mpam-reconstruction.md) |
 | `coresight-replicator` | 🟡 Offline, 19/19 funções, 54/54 CRCs / Offline | [Fontes](../references/nx809j-coresight-pm/SOURCE.md) · [Código](../drivers/coresight_pm/) | [Auditoria](coresight-pm-reconstruction.md) |
 | `coresight-funnel` | 🟡 Offline, 22/22 funções, 59/59 CRCs / Offline | [Fontes](../references/nx809j-coresight-pm/SOURCE.md) · [Código](../drivers/coresight_pm/) | [Auditoria](coresight-pm-reconstruction.md) |

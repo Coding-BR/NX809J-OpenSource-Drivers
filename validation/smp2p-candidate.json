@@ -1,0 +1,58 @@
+{
+  "allocation_tags": {
+    "line_differences": [
+      {
+        "candidate": 792,
+        "stock": 721,
+        "symbol": "qcom_smp2p_probe._alloc_tag"
+      },
+      {
+        "candidate": 932,
+        "stock": 861,
+        "symbol": "qcom_smp2p_restore._alloc_tag"
+      }
+    ],
+    "match": true
+  },
+  "candidate_functions": 19,
+  "candidate_sha256": "ae8df617313906c70d4882612e989b960e4afbdf970232d9a7b27a9342a46f2e",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "exports": true,
+    "functions": true,
+    "import_versions": true,
+    "metadata": true,
+    "runtime_contents": true,
+    "runtime_relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".altinstructions": true,
+    ".bss": true,
+    ".codetag.alloc_tags": false,
+    ".data": true,
+    ".data..percpu": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "kernel_acceptance_tested": false,
+  "provider_ownership": "Inferred from stock dependency metadata and API names; provider binaries unavailable",
+  "signed": false,
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/smp2p.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_functions": 19,
+  "stock_imports": 60,
+  "stock_sha256": "a16f65c0caf703e4b31b6f346dfc8abe4903186f8f6da1f130e3c65bdba8bf63",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
