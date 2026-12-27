@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-2.0-only
 /*
  * ZTE Power Supply Wrapper Subsystem
  *
@@ -20,6 +21,8 @@
 #include <linux/delay.h>
 #include <linux/of.h>
 #include <linux/mutex.h>
+/* The vendor core exposes the full thermal_cooling_device type to DWARF. */
+#include <linux/thermal.h>
 #include <linux/power_supply.h>
 #include <linux/notifier.h>
 #include <linux/ctype.h>
@@ -41,7 +44,11 @@ static_assert(offsetof(struct zte_power_supply_desc, properties) == 0x20);
 static_assert(offsetof(struct zte_power_supply_desc, num_properties) == 0x28);
 static_assert(offsetof(struct zte_power_supply_desc, get_property) == 0x30);
 static_assert(offsetof(struct zte_power_supply_desc, set_property) == 0x38);
+static_assert(offsetof(struct zte_power_supply_desc, property_is_writeable) == 0x40);
+static_assert(sizeof(struct zte_power_supply_desc) == 0x60);
 
+/* A generic QEMU kernel has its own device size and optional fields. */
+#ifndef ZTE_POWER_SUPPLY_QEMU_TEST
 static_assert(sizeof(struct zte_power_supply) == 0x4c0);
 static_assert(offsetof(struct zte_power_supply, of_node) == 0x28);
 static_assert(offsetof(struct zte_power_supply, drv_data) == 0x30);
@@ -53,6 +60,7 @@ static_assert(offsetof(struct zte_power_supply, changed) == 0x454);
 static_assert(offsetof(struct zte_power_supply, initialized) == 0x455);
 static_assert(offsetof(struct zte_power_supply, removing) == 0x456);
 static_assert(offsetof(struct zte_power_supply, use_cnt) == 0x458);
+#endif
 
 #define to_zte_power_supply(d) container_of(d, struct zte_power_supply, dev)
 
@@ -69,9 +77,11 @@ struct power_supply_attr {
 	int text_values_len;
 };
 
+#ifndef ZTE_POWER_SUPPLY_QEMU_TEST
 static_assert(sizeof(struct power_supply_attr) == 0x58);
 static_assert(offsetof(struct power_supply_attr, dev_attr) == 0x28);
 static_assert(offsetof(struct power_supply_attr, text_values) == 0x48);
+#endif
 
 #define _ZTE_PSY_ATTR(_name, _text, _len) \
 	[POWER_SUPPLY_PROP_ ## _name] = { \
@@ -215,7 +225,8 @@ static umode_t power_supply_attr_is_visible(struct kobject *kobj, struct attribu
 	struct zte_power_supply *psy = dev_get_drvdata(dev);
 	int i;
 
-	BUG_ON(attrno >= MAX_PSY_ATTRS);
+	if ((unsigned int)attrno >= MAX_PSY_ATTRS)
+		return 0;
 	if (!zte_power_supply_attrs[attrno].prop_name)
 		return 0;
 
@@ -223,7 +234,9 @@ static umode_t power_supply_attr_is_visible(struct kobject *kobj, struct attribu
 		int property = psy->desc->properties[i];
 
 		if (property == attrno) {
-			if (zte_power_supply_property_is_writeable(psy, property) > 0)
+			/* device_add() creates sysfs files before use_cnt is raised. */
+			if (psy->desc->property_is_writeable &&
+			    psy->desc->property_is_writeable(psy, property) > 0)
 				return 0644;
 			return 0444;
 		}
@@ -513,8 +526,10 @@ __zte_power_supply_register(struct device *parent, const struct zte_power_supply
 		goto put_device;
 
 	ret = device_init_wakeup(&psy->dev, wakeup);
-	if (ret)
-		goto put_device;
+	if (ret) {
+		device_unregister(&psy->dev);
+		return ERR_PTR(ret);
+	}
 
 	atomic_inc(&psy->use_cnt);
 	psy->initialized = true;
@@ -549,8 +564,9 @@ void zte_power_supply_unregister(struct zte_power_supply *psy)
 	WARN_ON(atomic_dec_return(&psy->use_cnt));
 
 	psy->removing = true;
-	cancel_work_sync(&psy->changed_work);
 	cancel_delayed_work_sync(&psy->deferred_register_work);
+	/* The deferred registration can queue changed_work. Drain it last. */
+	cancel_work_sync(&psy->changed_work);
 
 	sysfs_remove_link(&psy->dev.kobj, "powers");
 	device_wakeup_disable(&psy->dev);
@@ -697,12 +713,12 @@ static int zte_power_supply_match_device_node_array(struct device *dev,
 }
 
 int zte_power_supply_get_by_phandle_array(struct device_node *np, const char *property,
-					  struct zte_power_supply **psy_array, ssize_t size)
+					  struct zte_power_supply **psy, ssize_t size)
 {
 	struct zte_match_device_node_array_param param;
 	struct device_node *target_np;
 
-	if (!psy_array || !size)
+	if (!psy || !size)
 		return -EINVAL;
 
 	target_np = of_parse_phandle(np, property, 0);
@@ -710,7 +726,7 @@ int zte_power_supply_get_by_phandle_array(struct device_node *np, const char *pr
 		return -ENODEV;
 
 	param.parent_of_node = target_np;
-	param.psy = psy_array;
+	param.psy = psy;
 	param.psy_size = size;
 	param.psy_count = 0;
 	class_for_each_device(zte_power_supply_class, NULL, &param,
@@ -748,7 +764,10 @@ int zte_power_supply_uevent(const struct device *dev, struct kobj_uevent_env *en
 		enum zte_power_supply_property psp = psy->desc->properties[i];
 		char *end;
 
-		BUG_ON(psp >= MAX_PSY_ATTRS);
+		if ((unsigned int)psp >= MAX_PSY_ATTRS) {
+			ret = -EINVAL;
+			goto out;
+		}
 		ret = zte_power_supply_show_property((struct device *)dev,
 				&zte_power_supply_attrs[psp].dev_attr, prop_buf);
 		if (ret == -ENODATA || ret == -ENODEV)
@@ -1111,6 +1130,9 @@ static void __exit zte_power_supply_exit(void)
 module_init(zte_power_supply_init);
 module_exit(zte_power_supply_exit);
 
-MODULE_AUTHOR("ZTE Corporation / Nubia");
+MODULE_AUTHOR("Coding-BR (NX809J reconstruction)");
+#ifndef ZTE_POWER_SUPPLY_HOST_TEST
+MODULE_VERSION("coding-br-power-supply-1");
+#endif
 MODULE_DESCRIPTION("Nubia/ZTE Power Supply Control Wrapper Subsystem");
 MODULE_LICENSE("GPL");

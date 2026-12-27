@@ -1,0 +1,67 @@
+{
+  "stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+  "stock_named_functions": 47,
+  "nx769j_port": {
+    "sha256": "51a1e9097ea6c434095d7d25b006e7d576f98ff18d88cefc5da5be1f7208989b",
+    "export_count": 28,
+    "matching_export_crcs": 28,
+    "identical_exports": true,
+    "identical_import_versions": true,
+    "same_named_function_bytes": 39,
+    "different_or_missing": [
+      "__zte_power_supply_register",
+      "zte_devm_power_supply_register",
+      "zte_devm_power_supply_register_no_ws",
+      "zte_power_supply_changed_work",
+      "zte_power_supply_get_property",
+      "zte_power_supply_register_no_ws",
+      "zte_power_supply_show_property",
+      "zte_power_supply_uevent"
+    ],
+    "additional_functions": []
+  },
+  "nx809j_candidate": {
+    "sha256": "2fb71f3a23896c0a2b072ea8d911593051cc546175b54143d8e70b69285459ee",
+    "export_count": 28,
+    "matching_export_crcs": 28,
+    "identical_exports": true,
+    "identical_import_versions": true,
+    "same_named_function_bytes": 26,
+    "different_or_missing": [
+      "__zte_power_supply_changed_work",
+      "__zte_power_supply_populate_supplied_from",
+      "__zte_power_supply_register",
+      "power_supply_attr_is_visible",
+      "zte_devm_power_supply_get_by_phandle",
+      "zte_devm_power_supply_register",
+      "zte_devm_power_supply_register_no_ws",
+      "zte_power_supply_batinfo_ocv2cap",
+      "zte_power_supply_changed_work",
+      "zte_power_supply_check_supplies",
+      "zte_power_supply_find_ocv2cap_table",
+      "zte_power_supply_get_battery_info",
+      "zte_power_supply_get_property",
+      "zte_power_supply_match_device_node_array",
+      "zte_power_supply_ocv2cap_simple",
+      "zte_power_supply_register_no_ws",
+      "zte_power_supply_show_property",
+      "zte_power_supply_store_property",
+      "zte_power_supply_temp2resist_simple",
+      "zte_power_supply_uevent",
+      "zte_power_supply_unregister"
+    ],
+    "additional_functions": []
+  },
+  "matching_expanded_types": 28,
+  "identical_symtypes": true,
+  "symtypes_records": [
+    559,
+    559
+  ],
+  "limitations": [
+    "The NX769J is a different phone. The port is for static comparison only.",
+    "Function bytes in relocatable ELF files exclude relocation targets and runtime patching.",
+    "Identical bytes do not prove behavior. Different bytes do not necessarily change behavior.",
+    "Both builds use the same diagnostic input for imported kernel symbols."
+  ]
+}

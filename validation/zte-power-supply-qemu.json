@@ -1,0 +1,74 @@
+{
+  "status": "passed_isolated_arm64_kernel",
+  "real_device_writes": false,
+  "virtual_supplies": [
+    "zte_battery",
+    "zte_usb"
+  ],
+  "kernel": "6.12.23",
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "source_sha256": {
+    "variants/u30-reference/zte_power_supply/Makefile": "fc8428c3214ace00a35ac39e0daa31e1a5072916edf98e9641c1e22bea4b92f4",
+    "variants/u30-reference/zte_power_supply/zte_power_supply.c": "fc96a289a0435fde7d160be68b46c5d70fe72eda19b59d9b95d01c56d44369bd",
+    "variants/u30-reference/zte_power_supply/zte_power_supply_types.h": "53766049fa7738fc5651c35dca5f0548bffc7f670c171ab8f0cea894d0d02c8d",
+    "tests/kernel/zte_power_supply/Makefile": "f3757dc289e3a51d2e29259f33e8df9ed0e10fb3486019073ab9369bfe19ae28",
+    "tests/kernel/zte_power_supply/init.c": "d1705a8b83fc3dcedd6ec1d71522a619db343994dd27b0b1f55df457b00de11f",
+    "tests/kernel/zte_power_supply/zte_power_supply_test.c": "8f7b87fe84e54c1f5a4cab79eeaa27746ff9abfd038d671fa4bd3ff99f090fd8",
+    "tools/make_zte_qemu_initramfs.py": "92af655152612840f8fbe828b454766fa469ff7c26a36a2f9b06d6edfbab095a",
+    "tools/run_zte_power_supply_qemu.sh": "da29044ccd32e5fbd2dd110dc39202aa468ce647720320635717f5e5b2d64997"
+  },
+  "runs": {
+    "minimal": {
+      "config": {
+        "CFI_CLANG": false,
+        "CFI_ICALL_NORMALIZE_INTEGERS": false,
+        "CFI_PERMISSIVE": false,
+        "GENKSYMS": false,
+        "MODVERSIONS": false,
+        "GENDWARFKSYMS": false,
+        "MODULE_UNLOAD": true
+      },
+      "inputs_sha256": {
+        "Image": "e26fa922da8c57037d99ada88a4c36936010410e414ed41c0763135c436831a9",
+        ".config": "8792d05109ef1d5e61d928d3fa08bac83fb616e8a9b249269130742c4f6ad251",
+        "Module.symvers": "c5acc73cc8b15ceef554fffafde4687eddcd19fb0e51363115e12bd38e920142",
+        "init": "dc0dffd1184e52d1a1fde08d489aa4101dc8012f7feb905cb441bda2ff8e4418",
+        "zte_power_supply.ko": "dc1d496e9e323a9e44229a592571ebad4f8bcdf2035b8e15d0e1d72801e8074f",
+        "zte_power_supply_test.ko": "8048b5de60e619b6fabf6c4fa33e24012d2a4df7487c80f2feef18c6483edfd4",
+        "initramfs.cpio.gz": "d4f2360f265a20976a15a15a73f92edcb4d271465f3e487153595e63cbdcafb7"
+      },
+      "console_sha256": "15efcca438a85bd0f07cf5e64768e620f8f5f4b919d28174a23706eb8e4ec9e1",
+      "passed_iterations": 10,
+      "kernel_failure_markers": 0,
+      "guest_result": "PASS"
+    },
+    "cfi_modversions": {
+      "config": {
+        "CFI_CLANG": true,
+        "CFI_ICALL_NORMALIZE_INTEGERS": true,
+        "CFI_PERMISSIVE": false,
+        "GENKSYMS": true,
+        "MODVERSIONS": true,
+        "GENDWARFKSYMS": false,
+        "MODULE_UNLOAD": true
+      },
+      "inputs_sha256": {
+        "Image": "fe32346d4e9902db9e8002bc6e715a4a8cebabc868521d1bfbd4c678b62c92d5",
+        ".config": "394e38c464bcb4edff1a2f80d2cb3c3f2fc302b4577bca14bd9e393482cd2246",
+        "Module.symvers": "4802bed5330abb2d969b4858c56fea28092b04186f7c12b9a5665d7ed288bfa5",
+        "init": "dc0dffd1184e52d1a1fde08d489aa4101dc8012f7feb905cb441bda2ff8e4418",
+        "zte_power_supply.ko": "c36c265c17ec07754feecb02599349a03ed6ecefcac74db77e0cb2c54ef68f38",
+        "zte_power_supply_test.ko": "60cad7992e4976e432fdabf9372435d86ab53c111683e439835bd26058c5ca81",
+        "initramfs.cpio.gz": "1599dd1fc324917654da425ca7450602a5d48217c0faa200e61bd386ea20b92c"
+      },
+      "console_sha256": "2bac2cc29abcffb166d9f8f4f05414ecd0e71bbb94913048824ea02504304ed1",
+      "passed_iterations": 10,
+      "kernel_failure_markers": 0,
+      "guest_result": "PASS"
+    }
+  },
+  "limitations": [
+    "Guest modules are built separately for the virtual kernel.",
+    "No physical charger, Android boot, module trust or hardware verified."
+  ]
+}

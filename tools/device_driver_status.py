@@ -77,6 +77,10 @@ def collect(adb):
         "loaded_modules": dict(sorted(loaded.items())),
         "vendor_module_sha256": dict(sorted(hashes.items())),
         "sensor_srcversion": sensor_src,
+        "protected_srcversions": {
+            name: shell(f"cat /sys/module/{name}/srcversion 2>/dev/null || true")
+            for name in ("zte_misc", "zte_charger_policy")
+        },
         "imem_build_id": imem_id,
         "zlog_build_id": zlog_id,
         "zlog_common_build_id": common_id,
@@ -97,6 +101,7 @@ def render(data):
     ir = json.loads((ROOT / "validation/zte-ir-deployment.json").read_text())
     led = json.loads((ROOT / "validation/zte-led-wake-fix.json").read_text())
     deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
+    protected = json.loads((ROOT / "validation/zte-misc-protected-signature.json").read_text())
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -130,7 +135,12 @@ def render(data):
                      and led["checks"]["cms_verified"]
                      and deployment["device_checks"]["build_id"] == led["candidate"]["build_id"]
                      and deployment["deployment"]["device_module_cms_verified_with_project_certificate"])
-        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match):
+        record = protected["modules"].get(name)
+        protected_match = (record is not None and protected["cms_verified"]
+                           and hashes[file] == record["signed_sha256"]
+                           and record["srcversion"]
+                           and data.get("protected_srcversions", {}).get(name) == record["srcversion"])
+        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -152,8 +162,12 @@ def render(data):
         }
         candidate = ("Parcial / partial" if row["reconstruction"] == "partial"
                      else "Fonte candidata / candidate" if source != "?" else "—")
-        if name == "zte_misc":
-            candidate = "[Revisão local, ABI pendente / local review, ABI pending](../docs/zte-misc-review.md)"
+        if record is not None:
+            link = f"[{name}](../variants/protected/{name}/)"
+            candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "zte_power_supply":
+            link = "[zte_power_supply](../variants/u30-reference/zte_power_supply/)"
+            candidate = "[28/28 CRCs · QEMU ARM64 · sem ensaio físico / no hardware trial](../docs/zte-power-supply-crc-result.md)"
         if name == "zte_led":
             candidate = "[Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md)"
         if led_match and state == "Live":

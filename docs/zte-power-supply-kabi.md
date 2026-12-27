@@ -1,5 +1,7 @@
 # zte_power_supply — kABI versioning investigation
 
+> **Histórico / Historical results** · [Resultado atual de 28/28 CRCs e testes ARM64 / Current CRC and ARM64 results](zte-power-supply-crc-result.md).
+
 [English](#english) · [Português](#português)
 
 ## English

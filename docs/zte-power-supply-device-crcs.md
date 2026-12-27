@@ -1,5 +1,7 @@
 # zte_power_supply — device CRC collection
 
+> **Histórico / Historical results** · [Resultado atual de 28/28 CRCs e testes ARM64 / Current CRC and ARM64 results](zte-power-supply-crc-result.md).
+
 [English](#english) · [Português](#português)
 
 ## English
@@ -16,7 +18,7 @@ Run the [collection tool](../tools/capture_zte_power_supply_crcs.py) with a new 
 tools/capture_zte_power_supply_crcs.py --adb "$ADB" --out "$NEW_LOCAL_DIRECTORY" --candidate "$DRAFT_KO"
 ~~~
 
-The next step is to recover the exact type declarations behind the 23 differing CRCs. The collected CRCs are useful for comparison. They do not establish compatible layouts or justify forcing CRCs.
+The later [device recheck](../validation/zte-power-supply-device-recheck.json) compares the updated candidate against a fresh collection. The collected CRCs are useful for comparison. They do not establish compatible layouts or justify forcing CRCs.
 
 ## Português
 
@@ -26,4 +28,4 @@ Os identificadores dos três módulos carregados coincidiram com os arquivos col
 
 O kernel está sem `CONFIG_PROC_KCORE` e não expôs arquivos BTF desses módulos. Os valores foram extraídos dos arquivos no aparelho. Os nomes e identificadores em execução corroboram a identidade dos módulos. Não foi possível ler os valores diretamente da memória do kernel. Nenhum módulo foi carregado ou removido e nenhum arquivo do aparelho foi alterado.
 
-O comando acima gera uma nova pasta local com os módulos coletados e o relatório. O próximo passo é recuperar as declarações dos tipos responsáveis pelos 23 CRCs divergentes.
+O comando acima gera uma nova pasta local com os módulos coletados e o relatório. A [nova coleta](../validation/zte-power-supply-device-recheck.json) inclui a comparação com o candidato atualizado.

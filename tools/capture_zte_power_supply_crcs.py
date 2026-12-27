@@ -111,6 +111,13 @@ def main():
             "No modules were loaded, unloaded, or modified."
         ],
     }
+    if args.candidate:
+        report["local_candidate"] = {
+            "sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
+            "export_count": len(candidate),
+            "matching_exports": sum(v["matches_candidate"] for v in exports.values()),
+            "extra_exports": sorted(candidate.keys() - stock.keys()),
+        }
     (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({"exports": len(stock), "live_crc_symbols": len(live_names & stock.keys()),
                       "matching_build_ids": sum(m["build_id_matches"] for m in modules.values()),

@@ -7,6 +7,11 @@
  */
 #ifndef NX809J_ZTE_POWER_SUPPLY_TYPES_H
 #define NX809J_ZTE_POWER_SUPPLY_TYPES_H
+
+#ifndef ZTE_POWER_SUPPLY_HOST_TEST
+#include <linux/power_supply.h>
+#endif
+
 /*
  * For systems where the charger determines the maximum battery capacity
  * the min and max fields should be used to present these values to user
@@ -118,5 +123,27 @@ struct zte_power_supply_desc {
 	int use_for_apm;
 };
 
+
+/* Public API used by the NX809J charging consumers and the ARM64 tests. */
+struct zte_power_supply *zte_power_supply_get_by_name(const char *name);
+void zte_power_supply_put(struct zte_power_supply *psy);
+void *zte_power_supply_get_drvdata(struct zte_power_supply *psy);
+void zte_power_supply_changed(struct zte_power_supply *psy);
+int zte_power_supply_get_property(struct zte_power_supply *psy,
+				  enum zte_power_supply_property psp,
+				  union power_supply_propval *val);
+int zte_power_supply_set_property(struct zte_power_supply *psy,
+				  enum zte_power_supply_property psp,
+				  const union power_supply_propval *val);
+int zte_power_supply_get_by_phandle_array(struct device_node *np, const char *property,
+					  struct zte_power_supply **psy, ssize_t size);
+struct zte_power_supply *
+zte_power_supply_register(struct device *parent, const struct zte_power_supply_desc *desc,
+			  const struct power_supply_config *cfg);
+struct zte_power_supply *
+zte_devm_power_supply_register(struct device *parent,
+			       const struct zte_power_supply_desc *desc,
+			       const struct power_supply_config *cfg);
+void zte_power_supply_unregister(struct zte_power_supply *psy);
 
 #endif /* NX809J_ZTE_POWER_SUPPLY_TYPES_H */

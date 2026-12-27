@@ -6,9 +6,23 @@ Este registro reúne as fontes utilizadas para investigar o módulo do NX809J, o
 
 ## English summary
 
-The pinned U30 Air GPL source is a reference, not the NX809J source. The stock NX809J ELF and device observations are the primary evidence for this target. The search inventory lists all 99 default-branch header checks, including negative results. The current candidate matches 8 of 28 exported CRCs and remains unsuitable for installation. See the linked reports and reproducibility instructions below.
+The pinned U30 Air GPL source is a reference, not the NX809J source. The stock NX809J ELF and device observations are the primary evidence for this target. The search inventory lists all 99 default-branch header checks, including negative results. The [current candidate](zte-power-supply-crc-result.md#english) matches all 28 CRCs and passed isolated ARM64 tests. The stock driver remains active. See the linked reports and reproducibility instructions below.
 
-## Fontes primárias e arquivos públicos
+## Nubia NX769J
+
+**[Resultado atual do NX809J](zte-power-supply-crc-result.md)** · [Código testado](../variants/u30-reference/zte_power_supply/) · [Experimento com o código do fabricante](../tools/compare_zte_nx769j_reference.py)
+
+A busca inicial cobria `include/linux`. A fonte relevante para os Nubia mais recentes estava em **`kernel_platform/msm-kernel/include/vendor/common/zte_power_supply.h`** e **`drivers/vendor/common/power/zte_supply/`**. Ampliar os caminhos de pesquisa foi essencial.
+
+- [Distribuição oficial ZTE para o NX769J, Android 14, kernel 6.1.25](https://download.ztedevices.com/device/global/support/opensource/2/20240408_02/NX769J-Android14-kernel%286.1.25%29.tar.gz) · 1.362.908.114 bytes. O [manifesto da leitura do pacote](../references/zte-nx769j/official.json) preserva o SHA-256 do arquivo e de 11 entradas. A referência é de outro modelo. O pacote do fabricante foi lido em fluxo e não é distribuído neste projeto.
+- [Espelho NX769J de BotchedRPR](https://github.com/BotchedRPR/NX769J-Kernel/tree/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel) · [cabeçalho](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/include/vendor/common/zte_power_supply.h) · [núcleo](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_core.c) · [sysfs](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/zte_power_supply_sysfs.c) · [Makefile](https://github.com/BotchedRPR/NX769J-Kernel/blob/796bfdd9254f2b273235bbdac9f4c1f46caee00a/msm-kernel/drivers/vendor/common/power/zte_supply/Makefile). A compilação de referência usa somente núcleo e sysfs. Esses arquivos e o cabeçalho conferem com a distribuição oficial.
+- [Nubia SM8550](https://github.com/nubia-8550-kernel/kernel_platform_msm-kernel/tree/8de9d7cd9c27d419b33569e2d0480a40911afb68) e [Nubia SM8650 devs](https://github.com/nubia-sm8650-devs/android_kernel_nubia_sm8650/tree/4fa0c86423725e1ae3c862f811ddd78679a5553c). O primeiro coincide com o espelho NX769J nos 11 arquivos pesquisados. O segundo tem o mesmo cabeçalho, com diferenças nas verificações de `USB_TYPE` e `TYPE` do núcleo e sysfs. O [inventário de 32 arquivos](../references/zte-nx769j/mirrors.json) inclui URLs fixas, revisão, Git blob, tamanho e SHA-256, inclusive `zte_misc`, política de carga, Kconfig, LEDs e hwmon.
+- [vengestone-dragoon](https://github.com/vengestone-dragoon/NX769J-Android14-kernel-6.1.25-/tree/f2200890e83d266eb63f0fbcb9cd2ffa9dbeeb95/kernel_platform/msm-kernel), [szescxz](https://github.com/szescxz/android_kernel_nubia_nx769j/tree/90a9c609ce3d7eeeb38d21893555bef0e3598b64) e [Shad0wyDr3amz](https://github.com/Shad0wyDr3amz/Nubia-RedMagic-9S-Pro/tree/eab42dc2c2a42b41b83b043f6bac7758437b2c6b) também têm os três arquivos principais idênticos. O [README do último](https://github.com/Shad0wyDr3amz/Nubia-RedMagic-9S-Pro/blob/eab42dc2c2a42b41b83b043f6bac7758437b2c6b/README.md) indicou o pacote oficial. O [zlog_common_base.h de vengestone-dragoon](https://github.com/vengestone-dragoon/NX769J-Android14-kernel-6.1.25-/blob/f2200890e83d266eb63f0fbcb9cd2ffa9dbeeb95/kernel_platform/msm-kernel/include/vendor/comdef/zlog_common_base.h) confere com a ZTE. A versão desse arquivo no espelho BotchedRPR difere. Ele não participa da compilação de energia.
+- As árvores [devnotcc NX789J](https://github.com/devnotcc/android_kernel_nubia_nx789j/tree/3b6c0b10f37cfa46d4460c8ccf5a6c0c3628d762) em `include` e `drivers` e [austineyoung2000 NX809J](https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/tree/bd08b97c8af09a18f010647aa8261d19aeb5de8e) em `vendor` e `nx809j` não retornaram os arquivos procurados. Esta segunda busca complementa a tabela de 99 caminhos do levantamento inicial.
+
+O [relatório da referência](../validation/zte-power-supply-nx769j.json) detalha a comparação após os ajustes para 6.12. A saída de [tipos DWARF](../validation/zte-power-supply-type-trace.json), o [BTF do kernel comparado](../validation/zte-power-supply-btf.json), a [coleta atual](../validation/zte-power-supply-device-recheck.json) e os [testes virtuais](../validation/zte-power-supply-qemu.json) são evidências separadas. As ferramentas novas incluem pahole 1.25, bpftool 7.7.0 e QEMU ARM64 8.2.2.
+
+## ZTE U30 Air
 
 A revisão fixada é [U30 Air, commit b50db5b](https://github.com/Enceka/android_kernel_zte_ums9620_mifi_u30air/tree/b50db5b6224c11db42a246e8fcdaad1e1d59f478), kernel 5.4.254. Os três arquivos usados estão preservados em [references/zte-u30-air](../references/zte-u30-air/) com os avisos de licença e os [hashes](../references/zte-u30-air/source.json).
 
@@ -73,6 +87,8 @@ Os arquivos abaixo vieram da árvore local preparada para o build. Os hashes ide
 
 | Caminho relativo ao kernel | SHA-256 |
 |---|---|
+| `include/linux/thermal.h` | `bc279acbe91ec737b235038c28ac28e0d1f58137663c8468ab577d97385804d5` |
+| `drivers/power/supply/power_supply_core.c` | `e02c8813380a478a00665788c28c0f0ca09f349e57213d61efe765b14101afb2` |
 | `include/linux/power_supply.h` | `8a7beef4a1c7b026d47766d8d580071eb5cef9ac56fe5f3d25d48bf8ba1d935c` |
 | `scripts/gendwarfksyms/gendwarfksyms.c` | `6000abdae02b3e610a683531efc802a71ee39374d0e5a3af3541bebbc04a9a04` |
 | `scripts/gendwarfksyms/dwarf.c` | `95f83ff9b2bcc0845f00705c472f4ab1ceb454e1e9b3d8c2b6d35002af42139b` |
@@ -93,7 +109,7 @@ Foram usados ADB com root para leitura, REA, LLVM objdump e Clang 19.0.1 do NDK 
 - [Variante experimental](../variants/u30-reference/zte_power_supply/) e [testes](../variants/abi/zte_power_supply/tests/)
 - [Build](../tools/build_zte_power_supply_abi.sh), [testes](../tools/test_zte_power_supply_abi.sh), [auditoria](../tools/audit_zte_power_supply_abi.py), [coleta de CRCs](../tools/capture_zte_power_supply_crcs.py), [comparação de atributos](../tools/compare_zte_power_supply_attrs.py), [comparação de versões](../tools/compare_zte_power_supply_symversions.py), [extração de CRCs](../tools/extract_zte_kernel_export_crcs.py).
 
-A comparação de `get_by_name` identificou uma diferença na variante anterior. O binário consulta o nome do descritor por meio dos dados do dispositivo. A variante U30 foi corrigida e recebeu um teste com nome de dispositivo diferente do nome do descritor. Os testes locais passaram. Permanecem 8 de 28 CRCs coincidentes, 26 prefixos KCFI coincidentes e 66 versões importadas coincidentes. Os seis CRCs solicitados pelos dois consumidores ainda divergem. Nenhum módulo foi carregado ou instalado nesta etapa.
+A comparação de `get_by_name` identificou uma diferença na variante anterior. O binário consulta o nome do descritor por meio dos dados do dispositivo. A variante U30 foi corrigida e recebeu um teste com nome de dispositivo diferente do nome do descritor. Os testes locais passaram. Na etapa inicial, 8 de 28 CRCs coincidiam. A [etapa seguinte](zte-power-supply-crc-result.md) reproduziu os 28, incluindo os seis usados pelos consumidores. Nenhum módulo foi carregado ou instalado nesta etapa.
 
 ## Método de busca e limites
 

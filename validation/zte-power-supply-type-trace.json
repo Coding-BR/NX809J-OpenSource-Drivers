@@ -1,0 +1,286 @@
+{
+  "source_sha256": {
+    "zte_power_supply.c": "fc96a289a0435fde7d160be68b46c5d70fe72eda19b59d9b95d01c56d44369bd",
+    "zte_power_supply_types.h": "53766049fa7738fc5651c35dca5f0548bffc7f670c171ab8f0cea894d0d02c8d",
+    "Makefile": "fc8428c3214ace00a35ac39e0daa31e1a5072916edf98e9641c1e22bea4b92f4"
+  },
+  "compiler": "Android (13624864, +pgo, +bolt, +lto, +mlgo, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)",
+  "kernel_config_sha256": "b36d84595f4c088dc5bd058779e9baebf27122cca009de60e7ab659ac6217a71",
+  "gendwarfksyms_sha256": "6dc5005bc67577b03364d06f95b4c41c8cbca1abda636b649cdc01b7e3537664",
+  "stock_sha256": "2ae6f7615c9a4fea48a84fb2595d2f52dd049c11749b7cd2a3d9037dfcd813e8",
+  "candidate_sha256": "2fb71f3a23896c0a2b072ea8d911593051cc546175b54143d8e70b69285459ee",
+  "candidate_metadata": {
+    "name": "zte_power_supply",
+    "author": "Coding-BR (NX809J reconstruction)",
+    "version": "coding-br-power-supply-1",
+    "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+  },
+  "cases": {
+    "control": {
+      "matching_exports": 8,
+      "matching_consumer_imports": 0,
+      "mismatches": [
+        "zte_devm_power_supply_get_by_phandle",
+        "zte_devm_power_supply_register",
+        "zte_devm_power_supply_register_no_ws",
+        "zte_power_supply_changed",
+        "zte_power_supply_external_power_changed",
+        "zte_power_supply_get_battery_info",
+        "zte_power_supply_get_by_name",
+        "zte_power_supply_get_by_phandle",
+        "zte_power_supply_get_by_phandle_array",
+        "zte_power_supply_get_drvdata",
+        "zte_power_supply_get_property",
+        "zte_power_supply_powers",
+        "zte_power_supply_property_is_writeable",
+        "zte_power_supply_put",
+        "zte_power_supply_put_battery_info",
+        "zte_power_supply_register",
+        "zte_power_supply_register_no_ws",
+        "zte_power_supply_set_battery_charged",
+        "zte_power_supply_set_property",
+        "zte_power_supply_unregister"
+      ],
+      "type_records": 558,
+      "expanded_sha256": "d63787149e9ef322025d5745d35653ca35cd225dac6344ce0e3def6ed810aad1",
+      "versions": {
+        "zte_devm_power_supply_get_by_phandle": "0x4479bc99",
+        "zte_devm_power_supply_register": "0x68a16d31",
+        "zte_devm_power_supply_register_no_ws": "0x68a16d31",
+        "zte_power_supply_batinfo_ocv2cap": "0xd98a78a7",
+        "zte_power_supply_changed": "0x3164876b",
+        "zte_power_supply_class": "0x523ef8f7",
+        "zte_power_supply_external_power_changed": "0x3164876b",
+        "zte_power_supply_find_ocv2cap_table": "0xacd26e7b",
+        "zte_power_supply_get_battery_info": "0x882defcf",
+        "zte_power_supply_get_by_name": "0x62711cc9",
+        "zte_power_supply_get_by_phandle": "0x3c4e93d9",
+        "zte_power_supply_get_by_phandle_array": "0xc27fce19",
+        "zte_power_supply_get_drvdata": "0xfdd8cd29",
+        "zte_power_supply_get_property": "0x3f899eae",
+        "zte_power_supply_notifier": "0x3cf68c21",
+        "zte_power_supply_ocv2cap_simple": "0x61aeebcd",
+        "zte_power_supply_powers": "0xef61a866",
+        "zte_power_supply_property_is_writeable": "0x4600722d",
+        "zte_power_supply_put": "0x3164876b",
+        "zte_power_supply_put_battery_info": "0x9e791106",
+        "zte_power_supply_reg_notifier": "0x0a227d4d",
+        "zte_power_supply_register": "0x68a16d31",
+        "zte_power_supply_register_no_ws": "0x68a16d31",
+        "zte_power_supply_set_battery_charged": "0x3f764644",
+        "zte_power_supply_set_property": "0x1cf59021",
+        "zte_power_supply_temp2resist_simple": "0x67e3de3f",
+        "zte_power_supply_unreg_notifier": "0x8c705ff7",
+        "zte_power_supply_unregister": "0x3164876b"
+      }
+    },
+    "property_only": {
+      "matching_exports": 8,
+      "matching_consumer_imports": 0,
+      "mismatches": [
+        "zte_devm_power_supply_get_by_phandle",
+        "zte_devm_power_supply_register",
+        "zte_devm_power_supply_register_no_ws",
+        "zte_power_supply_changed",
+        "zte_power_supply_external_power_changed",
+        "zte_power_supply_get_battery_info",
+        "zte_power_supply_get_by_name",
+        "zte_power_supply_get_by_phandle",
+        "zte_power_supply_get_by_phandle_array",
+        "zte_power_supply_get_drvdata",
+        "zte_power_supply_get_property",
+        "zte_power_supply_powers",
+        "zte_power_supply_property_is_writeable",
+        "zte_power_supply_put",
+        "zte_power_supply_put_battery_info",
+        "zte_power_supply_register",
+        "zte_power_supply_register_no_ws",
+        "zte_power_supply_set_battery_charged",
+        "zte_power_supply_set_property",
+        "zte_power_supply_unregister"
+      ],
+      "type_records": 558,
+      "expanded_sha256": "d63787149e9ef322025d5745d35653ca35cd225dac6344ce0e3def6ed810aad1",
+      "versions": {
+        "zte_devm_power_supply_get_by_phandle": "0x4479bc99",
+        "zte_devm_power_supply_register": "0x68a16d31",
+        "zte_devm_power_supply_register_no_ws": "0x68a16d31",
+        "zte_power_supply_batinfo_ocv2cap": "0xd98a78a7",
+        "zte_power_supply_changed": "0x3164876b",
+        "zte_power_supply_class": "0x523ef8f7",
+        "zte_power_supply_external_power_changed": "0x3164876b",
+        "zte_power_supply_find_ocv2cap_table": "0xacd26e7b",
+        "zte_power_supply_get_battery_info": "0x882defcf",
+        "zte_power_supply_get_by_name": "0x62711cc9",
+        "zte_power_supply_get_by_phandle": "0x3c4e93d9",
+        "zte_power_supply_get_by_phandle_array": "0xc27fce19",
+        "zte_power_supply_get_drvdata": "0xfdd8cd29",
+        "zte_power_supply_get_property": "0x3f899eae",
+        "zte_power_supply_notifier": "0x3cf68c21",
+        "zte_power_supply_ocv2cap_simple": "0x61aeebcd",
+        "zte_power_supply_powers": "0xef61a866",
+        "zte_power_supply_property_is_writeable": "0x4600722d",
+        "zte_power_supply_put": "0x3164876b",
+        "zte_power_supply_put_battery_info": "0x9e791106",
+        "zte_power_supply_reg_notifier": "0x0a227d4d",
+        "zte_power_supply_register": "0x68a16d31",
+        "zte_power_supply_register_no_ws": "0x68a16d31",
+        "zte_power_supply_set_battery_charged": "0x3f764644",
+        "zte_power_supply_set_property": "0x1cf59021",
+        "zte_power_supply_temp2resist_simple": "0x67e3de3f",
+        "zte_power_supply_unreg_notifier": "0x8c705ff7",
+        "zte_power_supply_unregister": "0x3164876b"
+      }
+    },
+    "thermal": {
+      "matching_exports": 27,
+      "matching_consumer_imports": 6,
+      "mismatches": [
+        "zte_power_supply_get_by_phandle_array"
+      ],
+      "type_records": 559,
+      "expanded_sha256": "0551ba43f3a85fdbc53ff002f0b4c14eea35094e7fb624f1f34665b660048675",
+      "versions": {
+        "zte_devm_power_supply_get_by_phandle": "0xc8ae23ad",
+        "zte_devm_power_supply_register": "0x15bfcb32",
+        "zte_devm_power_supply_register_no_ws": "0x15bfcb32",
+        "zte_power_supply_batinfo_ocv2cap": "0xd98a78a7",
+        "zte_power_supply_changed": "0x37f3a7b5",
+        "zte_power_supply_class": "0x523ef8f7",
+        "zte_power_supply_external_power_changed": "0x37f3a7b5",
+        "zte_power_supply_find_ocv2cap_table": "0xacd26e7b",
+        "zte_power_supply_get_battery_info": "0x9d7acc0e",
+        "zte_power_supply_get_by_name": "0x2442e63e",
+        "zte_power_supply_get_by_phandle": "0x2e4b97b6",
+        "zte_power_supply_get_by_phandle_array": "0x8f6c46bf",
+        "zte_power_supply_get_drvdata": "0x327e52fb",
+        "zte_power_supply_get_property": "0x99e4d443",
+        "zte_power_supply_notifier": "0x3cf68c21",
+        "zte_power_supply_ocv2cap_simple": "0x61aeebcd",
+        "zte_power_supply_powers": "0x12e6ebd1",
+        "zte_power_supply_property_is_writeable": "0x0251a7ff",
+        "zte_power_supply_put": "0x37f3a7b5",
+        "zte_power_supply_put_battery_info": "0x9d5ceb86",
+        "zte_power_supply_reg_notifier": "0x0a227d4d",
+        "zte_power_supply_register": "0x15bfcb32",
+        "zte_power_supply_register_no_ws": "0x15bfcb32",
+        "zte_power_supply_set_battery_charged": "0x3e5364d8",
+        "zte_power_supply_set_property": "0xa1d8d1c7",
+        "zte_power_supply_temp2resist_simple": "0x67e3de3f",
+        "zte_power_supply_unreg_notifier": "0x8c705ff7",
+        "zte_power_supply_unregister": "0x37f3a7b5"
+      }
+    },
+    "candidate": {
+      "matching_exports": 28,
+      "matching_consumer_imports": 6,
+      "mismatches": [],
+      "type_records": 559,
+      "expanded_sha256": "64e796d45e58c16770a4ad5f60ec81e7e1bf9d747111f1aa17fe028e9780d741",
+      "versions": {
+        "zte_devm_power_supply_get_by_phandle": "0xc8ae23ad",
+        "zte_devm_power_supply_register": "0x15bfcb32",
+        "zte_devm_power_supply_register_no_ws": "0x15bfcb32",
+        "zte_power_supply_batinfo_ocv2cap": "0xd98a78a7",
+        "zte_power_supply_changed": "0x37f3a7b5",
+        "zte_power_supply_class": "0x523ef8f7",
+        "zte_power_supply_external_power_changed": "0x37f3a7b5",
+        "zte_power_supply_find_ocv2cap_table": "0xacd26e7b",
+        "zte_power_supply_get_battery_info": "0x9d7acc0e",
+        "zte_power_supply_get_by_name": "0x2442e63e",
+        "zte_power_supply_get_by_phandle": "0x2e4b97b6",
+        "zte_power_supply_get_by_phandle_array": "0x172aaed1",
+        "zte_power_supply_get_drvdata": "0x327e52fb",
+        "zte_power_supply_get_property": "0x99e4d443",
+        "zte_power_supply_notifier": "0x3cf68c21",
+        "zte_power_supply_ocv2cap_simple": "0x61aeebcd",
+        "zte_power_supply_powers": "0x12e6ebd1",
+        "zte_power_supply_property_is_writeable": "0x0251a7ff",
+        "zte_power_supply_put": "0x37f3a7b5",
+        "zte_power_supply_put_battery_info": "0x9d5ceb86",
+        "zte_power_supply_reg_notifier": "0x0a227d4d",
+        "zte_power_supply_register": "0x15bfcb32",
+        "zte_power_supply_register_no_ws": "0x15bfcb32",
+        "zte_power_supply_set_battery_charged": "0x3e5364d8",
+        "zte_power_supply_set_property": "0xa1d8d1c7",
+        "zte_power_supply_temp2resist_simple": "0x67e3de3f",
+        "zte_power_supply_unreg_notifier": "0x8c705ff7",
+        "zte_power_supply_unregister": "0x37f3a7b5"
+      }
+    }
+  },
+  "changes": {
+    "control_to_property_only": {
+      "symtypes_changed_or_added": [],
+      "changed_expansions": []
+    },
+    "control_to_thermal": {
+      "symtypes_changed_or_added": [
+        "s#thermal_cooling_device",
+        "s#thermal_cooling_device_ops"
+      ],
+      "changed_expansions": [
+        "zte_devm_power_supply_get_by_phandle",
+        "zte_devm_power_supply_register",
+        "zte_devm_power_supply_register_no_ws",
+        "zte_power_supply_changed",
+        "zte_power_supply_external_power_changed",
+        "zte_power_supply_get_battery_info",
+        "zte_power_supply_get_by_name",
+        "zte_power_supply_get_by_phandle",
+        "zte_power_supply_get_by_phandle_array",
+        "zte_power_supply_get_drvdata",
+        "zte_power_supply_get_property",
+        "zte_power_supply_powers",
+        "zte_power_supply_property_is_writeable",
+        "zte_power_supply_put",
+        "zte_power_supply_put_battery_info",
+        "zte_power_supply_register",
+        "zte_power_supply_register_no_ws",
+        "zte_power_supply_set_battery_charged",
+        "zte_power_supply_set_property",
+        "zte_power_supply_unregister"
+      ]
+    },
+    "thermal_to_candidate": {
+      "symtypes_changed_or_added": [
+        "zte_power_supply_get_by_phandle_array"
+      ],
+      "changed_expansions": [
+        "zte_power_supply_get_by_phandle_array"
+      ]
+    }
+  },
+  "consumer_imports": {
+    "zte_devm_power_supply_register": {
+      "expected": "0x15bfcb32",
+      "generated": "0x15bfcb32"
+    },
+    "zte_power_supply_get_by_name": {
+      "expected": "0x2442e63e",
+      "generated": "0x2442e63e"
+    },
+    "zte_power_supply_get_drvdata": {
+      "expected": "0x327e52fb",
+      "generated": "0x327e52fb"
+    },
+    "zte_power_supply_get_property": {
+      "expected": "0x99e4d443",
+      "generated": "0x99e4d443"
+    },
+    "zte_power_supply_put": {
+      "expected": "0x37f3a7b5",
+      "generated": "0x37f3a7b5"
+    },
+    "zte_power_supply_set_property": {
+      "expected": "0xa1d8d1c7",
+      "generated": "0xa1d8d1c7"
+    }
+  },
+  "elf_matches_generated_versions": true,
+  "limitations": [
+    "Expanded types are from local objects only.",
+    "The controls reproduce individual source differences.",
+    "CRC equality cannot establish runtime equivalence."
+  ]
+}

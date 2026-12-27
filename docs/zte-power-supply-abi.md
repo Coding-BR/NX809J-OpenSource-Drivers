@@ -1,6 +1,8 @@
 # zte_power_supply ABI audit
 
-[Latest stable kABI investigation](zte-power-supply-kabi.md) · This report records the earlier default-mode build.
+> **Histórico / Historical results** · [Resultado atual de 28/28 CRCs e testes ARM64 / Current CRC and ARM64 results](zte-power-supply-crc-result.md).
+
+[Earlier stable kABI investigation](zte-power-supply-kabi.md) · This report records the earlier default-mode build.
 
 [English](#english) · [Português](#português)
 

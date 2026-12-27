@@ -6,10 +6,17 @@ from pathlib import Path
 import stat
 
 
+SUITES = {
+    "zte_misc": ("zte_misc.ko", "zte_misc_lifecycle_test.ko"),
+    "zte_power_supply": ("zte_power_supply.ko", "zte_power_supply_test.ko"),
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--suite", choices=SUITES, default="zte_misc")
     args = parser.parse_args()
     archive = bytearray()
     inode = 0
@@ -29,7 +36,7 @@ def main():
     for name in ("dev", "proc", "sys"):
         add(name, stat.S_IFDIR | 0o755)
     add("dev/console", stat.S_IFCHR | 0o600, major=5, minor=1)
-    for name in ("init", "zte_misc.ko", "zte_misc_lifecycle_test.ko"):
+    for name in ("init", *SUITES[args.suite]):
         add(name, stat.S_IFREG | (0o755 if name == "init" else 0o644),
             (args.directory / name).read_bytes())
     add("TRAILER!!!", 0)
