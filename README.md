@@ -104,6 +104,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Novo candidato de frequência offline.** [qti_devfreq_cdev](docs/qti-devfreq-cdev-reconstruction.md) coincide em 7/7 funções e 18/18 CRCs. Dezesseis cenários emulados passaram. Nada foi instalado.
+
 **Novo candidato DDR offline.** [ddr_cdev](docs/ddr-cdev-reconstruction.md) coincide em 7/7 funções e 12/12 CRCs. Sete cenários emulados passaram. Nada foi instalado.
 
 **Novo candidato de painel offline.** [panel_event_notifier](docs/panel-event-notifier-reconstruction.md) coincide em 5/5 funções, 4/4 CRCs e três exportações. Doze cenários emulados passaram. Nada foi instalado.
@@ -297,6 +299,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Three further offline vendor candidates.** `sync_fence`, `sdca_registers_dlkm` and `smartpa_stat_dlkm` passed selected comparisons and signature verification. None was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**New offline frequency candidate.** [qti_devfreq_cdev](docs/qti-devfreq-cdev-reconstruction.md#english) matches 7/7 functions and 18/18 CRCs. Sixteen emulated cases passed. Nothing was installed.
 
 **New offline DDR candidate.** [ddr_cdev](docs/ddr-cdev-reconstruction.md#english) matches 7/7 functions and 12/12 CRCs. Seven emulated cases passed. Nothing was installed.
 

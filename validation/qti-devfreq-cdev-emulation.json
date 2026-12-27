@@ -1,0 +1,1341 @@
+{
+  "stock_sha256": "7d21f75beb2e49774962c33335c6cae85b7cfb9a0cca4aa0acbd9f04025d9b28",
+  "candidate_sha256": "7ef10a5ebaefda9a9b1e00909d797261854788d390261abf078e56d13d0d117e",
+  "match": true,
+  "cases": [
+    {
+      "case": "success",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "thermal_cooling_device_register",
+            "gpu",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "thermal_cooling_device_register",
+            "gpu",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "alloc",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ]
+        ]
+      }
+    },
+    {
+      "case": "no_device",
+      "match": true,
+      "stock": {
+        "return": -19,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -19,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "no_link",
+      "match": true,
+      "stock": {
+        "return": -19,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "_dev_err",
+            "add gpu device_link fail\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -19,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "_dev_err",
+            "add gpu device_link fail\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "dormant",
+      "match": true,
+      "stock": {
+        "return": -517,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -517,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "count_error",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "table_alloc",
+      "match": true,
+      "stock": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ]
+        ]
+      }
+    },
+    {
+      "case": "opp_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "current": 0,
+        "max": 0,
+        "table": [
+          0,
+          0,
+          0
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ]
+        ]
+      }
+    },
+    {
+      "case": "qos_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "thermal_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "thermal_cooling_device_register",
+            "gpu",
+            true
+          ],
+          [
+            "_dev_err",
+            "Cdev register failed for gpu, ret:%d\n"
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "current": 0,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": false,
+        "cdev": false,
+        "output": 0,
+        "events": [
+          [
+            "devm_kmalloc",
+            136
+          ],
+          [
+            "__of_parse_phandle_with_args"
+          ],
+          [
+            "of_find_device_by_node",
+            true
+          ],
+          [
+            "device_link_add",
+            true,
+            true,
+            32
+          ],
+          [
+            "put_device",
+            true
+          ],
+          [
+            "dev_pm_opp_get_opp_count",
+            true
+          ],
+          [
+            "devm_kmalloc",
+            24
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            18446744073709551615
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            900000122
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_opp_find_freq_floor",
+            true,
+            599999999
+          ],
+          [
+            "dev_pm_opp_put",
+            true
+          ],
+          [
+            "dev_pm_qos_add_request",
+            true,
+            true,
+            4,
+            2147483647
+          ],
+          [
+            "thermal_cooling_device_register",
+            "gpu",
+            true
+          ],
+          [
+            "_dev_err",
+            "Cdev register failed for gpu, ret:%d\n"
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "case": "get_cur",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 1,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 1,
+        "events": []
+      }
+    },
+    {
+      "case": "get_max",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 2,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 2,
+        "events": []
+      }
+    },
+    {
+      "case": "set_invalid",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_same",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "set_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "current": 2,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "dev_pm_qos_update_request",
+            true,
+            100001
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "current": 2,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "dev_pm_qos_update_request",
+            true,
+            100001
+          ]
+        ]
+      }
+    },
+    {
+      "case": "set_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "dev_pm_qos_update_request",
+            true,
+            100001
+          ],
+          [
+            "_dev_err",
+            "Error placing qos request:%lu. cdev:%s err:%d\n"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "dev_pm_qos_update_request",
+            true,
+            100001
+          ],
+          [
+            "_dev_err",
+            "Error placing qos request:%lu. cdev:%s err:%d\n"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "remove",
+      "match": true,
+      "stock": {
+        "return": null,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "thermal_cooling_device_unregister",
+            true
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "current": 1,
+        "max": 2,
+        "table": [
+          900001,
+          600000,
+          100001
+        ],
+        "registered": true,
+        "cdev": true,
+        "output": 0,
+        "events": [
+          [
+            "thermal_cooling_device_unregister",
+            true
+          ],
+          [
+            "dev_pm_qos_remove_request",
+            true
+          ]
+        ]
+      }
+    }
+  ]
+}

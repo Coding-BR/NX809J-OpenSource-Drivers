@@ -151,6 +151,7 @@ def main():
         "PASS: 6 simulated thermal hook checks",
         "PASS: 12 simulated panel notifier checks",
         "PASS: 7 simulated DDR cooling checks",
+        "PASS: 16 simulated devfreq cooling checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
