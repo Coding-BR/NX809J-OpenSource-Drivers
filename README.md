@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Próximo ensaio preparado — `stm_heartbeat`.** 11/11 CRCs coincidem e a assinatura Coding-BR foi verificada localmente. O candidato ainda não foi instalado. [Reconstrução e limites](docs/stm-heartbeat-reconstruction.md) · [Pré-teste somente leitura](validation/stm-heartbeat-preflight.json).
+
 **`stm_ftrace` ativo no NX809J.** Boot e identidade Coding-BR confirmados. A fonte STM permanece sem vínculo. [Resultado físico](docs/stm-ftrace-device-trial.md).
 
 **`stm_console` ativo no NX809J.** Boot, identidade Coding-BR e dependência `stm_core` confirmados. A fonte STM está registrada e sem vínculo. [Resultado físico](docs/stm-console-device-trial.md).
@@ -71,6 +73,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Next trial prepared — `stm_heartbeat`.** All 11 CRCs match and the Coding-BR signature was verified locally. The candidate has not been installed. [Reconstruction and limits](docs/stm-heartbeat-reconstruction.md#english).
 
 **zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The Coding-BR candidate is active on the NX809J after a verified boot. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial result](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
