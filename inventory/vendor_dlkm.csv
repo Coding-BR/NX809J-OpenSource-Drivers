@@ -134,11 +134,11 @@ panel_event_notifier.ko,"Qualcomm Technologies, Inc. Panel event notifier",modin
 pci-msm-drv.ko,"Qualcomm Technologies, Inc. PCIe RC driver",modinfo,GPL,?,?,?,?,P2,6,"qcom_ipc_logging,clk-qcom,crm-v2,pinctrl-msm,pcie-pdc,rproc_qcom_common",rproc_qcom_common qcom_smd qcom_glink_smem qcom_glink pcie-pdc,,de56bb5b8b1cca09f07a0d45fc44b03d7d39498fc50d9e3bd2d72f813ce6ca67
 pcie-pdc.ko,"Qualcomm Technologies, Inc. Power Domain Controller for PCIe",modinfo,GPL,?,?,?,?,P2,7,,,,8fc3cdcc6ce2c6209e23ab451c4cbf122c31194560597460586b99cae57bbff0
 pdr_interface.ko,Qualcomm Protection Domain Restart helpers,modinfo,GPL v2,?,?,?,?,P2,38,"qcom_pdr_msg,qmi_helpers,rproc_qcom_common",qcom_pdr_msg rproc_qcom_common qcom_smd qcom_glink_smem qcom_glink qmi_helpers,,5f99634ce7e61613a87de622ead65ccc10bbcf705b0314b02e61a77015828af7
-phy-generic.ko,NOP USB Transceiver driver,modinfo,GPL,?,?,?,?,P3,0,,,,6ee46503bff63dba7d8cfd212cd2142e3e9655517635ec80e15e1d57e6444efd
+phy-generic.ko,NOP USB Transceiver driver,modinfo,GPL,drivers/phy_generic,candidate,?,?,P1,0,,,,6ee46503bff63dba7d8cfd212cd2142e3e9655517635ec80e15e1d57e6444efd
 phy-msm-m31-eusb2.ko,MSM USB M31 eUSB2 PHY driver,modinfo,GPL,?,?,?,?,P3,0,"repeater,qcom-scm",repeater,,c08383ef812b5d36faad24c31ba4a5f8d85c76a7468aec51d615b718ffbd533f
 phy-msm-ssusb-qmp.ko,MSM USB SS QMP PHY driver,modinfo,GPL,?,?,?,?,P3,0,,,,30b319eadca161d63b9ce59f72439788940517f2070ba565c28cf5163e5f3a9c
 phy-qcom-emu.ko,"Qualcomm Technologies, Inc. USB Emulation PHY driver",modinfo,GPL,?,?,?,?,P3,0,,,,dc79026aa75bdf3276e099c549a82c81b00c69bc920efd11a5b91c73e04cdbb3
-phy-qcom-eusb2-repeater.ko,Qualcomm PMIC eUSB2 Repeater driver,modinfo,GPL,?,?,?,?,P3,0,,,,0e829c0ff5074fb31cef5a12fe12e326c05eee43cb88c662be42f977c2170e3d
+phy-qcom-eusb2-repeater.ko,Qualcomm PMIC eUSB2 Repeater driver,modinfo,GPL,drivers/phy_qcom_eusb2_repeater,candidate,?,?,P1,0,,,,0e829c0ff5074fb31cef5a12fe12e326c05eee43cb88c662be42f977c2170e3d
 phy-qcom-m31-eusb2.ko,eUSB2 Qualcomm M31 HSPHY driver,modinfo,GPL,?,?,?,?,P3,0,,,,4a6267e3663d613437327755ea28a0d03f420a7719c4138e6f35f47be47ce7aa
 phy-qcom-qmp-combo.ko,Qualcomm QMP USB+DP combo PHY driver,modinfo,GPL v2,?,?,?,?,P3,0,,,,88ab1db6f9a9abe93c0f4b9099abe82a3a2cf267a415d91fac925f88c1acacc2
 pinctrl-spmi-gpio.ko,Qualcomm SPMI PMIC GPIO pin control driver,modinfo,GPL v2,?,?,?,?,P3,0,,,,f01cdcff5805ccfc1daec6043a6f9f7f7288f1d532419c6367ae3801ed0f1291
@@ -159,7 +159,7 @@ qcom-amoled-regulator.ko,"Qualcomm Technologies, Inc. AMOLED regulator driver",m
 qcom-i2c-pmic.ko,PMIC I2C interface,estimate,GPL,?,?,?,?,P3,0,qti-regmap-debugfs,,,fe645d8e4964e4d74743a3a7ddbdb961ca148c6aa1126cfbdaf8fcfe6ce64b83
 qcom-pmic-ecid.ko,QTI PMIC ECID driver,modinfo,GPL,?,?,?,?,P3,0,,,,c93e9b3119191643ec955acfff9b5f3374850fd083e39a68339948b6950c4979
 qcom-pon.ko,pm8916 Power On driver,modinfo,GPL v2,?,?,?,?,P3,0,reboot-mode,reboot-mode,,e299194a358da4b3b4518dc2e7300c8205544e801d9b8b922d3b5f335efcceed
-qcom-rng.ko,Qualcomm random number generator driver,modinfo,GPL v2,?,?,?,?,P3,0,,,,c49d9f9bfa3009ef6e7ef6ad2f65019bbe3ffcd7acd08a0bdd544ec478257350
+qcom-rng.ko,Qualcomm random number generator driver,modinfo,GPL v2,drivers/qcom_rng,candidate,?,?,P1,0,,,,c49d9f9bfa3009ef6e7ef6ad2f65019bbe3ffcd7acd08a0bdd544ec478257350
 qcom-spmi-adc5-gen3.ko,Qualcomm Technologies Inc. PMIC5 Gen3 ADC driver,modinfo,GPL,?,?,?,?,P3,0,"qcom-vadc-common,qcom_ipc_logging",qcom-vadc-common,,d2e3b893155ec584a775688e06bf52bc4e012fb3159165f19bb81fd408ac0584
 qcom-spmi-temp-alarm.ko,QPNP PMIC Temperature Alarm driver,modinfo,GPL v2,?,?,?,?,P3,0,,,,4be292fe1258772f438736ac32d4297d142e1b77e9748b0c0db4a52da2d74b37
 qcom-vadc-common.ko,Qualcomm ADC common functionality,modinfo,GPL v2,?,?,?,?,P2,1,,,,69ff5cbe3755453488369b647762c2299cf901ecfcc7702e47dab3287df8b611

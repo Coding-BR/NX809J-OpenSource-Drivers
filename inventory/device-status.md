@@ -26,6 +26,9 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
+| [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
+| [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
+| [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
@@ -184,11 +187,11 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `pci-msm-drv` | 🔵 Original · ativo / live | — |
 | `pcie-pdc` | 🔵 Original · ativo / live | — |
 | `pdr_interface` | 🔵 Original · ativo / live | — |
-| `phy-generic` | 🔵 Original · ativo / live | — |
+| [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | `phy-msm-m31-eusb2` | 🔵 Original · ativo / live | — |
 | `phy-msm-ssusb-qmp` | 🔵 Original · ativo / live | — |
 | `phy-qcom-emu` | 🔵 Original · ativo / live | — |
-| `phy-qcom-eusb2-repeater` | 🔵 Original · ativo / live | — |
+| [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
 | `phy-qcom-m31-eusb2` | 🔵 Original · ativo / live | — |
 | `phy-qcom-qmp-combo` | 🔵 Original · ativo / live | — |
 | `pinctrl-spmi-gpio` | 🔵 Original · ativo / live | — |
@@ -209,7 +212,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `qcom-i2c-pmic` | 🔵 Original · ativo / live | — |
 | `qcom-pmic-ecid` | 🔵 Original · ativo / live | — |
 | `qcom-pon` | 🔵 Original · ativo / live | — |
-| `qcom-rng` | 🔵 Original · ativo / live | — |
+| [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
 | `qcom-spmi-adc5-gen3` | 🔵 Original · ativo / live | — |
 | `qcom-spmi-temp-alarm` | 🔵 Original · ativo / live | — |
 | `qcom-vadc-common` | 🔵 Original · ativo / live | — |

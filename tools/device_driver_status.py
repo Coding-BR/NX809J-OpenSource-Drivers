@@ -259,6 +259,14 @@ def render(data):
             candidate = "[Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md)"
         if ir_match:
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
+        offline_reports = {
+            "qcom-rng": "qcom-rng",
+            "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",
+            "phy-generic": "phy-generic",
+        }
+        if name in offline_reports:
+            report = offline_reports[name]
+            candidate = f"[Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/{report}-reconstruction.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern"):

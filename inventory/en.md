@@ -139,11 +139,11 @@ panel_event_notifier.ko|Qualcomm Technologies, Inc. Panel event notifier|modinfo
 pci-msm-drv.ko|Qualcomm Technologies, Inc. PCIe RC driver|modinfo|?|?|?|?|P2|qcom_ipc_logging, clk-qcom, crm-v2, pinctrl-msm, pcie-pdc, rproc_qcom_common
 pcie-pdc.ko|Qualcomm Technologies, Inc. Power Domain Controller for PCIe|modinfo|?|?|?|?|P2|—
 pdr_interface.ko|Qualcomm Protection Domain Restart helpers|modinfo|?|?|?|?|P2|qcom_pdr_msg, qmi_helpers, rproc_qcom_common
-phy-generic.ko|NOP USB Transceiver driver|modinfo|?|?|?|?|P3|—
+phy-generic.ko|NOP USB Transceiver driver|modinfo|[C](../drivers/phy_generic/)|candidate|?|?|P1|—
 phy-msm-m31-eusb2.ko|MSM USB M31 eUSB2 PHY driver|modinfo|?|?|?|?|P3|repeater, qcom-scm
 phy-msm-ssusb-qmp.ko|MSM USB SS QMP PHY driver|modinfo|?|?|?|?|P3|—
 phy-qcom-emu.ko|Qualcomm Technologies, Inc. USB Emulation PHY driver|modinfo|?|?|?|?|P3|—
-phy-qcom-eusb2-repeater.ko|Qualcomm PMIC eUSB2 Repeater driver|modinfo|?|?|?|?|P3|—
+phy-qcom-eusb2-repeater.ko|Qualcomm PMIC eUSB2 Repeater driver|modinfo|[C](../drivers/phy_qcom_eusb2_repeater/)|candidate|?|?|P1|—
 phy-qcom-m31-eusb2.ko|eUSB2 Qualcomm M31 HSPHY driver|modinfo|?|?|?|?|P3|—
 phy-qcom-qmp-combo.ko|Qualcomm QMP USB+DP combo PHY driver|modinfo|?|?|?|?|P3|—
 pinctrl-spmi-gpio.ko|Qualcomm SPMI PMIC GPIO pin control driver|modinfo|?|?|?|?|P3|—
@@ -164,7 +164,7 @@ qcom-amoled-regulator.ko|Qualcomm Technologies, Inc. AMOLED regulator driver|mod
 qcom-i2c-pmic.ko|PMIC I2C interface|estimate|?|?|?|?|P3|qti-regmap-debugfs
 qcom-pmic-ecid.ko|QTI PMIC ECID driver|modinfo|?|?|?|?|P3|—
 qcom-pon.ko|pm8916 Power On driver|modinfo|?|?|?|?|P3|reboot-mode
-qcom-rng.ko|Qualcomm random number generator driver|modinfo|?|?|?|?|P3|—
+qcom-rng.ko|Qualcomm random number generator driver|modinfo|[C](../drivers/qcom_rng/)|candidate|?|?|P1|—
 qcom-spmi-adc5-gen3.ko|Qualcomm Technologies Inc. PMIC5 Gen3 ADC driver|modinfo|?|?|?|?|P3|qcom-vadc-common, qcom_ipc_logging
 qcom-spmi-temp-alarm.ko|QPNP PMIC Temperature Alarm driver|modinfo|?|?|?|?|P3|—
 qcom-vadc-common.ko|Qualcomm ADC common functionality|modinfo|?|?|?|?|P2|—

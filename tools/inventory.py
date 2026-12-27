@@ -57,10 +57,12 @@ smmu_proxy_dlkm SMMU proxy
 spi-msm-geni GENI SPI controller
 spmi-pmic-arb-debug SPMI PMIC arbiter diagnostics
 thermal_pause Thermal management""".splitlines())
+aliases = {'qcom-rng':'qcom_rng', 'phy-qcom-eusb2-repeater':'phy_qcom_eusb2_repeater', 'phy-generic':'phy_generic'}
 rows=[]
 for p in files:
     n=p.stem
-    candidate=(root/'drivers'/n/'Makefile').exists()
+    candidate_path='drivers/'+aliases.get(n,n)
+    candidate=(root/candidate_path/'Makefile').exists()
     desc=info(p,'description')
     origin='modinfo'
     if n=='zte_imem_info':
@@ -72,7 +74,7 @@ for p in files:
     count=users[norm(n)]
     priority='P1' if candidate or n in ('nubia_hw_version','zlog_test') else 'P2' if count else 'P3'
     rows.append(dict(file=p.name,function=desc,basis=origin,license_tag=info(p,'license') or '?',
-        source='drivers/'+n if candidate else '?',reconstruction='partial' if n=='zte_tpd' else 'candidate' if candidate else '?',
+        source=candidate_path if candidate else '?',reconstruction='partial' if n=='zte_tpd' else 'candidate' if candidate else '?',
         host=host.get(n,'?'),device='probe only' if n=='zte_imem_info' else '?',priority=priority,
         consumers=count,depends=info(p,'depends'),modules_dep=' '.join(dep[p.name]),
         softdep=' | '.join(soft.get(norm(n),[])),sha256=hashlib.sha256(p.read_bytes()).hexdigest()))

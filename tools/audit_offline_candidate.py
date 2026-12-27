@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Audit a locally signed candidate against an original without device access."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+from compare_ledtrig_functions import inspect
+from sign_sensor_candidate import split_signature
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def run(*args):
+    return subprocess.check_output(args, text=True).strip()
+
+def versions(path):
+    return {name: crc for crc, name in
+            (line.split() for line in run("modprobe", "--show-modversions", str(path)).splitlines())}
+
+def build_id(path):
+    match = re.search(r"Build ID:\s*([0-9a-f]+)", run("readelf", "-n", str(path)))
+    if not match:
+        raise ValueError("Missing build ID")
+    return match.group(1)
+
+def verify_signature(candidate, certificate):
+    payload, signature = split_signature(candidate.read_bytes())
+    if not signature:
+        raise ValueError("Missing module signature")
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp)
+        (d / "payload").write_bytes(payload)
+        (d / "sig").write_bytes(signature)
+        subprocess.run(["openssl", "cms", "-verify", "-binary", "-inform", "DER",
+                        "-in", str(d / "sig"), "-content", str(d / "payload"),
+                        "-certfile", str(certificate), "-nointern", "-CAfile",
+                        str(certificate), "-purpose", "any", "-out", "/dev/null"],
+                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return payload
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("stock", "candidate", "certificate", "runtime-result", "host-result"):
+        p.add_argument("--" + name, type=Path, required=True)
+    a = p.parse_args()
+    payload = verify_signature(a.candidate, a.certificate)
+    stock_sha, candidate_sha = sha(a.stock.read_bytes()), sha(a.candidate.read_bytes())
+    runtime = json.loads(a.runtime_result.read_text())
+    if (runtime["stock_sha256"], runtime["candidate_sha256"]) != (stock_sha, candidate_sha):
+        raise ValueError("Runtime report refers to different artifacts")
+    old, new = versions(a.stock), versions(a.candidate)
+    host_result = a.host_result.read_text().strip()
+    host_passed = host_result in (
+        "qcom_rng: 10 host scenarios passed",
+        "PASS: 10 simulated eUSB2 repeater checks",
+    )
+    stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
+    candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
+    # kernel/module/version.c same_magic() ignores the release prefix with CRCs.
+    magic_flags_match = bool(old and new and stock_magic.partition(" ")[2] ==
+                             candidate_magic.partition(" ")[2])
+    sf, cf = inspect(a.stock), inspect(a.candidate)
+    matching = [name for name in sorted(sf.keys() & cf.keys())
+                if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
+    report = {
+        "status": "OFFLINE_RUNTIME_MATCH" if old == new and magic_flags_match and host_passed and runtime["object_normalized_match"]
+                  and len(matching) == len(sf) == len(cf) else "REVIEW_REQUIRED",
+        "stock_sha256": stock_sha, "candidate_signed_sha256": candidate_sha,
+        "candidate_payload_sha256": sha(payload), "certificate_sha256": sha(a.certificate.read_bytes()),
+        "stock_build_id": build_id(a.stock), "candidate_build_id": build_id(a.candidate),
+        "candidate_version": run("modinfo", "-F", "version", str(a.candidate)),
+        "stock_vermagic": stock_magic, "candidate_vermagic": candidate_magic,
+        "vermagic_flags_match_with_crcs": magic_flags_match,
+        "release_string_equal": stock_magic == candidate_magic,
+        "stock_versions": old, "candidate_versions": new, "versions_match": old == new,
+        "version_entries": len(old), "cms_verified": True,
+        "strict_runtime_match": runtime["match"],
+        "object_normalized_match": runtime["object_normalized_match"],
+        "stock_functions": len(sf), "candidate_functions": len(cf),
+        "matching_function_bytes": len(matching), "matching_functions": matching,
+        "host_result": host_result, "host_passed": host_passed,
+        "device_writes": False, "kernel_acceptance_tested": False, "hardware_tested": False,
+    }
+    print(json.dumps(report, indent=2, sort_keys=True))
+    if report["status"] != "OFFLINE_RUNTIME_MATCH":
+        raise SystemExit(1)
+
+if __name__ == "__main__":
+    main()

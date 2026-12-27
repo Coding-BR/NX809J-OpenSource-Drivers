@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**Três novos candidatos offline.** `qcom-rng` e `phy-qcom-eusb2-repeater` passaram nas comparações locais selecionadas. `phy-generic` teve uma função diferente com argumentos equivalentes em emulação. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
+
 **`ledtrig-pattern` Coding-BR está ativo no NX809J.** Boot, identidade e registro do gatilho aprovados. O padrão físico dos LEDs permanece sem teste. [Ensaio](docs/ledtrig-pattern-device-trial.md) · [Reconstrução](docs/ledtrig-pattern-reconstruction.md).
 
 **`reboot-mode` ativo no NX809J.** Boot e identidade Coding-BR confirmados com `qcom_pon` ativo. [Ensaio físico](docs/reboot-mode-device-trial.md) · [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
@@ -79,6 +81,8 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**Three new offline candidates.** `qcom-rng` and `phy-qcom-eusb2-repeater` passed selected local comparisons. `phy-generic` has one differently generated function with matching arguments in emulation. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
 
 **`ledtrig-pattern` is live.** Boot, identity and trigger registration passed. Physical LED patterns remain untested. [Trial](docs/ledtrig-pattern-device-trial.md#english) · [Reconstruction](docs/ledtrig-pattern-reconstruction.md#english).
 

@@ -28,6 +28,10 @@ A meta é compatibilidade demonstrável com o NX809J, Android 16 e kernel 6.12.2
 
 Ao localizar uma nova fonte, atualize o registro de fontes com URL, revisão, licença, hash e caminho local. Após cada validação, atualize o relatório do driver, o [registro de drivers e fontes](driver-validation-log.md), o README e o painel visual. Registre separadamente boot, identidade e testes funcionais. Publique as evidências no GitHub.
 
+### Rodada offline
+
+A [rodada de reconstrução](offline-reconstruction-round.md) registra três candidatos locais e os builds descartados. A comparação de objetos nomeados e a emulação isolada complementam a análise de código. Nenhum desses resultados altera o estado físico do painel. A instalação continua sujeita a autorização específica.
+
 ### Ordem de trabalho
 
 O candidato local atual é [ledtrig-pattern](ledtrig-pattern-reconstruction.md). Boot, identidade e registro do gatilho passaram no [ensaio físico](ledtrig-pattern-device-trial.md). Os padrões físicos continuam sem teste.
