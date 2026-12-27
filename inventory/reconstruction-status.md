@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 99 |
+| 🟡 Comparação offline aprovada / offline match | 100 |
 | 🟠 ABI pendente / ABI review | 7 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 35 |
 | 🔴 Build exploratório falhou / exploratory build failed | 60 |
 | 🔎 Pista de fonte / source lead | 49 |
-| ⚪ Sem pista neste índice / no lead in this index | 36 |
+| ⚪ Sem pista neste índice / no lead in this index | 35 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -126,7 +126,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mem-offline.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-offline-candidate.json) |
 | `memlat.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `mhi_dev_satellite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `mhi_dev_satellite.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mhi-dev-satellite-candidate.json) |
 | `mhi_dev_uci.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mhi-dev-uci-candidate.json) |
 | `microdump_collector.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/microdump-collector-candidate.json) |
 | `mpam.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |

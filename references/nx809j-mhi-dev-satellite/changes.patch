@@ -1,0 +1,68 @@
+--- references/nx809j-mhi-dev-satellite/mhi_satellite.c
++++ drivers/mhi-dev-satellite/mhi_satellite.c
+@@ -8,13 +8,15 @@
+ #include <linux/ipc_logging.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/of_device.h>
+ #include <linux/rpmsg.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
+ #include <linux/uaccess.h>
+ #include <linux/wait.h>
+-#include <linux/mhi.h>
++#include <linux/mod_devicetable.h>
++#include "mhi-target.h"
+ #include <linux/mhi_misc.h>
+ 
+ #define MHI_SAT_DRIVER_NAME "mhi_satellite"
+@@ -377,7 +379,9 @@
+ static int mhi_sat_wait_cmd_completion(struct mhi_sat_cntrl *sat_cntrl)
+ {
+ 	struct mhi_sat_subsys *subsys = sat_cntrl->subsys;
+-	int ret = 0;
++	int ret;
++
++	reinit_completion(&sat_cntrl->completion);
+ 
+ 	MSG_LOG("Wait for command completion\n");
+ 	ret = wait_for_completion_timeout(&sat_cntrl->completion,
+@@ -385,17 +389,13 @@
+ 	if (!ret || sat_cntrl->last_cmd_ccs != MHI_EV_CC_SUCCESS) {
+ 		MSG_ERR("Command completion failure:seq:%u:ret:%d:ccs:%d\n",
+ 			sat_cntrl->last_cmd_seq, ret, sat_cntrl->last_cmd_ccs);
+-		ret = -EIO;
+-		goto reinit_comp;
++		return -EIO;
+ 	}
+ 
+ 	MSG_LOG("Command completion successful for seq:%u\n",
+ 		    sat_cntrl->last_cmd_seq);
+ 
+-reinit_comp:
+-	reinit_completion(&sat_cntrl->completion);
+-
+-	return ret;
++	return 0;
+ }
+ 
+ static int mhi_sat_send_msg(struct mhi_sat_cntrl *sat_cntrl,
+--- references/nx809j-mhi-dev-satellite/mhi.h
++++ drivers/mhi-dev-satellite/mhi-target.h
+@@ -414,6 +414,7 @@
+  *  minor_version
+  */
+ struct mhi_controller {
++	 const char *name;
+ 	struct device *cntrl_dev;
+ 	struct mhi_device *mhi_dev;
+ 	struct dentry *debugfs_dentry;
+@@ -449,7 +450,6 @@
+ 	u32 major_version;
+ 	u32 minor_version;
+ 	u32 serial_number;
+-	u32 oem_pk_hash[MHI_MAX_OEM_PK_HASH_SEGMENTS];
+ 
+ 	struct mhi_event *mhi_event;
+ 	struct mhi_cmd *mhi_cmd;

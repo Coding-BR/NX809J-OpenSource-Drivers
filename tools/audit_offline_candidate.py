@@ -159,6 +159,7 @@ def main():
         "PASS: 13 simulated QRTR MHI checks",
         "PASS: 12 simulated MHI UCI checks",
         "PASS: 11 simulated QMI cooling checks",
+        "PASS: 7 simulated MHI satellite status checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

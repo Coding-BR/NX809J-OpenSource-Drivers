@@ -1,0 +1,204 @@
+{
+  "stock_sha256": "7aa5c80fb91c8e73b200e1729e99b42b28c009d6d675a9a04f42821ff75b03be",
+  "candidate_sha256": "d5d25df1e81c33a55376957cf12d32de240cd3c2d30a11ed4e64818cc997ad9d",
+  "match": true,
+  "case_count": 7,
+  "cases": [
+    {
+      "case": "ordinary",
+      "match": true,
+      "stock": {
+        "state": 0,
+        "events": []
+      },
+      "candidate": {
+        "state": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "ordinary_no_device",
+      "match": true,
+      "stock": {
+        "state": 0,
+        "events": []
+      },
+      "candidate": {
+        "state": 0,
+        "events": []
+      }
+    },
+    {
+      "case": "fatal_ready",
+      "match": true,
+      "stock": {
+        "state": 0,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "state": 0,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fatal_running",
+      "match": true,
+      "stock": {
+        "state": 3,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "queue_work_on",
+            32,
+            true,
+            200
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "state": 3,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "queue_work_on",
+            32,
+            true,
+            200
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fatal_disconnected",
+      "match": true,
+      "stock": {
+        "state": 2,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "state": 2,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fatal_already_detected",
+      "match": true,
+      "stock": {
+        "state": 3,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "state": 3,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fatal_error",
+      "match": true,
+      "stock": {
+        "state": 4,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      },
+      "candidate": {
+        "state": 4,
+        "events": [
+          [
+            "_raw_spin_lock_irqsave",
+            264
+          ],
+          [
+            "_raw_spin_unlock_irqrestore",
+            264,
+            128
+          ]
+        ]
+      }
+    }
+  ]
+}

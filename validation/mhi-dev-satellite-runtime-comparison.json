@@ -1,0 +1,172 @@
+{
+  "stock_sha256": "7aa5c80fb91c8e73b200e1729e99b42b28c009d6d675a9a04f42821ff75b03be",
+  "candidate_sha256": "d5d25df1e81c33a55376957cf12d32de240cd3c2d30a11ed4e64818cc997ad9d",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 2,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": true,
+    "objects": 3,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 6,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "mhi_sat_connect_worker._alloc_tag",
+        "stock": 749,
+        "candidate": 750
+      },
+      {
+        "symbol": "mhi_sat_dev_probe._alloc_tag",
+        "stock": 1085,
+        "candidate": 1086
+      },
+      {
+        "symbol": "mhi_sat_error_worker._alloc_tag",
+        "stock": 660,
+        "candidate": 661
+      },
+      {
+        "symbol": "mhi_sat_init._alloc_tag",
+        "stock": 1182,
+        "candidate": 1183
+      },
+      {
+        "symbol": "mhi_sat_process_cmds._alloc_tag",
+        "stock": 446,
+        "candidate": 447
+      },
+      {
+        "symbol": "mhi_sat_rpmsg_cb._alloc_tag",
+        "stock": 842,
+        "candidate": 843
+      },
+      {
+        "symbol": "mhi_sat_send_sys_err._alloc_tag",
+        "stock": 614,
+        "candidate": 615
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 526,
+      "candidate_count": 526,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 12,
+      "candidate_count": 12,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 21,
+      "candidate_count": 21,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 28,
+      "candidate_count": 28,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}
