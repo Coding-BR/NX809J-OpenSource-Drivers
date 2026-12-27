@@ -1,0 +1,60 @@
+--- upstream/qcom_edac.c
++++ candidate/qcom_edac.c
+@@ -86,6 +86,14 @@
+ 	},
+ };
+ 
++/* Stock qcom_edac reads the bank count at offset 0x64. This offset is
++ * provisional until the LLCC provider layout is independently verified.
++ */
++static u32 nx809j_llcc_num_banks(const struct llcc_drv_data *drv)
++{
++	return READ_ONCE(*(const u32 *)((const u8 *)drv + 0x64));
++}
++
+ static int qcom_llcc_core_setup(struct llcc_drv_data *drv, struct regmap *llcc_bcast_regmap)
+ {
+ 	u32 sb_err_threshold;
+@@ -95,7 +103,7 @@
+ 	 * Configure interrupt enable registers such that Tag, Data RAM related
+ 	 * interrupts are propagated to interrupt controller for servicing
+ 	 */
+-	ret = regmap_update_bits(llcc_bcast_regmap, drv->edac_reg_offset->cmn_interrupt_2_enable,
++	ret = regmap_update_bits(llcc_bcast_regmap, drv->edac_reg_offset->cmn_interrupt_0_enable,
+ 				 TRP0_INTERRUPT_ENABLE,
+ 				 TRP0_INTERRUPT_ENABLE);
+ 	if (ret)
+@@ -113,7 +121,7 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = regmap_update_bits(llcc_bcast_regmap, drv->edac_reg_offset->cmn_interrupt_2_enable,
++	ret = regmap_update_bits(llcc_bcast_regmap, drv->edac_reg_offset->cmn_interrupt_0_enable,
+ 				 DRP0_INTERRUPT_ENABLE,
+ 				 DRP0_INTERRUPT_ENABLE);
+ 	if (ret)
+@@ -294,7 +302,7 @@
+ 	int ret;
+ 
+ 	/* Iterate over the banks and look for Tag RAM or Data RAM errors */
+-	for (i = 0; i < drv->num_banks; i++) {
++	for (i = 0; i < nx809j_llcc_num_banks(drv); i++) {
+ 		ret = regmap_read(drv->regmaps[i], drv->edac_reg_offset->drp_interrupt_status,
+ 				  &drp_error);
+ 
+@@ -348,7 +356,7 @@
+ 
+ 	/* Allocate edac control info */
+ 	edev_ctl = edac_device_alloc_ctl_info(0, "qcom-llcc", 1, "bank",
+-					      llcc_driv_data->num_banks, 1,
++					      nx809j_llcc_num_banks(llcc_driv_data), 1,
+ 					      edac_device_alloc_index());
+ 
+ 	if (!edev_ctl)
+@@ -415,3 +423,6 @@
+ 
+ MODULE_DESCRIPTION("QCOM EDAC driver");
+ MODULE_LICENSE("GPL v2");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-qcom-edac-abi-review");

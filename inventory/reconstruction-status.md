@@ -10,9 +10,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
 | 🟡 Comparação offline aprovada / offline match | 87 |
-| 🟠 ABI pendente / ABI review | 4 |
+| 🟠 ABI pendente / ABI review | 5 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 42 |
+| 🟠 Build exploratório divergente / exploratory build differs | 41 |
 | 🔴 Build exploratório falhou / exploratory build failed | 65 |
 | 🔎 Pista de fonte / source lead | 51 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -186,7 +186,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_cache_allocation.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `qcom_dynamic_ramoops.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom_dynamic_ramoops-candidate.json) |
-| `qcom_edac.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_edac.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-edac-candidate.json) |
 | `qcom_fdcvs.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_glink_smem.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
