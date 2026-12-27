@@ -209,5 +209,186 @@
       "identical": true,
       "usage": "Public revision compared with original local source; exploratory source only."
     }
+  ],
+  "composite_trials": [
+    {
+      "module": "coresight-cti",
+      "source_files": [
+        "coresight-cti-core",
+        "coresight-cti-platform",
+        "coresight-cti-sysfs"
+      ],
+      "configs": [
+        "CONFIG_CORESIGHT_CTI_MODULE"
+      ],
+      "status": "built",
+      "stock_functions": 88,
+      "matching_functions": 24,
+      "versions_match": false,
+      "normalized_runtime_match": false,
+      "errors": []
+    },
+    {
+      "module": "coresight-tmc",
+      "source_files": [
+        "coresight-tmc-core",
+        "coresight-tmc-etf",
+        "coresight-tmc-etr"
+      ],
+      "configs": [
+        "CONFIG_CORESIGHT_LINK_AND_SINK_TMC_MODULE"
+      ],
+      "status": "failed",
+      "errors": [
+        "modpost: dma_alloc_pages and dma_free_pages unavailable in diagnostic symbol table"
+      ]
+    },
+    {
+      "module": "qcom_glink",
+      "source_files": [
+        "qcom_glink_native",
+        "qcom_glink_ssr"
+      ],
+      "configs": [
+        "CONFIG_RPMSG_QCOM_GLINK_MODULE"
+      ],
+      "status": "built",
+      "stock_functions": 50,
+      "matching_functions": 10,
+      "versions_match": false,
+      "normalized_runtime_match": false,
+      "errors": []
+    },
+    {
+      "module": "swr_dlkm",
+      "source_files": [
+        "regmap-swr",
+        "soundwire"
+      ],
+      "configs": [
+        "CONFIG_SOUNDWIRE"
+      ],
+      "status": "built",
+      "stock_functions": 44,
+      "matching_functions": 44,
+      "versions_match": true,
+      "normalized_runtime_match": false,
+      "retry": "Without the unused private regmap header, public opaque regmap types produced 30/30 matching export CRCs. The independent build passed 44/44 functions, 42/42 version entries and normalized runtime comparison. See the separate report.",
+      "errors": []
+    },
+    {
+      "module": "swr_ctrl_dlkm",
+      "source_files": [
+        "swr-wcd-ctrl",
+        "swr-mstr-ctrl"
+      ],
+      "configs": [
+        "CONFIG_SOUNDWIRE_WCD_CTRL",
+        "CONFIG_SOUNDWIRE_MSTR_CTRL"
+      ],
+      "status": "failed",
+      "errors": [
+        "format specifies type 'unsigned long' but the argument has type 'u64' (aka 'unsigned long long') [-Werror,-Wformat]",
+        "incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatibl"
+      ]
+    }
+  ],
+  "composite_sources": [
+    {
+      "module": "coresight-cti",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-core.c",
+      "license": "GPL-2.0",
+      "sha256": "2618d563de5ed301119879d41a556187cab6244dc3a9cccef296af572d04a9cf",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-core.c",
+      "public_identical": true
+    },
+    {
+      "module": "coresight-cti",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-platform.c",
+      "license": "GPL-2.0",
+      "sha256": "845b3901e323c212c2771e6fd186473c2123444f0489ff9eaeefc3248083ebf0",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-platform.c",
+      "public_identical": true
+    },
+    {
+      "module": "coresight-cti",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-sysfs.c",
+      "license": "GPL-2.0",
+      "sha256": "5bae46b5d0edd0df616a64536ff70a9137934209b4c67ac2fcf1b1e2127a1e93",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-cti-sysfs.c",
+      "public_identical": true
+    },
+    {
+      "module": "coresight-tmc",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-core.c",
+      "license": "GPL-2.0",
+      "sha256": "350fbab67292764e4da9163b01b00400706cd77e67cdda1f8c7902f1a88785dc",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-core.c",
+      "public_identical": true
+    },
+    {
+      "module": "coresight-tmc",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-etf.c",
+      "license": "GPL-2.0",
+      "sha256": "e8e7182992e1ea830af18fb1694e8fdfbf96a9ec24a057af17fa190c96b44af4",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-etf.c",
+      "public_identical": true
+    },
+    {
+      "module": "coresight-tmc",
+      "source": "kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-etr.c",
+      "license": "GPL-2.0",
+      "sha256": "e65ba30412b69f8c417ac062058f9e293b49cc42ffb60c015393fc50884e2d20",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwtracing/coresight/coresight-tmc-etr.c",
+      "public_identical": true
+    },
+    {
+      "module": "qcom_glink",
+      "source": "kernel_platform/common/drivers/rpmsg/qcom_glink_native.c",
+      "license": "GPL-2.0",
+      "sha256": "06a958bc89d2a0ce6fed15aab2451416ff65f50f91449eca847dd8601e419d18",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rpmsg/qcom_glink_native.c",
+      "public_identical": true
+    },
+    {
+      "module": "qcom_glink",
+      "source": "kernel_platform/common/drivers/rpmsg/qcom_glink_ssr.c",
+      "license": "GPL-2.0-only",
+      "sha256": "8d9357ede12cd460ae93cd77c0c18ded01cc776279d865a4e47f4892384360e7",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rpmsg/qcom_glink_ssr.c",
+      "public_identical": true
+    },
+    {
+      "module": "swr_dlkm",
+      "source": "vendor/qcom/opensource/audio-kernel/soc/regmap-swr.c",
+      "license": "GPL-2.0-only",
+      "sha256": "ac2aeddf2b4a08c3467943d4378e1347cf8703068f75e43ede48791f6e7790ac",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/regmap-swr.c",
+      "public_identical": true
+    },
+    {
+      "module": "swr_dlkm",
+      "source": "vendor/qcom/opensource/audio-kernel/soc/soundwire.c",
+      "license": "GPL-2.0-only",
+      "sha256": "9bd9de8a599aaa8284e78a246343b32583d74ae0f9a8f07ad6630b3d07a20d61",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/soundwire.c",
+      "public_identical": true
+    },
+    {
+      "module": "swr_ctrl_dlkm",
+      "source": "vendor/qcom/opensource/audio-kernel/soc/swr-wcd-ctrl.c",
+      "license": "GPL-2.0-only",
+      "sha256": "50ccc8bf18e11bc2e1dfa837d283116cca149e9cd67fa38a9f08fe6729a64538",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/swr-wcd-ctrl.c",
+      "public_identical": true
+    },
+    {
+      "module": "swr_ctrl_dlkm",
+      "source": "vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
+      "license": "GPL-2.0-only",
+      "sha256": "9066cf7d65cd8ead9993ab9ed6787125389febf3b7167f2ffa876d18d1aeb77a",
+      "url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/audio-kernel/soc/swr-mstr-ctrl.c",
+      "public_identical": true
+    }
   ]
 }

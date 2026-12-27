@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ swr_dlkm) rel=audio-kernel/soc; config=CONFIG_SOUNDWIRE ;;
  adsp_loader_dlkm) rel=audio-kernel/dsp; config=CONFIG_MSM_ADSP_LOADER ;;
  snd_event_dlkm) rel=audio-kernel/soc; config=CONFIG_SND_EVENT ;;
  hdmi_dlkm) rel=audio-kernel/asoc/codecs; config=CONFIG_MSM_EXT_DISPLAY ;;

@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "swr_dlkm": ("soundwire.c", ("swr_read", "swr_write", "swr_bulk_write")),
     "adsp_loader_dlkm": ("adsp-loader.c", ("adsp_boot_store",)),
     "hdmi_dlkm": ("msm_hdmi_codec_rx.c", ("msm_ext_disp_device_ctl_info",)),
     "swr_dmic_dlkm": ("swr-dmic.c", ("swr_dmic_tx_master_port_get",)),

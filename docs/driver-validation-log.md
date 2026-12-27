@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `swr_dlkm` | 🟡 Offline, 42/42 CRCs, 44/44 funções e 30/30 exportações / Offline | [Fornecedor / Vendor](../references/coding-br-swr/SOURCE.md) · [Código](../drivers/swr_dlkm/) | [Auditoria](swr-dlkm-reconstruction.md) |
 | `adsp_loader_dlkm` | 🟡 Offline, 38/38 CRCs e 7/7 funções / Offline | [Fornecedor / Vendor](../references/coding-br-adsp-loader/SOURCE.md) · [Código](../drivers/adsp_loader_dlkm/) | [Auditoria](adsp-loader-dlkm-reconstruction.md) |
 | `hdmi_dlkm` | 🟡 Offline, 24/24 CRCs e 16/16 funções / Offline | [Fornecedor / Vendor](../references/coding-br-hdmi/SOURCE.md) · [Código](../drivers/hdmi_dlkm/) | [Auditoria](hdmi-dlkm-reconstruction.md) |
 | `swr_dmic_dlkm` | 🟡 Offline, 43/43 CRCs e 15/15 funções / Offline | [Fornecedor / Vendor](../references/coding-br-swr-dmic/SOURCE.md) · [Código](../drivers/swr_dmic_dlkm/) | [Auditoria](swr-dmic-dlkm-reconstruction.md) |

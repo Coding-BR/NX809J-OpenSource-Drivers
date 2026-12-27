@@ -4,6 +4,9 @@
 
 ## Painel do projeto
 
+**Novo candidato SoundWire offline.** `swr_dlkm` passou nas comparações selecionadas e na verificação de assinatura. O hardware permanece sem teste. [Reconstrução](docs/swr-dlkm-reconstruction.md).
+
+
 **Novo candidato ADSP offline.** `adsp_loader_dlkm` passou nas comparações selecionadas e na verificação de assinatura. O aparelho permanece sem alterações. [Reconstrução](docs/adsp-loader-dlkm-reconstruction.md) · [Revisão em lote](references/nx809j-batch-review/SOURCE.md).
 
 
@@ -97,6 +100,9 @@ python3 lab-app/client.py sample both --seconds 8
 ## English
 
 ### Project overview
+
+**New offline SoundWire candidate.** `swr_dlkm` passed selected comparisons and signature verification. Hardware remains untested. [Reconstruction](docs/swr-dlkm-reconstruction.md#english).
+
 
 **New offline ADSP candidate.** `adsp_loader_dlkm` passed selected comparisons and signature verification. The phone remains unchanged. [Reconstruction](docs/adsp-loader-dlkm-reconstruction.md#english) · [Batch review](references/nx809j-batch-review/SOURCE.md).
 

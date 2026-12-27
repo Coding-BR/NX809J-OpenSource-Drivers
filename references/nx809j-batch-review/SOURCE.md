@@ -25,3 +25,5 @@ python3 tools/batch_source_trials.py \
 ~~~
 
 Acrescente `--build` para compilar. / Add `--build` to compile. A toolchain ARM64 compatível deve estar no PATH. / A compatible ARM64 toolchain must be on PATH.
+
+A revisão complementar também testou cinco composições. `swr_dlkm` passou após ajustar a visibilidade dos tipos de regmap. [Relatório](../../docs/swr-dlkm-reconstruction.md). / The supplemental review also tested five composites. `swr_dlkm` passed after adjusting regmap type visibility. [Report](../../docs/swr-dlkm-reconstruction.md#english).

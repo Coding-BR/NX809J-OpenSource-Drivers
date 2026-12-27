@@ -81,6 +81,7 @@ def main():
         "PASS: 4 simulated sound event lookup checks",
         "PASS: 5 simulated audio PDR checks",
         "PASS: 4 simulated WCD939x notification checks",
+        "PASS: 8 simulated SoundWire dispatch checks",
         "PASS: 4 simulated ADSP loader control checks",
         "PASS: 2 simulated HDMI control metadata checks",
         "PASS: 5 simulated SWR DMIC control checks",
