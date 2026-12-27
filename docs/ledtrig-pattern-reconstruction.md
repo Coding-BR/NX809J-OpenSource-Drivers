@@ -4,7 +4,7 @@
 
 ## Português
 
-**Candidato Coding-BR assinado e imagens locais verificadas. Ensaio físico pendente.** O original continua ativo no NX809J. O gatilho `pattern` controla sequências de brilho de LEDs por temporizadores comuns, de alta resolução ou pela implementação do LED.
+**Candidato Coding-BR ativo no NX809J.** Boot, identidade e registro aprovados. [Ensaio físico](ledtrig-pattern-device-trial.md). O gatilho `pattern` controla sequências de brilho de LEDs por temporizadores comuns, de alta resolução ou pela implementação do LED.
 
 ### Fontes e compilação
 
@@ -23,7 +23,8 @@ A compilação inicial com Clang Ubuntu 18 apresentou diferenças de código. A 
 | Relocações normalizadas | ✅ 11 de 11 seções, 157 entradas |
 | Assinatura Coding-BR | ✅ PKCS#7 verificado localmente |
 | Imagens EROFS e AVB | ✅ Dois builds idênticos, 319 caminhos com metadados preservados |
-| Carregamento e teste no NX809J | ⚪ Pendentes |
+| Boot, identidade e registro no NX809J | ✅ Aprovados |
+| Padrões físicos dos LEDs | ⚪ Pendentes |
 
 A comparação normalizada resolve os destinos por símbolo e ignora a numeração automática de dois nomes gerados pelo Kbuild. A ordenação de objetos em `.data` difere. A comparação bruta de relocações permanece registrada separadamente.
 
@@ -41,7 +42,7 @@ A compilação recebeu a tabela diagnóstica local `.build/reboot-mode-final-v2/
 
 O par ativo foi conferido por leitura no aparelho. As imagens locais substituem somente `ledtrig-pattern.ko`. O hashtree, a assinatura AVB, a chave, o rollback e os outros 23 descritores foram verificados. O par anterior está preservado em `.build/ledtrig-pattern-trial-images/recovery/`. O par de teste está em `.build/ledtrig-pattern-trial-images/test/`.
 
-O original permanece ativo e o painel continua azul. A contagem Coding-BR ativa permanece em 17. O TWRP ainda precisa ser revalidado antes de qualquer gravação. A troca de `vendor_dlkm_a` e `vbmeta_a` e a reinicialização exigem autorização específica. Há risco de falha no boot e necessidade de restauração pelo TWRP. O teste funcional deverá observar padrões sem alterar outros LEDs.
+O [ensaio autorizado](ledtrig-pattern-device-trial.md) gravou `vendor_dlkm_a` e `vbmeta_a` pelo TWRP. A leitura das partições, o boot, a identidade e o registro do gatilho passaram. O teste funcional dos padrões físicos permanece pendente.
 
 ### Evidências e reprodução
 
@@ -58,10 +59,10 @@ Use o Clang Android no `PATH` e `pyelftools` no Python de comparação. O [prepa
 
 ## English
 
-**Signed Coding-BR candidate and verified local images. Physical trial pending.** The stock module remains live. The pattern trigger controls LED brightness sequences through regular timers, high-resolution timers or hardware callbacks.
+**Coding-BR candidate live on NX809J.** Boot, identity and trigger registration passed. [Physical trial](ledtrig-pattern-device-trial.md#english). The pattern trigger controls LED brightness sequences through regular timers, high-resolution timers or hardware callbacks.
 
 The [Linux v6.12.23 source](../references/linux-ledtrig-pattern/SOURCE.md) matched the local tree. Rebuilding with [Android Clang r536225](../references/android-clang-r536225/SOURCE.md) made all 17 compared function bodies byte-identical. Fourteen selected content sections and 157 normalized relocations across 11 sections match. The public compiler has the same LLVM revision as stock and a different build number. Generated symbol counters and data object ordering are normalized in the relocation comparison.
 
 All 28 version entries match and 11 host scenarios passed. The existing diagnostic symbol table supplied the CRCs to modpost, so this does not independently establish kernel ABI compatibility. No fresh CRC capture was performed. [CRC provenance](../validation/ledtrig-pattern-crc-provenance.json).
 
-Two local image builds were identical. EROFS metadata, AVB signatures, the hashtree, rollback settings and the other 23 descriptors passed verification. The recovery pair matched a read-only device preflight. The device has received no writes. Kernel acceptance and physical behavior remain unverified. Revalidate TWRP and obtain specific authorization before writing either partition and rebooting. [Image report](../validation/ledtrig-pattern-trial-images.json) · [Binary comparison](../validation/ledtrig-pattern-relocation-comparison.json).
+Two local image builds were identical. EROFS metadata, AVB signatures, the hashtree, rollback settings and the other 23 descriptors passed verification. The recovery pair matched a read-only device preflight. The authorized TWRP trial passed boot, identity and trigger registration. Physical LED pattern behavior remains untested. [Image report](../validation/ledtrig-pattern-trial-images.json) · [Binary comparison](../validation/ledtrig-pattern-relocation-comparison.json).

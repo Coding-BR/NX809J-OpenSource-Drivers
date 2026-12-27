@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**`ledtrig-pattern` está preparado para ensaio.** 17/17 funções idênticas, relocações normalizadas coincidentes e imagens locais verificadas. O original segue ativo no aparelho. [Relatório](docs/ledtrig-pattern-reconstruction.md) · [Auditoria](validation/ledtrig-pattern-candidate.json) · [Fontes](references/linux-ledtrig-pattern/SOURCE.md).
+**`ledtrig-pattern` Coding-BR está ativo no NX809J.** Boot, identidade e registro do gatilho aprovados. O padrão físico dos LEDs permanece sem teste. [Ensaio](docs/ledtrig-pattern-device-trial.md) · [Reconstrução](docs/ledtrig-pattern-reconstruction.md).
 
 **`reboot-mode` ativo no NX809J.** Boot e identidade Coding-BR confirmados com `qcom_pon` ativo. [Ensaio físico](docs/reboot-mode-device-trial.md) · [Reconstrução e fontes](docs/reboot-mode-reconstruction.md).
 
@@ -26,7 +26,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta mais recente confirmou 17 módulos Coding-BR ativos, 285 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta mais recente confirmou 18 módulos Coding-BR ativos, 284 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -74,13 +74,13 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 17 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
 ### Project overview
 
-**`ledtrig-pattern` is ready for a trial.** All 17 compared functions match, normalized relocations match, and local images passed verification. The original remains live. [Report](docs/ledtrig-pattern-reconstruction.md#english) · [Audit](validation/ledtrig-pattern-candidate.json) · [Sources](references/linux-ledtrig-pattern/SOURCE.md).
+**`ledtrig-pattern` is live.** Boot, identity and trigger registration passed. Physical LED patterns remain untested. [Trial](docs/ledtrig-pattern-device-trial.md#english) · [Reconstruction](docs/ledtrig-pattern-reconstruction.md#english).
 
 **`reboot-mode` is live.** Boot and Coding-BR identity passed with `qcom_pon` live. [Physical trial](docs/reboot-mode-device-trial.md#english) · [Reconstruction and sources](docs/reboot-mode-reconstruction.md#english).
 

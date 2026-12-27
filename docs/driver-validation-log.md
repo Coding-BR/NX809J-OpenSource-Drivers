@@ -4,7 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
-| `ledtrig-pattern` | 🟡 Imagens locais verificadas / Local images verified | [Linux v6.12.23](../references/linux-ledtrig-pattern/SOURCE.md) · [Código](../drivers/ledtrig_pattern/) | [Testes e limites](ledtrig-pattern-reconstruction.md) |
+| `ledtrig-pattern` | 🟢 Boot, identidade e registro / Boot, identity and registration | [Linux v6.12.23](../references/linux-ledtrig-pattern/SOURCE.md) · [Código](../drivers/ledtrig_pattern/) | [Ensaio](ledtrig-pattern-device-trial.md) · [Testes e limites](ledtrig-pattern-reconstruction.md) |
 | `reboot-mode` | 🟢 Boot e identidade / Boot and identity | [Linux v6.12.23](../references/linux-reboot-mode/SOURCE.md) · [Código](../drivers/reboot_mode/) | [Ensaio](reboot-mode-device-trial.md) · [Testes e limites](reboot-mode-reconstruction.md) |
 | `stm_p_ost` | 🟢 Boot e identidade / Boot and identity | [Qualcomm v2 e v3, cabeçalho Linux](../references/qualcomm-stm-p-ost/SOURCE.md) · [Código adaptado](../drivers/stm_p_ost/) | [Ensaio](stm-p-ost-device-trial.md) · [Reconstrução](stm-p-ost-reconstruction.md) |
 | `stm_heartbeat` | 🟢 Boot e identidade / Boot and identity | [Linux v6.12.23](../references/linux-stm-heartbeat/SOURCE.md) · [Código](../drivers/stm_heartbeat/) | [Ensaio](stm-heartbeat-device-trial.md) |

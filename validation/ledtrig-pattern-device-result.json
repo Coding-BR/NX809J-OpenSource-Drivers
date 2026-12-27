@@ -1,0 +1,43 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "version": "coding-br-ledtrig-pattern-1",
+    "note": "040000001400000003000000474e55003b7569c503d79e873295f6ad6213fb85c331223d",
+    "module": "550cc5eb236d508b7d1f5a6614e46caf6486f64d0f5f019f7c3b4ec4508384c7",
+    "vendor": "5dbd05afeab20e75f483b2e327485edaa2d05ce02c035686c486cef6c1c00ad2",
+    "vbmeta": "cf7064de9d8dd33a6daf338054d3fa8ab384f10db1cf284df455df1d124a4560",
+    "reboot_mode": "coding-br-reboot-mode-1"
+  },
+  "trigger_paths": [
+    "/sys/class/leds/amber:flash-2/trigger",
+    "/sys/class/leds/aw22xxx_led/trigger",
+    "/sys/class/leds/blue/trigger",
+    "/sys/class/leds/green/trigger",
+    "/sys/class/leds/mmc1::/trigger",
+    "/sys/class/leds/red/trigger",
+    "/sys/class/leds/sar0/trigger",
+    "/sys/class/leds/sar1/trigger",
+    "/sys/class/leds/white:flash-1/trigger",
+    "/sys/class/leds/yellow:flash-0/trigger",
+    "/sys/class/leds/zte_vibrator/trigger"
+  ],
+  "failures": [],
+  "error_markers": [],
+  "physical_pattern_test": false,
+  "post_boot_probe_read_only": true,
+  "observed_utc": "2026-12-27T04:14:26.169909+00:00",
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "partition_readback_verified": true,
+  "reboot_completed": true,
+  "rollback_required": false,
+  "recovery_verified_before_write": true
+}

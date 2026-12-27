@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -140,6 +140,11 @@ def render(data):
             json.loads((ROOT / "validation/stm-p-ost-device-result.json").read_text()),
             json.loads((ROOT / "validation/stm-p-ost-trial-images.json").read_text())["candidate_build_id"],
             "candidate_signed_sha256"),
+        "ledtrig-pattern": (
+            json.loads((ROOT / "validation/ledtrig-pattern-candidate.json").read_text()),
+            json.loads((ROOT / "validation/ledtrig-pattern-device-result.json").read_text()),
+            json.loads((ROOT / "validation/ledtrig-pattern-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
         "reboot-mode": (
             json.loads((ROOT / "validation/reboot-mode-candidate.json").read_text()),
             json.loads((ROOT / "validation/reboot-mode-device-result.json").read_text()),
@@ -192,7 +197,7 @@ def render(data):
         trial_match = False
         if name in trials:
             audit, result, build_id, hash_key = trials[name]
-            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY")
+            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY", "PASS_BOOT_IDENTITY_AND_REGISTRATION")
                            and hashes[file] == audit[hash_key]
                            and data.get("trial_build_ids", {}).get(norm(name)) == build_id
                            and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
@@ -238,7 +243,7 @@ def render(data):
             candidate = "[Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md)"
         if name == "ledtrig-pattern":
             link = "[ledtrig-pattern](../drivers/ledtrig_pattern/)"
-            candidate = "[Imagens locais verificadas, ensaio pendente / Images verified, trial pending](../docs/ledtrig-pattern-reconstruction.md)"
+            candidate = "[Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md)"
         if name == "reboot-mode":
             link = "[reboot-mode](../drivers/reboot_mode/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md)"

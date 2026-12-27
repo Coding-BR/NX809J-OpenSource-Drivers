@@ -30,7 +30,7 @@ Ao localizar uma nova fonte, atualize o registro de fontes com URL, revisão, li
 
 ### Ordem de trabalho
 
-O candidato local atual é [ledtrig-pattern](ledtrig-pattern-reconstruction.md). A assinatura, os testes locais, a comparação normalizada e as imagens passaram. O ensaio físico continua pendente.
+O candidato local atual é [ledtrig-pattern](ledtrig-pattern-reconstruction.md). Boot, identidade e registro do gatilho passaram no [ensaio físico](ledtrig-pattern-device-trial.md). Os padrões físicos continuam sem teste.
 
 Começar por fornecedores compartilhados como `zlog_exception` e `zlog_common`, depois revisar clientes e dependências. IMEM e sensibilidade dos sensores já têm variantes ou testes específicos. Os demais candidatos continuam sujeitos à revisão individual. A compilação ou um teste simulado não certificam substituição do módulo original.
 
