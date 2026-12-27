@@ -21,6 +21,12 @@ def versions(path):
     return {name: crc for crc, name in
             (line.split() for line in run("modprobe", "--show-modversions", str(path)).splitlines())}
 
+def exports(path):
+    result = subprocess.run(["modprobe", "--show-exports", str(path)], text=True, capture_output=True)
+    if result.returncode and not (not result.stdout and "No data available" in result.stderr):
+        raise RuntimeError(result.stderr)
+    return sorted(result.stdout.splitlines())
+
 def build_id(path):
     match = re.search(r"Build ID:\s*([0-9a-f]+)", run("readelf", "-n", str(path)))
     if not match:
@@ -46,6 +52,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "certificate", "runtime-result", "host-result"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--abi-review-note", help="Record an unresolved external ABI declaration")
     a = p.parse_args()
     payload = verify_signature(a.candidate, a.certificate)
     stock_sha, candidate_sha = sha(a.stock.read_bytes()), sha(a.candidate.read_bytes())
@@ -53,10 +60,16 @@ def main():
     if (runtime["stock_sha256"], runtime["candidate_sha256"]) != (stock_sha, candidate_sha):
         raise ValueError("Runtime report refers to different artifacts")
     old, new = versions(a.stock), versions(a.candidate)
+    old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
         "qcom_rng: 10 host scenarios passed",
         "PASS: 10 simulated eUSB2 repeater checks",
+        "PASS: 8 simulated GPU bandwidth hint checks",
+        "PASS: 12 simulated external display validation checks",
+        "PASS: 256 simulated SLIM port classification checks",
+        "PASS: 5 simulated SCM dispatch checks",
+        "PASS: 7 simulated Bluetooth regulator status checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
@@ -67,8 +80,11 @@ def main():
     matching = [name for name in sorted(sf.keys() & cf.keys())
                 if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
     report = {
-        "status": "OFFLINE_RUNTIME_MATCH" if old == new and magic_flags_match and host_passed and runtime["object_normalized_match"]
-                  and len(matching) == len(sf) == len(cf) else "REVIEW_REQUIRED",
+        "status": ("OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
+                  if old == new and old_exports == new_exports and magic_flags_match and host_passed
+                  and runtime["object_normalized_match"] and len(matching) == len(sf) == len(cf)
+                  else "REVIEW_REQUIRED",
+        "abi_review_note": a.abi_review_note,
         "stock_sha256": stock_sha, "candidate_signed_sha256": candidate_sha,
         "candidate_payload_sha256": sha(payload), "certificate_sha256": sha(a.certificate.read_bytes()),
         "stock_build_id": build_id(a.stock), "candidate_build_id": build_id(a.candidate),
@@ -77,6 +93,7 @@ def main():
         "vermagic_flags_match_with_crcs": magic_flags_match,
         "release_string_equal": stock_magic == candidate_magic,
         "stock_versions": old, "candidate_versions": new, "versions_match": old == new,
+        "exports_match": old_exports == new_exports, "export_entries": len(old_exports),
         "version_entries": len(old), "cms_verified": True,
         "strict_runtime_match": runtime["match"],
         "object_normalized_match": runtime["object_normalized_match"],
@@ -86,7 +103,7 @@ def main():
         "device_writes": False, "kernel_acceptance_tested": False, "hardware_tested": False,
     }
     print(json.dumps(report, indent=2, sort_keys=True))
-    if report["status"] != "OFFLINE_RUNTIME_MATCH":
+    if report["status"] == "REVIEW_REQUIRED":
         raise SystemExit(1)
 
 if __name__ == "__main__":

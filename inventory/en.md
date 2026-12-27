@@ -19,9 +19,9 @@ bcl_pmic5.ko|PMIC battery current limits|estimate|?|?|?|?|P3|qcom_ipc_logging
 bcl_soc.ko|Battery current limits and state of charge|estimate|?|?|?|?|P3|—
 boot_stats.ko|MSM boot stats info driver|modinfo|?|?|?|?|P3|—
 bt_fm_swr.ko|BTFM SoundWire Slave driver BTFM SoundWire Codec driver|modinfo|?|?|?|?|P3|btpower, swr_dlkm, btfmcodec
-btfm_slim_codec.ko|BTFM Slimbus Slave driver BTFM Slimbus driver|modinfo|?|?|?|?|P3|slimbus, btpower, btfmcodec
+btfm_slim_codec.ko|BTFM Slimbus Slave driver BTFM Slimbus driver|modinfo|[C](../drivers/btfm_slim_codec/)|candidate|?|?|P1|slimbus, btpower, btfmcodec
 btfmcodec.ko|MSM Bluetooth FM CODEC driver|modinfo|?|?|?|?|P2|rproc_qcom_common
-btpower.ko|MSM Bluetooth power control driver|modinfo|?|?|?|?|P2|cnss_utils, qcom_aoss, pinctrl-msm, rfkill
+btpower.ko|MSM Bluetooth power control driver|modinfo|[C](../drivers/btpower/)|candidate|?|?|P1|cnss_utils, qcom_aoss, pinctrl-msm, rfkill
 bwmon.ko|QCOM BWMON driver|modinfo|?|?|?|?|P3|qcom-dcvs, sched-walt
 camera.ko|Camera Request Manager MSM Camera SMMU driver Camera sync driver MSM CPAS driver MSM Camera CDM Intf driver MSM Camera HW CDM driver Spectra camera driver CAM IFE_CSID driver CAM IFE_CSID_LITE driver CAM SFE driver CAM VFE driver MSM ISP driver CAM IPE driver CAM ICP_V1 driver Camera ICP_V2 driver CAM BPS driver CAM OFE driver MSM ICP driver CAM JPEG_ENC driver CAM JPEG_DMA driver MSM JPEG driver cam_actuator_driver MSM CCI driver CAM TPG driver CAM CSIPHY driver CAM EEPROM driver CAM OIS driver cam_sensor_driver Camera resource manager driver CAM FLASH VI530X FlightSense TOF sensor Driver|modinfo|?|?|?|?|P3|mem_buf_dev, crm-v2, msm-mmrm, clk-qcom, qcom_va_minidump, qcom_rpmh, smmu_proxy_dlkm, qcom-scm, smcinvoke_dlkm, qcom_iommu_util, socinfo, llcc-qcom, synx-driver, mdt_loader, leds-qcom-flash
 cdsprm.ko|Compute DSP resource management|estimate|?|?|?|?|P3|—
@@ -70,9 +70,9 @@ gh_rm_booster.ko|Qualcomm Technologies, Inc. Gunyah RM booster Driver|modinfo|?|
 gh_tlmm_vm_mem_access.ko|Qualcomm Technologies, Inc. TLMM VM Memory Access Driver|modinfo|?|?|?|?|P3|gh_rm_drv, gh_mem_notifier, pinctrl-msm
 glink_pkt.ko|MSM G-Link Packet Port|modinfo|?|?|?|?|P3|qcom_ipc_logging, qcom_glink
 glink_probe.ko|Qualcomm Technologies, Inc. GLINK probe helper driver|modinfo|?|?|?|?|P3|qcom_ipc_logging, rproc_qcom_common, qcom_glink_smem, qcom_glink_spss, qcom_glink
-governor_gpubw_mon.ko|GPU bus bandwidth voting driver. Uses VBIF counters|modinfo|?|?|?|?|P3|—
+governor_gpubw_mon.ko|GPU bus bandwidth voting driver. Uses VBIF counters|modinfo|[C](../drivers/governor_gpubw_mon/)|candidate|?|?|P1|—
 governor_msm_adreno_ro.ko|Adreno GPU frequency governor|estimate|?|?|?|?|P3|—
-governor_msm_adreno_tz.ko|Adreno GPU frequency governor|estimate|?|?|?|?|P3|qcom-scm
+governor_msm_adreno_tz.ko|Adreno GPU frequency governor|modinfo|[C](../drivers/governor_msm_adreno_tz/)|candidate|?|?|P1|qcom-scm
 gpio_keys_nubia.ko|Keyboard driver for GPIOs|modinfo|?|?|?|?|P3|—
 gpr_dlkm.ko|QTI GPR Bus|modinfo|?|?|?|?|P2|q6_notifier_dlkm, snd_event_dlkm
 gsim.ko|Generic Software Interface (GSI)|modinfo|?|?|?|?|P2|—
@@ -120,7 +120,7 @@ mpam_msc_slc.ko|QCOM MPAM MSC SLC driver|modinfo|?|?|?|?|P3|qcom_scmi_client, mp
 msm-eva.ko|EVA vision acceleration|estimate|?|?|?|?|P3|mdt_loader, qcom-scm, llcc-qcom, synx-driver, mem_buf_dev, msm-mmrm, frpc-adsprpc, gh_rm_drv, gh_msgq
 msm-mmrm.ko|QTI MMRM Driver|modinfo|?|?|?|?|P2|clk-qcom
 msm_drm.ko|Nubia DisplayPort Nubia DisplayPort MSM DRM Driver MSM SMMU driver|modinfo|?|?|?|?|P3|qcom_ipc_logging, drm_display_helper, hdcp_qseecom_dlkm, gh_rm_drv, gh_irq_lend, gh_mem_notifier, gh_msgq, altmode-glink, dwc3-msm, wcd_usbss_i2c, msm_ext_display, msm_hfi_core, sync_fence, msm_hw_fence, llcc-qcom, panel_event_notifier, qcom-scm, qcom_va_minidump, pinctrl-msm, spmi-pmic-arb, socinfo, synx-driver, clk-qcom, crm-v2, mem_buf_dev, qcom_iommu_util, msm_dma_iommu_mapping
-msm_ext_display.ko|MSM External Display|modinfo|?|?|?|?|P2|—
+msm_ext_display.ko|MSM External Display|modinfo|[C](../drivers/msm_ext_display/)|candidate|?|?|P1|—
 msm_geni_serial.ko|Serial driver for GENI based QTI serial cores|modinfo|?|?|?|?|P3|qcom_ipc_logging
 msm_hfi_core.ko|QTI HFI Core Driver|modinfo|?|?|?|?|P2|—
 msm_hw_fence.ko|QTI HW Fence Driver|modinfo|?|?|?|?|P2|gh_dbl, rproc_qcom_common, gh_rm_drv, qcom-scm

@@ -24,7 +24,12 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
+| [btfm_slim_codec](../drivers/btfm_slim_codec/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btfm-slim-codec-reconstruction.md) |
+| [btpower](../drivers/btpower/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btpower-reconstruction.md) |
+| [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-gpubw-mon-reconstruction.md) |
+| [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
+| [msm_ext_display](../drivers/msm_ext_display/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/msm-ext-display-reconstruction.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
 | [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
@@ -67,9 +72,9 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `bcl_soc` | 🔵 Original · ativo / live | — |
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | `bt_fm_swr` | 🔵 Original · ativo / live | — |
-| `btfm_slim_codec` | 🔵 Original · ativo / live | — |
+| [btfm_slim_codec](../drivers/btfm_slim_codec/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btfm-slim-codec-reconstruction.md) |
 | `btfmcodec` | 🔵 Original · ativo / live | — |
-| `btpower` | 🔵 Original · ativo / live | — |
+| [btpower](../drivers/btpower/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btpower-reconstruction.md) |
 | `bwmon` | 🔵 Original · ativo / live | — |
 | `camera` | 🔵 Original · ativo / live | — |
 | `cdsprm` | 🔵 Original · ativo / live | — |
@@ -118,9 +123,9 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `gh_tlmm_vm_mem_access` | 🔵 Original · ativo / live | — |
 | `glink_pkt` | 🔵 Original · ativo / live | — |
 | `glink_probe` | 🔵 Original · ativo / live | — |
-| `governor_gpubw_mon` | 🔵 Original · ativo / live | — |
+| [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-gpubw-mon-reconstruction.md) |
 | `governor_msm_adreno_ro` | 🔵 Original · ativo / live | — |
-| `governor_msm_adreno_tz` | 🔵 Original · ativo / live | — |
+| [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
 | `gpio_keys_nubia` | 🔵 Original · ativo / live | — |
 | `gpr_dlkm` | 🔵 Original · ativo / live | — |
 | `gsim` | 🔵 Original · ativo / live | — |
@@ -168,7 +173,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T04:14:26+00:00` · Kernel `6.12.23-android
 | `msm-eva` | 🔵 Original · ativo / live | — |
 | `msm-mmrm` | 🔵 Original · ativo / live | — |
 | `msm_drm` | 🔵 Original · ativo / live | — |
-| `msm_ext_display` | 🔵 Original · ativo / live | — |
+| [msm_ext_display](../drivers/msm_ext_display/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/msm-ext-display-reconstruction.md) |
 | `msm_geni_serial` | 🔵 Original · ativo / live | — |
 | `msm_hfi_core` | 🔵 Original · ativo / live | — |
 | `msm_hw_fence` | 🔵 Original · ativo / live | — |

@@ -261,6 +261,11 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         offline_reports = {
             "qcom-rng": "qcom-rng",
+            "governor_gpubw_mon": "governor-gpubw-mon",
+            "msm_ext_display": "msm-ext-display",
+            "btfm_slim_codec": "btfm-slim-codec",
+            "btpower": "btpower",
+            "governor_msm_adreno_tz": "governor-msm-adreno-tz",
             "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",
             "phy-generic": "phy-generic",
         }

@@ -5,6 +5,7 @@ import json
 import hashlib
 from pathlib import Path
 import re
+import struct
 from elftools.elf.elffile import ELFFile
 
 # Exclude build metadata, version tables and debug information.
@@ -18,7 +19,8 @@ SECTIONS = (".rela.text", ".rela.init.text", ".rela.exit.text", ".rela.data",
             ".rela.altinstructions", ".rela.gnu.linkonce.this_module")
 
 
-def inspect(path):
+def inspect(path, aliases=None):
+    aliases = aliases or {}
     with open(path, "rb") as f:
         elf = ELFFile(f)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian:
@@ -42,6 +44,7 @@ def inspect(path):
                 if start <= offset < start + size:
                     # Kbuild-generated addressable symbol counters change with module metadata.
                     name = re.sub(r"(__UNIQUE_ID___addressable_(?:init|cleanup)_module)\d+$", r"\1", name)
+                    name = aliases.get(name, name)
                     return f"{name}+{offset-start:x}"
             return f"{section.name}+{offset:x}"
 
@@ -74,35 +77,80 @@ def compare_contents(stock, candidate):
             result[name] = bool(x and y and x.data() == y.data())
         return result
 
-def named_rodata(path):
-    """Canonicalize .rodata objects only when all remaining bytes are padding."""
+def named_objects(path, section_name, aliases=None, prefix_bytes=0, suffix_bytes=0):
+    """Canonicalize named objects only when all remaining bytes are zero padding."""
+    aliases = aliases or {}
     with open(path, "rb") as f:
         elf = ELFFile(f)
-        section = elf.get_section_by_name(".rodata")
+        section = elf.get_section_by_name(section_name)
         if section is None:
             return None
-        index = elf.get_section_index(".rodata")
+        index = elf.get_section_index(section_name)
         data = section.data()
+        if min(prefix_bytes, suffix_bytes) < 0 or prefix_bytes + suffix_bytes > len(data):
+            raise ValueError("Invalid boundary length for " + section_name)
         covered = bytearray(len(data))
+        covered[:prefix_bytes] = b"\1" * prefix_bytes
+        if suffix_bytes:
+            covered[-suffix_bytes:] = b"\1" * suffix_bytes
         objects = {}
         for sym in elf.get_section_by_name(".symtab").iter_symbols():
             if (sym["st_shndx"] != index or sym["st_info"]["type"] != "STT_OBJECT"
                     or not sym["st_size"] or not sym.name):
                 continue
             start, size = sym["st_value"], sym["st_size"]
-            if start + size > len(data) or any(covered[start:start + size]) or sym.name in objects:
-                raise ValueError("Overlapping, duplicate or invalid .rodata object")
-            objects[sym.name] = data[start:start + size].hex()
+            name = aliases.get(sym.name, sym.name)
+            if start + size > len(data) or any(covered[start:start + size]) or name in objects:
+                raise ValueError("Overlapping, duplicate or invalid " + section_name + " object")
+            objects[name] = data[start:start + size].hex()
             covered[start:start + size] = b"\1" * size
         padding = bytes(value for i, value in enumerate(data) if not covered[i])
         if any(padding):
-            raise ValueError("Unidentified nonzero .rodata bytes")
-        return {"objects": objects, "padding_size": len(padding)}
+            raise ValueError("Unidentified nonzero bytes in " + section_name)
+        return {"objects": objects, "padding_size": len(padding),
+                "prefix": data[:prefix_bytes].hex(),
+                "suffix": data[len(data) - suffix_bytes:].hex() if suffix_bytes else ""}
 
-def compare_named_rodata(stock, candidate):
+def compare_named_objects(stock, candidate, section, aliases=None, prefix_bytes=0, suffix_bytes=0):
     try:
-        first, second = named_rodata(stock), named_rodata(candidate)
+        first = named_objects(stock, section, prefix_bytes=prefix_bytes, suffix_bytes=suffix_bytes)
+        second = named_objects(candidate, section, aliases, prefix_bytes, suffix_bytes)
         return {"match": first == second, "objects": len(first["objects"]) if first else 0}
+    except ValueError as exc:
+        return {"match": False, "reason": str(exc)}
+
+def compare_codetag_lines(stock, candidate):
+    """Compare 64-bit alloc tags while reporting source-line differences."""
+    def tags(path):
+        with open(path, "rb") as f:
+            elf = ELFFile(f)
+            section = elf.get_section_by_name(".codetag.alloc_tags")
+            if not section:
+                return {}
+            idx = elf.get_section_index(".codetag.alloc_tags")
+            data, result, covered = section.data(), {}, bytearray(section["sh_size"])
+            for sym in elf.get_section_by_name(".symtab").iter_symbols():
+                if sym["st_shndx"] != idx or sym["st_info"]["type"] != "STT_OBJECT":
+                    continue
+                start, size = sym["st_value"], sym["st_size"]
+                if size != 40 or not re.search(r"\._alloc_tag(?:\.\d+)?$", sym.name):
+                    raise ValueError("Unexpected allocation tag layout")
+                if start + size > len(data) or any(covered[start:start + size]) or sym.name in result:
+                    raise ValueError("Overlapping allocation tags")
+                item = bytearray(data[start:start + size])
+                line = struct.unpack_from("<I", item, 4)[0]
+                item[4:8] = b"\0" * 4
+                result[sym.name] = (bytes(item).hex(), line)
+                covered[start:start + size] = b"\1" * size
+            if any(value for i, value in enumerate(data) if not covered[i]):
+                raise ValueError("Unidentified allocation tag bytes")
+            return result
+    try:
+        a, b = tags(stock), tags(candidate)
+        same = a.keys() == b.keys() and all(a[k][0] == b[k][0] for k in a)
+        return {"match": same, "line_differences": [
+            {"symbol": k, "stock": a[k][1], "candidate": b[k][1]}
+            for k in sorted(a.keys() & b.keys()) if a[k][1] != b[k][1]]}
     except ValueError as exc:
         return {"match": False, "reason": str(exc)}
 
@@ -110,8 +158,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", required=True)
     p.add_argument("--candidate", required=True)
+    p.add_argument("--symbol-map", help="JSON mapping of verified candidate symbol names to stock names")
+    p.add_argument("--codetag-lines", action="store_true", help="Compare allocation tags with line differences reported")
+    p.add_argument("--rodata-prefix-bytes", type=int, default=0,
+                   help="Compare an explicitly sized unnamed .rodata prefix byte for byte")
+    p.add_argument("--rodata-suffix-bytes", type=int, default=0,
+                   help="Compare an explicitly sized unnamed .rodata suffix byte for byte")
     a = p.parse_args()
-    stock, candidate = inspect(a.stock), inspect(a.candidate)
+    aliases = json.loads(Path(a.symbol_map).read_text()) if a.symbol_map else {}
+    stock, candidate = inspect(a.stock), inspect(a.candidate, aliases)
     result = {}
     for name in SECTIONS:
         old, new = stock[name], candidate[name]
@@ -119,14 +174,20 @@ def main():
                         "stock_only": sorted(set(old) - set(new)),
                         "candidate_only": sorted(set(new) - set(old))}
     contents = compare_contents(a.stock, a.candidate)
-    rodata = compare_named_rodata(a.stock, a.candidate)
+    rodata = compare_named_objects(a.stock, a.candidate, ".rodata", aliases,
+                                   a.rodata_prefix_bytes, a.rodata_suffix_bytes)
+    data = compare_named_objects(a.stock, a.candidate, ".data", aliases) if a.symbol_map else {"match": False}
+    tags = compare_codetag_lines(a.stock, a.candidate) if a.codetag_lines else {"match": False}
     normalized = (all(x["match"] for x in result.values()) and
-                  all(match for name, match in contents.items() if name != ".rodata") and
+                  all(match for name, match in contents.items() if name != ".rodata" and
+                      not (name == ".data" and data["match"]) and
+                      not (name == ".codetag.alloc_tags" and tags["match"])) and
                   (contents.get(".rodata", True) or rodata["match"]))
     print(json.dumps({"stock_sha256": hashlib.sha256(Path(a.stock).read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(Path(a.candidate).read_bytes()).hexdigest(),
                       "match": all(x["match"] for x in result.values()) and all(contents.values()),
-                      "named_rodata": rodata, "object_normalized_match": normalized,
+                      "named_rodata": rodata, "named_data": data, "allocation_tags": tags, "symbol_map": aliases,
+                      "object_normalized_match": normalized,
                       "content_sections": contents, "sections": result}, indent=2))
 
 if __name__ == "__main__":
