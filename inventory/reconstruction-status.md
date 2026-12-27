@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 136 |
-| 🟠 ABI pendente / ABI review | 19 |
+| 🟡 Comparação offline aprovada / offline match | 137 |
+| 🟠 ABI pendente / ABI review | 20 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 23 |
-| 🔴 Build exploratório falhou / exploratory build failed | 39 |
+| 🟠 Build exploratório divergente / exploratory build differs | 22 |
+| 🔴 Build exploratório falhou / exploratory build failed | 38 |
 | 🔎 Pista de fonte / source lead | 40 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -54,7 +54,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-qmi.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-qmi-candidate.json) |
 | `coresight-remote-etm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-remote-etm-candidate.json) |
 | `coresight-replicator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-replicator-candidate.json) |
-| `coresight-stm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `coresight-stm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-stm-candidate.json) |
 | `coresight-tgu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tgu-candidate.json) |
 | `coresight-tmc-sec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tmc-sec-candidate.json) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -288,7 +288,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `sys_pm_vx.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `sysmon_subsystem_stats.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `thermal_config.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/thermal-config-candidate.json) |
-| `thermal_pause.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `thermal_pause.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/thermal-pause-candidate.json) |
 | `tmecom-intf_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/tmecom-intf-candidate.json) |
 | `tz_log_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `ucsi_qti_glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |

@@ -1,0 +1,70 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 13,
+  "candidate_imports": 34,
+  "candidate_sha256": "2d6f4c0192219b202aa9c84f89ff09dbe54bc0270cfce0fad9eddd79714a2298",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".altinstructions": true,
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {
+    "sched-walt": [
+      "walt_pause_cpus",
+      "walt_resume_cpus"
+    ]
+  },
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {},
+  "signed": false,
+  "source_replacements": [
+    [
+      "pr_debug(\"Pause:%*pbl",
+      "pr_info(\"Pause:%*pbl"
+    ],
+    [
+      "pr_debug(\"Unpause:%*pbl",
+      "pr_info(\"Unpause:%*pbl"
+    ]
+  ],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/thermal/qcom/thermal_pause.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 3,
+  "stock_functions": 13,
+  "stock_imports": 34,
+  "stock_sha256": "6056c0ef501fe759bc521967d39901a4adab73b8f38e9f318b514b3d3c841d92",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

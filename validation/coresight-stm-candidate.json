@@ -1,0 +1,89 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 29,
+  "candidate_imports": 54,
+  "candidate_sha256": "78a3a2e1ce38741a4a8f3d04b41ff23608015cde1a696ad2e310bab2eae136ba",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".altinstructions": true,
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {},
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "coresight": {
+      "sha256": "cf84d331c792244f0a90775c65700726ac685650ee30120a2196b00634957f0d",
+      "symbols": {
+        "coresight_alloc_device_name": "0x33049551",
+        "coresight_disable_sysfs": "0x19925e8d",
+        "coresight_enable_sysfs": "0xea1e2dfb",
+        "coresight_get_platform_data": "0x92ac5fc1",
+        "coresight_init_driver": "0xdee70440",
+        "coresight_register": "0x6e922ca6",
+        "coresight_remove_driver": "0x4525eb6e",
+        "coresight_simple_show32": "0xb2c8e940",
+        "coresight_timeout": "0xdb8aeae9",
+        "coresight_trace_id_free_reserved_id": "0x87697d5a",
+        "coresight_trace_id_get_system_id": "0x7851be11",
+        "coresight_trace_id_put_system_id": "0x87697d5a",
+        "coresight_trace_id_reserve_id": "0x3560edfe",
+        "coresight_unregister": "0x19925e8d"
+      }
+    },
+    "coresight-csr": {
+      "sha256": "5af83b113c11dc8ea50ad52a4138d9c5dc1bbc1fadb4c6eadaa90a90415d0f3d",
+      "symbols": {
+        "coresight_csr_set_etr_atid": "0xdbea7ff0"
+      }
+    },
+    "stm_core": {
+      "sha256": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+      "symbols": {
+        "stm_register_device": "0x8e35190d",
+        "stm_unregister_device": "0xc4f22e18"
+      }
+    }
+  },
+  "signed": false,
+  "source_replacements": [],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-stm.c",
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "stock_exports": 0,
+  "stock_functions": 29,
+  "stock_imports": 54,
+  "stock_sha256": "4e96a62b2c12ba4c0dcabd005d5612cc933ca1dc18f99ed03a5287b1b8944813",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

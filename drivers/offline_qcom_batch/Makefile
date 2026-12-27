@@ -7,3 +7,6 @@ endif
 ifeq ($(MODULE),coresight-qmi)
 ccflags-y += -include $(src)/private/qmi-legacy.h
 endif
+ifeq ($(MODULE),coresight-stm)
+ccflags-y += -I$(srctree)/drivers/hwtracing/coresight
+endif

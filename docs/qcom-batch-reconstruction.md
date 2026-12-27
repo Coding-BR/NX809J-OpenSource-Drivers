@@ -7,6 +7,8 @@
 | Módulo | Funções | CRCs de importação | Exportações | Estado |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI pendente |
+| `thermal_pause` | 13/13 | 34/34 | 3 | ABI pendente |
+| `coresight-stm` | 29/29 | 54/54 | 0 | Correspondência offline |
 | `coresight-qmi` | 10/10 | 23/23 | 4 | Correspondência offline |
 | `mem-hooks` | 28/28 | 32/32 | 0 | Correspondência offline |
 | `coresight-dummy` | 9/9 | 29/29 | 0 | Correspondência offline |
@@ -23,6 +25,10 @@ As comparações cobrem código, seções de execução, relocações, exportaç
 
 O CoreSight QMI usa o cabeçalho QMI da árvore de origem. O cabeçalho local contém um campo adicional na estrutura de transação. O CRC dos provedores locais foi conferido. Em mem-hooks, a opção `CONFIG_CMA_BEST_FIT` reproduziu o código original.
 
+Em thermal_pause, os dois registros de pausa e retomada usam nível informativo, conforme as mensagens do módulo original. O provedor sched-walt permanece inferido.
+
+O CoreSight STM foi compilado com `__DISABLE_TRACE_MMIO__`, conforme a [alteração no Linux](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=798f589092770f5c584f4a6829fc10e595856239).
+
 No SPI, os valores de timeout foram ajustados de 6000 para 1500 ms e de 6000 para 250 no deslocamento. Os valores foram identificados nas instruções do módulo original. As substituições constam do manifesto e são verificadas antes da compilação.
 
 O prefixo de `vermagic` difere. Nenhuma candidata foi assinada ou instalada. A aceitação pelo kernel e o funcionamento físico continuam sem teste.
@@ -35,6 +41,8 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 |---|---|
 | `coresight-qmi` | [JSON](../validation/coresight-qmi-candidate.json) · [2 builds](../validation/coresight-qmi-reproducibility.json) |
 | `mem-hooks` | [JSON](../validation/mem-hooks-candidate.json) · [2 builds](../validation/mem-hooks-reproducibility.json) |
+| `coresight-stm` | [JSON](../validation/coresight-stm-candidate.json) · [2 builds](../validation/coresight-stm-reproducibility.json) |
+| `thermal_pause` | [JSON](../validation/thermal-pause-candidate.json) · [2 builds](../validation/thermal-pause-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
@@ -51,6 +59,8 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | Module | Functions | Import CRCs | Exports | Status |
 |---|---:|---:|---:|---|
 | `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI review |
+| `thermal_pause` | 13/13 | 34/34 | 3 | ABI review |
+| `coresight-stm` | 29/29 | 54/54 | 0 | Offline match |
 | `coresight-qmi` | 10/10 | 23/23 | 4 | Offline match |
 | `mem-hooks` | 28/28 | 32/32 | 0 | Offline match |
 | `coresight-dummy` | 9/9 | 29/29 | 0 | Offline match |
@@ -67,6 +77,10 @@ The comparisons cover code, runtime sections, relocations, exports and metadata.
 
 CoreSight QMI uses the source tree QMI header. The local header contains an additional transaction structure field. Local provider CRCs were checked. For mem-hooks, `CONFIG_CMA_BEST_FIT` reproduced the original code.
 
+In thermal_pause, the pause and resume messages use the info level to match the original module. The sched-walt provider remains inferred.
+
+CoreSight STM was built with `__DISABLE_TRACE_MMIO__`, following the [Linux change](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=798f589092770f5c584f4a6829fc10e595856239).
+
 For SPI, the timeout values were changed from 6000 to 1500 ms and from 6000 to 250 for the offset. The values were identified in the original module instructions. The manifest records the replacements and verifies them before building.
 
 The `vermagic` prefix differs. No candidate was signed or installed. Kernel acceptance and physical behavior remain untested.
@@ -79,6 +93,8 @@ To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR`
 |---|---|
 | `coresight-qmi` | [JSON](../validation/coresight-qmi-candidate.json) · [2 builds](../validation/coresight-qmi-reproducibility.json) |
 | `mem-hooks` | [JSON](../validation/mem-hooks-candidate.json) · [2 builds](../validation/mem-hooks-reproducibility.json) |
+| `coresight-stm` | [JSON](../validation/coresight-stm-candidate.json) · [2 builds](../validation/coresight-stm-reproducibility.json) |
+| `thermal_pause` | [JSON](../validation/thermal-pause-candidate.json) · [2 builds](../validation/thermal-pause-reproducibility.json) |
 | `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |

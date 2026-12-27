@@ -265,6 +265,63 @@
       "inferred": {},
       "git_blob": "faa7d886d73a3a2d2a5709c78557e4036efc7254",
       "sha256": "372310266f460fa688b03903e2e8ed7f3e0471521bd335b1f3abafa288028bf9"
+    },
+    "coresight-stm": {
+      "path": "references/nx809j-offline-qcom-batch/coresight-stm-oneplus.c",
+      "source": "coresight-stm.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/hwtracing/coresight",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-stm.c",
+      "defines": [
+        "CONFIG_CORESIGHT_QMI=1",
+        "CONFIG_CORESIGHT_CSR=1",
+        "CONFIG_CORESIGHT_SOURCE_ETM3X=1",
+        "CONFIG_USB_F_QDSS=1",
+        "CONFIG_IPC_LOGGING=1",
+        "__DISABLE_TRACE_MMIO__"
+      ],
+      "coresight_preinclude": true,
+      "providers": [
+        "coresight",
+        "stm_core",
+        "coresight-csr"
+      ],
+      "inferred": {},
+      "build_references": [
+        "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=798f589092770f5c584f4a6829fc10e595856239"
+      ],
+      "git_blob": "c0de9b63e10d189c53d2053ca643d6adee982566",
+      "sha256": "d98f41dfb1883525d25388d0ed12d33e9660d7f8e2d85025ad03765e5646deb7"
+    },
+    "thermal_pause": {
+      "path": "references/nx809j-offline-qcom-batch/thermal_pause-oneplus.c",
+      "source": "thermal_pause.c",
+      "driver": "drivers/offline_qcom_batch",
+      "source_dir": "drivers/thermal/qcom",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/thermal/qcom/thermal_pause.c",
+      "defines": [
+        "CONFIG_SCHED_WALT=1"
+      ],
+      "coresight_preinclude": false,
+      "providers": [],
+      "inferred": {
+        "sched-walt": [
+          "walt_pause_cpus",
+          "walt_resume_cpus"
+        ]
+      },
+      "replacements": [
+        [
+          "pr_debug(\"Pause:%*pbl",
+          "pr_info(\"Pause:%*pbl"
+        ],
+        [
+          "pr_debug(\"Unpause:%*pbl",
+          "pr_info(\"Unpause:%*pbl"
+        ]
+      ],
+      "git_blob": "ea0a277353ada2209808c1ae2cc95eb7ca2fc100",
+      "sha256": "83174fef80fdc176343a8696b9e38e0175b738d3804b0d263fb4baa3af139456"
     }
   },
   "headers": [
@@ -387,6 +444,12 @@
       "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/qmi.h",
       "git_blob": "e0d8115a4b2c6394d4f2426eb05739862674aecf",
       "sha256": "04da25600622dd5a760cf130eb04a1361e18ada2c0de65ed98a288e5bc367033"
+    },
+    {
+      "path": "drivers/offline_qcom_batch/include/linux/sched/walt.h",
+      "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/sched/walt.h",
+      "git_blob": "5de4394ac53a4d69f02a69e5e4f944b641d72b4e",
+      "sha256": "f6d537eec3e6f3f76b51fcacbd1a3d6524a0b3608b0ecb367d001c72801981fa"
     }
   ]
 }
