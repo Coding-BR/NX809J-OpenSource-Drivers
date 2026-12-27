@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**CoreSight TPDA offline.** [coresight-tpda](docs/core-thermal-reconstruction.md) coincide em 29/29 funções e 34/34 CRCs. Nada foi instalado.
+
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
 
 **Touchscreen em reconstrução.** O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, além de 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
@@ -251,6 +253,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**CoreSight TPDA offline match.** [coresight-tpda](docs/core-thermal-reconstruction.md#english) matches 29/29 functions and 34/34 CRCs. Nothing was installed.
 
 **CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
 

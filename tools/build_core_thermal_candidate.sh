@@ -10,6 +10,7 @@ MODULE=${1:?Pass coresight-tgu or qcom-spmi-temp-alarm}
 : "${OUT:?Set a new output directory}"
 : "${TEST_PYTHON:=python3}"
 case "$MODULE" in
+ coresight-tpda) DIR=coresight_tpda; : "${PROVIDER:?Set original coresight.ko}" ;;
  coresight-tgu) DIR=coresight_tgu; : "${PROVIDER:?Set original coresight.ko}" ;;
  qcom-spmi-temp-alarm) DIR=qcom_spmi_temp_alarm ;;
  *) echo "Unknown module" >&2; exit 1 ;;
@@ -20,7 +21,7 @@ mkdir -p "$OUT/module"
 OUT=$(cd "$OUT" && pwd)
 cp -a "$ROOT/drivers/$DIR/." "$OUT/module/"
 PROVIDER_ARGS=()
-if [[ "$MODULE" == coresight-tgu ]]; then
+if [[ "$MODULE" == coresight-* ]]; then
  "$TEST_PYTHON" "$ROOT/tools/prepare_module_provider_symvers.py" --symbols "$SYMVERS" \
   --provider "$PROVIDER" --consumer "$STOCK" --output "$OUT/providers.symvers"
  PROVIDER_ARGS=(--provider "$PROVIDER")

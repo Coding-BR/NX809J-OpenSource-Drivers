@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 118 |
+| 🟡 Comparação offline aprovada / offline match | 119 |
 | 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 29 |
 | 🔴 Build exploratório falhou / exploratory build failed | 57 |
-| 🔎 Pista de fonte / source lead | 45 |
+| 🔎 Pista de fonte / source lead | 44 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -58,7 +58,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-tgu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tgu-candidate.json) |
 | `coresight-tmc-sec.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `coresight-tpda.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `coresight-tpda.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tpda-candidate.json) |
 | `coresight-tpdm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-trace-noc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `coresight-uetm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

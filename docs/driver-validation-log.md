@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `coresight-tpda` | 🟡 Offline, 29/29 funções, 34/34 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/coresight_tpda/) | [Auditoria](core-thermal-reconstruction.md) |
 | `coresight-tgu` | 🟡 Offline, 9/9 funções, 17/17 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/coresight_tgu/) | [Auditoria](core-thermal-reconstruction.md) |
 | `qcom-spmi-temp-alarm` | 🟡 Offline, 20/20 funções, 27/27 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/qcom_spmi_temp_alarm/) | [Auditoria](core-thermal-reconstruction.md) |
 | `qcom_glink_smem` | 🟠 ABI pendente, 13/13 funções, 35/35 CRCs, 4/4 exportações / ABI review | [Fontes](../references/nx809j-qcom-glink-smem/SOURCE.md) · [Código](../drivers/qcom_glink_smem/) | [Auditoria](qcom-glink-smem-reconstruction.md) |

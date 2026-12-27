@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("--module", choices=("coresight-tgu", "qcom-spmi-temp-alarm"), required=True)
+p.add_argument("--module", choices=("coresight-tgu", "coresight-tpda", "qcom-spmi-temp-alarm"), required=True)
 p.add_argument("--kernel", type=Path, required=True)
 a = p.parse_args()
 root = Path(__file__).resolve().parents[1]
@@ -21,11 +21,12 @@ def verify(path, item):
 
 for item in m["used"]:
     verify(root / item["path"], item)
-index = 0 if a.module == "coresight-tgu" else 1
-directory = "coresight_tgu" if index == 0 else "qcom_spmi_temp_alarm"
+index, directory = {"coresight-tgu": (0, "coresight_tgu"),
+                    "qcom-spmi-temp-alarm": (1, "qcom_spmi_temp_alarm"),
+                    "coresight-tpda": (4, "coresight_tpda")}[a.module]
 if (root / m["used"][index]["path"]).read_bytes() != (root / "drivers" / directory / (a.module + ".c")).read_bytes():
     raise SystemExit("Implementation differs from pinned source")
-if index == 1:
+if a.module == "qcom-spmi-temp-alarm":
     for item in m["kernel_headers"]:
         verify(a.kernel / item["path"], item)
 print("Pinned source inputs verified.")
