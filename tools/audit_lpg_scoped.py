@@ -11,6 +11,7 @@ from elftools.elf.elffile import ELFFile
 from compare_ledtrig_functions import inspect as functions
 from compare_module_runtime import inspect as relocations, compare_contents, named_objects
 from audit_offline_candidate import versions, exports, verify_signature, build_id, run
+from compare_lpg_unwind import compare as compare_unwind
 
 INSERT = 0x9a4
 MOV_W24_W0 = 0x2a0003f8
@@ -118,6 +119,7 @@ def main():
     exact = [n for n in sf if sf[n]["raw_sha256"] == cf[n]["raw_sha256"]]
     require(set(sf) - set(exact) == {"lpg_probe"}, "Unexpected function byte differences")
     text_funcs, probe_instructions = check_code(args.stock, args.candidate)
+    unwind = compare_unwind(args.stock, args.candidate)
     sr, cr = relocations(args.stock), relocations(args.candidate, aliases)
     def remap(identity):
         m = re.fullmatch(r"lpg_probe\+([0-9a-f]+)", identity)
@@ -132,7 +134,7 @@ def main():
     require(all(v for k, v in contents.items() if k not in (".text", ".rodata", ".init.eh_frame")),
             "Unexpected section difference")
     report = {
-        "status": "OFFLINE_SCOPED_EQUIVALENCE",
+        "status": "OFFLINE_SCOPED_MATCH",
         "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
         "candidate_signed_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
         "certificate_sha256": hashlib.sha256(args.certificate.read_bytes()).hexdigest(),
@@ -146,9 +148,10 @@ def main():
         "selected_relocations_match_after_mapping": True,
         "selected_content_comparisons": contents,
         "unwind_byte_equal": contents.get(".init.eh_frame"),
+        "unwind_semantic_comparison": unwind,
         "host_result": host, "cms_verified": True,
         "device_writes": False, "kernel_acceptance_tested": False, "hardware_tested": False,
-        "limits": "One shared return block is checked by instruction and branch mapping. Unwind bytes differ and are not validated."
+        "limits": "One shared return block is checked by instruction and branch mapping. Unwind bytes differ; decoded CFA, register and return-address signing rules match at mapped instruction positions."
     }
     print(json.dumps(report, indent=2, sort_keys=True))
 

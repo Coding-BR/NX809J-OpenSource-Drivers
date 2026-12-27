@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `mem-offline` | 🟡 Offline, 46/46 CRCs, 21/21 funções / Offline | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟡 Offline, 45/45 CRCs, 9/9 funções / Offline | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟡 Offline, 19/19 CRCs, 9/9 funções, 7/7 exportações / Offline | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Auditoria](cnss-prealloc-reconstruction.md) |
 | `qti_amoled_ecm` | 🟠 Offline, 16/16 funções, ABI pendente / ABI review | [Xiaomi](../references/nx809j-qti-amoled-ecm/SOURCE.md) · [Código](../drivers/qti_amoled_ecm/) | [Auditoria](qti-amoled-ecm-reconstruction.md) |
@@ -84,7 +85,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `pinctrl-spmi-mpp` | 🟡 Offline, 39/39 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-pinctrl-spmi-mpp/SOURCE.md) · [Código](../drivers/pinctrl_spmi_mpp/) | [Auditoria](pinctrl-spmi-mpp-reconstruction.md) |
 | `qcom-pon` | 🟡 Offline, 11/11 CRCs e 4/4 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pon/SOURCE.md) · [Código](../drivers/qcom_pon/) | [Auditoria](qcom-pon-reconstruction.md) |
 | `qcom_smd` | 🟡 Offline, 66/66 CRCs e 26/26 funções / Offline | [Linux v6.12.23](../references/linux-qcom-smd/SOURCE.md) · [Código](../drivers/qcom_smd/) | [Auditoria](qcom-smd-reconstruction.md) |
-| `leds-qcom-lpg` | 🟠 Offline, 23/24 funções iguais e desenrolamento pendente / Scoped comparison | [Linux v6.15](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código](../drivers/leds_qcom_lpg/) | [Auditoria](leds-qcom-lpg-reconstruction.md) |
+| `leds-qcom-lpg` | 🟠 Offline, 23/24 funções iguais e desenrolamento semântico conferido / Scoped comparison | [Linux v6.15](../references/linux-leds-qcom-lpg/SOURCE.md) · [Código](../drivers/leds_qcom_lpg/) | [Auditoria](leds-qcom-lpg-reconstruction.md) |
 | `qcom_pd_mapper` | 🟡 Offline, 31/31 CRCs e 8/8 funções / Offline | [Linux v6.12.23](../references/linux-qcom-pd-mapper/SOURCE.md) · [Código](../drivers/qcom_pd_mapper/) | [Auditoria](qcom-pd-mapper-reconstruction.md) |
 | `qcom_pdr_msg` | 🟡 Offline, 12/12 exportações de dados / Offline | [Linux v6.12.23](../references/linux-qcom-pdr-msg/SOURCE.md) · [Código](../drivers/qcom_pdr_msg/) | [Auditoria](qcom-pdr-msg-reconstruction.md) |
 | `btpower` | 🟠 Offline, ABI CNSS/pinctrl pendente / CNSS and pinctrl ABI review | [Fontes](../references/coding-br-btpower/SOURCE.md) · [Código](../drivers/btpower/) | [Auditoria](btpower-reconstruction.md) |

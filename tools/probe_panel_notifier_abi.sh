@@ -11,7 +11,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
 cp "$ROOT/references/nx809j-qti-amoled-ecm/abi-probe/"* "$OUT/"
-cp "$ROOT/drivers/qti_amoled_ecm/panel_event_notifier.h" "$OUT/"
+cp "${PANEL_HEADER:-$ROOT/drivers/qti_amoled_ecm/panel_event_notifier.h}" "$OUT/panel_event_notifier.h"
 python3 - "$SYMVERS" "$OUT/providers.symvers" <<'PY'
 import sys
 from pathlib import Path

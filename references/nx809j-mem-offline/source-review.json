@@ -1,0 +1,50 @@
+[
+  {
+    "built": false,
+    "error": "'linux/bootmem.h' file not",
+    "name": "google-a70",
+    "sha256": "b35cbee2dbed411e66615730afb105c5b933b615cb2b35a183f7ab1d70ff70ad",
+    "source": "https://android.googlesource.com/kernel/msm.git/+/a70fac8a1606e46484717ac9f39f3348d4b47e6e/drivers/soc/qcom/mem-offline.c"
+  },
+  {
+    "built": false,
+    "error": "'linux/bootmem.h' file not",
+    "name": "google-895",
+    "sha256": "b35cbee2dbed411e66615730afb105c5b933b615cb2b35a183f7ab1d70ff70ad",
+    "source": "https://android.googlesource.com/kernel/msm.git/+/89594f79eb3779e02c47b5fd47427c55497cd5c9/drivers/soc/qcom/mem-offline.c"
+  },
+  {
+    "built": true,
+    "candidate_functions": 22,
+    "matching_functions": 18,
+    "name": "crisp-8750",
+    "sha256": "4d36a6b241978371d8759a1f13b0c2bcff8afd1e45a8da384547f755ac10eed8",
+    "source": "https://raw.githubusercontent.com/Crisp-los/android_kernel_xiaomi_sm8750/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/mem-offline.c",
+    "stock_functions": 21
+  },
+  {
+    "built": true,
+    "candidate_functions": 22,
+    "matching_functions": 18,
+    "name": "lineage-8750",
+    "sha256": "4d36a6b241978371d8759a1f13b0c2bcff8afd1e45a8da384547f755ac10eed8",
+    "source": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/drivers/soc/qcom/mem-offline.c",
+    "stock_functions": 21
+  },
+  {
+    "built": false,
+    "error": "'linux/mailbox/qmp.h' file no",
+    "name": "peridot",
+    "sha256": "8551df57472bd735a46d008a1766f23dbf1fc4cb7b26c3a6f38a4d4ab8b0dbaf",
+    "source": "https://raw.githubusercontent.com/Peridot-Development/kernel_xiaomi_peridot/062233df735dd3db2e20aea2f7d3f87c0b1ffde2/drivers/soc/qcom/mem-offline.c"
+  },
+  {
+    "base": "crisp-8750",
+    "candidate_functions": 21,
+    "change": "Remove timeout timer absent in stock",
+    "configuration": "CONFIG_QCOM_AOSS_QMP=1",
+    "matching_functions": 21,
+    "name": "crisp-no-timeout",
+    "stock_functions": 21
+  }
+]

@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 85 |
+| 🟡 Comparação offline aprovada / offline match | 86 |
 | 🟠 ABI pendente / ABI review | 4 |
-| 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 43 |
+| 🟠 Comparação parcial / scoped comparison | 2 |
+| 🟠 Build exploratório divergente / exploratory build differs | 42 |
 | 🔴 Build exploratório falhou / exploratory build failed | 65 |
-| 🔎 Pista de fonte / source lead | 52 |
+| 🔎 Pista de fonte / source lead | 51 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -106,7 +106,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ipclite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipclite_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `leds-qcom-flash.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
-| `leds-qcom-lpg.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `leds-qcom-lpg.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/leds-qcom-lpg-candidate.json) |
 | `leds-qpnp-vibrator-ldo.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qpnp-vibrator-ldo-candidate.json) |
 | `ledtrig-pattern.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `llcc_heuristics.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/llcc_heuristics-candidate.json) |
@@ -123,7 +123,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `mbhc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mbhc_dlkm-candidate.json) |
 | `mem-hooks.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `mem-offline.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `mem-offline.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-offline-candidate.json) |
 | `memlat.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `mhi_dev_satellite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

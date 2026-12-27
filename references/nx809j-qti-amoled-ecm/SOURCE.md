@@ -18,3 +18,9 @@ KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symve
 STOCK=/path/qti_amoled_ecm.ko OUT=/path/new-probe \
 bash tools/probe_panel_notifier_abi.sh
 ~~~
+
+## Outras fontes examinadas / Other sources reviewed
+
+[A pesquisa de cabeçalhos](header-survey.json) registra revisões, hashes e CRCs dos probes sintéticos. Os cabeçalhos LineageOS e Peridot também divergiram. O cabeçalho Nubia usa outra interface e não foi usado no candidato. Nenhuma dessas fontes resolveu a ABI. / The header survey records revisions, hashes and synthetic probe CRCs. LineageOS and Peridot also differed. The Nubia header uses a different interface and was not used in the candidate. None resolved the ABI.
+
+Para testar outro cabeçalho com a mesma declaração do probe, defina `PANEL_HEADER` com o caminho do arquivo. / To test another header with the same probe declaration, set `PANEL_HEADER` to its path.
