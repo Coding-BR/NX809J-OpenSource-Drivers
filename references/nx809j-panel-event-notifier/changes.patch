@@ -1,0 +1,18 @@
+--- a/panel_event_notifier.c
++++ b/panel_event_notifier.c
+@@ -7,7 +7,7 @@
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/module.h>
+-#include <linux/soc/qcom/panel_event_notifier.h>
++#include "panel_event_notifier.h"
+ 
+ struct panel_event_notifier_entry {
+ 	panel_event_notifier_handler handler;
+@@ -181,3 +181,6 @@
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("Qualcomm Technologies, Inc. Panel event notifier");
++
++MODULE_AUTHOR("Coding-BR");
++MODULE_VERSION("coding-br-panel-event-notifier");
