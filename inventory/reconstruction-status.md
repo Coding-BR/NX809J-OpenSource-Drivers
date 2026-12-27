@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 115 |
+| 🟡 Comparação offline aprovada / offline match | 116 |
 | 🟠 ABI pendente / ABI review | 6 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 32 |
+| 🟠 Build exploratório divergente / exploratory build differs | 31 |
 | 🔴 Build exploratório falhou / exploratory build failed | 59 |
 | 🔎 Pista de fonte / source lead | 45 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
@@ -164,7 +164,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pinctrl-spmi-gpio.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-gpio-candidate.json) |
 | `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
 | `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |
-| `platform_mpam.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
 | `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pmic-glink-debug.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
