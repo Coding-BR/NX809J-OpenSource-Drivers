@@ -1,0 +1,309 @@
+[
+  {
+    "module": "qcom_pil_info",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/remoteproc/qcom_pil_info.c",
+    "source_sha256": "18fb7e5d8c1c0fed21b2a083aa63833f28de6bddb67ed334802b3dc46e82068a",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 5,
+    "candidate_functions": 3,
+    "matching_functions": 1
+  },
+  {
+    "module": "pm8941-pwrkey",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/input/misc/pm8941-pwrkey.c",
+    "source_sha256": "ef63aba700f0c7f86e212a9a432e77daf7a3aa8c715142998cc752a8b6879c59",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "qcom-vadc-common",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/iio/adc/qcom-vadc-common.c",
+    "source_sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 33,
+    "candidate_functions": 16,
+    "matching_functions": 6
+  },
+  {
+    "module": "pdr_interface",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/soc/qcom/pdr_interface.c",
+    "source_sha256": "3d3d68bfe9562f6bb152076010abd5c34f8197437727710cc7b96fcdbf7c83eb",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 14,
+    "candidate_functions": 13,
+    "matching_functions": 6
+  },
+  {
+    "module": "qrtr-smd",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/net/qrtr/smd.c",
+    "source_sha256": "47e959455b8b988e30f41c8d91182b61dd31d2fdf46f39025e7a3bd297835219",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 6,
+    "candidate_functions": 6,
+    "matching_functions": 3
+  },
+  {
+    "module": "pinctrl-spmi-gpio",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+    "source_sha256": "43726151f03b8a40731956fa29930e8f4e79c37d1dd2d50db8a3cf1b6c82889d",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "leds-qcom-flash",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/leds/flash/leds-qcom-flash.c",
+    "source_sha256": "f4b967b37b2bade302c0a18d4c48afaa447ad451f8a576980810e210b2654b94",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "qcom_sysmon",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/remoteproc/qcom_sysmon.c",
+    "source_sha256": "a0e391c05b1bc7d41c1484ac608a9e1a488d4d4e381cfaf0a322746a2bee3bbd",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "redefinition of 'qcom_add_sysmon_subdev'",
+      "redefinition of 'qcom_remove_sysmon_subdev'",
+      "redefinition of 'qcom_sysmon_shutdown_acked'"
+    ]
+  },
+  {
+    "module": "qcom_edac",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/edac/qcom_edac.c",
+    "source_sha256": "889818f7990d482785b90403618d887b444a09a2f33e3495eac5304a2ceea889",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "too many arguments to function call, expected 7, have 9",
+      "incompatible function pointer types initializing 'void (*)(struct platform_device *)' with an expression of type 'int (struct platform_device *)' [-Wincompatible-function-pointer-types]"
+    ]
+  },
+  {
+    "module": "nvmem_qfprom",
+    "source": "https://android.googlesource.com/kernel/common/+/c0a5051a72853684b8d1badb447b68bed00a3f92/drivers/nvmem/qfprom.c",
+    "source_sha256": "f7e98e7f784fa2d47a8340dcb81b2424e246951e5957b95cdebf1f22690a595d",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 9,
+    "candidate_functions": 10,
+    "matching_functions": 6
+  },
+  {
+    "module": "qcom_pil_info",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/remoteproc/qcom_pil_info.c",
+    "source_sha256": "18fb7e5d8c1c0fed21b2a083aa63833f28de6bddb67ed334802b3dc46e82068a",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 5,
+    "candidate_functions": 3,
+    "matching_functions": 1
+  },
+  {
+    "module": "pm8941-pwrkey",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/input/misc/pm8941-pwrkey.c",
+    "source_sha256": "a6294dcb20e933aa7d8f2a878283111e5ac9b592575e393455d4ed624655df20",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 15,
+    "candidate_functions": 8,
+    "matching_functions": 4
+  },
+  {
+    "module": "qcom-vadc-common",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/iio/adc/qcom-vadc-common.c",
+    "source_sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 33,
+    "candidate_functions": 16,
+    "matching_functions": 6
+  },
+  {
+    "module": "pdr_interface",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/soc/qcom/pdr_interface.c",
+    "source_sha256": "a82c5f1b128ee6d479fa2c905c87b89f30a8f19f0482a2de5683c0ae4706dc4e",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 14,
+    "candidate_functions": 13,
+    "matching_functions": 8
+  },
+  {
+    "module": "qrtr-smd",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/net/qrtr/smd.c",
+    "source_sha256": "47e959455b8b988e30f41c8d91182b61dd31d2fdf46f39025e7a3bd297835219",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 6,
+    "candidate_functions": 6,
+    "matching_functions": 3
+  },
+  {
+    "module": "pinctrl-spmi-gpio",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+    "source_sha256": "1740c07e5232519813f5277cd762da2e9bf021baa48630b62985fd30c4328e9a",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 31,
+    "candidate_functions": 29,
+    "matching_functions": 20
+  },
+  {
+    "module": "leds-qcom-flash",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/leds/flash/leds-qcom-flash.c",
+    "source_sha256": "8636ba12815ffe8fb8c187e02c140f81892742f5473022e4ab5b03fc211c5aa3",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 16,
+    "candidate_functions": 14,
+    "matching_functions": 6
+  },
+  {
+    "module": "qcom_sysmon",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/remoteproc/qcom_sysmon.c",
+    "source_sha256": "a0e391c05b1bc7d41c1484ac608a9e1a488d4d4e381cfaf0a322746a2bee3bbd",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "redefinition of 'qcom_add_sysmon_subdev'",
+      "redefinition of 'qcom_remove_sysmon_subdev'",
+      "redefinition of 'qcom_sysmon_shutdown_acked'"
+    ]
+  },
+  {
+    "module": "qcom_edac",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/edac/qcom_edac.c",
+    "source_sha256": "894d4a1dd7adc461894c1ba32f86eab20f6bb13838979af857ea5026d683a874",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 7,
+    "candidate_functions": 7,
+    "matching_functions": 5
+  },
+  {
+    "module": "nvmem_qfprom",
+    "source": "https://android.googlesource.com/kernel/common/+/e7bfa0cef142bfc8d0d7da32134301e3d6f80098/drivers/nvmem/qfprom.c",
+    "source_sha256": "92139821747a4eed40c38bd4573921667cf860a5fa7834e541a795126b900b58",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 9,
+    "candidate_functions": 10,
+    "matching_functions": 7
+  },
+  {
+    "module": "qcom_pil_info",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/remoteproc/qcom_pil_info.c",
+    "source_sha256": "18fb7e5d8c1c0fed21b2a083aa63833f28de6bddb67ed334802b3dc46e82068a",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 5,
+    "candidate_functions": 3,
+    "matching_functions": 1
+  },
+  {
+    "module": "pm8941-pwrkey",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/input/misc/pm8941-pwrkey.c",
+    "source_sha256": "a6294dcb20e933aa7d8f2a878283111e5ac9b592575e393455d4ed624655df20",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 15,
+    "candidate_functions": 8,
+    "matching_functions": 4
+  },
+  {
+    "module": "qcom-vadc-common",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/iio/adc/qcom-vadc-common.c",
+    "source_sha256": "970d09649280f74c577a6f593b846bca6f3bc66e8d7273ee50efc66d02fc7bbd",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 33,
+    "candidate_functions": 16,
+    "matching_functions": 6
+  },
+  {
+    "module": "pdr_interface",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/soc/qcom/pdr_interface.c",
+    "source_sha256": "a82c5f1b128ee6d479fa2c905c87b89f30a8f19f0482a2de5683c0ae4706dc4e",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 14,
+    "candidate_functions": 13,
+    "matching_functions": 8
+  },
+  {
+    "module": "qrtr-smd",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/net/qrtr/smd.c",
+    "source_sha256": "47e959455b8b988e30f41c8d91182b61dd31d2fdf46f39025e7a3bd297835219",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 6,
+    "candidate_functions": 6,
+    "matching_functions": 3
+  },
+  {
+    "module": "pinctrl-spmi-gpio",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+    "source_sha256": "1740c07e5232519813f5277cd762da2e9bf021baa48630b62985fd30c4328e9a",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 31,
+    "candidate_functions": 29,
+    "matching_functions": 20
+  },
+  {
+    "module": "leds-qcom-flash",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/leds/flash/leds-qcom-flash.c",
+    "source_sha256": "8636ba12815ffe8fb8c187e02c140f81892742f5473022e4ab5b03fc211c5aa3",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 16,
+    "candidate_functions": 14,
+    "matching_functions": 6
+  },
+  {
+    "module": "qcom_sysmon",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/remoteproc/qcom_sysmon.c",
+    "source_sha256": "ac9134027510ad57eb9159ad88d589a830939f6ce974bc9c17e9bbf7844ed9d6",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "build_failed",
+    "errors": [
+      "redefinition of 'qcom_add_sysmon_subdev'",
+      "redefinition of 'qcom_remove_sysmon_subdev'",
+      "redefinition of 'qcom_sysmon_shutdown_acked'"
+    ]
+  },
+  {
+    "module": "qcom_edac",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/edac/qcom_edac.c",
+    "source_sha256": "894d4a1dd7adc461894c1ba32f86eab20f6bb13838979af857ea5026d683a874",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 7,
+    "candidate_functions": 7,
+    "matching_functions": 5
+  },
+  {
+    "module": "nvmem_qfprom",
+    "source": "https://github.com/OnePlusOSS/android_kernel_common_oneplus_sm8850/blob/4f5102fdbc811bcc0fd952daaa584db66d40c725/drivers/nvmem/qfprom.c",
+    "source_sha256": "92139821747a4eed40c38bd4573921667cf860a5fa7834e541a795126b900b58",
+    "compiler": "Android Clang r536225 build 12833971",
+    "status": "built_partial",
+    "stock_functions": 9,
+    "candidate_functions": 10,
+    "matching_functions": 7
+  }
+]
