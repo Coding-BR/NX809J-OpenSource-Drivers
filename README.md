@@ -108,6 +108,8 @@
 
 **Limites térmicos em revisão offline.** [qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md) tem 5/6 funções idênticas, 16/16 CRCs e 18 cenários simulados aprovados. A inicialização permanece em revisão.
 
+**Governador Adreno offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md) tem 6/6 funções, 4/4 CRCs e 12 cenários simulados aprovados. Nenhum módulo instalado.
+
 **Novo candidato FDCVS offline.** [qcom_fdcvs](docs/qcom-fdcvs-reconstruction.md) coincide em 8/8 funções e 18/18 CRCs. Dezenove cenários simulados passaram. Nada foi instalado.
 
 **Novo candidato de sensores térmicos QMI offline.** [qti_qmi_sensor_v2](docs/qti-qmi-sensor-v2-reconstruction.md) coincide em 18/18 funções e 41/41 CRCs. Dez cenários simulados passaram. Nada foi instalado.
@@ -329,6 +331,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Voltage adjustment under offline review.** [qcom_voltage_adj](docs/qcom-voltage-adj-reconstruction.md#english) has 8/10 identical functions, 24/24 import CRCs and 2/2 export CRCs. All 337 simulated cases passed. Strict comparison remains pending.
 
 **Thermal thresholds under offline review.** [qti_dynamic_hw_trip](docs/qti-dynamic-hw-trip-reconstruction.md#english) has 5/6 identical functions, 16/16 CRCs and 18 passing simulated cases. Initialization remains under review.
+
+**Adreno governor offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md#english) has 6/6 functions, 4/4 CRCs and 12 passing simulated cases. No module installed.
 
 **New offline FDCVS candidate.** [qcom_fdcvs](docs/qcom-fdcvs-reconstruction.md#english) matches 8/8 functions and 18/18 CRCs. Nineteen simulated cases passed. Nothing was installed.
 

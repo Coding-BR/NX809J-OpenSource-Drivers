@@ -1,0 +1,236 @@
+{
+  "stock_sha256": "41b0e4f6f3537809c31e966adc6e6e6f50f067639a16ca22c297328d0e1af44c",
+  "candidate_sha256": "821760819df620160b1b4c9abc0bc83c66faff7f62fbe5e54985de5d7b7a6b7c",
+  "match": true,
+  "case_count": 12,
+  "cases": [
+    {
+      "case": "init_ok",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_add_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_add_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "init_error",
+      "match": true,
+      "stock": {
+        "return": -5,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_add_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -5,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_add_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "exit_ok",
+      "match": true,
+      "stock": {
+        "return": null,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_remove_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_remove_governor",
+            true,
+            "msm-adreno-ro"
+          ]
+        ]
+      }
+    },
+    {
+      "case": "exit_error",
+      "match": true,
+      "stock": {
+        "return": null,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_remove_governor",
+            true,
+            "msm-adreno-ro"
+          ],
+          [
+            "_printk",
+            "\u00013%s: failed remove governor %d\n",
+            "msm_adreno_passive_exit",
+            4294967291
+          ]
+        ]
+      },
+      "candidate": {
+        "return": null,
+        "frequency": 123456789,
+        "events": [
+          [
+            "devfreq_remove_governor",
+            true,
+            "msm-adreno-ro"
+          ],
+          [
+            "_printk",
+            "\u00013%s: failed remove governor %d\n",
+            "msm_adreno_passive_exit",
+            4294967291
+          ]
+        ]
+      }
+    },
+    {
+      "case": "get_freq",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_0",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_1",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_2",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_3",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_4",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_5",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    },
+    {
+      "case": "event_ffffffff",
+      "match": true,
+      "stock": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      },
+      "candidate": {
+        "return": 0,
+        "frequency": 123456789,
+        "events": []
+      }
+    }
+  ]
+}
