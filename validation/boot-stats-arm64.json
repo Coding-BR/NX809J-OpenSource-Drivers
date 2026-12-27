@@ -1,0 +1,373 @@
+{
+  "match": true,
+  "cases": {
+    "normal": {
+      "match": true,
+      "stock": {
+        "return": 0,
+        "messages": [
+          [
+            "\u00016KPI: Bootloader start count = %u\n",
+            100
+          ],
+          [
+            "\u00016KPI: Bootloader end count = %u\n",
+            200
+          ],
+          [
+            "\u00016KPI: Bootloader load kernel count = %u\n",
+            50
+          ],
+          [
+            "\u00016KPI: Kernel MPM timestamp = %u\n",
+            1234
+          ],
+          [
+            "\u00016KPI: Kernel MPM Clock frequency = %u\n",
+            32768
+          ]
+        ],
+        "reads": [
+          [
+            0,
+            4,
+            "stats"
+          ],
+          [
+            4,
+            4,
+            "stats"
+          ],
+          [
+            12,
+            4,
+            "stats"
+          ],
+          [
+            8,
+            4,
+            "stats"
+          ],
+          [
+            0,
+            4,
+            "counter"
+          ]
+        ],
+        "unmapped": [
+          "stats",
+          "counter"
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "messages": [
+          [
+            "\u00016KPI: Bootloader start count = %u\n",
+            100
+          ],
+          [
+            "\u00016KPI: Bootloader end count = %u\n",
+            200
+          ],
+          [
+            "\u00016KPI: Bootloader load kernel count = %u\n",
+            50
+          ],
+          [
+            "\u00016KPI: Kernel MPM timestamp = %u\n",
+            1234
+          ],
+          [
+            "\u00016KPI: Kernel MPM Clock frequency = %u\n",
+            32768
+          ]
+        ],
+        "reads": [
+          [
+            0,
+            4,
+            "stats"
+          ],
+          [
+            4,
+            4,
+            "stats"
+          ],
+          [
+            12,
+            4,
+            "stats"
+          ],
+          [
+            8,
+            4,
+            "stats"
+          ],
+          [
+            0,
+            4,
+            "counter"
+          ]
+        ],
+        "unmapped": [
+          "counter",
+          "stats"
+        ]
+      }
+    },
+    "wrap": {
+      "match": true,
+      "stock": {
+        "return": 0,
+        "messages": [
+          [
+            "\u00016KPI: Bootloader start count = %u\n",
+            100
+          ],
+          [
+            "\u00016KPI: Bootloader end count = %u\n",
+            200
+          ],
+          [
+            "\u00016KPI: Bootloader load kernel count = %u\n",
+            4294967286
+          ],
+          [
+            "\u00016KPI: Kernel MPM timestamp = %u\n",
+            1234
+          ],
+          [
+            "\u00016KPI: Kernel MPM Clock frequency = %u\n",
+            32768
+          ]
+        ],
+        "reads": [
+          [
+            0,
+            4,
+            "stats"
+          ],
+          [
+            4,
+            4,
+            "stats"
+          ],
+          [
+            12,
+            4,
+            "stats"
+          ],
+          [
+            8,
+            4,
+            "stats"
+          ],
+          [
+            0,
+            4,
+            "counter"
+          ]
+        ],
+        "unmapped": [
+          "stats",
+          "counter"
+        ]
+      },
+      "candidate": {
+        "return": 0,
+        "messages": [
+          [
+            "\u00016KPI: Bootloader start count = %u\n",
+            100
+          ],
+          [
+            "\u00016KPI: Bootloader end count = %u\n",
+            200
+          ],
+          [
+            "\u00016KPI: Bootloader load kernel count = %u\n",
+            4294967286
+          ],
+          [
+            "\u00016KPI: Kernel MPM timestamp = %u\n",
+            1234
+          ],
+          [
+            "\u00016KPI: Kernel MPM Clock frequency = %u\n",
+            32768
+          ]
+        ],
+        "reads": [
+          [
+            0,
+            4,
+            "stats"
+          ],
+          [
+            4,
+            4,
+            "stats"
+          ],
+          [
+            12,
+            4,
+            "stats"
+          ],
+          [
+            8,
+            4,
+            "stats"
+          ],
+          [
+            0,
+            4,
+            "counter"
+          ]
+        ],
+        "unmapped": [
+          "counter",
+          "stats"
+        ]
+      }
+    },
+    "missing_stats": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013can't find qcom,msm-imem node\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013can't find qcom,msm-imem node\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      }
+    },
+    "map_stats": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013boot_stats: Can't map imem\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013boot_stats: Can't map imem\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      }
+    },
+    "missing_counter": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013mpm_counter: can't find DT node\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013mpm_counter: can't find DT node\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": [
+          "stats"
+        ]
+      }
+    },
+    "frequency": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [],
+        "reads": [],
+        "unmapped": [
+          "stats"
+        ]
+      }
+    },
+    "address": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [],
+        "reads": [],
+        "unmapped": [
+          "stats"
+        ]
+      }
+    },
+    "map_counter": {
+      "match": true,
+      "stock": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013mpm_counter: can't map counter base\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": []
+      },
+      "candidate": {
+        "return": -19,
+        "messages": [
+          [
+            "\u00013mpm_counter: can't map counter base\n",
+            null
+          ]
+        ],
+        "reads": [],
+        "unmapped": [
+          "stats"
+        ]
+      }
+    }
+  }
+}
