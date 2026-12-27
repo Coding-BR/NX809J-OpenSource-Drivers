@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-27T01:28:37+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-27T02:24:17+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 9 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 293 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 11 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 291 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -23,6 +23,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T01:28:37+00:00` · Kernel `6.12.23-android
 
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
+| [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
@@ -31,7 +32,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T01:28:37+00:00` · Kernel `6.12.23-android
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
 | [zte_misc](../variants/protected/zte_misc/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_power_supply](../variants/u30-reference/zte_power_supply/) | 🔵 Original · ativo / live | [28/28 CRCs · QEMU ARM64 · sem ensaio físico / no hardware trial](../docs/zte-power-supply-crc-result.md) |
+| [zte_power_supply](../variants/u30-reference/zte_power_supply/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/zte-power-supply-device-trial.md) |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
@@ -54,7 +55,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T01:28:37+00:00` · Kernel `6.12.23-android
 | `bam_dma` | 🔵 Original · ativo / live | — |
 | `bcl_pmic5` | 🔵 Original · ativo / live | — |
 | `bcl_soc` | 🔵 Original · ativo / live | — |
-| `boot_stats` | 🔵 Original · ativo / live | — |
+| [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | `bt_fm_swr` | 🔵 Original · ativo / live | — |
 | `btfm_slim_codec` | 🔵 Original · ativo / live | — |
 | `btfmcodec` | 🔵 Original · ativo / live | — |
@@ -341,7 +342,7 @@ Coleta UTC / Snapshot UTC `2026-12-27T01:28:37+00:00` · Kernel `6.12.23-android
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
 | [zte_misc](../variants/protected/zte_misc/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_power_supply](../variants/u30-reference/zte_power_supply/) | 🔵 Original · ativo / live | [28/28 CRCs · QEMU ARM64 · sem ensaio físico / no hardware trial](../docs/zte-power-supply-crc-result.md) |
+| [zte_power_supply](../variants/u30-reference/zte_power_supply/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/zte-power-supply-device-trial.md) |
 | [zte_reboot_ext](../drivers/zte_reboot_ext/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_sensor_sensitivity](../drivers/zte_sensor_sensitivity/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_stats_info](../drivers/zte_stats_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |

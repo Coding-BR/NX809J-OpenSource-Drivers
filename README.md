@@ -4,7 +4,7 @@
 
 ## Painel do projeto
 
-**Em preparação · `boot_stats`.** Candidato Coding-BR assinado localmente, 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. Ainda não instalado no aparelho. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Imagens para ensaio](docs/boot-stats-device-trial.md)
+**`boot_stats` ativo no NX809J.** Boot e identidade Coding-BR confirmados, com 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. A precisão dos KPIs físicos continua sem confirmação. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Resultado físico](docs/boot-stats-device-trial.md)
 
 **zte_power_supply · 28/28 CRCs · 20/20 ciclos em QEMU ARM64.** Os seis símbolos exigidos pelos dois dependentes coincidem. O candidato Coding-BR está ativo no NX809J após boot validado. [Resultado e reprodução](docs/zte-power-supply-crc-result.md) · [Resultado físico](docs/zte-power-supply-device-trial.md) · [Fontes da pesquisa](docs/zte-power-supply-research-sources.md) · [Código testado](variants/u30-reference/zte_power_supply/)
 
@@ -12,7 +12,7 @@
 
 [🟢 Abrir painel visual dos 305 módulos / Open visual driver dashboard](inventory/device-status.md)
 
-A coleta de 27/12/2026 às 01:28 UTC confirmou nove módulos Coding-BR ativos, 293 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
+A coleta de 27/12/2026 às 02:24 UTC confirmou 11 módulos Coding-BR ativos, 291 originais ativos e três ausentes da lista de módulos carregados. [Como atualizar](docs/device-status-refresh.md) · [Exibir assinaturas no Termux](docs/termux-driver-signatures.md)
 
 ### Resultado mais recente no NX809J
 
@@ -60,7 +60,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O sensor, o IMEM, o zlog_exception, o zlog_common, o zte_stats_info, o zte_ir, o zte_led, o zte_misc e o zte_charger_policy foram substituídos por variantes Coding-BR. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 11 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -68,7 +68,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **zte_power_supply · 28/28 CRCs · 20/20 ARM64 QEMU cycles.** All six consumer imports match. The Coding-BR candidate is active on the NX809J after a verified boot. [Results and reproduction](docs/zte-power-supply-crc-result.md#english) · [Physical trial result](docs/zte-power-supply-device-trial.md#english) · [Research sources](docs/zte-power-supply-research-sources.md) · [Tested source](variants/u30-reference/zte_power_supply/)
 
-**Latest NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
+**Latest NX809J trial** · [boot_stats is live](docs/boot-stats-device-trial.md) with the expected Coding-BR build ID. Boot passed, while physical KPI accuracy remains unverified.
+
+**Earlier NX809J trial** · [zte_misc and zte_charger_policy are live](docs/zte-misc-device-result.md) with version `coding-br-protected-1`. Boot completed, six callback reads passed and the battery reported charging and good health. Long-term charging behavior remains unverified. [Post-boot evidence](validation/zte-misc-device-result.json) · [Protected sources](variants/protected/) · [Implementation details](docs/zte-misc-protected.md) · [ARM64 QEMU tests](docs/zte-misc-qemu.md) · [Recovery preparation](docs/zte-misc-device-trial.md)
 
 [zlog_common live and smoke-tested](docs/zlog-common-deployment.md) · [Notification test passed](docs/zlog-common-notification-test.md) · [Concurrency and delivery tests](docs/zlog-common-concurrency-delivery.md) · [Concurrent notifications](docs/zlog-common-notify-concurrency.md) · [Soak and fault tests](docs/zlog-common-soak-faults.md) · [Kernel test preparation](docs/zlog-common-kernel-preflight.md) · [zlog_common lifecycle emulation](docs/zlog-common-lifecycle-emulation.md) · [zlog_common experimental ABI bridge](docs/zlog-common-abi-bridge.md) · [Candidate review](docs/zlog-common-review.md) · [Live functional checks and Magisk probe removal](docs/live-functional-check.md) · [Visual device driver dashboard](inventory/device-status.md) · [IMEM deployment](docs/imem-deployment-result.md) · [View signatures in Termux](docs/termux-driver-signatures.md) · [Refresh guide](docs/device-status-refresh.md)
 
@@ -111,7 +113,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_ir](drivers/zte_ir/) | PASS | [Live replacement](docs/zte-ir-deployment.md) · [89 emulated cases](docs/zte-ir-review.md), physical transmission untested |
 | [zte_led](drivers/zte_led/) | PASS | [v2 live, physical RGB pending](docs/zte-led-deployment-v2.md) · [review](docs/zte-led-review.md) |
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
-| [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, hardware trial pending](docs/zte-power-supply-crc-result.md) |
+| [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
@@ -166,7 +168,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_ir](drivers/zte_ir/) | PASS | [Substituto ativo](docs/zte-ir-deployment.md) · [89 casos emulados](docs/zte-ir-review.md), emissão física pendente |
 | [zte_led](drivers/zte_led/) | PASS | [v2 ativo, RGB físico pendente](docs/zte-led-deployment-v2.md) · [revisão](docs/zte-led-review.md) |
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
-| [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, ensaio físico pendente](docs/zte-power-supply-crc-result.md) |
+| [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |

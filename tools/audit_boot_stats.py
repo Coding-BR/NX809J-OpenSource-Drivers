@@ -56,7 +56,7 @@ def main():
         "cms_verified_locally": True,
         "arm64_simulation_match": arm["match"],
         "arm64_cases": len(arm["cases"]),
-        "device_candidate_installed": False,
+        "device_installation_checked_by_audit": False,
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     if not report["versions_match"] or not report["arm64_simulation_match"]:

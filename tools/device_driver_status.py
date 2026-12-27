@@ -68,6 +68,12 @@ def collect(adb):
                            "/sys/module/zte_led/notes/.note.gnu.build-id"],
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+    trial_ids = {}
+    for name in ("boot_stats", "zte_power_supply"):
+        note = subprocess.run([adb, "exec-out", "cat",
+                               f"/sys/module/{name}/notes/.note.gnu.build-id"],
+                              capture_output=True).stdout
+        trial_ids[name] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -76,6 +82,7 @@ def collect(adb):
         "boot_completed": True,
         "loaded_modules": dict(sorted(loaded.items())),
         "vendor_module_sha256": dict(sorted(hashes.items())),
+        "trial_build_ids": trial_ids,
         "sensor_srcversion": sensor_src,
         "protected_srcversions": {
             name: shell(f"cat /sys/module/{name}/srcversion 2>/dev/null || true")
@@ -102,6 +109,18 @@ def render(data):
     led = json.loads((ROOT / "validation/zte-led-wake-fix.json").read_text())
     deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
     protected = json.loads((ROOT / "validation/zte-misc-protected-signature.json").read_text())
+    trials = {
+        "boot_stats": (
+            json.loads((ROOT / "validation/boot-stats-candidate.json").read_text()),
+            json.loads((ROOT / "validation/boot-stats-device-result.json").read_text()),
+            json.loads((ROOT / "validation/boot-stats-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "zte_power_supply": (
+            json.loads((ROOT / "validation/zte-power-supply-trial-signature.json").read_text()),
+            json.loads((ROOT / "validation/zte-power-supply-device-result.json").read_text()),
+            json.loads((ROOT / "validation/zte-power-supply-device-result.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+    }
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -140,7 +159,14 @@ def render(data):
                            and hashes[file] == record["signed_sha256"]
                            and record["srcversion"]
                            and data.get("protected_srcversions", {}).get(name) == record["srcversion"])
-        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match):
+        trial_match = False
+        if name in trials:
+            audit, result, build_id, hash_key = trials[name]
+            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY")
+                           and hashes[file] == audit[hash_key]
+                           and data.get("trial_build_ids", {}).get(name) == build_id
+                           and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
+        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -165,9 +191,12 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "boot_stats":
+            link = "[boot_stats](../drivers/boot_stats/)"
+            candidate = "[Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md)"
         if name == "zte_power_supply":
             link = "[zte_power_supply](../variants/u30-reference/zte_power_supply/)"
-            candidate = "[28/28 CRCs · QEMU ARM64 · sem ensaio físico / no hardware trial](../docs/zte-power-supply-crc-result.md)"
+            candidate = "[Ensaio físico / Physical trial](../docs/zte-power-supply-device-trial.md)"
         if name == "zte_led":
             candidate = "[Imagem corrigida verificada, ensaio pendente / corrected image verified, device trial pending](../docs/zte-led-wake-image.md)"
         if led_match and state == "Live":
@@ -176,7 +205,7 @@ def render(data):
             candidate = "[Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?":
+        if source != "?" or name == "boot_stats":
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

@@ -1,52 +1,40 @@
-# boot_stats physical trial preparation
+# boot_stats physical trial
 
 [Português](#português) · [English](#english)
 
 ## Português
 
-**Imagens locais preparadas. Nenhuma partição foi gravada nesta etapa.** O original continua ativo no aparelho. A validação em hardware depende de autorização específica para gravar `vendor_dlkm_a` e `vbmeta_a`, reiniciar e restaurar o par anterior se houver falha. Uma gravação incorreta pode impedir o boot e exigir recuperação pelo TWRP.
+**Boot e identidade aprovados.** O candidato `coding-br-boot-stats-1` está ativo no NX809J. O Build ID carregado coincide com o candidato e o arquivo no aparelho tem o SHA-256 esperado. A precisão dos contadores KPI em hardware continua sem confirmação.
 
-O [pré-teste somente leitura](../validation/boot-stats-preflight.json) confirmou NX809J, slot A, boot concluído, SELinux enforcing, módulo original ativo e hashes das duas partições iguais ao par de recuperação. O TWRP ainda precisa ser revalidado nesta tentativa.
+O [resultado pós-boot](../validation/boot-stats-device-result.json) registra o slot A, SELinux enforcing, a versão, o Build ID e os hashes. A consulta aos marcadores de erro não encontrou falhas relacionadas. As mensagens KPI não foram encontradas nos logs consultados. O módulo informa srcversion `46984814CB61B739AFD62E1` e taint `O`.
 
-### Imagens
+### Gravação e recuperação
 
-Os arquivos estão no computador em `.build/boot-stats-trial-images/`. O [relatório](../validation/boot-stats-trial-images.json) contém os hashes completos.
+Com autorização, o aparelho entrou no TWRP `3.7.1_16-ZTE-SM88XX`. Foram conferidos slot, tamanhos, mapeamentos, permissões de escrita, alvos desmontados e hashes dos pares. A gravação de `vendor_dlkm_a` e `vbmeta_a` terminou com os hashes de leitura iguais aos das imagens de teste. O Android concluiu o boot. Não foi necessária restauração.
 
-| Par | SHA-256 |
-|---|---|
-| Teste vendor_dlkm | `162cd2449761fb1efb0df1c748bb1d15c918b2ea128bee6fb45e754e0c8f556b` |
-| Teste vbmeta | `2471b65e02b0b111f9c659675580ae830eb95f22e821d7ad3e4524544ae2be9b` |
-| Recuperação vendor_dlkm | `c7bc6b853725231bdf4b91b1fc1a5b4f7a0a779600bf16b125230d313ad625b8` |
-| Recuperação vbmeta | `8780c763f9b81ecf44f1ffee0d24e7a851d7f92cb15fd40492d7c7df65e07103` |
+O par anterior foi preservado em `.build/boot-stats-trial-images/recovery/`. As imagens de teste ficam em `.build/boot-stats-trial-images/test/`. O [relatório local de imagens](../validation/boot-stats-trial-images.json) registra hashes e verificações. Duas construções produziram arquivos idênticos. Somente `boot_stats.ko` mudou na extração, com os metadados EROFS preservados em 319 caminhos. A verificação AVB preservou chave, parâmetros de rollback e os outros 23 descritores.
 
-Duas construções produziram os quatro arquivos idênticos. A extração confirmou somente a troca de `boot_stats.ko`, com os metadados EROFS preservados em 319 caminhos. A assinatura CMS, a árvore de integridade e a assinatura de vbmeta passaram na verificação local. A chave AVB, os parâmetros de rollback e os outros 23 descritores permaneceram iguais. A aceitação da assinatura do módulo pelo kernel continua desconhecida.
+A assinatura CMS foi verificada localmente com o [certificado Coding-BR](../certificates/coding-br-boot-stats.pem). O carregamento foi observado com a política atual do aparelho. A confiança do kernel na chave não foi demonstrada separadamente.
 
-### Ordem do ensaio autorizado
-
-1. Confirmar novamente o slot, os hashes atuais, os tamanhos e a disponibilidade do par de recuperação.
-2. Com autorização, entrar no TWRP e verificar acesso, mapeamentos e ausência de montagens nos alvos. Parar se houver divergência.
-3. Gravar o par de teste somente no ambiente de recuperação, conferir os dois hashes e reiniciar. Se a gravação falhar, restaurar e conferir o par anterior antes de sair do TWRP.
-4. Após o boot, verificar identidade e versão do módulo, hashes, SELinux e erros do kernel. Se o boot falhar, usar o TWRP para restaurar o par anterior e conferir os hashes.
-5. A leitura dos contadores no boot e a ausência de erros são verificações iniciais. A precisão dos KPIs exige evidência adicional.
-
-Pré-teste somente leitura
-
-~~~sh
-python3 tools/probe_boot_stats_trial.py --adb /caminho/para/adb
-~~~
-
-Verificação após um eventual ensaio autorizado
+### Conferência somente leitura
 
 ~~~sh
 python3 tools/probe_boot_stats_trial.py --adb /caminho/para/adb --mode trial
 ~~~
 
-O [preparador de imagens](../tools/prepare_boot_stats_image.py) exige as imagens anteriores, o candidato assinado, a chave AVB local correspondente e as ferramentas AVB/EROFS. Ele trabalha apenas no computador. A chave privada não é publicada.
+No Termux com root, consulte a identidade
+
+~~~sh
+su -c 'cat /sys/module/boot_stats/version'
+su -c 'cat /sys/module/boot_stats/srcversion'
+~~~
+
+O [pré-teste](../validation/boot-stats-preflight.json) registra o estado anterior. O [preparador de imagens](../tools/prepare_boot_stats_image.py) trabalha no computador e exige as ferramentas AVB/EROFS e a chave AVB local correspondente. Chaves privadas não são publicadas. Uma nova gravação exige autorização e nova verificação do TWRP, das partições e do par de recuperação.
 
 ## English
 
-The local test and recovery image pairs are prepared and independently reproduced byte for byte. No device partitions were written. The read-only preflight confirmed the active slot A images match the recovery pair and the stock module is live. The [image report](../validation/boot-stats-trial-images.json) records the hashes.
+**Boot and identity passed.** The `coding-br-boot-stats-1` candidate is live on the NX809J. The loaded Build ID and on-device file hash match the candidate. The queried error markers showed no failures. KPI messages were unavailable in the queried logs, so physical counter accuracy remains unverified.
 
-Only `boot_stats.ko` changed in the extracted filesystem. EROFS metadata, the AVB key and rollback settings were preserved. The hashtree and signatures passed local verification. Kernel acceptance and physical behavior remain unverified.
+The authorized trial wrote `vendor_dlkm_a` and `vbmeta_a` in TWRP after checking mappings, sizes, mount state and hashes. Both partition hashes matched the test images. Android boot completed with SELinux enforcing. No rollback was required. The [post-boot report](../validation/boot-stats-device-result.json) records the evidence.
 
-A physical trial requires specific authorization to write `vendor_dlkm_a` and `vbmeta_a`, reboot and restore the previous pair if needed. Revalidate TWRP access, mappings, sizes, unmounted targets and current hashes before writing. A failed write can prevent boot. Use the read-only probe above before and after the trial.
+The previous pair remains in the local recovery directory. The [image report](../validation/boot-stats-trial-images.json) records the reproducible images and AVB checks. The kernel loaded the signed module under the current device policy. Trust in the project key was not independently established. Full hardware equivalence remains unverified.
