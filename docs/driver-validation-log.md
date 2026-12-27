@@ -4,6 +4,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `eud` | 🟠 ABI pendente, 27/27 funções, 60/60 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/eud/) | [Auditoria](../validation/eud-candidate.json) |
+| `lt9611uxc` | 🟡 Offline, 39/39 funções, 97/97 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/lt9611uxc/) | [Auditoria](../validation/lt9611uxc-candidate.json) |
+| `spmi-pmic-arb-debug` | 🟡 Offline, 9/9 funções, 33/33 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/spmi_pmic_arb_debug/) | [Auditoria](../validation/spmi-pmic-arb-debug-candidate.json) |
+| `thermal_config` | 🟡 Offline, 5/5 funções, 23/23 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/thermal_config/) | [Auditoria](../validation/thermal-config-candidate.json) |
 | `hung_task_enh` | 🟡 Offline, 6/6 funções, 22/22 CRCs / Offline | [Fontes](../references/nx809j-system-helpers/SOURCE.md) · [Código](../drivers/hung_task_enh/) | [Auditoria](system-helpers-reconstruction.md) |
 | `qcom_ramdump` | 🟡 Offline, 8/8 funções, 35/35 CRCs, 6/6 exportações / Offline | [Fontes](../references/nx809j-system-helpers/SOURCE.md) · [Código](../drivers/qcom_ramdump/) | [Auditoria](system-helpers-reconstruction.md) |
 | `bcl_soc` | 🟡 Offline, 10/10 funções, 20/20 CRCs / Offline | [Fontes](../references/nx809j-core-thermal/SOURCE.md) · [Código](../drivers/bcl_soc/) | [Auditoria](bcl-soc-reconstruction.md) |

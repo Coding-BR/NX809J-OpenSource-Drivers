@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 122 |
-| 🟠 ABI pendente / ABI review | 8 |
+| 🟡 Comparação offline aprovada / offline match | 125 |
+| 🟠 ABI pendente / ABI review | 9 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 29 |
-| 🔴 Build exploratório falhou / exploratory build failed | 54 |
-| 🔎 Pista de fonte / source lead | 44 |
+| 🟠 Build exploratório divergente / exploratory build differs | 28 |
+| 🔴 Build exploratório falhou / exploratory build failed | 52 |
+| 🔎 Pista de fonte / source lead | 43 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -73,7 +73,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `dmesg_dumper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `drm_display_helper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `dwc3-msm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `eud.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `eud.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/eud-candidate.json) |
 | `f_fs_ipc_log.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `fp_goodix.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
@@ -118,7 +118,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lpass_cdc_va_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_va_macro_dlkm-candidate.json) |
 | `lpass_cdc_wsa2_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_wsa2_macro_dlkm-candidate.json) |
 | `lpass_cdc_wsa_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_wsa_macro_dlkm-candidate.json) |
-| `lt9611uxc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `lt9611uxc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lt9611uxc-candidate.json) |
 | `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `mbhc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mbhc_dlkm-candidate.json) |
@@ -268,7 +268,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `spcom.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-legacy-source-review/name-leads.json) |
 | `spf_core_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spf_core_dlkm-candidate.json) |
 | `spi-msm-geni.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `spmi-pmic-arb-debug.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `spmi-pmic-arb-debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spmi-pmic-arb-debug-candidate.json) |
 | `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `spss_utils.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `st54jese.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
@@ -287,7 +287,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `synx-driver.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `sys_pm_vx.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `sysmon_subsystem_stats.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `thermal_config.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `thermal_config.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/thermal-config-candidate.json) |
 | `thermal_pause.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `tmecom-intf_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/tmecom-intf-candidate.json) |
 | `tz_log_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |

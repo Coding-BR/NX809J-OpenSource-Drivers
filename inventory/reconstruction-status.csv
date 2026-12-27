@@ -53,7 +53,7 @@ debugcc-alor.ko,unmapped,,,
 dmesg_dumper.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,common/arch/arm/mm/dma-mapping.c,build_failed
 drm_display_helper.ko,trial_failed,references/nx809j-batch-review/results.json,common/drivers/gpu/drm/display/drm_dp_helper.c,failed
 dwc3-msm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/usb/musb/musb_core.c,
-eud.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,common/drivers/acpi/cppc_acpi.c,build_failed
+eud.ko,abi_review,validation/eud-candidate.json,common/drivers/acpi/cppc_acpi.c,build_failed
 f_fs_ipc_log.ko,trial_partial,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/gadget/function/f_fs_ipc_log.c,built
 fp_goodix.ko,unmapped,,,
 frpc-adsprpc.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/misc/fastrpc.c,
@@ -98,7 +98,7 @@ lpass_cdc_tx_macro_dlkm.ko,offline_match,validation/lpass_cdc_tx_macro_dlkm-cand
 lpass_cdc_va_macro_dlkm.ko,offline_match,validation/lpass_cdc_va_macro_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-va-macro.c,built
 lpass_cdc_wsa2_macro_dlkm.ko,offline_match,validation/lpass_cdc_wsa2_macro_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa2-macro.c,built
 lpass_cdc_wsa_macro_dlkm.ko,offline_match,validation/lpass_cdc_wsa_macro_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.c,built
-lt9611uxc.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/gpu/drm/bridge/lontium-lt9611uxc.c,
+lt9611uxc.ko,offline_match,validation/lt9611uxc-candidate.json,common/drivers/gpu/drm/bridge/lontium-lt9611uxc.c,
 mac80211.ko,source_lead,references/nx809j-function-index/index.json,common/net/mac80211/cfg.c,
 machine_dlkm.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/audio-kernel/asoc/msm_common.c,failed
 mbhc_dlkm.ko,offline_match,validation/mbhc_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-mbhc-v2.c,failed
@@ -248,7 +248,7 @@ soc_fan.ko,unmapped,,,
 spcom.ko,source_lead,references/nx809j-legacy-source-review/name-leads.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spcom.c,
 spf_core_dlkm.ko,offline_match,validation/spf_core_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/spf-core.c,built
 spi-msm-geni.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/spi/spi-geni-qcom.c,
-spmi-pmic-arb-debug.ko,trial_partial,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/spmi/spmi-pmic-arb-debug.c,built
+spmi-pmic-arb-debug.ko,offline_match,validation/spmi-pmic-arb-debug-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/spmi/spmi-pmic-arb-debug.c,built
 sps_drv.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c,
 spss_utils.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spss_utils.c,build_failed
 st54jese.ko,unmapped,,,
@@ -267,7 +267,7 @@ sync_fence.ko,offline_match,validation/sync-fence-candidate.json,vendor/qcom/ope
 synx-driver.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/display-drivers/msm/sde/sde_fence.c,
 sys_pm_vx.ko,trial_partial,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/sys_pm_vx.c,built
 sysmon_subsystem_stats.ko,trial_partial,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/sysmon_subsystem_stats.c,built_partial
-thermal_config.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/thermal_config.c,build_failed
+thermal_config.ko,offline_match,validation/thermal-config-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/thermal_config.c,build_failed
 thermal_pause.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/thermal_pause.c,build_failed
 tmecom-intf_dlkm.ko,offline_match,validation/tmecom-intf-candidate.json,vendor/qcom/opensource/securemsm-kernel/tmecom/tmecom.c,
 tz_log_dlkm.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/securemsm-kernel/tz_log/tz_log.c,failed

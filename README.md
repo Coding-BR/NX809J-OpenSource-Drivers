@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Quatro candidatas de exibição e diagnóstico.** [Relatório offline](docs/display-debug-reconstruction.md) cobre LT9611UXC, SPMI, configuração térmica e EUD. EUD tem revisão de ABI pendente. Nada foi instalado.
+
 **Auxiliares do sistema offline.** [hung_task_enh e qcom_ramdump](docs/system-helpers-reconstruction.md) coincidem em 6/6 e 8/8 funções e 22/22 e 35/35 CRCs. Nada foi instalado.
 
 **BCL SoC offline.** [bcl_soc](docs/bcl-soc-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
@@ -257,6 +259,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
+
+**Four display and diagnostic candidates.** [Offline report](docs/display-debug-reconstruction.md#english) covers LT9611UXC, SPMI, thermal configuration and EUD. EUD has an ABI review pending. Nothing was installed.
 
 **System helpers offline matches.** [hung_task_enh and qcom_ramdump](docs/system-helpers-reconstruction.md#english) match 6/6 and 8/8 functions and 22/22 and 35/35 CRCs. Nothing was installed.
 
