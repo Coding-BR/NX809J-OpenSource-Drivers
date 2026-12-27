@@ -9,7 +9,7 @@ Foram consultadas as árvores completas de `drivers/` em duas revisões fixadas.
 
 As [242 correspondências de nomes](name-matches.json) são pistas heurísticas. A busca usou o inventário anterior a esta rodada e normalizou nomes e prefixos QCOM, QTI e MSM. Uma árvore LineageOS também foi tentada, mas a consulta recursiva retornou HTTP 500 e ficou fora deste índice.
 
-Foram feitas 64 [tentativas de compilação](trials.json) para entradas antes sem pista, com 20 builds exploratórios e 44 falhas. Os [ensaios adicionais](retries.json) registram ajustes de configuração e código. O resultado exploratório inicial continua preservado. Nove módulos receberam auditoria completa offline. As fontes e os resultados individuais estão no [painel](../../inventory/reconstruction-status.md).
+Foram feitas 64 [tentativas de compilação](trials.json) para entradas antes sem pista, com 20 builds exploratórios e 44 falhas. Os [ensaios adicionais](retries.json) registram ajustes de configuração e código. O resultado exploratório inicial continua preservado. Dez módulos receberam auditoria offline, incluindo um módulo de dados QMI. As fontes e os resultados individuais estão no [painel](../../inventory/reconstruction-status.md).
 
 O regulador AMOLED foi limitado ao comportamento observado nas instruções originais para a seleção de mitigação de ruído. Essa alteração específica do aparelho requer teste físico futuro. A assinatura foi verificada localmente com certificados Coding-BR. Não foi verificada a confiança do kernel nesses certificados.
 
@@ -21,7 +21,7 @@ The complete `drivers/` trees of two pinned revisions were queried. The [index](
 
 The [242 filename matches](name-matches.json) are heuristic leads. The search used the inventory from before this round and normalized names and QCOM, QTI and MSM prefixes. A LineageOS tree was also attempted, but its recursive request returned HTTP 500 and was excluded from the index.
 
-There were 64 [exploratory builds](trials.json) for entries previously lacking a lead, with 20 successful builds and 44 failures. The [retries](retries.json) record configuration and source changes. The initial results remain preserved. Nine modules received a full offline audit. Individual sources and results are linked from the [dashboard](../../inventory/reconstruction-status.md).
+There were 64 [exploratory builds](trials.json) for entries previously lacking a lead, with 20 successful builds and 44 failures. The [retries](retries.json) record configuration and source changes. The initial results remain preserved. Ten modules received an offline audit, including one QMI data module. Individual sources and results are linked from the [dashboard](../../inventory/reconstruction-status.md).
 
 The AMOLED regulator's spur-mitigation decision was restricted to the behavior observed in the original instructions. This device-specific change needs future physical testing. Signatures were verified locally with Coding-BR certificates. Kernel trust in those certificates remains untested.
 

@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 18 |
-| 🟡 Comparação offline aprovada / offline match | 82 |
+| 🟡 Comparação offline aprovada / offline match | 83 |
 | 🟠 ABI pendente / ABI review | 3 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 46 |
+| 🟠 Build exploratório divergente / exploratory build differs | 45 |
 | 🔴 Build exploratório falhou / exploratory build failed | 66 |
 | 🔎 Pista de fonte / source lead | 52 |
 | ⚪ Sem pista neste índice / no lead in this index | 37 |
@@ -95,7 +95,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `haptic_86938.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `hdcp_qseecom_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `hdmi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hdmi-dlkm-candidate.json) |
-| `heap_mem_ext_v01.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `heap_mem_ext_v01.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/heap_mem_ext_v01-candidate.json) |
 | `hung_task_enh.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `hvc_gunyah.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `hwmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hwmon-candidate.json) |

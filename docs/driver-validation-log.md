@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `heap_mem_ext_v01` | 🟡 Offline, 2/2 CRCs, 7/7 exportações, dados QMI / QMI data | [Xiaomi](../references/nx809j-heap_mem_ext_v01/SOURCE.md) · [Código](../drivers/heap_mem_ext_v01/) | [Auditoria](heap-mem-ext-v01-reconstruction.md) |
 | `leds-qpnp-vibrator-ldo` | 🟡 Offline, 29/29 CRCs, 13/13 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-leds-qpnp-vibrator-ldo/SOURCE.md) · [Código](../drivers/leds-qpnp-vibrator-ldo/) | [Auditoria](leds-qpnp-vibrator-ldo-reconstruction.md) |
 | `rdbg` | 🟡 Offline, 36/36 CRCs, 8/8 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-rdbg/SOURCE.md) · [Código](../drivers/rdbg/) | [Auditoria](rdbg-reconstruction.md) |
 | `qcom-amoled-regulator` | 🟡 Offline, 23/23 CRCs, 22/22 funções, 0/0 exportações / Offline | [Xiaomi](../references/nx809j-qcom-amoled-regulator/SOURCE.md) · [Código](../drivers/qcom-amoled-regulator/) | [Auditoria](qcom-amoled-regulator-reconstruction.md) |

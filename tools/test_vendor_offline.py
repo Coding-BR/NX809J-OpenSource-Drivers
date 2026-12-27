@@ -8,6 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "heap_mem_ext_v01": ("heap_mem_ext_v01.c", ()),
     "rdbg": ("rdbg.c", ("smq_blockmap_get", "smq_blockmap_put", "smq_blockmap_reset")),
     "leds-qpnp-vibrator-ldo": ("leds-qpnp-vibrator-ldo.c", ("qpnp_vib_ldo_set_voltage",)),
     "qcom-amoled-regulator": ("qcom-amoled-regulator.c", ("is_spur_mitigation_supported",)),
@@ -107,6 +108,9 @@ def main():
     p.add_argument("driver", choices=CASES)
     args = p.parse_args()
     base = ROOT / "drivers" / args.driver
+    if args.driver == "heap_mem_ext_v01":
+        subprocess.run(["python3", str(base / "tests/schema_test.py")], check=True)
+        return
     if args.driver == "wlan_firmware_service":
         subprocess.run(["python3", str(base / "tests/schema_test.py")], check=True)
         return

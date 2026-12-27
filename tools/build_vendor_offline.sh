@@ -9,6 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 : "${OUT:?Set OUT to a new directory}"
 : "${TEST_PYTHON:=python3}"
 case "${1:-}" in
+ heap_mem_ext_v01) rel=drivers/soc/qcom/memshare; config=; prefix=../soc-repo/drivers/soc/qcom/memshare ;;
  rdbg) rel=drivers/soc/qcom; config=; prefix=../soc-repo/drivers/char ;;
  leds-qpnp-vibrator-ldo) rel=drivers/leds; config=; prefix=../soc-repo/drivers/leds ;;
  qcom-amoled-regulator) rel=drivers/regulator; config=CONFIG_REGULATOR_DEBUG_CONTROL; prefix=../soc-repo/drivers/regulator ;;
