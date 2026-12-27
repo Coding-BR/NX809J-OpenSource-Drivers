@@ -4,6 +4,8 @@
 
 ## Painel do projeto
 
+**`stm_console` preparado localmente.** 6/6 CRCs, código e dados comparados, assinatura Coding-BR verificada e imagens locais prontas. Ainda não instalado. [Reconstrução e ensaio](docs/stm-console-reconstruction.md).
+
 **`msm_show_epoch` ativo no NX809J.** Boot e identidade Coding-BR confirmados. Os hooks de suspensão e retomada ainda precisam de observação. [Reconstrução e limites](docs/msm-show-epoch-reconstruction.md) · [Resultado físico](docs/msm-show-epoch-device-trial.md).
 
 **`boot_stats` ativo no NX809J.** Boot e identidade Coding-BR confirmados, com 9/9 CRCs coincidentes e 8/8 cenários ARM64 simulados. A precisão dos KPIs físicos continua sem confirmação. [Reconstrução e limites](docs/boot-stats-reconstruction.md) · [Auditoria](validation/boot-stats-candidate.json) · [Resultado físico](docs/boot-stats-device-trial.md)
