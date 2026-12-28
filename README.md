@@ -6,6 +6,9 @@
 
 ## Painel do projeto
 
+**Nubia hardware version parcial.** [8.545 cenários simulados passaram](docs/nubia-hw-version-review.md). Quatro de cinco CRCs de exportação coincidem. O tipo RF permanece pendente. Nada foi instalado. / Partial, with the RF export type under review.
+
+
 **ADSP sleep monitor offline.** [A sondagem SMEM reproduziu o CRC original](docs/adsp-sleepmon-review.md). A origem do provedor permanece inferida. Nada foi instalado. / The SMEM probe reproduced the stock CRC. Provider ownership remains inferred.
 
 **Dezenove candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Doze permanecem com revisão de ABI pendente. Nada foi instalado.

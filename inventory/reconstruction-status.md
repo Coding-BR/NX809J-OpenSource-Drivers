@@ -12,10 +12,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 7 |
+| 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
-| ⚪ Sem pista neste índice / no lead in this index | 11 |
+| ⚪ Sem pista neste índice / no lead in this index | 10 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -148,7 +148,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_sysstats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-sysstats-candidate.json) |
 | `msm_video.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `nb7vpq904m.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nb7vpq904m-candidate.json) |
-| `nubia_hw_version.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `nubia_hw_version.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/nubia-hw-version-trial.json) |
 | `nvmem_qfprom.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `panel_event_notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

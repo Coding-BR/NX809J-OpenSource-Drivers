@@ -1,0 +1,19 @@
+{
+  "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+  "analysis": "Ghidra 12.2 via REA, checked against ARM64 disassembly and ELF relocations",
+  "batch_evidence_id": "ev_f0527c575ff7f5f7671a67ef19e9ee4e3a1a81ed0d3bc6d5e240510f90c64c90",
+  "functions_decompiled": 16,
+  "observations": [
+    "PCB table contains ten 24-byte records and a relocated 3 by 3 pointer table",
+    "RF table contains seven 20-byte records and two arrays of indices",
+    "GPIO readings are summed after pull-up and pull-down selection",
+    "The probe tolerates GPIO request failures and handles pinctrl failures separately",
+    "Five sysfs attributes have mode 0664 and only debug_value has a store callback",
+    "Four export CRCs match after adapting the PCB version parameter name"
+  ],
+  "limitations": [
+    "The original source and RF export type declaration were unavailable",
+    "Logging and real GPIO behavior have not been fully compared",
+    "No device or kernel execution"
+  ]
+}

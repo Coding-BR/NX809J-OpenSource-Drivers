@@ -1,0 +1,31 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+  "candidate_sha256": "bc03f18363cf134a613085895447bf29e2e0cf43b6ba87497260a2a891cd7522",
+  "stock_functions": 20,
+  "raw_matching_functions": 13,
+  "matching_import_crcs": 25,
+  "stock_import_crcs": 25,
+  "matching_export_crcs": 4,
+  "stock_export_crcs": 5,
+  "export_crc_differences": {
+    "nubia_get_rf_band_by_gpio": {
+      "stock": "0x40f96b56",
+      "candidate": "0xaef75204"
+    }
+  },
+  "emulated_cases": 8545,
+  "emulation_differences": 0,
+  "normalized_runtime_match": false,
+  "clean_builds_identical": 2,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "RF export type remains inferred and its CRC differs",
+    "Raw function bytes and normalized sections differ",
+    "Kernel services and GPIO are mocked; logs and hardware are not validated"
+  ],
+  "metadata_match": true
+}
