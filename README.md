@@ -471,6 +471,8 @@
 
 **thermal_pause Coding-BR ativo.** [Boot e identidade conferidos](docs/thermal-pause-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**qcom_pil_info Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-pil-info-device-trial.md). O contrato de firmware e a árvore de dispositivos continuam sem teste dedicado.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1040,6 +1042,8 @@ python3 lab-app/client.py sample both --seconds 8
 **spi-msm-geni Coding-BR is live.** [Boot and identity verified](docs/spi-msm-geni-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **thermal_pause Coding-BR is live.** [Boot and identity verified](docs/thermal-pause-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**qcom_pil_info Coding-BR is live.** [Boot and identity verified](docs/qcom-pil-info-device-trial.md#english). O contrato de firmware e a árvore de dispositivos continuam sem teste dedicado.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

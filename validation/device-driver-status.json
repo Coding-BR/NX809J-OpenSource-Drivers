@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-12-28T21:34:53+00:00",
+  "collected_at_utc": "2026-12-28T21:37:09+00:00",
   "model": "NX809J",
   "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
   "slot": "_a",
@@ -106,7 +106,6 @@
     "ext4_inode_test": "Live",
     "f_fs_ipc_log": "Live",
     "fat_test": "Live",
-    "fp_goodix": "Live",
     "frpc_adsprpc": "Live",
     "ftdi_sio": "Live",
     "ftmmod": "Live",
@@ -505,6 +504,7 @@
     "zram": "Live",
     "zsmalloc": "Live",
     "zte_charger_policy": "Live",
+    "zte_fingerprint": "Live",
     "zte_imem_info": "Live",
     "zte_ir": "Live",
     "zte_led": "Live",
@@ -693,7 +693,7 @@
     "qcom_lpm_monitor.ko": "145ae1ade36655236e4dd748d37f91cd700571585463568801bca7d16077de16",
     "qcom_pd_mapper.ko": "a81c578a49ad077a4a07e75b4eee910594bd8019076e9e59888a81bec274fa3c",
     "qcom_pdr_msg.ko": "8e57e55d953d2d6f4620ea7bd82054ff312f5e5c2cf23cb28f00e4d8a4d82240",
-    "qcom_pil_info.ko": "f0faabd14200fcff04f186fe6f6ef51d729c39167ff485fca5c0d6633e717d07",
+    "qcom_pil_info.ko": "ddc9cd3afb591544b43de4ee00589b4b6b4310fe18995a388da95895ad82f445",
     "qcom_q6v5.ko": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
     "qcom_q6v5_pas.ko": "2bacd7cf707f30db2bd8e7e6bf63f3107a5e60f8e74a7e32ee3843391c5cb5d8",
     "qcom_ramdump.ko": "d57ac4759f599f2d0e236120fc17a0dca00872af39d985ca54c03c51ec519eab",
@@ -986,7 +986,8 @@
     "qsee_ipc_irq_bridge": "6419373f205291385034c86a51d748ca42617184",
     "smp2p": "ac306e4b107d30fde73f57fb9315136860e22adc",
     "spi_msm_geni": "ad9c0ff289a10400a6798e7ea279626a18f68608",
-    "thermal_pause": "a469f730da11fc781a848dc21d3da010e7b0c40c"
+    "thermal_pause": "a469f730da11fc781a848dc21d3da010e7b0c40c",
+    "qcom_pil_info": "5723f01f2576fee030a84a7b37710f3350c38b64"
   },
   "sensor_srcversion": "8D2754D43224F18C8707F94",
   "protected_srcversions": {

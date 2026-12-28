@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-pil-info-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** As 5/5 funções coincidem em bytes, os 17/17 CRCs de importação e as duas exportações com seus CRCs coincidem. As seções de código e dados e as relocações comparadas coincidem. A ordem das strings na seção de constantes difere. O auditor conferiu a mesma coleção de strings, incluindo repetições, e os destinos das relocações por conteúdo. A assinatura PKCS#7 local foi verificada.
