@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:13:07+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:14:59+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 64 |
-| 🟡 Comparação offline aprovada / offline match | 92 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 65 |
+| 🟡 Comparação offline aprovada / offline match | 91 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -63,7 +63,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-trace-noc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-trace-noc-candidate.json) |
 | `coresight-uetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-uetm-candidate.json) |
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `cpu_hotplug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu_hotplug-candidate.json) |
+| `cpu_hotplug.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cpu_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu-mpam-candidate.json) |
 | `cpucp_log.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `cpuss_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

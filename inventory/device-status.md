@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T02:13:07+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T02:14:59+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 64 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 238 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 65 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 237 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -113,7 +113,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:13:07+00:00` · Kernel `6.12.23-android
 | `coresight-trace-noc` | 🔵 Original · ativo / live | — |
 | `coresight-uetm` | 🔵 Original · ativo / live | — |
 | `coresight` | 🔵 Original · ativo / live | — |
-| `cpu_hotplug` | 🔵 Original · ativo / live | — |
+| [cpu_hotplug](../docs/cpu-hotplug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu_hotplug-device-trial.md) |
 | `cpu_mpam` | 🔵 Original · ativo / live | — |
 | `cpucp_log` | 🔵 Original · ativo / live | — |
 | `cpuss_telemetry` | 🔵 Original · ativo / live | — |
