@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T04:03:26+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T04:06:00+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 99 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 203 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 100 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 202 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -178,7 +178,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:03:26+00:00` · Kernel `6.12.23-android
 | `mhi` | 🔵 Original · ativo / live | — |
 | [mhi_dev_satellite](../docs/mhi-dev-satellite-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-satellite-device-trial.md) |
 | [mhi_dev_uci](../docs/mhi-dev-uci-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-uci-device-trial.md) |
-| `microdump_collector` | 🔵 Original · ativo / live | — |
+| [microdump_collector](../docs/microdump-collector-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/microdump-collector-device-trial.md) |
 | `mpam` | 🔵 Original · ativo / live | — |
 | `mpam_msc` | 🔵 Original · ativo / live | — |
 | `mpam_msc_slc` | 🔵 Original · ativo / live | — |

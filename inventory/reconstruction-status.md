@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T04:03:26+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T04:06:00+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 99 |
-| 🟡 Comparação offline aprovada / offline match | 57 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 100 |
+| 🟡 Comparação offline aprovada / offline match | 56 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -128,7 +128,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `mhi_dev_satellite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mhi_dev_uci.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `microdump_collector.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/microdump-collector-candidate.json) |
+| `microdump_collector.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mpam.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `mpam_msc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mpam-msc-candidate.json) |
 | `mpam_msc_slc.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/mpam-msc-slc-candidate.json) |

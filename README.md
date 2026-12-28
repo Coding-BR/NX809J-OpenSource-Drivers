@@ -284,6 +284,8 @@
 
 **mhi_dev_satellite Coding-BR ativo.** [Boot e identidade conferidos](docs/mhi-dev-satellite-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**microdump_collector Coding-BR ativo.** [Boot e identidade conferidos](docs/microdump-collector-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -705,6 +707,8 @@ python3 lab-app/client.py sample both --seconds 8
 **mem-offline Coding-BR is live.** [Boot and identity verified](docs/mem-offline-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **mhi_dev_satellite Coding-BR is live.** [Boot and identity verified](docs/mhi-dev-satellite-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**microdump_collector Coding-BR is live.** [Boot and identity verified](docs/microdump-collector-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
