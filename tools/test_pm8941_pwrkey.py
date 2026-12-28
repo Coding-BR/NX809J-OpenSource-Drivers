@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import re
 from pathlib import Path
 import struct
 
@@ -108,6 +109,26 @@ class Module:
 
     def string(self, addr):
         return bytes(self.uc.mem_read(addr, 64)).split(b"\0", 1)[0]
+
+    def log_arguments(self, fmt_addr, registers):
+        fmt = self.string(fmt_addr).decode()
+        # All examined diagnostics use these kernel printf conversions.
+        conversions = re.findall(r"%(?:0[0-9]+)?[sduxX%]", fmt)
+        assert len(conversions) == fmt.count("%"), fmt
+        args = iter(registers)
+        values = []
+        for conversion in conversions:
+            if conversion == "%%":
+                continue
+            value = next(args)
+            if conversion.endswith("s"):
+                values.append(self.string(value).decode())
+            else:
+                value &= 0xffffffff
+                if conversion.endswith("d") and value & 0x80000000:
+                    value -= 1 << 32
+                values.append(value)
+        return (fmt, tuple(values))
 
     def service(self, uc, pc, size, ctx):
         name = self.names[pc]
@@ -228,8 +249,10 @@ class Module:
         elif name == "strcmp":
             a, b = self.string(x[0]), self.string(x[1])
             result = (a > b) - (a < b)
-        elif name in ("_dev_err", "_dev_info", "_dev_dbg", "usleep_range_state"):
-            pass
+        elif name in ("_dev_err", "_dev_info", "_dev_dbg"):
+            self.logs.append((name, self.log_arguments(x[1], x[2:])))
+        elif name == "usleep_range_state":
+            self.calls.append((name, x[0], x[1], x[2]))
         elif name == "__stack_chk_fail":
             raise AssertionError("Stack canary failed")
         else:
@@ -239,6 +262,7 @@ class Module:
     def reset(self, **options):
         self.uc.mem_write(MEM, bytes(0x10000))
         self.calls = []
+        self.logs = []
         self.options = options
         self.terminal = False
         self.timer_entry_expires = None
@@ -316,6 +340,7 @@ def run(args):
     counts = {}
     def compare(label, outputs):
         assert outputs[0] == outputs[1], (label, outputs)
+        assert modules[0].logs == modules[1].logs, (label, modules[0].logs, modules[1].logs)
         counts[label] = counts.get(label, 0) + 1
 
     for subtype, supports, pull, bit, error in itertools.product((0, 3, 4, 9), (0, 1), (0, 1), (0, 2), (0, -5)):
@@ -425,6 +450,7 @@ def run(args):
                       "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
                       "limitations": ["No real workqueue, suspend or hardware execution", "No kernel loading",
+                                      "Diagnostics compare format and scalar/string arguments on exercised paths",
                                       "Timer entry review assumes the examined HZ=250 ABI; no timer wheel is emulated"]}, indent=2))
 
 

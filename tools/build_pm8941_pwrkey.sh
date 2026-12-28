@@ -20,6 +20,8 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
 CANDIDATE="$OUT/module/pm8941-pwrkey.ko"
 "$TEST_PYTHON" "$ROOT/tools/test_pm8941_pwrkey.py" --stock "$STOCK" \
  --candidate "$CANDIDATE" > "$OUT/emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_pm8941_pwrkey_kcfi.py" --stock "$STOCK" \
+ --candidate "$CANDIDATE" > "$OUT/kcfi.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_pm8941_pwrkey.py" --stock "$STOCK" \
  --candidate "$CANDIDATE" --emulation "$OUT/emulation.json" > "$OUT/audit.json"
 echo "Offline candidate and reports ready. Review audit.json."

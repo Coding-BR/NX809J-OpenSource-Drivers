@@ -3,7 +3,7 @@
   "candidate_sha256": "5d3b2abb6d48b38c0310b510bfa17a67d7f57df2338ea3efe924bb6ace94a4ce",
   "stock": {
     "nubia_hw_ver_probe": "0xc7f8c87c",
-    "nubia_get_gpio_status": "0xd65f03c0",
+    "nubia_get_gpio_status": null,
     "nubia_hw_ver_remove": "0x24a11bb9",
     "debug_value_show": "0x4e31a072",
     "debug_value_store": "0x9ce291cd",
@@ -25,7 +25,7 @@
   },
   "candidate": {
     "nubia_hw_ver_probe": "0xc7f8c87c",
-    "nubia_get_gpio_status": "0xd65f03c0",
+    "nubia_get_gpio_status": null,
     "nubia_hw_ver_remove": "0x24a11bb9",
     "debug_value_show": "0x4e31a072",
     "debug_value_store": "0x9ce291cd",
@@ -45,5 +45,9 @@
     "cleanup_module": "0xe5c47d60",
     "init_module": "0x6fbb3035"
   },
-  "match": true
+  "match": true,
+  "matching_prefixes": 19,
+  "without_prefix": [
+    "nubia_get_gpio_status"
+  ]
 }
