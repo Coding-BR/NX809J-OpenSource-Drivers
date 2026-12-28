@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](sync-fence-device-trial.md)
+
 ## Português
 
 **Candidato offline.** O módulo de sincronização especulativa Qualcomm apresentou 55/55 entradas de versão, 8/8 funções com bytes iguais e 1/1 exportações. As seções e relocações selecionadas coincidem. A espera por vínculo foi simulada com entradas inválidas, vínculo existente e timeout.

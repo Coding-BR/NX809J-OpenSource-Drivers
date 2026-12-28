@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-ext-display-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** Interface de tela externa Qualcomm. 20/20 entradas de versão, 4/4 CRCs de exportação e 10/10 funções com bytes idênticos. As seções selecionadas e relocações coincidem. Doze verificações simuladas cobrem a validação da interface.

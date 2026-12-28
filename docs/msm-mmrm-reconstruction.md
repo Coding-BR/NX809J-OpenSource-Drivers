@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-mmrm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A fonte OnePlus SM8850 reproduziu 44/44 CRCs de versão, 7/7 exportações e 51/51 funções com bytes iguais. As seções, relocações e 22 objetos de dados nomeados coincidem após normalização da ordem dos dados. Treze verificações simuladas cobrem a conversão de níveis de tensão.

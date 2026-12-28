@@ -128,13 +128,187 @@
 
 **Dois novos candidatos Qualcomm offline.** `qcrypto-msm_dlkm` e `qrng_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. O hardware permanece sem teste. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md) · [QRNG](docs/qrng-dlkm-reconstruction.md).
 
-**Três novos candidatos de áudio offline.** `snd_event_dlkm`, `q6_pdr_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
+**Dois candidatos de áudio offline.** `snd_event_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
 
 **Dois candidatos offline do fornecedor.** `sync_fence` e `sdca_registers_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Sync](docs/sync-fence-reconstruction.md) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md) · [Pesquisa](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
-**Q6 PDR preparado.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md) passou na verificação local da imagem. O original segue ativo e a instalação aguarda autorização.
+
+
+**panel_event_notifier Coding-BR ativo.** [Boot e identidade conferidos](docs/panel-event-notifier-device-trial.md). A entrega real de eventos do painel permanece sem teste.
+
+**q6_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/q6-dlkm-device-trial.md). A entrega de notificações e a saída de áudio permanecem sem teste.
+
+**snd_event_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/snd-event-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
+
+**sdca_registers_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/sdca-registers-dlkm-device-trial.md). A leitura e escrita dos registradores SDCA permanecem sem teste físico.
+
+**cnss_nl Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_nl-device-trial.md). O tráfego Wi-Fi e as mensagens netlink permanecem sem teste funcional.
+
+**qcom_pd_mapper Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-pd-mapper-device-trial.md). A comunicação com os domínios de proteção não foi exercitada.
+
+**sync_fence Coding-BR ativo.** [Boot e identidade conferidos](docs/sync-fence-device-trial.md). A espera por fences e a carga gráfica não foram exercitadas.
+
+**governor_gpubw_mon Coding-BR ativo.** [Boot e identidade conferidos](docs/governor-gpubw-mon-device-trial.md). A votação de largura de banda da GPU permanece sem teste funcional.
+
+**cnss_prealloc Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_prealloc-device-trial.md). A alocação de memória sob carga Wi-Fi permanece sem teste.
+
+**qmi_helpers Coding-BR ativo.** [Boot e identidade conferidos](docs/qmi-helpers-device-trial.md). A comunicação QMI real e a concorrência permanecem sem teste.
+
+**rmnet_sch Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_sch-device-trial.md). O tráfego e a seleção de filas não foram exercitados.
+
+**rmnet_perf_tether Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_perf_tether-device-trial.md). O caminho de desempenho de rede não foi medido sob tráfego.
+
+**cnss_utils Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_utils-device-trial.md). As operações de rádio e os eventos de firmware não foram exercitados de forma dedicada.
+
+**rmnet_offload Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_offload-device-trial.md). O encaminhamento e a aceleração sob tráfego ainda precisam de teste dedicado.
+
+**rmnet_perf Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_perf-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**rmnet_wlan Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_wlan-device-trial.md). O caminho WLAN sob tráfego exige teste dedicado.
+
+**rmnet_mem Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_mem-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**cnss_plat_ipc_qmi_svc Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_plat_ipc_qmi_svc-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qrtr-mhi Coding-BR ativo.** [Boot e identidade conferidos](docs/qrtr-mhi-device-trial.md). O transporte MHI sob carga exige teste dedicado.
+
+**mhi_dev_uci Coding-BR ativo.** [Boot e identidade conferidos](docs/mhi-dev-uci-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qbt_handler Coding-BR ativo.** [Boot e identidade conferidos](docs/qbt_handler-device-trial.md). O funcionamento do transporte Bluetooth exige teste dedicado.
+
+**msm_ext_display Coding-BR ativo.** [Boot e identidade conferidos](docs/msm-ext-display-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**leds-qcom-lpg Coding-BR ativo.** [Boot e identidade conferidos](docs/leds-qcom-lpg-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_dynamic_ramoops Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom_dynamic_ramoops-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_userspace_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/qti_userspace_cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**llcc_heuristics Coding-BR ativo.** [Boot e identidade conferidos](docs/llcc_heuristics-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**tmecom-intf_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/tmecom-intf-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**adsp_loader_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/adsp-loader-dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audio_prm_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/audio_prm_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audpkt_ion_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/audpkt_ion_dlkm-device-trial.md). A comunicação com o DSP exige teste dedicado.
+
+**cdsprm Coding-BR ativo.** [Boot e identidade conferidos](docs/cdsprm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_bt_swr_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_bt_swr_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_rx_macro_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_rx_macro_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**spf_core_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/spf_core_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**swr_ctrl_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/swr_ctrl_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd9378_slave_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wcd9378_slave_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd938x_slave_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wcd938x_slave_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd939x_slave_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wcd939x-slave-dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audio_pkt_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/audio_pkt_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**cpu_hotplug Coding-BR ativo.** [Boot e identidade conferidos](docs/cpu_hotplug-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**ddr_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/ddr-cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**leds-qpnp-vibrator-ldo Coding-BR ativo.** [Boot e identidade conferidos](docs/leds-qpnp-vibrator-ldo-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mbhc_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/mbhc_dlkm-device-trial.md). A detecção física de acessórios e botões exige teste dedicado.
+
+**nvmem_qfprom Coding-BR ativo.** [Boot e identidade conferidos](docs/nvmem_qfprom-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pcie-pdc Coding-BR ativo.** [Boot e identidade conferidos](docs/pcie-pdc-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**phy-qcom-emu Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-qcom-emu-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-amoled-regulator Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-amoled-regulator-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-i2c-pmic Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-i2c-pmic-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-pon Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-pon-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-rng Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-rng-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_edac Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-edac-device-trial.md). A resposta a eventos de erro de memória exige teste dedicado.
+
+**qcom_fdcvs Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-fdcvs-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_glink_spss Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom_glink_spss-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_smd Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-smd-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_voltage_adj Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-voltage-adj-device-trial.md). A resposta de ajuste de tensão sob carga exige teste dedicado.
+
+**qti-fixed-regulator Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-fixed-regulator-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti-glink-adc Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-glink-adc-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti-ocp-notifier Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-ocp-notifier-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_devfreq_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-devfreq-cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_dynamic_hw_trip Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-dynamic-hw-trip-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_thermal_vendor_hooks Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-thermal-vendor-hooks-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**rdbg Coding-BR ativo.** [Boot e identidade conferidos](docs/rdbg-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**redriver Coding-BR ativo.** [Boot e identidade conferidos](docs/redriver-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**repeater Coding-BR ativo.** [Boot e identidade conferidos](docs/repeater-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**gpr_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/gpr_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**hdmi_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/hdmi-dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**hwmon Coding-BR ativo.** [Boot e identidade conferidos](docs/hwmon-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_tx_macro_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_tx_macro_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_va_macro_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_va_macro_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_wsa2_macro_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_wsa2_macro_dlkm-device-trial.md). A operação física do áudio exige teste dedicado.
+
+**lpass_cdc_wsa_macro_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_wsa_macro_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mem-offline Coding-BR ativo.** [Boot e identidade conferidos](docs/mem-offline-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mhi_dev_satellite Coding-BR ativo.** [Boot e identidade conferidos](docs/mhi-dev-satellite-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**microdump_collector Coding-BR ativo.** [Boot e identidade conferidos](docs/microdump-collector-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**msm-mmrm Coding-BR ativo.** [Boot e identidade conferidos](docs/msm-mmrm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**msm_sharedmem Coding-BR ativo.** [Boot e identidade conferidos](docs/msm_sharedmem-device-trial.md). O acesso à memória compartilhada exige teste dedicado.
+
+**phy-qcom-eusb2-repeater Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-qcom-eusb2-repeater-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pinctrl-spmi-mpp Coding-BR ativo.** [Boot e identidade conferidos](docs/pinctrl-spmi-mpp-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pinctrl_lpi_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/pinctrl_lpi_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**q6_notifier_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/q6_notifier_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcrypto-msm_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/qcrypto-msm-dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qmp_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/qmp_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qrng_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/qrng-dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_cpufreq_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/qti_cpufreq_cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_qmi_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-qmi-cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
 
@@ -400,13 +574,187 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Two new offline Qualcomm candidates.** `qcrypto-msm_dlkm` and `qrng_dlkm` passed selected comparisons and signature verification. Hardware remains untested. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md#english) · [QRNG](docs/qrng-dlkm-reconstruction.md#english).
 
-**Three new offline audio candidates.** `snd_event_dlkm`, `q6_pdr_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
+**Two offline audio candidates.** `snd_event_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
 
 **Two further offline vendor candidates.** `sync_fence` and `sdca_registers_dlkm` passed selected comparisons and signature verification. Neither was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 
-**Q6 PDR prepared.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md#english) passed local image verification. The original remains live and installation awaits authorization.
+
+
+**panel_event_notifier Coding-BR is live.** [Boot and identity verified](docs/panel-event-notifier-device-trial.md#english). A entrega real de eventos do painel permanece sem teste.
+
+**q6_dlkm Coding-BR is live.** [Boot and identity verified](docs/q6-dlkm-device-trial.md#english). A entrega de notificações e a saída de áudio permanecem sem teste.
+
+**snd_event_dlkm Coding-BR is live.** [Boot and identity verified](docs/snd-event-dlkm-device-trial.md#english). A saída física de áudio permanece sem teste.
+
+**sdca_registers_dlkm Coding-BR is live.** [Boot and identity verified](docs/sdca-registers-dlkm-device-trial.md#english). A leitura e escrita dos registradores SDCA permanecem sem teste físico.
+
+**cnss_nl Coding-BR is live.** [Boot and identity verified](docs/cnss_nl-device-trial.md#english). O tráfego Wi-Fi e as mensagens netlink permanecem sem teste funcional.
+
+**qcom_pd_mapper Coding-BR is live.** [Boot and identity verified](docs/qcom-pd-mapper-device-trial.md#english). A comunicação com os domínios de proteção não foi exercitada.
+
+**sync_fence Coding-BR is live.** [Boot and identity verified](docs/sync-fence-device-trial.md#english). A espera por fences e a carga gráfica não foram exercitadas.
+
+**governor_gpubw_mon Coding-BR is live.** [Boot and identity verified](docs/governor-gpubw-mon-device-trial.md#english). A votação de largura de banda da GPU permanece sem teste funcional.
+
+**cnss_prealloc Coding-BR is live.** [Boot and identity verified](docs/cnss_prealloc-device-trial.md#english). A alocação de memória sob carga Wi-Fi permanece sem teste.
+
+**qmi_helpers Coding-BR is live.** [Boot and identity verified](docs/qmi-helpers-device-trial.md#english). A comunicação QMI real e a concorrência permanecem sem teste.
+
+**rmnet_sch Coding-BR is live.** [Boot and identity verified](docs/rmnet_sch-device-trial.md#english). O tráfego e a seleção de filas não foram exercitados.
+
+**rmnet_perf_tether Coding-BR is live.** [Boot and identity verified](docs/rmnet_perf_tether-device-trial.md#english). O caminho de desempenho de rede não foi medido sob tráfego.
+
+**cnss_utils Coding-BR is live.** [Boot and identity verified](docs/cnss_utils-device-trial.md#english). As operações de rádio e os eventos de firmware não foram exercitados de forma dedicada.
+
+**rmnet_offload Coding-BR is live.** [Boot and identity verified](docs/rmnet_offload-device-trial.md#english). O encaminhamento e a aceleração sob tráfego ainda precisam de teste dedicado.
+
+**rmnet_perf Coding-BR is live.** [Boot and identity verified](docs/rmnet_perf-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**rmnet_wlan Coding-BR is live.** [Boot and identity verified](docs/rmnet_wlan-device-trial.md#english). O caminho WLAN sob tráfego exige teste dedicado.
+
+**rmnet_mem Coding-BR is live.** [Boot and identity verified](docs/rmnet_mem-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**cnss_plat_ipc_qmi_svc Coding-BR is live.** [Boot and identity verified](docs/cnss_plat_ipc_qmi_svc-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qrtr-mhi Coding-BR is live.** [Boot and identity verified](docs/qrtr-mhi-device-trial.md#english). O transporte MHI sob carga exige teste dedicado.
+
+**mhi_dev_uci Coding-BR is live.** [Boot and identity verified](docs/mhi-dev-uci-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qbt_handler Coding-BR is live.** [Boot and identity verified](docs/qbt_handler-device-trial.md#english). O funcionamento do transporte Bluetooth exige teste dedicado.
+
+**msm_ext_display Coding-BR is live.** [Boot and identity verified](docs/msm-ext-display-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**leds-qcom-lpg Coding-BR is live.** [Boot and identity verified](docs/leds-qcom-lpg-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_dynamic_ramoops Coding-BR is live.** [Boot and identity verified](docs/qcom_dynamic_ramoops-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_userspace_cdev Coding-BR is live.** [Boot and identity verified](docs/qti_userspace_cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**llcc_heuristics Coding-BR is live.** [Boot and identity verified](docs/llcc_heuristics-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**tmecom-intf_dlkm Coding-BR is live.** [Boot and identity verified](docs/tmecom-intf-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**adsp_loader_dlkm Coding-BR is live.** [Boot and identity verified](docs/adsp-loader-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audio_prm_dlkm Coding-BR is live.** [Boot and identity verified](docs/audio_prm_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audpkt_ion_dlkm Coding-BR is live.** [Boot and identity verified](docs/audpkt_ion_dlkm-device-trial.md#english). A comunicação com o DSP exige teste dedicado.
+
+**cdsprm Coding-BR is live.** [Boot and identity verified](docs/cdsprm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_bt_swr_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_bt_swr_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_rx_macro_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_rx_macro_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**spf_core_dlkm Coding-BR is live.** [Boot and identity verified](docs/spf_core_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**swr_ctrl_dlkm Coding-BR is live.** [Boot and identity verified](docs/swr_ctrl_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd9378_slave_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd9378_slave_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd938x_slave_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd938x_slave_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wcd939x_slave_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd939x-slave-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**audio_pkt_dlkm Coding-BR is live.** [Boot and identity verified](docs/audio_pkt_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**cpu_hotplug Coding-BR is live.** [Boot and identity verified](docs/cpu_hotplug-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**ddr_cdev Coding-BR is live.** [Boot and identity verified](docs/ddr-cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**leds-qpnp-vibrator-ldo Coding-BR is live.** [Boot and identity verified](docs/leds-qpnp-vibrator-ldo-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mbhc_dlkm Coding-BR is live.** [Boot and identity verified](docs/mbhc_dlkm-device-trial.md#english). A detecção física de acessórios e botões exige teste dedicado.
+
+**nvmem_qfprom Coding-BR is live.** [Boot and identity verified](docs/nvmem_qfprom-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pcie-pdc Coding-BR is live.** [Boot and identity verified](docs/pcie-pdc-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**phy-qcom-emu Coding-BR is live.** [Boot and identity verified](docs/phy-qcom-emu-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-amoled-regulator Coding-BR is live.** [Boot and identity verified](docs/qcom-amoled-regulator-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-i2c-pmic Coding-BR is live.** [Boot and identity verified](docs/qcom-i2c-pmic-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-pon Coding-BR is live.** [Boot and identity verified](docs/qcom-pon-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom-rng Coding-BR is live.** [Boot and identity verified](docs/qcom-rng-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_edac Coding-BR is live.** [Boot and identity verified](docs/qcom-edac-device-trial.md#english). A resposta a eventos de erro de memória exige teste dedicado.
+
+**qcom_fdcvs Coding-BR is live.** [Boot and identity verified](docs/qcom-fdcvs-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_glink_spss Coding-BR is live.** [Boot and identity verified](docs/qcom_glink_spss-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_smd Coding-BR is live.** [Boot and identity verified](docs/qcom-smd-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_voltage_adj Coding-BR is live.** [Boot and identity verified](docs/qcom-voltage-adj-device-trial.md#english). A resposta de ajuste de tensão sob carga exige teste dedicado.
+
+**qti-fixed-regulator Coding-BR is live.** [Boot and identity verified](docs/qti-fixed-regulator-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti-glink-adc Coding-BR is live.** [Boot and identity verified](docs/qti-glink-adc-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti-ocp-notifier Coding-BR is live.** [Boot and identity verified](docs/qti-ocp-notifier-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_devfreq_cdev Coding-BR is live.** [Boot and identity verified](docs/qti-devfreq-cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_dynamic_hw_trip Coding-BR is live.** [Boot and identity verified](docs/qti-dynamic-hw-trip-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_thermal_vendor_hooks Coding-BR is live.** [Boot and identity verified](docs/qti-thermal-vendor-hooks-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**rdbg Coding-BR is live.** [Boot and identity verified](docs/rdbg-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**redriver Coding-BR is live.** [Boot and identity verified](docs/redriver-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**repeater Coding-BR is live.** [Boot and identity verified](docs/repeater-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**gpr_dlkm Coding-BR is live.** [Boot and identity verified](docs/gpr_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**hdmi_dlkm Coding-BR is live.** [Boot and identity verified](docs/hdmi-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**hwmon Coding-BR is live.** [Boot and identity verified](docs/hwmon-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_tx_macro_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_tx_macro_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_va_macro_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_va_macro_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_wsa2_macro_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_wsa2_macro_dlkm-device-trial.md#english). A operação física do áudio exige teste dedicado.
+
+**lpass_cdc_wsa_macro_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_wsa_macro_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mem-offline Coding-BR is live.** [Boot and identity verified](docs/mem-offline-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**mhi_dev_satellite Coding-BR is live.** [Boot and identity verified](docs/mhi-dev-satellite-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**microdump_collector Coding-BR is live.** [Boot and identity verified](docs/microdump-collector-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**msm-mmrm Coding-BR is live.** [Boot and identity verified](docs/msm-mmrm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**msm_sharedmem Coding-BR is live.** [Boot and identity verified](docs/msm_sharedmem-device-trial.md#english). O acesso à memória compartilhada exige teste dedicado.
+
+**phy-qcom-eusb2-repeater Coding-BR is live.** [Boot and identity verified](docs/phy-qcom-eusb2-repeater-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pinctrl-spmi-mpp Coding-BR is live.** [Boot and identity verified](docs/pinctrl-spmi-mpp-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**pinctrl_lpi_dlkm Coding-BR is live.** [Boot and identity verified](docs/pinctrl_lpi_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**q6_notifier_dlkm Coding-BR is live.** [Boot and identity verified](docs/q6_notifier_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcrypto-msm_dlkm Coding-BR is live.** [Boot and identity verified](docs/qcrypto-msm-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qmp_dlkm Coding-BR is live.** [Boot and identity verified](docs/qmp_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qrng_dlkm Coding-BR is live.** [Boot and identity verified](docs/qrng-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_cpufreq_cdev Coding-BR is live.** [Boot and identity verified](docs/qti_cpufreq_cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_qmi_cdev Coding-BR is live.** [Boot and identity verified](docs/qti-qmi-cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
 

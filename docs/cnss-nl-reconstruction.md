@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](cnss_nl-device-trial.md)
+
 ## Português
 
 **Candidato offline.** 7/7 entradas de versão, 7/7 funções com bytes iguais e 3/3 exportações. As seções e relocações selecionadas coincidem após a normalização documentada. Seis verificações simuladas cobrem uma parte do comportamento.

@@ -1,5 +1,7 @@
 # cpu_hotplug · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](cpu_hotplug-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline.** O módulo implementa o dispositivo de resfriamento por hotplug de CPU. Com Clang Android r536225 build 12833971, coincidiram 10/10 funções, 28/28 CRCs de versões e as seções e relocações normalizadas. Não há exportações no módulo original. Dez verificações simuladas do controle de resfriamento passaram. A assinatura local PKCS#7 Coding-BR foi verificada.

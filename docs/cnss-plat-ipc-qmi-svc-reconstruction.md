@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](cnss_plat_ipc_qmi_svc-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A fonte pública SM8650 reproduziu 36/36 CRCs de versão, 15/15 exportações e 16/16 funções com bytes iguais. As seções selecionadas coincidem após a normalização documentada. O teste local cobre a criação e liberação do contexto de arquivos QMI.

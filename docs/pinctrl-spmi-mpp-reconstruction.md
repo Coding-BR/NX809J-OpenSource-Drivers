@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](pinctrl-spmi-mpp-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O controlador MPP de pinos dos PMICs Qualcomm apresentou 39/39 entradas de versão e 26/26 funções com bytes iguais aos do original. As seções e relocações selecionadas coincidem após normalizar a ordem dos objetos de leitura. O sufixo anônimo de 92 bytes foi comparado diretamente. As dez entradas de compatibilidade e quantidade de pinos foram verificadas no ELF.

@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "d1553f329f41e49e5400098e3ce7d647ebd8e2b3",
   "candidate_functions": 4,
-  "candidate_payload_sha256": "fd080f4849427fdd4fea4fc341042067287172b528cd841a85dd994aedf74e72",
-  "candidate_signed_sha256": "871b5ab2b749b5515d62f8e8ea71aaf3c65a6d431b973bb80e99aed68917e554",
+  "candidate_payload_sha256": "e5e4748be4759ac98a8f4b9c95b69af9491f22103195dd05cacd7854e46b23bd",
+  "candidate_signed_sha256": "b9c95f8faaee2af9c8a6df06c38ec3b2daefa3950e8deb710ad82bf0965e3074",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-microdump-collector",
   "candidate_versions": {
@@ -39,6 +39,13 @@
     "microdump_probe"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "microdump-collector-unstripped-candidate.json",
+    "original_signed_sha256": "871b5ab2b749b5515d62f8e8ea71aaf3c65a6d431b973bb80e99aed68917e554",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "d8ef423d31cfb3a6f8b320a1acf2eedbca86ec34",

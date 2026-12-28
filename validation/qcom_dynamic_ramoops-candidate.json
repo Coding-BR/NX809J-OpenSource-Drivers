@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "7cc62ee1f34bca0b7d913938be06e0fd2d681f26",
   "candidate_functions": 5,
-  "candidate_payload_sha256": "b9ef8c9ad6da92f62e5265afa08d3cad1641b3298c610d162abcf6704ba5707e",
-  "candidate_signed_sha256": "90fc721f687bf43f8a3f561e2d798a71c2f34f970f234db050848e258808367b",
+  "candidate_payload_sha256": "96a744c819ae902cd2dc16419fc47ad69f286bf0414b6219c0ba0666bad53bf4",
+  "candidate_signed_sha256": "6479b3966c8aba2aa8186784b4343c9e53e7d75a560fc8f3ad3a1676536abfa8",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -37,6 +37,13 @@
     "ramoops_parse_dt_u32"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom_dynamic_ramoops-unstripped-candidate.json",
+    "original_signed_sha256": "90fc721f687bf43f8a3f561e2d798a71c2f34f970f234db050848e258808367b",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "4741e1c155ec82d6f0c8a01fb791095cfbdcf84e",

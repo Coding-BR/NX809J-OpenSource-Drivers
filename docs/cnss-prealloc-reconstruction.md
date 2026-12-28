@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](cnss_prealloc-device-trial.md)
+
 ## Português
 
 **Aprovado na comparação offline.** 19/19 entradas de versão, 9/9 funções com bytes iguais e 7/7 exportações. As seções normalizadas coincidem. Sete verificações simuladas cobrem a tabela de alocação. A assinatura PKCS#7 foi verificada com o certificado Coding-BR.

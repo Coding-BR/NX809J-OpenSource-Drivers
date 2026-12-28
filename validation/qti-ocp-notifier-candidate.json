@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "51f7304b71399182a1a63f79a0a77c844d4795dc",
   "candidate_functions": 8,
-  "candidate_payload_sha256": "d5629b103451fa527322b0f11139a237f4f3c290d8fade32e48aed08aaa5c7e4",
-  "candidate_signed_sha256": "76f2aaa3ac0cd3a2888e9a3f704e7b7610852fc03e508f3e7db5cf437ba81af7",
+  "candidate_payload_sha256": "c7e6a8de70c673485fb3da98393ff3721dc531bd8d6d029feb09c0886f93986b",
+  "candidate_signed_sha256": "8e3252c6a7f3eb1a21e3f70fbe457d1c9b5c49d829d1e37c935c609832d79eaf",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-qti-ocp-notifier",
   "candidate_versions": {
@@ -52,6 +52,13 @@
     "ocp_notifier_remove"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti-ocp-notifier-unstripped-candidate.json",
+    "original_signed_sha256": "76f2aaa3ac0cd3a2888e9a3f704e7b7610852fc03e508f3e7db5cf437ba81af7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "242c775b7862106e8baa2cc31231d2783e67712b",

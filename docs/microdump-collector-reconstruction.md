@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](microdump-collector-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** As 4/4 funções e os 14/14 CRCs de importação coincidem. As seções e relocações comparadas coincidem após normalização da ordem dos objetos e das linhas de alocação. Não há exportações. A assinatura PKCS#7 local foi verificada.
@@ -18,7 +20,7 @@ O código preserva a rotina de saída original, que desregistra o notificador e 
 
 Fifteen ARM64 simulated scenarios covered registration, failures, crash notification, SMEM reads and `qcom_dump`. Tests checked segment order, sizes, synthetic addresses and the reset of `start_qcomdump`. The public 40-byte structure has `node`, `da`, `va` and `size` at offsets 0, 16, 24 and 32. The stock `qcom_ramdump` module reads offsets 24 and 32 in its copy path. The crash indicator is at offset 8 in the notification in both compared modules.
 
-The candidate preserves the original exit routine, which unregisters the notifier and frees its data. Platform-driver unregistration was not demonstrated. Review this lifecycle before real use. A physical modem crash, kernel acceptance and actual dump writing remain untested. Nothing was installed or loaded.
+The candidate preserves the original exit routine, which unregisters the notifier and frees its data. Platform-driver unregistration was not demonstrated. Review this lifecycle before real use. A physical modem crash, kernel acceptance and actual dump writing remain untested. The offline assessment predates the device trial.
 
 [Sources](../references/nx809j-microdump-collector/SOURCE.md) · [Code](../drivers/microdump_collector/) · [Audit](../validation/microdump-collector-candidate.json) · [Functions](../validation/microdump-collector-function-comparison.json) · [Sections](../validation/microdump-collector-runtime-comparison.json) · [Emulation](../validation/microdump-collector-emulation.json) · [Certificate](../certificates/coding-br-microdump-collector.pem)
 

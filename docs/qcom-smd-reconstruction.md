@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-smd-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O transporte Qualcomm SMD apresentou 66/66 entradas de versão, 2/2 exportações e 26/26 funções com bytes iguais. As seções e relocações selecionadas coincidem após normalizar um contador de chave lockdep gerado pelo compilador. Seis verificações simuladas cobrem envio com e sem espera e o limite de disponibilidade para poll.

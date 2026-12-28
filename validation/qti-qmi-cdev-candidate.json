@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "2bb250305539af37895f3ef35c63ba1179949633",
   "candidate_functions": 13,
-  "candidate_payload_sha256": "d7c19a73098cacc060c8dbfaba25657ddf5b72786d3ce3951477c22ff9c49fef",
-  "candidate_signed_sha256": "6cc42e76b2df94f66a170002ce7e9365317fef499b7233799f691a22ba5ffee5",
+  "candidate_payload_sha256": "be767a7a2cd0fa676a78d37ad11201f18d16dd680115f79b2bb31751f931b222",
+  "candidate_signed_sha256": "4b1000599e354ec54b793613cfa480dfc36df096797be19ce0c2791bdb16f814",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -71,6 +71,13 @@
     "thermal_qmi_new_server"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti-qmi-cdev-unstripped-candidate.json",
+    "original_signed_sha256": "6cc42e76b2df94f66a170002ce7e9365317fef499b7233799f691a22ba5ffee5",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "cae4097ea6d951680d2124fbb2090e9abcc3f34d",

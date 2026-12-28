@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](pcie-pdc-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** As 5/5 funções, os 9/9 CRCs de importação e a exportação de `pcie_pdc_cfg_irq` coincidem. As seções e relocações comparadas coincidem. A assinatura PKCS#7 local foi verificada.

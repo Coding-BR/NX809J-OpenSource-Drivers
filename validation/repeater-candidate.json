@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "b577a725649a08878eb954906332d4bab7f46a54",
   "candidate_functions": 8,
-  "candidate_payload_sha256": "79263b44c00328dd29045f32abe6c9d6c74b97e731bfe1dc3854b50eaf41af0d",
-  "candidate_signed_sha256": "7c515cdb486562879735ca5773374ba0c104fa5eabc0984a664c7c325ed38565",
+  "candidate_payload_sha256": "719efab1b1e8d35ce12fb6e79ba3ade1f9669aa2ab1b18b4a38c09bdce675f7a",
+  "candidate_signed_sha256": "db247491cae3705c639da3be6dc46c70e2ae3bf552ce02c9d2a0885af8e03bc5",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-repeater-review",
   "candidate_versions": {
@@ -47,6 +47,13 @@
     "usb_remove_repeater_dev"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "repeater-unstripped-candidate.json",
+    "original_signed_sha256": "7c515cdb486562879735ca5773374ba0c104fa5eabc0984a664c7c325ed38565",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "6abfbbb9367b8eadb7191edc667f3174f622713e",

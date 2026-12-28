@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-rng-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** Gerador de números aleatórios Qualcomm. 26/26 entradas de versão, 12/12 funções com bytes idênticos, seções selecionadas e relocações normalizadas coincidentes. Dez cenários de leitura, geração, relógio e erros foram simulados.

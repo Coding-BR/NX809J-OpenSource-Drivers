@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](hdmi-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A interface de áudio HDMI apresentou 24/24 entradas de versão, 16/16 funções com bytes iguais e 0/0 exportações. As seções e relocações selecionadas coincidem após normalização. Foram aprovadas 2 verificações simuladas de metadados dos controles. O comparador verifica também os 8 bytes finais sem nome de .rodata.

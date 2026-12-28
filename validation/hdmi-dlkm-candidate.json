@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "24e53234716d3fb3bd5c9770c380fdddf828a3d2",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "59fcbfacfc0effce6264ada5277e341ff4b7759263157418331eb9584169fdff",
-  "candidate_signed_sha256": "1f0dc78bbf446e682dca00e971f37d808feb1af9ac7ff565320ab25408599fac",
+  "candidate_payload_sha256": "dbda8fa7b84aa43b5dea1ea4a6adebca4c0136693e87f3a48ea77d0d6639fe5c",
+  "candidate_signed_sha256": "9492564f17950e6f492285944df7b47398448cc202ee4520e6edbb09113f7c37",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-hdmi_dlkm-review",
   "candidate_versions": {
@@ -61,6 +61,13 @@
     "msm_ext_disp_edid_get"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "hdmi-dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "1f0dc78bbf446e682dca00e971f37d808feb1af9ac7ff565320ab25408599fac",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ab6ce1d4be0d3fb1e36e3fc150e5259a7a5747a5",

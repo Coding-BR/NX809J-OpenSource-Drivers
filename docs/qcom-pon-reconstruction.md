@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-pon-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O driver Qualcomm de inicialização e modo de reinício apresentou 11/11 entradas de versão, 4/4 funções com bytes iguais e correspondência das seções e relocações selecionadas. Dez verificações simuladas cobrem falhas de inicialização, registro de modo, escrita de bits e propagação de erros.

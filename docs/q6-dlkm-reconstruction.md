@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](q6-dlkm-device-trial.md)
+
 ## Português
 
 **Correspondência offline.** As oito funções, os sete CRCs de importação e os seis CRCs de exportação coincidem. As seções e relocações normalizadas e as classes de exportação também coincidem. Os 12 cenários simulados das funções de notificação passaram. A assinatura PKCS#7 local foi verificada. Duas compilações independentes produziram arquivos idênticos.

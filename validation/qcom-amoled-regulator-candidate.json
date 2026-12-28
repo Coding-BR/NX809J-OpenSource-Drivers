@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "5302f4a7cd5d780a264b0321dfb869a5053fc8dd",
   "candidate_functions": 22,
-  "candidate_payload_sha256": "7380b0f3f652e2575beb8d229224799fc9896410d60edcc2affb9f2d2fa2ccc5",
-  "candidate_signed_sha256": "a0d2c1a306ba7c860ca2c38cf5ece98ee1dc8e4d10f6d8765c7c8b46fe1f8537",
+  "candidate_payload_sha256": "33eed763b2863b0bb3ca8a20f6602b05ca09f6ab1b240606b7960fc683b34c7f",
+  "candidate_signed_sha256": "98f7ea2eb5894fac247cb9dc5cc7ac43bd51f4bd9d559686d1b061171326e2ca",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -66,6 +66,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-amoled-regulator-unstripped-candidate.json",
+    "original_signed_sha256": "a0d2c1a306ba7c860ca2c38cf5ece98ee1dc8e4d10f6d8765c7c8b46fe1f8537",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "38813058be1b5431367d441c23222785e40754b2",

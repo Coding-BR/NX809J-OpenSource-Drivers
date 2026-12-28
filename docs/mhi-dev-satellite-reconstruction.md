@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](mhi-dev-satellite-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** As 11/11 funções e os 51/51 CRCs de importação coincidem. As seções e relocações comparadas coincidem após normalização dos objetos de dados e das linhas de alocação. A assinatura PKCS#7 local foi verificada.

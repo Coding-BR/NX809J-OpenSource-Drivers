@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](tmecom-intf-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline.** As 8/8 funções, os 27/27 CRCs de importação e os 2/2 CRCs de exportação coincidem. As seções e relocações normalizadas e as classes de exportação também coincidem. A assinatura PKCS#7 local foi verificada. Duas compilações independentes produziram arquivos idênticos.

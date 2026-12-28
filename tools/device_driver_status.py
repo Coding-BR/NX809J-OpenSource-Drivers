@@ -69,11 +69,11 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm", "panel_event_notifier", "q6_dlkm", "snd_event_dlkm", "sdca_registers_dlkm", "cnss_nl", "qcom_pd_mapper", "sync_fence", "governor_gpubw_mon", "cnss_prealloc", "qmi_helpers", "rmnet_sch", "rmnet_perf_tether", "cnss_utils", "rmnet_offload", "rmnet_perf", "rmnet_wlan", "rmnet_mem", "cnss_plat_ipc_qmi_svc", "qrtr-mhi", "mhi_dev_uci", "qbt_handler", "msm_ext_display", "leds-qcom-lpg", "qcom_dynamic_ramoops", "qti_userspace_cdev", "llcc_heuristics", "tmecom-intf_dlkm", "adsp_loader_dlkm", "audio_prm_dlkm", "audpkt_ion_dlkm", "cdsprm", "lpass_bt_swr_dlkm", "lpass_cdc_rx_macro_dlkm", "spf_core_dlkm", "swr_ctrl_dlkm", "wcd9378_slave_dlkm", "wcd938x_slave_dlkm", "wcd939x_slave_dlkm", "audio_pkt_dlkm", "cpu_hotplug", "ddr_cdev", "leds-qpnp-vibrator-ldo", "mbhc_dlkm", "nvmem_qfprom", "pcie-pdc", "phy-qcom-emu", "qcom-amoled-regulator", "qcom-i2c-pmic", "qcom-pon", "qcom-rng", "qcom_edac", "qcom_fdcvs", "qcom_glink_spss", "qcom_smd", "qcom_voltage_adj", "qti-fixed-regulator", "qti-glink-adc", "qti-ocp-notifier", "qti_devfreq_cdev", "qti_dynamic_hw_trip", "qti_thermal_vendor_hooks", "rdbg", "redriver", "repeater", "gpr_dlkm", "hdmi_dlkm", "hwmon", "lpass_cdc_dlkm", "lpass_cdc_tx_macro_dlkm", "lpass_cdc_va_macro_dlkm", "lpass_cdc_wsa2_macro_dlkm", "lpass_cdc_wsa_macro_dlkm", "mem-offline", "mhi_dev_satellite", "microdump_collector", "msm-mmrm", "msm_sharedmem", "phy-qcom-eusb2-repeater", "pinctrl-spmi-mpp", "pinctrl_lpi_dlkm", "q6_notifier_dlkm", "qcrypto-msm_dlkm", "qmp_dlkm", "qrng_dlkm", "qti_cpufreq_cdev", "qti_qmi_cdev"):
         note = subprocess.run([adb, "exec-out", "cat",
-                               f"/sys/module/{name}/notes/.note.gnu.build-id"],
+                               f"/sys/module/{norm(name)}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
-        trial_ids[name] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
+        trial_ids[norm(name)] = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     return {
         "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "model": model,
@@ -110,6 +110,441 @@ def render(data):
     deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
     protected = json.loads((ROOT / "validation/zte-misc-protected-signature.json").read_text())
     trials = {
+        "qti_qmi_cdev": (
+            json.loads((ROOT / "validation/qti-qmi-cdev-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-qmi-cdev-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-qmi-cdev-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti_cpufreq_cdev": (
+            json.loads((ROOT / "validation/qti_cpufreq_cdev-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti_cpufreq_cdev-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti_cpufreq_cdev-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qrng_dlkm": (
+            json.loads((ROOT / "validation/qrng-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qrng-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qrng-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qmp_dlkm": (
+            json.loads((ROOT / "validation/qmp_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qmp_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qmp_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcrypto-msm_dlkm": (
+            json.loads((ROOT / "validation/qcrypto-msm-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcrypto-msm-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcrypto-msm-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "q6_notifier_dlkm": (
+            json.loads((ROOT / "validation/q6_notifier_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/q6_notifier_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/q6_notifier_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "pinctrl_lpi_dlkm": (
+            json.loads((ROOT / "validation/pinctrl_lpi_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/pinctrl_lpi_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/pinctrl_lpi_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "pinctrl-spmi-mpp": (
+            json.loads((ROOT / "validation/pinctrl-spmi-mpp-candidate.json").read_text()),
+            json.loads((ROOT / "validation/pinctrl-spmi-mpp-device-result.json").read_text()),
+            json.loads((ROOT / "validation/pinctrl-spmi-mpp-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "phy-qcom-eusb2-repeater": (
+            json.loads((ROOT / "validation/phy-qcom-eusb2-repeater-candidate.json").read_text()),
+            json.loads((ROOT / "validation/phy-qcom-eusb2-repeater-device-result.json").read_text()),
+            json.loads((ROOT / "validation/phy-qcom-eusb2-repeater-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "msm_sharedmem": (
+            json.loads((ROOT / "validation/msm_sharedmem-candidate.json").read_text()),
+            json.loads((ROOT / "validation/msm_sharedmem-device-result.json").read_text()),
+            json.loads((ROOT / "validation/msm_sharedmem-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "msm-mmrm": (
+            json.loads((ROOT / "validation/msm-mmrm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/msm-mmrm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/msm-mmrm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "microdump_collector": (
+            json.loads((ROOT / "validation/microdump-collector-candidate.json").read_text()),
+            json.loads((ROOT / "validation/microdump-collector-device-result.json").read_text()),
+            json.loads((ROOT / "validation/microdump-collector-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "mhi_dev_satellite": (
+            json.loads((ROOT / "validation/mhi-dev-satellite-candidate.json").read_text()),
+            json.loads((ROOT / "validation/mhi-dev-satellite-device-result.json").read_text()),
+            json.loads((ROOT / "validation/mhi-dev-satellite-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "mem-offline": (
+            json.loads((ROOT / "validation/mem-offline-candidate.json").read_text()),
+            json.loads((ROOT / "validation/mem-offline-device-result.json").read_text()),
+            json.loads((ROOT / "validation/mem-offline-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_wsa_macro_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_wsa_macro_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_wsa_macro_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_wsa_macro_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_wsa2_macro_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_wsa2_macro_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_wsa2_macro_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_wsa2_macro_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_va_macro_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_va_macro_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_va_macro_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_va_macro_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_tx_macro_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_tx_macro_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_tx_macro_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_tx_macro_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "hwmon": (
+            json.loads((ROOT / "validation/hwmon-candidate.json").read_text()),
+            json.loads((ROOT / "validation/hwmon-device-result.json").read_text()),
+            json.loads((ROOT / "validation/hwmon-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "hdmi_dlkm": (
+            json.loads((ROOT / "validation/hdmi-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/hdmi-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/hdmi-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "gpr_dlkm": (
+            json.loads((ROOT / "validation/gpr_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/gpr_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/gpr_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "repeater": (
+            json.loads((ROOT / "validation/repeater-candidate.json").read_text()),
+            json.loads((ROOT / "validation/repeater-device-result.json").read_text()),
+            json.loads((ROOT / "validation/repeater-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "redriver": (
+            json.loads((ROOT / "validation/redriver-candidate.json").read_text()),
+            json.loads((ROOT / "validation/redriver-device-result.json").read_text()),
+            json.loads((ROOT / "validation/redriver-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rdbg": (
+            json.loads((ROOT / "validation/rdbg-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rdbg-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rdbg-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti_thermal_vendor_hooks": (
+            json.loads((ROOT / "validation/qti-thermal-vendor-hooks-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-thermal-vendor-hooks-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-thermal-vendor-hooks-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti_dynamic_hw_trip": (
+            json.loads((ROOT / "validation/qti-dynamic-hw-trip-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-dynamic-hw-trip-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-dynamic-hw-trip-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti_devfreq_cdev": (
+            json.loads((ROOT / "validation/qti-devfreq-cdev-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-devfreq-cdev-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-devfreq-cdev-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti-ocp-notifier": (
+            json.loads((ROOT / "validation/qti-ocp-notifier-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-ocp-notifier-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-ocp-notifier-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti-glink-adc": (
+            json.loads((ROOT / "validation/qti-glink-adc-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-glink-adc-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-glink-adc-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti-fixed-regulator": (
+            json.loads((ROOT / "validation/qti-fixed-regulator-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti-fixed-regulator-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti-fixed-regulator-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_voltage_adj": (
+            json.loads((ROOT / "validation/qcom-voltage-adj-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-voltage-adj-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-voltage-adj-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_smd": (
+            json.loads((ROOT / "validation/qcom-smd-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-smd-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-smd-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_glink_spss": (
+            json.loads((ROOT / "validation/qcom_glink_spss-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom_glink_spss-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom_glink_spss-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_fdcvs": (
+            json.loads((ROOT / "validation/qcom-fdcvs-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-fdcvs-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-fdcvs-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_edac": (
+            json.loads((ROOT / "validation/qcom-edac-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-edac-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-edac-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom-rng": (
+            json.loads((ROOT / "validation/qcom-rng-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-rng-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-rng-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom-pon": (
+            json.loads((ROOT / "validation/qcom-pon-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pon-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pon-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom-i2c-pmic": (
+            json.loads((ROOT / "validation/qcom-i2c-pmic-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-i2c-pmic-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-i2c-pmic-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom-amoled-regulator": (
+            json.loads((ROOT / "validation/qcom-amoled-regulator-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-amoled-regulator-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-amoled-regulator-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "phy-qcom-emu": (
+            json.loads((ROOT / "validation/phy-qcom-emu-candidate.json").read_text()),
+            json.loads((ROOT / "validation/phy-qcom-emu-device-result.json").read_text()),
+            json.loads((ROOT / "validation/phy-qcom-emu-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "pcie-pdc": (
+            json.loads((ROOT / "validation/pcie-pdc-candidate.json").read_text()),
+            json.loads((ROOT / "validation/pcie-pdc-device-result.json").read_text()),
+            json.loads((ROOT / "validation/pcie-pdc-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "nvmem_qfprom": (
+            json.loads((ROOT / "validation/nvmem_qfprom-candidate.json").read_text()),
+            json.loads((ROOT / "validation/nvmem_qfprom-device-result.json").read_text()),
+            json.loads((ROOT / "validation/nvmem_qfprom-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "mbhc_dlkm": (
+            json.loads((ROOT / "validation/mbhc_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/mbhc_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/mbhc_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "leds-qpnp-vibrator-ldo": (
+            json.loads((ROOT / "validation/leds-qpnp-vibrator-ldo-candidate.json").read_text()),
+            json.loads((ROOT / "validation/leds-qpnp-vibrator-ldo-device-result.json").read_text()),
+            json.loads((ROOT / "validation/leds-qpnp-vibrator-ldo-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "ddr_cdev": (
+            json.loads((ROOT / "validation/ddr-cdev-candidate.json").read_text()),
+            json.loads((ROOT / "validation/ddr-cdev-device-result.json").read_text()),
+            json.loads((ROOT / "validation/ddr-cdev-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cpu_hotplug": (
+            json.loads((ROOT / "validation/cpu_hotplug-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cpu_hotplug-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cpu_hotplug-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "audio_pkt_dlkm": (
+            json.loads((ROOT / "validation/audio_pkt_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/audio_pkt_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/audio_pkt_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "wcd939x_slave_dlkm": (
+            json.loads((ROOT / "validation/wcd939x-slave-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/wcd939x-slave-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/wcd939x-slave-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "wcd938x_slave_dlkm": (
+            json.loads((ROOT / "validation/wcd938x_slave_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/wcd938x_slave_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/wcd938x_slave_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "wcd9378_slave_dlkm": (
+            json.loads((ROOT / "validation/wcd9378_slave_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/wcd9378_slave_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/wcd9378_slave_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "swr_ctrl_dlkm": (
+            json.loads((ROOT / "validation/swr_ctrl_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/swr_ctrl_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/swr_ctrl_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "spf_core_dlkm": (
+            json.loads((ROOT / "validation/spf_core_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/spf_core_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/spf_core_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_cdc_rx_macro_dlkm": (
+            json.loads((ROOT / "validation/lpass_cdc_rx_macro_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_rx_macro_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_cdc_rx_macro_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "lpass_bt_swr_dlkm": (
+            json.loads((ROOT / "validation/lpass_bt_swr_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/lpass_bt_swr_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/lpass_bt_swr_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cdsprm": (
+            json.loads((ROOT / "validation/cdsprm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cdsprm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cdsprm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "audpkt_ion_dlkm": (
+            json.loads((ROOT / "validation/audpkt_ion_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/audpkt_ion_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/audpkt_ion_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "audio_prm_dlkm": (
+            json.loads((ROOT / "validation/audio_prm_dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/audio_prm_dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/audio_prm_dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "adsp_loader_dlkm": (
+            json.loads((ROOT / "validation/adsp-loader-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/adsp-loader-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/adsp-loader-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "tmecom-intf_dlkm": (
+            json.loads((ROOT / "validation/tmecom-intf-candidate.json").read_text()),
+            json.loads((ROOT / "validation/tmecom-intf-device-result.json").read_text()),
+            json.loads((ROOT / "validation/tmecom-intf-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "llcc_heuristics": (
+            json.loads((ROOT / "validation/llcc_heuristics-candidate.json").read_text()),
+            json.loads((ROOT / "validation/llcc_heuristics-device-result.json").read_text()),
+            json.loads((ROOT / "validation/llcc_heuristics-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qti_userspace_cdev": (
+            json.loads((ROOT / "validation/qti_userspace_cdev-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qti_userspace_cdev-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qti_userspace_cdev-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_dynamic_ramoops": (
+            json.loads((ROOT / "validation/qcom_dynamic_ramoops-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom_dynamic_ramoops-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom_dynamic_ramoops-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "leds-qcom-lpg": (
+            json.loads((ROOT / "validation/leds-qcom-lpg-candidate.json").read_text()),
+            json.loads((ROOT / "validation/leds-qcom-lpg-device-result.json").read_text()),
+            json.loads((ROOT / "validation/leds-qcom-lpg-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "msm_ext_display": (
+            json.loads((ROOT / "validation/msm-ext-display-candidate.json").read_text()),
+            json.loads((ROOT / "validation/msm-ext-display-device-result.json").read_text()),
+            json.loads((ROOT / "validation/msm-ext-display-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qbt_handler": (
+            json.loads((ROOT / "validation/qbt_handler-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qbt_handler-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qbt_handler-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "mhi_dev_uci": (
+            json.loads((ROOT / "validation/mhi-dev-uci-candidate.json").read_text()),
+            json.loads((ROOT / "validation/mhi-dev-uci-device-result.json").read_text()),
+            json.loads((ROOT / "validation/mhi-dev-uci-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qrtr-mhi": (
+            json.loads((ROOT / "validation/qrtr-mhi-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qrtr-mhi-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qrtr-mhi-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cnss_plat_ipc_qmi_svc": (
+            json.loads((ROOT / "validation/cnss_plat_ipc_qmi_svc-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cnss_plat_ipc_qmi_svc-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cnss_plat_ipc_qmi_svc-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_mem": (
+            json.loads((ROOT / "validation/rmnet_mem-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_mem-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_mem-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_wlan": (
+            json.loads((ROOT / "validation/rmnet_wlan-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_wlan-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_wlan-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_perf": (
+            json.loads((ROOT / "validation/rmnet_perf-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_perf-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_perf-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_offload": (
+            json.loads((ROOT / "validation/rmnet_offload-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_offload-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_offload-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cnss_utils": (
+            json.loads((ROOT / "validation/cnss_utils-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cnss_utils-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cnss_utils-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_perf_tether": (
+            json.loads((ROOT / "validation/rmnet_perf_tether-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_perf_tether-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_perf_tether-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "rmnet_sch": (
+            json.loads((ROOT / "validation/rmnet_sch-candidate.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_sch-device-result.json").read_text()),
+            json.loads((ROOT / "validation/rmnet_sch-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qmi_helpers": (
+            json.loads((ROOT / "validation/qmi-helpers-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qmi-helpers-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qmi-helpers-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cnss_prealloc": (
+            json.loads((ROOT / "validation/cnss_prealloc-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cnss_prealloc-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cnss_prealloc-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "governor_gpubw_mon": (
+            json.loads((ROOT / "validation/governor-gpubw-mon-candidate.json").read_text()),
+            json.loads((ROOT / "validation/governor-gpubw-mon-device-result.json").read_text()),
+            json.loads((ROOT / "validation/governor-gpubw-mon-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "sync_fence": (
+            json.loads((ROOT / "validation/sync-fence-candidate.json").read_text()),
+            json.loads((ROOT / "validation/sync-fence-device-result.json").read_text()),
+            json.loads((ROOT / "validation/sync-fence-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_pd_mapper": (
+            json.loads((ROOT / "validation/qcom-pd-mapper-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pd-mapper-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pd-mapper-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "cnss_nl": (
+            json.loads((ROOT / "validation/cnss_nl-candidate.json").read_text()),
+            json.loads((ROOT / "validation/cnss_nl-device-result.json").read_text()),
+            json.loads((ROOT / "validation/cnss_nl-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "sdca_registers_dlkm": (
+            json.loads((ROOT / "validation/sdca-registers-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/sdca-registers-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/sdca-registers-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "snd_event_dlkm": (
+            json.loads((ROOT / "validation/snd-event-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/snd-event-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/snd-event-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "q6_dlkm": (
+            json.loads((ROOT / "validation/q6-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/q6-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/q6-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "panel_event_notifier": (
+            json.loads((ROOT / "validation/panel-event-notifier-candidate.json").read_text()),
+            json.loads((ROOT / "validation/panel-event-notifier-device-result.json").read_text()),
+            json.loads((ROOT / "validation/panel-event-notifier-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "q6_pdr_dlkm": (
+            json.loads((ROOT / "validation/q6-pdr-dlkm-candidate.json").read_text()),
+            json.loads((ROOT / "validation/q6-pdr-dlkm-device-result.json").read_text()),
+            json.loads((ROOT / "validation/q6-pdr-dlkm-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
         "smartpa_stat_dlkm": (
             json.loads((ROOT / "validation/smartpa-stat-dlkm-candidate.json").read_text()),
             json.loads((ROOT / "validation/smartpa-stat-dlkm-device-result.json").read_text()),
@@ -337,7 +772,439 @@ def render(data):
                          "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/smartpa-stat-dlkm-image-preflight.md)")
         if name == "q6_pdr_dlkm":
             link = "[q6_pdr_dlkm](../drivers/q6_pdr_dlkm/)"
-            candidate = "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md)"
+            candidate = ("[Boot, identidade e dependente / Boot, identity and consumer](../docs/q6-pdr-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md)")
+        if name == "panel_event_notifier":
+            link = "[panel_event_notifier](../drivers/panel_event_notifier/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/panel-event-notifier-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/panel-event-notifier-image-preflight.md)")
+        if name == "q6_dlkm":
+            link = "[q6_dlkm](../drivers/q6_dlkm/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/q6-dlkm-image-preflight.md)")
+        if name == "snd_event_dlkm":
+            link = "[snd_event_dlkm](../drivers/snd_event_dlkm/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/snd-event-dlkm-image-preflight.md)")
+        if name == "sdca_registers_dlkm":
+            link = "[sdca_registers_dlkm](../drivers/sdca_registers_dlkm/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/sdca-registers-dlkm-image-preflight.md)")
+        if name == "cnss_nl":
+            link = "[cnss_nl](../drivers/cnss_nl/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_nl-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cnss_nl-image-preflight.md)")
+        if name == "qcom_pd_mapper":
+            link = "[qcom_pd_mapper](../drivers/qcom_pd_mapper/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-pd-mapper-image-preflight.md)")
+        if name == "sync_fence":
+            link = "[sync_fence](../drivers/sync_fence/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/sync-fence-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/sync-fence-image-preflight.md)")
+        if name == "governor_gpubw_mon":
+            link = "[governor_gpubw_mon](../drivers/governor_gpubw_mon/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-gpubw-mon-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/governor-gpubw-mon-image-preflight.md)")
+        if name == "cnss_prealloc":
+            link = "[cnss_prealloc](../drivers/cnss_prealloc/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_prealloc-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cnss_prealloc-image-preflight.md)")
+        if name == "qmi_helpers":
+            link = "[qmi_helpers](../drivers/qmi-helpers/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmi-helpers-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qmi-helpers-image-preflight.md)")
+        if name == "rmnet_sch":
+            link = "[rmnet_sch](../drivers/rmnet_sch/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_sch-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_sch-image-preflight.md)")
+        if name == "rmnet_perf_tether":
+            link = "[rmnet_perf_tether](../drivers/rmnet_perf_tether/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf_tether-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_perf_tether-image-preflight.md)")
+        if name == "cnss_utils":
+            link = "[cnss_utils](../docs/cnss-utils-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_utils-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cnss_utils-image-preflight.md)")
+        if name == "rmnet_offload":
+            link = "[rmnet_offload](../docs/rmnet-offload-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_offload-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_offload-image-preflight.md)")
+        if name == "rmnet_perf":
+            link = "[rmnet_perf](../docs/rmnet-perf-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_perf-image-preflight.md)")
+        if name == "rmnet_wlan":
+            link = "[rmnet_wlan](../docs/rmnet-wlan-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_wlan-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_wlan-image-preflight.md)")
+        if name == "rmnet_mem":
+            link = "[rmnet_mem](../docs/rmnet-mem-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_mem-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rmnet_mem-image-preflight.md)")
+        if name == "cnss_plat_ipc_qmi_svc":
+            link = "[cnss_plat_ipc_qmi_svc](../docs/cnss-plat-ipc-qmi-svc-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_plat_ipc_qmi_svc-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cnss_plat_ipc_qmi_svc-image-preflight.md)")
+        if name == "qrtr-mhi":
+            link = "[qrtr-mhi](../docs/qrtr-mhi-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-mhi-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qrtr-mhi-image-preflight.md)")
+        if name == "mhi_dev_uci":
+            link = "[mhi_dev_uci](../docs/mhi-dev-uci-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-uci-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/mhi-dev-uci-image-preflight.md)")
+        if name == "qbt_handler":
+            link = "[qbt_handler](../docs/qbt-handler-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qbt_handler-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qbt_handler-image-preflight.md)")
+        if name == "msm_ext_display":
+            link = "[msm_ext_display](../docs/msm-ext-display-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-ext-display-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/msm-ext-display-image-preflight.md)")
+        if name == "leds-qcom-lpg":
+            link = "[leds-qcom-lpg](../docs/leds-qcom-lpg-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qcom-lpg-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/leds-qcom-lpg-image-preflight.md)")
+        if name == "qcom_dynamic_ramoops":
+            link = "[qcom_dynamic_ramoops](../docs/qcom-dynamic-ramoops-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom_dynamic_ramoops-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom_dynamic_ramoops-image-preflight.md)")
+        if name == "qti_userspace_cdev":
+            link = "[qti_userspace_cdev](../docs/qti-userspace-cdev-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_userspace_cdev-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti_userspace_cdev-image-preflight.md)")
+        if name == "llcc_heuristics":
+            link = "[llcc_heuristics](../docs/llcc-heuristics-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/llcc_heuristics-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/llcc_heuristics-image-preflight.md)")
+        if name == "tmecom-intf_dlkm":
+            link = "[tmecom-intf_dlkm](../docs/tmecom-intf-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/tmecom-intf-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/tmecom-intf-image-preflight.md)")
+        if name == "adsp_loader_dlkm":
+            link = "[adsp_loader_dlkm](../docs/adsp-loader-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-loader-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/adsp-loader-dlkm-image-preflight.md)")
+        if name == "audio_prm_dlkm":
+            link = "[audio_prm_dlkm](../docs/audio-prm-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_prm_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/audio_prm_dlkm-image-preflight.md)")
+        if name == "audpkt_ion_dlkm":
+            link = "[audpkt_ion_dlkm](../docs/audpkt-ion-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/audpkt_ion_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/audpkt_ion_dlkm-image-preflight.md)")
+        if name == "cdsprm":
+            link = "[cdsprm](../docs/cdsprm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cdsprm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cdsprm-image-preflight.md)")
+        if name == "lpass_bt_swr_dlkm":
+            link = "[lpass_bt_swr_dlkm](../docs/lpass-bt-swr-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_bt_swr_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_bt_swr_dlkm-image-preflight.md)")
+        if name == "lpass_cdc_rx_macro_dlkm":
+            link = "[lpass_cdc_rx_macro_dlkm](../docs/lpass-cdc-rx-macro-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_rx_macro_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_rx_macro_dlkm-image-preflight.md)")
+        if name == "spf_core_dlkm":
+            link = "[spf_core_dlkm](../docs/spf-core-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/spf_core_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/spf_core_dlkm-image-preflight.md)")
+        if name == "swr_ctrl_dlkm":
+            link = "[swr_ctrl_dlkm](../docs/swr-ctrl-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr_ctrl_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/swr_ctrl_dlkm-image-preflight.md)")
+        if name == "wcd9378_slave_dlkm":
+            link = "[wcd9378_slave_dlkm](../docs/wcd9378-slave-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd9378_slave_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/wcd9378_slave_dlkm-image-preflight.md)")
+        if name == "wcd938x_slave_dlkm":
+            link = "[wcd938x_slave_dlkm](../docs/wcd938x-slave-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd938x_slave_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/wcd938x_slave_dlkm-image-preflight.md)")
+        if name == "wcd939x_slave_dlkm":
+            link = "[wcd939x_slave_dlkm](../docs/wcd939x-slave-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd939x-slave-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/wcd939x-slave-dlkm-image-preflight.md)")
+        if name == "audio_pkt_dlkm":
+            link = "[audio_pkt_dlkm](../docs/audio-pkt-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_pkt_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/audio_pkt_dlkm-image-preflight.md)")
+        if name == "cpu_hotplug":
+            link = "[cpu_hotplug](../docs/cpu-hotplug-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu_hotplug-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/cpu_hotplug-image-preflight.md)")
+        if name == "ddr_cdev":
+            link = "[ddr_cdev](../docs/ddr-cdev-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/ddr-cdev-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/ddr-cdev-image-preflight.md)")
+        if name == "leds-qpnp-vibrator-ldo":
+            link = "[leds-qpnp-vibrator-ldo](../docs/leds-qpnp-vibrator-ldo-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qpnp-vibrator-ldo-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/leds-qpnp-vibrator-ldo-image-preflight.md)")
+        if name == "mbhc_dlkm":
+            link = "[mbhc_dlkm](../docs/mbhc-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/mbhc_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/mbhc_dlkm-image-preflight.md)")
+        if name == "nvmem_qfprom":
+            link = "[nvmem_qfprom](../docs/nvmem-qfprom-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/nvmem_qfprom-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/nvmem_qfprom-image-preflight.md)")
+        if name == "pcie-pdc":
+            link = "[pcie-pdc](../docs/pcie-pdc-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/pcie-pdc-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/pcie-pdc-image-preflight.md)")
+        if name == "phy-qcom-emu":
+            link = "[phy-qcom-emu](../docs/phy-qcom-emu-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-emu-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/phy-qcom-emu-image-preflight.md)")
+        if name == "qcom-amoled-regulator":
+            link = "[qcom-amoled-regulator](../docs/qcom-amoled-regulator-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-amoled-regulator-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-amoled-regulator-image-preflight.md)")
+        if name == "qcom-i2c-pmic":
+            link = "[qcom-i2c-pmic](../docs/qcom-i2c-pmic-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-i2c-pmic-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-i2c-pmic-image-preflight.md)")
+        if name == "qcom-pon":
+            link = "[qcom-pon](../docs/qcom-pon-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pon-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-pon-image-preflight.md)")
+        if name == "qcom-rng":
+            link = "[qcom-rng](../docs/qcom-rng-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-rng-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-rng-image-preflight.md)")
+        if name == "qcom_edac":
+            link = "[qcom_edac](../docs/qcom-edac-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-edac-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-edac-image-preflight.md)")
+        if name == "qcom_fdcvs":
+            link = "[qcom_fdcvs](../docs/qcom-fdcvs-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-fdcvs-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-fdcvs-image-preflight.md)")
+        if name == "qcom_glink_spss":
+            link = "[qcom_glink_spss](../docs/qcom-glink-spss-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom_glink_spss-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom_glink_spss-image-preflight.md)")
+        if name == "qcom_smd":
+            link = "[qcom_smd](../docs/qcom-smd-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-smd-image-preflight.md)")
+        if name == "qcom_voltage_adj":
+            link = "[qcom_voltage_adj](../docs/qcom-voltage-adj-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-voltage-adj-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcom-voltage-adj-image-preflight.md)")
+        if name == "qti-fixed-regulator":
+            link = "[qti-fixed-regulator](../docs/qti-fixed-regulator-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-fixed-regulator-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-fixed-regulator-image-preflight.md)")
+        if name == "qti-glink-adc":
+            link = "[qti-glink-adc](../docs/qti-glink-adc-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-glink-adc-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-glink-adc-image-preflight.md)")
+        if name == "qti-ocp-notifier":
+            link = "[qti-ocp-notifier](../docs/qti-ocp-notifier-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-ocp-notifier-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-ocp-notifier-image-preflight.md)")
+        if name == "qti_devfreq_cdev":
+            link = "[qti_devfreq_cdev](../docs/qti-devfreq-cdev-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-devfreq-cdev-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-devfreq-cdev-image-preflight.md)")
+        if name == "qti_dynamic_hw_trip":
+            link = "[qti_dynamic_hw_trip](../docs/qti-dynamic-hw-trip-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-dynamic-hw-trip-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-dynamic-hw-trip-image-preflight.md)")
+        if name == "qti_thermal_vendor_hooks":
+            link = "[qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-thermal-vendor-hooks-image-preflight.md)")
+        if name == "rdbg":
+            link = "[rdbg](../docs/rdbg-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rdbg-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/rdbg-image-preflight.md)")
+        if name == "redriver":
+            link = "[redriver](../docs/redriver-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/redriver-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/redriver-image-preflight.md)")
+        if name == "repeater":
+            link = "[repeater](../docs/repeater-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/repeater-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/repeater-image-preflight.md)")
+        if name == "gpr_dlkm":
+            link = "[gpr_dlkm](../docs/gpr-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/gpr_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/gpr_dlkm-image-preflight.md)")
+        if name == "hdmi_dlkm":
+            link = "[hdmi_dlkm](../docs/hdmi-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/hdmi-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/hdmi-dlkm-image-preflight.md)")
+        if name == "hwmon":
+            link = "[hwmon](../docs/hwmon-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/hwmon-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/hwmon-image-preflight.md)")
+        if name == "lpass_cdc_dlkm":
+            link = "[lpass_cdc_dlkm](../docs/lpass-cdc-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_dlkm-image-preflight.md)")
+        if name == "lpass_cdc_tx_macro_dlkm":
+            link = "[lpass_cdc_tx_macro_dlkm](../docs/lpass-cdc-tx-macro-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_tx_macro_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_tx_macro_dlkm-image-preflight.md)")
+        if name == "lpass_cdc_va_macro_dlkm":
+            link = "[lpass_cdc_va_macro_dlkm](../docs/lpass-cdc-va-macro-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_va_macro_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_va_macro_dlkm-image-preflight.md)")
+        if name == "lpass_cdc_wsa2_macro_dlkm":
+            link = "[lpass_cdc_wsa2_macro_dlkm](../docs/lpass-cdc-wsa2-macro-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_wsa2_macro_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_wsa2_macro_dlkm-image-preflight.md)")
+        if name == "lpass_cdc_wsa_macro_dlkm":
+            link = "[lpass_cdc_wsa_macro_dlkm](../docs/lpass-cdc-wsa-macro-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_wsa_macro_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/lpass_cdc_wsa_macro_dlkm-image-preflight.md)")
+        if name == "mem-offline":
+            link = "[mem-offline](../docs/mem-offline-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/mem-offline-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/mem-offline-image-preflight.md)")
+        if name == "mhi_dev_satellite":
+            link = "[mhi_dev_satellite](../docs/mhi-dev-satellite-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-satellite-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/mhi-dev-satellite-image-preflight.md)")
+        if name == "microdump_collector":
+            link = "[microdump_collector](../docs/microdump-collector-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/microdump-collector-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/microdump-collector-image-preflight.md)")
+        if name == "msm-mmrm":
+            link = "[msm-mmrm](../docs/msm-mmrm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-mmrm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/msm-mmrm-image-preflight.md)")
+        if name == "msm_sharedmem":
+            link = "[msm_sharedmem](../docs/msm-sharedmem-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm_sharedmem-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/msm_sharedmem-image-preflight.md)")
+        if name == "phy-qcom-eusb2-repeater":
+            link = "[phy-qcom-eusb2-repeater](../docs/phy-qcom-eusb2-repeater-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-eusb2-repeater-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/phy-qcom-eusb2-repeater-image-preflight.md)")
+        if name == "pinctrl-spmi-mpp":
+            link = "[pinctrl-spmi-mpp](../docs/pinctrl-spmi-mpp-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-mpp-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/pinctrl-spmi-mpp-image-preflight.md)")
+        if name == "pinctrl_lpi_dlkm":
+            link = "[pinctrl_lpi_dlkm](../docs/pinctrl-lpi-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl_lpi_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/pinctrl_lpi_dlkm-image-preflight.md)")
+        if name == "q6_notifier_dlkm":
+            link = "[q6_notifier_dlkm](../docs/q6-notifier-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6_notifier_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/q6_notifier_dlkm-image-preflight.md)")
+        if name == "qcrypto-msm_dlkm":
+            link = "[qcrypto-msm_dlkm](../docs/qcrypto-msm-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcrypto-msm-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qcrypto-msm-dlkm-image-preflight.md)")
+        if name == "qmp_dlkm":
+            link = "[qmp_dlkm](../docs/qmp-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmp_dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qmp_dlkm-image-preflight.md)")
+        if name == "qrng_dlkm":
+            link = "[qrng_dlkm](../docs/qrng-dlkm-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qrng-dlkm-image-preflight.md)")
+        if name == "qti_cpufreq_cdev":
+            link = "[qti_cpufreq_cdev](../docs/qti-cpufreq-cdev-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_cpufreq_cdev-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti_cpufreq_cdev-image-preflight.md)")
+        if name == "qti_qmi_cdev":
+            link = "[qti_qmi_cdev](../docs/qti-qmi-cdev-reconstruction.md)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-cdev-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qti-qmi-cdev-image-preflight.md)")
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):

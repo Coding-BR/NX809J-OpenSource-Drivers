@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](wcd939x-slave-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O módulo de interface subordinada WCD939x apresentou 29/29 entradas de versão, 14/14 funções com bytes iguais e 1/1 exportações. As seções e relocações selecionadas coincidem. O registro de notificação foi simulado com e sem dados do dispositivo.

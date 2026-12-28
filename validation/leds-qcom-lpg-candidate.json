@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "efaf961e16edbc238e81056dfb42bacbe21ed8a2",
   "candidate_functions": 24,
-  "candidate_payload_sha256": "8e97eeef94a603205ad84d300046c9c3bb76fc8eec26ffd2836612a872e06a1d",
-  "candidate_signed_sha256": "01af293434d9ce89d7ef3c6640065efc54589653741a15f26485ec1f7e7060da",
+  "candidate_payload_sha256": "03d4d3d3cc96d20375c396f10e67b78ee01458ac84338c8cfaa2bf744838e630",
+  "candidate_signed_sha256": "2ff1e9dcbd73304fdfd76389cb051554468815140bbca2b2a1201f153823fe95",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -86,6 +86,13 @@
   ],
   "metadata_checks_passed": true,
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "leds-qcom-lpg-unstripped-candidate.json",
+    "original_signed_sha256": "01af293434d9ce89d7ef3c6640065efc54589653741a15f26485ec1f7e7060da",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "signer": "Coding-BR NX809J leds-qcom-lpg offline",
   "status": "OFFLINE_RUNTIME_MATCH",

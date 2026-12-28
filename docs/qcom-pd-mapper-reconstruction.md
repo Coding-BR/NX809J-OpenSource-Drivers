@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](qcom-pd-mapper-device-trial.md)
+
 ## Português
 
 **Candidato offline.** O mapeador de domínios de proteção apresentou 31/31 entradas de versão e 8/8 funções com bytes idênticos. As seções e relocações selecionadas coincidem. Cinco verificações simuladas cobrem o registro de serviços e a propagação de erros.
