@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:04:31+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:07:47+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 37 |
-| 🟡 Comparação offline aprovada / offline match | 119 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 38 |
+| 🟡 Comparação offline aprovada / offline match | 118 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -46,7 +46,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cnss_nl.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
 | `cnss_prealloc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
+| `cnss_utils.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-csr.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-csr-candidate.json) |
 | `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-dummy.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-dummy-candidate.json) |
