@@ -4,29 +4,21 @@
 
 ## Português
 
-**Candidata parcial compilada offline.** O driver gerencia a sincronização de fences de hardware e a integração com Synx e Gunyah. A fonte do fabricante foi compilada para ARM64 e assinada localmente com um certificado Coding-BR de teste. O certificado não é uma chave aceita pelo aparelho.
+**Correspondência offline aprovada.** O driver sincroniza fences de hardware e integra Synx e Gunyah. A compilação limpa coincidiu em 217/217 funções ELF, 108/108 CRCs importados, 22/22 CRCs exportados e nas seções e relocações comparadas. As dependências declaradas coincidem como conjunto. Oito verificações simuladas de codificação e validação de handles passaram. A assinatura CMS local foi verificada com o certificado público de teste Coding-BR.
 
-- 161 de 217 funções do original têm bytes idênticos na comparação bruta. O candidato contém 216 funções. A comparação normalizada das seções e relocações ainda diverge.
-- Os 108 CRCs importados coincidem. Dos 22 CRCs exportados, 17 coincidem. Os cinco CRCs divergentes pertencem a funções Synx e exigem revisão da ABI.
-- As dependências declaradas coincidem como conjunto. Os provedores Gunyah e SCM foram atribuídos a partir dos nomes de dependência do original e precisam de confirmação independente.
-- A compilação foi repetida em uma pasta limpa e reproduziu a comparação de funções e versões. A assinatura CMS local foi verificada.
-- A configuração que habilita `rproc_set_state` não compilou com o kernel disponível. A tentativa de usar a função de memória de CPU Gunyah acrescentou uma importação ausente no original. Essas opções seguem pendentes de revisão.
-- Não houve instalação, gravação ou teste físico. O BTF não foi gerado por falta de `vmlinux`. A aceitação pelo kernel permanece sem comprovação.
+Os fontes C vieram do pacote local NX809J. Os cabeçalhos Synx combinam duas versões públicas, com a adaptação registrada no manifesto. A ordem dos objetos e a opção que habilita o driver por padrão foram confirmadas pelos dados do binário. A comparação anterior de 161/217 funções permanece no [registro histórico](../validation/msm-hw-fence-partial-trial.json).
 
-[Fontes](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código](../drivers/msm-hw-fence/) · [Resultado](../validation/msm-hw-fence-partial-trial.json) · [Funções](../validation/msm-hw-fence-partial-functions.json) · [CRCs](../validation/msm-hw-fence-partial-versions.json) · [Seções](../validation/msm-hw-fence-partial-runtime.json) · [Certificado](../certificates/coding-br-msm-hw-fence-partial.pem)
+O prefixo de versão do vermagic difere. O BTF não foi gerado por falta de `vmlinux`. Alguns provedores foram atribuídos a partir das dependências declaradas. A aceitação pelo kernel e a comunicação com o hardware continuam sem teste. Nenhum módulo foi instalado ou gravado no smartphone.
 
 ## English
 
-**Partial offline candidate compiled.** This driver manages hardware fence synchronization and integrates with Synx and Gunyah. The vendor source was built for ARM64 and signed locally with a Coding-BR test certificate. This certificate is not a device-trusted key.
+**Offline match passed.** This driver synchronizes hardware fences and integrates with Synx and Gunyah. A clean build matched 217/217 ELF functions, 108/108 import CRCs, 22/22 export CRCs and the compared sections and relocations. Declared dependencies match as a set. Eight simulated handle encoding and validation checks passed. The local CMS signature was verified with the public Coding-BR test certificate.
 
-- 161 of 217 stock functions have identical raw bytes. The candidate contains 216 functions. Normalized sections and relocations still differ.
-- All 108 import CRCs match. 17 of 22 export CRCs match. The five differing Synx CRCs require ABI review.
-- Declared dependencies match as a set. Gunyah and SCM provider ownership was inferred from stock dependency names and requires independent confirmation.
-- A clean rebuild reproduced the function and version comparisons. The local CMS signature was verified.
-- The configuration enabling `rproc_set_state` failed to compile with the available kernel. Enabling the Gunyah CPU memory function added an import absent from stock. These options remain under review.
-- No device installation, write or physical test occurred. BTF was unavailable without `vmlinux`. Kernel acceptance remains unproven.
+The C sources came from the local NX809J package. The Synx headers combine two public versions, with the adaptation recorded in the source manifest. Object order and the default-enable setting were checked against the binary. The earlier 161/217 comparison remains in the [historical record](../validation/msm-hw-fence-partial-trial.json).
 
-[Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Code](../drivers/msm-hw-fence/) · [Result](../validation/msm-hw-fence-partial-trial.json) · [Functions](../validation/msm-hw-fence-partial-functions.json) · [CRCs](../validation/msm-hw-fence-partial-versions.json) · [Sections](../validation/msm-hw-fence-partial-runtime.json) · [Certificate](../certificates/coding-br-msm-hw-fence-partial.pem)
+The vermagic release prefix differs. BTF was unavailable without `vmlinux`. Some providers were attributed using declared dependencies. Kernel acceptance and hardware communication remain untested. No module was installed or written to the smartphone.
+
+[Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) · [Auditoria / Audit](../validation/msm-hw-fence-candidate.json) · [Funções / Functions](../validation/msm-hw-fence-functions.json) · [CRCs](../validation/msm-hw-fence-versions.json) · [Seções / Sections](../validation/msm-hw-fence-runtime.json) · [Certificado / Certificate](../certificates/coding-br-msm-hw-fence.pem)
 
 ## Reproduzir / Reproduce
 
@@ -36,4 +28,4 @@ STOCK=/path/msm_hw_fence.ko PROVIDER_DIR=/path/stock-modules \
 OUT=/tmp/msm-hw-fence-review TEST_PYTHON=python3 bash tools/build_msm_hw_fence.sh
 ~~~
 
-O diretório de saída deve ser novo e não conter espaços ou parênteses. O script produz uma candidata sem assinatura e relatórios locais. Requer LLVM, Python, pyelftools e kmod. / Use a new output directory without spaces or parentheses. The script produces an unsigned candidate and local reports. It requires LLVM, Python, pyelftools and kmod.
+Use uma pasta de saída nova, sem espaços ou parênteses. Requer LLVM, Python, pyelftools e kmod. O script gera um candidato sem assinatura. A compilação usa a tabela de símbolos de diagnóstico fornecida, pois o diretório do kernel não contém `Module.symvers`. / Use a new output directory without spaces or parentheses. LLVM, Python, pyelftools and kmod are required. The script produces an unsigned candidate and uses the supplied diagnostic symbol table because the kernel output lacks `Module.symvers`.

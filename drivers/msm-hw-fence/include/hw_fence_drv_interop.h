@@ -70,7 +70,7 @@ int hw_fence_interop_create_fence_from_import(struct synx_import_indv_params *pa
  *
  * @return SYNX_SUCCESS upon success, -SYNX_INVALID if failed
  */
-int hw_fence_interop_share_handle_status(struct synx_import_indv_params *params, u64 h_synx,
+int hw_fence_interop_share_handle_status(struct synx_import_indv_params *params, u32 h_synx,
 	u32 *signal_status);
 
 /**

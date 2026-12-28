@@ -6,7 +6,7 @@
 #include <linux/types.h>
 #include <linux/slab.h>
 #include <synx_api.h>
-// #include <synx_hwfence.h>
+#include <synx_hwfence.h>
 #include <synx_interop.h>
 #include "msm_hw_fence.h"
 #include "hw_fence_drv_priv.h"
