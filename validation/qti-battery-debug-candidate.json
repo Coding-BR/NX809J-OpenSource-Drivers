@@ -3,8 +3,8 @@
   "candidate_build_id": "f487d8dc61e6511c32b96c1de2c074118568ceaa",
   "candidate_depends": "qti_pmic_glink",
   "candidate_functions": 21,
-  "candidate_payload_sha256": "b5043f0e3bfc32f33ec2cd6eaea3626d89c621fa0a97c7a07c8bd72fbed003bf",
-  "candidate_signed_sha256": "ff0e0d3a172e9559cf849443182471e5f830a8611d04cf1d2b13d583247d9f30",
+  "candidate_payload_sha256": "5a68a9f2b5c84cfb907bc6dfc0029f9417d5d3953e621e2139a7f66a102f3632",
+  "candidate_signed_sha256": "44c439491d1e46cb14d0626190bf3c010b83b110a9f9eae01a3c0009efe45ea3",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -76,6 +76,13 @@
     "winvote_show"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti-battery-debug-unstripped-candidate.json",
+    "original_signed_sha256": "ff0e0d3a172e9559cf849443182471e5f830a8611d04cf1d2b13d583247d9f30",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "32661e59df96184cbd99e4d2fee4a7cc052371ee",

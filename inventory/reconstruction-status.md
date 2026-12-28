@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:23:13+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:26:14+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 187 |
-| 🟡 Comparação offline aprovada / offline match | 16 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 188 |
+| 🟡 Comparação offline aprovada / offline match | 15 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -221,7 +221,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti-ocp-notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_amoled_ecm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qti_battery_debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-battery-debug-candidate.json) |
+| `qti_battery_debug.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_btl.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-btl-candidate.json) |
 | `qti_cpufreq_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_devfreq_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
