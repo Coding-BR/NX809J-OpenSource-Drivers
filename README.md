@@ -12,7 +12,7 @@
 
 **pci-msm-drv candidato offline / offline candidate.** [177/177 funções iguais em bytes brutos](docs/pci-msm-drv-review.md), 201/201 CRCs de importação e 16/16 de exportação. PCIe real e integração permanecem pendentes. / Real PCIe and integration remain unverified.
 
-**icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.
+**icnss2 · comparação offline aprovada / offline comparison passed.** [238/238 funções e 358 CRCs](docs/icnss2-review.md) coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O Wi-Fi real permanece sem teste. / Physical Wi-Fi remains untested.
 
 **wcd_usbss_i2c parcial / partial.** [32/42 funções iguais em bytes brutos](docs/wcd-usbss-i2c-review.md), 69/69 CRCs de importação e 12/12 de exportação. Passaram 16.320 casos simulados. Integração completa e hardware permanecem pendentes. / Full integration and hardware remain unverified.
 

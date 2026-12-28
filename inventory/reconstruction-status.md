@@ -9,8 +9,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 219 |
-| 🟡 Comparação offline aprovada / offline match | 2 |
-| 🟠 ABI pendente / ABI review | 36 |
+| 🟡 Comparação offline aprovada / offline match | 3 |
+| 🟠 ABI pendente / ABI review | 35 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -100,7 +100,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `hvc_gunyah.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `icnss2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/icnss2-candidate.json) |
+| `icnss2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/icnss2-candidate.json) |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-offline-review.json) |
 | `ipclite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

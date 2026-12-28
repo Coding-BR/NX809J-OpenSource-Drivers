@@ -34,5 +34,21 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_
 candidate="$OUT/module/icnss2.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_icnss2_review.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/functions.json"
-"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/runtime.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/runtime-raw.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_icnss2_runtime.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_icnss2_offline.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/emulation.json"
+"$TEST_PYTHON" - "$OUT" <<'PY'
+import json, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+versions = json.loads((out / "versions.json").read_text())
+for kind in ("imports", "exports"):
+    row = versions[kind]
+    assert not row["stock_only"] and not row["candidate_only"] and not row["crc_differences"], kind
+functions = json.loads((out / "functions.json").read_text())
+assert functions["raw_byte_identical_names"] == functions["stock_function_names"]
+assert not functions["stock_only"] and not functions["candidate_only"]
+assert all(functions["metadata"].values()), functions["metadata"]
+assert json.loads((out / "runtime.json").read_text())["match"]
+print("ICNSS2 normalized offline comparison passed.")
+PY
