@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:42:31+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:44:35+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 48 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 252 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 49 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 251 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 2 |
 | 🟠 Estado transitório / other state | 0 |
@@ -159,7 +159,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:42:31+00:00` · Kernel `6.12.23-android
 | [leds-qcom-lpg](../docs/leds-qcom-lpg-reconstruction.md) | 🟠 Arquivo diferente / changed file | [Imagem verificada / Image verified](../docs/leds-qcom-lpg-image-preflight.md) |
 | `leds-qpnp-vibrator-ldo` | 🔵 Original · ativo / live | — |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
-| `llcc_heuristics` | 🔵 Original · ativo / live | — |
+| [llcc_heuristics](../docs/llcc-heuristics-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/llcc_heuristics-device-trial.md) |
 | `lmh_stats` | 🔵 Original · ativo / live | — |
 | `lpass_bt_swr_dlkm` | 🔵 Original · ativo / live | — |
 | `lpass_cdc_dlkm` | 🔵 Original · ativo / live | — |

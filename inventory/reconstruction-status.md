@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:42:31+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:44:35+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 48 |
-| 🟡 Comparação offline aprovada / offline match | 108 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 49 |
+| 🟡 Comparação offline aprovada / offline match | 107 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -109,7 +109,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `leds-qcom-lpg.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qcom-lpg-candidate.json) |
 | `leds-qpnp-vibrator-ldo.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qpnp-vibrator-ldo-candidate.json) |
 | `ledtrig-pattern.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `llcc_heuristics.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/llcc_heuristics-candidate.json) |
+| `llcc_heuristics.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lmh_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `lpass_bt_swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_bt_swr_dlkm-candidate.json) |
 | `lpass_cdc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_dlkm-candidate.json) |
