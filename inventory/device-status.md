@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T03:06:25+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 79 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 223 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 80 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 222 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -41,7 +41,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android
 | [qcom_edac](../docs/qcom-edac-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-edac-device-trial.md) |
 | [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |
-| [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
+| [qcom_voltage_adj](../docs/qcom-voltage-adj-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-voltage-adj-device-trial.md) |
 | [qti_dynamic_hw_trip](../drivers/qti_dynamic_hw_trip/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qti-dynamic-hw-trip-reconstruction.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
@@ -54,7 +54,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -125,7 +125,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | ⚪ Não listado / not listed | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -255,7 +255,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android
 | `qcom_stats` | 🔵 Original · ativo / live | — |
 | `qcom_sysmon` | 🔵 Original · ativo / live | — |
 | `qcom_va_minidump` | 🔵 Original · ativo / live | — |
-| [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
+| [qcom_voltage_adj](../docs/qcom-voltage-adj-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-voltage-adj-device-trial.md) |
 | `qcrypto-msm_dlkm` | 🔵 Original · ativo / live | — |
 | [qmi_helpers](../drivers/qmi-helpers/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmi-helpers-device-trial.md) |
 | `qmp_dlkm` | 🔵 Original · ativo / live | — |
@@ -364,7 +364,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:56:46+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
