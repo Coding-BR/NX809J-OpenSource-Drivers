@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](rmnet_offload-device-trial.md)
+
 ## Português
 
 **Candidato offline.** A fonte OnePlus SM8850 reproduziu 33/33 CRCs, 38/38 funções e 0/0 exportações. As seções e relocações comparadas coincidem.

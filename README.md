@@ -162,6 +162,8 @@
 
 **cnss_utils Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_utils-device-trial.md). As operações de rádio e os eventos de firmware não foram exercitados de forma dedicada.
 
+**rmnet_offload Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_offload-device-trial.md). O encaminhamento e a aceleração sob tráfego ainda precisam de teste dedicado.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -461,6 +463,8 @@ python3 lab-app/client.py sample both --seconds 8
 **rmnet_perf_tether Coding-BR is live.** [Boot and identity verified](docs/rmnet_perf_tether-device-trial.md#english). O caminho de desempenho de rede não foi medido sob tráfego.
 
 **cnss_utils Coding-BR is live.** [Boot and identity verified](docs/cnss_utils-device-trial.md#english). As operações de rádio e os eventos de firmware não foram exercitados de forma dedicada.
+
+**rmnet_offload Coding-BR is live.** [Boot and identity verified](docs/rmnet_offload-device-trial.md#english). O encaminhamento e a aceleração sob tráfego ainda precisam de teste dedicado.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
