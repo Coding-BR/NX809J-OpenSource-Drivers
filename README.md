@@ -344,6 +344,8 @@
 
 **coresight-funnel Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-funnel-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**coresight-qmi Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-qmi-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -825,6 +827,8 @@ python3 lab-app/client.py sample both --seconds 8
 **coresight-dummy Coding-BR is live.** [Boot and identity verified](docs/coresight-dummy-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **coresight-funnel Coding-BR is live.** [Boot and identity verified](docs/coresight-funnel-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**coresight-qmi Coding-BR is live.** [Boot and identity verified](docs/coresight-qmi-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
