@@ -1,15 +1,15 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:36:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:38:44+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 46 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 255 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 254 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
-| 🟠 Arquivo diferente sem validação correspondente / changed | 1 |
+| 🟠 Arquivo diferente sem validação correspondente / changed | 2 |
 | 🟠 Estado transitório / other state | 0 |
 | Total | 305 |
 
@@ -29,7 +29,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:36:55+00:00` · Kernel `6.12.23-android
 | [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-gpubw-mon-device-trial.md) |
 | [governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/governor-msm-adreno-ro-device-trial.md) |
 | [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
-| [leds-qcom-lpg](../drivers/leds_qcom_lpg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/leds-qcom-lpg-reconstruction.md) |
+| [leds-qcom-lpg](../docs/leds-qcom-lpg-reconstruction.md) | 🟠 Arquivo diferente / changed file | [Imagem verificada / Image verified](../docs/leds-qcom-lpg-image-preflight.md) |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
 | [msm_ext_display](../docs/msm-ext-display-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-ext-display-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
@@ -156,7 +156,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:36:55+00:00` · Kernel `6.12.23-android
 | `ipclite` | 🔵 Original · ativo / live | — |
 | `ipclite_test` | ⚪ Não listado / not listed | — |
 | `leds-qcom-flash` | 🔵 Original · ativo / live | — |
-| [leds-qcom-lpg](../drivers/leds_qcom_lpg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/leds-qcom-lpg-reconstruction.md) |
+| [leds-qcom-lpg](../docs/leds-qcom-lpg-reconstruction.md) | 🟠 Arquivo diferente / changed file | [Imagem verificada / Image verified](../docs/leds-qcom-lpg-image-preflight.md) |
 | `leds-qpnp-vibrator-ldo` | 🔵 Original · ativo / live | — |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
 | `llcc_heuristics` | 🔵 Original · ativo / live | — |
