@@ -1,0 +1,214 @@
+--- a/sys_pm_vx.c
++++ b/sys_pm_vx.c
+@@ -40,7 +40,7 @@
+ 
+ #define DEFAULT_DEBUG_TIME (10 * 1000)
+ #define DEFAULT_TIMER (5000)
+-#define MAX_DRV_NAMES	27
++#define MAX_DRV_NAMES	29
+ 
+ #define read_word(base, itr) ({					\
+ 		u32 v;						\
+@@ -107,71 +107,93 @@
+ 	AOSS_SHUTDOWN_MSG,
+ };
+ 
+-static const char * const drv_names_waipio[] = {
+-	"TZ", "HYP", "HLOS", "L3", "SECPROC", "AUDIO", "SENSOR", "AOP",
+-	"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_SW", "TME_HW",
+-	"MDM SW", "MDM HW", "WLAN RF", "WLAN BB", "DDR AUX", "ARC CPRF",
+-	""
+-};
+-
++/* Driver names and compatible entries recovered from stock .rodata relocations. */
+ static const char * const drv_names_kalama[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "HYP", "HLOS", "L3", "SECPROC", "AUDIO", "AOP", "DEBUG",
+-			"GPU", "DISPLAY", "COMPUTE_DSP", "TME_SW", "TME_HW", "MDM SW",
+-			"MDM HW", "WLAN RF", "WLAN BB", "CAM_IFE0", "CAM_IFE1", "CAM_IFE2",
+-			"DDR AUX", "ARC CPRF", ""},
+-	[AOSS_DRV_NAME] = {"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE",
+-			"TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", ""},
++	[CXPC_DRV_NAME] = {
++		"TZ", "HYP", "HLOS", "L3", "SECPROC", "AUDIO", "AOP",
++		"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_SW", "TME_HW", "MDM SW",
++		"MDM HW", "WLAN RF", "WLAN BB", "CAM_IFE0", "CAM_IFE1", "CAM_IFE2", "DDR AUX",
++		"ARC CPRF", "",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "",
++	},
+ };
+ 
+ static const char * const drv_names_pineapple[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "AOP", "DEBUG",
+-			"GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW", "MDM SW",
+-			"MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
+-			"CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "PCI1 CESTA",
+-			"DDR AUX", "ARC CPRF", ""},
+-	[AOSS_DRV_NAME] = {"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE",
+-			"TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE", ""},
++	[CXPC_DRV_NAME] = {
++		"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "AOP",
++		"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW", "MDM SW",
++		"MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA", "CAM_IFE1", "CAM_IFE2",
++		"PCI0 CESTA", "PCI1 CESTA", "DDR AUX", "ARC CPRF", "",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE",
++		"",
++	},
+ };
+ 
+ static const char * const drv_names_sun[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "AUDIO CESTA", "AOP",
+-			"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW", "MDM SW",
+-			"MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
+-			"CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "MM CESTA",
+-			"DDR AUX", "ARC CPRF", ""},
+-	[AOSS_DRV_NAME] = {"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE",
+-			"TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE", "MM", ""},
+-};
+-
+-static const char * const drv_names_tuna[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "L3", "HLOS", "HYP", "WPSS", "AUDIO", "AUDIO CESTA", "AOP",
+-			"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW", "MDM SW",
+-			"MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
+-			"CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "MM CESTA",
+-			"DDR AUX", "ARC CPRF", ""},
+-	[AOSS_DRV_NAME] = {"APPS", "WPSS", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE",
+-			"TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE", "MM", ""},
+-};
+-
+-static const char * const drv_names_kera[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "L3", "HLOS", "HYP", "WPSS", "AUDIO", "AUDIO CESTA", "AOP",
+-			"DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW", "MDM SW",
+-			"MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
+-			"CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "MM CESTA",
+-			"DDR AUX", "ARC CPRF", ""},
+-	[AOSS_DRV_NAME] = {"APPS", "WPSS", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE",
+-			"TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE", "MM", ""},
+-};
+-
+-static const char * const drv_names_sdxkova[][MAX_DRV_NAMES] = {
+-	[CXPC_DRV_NAME] = {"TZ", "L3", "HLOS", "HYP", "AOP", "DEBUG", "TME_HW", "TME_SW",
+-			"MDM SW", "MDM HW", "MDM_CESTA", "PCIe_CESTA0", "PCIe_CESTA1",
+-			"PCIe_CESTA2", "WLAN RF", "WLAN BB", "DDR AUX", "ARC CPRF",
+-			""},
+-	[AOSS_DRV_NAME] = {"APPS", "AOP", "DEBUG", "TME", "MODEM", "PCIE", "WLAN RF",
+-			"WLAN BB", ""},
++	[CXPC_DRV_NAME] = {
++		"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "AUDIO CESTA",
++		"AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP", "TME_HW", "TME_SW",
++		"MDM SW", "MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA", "CAM_IFE1",
++		"CAM_IFE2", "PCI0 CESTA", "MM CESTA", "DDR AUX", "ARC CPRF", "",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE",
++		"MM", "",
++	},
++};
++
++static const char * const drv_names_canoe[][MAX_DRV_NAMES] = {
++	[CXPC_DRV_NAME] = {
++		"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "AUDIO CESTA",
++		"AOP", "DEBUG", "GPU", "DISPLAY", "DISPLAY CESTA", "COMPUTE_DSP", "TME_HW",
++		"TME_SW", "MDM SW", "MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
++		"CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "MM CESTA", "SOCCP", "DDR AUX", "ARC CPRF",
++		"",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE",
++		"MM", "SOCCP", "",
++	},
++};
++
++static const char * const drv_names_vienna[][MAX_DRV_NAMES] = {
++	[CXPC_DRV_NAME] = {
++		"TZ", "L3", "HLOS", "HYP", "SECPROC", "AUDIO", "SWM",
++		"SWM_1", "AUDIO CESTA", "AOP", "DEBUG", "GPU", "DISPLAY", "COMPUTE_DSP",
++		"TME_HW", "TME_SW", "MDM SW", "MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB",
++		"CAM_IFE0 CESTA", "CAM_IFE1", "CAM_IFE2", "PCI0 CESTA", "DDR AUX", "ARC CPRF", "",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "SP", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN_RF", "WLAN BB", "CAM", "PCIE",
++		"",
++	},
++};
++
++static const char * const drv_names_alor[][MAX_DRV_NAMES] = {
++	[CXPC_DRV_NAME] = {
++		"TZ", "L3", "HLOS", "HYP", "WPSS", "AUDIO", "AUDIO CESTA",
++		"AOP", "DEBUG", "GPU", "DCP", "DISPLAY CESTA", "COMPUTE_DSP", "TME_HW",
++		"TME_SW", "MDM SW", "MDM HW", "MDM Q6 CESTA", "WLAN RF", "WLAN BB", "CAM_IFE0 CESTA",
++		"CAM_IFE1", "CAM_IFE2", "PCIE CESTA", "MM CESTA", "SOCCP", "DDR AUX", "ARC CPRF",
++		"",
++	},
++	[AOSS_DRV_NAME] = {
++		"APPS", "WPSS", "AUDIO", "AOP", "DEBUG", "GPU", "DISPLAY",
++		"COMPUTE", "TME", "MODEM", "WLAN RF", "WLAN BB", "CAM", "PCIE",
++		"MM", "SOCCP", "",
++	},
+ };
+ 
++
+ static ssize_t debug_time_ms_show(struct device *dev,
+ 			struct device_attribute *attr, char *buf)
+ {
+@@ -283,7 +305,7 @@
+ 	mutex_unlock(&pd->lock);
+ }
+ 
+-static void sys_pm_vx_send_msg(struct vx_platform_data *pd)
++static noinline void sys_pm_vx_send_msg(struct vx_platform_data *pd)
+ {
+ 	int ret = 0;
+ 	char buf[MAX_QMP_MSG_SIZE] = {};
+@@ -570,20 +592,12 @@
+ }
+ 
+ static const struct of_device_id drv_match_table[] = {
+-	{ .compatible = "qcom,sys-pm-waipio",
+-	  .data = drv_names_waipio },
+-	{ .compatible = "qcom,sys-pm-kalama",
+-	  .data = drv_names_kalama },
+-	{ .compatible = "qcom,sys-pm-pineapple",
+-	  .data = drv_names_pineapple },
+-	{ .compatible = "qcom,sys-pm-sun",
+-	  .data = drv_names_sun },
+-	{ .compatible = "qcom,sys-pm-tuna",
+-	  .data = drv_names_tuna },
+-	{ .compatible = "qcom,sys-pm-kera",
+-	  .data = drv_names_kera },
+-	{ .compatible = "qcom,sys-pm-sdxkova",
+-	  .data = drv_names_sdxkova },
++	{ .compatible = "qcom,sys-pm-kalama", .data = drv_names_kalama },
++	{ .compatible = "qcom,sys-pm-pineapple", .data = drv_names_pineapple },
++	{ .compatible = "qcom,sys-pm-sun", .data = drv_names_sun },
++	{ .compatible = "qcom,sys-pm-canoe", .data = drv_names_canoe },
++	{ .compatible = "qcom,sys-pm-vienna", .data = drv_names_vienna },
++	{ .compatible = "qcom,sys-pm-alor", .data = drv_names_alor },
+ 	{ }
+ };
+ 
+@@ -677,7 +691,7 @@
+ 	return ret;
+ }
+ 
+-static int vx_remove(struct platform_device *pdev)
++static void vx_remove(struct platform_device *pdev)
+ {
+ 	struct vx_platform_data *pd = platform_get_drvdata(pdev);
+ 
+@@ -688,7 +702,6 @@
+ 	qmp_put(pd->qmp);
+ 	subsystem_sleep_debug_enable(false);
+ 
+-	return 0;
+ }
+ 
+ static int vx_suspend(struct device *dev)

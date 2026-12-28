@@ -628,3 +628,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs. Provedores pendentes / Provider review pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
 
 **Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
+
+**Sys PM VX offline / Sys PM VX offline.** `sys_pm_vx`: 22/22 funções / functions, 42/42 CRCs. Provedor QMP pendente / QMP provider pending. [Auditoria / Audit](docs/sys-pm-vx-reconstruction.md).

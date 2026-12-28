@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `sys_pm_vx` | 🟠 ABI pendente, 22/22 funções, 42/42 CRCs, 2/2 exportações / ABI review | [Fontes](../references/nx809j-sys-pm-vx/SOURCE.md) · [Código](../drivers/sys_pm_vx/) | [Auditoria](sys-pm-vx-reconstruction.md) · [Provedores](../validation/sys-pm-vx-provider-abi.json) |
 | `qcom_sysmon` | 🟡 Offline, 21/21 funções, 50/50 CRCs, 4/4 exportações / exports | [Fontes](../references/nx809j-qcom-sysmon/SOURCE.md) · [Código](../drivers/qcom_sysmon/) | [Auditoria](qcom-sysmon-reconstruction.md) · [Provedores](../validation/qcom-sysmon-provider-abi.json) |
 | `eud` | 🟠 ABI pendente, 27/27 funções, 60/60 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/eud/) | [Auditoria](../validation/eud-candidate.json) |
 | `lt9611uxc` | 🟡 Offline, 39/39 funções, 97/97 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/lt9611uxc/) | [Auditoria](../validation/lt9611uxc-candidate.json) |
