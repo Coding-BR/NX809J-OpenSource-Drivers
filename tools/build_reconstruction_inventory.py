@@ -93,6 +93,8 @@ def main():
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
     offline_reviews = {
+        "qcom_glink": ("abi_review", "qcom-glink-offline-review.json",
+            read_json(REF / "nx809j-qcom-glink/sources.json")[0]["source_url"]),
         "bam_dma": ("abi_review", "bam-dma-offline-review.json",
             read_json(REF / "nx809j-bam-dma/sources.json")[0]["source_url"]),
         "bcl_pmic5": ("abi_review", "bcl-pmic5-offline-review.json",

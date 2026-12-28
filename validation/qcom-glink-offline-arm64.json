@@ -1,0 +1,20 @@
+{
+  "stock_sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+  "candidate_sha256": "fa1ddaafcd55da46bd78bef9cf993fe292577d595930951b16322c3346f4a00a",
+  "cases": 10584,
+  "corrected_out_of_bounds_results": 1221,
+  "unexpected_differences": 0,
+  "layout": {
+    "off_qcom_glink_mem_entry_dev": 0,
+    "off_qcom_glink_mem_entry_va": 8,
+    "off_qcom_glink_mem_entry_dma": 16,
+    "off_qcom_glink_mem_entry_len": 24,
+    "off_qcom_glink_mem_entry_da": 32,
+    "off_qcom_glink_mem_entry_node": 40,
+    "size_qcom_glink_mem_entry": 56
+  },
+  "limitations": [
+    "DMA synchronization and spinlocks are mocked",
+    "Mapping lifetime and concurrent access are untested"
+  ]
+}

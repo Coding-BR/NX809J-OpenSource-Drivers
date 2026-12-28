@@ -1,0 +1,36 @@
+{
+  "status": "OFFLINE_SCOPED_REVIEW_REQUIRED",
+  "stock_sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+  "candidate_sha256": "fa1ddaafcd55da46bd78bef9cf993fe292577d595930951b16322c3346f4a00a",
+  "source_sha256": "3bae0298ff1fcd041fd66b10943ba4a357187781c172bbef38b4d7c411d4724b",
+  "upstream_sha256": "c638a1f1addd7e5893bc50fe768ca1cbc8ad615657a462bf617a3cc33b346101",
+  "clean_build_sha256": [
+    "fa1ddaafcd55da46bd78bef9cf993fe292577d595930951b16322c3346f4a00a",
+    "fa1ddaafcd55da46bd78bef9cf993fe292577d595930951b16322c3346f4a00a",
+    "fa1ddaafcd55da46bd78bef9cf993fe292577d595930951b16322c3346f4a00a"
+  ],
+  "raw_function_matches": 49,
+  "stock_functions": 50,
+  "changed_functions": [
+    "qcom_glink_prepare_da_for_cpu"
+  ],
+  "import_crc_matches": 81,
+  "stock_imports": 81,
+  "export_crc_matches": 16,
+  "stock_exports": 16,
+  "normalized_runtime_match": false,
+  "bug_table_match_ignoring_lines": true,
+  "arm64_cases": 10584,
+  "corrected_out_of_bounds_results": 1221,
+  "unexpected_emulation_differences": 0,
+  "host_boundary_checks": 3362,
+  "signed": false,
+  "installed": false,
+  "hardware_validated": false,
+  "limitations": [
+    "DMA synchronization and spinlocks are mocked",
+    "Mapping lifetime and concurrent access are untested",
+    "IPC provider binary and live CRCs unavailable",
+    "BTF unavailable without vmlinux"
+  ]
+}

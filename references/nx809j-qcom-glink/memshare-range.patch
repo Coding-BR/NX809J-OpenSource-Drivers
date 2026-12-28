@@ -1,0 +1,18 @@
+--- a/drivers/qcom_glink/qcom_glink_memshare.c
++++ b/drivers/qcom_glink/qcom_glink_memshare.c
+@@ -75 +75 @@
+-		int offset = da - mem->da;
++		u64 offset;
+@@ -77 +77 @@
+-		if (!mem->va)
++		if (!mem->va || da < mem->da)
+@@ -80 +80,2 @@
+-		if (offset < 0)
++		offset = da - mem->da;
++		if (offset > mem->len || len > mem->len - (size_t)offset)
+@@ -83,4 +84 @@
+-		if (offset + len > mem->len)
+-			continue;
+-
+-		ptr = mem->va + offset;
++		ptr = mem->va + (size_t)offset;

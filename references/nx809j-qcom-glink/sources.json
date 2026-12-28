@@ -19,9 +19,10 @@
     "path": "drivers/qcom_glink/qcom_glink_memshare.c",
     "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/rpmsg/qcom_glink_memshare.c",
     "source_sha256": "c638a1f1addd7e5893bc50fe768ca1cbc8ad615657a462bf617a3cc33b346101",
-    "local_sha256": "c638a1f1addd7e5893bc50fe768ca1cbc8ad615657a462bf617a3cc33b346101",
+    "local_sha256": "3bae0298ff1fcd041fd66b10943ba4a357187781c172bbef38b4d7c411d4724b",
     "license": "GPL-2.0-only",
-    "change": "None"
+    "change": "Use a 64-bit checked offset and subtraction-based length bounds to prevent truncation and size_t wrap.",
+    "original_local_path": "references/nx809j-qcom-glink/upstream-qcom_glink_memshare.c"
   },
   {
     "path": "drivers/qcom_glink/qcom_glink_ssr.c",
