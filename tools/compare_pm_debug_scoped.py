@@ -14,7 +14,12 @@ NAMES = ("can_glink_output", "can_qrtr_output", "get_uid_from_state", "skb_heade
          "zte_pm_debug_probe", "zte_pm_debug_remove", "zte_pm_debug_suspend", "zte_pm_debug_resume",
          "packet_v4_in_filter", "packet_v4_out_filter", "packet_v6_in_filter", "packet_v6_out_filter",
          "pm_modem_sleep_time_show", "pm_modem_awake_time_show", "pm_modem_sleep_or_awake_show",
-         "pm_modem_phys_link_time_show", "clk_debug_suspend_trace_probe", "can_print_packet")
+         "pm_modem_phys_link_time_show", "clk_debug_suspend_trace_probe", "can_print_packet",
+         "zsw_pm_record_suspend_stats", "zsw_pm_record_resume_stats",
+         "pm_subsystems_resume_suspend", "pm_subsystems_init", "param_set_sleep_zswscnoff_state",
+         "zsw_pm_resume_calculate_wakepercent", "notify_tcp_param_change",
+         "zte_pm_debug_vendor_init", "init_module", "cleanup_module",
+         "record_sleep_awake_time_vendor", "packet_v4_filter", "packet_v6_filter")
 
 
 def inspect(path):
@@ -41,11 +46,12 @@ def main():
     a = p.parse_args()
     stock, candidate = inspect(a.stock), inspect(a.candidate)
     print(json.dumps({"stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
-                      "object_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
-                      "scope": "24 helpers only, raw bytes before relocation",
+                      "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
+                      "scope": "37 function symbols only, raw bytes before relocation",
                       "raw_identical": [n for n in NAMES if stock[n] == candidate[n]],
                       "stock": stock, "candidate": candidate,
-                      "loadable_driver": False}, indent=2))
+                      "loadability_verified": False,
+                      "candidate_is_linked_module": a.candidate.suffix == ".ko"}, indent=2))
 
 
 if __name__ == "__main__":
