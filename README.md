@@ -630,3 +630,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
 
 **Sys PM VX offline / Sys PM VX offline.** `sys_pm_vx`: 22/22 funções / functions, 42/42 CRCs. Provedor QMP pendente / QMP provider pending. [Auditoria / Audit](docs/sys-pm-vx-reconstruction.md).
+
+**PMIC GLINK debug offline / PMIC GLINK debug offline.** `pmic-glink-debug`: 12/12 funções / functions, 28/28 CRCs. [Auditoria / Audit](docs/pmic-glink-debug-reconstruction.md).

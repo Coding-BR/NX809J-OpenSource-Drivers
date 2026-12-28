@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 136 |
+| 🟡 Comparação offline aprovada / offline match | 137 |
 | 🟠 ABI pendente / ABI review | 26 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 20 |
+| 🟠 Build exploratório divergente / exploratory build differs | 19 |
 | 🔴 Build exploratório falhou / exploratory build failed | 31 |
 | 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
@@ -167,7 +167,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
 | `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `pmic-glink-debug.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `pmic-glink-debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pmic-glink-debug-candidate.json) |
 | `q6_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-dlkm-candidate.json) |
 | `q6_notifier_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6_notifier_dlkm-candidate.json) |
 | `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
