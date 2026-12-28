@@ -44,6 +44,9 @@ class Module:
             def address(sym):
                 idx = sym["st_shndx"]
                 if idx == "SHN_UNDEF":
+                    external_data = getattr(self, "external_data", {})
+                    if sym.name in external_data:
+                        return external_data[sym.name]
                     if sym.name not in self.externals:
                         addr = STUB + 16 * len(self.externals)
                         self.externals[sym.name] = addr

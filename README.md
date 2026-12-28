@@ -34,7 +34,7 @@
 
 **st54jnfc parcial.** [14.808 cenários simulados](docs/st54jnfc-review.md) coincidiram e 54 CRCs compartilhados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
 
-**st54jese parcial.** [4.608 casos de alimentação, 938 de mensagens SPI e 3.360 de despacho ioctl](docs/st54jese-review.md) coincidiram em emulação. 49/49 CRCs conferem. Mais 64 cenários de abertura e fechamento verificados. Registro, remoção real e hardware pendentes. Nada foi instalado. / Partial, with real lifecycle and hardware unverified.
+**st54jese parcial.** [4.608 casos de alimentação, 938 de mensagens SPI e 3.360 de despacho ioctl](docs/st54jese-review.md) coincidiram em emulação. 49/49 CRCs conferem. Mais 64 cenários de abertura e fechamento e 10.240 de registro e remoção simulados passaram. Erros de GPIO, remoção real e hardware pendentes. Nada foi instalado. / Partial, with real lifecycle and hardware unverified.
 
 **soc_fan parcial.** [3.072 cenários de controle, 228 de inicialização e uma remoção ativa](docs/soc-fan-review.md) foram testados. 41/41 CRCs e 12/12 prefixos KCFI coincidem. Há diferenças deliberadas de limpeza. Hardware pendente. Nada foi instalado. / Partial, with hardware unverified.
 

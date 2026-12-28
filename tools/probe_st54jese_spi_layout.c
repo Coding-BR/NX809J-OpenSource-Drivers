@@ -7,7 +7,10 @@
 #define OFF(t, f) const unsigned long off_##t##_##f = offsetof(struct t, f)
 OFF(file, private_data);
 OFF(inode, i_rdev);
+OFF(device, driver_data);
 OFF(spi_device, dev);
+OFF(spi_device, cs_setup);
+OFF(spi_delay, unit);
 OFF(spi_device, mode);
 OFF(spi_device, bits_per_word);
 OFF(spi_device, max_speed_hz);
