@@ -82,6 +82,8 @@ def main():
                           and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 11 simulated IPCLITE message and host selection checks",
+        "PASS: 21 simulated RMNET control lifecycle checks",
         "PASS: 6 simulated GENI UART transmit checks",
         "PASS: 6 simulated Bluetooth codec state checks",
         "PASS: 12 simulated Bluetooth SoundWire codec checks",

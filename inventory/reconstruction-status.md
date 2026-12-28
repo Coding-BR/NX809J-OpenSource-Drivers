@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
-| 🟡 Comparação offline aprovada / offline match | 67 |
-| 🟠 ABI pendente / ABI review | 59 |
+| 🟡 Comparação offline aprovada / offline match | 68 |
+| 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 7 |
+| 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 15 |
-| 🔎 Pista de fonte / source lead | 30 |
-| ⚪ Sem pista neste índice / no lead in this index | 15 |
+| 🔎 Pista de fonte / source lead | 29 |
+| ⚪ Sem pista neste índice / no lead in this index | 13 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -104,7 +104,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-candidate.json) |
 | `ipclite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `ipclite_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `ipclite_test.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-test-candidate.json) |
 | `leds-qcom-flash.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qcom-flash-candidate.json) |
 | `leds-qcom-lpg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `leds-qpnp-vibrator-ldo.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
@@ -138,7 +138,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_ext_display.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_geni_serial.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-geni-serial-candidate.json) |
 | `msm_hfi_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `msm_hw_fence.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_hw_fence.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/msm-hw-fence-partial-trial.json) |
 | `msm_kgsl.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_memshare.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `msm_performance.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-performance-candidate.json) |
@@ -241,7 +241,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `repeater.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_aps.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_aps-candidate.json) |
 | `rmnet_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet-core-candidate.json) |
-| `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `rmnet_ctl.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rmnet-ctl-candidate.json) |
 | `rmnet_mem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_offload.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_perf.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

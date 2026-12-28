@@ -86,6 +86,12 @@ def collect(path):
         return result
 
 
+def has_nobits_bss(path):
+    with open(path, "rb") as handle:
+        section = ELFFile(handle).get_section_by_name(".bss")
+        return section is None or section["sh_type"] == "SHT_NOBITS"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "anonymous-rodata-map"):
@@ -100,9 +106,10 @@ def main():
     checks["named_rodata"] = compare_named_objects(
         args.stock, args.candidate, ".rodata", anonymous_rodata=mapping)["match"]
     checks["named_bss"] = compare_named_objects(args.stock, args.candidate, ".bss")["match"]
+    checks["bss_nobits"] = has_nobits_bss(args.stock) and has_nobits_bss(args.candidate)
     checks["allocation_tags"] = compare_codetag_lines(args.stock, args.candidate)["match"]
     contents = compare_contents(args.stock, args.candidate)
-    permitted = {".text", ".init.text", ".exit.text", ".rodata", ".rodata.str1.1", ".init.eh_frame"}
+    permitted = {".text", ".init.text", ".exit.text", ".rodata", ".rodata.str1.1", ".init.eh_frame", ".bss"}
     checks.update({"content_" + k: v for k, v in contents.items() if k not in permitted})
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     report = {"match": all(checks.values()), "stock_sha256": sha(args.stock),
