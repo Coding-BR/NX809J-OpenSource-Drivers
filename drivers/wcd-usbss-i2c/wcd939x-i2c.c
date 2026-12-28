@@ -36,12 +36,8 @@
 #define NUM_RCO_MISC2_READ 10
 #define MIN_SURGE_TIMER_PERIOD_SEC 3
 #define MAX_SURGE_TIMER_PERIOD_SEC 20
-#if 0 //OPLUS_BUG_COMPATIBILITY
-/* increase retry time to 300ms */
+/* Stock retries runtime resume up to eight times. */
 #define PM_RUNTIME_RESUME_CNT 8
-#else /* OPLUS_BUG_COMPATIBILITY */
-#define PM_RUNTIME_RESUME_CNT 60
-#endif /* OPLUS_BUG_COMPATIBILITY */
 #define PM_RUNTIME_RESUME_WAIT_MIN_US  5000
 
 //#ifdef OPLUS_BUG_COMPATIBILITY
@@ -879,12 +875,6 @@ static int wcd_usbss_mux_set(struct typec_mux_dev *mux,
 	else
 		acc = TYPEC_ACCESSORY_NONE;
 
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Modify for log */
-	dev_info(priv->dev, "%s: USB change event received, supply mode %d, usbc mode %d, expected %d\n",
-			__func__, acc, priv->usbc_mode.counter,
-			TYPEC_ACCESSORY_AUDIO);
-//#endif /* OPLUS_ARCH_EXTENDS */
 
 	if (acc == TYPEC_ACCESSORY_DEBUG)
 		return 0;
@@ -1073,18 +1063,11 @@ static void wcd_usbss_pd_pu_enable(void)
 	regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_DP_BIAS, 0x01, 0x01);
 	regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_DN_BIAS, 0x01, 0x01);
 
-#ifndef OPLUS_USB_SBU_COMPLIANCE
-/* Modify for type-c Certification */
 	if (!wcd_usbss_ctxt_->usb_sbu_compliance) {
-		/* Enable SBU1/2 2K PLDN */
+		/* Enable SBU1/2 2K pull-downs when compliance mode is disabled. */
 		regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
 		regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
 	}
-#else /* OPLUS_USB_SBU_COMPLIANCE */
-	/* Enable SBU1/2 2K PLDN */
-	regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
-	regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
 }
 
 /* to use with DPDM switch selection */
@@ -1360,14 +1343,7 @@ int wcd_usbss_switch_update(enum wcd_usbss_cable_types ctype,
 		switch (ctype) {
 		case WCD_USBSS_USB:
 			wcd_usbss_dpdm_switch_update(true, true);
-#ifdef OPLUS_USB_SBU_COMPLIANCE
-/* Add for type-c Certification */
-			if (wcd_usbss_ctxt_->usb_sbu_compliance) {
-				/* Disable SBU1/2 2K PLDN */
-				regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x00);
-				regmap_update_bits(wcd_usbss_ctxt_->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x00);
-			}
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
+
 			break;
 		case WCD_USBSS_AATC:
 			/* Update power mode to mode 1 for AATC */
@@ -1718,18 +1694,11 @@ static int wcd_usbss_sdam_handle_events_locked(int req_state)
 		regmap_update_bits(priv->regmap, WCD_USBSS_DP_BIAS, 0x01, 0x01);
 		regmap_update_bits(priv->regmap, WCD_USBSS_DN_BIAS, 0x01, 0x01);
 
-#ifndef OPLUS_USB_SBU_COMPLIANCE
-/* Modify for type-c Certification */
 		if (!wcd_usbss_ctxt_->usb_sbu_compliance) {
 			/* Enable SBU1/2 2K PLDN */
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
 		}
-#else /* OPLUS_USB_SBU_COMPLIANCE */
-		/* Enable SBU1/2 2K PLDN */
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
 		/* Disconnect D+/D- switch */
 		wcd_usbss_dpdm_switch_update_from_handler(false, false);
 
@@ -1759,18 +1728,11 @@ static int wcd_usbss_sdam_handle_events_locked(int req_state)
 		/* Disable D+/D- 1M & 400K PLDN */
 		regmap_update_bits(priv->regmap, WCD_USBSS_BIAS_TOP, 0x20, 0x20);
 
-#ifndef OPLUS_USB_SBU_COMPLIANCE
-/* Modify for type-c Certification */
 		if (!wcd_usbss_ctxt_->usb_sbu_compliance) {
 			/* Disable SBU1/2 2K PLDN */
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x00);
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x00);
 		}
-#else /* OPLUS_USB_SBU_COMPLIANCE */
-		/* Disable SBU1/2 2K PLDN */
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x00);
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x00);
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
 		/* USB Mode : Connect D+/D- switch */
 		wcd_usbss_dpdm_switch_connect(priv, true);
 
@@ -1785,18 +1747,11 @@ static int wcd_usbss_sdam_handle_events_locked(int req_state)
 		regmap_update_bits(priv->regmap, WCD_USBSS_DP_BIAS, 0x01, 0x01);
 		regmap_update_bits(priv->regmap, WCD_USBSS_DN_BIAS, 0x01, 0x01);
 
-#ifndef OPLUS_USB_SBU_COMPLIANCE
-/* Modify for type-c Certification */
 		if (!wcd_usbss_ctxt_->usb_sbu_compliance) {
 			/* Enable SBU1/2 2K PLDN */
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
 			regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
 		}
-#else /* OPLUS_USB_SBU_COMPLIANCE */
-		/* Enable SBU1/2 2K PLDN */
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x01);
-		regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x01);
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
 
 		/* Connect D+/D- switch */
 		wcd_usbss_dpdm_switch_connect(priv, true);
@@ -2212,17 +2167,10 @@ static int wcd_usbss_pm_resume(struct device *dev)
 
 	mutex_lock(&wcd_usbss_ctxt_->switch_update_lock);
 	if (wcd_usbss_ctxt_->defer_writes) {
-//#ifdef OPLUS_ARCH_EXTENDS
-		dev_info(wcd_usbss_ctxt_->dev, "wcd defer writes in progress");
-//#endif /* OPLUS_ARCH_EXTENDS */
 		rc = wcd_usbss_sdam_handle_events_locked(wcd_usbss_ctxt_->req_state);
 		wcd_usbss_ctxt_->defer_writes = false;
 		if (rc == 0) {
 			wcd_usbss_ctxt_->wcd_standby_status = wcd_usbss_ctxt_->req_state;
-//#ifdef OPLUS_ARCH_EXTENDS
-			dev_info(wcd_usbss_ctxt_->dev, "wcd state transition to %s complete\n",
-					status_to_str(wcd_usbss_ctxt_->wcd_standby_status));
-//#endif /* OPLUS_ARCH_EXTENDS */
 		}
 	}
 	wcd_usbss_ctxt_->suspended = false;
