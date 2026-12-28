@@ -41,6 +41,7 @@ struct zte_reboot_ext_data {
 	struct nvmem_cell *zlog_w_cell;   // 136
 	struct nvmem_cell *zlog_p_cell;   // 144
 	struct nvmem_cell *zlog_panic_ext_cell; // 152
+	bool panic_hook_registered;
 };
 
 /* Globals matching ROM binary */
@@ -327,7 +328,7 @@ static struct kretprobe panic_probe = {
 	},
 };
 
-static noinline void register_panic_hook(struct platform_device *pdev)
+static noinline int register_panic_hook(struct platform_device *pdev)
 {
 	int ret = register_kretprobe(&panic_probe);
 
@@ -335,6 +336,7 @@ static noinline void register_panic_hook(struct platform_device *pdev)
 		dev_err(&pdev->dev, "ztedbg failed to register p_hook: %d\n", ret);
 	else
 		dev_info(&pdev->dev, "ztedbg register p_hook\n");
+	return ret;
 }
 
 static int zte_reboot_ext_panic(struct notifier_block *nb, unsigned long action, void *data)
@@ -471,7 +473,7 @@ static int zte_reboot_ext_probe(struct platform_device *pdev)
 	/* Recover previous boot reason and save default configs */
 	save_panic_buf_data_to_nvmem(data);
 
-	register_panic_hook(pdev);
+	data->panic_hook_registered = !register_panic_hook(pdev);
 
 	/* Register notifier block */
 	data->panic_nb.notifier_call = zte_reboot_ext_panic;
@@ -487,7 +489,8 @@ static void zte_reboot_ext_remove(struct platform_device *pdev)
 	struct zte_reboot_ext_data *data = platform_get_drvdata(pdev);
 
 	atomic_notifier_chain_unregister(&panic_notifier_list, &data->panic_nb);
-	unregister_kretprobe(&panic_probe);
+	if (data->panic_hook_registered)
+		unregister_kretprobe(&panic_probe);
 	pr_info("ztedbg unregister p_hook");
 }
 

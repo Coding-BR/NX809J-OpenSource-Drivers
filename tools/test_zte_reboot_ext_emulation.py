@@ -18,7 +18,8 @@ MASK = (1 << 64) - 1
 
 
 class Module:
-    def __init__(self, path):
+    def __init__(self, path, private_size):
+        self.private_size = private_size
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.externals, self.names, self.symbols = {}, {}, {}
         for addr, size in ((STUB, 0x10000), (MEM, 0x10000),
@@ -105,12 +106,11 @@ class Module:
         raise AssertionError("Unterminated test string")
 
     def log_arguments(self, fmt, first_register):
-        # Compare typed arguments of the driver's own messages. The panic format
-        # can contain arbitrary caller-supplied conversions and is left opaque.
-        if b"ztedbg panic_hook:" in fmt:
-            return ()
-        conversions = re.findall(rb"%(?:%|zu|[dxs])", fmt)
-        if b"%" in re.sub(rb"%(?:%|zu|[dxs])", b"", fmt):
+        # The test corpus uses a bounded set of conversions. Compare the
+        # arguments actually forwarded to printk, including caller formats.
+        pattern = rb"%(?:%|zu|0?[0-9]*[dxsip])"
+        conversions = re.findall(pattern, fmt)
+        if b"%" in re.sub(pattern, b"", fmt):
             raise AssertionError(f"Unsupported driver log format {fmt!r}")
         values = []
         register = first_register
@@ -123,12 +123,15 @@ class Module:
                 sp = self.uc.reg_read(arm.UC_ARM64_REG_SP)
                 value, = struct.unpack("<Q", self.uc.mem_read(sp + 8 * (register - 8), 8))
             register += 1
-            if conversion == b"%s":
+            if conversion.endswith(b"s"):
                 values.append(self.string(value) if value else None)
-            elif conversion == b"%zu":
+            elif conversion in (b"%zu", b"%p"):
                 values.append(value)
             else:
-                values.append(value & 0xffffffff)
+                value &= 0xffffffff
+                if conversion.endswith((b"d", b"i")) and value & 0x80000000:
+                    value -= 1 << 32
+                values.append(value)
         return tuple(values)
 
     def service(self, uc, pc, size, ctx):
@@ -170,7 +173,8 @@ class Module:
             self.writes.append((a, bytes(uc.mem_read(b, c))))
             result = c
         elif name == "devm_kmalloc":
-            self.calls.append((name, b))
+            assert b == self.private_size, (b, self.private_size)
+            self.calls.append((name, "private_data"))
             result = 0 if self.options.get("alloc_fail") else MEM + 0x4000
             if result:
                 self.put(result, bytes(b))
@@ -247,9 +251,12 @@ class Module:
         regs = [MEM + 0x1000 if fmt is not None else 0]
         for i, value in enumerate(strings):
             addr = MEM + 0x2000 + i * 0x200
-            if value is not None:
-                self.put(addr, value + b"\0")
-            regs.append(addr if value is not None else 0)
+            if isinstance(value, int):
+                regs.append(value & MASK)
+            else:
+                if value is not None:
+                    self.put(addr, value + b"\0")
+                regs.append(addr if value is not None else 0)
         regs += [42] * (8 - len(regs))
         self.put(MEM + 0x800, struct.pack("<8Q", *regs))
         for _ in range(repeat):
@@ -295,9 +302,9 @@ class Module:
         bound = struct.unpack("<Q", self.uc.mem_read(MEM + 0x90a8, 8))[0] != 0
         return result, read, bound, self.calls.copy(), self.writes.copy(), self.logs[:]
 
-    def lifecycle_case(self, modes, panic_byte):
+    def lifecycle_case(self, modes, panic_byte, probe_error=0):
         self.reset()
-        self.options = {"cell_modes": modes, "ss_panic": panic_byte}
+        self.options = {"cell_modes": modes, "ss_panic": panic_byte, "probe_error": probe_error}
         result = self.invoke("zte_reboot_ext_probe", MEM + 0x9000) & 0xffffffff
         assert result == 0
         data, = struct.unpack("<Q", self.uc.mem_read(MEM + 0x90a8, 8))
@@ -313,7 +320,7 @@ def main():
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
     a = p.parse_args()
-    modules = [Module(a.stock), Module(a.candidate)]
+    modules = [Module(a.stock, 160), Module(a.candidate, 168)]
     counts = {}
     formats = (None, b"", b"plain", b"%s", b"%d %s", b"%s %s", b"%% %s",
                b"%08x %s", b"%*s", b"%p", b"%s %*d", b"%d%d%d%d",
@@ -330,6 +337,21 @@ def main():
         values = [m.panic_case(fmt, registers, 1) for m in modules]
         assert values[0] == values[1], ("panic_argument", index, value, values)
         counts["panic_argument_position"] = counts.get("panic_argument_position", 0) + 1
+    # Distinct scalar values and strings expose swapped or omitted printk
+    # arguments. Formats with more than three conversions take the fallback.
+    forwarded = (
+        (b"%d", [-1]), (b"%08x", [0xdeadbeef]),
+        (b"%d %d", [-123, 0x7fffffff]),
+        (b"%p %d", [0x12345678, -123]),
+        (b"%d %x %s", [0xffffffff, 0xdeadbeef, b"detail"]),
+        (b"%s %x %d", [b"detail", 0x87654321, 0]),
+        (b"%% %s", [b"detail"]),
+        (b"%s %d %x %d", [b"detail", 1, 2, 3]),
+    )
+    for fmt, registers in forwarded:
+        values = [m.panic_case(fmt, registers, 1) for m in modules]
+        assert values[0] == values[1], ("panic_printk_arguments", fmt, values)
+        counts["panic_printk_arguments"] = counts.get("panic_printk_arguments", 0) + 1
     for first, fmt, offset, length in itertools.product(
             (None, b"", b"x", b"hello"), (None, b"", b"fmt", b"long format"),
             (0, 3, 15), (0, 1, 4, 12, 32)):
@@ -359,14 +381,23 @@ def main():
         values = [m.lifecycle_case(modes, panic_byte) for m in modules]
         assert values[0] == values[1], ("lifecycle", modes, panic_byte, values)
         counts["probe_panic_remove"] = counts.get("probe_panic_remove", 0) + 1
+    # Stock unregisters even after a failed kretprobe registration. The
+    # candidate tracks registration and avoids unregistering an inactive probe.
+    for error in (-1, -12, -22, -16):
+        stock_result, candidate_result = [m.lifecycle_case(("ok",) * 4, 0x5a, error) for m in modules]
+        assert stock_result[:2] == candidate_result[:2] and stock_result[3:] == candidate_result[3:], ("probe_failure_state", error)
+        assert stock_result[2][-1] == ("unregister_kretprobe",)
+        assert candidate_result[2] == stock_result[2][:-1], ("probe_failure_cleanup", error, stock_result[2], candidate_result[2])
+        counts["failed_kretprobe_cleanup_difference"] = counts.get("failed_kretprobe_cleanup_difference", 0) + 1
     print(json.dumps({"scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
                       "checks": ["buffer contents and copy/zeroing calls",
-                                 "log format strings, typed driver log arguments and call order",
+                                 "log format strings, typed arguments for the test corpus and call order",
                                  "NVMEM writes and probe, panic notifier and removal decisions"],
                       "stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
-                      "limitations": ["Caller-supplied panic format arguments are not rendered or compared",
+                      "limitations": ["Selected caller format arguments are compared without kernel printf rendering",
+                                      "Candidate skips unregistering a failed kretprobe registration",
                                       "No actual panic, NVMEM or kernel execution"]},
                      indent=2))
 

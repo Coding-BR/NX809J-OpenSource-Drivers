@@ -2,23 +2,26 @@
   "scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
   "checks": [
     "buffer contents and copy/zeroing calls",
-    "log format strings, typed driver log arguments and call order",
+    "log format strings, typed arguments for the test corpus and call order",
     "NVMEM writes and probe, panic notifier and removal decisions"
   ],
   "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
-  "candidate_sha256": "f8724b76a962aba68020d6019b377946661a83abb21d737532c0ab4e99fd75ca",
+  "candidate_sha256": "89332c5a7ce652c423148c10b379d552e8d5d4736173d9601d5143fe8d9fddfd",
   "passed": {
     "panic_entry": 128,
     "panic_argument_position": 14,
+    "panic_printk_arguments": 8,
     "fill": 240,
     "count": 3112,
     "nvmem_write_decisions": 162,
     "probe": 17,
-    "probe_panic_remove": 768
+    "probe_panic_remove": 768,
+    "failed_kretprobe_cleanup_difference": 4
   },
-  "total": 4441,
+  "total": 4453,
   "limitations": [
-    "Caller-supplied panic format arguments are not rendered or compared",
+    "Selected caller format arguments are compared without kernel printf rendering",
+    "Candidate skips unregistering a failed kretprobe registration",
     "No actual panic, NVMEM or kernel execution"
   ]
 }

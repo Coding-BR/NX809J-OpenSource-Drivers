@@ -194,6 +194,10 @@ static void test_probe_remove_lifecycle(void)
 	EXPECT(fake.notifier_register_calls == 1);
 	zte_reboot_ext_remove(&pdev);
 	EXPECT(fake.notifier_unregister_calls == 1 && fake.unregister_probe_calls == 1);
+	reset_fake(); fake.register_probe_result = -EINVAL;
+	EXPECT(zte_reboot_ext_probe(&pdev) == 0);
+	zte_reboot_ext_remove(&pdev);
+	EXPECT(fake.notifier_unregister_calls == 1 && fake.unregister_probe_calls == 0);
 	reset_fake(); EXPECT(init_module() == 0 && fake.driver_register_calls == 1);
 	EXPECT(!strcmp(fake.driver->driver.name, "zte-reboot-ext"));
 	cleanup_module(); EXPECT(fake.driver_unregister_calls == 1);
