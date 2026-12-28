@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](bam_dma-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline em revisão.** A base OnePlus correspondeu anteriormente em 33/33 funções. Na revisão atual, cinco chamadas de gerenciamento de energia foram alteradas para liberar a referência quando a retomada falha. A documentação do Linux explica a diferença. O candidato atual mantém 82/82 CRCs de importação e as dependências declaradas, mas apenas 15/33 funções têm bytes idênticos na comparação bruta. A comparação normalizada do módulo diverge. A versão anterior assinada permanece registrada separadamente.
@@ -29,3 +31,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_bam_dma.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools, Unicorn e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools, Unicorn and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-bam_dma-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
