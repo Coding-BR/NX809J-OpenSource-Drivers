@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 61 |
+| 🟠 ABI pendente / ABI review | 62 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 9 |
-| 🔴 Build exploratório falhou / exploratory build failed | 13 |
+| 🔴 Build exploratório falhou / exploratory build failed | 12 |
 | 🔎 Pista de fonte / source lead | 24 |
 | ⚪ Sem pista neste índice / no lead in this index | 12 |
 
@@ -129,7 +129,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `mhi_dev_satellite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mhi_dev_uci.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `microdump_collector.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `mpam.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `mpam.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/mpam-driver-candidate.json) |
 | `mpam_msc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mpam-msc-candidate.json) |
 | `mpam_msc_slc.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/mpam-msc-slc-candidate.json) |
 | `msm-eva.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
