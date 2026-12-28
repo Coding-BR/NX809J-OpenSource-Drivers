@@ -702,3 +702,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **BAM DMA offline.** 33/33 funções / functions, 82/82 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
 
 **QMP combo offline.** phy-qcom-qmp-combo: 39/39 funções / functions, 61/61 CRCs. [Auditoria / Audit](docs/phy-qcom-qmp-combo-reconstruction.md).
+
+**CoreSight CTI offline.** 90/90 símbolos de função / function symbols, 84/84 CRCs. [Auditoria / Audit](docs/coresight-cti-reconstruction.md).

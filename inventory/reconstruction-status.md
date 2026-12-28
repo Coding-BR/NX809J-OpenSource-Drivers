@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 148 |
+| 🟡 Comparação offline aprovada / offline match | 149 |
 | 🟠 ABI pendente / ABI review | 51 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 9 |
+| 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 18 |
@@ -48,7 +48,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cnss_prealloc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_prealloc-candidate.json) |
 | `cnss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_utils-candidate.json) |
 | `coresight-csr.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-csr-candidate.json) |
-| `coresight-cti.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-cti.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-cti-candidate.json) |
 | `coresight-dummy.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-dummy-candidate.json) |
 | `coresight-funnel.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-funnel-candidate.json) |
 | `coresight-qmi.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-qmi-candidate.json) |

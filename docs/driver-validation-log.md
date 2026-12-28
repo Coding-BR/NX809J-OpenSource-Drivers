@@ -210,6 +210,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-qcom-qmp-combo` | 🟡 Offline, 39/39 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Auditoria / Audit](phy-qcom-qmp-combo-reconstruction.md) |
 
+| `coresight-cti` | 🟡 Offline, 90/90 símbolos de função / function symbols, 84/84 CRCs | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Auditoria / Audit](coresight-cti-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
