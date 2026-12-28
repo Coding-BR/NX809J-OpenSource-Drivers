@@ -1,0 +1,25 @@
+{
+  "stock_sha256": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+  "candidate_sha256": "d3ba4b3aff5a0a84bcd37762d69d35174632a00b7d7457ba75f813bd13f87b48",
+  "cases": 714,
+  "paths": {
+    "packet": 330,
+    "source": 384
+  },
+  "unexpected_differences": 0,
+  "candidate_kcfi_bad_type_traps": 2,
+  "layout": {
+    "off_stm_data_packet": 40,
+    "off_stm_source_data_src": 8,
+    "off_stm_source_device_link": 928,
+    "off_stm_source_device_output": 952,
+    "off_stm_output_nr_chans": 12,
+    "off_stm_device_pdrv": 1064,
+    "off_stm_device_data": 984,
+    "off_stm_protocol_driver_write": 16
+  },
+  "limitations": [
+    "Packet, protocol callbacks and SRCU are mocked",
+    "Policy setup, concurrent unlink and physical tracing remain untested"
+  ]
+}

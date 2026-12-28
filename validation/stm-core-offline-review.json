@@ -1,0 +1,38 @@
+{
+  "status": "OFFLINE_SCOPED_REVIEW_REQUIRED",
+  "stock_sha256": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+  "candidate_sha256": "d3ba4b3aff5a0a84bcd37762d69d35174632a00b7d7457ba75f813bd13f87b48",
+  "clean_build_sha256": [
+    "d3ba4b3aff5a0a84bcd37762d69d35174632a00b7d7457ba75f813bd13f87b48",
+    "d3ba4b3aff5a0a84bcd37762d69d35174632a00b7d7457ba75f813bd13f87b48"
+  ],
+  "raw_function_matches": 47,
+  "stock_functions": 54,
+  "changed_functions": [
+    "__stm_source_link_drop",
+    "stm_char_write",
+    "stm_data_write",
+    "stm_source_link_show",
+    "stm_source_link_store",
+    "stm_source_unregister_device",
+    "stm_source_write"
+  ],
+  "import_crc_matches": 72,
+  "stock_imports": 72,
+  "export_crc_matches": 9,
+  "stock_exports": 9,
+  "normalized_runtime_match": false,
+  "arm64_cases": 714,
+  "candidate_kcfi_bad_type_traps": 2,
+  "unexpected_emulation_differences": 0,
+  "signed": false,
+  "installed": false,
+  "hardware_validated": false,
+  "limitations": [
+    "Packet, protocol callbacks and SRCU are mocked",
+    "Policy setup, concurrent unlink and physical tracing remain untested",
+    "KCFI instrumentation differs in selected indirect calls",
+    "BTF unavailable without vmlinux",
+    "Build directory lacks Module.symvers; diagnostic symvers supplied"
+  ]
+}
