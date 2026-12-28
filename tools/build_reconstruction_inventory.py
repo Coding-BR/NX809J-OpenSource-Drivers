@@ -139,6 +139,7 @@ def main():
             "adsp_sleepmon": ("adsp-sleepmon-candidate.json", "adsp-sleepmon-offline-emulation.json"),
             "icnss2": ("icnss2-candidate.json", "icnss2-offline-emulation.json"),
             "pci_msm_drv": ("pci-msm-drv-candidate.json", "pci-msm-drv-offline-emulation.json"),
+            "fp_goodix": ("fp-goodix-candidate.json", "fp-goodix-offline-emulation.json"),
         }
         if key in reviewed_candidates:
             candidate_file, evidence_file = reviewed_candidates[key]

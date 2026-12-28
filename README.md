@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
+
 **pci-msm-drv candidato offline / offline candidate.** [177/177 funções iguais em bytes brutos](docs/pci-msm-drv-review.md), 201/201 CRCs de importação e 16/16 de exportação. PCIe real e integração permanecem pendentes. / Real PCIe and integration remain unverified.
 
 **icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.

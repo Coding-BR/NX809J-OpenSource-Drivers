@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 68 |
+| 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 18 |
-| ⚪ Sem pista neste índice / no lead in this index | 2 |
+| ⚪ Sem pista neste índice / no lead in this index | 1 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -75,7 +75,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `dwc3-msm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `eud.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/eud-candidate.json) |
 | `f_fs_ipc_log.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/f-fs-ipc-log-candidate.json) |
-| `fp_goodix.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `fp_goodix.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/fp-goodix-candidate.json) |
 | `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ftmmod.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/ftmmod-trial.json) |
 | `gh_ctrl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gh-ctrl-candidate.json) |
