@@ -325,9 +325,12 @@ def render(data):
             candidate = ("[Boot e identidade / Boot and identity](../docs/governor-msm-adreno-ro-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/governor-msm-adreno-ro-image-preflight.md)")
+        if name == "smartpa_stat_dlkm":
+            link = "[smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/)"
+            candidate = "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/smartpa-stat-dlkm-image-preflight.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

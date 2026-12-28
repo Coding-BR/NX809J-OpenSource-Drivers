@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Pré-verificação / Image preflight](smartpa-stat-dlkm-image-preflight.md)
+
 ## Português
 
 **Candidato offline.** O módulo de relatório de estado SmartPA apresentou 9/9 entradas de versão, 6/6 funções com bytes iguais e 2/2 exportações. As seções e relocações selecionadas coincidem. A saída de estado foi simulada antes e depois das atualizações dos contadores.
