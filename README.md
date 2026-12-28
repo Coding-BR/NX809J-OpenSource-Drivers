@@ -242,6 +242,8 @@
 
 **qcom_glink_spss Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom_glink_spss-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**qcom_smd Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-smd-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -621,6 +623,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qcom_fdcvs Coding-BR is live.** [Boot and identity verified](docs/qcom-fdcvs-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **qcom_glink_spss Coding-BR is live.** [Boot and identity verified](docs/qcom_glink_spss-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qcom_smd Coding-BR is live.** [Boot and identity verified](docs/qcom-smd-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
