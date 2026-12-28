@@ -187,6 +187,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `debugcc-alor` | 🟠 Offline, 2/2 funções, 12/12 CRCs / with ABI review pending | [Fontes / Sources](../references/nx809j-debugcc-alor/SOURCE.md) · [Código / Code](../drivers/debugcc-alor/) | [Auditoria / Audit](debugcc-alor-reconstruction.md) |
 
+| `slc_perfmon` | 🟠 Offline, 16/16 funções, 43/43 CRCs / ABI review | [Fontes / Sources](../references/nx809j-slc-perfmon/SOURCE.md) · [Código / Code](../drivers/slc_perfmon/) | [Auditoria / Audit](slc-perfmon-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

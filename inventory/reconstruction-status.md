@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 141 |
-| 🟠 ABI pendente / ABI review | 39 |
+| 🟠 ABI pendente / ABI review | 40 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
 | 🔴 Build exploratório falhou / exploratory build failed | 28 |
 | 🔎 Pista de fonte / source lead | 35 |
-| ⚪ Sem pista neste índice / no lead in this index | 21 |
+| ⚪ Sem pista neste índice / no lead in this index | 20 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -253,7 +253,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `sdca_registers_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sdca-registers-dlkm-candidate.json) |
 | `simple_amp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/simple_amp_dlkm-candidate.json) |
 | `slc_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/slc-mpam-candidate.json) |
-| `slc_perfmon.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `slc_perfmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/slc-perfmon-candidate.json) |
 | `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `slimbus.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `smartpa_stat_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
