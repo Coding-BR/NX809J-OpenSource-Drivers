@@ -332,6 +332,10 @@
 
 **wcd9xxx_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wcd9xxx_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**wsa883x_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wsa883x_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wsa884x_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wsa884x_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -801,6 +805,10 @@ python3 lab-app/client.py sample both --seconds 8
 **wcd939x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd939x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **wcd9xxx_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd9xxx_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wsa883x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa883x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**wsa884x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa884x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
