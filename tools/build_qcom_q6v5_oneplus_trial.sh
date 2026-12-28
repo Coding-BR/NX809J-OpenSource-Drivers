@@ -19,7 +19,7 @@ for sym in qcom_smem_get qcom_smem_state_update_bits devm_qcom_smem_state_get; d
 done
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" --exclude "$STOCK" "${args[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 M="$M" \
- KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/drivers/remoteproc -I$M -I$ROOT/drivers/q6v5-pas-reconstructed/include -I$KERNEL_SOURCE -I$ROOT/drivers/zlog_common -DCONFIG_QCOM_SYSMON=1 -DCONFIG_QCOM_AOSS_QMP=1 -Wno-error=macro-redefined" \
+ KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/drivers/remoteproc -fdebug-prefix-map=$M=../soc-repo/drivers/remoteproc -I$M -I$ROOT/drivers/q6v5-pas-reconstructed/include -I$KERNEL_SOURCE -I$ROOT/drivers/zlog_common -DCONFIG_QCOM_SYSMON=1 -DCONFIG_QCOM_AOSS_QMP=1 -Wno-error=macro-redefined" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 candidate="$M/qcom_q6v5.ko"
 set +e
@@ -30,6 +30,7 @@ if [ "$result" -gt 1 ]; then exit "$result"; fi
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$candidate" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/calls.json"
+"$TEST_PYTHON" "$ROOT/tools/test_qcom_q6v5_emulation.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/emulation.json"
 python3 "$ROOT/tools/test_qcom_q6v5_markers.py" | tee "$OUT/host-test.txt"
 python3 "$ROOT/tools/test_qcom_q6v5_interrupts.py" | tee "$OUT/host-irq-test.txt"
 echo "Partial trial only. Inspect all reports before further work."

@@ -1219,7 +1219,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **msm_memshare · Correspondência offline / Offline match.** 16/16 funções / functions, 54/54 CRCs importados / imports. Revisão do provedor SCM pendente / SCM provider review pending. [Auditoria / Audit](docs/msm-memshare-reconstruction.md). Sem instalação / No installation.
 
-**qcom_q6v5 · Parcial / Partial.** A nova tentativa coincidiu em 18/22 funções, 47/47 CRCs importados e 13/13 exportados. Quatro funções ainda divergem. / The new trial matched 18/22 functions, 47/47 import CRCs and 13/13 exports. Four functions still differ. [Auditoria / Audit](docs/qcom-q6v5-oneplus-trial.md). Sem instalação / No installation.
+**qcom_q6v5 · Parcial / Partial.** 18/22 funções coincidem em bytes, 47/47 CRCs importados e 13/13 exportados. A emulação comparou 17.115 cenários sem divergências nos campos observados. / 18/22 functions match in raw bytes, with 47/47 import and 13/13 export CRCs. Emulation found no differences in 17,115 scenarios. [Auditoria / Audit](docs/qcom-q6v5-oneplus-trial.md). Sem instalação / No installation.
 
 **Q6V5 PAS · Correspondência offline / Offline match.** 36/36 funções / functions, 142/142 CRCs importados / imports, 1/1 exportado / export. Três tipos externos divergem / Three external types differ. [Auditoria / Audit](docs/q6v5-pas-reconstruction.md). Sem instalação / No installation.
 
