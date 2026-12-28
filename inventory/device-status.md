@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:27:51+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:29:56+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 147 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 155 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 148 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 154 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -231,7 +231,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:27:51+00:00` · Kernel `6.12.23-android
 | [qcom-pon](../docs/qcom-pon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pon-device-trial.md) |
 | [qcom-rng](../docs/qcom-rng-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-rng-device-trial.md) |
 | `qcom-spmi-adc5-gen3` | 🔵 Original · ativo / live | — |
-| `qcom-spmi-temp-alarm` | 🔵 Original · ativo / live | — |
+| [qcom-spmi-temp-alarm](../docs/qcom-spmi-temp-alarm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spmi-temp-alarm-device-trial.md) |
 | `qcom-vadc-common` | 🔵 Original · ativo / live | — |
 | `qcom_cache_allocation` | 🔵 Original · ativo / live | — |
 | `qcom_cpuss_sleep_stats_v4` | 🔵 Original · ativo / live | — |
