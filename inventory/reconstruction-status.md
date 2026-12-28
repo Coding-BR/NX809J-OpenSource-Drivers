@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T03:39:48+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T03:41:59+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 93 |
-| 🟡 Comparação offline aprovada / offline match | 63 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 94 |
+| 🟡 Comparação offline aprovada / offline match | 62 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -114,7 +114,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lpass_bt_swr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_rx_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `lpass_cdc_tx_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_tx_macro_dlkm-candidate.json) |
+| `lpass_cdc_tx_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_va_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_va_macro_dlkm-candidate.json) |
 | `lpass_cdc_wsa2_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_wsa2_macro_dlkm-candidate.json) |
 | `lpass_cdc_wsa_macro_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lpass_cdc_wsa_macro_dlkm-candidate.json) |
