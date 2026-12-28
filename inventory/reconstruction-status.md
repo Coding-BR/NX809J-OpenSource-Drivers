@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 135 |
-| 🟠 ABI pendente / ABI review | 23 |
+| 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
-| 🔴 Build exploratório falhou / exploratory build failed | 33 |
+| 🔴 Build exploratório falhou / exploratory build failed | 32 |
 | 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -290,7 +290,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `thermal_config.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/thermal-config-candidate.json) |
 | `thermal_pause.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/thermal-pause-candidate.json) |
 | `tmecom-intf_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/tmecom-intf-candidate.json) |
-| `tz_log_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `tz_log_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/tz-log-dlkm-candidate.json) |
 | `ucsi_qti_glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `usb_f_ccid.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `usb_f_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
