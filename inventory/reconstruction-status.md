@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:09:16+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:11:10+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 62 |
-| 🟡 Comparação offline aprovada / offline match | 94 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 63 |
+| 🟡 Comparação offline aprovada / offline match | 93 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -301,7 +301,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd938x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd938x_dlkm-candidate.json) |
 | `wcd938x_slave_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd939x_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x_dlkm-candidate.json) |
-| `wcd939x_slave_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd939x-slave-dlkm-candidate.json) |
+| `wcd939x_slave_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd9xxx_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9xxx_dlkm-candidate.json) |
 | `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
