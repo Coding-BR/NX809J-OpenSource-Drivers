@@ -650,3 +650,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Telemetria da CPU offline / CPU telemetry offline.** cpuss_telemetry: 13/13 funções / functions, 35/35 CRCs, 2/2 exportações / exports. Revisão de memória SCMI pendente / SCMI memory review pending. [Auditoria / Audit](docs/cpuss-telemetry-reconstruction.md).
 
 **Monitor de baixa energia offline / Low-power monitor offline.** qcom_lpm_monitor: 10/10 funções / functions, 34/34 CRCs, 1/1 exportação / export. Revisão de dados QMI pendente / QMI data review pending. [Auditoria / Audit](docs/qcom-lpm-monitor-reconstruction.md).
+
+**SDEI offline.** qcom_sdei: 7/7 funções / functions, 14/14 CRCs, 0 exportações / exports. Firmware pendente / firmware pending. [Auditoria / Audit](docs/qcom-sdei-reconstruction.md).

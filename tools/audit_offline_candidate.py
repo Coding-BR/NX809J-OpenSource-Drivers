@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated SDEI callback checks",
         "PASS: 6 simulated LPM statistics copy checks",
         "PASS: 7 simulated CPUSS telemetry checks",
         "PASS: battery thermistor tables and threshold checks",

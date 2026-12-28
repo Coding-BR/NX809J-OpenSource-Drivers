@@ -173,6 +173,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_lpm_monitor` | 🟠 Offline, 10/10 funções, 34/34 CRCs, 1/1 exportação / ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Auditoria / Audit](qcom-lpm-monitor-reconstruction.md) |
 
+| `qcom_sdei` | 🟠 Offline, 7/7 funções, 14/14 CRCs, 6 cenários simulados / firmware review | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Auditoria / Audit](qcom-sdei-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
