@@ -16,7 +16,7 @@
 
 **Auxiliares do sistema offline.** [hung_task_enh e qcom_ramdump](docs/system-helpers-reconstruction.md) coincidem em 6/6 e 8/8 funções e 22/22 e 35/35 CRCs. Nada foi instalado.
 
-**BCL SoC offline.** [bcl_soc](docs/bcl-soc-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
+**BCL SoC offline.** [bcl_soc](docs/bcl-soc-legacy-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
 
 **CoreSight TPDA offline.** [coresight-tpda](docs/core-thermal-reconstruction.md) coincide em 29/29 funções e 34/34 CRCs. Nada foi instalado.
 
@@ -336,6 +336,8 @@
 
 **wsa884x_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wsa884x_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**bcl_soc Coding-BR ativo.** [Boot e identidade conferidos](docs/bcl-soc-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -488,7 +490,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **System helpers offline matches.** [hung_task_enh and qcom_ramdump](docs/system-helpers-reconstruction.md#english) match 6/6 and 8/8 functions and 22/22 and 35/35 CRCs. Nothing was installed.
 
-**BCL SoC offline match.** [bcl_soc](docs/bcl-soc-reconstruction.md#english) matches 10/10 functions and 20/20 CRCs after adapting the thermal header. Nothing was installed.
+**BCL SoC offline match.** [bcl_soc](docs/bcl-soc-legacy-reconstruction.md#english) matches 10/10 functions and 20/20 CRCs after adapting the thermal header. Nothing was installed.
 
 **CoreSight TPDA offline match.** [coresight-tpda](docs/core-thermal-reconstruction.md#english) matches 29/29 functions and 34/34 CRCs. Nothing was installed.
 
@@ -809,6 +811,8 @@ python3 lab-app/client.py sample both --seconds 8
 **wsa883x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa883x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **wsa884x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa884x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**bcl_soc Coding-BR is live.** [Boot and identity verified](docs/bcl-soc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
