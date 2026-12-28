@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T03:08:50+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T03:11:32+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 81 |
-| 🟡 Comparação offline aprovada / offline match | 75 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 82 |
+| 🟡 Comparação offline aprovada / offline match | 74 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -217,7 +217,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qrtr-smd.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qrtr-smd-candidate.json) |
 | `qsee_ipc_irq_bridge.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qsee-ipc-irq-bridge-candidate.json) |
 | `qti-fixed-regulator.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qti-glink-adc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-glink-adc-candidate.json) |
+| `qti-glink-adc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti-ocp-notifier.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-ocp-notifier-candidate.json) |
 | `qti_amoled_ecm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti_amoled_ecm-candidate.json) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
