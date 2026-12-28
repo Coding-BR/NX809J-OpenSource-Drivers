@@ -1171,7 +1171,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
 
-**zte_reboot_ext parcial / partial.** 10/14 funções / functions, 32/32 CRCs. [Revisão / Review](docs/zte-reboot-ext-partial.md).
+**zte_reboot_ext parcial / partial.** 10/14 funções / functions, 32/32 CRCs, 3.673 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
 
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
 
