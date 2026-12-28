@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](lmh-stats-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** Estatísticas térmicas de frequência da CPU. 13/13 funções, 34/34 CRCs de importação, 0/0 exportações e seções e relocações normalizadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. 5 verificações locais passaram.
