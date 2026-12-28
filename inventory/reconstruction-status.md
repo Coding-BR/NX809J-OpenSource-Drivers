@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 144 |
-| 🟠 ABI pendente / ABI review | 48 |
+| 🟠 ABI pendente / ABI review | 49 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 14 |
-| 🔴 Build exploratório falhou / exploratory build failed | 22 |
+| 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
 
@@ -82,7 +82,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `gh_irq_lend.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-irq-lend-candidate.json) |
 | `gh_panic_notifier.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-panic-notifier-candidate.json) |
 | `gh_rm_booster.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-rm-booster-candidate.json) |
-| `gh_tlmm_vm_mem_access.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `gh_tlmm_vm_mem_access.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-tlmm-vm-mem-access-candidate.json) |
 | `glink_pkt.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-pkt-candidate.json) |
 | `glink_probe.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-probe-candidate.json) |
 | `governor_gpubw_mon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/governor-gpubw-mon-candidate.json) |

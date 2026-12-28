@@ -196,6 +196,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
 
+| `gh_tlmm_vm_mem_access` | 🟠 Offline, 9/9 funções / functions, 34/34 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Auditoria / Audit](gh-tlmm-vm-mem-access-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

@@ -1,0 +1,20 @@
+--- a/gh_tlmm_vm_mem_access.c
++++ b/gh_tlmm_vm_mem_access.c
+@@ -63,7 +63,7 @@
+ 			GFP_KERNEL);
+ 
+ 	if (!acl_desc)
+-		return ERR_PTR(ENOMEM);
++		return ERR_PTR(-ENOMEM);
+ 
+ 	acl_desc->n_acl_entries = 2;
+ 	acl_desc->acl_entries[0].vmid = vmid;
+@@ -83,7 +83,7 @@
+ 	sgl_desc = kzalloc(offsetof(struct gh_sgl_desc,
+ 			sgl_entries[vm_info->iomem_list_size]), GFP_KERNEL);
+ 	if (!sgl_desc)
+-		return ERR_PTR(ENOMEM);
++		return ERR_PTR(-ENOMEM);
+ 
+ 	sgl_desc->n_sgl_entries = vm_info->iomem_list_size;
+ 
