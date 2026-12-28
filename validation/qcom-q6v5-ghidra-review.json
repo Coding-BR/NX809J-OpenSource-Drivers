@@ -1,0 +1,22 @@
+{
+  "provider": "Ghidra 12.2 via REA",
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "functions": [
+    "q6v5_fatal_interrupt",
+    "q6v5_wdog_interrupt",
+    "qcom_q6v5_init",
+    "qcom_q6v5_wait_for_start"
+  ],
+  "observations": [
+    "ZLOG registration follows successful fatal IRQ registration",
+    "Missing ZLOG client is logged before any record or notify call",
+    "Fatal and watchdog paths use different panic marker log strings",
+    "Crash stack is read before clearing running and notifying early SSR clients",
+    "Wait success clears a matching panic marker to 0x32 and preserves a nonmatching marker"
+  ],
+  "limitations": [
+    "Decompiler pseudocode is inferred and checked against ARM64 disassembly",
+    "Four functions still differ in raw byte comparison",
+    "No device execution or installation"
+  ]
+}

@@ -31,4 +31,5 @@ if [ "$result" -gt 1 ]; then exit "$result"; fi
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/calls.json"
 python3 "$ROOT/tools/test_qcom_q6v5_markers.py" | tee "$OUT/host-test.txt"
+python3 "$ROOT/tools/test_qcom_q6v5_interrupts.py" | tee "$OUT/host-irq-test.txt"
 echo "Partial trial only. Inspect all reports before further work."

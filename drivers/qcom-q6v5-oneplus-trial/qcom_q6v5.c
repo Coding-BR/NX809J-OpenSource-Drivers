@@ -440,8 +440,10 @@ static irqreturn_t q6v5_wdog_interrupt(int irq, void *data)
 	if (!IS_ERR(msg) && len > 0 && msg[0]) {
 		dev_err(q6v5->dev, "watchdog received: %s\n", msg);
 		qcom_q6v5_conditional_recovery(q6v5, msg);
-		if (q6v5->rproc && q6v5->rproc->name &&
-		    strstr(q6v5->rproc->name, "remoteproc-mss")) {
+		if (!zlog_q6v5_client) {
+			dev_err(q6v5->dev, "can't report subsys watchdog info to zlog\n");
+		} else if (q6v5->rproc && q6v5->rproc->name &&
+			   strstr(q6v5->rproc->name, "remoteproc-mss")) {
 			zlog_client_record(zlog_q6v5_client, "watchdog received: %s\n", msg);
 			zlog_client_notify(zlog_q6v5_client, 0x100);
 		}
@@ -450,6 +452,12 @@ static irqreturn_t q6v5_wdog_interrupt(int irq, void *data)
 
 	set_ss_panic_buf_byte(get_ss_symbol_from_rproc_name(q6v5));
 	dev_info(q6v5->dev, "ztedbg w byte %x\n", get_ss_panic_buf_byte() & 0xff);
+
+	if (q6v5->crash_stack) {
+		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
+		if (!IS_ERR(msg) && len > 0 && msg[0])
+			dev_err(q6v5->dev, "%s\n", msg);
+	}
 
 	q6v5->running = false;
 
@@ -523,11 +531,6 @@ static irqreturn_t q6v5_wdog_interrupt(int irq, void *data)
 	}
 #endif
 
-	if (q6v5->crash_stack) {
-		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
-		if (!IS_ERR(msg) && len > 0 && msg[0])
-			dev_err(q6v5->dev, "%s\n", msg);
-	}
 	trace_rproc_qcom_event(dev_name(q6v5->dev), "q6v5_wdog", msg);
 
 	return IRQ_HANDLED;
@@ -560,8 +563,10 @@ static irqreturn_t q6v5_fatal_interrupt(int irq, void *data)
 	if (!IS_ERR(msg) && len > 0 && msg[0]) {
 		dev_err(q6v5->dev, "fatal error received: %s\n", msg);
 		qcom_q6v5_conditional_recovery(q6v5, msg);
-		if (q6v5->rproc && q6v5->rproc->name &&
-		    strstr(q6v5->rproc->name, "remoteproc-mss")) {
+		if (!zlog_q6v5_client) {
+			dev_err(q6v5->dev, "can't report subsys fatal error info to zlog\n");
+		} else if (q6v5->rproc && q6v5->rproc->name &&
+			   strstr(q6v5->rproc->name, "remoteproc-mss")) {
 			zlog_client_record(zlog_q6v5_client, "fatal error received: %s\n", msg);
 			zlog_client_notify(zlog_q6v5_client, 0x100);
 		}
@@ -569,7 +574,13 @@ static irqreturn_t q6v5_fatal_interrupt(int irq, void *data)
 		dev_err(q6v5->dev, "fatal error without message\n");
 
 	set_ss_panic_buf_byte(get_ss_symbol_from_rproc_name(q6v5));
-	dev_info(q6v5->dev, "ztedbg w byte %x\n", get_ss_panic_buf_byte() & 0xff);
+	dev_info(q6v5->dev, "ztedbg f byte %x\n", get_ss_panic_buf_byte() & 0xff);
+
+	if (q6v5->crash_stack) {
+		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
+		if (!IS_ERR(msg) && len > 0 && msg[0])
+			dev_err(q6v5->dev, "%s\n", msg);
+	}
 
 	q6v5->running = false;
 
@@ -644,11 +655,6 @@ static irqreturn_t q6v5_fatal_interrupt(int irq, void *data)
 	}
 #endif
 
-	if (q6v5->crash_stack) {
-		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
-		if (!IS_ERR(msg) && len > 0 && msg[0])
-			dev_err(q6v5->dev, "%s\n", msg);
-	}
 	trace_rproc_qcom_event(dev_name(q6v5->dev), "q6v5_fatal", msg);
 
 	return IRQ_HANDLED;
@@ -910,10 +916,6 @@ int qcom_q6v5_init(struct qcom_q6v5 *q6v5, struct platform_device *pdev,
 		return ret;
 	}
 
-	zlog_q6v5_client = zlog_register_client(&zlog_q6v5_dev);
-	if (!zlog_q6v5_client)
-		dev_err(&pdev->dev, "zlog failed to register client for q6v5\n");
-
 	q6v5->fatal_irq = platform_get_irq_byname(pdev, "fatal");
 	if (q6v5->fatal_irq < 0)
 		return q6v5->fatal_irq;
@@ -926,6 +928,10 @@ int qcom_q6v5_init(struct qcom_q6v5 *q6v5, struct platform_device *pdev,
 		dev_err(&pdev->dev, "failed to acquire fatal IRQ\n");
 		return ret;
 	}
+
+	zlog_q6v5_client = zlog_register_client(&zlog_q6v5_dev);
+	if (!zlog_q6v5_client)
+		dev_err(&pdev->dev, "zlog failed to register client for q6v5\n");
 
 	q6v5->ready_irq = platform_get_irq_byname(pdev, "ready");
 	if (q6v5->ready_irq < 0)
