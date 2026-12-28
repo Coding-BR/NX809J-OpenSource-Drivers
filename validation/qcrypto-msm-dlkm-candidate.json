@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "9fcedffcb91873789428dec463d9ff0e19faefa3",
   "candidate_functions": 130,
-  "candidate_payload_sha256": "f9ca2d231a50928d1111c63b259a34baba1d2ec6f2e24e4fcf3d9bdf7d2495c7",
-  "candidate_signed_sha256": "f89e6aa92bdca4fcb5983fa23a5e77546e6e9bc7fb3d56f4afe007baa159bc7c",
+  "candidate_payload_sha256": "30a32ee7ba0d1be5aa4a2afd60a0bf7172a38f782a2e185485eca4f701d58458",
+  "candidate_signed_sha256": "1eaf039cbfdd5d030e0c3a24eb1086408002a1b9b5f4e070f2c82f405c7c09ee",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-qcrypto-msm_dlkm-review",
   "candidate_versions": {
@@ -240,6 +240,13 @@
     "seq_response"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcrypto-msm-dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "f89e6aa92bdca4fcb5983fa23a5e77546e6e9bc7fb3d56f4afe007baa159bc7c",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "c7d698573ca341de6f448e504388122bd9b54003",

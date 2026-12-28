@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcrypto-msm-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O módulo de motor criptográfico Qualcomm apresentou 89/89 entradas de versão, 130/130 funções com bytes iguais e 12/12 exportações. As seções e relocações selecionadas coincidem. O mapa normaliza contadores e símbolos gerados pelo compilador. 17 verificações simuladas cobrem conversão de bytes e palavras. A operação criptográfica no hardware permanece sem teste.
