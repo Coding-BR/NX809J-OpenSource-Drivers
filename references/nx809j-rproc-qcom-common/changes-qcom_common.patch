@@ -1,5 +1,5 @@
---- upstream-oneplus-qcom_common.c
-+++ qcom_common.c
+--- a/qcom_common.c
++++ b/qcom_common.c
 @@ -45,10 +45,6 @@
  #define MINIDUMP_SS_ENCR_DONE		('D' << 24 | 'O' << 16 | 'N' << 8 | 'E' << 0)
  #define MINIDUMP_SS_ENABLED		('E' << 24 | 'N' << 16 | 'B' << 8 | 'L' << 0)
@@ -87,15 +87,15 @@
  }
  
  static void qcom_rproc_minidump(struct rproc *rproc, struct device *md_dev)
-@@ -262,8 +239,6 @@
+@@ -261,8 +238,6 @@
+ 		dev_err(&rproc->dev, "Elf class is not set\n");
  		return;
  	}
- 
--	dev_err(&rproc->dev, "qcom_rproc_minidump  %d, We allocate two extra section headers. The first one is null\n", list_empty(&rproc->dump_segments));
 -
+-	dev_err(&rproc->dev, "qcom_rproc_minidump  %d, We allocate two extra section headers. The first one is null\n", list_empty(&rproc->dump_segments));
+ 
  	/*
  	 * We allocate two extra section headers. The first one is null.
- 	 * Second section header is for the string table. Also space is
 @@ -343,8 +318,6 @@
  		shdr += elf_size_of_shdr(class);
  	}
@@ -105,7 +105,7 @@
  	dev_coredumpv(md_dev, data, data_size, GFP_KERNEL);
  }
  
-@@ -364,40 +337,9 @@
+@@ -364,39 +337,8 @@
  		return;
  	}
  
@@ -120,7 +120,7 @@
 -
  	/* Get subsystem table of contents using the minidump id */
  	subsystem = &toc->subsystems[minidump_id];
- 
+-
 -	#ifdef OPLUS_FEATURE_MODEM_MINIDUMP
 -	dev_err(&rproc->dev, "qcom_minidump: minidump_global_toc->status is 0x%x\n",
 -		(unsigned int)le32_to_cpu(toc->status));
@@ -142,10 +142,9 @@
 -	dev_err(&rproc->dev, "qcom_minidump: modem minidump_subsystem->regions_baseptr is 0x%x\n",
 -		(unsigned int)subsystem->regions_baseptr);
 -	#endif
--
+ 
  	/**
  	 * Collect minidump if SS ToC is valid and segment table
- 	 * is initialized in memory and encryption status is set.
 @@ -405,17 +347,6 @@
  	if (subsystem->regions_baseptr == 0 ||
  	    le32_to_cpu(subsystem->status) != 1 ||
@@ -164,22 +163,22 @@
  		return rproc_coredump(rproc);
  	}
  
-@@ -426,9 +357,6 @@
+@@ -425,9 +356,6 @@
+ 
  	if (le32_to_cpu(subsystem->encryption_status) != MINIDUMP_SS_ENCR_DONE)
  		dev_err(&rproc->dev, "encryption_status != MINIDUMP_SS_ENCR_DONE\n");
- 
+-
 -	dev_err(&rproc->dev, "qcom_minidump: rproc->elf_class is 0x%x, elf_machine is 0x%x\n", (unsigned int)rproc->elf_class, (unsigned int)rproc->elf_machine);
 -	dev_err(&rproc->dev, "qcom_minidump: rproc->dump_conf is 0x%x\n", (unsigned int)rproc->dump_conf);
--
+ 
  	/**
  	 * Clear out the dump segments populated by parse_fw before
- 	 * re-populating them with minidump segments.
-@@ -441,8 +369,6 @@
+@@ -440,8 +368,6 @@
+ 		dev_err(&rproc->dev, "Failed with error: %d while adding minidump entries\n", ret);
  		goto clean_minidump;
  	}
- 
--	dev_err(&rproc->dev, "dump_segments empty %d\n", list_empty(&rproc->dump_segments));
 -
+-	dev_err(&rproc->dev, "dump_segments empty %d\n", list_empty(&rproc->dump_segments));
+ 
  	if (rproc->elf_class == ELFCLASS64)
  		qcom_rproc_minidump(rproc, md_dev);
- 	else
