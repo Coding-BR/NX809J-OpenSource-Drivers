@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](rmnet-core-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo implementa a camada de rede RMNET, incluindo configuração, agregação de pacotes e controle de fluxo. Os 443 símbolos de função coincidem, incluindo duas funções locais com o mesmo nome. Os 156 CRCs de importação, 140 exportações, dependências e seções e relocações verificadas coincidem com o original. As 11 entradas da tabela de bugs coincidem sem considerar números de linha. Doze verificações simuladas de classificação de pacotes passaram. A assinatura PKCS#7 local Coding-BR foi verificada.

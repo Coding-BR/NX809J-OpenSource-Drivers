@@ -191,7 +191,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `pdr_interface` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Ensaio](pdr-interface-device-trial.md) · [Auditoria](pdr-interface-reconstruction.md) |
 
-| `rmnet_core` | 🟠 Offline, 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Auditoria / Audit](rmnet-core-reconstruction.md) |
+| `rmnet_core` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Ensaio](rmnet-core-device-trial.md) · [Auditoria](rmnet-core-reconstruction.md) |
 
 | `qcom_glink` | 🟠 Offline, 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Auditoria / Audit](qcom-glink-reconstruction.md) |
 
