@@ -168,6 +168,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `ucsi_qti_glink` | 🟠 Offline, 17/17 funções, 39/39 CRCs, 12 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Auditoria / Audit](ucsi-qti-glink-reconstruction.md) |
 
+| `sysmon_subsystem_stats` | 🟠 Offline, 20/20 funções, 28/28 CRCs, 7/7 exportações / ABI review | [Fontes / Sources](../references/nx809j-sysmon-subsystem-stats/SOURCE.md) · [Código / Code](../drivers/sysmon_subsystem_stats/) | [Auditoria / Audit](sysmon-subsystem-stats-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

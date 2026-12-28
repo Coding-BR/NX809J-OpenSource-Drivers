@@ -640,3 +640,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Remoteproc comum offline / Common remoteproc offline.** `rproc_qcom_common`: 48/48 funções / functions, 82/82 CRCs, 22/22 exportações / exports. Provedor SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/rproc-qcom-common-reconstruction.md).
 
 **UCSI offline / UCSI offline.** `ucsi_qti_glink`: 17/17 funções / functions, 39/39 CRCs. Logging pendente / Logging provider pending. [Auditoria / Audit](docs/ucsi-qti-glink-reconstruction.md).
+
+**Sysmon de subsistemas offline / Subsystem Sysmon offline.** `sysmon_subsystem_stats`: 20/20 funções / functions, 28/28 CRCs, 7/7 exportações / exports. SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/sysmon-subsystem-stats-reconstruction.md).
