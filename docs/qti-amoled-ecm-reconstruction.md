@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qti_amoled_ecm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com ABI do notificador conferida.** As 16/16 funções, 39/39 entradas de versão e as seções e relocações normalizadas coincidem com o original. Sete cenários simulados passaram. A assinatura PKCS#7 local foi verificada.

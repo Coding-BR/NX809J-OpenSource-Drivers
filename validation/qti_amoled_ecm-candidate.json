@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "93d92b33d2c2524da8b8f3168cf38ba05390029c",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "84d55706aaa751a9a999243883a8196bcd9caa353225409983934fe8bfdcfdf5",
-  "candidate_signed_sha256": "30a78db28587c4249e97996e304139e4bb122f3001e4b1aeeb076c63472b8d84",
+  "candidate_payload_sha256": "d9df8af0cab7bb7c9c31a12bdb8508dffa255cc264bc91e50039a2dd7b5efbd9",
+  "candidate_signed_sha256": "f67ae3fd5c2104d73924770a5e8c12cdcaef65cdf17bcba85b79acd74e93fb6a",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -76,6 +76,13 @@
     "time_period_store"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti_amoled_ecm-unstripped-candidate.json",
+    "original_signed_sha256": "30a78db28587c4249e97996e304139e4bb122f3001e4b1aeeb076c63472b8d84",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "b7f83af06f6003d26a0544501343a4eb505bc160",
