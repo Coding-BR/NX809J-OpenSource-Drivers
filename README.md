@@ -152,6 +152,8 @@
 
 **governor_gpubw_mon Coding-BR ativo.** [Boot e identidade conferidos](docs/governor-gpubw-mon-device-trial.md). A votação de largura de banda da GPU permanece sem teste funcional.
 
+**cnss_prealloc Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_prealloc-device-trial.md). A alocação de memória sob carga Wi-Fi permanece sem teste.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -441,6 +443,8 @@ python3 lab-app/client.py sample both --seconds 8
 **sync_fence Coding-BR is live.** [Boot and identity verified](docs/sync-fence-device-trial.md#english). A espera por fences e a carga gráfica não foram exercitadas.
 
 **governor_gpubw_mon Coding-BR is live.** [Boot and identity verified](docs/governor-gpubw-mon-device-trial.md#english). A votação de largura de banda da GPU permanece sem teste funcional.
+
+**cnss_prealloc Coding-BR is live.** [Boot and identity verified](docs/cnss_prealloc-device-trial.md#english). A alocação de memória sob carga Wi-Fi permanece sem teste.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
