@@ -196,7 +196,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_pd_mapper.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_pdr_msg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
-| `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qcom-q6v5-oneplus-trial.json) |
 | `qcom_q6v5_pas.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/q6v5-pas-candidate.json) |
 | `qcom_ramdump.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-ramdump-candidate.json) |
 | `qcom_sdei.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-sdei-candidate.json) |
