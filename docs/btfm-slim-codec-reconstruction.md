@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](btfm-slim-codec-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** Codec Bluetooth e FM via SLIMbus. 38/38 entradas de versão e 35/35 funções com bytes idênticos. Os dados e relocações coincidem após mapear dois nomes gerados pelo compilador. Foram testadas 256 entradas da classificação de portas FM. O cabeçalho público acrescenta uma declaração cuja ABI foi conferida com o provedor original.
@@ -36,3 +38,7 @@ The OnePlus implementation and private types reproduced three stock SLIM export 
 The public Coding-BR certificate verified the local PKCS#7 signature. Import CRCs came from the diagnostic table of original modules. The release prefix in vermagic differs while the remaining fields match. Kernel acceptance and physical behavior remain untested. No module was installed in this round. The command above builds locally using the matching toolchain and diagnostic symbol table.
 
 Para reproduzir a sondagem, use `tools/build_btfm_slim_abi_probe.sh` com `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK_PROVIDER` apontando para `slimbus.ko` e `OUT` novo. Nunca carregue a sondagem. / Reproduce the probe with those variables. Never load the probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-btfm-slim-codec-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

@@ -1,10 +1,10 @@
 {
   "abi_review_note": null,
-  "candidate_build_id": "f1cf9b9c7645d70ff9b9564161ab7e9b51598aa1",
+  "candidate_build_id": "3a6c914dba6f0ad30925746d90605b8004083749",
   "candidate_depends": "slimbus,btpower,btfmcodec",
   "candidate_functions": 35,
-  "candidate_payload_sha256": "565fa5ac4c900c3eaaa4c4d5e71710a12edc85cab15ea042f147cb743f6aa2d6",
-  "candidate_signed_sha256": "0270fde1cc3a7d0a56da4574439c1cb0cadad0931a30cc051dc5fa9580fe37a4",
+  "candidate_payload_sha256": "009ada2a020d5413914d5942275a4a08751323196f4bd913bebfffe135a59306",
+  "candidate_signed_sha256": "f85ad65016e475859b03a0dfcbd867ec89eb442c11e54e9d1a1bcc8f213f050e",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-btfm-slim-codec-1",
   "candidate_versions": {
@@ -47,7 +47,7 @@
     "snd_soc_unregister_component": "0x4ee10116",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "certificate_sha256": "9effbf08ea5686bdb27db965995550fd4a35333523167d554789aabf440791d5",
+  "certificate_sha256": "555443d23bc80e51e10ba048c3e4c467d32730a959260d5f3243ff2f31727cce",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -99,6 +99,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "btfm-slim-codec-unstripped-candidate.json",
+    "original_signed_sha256": "97d5dd829ee2ec7ff3c7204b219a82cd45ee5fb1d98c2a8cd23b6a83d886d857",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "2f1fda684f505f474e8d8a9ce9a0270d0ddad834",
@@ -146,7 +153,7 @@
     "snd_soc_unregister_component": "0x4ee10116",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "strict_runtime_match": true,
+  "strict_runtime_match": false,
   "vermagic_flags_match_with_crcs": true,
   "version_entries": 38,
   "versions_match": true
