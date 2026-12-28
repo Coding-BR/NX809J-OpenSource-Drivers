@@ -1,5 +1,7 @@
 # aw882xx_dlkm · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](aw882xx-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline aprovada.** O módulo do amplificador de áudio Awinic foi compilado a partir do código do pacote local NX809J. As 294/294 funções ELF, 77/77 CRCs de importação, dependência `smartpa_stat_dlkm`, seções e relocações comparadas coincidiram. Não há símbolos exportados. A comparação normaliza os caminhos de compilação e registra diferenças de linha nos metadados de alocação.
@@ -23,3 +25,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_aw882xx_dlkm.sh
 ~~~
 
 Use Clang Android 19 r536225, arquivos de compilação ARM64 e pyelftools. O script produz um candidato sem assinatura e não acessa o aparelho. / Use Android Clang 19 r536225, ARM64 build files and pyelftools. The script produces an unsigned candidate and does not access the device.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-aw882xx-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

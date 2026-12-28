@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:49:16+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:51:32+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 196 |
-| 🟡 Comparação offline aprovada / offline match | 7 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 197 |
+| 🟡 Comparação offline aprovada / offline match | 6 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -26,7 +26,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `audio_prm_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audpkt_ion_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `aw86320.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/aw86320-core-trial.json) |
-| `aw882xx_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/aw882xx-dlkm-candidate.json) |
+| `aw882xx_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `awp1921.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/awp1921-trial.json) |
 | `bam_dma.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bam_dma-candidate.json) |
