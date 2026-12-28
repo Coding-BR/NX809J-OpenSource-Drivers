@@ -164,8 +164,11 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `q6_dlkm` | 🟡 Offline, 8/8 funções, 7/7 CRCs de importação, 6/6 de exportação, 12 cenários / Offline | [NX809J](../references/nx809j-q6-dlkm/SOURCE.md) · [Código](../drivers/q6_dlkm/) | [Auditoria](q6-dlkm-reconstruction.md) |
 | `tmecom-intf_dlkm` | 🟡 Offline, 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação, 17 cenários / Offline | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Auditoria](tmecom-intf-reconstruction.md) |
 
+| `rproc_qcom_common` | 🟠 Offline, 48/48 funções, 82/82 CRCs, 22/22 exportações, 14 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-rproc-qcom-common/SOURCE.md) · [Código / Code](../drivers/rproc_qcom_common/) | [Auditoria / Audit](rproc-qcom-common-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
+

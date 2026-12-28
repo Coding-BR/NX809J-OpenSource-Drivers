@@ -10,11 +10,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 138 |
-| 🟠 ABI pendente / ABI review | 28 |
+| 🟠 ABI pendente / ABI review | 29 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 18 |
 | 🔴 Build exploratório falhou / exploratory build failed | 29 |
-| 🔎 Pista de fonte / source lead | 38 |
+| 🔎 Pista de fonte / source lead | 37 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -249,7 +249,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_sch.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_sch-candidate.json) |
 | `rmnet_shs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_shs-candidate.json) |
 | `rmnet_wlan.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_wlan-candidate.json) |
-| `rproc_qcom_common.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `rproc_qcom_common.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rproc-qcom-common-candidate.json) |
 | `sdca_registers_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sdca-registers-dlkm-candidate.json) |
 | `simple_amp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/simple_amp_dlkm-candidate.json) |
 | `slc_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/slc-mpam-candidate.json) |

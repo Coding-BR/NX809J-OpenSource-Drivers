@@ -182,6 +182,7 @@ def main():
         "PASS: 12 simulated charger ulog layout checks",
         "PASS: 12 simulated altmode GLINK layout checks",
         "PASS: 12 simulated battery GLINK layout checks",
+        "PASS: 14 simulated remoteproc minidump layout checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
