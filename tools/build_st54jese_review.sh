@@ -38,6 +38,8 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
   "$OUT/layout/layout.o" > "$OUT/spi-layout.json"
 "$TEST_PYTHON" "$ROOT/tools/test_st54jese_spi_emulation.py" --stock "$STOCK" \
   --candidate "$C" > "$OUT/spi.json"
+"$TEST_PYTHON" "$ROOT/tools/test_st54jese_ioctl_emulation.py" --stock "$STOCK" \
+  --candidate "$C" > "$OUT/ioctl.json"
 
 "$TEST_PYTHON" - "$STOCK" "$C" > "$OUT/metadata.json" <<'PY'
 import json
