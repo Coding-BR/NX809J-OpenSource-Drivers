@@ -49,7 +49,7 @@ cpucp_log.ko,abi_review,validation/cpucp-log-candidate.json,https://github.com/C
 cpuss_telemetry.ko,abi_review,validation/cpuss-telemetry-candidate.json,,
 dcc_v2.ko,device_coding_br_live,inventory/device-status.md,common/drivers/s390/crypto/ap_card.c,build_failed
 ddr_cdev.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/ddr_cdev.c,build_failed
-debugcc-alor.ko,abi_review,validation/debugcc-alor-candidate.json,,
+debugcc-alor.ko,abi_review,validation/debugcc-alor-offline-review.json,https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/clk/qcom/debugcc-alor.c,built_abi_review
 dmesg_dumper.ko,abi_review,validation/dmesg-dumper-candidate.json,common/arch/arm/mm/dma-mapping.c,build_failed
 drm_display_helper.ko,trial_failed,references/nx809j-batch-review/results.json,common/drivers/gpu/drm/display/drm_dp_helper.c,failed
 dwc3-msm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/usb/musb/musb_core.c,
@@ -68,7 +68,7 @@ glink_probe.ko,abi_review,validation/glink-probe-candidate.json,https://android.
 governor_gpubw_mon.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/graphics-kernel/governor_gpubw_mon.c,
 governor_msm_adreno_ro.ko,device_coding_br_live,inventory/device-status.md,,
 governor_msm_adreno_tz.ko,abi_review,validation/governor-msm-adreno-tz-candidate.json,vendor/qcom/opensource/graphics-kernel/governor_msm_adreno_tz.c,
-gpio_keys_nubia.ko,trial_partial,validation/gpio-keys-nubia-trial.json,https://github.com/torvalds/linux/blob/2c85ebc57b3e1817b6ce1a6b703928e113a90442/drivers/input/keyboard/gpio_keys.c,built_partial
+gpio_keys_nubia.ko,trial_partial,validation/gpio-keys-nubia-review-summary.json,https://github.com/torvalds/linux/blob/2c85ebc57b3e1817b6ce1a6b703928e113a90442/drivers/input/keyboard/gpio_keys.c,built_partial
 gpr_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/ipc/gpr-lite.c,
 gsim.ko,trial_failed,references/nx809j-batch-review/results.json,vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.c,failed
 gunyah_trace.ko,offline_match,validation/gunyah-trace-candidate.json,,
@@ -82,7 +82,7 @@ hwmon.ko,device_coding_br_live,inventory/device-status.md,common/drivers/hwmon/h
 i3c-master-msm-geni.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/i3c/master/i3c-master-msm-geni.c,build_failed
 icnss2.ko,abi_review,validation/icnss2-candidate.json,https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/wlan/platform/icnss2/main.c,built_abi_review
 ipam.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa.c,
-ipanetm.ko,abi_review,validation/ipanetm-candidate.json,,failed
+ipanetm.ko,abi_review,validation/ipanetm-offline-review.json,https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c,built_abi_review
 ipclite.ko,offline_match,validation/ipclite-candidate.json,,
 ipclite_test.ko,offline_match,validation/ipclite-test-candidate.json,,
 leds-qcom-flash.ko,device_coding_br_live,inventory/device-status.md,common/drivers/leds/flash/leds-qcom-flash.c,built
@@ -118,7 +118,7 @@ msm_drm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/o
 msm_ext_display.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/mm-drivers/msm_ext_display/src/msm_ext_display.c,
 msm_geni_serial.ko,abi_review,validation/msm-geni-serial-candidate.json,common/drivers/spi/spi-bcm63xx-hsspi.c,
 msm_hfi_core.ko,offline_match,validation/msm-hfi-core-candidate.json,vendor/qcom/opensource/mm-drivers/hfi_core/src/hfi_core_debug.c,
-msm_hw_fence.ko,offline_match,validation/msm-hw-fence-candidate.json,https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/hw_fence,built_partial
+msm_hw_fence.ko,offline_match,validation/msm-hw-fence-offline-review.json,https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/hw_fence,built_abi_review
 msm_kgsl.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/graphics-kernel/kgsl.c,
 msm_memshare.ko,abi_review,validation/msm-memshare-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/memshare/msm_memshare.c,build_failed
 msm_performance.ko,abi_review,validation/msm-performance-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/msm_performance.c,build_failed
@@ -179,7 +179,7 @@ qcom_pil_info.ko,offline_match,validation/qcom-pil-info-candidate.json,https://a
 qcom_q6v5.ko,trial_partial,validation/qcom-q6v5-oneplus-trial.json,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/remoteproc/qcom_q6v5.c,built_partial
 qcom_q6v5_pas.ko,abi_review,validation/q6v5-pas-candidate.json,common/drivers/remoteproc/qcom_q6v5_pas.c,built
 qcom_ramdump.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_elf_dump.c,build_failed
-qcom_sdei.ko,abi_review,validation/qcom-sdei-candidate.json,,
+qcom_sdei.ko,abi_review,validation/qcom-sdei-offline-review.json,https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_sdei.c,built_abi_review
 qcom_smd.ko,device_coding_br_live,inventory/device-status.md,common/drivers/rpmsg/qcom_smd.c,
 qcom_spss.ko,abi_review,validation/qcom-spss-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/remoteproc/qcom_spss.c,build_failed
 qcom_stats.ko,abi_review,validation/qcom-stats-candidate.json,common/drivers/soc/qcom/qcom_stats.c,
@@ -245,7 +245,7 @@ smp2p_sleepstate.ko,offline_match,validation/smp2p-sleepstate-candidate.json,htt
 snd-usb-audio-qmi.ko,trial_partial,validation/snd-usb-audio-qmi-core-trial.json,https://android.googlesource.com/kernel/common/+/00599aee7ad08fe7b7013384c2bf67a042124cae/sound/usb/qcom/qc_audio_offload.c,built_partial
 snd_event_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/soc/snd_event.c,
 soc_fan.ko,trial_partial,validation/soc-fan-trial.json,,built_partial
-spcom.ko,abi_review,validation/spcom-qualcomm-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spcom.c,built_partial
+spcom.ko,abi_review,validation/spcom-qualcomm-offline-review.json,https://github.com/CodeLinaro-mirror/la_platform_vendor_qcom_opensource_spu-kernel/blob/79eba48270e5a62b407171b9de49bc5771fad44c/drivers/spcom.c,built_abi_review
 spf_core_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/dsp/spf-core.c,built
 spi-msm-geni.ko,abi_review,validation/spi-msm-geni-candidate.json,common/drivers/spi/spi-geni-qcom.c,
 spmi-pmic-arb-debug.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/spmi/spmi-pmic-arb-debug.c,built
@@ -300,7 +300,7 @@ zte_ir.ko,device_coding_br_live,inventory/device-status.md,common/drivers/base/r
 zte_led.ko,device_coding_br_live,inventory/device-status.md,,
 zte_misc.ko,device_coding_br_live,inventory/device-status.md,,
 zte_power_supply.ko,device_coding_br_live,inventory/device-status.md,,
-zte_reboot_ext.ko,trial_partial,references/nx809j-zte-reconstruction-review/results.json,,built
+zte_reboot_ext.ko,trial_partial,validation/zte-reboot-ext-offline-review.json,https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/zte-drivers/zte_reboot_ext/zte_reboot_ext.c,built_partial
 zte_sensor_sensitivity.ko,device_coding_br_live,inventory/device-status.md,,
 zte_stats_info.ko,device_coding_br_live,inventory/device-status.md,,
 zte_tpd.ko,trial_partial,validation/zte-tpd-trial.json,vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.c,
