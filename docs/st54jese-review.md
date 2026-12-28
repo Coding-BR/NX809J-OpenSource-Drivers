@@ -4,25 +4,25 @@
 
 A candidata usa o driver SPI de elemento seguro ST54J como base pública. A [procedência](../references/nx809j-st54jese/SOURCE.md) registra o commit, a licença e os hashes. O código foi adaptado para os GPIOs e o controle de alimentação observados no módulo NX809J.
 
-**Resultado parcial.** Os 49/49 CRCs importados coincidem e os metadados selecionados coincidem. A versão do kernel e a indicação de ferramenta de compilação diferem. Sete de 23 funções coincidem em bytes e as seções de execução diferem.
+**Resultado parcial.** Os 49/49 CRCs importados coincidem e os metadados selecionados coincidem. A indicação da ferramenta de compilação difere. O `vermagic` coincide na compilação atual. Sete de 23 funções coincidem em bytes e as seções de execução diferem.
 
 A emulação ARM64 comparou 4.608 cenários de alimentação, GPIO e espera com relógio e GPIO simulados. Nenhuma divergência foi observada nos campos comparados. Duas compilações limpas produziram o mesmo SHA-256.
 
-Transferências SPI, comandos ioctl, registro, remoção e concorrência ainda precisam de validação abrangente. A compilação diagnóstica não gerou BTF. O funcionamento físico e a aceitação pelo kernel permanecem sem teste. Nada foi assinado ou instalado.
+Outros 938 casos cobrem 650 mensagens SPI e 288 comandos do auxiliar de mensagens ioctl, incluindo limites, falhas de cópia e desconexão. O despacho completo de ioctl, registro, remoção e concorrência ainda precisam de validação. A compilação diagnóstica não gerou BTF. O funcionamento físico e a aceitação pelo kernel permanecem sem teste. Nada foi assinado ou instalado.
 
 ## English
 
 The candidate uses the public ST54J secure-element SPI driver as its base. The source record identifies the commit, license and hashes. Numeric GPIOs and power control were adapted from the NX809J module.
 
-**Partial result.** All 49 import CRCs and selected metadata match. The kernel release and build-tool metadata differ. Seven of 23 functions match in raw bytes and runtime sections differ.
+**Partial result.** All 49 import CRCs and selected metadata match. Build-tool metadata differs. The current build matches `vermagic`. Seven of 23 functions match in raw bytes and runtime sections differ.
 
 ARM64 emulation compared 4,608 power, GPIO and wait scenarios with a mocked clock and GPIO. No differences were observed in the compared fields. Two clean builds produced the same SHA-256.
 
-SPI transfers, ioctls, registration, removal and concurrency still need comprehensive validation. The diagnostic build lacked BTF. Physical operation and kernel acceptance remain untested. Nothing was signed or installed.
+A further 938 cases cover SPI messages and the ioctl message helper, including boundaries, copy failures and disconnection. Full ioctl dispatch, registration, removal and concurrency still need validation. The diagnostic build lacked BTF. Physical operation and kernel acceptance remain untested. Nothing was signed or installed.
 
 ## Evidências / Evidence
 
-[Code](../drivers/st54jese/) · [Summary](../validation/st54jese-trial.json) · [Power emulation](../validation/st54jese-offline-power.json) · [CRCs](../validation/st54jese-offline-versions.json) · [Functions](../validation/st54jese-offline-functions.json) · [Sections](../validation/st54jese-offline-runtime.json) · [Metadata](../validation/st54jese-offline-metadata.json)
+[Code](../drivers/st54jese/) · [Summary](../validation/st54jese-trial.json) · [Power emulation](../validation/st54jese-offline-power.json) · [SPI and ioctl helper](../validation/st54jese-offline-spi.json) · [Layout probe](../validation/st54jese-offline-spi-layout.json) · [CRCs](../validation/st54jese-offline-versions.json) · [Functions](../validation/st54jese-offline-functions.json) · [Sections](../validation/st54jese-offline-runtime.json) · [Metadata](../validation/st54jese-offline-metadata.json)
 
 ## Reproduzir / Reproduce
 

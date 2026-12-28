@@ -10,3 +10,9 @@
 A fonte Google foi usada como base. Foram adaptados os GPIOs numéricos, a leitura da árvore de dispositivos, a sequência de alimentação, o registro do dispositivo e a interface de controle. Os créditos e avisos de licença foram preservados. Os layouts e caminhos específicos do NX809J foram inferidos do ELF e da análise ARM64 com Ghidra. A [revisão](../../validation/st54jese-ghidra-review.json) identifica as funções examinadas.
 
 The Google source was used as a base. Numeric GPIOs, device-tree parsing, power sequencing, device registration and control interfaces were adapted. Credits and license notices were retained. NX809J-specific layouts and paths were inferred from the ELF and ARM64 analysis with Ghidra. The review identifies the examined functions.
+
+## SPI e layouts consultados / SPI and layout references reviewed
+
+- Árvore local de compilação `/tmp/nx809j-full-build.4aQEXq/kernel/include/linux/spi/spi.h`, GPL-2.0-or-later, SHA-256 `1958588fe0caaa48e9badd11b7dd1f9b837e48237e39e8e49cbc342fc8bdf7fa`. O objeto de sondagem local confere os offsets usados na emulação.
+- `/tmp/nx809j-full-build.4aQEXq/kernel/include/uapi/linux/spi/spidev.h`, GPL-2.0+ com Linux-syscall-note, SHA-256 `c2ab0ce5101b50a2bbdf669b7b51c2c188d47257e163af78283562986c37a124`. Usado para o formato de comandos e transferências.
+- [API SPI do Linux 6.12](https://docs.kernel.org/6.12/driver-api/spi.html) e [API de espaço de usuário](https://docs.kernel.org/6.12/spi/spidev.html) foram consultadas como documentação. O commit da árvore local não foi estabelecido. Nenhum arquivo externo foi copiado para o driver. / The official documentation was reviewed. The local tree commit is unconfirmed. No external file was copied into the driver.
