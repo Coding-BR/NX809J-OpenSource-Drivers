@@ -1,5 +1,7 @@
 # msm_memshare · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-memshare-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão do provedor pendente.** O módulo atende solicitações QMI de alocação, liberação e consulta de memória compartilhada com processadores remotos.
@@ -30,3 +32,7 @@ STOCK=/path/msm_memshare.ko OUT=/tmp/memshare-type-review bash tools/build_msm_m
 ~~~
 
 Use pastas novas sem espaços ou parênteses. A sondagem de tipos nunca deve ser carregada. / Use new directories without spaces or parentheses. Never load the type probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-msm-memshare-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

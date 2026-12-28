@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "qcom_scm_assign_mem ownership inferred from stock qcom-scm dependency. Provider binary absent from capture; independent public type probe matches stock CRC 0xad9b4ffa. Other four provider binaries checked.",
-  "candidate_build_id": "481667aaadb66360ac8c537de71a2f9a8a01424c",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "6313fcce61869d0acede9c769d355ae613cb7cac",
   "candidate_depends": "rproc_qcom_common,qmi_helpers,qcom-scm,heap_mem_ext_v01,qcom_glink",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "2c0253db9933baa15d3658e997bbacd6267c4d09bc9adc86b0f49c6eda1db391",
-  "candidate_signed_sha256": "ff833f1ba7021e0d6f06dc7bd69a96a408b32190797c80d1f3654847a07ece3c",
+  "candidate_payload_sha256": "61d59956789924ac001a5381a55271926c366a17743b7f65ec0392dd74cb6cac",
+  "candidate_signed_sha256": "4fc555fd2d79e0ca76a685e48a2da237f6d817cb65a35d297df36a0bd0d747c7",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -63,7 +64,7 @@
     "sysfs_remove_group": "0xe6c16e7a",
     "system_wq": "0x571c73d5"
   },
-  "certificate_sha256": "a8e8e2a42d35388c01987a8c2db7f0a3ee4a61f49f636f48c4c1ff1df197df72",
+  "certificate_sha256": "cc01dcc4d0e7d8bd9a922a8b9a38e31f6967c4c5ca29b616ca4dce82ba9b50db",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -96,8 +97,16 @@
     "shared_hyp_mapping"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "msm-memshare-unstripped-candidate.json",
+    "original_signed_sha256": "bfb541ad7a04b80609964738001b3a4be7b088cc59bd10e06456f857d20de8bb",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "qcom_scm_assign_mem ownership inferred from stock qcom-scm dependency. Provider binary absent from capture; independent public type probe matches stock CRC 0xad9b4ffa. Other four provider binaries checked.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "6d4d86df1cc87a26cc4b5f93553f0bec585bb176",
   "stock_depends": "rproc_qcom_common,qmi_helpers,qcom-scm,heap_mem_ext_v01,qcom_glink",
   "stock_functions": 16,
