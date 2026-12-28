@@ -698,3 +698,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Qualcomm M31 eUSB2 offline.** phy-qcom-m31-eusb2: 12/12 funções / functions, 37/37 CRCs. [Auditoria e ajuste opcional / Audit and optional fix](docs/phy-qcom-m31-eusb2-reconstruction.md).
 
 **SLIMbus offline.** 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports. [Auditoria / Audit](docs/slimbus-reconstruction.md).
+
+**BAM DMA offline.** 33/33 funções / functions, 82/82 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
