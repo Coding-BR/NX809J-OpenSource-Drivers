@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](swr-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O módulo SoundWire apresentou 42/42 entradas de versão, 44/44 funções com bytes iguais e 30/30 exportações. As seções e relocações selecionadas coincidem após normalização. O mapa associa símbolos gerados pelo compilador. Oito verificações simuladas cobrem o encaminhamento de operações.
