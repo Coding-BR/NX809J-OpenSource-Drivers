@@ -1,10 +1,12 @@
 # smartpa_stat_dlkm · Pré-verificação / Image preflight
 
+> [Ensaio posterior / Subsequent trial](smartpa-stat-dlkm-device-trial.md) confirmou boot, identidade e status. / Boot, identity and status passed.
+
 [Português](#português) · [English](#english)
 
 ## Português
 
-**Imagem verificada localmente. O original permanece ativo.** O módulo mantém contadores SmartPA, exporta duas funções e cria `/proc/driver/smarttest`. A leitura informa se os contadores são positivos e iguais.
+**Estado na pré-verificação. Imagem verificada localmente.** O módulo mantém contadores SmartPA, exporta duas funções e cria `/proc/driver/smarttest`. A leitura informa se os contadores são positivos e iguais.
 
 A auditoria confirmou 6/6 funções, 9/9 entradas de versão, 2/2 exportações e seções e relocações selecionadas coincidentes. Quatro cenários simulados passaram. A assinatura PKCS#7 Coding-BR foi verificada localmente. O prefixo de release de `vermagic` difere do original.
 
@@ -18,7 +20,7 @@ A gravação de `vendor_dlkm_a` e `vbmeta_a` pelo TWRP e a reinicialização exi
 
 ## English
 
-**Local image verification passed. The original remains live.** The module maintains SmartPA counters, exports two functions and creates `/proc/driver/smarttest`. Reading it reports whether the counters are positive and equal.
+**Preflight state. Local image verification passed.** The module maintains SmartPA counters, exports two functions and creates `/proc/driver/smarttest`. Reading it reports whether the counters are positive and equal.
 
 The audit matched 6/6 functions, 9/9 version entries, 2/2 exports and selected sections and relocations. Four simulated scenarios passed. The Coding-BR PKCS#7 signature was verified locally. The vermagic release prefix differs from the original.
 

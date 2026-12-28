@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:13:53+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:16:36+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 23 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 279 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 24 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 278 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -43,7 +43,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:13:53+00:00` · Kernel `6.12.23-android
 | [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
 | [qti_dynamic_hw_trip](../drivers/qti_dynamic_hw_trip/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qti-dynamic-hw-trip-reconstruction.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
-| [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/smartpa-stat-dlkm-image-preflight.md) |
+| [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
 | [stm_heartbeat](../drivers/stm_heartbeat/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-heartbeat-device-trial.md) |
@@ -305,7 +305,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:13:53+00:00` · Kernel `6.12.23-android
 | `slc_perfmon` | 🔵 Original · ativo / live | — |
 | `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |
 | `slimbus` | 🔵 Original · ativo / live | — |
-| [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/smartpa-stat-dlkm-image-preflight.md) |
+| [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
 | `smem-mailbox` | 🔵 Original · ativo / live | — |
 | `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
