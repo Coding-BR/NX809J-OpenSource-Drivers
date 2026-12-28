@@ -1,0 +1,70 @@
+--- a/qcom_cache_allocation.c
++++ b/qcom_cache_allocation.c
+@@ -311,10 +311,7 @@
+ 		pdev->client_input[APPS] = GEAR_LVL_10;
+ 		pdev->client_input[GPU] = GEAR_LVL_6;
+ 		ret = cache_allocation_configure(pdev);
+-		if (ret < 0) {
+-			WARN_ON(1);
+-			return;
+-		}
++		BUG_ON(ret < 0);
+ 	} else if (pdev->freq_mon_status != 3 &&
+ 			((pdev->cpu_freq_curr[0] <=
+ 					pdev->config[0].cpu_restore_thresh) &&
+@@ -324,10 +321,7 @@
+ 		pdev->client_input[APPS] = GEAR_LVL_10;
+ 		pdev->client_input[GPU] = GEAR_LVL_11;
+ 		ret = cache_allocation_configure(pdev);
+-		if (ret < 0) {
+-			WARN_ON(1);
+-			return;
+-		}
++		BUG_ON(ret < 0);
+ 	} else if (pdev->freq_mon_status != 4 &&
+ 			pdev->cpu_freq_curr[0] < pdev->cpu_freq_prev[0] &&
+ 			pdev->cpu_freq_curr[1] < pdev->cpu_freq_prev[1]) {
+@@ -370,10 +364,7 @@
+ 		ret = cache_allocation_configure(pdev);
+ 	}
+ 
+-	if (ret < 0) {
+-		WARN_ON(1);
+-		return;
+-	}
++	BUG_ON(ret < 0);
+ }
+ 
+ static void freq_mon_gov(struct cache_allocation *pdev)
+@@ -428,10 +419,7 @@
+ 		ret = cache_allocation_configure(pdev);
+ 	}
+ 
+-	if (ret < 0) {
+-		WARN_ON(1);
+-		return;
+-	}
++	BUG_ON(ret < 0);
+ }
+ 
+ static void cache_allocation_gov_select(struct cache_allocation *pdev)
+@@ -630,9 +618,6 @@
+ 
+ 	if (kstrtobool(buf, &val))
+ 		return -EINVAL;
+-
+-	if (pd->enable_monitor == val)
+-		return count;
+ 
+ 	mutex_lock(&pd->lock);
+ 	pd->enable_monitor = val;
+@@ -650,8 +635,7 @@
+ 		pd->client_input[GPU] = pd->client_input_ext[GPU];
+ 		ret = cache_allocation_configure(pd);
+ 		mutex_unlock(&pd->lock);
+-		if (ret < 0)
+-			WARN_ON(1);
++		BUG_ON(ret < 0);
+ 
+ 		cancel_delayed_work_sync(&pd->work);
+ 	}

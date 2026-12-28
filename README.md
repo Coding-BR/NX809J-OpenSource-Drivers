@@ -666,3 +666,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Relógios de depuração Alor offline / Alor debug clocks offline.** debugcc-alor: 2/2 funções / functions, 12/12 CRCs. [Auditoria / Audit](docs/debugcc-alor-reconstruction.md).
 
 **Monitor SLC offline / SLC monitor offline.** slc_perfmon: 16/16 funções / functions, 43/43 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/slc-perfmon-reconstruction.md).
+
+**Alocação de cache offline / Cache allocation offline.** qcom_cache_allocation: 62/62 funções / functions, 48/48 CRCs. Sem teste no aparelho / No device test. [Auditoria / Audit](docs/qcom-cache-allocation-reconstruction.md).
