@@ -296,4 +296,4 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **Nubia hardware version.** Reconstrução parcial com 25/25 CRCs importados, 4/5 exportados e 8.545 cenários simulados sem divergências observadas. O tipo RF e a equivalência integral permanecem pendentes. Nada foi instalado. / Partial reconstruction, with the RF type and full equivalence still pending. [Auditoria / Audit](nubia-hw-version-review.md).
 
-**zlog_test.** 18/18 CRCs importados com o provedor original e 960 sequências simuladas coincidentes. A ABI do provedor reconstruído e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with dependency ABI and workqueue lifetime pending. [Revisão / Review](zlog-test-review.md).
+**zlog_test.** 18/18 CRCs importados com o provedor original e 960 sequências simuladas coincidentes. A integração com o provedor reconstruído e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime pending. [Revisão / Review](zlog-test-review.md).
