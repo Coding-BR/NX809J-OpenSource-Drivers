@@ -1,6 +1,6 @@
 {
   "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
-  "candidate_sha256": "35296d53351fb7fe1c7c52d2f62d39437ef34d921f5b1a76361b9aed17903fd6",
+  "candidate_sha256": "f8724b76a962aba68020d6019b377946661a83abb21d737532c0ab4e99fd75ca",
   "match": false,
   "named_rodata": {
     "match": false,
@@ -45,7 +45,7 @@
     ".rela.text": {
       "match": false,
       "stock_count": 230,
-      "candidate_count": 231,
+      "candidate_count": 230,
       "stock_only": [
         [
           "entry_panic+118",
@@ -143,6 +143,11 @@
           "string:01367a74656462672070616e69635f686f6f6b20666972737453203a25733a0a"
         ],
         [
+          "entry_panic+2cc",
+          283,
+          "_printk+0"
+        ],
+        [
           "entry_panic+2d0",
           275,
           "string:70616e6963696e70616e6963"
@@ -159,6 +164,11 @@
         ],
         [
           "entry_panic+300",
+          283,
+          "_printk+0"
+        ],
+        [
+          "entry_panic+328",
           283,
           "_printk+0"
         ],
@@ -355,132 +365,137 @@
           "_printk+0"
         ],
         [
-          "entry_panic+204",
+          "entry_panic+200",
           275,
           "string:01367a74656462672070616e69635f686f6f6b20756e6578706563746564206e756c6c206669727374532025640a"
         ],
         [
-          "entry_panic+208",
+          "entry_panic+204",
           277,
           "string:01367a74656462672070616e69635f686f6f6b20756e6578706563746564206e756c6c206669727374532025640a"
         ],
         [
-          "entry_panic+210",
+          "entry_panic+20c",
           283,
           "_printk+0"
         ],
         [
-          "entry_panic+220",
+          "entry_panic+218",
           275,
           "string:01367a74656462672070616e69635f686f6f6b20666972737453203a25733a0a"
         ],
         [
-          "entry_panic+224",
+          "entry_panic+21c",
           277,
           "string:01367a74656462672070616e69635f686f6f6b20666972737453203a25733a0a"
+        ],
+        [
+          "entry_panic+228",
+          283,
+          "_printk+0"
         ],
         [
           "entry_panic+22c",
-          283,
-          "_printk+0"
-        ],
-        [
-          "entry_panic+230",
           275,
           "string:70616e6963696e70616e6963"
         ],
         [
-          "entry_panic+234",
+          "entry_panic+230",
           277,
           "string:70616e6963696e70616e6963"
         ],
         [
-          "entry_panic+23c",
+          "entry_panic+238",
           283,
           "strcmp+0"
         ],
         [
-          "entry_panic+248",
-          283,
-          "strlen+0"
-        ],
-        [
-          "entry_panic+258",
-          275,
-          "saved_nvmem_buf+0"
-        ],
-        [
           "entry_panic+25c",
-          277,
-          "saved_nvmem_buf+0"
-        ],
-        [
-          "entry_panic+27c",
-          283,
-          "fill_nvmem_buf+0"
-        ],
-        [
-          "entry_panic+288",
-          275,
-          "string:01367a74656462672070616e69635f686f6f6b20656e74727920733a202578202578202578202578202578202d2025782025782025782025782025782025782025780a"
-        ],
-        [
-          "entry_panic+28c",
-          277,
-          "string:01367a74656462672070616e69635f686f6f6b20656e74727920733a202578202578202578202578202578202d2025782025782025782025782025782025782025780a"
-        ],
-        [
-          "entry_panic+34c",
           283,
           "_printk+0"
         ],
         [
-          "entry_panic+354",
+          "entry_panic+280",
+          283,
+          "_printk+0"
+        ],
+        [
+          "entry_panic+288",
           275,
           "string:01367a74656462672070616e69635f686f6f6b20256420706172616d65746572733a2025730a"
         ],
         [
-          "entry_panic+358",
+          "entry_panic+28c",
           277,
           "string:01367a74656462672070616e69635f686f6f6b20256420706172616d65746572733a2025730a"
         ],
         [
-          "entry_panic+364",
+          "entry_panic+298",
+          283,
+          "_printk+0"
+        ],
+        [
+          "entry_panic+2a4",
+          283,
+          "_printk+0"
+        ],
+        [
+          "entry_panic+2b4",
+          283,
+          "_printk+0"
+        ],
+        [
+          "entry_panic+2bc",
+          275,
+          "saved_nvmem_buf+0"
+        ],
+        [
+          "entry_panic+2c0",
+          277,
+          "saved_nvmem_buf+0"
+        ],
+        [
+          "entry_panic+2dc",
+          283,
+          "fill_nvmem_buf+0"
+        ],
+        [
+          "entry_panic+2e8",
+          275,
+          "string:01367a74656462672070616e69635f686f6f6b20656e74727920733a202578202578202578202578202578202d2025782025782025782025782025782025782025780a"
+        ],
+        [
+          "entry_panic+2ec",
+          277,
+          "string:01367a74656462672070616e69635f686f6f6b20656e74727920733a202578202578202578202578202578202d2025782025782025782025782025782025782025780a"
+        ],
+        [
+          "entry_panic+32c",
           283,
           "_printk+0"
         ],
         [
           "entry_panic+370",
           283,
-          "_printk+0"
-        ],
-        [
-          "entry_panic+380",
-          283,
-          "_printk+0"
-        ],
-        [
-          "entry_panic+38c",
-          283,
           "__stack_chk_fail+0"
         ],
         [
-          "entry_panic+390",
+          "entry_panic+374",
           285,
           "once_entry_panic_count+0"
         ],
         [
-          "entry_panic+394",
+          "entry_panic+378",
           275,
           "string:70616e6963696e70616e6963202564"
         ],
         [
-          "entry_panic+398",
+          "entry_panic+37c",
           277,
           "string:70616e6963696e70616e6963202564"
         ],
         [
-          "entry_panic+39c",
+          "entry_panic+380",
           283,
           "panic+0"
         ],

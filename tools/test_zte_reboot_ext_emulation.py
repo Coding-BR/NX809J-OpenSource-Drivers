@@ -6,6 +6,7 @@ import hashlib
 import itertools
 import json
 from pathlib import Path
+import re
 import struct
 
 from elftools.elf.elffile import ELFFile
@@ -50,6 +51,7 @@ class Module:
 
             for name in ("entry_panic", "fill_nvmem_buf", "count_format_args",
                          "save_panic_buf_data_to_nvmem", "zte_reboot_ext_probe",
+                         "zte_reboot_ext_panic", "zte_reboot_ext_remove",
                          "saved_nvmem_buf", "read_nvmem_buf", "once_entry_panic_count"):
                 sym, = tab.get_symbol_by_name(name)
                 self.symbols[name] = address(sym)
@@ -102,12 +104,40 @@ class Module:
             result.append(c)
         raise AssertionError("Unterminated test string")
 
+    def log_arguments(self, fmt, first_register):
+        # Compare typed arguments of the driver's own messages. The panic format
+        # can contain arbitrary caller-supplied conversions and is left opaque.
+        if b"ztedbg panic_hook:" in fmt:
+            return ()
+        conversions = re.findall(rb"%(?:%|zu|[dxs])", fmt)
+        if b"%" in re.sub(rb"%(?:%|zu|[dxs])", b"", fmt):
+            raise AssertionError(f"Unsupported driver log format {fmt!r}")
+        values = []
+        register = first_register
+        for conversion in conversions:
+            if conversion == b"%%":
+                continue
+            if register < 8:
+                value = self.x(register)
+            else:
+                sp = self.uc.reg_read(arm.UC_ARM64_REG_SP)
+                value, = struct.unpack("<Q", self.uc.mem_read(sp + 8 * (register - 8), 8))
+            register += 1
+            if conversion == b"%s":
+                values.append(self.string(value) if value else None)
+            elif conversion == b"%zu":
+                values.append(value)
+            else:
+                values.append(value & 0xffffffff)
+        return tuple(values)
+
     def service(self, uc, pc, size, ctx):
         name = self.names[pc]
         a, b, c = self.x(0), self.x(1), self.x(2)
         result = 0
         if name in ("_printk", "_dev_info", "_dev_err"):
-            self.logs.append((name, self.string(a if name == "_printk" else b)))
+            fmt = self.string(a if name == "_printk" else b)
+            self.logs.append((name, fmt, self.log_arguments(fmt, 1 if name == "_printk" else 2)))
         if name == "strlen":
             result = len(self.string(a))
         elif name == "strcmp":
@@ -132,7 +162,8 @@ class Module:
                 self.put(a, value[:b - 1] + b"\0")
             result = len(value)
         elif name == "panic":
-            self.panics.append(self.string(a))
+            fmt = self.string(a)
+            self.panics.append((fmt, self.log_arguments(fmt, 1)))
             self.terminal = True
             uc.emu_stop()
         elif name == "nvmem_cell_write":
@@ -157,14 +188,16 @@ class Module:
             self.calls.append((name, cell))
             idx = (b"vendor_zlog_ss", b"vendor_zlog_w", b"vendor_zlog_p",
                    b"vendor_zlog_panic_ext").index(cell)
-            result = MASK - 4 if self.options.get("get_fail") == idx else MEM + 0x5000 + idx * 0x100
+            mode = self.options.get("cell_modes", ("ok",) * 4)[idx]
+            result = MASK - 4 if self.options.get("get_fail") == idx or mode == "get_fail" else MEM + 0x5000 + idx * 0x100
         elif name == "nvmem_cell_read":
             idx = (a - MEM - 0x5000) // 0x100
             self.calls.append((name, idx))
-            if self.options.get("read_fail") == idx:
+            mode = self.options.get("cell_modes", ("ok",) * 4)[idx]
+            if self.options.get("read_fail") == idx or mode == "read_fail":
                 result = MASK - 4
             else:
-                length = 0 if self.options.get("empty") == idx else 1
+                length = 0 if self.options.get("empty") == idx or mode == "empty" else 1
                 self.put(b, struct.pack("<Q", length))
                 result = MEM + 0x6000 + idx * 0x100
                 self.put(result, bytes([65 + idx]))
@@ -173,6 +206,10 @@ class Module:
             result = self.options.get("probe_error", 0)
         elif name == "atomic_notifier_chain_register":
             self.calls.append((name,))
+        elif name in ("atomic_notifier_chain_unregister", "unregister_kretprobe"):
+            self.calls.append((name,))
+        elif name == "get_ss_panic_buf_byte":
+            result = self.options.get("ss_panic", 0)
         elif name in ("_printk", "_dev_info", "_dev_err"):
             pass
         elif name == "__stack_chk_fail":
@@ -258,6 +295,18 @@ class Module:
         bound = struct.unpack("<Q", self.uc.mem_read(MEM + 0x90a8, 8))[0] != 0
         return result, read, bound, self.calls.copy(), self.writes.copy(), self.logs[:]
 
+    def lifecycle_case(self, modes, panic_byte):
+        self.reset()
+        self.options = {"cell_modes": modes, "ss_panic": panic_byte}
+        result = self.invoke("zte_reboot_ext_probe", MEM + 0x9000) & 0xffffffff
+        assert result == 0
+        data, = struct.unpack("<Q", self.uc.mem_read(MEM + 0x90a8, 8))
+        assert data
+        notify = self.invoke("zte_reboot_ext_panic", data + 104, 0, 0) & 0xffffffff
+        self.invoke("zte_reboot_ext_remove", MEM + 0x9000)
+        saved = bytes(self.uc.mem_read(self.symbols["saved_nvmem_buf"], 12))
+        return notify, saved, self.calls.copy(), self.writes.copy(), self.logs[:]
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -305,14 +354,19 @@ def main():
         values = [m.probe_case(**opts) for m in modules]
         assert values[0] == values[1], ("probe", opts, values)
         counts["probe"] = counts.get("probe", 0) + 1
+    for modes, panic_byte in itertools.product(
+            itertools.product(("ok", "get_fail", "read_fail", "empty"), repeat=4), (0, 0x5a, 255)):
+        values = [m.lifecycle_case(modes, panic_byte) for m in modules]
+        assert values[0] == values[1], ("lifecycle", modes, panic_byte, values)
+        counts["probe_panic_remove"] = counts.get("probe_panic_remove", 0) + 1
     print(json.dumps({"scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
                       "checks": ["buffer contents and copy/zeroing calls",
-                                 "log format strings and call order",
-                                 "NVMEM writes and probe service decisions"],
+                                 "log format strings, typed driver log arguments and call order",
+                                 "NVMEM writes and probe, panic notifier and removal decisions"],
                       "stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
-                      "limitations": ["Formatted log arguments are not compared",
+                      "limitations": ["Caller-supplied panic format arguments are not rendered or compared",
                                       "No actual panic, NVMEM or kernel execution"]},
                      indent=2))
 

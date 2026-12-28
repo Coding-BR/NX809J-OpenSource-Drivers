@@ -15,3 +15,9 @@ The `get_ss_panic_buf_byte` provider was corrected to `qcom_q6v5`, confirmed by 
 The pinned GPL source was retrieved again and checked. Git blob `efef75f600fb0c25e5e727e0ab66852fdcb28cda`, SHA-256 `adffe308be475521c9b37221d9b819ed8326c0b79d099a850356978d57a50f82`, local review copy `/tmp/nx-zte-reboot-public.c`. The candidate retains the stock entry-handler registration and one-byte panic buffer limit. [Ghidra findings](../../validation/zte-reboot-ext-ghidra-review.json) and [emulation](../../validation/zte-reboot-ext-offline-emulation.json) record the scope.
 
 A revisão de `fill_nvmem_buf` acrescentou o retorno após preencher a capacidade do destino, conforme a desmontagem do ELF. A candidata atual em `drivers/zte_reboot_ext/zte_reboot_ext.c` tem SHA-256 `65952d11f341243e91261874e71c54c944ca81bf42264a69ff67c5b19451c803`. / The current candidate returns after filling the destination, following stock disassembly.
+
+## Revisão do formato e testes de ciclo de vida / Format and lifecycle review
+
+A candidata local agora conserva a decisão de validade de formato de `entry_panic` para evitar repetir `strlen`. SHA-256 do código `bacd53ca5eb405e3c1d880a45b8daebad567618c4ed0911a9678396c678deb28`. A revisão usa a mesma fonte GPL fixada acima e a desmontagem do ELF original. O teste ARM64 passou em 4.441 cenários simulados, incluindo combinações de falhas NVMEM e remoção. [Relatório atualizado](../../validation/zte-reboot-ext-offline-review.json).
+
+The local candidate now retains the format validity decision in `entry_panic` to avoid repeating `strlen`. The source SHA-256 is given above. The review uses the same pinned GPL source and stock ELF disassembly. ARM64 tests passed 4,441 simulated scenarios including NVMEM failures and removal.
