@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:46:56+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:49:12+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 130 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 172 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 131 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 171 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -102,7 +102,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:46:56+00:00` · Kernel `6.12.23-android
 | [coresight-dummy](../docs/coresight-dummy-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-dummy-device-trial.md) |
 | [coresight-funnel](../docs/coresight-funnel-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-funnel-device-trial.md) |
 | [coresight-qmi](../docs/coresight-qmi-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-qmi-device-trial.md) |
-| `coresight-remote-etm` | 🔵 Original · ativo / live | — |
+| [coresight-remote-etm](../docs/coresight-remote-etm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-remote-etm-device-trial.md) |
 | `coresight-replicator` | 🔵 Original · ativo / live | — |
 | `coresight-stm` | 🔵 Original · ativo / live | — |
 | `coresight-tgu` | 🔵 Original · ativo / live | — |
