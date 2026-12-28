@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:22:15+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:24:59+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 41 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 261 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 42 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 260 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -292,7 +292,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:22:15+00:00` · Kernel `6.12.23-android
 | `rmnet_aps` | 🔵 Original · ativo / live | — |
 | `rmnet_core` | 🔵 Original · ativo / live | — |
 | `rmnet_ctl` | 🔵 Original · ativo / live | — |
-| `rmnet_mem` | 🔵 Original · ativo / live | — |
+| [rmnet_mem](../docs/rmnet-mem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_mem-device-trial.md) |
 | [rmnet_offload](../docs/rmnet-offload-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_offload-device-trial.md) |
 | [rmnet_perf](../docs/rmnet-perf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf-device-trial.md) |
 | [rmnet_perf_tether](../drivers/rmnet_perf_tether/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf_tether-device-trial.md) |
