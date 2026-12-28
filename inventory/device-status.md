@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T09:56:06+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 111 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 191 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 115 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 187 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -280,7 +280,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android
 | `qti_power_telemetry` | 🔵 Original · ativo / live | — |
 | `qti_ptd_share` | 🔵 Original · ativo / live | — |
 | [qti_qmi_cdev](../docs/qti-qmi-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-cdev-device-trial.md) |
-| `qti_qmi_sensor_v2` | 🔵 Original · ativo / live | — |
+| [qti_qmi_sensor_v2](../docs/qti-qmi-sensor-v2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-sensor-v2-device-trial.md) |
 | [qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md) |
 | [qti_userspace_cdev](../docs/qti-userspace-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_userspace_cdev-device-trial.md) |
 | `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |
@@ -289,7 +289,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android
 | [redriver](../docs/redriver-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/redriver-device-trial.md) |
 | `repeater-qti-pmic-eusb2` | 🔵 Original · ativo / live | — |
 | [repeater](../docs/repeater-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/repeater-device-trial.md) |
-| `rmnet_aps` | 🔵 Original · ativo / live | — |
+| [rmnet_aps](../docs/rmnet-aps-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_aps-device-trial.md) |
 | `rmnet_core` | 🔵 Original · ativo / live | — |
 | `rmnet_ctl` | 🔵 Original · ativo / live | — |
 | [rmnet_mem](../docs/rmnet-mem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_mem-device-trial.md) |
@@ -297,11 +297,11 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android
 | [rmnet_perf](../docs/rmnet-perf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf-device-trial.md) |
 | [rmnet_perf_tether](../drivers/rmnet_perf_tether/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf_tether-device-trial.md) |
 | [rmnet_sch](../drivers/rmnet_sch/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_sch-device-trial.md) |
-| `rmnet_shs` | 🔵 Original · ativo / live | — |
+| [rmnet_shs](../docs/rmnet-shs-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_shs-device-trial.md) |
 | [rmnet_wlan](../docs/rmnet-wlan-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_wlan-device-trial.md) |
 | `rproc_qcom_common` | 🔵 Original · ativo / live | — |
 | [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
-| `simple_amp_dlkm` | 🔵 Original · ativo / live | — |
+| [simple_amp_dlkm](../docs/simple-amp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/simple_amp_dlkm-device-trial.md) |
 | `slc_mpam` | 🔵 Original · ativo / live | — |
 | `slc_perfmon` | 🔵 Original · ativo / live | — |
 | `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |

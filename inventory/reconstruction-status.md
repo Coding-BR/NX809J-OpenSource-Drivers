@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T04:33:48+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T09:56:06+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
-| 🟡 Comparação offline aprovada / offline match | 68 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 115 |
+| 🟡 Comparação offline aprovada / offline match | 64 |
 | 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
@@ -230,7 +230,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_power_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-power-telemetry-candidate.json) |
 | `qti_ptd_share.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-ptd-share-candidate.json) |
 | `qti_qmi_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qti_qmi_sensor_v2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-qmi-sensor-v2-candidate.json) |
+| `qti_qmi_sensor_v2.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_thermal_vendor_hooks.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_userspace_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `radio-i2c-rtc6226-qca.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
@@ -239,7 +239,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `redriver.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `repeater.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `rmnet_aps.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_aps-candidate.json) |
+| `rmnet_aps.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet-core-candidate.json) |
 | `rmnet_ctl.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rmnet-ctl-candidate.json) |
 | `rmnet_mem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
@@ -247,11 +247,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_perf.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_perf_tether.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_sch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `rmnet_shs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_shs-candidate.json) |
+| `rmnet_shs.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_wlan.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rproc_qcom_common.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rproc-qcom-common-candidate.json) |
 | `sdca_registers_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `simple_amp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/simple_amp_dlkm-candidate.json) |
+| `simple_amp_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `slc_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/slc-mpam-candidate.json) |
 | `slc_perfmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/slc-perfmon-candidate.json) |
 | `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |

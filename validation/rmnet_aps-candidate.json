@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "c75caf094a298cdafa57b6b92eca53e7ee465e72",
   "candidate_functions": 27,
-  "candidate_payload_sha256": "00281b451d208c5d5f3eca258b24e78f49fc52e583c4099099065cbc087e89e5",
-  "candidate_signed_sha256": "3dcd9af35e564276b1853f046e182257f74ebea5c1675858cb43d62daa2bd234",
+  "candidate_payload_sha256": "08eaa6f0cef0a4da56ccd37a539c60dd3af203f1feb6e1c1e9e6c31ffaf730e9",
+  "candidate_signed_sha256": "6ac3b750d72ec1917e0cd76b29bf1272ef55f55c5310d35cf744a13b52266be9",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-rmnet_aps-review",
   "candidate_versions": {
@@ -109,6 +109,13 @@
     "rmnet_aps_timer_fn"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "rmnet_aps-unstripped-candidate.json",
+    "original_signed_sha256": "3dcd9af35e564276b1853f046e182257f74ebea5c1675858cb43d62daa2bd234",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "47588753b38c2501b561ea89810b75ff38c7e6e6",
