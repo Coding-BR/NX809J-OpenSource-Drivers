@@ -1,0 +1,120 @@
+{
+  "stock_sha256": "7574edbb00eb8bf3fa812a950796e5acd3b266661ebb5c0dab320e370de4d101",
+  "evidence_id": "ev_4ca789f74ca20039d20eebc094ae76c1b6184f02ad36c03daab66597c3a6b872",
+  "provider": "Ghidra 12.2 via REA",
+  "operation": "batch_decompile",
+  "functions": [
+    {
+      "name": "awp1921_check_handle",
+      "status": "ok",
+      "address": "0x100e48"
+    },
+    {
+      "name": "awp1921_i2c_probe",
+      "status": "ok",
+      "address": "0x100624"
+    },
+    {
+      "name": "awp1921_i2c_read",
+      "status": "ok",
+      "address": "0x1010c8"
+    },
+    {
+      "name": "awp1921_i2c_remove",
+      "status": "ok",
+      "address": "0x100c68"
+    },
+    {
+      "name": "awp1921_i2c_shutdown",
+      "status": "ok",
+      "address": "0x100d00"
+    },
+    {
+      "name": "awp1921_i2c_write",
+      "status": "ok",
+      "address": "0x101868"
+    },
+    {
+      "name": "awp1921_irq_handle",
+      "status": "ok",
+      "address": "0x100d30"
+    },
+    {
+      "name": "enableMicroPump",
+      "status": "ok",
+      "address": "0x100f7c"
+    },
+    {
+      "name": "enable_show",
+      "status": "ok",
+      "address": "0x1012e4"
+    },
+    {
+      "name": "enable_store",
+      "status": "ok",
+      "address": "0x1013c0"
+    },
+    {
+      "name": "freq_show",
+      "status": "ok",
+      "address": "0x101b84"
+    },
+    {
+      "name": "freq_store",
+      "status": "ok",
+      "address": "0x101c60"
+    },
+    {
+      "name": "get_ic_id",
+      "status": "ok",
+      "address": "0x101220"
+    },
+    {
+      "name": "reg_show",
+      "status": "ok",
+      "address": "0x101d88"
+    },
+    {
+      "name": "reg_store",
+      "status": "ok",
+      "address": "0x101ec0"
+    },
+    {
+      "name": "soft_reset",
+      "status": "ok",
+      "address": "0x101fe8"
+    },
+    {
+      "name": "speed_show",
+      "status": "ok",
+      "address": "0x1015a8"
+    },
+    {
+      "name": "speed_store",
+      "status": "ok",
+      "address": "0x1016ac"
+    },
+    {
+      "name": "init_module",
+      "status": "ok",
+      "address": "0x102020"
+    },
+    {
+      "name": "cleanup_module",
+      "status": "ok",
+      "address": "0x102088"
+    }
+  ],
+  "observations": [
+    "I2C reads use a register write followed by a two-byte read in big-endian order",
+    "I2C writes send register, high byte, low byte and retry up to six times",
+    "Private data fields at 0x14, 0x18, 0x824, 0x828, 0x82c and 0x830",
+    "Probe creates driver/micropump proc entries and initializes delayed work",
+    "Probe allocation failure reaches a null dereference in the stock code",
+    "IRQ GPIO failure can free GPIO 0 before it was acquired"
+  ],
+  "limitations": [
+    "Decompiler output is inferred and checked with ARM64 execution",
+    "No hardware access or device changes"
+  ]
+}

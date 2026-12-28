@@ -1,0 +1,27 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "source_url": "",
+  "stock_sha256": "7574edbb00eb8bf3fa812a950796e5acd3b266661ebb5c0dab320e370de4d101",
+  "candidate_sha256": "afbecb5010fdb2928a8b3df010a99dc611604887421c610ea952fba928bce3ae",
+  "stock_functions": 21,
+  "raw_matching_functions": 1,
+  "matching_import_crcs": 35,
+  "stock_import_crcs": 35,
+  "matching_kcfi_tags": 14,
+  "emulated_cases": 1064,
+  "unexplained_differences": 0,
+  "intentional_safety_differences": 10,
+  "clean_builds_identical": 2,
+  "normalized_runtime_match": false,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "Stock allocation failure dereferences a null pointer; candidate returns an error",
+    "Candidate avoids freeing an unowned GPIO 0 and removing proc entries under a NULL parent",
+    "Runtime sections and most raw functions differ; compiler and kernel release metadata differ",
+    "I2C, GPIO, workqueues and kernel services are mocked; concurrency and physical hardware remain unverified",
+    "Stock and candidate may synchronously cancel the current delayed work in the recovery path"
+  ]
+}

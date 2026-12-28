@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 14 |
+| 🟠 Build exploratório divergente / exploratory build differs | 15 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
-| 🔎 Pista de fonte / source lead | 23 |
+| 🔎 Pista de fonte / source lead | 22 |
 | ⚪ Sem pista neste índice / no lead in this index | 5 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -28,7 +28,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `aw86320.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `aw882xx_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/aw882xx-dlkm-candidate.json) |
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `awp1921.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `awp1921.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/awp1921-trial.json) |
 | `bam_dma.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bam_dma-candidate.json) |
 | `bcl_pmic5.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bcl-pmic5-candidate.json) |
 | `bcl_soc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

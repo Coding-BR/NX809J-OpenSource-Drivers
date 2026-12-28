@@ -309,3 +309,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **st54jnfc, candidata parcial / partial candidate.** [14.808 cenários simulados](st54jnfc-review.md) coincidiram, com 54 CRCs compartilhados iguais. A comparação integral diverge e o hardware permanece sem validação. Nada foi instalado. / Full equivalence and hardware remain unverified.
 
 **Repetidor eUSB2 parcial / partial.** [2.929 cenários simulados](repeater-eusb2-review.md) coincidiram. Um CRC de exportação e a integração real permanecem pendentes. Nada foi instalado. / One export CRC and real integration remain pending.
+
+**AWP1921.** 35/35 CRCs importados e 14/14 etiquetas KCFI coincidem. A emulação executou 1.064 cenários, com dez diferenças deliberadas de segurança e nenhuma diferença inexplicada nos campos observados. Hardware e concorrência permanecem sem validação. Nada foi instalado. / Partial, with hardware and concurrency unverified. [Revisão / Review](awp1921-review.md).

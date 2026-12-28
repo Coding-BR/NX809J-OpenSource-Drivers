@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**AWP1921 parcial.** [1.064 cenários simulados](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Dez diferenças de segurança foram registradas. Nada foi instalado. / Partial, with ten documented safety differences.
+
 **Repetidor eUSB2 parcial.** [2.929 cenários simulados](docs/repeater-eusb2-review.md) coincidiram. Os 44 CRCs de importação e dois de três de exportação conferem. A integração real permanece pendente. Nada foi instalado. / Partial, with one export CRC and real integration pending.
 
 **st54jnfc parcial.** [14.808 cenários simulados](docs/st54jnfc-review.md) coincidiram e 54 CRCs compartilhados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
