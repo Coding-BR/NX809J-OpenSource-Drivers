@@ -231,6 +231,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `bwmon` | 🟠 Offline, 85/85 funções / functions, 65/65 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Auditoria / Audit](bwmon-reconstruction.md) |
 
+| `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

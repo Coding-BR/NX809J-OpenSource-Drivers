@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
 | 🟡 Comparação offline aprovada / offline match | 65 |
-| 🟠 ABI pendente / ABI review | 57 |
+| 🟠 ABI pendente / ABI review | 58 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
-| 🔴 Build exploratório falhou / exploratory build failed | 18 |
+| 🔴 Build exploratório falhou / exploratory build failed | 17 |
 | 🔎 Pista de fonte / source lead | 31 |
 | ⚪ Sem pista neste índice / no lead in this index | 15 |
 
@@ -180,7 +180,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-pmic-ecid.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-pon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-rng.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom-spmi-adc5-gen3.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qcom-spmi-adc5-gen3.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spmi-adc5-gen3-candidate.json) |
 | `qcom-spmi-temp-alarm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-spmi-temp-alarm-candidate.json) |
 | `qcom-vadc-common.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-vadc-common-candidate.json) |
 | `qcom_cache_allocation.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cache-allocation-candidate.json) |

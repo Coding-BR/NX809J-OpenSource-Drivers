@@ -1072,3 +1072,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **qcom_spss offline.** 23/23 funções / functions, 74/74 CRCs, 2/2 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spss-reconstruction.md).
 
 **bwmon offline.** 85/85 funções / functions, 65/65 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bwmon-reconstruction.md).
+
+**qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
