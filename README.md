@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+
 **snd-usb-audio-qmi candidato offline / offline candidate.** [22/22 funções nomeadas](docs/snd-usb-audio-qmi-core-review.md), 64/64 CRCs compartilhados e 7/7 etiquetas KCFI conferem. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.

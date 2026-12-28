@@ -12,10 +12,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 18 |
+| 🟠 Build exploratório divergente / exploratory build differs | 19 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 19 |
-| ⚪ Sem pista neste índice / no lead in this index | 5 |
+| ⚪ Sem pista neste índice / no lead in this index | 4 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -209,7 +209,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcrypto-msm_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qmi_helpers.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qmp_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qpace_drv.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qpace-drv-trial.json) |
 | `qptf.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qptf-candidate.json) |
 | `qrng_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qrtr-gunyah.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qrtr-gunyah-candidate.json) |

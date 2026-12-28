@@ -1,0 +1,31 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "fc7cb7e75899d1a3d8c405b46c6b6eeda29042ccf2947a1b9209377bf2a6f2fe",
+  "candidate_sha256": "f79bdda655581d82fb5a0c2945f7d8f8558e025165f00f7631e99b6587a4dc3e",
+  "stock_functions": 22,
+  "named_stock_functions_present": 22,
+  "matching_raw_functions": 20,
+  "matching_import_crcs": 44,
+  "matching_export_crcs": 10,
+  "queue_trigger_cases": 720,
+  "consume_cases": 160,
+  "urgent_cases": 912,
+  "wait_cases": 48,
+  "initialization_cases": 4,
+  "interrupt_cases": 8,
+  "availability_cases": 4,
+  "reproducible_builds": 2,
+  "normalized_runtime_match": false,
+  "metadata_vermagic_match": false,
+  "hardware_tested": false,
+  "device_writes": false,
+  "signed": false,
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8845/tree/ecfc67b9e933937140df7a1cf39060de8dbd11be/drivers/soc/qcom/qpace",
+  "limitations": [
+    "Two urgent functions differ in raw bytes and use a reconstructed retry path",
+    "Full platform probe and real hardware, DMA, power, interconnect, concurrency and zram integration remain unverified",
+    "Local vermagic differs and normalized runtime does not match",
+    "Different compiler and missing vmlinux prevent a matching production build and BTF"
+  ]
+}

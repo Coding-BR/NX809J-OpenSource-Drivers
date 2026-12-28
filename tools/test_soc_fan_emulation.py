@@ -74,8 +74,8 @@ class Module:
                         word = (word & ~0x60ffffe0) | ((delta & 3) << 29) | (((delta >> 2) & 0x7ffff) << 5)
                     elif kind == 277:
                         word = (word & ~0x003ffc00) | ((target & 4095) << 10)
-                    elif kind in (278, 285, 286):
-                        shift = {278: 0, 285: 2, 286: 3}[kind]
+                    elif kind in (278, 284, 285, 286):
+                        shift = {278: 0, 284: 1, 285: 2, 286: 3}[kind]
                         word = (word & ~0x003ffc00) | (((target & 4095) >> shift) << 10)
                     else:
                         raise ValueError(f"Unsupported relocation {kind}")
