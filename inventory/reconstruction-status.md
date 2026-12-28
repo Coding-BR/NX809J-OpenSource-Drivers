@@ -11,11 +11,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
-| 🟠 Comparação parcial / scoped comparison | 1 |
+| 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 12 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
-| ⚪ Sem pista neste índice / no lead in this index | 6 |
+| ⚪ Sem pista neste índice / no lead in this index | 5 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -272,7 +272,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `spss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spss-utils-candidate.json) |
 | `st54jese.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/st54jese-trial.json) |
-| `st54jnfc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `st54jnfc.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/st54jnfc-ping-candidate.json) |
 | `stm_console.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_core.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `stm_ftrace.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
