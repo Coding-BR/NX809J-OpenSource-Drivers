@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:26:10+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:28:25+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 207 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 208 |
 | 🟡 Comparação offline aprovada / offline match | 1 |
-| 🟠 ABI pendente / ABI review | 48 |
+| 🟠 ABI pendente / ABI review | 47 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 10 |
@@ -59,7 +59,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-tmc-sec.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-tpda.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `coresight-tpdm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tpdm-candidate.json) |
+| `coresight-tpdm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-trace-noc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-uetm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

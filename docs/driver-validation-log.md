@@ -213,7 +213,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `coresight-cti` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Ensaio](coresight-cti-device-trial.md) · [Auditoria](coresight-cti-reconstruction.md) |
 
-| `coresight-tpdm` | 🟠 Offline, 50/50 funções / functions, 41/41 CRCs, ABI review | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Auditoria / Audit](coresight-tpdm-reconstruction.md) |
+| `coresight-tpdm` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Ensaio](coresight-tpdm-device-trial.md) · [Auditoria](coresight-tpdm-reconstruction.md) |
 
 | `zsmalloc` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-zsmalloc/SOURCE.md) · [Código / Code](../drivers/zsmalloc/) | [Ensaio](zsmalloc-device-trial.md) · [Auditoria](zsmalloc-reconstruction.md) |
 
