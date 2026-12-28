@@ -307,3 +307,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **st54jnfc, revisão pontual / scoped review.** A rotina `st21nfc_ping` coincidiu em 1.872 cenários simulados. O objeto diagnóstico não registra um driver e o restante permanece pendente. Nada foi instalado. / Only the ping routine matched in simulation. [Revisão / Review](st54jnfc-ping-review.md) · [Fontes / Sources](../references/nx809j-st54jnfc/SOURCE.md).
 
 **st54jnfc, candidata parcial / partial candidate.** [14.808 cenários simulados](st54jnfc-review.md) coincidiram, com 54 CRCs compartilhados iguais. A comparação integral diverge e o hardware permanece sem validação. Nada foi instalado. / Full equivalence and hardware remain unverified.
+
+**Repetidor eUSB2 parcial / partial.** [2.929 cenários simulados](repeater-eusb2-review.md) coincidiram. Um CRC de exportação e a integração real permanecem pendentes. Nada foi instalado. / One export CRC and real integration remain pending.

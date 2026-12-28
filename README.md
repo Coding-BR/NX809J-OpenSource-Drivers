@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Repetidor eUSB2 parcial.** [2.929 cenários simulados](docs/repeater-eusb2-review.md) coincidiram. Os 44 CRCs de importação e dois de três de exportação conferem. A integração real permanece pendente. Nada foi instalado. / Partial, with one export CRC and real integration pending.
+
 **st54jnfc parcial.** [14.808 cenários simulados](docs/st54jnfc-review.md) coincidiram e 54 CRCs compartilhados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
 
 **st54jese parcial.** [4.608 cenários de alimentação simulados](docs/st54jese-review.md) coincidiram e 49/49 CRCs importados conferem. SPI e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI and hardware unverified.

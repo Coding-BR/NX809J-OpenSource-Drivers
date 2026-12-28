@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 13 |
+| 🟠 Build exploratório divergente / exploratory build differs | 14 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
-| 🔎 Pista de fonte / source lead | 24 |
+| 🔎 Pista de fonte / source lead | 23 |
 | ⚪ Sem pista neste índice / no lead in this index | 5 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -237,7 +237,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rdbg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `reboot-mode.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `redriver.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `repeater-qti-pmic-eusb2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/repeater-qti-pmic-eusb2-trial.json) |
 | `repeater.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_aps.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet-core-candidate.json) |

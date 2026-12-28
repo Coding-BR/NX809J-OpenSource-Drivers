@@ -1,0 +1,82 @@
+{
+  "provider": "REA / Ghidra",
+  "evidence_id": "ev_1dd3ee1edc08ec4bb31fd8f7fcd890b13ee59c8e0162da56f179d2239757dec7",
+  "stock_sha256": "9b92e12d865a9289d49a090f3b1f5de2b0899bd6d0f399bb94988d333bba5d41",
+  "operation": "batch_decompile",
+  "functions": [
+    {
+      "name": "eusb2_repeater_probe",
+      "address": "0x1005b4",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_init",
+      "address": "0x100a48",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_power",
+      "address": "0x101444",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_reset",
+      "address": "0x1011dc",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_read_overrides",
+      "address": "0x100964",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_reg_read",
+      "address": "0x101330",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_reg_write",
+      "address": "0x1013a4",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_register_tune_register",
+      "address": "0x10176c",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_register_tune_unregister",
+      "address": "0x101918",
+      "status": "ok"
+    },
+    {
+      "name": "user_input_param_override",
+      "address": "0x10169c",
+      "status": "ok"
+    },
+    {
+      "name": "user_input_param_save",
+      "address": "0x101d74",
+      "status": "ok"
+    },
+    {
+      "name": "diagram_param_show",
+      "address": "0x10199c",
+      "status": "ok"
+    },
+    {
+      "name": "diagram_param_store",
+      "address": "0x101c6c",
+      "status": "ok"
+    },
+    {
+      "name": "eusb2_repeater_remove",
+      "address": "0x100910",
+      "status": "ok"
+    }
+  ],
+  "notes": [
+    "Private structure layouts and tune interface inferred from decompilation and ARM64 instructions.",
+    "Pseudocode is not original source. KCFI tags and offline behavioral comparisons provide separate evidence."
+  ]
+}
