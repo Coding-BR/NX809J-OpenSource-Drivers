@@ -1,8 +1,8 @@
 {
   "candidate_build_id": "e3c1f66536698add30b5d78c5e482468acab7c25",
   "candidate_functions": 10,
-  "candidate_payload_sha256": "2af0218fde16b8d3eaad4857407e74090eeec4a5ae03f77967541670ea47af08",
-  "candidate_signed_sha256": "aa1075697db54af441b69e24d1b465e872a07f8f9d1bec38d3b34a864313a7e7",
+  "candidate_payload_sha256": "e48458922f8fdb3b992870f808e2731704283a86690479d3631a78b5f02e9e80",
+  "candidate_signed_sha256": "2a47a840d834951eb55f430ac58e144a889ec0f70af111659ebc0c1b32fa5530",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-msm-ext-display-1",
   "candidate_versions": {
@@ -50,6 +50,13 @@
     "msm_hdmi_register_audio_codec"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "msm-ext-display-unstripped-candidate.json",
+    "original_signed_sha256": "aa1075697db54af441b69e24d1b465e872a07f8f9d1bec38d3b34a864313a7e7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "8ee3a99d70fdc8c64498d0a942c7efa346ddf3cc",

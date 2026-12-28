@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:34:34+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:36:55+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 45 |
-| 🟡 Comparação offline aprovada / offline match | 111 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 46 |
+| 🟡 Comparação offline aprovada / offline match | 110 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -135,7 +135,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm-eva.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm-mmrm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-mmrm-candidate.json) |
 | `msm_drm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `msm_ext_display.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-ext-display-candidate.json) |
+| `msm_ext_display.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_geni_serial.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_hfi_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_hw_fence.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
