@@ -140,12 +140,13 @@ def main():
             "icnss2": ("icnss2-candidate.json", "icnss2-offline-emulation.json"),
             "pci_msm_drv": ("pci-msm-drv-candidate.json", "pci-msm-drv-offline-emulation.json"),
             "fp_goodix": ("fp-goodix-candidate.json", "fp-goodix-offline-emulation.json"),
+            "pm_debug": ("pm-debug-candidate.json", "pm-debug-offline-emulation.json"),
         }
         if key in reviewed_candidates:
             candidate_file, evidence_file = reviewed_candidates[key]
             if (VAL / evidence_file).exists():
                 source_lead = read_json(VAL / candidate_file)["source_url"]
-                trial = "built_abi_review"
+                trial = "built_scoped" if key == "pm_debug" else "built_abi_review"
         if key == "snd_usb_audio_qmi" and (VAL / "snd-usb-audio-qmi-core-trial.json").exists():
             source_lead = read_json(VAL / "snd-usb-audio-qmi-core-trial.json")["source_url"]
             trial = "built_partial"

@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**pm_debug parcial / scoped.** [24/37 símbolos reconstruídos em objeto de teste](docs/pm-debug-review.md), com 10 funções idênticas em bytes brutos. O módulo completo permanece pendente. / The full module remains pending.
+
 **fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
 
 **pci-msm-drv candidato offline / offline candidate.** [177/177 funções iguais em bytes brutos](docs/pci-msm-drv-review.md), 201/201 CRCs de importação e 16/16 de exportação. PCIe real e integração permanecem pendentes. / Real PCIe and integration remain unverified.

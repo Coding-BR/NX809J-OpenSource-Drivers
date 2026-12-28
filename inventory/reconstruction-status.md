@@ -11,11 +11,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 69 |
-| 🟠 Comparação parcial / scoped comparison | 1 |
+| 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 18 |
-| ⚪ Sem pista neste índice / no lead in this index | 1 |
+| ⚪ Sem pista neste índice / no lead in this index | 0 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -166,7 +166,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pinctrl_lpi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
-| `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pm_debug.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/pm-debug-candidate.json) |
 | `pmic-glink-debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pmic-glink-debug-candidate.json) |
 | `q6_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `q6_notifier_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
