@@ -217,6 +217,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_cdev` | 🟡 Offline, 45/45 funções / functions, 75/75 CRCs | [Fontes / Sources](../references/nx809j-usb-f-cdev/SOURCE.md) · [Código / Code](../drivers/usb-f-cdev/) | [Auditoria / Audit](usb-f-cdev-reconstruction.md) |
 
+| `usb_f_ccid` | 🟡 Offline, 28/28 funções / functions, 50/50 CRCs | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Auditoria / Audit](usb-f-ccid-reconstruction.md) |
+
+| `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
