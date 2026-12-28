@@ -175,6 +175,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_sdei` | 🟠 Offline, 7/7 funções, 14/14 CRCs, 6 cenários simulados / firmware review | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Auditoria / Audit](qcom-sdei-reconstruction.md) |
 
+| `qti_ptd_share` | 🟠 Offline, 8/8 funções, 24/24 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-ptd-share/SOURCE.md) · [Código / Code](../drivers/qti_ptd_share/) | [Auditoria / Audit](qti-ptd-share-reconstruction.md) |
+
+| `qti_power_telemetry` | 🟠 Offline, 22/22 funções, 50/50 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-power-telemetry/SOURCE.md) · [Código / Code](../drivers/qti_power_telemetry/) | [Auditoria / Audit](qti-power-telemetry-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

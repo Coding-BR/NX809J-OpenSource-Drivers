@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 138 |
-| 🟠 ABI pendente / ABI review | 36 |
+| 🟠 ABI pendente / ABI review | 38 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
 | 🔴 Build exploratório falhou / exploratory build failed | 28 |
 | 🔎 Pista de fonte / source lead | 36 |
-| ⚪ Sem pista neste índice / no lead in this index | 26 |
+| ⚪ Sem pista neste índice / no lead in this index | 24 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -227,8 +227,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_devfreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-devfreq-cdev-candidate.json) |
 | `qti_dynamic_hw_trip.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-dynamic-hw-trip-candidate.json) |
 | `qti_pmic_glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qti_power_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `qti_ptd_share.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_power_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-power-telemetry-candidate.json) |
+| `qti_ptd_share.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-ptd-share-candidate.json) |
 | `qti_qmi_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-qmi-cdev-candidate.json) |
 | `qti_qmi_sensor_v2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-qmi-sensor-v2-candidate.json) |
 | `qti_thermal_vendor_hooks.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-thermal-vendor-hooks-candidate.json) |

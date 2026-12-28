@@ -652,3 +652,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Monitor de baixa energia offline / Low-power monitor offline.** qcom_lpm_monitor: 10/10 funções / functions, 34/34 CRCs, 1/1 exportação / export. Revisão de dados QMI pendente / QMI data review pending. [Auditoria / Audit](docs/qcom-lpm-monitor-reconstruction.md).
 
 **SDEI offline.** qcom_sdei: 7/7 funções / functions, 14/14 CRCs, 0 exportações / exports. Firmware pendente / firmware pending. [Auditoria / Audit](docs/qcom-sdei-reconstruction.md).
+
+**Compartilhamento de dados de potência offline / Power data sharing offline.** qti_ptd_share: 8/8 funções / functions, 24/24 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-ptd-share-reconstruction.md).
+
+**Telemetria de potência offline / Power telemetry offline.** qti_power_telemetry: 22/22 funções / functions, 50/50 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-power-telemetry-reconstruction.md).
