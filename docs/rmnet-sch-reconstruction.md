@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](rmnet_sch-device-trial.md)
+
 ## Português
 
 **Candidato offline.** A fonte OnePlus SM8850 reproduziu 9/9 CRCs e 9/9 funções com bytes iguais. As seções e relocações comparadas coincidem. O módulo não exporta símbolos. Doze verificações simuladas cobrem seleção de filas e cotas.
