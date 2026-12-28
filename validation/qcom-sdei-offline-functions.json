@@ -1,0 +1,154 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    }
+  },
+  "qcom_sdei_driver_probe": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "on_each_cpu_cond_mask": 1,
+        "sdei_event_disable": 2,
+        "sdei_event_enable": 2,
+        "sdei_event_register": 2,
+        "sdei_event_unregister": 4
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "42704d2b1efe3bf47ef8315cfee5ed325a3c69fa4bc369c5f7b8394a289188dd",
+      "size": 264
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "on_each_cpu_cond_mask": 1,
+        "sdei_event_disable": 2,
+        "sdei_event_enable": 2,
+        "sdei_event_register": 2,
+        "sdei_event_unregister": 4
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "42704d2b1efe3bf47ef8315cfee5ed325a3c69fa4bc369c5f7b8394a289188dd",
+      "size": 264
+    }
+  },
+  "qcom_sdei_driver_remove": {
+    "candidate": {
+      "external_branches": {
+        "sdei_event_disable": 2,
+        "sdei_event_unregister": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "0ef3055ad588c42acec8cc8de7bf2d34bb2cb409050d707701607dfcf3b83854",
+      "size": 56
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "sdei_event_disable": 2,
+        "sdei_event_unregister": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "0ef3055ad588c42acec8cc8de7bf2d34bb2cb409050d707701607dfcf3b83854",
+      "size": 56
+    }
+  },
+  "register_cpu_mpidr": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7f9896279edfc15c7c40a02cf3403983b9e09f5c6dd2d6313ce0c7ced6d04fe6",
+      "size": 52
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "7f9896279edfc15c7c40a02cf3403983b9e09f5c6dd2d6313ce0c7ced6d04fe6",
+      "size": 52
+    }
+  },
+  "sdei_standard_cb": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27d95bd0b055437d2da00ae10c672c3e54137e465e32fb925e4b106e9d82c09d",
+      "size": 116
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "27d95bd0b055437d2da00ae10c672c3e54137e465e32fb925e4b106e9d82c09d",
+      "size": 116
+    }
+  },
+  "sdei_wdg_bite_cb": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "show_regs": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "f298d771d9203e79300bbf6093596efd781afabb9fddb7cb044b17a38b9f219a",
+      "size": 264
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "show_regs": 2
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "f298d771d9203e79300bbf6093596efd781afabb9fddb7cb044b17a38b9f219a",
+      "size": 264
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "qcom_sdei"
+      ],
+      "candidate": [
+        "qcom_sdei"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        ""
+      ],
+      "candidate": [
+        ""
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "of:N*T*Cqcom,sdei",
+        "of:N*T*Cqcom,sdeiC*"
+      ],
+      "candidate": [
+        "of:N*T*Cqcom,sdei",
+        "of:N*T*Cqcom,sdeiC*"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "cleanup_module",
+    "init_module",
+    "qcom_sdei_driver_probe",
+    "qcom_sdei_driver_remove",
+    "register_cpu_mpidr",
+    "sdei_standard_cb",
+    "sdei_wdg_bite_cb"
+  ],
+  "candidate_function_names": [
+    "cleanup_module",
+    "init_module",
+    "qcom_sdei_driver_probe",
+    "qcom_sdei_driver_remove",
+    "register_cpu_mpidr",
+    "sdei_standard_cb",
+    "sdei_wdg_bite_cb"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 7
+}
