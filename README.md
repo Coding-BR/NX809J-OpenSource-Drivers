@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**ADSP sleep monitor offline.** [A sondagem SMEM reproduziu o CRC original](docs/adsp-sleepmon-review.md). A origem do provedor permanece inferida. Nada foi instalado. / The SMEM probe reproduced the stock CRC. Provider ownership remains inferred.
+
 **Dezenove candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Doze permanecem com revisão de ABI pendente. Nada foi instalado.
 
 **Auxiliares Qualcomm offline.** [Quatro candidatas](docs/qcom-helpers-reconstruction.md) coincidem nas comparações. DCC e VA Minidump mantêm revisão de ABI pendente. Nada foi instalado.

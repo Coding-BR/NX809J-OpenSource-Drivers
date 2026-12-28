@@ -291,3 +291,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 
 **qcom_q6v5, tentativa parcial / partial trial.** 18/22 funções / functions, 47/47 CRCs importados / imports, 13/13 exportados / exports. Quatro funções diferem em bytes. A emulação comparou 17.115 cenários sem divergências nos campos observados. / Four functions differ in bytes. Emulation compared 17,115 scenarios with no differences in the observed fields. Nada foi instalado / Nothing was installed. [Relatório / Report](qcom-q6v5-oneplus-trial.md).
+
+**ADSP sleep monitor.** 34/34 funções e 71/71 CRCs coincidem offline. A sondagem reproduziu o CRC de `qcom_smem_get`. O provedor permanece inferido e o aparelho não foi alterado. / The type CRC matches, with provider ownership inferred. No device changes. [Revisão / Review](adsp-sleepmon-review.md).

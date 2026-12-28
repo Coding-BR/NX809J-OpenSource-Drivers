@@ -30,7 +30,8 @@ def tool(name, *args, **kwargs):
 tool("verify_qcom_batch_sources.py", "--module", a.module)
 out.mkdir(parents=True)
 shutil.copytree(root / item["driver"], out / "module")
-tool("prepare_qcom_batch_symvers.py", "--symbols", os.environ["SYMVERS"],
+optional = ["--allow-absent-own"] if os.environ.get("ALLOW_ABSENT_OWN_EXPORT") == "1" else []
+tool("prepare_qcom_batch_symvers.py", *optional, "--symbols", os.environ["SYMVERS"],
      "--stock", stock, "--provider-dir", providers, "--output", out / "current.symvers",
      "--manifest", manifest, "--module", a.module)
 prefix = str(out / "module")

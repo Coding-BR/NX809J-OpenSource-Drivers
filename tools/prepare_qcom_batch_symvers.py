@@ -10,6 +10,7 @@ p = argparse.ArgumentParser(description=__doc__)
 for arg in ("symbols", "stock", "provider-dir", "output", "manifest"):
     p.add_argument("--" + arg, type=Path, required=True)
 p.add_argument("--module", required=True)
+p.add_argument("--allow-absent-own", action="store_true", help="Allow own exports already absent from the input table")
 a = p.parse_args()
 m = json.loads(a.manifest.read_text())["modules"][a.module]
 imports = versions(a.stock)
@@ -49,6 +50,6 @@ for line in a.symbols.read_text().splitlines(keepends=True):
         line = "\t".join(fields) + "\t\n"
         found.add(name)
     result.append(line)
-if found != owners.keys() or removed != own.keys():
+if found != owners.keys() or (not a.allow_absent_own and removed != own.keys()):
     raise SystemExit("Missing diagnostic symbols")
 a.output.write_text("".join(result))
