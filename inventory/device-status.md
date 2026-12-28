@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T09:48:17+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 111 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 191 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 112 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 190 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -280,7 +280,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:33:48+00:00` · Kernel `6.12.23-android
 | `qti_power_telemetry` | 🔵 Original · ativo / live | — |
 | `qti_ptd_share` | 🔵 Original · ativo / live | — |
 | [qti_qmi_cdev](../docs/qti-qmi-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-cdev-device-trial.md) |
-| `qti_qmi_sensor_v2` | 🔵 Original · ativo / live | — |
+| [qti_qmi_sensor_v2](../docs/qti-qmi-sensor-v2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-sensor-v2-device-trial.md) |
 | [qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md) |
 | [qti_userspace_cdev](../docs/qti-userspace-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_userspace_cdev-device-trial.md) |
 | `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |

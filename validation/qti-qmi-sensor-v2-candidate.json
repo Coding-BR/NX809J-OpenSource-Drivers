@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "c0ee9d76577159dc013b5ef2f9167122363715e8",
   "candidate_functions": 18,
-  "candidate_payload_sha256": "272c8870f57b3def251347cc8bd3e311f76c277151f10103ca0f3c5a05a7b69a",
-  "candidate_signed_sha256": "7b6034e63ea1960076f878e91eeb8f619ffd57b8fa9469f17334fe22ec47f7a3",
+  "candidate_payload_sha256": "5dd25f9378b1cc250c0b058e756c0d1a5d42fb5f0d55445e3d208fee2ef1c84c",
+  "candidate_signed_sha256": "c939537867c1c9c885db32ebe3ca04163a0452608d503bcbf44d61bd356ece20",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -80,6 +80,13 @@
     "thermal_qmi_new_server"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti-qmi-sensor-v2-unstripped-candidate.json",
+    "original_signed_sha256": "7b6034e63ea1960076f878e91eeb8f619ffd57b8fa9469f17334fe22ec47f7a3",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "16cf3b98d1a6526c662baa7e05c69fb9948496e5",
