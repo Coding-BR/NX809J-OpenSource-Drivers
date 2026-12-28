@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](charger-ulog-glink-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo fornece registros de carregamento por PMIC GLINK. As 18/18 funções, os 34/34 CRCs de importação e as seções e relocações comparadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. Doze verificações de formato de mensagem passaram no computador.
@@ -31,3 +33,7 @@ OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python bash tools/build_charger_
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-charger-ulog-glink-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
