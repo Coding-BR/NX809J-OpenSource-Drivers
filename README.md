@@ -270,6 +270,8 @@
 
 **hwmon Coding-BR ativo.** [Boot e identidade conferidos](docs/hwmon-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**lpass_cdc_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/lpass_cdc_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -677,6 +679,8 @@ python3 lab-app/client.py sample both --seconds 8
 **hdmi_dlkm Coding-BR is live.** [Boot and identity verified](docs/hdmi-dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **hwmon Coding-BR is live.** [Boot and identity verified](docs/hwmon-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**lpass_cdc_dlkm Coding-BR is live.** [Boot and identity verified](docs/lpass_cdc_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

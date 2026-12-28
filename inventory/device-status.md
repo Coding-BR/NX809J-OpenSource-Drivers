@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T03:37:49+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T03:39:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 92 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 210 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 93 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 209 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -162,7 +162,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T03:37:49+00:00` · Kernel `6.12.23-android
 | [llcc_heuristics](../docs/llcc-heuristics-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/llcc_heuristics-device-trial.md) |
 | `lmh_stats` | 🔵 Original · ativo / live | — |
 | [lpass_bt_swr_dlkm](../docs/lpass-bt-swr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_bt_swr_dlkm-device-trial.md) |
-| `lpass_cdc_dlkm` | 🔵 Original · ativo / live | — |
+| [lpass_cdc_dlkm](../docs/lpass-cdc-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_dlkm-device-trial.md) |
 | [lpass_cdc_rx_macro_dlkm](../docs/lpass-cdc-rx-macro-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_rx_macro_dlkm-device-trial.md) |
 | `lpass_cdc_tx_macro_dlkm` | 🔵 Original · ativo / live | — |
 | `lpass_cdc_va_macro_dlkm` | 🔵 Original · ativo / live | — |
