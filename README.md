@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**ftmmod parcial.** [768 cenários simulados](docs/ftmmod-review.md) coincidiram e 16/16 CRCs importados conferem. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified.
+
 **zlog_test parcial.** [960 sequências simuladas](docs/zlog-test-review.md) coincidiram. A integração com zte_misc e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime under review.
 
 **Nubia hardware version parcial.** [8.545 cenários simulados passaram](docs/nubia-hw-version-review.md). Quatro de cinco CRCs de exportação coincidem. O tipo RF permanece pendente. Nada foi instalado. / Partial, with the RF export type under review.

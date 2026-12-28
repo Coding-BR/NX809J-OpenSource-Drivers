@@ -1,0 +1,49 @@
+{
+  "stock_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+  "evidence_id": "ev_86836953219bc9c17a949e9ce41777447d3fac8dc3ba779f6067e06a2a376399",
+  "provider": "rea-workflow",
+  "engine": "Ghidra 12.2",
+  "operation": "batch_decompile",
+  "results": [
+    {
+      "symbol": "init_module",
+      "status": "ok"
+    },
+    {
+      "symbol": "cleanup_module",
+      "status": "ok"
+    },
+    {
+      "symbol": "ftm_probe",
+      "status": "ok"
+    },
+    {
+      "symbol": "ftm_remove",
+      "status": "ok"
+    },
+    {
+      "symbol": "show_simlock_status",
+      "status": "ok"
+    },
+    {
+      "symbol": "store_efs_recovery",
+      "status": "ok"
+    },
+    {
+      "symbol": "show_efs_recovery",
+      "status": "ok"
+    },
+    {
+      "symbol": "show_permission_status",
+      "status": "ok"
+    },
+    {
+      "symbol": "show_secboot_status",
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "Pseudocode checked against local ARM64 disassembly and ELF relocations.",
+    "Vendor firmware request layout and function declarations remain inferred."
+  ]
+}
