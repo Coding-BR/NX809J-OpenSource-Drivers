@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "b9ad5dca681f2d80bdc64af67fa4c251ea6897e0",
   "candidate_functions": 147,
-  "candidate_payload_sha256": "a920baa29f1f78cb60c146bbb8efd91e20e915a2a0b0843f98f3270d68efb7c7",
-  "candidate_signed_sha256": "d96e61c3caa9b6d087c12a4d12afc1a825cab5e8aed8631a15da1eb5064af07e",
+  "candidate_payload_sha256": "70b60e2a5f77d8a19f9254d5ed44aa0843dc0033352c768273d0dd101bd80c08",
+  "candidate_signed_sha256": "1bcb926fa9cf55062da0e5b20414450595b54060ddc8ef75742f2dd37959de89",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-wcd939x_dlkm-review",
   "candidate_versions": {
@@ -303,6 +303,13 @@
     "wcd_usbss_set_ovp_threshold"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "wcd939x_dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "d96e61c3caa9b6d087c12a4d12afc1a825cab5e8aed8631a15da1eb5064af07e",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "2f234b622222b32507668db3d59ec2f2acaaa4cb",
