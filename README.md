@@ -638,3 +638,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Altmode e bateria offline / Altmode and battery offline.** [altmode-glink](docs/altmode-glink-reconstruction.md) · [qti_battery_debug](docs/qti-battery-debug-reconstruction.md).
 
 **Remoteproc comum offline / Common remoteproc offline.** `rproc_qcom_common`: 48/48 funções / functions, 82/82 CRCs, 22/22 exportações / exports. Provedor SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/rproc-qcom-common-reconstruction.md).
+
+**UCSI offline / UCSI offline.** `ucsi_qti_glink`: 17/17 funções / functions, 39/39 CRCs. Logging pendente / Logging provider pending. [Auditoria / Audit](docs/ucsi-qti-glink-reconstruction.md).

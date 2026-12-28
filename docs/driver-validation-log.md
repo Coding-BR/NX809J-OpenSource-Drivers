@@ -166,6 +166,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `rproc_qcom_common` | 🟠 Offline, 48/48 funções, 82/82 CRCs, 22/22 exportações, 14 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-rproc-qcom-common/SOURCE.md) · [Código / Code](../drivers/rproc_qcom_common/) | [Auditoria / Audit](rproc-qcom-common-reconstruction.md) |
 
+| `ucsi_qti_glink` | 🟠 Offline, 17/17 funções, 39/39 CRCs, 12 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Auditoria / Audit](ucsi-qti-glink-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
