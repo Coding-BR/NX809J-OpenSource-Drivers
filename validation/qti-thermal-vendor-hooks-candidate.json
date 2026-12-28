@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "a8c7e918910782ecac686d974cb686f637e58666",
   "candidate_functions": 3,
-  "candidate_payload_sha256": "977fea235ec0aa0c79b05aae81349c61e674363c6612215d009682648098120f",
-  "candidate_signed_sha256": "20d724ea3186101851e79fe4d2bf637acf315b74cf1e4dbba5144a277c7b0dd9",
+  "candidate_payload_sha256": "09a064a2bfb7eb99d775878f4146fdcb6c5820e6291ecdef89187326e32ed419",
+  "candidate_signed_sha256": "7056233311575df6c465474397878da2fd039f720002be7bd2c49d08ae0072ab",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-qti-thermal-vendor-hooks",
   "candidate_versions": {
@@ -29,6 +29,13 @@
     "qti_thermal_pm_notify"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti-thermal-vendor-hooks-unstripped-candidate.json",
+    "original_signed_sha256": "20d724ea3186101851e79fe4d2bf637acf315b74cf1e4dbba5144a277c7b0dd9",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "e81dff49ee16b8510793ef056e7dc0a2d8e23e2d",
