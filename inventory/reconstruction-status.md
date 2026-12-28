@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:13:52+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:16:34+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 39 |
-| 🟡 Comparação offline aprovada / offline match | 117 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 40 |
+| 🟡 Comparação offline aprovada / offline match | 116 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -244,7 +244,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_mem.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_mem-candidate.json) |
 | `rmnet_offload.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `rmnet_perf.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_perf-candidate.json) |
+| `rmnet_perf.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_perf_tether.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_sch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_shs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_shs-candidate.json) |
