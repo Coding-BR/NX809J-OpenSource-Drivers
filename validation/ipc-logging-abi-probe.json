@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "msm_geni_serial": {
+      "ipc_log_context_create": {
+        "match": true,
+        "probe_crc": "0x946a038b",
+        "stock_crc": "0x946a038b"
+      },
+      "ipc_log_string": {
+        "match": true,
+        "probe_crc": "0x5feed93c",
+        "stock_crc": "0x5feed93c"
+      }
+    },
+    "rmnet_ctl": {
+      "ipc_log_context_create": {
+        "match": true,
+        "probe_crc": "0x946a038b",
+        "stock_crc": "0x946a038b"
+      },
+      "ipc_log_context_destroy": {
+        "match": true,
+        "probe_crc": "0x059e503c",
+        "stock_crc": "0x059e503c"
+      },
+      "ipc_log_string": {
+        "match": true,
+        "probe_crc": "0x5feed93c",
+        "stock_crc": "0x5feed93c"
+      }
+    }
+  },
+  "device_loaded": false
+}
