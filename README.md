@@ -1175,6 +1175,8 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **msm_geni_serial offline.** 89/89 funções / functions, 136/136 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/msm-geni-serial-reconstruction.md).
 
+**synx-driver · Parcial / Partial.** 144/216 funções / functions, 105/105 CRCs importados / imports e 28/28 exportados / exports. As seções ainda divergem / Sections still differ. [Revisão / Review](docs/synx-driver-reconstruction.md).
+
 **msm_hw_fence · Correspondência offline / Offline match.** 217/217 funções / functions, 108/108 CRCs importados / imports e 22/22 exportados / exports. [Auditoria e fontes / Audit and sources](docs/msm-hw-fence-reconstruction.md). Sem instalação no aparelho / No device installation.
 
 **Controle RMNET offline.** [rmnet_ctl](docs/rmnet-ctl-reconstruction.md) coincide em 16/16 funções, 27/27 CRCs importados e 6/6 exportados. A atribuição do provedor de log IPC ainda requer revisão. Nada foi instalado.
