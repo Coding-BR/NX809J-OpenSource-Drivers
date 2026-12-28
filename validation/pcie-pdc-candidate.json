@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "648601d81c3b33a33b9c7693d741598a7818aedc",
   "candidate_functions": 5,
-  "candidate_payload_sha256": "140778d44a4e677fbd596224645012fbf736f1eca345a7146341ff9be1d84ce1",
-  "candidate_signed_sha256": "c469bef80e951776ee8695a835bf5003a24588dbbcebc9c0a3f6a735464f407b",
+  "candidate_payload_sha256": "8fb3df75d6a6c0fa0368f9ea30b408376a83085f914a99a87e70a99b35db2aae",
+  "candidate_signed_sha256": "7b926864e8942d95bba7268b9cebfc8c47aadfd2e0322cfaaad66ba570e741b3",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-pcie-pdc",
   "candidate_versions": {
@@ -35,6 +35,13 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "pcie-pdc-unstripped-candidate.json",
+    "original_signed_sha256": "c469bef80e951776ee8695a835bf5003a24588dbbcebc9c0a3f6a735464f407b",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "36466d0a26a5457e7a28300171c8e248d8bae738",
