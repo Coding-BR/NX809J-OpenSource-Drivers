@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:37:14+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:39:20+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 173 |
-| 🟡 Comparação offline aprovada / offline match | 30 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 174 |
+| 🟡 Comparação offline aprovada / offline match | 29 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -305,7 +305,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd9xxx_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd_core_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/wcd-core-dlkm-candidate.json) |
 | `wcd_usbss_i2c.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/wcd-usbss-i2c-trial.json) |
-| `wlan_firmware_service.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wlan_firmware_service-candidate.json) |
+| `wlan_firmware_service.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wsa883x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wsa884x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

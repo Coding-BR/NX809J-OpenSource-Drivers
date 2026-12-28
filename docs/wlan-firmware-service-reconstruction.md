@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](wlan_firmware_service-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A comparação encontrou 4/4 entradas de versão, 123/123 exportações e 1/1 função com bytes iguais. Os 145 objetos de dados nomeados e as relocações selecionadas coincidem após normalização da ordem. Quatro verificações locais conferem as tabelas QMI adaptadas.
