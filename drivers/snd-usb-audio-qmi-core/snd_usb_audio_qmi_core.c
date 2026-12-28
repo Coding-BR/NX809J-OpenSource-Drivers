@@ -41,8 +41,9 @@ struct iova_info {
 /* Diagnostic layout inferred from the stock object. Integration is pending. */
 struct uaudio_qmi_dev {
 	struct device *dev;
-	void *data;
-	void *auxdev;
+	u32 sid;
+	u32 intr_num;
+	unsigned long reserved;
 	struct iommu_domain *domain;
 	struct list_head ring_list;
 	size_t ring_remaining;
@@ -580,6 +581,142 @@ static noinline __used void uaudio_qmi_plat_remove(struct platform_device *pdev)
 	iommu_detach_device(qdev->domain, &pdev->dev);
 	iommu_domain_free(qdev->domain);
 	qdev->domain = NULL;
+}
+
+static struct snd_usb_platform_ops offload_ops __used = {
+	.connect_cb = uaudio_connect,
+	.disconnect_cb = uaudio_disconnect,
+};
+
+/*
+ * Device portion of the stock probe. The QMI service must already exist.
+ * Service creation and the platform driver registration remain unimplemented.
+ */
+static noinline __used int uaudio_qmi_plat_probe_device(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *node = dev->of_node;
+	struct uaudio_qmi_dev *qdev;
+	int ret;
+
+	qdev = devm_kzalloc(dev, sizeof(*qdev), GFP_KERNEL);
+	uaudio_qdev = qdev;
+	if (!qdev)
+		return -ENOMEM;
+	qdev->dev = dev;
+	ret = of_property_read_variable_u32_array(node, "qcom,usb-audio-stream-id",
+						  &qdev->sid, 1, 0);
+	if (ret < 0) {
+		dev_err(dev, "failed to read sid.\n");
+		return -ENODEV;
+	}
+	ret = of_property_read_variable_u32_array(node, "qcom,usb-audio-intr-num",
+						  &qdev->intr_num, 1, 0);
+	if (ret < 0) {
+		dev_err(dev, "failed to read intr num.\n");
+		return -ENODEV;
+	}
+	qdev->domain = iommu_domain_alloc(dev->bus);
+	if (!qdev->domain) {
+		dev_err(dev, "failed to allocate iommu domain\n");
+		return -ENODEV;
+	}
+	ret = iommu_attach_device(qdev->domain, dev);
+	if (ret) {
+		dev_err(dev, "failed to attach device ret = %d\n", ret);
+		goto free_domain;
+	}
+	INIT_LIST_HEAD(&qdev->ring_list);
+	qdev->ring_remaining = 0x3ff000;
+	qdev->ring_next = 0x22000;
+	INIT_LIST_HEAD(&qdev->buffer_list);
+	qdev->buffer_remaining = 0xffbdc000;
+	qdev->buffer_next = 0x422000;
+	ret = snd_usb_register_platform_ops(&offload_ops);
+	if (ret >= 0)
+		return 0;
+	iommu_detach_device(qdev->domain, dev);
+free_domain:
+	iommu_domain_free(qdev->domain);
+	return ret;
+}
+
+/* Offsets used by the offline comparison to initialize platform devices. */
+static const unsigned int probe_layout[] __used = {
+	offsetof(struct platform_device, dev),
+	offsetof(struct device, of_node),
+	offsetof(struct device, bus),
+	sizeof(struct uaudio_qmi_dev),
+};
+
+/* Signatures from the reviewed Qualcomm ipc_logging.h. */
+extern void *ipc_log_context_create(int max_num_pages, const char *modname,
+				    u16 user_version);
+extern int ipc_log_context_destroy(void *context);
+
+/*
+ * The caller supplies the QMI callback tables until the request handler is
+ * reconstructed. There is no platform driver registration in this object.
+ */
+static noinline __used int
+uaudio_qmi_plat_probe_review(struct platform_device *pdev,
+			    const struct qmi_ops *ops,
+			    const struct qmi_msg_handler *handlers)
+{
+	struct uaudio_qmi_svc *svc;
+	int ret;
+
+	if (uaudio_svc)
+		return uaudio_qmi_plat_probe_device(pdev);
+
+	svc = kzalloc(sizeof(*svc), GFP_KERNEL);
+	if (!svc)
+		return -ENOMEM;
+	svc->handle = kzalloc(sizeof(*svc->handle), GFP_KERNEL);
+	if (!svc->handle) {
+		ret = -ENOMEM;
+		goto free_svc;
+	}
+	ret = qmi_handle_init(svc->handle, 0x2e, ops, handlers);
+	if (ret < 0)
+		goto free_handle;
+	uaudio_svc = svc;
+	ret = qmi_add_server(svc->handle, 0x41d, 1, 0);
+	if (ret < 0) {
+		qmi_handle_release(svc->handle);
+		uaudio_svc = NULL;
+		goto free_handle;
+	}
+	svc->log = ipc_log_context_create(10, "usb_audio", 0);
+	return uaudio_qmi_plat_probe_device(pdev);
+
+free_handle:
+	kfree(svc->handle);
+free_svc:
+	kfree(svc);
+	return ret;
+}
+
+/* Registration helpers only. The diagnostic object has no module entry points. */
+static noinline __used int
+uaudio_platform_register_review(struct platform_driver *driver, struct module *owner)
+{
+	return __platform_driver_register(driver, owner);
+}
+
+static noinline __used void
+uaudio_platform_unregister_review(struct platform_driver *driver)
+{
+	struct uaudio_qmi_svc *svc = uaudio_svc;
+
+	if (svc) {
+		qmi_handle_release(svc->handle);
+		kfree(svc->handle);
+		ipc_log_context_destroy(svc->log);
+		kfree(svc);
+		uaudio_svc = NULL;
+	}
+	platform_driver_unregister(driver);
 }
 
 MODULE_LICENSE("GPL");

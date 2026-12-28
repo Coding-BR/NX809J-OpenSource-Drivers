@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**snd-usb-audio-qmi parcial / partial.** [17/22 funções e 12.759 cenários simulados](docs/snd-usb-audio-qmi-core-review.md). Os três descritores QMI coincidem. Integração e hardware pendentes. / Integration and hardware remain pending.
+**snd-usb-audio-qmi parcial / partial.** [12.759 cenários auxiliares e 20 de plataforma simulados](docs/snd-usb-audio-qmi-core-review.md) coincidem. 50/50 CRCs compartilhados conferem. Processamento QMI, integração e hardware pendentes. / QMI processing, integration and hardware remain pending.
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
