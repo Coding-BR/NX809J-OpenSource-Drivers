@@ -16,8 +16,8 @@ verifyargs=()
 case "$DRIVER" in
  altmode-glink)
   flags+=(-DCONFIG_IPC_LOGGING=1 -DCONFIG_QTI_ALTMODE_GLINK=1)
-  symargs+=(--inferred ipc_log_context_create=qcom_ipc_logging --inferred ipc_log_context_destroy=qcom_ipc_logging --inferred ipc_log_string=qcom_ipc_logging)
-  verifyargs+=(--logging)
+  symargs+=(--observed-logging-evidence "$ROOT/validation/qcom-ipc-logging-live-ownership.json")
+  verifyargs+=(--logging --logging-evidence "$ROOT/validation/qcom-ipc-logging-live-ownership.json")
   ;;
  qti_battery_debug) ;;
  *) echo "Unsupported driver" >&2; exit 2 ;;

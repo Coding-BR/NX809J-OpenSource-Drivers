@@ -1,0 +1,362 @@
+{
+  "reference": "altmode-glink.ko",
+  "expected": {
+    "ipc_log_context_create": "0x946a038b",
+    "ipc_log_context_destroy": "0x059e503c",
+    "ipc_log_string": "0x5feed93c"
+  },
+  "modules_scanned": 305,
+  "consumer_count": 40,
+  "consumers": [
+    {
+      "module": "altmode-glink.ko",
+      "sha256": "d348070e12c78fcad66003e51ac1002dd233eafb1a56079c3b77f5db915fd13c",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "audio_pkt_dlkm.ko",
+      "sha256": "741b08c67d2064e0ada4ac0053e37b6a766daae1cb93a938e25e24e0902d9245",
+      "imports": {
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "bam_dma.ko",
+      "sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "bcl_pmic5.ko",
+      "sha256": "926cf2ea80e5461589407b719b5b02acf2cba6532a6fef8655f845220d69642e",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "charger-ulog-glink.ko",
+      "sha256": "1af85e56d289707bc0807f05038266707d125ecba5b4db776da930267545ce5d",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "cnss2.ko",
+      "sha256": "c5d0df2847437956770935f7d30c625d8c503d49e4c5c711ffb71b3a6f9542aa",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "cnss_plat_ipc_qmi_svc.ko",
+      "sha256": "e6e3eee29db821f03642af5f4f5914c3efa00f70816d280b786421a1540c1f67",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "dwc3-msm.ko",
+      "sha256": "2ea4978cf1cd0d9bf5239c33d5314a60fd228026c33fbde2103271e3229b1913",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "f_fs_ipc_log.ko",
+      "sha256": "32973db5ed207469e0c4684c8b45e85da074f270ceeb03f839de439ff1b7877c",
+      "imports": {
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b"
+      }
+    },
+    {
+      "module": "glink_pkt.ko",
+      "sha256": "5137bc11e9177c690ffdab74a2a3037a27292b136041f19c6fb475adda4457c5",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b"
+      }
+    },
+    {
+      "module": "glink_probe.ko",
+      "sha256": "244e75bc0d3eea451473c3ba602b58348e7d57779acc52451f01150617848513",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "i3c-master-msm-geni.ko",
+      "sha256": "0d6450ff79f0cb43c060224ed6d619b0ce6107f674a5ad56cf44e32c37e245c9",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "icnss2.ko",
+      "sha256": "de9ac427d8057863e054b3c543c204cee9b3d7015e21e5b42510104b4bd8d124",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "ipam.ko",
+      "sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "ipanetm.ko",
+      "sha256": "29c9adc0a5d2864856cc66e55deafb3d3d6e07275b28ada6881a6fe5b53d8c0d",
+      "imports": {
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "mhi.ko",
+      "sha256": "af426b66792267ed7a53c4ab1a64be0cc8acde841ec34b80bb4225b9003160df",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "mhi_dev_satellite.ko",
+      "sha256": "7aa5c80fb91c8e73b200e1729e99b42b28c009d6d675a9a04f42821ff75b03be",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "mhi_dev_uci.ko",
+      "sha256": "ca615ea688910694836e179e36e9fde7a32bdf4ee433b21a2405429f681d947b",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b"
+      }
+    },
+    {
+      "module": "msm_drm.ko",
+      "sha256": "6658f1464f33cc09feefba77f5ed026dfeb6af8bbcd96e20b5a93a33288df577",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "msm_geni_serial.ko",
+      "sha256": "cf9b94d698d292b2329323f11f7bf43aa6790a27c4f553c0563322d3e7907bdb",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b"
+      }
+    },
+    {
+      "module": "pci-msm-drv.ko",
+      "sha256": "de56bb5b8b1cca09f07a0d45fc44b03d7d39498fc50d9e3bd2d72f813ce6ca67",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "qcom-spmi-adc5-gen3.ko",
+      "sha256": "d2e3b893155ec584a775688e06bf52bc4e012fb3159165f19bb81fd408ac0584",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "qcom_glink.ko",
+      "sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b"
+      }
+    },
+    {
+      "module": "qcom_glink_smem.ko",
+      "sha256": "1672e0bc1eb501270a2c485fadf704034ca56d24638ea33384aab4a2ec9250bd",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "qsee_ipc_irq_bridge.ko",
+      "sha256": "16c09dd288c005909e3ca0187fe3bd7533f0635689e4dd43dd316be7c18e2244",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "qti-ocp-notifier.ko",
+      "sha256": "16eef5c5326f6ca780a9effa8c5f8b914e7322758a10afd60e27eff3038e0915",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "qti_dynamic_hw_trip.ko",
+      "sha256": "56b0bbd669d5648d4c251853d6917ed09d23187de0d4ab88ea5ccdb7b50d24b5",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "qti_pmic_glink.ko",
+      "sha256": "9c8d38a07997941c4b21a91f0b8edb86a11f91302734e709a856ad66a83cda0f",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "qti_power_telemetry.ko",
+      "sha256": "05476b84433f2fcc6fd72aca3e7406a0bbe048833543b276c9c9e19db4a07437",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "qti_ptd_share.ko",
+      "sha256": "5b8a892deb76dee260b6f22018ef41389228ca2109aea2c20ee77d449b8376e3",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "rmnet_ctl.ko",
+      "sha256": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "slim-qcom-ngd-ctrl.ko",
+      "sha256": "ae111161b7d38e2fcd7c976b466f6517990c6f07287ea1cac5ec734460cffb39",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "smp2p.ko",
+      "sha256": "a16f65c0caf703e4b31b6f346dfc8abe4903186f8f6da1f130e3c65bdba8bf63",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "snd-usb-audio-qmi.ko",
+      "sha256": "28e40855dff54fe21629fcf415b9abc0ae0d6df54f204fec08c2d3b4ab285dd9",
+      "imports": {
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "spcom.ko",
+      "sha256": "1256d1e68ecebe2e84593801eb4bc001103c3d70d5e1d1b214d100b25c81c5a7",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "spi-msm-geni.ko",
+      "sha256": "383816ecf50f58ba6559a1462fbed14635bb220dfb3dfe7b45907853870a65d8",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "sps_drv.ko",
+      "sha256": "76adc216512ed7bee30b1bbae91d5014f7aa821fff53963ef82344ae0da15dbb",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "ucsi_qti_glink.ko",
+      "sha256": "9874d097a53ae87fea971cb53efa99c7b8621e14da99cc0ec3f2b50c8dc45221",
+      "imports": {
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_string": "0x5feed93c"
+      }
+    },
+    {
+      "module": "usb_f_gsi.ko",
+      "sha256": "dab7894dd70e21a86c13f8f0c53304b3d2fafddcc8ea52db9e1669f693d457f8",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    },
+    {
+      "module": "usb_f_qdss.ko",
+      "sha256": "59b2c047c35819fbdfbe8509392c8945e9a9610d051b08b8d33fd1d05adcc74d",
+      "imports": {
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c"
+      }
+    }
+  ],
+  "conflicts": [],
+  "provider_binary_verified": false
+}
