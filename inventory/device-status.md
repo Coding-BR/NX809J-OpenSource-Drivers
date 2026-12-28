@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:06:40+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:10:17+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 117 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 185 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 119 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 183 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -331,8 +331,8 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:06:40+00:00` · Kernel `6.12.23-android
 | [stub_dlkm](../drivers/stub_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e ALSA / Boot, identity and ALSA](../docs/stub-dlkm-device-trial.md) |
 | [swr_ctrl_dlkm](../docs/swr-ctrl-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr_ctrl_dlkm-device-trial.md) |
 | [swr_dlkm](../docs/swr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr-dlkm-device-trial.md) |
-| `swr_dmic_dlkm` | 🔵 Original · ativo / live | — |
-| `swr_haptics_dlkm` | 🔵 Original · ativo / live | — |
+| [swr_dmic_dlkm](../docs/swr-dmic-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr-dmic-dlkm-device-trial.md) |
+| [swr_haptics_dlkm](../docs/swr-haptics-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr_haptics_dlkm-device-trial.md) |
 | [sync_fence](../drivers/sync_fence/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sync-fence-device-trial.md) |
 | `synx-driver` | 🔵 Original · ativo / live | — |
 | `sys_pm_vx` | 🔵 Original · ativo / live | — |

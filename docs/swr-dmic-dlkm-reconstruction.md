@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](swr-dmic-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A interface de microfone digital SoundWire apresentou 43/43 entradas de versão, 15/15 funções com bytes iguais e 0/0 exportações. As seções e relocações selecionadas coincidem após normalização. Foram aprovadas 5 verificações simuladas dos controles. O mapa normaliza símbolos gerados pelo compilador.
