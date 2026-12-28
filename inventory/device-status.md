@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:59:10+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T22:02:10+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 179 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 123 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 180 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 122 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -209,7 +209,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:59:10+00:00` · Kernel `6.12.23-android
 | [phy-msm-ssusb-qmp](../docs/phy-msm-ssusb-qmp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-msm-ssusb-qmp-device-trial.md) |
 | [phy-qcom-emu](../docs/phy-qcom-emu-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-emu-device-trial.md) |
 | [phy-qcom-eusb2-repeater](../docs/phy-qcom-eusb2-repeater-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-eusb2-repeater-device-trial.md) |
-| `phy-qcom-m31-eusb2` | 🔵 Original · ativo / live | — |
+| [phy-qcom-m31-eusb2](../docs/phy-qcom-m31-eusb2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-m31-eusb2-device-trial.md) |
 | `phy-qcom-qmp-combo` | 🔵 Original · ativo / live | — |
 | [pinctrl-spmi-gpio](../docs/pinctrl-spmi-gpio-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-gpio-device-trial.md) |
 | [pinctrl-spmi-mpp](../docs/pinctrl-spmi-mpp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-mpp-device-trial.md) |

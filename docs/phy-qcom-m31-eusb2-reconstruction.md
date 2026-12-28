@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](phy-qcom-m31-eusb2-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O driver coincidiu em 12/12 símbolos de função, 37/37 CRCs de importação e nas seções e relocações verificadas. As dependências declaradas coincidem. Não há exportações. A assinatura PKCS#7 local Coding-BR foi verificada e passaram 11 verificações simuladas de callbacks.

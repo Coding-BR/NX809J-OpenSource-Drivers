@@ -203,7 +203,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-msm-ssusb-qmp` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Ensaio](phy-msm-ssusb-qmp-device-trial.md) · [Auditoria](phy-msm-ssusb-qmp-reconstruction.md) |
 
-| `phy-qcom-m31-eusb2` | 🟡 Offline, 12/12 funções / functions, 37/37 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Auditoria / Audit](phy-qcom-m31-eusb2-reconstruction.md) |
+| `phy-qcom-m31-eusb2` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Ensaio](phy-qcom-m31-eusb2-device-trial.md) · [Auditoria](phy-qcom-m31-eusb2-reconstruction.md) |
 
 | `slimbus` | 🟡 Offline, 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Auditoria / Audit](slimbus-reconstruction.md) |
 
