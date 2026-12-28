@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:58:36+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:00:52+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 157 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 158 |
 | 🟡 Comparação offline aprovada / offline match | 31 |
-| 🟠 ABI pendente / ABI review | 67 |
+| 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
@@ -67,7 +67,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cpu_mpam.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cpucp_log.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpucp-log-candidate.json) |
 | `cpuss_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpuss-telemetry-candidate.json) |
-| `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
+| `dcc_v2.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `ddr_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `debugcc-alor.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/debugcc-alor-candidate.json) |
 | `dmesg_dumper.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dmesg-dumper-candidate.json) |
