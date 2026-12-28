@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-cache-allocation-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo gerencia partições de cache SLC para CPU e GPU por meio de MPAM. As 62 funções, 48 CRCs de importação, exportações, dependências e seções e relocações normalizadas coincidem com o original. As cinco entradas da tabela de falhas também coincidem em função, posição, arquivo e flags, desconsiderando números de linha. Quatro cenários de transação passaram no computador, incluindo a reversão após falha na GPU.

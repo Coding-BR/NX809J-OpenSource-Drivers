@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:12:14+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:14:50+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 183 |
-| 🟡 Comparação offline aprovada / offline match | 20 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 184 |
+| 🟡 Comparação offline aprovada / offline match | 19 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -183,7 +183,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-spmi-adc5-gen3.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spmi-adc5-gen3-candidate.json) |
 | `qcom-spmi-temp-alarm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-vadc-common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_cache_allocation.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cache-allocation-candidate.json) |
+| `qcom_cache_allocation.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_dynamic_ramoops.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_edac.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
