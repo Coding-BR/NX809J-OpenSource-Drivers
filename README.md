@@ -646,3 +646,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Estatísticas Qualcomm offline / Qualcomm stats offline.** `qcom_stats`: 34/34 funções / functions, 53/53 CRCs, 11/11 exportações / exports. Dependências em revisão / Dependency review. [Auditoria / Audit](docs/qcom-stats-reconstruction.md).
 
 **Temperatura da bateria offline / Battery temperature offline.** qti_btl: 14/14 funções / functions, 17/17 CRCs, 0 exportações / exports. Provedor hwmon em revisão / hwmon provider under review. [Auditoria / Audit](docs/qti-btl-reconstruction.md).
+
+**Telemetria da CPU offline / CPU telemetry offline.** cpuss_telemetry: 13/13 funções / functions, 35/35 CRCs, 2/2 exportações / exports. Revisão de memória SCMI pendente / SCMI memory review pending. [Auditoria / Audit](docs/cpuss-telemetry-reconstruction.md).

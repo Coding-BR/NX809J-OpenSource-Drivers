@@ -165,17 +165,14 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `tmecom-intf_dlkm` | 🟡 Offline, 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação, 17 cenários / Offline | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Auditoria](tmecom-intf-reconstruction.md) |
 
 | `rproc_qcom_common` | 🟠 Offline, 48/48 funções, 82/82 CRCs, 22/22 exportações, 14 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-rproc-qcom-common/SOURCE.md) · [Código / Code](../drivers/rproc_qcom_common/) | [Auditoria / Audit](rproc-qcom-common-reconstruction.md) |
-
 | `ucsi_qti_glink` | 🟠 Offline, 17/17 funções, 39/39 CRCs, 12 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Auditoria / Audit](ucsi-qti-glink-reconstruction.md) |
-
 | `sysmon_subsystem_stats` | 🟠 Offline, 20/20 funções, 28/28 CRCs, 7/7 exportações / ABI review | [Fontes / Sources](../references/nx809j-sysmon-subsystem-stats/SOURCE.md) · [Código / Code](../drivers/sysmon_subsystem_stats/) | [Auditoria / Audit](sysmon-subsystem-stats-reconstruction.md) |
-
 | `qcom_stats` | 🟠 Offline, 34/34 funções, 53/53 CRCs, 11/11 exportações / ABI review | [Fontes / Sources](../references/nx809j-qcom-stats/SOURCE.md) · [Código / Code](../drivers/qcom_stats/) | [Auditoria / Audit](qcom-stats-reconstruction.md) |
+| `qti_btl` | 🟠 Offline, 14/14 funções, 17/17 CRCs, 0 exportações / ABI review | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Auditoria / Audit](qti-btl-reconstruction.md) |
+| `cpuss_telemetry` | 🟠 Offline, 13/13 funções, 35/35 CRCs, 2/2 exportações / ABI review | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Auditoria / Audit](cpuss-telemetry-reconstruction.md) |
 
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
-
-| qti_btl | 🟠 Offline, 14/14 funções, 17/17 CRCs, 0 exportações / ABI review | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Auditoria / Audit](qti-btl-reconstruction.md) |
