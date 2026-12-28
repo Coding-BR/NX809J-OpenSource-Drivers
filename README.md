@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.
+
 **wcd_usbss_i2c parcial / partial.** [42/42 nomes de funções](docs/wcd-usbss-i2c-review.md), 28/42 funções iguais em bytes brutos, 69/69 CRCs de importação e 12/12 de exportação. Sondagem e hardware permanecem pendentes. / Probe and hardware remain unverified.
 
 **qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.

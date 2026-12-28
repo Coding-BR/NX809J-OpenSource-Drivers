@@ -17,7 +17,7 @@ MASK = (1 << 64) - 1
 
 
 class Module:
-    def __init__(self, path):
+    def __init__(self, path, large_sections=False):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.externals, self.names, self.symbols = {}, {}, {}
         for addr, size in ((STUB, 0x10000), (MEM, 0x10000),
@@ -28,10 +28,14 @@ class Module:
             assert elf["e_machine"] == "EM_AARCH64"
             tab = elf.get_section_by_name(".symtab")
             bases = {}
+            extra = 0
             for i, sec in enumerate(elf.iter_sections()):
                 if sec["sh_flags"] & 2 and sec["sh_size"]:
-                    assert sec["sh_size"] <= 0x10000
-                    addr = 0x100000 + i * 0x10000
+                    if not large_sections:
+                        assert sec["sh_size"] <= 0x10000
+                    addr = 0x100000 + i * 0x10000 + extra
+                    extra += max(0, ((sec["sh_size"] + 0xffff) & ~0xffff) - 0x10000)
+                    assert addr + sec["sh_size"] < STUB
                     bases[i] = addr
                     uc.mem_map(addr, (sec["sh_size"] + 4095) & ~4095)
                     if sec["sh_type"] != "SHT_NOBITS":

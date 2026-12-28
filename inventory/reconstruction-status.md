@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 66 |
+| 🟠 ABI pendente / ABI review | 67 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 18 |
-| ⚪ Sem pista neste índice / no lead in this index | 4 |
+| ⚪ Sem pista neste índice / no lead in this index | 3 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -100,7 +100,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `hvc_gunyah.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/hvc-gunyah-candidate.json) |
 | `hwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `icnss2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/icnss2-candidate.json) |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-candidate.json) |
 | `ipclite.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-candidate.json) |

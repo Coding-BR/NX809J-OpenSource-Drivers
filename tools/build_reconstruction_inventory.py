@@ -135,9 +135,15 @@ def main():
                 trial = "built_partial"
                 source_lead = report.get("source_url", source_lead)
         # The reviewed ADSP candidate supersedes the historical failed build.
-        if key == "adsp_sleepmon" and (VAL / "adsp-sleepmon-offline-emulation.json").exists():
-            source_lead = read_json(VAL / "adsp-sleepmon-candidate.json")["source_url"]
-            trial = "built_abi_review"
+        reviewed_candidates = {
+            "adsp_sleepmon": ("adsp-sleepmon-candidate.json", "adsp-sleepmon-offline-emulation.json"),
+            "icnss2": ("icnss2-candidate.json", "icnss2-offline-emulation.json"),
+        }
+        if key in reviewed_candidates:
+            candidate_file, evidence_file = reviewed_candidates[key]
+            if (VAL / evidence_file).exists():
+                source_lead = read_json(VAL / candidate_file)["source_url"]
+                trial = "built_abi_review"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
