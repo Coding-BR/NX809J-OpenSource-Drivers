@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:12:47+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:12:52+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -21,7 +21,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---|---|
 | `adsp_loader_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `adsp_sleepmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `altmode-glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/altmode-glink-candidate.json) |
+| `altmode-glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/altmode-glink-offline-review.json) |
 | `audio_pkt_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audio_prm_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audpkt_ion_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

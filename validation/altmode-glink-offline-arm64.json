@@ -1,0 +1,13 @@
+{
+  "scope": "ARM64 send and receive callback with mocked GLINK and workqueues",
+  "stock_sha256": "d348070e12c78fcad66003e51ac1002dd233eafb1a56079c3b77f5db915fd13c",
+  "candidate_sha256": "78a6bc3e844224bc226bceca1b552df96d7f92fea58b3396b3519c0ac5b61c36",
+  "send_cases": 135,
+  "callback_cases": 2952,
+  "mismatches": 0,
+  "limitations": [
+    "GLINK, completion, IDR and workqueues are mocked",
+    "Log format strings are compared, not formatted arguments",
+    "No real firmware, concurrency or kernel integration"
+  ]
+}
