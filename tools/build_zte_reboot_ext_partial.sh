@@ -37,5 +37,5 @@ for kind in ("imports", "exports"):
     assert not row["stock_only"] and not row["candidate_only"] and not row["crc_differences"], kind
 metadata = json.loads((out / "metadata.json").read_text())
 assert all(row["match"] for row in metadata["metadata"].values()), "module metadata"
-assert json.loads((out / "emulation.json").read_text())["total"] >= 4441
+assert json.loads((out / "emulation.json").read_text())["total"] >= 4453
 PYTEST

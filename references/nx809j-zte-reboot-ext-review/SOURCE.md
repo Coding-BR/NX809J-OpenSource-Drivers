@@ -21,3 +21,7 @@ A revisão de `fill_nvmem_buf` acrescentou o retorno após preencher a capacidad
 A candidata local agora conserva a decisão de validade de formato de `entry_panic` para evitar repetir `strlen`. SHA-256 do código `bacd53ca5eb405e3c1d880a45b8daebad567618c4ed0911a9678396c678deb28`. A revisão usa a mesma fonte GPL fixada acima e a desmontagem do ELF original. O teste ARM64 passou em 4.441 cenários simulados, incluindo combinações de falhas NVMEM e remoção. [Relatório atualizado](../../validation/zte-reboot-ext-offline-review.json).
 
 The local candidate now retains the format validity decision in `entry_panic` to avoid repeating `strlen`. The source SHA-256 is given above. The review uses the same pinned GPL source and stock ELF disassembly. ARM64 tests passed 4,441 simulated scenarios including NVMEM failures and removal.
+
+## Revisão de registro / Registration review
+
+A candidata local registra o sucesso do kretprobe e só o desregistra quando ativo. O SHA-256 atual do código é `3408eb331188a1cc1a4fc6c0eef0bda234eacfcf3e724ca46fa24100464c60ea`. A mudança foi orientada pela desmontagem do módulo original já identificado e verificada com quatro falhas simuladas. / The local candidate tracks successful registration and only unregisters an active kretprobe. Four simulated failures verify the intentional difference.

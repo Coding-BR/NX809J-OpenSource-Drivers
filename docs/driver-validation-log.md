@@ -235,7 +235,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
 
-| `zte_reboot_ext` | 🟠 Parcial offline, 10/14 funções / functions, 32/32 CRCs, 3.673 cenários / scenarios | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
+| `zte_reboot_ext` | 🟠 Parcial offline, 8/14 funções em bytes / raw functions, 32/32 CRCs, 4.453 cenários / scenarios | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
 
 | `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
 
@@ -360,3 +360,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **pm8941-pwrkey, revisão de diagnósticos / diagnostic review.** 48/48 CRCs de importação e 13/13 prefixos KCFI emitidos coincidem em 15 funções examinadas. Passaram 455 cenários comparativos com mensagens e argumentos, quatro diferenças deliberadas de temporizador e um teste de limpeza. Duas compilações limpas coincidem. A candidata permanece parcial e não foi instalada. / Hardware, concurrency and loading remain unverified. [Revisão / Review](pm8941-pwrkey-reconstruction.md).
 
 **msm_show_resume_irq, ciclo de vida / lifecycle.** 41/41 CRCs importados, 906 cenários comparativos e 12 casos de ciclo de vida passaram. A fila agora precede a publicação de sysfs. O CRC de `tracepoint_srcu` continua inferido. Duas compilações coincidiram. Nada foi instalado. / Target CRC, concurrency and hardware remain unverified. [Revisão / Review](msm-show-resume-irq-reconstruction.md).
+
+**zte_reboot_ext, revisão de registro / registration review.** A candidata evita desregistrar um kretprobe cujo registro falhou. Passaram 4.453 casos, incluindo quatro diferenças deliberadas de limpeza e oito comparações de argumentos de pânico. 32/32 CRCs coincidem. A equivalência integral e o hardware permanecem pendentes. Nada foi instalado. / Full equivalence and hardware remain unverified. [Revisão / Review](zte-reboot-ext-partial.md).
