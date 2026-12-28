@@ -1,0 +1,25 @@
+{
+  "test_sha256": {
+    "vendor_dlkm.img": "20356c26b7fe4adfbbcf80e81322b8a68c8b840507d3777488a786bb980c04c8",
+    "vbmeta.img": "d978f4b23e7c62ffb360bc1e59d09efc07152da53b0c5a3b6e4603531f854502"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "e25e2079026b3ea6b2bb328c9384d89384ee6e93b2d8c678f6f131e6e0f8d598",
+    "vbmeta.img": "ff045776a0d605d7dab2eeb8bb4c800e74408384cd3d9b1c36a43c14225fd0f6"
+  },
+  "checks": {
+    "recovery_matches_active": true,
+    "module_cms_verified": true,
+    "only_target_changed": true,
+    "metadata_paths_equal": 319,
+    "avb_verified": true,
+    "other_avb_descriptors_unchanged": 23,
+    "compression": "lz4hc",
+    "extended_options": "fragments,ztailpacking",
+    "max_physical_cluster_bytes": 65536,
+    "twrp_revalidated": true,
+    "kernel_loader_acceptance": true,
+    "loaded_identity_checked": true
+  },
+  "candidate_build_id": "2bb250305539af37895f3ef35c63ba1179949633"
+}
