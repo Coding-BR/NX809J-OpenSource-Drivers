@@ -26,7 +26,7 @@
 
 **gpio_keys_nubia parcial.** [4.240 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs de importação. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
 
-**nubia_hw_version parcial / partial.** [20/20 etiquetas KCFI](docs/nubia-hw-version-review.md), 25/25 CRCs de importação e 4/5 de exportação coincidem. O CRC RF e o hardware permanecem pendentes. / RF export CRC and hardware remain unverified.
+**nubia_hw_version parcial / partial.** [19/19 etiquetas KCFI](docs/nubia-hw-version-review.md), 25/25 CRCs de importação e 4/5 de exportação coincidem. O CRC RF e o hardware permanecem pendentes. / RF export CRC and hardware remain unverified.
 
 **AWP1921 parcial.** [1.064 cenários simulados e 85 de diagnósticos](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Apenas 2/21 funções coincidem em bytes. Hardware pendente. Nada foi instalado. / Partial, with ten documented safety differences.
 
@@ -537,7 +537,7 @@
 
 **IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados. A candidata permanece parcial e não foi instalada.
 
-**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
+**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais e 13/13 prefixos KCFI emitidos coincidem. A candidata permanece parcial e não foi instalada.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
 
@@ -1113,7 +1113,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios. The candidate remains partial and was not installed.
 
-**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
+**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs and 13/13 emitted KCFI prefixes match. The candidate remains partial and was not installed.
 
 **USB/DP PHY reconstruction in progress.** [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md#english) matches 61/61 import CRCs and 117 USB entries and passed 1,821 emulated scenarios. DisplayPort, power and other paths remain under review. Nothing was installed.
 
