@@ -1218,3 +1218,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **qrtr-gunyah · Correspondência offline / Offline match.** 12/12 funções / functions, 58/58 CRCs importados / imports. Quatro tipos externos ainda divergem / Four external types still differ. [Auditoria / Audit](docs/qrtr-gunyah-reconstruction.md). Sem instalação / No installation.
 
 **Pesquisa Realme / Realme research.** [Fontes consultadas e ensaios divergentes / Sources reviewed and differing trials](references/nx809j-realme-source-review/SOURCE.md). Nenhuma dessas tentativas foi instalada / None of these trials was installed.
+
+**Pesquisa OnePlus / OnePlus research.** [Ensaios de bateria, Q6V5 e I3C](references/nx809j-oneplus-source-review/SOURCE.md) ainda divergem / still differ. Nenhum foi instalado / None was installed.
