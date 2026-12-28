@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "89dd3c81c05375530e435ce67268f3f1485eed4b",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "c3e71f40369dc052fb9a4f597aa80f6e15e15154ea037ff8af30e3fa9b752f18",
-  "candidate_signed_sha256": "f6e160f81133c1a079bdb4a4e885e3a58ae53b29fcd16f17188b989f3a1aea7c",
+  "candidate_payload_sha256": "dc856bfeec1a1d74511584a8f5e1b0e6e5d11a4b86c642418dc14e22292efafc",
+  "candidate_signed_sha256": "2b1f106c53c5522605052f72ba540cf5da7b90b9c1e94e1de0ca9ff45a082f7b",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -76,6 +76,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-i2c-pmic-unstripped-candidate.json",
+    "original_signed_sha256": "f6e160f81133c1a079bdb4a4e885e3a58ae53b29fcd16f17188b989f3a1aea7c",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "f6e2d1aff1f8b2761dfefd51f8827c9f44c15199",
