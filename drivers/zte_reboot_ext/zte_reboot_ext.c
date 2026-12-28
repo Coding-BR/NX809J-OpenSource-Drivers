@@ -73,11 +73,9 @@ int count_format_args(const char *fmt, int *s_idx)
 	int state = 0;
 	int s_arg_found = -1;
 
-	while (*p) {
-		char c = *p;
+	for (char c; (c = *p) != 0; p++) {
 		if (c == '%') {
 			state ^= 1;
-			p++;
 			continue;
 		}
 
@@ -97,7 +95,6 @@ int count_format_args(const char *fmt, int *s_idx)
 		} else {
 			state = 0;
 		}
-		p++;
 	}
 
 	return args_count;
@@ -186,7 +183,7 @@ struct bootreason_attribute {
 static ssize_t boot_nvmem_show(struct kobject *kobj, struct attribute *attr,
 			       char *buf)
 {
-	char clean_buf[14];
+	char clean_buf[64] = { 0 };
 	int i;
 
 	for (i = 0; i < 12; i++) {

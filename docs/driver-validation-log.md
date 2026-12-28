@@ -233,7 +233,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
 
-| `zte_reboot_ext` | 🟠 Parcial offline, 8/14 funções / functions, 32/32 CRCs | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
+| `zte_reboot_ext` | 🟠 Parcial offline, 10/14 funções / functions, 32/32 CRCs | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
 
 | `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
 
