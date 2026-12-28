@@ -443,6 +443,8 @@
 
 **eud Coding-BR ativo.** [Boot e identidade conferidos](docs/eud-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**f_fs_ipc_log Coding-BR ativo.** [Boot e identidade conferidos](docs/f-fs-ipc-log-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -986,6 +988,8 @@ python3 lab-app/client.py sample both --seconds 8
 **dcc_v2 Coding-BR is live.** [Boot and identity verified](docs/dcc-v2-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **eud Coding-BR is live.** [Boot and identity verified](docs/eud-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**f_fs_ipc_log Coding-BR is live.** [Boot and identity verified](docs/f-fs-ipc-log-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
