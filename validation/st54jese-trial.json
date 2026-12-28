@@ -17,7 +17,7 @@
   "installed": false,
   "limitations": [
     "Power, SPI messages and user copies are mocked",
-    "Full ioctl dispatch, probe, removal and concurrency remain unverified",
+    "Other ioctl paths, user-memory faults, probe, removal and concurrency remain unverified",
     "Private layouts and device-tree behavior are inferred",
     "Build-tool metadata differs; diagnostic build lacks BTF",
     "Runtime sections and most raw function bytes differ",
@@ -27,5 +27,9 @@
   "ioctl_message_helper_cases": 288,
   "spi_differences": 0,
   "spi_layout_checked": true,
-  "metadata_vermagic_match": true
+  "metadata_vermagic_match": true,
+  "ioctl_scalar_cases": 2880,
+  "ioctl_message_dispatch_cases": 480,
+  "ioctl_differences": 0,
+  "ioctl_independent_checks_per_module": 17
 }
