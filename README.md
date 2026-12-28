@@ -453,6 +453,8 @@
 
 **memlat Coding-BR ativo.** [Boot e identidade conferidos](docs/memlat-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**mpam_msc_slc Coding-BR ativo.** [Boot e identidade conferidos](docs/mpam-msc-slc-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1006,6 +1008,8 @@ python3 lab-app/client.py sample both --seconds 8
 **glink_pkt Coding-BR is live.** [Boot and identity verified](docs/glink-pkt-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **memlat Coding-BR is live.** [Boot and identity verified](docs/memlat-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**mpam_msc_slc Coding-BR is live.** [Boot and identity verified](docs/mpam-msc-slc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
