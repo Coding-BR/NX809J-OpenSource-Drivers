@@ -3,19 +3,16 @@
   "reconstruction_stage": "PARTIAL",
   "source_url": "https://github.com/realme-kernel-opensource/realme_GT7pro-AndroidB-kernel-source/blob/c541ad761d9881c3f17b0e66ff404b74aaa4dd1e/drivers/irqchip/msm_show_resume_irq.c",
   "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
-  "candidate_sha256": "77bfed339d34001f4e5bd2efdb5866bf86820d87957e5d2ab1b6344093eb389e",
+  "candidate_sha256": "884cb0c4d41214eabe196893983308ed3760d632418741de5f4a3a731db3e413",
   "stock_functions": 20,
   "candidate_functions": 17,
   "matching_raw_functions": 5,
   "stock_imports": 41,
   "candidate_imports": 47,
-  "matching_import_crcs": 40,
-  "stock_only_imports": [
-    "device_destroy"
-  ],
+  "matching_import_crcs": 41,
+  "stock_only_imports": [],
   "candidate_only_imports": [
     "destroy_workqueue",
-    "device_unregister",
     "synchronize_rcu",
     "synchronize_srcu",
     "sysfs_emit",
@@ -31,11 +28,12 @@
     "gic_mmio": 56
   },
   "emulated_total": 906,
+  "candidate_lifecycle_cases": 12,
   "tracepoint_srcu_origin": "local_type_probe_inferred",
   "device_access": false,
   "kernel_acceptance_tested": false,
   "limitations": [
-    "Source-derived tracepoint_srcu CRC is inferred from a local type probe; target CRC unconfirmed",
+    "tracepoint_srcu CRC inferred locally unless independently supplied",
     "Probe and teardown intentionally differ from stock",
     "Physical MMIO, tracepoint concurrency and uevent delivery are untested"
   ]
