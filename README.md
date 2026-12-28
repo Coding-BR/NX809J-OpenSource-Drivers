@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**pci-msm-drv candidato offline / offline candidate.** [177/177 funções iguais em bytes brutos](docs/pci-msm-drv-review.md), 201/201 CRCs de importação e 16/16 de exportação. PCIe real e integração permanecem pendentes. / Real PCIe and integration remain unverified.
+
 **icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.
 
 **wcd_usbss_i2c parcial / partial.** [42/42 nomes de funções](docs/wcd-usbss-i2c-review.md), 28/42 funções iguais em bytes brutos, 69/69 CRCs de importação e 12/12 de exportação. Sondagem e hardware permanecem pendentes. / Probe and hardware remain unverified.

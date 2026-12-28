@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 67 |
+| 🟠 ABI pendente / ABI review | 68 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 18 |
-| ⚪ Sem pista neste índice / no lead in this index | 3 |
+| ⚪ Sem pista neste índice / no lead in this index | 2 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -151,7 +151,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `nubia_hw_version.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/nubia-hw-version-trial.json) |
 | `nvmem_qfprom.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `panel_event_notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `pci-msm-drv.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/pci-msm-drv-candidate.json) |
 | `pcie-pdc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pdr_interface.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pdr-interface-candidate.json) |
 | `phy-generic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-generic-candidate.json) |

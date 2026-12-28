@@ -138,12 +138,16 @@ def main():
         reviewed_candidates = {
             "adsp_sleepmon": ("adsp-sleepmon-candidate.json", "adsp-sleepmon-offline-emulation.json"),
             "icnss2": ("icnss2-candidate.json", "icnss2-offline-emulation.json"),
+            "pci_msm_drv": ("pci-msm-drv-candidate.json", "pci-msm-drv-offline-emulation.json"),
         }
         if key in reviewed_candidates:
             candidate_file, evidence_file = reviewed_candidates[key]
             if (VAL / evidence_file).exists():
                 source_lead = read_json(VAL / candidate_file)["source_url"]
                 trial = "built_abi_review"
+        if key == "snd_usb_audio_qmi" and (VAL / "snd-usb-audio-qmi-core-trial.json").exists():
+            source_lead = read_json(VAL / "snd-usb-audio-qmi-core-trial.json")["source_url"]
+            trial = "built_partial"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
@@ -173,6 +177,8 @@ def main():
     for row in rows:
         icon, label = labels[row["state"]]
         evidence = f"[Registro / Record](../{row['evidence']})" if row["evidence"] else "—"
+        if row["file"] == "snd-usb-audio-qmi.ko":
+            label = "Candidata offline, 22/22 funções nomeadas, 64/67 CRCs, hardware e carregamento pendentes / offline candidate, hardware and loading pending"
         lines.append(f"| `{row['file']}` | {icon} {label} | {evidence} |")
     (INV / "reconstruction-status.md").write_text("\n".join(lines) + "\n")
     print("Snapshot", snapshot["collected_at_utc"], "Modules", len(rows), dict(sorted(counts.items())))
