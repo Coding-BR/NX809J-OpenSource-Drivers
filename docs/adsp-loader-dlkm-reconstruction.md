@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](adsp-loader-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O carregador ADSP apresentou 38/38 entradas de versão, 7/7 funções com bytes iguais e 0/0 exportações. As seções e relocações selecionadas coincidem após normalização. Quatro verificações simuladas cobrem o controle de carregamento. Nenhuma reinicialização do DSP foi executada.

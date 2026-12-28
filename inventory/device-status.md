@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:46:25+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:48:08+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 49 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 250 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 50 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 249 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 3 |
 | 🟠 Estado transitório / other state | 0 |
@@ -69,7 +69,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:46:25+00:00` · Kernel `6.12.23-android
 
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
-| `adsp_loader_dlkm` | 🔵 Original · ativo / live | — |
+| [adsp_loader_dlkm](../docs/adsp-loader-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-loader-dlkm-device-trial.md) |
 | `adsp_sleepmon` | 🔵 Original · ativo / live | — |
 | `altmode-glink` | 🔵 Original · ativo / live | — |
 | `audio_pkt_dlkm` | 🔵 Original · ativo / live | — |

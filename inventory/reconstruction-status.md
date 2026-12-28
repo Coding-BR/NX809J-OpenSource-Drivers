@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:46:25+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:48:08+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 49 |
-| 🟡 Comparação offline aprovada / offline match | 107 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 50 |
+| 🟡 Comparação offline aprovada / offline match | 106 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -19,7 +19,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
-| `adsp_loader_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/adsp-loader-dlkm-candidate.json) |
+| `adsp_loader_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `adsp_sleepmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/adsp-sleepmon-candidate.json) |
 | `altmode-glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `audio_pkt_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_pkt_dlkm-candidate.json) |
