@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 12 simulated QCOM GLINK memory and wakeup checks",
         "PASS: 12 simulated RMNET packet classification checks",
         "PASS: 5 simulated PDR listener checks",
         "PASS: 6 simulated QCOM LPM gate checks",
