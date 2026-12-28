@@ -690,3 +690,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **IPA late init offline.** ipanetm: 2/2 funções / functions, 8/8 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/ipanetm-reconstruction.md).
 
 **TLMM Gunyah offline.** gh_tlmm_vm_mem_access: 9/9 funções / functions, 34/34 CRCs. ABI em revisão / ABI under review. [Auditoria e falha de alocação / Audit and allocation issue](docs/gh-tlmm-vm-mem-access-reconstruction.md).
+
+**USB M31 eUSB2 offline.** phy-msm-m31-eusb2: 16/16 funções / functions, 46/46 CRCs. ABI em revisão / ABI review. [Auditoria / Audit](docs/phy-msm-m31-eusb2-reconstruction.md).
+
+**USB QMP SuperSpeed offline.** phy-msm-ssusb-qmp: 14/14 funções / functions, 42/42 CRCs. Comparação offline / Offline match. [Auditoria / Audit](docs/phy-msm-ssusb-qmp-reconstruction.md).

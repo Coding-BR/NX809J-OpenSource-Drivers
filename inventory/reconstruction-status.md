@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 144 |
-| 🟠 ABI pendente / ABI review | 49 |
+| 🟡 Comparação offline aprovada / offline match | 145 |
+| 🟠 ABI pendente / ABI review | 50 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 14 |
+| 🟠 Build exploratório divergente / exploratory build differs | 12 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
@@ -155,8 +155,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pcie-pdc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pcie-pdc-candidate.json) |
 | `pdr_interface.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pdr-interface-candidate.json) |
 | `phy-generic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-generic-candidate.json) |
-| `phy-msm-m31-eusb2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `phy-msm-ssusb-qmp.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `phy-msm-m31-eusb2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/phy-msm-m31-eusb2-candidate.json) |
+| `phy-msm-ssusb-qmp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-msm-ssusb-qmp-candidate.json) |
 | `phy-qcom-emu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-emu-candidate.json) |
 | `phy-qcom-eusb2-repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-eusb2-repeater-candidate.json) |
 | `phy-qcom-m31-eusb2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

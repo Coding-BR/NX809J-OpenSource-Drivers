@@ -198,6 +198,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `gh_tlmm_vm_mem_access` | 🟠 Offline, 9/9 funções / functions, 34/34 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Auditoria / Audit](gh-tlmm-vm-mem-access-reconstruction.md) |
 
+| `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
+
+| `phy-msm-ssusb-qmp` | 🟡 Offline, 14/14 funções / functions, 42/42 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Auditoria / Audit](phy-msm-ssusb-qmp-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

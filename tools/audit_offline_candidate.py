@@ -64,6 +64,8 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 8 simulated M31 USB PHY checks",
+        "PASS: 6 simulated QMP USB PHY checks",
         "PASS: 8 simulated TLMM descriptor checks",
         "PASS: 8 simulated IPA late init checks",
         "PASS: 12 simulated QCOM GLINK memory and wakeup checks",
