@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL_OFFLINE",
   "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
-  "candidate_sha256": "35296d53351fb7fe1c7c52d2f62d39437ef34d921f5b1a76361b9aed17903fd6",
+  "candidate_sha256": "f8724b76a962aba68020d6019b377946661a83abb21d737532c0ab4e99fd75ca",
   "stock_functions": 14,
   "matching_raw_functions": 11,
   "emulated_cases": {
@@ -10,9 +10,10 @@
     "fill": 240,
     "count": 3112,
     "nvmem_write_decisions": 162,
-    "probe": 17
+    "probe": 17,
+    "probe_panic_remove": 768
   },
-  "emulated_total": 3673,
+  "emulated_total": 4441,
   "matching_import_crcs": 32,
   "stock_import_crcs": 32,
   "normalized_runtime_match": false,
@@ -20,10 +21,15 @@
   "device_access": false,
   "signed": false,
   "limitations": [
-    "Kernel services are mocked. Log format strings and call order are compared, with formatted arguments unverified",
+    "Kernel services are mocked. Caller-supplied panic format arguments are not compared",
     "No real panic, NVMEM writes, kretprobe or hardware test",
-    "Three stock function byte sequences and normalized runtime sections still differ"
+    "Three stock function byte sequences and normalized runtime sections still differ",
+    "BTF was skipped because vmlinux was unavailable; the local compiler differs from the stock compiler",
+    "Module.symvers was absent from the kernel output; imported CRCs were supplied through the diagnostic symvers and checked against stock"
   ],
   "provider_abi": "qcom_q6v5 CRCs taken from the locally collected stock provider",
-  "comparison_note": "Explicit return after copying the format buffer recovers fill_nvmem_buf byte for byte. Memory copy and zeroing calls are compared in emulation."
+  "comparison_note": "The candidate retains the format validity decision and avoids a second strlen. Driver log arguments and probe/panic/remove combinations are compared in emulation.",
+  "source_sha256": "bacd53ca5eb405e3c1d880a45b8daebad567618c4ed0911a9678396c678deb28",
+  "metadata_match_in_isolated_config": true,
+  "matching_function_bytes": 11
 }
