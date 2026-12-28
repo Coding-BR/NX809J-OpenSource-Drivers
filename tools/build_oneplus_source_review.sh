@@ -11,8 +11,9 @@ OUT=$(cd "$OUT" && pwd)
 cp -a "$REF/battery" "$OUT/battery"
 cp -a "$REF/q6v5" "$OUT/q6v5"
 cp -a "$REF/i3c" "$OUT/i3c"
+cp -a "$REF/repeater" "$OUT/repeater"
 (cd "$OUT/q6v5" && patch -p1 < "$REF/q6v5-adaptation.patch")
-for kind in battery q6v5 i3c; do
+for kind in battery q6v5 i3c repeater; do
   M="$OUT/$kind"
   case "$kind" in
     battery)
@@ -24,6 +25,9 @@ for kind in battery q6v5 i3c; do
     i3c)
       name=i3c-master-msm-geni
       flags="-fmacro-prefix-map=$M=../soc-repo/drivers/i3c/master -I$M -I$ROOT/drivers/msm-geni-serial/include -I$ROOT/drivers/wcd_core_dlkm/include -I$ROOT/drivers/spcom-qualcomm/include -I$KERNEL_SOURCE -Wno-error=macro-redefined" ;;
+    repeater)
+      name=repeater-qti-pmic-eusb2
+      flags="-fmacro-prefix-map=$M=../soc-repo/drivers/usb/repeater -I$ROOT/drivers/phy-msm-m31-eusb2/include -I$KERNEL_SOURCE -DCONFIG_USB_REPEATER=1 -Wno-error=macro-redefined" ;;
   esac
   printf 'obj-m += %s.o\n' "$name" > "$M/Makefile"
   python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$M/providers.symvers" --exclude "$STOCK_DIR/$name.ko" > "$M/symvers.log"
