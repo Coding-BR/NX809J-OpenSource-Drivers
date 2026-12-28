@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:09:31+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:11:46+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 200 |
-| 🟡 Comparação offline aprovada / offline match | 3 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 201 |
+| 🟡 Comparação offline aprovada / offline match | 2 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -261,7 +261,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `smem-mailbox.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `smmu_proxy_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smmu-proxy-dlkm-candidate.json) |
 | `smp2p.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `smp2p_sleepstate.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smp2p-sleepstate-candidate.json) |
+| `smp2p_sleepstate.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `snd-usb-audio-qmi.ko` | 🟠 Candidata offline, 22/22 funções nomeadas, 64/67 CRCs, hardware e carregamento pendentes / offline candidate, hardware and loading pending | [Registro / Record](../validation/snd-usb-audio-qmi-core-trial.json) |
 | `snd_event_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `soc_fan.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/soc-fan-trial.json) |
