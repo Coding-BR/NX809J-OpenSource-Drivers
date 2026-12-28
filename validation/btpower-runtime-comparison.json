@@ -1,14 +1,25 @@
 {
   "stock_sha256": "9186b1a3d388aac0d4cf8eecfdbc045a05d8714ce68f17587f8a50d8fda02e66",
-  "candidate_sha256": "b2627851aa737af678d4874dd605a1101968d8c24193e9276e6ab54b13427e91",
-  "match": false,
+  "candidate_sha256": "a917f906c0366b3b590e25c9567a1387350e858e3aedf2b48c968cffb47b587c",
+  "match": true,
   "named_rodata": {
     "match": true,
-    "objects": 3
+    "objects": 3,
+    "zero_padding_bytes": [
+      312,
+      312
+    ]
   },
   "named_data": {
     "match": true,
-    "objects": 26
+    "objects": 26,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_bss": {
+    "match": false
   },
   "allocation_tags": {
     "match": true,
@@ -24,12 +35,12 @@
     ".text": true,
     ".init.text": true,
     ".exit.text": true,
-    ".data": false,
+    ".data": true,
     "__jump_table": true,
     ".init.data": true,
     ".exit.data": true,
     ".codetag.alloc_tags": true,
-    ".rodata": false,
+    ".rodata": true,
     ".rodata.str1.1": true,
     ".data..percpu": true,
     ".bss": true,

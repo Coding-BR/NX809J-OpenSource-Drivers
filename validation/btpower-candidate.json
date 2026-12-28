@@ -1,9 +1,10 @@
 {
-  "abi_review_note": "The CNSS FMD declaration is inferred from the call site and needs target ABI confirmation. The pinctrl declaration comes from a historical Qualcomm header. Selected .rodata and .data objects and relocations were compared using explicit layout normalization.",
-  "candidate_build_id": "06c3db8326ebf6da3c8fc87b2d0751d988814921",
+  "abi_review_note": "CNSS declaration and CRC verified against stock provider. Pinctrl type probe matches stock CRC. AOSS, pinctrl and rfkill provider ownership inferred from stock dependencies.",
+  "candidate_build_id": "bc6a8578dff2d78658e887ecc98576fe2ad18907",
+  "candidate_depends": "cnss_utils,qcom_aoss,pinctrl-msm,rfkill",
   "candidate_functions": 55,
-  "candidate_payload_sha256": "24cf2d5b139a78584cc493e78029863b54e911bea4571650a3d74aa0503091ee",
-  "candidate_signed_sha256": "b2627851aa737af678d4874dd605a1101968d8c24193e9276e6ab54b13427e91",
+  "candidate_payload_sha256": "cbebaa5f0f885a884d146b202712a20240dc0e17a10ce9dc5a192d87ff296326",
+  "candidate_signed_sha256": "a917f906c0366b3b590e25c9567a1387350e858e3aedf2b48c968cffb47b587c",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-btpower-offline-1",
   "candidate_versions": {
@@ -105,15 +106,19 @@
     "system_highpri_wq": "0x571c73d5",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "certificate_sha256": "02d05eb4280ce15f9928bb3301548f44ce5256579da04618de010965b08ab09e",
+  "certificate_sha256": "45f42a0915d52fd7ce6e53bde494fea14ec4540418a1b888cf69d1be1b8df0b6",
   "cms_verified": true,
+  "depends_match": true,
   "device_writes": false,
+  "export_abi_review_note": null,
+  "export_differences": {},
   "export_entries": 2,
   "exports_match": true,
   "hardware_tested": false,
   "host_passed": true,
   "host_result": "PASS: 7 simulated Bluetooth regulator status checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 55,
   "matching_functions": [
     "GetSourceSubsystemString",
@@ -176,6 +181,7 @@
   "release_string_equal": false,
   "status": "OFFLINE_MATCH_ABI_REVIEW",
   "stock_build_id": "039318e006c9e81a40bb01c694aa039f2d27eed9",
+  "stock_depends": "cnss_utils,qcom_aoss,pinctrl-msm,rfkill",
   "stock_functions": 55,
   "stock_sha256": "9186b1a3d388aac0d4cf8eecfdbc045a05d8714ce68f17587f8a50d8fda02e66",
   "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
@@ -278,7 +284,7 @@
     "system_highpri_wq": "0x571c73d5",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "strict_runtime_match": false,
+  "strict_runtime_match": true,
   "vermagic_flags_match_with_crcs": true,
   "version_entries": 97,
   "versions_match": true

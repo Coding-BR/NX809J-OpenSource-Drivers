@@ -256,3 +256,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 | `ipclite` | 🟡 Offline, 56/56 funções / functions, 50/50 CRCs, 22/22 exportações / exports | [Fontes / Sources](../references/nx809j-ipclite/SOURCE.md) · [Código / Code](../drivers/ipclite/) | [Auditoria / Audit](ipclite-reconstruction.md) |
 
 | `spss_utils` | 🟡 Offline, 16/16 funções / functions, 52/52 CRCs | [Fontes / Sources](../references/nx809j-spss-utils/SOURCE.md) · [Código / Code](../drivers/spss-utils/) | [Auditoria / Audit](spss-utils-reconstruction.md) |
+
+**Revisão de btpower.** A declaração CNSS agora vem do provedor público e seu CRC coincide com o original. A sondagem pinctrl reproduziu `0xd7c04c7b`. A compilação revisada mantém 55/55 funções e 97 entradas de versão. Os provedores AOSS, pinctrl e rfkill ainda foram atribuídos por inferência. [Relatório](btpower-reconstruction.md) · [Sondagem](../validation/btpower-pinctrl-abi-probe.json). Nada foi instalado. / The revised build retains 55/55 functions and 97 version entries. AOSS, pinctrl and rfkill ownership remains inferred. Nothing was installed.
