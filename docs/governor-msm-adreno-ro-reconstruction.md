@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Pré-verificação da imagem / Image preflight](governor-msm-adreno-ro-image-preflight.md)
+
 ## Português
 
 **Correspondência offline.** As seis funções, os quatro CRCs de importação e as seções e relocações normalizadas coincidem. Não há exportações. Os 12 cenários simulados passaram. A assinatura PKCS#7 local foi verificada. Duas compilações independentes produziram arquivos idênticos.

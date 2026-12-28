@@ -315,6 +315,9 @@ def render(data):
                 source = f"drivers/{norm(name)}"
                 link = f"[{name}](../{source}/)"
             candidate = f"[Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/{report}-reconstruction.md)"
+        if name == "governor_msm_adreno_ro":
+            link = "[governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/)"
+            candidate = "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/governor-msm-adreno-ro-image-preflight.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg"):

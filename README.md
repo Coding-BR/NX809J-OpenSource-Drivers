@@ -134,7 +134,7 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
-**Governador Adreno offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md) tem 6/6 funções, 4/4 CRCs e 12 cenários simulados aprovados. Nenhum módulo instalado.
+**Governador Adreno preparado.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-image-preflight.md) tem 6/6 funções, 4/4 CRCs e 12 cenários simulados aprovados. A imagem foi verificada localmente. O original segue ativo e a instalação aguarda autorização.
 
 **TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md) passou em 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação e 17 cenários simulados. A comunicação com o firmware permanece sem teste físico.
 
@@ -402,7 +402,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 
-**Adreno governor offline.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-reconstruction.md#english) has 6/6 functions, 4/4 CRCs and 12 passing simulated cases. No module installed.
+**Adreno governor prepared.** [governor_msm_adreno_ro](docs/governor-msm-adreno-ro-image-preflight.md#english) has 6/6 functions, 4/4 CRCs and 12 passing simulated cases. The image was verified locally. The original remains live and installation awaits authorization.
 
 **TMECom offline.** [tmecom-intf_dlkm](docs/tmecom-intf-reconstruction.md#english) matches 8/8 functions, 27/27 import CRCs and 2/2 export CRCs. All 17 simulated cases passed. Real firmware communication remains untested.
 
