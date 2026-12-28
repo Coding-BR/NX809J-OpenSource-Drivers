@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:34:09+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:36:28+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 27 |
-| 🟡 Comparação offline aprovada / offline match | 129 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 28 |
+| 🟡 Comparação offline aprovada / offline match | 128 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -263,7 +263,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `smp2p.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smp2p-candidate.json) |
 | `smp2p_sleepstate.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smp2p-sleepstate-candidate.json) |
 | `snd-usb-audio-qmi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `snd_event_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/snd-event-dlkm-candidate.json) |
+| `snd_event_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `soc_fan.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `spcom.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-legacy-source-review/name-leads.json) |
 | `spf_core_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spf_core_dlkm-candidate.json) |

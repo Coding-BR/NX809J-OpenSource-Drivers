@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:34:09+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 27 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 275 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 28 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 274 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -313,7 +313,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:34:09+00:00` · Kernel `6.12.23-android
 | `smp2p` | 🔵 Original · ativo / live | — |
 | `smp2p_sleepstate` | 🔵 Original · ativo / live | — |
 | `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
-| `snd_event_dlkm` | 🔵 Original · ativo / live | — |
+| [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
 | `soc_fan` | 🔵 Original · ativo / live | — |
 | `spcom` | 🔵 Original · ativo / live | — |
 | `spf_core_dlkm` | 🔵 Original · ativo / live | — |

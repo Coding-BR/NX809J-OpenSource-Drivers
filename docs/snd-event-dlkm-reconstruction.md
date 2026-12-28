@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](snd-event-dlkm-device-trial.md)
+
 ## Português
 
 **Candidato offline.** O módulo de framework de eventos de áudio apresentou 13/13 entradas de versão, 8/8 funções com bytes iguais e 6/6 exportações. As seções e relocações selecionadas coincidem. A busca de clientes foi simulada com lista vazia, cliente sem operações e cliente válido.
