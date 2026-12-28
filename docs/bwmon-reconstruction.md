@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](bwmon-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com ABI em revisão.** O módulo coincidiu em 85/85 símbolos de função, 65/65 CRCs de importação e nas seções e relocações verificadas. As dependências coincidem e não há exportações. A assinatura PKCS#7 local Coding-BR foi verificada.
@@ -29,3 +31,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_bwmon.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-bwmon-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

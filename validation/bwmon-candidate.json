@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "Ownership of QCOM DCVS and scheduler WALT symbols was inferred from stock dependencies. Provider ABIs remain unverified.",
-  "candidate_build_id": "4d6c5f76d8dbdf340822fd989b90a461c35b957f",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "56383edd21d2561b8ba6b5d0833f81ea3d1c72dc",
   "candidate_depends": "qcom-dcvs,sched-walt",
   "candidate_functions": 85,
-  "candidate_payload_sha256": "58ce10f75b5aa54be55fc7ea435302ded8d77e65a367aa14516b286fd1dafa8d",
-  "candidate_signed_sha256": "c2f1f46b3de4e06fc67dcf95b0f237deeecb8a6cc78fc8cd2e779a4824dbeaf1",
+  "candidate_payload_sha256": "a46e8a595e5d83988862455f07845852f54fa2442c234910903fd292712b039f",
+  "candidate_signed_sha256": "a5bbeb651c4e968cd568952ebf2512cdfac4409c7e83aafbdb8f20308b9e9515",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -74,7 +75,7 @@
     "synchronize_irq": "0x8e3336dd",
     "tracepoint_probe_register": "0x15cb871d"
   },
-  "certificate_sha256": "cc40c9c0ba7d23b1779e5f1cf4c25d96bcbb7dd4e342f5f6563e0f754a2f88c6",
+  "certificate_sha256": "2b7e5169878eb9d95aa3a52e901450d923a36f82be1acb9e72ce1531309b3853",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -86,6 +87,7 @@
   "host_passed": true,
   "host_result": "PASS: 13 simulated bandwidth conversion and mapping checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 85,
   "matching_functions": [
     "__bw_hwmon_sample_end",
@@ -175,8 +177,16 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "bwmon-unstripped-candidate.json",
+    "original_signed_sha256": "be1d1a91807bf11967632c09f3fe1ec3fe1dc1a2627ce985a8eb9bbec07685b5",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "Ownership of QCOM DCVS and scheduler WALT symbols was inferred from stock dependencies. Provider ABIs remain unverified.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "4a200d561061147fc1d375da9542bc36eb6051a1",
   "stock_depends": "qcom-dcvs,sched-walt",
   "stock_functions": 85,
