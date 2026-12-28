@@ -1,5 +1,5 @@
 {
-  "abi_review_note": "The narrow ipa3_context logging layout uses offsets 0x8568 and 0x8570 observed in original ipanetm and ipam. IPC logging provider ownership is inferred from original dependency metadata. Full provider ABI and hardware operation remain untested.",
+  "abi_review_note": "The narrow ipa3_context logging layout uses offsets 0x8568 and 0x8570 observed in original ipanetm and ipam. qcom_ipc_logging ownership was observed in read-only NX809J kallsyms. Import CRCs agree across stock consumers. The provider binary and hardware operation remain untested.",
   "candidate_build_id": "22bde0da63d2aa51b70c885bfec9dfd2e76b86c3",
   "candidate_depends": "ipam,qcom_ipc_logging",
   "candidate_functions": 2,

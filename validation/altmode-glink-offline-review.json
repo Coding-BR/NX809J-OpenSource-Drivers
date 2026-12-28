@@ -1,5 +1,5 @@
 {
-  "status": "OFFLINE_MATCH_LOGGING_PROVIDER_UNCONFIRMED",
+  "status": "OFFLINE_MATCH_LOGGING_OWNERSHIP_OBSERVED",
   "stock_sha256": "d348070e12c78fcad66003e51ac1002dd233eafb1a56079c3b77f5db915fd13c",
   "candidate_sha256": "78a6bc3e844224bc226bceca1b552df96d7f92fea58b3396b3519c0ac5b61c36",
   "matching_raw_functions": 16,
@@ -13,11 +13,18 @@
   "host_checks": 12,
   "identical_clean_builds": 2,
   "signed_in_this_review": false,
-  "device_access": false,
+  "device_access": true,
   "limitations": [
-    "qti_pmic_glink exports were checked against the collected provider; qcom_ipc_logging ownership remains inferred",
-    "GLINK, workqueues, IDR and completion were mocked; log arguments were not compared",
-    "No actual kernel loading, firmware or hardware test",
+    "Logging ownership was observed in read-only NX809J kallsyms; the provider binary and its live CRC values were not verified",
+    "Forty stock consumers agree on the observed import CRCs; candidate CRCs match the diagnostic table",
+    "GLINK, workqueues, IDR and completion were mocked; formatted log arguments were not compared",
+    "No kernel loading, firmware or physical operation was tested",
     "BTF skipped without vmlinux; diagnostic symbol versions used"
-  ]
+  ],
+  "device_access_mode": "read_only",
+  "device_writes": false,
+  "logging_provider_live_ownership_verified": true,
+  "logging_provider_binary_verified": false,
+  "logging_consumer_count": 40,
+  "logging_consumer_crc_conflicts": 0
 }

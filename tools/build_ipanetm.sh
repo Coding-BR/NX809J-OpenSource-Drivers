@@ -9,7 +9,7 @@ mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 cp -a "$ROOT/drivers/ipanetm" "$OUT/module"
 "$TEST_PYTHON" "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" \
- --exclude "$STOCK" --provider "ipam=$PROVIDERS/ipam.ko" --inferred ipc_log_string=qcom_ipc_logging
+ --exclude "$STOCK" --provider "ipam=$PROVIDERS/ipam.ko" --observed-logging-evidence "$ROOT/validation/qcom-ipc-logging-live-ownership.json"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
  M="$OUT/module" KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3 -fdebug-prefix-map=$OUT/module=../soc-repo/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3 -I$OUT/module/include -DCONFIG_IPC_LOGGING=1" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"

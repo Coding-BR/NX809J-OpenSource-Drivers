@@ -1372,6 +1372,8 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **Charger ulog offline / Charger ulog offline.** `charger-ulog-glink`: 18/18 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/charger-ulog-glink-reconstruction.md).
 
+**altmode-glink · Provedor de logging observado.** [Leitura do NX809J](validation/qcom-ipc-logging-live-ownership.json) confirmou a propriedade dos símbolos. [40 consumidores locais](validation/qcom-ipc-logging-consumers.json) concordam nos CRCs. O binário do provedor e os CRCs em execução permanecem sem verificação direta. / Live ownership was observed read-only. The provider binary remains unverified.
+
 **Altmode e bateria offline / Altmode and battery offline.** [altmode-glink](docs/altmode-glink-reconstruction.md) · [qti_battery_debug](docs/qti-battery-debug-reconstruction.md).
 
 **Remoteproc comum offline / Common remoteproc offline.** `rproc_qcom_common`: 48/48 funções / functions, 82/82 CRCs, 22/22 exportações / exports. Provedor SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/rproc-qcom-common-reconstruction.md).
