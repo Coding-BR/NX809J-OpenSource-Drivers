@@ -13,14 +13,15 @@ mkdir -p "$OUT/module"
 OUT=$(cd "$OUT" && pwd)
 cp "$ROOT/drivers/governor_msm_adreno_tz/"{Makefile,governor_msm_adreno_tz.c,msm_adreno_devfreq.h,scm_dcvs_declarations.h} "$OUT/module/"
 cp -R "$ROOT/drivers/governor_msm_adreno_tz/linux" "$OUT/module/"
-# Exclude the module's own export from the diagnostic provider table.
-python3 - "$SYMVERS" "$OUT/providers.symvers" <<'PYFILTER'
-from pathlib import Path
-import sys
-source, output = map(Path, sys.argv[1:])
-lines = source.read_text().splitlines()
-output.write_text("\n".join(line for line in lines if line.split()[1] != "msm_adreno_tz_reinit") + "\n")
-PYFILTER
+# Provider ownership is inferred from the stock dependency metadata.
+python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" \
+ --exclude "$STOCK" \
+ --inferred qcom_scm_io_reset=qcom-scm --inferred qcom_scm_dcvs_core_available=qcom-scm \
+ --inferred qcom_scm_dcvs_ca_available=qcom-scm --inferred qcom_scm_dcvs_reset=qcom-scm \
+ --inferred qcom_scm_dcvs_init_v2=qcom-scm --inferred qcom_scm_dcvs_init_ca_v2=qcom-scm \
+ --inferred qcom_scm_dcvs_update=qcom-scm --inferred qcom_scm_dcvs_update_v2=qcom-scm \
+ --inferred qcom_scm_dcvs_update_ca_v2=qcom-scm --inferred qtee_shmbridge_is_enabled=qcom-scm \
+ --inferred qtee_shmbridge_allocate_shm=qcom-scm --inferred qtee_shmbridge_free_shm=qcom-scm
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
  KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo/drivers/devfreq" \
