@@ -225,7 +225,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
 
-| `msm_sysstats` | 🟠 Offline, ABI review, 13/13 funções / functions, 48/48 CRCs | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Auditoria / Audit](msm-sysstats-reconstruction.md) |
+| `msm_sysstats` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Ensaio](msm-sysstats-device-trial.md) · [Auditoria](msm-sysstats-reconstruction.md) |
 
 | `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
 

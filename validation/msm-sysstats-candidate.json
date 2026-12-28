@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "qcom_is_dma_buf_file ownership was inferred from the stock dependency list. The qcom_dma_heaps provider ABI remains unverified.",
-  "candidate_build_id": "b4432a41917a8249019d72845adf8b59c7a764ad",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "12643ab53ac9b71665f694d9af90f4b82fb173e4",
   "candidate_depends": "qcom_dma_heaps",
   "candidate_functions": 13,
-  "candidate_payload_sha256": "96e6aba01b25a56b52a469fb74eb40b7271b16919d4250b33fb1fa70753e7aa6",
-  "candidate_signed_sha256": "450762b0e5174e75bd2e2a3befadca646f279f118cb67b041f1f6069a3df0809",
+  "candidate_payload_sha256": "0ac4295e6e158422bbeff2e5ffe738b2789f1e15ee590dae175b5574d3264436",
+  "candidate_signed_sha256": "ccb7942aeeeaaa8b4c158f92534eb9b67a89bf593a45d0c0ea4c7d8260cafa0d",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -57,7 +58,7 @@
     "vm_node_stat": "0x614e3e1f",
     "vm_zone_stat": "0x8de767db"
   },
-  "certificate_sha256": "7cd651d556078f2b5c46867a72a98fff278b5a199c6ea5d0bb727f4cee4f49e7",
+  "certificate_sha256": "48d750e23ee7d1a5f166fbf7ecb2c4bf0bb420a09e9328365332955e1807c78c",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -69,6 +70,7 @@
   "host_passed": true,
   "host_result": "PASS: 9 simulated system statistics checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 13,
   "matching_functions": [
     "cleanup_module",
@@ -86,8 +88,16 @@
     "sysstats_unregister_kgsl_stats_cb"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "msm-sysstats-unstripped-candidate.json",
+    "original_signed_sha256": "ae8ff972e8509b025e4d05368dad32267da1587a0ebb54b4f526c9ea1ff92daa",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "qcom_is_dma_buf_file ownership was inferred from the stock dependency list. The qcom_dma_heaps provider ABI remains unverified.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ab7b9f55567cd77439821a7dcb6a1ee7a5a3bced",
   "stock_depends": "qcom_dma_heaps",
   "stock_functions": 13,
