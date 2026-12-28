@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:05:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:10:45+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 22 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 280 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 23 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 279 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -27,6 +27,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:05:55+00:00` · Kernel `6.12.23-android
 | [btfm_slim_codec](../drivers/btfm_slim_codec/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btfm-slim-codec-reconstruction.md) |
 | [btpower](../drivers/btpower/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btpower-reconstruction.md) |
 | [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-gpubw-mon-reconstruction.md) |
+| [governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/governor-msm-adreno-ro-device-trial.md) |
 | [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
 | [leds-qcom-lpg](../drivers/leds_qcom_lpg/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/leds-qcom-lpg-reconstruction.md) |
 | [ledtrig-pattern](../drivers/ledtrig_pattern/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md) |
@@ -133,7 +134,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:05:55+00:00` · Kernel `6.12.23-android
 | `glink_pkt` | 🔵 Original · ativo / live | — |
 | `glink_probe` | 🔵 Original · ativo / live | — |
 | [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-gpubw-mon-reconstruction.md) |
-| [governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/governor-msm-adreno-ro-image-preflight.md) |
+| [governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/governor-msm-adreno-ro-device-trial.md) |
 | [governor_msm_adreno_tz](../drivers/governor_msm_adreno_tz/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/governor-msm-adreno-tz-reconstruction.md) |
 | `gpio_keys_nubia` | 🔵 Original · ativo / live | — |
 | `gpr_dlkm` | 🔵 Original · ativo / live | — |

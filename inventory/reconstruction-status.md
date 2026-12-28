@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:05:55+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:10:45+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 22 |
-| 🟡 Comparação offline aprovada / offline match | 134 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 23 |
+| 🟡 Comparação offline aprovada / offline match | 133 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -86,7 +86,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `glink_pkt.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-pkt-candidate.json) |
 | `glink_probe.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `governor_gpubw_mon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/governor-gpubw-mon-candidate.json) |
-| `governor_msm_adreno_ro.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/governor-msm-adreno-ro-candidate.json) |
+| `governor_msm_adreno_ro.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `governor_msm_adreno_tz.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/governor-msm-adreno-tz-candidate.json) |
 | `gpio_keys_nubia.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `gpr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gpr_dlkm-candidate.json) |

@@ -1,10 +1,12 @@
 # governor_msm_adreno_ro · Pré-verificação / Image preflight
 
+> [Ensaio posterior / Subsequent trial](governor-msm-adreno-ro-device-trial.md) confirmou boot e identidade. / Boot and identity passed.
+
 [Português](#português) · [English](#english)
 
 ## Português
 
-**Imagem verificada localmente. O original permanece ativo.** O governador registra a política imutável `msm-adreno-ro` no devfreq. Seus callbacks retornam zero sem modificar a frequência recebida.
+**Estado na pré-verificação. Imagem verificada localmente.** O governador registra a política imutável `msm-adreno-ro` no devfreq. Seus callbacks retornam zero sem modificar a frequência recebida.
 
 A auditoria local confirmou 6/6 funções, 4/4 CRCs de importação, seções e relocações normalizadas coincidentes. Os 12 cenários simulados passaram e a assinatura PKCS#7 Coding-BR foi verificada. O prefixo de release de `vermagic` difere do original.
 
@@ -20,7 +22,7 @@ A gravação de `vendor_dlkm_a` e `vbmeta_a` pelo TWRP e a reinicialização exi
 
 ## English
 
-**Local image verification passed. The original remains live.** The governor registers the immutable `msm-adreno-ro` devfreq policy. Its callbacks return zero without changing the supplied frequency.
+**Preflight state. Local image verification passed.** The governor registers the immutable `msm-adreno-ro` devfreq policy. Its callbacks return zero without changing the supplied frequency.
 
 The local audit matched 6/6 functions, 4/4 import CRCs and normalized sections and relocations. Twelve simulated scenarios passed and the Coding-BR PKCS#7 signature was verified. The vermagic release prefix differs from the original.
 
