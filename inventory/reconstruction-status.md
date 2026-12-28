@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:02:05+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:04:39+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 137 |
-| 🟡 Comparação offline aprovada / offline match | 48 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 138 |
+| 🟡 Comparação offline aprovada / offline match | 47 |
 | 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -78,7 +78,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `fp_goodix.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/fp-goodix-candidate.json) |
 | `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ftmmod.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/ftmmod-trial.json) |
-| `gh_ctrl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gh-ctrl-candidate.json) |
+| `gh_ctrl.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `gh_irq_lend.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-irq-lend-candidate.json) |
 | `gh_panic_notifier.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-panic-notifier-candidate.json) |
 | `gh_rm_booster.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-rm-booster-candidate.json) |

@@ -399,6 +399,8 @@
 
 **cpu_mpam Coding-BR ativo.** [Boot e identidade conferidos](docs/cpu-mpam-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**gh_ctrl Coding-BR ativo.** [Boot e identidade conferidos](docs/gh-ctrl-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -898,6 +900,8 @@ python3 lab-app/client.py sample both --seconds 8
 **coresight-trace-noc Coding-BR is live.** [Boot and identity verified](docs/coresight-trace-noc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **cpu_mpam Coding-BR is live.** [Boot and identity verified](docs/cpu-mpam-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**gh_ctrl Coding-BR is live.** [Boot and identity verified](docs/gh-ctrl-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
