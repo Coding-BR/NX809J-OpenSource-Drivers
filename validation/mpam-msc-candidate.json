@@ -1,53 +1,55 @@
 {
-  "allocation_tags": {
-    "line_differences": [],
-    "match": true
-  },
+  "abi_review_note": null,
+  "candidate_build_id": "90b012e8bcee0721668f018e02604e3886b4c2ad",
   "candidate_functions": 19,
-  "candidate_imports": 8,
-  "candidate_sha256": "ec7758bc80b4afc027a04f41e3418a2c6d9bf6fb21caaed05f661458f18449c1",
+  "candidate_payload_sha256": "52dc1d20e2b0af4f3ecec2ee2417e07d21e09ecde911f2dbacb8219196e9a809",
+  "candidate_signed_sha256": "d56f574e5ef1c1993462a9768980deace2e97dc155daeb6e822cea9c726892e2",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
-  "checks": {
-    "allocation_tags": true,
-    "contents": true,
-    "export_sections": true,
-    "exports": true,
-    "functions": true,
-    "imports": true,
-    "metadata": true,
-    "providers": true,
-    "relocations": true,
-    "vermagic_suffix": true
+  "candidate_versions": {
+    "__list_add_valid_or_report": "0x6fabd45b",
+    "__list_del_entry_valid_or_report": "0x802f8919",
+    "__platform_driver_register": "0x26d0cf2d",
+    "_dev_err": "0x6b10178d",
+    "_printk": "0x16b5b21d",
+    "module_layout": "0xe976b219",
+    "of_platform_populate": "0xf44b6715",
+    "platform_driver_unregister": "0x8af50346"
   },
-  "content_sections": {
-    ".codetag.alloc_tags": true,
-    ".data": true,
-    ".exit.data": true,
-    ".exit.text": true,
-    ".gnu.linkonce.this_module": true,
-    ".init.data": true,
-    ".init.eh_frame": true,
-    ".init.text": true,
-    ".rodata": true,
-    ".rodata.str1.1": true,
-    ".text": true
-  },
-  "device_access": false,
+  "certificate_sha256": "0bed9f41cb86a49ddb3614fa3f5c83d63d342712f062e7dc0021c94c641b85f2",
+  "cms_verified": true,
+  "device_writes": false,
+  "export_entries": 15,
+  "exports_match": true,
   "hardware_tested": false,
-  "inferred_providers": {},
+  "host_passed": true,
+  "host_result": "PASS: static function bytes, branches, CRCs, exports, runtime sections and signature",
   "kernel_acceptance_tested": false,
-  "metadata": {
-    "alias": true,
-    "depends": true,
-    "license": true
+  "legacy_audit": "validation/mpam-msc-legacy-candidate.json",
+  "legacy_candidate_sha256": "ec7758bc80b4afc027a04f41e3418a2c6d9bf6fb21caaed05f661458f18449c1",
+  "matching_function_bytes": 19,
+  "object_normalized_match": true,
+  "packaging": {
+    "operation": "llvm-strip --strip-debug and Coding-BR signing",
+    "runtime_verified": true
   },
-  "providers": {},
-  "signed": false,
-  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mpam/mpam_msc.c",
+  "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
-  "stock_exports": 15,
+  "stock_build_id": "8c929bd9ebf3e8255a69d71ba8c4f0f9d60c9170",
   "stock_functions": 19,
-  "stock_imports": 8,
   "stock_sha256": "f6baad459b692c81cfb6492989e9f5bb3477dc3d897a50654acc30c5c899a8d0",
-  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+  "stock_versions": {
+    "__list_add_valid_or_report": "0x6fabd45b",
+    "__list_del_entry_valid_or_report": "0x802f8919",
+    "__platform_driver_register": "0x26d0cf2d",
+    "_dev_err": "0x6b10178d",
+    "_printk": "0x16b5b21d",
+    "module_layout": "0xe976b219",
+    "of_platform_populate": "0xf44b6715",
+    "platform_driver_unregister": "0x8af50346"
+  },
+  "strict_runtime_match": true,
+  "vermagic_flags_match_with_crcs": true,
+  "version_entries": 8,
+  "versions_match": true
 }
