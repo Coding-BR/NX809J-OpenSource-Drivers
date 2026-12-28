@@ -1,0 +1,19 @@
+--- a/src/hfi_transport/hfi_smmu.c
++++ b/src/hfi_transport/hfi_smmu.c
+@@ -107,11 +107,11 @@
+ 		goto exit;
+ 	}
+ 
+-#if (KERNEL_VERSION(6, 5, 0) <= LINUX_VERSION_CODE)
+-		ret = rproc_set_state(smmu->soccp_rproc, state);
+-#else
+-		ret = -EINVAL;
+-#endif
++	/* The captured NX809J implementation has no remoteproc state call.
++	 * Keep the original log line positions for comparison.
++	 */
++
++
+ 
+ exit:
+ 	HFI_CORE_DBG_H("-\n");

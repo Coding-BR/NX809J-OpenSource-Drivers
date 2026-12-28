@@ -82,6 +82,7 @@ def main():
                           and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 7 simulated HFI command buffer size checks",
         "PASS: 13 simulated WCD supply selection checks",
         "PASS: 7 simulated AW882xx binary parser checks",
         "PASS: 12 simulated SPSS event checks",
