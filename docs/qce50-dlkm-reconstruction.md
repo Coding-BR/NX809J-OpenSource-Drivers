@@ -4,7 +4,7 @@
 
 ## Português
 
-**Correspondência offline.** O driver controla o mecanismo criptográfico Qualcomm e suas transferências SPS. A compilação local apresentou 59/59 funções idênticas em bytes, 78/78 CRCs de importação e 19/19 exportações iguais ao original. As seções e relocações comparadas coincidiram. Os 13 CRCs SPS também coincidiram com as exportações do `sps_drv` original. Passaram 15 verificações simuladas das decisões de capacidades, interrupções e limpeza de estatísticas. A assinatura PKCS#7 Coding-BR foi verificada localmente.
+**Correspondência offline.** O driver controla o mecanismo criptográfico Qualcomm e suas transferências SPS. A compilação local apresentou 59/59 funções idênticas em bytes, 78/78 CRCs de importação e 19/19 exportações iguais ao original. As seções e relocações comparadas coincidiram. Os 13 CRCs SPS também coincidiram com as exportações do `sps_drv` original. Passaram 15 verificações simuladas das decisões de capacidades, interrupções e limpeza de estatísticas. A assinatura PKCS#7 Coding-BR foi verificada localmente. A dependência `sps_drv` coincide com o original após identificar os símbolos exportados pelo provedor.
 
 O prefixo de release de `vermagic` difere. O kernel de compilação não tinha seu `Module.symvers` completo, por isso foi usada a tabela diagnóstica de símbolos. A compilação não gerou BTF por falta de `vmlinux`. Aceitação pelo kernel do aparelho, inicialização do hardware, criptografia real e comportamento do firmware permanecem sem teste. Nenhuma instalação ou gravação no aparelho foi feita.
 
@@ -12,7 +12,7 @@ O prefixo de release de `vermagic` difere. O kernel de compilação não tinha s
 
 ## English
 
-**Offline match.** The driver controls the Qualcomm crypto engine and its SPS transfers. The local build matched 59/59 function byte sequences, 78/78 import CRCs and 19/19 exports. Compared sections and relocations matched. All 13 SPS CRCs also matched the original `sps_drv` exports. Fifteen simulated capability, interrupt and statistics-reset checks passed. The local Coding-BR PKCS#7 signature was verified.
+**Offline match.** The driver controls the Qualcomm crypto engine and its SPS transfers. The local build matched 59/59 function byte sequences, 78/78 import CRCs and 19/19 exports. Compared sections and relocations matched. All 13 SPS CRCs also matched the original `sps_drv` exports. Fifteen simulated capability, interrupt and statistics-reset checks passed. The local Coding-BR PKCS#7 signature was verified. The `sps_drv` dependency matches stock after identifying the provider exports.
 
 The `vermagic` release prefix differs. The build kernel lacked its complete `Module.symvers`, so the diagnostic symbol table was used. BTF was skipped because `vmlinux` was unavailable. Device kernel acceptance, hardware initialization, real cryptography and firmware behavior remain untested. No installation or device write was performed.
 
@@ -22,7 +22,7 @@ The `vermagic` release prefix differs. The build kernel lacked its complete `Mod
 
 ~~~sh
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
-STOCK=/path/qce50_dlkm.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
+STOCK=/path/qce50_dlkm.ko SPS_PROVIDER=/path/sps_drv.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
 bash tools/build_qce50_dlkm.sh
 ~~~
 

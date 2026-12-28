@@ -620,3 +620,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 [English ↑](#english)
 
 **QCE50 offline / Offline.** `qce50_dlkm`: 59/59 funções / functions, 78/78 CRCs, 19/19 exportações / exports. Nenhuma instalação / No installation. [Auditoria / Audit](docs/qce50-dlkm-reconstruction.md).
+
+**QCE device / Dispositivo QCE.** `qcedev-mod_dlkm`: 46/46 funções / functions, 91/91 CRCs. A ABI de memória permanece em revisão / Memory ABI review remains open. [Auditoria / Audit](docs/qcedev-mod-dlkm-reconstruction.md).

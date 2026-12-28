@@ -52,6 +52,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "certificate", "runtime-result", "host-result"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--require-depends-match", action="store_true")
     p.add_argument("--abi-review-note", help="Record an unresolved external ABI declaration")
     a = p.parse_args()
     payload = verify_signature(a.candidate, a.certificate)
@@ -172,18 +173,23 @@ def main():
         "PASS: 12 simulated Q6 notifier checks",
         "PASS: 17 simulated TMECom request checks",
         "PASS: 15 simulated QCE capability checks",
+        "PASS: 22 simulated QCE device validation checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
     # kernel/module/version.c same_magic() ignores the release prefix with CRCs.
     magic_flags_match = bool(old and new and stock_magic.partition(" ")[2] ==
                              candidate_magic.partition(" ")[2])
+    stock_depends = run("modinfo", "-F", "depends", str(a.stock))
+    candidate_depends = run("modinfo", "-F", "depends", str(a.candidate))
+    depends_match = set(filter(None, stock_depends.split(","))) == set(filter(None, candidate_depends.split(",")))
     sf, cf = inspect(a.stock), inspect(a.candidate)
     matching = [name for name in sorted(sf.keys() & cf.keys())
                 if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
     report = {
         "status": ("OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
                   if old == new and old_exports == new_exports and magic_flags_match and host_passed
+                  and (depends_match or not a.require_depends_match)
                   and runtime["object_normalized_match"] and len(matching) == len(sf) == len(cf)
                   else "REVIEW_REQUIRED",
         "abi_review_note": a.abi_review_note,
@@ -192,6 +198,8 @@ def main():
         "stock_build_id": build_id(a.stock), "candidate_build_id": build_id(a.candidate),
         "candidate_version": run("modinfo", "-F", "version", str(a.candidate)),
         "stock_vermagic": stock_magic, "candidate_vermagic": candidate_magic,
+        "stock_depends": stock_depends, "candidate_depends": candidate_depends,
+        "depends_match": depends_match,
         "vermagic_flags_match_with_crcs": magic_flags_match,
         "release_string_equal": stock_magic == candidate_magic,
         "stock_versions": old, "candidate_versions": new, "versions_match": old == new,
