@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:42:24+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:44:47+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 193 |
-| 🟡 Comparação offline aprovada / offline match | 10 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 194 |
+| 🟡 Comparação offline aprovada / offline match | 9 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -35,7 +35,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `boot_stats.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `bt_fm_swr.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/bt_fm_swr-candidate.json) |
 | `btfm_slim_codec.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/btfm-slim-codec-candidate.json) |
-| `btfmcodec.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/btfmcodec-candidate.json) |
+| `btfmcodec.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `btpower.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btpower-candidate.json) |
 | `bwmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bwmon-candidate.json) |
 | `camera.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

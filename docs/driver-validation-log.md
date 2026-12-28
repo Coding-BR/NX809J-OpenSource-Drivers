@@ -239,7 +239,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
 
-| `btfmcodec` | 🟡 Offline, 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Auditoria / Audit](btfmcodec-reconstruction.md) |
+| `btfmcodec` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Ensaio](btfmcodec-device-trial.md) · [Auditoria](btfmcodec-reconstruction.md) |
 
 | `msm_geni_serial` | 🟠 Offline, 89/89 funções / functions, 136/136 CRCs, ABI review | [Fontes / Sources](../references/nx809j-msm-geni-serial/SOURCE.md) · [Código / Code](../drivers/msm-geni-serial/) | [Auditoria / Audit](msm-geni-serial-reconstruction.md) |
 

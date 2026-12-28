@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](btfmcodec-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com normalização de layout.** Coincidem 59/59 funções, 64/64 CRCs de importação, 3/3 CRCs de exportação e a dependência `rproc_qcom_common`. A assinatura PKCS#7 local Coding-BR foi verificada. Passaram 6 verificações simuladas dos nomes de estado.

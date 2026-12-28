@@ -513,6 +513,8 @@
 
 **zsmalloc Coding-BR ativo.** [Boot e identidade conferidos](docs/zsmalloc-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**btfmcodec Coding-BR ativo.** [Boot e identidade conferidos](docs/btfmcodec-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1124,6 +1126,8 @@ python3 lab-app/client.py sample both --seconds 8
 **usb_f_cdev Coding-BR is live.** [Boot and identity verified](docs/usb-f-cdev-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **zsmalloc Coding-BR is live.** [Boot and identity verified](docs/zsmalloc-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**btfmcodec Coding-BR is live.** [Boot and identity verified](docs/btfmcodec-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
