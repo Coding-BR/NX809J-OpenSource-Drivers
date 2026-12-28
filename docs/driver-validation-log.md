@@ -205,7 +205,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-qcom-m31-eusb2` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Ensaio](phy-qcom-m31-eusb2-device-trial.md) · [Auditoria](phy-qcom-m31-eusb2-reconstruction.md) |
 
-| `slimbus` | 🟡 Offline, 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Auditoria / Audit](slimbus-reconstruction.md) |
+| `slimbus` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Ensaio](slimbus-device-trial.md) · [Auditoria](slimbus-reconstruction.md) |
 
 | `bam_dma` | 🟠 Offline, 33/33 funções / functions, 82/82 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) | [Auditoria / Audit](bam-dma-reconstruction.md) |
 

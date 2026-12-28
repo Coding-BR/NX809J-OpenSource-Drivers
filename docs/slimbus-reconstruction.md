@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](slimbus-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O núcleo SLIMbus coincidiu em 38/38 símbolos de função, 51/51 CRCs de importação, 27/27 exportações e nas seções e relocações verificadas. As dependências declaradas coincidem. A assinatura PKCS#7 local Coding-BR foi verificada e passaram 10 verificações simuladas da sequência de pausa e retomada do clock.

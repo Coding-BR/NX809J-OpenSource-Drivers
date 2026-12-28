@@ -505,6 +505,8 @@
 
 **rmnet_core Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet-core-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**slimbus Coding-BR ativo.** [Boot e identidade conferidos](docs/slimbus-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1108,6 +1110,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qti_battery_debug Coding-BR is live.** [Boot and identity verified](docs/qti-battery-debug-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **rmnet_core Coding-BR is live.** [Boot and identity verified](docs/rmnet-core-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**slimbus Coding-BR is live.** [Boot and identity verified](docs/slimbus-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
