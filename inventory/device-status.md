@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:38:44+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 28 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 274 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 29 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 273 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -54,7 +54,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -125,7 +125,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | ⚪ Não listado / not listed | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -300,7 +300,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android
 | `rmnet_shs` | 🔵 Original · ativo / live | — |
 | `rmnet_wlan` | 🔵 Original · ativo / live | — |
 | `rproc_qcom_common` | 🔵 Original · ativo / live | — |
-| `sdca_registers_dlkm` | 🔵 Original · ativo / live | — |
+| [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
 | `simple_amp_dlkm` | 🔵 Original · ativo / live | — |
 | `slc_mpam` | 🔵 Original · ativo / live | — |
 | `slc_perfmon` | 🔵 Original · ativo / live | — |
@@ -364,7 +364,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:36:28+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |

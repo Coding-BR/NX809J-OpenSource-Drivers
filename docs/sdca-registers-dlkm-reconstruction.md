@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](sdca-registers-dlkm-device-trial.md)
+
 ## Português
 
 **Candidato offline.** O módulo de interface de depuração dos registradores SDCA apresentou 18/18 entradas de versão, 8/8 funções com bytes iguais e 2/2 exportações. As seções e relocações selecionadas coincidem. A escrita de endereço foi simulada com entradas válidas, inválidas e falhas de cópia.
