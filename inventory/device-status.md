@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:29:00+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:31:41+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 127 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 175 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 128 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 174 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -99,7 +99,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:29:00+00:00` · Kernel `6.12.23-android
 | [cnss_utils](../docs/cnss-utils-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_utils-device-trial.md) |
 | [coresight-csr](../docs/coresight-csr-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-csr-device-trial.md) |
 | `coresight-cti` | 🔵 Original · ativo / live | — |
-| `coresight-dummy` | 🔵 Original · ativo / live | — |
+| [coresight-dummy](../docs/coresight-dummy-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-dummy-device-trial.md) |
 | `coresight-funnel` | 🔵 Original · ativo / live | — |
 | `coresight-qmi` | 🔵 Original · ativo / live | — |
 | `coresight-remote-etm` | 🔵 Original · ativo / live | — |
