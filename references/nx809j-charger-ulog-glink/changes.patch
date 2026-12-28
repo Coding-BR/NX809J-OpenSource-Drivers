@@ -1,0 +1,20 @@
+--- upstream-charger-ulog-glink.c
++++ charger-ulog-glink.c
+@@ -432,7 +432,7 @@
+ 	return 0;
+ }
+ 
+-static int chg_ulog_remove(struct platform_device *pdev)
++static void chg_ulog_remove(struct platform_device *pdev)
+ {
+ 	struct chg_ulog_glink_dev *cd = platform_get_drvdata(pdev);
+ 	int rc;
+@@ -447,7 +447,7 @@
+ 	ipc_log_context_destroy(cd->ipc_log);
+ 	ipc_log_context_destroy(cd->ipc_init_log);
+ 
+-	return 0;
++	return;
+ }
+ 
+ static const struct of_device_id chg_ulog_match_table[] = {

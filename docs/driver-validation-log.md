@@ -4,6 +4,12 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `pmic-glink-debug` | 🟡 Offline, 12/12 funções, 28/28 CRCs, 3/3 GLINK / GLINK checked | [Fontes](../references/nx809j-pmic-glink-debug/SOURCE.md) · [Código](../drivers/pmic_glink_debug/) | [Auditoria](pmic-glink-debug-reconstruction.md) · [Provedor](../validation/pmic-glink-debug-provider-abi.json) |
+| `charger-ulog-glink` | 🟠 Offline, 18/18 funções, 34/34 CRCs, logging em revisão / logging review | [Fontes](../references/nx809j-charger-ulog-glink/SOURCE.md) · [Código](../drivers/charger_ulog_glink/) | [Auditoria](charger-ulog-glink-reconstruction.md) · [Provedores](../validation/charger-ulog-glink-provider-abi.json) |
+| `altmode-glink` | 🟠 Offline, 16/16 funções, 42/42 CRCs, 5 exportações / exports | [Fontes](../references/nx809j-altmode-glink/SOURCE.md) · [Código](../drivers/altmode_glink/) | [Auditoria](altmode-glink-reconstruction.md) · [Provedores](../validation/altmode-glink-provider-abi.json) |
+| `qti_battery_debug` | 🟡 Offline, 21/21 funções, 32/32 CRCs, 0 exportações / exports | [Fontes](../references/nx809j-qti-battery-debug/SOURCE.md) · [Código](../drivers/qti_battery_debug/) | [Auditoria](qti-battery-debug-reconstruction.md) · [Provedores](../validation/qti-battery-debug-provider-abi.json) |
+| `sys_pm_vx` | 🟠 ABI pendente, 22/22 funções, 42/42 CRCs, 2/2 exportações / ABI review | [Fontes](../references/nx809j-sys-pm-vx/SOURCE.md) · [Código](../drivers/sys_pm_vx/) | [Auditoria](sys-pm-vx-reconstruction.md) · [Provedores](../validation/sys-pm-vx-provider-abi.json) |
+| `qcom_sysmon` | 🟡 Offline, 21/21 funções, 50/50 CRCs, 4/4 exportações / exports | [Fontes](../references/nx809j-qcom-sysmon/SOURCE.md) · [Código](../drivers/qcom_sysmon/) | [Auditoria](qcom-sysmon-reconstruction.md) · [Provedores](../validation/qcom-sysmon-provider-abi.json) |
 | `eud` | 🟠 ABI pendente, 27/27 funções, 60/60 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/eud/) | [Auditoria](../validation/eud-candidate.json) |
 | `lt9611uxc` | 🟡 Offline, 39/39 funções, 97/97 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/lt9611uxc/) | [Auditoria](../validation/lt9611uxc-candidate.json) |
 | `spmi-pmic-arb-debug` | 🟡 Offline, 9/9 funções, 33/33 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/spmi_pmic_arb_debug/) | [Auditoria](../validation/spmi-pmic-arb-debug-candidate.json) |
@@ -28,12 +34,15 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom_cpuss_sleep_stats_v4` | 🟡 Offline, 17/17 funções, 22/22 CRCs / Offline | [Fontes](../references/nx809j-qcom-cpuss-sleep-stats-v4/SOURCE.md) · [Código](../drivers/qcom_cpuss_sleep_stats_v4/) | [Auditoria](qcom-cpuss-sleep-stats-v4-reconstruction.md) |
 | `qcom-vadc-common` | 🟡 Offline, 33/33 funções, 11/11 exportações / Offline | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Auditoria](qcom-vadc-common-reconstruction.md) |
 | `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
-| `phy-qcom-qmp-combo` | 🟠 Parcial, 61/61 CRCs, 1.821 cenários emulados / Partial | [Fontes](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código](../drivers/phy_qcom_qmp_combo/) | [Auditoria](phy-qcom-qmp-combo-reconstruction.md) |
 | `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.178 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟢 Boot e identidade / Boot and identity | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Ensaio](mem-offline-device-trial.md) · [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟢 Boot e identidade / Boot and identity | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Ensaio](cnss_prealloc-device-trial.md) · [Auditoria](cnss-prealloc-reconstruction.md) |
-| `qti_amoled_ecm` | 🟠 Offline, 16/16 funções, ABI pendente / ABI review | [Xiaomi](../references/nx809j-qti-amoled-ecm/SOURCE.md) · [Código](../drivers/qti_amoled_ecm/) | [Auditoria](qti-amoled-ecm-reconstruction.md) |
+| `smmu_proxy_dlkm` | 🟠 ABI pendente, 11/11 funções, 38/38 CRCs, 2/2 exportações / ABI review | [Fontes](../references/nx809j-smmu-proxy/SOURCE.md) · [Código](../drivers/smmu_proxy_dlkm/) | [Auditoria](smmu-proxy-dlkm-reconstruction.md) · [Fila](../validation/smmu-proxy-dlkm-abi.json) |
+| `tz_log_dlkm` | 🟠 ABI pendente, 19/19 funções, 51/51 CRCs, 7/7 tipos SCM / ABI review | [Fontes](../references/nx809j-tz-log/SOURCE.md) · [Código](../drivers/tz_log_dlkm/) | [Auditoria](tz-log-dlkm-reconstruction.md) · [SCM](../validation/tz-log-dlkm-scm-abi.json) |
+| `qcedev-mod_dlkm` | 🟠 ABI pendente, 46/46 funções, 91/91 CRCs, 11/11 QCE / ABI review | [Fontes](../references/nx809j-qcedev-mod-dlkm/SOURCE.md) · [Código](../drivers/qcedev-mod_dlkm/) | [Auditoria](qcedev-mod-dlkm-reconstruction.md) |
+| `qce50_dlkm` | 🟡 Offline, 59/59 funções, 78/78 CRCs, 19/19 exportações, 13/13 SPS / SPS checked | [Fontes](../references/nx809j-qce50-dlkm/SOURCE.md) · [Código](../drivers/qce50_dlkm/) | [Auditoria](qce50-dlkm-reconstruction.md) · [SPS](../validation/qce50-dlkm-sps-abi.json) |
+| `qti_amoled_ecm` | 🟡 Offline, 16/16 funções, ABI do notificador conferida / Notifier ABI checked | [Xiaomi](../references/nx809j-qti-amoled-ecm/SOURCE.md) · [Código](../drivers/qti_amoled_ecm/) | [Auditoria](qti-amoled-ecm-reconstruction.md) · [ABI](../validation/qti_amoled_ecm-panel-abi.json) |
 | `heap_mem_ext_v01` | 🟢 Boot, identidade e consumidor / Boot, identity and consumer | [Xiaomi](../references/nx809j-heap_mem_ext_v01/SOURCE.md) · [Código](../drivers/heap_mem_ext_v01/) | [Auditoria](heap-mem-ext-v01-reconstruction.md) · [Ensaio](heap-mem-ext-v01-device-trial.md) · [Pré-verificação](heap-mem-ext-v01-image-preflight.md) |
 | `leds-qpnp-vibrator-ldo` | 🟢 Boot e identidade / Boot and identity | [Xiaomi](../references/nx809j-leds-qpnp-vibrator-ldo/SOURCE.md) · [Código](../drivers/leds-qpnp-vibrator-ldo/) | [Ensaio](leds-qpnp-vibrator-ldo-device-trial.md) · [Auditoria](leds-qpnp-vibrator-ldo-reconstruction.md) |
 | `rdbg` | 🟢 Boot e identidade / Boot and identity | [Xiaomi](../references/nx809j-rdbg/SOURCE.md) · [Código](../drivers/rdbg/) | [Ensaio](rdbg-device-trial.md) · [Auditoria](rdbg-reconstruction.md) |
@@ -137,7 +146,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qti_thermal_vendor_hooks` | 🟢 Boot e identidade / Boot and identity | [Qualcomm](../references/nx809j-qti-thermal-vendor-hooks/SOURCE.md) · [Código](../drivers/qti_thermal_vendor_hooks/) | [Ensaio](qti-thermal-vendor-hooks-device-trial.md) · [Auditoria](qti-thermal-vendor-hooks-reconstruction.md) |
 | `qcom_pil_info` | 🟡 Offline, 5/5 funções, 17/17 CRCs, 2/2 exportações / Offline | [Linux](../references/nx809j-qcom-pil-info/SOURCE.md) · [Código](../drivers/qcom_pil_info/) | [Auditoria](qcom-pil-info-reconstruction.md) |
 | `coresight-dummy` | 🟠 Ensaio, 7/9 funções, 29 CRCs comuns, revisão pendente / Trial under review | [Qualcomm](../references/nx809j-coresight-dummy/SOURCE.md) · [Código](../drivers/coresight-dummy/) | [Auditoria](coresight-dummy-reconstruction.md) |
-| `smp2p_sleepstate` | 🟠 Offline, 4/4 funções, 16/16 CRCs de importação, 4/4 CRCs SMEM, firmware pendente / firmware review | [Qualcomm](../references/nx809j-smp2p-sleepstate/SOURCE.md) · [Código](../drivers/smp2p_sleepstate/) | [Auditoria](smp2p-sleepstate-reconstruction.md) |
+| `smp2p_sleepstate` | 🟡 Offline, 4/4 funções, 16/16 CRCs de importação, 4/4 CRCs SMEM, firmware pendente / firmware review | [Qualcomm](../references/nx809j-smp2p-sleepstate/SOURCE.md) · [Código](../drivers/smp2p_sleepstate/) | [Auditoria](smp2p-sleepstate-reconstruction.md)  · [Verificação](../validation/smp2p-sleepstate-offline-verification.json) |
 | `qrtr-smd` | 🟠 Offline, 6/6 funções, 23/23 CRCs, ABI pendente / ABI review | [Qualcomm](../references/nx809j-qrtr-smd/SOURCE.md) · [Código](../drivers/qrtr_smd/) | [Auditoria](qrtr-smd-reconstruction.md) |
 | `qcom_edac` | 🟢 Boot e identidade / Boot and identity | [OnePlus SM8850](../references/linux-qcom-edac/SOURCE.md) · [Código](../drivers/qcom_edac/) | [Ensaio](qcom-edac-device-trial.md) · [Auditoria](qcom-edac-reconstruction.md) |
 | `phy-generic` | 🟡 Offline, 14/14 funções, 32/32 CRCs e 5/5 exportações / Offline | [Linux v6.12.23](../references/linux-phy-generic/SOURCE.md) · [Código](../drivers/phy_generic/) | [Auditoria](phy-generic-reconstruction.md) |
@@ -153,6 +162,84 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `governor_msm_adreno_ro` | 🟢 Boot e identidade / Boot and identity | [Linux v6.12 e análise](../references/nx809j-governor-msm-adreno-ro/SOURCE.md) · [Código](../drivers/governor_msm_adreno_ro/) | [Ensaio](governor-msm-adreno-ro-device-trial.md) · [Auditoria](governor-msm-adreno-ro-reconstruction.md) · [Pré-verificação / Preflight](governor-msm-adreno-ro-image-preflight.md) |
 | `q6_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J](../references/nx809j-q6-dlkm/SOURCE.md) · [Código](../drivers/q6_dlkm/) | [Ensaio](q6-dlkm-device-trial.md) · [Auditoria](q6-dlkm-reconstruction.md) |
 | `tmecom-intf_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Ensaio](tmecom-intf-device-trial.md) · [Auditoria](tmecom-intf-reconstruction.md) |
+| `rproc_qcom_common` | 🟠 Offline, 48/48 funções, 82/82 CRCs, 22/22 exportações, 14 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-rproc-qcom-common/SOURCE.md) · [Código / Code](../drivers/rproc_qcom_common/) | [Auditoria / Audit](rproc-qcom-common-reconstruction.md) |
+| `ucsi_qti_glink` | 🟠 Offline, 17/17 funções, 39/39 CRCs, 12 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Auditoria / Audit](ucsi-qti-glink-reconstruction.md) |
+| `sysmon_subsystem_stats` | 🟠 Offline, 20/20 funções, 28/28 CRCs, 7/7 exportações / ABI review | [Fontes / Sources](../references/nx809j-sysmon-subsystem-stats/SOURCE.md) · [Código / Code](../drivers/sysmon_subsystem_stats/) | [Auditoria / Audit](sysmon-subsystem-stats-reconstruction.md) |
+| `qcom_stats` | 🟠 Offline, 34/34 funções, 53/53 CRCs, 11/11 exportações / ABI review | [Fontes / Sources](../references/nx809j-qcom-stats/SOURCE.md) · [Código / Code](../drivers/qcom_stats/) | [Auditoria / Audit](qcom-stats-reconstruction.md) |
+| `qti_btl` | 🟠 Offline, 14/14 funções, 17/17 CRCs, 0 exportações / ABI review | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Auditoria / Audit](qti-btl-reconstruction.md) |
+| `cpuss_telemetry` | 🟠 Offline, 13/13 funções, 35/35 CRCs, 2/2 exportações / ABI review | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Auditoria / Audit](cpuss-telemetry-reconstruction.md) |
+| `qcom_lpm_monitor` | 🟠 Offline, 10/10 funções, 34/34 CRCs, 1/1 exportação / ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Auditoria / Audit](qcom-lpm-monitor-reconstruction.md) |
+| `qcom_sdei` | 🟠 Offline, 7/7 funções, 14/14 CRCs, 6 cenários simulados / firmware review | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Auditoria / Audit](qcom-sdei-reconstruction.md) |
+| `qti_ptd_share` | 🟠 Offline, 8/8 funções, 24/24 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-ptd-share/SOURCE.md) · [Código / Code](../drivers/qti_ptd_share/) | [Auditoria / Audit](qti-ptd-share-reconstruction.md) |
+| `qti_power_telemetry` | 🟠 Offline, 22/22 funções, 50/50 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-power-telemetry/SOURCE.md) · [Código / Code](../drivers/qti_power_telemetry/) | [Auditoria / Audit](qti-power-telemetry-reconstruction.md) |
+| `qptf` | 🟡 Offline, 39/39 funções, 29/29 CRCs, 12/12 exportações / Offline | [Fontes / Sources](../references/nx809j-qptf/SOURCE.md) · [Código / Code](../drivers/qptf/) | [Auditoria / Audit](qptf-reconstruction.md) |
+| `lmh_stats` | 🟠 Offline, 13/13 funções, 34/34 CRCs / passed | [Fontes / Sources](../references/nx809j-lmh-stats/SOURCE.md) · [Código / Code](../drivers/lmh_stats/) | [Auditoria / Audit](lmh-stats-reconstruction.md) |
+| `gunyah_trace` | 🟠 Offline, 12/12 funções, 42/42 CRCs / passed | [Fontes / Sources](../references/nx809j-gunyah-trace/SOURCE.md) · [Código / Code](../drivers/gunyah_trace/) | [Auditoria / Audit](gunyah-trace-reconstruction.md) |
+| `debugcc-alor` | 🟠 Offline, 2/2 funções, 12/12 CRCs / with ABI review pending | [Fontes / Sources](../references/nx809j-debugcc-alor/SOURCE.md) · [Código / Code](../drivers/debugcc-alor/) | [Auditoria / Audit](debugcc-alor-reconstruction.md) |
+| `slc_perfmon` | 🟠 Offline, 16/16 funções, 43/43 CRCs / ABI review | [Fontes / Sources](../references/nx809j-slc-perfmon/SOURCE.md) · [Código / Code](../drivers/slc_perfmon/) | [Auditoria / Audit](slc-perfmon-reconstruction.md) |
+| `qcom_cache_allocation` | 🟡 Offline, 62/62 funções, 48/48 CRCs | [Fontes / Sources](../references/nx809j-qcom-cache-allocation/SOURCE.md) · [Código / Code](../drivers/qcom_cache_allocation/) | [Auditoria / Audit](qcom-cache-allocation-reconstruction.md) |
+
+| `glink_probe` | 🟠 Offline, 9/9 funções, 27/27 CRCs / ABI review | [Fontes / Sources](../references/nx809j-glink-probe/SOURCE.md) · [Código / Code](../drivers/glink_probe/) | [Auditoria / Audit](glink-probe-reconstruction.md) |
+| `cpucp_log` | 🟠 Offline, 34/34 funções, 60/60 CRCs / ABI review | [Fontes / Sources](../references/nx809j-cpucp-log/SOURCE.md) · [Código / Code](../drivers/cpucp_log/) | [Auditoria / Audit](cpucp-log-reconstruction.md) |
+| `dmesg_dumper` | 🟠 Offline, 18/18 funções, 63/63 CRCs / ABI review | [Fontes / Sources](../references/nx809j-dmesg-dumper/SOURCE.md) · [Código / Code](../drivers/dmesg_dumper/) | [Auditoria / Audit](dmesg-dumper-reconstruction.md) |
+| `gh_panic_notifier` | 🟠 Offline, 15/15 funções, 58/58 CRCs / ABI review | [Fontes / Sources](../references/nx809j-gh-panic-notifier/SOURCE.md) · [Código / Code](../drivers/gh_panic_notifier/) | [Auditoria / Audit](gh-panic-notifier-reconstruction.md) |
+| `bcl_pmic5` | 🟠 Offline, 20/20 funções, 39/39 CRCs / ABI review | [Fontes / Sources](../references/nx809j-bcl-pmic5/SOURCE.md) · [Código / Code](../drivers/bcl_pmic5/) | [Auditoria / Audit](bcl-pmic5-reconstruction.md) |
+
+| `qcom_lpm` | 🟠 Offline, 86/86 funções / functions, 73/73 CRCs, 0 exportações / exports, ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Auditoria / Audit](qcom-lpm-reconstruction.md) |
+
+| `pdr_interface` | 🟠 Offline, 14/14 funções / functions, 46/46 CRCs, 4/4 exportações / exports | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Auditoria / Audit](pdr-interface-reconstruction.md) |
+
+| `rmnet_core` | 🟠 Offline, 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Auditoria / Audit](rmnet-core-reconstruction.md) |
+
+| `qcom_glink` | 🟠 Offline, 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Auditoria / Audit](qcom-glink-reconstruction.md) |
+
+| `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
+
+| `gh_tlmm_vm_mem_access` | 🟠 Offline, 9/9 funções / functions, 34/34 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Auditoria / Audit](gh-tlmm-vm-mem-access-reconstruction.md) |
+
+| `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
+
+| `phy-msm-ssusb-qmp` | 🟡 Offline, 14/14 funções / functions, 42/42 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Auditoria / Audit](phy-msm-ssusb-qmp-reconstruction.md) |
+
+| `phy-qcom-m31-eusb2` | 🟡 Offline, 12/12 funções / functions, 37/37 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Auditoria / Audit](phy-qcom-m31-eusb2-reconstruction.md) |
+
+| `slimbus` | 🟡 Offline, 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Auditoria / Audit](slimbus-reconstruction.md) |
+
+| `bam_dma` | 🟠 Offline, 33/33 funções / functions, 82/82 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) | [Auditoria / Audit](bam-dma-reconstruction.md) |
+
+| `phy-qcom-qmp-combo` | 🟡 Offline, 39/39 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Auditoria / Audit](phy-qcom-qmp-combo-reconstruction.md) |
+
+| `coresight-cti` | 🟡 Offline, 90/90 símbolos de função / function symbols, 84/84 CRCs | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Auditoria / Audit](coresight-cti-reconstruction.md) |
+
+| `coresight-tpdm` | 🟠 Offline, 50/50 funções / functions, 41/41 CRCs, ABI review | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Auditoria / Audit](coresight-tpdm-reconstruction.md) |
+
+| `zsmalloc` | 🟡 Offline, 30/30 funções / functions, 46/46 CRCs, 12/12 exportações / exports | [Fontes / Sources](../references/nx809j-zsmalloc/SOURCE.md) · [Código / Code](../drivers/zsmalloc/) | [Auditoria / Audit](zsmalloc-reconstruction.md) |
+
+| `usb_f_cdev` | 🟡 Offline, 45/45 funções / functions, 75/75 CRCs | [Fontes / Sources](../references/nx809j-usb-f-cdev/SOURCE.md) · [Código / Code](../drivers/usb-f-cdev/) | [Auditoria / Audit](usb-f-cdev-reconstruction.md) |
+
+| `usb_f_ccid` | 🟡 Offline, 28/28 funções / functions, 50/50 CRCs | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Auditoria / Audit](usb-f-ccid-reconstruction.md) |
+
+| `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
+
+| `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
+
+| `msm_sysstats` | 🟠 Offline, ABI review, 13/13 funções / functions, 48/48 CRCs | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Auditoria / Audit](msm-sysstats-reconstruction.md) |
+
+| `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
+
+| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) |
+
+| `bwmon` | 🟠 Offline, 85/85 funções / functions, 65/65 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Auditoria / Audit](bwmon-reconstruction.md) |
+
+| `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
+
+| `zte_reboot_ext` | 🟠 Parcial offline, 8/14 funções / functions, 32/32 CRCs | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
+
+| `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
+
+| `btfmcodec` | 🟡 Offline, 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Auditoria / Audit](btfmcodec-reconstruction.md) |
+
+| `msm_geni_serial` | 🟠 Offline, 89/89 funções / functions, 136/136 CRCs, ABI review | [Fontes / Sources](../references/nx809j-msm-geni-serial/SOURCE.md) · [Código / Code](../drivers/msm-geni-serial/) | [Auditoria / Audit](msm-geni-serial-reconstruction.md) |
 
 ## Atualização contínua / Ongoing updates
 

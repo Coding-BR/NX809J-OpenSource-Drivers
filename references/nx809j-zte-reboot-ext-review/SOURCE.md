@@ -1,0 +1,9 @@
+# zte_reboot_ext · Fontes / Sources
+
+A reconstrução parcial existente em [drivers/zte_reboot_ext](../../drivers/zte_reboot_ext/) foi revisada com o [código público Coding-BR](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/zte-drivers/zte_reboot_ext/zte_reboot_ext.c), GPL-2.0-only, SHA-256 `adffe308be475521c9b37221d9b819ed8326c0b79d099a850356978d57a50f82`. O [pseudocódigo de referência](decompilation.json) e a desmontagem do ELF original orientaram a revisão de `entry_panic`. O candidato agora registra o marcador mesmo sem formato, respeita o limite de comprimento e usa os argumentos de registro até o índice 7.
+
+The existing partial reconstruction was reviewed against the linked GPL-2.0-only Coding-BR source, the [reference pseudocode](decompilation.json) and disassembly of the stock ELF. The `entry_panic` revision records the marker even without a format, respects the length limit and uses register arguments through index 7.
+
+A atribuição de `get_ss_panic_buf_byte` foi corrigida para o provedor `qcom_q6v5`, confirmado pela exportação do módulo original. O pseudocódigo é usado como referência de análise. A licença dos arquivos de código publicados consta nos próprios arquivos.
+
+The `get_ss_panic_buf_byte` provider was corrected to `qcom_q6v5`, confirmed by its stock export. The pseudocode is an analysis reference. Published source files retain their license notices.

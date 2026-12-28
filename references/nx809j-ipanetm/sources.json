@@ -1,0 +1,28 @@
+[
+  {
+    "path": "drivers/ipanetm/ipa_net.c",
+    "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c",
+    "source_sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f",
+    "local_sha256": "e038a36d51122f575fae8a7d3d7ba45aa4d5489009aa819a5c87870d4d515ee9",
+    "license": "GPL-2.0-only",
+    "change": "Replace four includes with a narrow local ABI header. Function bodies unchanged."
+  },
+  {
+    "path": "drivers/ipanetm/include/linux/ipc_logging.h",
+    "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/include/linux/ipc_logging.h",
+    "source_sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+    "local_sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+    "license": "GPL-2.0-only",
+    "change": "None"
+  },
+  {
+    "path": "drivers/ipanetm/ipa_late_abi.h",
+    "source_urls": [
+      "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h",
+      "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_common_i.h"
+    ],
+    "local_sha256": "ec09424145bcf5b5f629940b86baf9f95f7281ee51cee498ce81a14fa3aec8a3",
+    "license": "GPL-2.0-only",
+    "change": "Narrow declarations and logging macros derived from IPA headers. Context offsets inferred from original ipanetm and checked against ipam accesses."
+  }
+]

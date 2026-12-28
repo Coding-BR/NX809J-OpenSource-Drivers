@@ -1,0 +1,545 @@
+{
+  "stock_sha256": "dc1b07362b8437e43c095eb102fe2be801d5fc442da5e1d855021db509756d78",
+  "candidate_sha256": "0a0f84491c2bfa5208ed8efe283fa9b0963c17bde3734a245c651f216aab351a",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 4,
+    "zero_padding_bytes": [
+      40,
+      44
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 14,
+    "zero_padding_bytes": [
+      5,
+      5
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata": false,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 1173,
+      "candidate_count": 1173,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 194,
+      "candidate_count": 194,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 44,
+      "candidate_count": 44,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 24,
+      "candidate_count": 24,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 20,
+      "candidate_count": 20,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 59,
+      "candidate_count": 59,
+      "stock_only": [
+        [
+          ".init.eh_frame+3bc",
+          261,
+          "btfmcodec_initiate_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+3f0",
+          261,
+          "btfmcodec_move_to_next_state+0"
+        ],
+        [
+          ".init.eh_frame+420",
+          261,
+          "btfmcodec_revert_current_state+0"
+        ],
+        [
+          ".init.eh_frame+450",
+          261,
+          "btfmcodec_set_current_state+0"
+        ],
+        [
+          ".init.eh_frame+484",
+          261,
+          "btfmcodec_get_current_transport+0"
+        ],
+        [
+          ".init.eh_frame+4b4",
+          261,
+          "btfmcodec_get_prev_transport+0"
+        ],
+        [
+          ".init.eh_frame+4e4",
+          261,
+          "btfmcodec_frame_transport_switch_ind_pkt+0"
+        ],
+        [
+          ".init.eh_frame+514",
+          261,
+          "btfmcodec_frame_prepare_bearer_rsp_pkt+0"
+        ],
+        [
+          ".init.eh_frame+544",
+          261,
+          "btfmcodec_wait_for_bearer_ind+0"
+        ],
+        [
+          ".init.eh_frame+57c",
+          261,
+          "btfmcodec_initiate_hwep_configuration+0"
+        ],
+        [
+          ".init.eh_frame+5b0",
+          261,
+          "btfmcodec_configure_hwep+0"
+        ],
+        [
+          ".init.eh_frame+5ec",
+          261,
+          "btfmcodec_prepare_bearer+0"
+        ],
+        [
+          ".init.eh_frame+628",
+          261,
+          "btfmcodec_wq_prepare_bearer+0"
+        ],
+        [
+          ".init.eh_frame+674",
+          261,
+          "btfmcodec_register_hw_ep+0"
+        ],
+        [
+          ".init.eh_frame+6b0",
+          261,
+          "btfmcodec_unregister_hw_ep+0"
+        ],
+        [
+          ".init.eh_frame+6fc",
+          261,
+          "btfmcodec_hwep_startup+0"
+        ],
+        [
+          ".init.eh_frame+728",
+          261,
+          "btfmcodec_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+768",
+          261,
+          "btfmcodec_wq_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+7a8",
+          261,
+          "btfmcodec_hwep_hw_params+0"
+        ],
+        [
+          ".init.eh_frame+7d4",
+          261,
+          "btfmcodec_is_valid_cache_avb+0"
+        ],
+        [
+          ".init.eh_frame+7e8",
+          261,
+          "btfmcodec_hwep_prepare+0"
+        ],
+        [
+          ".init.eh_frame+828",
+          261,
+          "btfmcodec_configure_master+0"
+        ],
+        [
+          ".init.eh_frame+860",
+          261,
+          "btfmcodec_configure_dma+0"
+        ],
+        [
+          ".init.eh_frame+898",
+          261,
+          "btfmcodec_hwep_set_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+8c4",
+          261,
+          "btfmcodec_hwep_get_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+8f0",
+          261,
+          "btfmcodec_wq_hwep_configure+0"
+        ],
+        [
+          ".init.eh_frame+93c",
+          261,
+          "btfm_register_codec+0"
+        ],
+        [
+          ".init.eh_frame+97c",
+          261,
+          "btfmcodec_adsp_ssr_notify+0"
+        ],
+        [
+          ".init.eh_frame+9ac",
+          261,
+          "btfm_unregister_codec+0"
+        ],
+        [
+          ".init.eh_frame+9d8",
+          261,
+          "btfmcodec_dai_set_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+a08",
+          261,
+          "btfmcodec_dai_get_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+a34",
+          261,
+          "btfmcodec_dai_startup+0"
+        ],
+        [
+          ".init.eh_frame+a64",
+          261,
+          "btfmcodec_dai_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+aa0",
+          261,
+          "btfmcodec_dai_hw_params+0"
+        ],
+        [
+          ".init.eh_frame+adc",
+          261,
+          "btfmcodec_dai_prepare+0"
+        ],
+        [
+          ".init.eh_frame+b2c",
+          261,
+          "btfmcodec_codec_probe+0"
+        ],
+        [
+          ".init.eh_frame+b78",
+          261,
+          "btfmcodec_codec_remove+0"
+        ],
+        [
+          ".init.eh_frame+bb0",
+          261,
+          "btfmcodec_codec_read+0"
+        ],
+        [
+          ".init.eh_frame+be8",
+          261,
+          "btfmcodec_codec_write+0"
+        ],
+        [
+          ".init.eh_frame+c24",
+          261,
+          "btfm_codec_get_mixer_control+0"
+        ],
+        [
+          ".init.eh_frame+c68",
+          261,
+          "btfmcodec_put_mixer_control+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+3bc",
+          261,
+          "btfmcodec_register_hw_ep+0"
+        ],
+        [
+          ".init.eh_frame+3f8",
+          261,
+          "btfmcodec_unregister_hw_ep+0"
+        ],
+        [
+          ".init.eh_frame+444",
+          261,
+          "btfmcodec_hwep_startup+0"
+        ],
+        [
+          ".init.eh_frame+470",
+          261,
+          "btfmcodec_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+4b0",
+          261,
+          "btfmcodec_wq_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+4f0",
+          261,
+          "btfmcodec_hwep_hw_params+0"
+        ],
+        [
+          ".init.eh_frame+51c",
+          261,
+          "btfmcodec_is_valid_cache_avb+0"
+        ],
+        [
+          ".init.eh_frame+530",
+          261,
+          "btfmcodec_hwep_prepare+0"
+        ],
+        [
+          ".init.eh_frame+570",
+          261,
+          "btfmcodec_configure_master+0"
+        ],
+        [
+          ".init.eh_frame+5a8",
+          261,
+          "btfmcodec_configure_dma+0"
+        ],
+        [
+          ".init.eh_frame+5e0",
+          261,
+          "btfmcodec_hwep_set_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+60c",
+          261,
+          "btfmcodec_hwep_get_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+638",
+          261,
+          "btfmcodec_wq_hwep_configure+0"
+        ],
+        [
+          ".init.eh_frame+684",
+          261,
+          "btfm_register_codec+0"
+        ],
+        [
+          ".init.eh_frame+6c4",
+          261,
+          "btfmcodec_adsp_ssr_notify+0"
+        ],
+        [
+          ".init.eh_frame+6f4",
+          261,
+          "btfm_unregister_codec+0"
+        ],
+        [
+          ".init.eh_frame+720",
+          261,
+          "btfmcodec_dai_set_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+750",
+          261,
+          "btfmcodec_dai_get_channel_map+0"
+        ],
+        [
+          ".init.eh_frame+77c",
+          261,
+          "btfmcodec_dai_startup+0"
+        ],
+        [
+          ".init.eh_frame+7ac",
+          261,
+          "btfmcodec_dai_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+7e8",
+          261,
+          "btfmcodec_dai_hw_params+0"
+        ],
+        [
+          ".init.eh_frame+824",
+          261,
+          "btfmcodec_dai_prepare+0"
+        ],
+        [
+          ".init.eh_frame+874",
+          261,
+          "btfmcodec_codec_probe+0"
+        ],
+        [
+          ".init.eh_frame+8c0",
+          261,
+          "btfmcodec_codec_remove+0"
+        ],
+        [
+          ".init.eh_frame+8f8",
+          261,
+          "btfmcodec_codec_read+0"
+        ],
+        [
+          ".init.eh_frame+930",
+          261,
+          "btfmcodec_codec_write+0"
+        ],
+        [
+          ".init.eh_frame+96c",
+          261,
+          "btfm_codec_get_mixer_control+0"
+        ],
+        [
+          ".init.eh_frame+9b0",
+          261,
+          "btfmcodec_put_mixer_control+0"
+        ],
+        [
+          ".init.eh_frame+a0c",
+          261,
+          "btfmcodec_initiate_hwep_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+a40",
+          261,
+          "btfmcodec_move_to_next_state+0"
+        ],
+        [
+          ".init.eh_frame+a70",
+          261,
+          "btfmcodec_revert_current_state+0"
+        ],
+        [
+          ".init.eh_frame+aa0",
+          261,
+          "btfmcodec_set_current_state+0"
+        ],
+        [
+          ".init.eh_frame+ad4",
+          261,
+          "btfmcodec_get_current_transport+0"
+        ],
+        [
+          ".init.eh_frame+b04",
+          261,
+          "btfmcodec_get_prev_transport+0"
+        ],
+        [
+          ".init.eh_frame+b34",
+          261,
+          "btfmcodec_frame_transport_switch_ind_pkt+0"
+        ],
+        [
+          ".init.eh_frame+b64",
+          261,
+          "btfmcodec_frame_prepare_bearer_rsp_pkt+0"
+        ],
+        [
+          ".init.eh_frame+b94",
+          261,
+          "btfmcodec_wait_for_bearer_ind+0"
+        ],
+        [
+          ".init.eh_frame+bcc",
+          261,
+          "btfmcodec_initiate_hwep_configuration+0"
+        ],
+        [
+          ".init.eh_frame+c00",
+          261,
+          "btfmcodec_configure_hwep+0"
+        ],
+        [
+          ".init.eh_frame+c3c",
+          261,
+          "btfmcodec_prepare_bearer+0"
+        ],
+        [
+          ".init.eh_frame+c78",
+          261,
+          "btfmcodec_wq_prepare_bearer+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 20,
+      "candidate_count": 20,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

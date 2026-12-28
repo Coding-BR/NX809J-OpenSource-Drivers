@@ -1,0 +1,57 @@
+[
+  {
+    "path": "drivers/tz_log_dlkm/tz_log.c",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/tz_log/tz_log.c",
+    "source_sha256": "5c322015ffa6a8445197b75bab05fc5e98e64e6c8b4fecbef17c7b572dcdaa3b",
+    "local_sha256": "f57e569d55e60477cb5a41f435a67787f0a3ff255923f1c07b195fd6a2231729",
+    "license": "GPL-2.0-only",
+    "change": "Replaced unused legacy msm_ion include with vendor SCM declarations, preserving line numbers; added module metadata"
+  },
+  {
+    "path": "drivers/tz_log_dlkm/include/linux/tmelog.h",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/securemsm-kernel/include/linux/tmelog.h",
+    "source_sha256": "b74fa6020eb2def56e2b694d201a2b7ce6aa9d82191f1ed9ed66a44243dc8d31",
+    "local_sha256": "b74fa6020eb2def56e2b694d201a2b7ce6aa9d82191f1ed9ed66a44243dc8d31",
+    "license": "GPL-2.0-only",
+    "change": "None"
+  },
+  {
+    "path": "drivers/tz_log_dlkm/include/linux/qtee_shmbridge.h",
+    "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/include/linux/qtee_shmbridge.h",
+    "source_sha256": "58f3eff89b3f83a821c4e4ecd0578fd361ec2ad2751d79d0807792fa8ea9d183",
+    "local_sha256": "58f3eff89b3f83a821c4e4ecd0578fd361ec2ad2751d79d0807792fa8ea9d183",
+    "license": "GPL-2.0-only",
+    "change": "None"
+  },
+  {
+    "path": "drivers/tz_log_dlkm/include/soc/qcom/secure_buffer.h",
+    "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/include/soc/qcom/secure_buffer.h",
+    "source_sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+    "local_sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+    "license": "GPL-2.0-only",
+    "change": "None"
+  },
+  {
+    "path": "drivers/tz_log_dlkm/qcom_scm_vendor.h",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/include/linux/firmware/qcom/qcom_scm.h",
+        "sha256": "b3d52afeef103e3d852a6780438df1dedaa48ee1d6286a62af942537e17283ba"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750/72e3d31ff9df3fab362070468bb2d15961610fb5/drivers/firmware/qcom_scm.c",
+        "sha256": "9e42a30154a1e6544922f328c1571576a4101f51f28289381d9f588d76e36cba"
+      }
+    ],
+    "local_sha256": "c06b0ba305b63481699235fdd2a364920b59c52324ee1269c8ee71464e444c97",
+    "license": "GPL-2.0-only",
+    "change": "Local declaration subset. Request parameter names follow the provider definition. query_tz_time inferred from call site and verified against the stock import CRC using a local type probe."
+  },
+  {
+    "path": "drivers/tz_log_dlkm/Makefile",
+    "sources": [],
+    "local_sha256": "76c1b3d4250a303bd408e461a89c74482c469b91c703c956fee110d02b278c97",
+    "license": "GPL-2.0-only",
+    "change": "Local Kbuild adaptation"
+  }
+]

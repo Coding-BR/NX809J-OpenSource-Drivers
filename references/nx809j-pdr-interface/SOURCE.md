@@ -1,0 +1,5 @@
+# pdr_interface · Fontes / Sources
+
+O código e os cabeçalhos vêm da [revisão fixa do OnePlus SM8850](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2). O único ajuste no código é o caminho de inclusão de `qcom_common.h`, registrado no [patch](reconstruction.patch). O cabeçalho QMI dessa revisão não contém o mutex adicional do cabeçalho do kernel usado para a compilação. A disposição sem esse mutex foi conferida no módulo original `qmi_helpers`. A compilação inclui esse cabeçalho antes dos demais. Os hashes e caminhos estão em [sources.json](sources.json).
+
+The code and headers come from the [pinned OnePlus SM8850 revision](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2). The sole code change adjusts the `qcom_common.h` include path, recorded in the [patch](reconstruction.patch). The QMI header from that revision lacks the additional mutex in the build kernel header. The layout without that mutex was checked against the original `qmi_helpers` module. The build includes this header first. Hashes and paths are in [sources.json](sources.json).

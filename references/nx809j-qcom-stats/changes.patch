@@ -1,0 +1,152 @@
+--- a/qcom_stats.c
++++ b/qcom_stats.c
+@@ -22,6 +22,7 @@
+ #include <linux/soc/qcom/smem.h>
+ #include <soc/qcom/qcom_stats.h>
+ #include <clocksource/arm_arch_timer.h>
++#include <trace/events/power.h>
+ 
+ #define RPM_DYNAMIC_ADDR	0x14
+ #define RPM_DYNAMIC_ADDR_MASK	0xFFFF
+@@ -49,6 +50,8 @@
+ #define DDR_STATS_NAME_ADDR		0x0
+ #define DDR_STATS_COUNT_ADDR		0x4
+ #define DDR_STATS_DURATION_ADDR		0x8
++
++#define ZTE_RECORD_NUM		20
+ 
+ #define MAX_ISLAND_STATS_NAME_LENGTH	16
+ #define MAX_ISLAND_STATS		6
+@@ -126,6 +129,27 @@
+ 	{ "dcp", 607, 22 },
+ };
+ 
++struct soc_subsystem_data {
++	const char *name;
++	void __iomem *base;
++};
++
++static struct soc_subsystem_data soc_aosd[] = {
++	{ "aosd"}
++};
++
++static struct soc_subsystem_data soc_cxsd[] = {
++	{ "cxsd"}
++};
++
++struct subsystem_data_zte {
++struct subsystem_data ss_data;
++	u32 used;
++};
++
++static struct subsystem_data_zte subsystems_zte[ZTE_RECORD_NUM] = {};
++
++
+ struct stats_config {
+ 	size_t stats_offset;
+ 	size_t ddr_stats_offset;
+@@ -993,6 +1017,64 @@
+ 	return ret;
+ }
+ 
++static void print_sleep_stats_zte(const char* name ,struct sleep_stats *stat)
++{
++	u64 accumulated = stat->accumulated;
++	/*
++	 * If a subsystem is in sleep when reading the sleep stats adjust
++	 * the accumulated sleep duration to show actual sleep time.
++	 */
++	if (stat->last_entered_at > stat->last_exited_at)
++		accumulated += arch_timer_read_counter()
++			       - stat->last_entered_at;
++
++	pr_info("%s  Count = %u  Last Entered At = %llu  Last Exited At = %llu  Accumulated Duration = %llu  \n", name, stat->count, stat->last_entered_at, stat->last_exited_at, accumulated);
++}
++void pm_show_rpmh_master_stats(void)
++{
++	int j = 0;
++
++		for (j = 0; j < ARRAY_SIZE(subsystems_zte); j++) {
++			if (1 == subsystems_zte[j].used) {
++
++				struct subsystem_data *subsystem = &(subsystems_zte[j].ss_data);
++				struct sleep_stats *stat;
++
++				stat = qcom_smem_get(subsystem->pid, subsystem->smem_item, NULL);
++				if (IS_ERR(stat))
++					return ;
++				print_sleep_stats_zte(subsystem->name, stat);
++			}
++		}
++}
++
++
++static unsigned long long vmin_count = 0;
++
++
++extern void debug_suspend_enabled(void);
++
++extern void debug_suspend_disable(void);
++void pm_show_rpm_stats(void)
++{
++
++    unsigned long long count = 0;
++	void __iomem *reg = soc_aosd[0].base;
++	struct sleep_stats stat;
++
++	memcpy_fromio(&stat, reg, sizeof(stat));
++	count = stat.count;
++	if (vmin_count != count) {
++		pr_info("count: last %llu now %llu , enter vdd min success\n", vmin_count, count);
++		vmin_count = count;
++		debug_suspend_disable();
++	} else {
++		pr_info("count: last %llu now %llu, enter vdd min failed\n", vmin_count, count);
++		pm_show_rpmh_master_stats();
++		debug_suspend_enabled();
++	}
++}
++
+ static void qcom_create_island_stat_files(struct dentry *root, void __iomem *reg,
+ 					  struct stats_data *d,
+ 					  const struct stats_config *config)
+@@ -1055,6 +1137,10 @@
+ 		get_sleep_stat_name(type, stat_type);
+ 		debugfs_create_file(stat_type, 0400, root, &d[i],
+ 				    &qcom_soc_sleep_stats_fops);
++		if (!strcmp(stat_type, "aosd"))
++			soc_aosd[0].base = d[i].base;
++		if (!strcmp(stat_type, "cxsd"))
++			soc_cxsd[0].base = d[i].base;
+ 
+ 		offset += sizeof(struct sleep_stats);
+ 		if (d[i].appended_stats_avail)
+@@ -1084,9 +1170,20 @@
+ 				debugfs_create_file(subsystems[j].name, 0400, root,
+ 						    (void *)&subsystems[j],
+ 						    &qcom_subsystem_sleep_stats_fops);
++				memcpy(&subsystems_zte[i].ss_data, &subsystems[j],
++				       sizeof(struct subsystem_data));
++				subsystems_zte[i].used = 1;
+ 				break;
+ 			}
+ 		}
++	}
++}
++
++static void debug_suspend_trace_probe(void *unused,
++					const char *action, int val, bool start)
++{
++	if (start && val > 0 && !strcmp("machine_suspend", action)) {
++		pm_show_rpm_stats();
+ 	}
+ }
+ 
+@@ -1175,6 +1272,7 @@
+ 	}
+ 
+ 	platform_set_drvdata(pdev, drv);
++	ret = register_trace_suspend_resume(debug_suspend_trace_probe, NULL);
+ 
+ 	return 0;
+ 

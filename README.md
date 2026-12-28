@@ -32,7 +32,7 @@
 
 **QFPROM offline.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md). Nenhum módulo instalado.
 
-**CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI em revisão.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
+**CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI do notificador conferida.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
 
 **`heap_mem_ext_v01` Coding-BR ativo.** [Boot, identidade e vínculo com o consumidor aprovados](docs/heap-mem-ext-v01-device-trial.md). A troca de mensagens QMI permanece sem teste físico.
 
@@ -478,7 +478,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Offline QFPROM.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md#english). No module installed.
 
-**Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **ABI under review.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
+**Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **Notifier ABI checked.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
 
 **`heap_mem_ext_v01` Coding-BR is live.** [Boot, identity and consumer binding passed](docs/heap-mem-ext-v01-device-trial.md#english). Physical QMI message exchange remains untested.
 
@@ -889,7 +889,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Experimental build, candidate untested on hardware |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 8/14 matching functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
 | [zte_tpd](drivers/zte_tpd/) | [26,178 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
@@ -944,7 +944,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 8/14 funções coincidem, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
 | [zte_tpd](drivers/zte_tpd/) | [26.178 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
@@ -970,3 +970,119 @@ Base em [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-k
 Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize tests/run_host.py e registre as evidências em validation/. Separe compilação, simulação e teste no aparelho. Reserve magisk/NOME para variantes que usam esse mecanismo. Mantenha módulos proprietários, backups e chaves privadas fora do repositório.
 
 [English ↑](#english)
+
+**QCE50 offline / Offline.** `qce50_dlkm`: 59/59 funções / functions, 78/78 CRCs, 19/19 exportações / exports. Nenhuma instalação / No installation. [Auditoria / Audit](docs/qce50-dlkm-reconstruction.md).
+
+**QCE device / Dispositivo QCE.** `qcedev-mod_dlkm`: 46/46 funções / functions, 91/91 CRCs. A ABI de memória permanece em revisão / Memory ABI review remains open. [Auditoria / Audit](docs/qcedev-mod-dlkm-reconstruction.md).
+
+**TZ log offline / Log TZ.** `tz_log_dlkm`: 19/19 funções / functions, 51/51 CRCs. O provedor SCM segue em revisão / SCM provider review remains open. [Auditoria / Audit](docs/tz-log-dlkm-reconstruction.md).
+
+**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs. Provedores pendentes / Provider review pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
+
+**Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
+
+**Sys PM VX offline / Sys PM VX offline.** `sys_pm_vx`: 22/22 funções / functions, 42/42 CRCs. Provedor QMP pendente / QMP provider pending. [Auditoria / Audit](docs/sys-pm-vx-reconstruction.md).
+
+**PMIC GLINK debug offline / PMIC GLINK debug offline.** `pmic-glink-debug`: 12/12 funções / functions, 28/28 CRCs. [Auditoria / Audit](docs/pmic-glink-debug-reconstruction.md).
+
+**Charger ulog offline / Charger ulog offline.** `charger-ulog-glink`: 18/18 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/charger-ulog-glink-reconstruction.md).
+
+**Altmode e bateria offline / Altmode and battery offline.** [altmode-glink](docs/altmode-glink-reconstruction.md) · [qti_battery_debug](docs/qti-battery-debug-reconstruction.md).
+
+**Remoteproc comum offline / Common remoteproc offline.** `rproc_qcom_common`: 48/48 funções / functions, 82/82 CRCs, 22/22 exportações / exports. Provedor SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/rproc-qcom-common-reconstruction.md).
+
+**UCSI offline / UCSI offline.** `ucsi_qti_glink`: 17/17 funções / functions, 39/39 CRCs. Logging pendente / Logging provider pending. [Auditoria / Audit](docs/ucsi-qti-glink-reconstruction.md).
+
+**Sysmon de subsistemas offline / Subsystem Sysmon offline.** `sysmon_subsystem_stats`: 20/20 funções / functions, 28/28 CRCs, 7/7 exportações / exports. SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/sysmon-subsystem-stats-reconstruction.md).
+
+**Estatísticas Qualcomm offline / Qualcomm stats offline.** `qcom_stats`: 34/34 funções / functions, 53/53 CRCs, 11/11 exportações / exports. Dependências em revisão / Dependency review. [Auditoria / Audit](docs/qcom-stats-reconstruction.md).
+
+**Temperatura da bateria offline / Battery temperature offline.** qti_btl: 14/14 funções / functions, 17/17 CRCs, 0 exportações / exports. Provedor hwmon em revisão / hwmon provider under review. [Auditoria / Audit](docs/qti-btl-reconstruction.md).
+
+**Telemetria da CPU offline / CPU telemetry offline.** cpuss_telemetry: 13/13 funções / functions, 35/35 CRCs, 2/2 exportações / exports. Revisão de memória SCMI pendente / SCMI memory review pending. [Auditoria / Audit](docs/cpuss-telemetry-reconstruction.md).
+
+**Monitor de baixa energia offline / Low-power monitor offline.** qcom_lpm_monitor: 10/10 funções / functions, 34/34 CRCs, 1/1 exportação / export. Revisão de dados QMI pendente / QMI data review pending. [Auditoria / Audit](docs/qcom-lpm-monitor-reconstruction.md).
+
+**SDEI offline.** qcom_sdei: 7/7 funções / functions, 14/14 CRCs, 0 exportações / exports. Firmware pendente / firmware pending. [Auditoria / Audit](docs/qcom-sdei-reconstruction.md).
+
+**Compartilhamento de dados de potência offline / Power data sharing offline.** qti_ptd_share: 8/8 funções / functions, 24/24 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-ptd-share-reconstruction.md).
+
+**Telemetria de potência offline / Power telemetry offline.** qti_power_telemetry: 22/22 funções / functions, 50/50 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-power-telemetry-reconstruction.md).
+
+**Framework de potência offline / Power framework offline.** qptf: 39/39 funções / functions, 29/29 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/qptf-reconstruction.md).
+
+**Estatísticas térmicas de frequência da CPU offline / CPU thermal frequency statistics offline.** lmh_stats: 13/13 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/lmh-stats-reconstruction.md).
+
+**Leitura de rastros Gunyah offline / Gunyah trace reading offline.** gunyah_trace: 12/12 funções / functions, 42/42 CRCs. [Auditoria / Audit](docs/gunyah-trace-reconstruction.md).
+
+**Relógios de depuração Alor offline / Alor debug clocks offline.** debugcc-alor: 2/2 funções / functions, 12/12 CRCs. [Auditoria / Audit](docs/debugcc-alor-reconstruction.md).
+
+**Monitor SLC offline / SLC monitor offline.** slc_perfmon: 16/16 funções / functions, 43/43 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/slc-perfmon-reconstruction.md).
+
+**Alocação de cache offline / Cache allocation offline.** qcom_cache_allocation: 62/62 funções / functions, 48/48 CRCs. Sem teste no aparelho / No device test. [Auditoria / Audit](docs/qcom-cache-allocation-reconstruction.md).
+
+**GLINK offline.** glink_probe: 9/9 funções / functions, 27/27 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/glink-probe-reconstruction.md).
+
+**CPUCP offline.** cpucp_log: 34/34 funções / functions, 60/60 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/cpucp-log-reconstruction.md).
+
+**dmesg_dumper offline.** 18/18 funções / functions, 63/63 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/dmesg-dumper-reconstruction.md).
+
+**gh_panic_notifier offline.** 15/15 funções / functions, 58/58 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/gh-panic-notifier-reconstruction.md).
+
+**BCL PMIC5 offline.** bcl_pmic5: 20/20 funções / functions, 39/39 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
+
+**Governador LPM offline / LPM governor offline.** qcom_lpm: 86/86 funções / functions, 73/73 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-lpm-reconstruction.md).
+
+**PDR offline.** pdr_interface: 14/14 funções / functions, 46/46 CRCs, 4/4 exportações / exports. [Auditoria / Audit](docs/pdr-interface-reconstruction.md).
+
+**RMNET Core offline.** 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports. [Auditoria / Audit](docs/rmnet-core-reconstruction.md).
+
+**QCOM GLINK offline.** 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-glink-reconstruction.md).
+
+**IPA late init offline.** ipanetm: 2/2 funções / functions, 8/8 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/ipanetm-reconstruction.md).
+
+**TLMM Gunyah offline.** gh_tlmm_vm_mem_access: 9/9 funções / functions, 34/34 CRCs. ABI em revisão / ABI under review. [Auditoria e falha de alocação / Audit and allocation issue](docs/gh-tlmm-vm-mem-access-reconstruction.md).
+
+**USB M31 eUSB2 offline.** phy-msm-m31-eusb2: 16/16 funções / functions, 46/46 CRCs. ABI em revisão / ABI review. [Auditoria / Audit](docs/phy-msm-m31-eusb2-reconstruction.md).
+
+**USB QMP SuperSpeed offline.** phy-msm-ssusb-qmp: 14/14 funções / functions, 42/42 CRCs. Comparação offline / Offline match. [Auditoria / Audit](docs/phy-msm-ssusb-qmp-reconstruction.md).
+
+**Qualcomm M31 eUSB2 offline.** phy-qcom-m31-eusb2: 12/12 funções / functions, 37/37 CRCs. [Auditoria e ajuste opcional / Audit and optional fix](docs/phy-qcom-m31-eusb2-reconstruction.md).
+
+**SLIMbus offline.** 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports. [Auditoria / Audit](docs/slimbus-reconstruction.md).
+
+**BAM DMA offline.** 33/33 funções / functions, 82/82 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
+
+**QMP combo offline.** phy-qcom-qmp-combo: 39/39 funções / functions, 61/61 CRCs. [Auditoria / Audit](docs/phy-qcom-qmp-combo-reconstruction.md).
+
+**CoreSight CTI offline.** 90/90 símbolos de função / function symbols, 84/84 CRCs. [Auditoria / Audit](docs/coresight-cti-reconstruction.md).
+
+**CoreSight TPDM offline.** 50/50 funções / functions, 41/41 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/coresight-tpdm-reconstruction.md).
+
+**zsmalloc offline.** 30/30 funções / functions, 46/46 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/zsmalloc-reconstruction.md).
+
+**USB cdev offline.** usb_f_cdev: 45/45 funções / functions, 75/75 CRCs. [Auditoria / Audit](docs/usb-f-cdev-reconstruction.md).
+
+**USB ccid offline.** usb_f_ccid: 28/28 funções / functions, 50/50 CRCs. [Auditoria / Audit](docs/usb-f-ccid-reconstruction.md).
+
+**USB qdss offline.** usb_f_qdss: 27/27 funções / functions, 54/54 CRCs. [Auditoria / Audit](docs/usb-f-qdss-reconstruction.md).
+
+**USB GSI offline.** 85/85 funções / functions, 109/109 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/usb-f-gsi-reconstruction.md).
+
+**msm_sysstats offline.** 13/13 funções / functions, 48/48 CRCs. Comparação offline aprovada com ABI em revisão. [Auditoria / Audit](docs/msm-sysstats-reconstruction.md).
+
+**qti_pmic_glink offline.** 15/15 funções / functions, 61/61 CRCs. Comparação parcial offline com CRC de exportação divergente. [Auditoria / Audit](docs/qti-pmic-glink-reconstruction.md).
+
+**qcom_spss offline.** 23/23 funções / functions, 74/74 CRCs, 2/2 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spss-reconstruction.md).
+
+**bwmon offline.** 85/85 funções / functions, 65/65 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bwmon-reconstruction.md).
+
+**qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
+
+**zte_reboot_ext parcial / partial.** 8/14 funções / functions, 32/32 CRCs. [Revisão / Review](docs/zte-reboot-ext-partial.md).
+
+**bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
+
+**btfmcodec offline.** 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized layout. [Auditoria / Audit](docs/btfmcodec-reconstruction.md).
+
+**msm_geni_serial offline.** 89/89 funções / functions, 136/136 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/msm-geni-serial-reconstruction.md).

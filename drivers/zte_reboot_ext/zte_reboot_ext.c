@@ -275,19 +275,16 @@ static int entry_panic(struct kretprobe_instance *ri, struct pt_regs *regs)
 
 	/*regs->regs[0] holds format string on AArch64 */
 	fmt = (char *)regs->regs[0];
-	if (!fmt)
-		return 0;
-
-	if (strlen(fmt) + 21 < sizeof(panic_fmt)) {
+	if (fmt && strlen(fmt) + 21 <= sizeof(panic_fmt)) {
 		snprintf(panic_fmt, sizeof(panic_fmt), "%s%s",
 			 "ztedbg panic_hook:", fmt);
 		args_count = count_format_args(panic_fmt, &s_idx);
-	} else {
+	} else if (fmt) {
 		pr_info("ztedbg panic_hook %zu fmt: %s\n", strlen(fmt) + 18,
 			fmt);
 	}
 
-	if (s_idx >= 1 && s_idx <= 8) {
+	if (s_idx >= 1 && s_idx <= 7) {
 		s_arg = (char *)regs->regs[s_idx];
 		if (!s_arg) {
 			pr_info("ztedbg panic_hook unexpected null firstS %d\n", s_idx);
@@ -298,7 +295,9 @@ static int entry_panic(struct kretprobe_instance *ri, struct pt_regs *regs)
 			}
 		}
 	}
-	if (args_count == 0)
+	if (!fmt || strlen(fmt) + 21 > sizeof(panic_fmt)) {
+		/* The original still records the panic marker and format byte. */
+	} else if (args_count == 0)
 		printk(panic_fmt);
 	else if (args_count == 1)
 		printk(panic_fmt, regs->regs[1]);

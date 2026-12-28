@@ -52,17 +52,80 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "certificate", "runtime-result", "host-result"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--require-depends-match", action="store_true")
     p.add_argument("--abi-review-note", help="Record an unresolved external ABI declaration")
+    p.add_argument("--export-abi-review-note", help="Record an unresolved export CRC difference")
+    p.add_argument("--layout-result", type=Path, help="Verified reordered-layout comparison")
     a = p.parse_args()
     payload = verify_signature(a.candidate, a.certificate)
     stock_sha, candidate_sha = sha(a.stock.read_bytes()), sha(a.candidate.read_bytes())
     runtime = json.loads(a.runtime_result.read_text())
     if (runtime["stock_sha256"], runtime["candidate_sha256"]) != (stock_sha, candidate_sha):
         raise ValueError("Runtime report refers to different artifacts")
+    layout_match = False
+    if a.layout_result:
+        layout = json.loads(a.layout_result.read_text())
+        if (layout["stock_sha256"], layout["candidate_sha256"]) != (stock_sha, candidate_sha):
+            raise ValueError("Layout report refers to different artifacts")
+        layout_match = bool(layout["match"] and layout["checks"] and
+                            all(layout["checks"].values()) and layout["unwind_functions"] > 0)
     old, new = versions(a.stock), versions(a.candidate)
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
+    old_export_map = {name: crc for crc, name in (line.split() for line in old_exports)}
+    new_export_map = {name: crc for crc, name in (line.split() for line in new_exports)}
+    export_differences = {
+        name: {"stock": old_export_map.get(name), "candidate": new_export_map.get(name)}
+        for name in sorted(old_export_map.keys() | new_export_map.keys())
+        if old_export_map.get(name) != new_export_map.get(name)
+    }
+    scoped_exports = bool(a.export_abi_review_note and export_differences
+                          and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated GENI UART transmit checks",
+        "PASS: 6 simulated Bluetooth codec state checks",
+        "PASS: 12 simulated Bluetooth SoundWire codec checks",
+        "PASS: 8 simulated ADC channel table checks",
+        "PASS: 13 simulated bandwidth conversion and mapping checks",
+        "PASS: 6 simulated SPSS image size checks",
+        "PASS: 9 simulated system statistics checks",
+        "PASS: 5 simulated PMIC GLINK restart checks",
+        "PASS: 11 simulated USB GSI packet and alternate setting checks",
+        "PASS: 12 simulated USB CCID control checks",
+        "PASS: 8 simulated USB QDSS endpoint checks",
+        "PASS: 18 simulated USB cdev modem control checks",
+        "PASS: 4099 simulated zsmalloc class and statistics checks",
+        "PASS: 8 simulated CoreSight TPDM callback checks",
+        "PASS: 12 simulated CoreSight CTI channel checks",
+        "PASS: 18 simulated QMP combo mode and clock checks",
+        "PASS: 8 simulated BAM DMA callback checks",
+        "PASS: 10 simulated SLIMbus clock pause checks",
+        "PASS: 11 simulated Qualcomm M31 PHY checks",
+        "PASS: 8 simulated M31 USB PHY checks",
+        "PASS: 6 simulated QMP USB PHY checks",
+        "PASS: 8 simulated TLMM descriptor checks",
+        "PASS: 8 simulated IPA late init checks",
+        "PASS: 12 simulated QCOM GLINK memory and wakeup checks",
+        "PASS: 12 simulated RMNET packet classification checks",
+        "PASS: 5 simulated PDR listener checks",
+        "PASS: 6 simulated QCOM LPM gate checks",
+        "PASS: 6 simulated BCL voltage conversion checks",
+        "PASS: 5 simulated dmesg time checks",
+        "PASS: 3 simulated Gunyah recovery name checks",
+        "PASS: 4 simulated CPUCP log level checks",
+        "PASS: 3 simulated GLINK notification checks",
+        "PASS: 4 simulated cache allocation transactions",
+        "PASS: 8 simulated SLC filter checks",
+        "PASS: 5 simulated LMH frequency lookup checks",
+        "PASS: 4 simulated Gunyah trace availability checks",
+        "PASS: 9 simulated debug clock table checks",
+        "PASS: 6 simulated QPTF aggregation checks",
+        "PASS: 5 simulated QPT decoding and getter checks",
+        "PASS: 5 simulated PDT shared data checks",
+        "PASS: 6 simulated SDEI callback checks",
+        "PASS: 6 simulated LPM statistics copy checks",
+        "PASS: 7 simulated CPUSS telemetry checks",
+        "PASS: battery thermistor tables and threshold checks",
         "PASS: 8 simulated memory segment checks",
         "PASS: 4 simulated QFPROM read checks",
         "PASS: 7 simulated AMOLED panel event checks",
@@ -171,26 +234,51 @@ def main():
         "PASS: 12 simulated Adreno read-only governor checks",
         "PASS: 12 simulated Q6 notifier checks",
         "PASS: 17 simulated TMECom request checks",
+        "PASS: 15 simulated QCE capability checks",
+        "PASS: 22 simulated QCE device validation checks",
+        "PASS: 8 simulated TZ log delimiter checks",
+        "PASS: 10 simulated SMMU proxy message checks",
+        "PASS: 12 simulated sysmon schema checks",
+        "PASS: 12 simulated sys-pm driver table checks",
+        "PASS: 12 simulated PMIC GLINK debug layout checks",
+        "PASS: 12 simulated charger ulog layout checks",
+        "PASS: 12 simulated altmode GLINK layout checks",
+        "PASS: 12 simulated battery GLINK layout checks",
+        "PASS: 14 simulated remoteproc minidump layout checks",
+        "PASS: 12 simulated UCSI GLINK layout checks",
+        "PASS: 13 simulated Sysmon layout checks",
+        "PASS: 12 simulated Qualcomm stats layout checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
     # kernel/module/version.c same_magic() ignores the release prefix with CRCs.
     magic_flags_match = bool(old and new and stock_magic.partition(" ")[2] ==
                              candidate_magic.partition(" ")[2])
+    stock_depends = run("modinfo", "-F", "depends", str(a.stock))
+    candidate_depends = run("modinfo", "-F", "depends", str(a.candidate))
+    depends_match = set(filter(None, stock_depends.split(","))) == set(filter(None, candidate_depends.split(",")))
     sf, cf = inspect(a.stock), inspect(a.candidate)
     matching = [name for name in sorted(sf.keys() & cf.keys())
                 if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
     report = {
-        "status": ("OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
-                  if old == new and old_exports == new_exports and magic_flags_match and host_passed
-                  and runtime["object_normalized_match"] and len(matching) == len(sf) == len(cf)
+        "status": ("OFFLINE_SCOPED_MATCH" if scoped_exports else
+                   "OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else
+                   "OFFLINE_LAYOUT_MATCH" if layout_match else
+                   "OFFLINE_RUNTIME_MATCH")
+                  if old == new and (old_exports == new_exports or scoped_exports) and magic_flags_match and host_passed
+                  and (depends_match or not a.require_depends_match)
+                  and (runtime["object_normalized_match"] or layout_match) and len(matching) == len(sf) == len(cf)
                   else "REVIEW_REQUIRED",
         "abi_review_note": a.abi_review_note,
+        "export_abi_review_note": a.export_abi_review_note,
+        "export_differences": export_differences,
         "stock_sha256": stock_sha, "candidate_signed_sha256": candidate_sha,
         "candidate_payload_sha256": sha(payload), "certificate_sha256": sha(a.certificate.read_bytes()),
         "stock_build_id": build_id(a.stock), "candidate_build_id": build_id(a.candidate),
         "candidate_version": run("modinfo", "-F", "version", str(a.candidate)),
         "stock_vermagic": stock_magic, "candidate_vermagic": candidate_magic,
+        "stock_depends": stock_depends, "candidate_depends": candidate_depends,
+        "depends_match": depends_match,
         "vermagic_flags_match_with_crcs": magic_flags_match,
         "release_string_equal": stock_magic == candidate_magic,
         "stock_versions": old, "candidate_versions": new, "versions_match": old == new,
@@ -198,6 +286,7 @@ def main():
         "version_entries": len(old), "cms_verified": True,
         "strict_runtime_match": runtime["match"],
         "object_normalized_match": runtime["object_normalized_match"],
+        "layout_normalized_match": layout_match,
         "stock_functions": len(sf), "candidate_functions": len(cf),
         "matching_function_bytes": len(matching), "matching_functions": matching,
         "host_result": host_result, "host_passed": host_passed,

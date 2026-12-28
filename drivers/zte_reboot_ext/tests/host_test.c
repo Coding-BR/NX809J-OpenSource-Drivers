@@ -142,6 +142,27 @@ static void test_panic_paths(void)
 	EXPECT(saved_nvmem_buf[3] == 'P' && saved_nvmem_buf[4] == 'm');
 	EXPECT(once_entry_panic_count == 1);
 	EXPECT(entry_panic(NULL, &regs) == 0 && once_entry_panic_count == 2);
+
+	reset_fake(); memset(&regs, 0, sizeof(regs));
+	EXPECT(entry_panic(NULL, &regs) == 0);
+	EXPECT(saved_nvmem_buf[3] == 'P' && saved_nvmem_buf[4] == 0);
+
+	reset_fake();
+	regs.regs[0] = (unsigned long)"%d%d%d%d%d%d%s";
+	regs.regs[7] = (unsigned long)argument;
+	EXPECT(entry_panic(NULL, &regs) == 0 && saved_nvmem_buf[4] == 'm');
+	reset_fake();
+	regs.regs[0] = (unsigned long)"%d%d%d%d%d%d%d%s";
+	regs.regs[8] = (unsigned long)argument;
+	EXPECT(entry_panic(NULL, &regs) == 0 && saved_nvmem_buf[4] == '%');
+
+	{
+		char long_format[237];
+		memset(long_format, 'A', sizeof(long_format) - 1);
+		long_format[sizeof(long_format) - 1] = 0;
+		reset_fake(); regs.regs[0] = (unsigned long)long_format;
+		EXPECT(entry_panic(NULL, &regs) == 0 && saved_nvmem_buf[4] == 'A');
+	}
 }
 
 static void test_save_and_notifier(void)
