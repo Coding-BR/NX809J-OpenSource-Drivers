@@ -167,10 +167,11 @@ class Module:
         elif name == "is_secboot_device":
             result = self.case["secboot"]
         elif name == "qcom_scm_qseecom_call":
-            request = bytes(uc.mem_read(b, 0x68))
+            request = bytes(uc.mem_read(b, 0x70))
             self.events.append((name, a, c, request.hex()))
-            self.u32(b + 0x58, self.case["status"])
+            self.u64(b + 0x58, self.case["status"] | 0xa5a5a5a500000000)
             self.u64(b + 0x60, self.case["high"])
+            self.u64(b + 0x68, 0x123456789abcdef0)
             result = -5 if self.case["qsee_fail"] else 0
         elif name == "snprintf":
             assert self.string(c) == b"%d\n"
@@ -186,6 +187,8 @@ class Module:
             if match:
                 self.u32(c, int(match.group(1)))
                 result = 1
+        elif name == "__stack_chk_fail":
+            raise AssertionError("Stack canary changed during simulated provider access")
         else:
             raise AssertionError(f"Unexpected service {name}")
         uc.reg_write(arm.UC_ARM64_REG_X0, result & MASK)

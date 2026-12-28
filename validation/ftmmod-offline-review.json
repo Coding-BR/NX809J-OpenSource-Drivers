@@ -1,0 +1,39 @@
+{
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "stock_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+  "candidate_sha256": "abcf5fbd97391442944f8149a4acbae0f312bdea072aec62f6abd8cd085d30bf",
+  "source_sha256": "28c3c3490fca080d7149636887a9023fcd46b6a4bf18d31ca29e9fe0223e1122",
+  "stock_functions": 9,
+  "raw_matching_functions": 6,
+  "matching_kcfi_tags": 9,
+  "matching_import_crcs": 16,
+  "stock_import_crcs": 16,
+  "emulated_cases": 768,
+  "diagnostic_cases": 768,
+  "differences": 0,
+  "clean_builds_identical": 2,
+  "request_size": 112,
+  "provider_write_last_offset": "0x6f",
+  "normalized_runtime_match": false,
+  "selected_metadata_match": true,
+  "vermagic_match": true,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "Firmware interface and memory layout remain inferred",
+    "The previous request buffer was too short for the stock provider's writes",
+    "The old candidate triggered a stack canary failure in the expanded provider simulation",
+    "Runtime sections and three raw function bodies differ",
+    "Firmware, hardware and concurrency remain unverified"
+  ],
+  "reports": [
+    "ftmmod-review-emulation.json",
+    "ftmmod-review-functions.json",
+    "ftmmod-review-kcfi.json",
+    "ftmmod-review-logs.json",
+    "ftmmod-review-metadata.json",
+    "ftmmod-review-runtime.json",
+    "ftmmod-review-versions.json"
+  ]
+}

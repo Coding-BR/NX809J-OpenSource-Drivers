@@ -21,14 +21,19 @@ static bool ftm_initialized;
 static void __iomem *ftm_imem;
 static void __iomem *ftm_golden_copy;
 
-/* Observed request offsets are 0x00, 0x08, 0x58 and 0x60. */
+/* The stock SCM provider reads through 0x57 and writes through 0x6f. */
 struct ftm_qsee_request {
 	u32 command, reserved;
 	u64 argument;
 	u64 padding[9];
 	u32 status, reserved_status;
 	u64 status_high;
+	u64 response_tail;
 };
+static_assert(offsetof(struct ftm_qsee_request, status) == 0x58);
+static_assert(offsetof(struct ftm_qsee_request, status_high) == 0x60);
+static_assert(offsetof(struct ftm_qsee_request, response_tail) == 0x68);
+static_assert(sizeof(struct ftm_qsee_request) == 0x70);
 
 static ssize_t show_secboot_status(struct device *dev,
 				   struct device_attribute *attr, char *buf)
@@ -66,7 +71,7 @@ static ssize_t show_efs_recovery(struct device *dev,
 {
 	u32 value;
 
-	pr_info("%s: x\n", __func__);
+	pr_info("%s: e\n", __func__);
 	if (!ftm_golden_copy)
 		return -EFAULT;
 	value = __raw_readl(ftm_golden_copy + 4);
@@ -79,14 +84,14 @@ static ssize_t store_efs_recovery(struct device *dev,
 {
 	int value = 0;
 
-	pr_info("%s: x\n", __func__);
+	pr_info("%s: e\n", __func__);
 	if (!ftm_golden_copy)
 		return -EFAULT;
 	sscanf(buf, "%d", &value);
 	pr_info("%s: efs_recovery_enable: %d\n", __func__, value);
 	__raw_writel(!!value, ftm_golden_copy + 4);
 	dsb(sy);
-	pr_info("%s: end\n", __func__);
+	pr_info("%s: x\n", __func__);
 	return count;
 }
 
@@ -109,7 +114,7 @@ static int __init ftm_probe(struct platform_device *pdev)
 	unsigned long prot;
 	int ret;
 
-	pr_info("%s: x\n", __func__);
+	pr_info("%s: e\n", __func__);
 	node = of_find_compatible_node(NULL, NULL, "qcom,msm-imem-efs-golden-copy");
 	if (!node) {
 		pr_err("unable to find DT imem golden copy node\n");
@@ -129,14 +134,14 @@ static int __init ftm_probe(struct platform_device *pdev)
 	if (ret)
 		pr_err("cannot create sysfs group err: %d\n", ret);
 	else
-		pr_info("%s: end\n", __func__);
+		pr_info("%s: x\n", __func__);
 	return ret;
 }
 
 static void ftm_remove(struct platform_device *pdev)
 {
+	pr_info("%s: e\n", __func__);
 	pr_info("%s: x\n", __func__);
-	pr_info("%s: end\n", __func__);
 }
 
 static struct platform_device ftm_dev = {
@@ -152,7 +157,7 @@ static int __init ftm_init(void)
 {
 	int ret;
 
-	pr_info("%s: x\n", __func__);
+	pr_info("%s: e\n", __func__);
 	ret = platform_device_register(&ftm_dev);
 	if (ret) {
 		pr_err("platform_device_register error: %d\n", ret);
@@ -162,7 +167,7 @@ static int __init ftm_init(void)
 	if (ret)
 		pr_err("platform_driver_probe error: %d\n", ret);
 	else
-		pr_info("%s: end\n", __func__);
+		pr_info("%s: x\n", __func__);
 	return ret;
 }
 
