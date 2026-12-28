@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:18:41+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:18:46+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 204 |
 | 🟡 Comparação offline aprovada / offline match | 1 |
-| 🟠 ABI pendente / ABI review | 50 |
+| 🟠 ABI pendente / ABI review | 51 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
-| 🔴 Build exploratório falhou / exploratory build failed | 11 |
+| 🔴 Build exploratório falhou / exploratory build failed | 10 |
 | 🔎 Pista de fonte / source lead | 18 |
 | ⚪ Sem pista neste índice / no lead in this index | 0 |
 
@@ -274,7 +274,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `st54jese.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/st54jese-trial.json) |
 | `st54jnfc.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/st54jnfc-trial.json) |
 | `stm_console.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `stm_core.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `stm_core.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/stm-core-offline-review.json) |
 | `stm_ftrace.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_heartbeat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_p_ost.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
