@@ -181,6 +181,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom_cache_allocation` | 🟡 Offline, 62/62 funções, 48/48 CRCs | [Fontes / Sources](../references/nx809j-qcom-cache-allocation/SOURCE.md) · [Código / Code](../drivers/qcom_cache_allocation/) | [Auditoria / Audit](qcom-cache-allocation-reconstruction.md) |
 
 | `glink_probe` | 🟠 Offline, 9/9 funções, 27/27 CRCs / ABI review | [Fontes / Sources](../references/nx809j-glink-probe/SOURCE.md) · [Código / Code](../drivers/glink_probe/) | [Auditoria / Audit](glink-probe-reconstruction.md) |
+| `cpucp_log` | 🟠 Offline, 34/34 funções, 60/60 CRCs / ABI review | [Fontes / Sources](../references/nx809j-cpucp-log/SOURCE.md) · [Código / Code](../drivers/cpucp_log/) | [Auditoria / Audit](cpucp-log-reconstruction.md) |
 
 ## Atualização contínua / Ongoing updates
 

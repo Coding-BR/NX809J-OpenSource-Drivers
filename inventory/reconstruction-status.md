@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 142 |
-| 🟠 ABI pendente / ABI review | 41 |
+| 🟠 ABI pendente / ABI review | 42 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
-| 🔴 Build exploratório falhou / exploratory build failed | 27 |
+| 🔴 Build exploratório falhou / exploratory build failed | 26 |
 | 🔎 Pista de fonte / source lead | 35 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
 
@@ -65,7 +65,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cpu_hotplug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu_hotplug-candidate.json) |
 | `cpu_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu-mpam-candidate.json) |
-| `cpucp_log.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `cpucp_log.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpucp-log-candidate.json) |
 | `cpuss_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpuss-telemetry-candidate.json) |
 | `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
 | `ddr_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ddr-cdev-candidate.json) |

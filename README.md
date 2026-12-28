@@ -670,3 +670,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Alocação de cache offline / Cache allocation offline.** qcom_cache_allocation: 62/62 funções / functions, 48/48 CRCs. Sem teste no aparelho / No device test. [Auditoria / Audit](docs/qcom-cache-allocation-reconstruction.md).
 
 **GLINK offline.** glink_probe: 9/9 funções / functions, 27/27 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/glink-probe-reconstruction.md).
+
+**CPUCP offline.** cpucp_log: 34/34 funções / functions, 60/60 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/cpucp-log-reconstruction.md).
