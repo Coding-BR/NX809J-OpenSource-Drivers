@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:11:10+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:13:07+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 63 |
-| 🟡 Comparação offline aprovada / offline match | 93 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 64 |
+| 🟡 Comparação offline aprovada / offline match | 92 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -22,7 +22,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `adsp_loader_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `adsp_sleepmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/adsp-sleepmon-candidate.json) |
 | `altmode-glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `audio_pkt_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_pkt_dlkm-candidate.json) |
+| `audio_pkt_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audio_prm_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audpkt_ion_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `aw86320.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
