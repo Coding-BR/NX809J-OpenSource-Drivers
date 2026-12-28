@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T10:46:50+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T10:46:56+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 130 |
-| 🟡 Comparação offline aprovada / offline match | 52 |
-| 🟠 ABI pendente / ABI review | 59 |
+| 🟡 Comparação offline aprovada / offline match | 53 |
+| 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 14 |
-| 🔎 Pista de fonte / source lead | 29 |
+| 🔎 Pista de fonte / source lead | 27 |
 | ⚪ Sem pista neste índice / no lead in this index | 12 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -26,7 +26,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `audio_prm_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `audpkt_ion_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `aw86320.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `aw882xx_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `aw882xx_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/aw882xx-dlkm-candidate.json) |
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `awp1921.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `bam_dma.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bam_dma-candidate.json) |
@@ -303,7 +303,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd939x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd939x_slave_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd9xxx_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `wcd_core_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wcd_core_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/wcd-core-dlkm-candidate.json) |
 | `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `wlan_firmware_service.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wlan_firmware_service-candidate.json) |
 | `wsa883x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

@@ -1176,3 +1176,11 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **SPSS offline.** [spss_utils](docs/spss-utils-reconstruction.md) coincide em 16/16 funções e 52/52 CRCs importados. Nada foi instalado.
 
 **SPSS offline.** [spss_utils](docs/spss-utils-reconstruction.md) matches 16/16 functions and 52/52 import CRCs. Nothing was installed.
+
+## AW882xx · Resultado offline / Offline result
+
+`aw882xx_dlkm` coincidiu em 294/294 funções e 77/77 CRCs de importação. O áudio físico e a aceitação pelo kernel seguem sem teste. Nada foi instalado nesta rodada. / The module matched 294/294 functions and 77/77 import CRCs. Physical audio and kernel acceptance remain untested. Nothing was installed in this round. [Relatório / Report](docs/aw882xx-dlkm-reconstruction.md).
+
+## WCD core · Revisão offline / Offline review
+
+`wcd_core_dlkm` coincidiu em 53/53 funções, 57/57 CRCs de importação e 27/27 de exportação. A propriedade do provedor pinctrl segue inferida. Nada foi instalado. / Provider ownership remains inferred. Nothing was installed. [Relatório / Report](docs/wcd-core-dlkm-reconstruction.md).
