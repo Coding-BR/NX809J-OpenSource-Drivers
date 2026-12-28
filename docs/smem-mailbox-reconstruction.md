@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](smem-mailbox-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** 21/21 entradas de versão, 12/12 funções com bytes iguais e 4/4 exportações. As seções e relocações selecionadas coincidem após a normalização documentada. Seis verificações simuladas cobrem uma parte do comportamento.

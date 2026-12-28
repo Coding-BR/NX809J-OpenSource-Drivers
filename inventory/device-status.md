@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T09:56:06+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T09:58:01+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 115 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 187 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 116 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 186 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -308,7 +308,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T09:56:06+00:00` · Kernel `6.12.23-android
 | `slimbus` | 🔵 Original · ativo / live | — |
 | [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
-| `smem-mailbox` | 🔵 Original · ativo / live | — |
+| [smem-mailbox](../docs/smem-mailbox-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smem-mailbox-device-trial.md) |
 | `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
 | `smp2p` | 🔵 Original · ativo / live | — |
 | `smp2p_sleepstate` | 🔵 Original · ativo / live | — |
