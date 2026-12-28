@@ -7,3 +7,5 @@ The existing partial reconstruction was reviewed against the linked GPL-2.0-only
 A atribuição de `get_ss_panic_buf_byte` foi corrigida para o provedor `qcom_q6v5`, confirmado pela exportação do módulo original. O pseudocódigo é usado como referência de análise. A licença dos arquivos de código publicados consta nos próprios arquivos.
 
 The `get_ss_panic_buf_byte` provider was corrected to `qcom_q6v5`, confirmed by its stock export. The pseudocode is an analysis reference. Published source files retain their license notices.
+
+**Revisão adicional / Additional review.** A desmontagem do ELF original orientou a forma do laço de `count_format_args` e o buffer zerado de 64 bytes de `boot_nvmem_show`. Ambas as funções agora coincidem em bytes. / Stock ELF disassembly guided the `count_format_args` loop and the zero-initialized 64-byte `boot_nvmem_show` buffer. Both functions now match byte for byte.
