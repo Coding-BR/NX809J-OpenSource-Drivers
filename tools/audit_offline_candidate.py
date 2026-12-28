@@ -185,6 +185,7 @@ def main():
         "PASS: 14 simulated remoteproc minidump layout checks",
         "PASS: 12 simulated UCSI GLINK layout checks",
         "PASS: 13 simulated Sysmon layout checks",
+        "PASS: 12 simulated Qualcomm stats layout checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))
