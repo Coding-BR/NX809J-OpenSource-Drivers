@@ -656,3 +656,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Compartilhamento de dados de potência offline / Power data sharing offline.** qti_ptd_share: 8/8 funções / functions, 24/24 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-ptd-share-reconstruction.md).
 
 **Telemetria de potência offline / Power telemetry offline.** qti_power_telemetry: 22/22 funções / functions, 50/50 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-power-telemetry-reconstruction.md).
+
+**Framework de potência offline / Power framework offline.** qptf: 39/39 funções / functions, 29/29 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/qptf-reconstruction.md).

@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated QPTF aggregation checks",
         "PASS: 5 simulated QPT decoding and getter checks",
         "PASS: 5 simulated PDT shared data checks",
         "PASS: 6 simulated SDEI callback checks",

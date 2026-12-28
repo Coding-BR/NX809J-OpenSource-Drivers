@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 138 |
+| 🟡 Comparação offline aprovada / offline match | 139 |
 | 🟠 ABI pendente / ABI review | 38 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
 | 🔴 Build exploratório falhou / exploratory build failed | 28 |
-| 🔎 Pista de fonte / source lead | 36 |
+| 🔎 Pista de fonte / source lead | 35 |
 | ⚪ Sem pista neste índice / no lead in this index | 24 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -210,7 +210,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qmi_helpers.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmi-helpers-candidate.json) |
 | `qmp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmp_dlkm-candidate.json) |
 | `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `qptf.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qptf.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qptf-candidate.json) |
 | `qrng_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qrng-dlkm-candidate.json) |
 | `qrtr-gunyah.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qrtr-mhi.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qrtr-mhi-candidate.json) |
