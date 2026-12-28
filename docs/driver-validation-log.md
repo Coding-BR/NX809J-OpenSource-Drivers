@@ -204,6 +204,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-qcom-m31-eusb2` | 🟡 Offline, 12/12 funções / functions, 37/37 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Auditoria / Audit](phy-qcom-m31-eusb2-reconstruction.md) |
 
+| `slimbus` | 🟡 Offline, 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Auditoria / Audit](slimbus-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
