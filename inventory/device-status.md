@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:12:52+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:15:24+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 163 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 139 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 164 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 138 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -174,7 +174,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:12:52+00:00` · Kernel `6.12.23-android
 | [mbhc_dlkm](../docs/mbhc-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mbhc_dlkm-device-trial.md) |
 | [mem-hooks](../docs/mem-hooks-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mem-hooks-device-trial.md) |
 | [mem-offline](../docs/mem-offline-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mem-offline-device-trial.md) |
-| `memlat` | 🔵 Original · ativo / live | — |
+| [memlat](../docs/memlat-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/memlat-device-trial.md) |
 | `mhi` | 🔵 Original · ativo / live | — |
 | [mhi_dev_satellite](../docs/mhi-dev-satellite-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-satellite-device-trial.md) |
 | [mhi_dev_uci](../docs/mhi-dev-uci-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/mhi-dev-uci-device-trial.md) |
