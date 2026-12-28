@@ -1,0 +1,45 @@
+{
+  "status": "PARTIAL_REVIEW_REQUIRED",
+  "stock_sha256": "7574edbb00eb8bf3fa812a950796e5acd3b266661ebb5c0dab320e370de4d101",
+  "candidate_sha256": "8ebb242090f00b0b2cb3fea584fe6629421cc5df07e9e72b75eadffd08796f4e",
+  "source_sha256": "b537d791bb3d719e6177478d5eca3414b101933893b96844424fc94117bacf79",
+  "stock_functions": 21,
+  "raw_matching_functions": 2,
+  "matching_import_crcs": 35,
+  "stock_import_crcs": 35,
+  "matching_kcfi_tags": 14,
+  "emulated_cases": 1064,
+  "diagnostic_cases": 85,
+  "unexplained_differences_in_tested_fields": 0,
+  "intentional_safety_differences": 10,
+  "identical_clean_builds": 2,
+  "metadata_fields_matching": [
+    "name",
+    "license",
+    "depends",
+    "alias",
+    "vermagic"
+  ],
+  "normalized_runtime_match": false,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "reports": [
+    "awp1921-review-emulation.json",
+    "awp1921-review-functions.json",
+    "awp1921-review-kcfi.json",
+    "awp1921-review-logs.json",
+    "awp1921-review-metadata.json",
+    "awp1921-review-runtime.json",
+    "awp1921-review-versions.json"
+  ],
+  "limitations": [
+    "Only selected diagnostic messages and their typed arguments were compared",
+    "Stock allocation failure dereferences a null pointer; the candidate returns an error",
+    "Candidate avoids freeing an unowned GPIO 0 and removing proc entries with a null parent",
+    "Candidate clears the removed proc directory pointer",
+    "Synchronous cancellation of the current delayed work may occur in periodic recovery",
+    "Kernel services and hardware are simulated; concurrency and real device integration remain unverified",
+    "Normalized runtime and most raw function bytes differ"
+  ]
+}

@@ -17,6 +17,14 @@
 #include <linux/slab.h>
 #include <linux/swab.h>
 
+/* The line numbers identify the corresponding sites in the stock module. */
+#define AWP_DBG(fn, line, fmt, ...) \
+	printk(KERN_ERR "AWP1921/D:[%s,%d]:" fmt, fn, line, ##__VA_ARGS__)
+#define AWP_ERR(fn, line, fmt, ...) \
+	printk(KERN_ERR "AWP1921/E:[%s,%d]:" fmt, fn, line, ##__VA_ARGS__)
+#define AWP_INFO(fn, line, fmt, ...) \
+	printk(KERN_INFO "AWP1921/I:[%s,%d]:" fmt, fn, line, ##__VA_ARGS__)
+
 struct awp1921_data {
 	struct i2c_client *client;
 	struct device *dev;
@@ -59,9 +67,10 @@ static noinline int awp1921_i2c_read(struct awp1921_data *data, u8 reg, u16 *res
 			*result = swab16(raw);
 			return 0;
 		}
-		pr_err("AWP1921: read reg %02x ret %d count %d\n", reg, ret, count);
+		AWP_ERR(__func__, 164, "i2c read error reg: 0x%02x, ret= %d cnt= %d", reg, ret, count);
 		usleep_range(2000, 3000);
 	} while (--count != -1);
+	AWP_ERR(__func__, 171, "i2c read error!");
 	return -1;
 }
 
@@ -86,14 +95,16 @@ static noinline void awp1921_i2c_write(struct awp1921_data *data, u16 reg, u32 v
 				dump[used + length] = '\0';
 			}
 		}
-		pr_info("AWP1921: data %s\n", dump);
+		AWP_DBG("dump_data", 56, "%s\n", dump);
 		ret = i2c_transfer(data->client->adapter, &msg, 1);
 		if (ret == 1)
 			return;
-		pr_err("AWP1921: write reg %04x data %04x count %d\n", reg, value & 0xffff, count);
+		/* The stock diagnostic reports -1 for every unsuccessful transfer. */
+		AWP_ERR(__func__, 94, "awp1921 i2c write error reg: 0x%04x data: 0x%04x, ret= %d cnt= %d",
+			reg, value & 0xffff, -1, count);
 		usleep_range(2000, 3000);
 	} while (--count != -1);
-	pr_err("AWP1921: write error\n");
+	AWP_ERR(__func__, 102, "i2c write error!");
 }
 
 static noinline void soft_reset(struct awp1921_data *data)
@@ -102,8 +113,10 @@ static noinline void soft_reset(struct awp1921_data *data)
 	msleep(10);
 }
 
-static noinline void enableMicroPump(struct awp1921_data *data, int on)
+/* Keep the original integer argument available to the diagnostic. */
+static noinline __attribute__((used)) void enableMicroPump(struct awp1921_data *data, int on)
 {
+	AWP_DBG(__func__, 243, "enter,on=%d\n", on);
 	if (data->power_gpio < 0)
 		return;
 	if (!on) {
@@ -111,6 +124,7 @@ static noinline void enableMicroPump(struct awp1921_data *data, int on)
 		awp1921_i2c_write(data, 6, 8);
 		data->enabled = 0;
 		gpiod_direction_output_raw(gpio_to_desc(data->power_gpio), 0);
+		AWP_INFO(__func__, 268, "on=%d", on);
 		return;
 	}
 	gpiod_direction_output_raw(gpio_to_desc(data->power_gpio), 1);
@@ -125,6 +139,7 @@ static noinline void enableMicroPump(struct awp1921_data *data, int on)
 	data->enabled = 1;
 	cancel_delayed_work_sync(&data->check_work);
 	queue_delayed_work_on(WORK_CPU_UNBOUND, system_wq, &data->check_work, 15000);
+	AWP_INFO(__func__, 268, "on=%d", on);
 }
 
 static void awp1921_check_handle(struct work_struct *work)
@@ -133,11 +148,15 @@ static void awp1921_check_handle(struct work_struct *work)
 	struct awp1921_data *data = mAWP1921;
 
 	awp1921_i2c_read(data, 0x14, &value);
+	AWP_DBG(__func__, 280, "check addr=0x14,value=0x%04X", value);
 	awp1921_i2c_read(data, 0x15, &value);
+	AWP_DBG(__func__, 283, "check addr=0x15,value=0x%04X", value);
 	awp1921_i2c_read(data, 2, &value);
+	AWP_DBG(__func__, 286, "check addr=0x02,value=0x%04X", value);
 	if (!(value & 0x20))
 		queue_delayed_work_on(WORK_CPU_UNBOUND, system_wq, &data->check_work, 15000);
 	else {
+		AWP_DBG(__func__, 289, "check addr=0x02 & 0x20,bit6 is 1,reset");
 		enableMicroPump(data, 0);
 		enableMicroPump(data, 1);
 	}
@@ -149,10 +168,14 @@ static irqreturn_t awp1921_irq_handle(int irq, void *context)
 	u16 value = 0;
 	int i;
 
-	awp1921_i2c_read(data, 2, &value);
+	AWP_DBG("awp1921GetState", 222, "enter\n");
+	if (!awp1921_i2c_read(data, 2, &value))
+		AWP_DBG("awp1921GetState", 225, "status reg=0x%04X", value);
+	AWP_ERR(__func__, 621, "awp1921 status reg: 0x%X", value);
 	for (i = 0; i < 0x1f; i++) {
+		value = 0;
 		awp1921_i2c_read(data, i, &value);
-		pr_info("AWP1921: reg %02x=%04x\n", i, value);
+		AWP_DBG("dumpAllRegister", 186, "addr=0x%02X,value=0x%04X", i, value);
 	}
 	return IRQ_HANDLED;
 }
@@ -394,13 +417,12 @@ static void awp1921_i2c_remove(struct i2c_client *client)
 
 static void awp1921_i2c_shutdown(struct i2c_client *client)
 {
-	pr_info("AWP1921: shutdown\n");
+	printk(KERN_INFO "%s enter", __func__);
 }
 
 static const struct of_device_id awp1921_dt_match[] = {
 	{ .compatible = "zte,awp1921" }, {}
 };
-MODULE_DEVICE_TABLE(of, awp1921_dt_match);
 static const struct i2c_device_id awp1921_i2c_id[] = {
 	{ "awp1921", 0 }, {}
 };

@@ -1,0 +1,78 @@
+{
+  "stock_sha256": "7574edbb00eb8bf3fa812a950796e5acd3b266661ebb5c0dab320e370de4d101",
+  "candidate_sha256": "8ebb242090f00b0b2cb3fea584fe6629421cc5df07e9e72b75eadffd08796f4e",
+  "control_cases": 660,
+  "probe_cases": 104,
+  "proc_cases": 298,
+  "lifecycle_cases": 2,
+  "cases": 1064,
+  "allocation_failure": "stock null dereference; candidate returns -1",
+  "mismatch_count": 0,
+  "intentional_safety_differences": [
+    {
+      "fail": "irq-gpio",
+      "func": 1,
+      "chip": 20609,
+      "remove": false
+    },
+    {
+      "fail": "irq-gpio",
+      "func": 1,
+      "chip": 20609,
+      "remove": true
+    },
+    {
+      "fail": "irq-gpio",
+      "func": 1,
+      "chip": 65535,
+      "remove": false
+    },
+    {
+      "fail": "irq-gpio",
+      "func": 1,
+      "chip": 65535,
+      "remove": true
+    },
+    {
+      "fail": "awp1921_irq_gpio",
+      "func": 1,
+      "chip": 20609,
+      "remove": false
+    },
+    {
+      "fail": "awp1921_irq_gpio",
+      "func": 1,
+      "chip": 20609,
+      "remove": true
+    },
+    {
+      "fail": "awp1921_irq_gpio",
+      "func": 1,
+      "chip": 65535,
+      "remove": false
+    },
+    {
+      "fail": "awp1921_irq_gpio",
+      "func": 1,
+      "chip": 65535,
+      "remove": true
+    },
+    {
+      "fail": "mkdir",
+      "func": 1,
+      "chip": 20609,
+      "remove": true
+    },
+    {
+      "fail": "mkdir",
+      "func": 1,
+      "chip": 65535,
+      "remove": true
+    }
+  ],
+  "examples": [],
+  "limitations": [
+    "I2C, GPIO, scheduling and delays are mocked",
+    "Logs, concurrency and hardware are untested"
+  ]
+}
