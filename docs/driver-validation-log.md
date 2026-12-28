@@ -233,7 +233,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `bwmon` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Ensaio](bwmon-device-trial.md) · [Auditoria](bwmon-reconstruction.md) |
 
-| `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
+| `qcom-spmi-adc5-gen3` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Ensaio](qcom-spmi-adc5-gen3-device-trial.md) · [Auditoria](qcom-spmi-adc5-gen3-reconstruction.md) |
 
 | `zte_reboot_ext` | 🟠 Parcial offline, 8/14 funções em bytes / raw functions, 32/32 CRCs, 4.453 cenários / scenarios | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
 

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-spmi-adc5-gen3-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com ABI em revisão.** As 26/26 funções, os 56/56 CRCs de importação, os 3/3 CRCs de exportação, as dependências e as seções verificadas coincidem com o módulo original. A assinatura PKCS#7 local Coding-BR foi verificada.
@@ -29,3 +31,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_spmi_adc5_gen3.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-spmi-adc5-gen3-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

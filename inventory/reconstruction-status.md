@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:57:30+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:59:40+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 219 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 220 |
 | 🟡 Comparação offline aprovada / offline match | 2 |
-| 🟠 ABI pendente / ABI review | 36 |
+| 🟠 ABI pendente / ABI review | 35 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -180,7 +180,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-pmic-ecid.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-pon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-rng.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom-spmi-adc5-gen3.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spmi-adc5-gen3-candidate.json) |
+| `qcom-spmi-adc5-gen3.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-spmi-temp-alarm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-vadc-common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_cache_allocation.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

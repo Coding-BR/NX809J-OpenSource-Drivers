@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "qcom_ipc_logging symbol ownership inferred; provider ABI requires review",
-  "candidate_build_id": "439a1705d06ba950b3821a5f8681c1614f099f41",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "938dc9b4b7389f771e59ae7e946e00366c4fff1e",
   "candidate_depends": "qcom-vadc-common,qcom_ipc_logging",
   "candidate_functions": 26,
-  "candidate_payload_sha256": "a6fc0be7dbc2c99123d6d572047562345b759eef6c1a47cf5971651f86eecd76",
-  "candidate_signed_sha256": "def83cee95892c7a7a9407d4a6072ecb9629933c3781ebb6d268c706e72907e7",
+  "candidate_payload_sha256": "c5f7e8ed96ef5f4e9d9be56008c3ab5a4028cf29e2bf01003fa85272e394432d",
+  "candidate_signed_sha256": "c6285d516d132c8f563969dbcf1b0e355067165eeebb148429cbe43ea9ea73e9",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -65,7 +66,7 @@
     "usleep_range_state": "0xfdbae8c6",
     "wait_for_completion_timeout": "0x6dc35028"
   },
-  "certificate_sha256": "9579f7fc8405d8f7222ed63b3953b8381bd0222e96118668d489ceb32168e5d7",
+  "certificate_sha256": "921cbd1a6884a73f9a2584e7d403b76691a23157a3c8185dc39ad42a73584eb7",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -77,6 +78,7 @@
   "host_passed": true,
   "host_result": "PASS: 8 simulated ADC channel table checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 26,
   "matching_functions": [
     "adc5_gen3_do_conversion",
@@ -107,8 +109,16 @@
     "tm_handler_work"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-spmi-adc5-gen3-unstripped-candidate.json",
+    "original_signed_sha256": "487ec622a24326d5047c4c8b415a569234364daaffcf21d5308828e822392280",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "qcom_ipc_logging symbol ownership inferred; provider ABI requires review",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "1e86a044e0b685ef76d52f6a285d91fe117cfdee",
   "stock_depends": "qcom-vadc-common,qcom_ipc_logging",
   "stock_functions": 26,

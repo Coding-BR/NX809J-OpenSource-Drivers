@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T23:57:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T23:59:40+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 219 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 83 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 220 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 82 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -230,7 +230,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T23:57:30+00:00` · Kernel `6.12.23-android
 | [qcom-pmic-ecid](../variants/managed/qcom-pmic-ecid/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e atributos / Boot, identity and attributes](../docs/qcom-pmic-ecid-managed-device-trial.md) |
 | [qcom-pon](../docs/qcom-pon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pon-device-trial.md) |
 | [qcom-rng](../docs/qcom-rng-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-rng-device-trial.md) |
-| `qcom-spmi-adc5-gen3` | 🔵 Original · ativo / live | — |
+| [qcom-spmi-adc5-gen3](../docs/qcom-spmi-adc5-gen3-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spmi-adc5-gen3-device-trial.md) |
 | [qcom-spmi-temp-alarm](../docs/qcom-spmi-temp-alarm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spmi-temp-alarm-device-trial.md) |
 | [qcom-vadc-common](../docs/qcom-vadc-common-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-vadc-common-device-trial.md) |
 | [qcom_cache_allocation](../docs/qcom-cache-allocation-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-cache-allocation-device-trial.md) |
