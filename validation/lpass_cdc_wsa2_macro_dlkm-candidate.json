@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "1862e9a9988ae2cfed425e719317fb1f7d79ed39",
   "candidate_functions": 66,
-  "candidate_payload_sha256": "34f9d581b58d59f6398c05bdeed4d65261d2b607a0a6fbb984243698d1998aee",
-  "candidate_signed_sha256": "aca3475ee2bb8b1102f1f7aa3235e0c6405de942a63a7b70da8569c6aa217ef7",
+  "candidate_payload_sha256": "1cda8a31669bce73d4bf358c95420b95086b536f7278c339bca5bcef6f3d3079",
+  "candidate_signed_sha256": "af65309bf4ad4bd9bd624258562dd54336d60d59eb59e737c9fae945e34728fa",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-lpass_cdc_wsa2_macro_dlkm-review",
   "candidate_versions": {
@@ -178,6 +178,13 @@
     "wsa2_swrm_clock"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "lpass_cdc_wsa2_macro_dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "aca3475ee2bb8b1102f1f7aa3235e0c6405de942a63a7b70da8569c6aa217ef7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ba87ea85283549113d75559c4a71a00a27361ad9",
