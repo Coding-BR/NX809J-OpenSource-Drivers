@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:51:17+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:53:06+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 132 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 170 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 133 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 169 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -104,7 +104,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:51:17+00:00` · Kernel `6.12.23-android
 | [coresight-qmi](../docs/coresight-qmi-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-qmi-device-trial.md) |
 | [coresight-remote-etm](../docs/coresight-remote-etm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-remote-etm-device-trial.md) |
 | [coresight-replicator](../docs/coresight-replicator-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-replicator-device-trial.md) |
-| `coresight-stm` | 🔵 Original · ativo / live | — |
+| [coresight-stm](../docs/coresight-stm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-stm-device-trial.md) |
 | `coresight-tgu` | 🔵 Original · ativo / live | — |
 | `coresight-tmc-sec` | 🔵 Original · ativo / live | — |
 | `coresight-tmc` | 🔵 Original · ativo / live | — |
