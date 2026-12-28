@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T23:11:51+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T23:14:07+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 201 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 101 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 202 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 100 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -188,7 +188,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T23:11:51+00:00` · Kernel `6.12.23-android
 | [msm_ext_display](../docs/msm-ext-display-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-ext-display-device-trial.md) |
 | `msm_geni_serial` | 🔵 Original · ativo / live | — |
 | [msm_hfi_core](../docs/msm-hfi-core-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-hfi-core-device-trial.md) |
-| `msm_hw_fence` | 🔵 Original · ativo / live | — |
+| [msm_hw_fence](../docs/msm-hw-fence-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-hw-fence-device-trial.md) |
 | `msm_kgsl` | 🔵 Original · ativo / live | — |
 | `msm_memshare` | 🔵 Original · ativo / live | — |
 | [msm_performance](../docs/msm-performance-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-performance-device-trial.md) |

@@ -529,6 +529,8 @@
 
 **smp2p_sleepstate Coding-BR ativo.** [Boot e identidade conferidos](docs/smp2p-sleepstate-device-trial.md). O contrato de memória compartilhada com o firmware permanece sem verificação independente.
 
+**msm_hw_fence Coding-BR ativo.** [Boot e identidade conferidos](docs/msm-hw-fence-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1156,6 +1158,8 @@ python3 lab-app/client.py sample both --seconds 8
 **spss_utils Coding-BR is live.** [Boot and identity verified](docs/spss-utils-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **smp2p_sleepstate Coding-BR is live.** [Boot and identity verified](docs/smp2p-sleepstate-device-trial.md#english). O contrato de memória compartilhada com o firmware permanece sem verificação independente.
+
+**msm_hw_fence Coding-BR is live.** [Boot and identity verified](docs/msm-hw-fence-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

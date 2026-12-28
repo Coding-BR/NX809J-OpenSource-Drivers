@@ -249,7 +249,7 @@ Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, 
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
 
-| `msm_hw_fence` | 🟠 Parcial / Partial, 161/217 funções / functions, 108/108 CRCs importados / imports, 17/22 exportados / exports | [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) | [Revisão / Review](msm-hw-fence-reconstruction.md) |
+| `msm_hw_fence` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) | [Ensaio](msm-hw-fence-device-trial.md) · [Auditoria](msm-hw-fence-reconstruction.md) |
 
 | `rmnet_ctl` | 🟠 Offline, revisão de ABI / ABI review, 16/16 funções / functions, 27/27 CRCs, 6/6 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Auditoria / Audit](rmnet-ctl-reconstruction.md) |
 

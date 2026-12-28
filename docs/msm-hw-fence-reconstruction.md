@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-hw-fence-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline aprovada.** O driver sincroniza fences de hardware e integra Synx e Gunyah. A compilação limpa coincidiu em 217/217 funções ELF, 108/108 CRCs importados, 22/22 CRCs exportados e nas seções e relocações comparadas. As dependências declaradas coincidem como conjunto. Oito verificações simuladas de codificação e validação de handles passaram. A assinatura CMS local foi verificada com o certificado público de teste Coding-BR.
@@ -35,3 +37,7 @@ Use uma pasta de saída nova, sem espaços ou parênteses. Requer LLVM, Python, 
 [Resumo](../validation/msm-hw-fence-offline-review.json) · [Funções](../validation/msm-hw-fence-offline-functions.json) · [CRCs](../validation/msm-hw-fence-offline-versions.json) · [Runtime](../validation/msm-hw-fence-offline-runtime.json) · [Metadados](../validation/msm-hw-fence-offline-metadata.json).
 
 SHA-256 sem assinatura / unsigned SHA-256 `1809d390d60181e36ad013944bfcfa6ea6c688a3c046cd4d910300635a55ea3b`. Os provedores Gunyah e SCM permanecem inferidos. / Gunyah and SCM providers remain inferred.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-msm-hw-fence-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

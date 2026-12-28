@@ -1,10 +1,10 @@
 {
   "abi_review_note": null,
-  "candidate_build_id": "211b3c0430361fe15982d4b4b4eafe52107930d8",
+  "candidate_build_id": "ab3493f3a1b464c2c2cc0ca40c7ed583e794b647",
   "candidate_depends": "gh_dbl,rproc_qcom_common,gh_rm_drv,qcom-scm",
   "candidate_functions": 206,
-  "candidate_payload_sha256": "8b841e8bdb548fb49d69ad7ed6391a41e4cb9e9e74dae0cc02e1a1b96c92a2d6",
-  "candidate_signed_sha256": "7ca9c10b333ef924311b61e7d32c20b72a8a80818d0b8998fb302c36a8c79148",
+  "candidate_payload_sha256": "1dd5d768adbafdfdc5c43b2f2c5ae713eb33aa59fe515bfc2ac982ce59015576",
+  "candidate_signed_sha256": "a735455450a4b630d0211a1c2245f6df407b0953919befc2e85c623971235eea",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -117,7 +117,7 @@
     "usleep_range_state": "0xfdbae8c6",
     "wake_up_process": "0xb40d9875"
   },
-  "certificate_sha256": "16e6690217f16322b23322786c9791a1b6a68ccd9cc0f280565d20ea00c0555d",
+  "certificate_sha256": "7118976c88e698177f098ef14ae0cb5ca4dcd7532ff50dbe46f1c11b906ce5fd",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -340,6 +340,13 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "msm-hw-fence-unstripped-candidate.json",
+    "original_signed_sha256": "fa70bb38df3febd7c81dc3b7d4a9934fbd74db0c334a80981607a4999cb1b131",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "9539972c56170601fbc3ca5ca8c3ec4e4d20aba8",
