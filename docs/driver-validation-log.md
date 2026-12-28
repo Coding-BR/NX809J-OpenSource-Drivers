@@ -270,3 +270,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **WCD core.** `wcd_core_dlkm` coincidiu em 53/53 funções, 57/57 CRCs de importação e 27/27 de exportação. A propriedade do provedor pinctrl permanece inferida. Nada foi instalado. / The provider ownership remains inferred. Nothing was installed. [Fontes / Sources](../references/nx809j-wcd-core/SOURCE.md) · [Auditoria / Audit](wcd-core-dlkm-reconstruction.md).
 
 **HFI core.** `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. A adaptação de estado foi conferida pela desmontagem. Nada foi instalado. / The state adaptation was checked against disassembly. Nothing was installed. [Fontes / Sources](../references/nx809j-msm-hfi-core/SOURCE.md) · [Auditoria / Audit](msm-hfi-core-reconstruction.md).
+
+| `spcom` | 🟠 Parcial / Partial, 17/31 funções / functions, 73/73 CRCs importados / imports | [Fontes / Sources](../references/nx809j-spcom/SOURCE.md) · [Código / Code](../drivers/spcom/) | [Revisão / Review](spcom-reconstruction.md) |
