@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:16:36+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:20:35+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -35,6 +35,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:16:36+00:00` · Kernel `6.12.23-android
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
 | [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
+| [q6_pdr_dlkm](../drivers/q6_pdr_dlkm/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md) |
 | [qcom-pmic-ecid](../variants/managed/qcom-pmic-ecid/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e atributos / Boot, identity and attributes](../docs/qcom-pmic-ecid-managed-device-trial.md) |
 | [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
 | [qcom_edac](../drivers/qcom_edac/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-edac-reconstruction.md) |
@@ -219,7 +220,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:16:36+00:00` · Kernel `6.12.23-android
 | `pmic-glink-debug` | 🔵 Original · ativo / live | — |
 | `q6_dlkm` | 🔵 Original · ativo / live | — |
 | `q6_notifier_dlkm` | 🔵 Original · ativo / live | — |
-| `q6_pdr_dlkm` | 🔵 Original · ativo / live | — |
+| [q6_pdr_dlkm](../drivers/q6_pdr_dlkm/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md) |
 | `qbt_handler` | 🔵 Original · ativo / live | — |
 | `qca_cld3_peach_v2` | 🔵 Original · ativo / live | — |
 | `qce50_dlkm` | 🔵 Original · ativo / live | — |

@@ -335,9 +335,12 @@ def render(data):
             candidate = ("[Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/smartpa-stat-dlkm-image-preflight.md)")
+        if name == "q6_pdr_dlkm":
+            link = "[q6_pdr_dlkm](../drivers/q6_pdr_dlkm/)"
+            candidate = "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
-        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm"):
+        if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):
             candidates.append(entry)
     probe = loaded.get("nx809j_imem_probe")
     probe_label = ("🟣 Ativo em paralelo / live in parallel"

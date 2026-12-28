@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Pré-verificação / Image preflight](q6-pdr-dlkm-image-preflight.md)
+
 ## Português
 
 **Candidato offline.** O módulo de registro de domínio de proteção de áudio apresentou 5/5 entradas de versão, 4/4 funções com bytes iguais e 2/2 exportações. As seções e relocações selecionadas coincidem. O registro e a remoção de domínio foram simulados com IDs válidos e inválidos.

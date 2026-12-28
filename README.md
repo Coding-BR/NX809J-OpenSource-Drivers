@@ -134,6 +134,8 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
+**Q6 PDR preparado.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md) passou na verificação local da imagem. O original segue ativo e a instalação aguarda autorização.
+
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
 
 **Governador Adreno Coding-BR ativo.** [Boot e identidade conferidos](docs/governor-msm-adreno-ro-device-trial.md). A frequência da GPU permanece sem teste.
@@ -403,6 +405,8 @@ python3 lab-app/client.py sample both --seconds 8
 **Two further offline vendor candidates.** `sync_fence` and `sdca_registers_dlkm` passed selected comparisons and signature verification. Neither was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
+
+**Q6 PDR prepared.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md#english) passed local image verification. The original remains live and installation awaits authorization.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
 
