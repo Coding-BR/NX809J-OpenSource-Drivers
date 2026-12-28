@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:03:23+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:05:39+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 59 |
-| 🟡 Comparação offline aprovada / offline match | 97 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 60 |
+| 🟡 Comparação offline aprovada / offline match | 96 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -279,7 +279,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `stm_heartbeat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stm_p_ost.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `stub_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `swr_ctrl_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_ctrl_dlkm-candidate.json) |
+| `swr_ctrl_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dlkm-candidate.json) |
 | `swr_dmic_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dmic-dlkm-candidate.json) |
 | `swr_haptics_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_haptics_dlkm-candidate.json) |
