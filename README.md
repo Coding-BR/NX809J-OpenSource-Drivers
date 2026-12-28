@@ -14,7 +14,7 @@
 
 **icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.
 
-**wcd_usbss_i2c parcial / partial.** [31/42 funções iguais em bytes brutos](docs/wcd-usbss-i2c-review.md), 69/69 CRCs de importação e 12/12 de exportação. Passaram 14.308 casos simulados. Sondagem completa e hardware permanecem pendentes. / Full probe and hardware remain unverified.
+**wcd_usbss_i2c parcial / partial.** [32/42 funções iguais em bytes brutos](docs/wcd-usbss-i2c-review.md), 69/69 CRCs de importação e 12/12 de exportação. Passaram 16.320 casos simulados. Integração completa e hardware permanecem pendentes. / Full integration and hardware remain unverified.
 
 **qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
 

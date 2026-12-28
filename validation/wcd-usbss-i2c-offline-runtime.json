@@ -1,6 +1,6 @@
 {
   "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e",
-  "candidate_sha256": "fab27fbd9f6ae6dee857d5aab7eea758456958060fb328e28c3f350b007b8248",
+  "candidate_sha256": "70b1041b5a877a57b91d650ad5b52534c16a8a19022508c98ef818fafc35f09f",
   "match": false,
   "named_rodata": {
     "match": true,
@@ -54,7 +54,7 @@
     ".rela.text": {
       "match": false,
       "stock_count": 888,
-      "candidate_count": 1003,
+      "candidate_count": 923,
       "stock_only": [
         [
           "wcd_usbss_probe+128",
@@ -178,6 +178,11 @@
         ],
         [
           "wcd_usbss_probe+2c0",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+2e0",
           283,
           "regmap_update_bits_base+0"
         ],
@@ -767,36 +772,6 @@
           "__stack_chk_fail+0"
         ],
         [
-          "wcd_usbss_remove+12c",
-          275,
-          "string:25733a20706d5f72756e74696d655f726573756d655f616e645f676574206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_remove+130",
-          277,
-          "string:25733a20706d5f72756e74696d655f726573756d655f616e645f676574206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_remove+134",
-          275,
-          "string:7763645f75736273735f72656d6f7665"
-        ],
-        [
-          "wcd_usbss_remove+138",
-          277,
-          "string:7763645f75736273735f72656d6f7665"
-        ],
-        [
-          "wcd_usbss_remove+140",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_remove+bc",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
           "wcd_usbss_sdam_handle_events_locked+35c",
           283,
           "regmap_update_bits_base+0"
@@ -1022,11 +997,6 @@
           "__stack_chk_fail+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+34",
-          283,
-          "nvmem_cell_read+0"
-        ],
-        [
           "wcd_usbss_sdam_notifier_handler+48",
           275,
           "wcd_usbss_ctxt_+0"
@@ -1177,19 +1147,9 @@
           "regmap_read+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+264",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
           "wcd_usbss_surge_kthread_fn+274",
           283,
           "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+284",
-          286,
-          "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_surge_kthread_fn+294",
@@ -1252,11 +1212,6 @@
           "_dev_err+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+340",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
           "wcd_usbss_surge_kthread_fn+348",
           283,
           "regcache_mark_dirty+0"
@@ -1290,11 +1245,6 @@
           "wcd_usbss_surge_kthread_fn+39c",
           283,
           "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+3a0",
-          286,
-          "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_surge_kthread_fn+3c0",
@@ -1507,14 +1457,14 @@
           "audio_fsm_mode+0"
         ],
         [
-          "wcd_usbss_switch_update+214",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
           "wcd_usbss_switch_update+218",
           278,
           "audio_fsm_mode+0"
+        ],
+        [
+          "wcd_usbss_switch_update+224",
+          286,
+          "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+244",
@@ -1732,11 +1682,6 @@
           "usleep_range_state+0"
         ],
         [
-          "wcd_usbss_switch_update+54",
-          283,
-          "mutex_lock+0"
-        ],
-        [
           "wcd_usbss_switch_update+550",
           286,
           "wcd_usbss_ctxt_+0"
@@ -1752,11 +1697,6 @@
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+58",
-          275,
-          "string:013625733a206374797065203d2025642c20636f6e6e6563745f737461747573203d2025640a"
-        ],
-        [
           "wcd_usbss_switch_update+594",
           283,
           "regmap_update_bits_base+0"
@@ -1765,11 +1705,6 @@
           "wcd_usbss_switch_update+598",
           286,
           "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+5c",
-          277,
-          "string:013625733a206374797065203d2025642c20636f6e6e6563745f737461747573203d2025640a"
         ],
         [
           "wcd_usbss_switch_update+5e8",
@@ -1782,24 +1717,19 @@
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+60",
-          275,
-          "string:7763645f75736273735f7377697463685f757064617465"
-        ],
-        [
           "wcd_usbss_switch_update+60c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+628",
+          "wcd_usbss_switch_update+610",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+64",
-          277,
-          "string:7763645f75736273735f7377697463685f757064617465"
+          "wcd_usbss_switch_update+628",
+          286,
+          "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+648",
@@ -1912,11 +1842,6 @@
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+74",
-          283,
-          "_printk+0"
-        ],
-        [
           "wcd_usbss_switch_update+748",
           283,
           "regmap_write+0"
@@ -1932,7 +1857,7 @@
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+78",
+          "wcd_usbss_switch_update+760",
           286,
           "wcd_usbss_ctxt_+0"
         ],
@@ -1997,16 +1922,6 @@
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+8c0",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+8c4",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
           "wcd_usbss_switch_update+8e4",
           283,
           "regmap_update_bits_base+0"
@@ -2028,6 +1943,11 @@
         ],
         [
           "wcd_usbss_switch_update+920",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+94",
           286,
           "wcd_usbss_ctxt_+0"
         ],
@@ -2112,29 +2032,9 @@
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+a1c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a20",
+          "wcd_usbss_switch_update+9f0",
           286,
           "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a40",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a44",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a64",
-          283,
-          "regmap_update_bits_base+0"
         ],
         [
           "wcd_usbss_switch_update+a68",
@@ -2147,19 +2047,9 @@
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+a8c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
           "wcd_usbss_switch_update+aac",
           283,
           "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+ab0",
-          286,
-          "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+d4",
@@ -2214,406 +2104,6 @@
       ],
       "candidate_only": [
         [
-          "status_to_str+18",
-          275,
-          "string:554e444546494e4544"
-        ],
-        [
-          "status_to_str+1c",
-          277,
-          "string:554e444546494e4544"
-        ],
-        [
-          "status_to_str+8",
-          275,
-          ".rodata+290"
-        ],
-        [
-          "status_to_str+c",
-          277,
-          ".rodata+290"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+20",
-          275,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+24",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+38",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+50",
-          275,
-          "string:013325733a2077636420757362737320636f6e7461696e657220696e76616c69640a"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+54",
-          277,
-          "string:013325733a2077636420757362737320636f6e7461696e657220696e76616c69640a"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+58",
-          275,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+5c",
-          277,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+60",
-          283,
-          "_printk+0"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+68",
-          275,
-          "string:013325733a20746865207375726765206576656e74206f63637572732c2072657365742075736273730a"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+6c",
-          277,
-          "string:013325733a20746865207375726765206576656e74206f63637572732c2072657365742075736273730a"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+70",
-          275,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+74",
-          277,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_check_surge_work_fn+78",
-          283,
-          "_printk+0"
-        ],
-        [
-          "wcd_usbss_init_optional_reset_pins+18",
-          283,
-          "devm_pinctrl_get+0"
-        ],
-        [
-          "wcd_usbss_init_optional_reset_pins+2c",
-          275,
-          "string:616374697665"
-        ],
-        [
-          "wcd_usbss_init_optional_reset_pins+30",
-          277,
-          "string:616374697665"
-        ],
-        [
-          "wcd_usbss_init_optional_reset_pins+34",
-          283,
-          "pinctrl_lookup_state+0"
-        ],
-        [
-          "wcd_usbss_init_optional_reset_pins+50",
-          283,
-          "pinctrl_select_state+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+100",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+110",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+120",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+130",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+140",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+150",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+160",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+170",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+180",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+190",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1a0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1b0",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1c",
-          275,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1c0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1d0",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1e0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1e4",
-          275,
-          "string:25733a20537572676520636865636b202332206661696c65642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+1e8",
-          277,
-          "string:25733a20537572676520636865636b202332206661696c65642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+214",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+218",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+240",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+244",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+26c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+270",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+288",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+29c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2a8",
-          275,
-          "string:25733a20537572676520636865636b202333206661696c65640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2ac",
-          277,
-          "string:25733a20537572676520636865636b202333206661696c65640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2b0",
-          275,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2b4",
-          277,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2b8",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2bc",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2c8",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2d0",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2d8",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2dc",
-          275,
-          "string:013625733a204578697420726574203d2025642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2e0",
-          277,
-          "string:013625733a204578697420726574203d2025642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2e4",
-          275,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2e8",
-          277,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+2f4",
-          283,
-          "_printk+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+30",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+328",
-          283,
-          "__stack_chk_fail+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+3c",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+4c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+64",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+74",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+7c",
-          283,
-          "mutex_lock+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+80",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+94",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+a4",
-          275,
-          "string:25733a20537572676520636865636b202331206661696c65642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+a8",
-          277,
-          "string:25733a20537572676520636865636b202331206661696c65642c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+ac",
-          275,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+b0",
-          277,
-          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+b4",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+c0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+d0",
-          283,
-          "regmap_read+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+e0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_is_in_reset_state+f0",
-          283,
-          "regmap_read+0"
-        ],
-        [
           "wcd_usbss_probe+148",
           283,
           "_dev_err+0"
@@ -2644,437 +2134,647 @@
           "string:4661696c656420746f2067657420737570706c6965733a2025640a"
         ],
         [
-          "wcd_usbss_probe+18c",
+          "wcd_usbss_probe+198",
           283,
           "regulator_bulk_enable+0"
         ],
         [
-          "wcd_usbss_probe+1a4",
-          275,
-          "wcd_usbss_regmap_config+0"
-        ],
-        [
           "wcd_usbss_probe+1a8",
-          277,
-          "wcd_usbss_regmap_config+0"
-        ],
-        [
-          "wcd_usbss_probe+1ac",
-          275,
-          "wcd_usbss_readable_register+0"
-        ],
-        [
-          "wcd_usbss_probe+1b0",
-          277,
-          "wcd_usbss_readable_register+0"
-        ],
-        [
-          "wcd_usbss_probe+1b8",
           283,
-          "wcd_usbss_regmap_init+0"
+          "devm_pinctrl_get+0"
         ],
         [
-          "wcd_usbss_probe+1d0",
+          "wcd_usbss_probe+1c0",
           275,
-          "string:7763642d7573622d7362752d636f6d706c69616e6365"
+          "string:616374697665"
         ],
         [
-          "wcd_usbss_probe+1d4",
+          "wcd_usbss_probe+1c4",
           277,
-          "string:7763642d7573622d7362752d636f6d706c69616e6365"
+          "string:616374697665"
         ],
         [
-          "wcd_usbss_probe+1dc",
+          "wcd_usbss_probe+1c8",
           283,
-          "of_find_property+0"
+          "pinctrl_lookup_state+0"
+        ],
+        [
+          "wcd_usbss_probe+1e8",
+          283,
+          "pinctrl_select_state+0"
         ],
         [
           "wcd_usbss_probe+1f4",
           275,
-          "string:6f706c75732c7763645f75736273735f6f76705f636f6e666967"
+          "wcd_usbss_regmap_config+0"
         ],
         [
           "wcd_usbss_probe+1f8",
           277,
-          "string:6f706c75732c7763645f75736273735f6f76705f636f6e666967"
+          "wcd_usbss_regmap_config+0"
+        ],
+        [
+          "wcd_usbss_probe+1fc",
+          275,
+          "wcd_usbss_readable_register+0"
+        ],
+        [
+          "wcd_usbss_probe+200",
+          277,
+          "wcd_usbss_readable_register+0"
         ],
         [
           "wcd_usbss_probe+208",
           283,
-          "device_property_read_u32_array+0"
+          "wcd_usbss_regmap_init+0"
         ],
         [
-          "wcd_usbss_probe+214",
+          "wcd_usbss_probe+224",
           275,
-          "string:7763645f7573627373206f767020636f6e666967206973202575"
+          "string:7763642d7573622d7362752d636f6d706c69616e6365"
         ],
         [
-          "wcd_usbss_probe+218",
+          "wcd_usbss_probe+228",
           277,
-          "string:7763645f7573627373206f767020636f6e666967206973202575"
+          "string:7763642d7573622d7362752d636f6d706c69616e6365"
         ],
         [
-          "wcd_usbss_probe+21c",
+          "wcd_usbss_probe+230",
           283,
-          "_dev_info+0"
-        ],
-        [
-          "wcd_usbss_probe+248",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_probe+258",
-          275,
-          "string:4661696c656420746f20656e61626c6520737570706c6965733a2025640a"
+          "of_find_property+0"
         ],
         [
           "wcd_usbss_probe+25c",
-          277,
-          "string:4661696c656420746f20656e61626c6520737570706c6965733a2025640a"
-        ],
-        [
-          "wcd_usbss_probe+26c",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_probe+278",
-          283,
-          "device_wakeup_disable+0"
-        ],
-        [
-          "wcd_usbss_probe+284",
-          283,
-          "device_set_wakeup_capable+0"
-        ],
-        [
-          "wcd_usbss_probe+288",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_probe+294",
-          283,
-          "__pm_runtime_use_autosuspend+0"
-        ],
-        [
-          "wcd_usbss_probe+298",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_probe+2a4",
-          283,
-          "__pm_runtime_disable+0"
-        ],
-        [
-          "wcd_usbss_probe+2c0",
-          275,
-          "string:4661696c656420746f20696e697469616c697a65207265676d61703a2025640a"
-        ],
-        [
-          "wcd_usbss_probe+2c4",
-          277,
-          "string:4661696c656420746f20696e697469616c697a65207265676d61703a2025640a"
-        ],
-        [
-          "wcd_usbss_probe+304",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+324",
+          "wcd_usbss_probe+27c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+344",
+          "wcd_usbss_probe+29c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+364",
+          "wcd_usbss_probe+2bc",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+384",
+          "wcd_usbss_probe+2dc",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+3a4",
+          "wcd_usbss_probe+2fc",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+3c4",
+          "wcd_usbss_probe+31c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_probe+3d4",
+          "wcd_usbss_probe+33c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+35c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+37c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+38c",
           283,
           "regmap_read+0"
         ],
         [
-          "wcd_usbss_probe+400",
+          "wcd_usbss_probe+3b8",
           283,
           "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+3d8",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+3f0",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_probe+400",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_probe+410",
+          283,
+          "regmap_write+0"
         ],
         [
           "wcd_usbss_probe+420",
           283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_probe+438",
-          283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_probe+448",
-          283,
-          "regmap_write+0"
-        ],
-        [
-          "wcd_usbss_probe+458",
-          283,
-          "regmap_write+0"
-        ],
-        [
-          "wcd_usbss_probe+468",
-          283,
-          "regmap_write+0"
-        ],
-        [
-          "wcd_usbss_probe+470",
+          "wcd_usbss_probe+428",
           283,
           "devm_regmap_qti_debugfs_register+0"
         ],
         [
-          "wcd_usbss_probe+478",
+          "wcd_usbss_probe+434",
+          275,
+          "string:7573625f6d6f6465"
+        ],
+        [
+          "wcd_usbss_probe+438",
+          277,
+          "string:7573625f6d6f6465"
+        ],
+        [
+          "wcd_usbss_probe+43c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_probe+498",
-          275,
-          "string:63616c6c20746865207364616d206972712063616c6c6261636b206f6e2070726f626528290a"
-        ],
-        [
-          "wcd_usbss_probe+49c",
-          277,
-          "string:63616c6c20746865207364616d206972712063616c6c6261636b206f6e2070726f626528290a"
-        ],
-        [
-          "wcd_usbss_probe+4a4",
-          275,
-          "string:776364207374616e6462792066656174757265206e6f7420656e61626c65640a"
-        ],
-        [
-          "wcd_usbss_probe+4a8",
-          277,
-          "string:776364207374616e6462792066656174757265206e6f7420656e61626c65640a"
-        ],
-        [
-          "wcd_usbss_probe+4b0",
+          "wcd_usbss_probe+448",
           283,
-          "_dev_info+0"
+          "devm_nvmem_cell_get+0"
         ],
         [
-          "wcd_usbss_probe+4bc",
-          283,
-          "__dev_fwnode+0"
-        ],
-        [
-          "wcd_usbss_probe+4c4",
+          "wcd_usbss_probe+46c",
           275,
-          "wcd_usbss_mux_set+0"
+          "string:6e766d656d2063656c6c20676574206661696c65642c2072633a25640a"
         ],
         [
-          "wcd_usbss_probe+4c8",
+          "wcd_usbss_probe+470",
           277,
-          "wcd_usbss_mux_set+0"
+          "string:6e766d656d2063656c6c20676574206661696c65642c2072633a25640a"
         ],
         [
-          "wcd_usbss_probe+4d8",
-          283,
-          "typec_mux_register+0"
-        ],
-        [
-          "wcd_usbss_probe+4ec",
-          275,
-          "string:6661696c656420746f207265676973746572207479706563206d75780a"
-        ],
-        [
-          "wcd_usbss_probe+4f0",
-          277,
-          "string:6661696c656420746f207265676973746572207479706563206d75780a"
-        ],
-        [
-          "wcd_usbss_probe+4f8",
-          283,
-          "dev_err_probe+0"
-        ],
-        [
-          "wcd_usbss_probe+508",
-          275,
-          "string:26707269762d3e6e6f74696669636174696f6e5f6c6f636b"
-        ],
-        [
-          "wcd_usbss_probe+50c",
-          277,
-          "string:26707269762d3e6e6f74696669636174696f6e5f6c6f636b"
-        ],
-        [
-          "wcd_usbss_probe+510",
-          275,
-          "wcd_usbss_probe.__key.35+0"
-        ],
-        [
-          "wcd_usbss_probe+514",
-          277,
-          "wcd_usbss_probe.__key.35+0"
-        ],
-        [
-          "wcd_usbss_probe+51c",
-          283,
-          "__mutex_init+0"
-        ],
-        [
-          "wcd_usbss_probe+530",
-          275,
-          "string:262826707269762d3e7763645f75736273735f6e6f746966696572292d3e727773656d"
-        ],
-        [
-          "wcd_usbss_probe+534",
-          277,
-          "string:262826707269762d3e7763645f75736273735f6e6f746966696572292d3e727773656d"
-        ],
-        [
-          "wcd_usbss_probe+53c",
-          275,
-          "wcd_usbss_usbc_analog_work_fn+0"
-        ],
-        [
-          "wcd_usbss_probe+540",
-          277,
-          "wcd_usbss_usbc_analog_work_fn+0"
-        ],
-        [
-          "wcd_usbss_probe+544",
-          275,
-          "wcd_usbss_probe.__key.38+0"
-        ],
-        [
-          "wcd_usbss_probe+548",
-          277,
-          "wcd_usbss_probe.__key.38+0"
-        ],
-        [
-          "wcd_usbss_probe+55c",
-          283,
-          "__init_rwsem+0"
-        ],
-        [
-          "wcd_usbss_probe+594",
-          283,
-          "regmap_write+0"
-        ],
-        [
-          "wcd_usbss_probe+5a4",
-          283,
-          "regmap_write+0"
-        ],
-        [
-          "wcd_usbss_probe+5ac",
-          275,
-          "string:2573"
-        ],
-        [
-          "wcd_usbss_probe+5b0",
-          277,
-          "string:2573"
-        ],
-        [
-          "wcd_usbss_probe+5b4",
-          275,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_probe+5b8",
-          277,
-          "string:7763645f75736273735f636865636b5f73757267655f776f726b5f666e"
-        ],
-        [
-          "wcd_usbss_probe+5c4",
-          283,
-          "alloc_workqueue+0"
-        ],
-        [
-          "wcd_usbss_probe+5d8",
-          275,
-          "string:4661696c656420746f206372656174655f73696e676c657468726561645f776f726b71756575650a"
-        ],
-        [
-          "wcd_usbss_probe+5dc",
-          277,
-          "string:4661696c656420746f206372656174655f73696e676c657468726561645f776f726b71756575650a"
-        ],
-        [
-          "wcd_usbss_probe+5e0",
+          "wcd_usbss_probe+47c",
           283,
           "_dev_err+0"
         ],
         [
-          "wcd_usbss_probe+5f0",
+          "wcd_usbss_probe+48c",
           275,
-          "delayed_work_timer_fn+0"
+          "string:4661696c656420746f20656e61626c6520737570706c6965733a2025640a"
         ],
         [
-          "wcd_usbss_probe+5f4",
+          "wcd_usbss_probe+490",
           277,
-          "delayed_work_timer_fn+0"
+          "string:4661696c656420746f20656e61626c6520737570706c6965733a2025640a"
         ],
         [
-          "wcd_usbss_probe+5fc",
-          275,
-          "wcd_usbss_check_surge_work_fn+0"
-        ],
-        [
-          "wcd_usbss_probe+600",
-          277,
-          "wcd_usbss_check_surge_work_fn+0"
-        ],
-        [
-          "wcd_usbss_probe+624",
+          "wcd_usbss_probe+49c",
           283,
-          "init_timer_key+0"
+          "_dev_err+0"
         ],
         [
-          "wcd_usbss_probe+628",
+          "wcd_usbss_probe+4a8",
+          283,
+          "device_wakeup_disable+0"
+        ],
+        [
+          "wcd_usbss_probe+4b4",
+          283,
+          "device_set_wakeup_capable+0"
+        ],
+        [
+          "wcd_usbss_probe+4b8",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_probe+634",
+          "wcd_usbss_probe+4c4",
+          283,
+          "__pm_runtime_use_autosuspend+0"
+        ],
+        [
+          "wcd_usbss_probe+4c8",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+4d4",
+          283,
+          "__pm_runtime_disable+0"
+        ],
+        [
+          "wcd_usbss_probe+4f0",
           275,
-          "string:50726f626520636f6d706c65746564210a"
+          "string:4661696c656420746f20696e697469616c697a65207265676d61703a2025640a"
         ],
         [
-          "wcd_usbss_probe+638",
+          "wcd_usbss_probe+4f4",
           277,
-          "string:50726f626520636f6d706c65746564210a"
+          "string:4661696c656420746f20696e697469616c697a65207265676d61703a2025640a"
         ],
         [
-          "wcd_usbss_probe+63c",
+          "wcd_usbss_probe+500",
+          275,
+          "wcd_usbss_sdam_notifier_handler+0"
+        ],
+        [
+          "wcd_usbss_probe+504",
+          277,
+          "wcd_usbss_sdam_notifier_handler+0"
+        ],
+        [
+          "wcd_usbss_probe+508",
+          275,
+          "string:7763642d75736273732d7364616d"
+        ],
+        [
+          "wcd_usbss_probe+50c",
+          277,
+          "string:7763642d75736273732d7364616d"
+        ],
+        [
+          "wcd_usbss_probe+51c",
+          283,
+          "devm_request_threaded_irq+0"
+        ],
+        [
+          "wcd_usbss_probe+530",
+          283,
+          "irq_set_irq_wake+0"
+        ],
+        [
+          "wcd_usbss_probe+53c",
+          275,
+          "string:7364616d20726567697374726174696f6e207375636365737366756c0a"
+        ],
+        [
+          "wcd_usbss_probe+540",
+          277,
+          "string:7364616d20726567697374726174696f6e207375636365737366756c0a"
+        ],
+        [
+          "wcd_usbss_probe+544",
           283,
           "_dev_info+0"
         ],
         [
-          "wcd_usbss_probe+648",
+          "wcd_usbss_probe+560",
+          275,
+          "string:7364616d20726567697374726174696f6e206661696c65642c207374616e646279206e6f7420737570706f727465642c2072633a25640a"
+        ],
+        [
+          "wcd_usbss_probe+564",
+          277,
+          "string:7364616d20726567697374726174696f6e206661696c65642c207374616e646279206e6f7420737570706f727465642c2072633a25640a"
+        ],
+        [
+          "wcd_usbss_probe+568",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "wcd_usbss_probe+574",
+          275,
+          "string:776364207374616e6462792066656174757265206e6f7420656e61626c65640a"
+        ],
+        [
+          "wcd_usbss_probe+578",
+          277,
+          "string:776364207374616e6462792066656174757265206e6f7420656e61626c65640a"
+        ],
+        [
+          "wcd_usbss_probe+57c",
+          283,
+          "_dev_info+0"
+        ],
+        [
+          "wcd_usbss_probe+58c",
+          283,
+          "__dev_fwnode+0"
+        ],
+        [
+          "wcd_usbss_probe+594",
+          275,
+          "wcd_usbss_mux_set+0"
+        ],
+        [
+          "wcd_usbss_probe+598",
+          277,
+          "wcd_usbss_mux_set+0"
+        ],
+        [
+          "wcd_usbss_probe+5a8",
+          283,
+          "typec_mux_register+0"
+        ],
+        [
+          "wcd_usbss_probe+5bc",
+          275,
+          "string:6661696c656420746f207265676973746572207479706563206d75780a"
+        ],
+        [
+          "wcd_usbss_probe+5c0",
+          277,
+          "string:6661696c656420746f207265676973746572207479706563206d75780a"
+        ],
+        [
+          "wcd_usbss_probe+5c8",
+          283,
+          "dev_err_probe+0"
+        ],
+        [
+          "wcd_usbss_probe+5d4",
+          275,
+          "string:26707269762d3e6e6f74696669636174696f6e5f6c6f636b"
+        ],
+        [
+          "wcd_usbss_probe+5d8",
+          277,
+          "string:26707269762d3e6e6f74696669636174696f6e5f6c6f636b"
+        ],
+        [
+          "wcd_usbss_probe+5dc",
+          275,
+          "wcd_usbss_probe.__key.32+0"
+        ],
+        [
+          "wcd_usbss_probe+5e0",
+          277,
+          "wcd_usbss_probe.__key.32+0"
+        ],
+        [
+          "wcd_usbss_probe+5e8",
+          283,
+          "__mutex_init+0"
+        ],
+        [
+          "wcd_usbss_probe+5ec",
+          275,
+          "audio_fsm_mode+0"
+        ],
+        [
+          "wcd_usbss_probe+5f8",
+          278,
+          "audio_fsm_mode+0"
+        ],
+        [
+          "wcd_usbss_probe+61c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+620",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+640",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+644",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+664",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+668",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+688",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+6a8",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+6ac",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+6cc",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_probe+6d8",
+          275,
+          "string:262826707269762d3e7763645f75736273735f6e6f746966696572292d3e727773656d"
+        ],
+        [
+          "wcd_usbss_probe+6dc",
+          277,
+          "string:262826707269762d3e7763645f75736273735f6e6f746966696572292d3e727773656d"
+        ],
+        [
+          "wcd_usbss_probe+6e4",
+          275,
+          "wcd_usbss_usbc_analog_work_fn+0"
+        ],
+        [
+          "wcd_usbss_probe+6e8",
+          277,
+          "wcd_usbss_usbc_analog_work_fn+0"
+        ],
+        [
+          "wcd_usbss_probe+6ec",
+          275,
+          "wcd_usbss_probe.__key.35+0"
+        ],
+        [
+          "wcd_usbss_probe+6f0",
+          277,
+          "wcd_usbss_probe.__key.35+0"
+        ],
+        [
+          "wcd_usbss_probe+704",
+          283,
+          "__init_rwsem+0"
+        ],
+        [
+          "wcd_usbss_probe+708",
+          275,
+          "kernel_kobj+0"
+        ],
+        [
+          "wcd_usbss_probe+70c",
+          275,
+          "string:7763645f7573627373"
+        ],
+        [
+          "wcd_usbss_probe+710",
+          277,
+          "string:7763645f7573627373"
+        ],
+        [
+          "wcd_usbss_probe+714",
+          286,
+          "kernel_kobj+0"
+        ],
+        [
+          "wcd_usbss_probe+71c",
+          283,
+          "kobject_create_and_add+0"
+        ],
+        [
+          "wcd_usbss_probe+72c",
+          275,
+          "string:25733a207379736673206661696c65642c207375726765206b6f626a206e6f7420637265617465640a"
+        ],
+        [
+          "wcd_usbss_probe+730",
+          277,
+          "string:25733a207379736673206661696c65642c207375726765206b6f626a206e6f7420637265617465640a"
+        ],
+        [
+          "wcd_usbss_probe+734",
+          275,
+          "string:7763645f75736273735f73797366735f696e6974"
+        ],
+        [
+          "wcd_usbss_probe+738",
+          277,
+          "string:7763645f75736273735f73797366735f696e6974"
+        ],
+        [
+          "wcd_usbss_probe+73c",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "wcd_usbss_probe+744",
+          275,
+          "wcd_usbss_surge_enable_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+748",
+          277,
+          "wcd_usbss_surge_enable_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+750",
+          283,
+          "sysfs_create_file_ns+0"
+        ],
+        [
+          "wcd_usbss_probe+760",
+          275,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520656e61626c65206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+764",
+          277,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520656e61626c65206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+770",
+          275,
+          "wcd_usbss_surge_period_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+774",
+          277,
+          "wcd_usbss_surge_period_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+77c",
+          283,
+          "sysfs_create_file_ns+0"
+        ],
+        [
+          "wcd_usbss_probe+78c",
+          275,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520706572696f64206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+790",
+          277,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520706572696f64206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+79c",
+          275,
+          "wcd_usbss_standby_enable_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+7a0",
+          277,
+          "wcd_usbss_standby_enable_attribute+0"
+        ],
+        [
+          "wcd_usbss_probe+7a8",
+          283,
+          "sysfs_create_file_ns+0"
+        ],
+        [
+          "wcd_usbss_probe+7b8",
+          275,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f207265676973746572207374616e64627920656e61626c65206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+7bc",
+          277,
+          "string:25733a207379736673206661696c65642c20756e61626c6520746f207265676973746572207374616e64627920656e61626c65206174747269627574652e2072633a2025640a"
+        ],
+        [
+          "wcd_usbss_probe+7c0",
+          275,
+          "string:7763645f75736273735f73797366735f696e6974"
+        ],
+        [
+          "wcd_usbss_probe+7c4",
+          277,
+          "string:7763645f75736273735f73797366735f696e6974"
+        ],
+        [
+          "wcd_usbss_probe+7c8",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "wcd_usbss_probe+7cc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_probe+7d8",
+          275,
+          "string:50726f626520636f6d706c65746564210a"
+        ],
+        [
+          "wcd_usbss_probe+7dc",
+          277,
+          "string:50726f626520636f6d706c65746564210a"
+        ],
+        [
+          "wcd_usbss_probe+7e0",
+          283,
+          "_dev_info+0"
+        ],
+        [
+          "wcd_usbss_probe+804",
           283,
           "__stack_chk_fail+0"
         ],
@@ -3112,136 +2812,6 @@
           "wcd_usbss_reg_notifier+f0",
           283,
           "__stack_chk_fail+0"
-        ],
-        [
-          "wcd_usbss_remove+13c",
-          275,
-          "string:25733a20706d5f72756e74696d655f726573756d655f616e645f676574206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_remove+140",
-          277,
-          "string:25733a20706d5f72756e74696d655f726573756d655f616e645f676574206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_remove+144",
-          275,
-          "string:7763645f75736273735f72656d6f7665"
-        ],
-        [
-          "wcd_usbss_remove+148",
-          277,
-          "string:7763645f75736273735f72656d6f7665"
-        ],
-        [
-          "wcd_usbss_remove+150",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_remove+c0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_remove+cc",
-          283,
-          "cancel_delayed_work_sync+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+10",
-          275,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+14",
-          275,
-          "string:013625733a20456e7465722c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_reset_routine+18",
-          277,
-          "string:013625733a20456e7465722c206361626c655f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_reset_routine+1c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+20",
-          275,
-          "string:7763645f75736273735f72657365745f726f7574696e65"
-        ],
-        [
-          "wcd_usbss_reset_routine+24",
-          277,
-          "string:7763645f75736273735f72657365745f726f7574696e65"
-        ],
-        [
-          "wcd_usbss_reset_routine+2c",
-          283,
-          "_printk+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+30",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+38",
-          283,
-          "regcache_mark_dirty+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+3c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+44",
-          283,
-          "regcache_sync+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+48",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+68",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+6c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+8c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+90",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+b0",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+b4",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_reset_routine+d4",
-          283,
-          "blocking_notifier_call_chain+0"
         ],
         [
           "wcd_usbss_sdam_handle_events_locked+364",
@@ -3379,1524 +2949,1334 @@
           "string:25733a20656e746572207374616e646279206661696c65640a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+104",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+10c",
-          283,
-          "kfree+0"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+150",
+          "wcd_usbss_sdam_notifier_handler+128",
           275,
-          "string:25733a2077636420616c726561647920696e202573206d6f64653a0a"
+          ".rodata+290"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+154",
+          "wcd_usbss_sdam_notifier_handler+12c",
           277,
-          "string:25733a2077636420616c726561647920696e202573206d6f64653a0a"
+          ".rodata+290"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+158",
-          275,
-          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+15c",
-          277,
-          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+164",
-          283,
-          "_dev_info+0"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+170",
+          "wcd_usbss_sdam_notifier_handler+13c",
           275,
           "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025640a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+174",
+          "wcd_usbss_sdam_notifier_handler+140",
           277,
           "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025640a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+178",
+          "wcd_usbss_sdam_notifier_handler+144",
           275,
           "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+17c",
+          "wcd_usbss_sdam_notifier_handler+148",
           277,
           "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+180",
+          "wcd_usbss_sdam_notifier_handler+14c",
           283,
           "_dev_err+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+18c",
+          "wcd_usbss_sdam_notifier_handler+16c",
+          275,
+          ".rodata+290"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+170",
+          277,
+          ".rodata+290"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+174",
           275,
           "string:69326320696e2073757370656e642c20646566657272696e67202573207472616e736974696f6e20746f20726573756d650a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+190",
+          "wcd_usbss_sdam_notifier_handler+178",
           277,
           "string:69326320696e2073757370656e642c20646566657272696e67202573207472616e736974696f6e20746f20726573756d650a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+1a4",
+          "wcd_usbss_sdam_notifier_handler+198",
           275,
-          "string:776364207374617465207472616e736974696f6e20746f20257320636f6d706c6574650a"
+          ".rodata+290"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+19c",
+          277,
+          ".rodata+290"
         ],
         [
           "wcd_usbss_sdam_notifier_handler+1a8",
-          277,
-          "string:776364207374617465207472616e736974696f6e20746f20257320636f6d706c6574650a"
+          275,
+          "string:554e444546494e4544"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+1c4",
+          "wcd_usbss_sdam_notifier_handler+1ac",
+          277,
+          "string:554e444546494e4544"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1b0",
+          275,
+          "string:25733a2077636420616c726561647920696e202573206d6f64653a0a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1b4",
+          277,
+          "string:25733a2077636420616c726561647920696e202573206d6f64653a0a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1b8",
+          275,
+          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1bc",
+          277,
+          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1c0",
           283,
           "_dev_info+0"
         ],
         [
+          "wcd_usbss_sdam_notifier_handler+1c8",
+          275,
+          "string:554e444546494e4544"
+        ],
+        [
           "wcd_usbss_sdam_notifier_handler+1cc",
+          277,
+          "string:554e444546494e4544"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1d0",
+          275,
+          "string:69326320696e2073757370656e642c20646566657272696e67202573207472616e736974696f6e20746f20726573756d650a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1d4",
+          277,
+          "string:69326320696e2073757370656e642c20646566657272696e67202573207472616e736974696f6e20746f20726573756d650a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1dc",
+          275,
+          "string:554e444546494e4544"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1e0",
+          277,
+          "string:554e444546494e4544"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1e4",
+          275,
+          "string:776364207374617465207472616e736974696f6e20746f20257320636f6d706c6574650a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1e8",
+          277,
+          "string:776364207374617465207472616e736974696f6e20746f20257320636f6d706c6574650a"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1ec",
+          283,
+          "_dev_info+0"
+        ],
+        [
+          "wcd_usbss_sdam_notifier_handler+1f4",
           283,
           "__stack_chk_fail+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+3c",
-          283,
-          "nvmem_cell_read+0"
+          "wcd_usbss_sdam_notifier_handler+48",
+          275,
+          "string:6e766d656d2063656c6c2072656164206661696c65642c2072633a25640a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+50",
-          275,
+          "wcd_usbss_sdam_notifier_handler+4c",
+          277,
           "string:6e766d656d2063656c6c2072656164206661696c65642c2072633a25640a"
         ],
         [
           "wcd_usbss_sdam_notifier_handler+54",
-          277,
-          "string:6e766d656d2063656c6c2072656164206661696c65642c2072633a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+5c",
           283,
           "_dev_err+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+68",
+          "wcd_usbss_sdam_notifier_handler+60",
           275,
-          "string:25733a207374616e646279206d6f6465206973206e6f7420737570706f727465642c20666f7263652072657475726e0a"
+          "string:7364616d206e6f74696669657220726571756573743a25640a"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+6c",
+          "wcd_usbss_sdam_notifier_handler+64",
           277,
-          "string:25733a207374616e646279206d6f6465206973206e6f7420737570706f727465642c20666f7263652072657475726e0a"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+70",
-          275,
-          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
+          "string:7364616d206e6f74696669657220726571756573743a25640a"
         ],
         [
           "wcd_usbss_sdam_notifier_handler+74",
-          277,
-          "string:7763645f75736273735f7364616d5f6e6f7469666965725f68616e646c6572"
+          283,
+          "_dev_info+0"
         ],
         [
           "wcd_usbss_sdam_notifier_handler+78",
-          283,
-          "_dev_info+0"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+88",
-          275,
-          "string:7364616d206e6f74696669657220726571756573743a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+8c",
-          277,
-          "string:7364616d206e6f74696669657220726571756573743a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+9c",
-          283,
-          "_dev_info+0"
-        ],
-        [
-          "wcd_usbss_sdam_notifier_handler+a0",
           275,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+a4",
+          "wcd_usbss_sdam_notifier_handler+7c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+ac",
+          "wcd_usbss_sdam_notifier_handler+84",
           283,
           "mutex_lock+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+c0",
+          "wcd_usbss_sdam_notifier_handler+98",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+d8",
+          "wcd_usbss_sdam_notifier_handler+b0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+f4",
+          "wcd_usbss_sdam_notifier_handler+cc",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_notifier_handler+fc",
+          "wcd_usbss_sdam_notifier_handler+d4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_sdam_registration+100",
+          "wcd_usbss_sdam_notifier_handler+dc",
           283,
-          "_printk+0"
+          "mutex_unlock+0"
         ],
         [
-          "wcd_usbss_sdam_registration+108",
-          275,
-          "string:25733a2069735f7374616e6462795f737570706f72742025642c207374616e6462792064697361626c65640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+10c",
-          277,
-          "string:25733a2069735f7374616e6462795f737570706f72742025642c207374616e6462792064697361626c65640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+110",
-          275,
-          "string:7763645f75736273735f7364616d5f726567697374726174696f6e"
-        ],
-        [
-          "wcd_usbss_sdam_registration+114",
-          277,
-          "string:7763645f75736273735f7364616d5f726567697374726174696f6e"
-        ],
-        [
-          "wcd_usbss_sdam_registration+120",
+          "wcd_usbss_sdam_notifier_handler+e4",
           283,
-          "_dev_info+0"
+          "kfree+0"
         ],
         [
-          "wcd_usbss_sdam_registration+140",
-          275,
-          "wcd_usbss_sdam_notifier_handler+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+144",
-          277,
-          "wcd_usbss_sdam_notifier_handler+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+148",
-          275,
-          "string:7763642d75736273732d7364616d"
-        ],
-        [
-          "wcd_usbss_sdam_registration+14c",
-          277,
-          "string:7763642d75736273732d7364616d"
-        ],
-        [
-          "wcd_usbss_sdam_registration+160",
+          "wcd_usbss_surge_kthread_fn+11c",
           283,
-          "devm_request_threaded_irq+0"
+          "regmap_read+0"
         ],
         [
-          "wcd_usbss_sdam_registration+174",
-          283,
-          "irq_set_irq_wake+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+17c",
-          275,
-          "string:7364616d20726567697374726174696f6e207375636365737366756c0a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+180",
-          277,
-          "string:7364616d20726567697374726174696f6e207375636365737366756c0a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+184",
-          283,
-          "_dev_info+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+198",
-          275,
-          "string:6e766d656d2063656c6c20676574206661696c65642c2072633a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+19c",
-          277,
-          "string:6e766d656d2063656c6c20676574206661696c65642c2072633a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+1a8",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+1bc",
-          275,
-          "string:7364616d20726567697374726174696f6e206661696c65642c207374616e646279206e6f7420737570706f727465642c2072633a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+1c0",
-          277,
-          "string:7364616d20726567697374726174696f6e206661696c65642c207374616e646279206e6f7420737570706f727465642c2072633a25640a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+1c8",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+20",
-          275,
-          "string:2f63686f73656e"
-        ],
-        [
-          "wcd_usbss_sdam_registration+24",
-          277,
-          "string:2f63686f73656e"
-        ],
-        [
-          "wcd_usbss_sdam_registration+28",
-          283,
-          "of_find_node_opts_by_path+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+30",
-          275,
-          "string:013325733a206661696c656420746f20676574202f63686f73656e200a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+34",
-          277,
-          "string:013325733a206661696c656420746f20676574202f63686f73656e200a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+3c",
-          275,
-          "string:626f6f7461726773"
-        ],
-        [
-          "wcd_usbss_sdam_registration+40",
-          277,
-          "string:626f6f7461726773"
-        ],
-        [
-          "wcd_usbss_sdam_registration+48",
-          283,
-          "of_get_property+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+50",
-          275,
-          "string:013325733a206661696c656420746f2067657420626f6f74617267730a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+54",
-          277,
-          "string:013325733a206661696c656420746f2067657420626f6f74617267730a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+58",
-          275,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+5c",
-          277,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+60",
-          283,
-          "_printk+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+6c",
-          275,
-          "string:7573625f6d6f6465"
-        ],
-        [
-          "wcd_usbss_sdam_registration+70",
-          277,
-          "string:7573625f6d6f6465"
-        ],
-        [
-          "wcd_usbss_sdam_registration+78",
-          283,
-          "devm_nvmem_cell_get+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+98",
-          275,
-          "string:636f6e736f6c653d7474794d534d302c3131353230306e38"
-        ],
-        [
-          "wcd_usbss_sdam_registration+9c",
-          277,
-          "string:636f6e736f6c653d7474794d534d302c3131353230306e38"
-        ],
-        [
-          "wcd_usbss_sdam_registration+a4",
-          283,
-          "strstr+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+ac",
-          275,
-          "string:6f706c75735f66746d5f6d6f64653d666163746f727932"
-        ],
-        [
-          "wcd_usbss_sdam_registration+b0",
-          277,
-          "string:6f706c75735f66746d5f6d6f64653d666163746f727932"
-        ],
-        [
-          "wcd_usbss_sdam_registration+b8",
-          283,
-          "strstr+0"
-        ],
-        [
-          "wcd_usbss_sdam_registration+c0",
-          275,
-          "string:013625733a207374616e64627920737570706f72740a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+c4",
-          277,
-          "string:013625733a207374616e64627920737570706f72740a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+cc",
-          275,
-          "string:013625733a207375636365737320746f2067657420257320696e20626f6f746172677321207561727420656e61626c650a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+d0",
-          277,
-          "string:013625733a207375636365737320746f2067657420257320696e20626f6f746172677321207561727420656e61626c650a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+d4",
-          275,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+d8",
-          277,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+dc",
-          275,
-          "string:636f6e736f6c653d7474794d534d302c3131353230306e38"
-        ],
-        [
-          "wcd_usbss_sdam_registration+e0",
-          277,
-          "string:636f6e736f6c653d7474794d534d302c3131353230306e38"
-        ],
-        [
-          "wcd_usbss_sdam_registration+e8",
-          275,
-          "string:013625733a207375636365737320746f2067657420257320696e20626f6f7461726773212066746d206d6f64650a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+ec",
-          277,
-          "string:013625733a207375636365737320746f2067657420257320696e20626f6f7461726773212066746d206d6f64650a"
-        ],
-        [
-          "wcd_usbss_sdam_registration+f0",
-          275,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+f4",
-          277,
-          "string:7763645f75736273735f69735f7374616e6462795f737570706f7274"
-        ],
-        [
-          "wcd_usbss_sdam_registration+f8",
-          275,
-          "string:6f706c75735f66746d5f6d6f64653d666163746f727932"
-        ],
-        [
-          "wcd_usbss_sdam_registration+fc",
-          277,
-          "string:6f706c75735f66746d5f6d6f64653d666163746f727932"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+10",
-          283,
-          "kthread_should_stop+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+2c",
-          275,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+38",
+          "wcd_usbss_surge_kthread_fn+128",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+40",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+48",
+          "wcd_usbss_surge_kthread_fn+140",
           283,
-          "msleep_interruptible+0"
+          "regmap_read+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+4c",
+          "wcd_usbss_surge_kthread_fn+150",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+158",
           283,
-          "kthread_should_stop+0"
+          "mutex_lock+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+54",
+          "wcd_usbss_surge_kthread_fn+15c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_surge_kthread_fn+84",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_surge_kthread_fn+94",
-          283,
-          "cancel_delayed_work_sync+0"
-        ],
-        [
-          "wcd_usbss_switch_update+10c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+154",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+178",
+          "wcd_usbss_surge_kthread_fn+184",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+17c",
+          "wcd_usbss_surge_kthread_fn+188",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+18c",
+          "wcd_usbss_surge_kthread_fn+1b0",
           283,
-          "regmap_write+0"
+          "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+190",
+          "wcd_usbss_surge_kthread_fn+1b4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+1a0",
+          "wcd_usbss_surge_kthread_fn+1dc",
           283,
-          "regmap_write+0"
+          "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+1a4",
+          "wcd_usbss_surge_kthread_fn+1e0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+1b4",
+          "wcd_usbss_surge_kthread_fn+1f8",
           283,
-          "regmap_write+0"
+          "regmap_read+0"
         ],
         [
-          "wcd_usbss_switch_update+1b8",
+          "wcd_usbss_surge_kthread_fn+20c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+1c8",
-          283,
-          "regmap_write+0"
+          "wcd_usbss_surge_kthread_fn+218",
+          275,
+          "string:25733a20537572676520636865636b202333206661696c65640a"
         ],
         [
-          "wcd_usbss_switch_update+1cc",
+          "wcd_usbss_surge_kthread_fn+21c",
+          277,
+          "string:25733a20537572676520636865636b202333206661696c65640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+224",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+228",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+1dc",
+          "wcd_usbss_surge_kthread_fn+230",
           283,
-          "regmap_write+0"
+          "mutex_unlock+0"
         ],
         [
-          "wcd_usbss_switch_update+1e0",
+          "wcd_usbss_surge_kthread_fn+248",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+24c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+1f0",
+          "wcd_usbss_surge_kthread_fn+260",
+          283,
+          "_printk+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+274",
+          283,
+          "_printk+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+278",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+280",
+          283,
+          "regcache_mark_dirty+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+28c",
+          283,
+          "regcache_sync+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+290",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2b0",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2b4",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2d4",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2d8",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2f8",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+2fc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+30",
+          283,
+          "kthread_should_stop+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+318",
+          283,
+          "blocking_notifier_call_chain+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+320",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+330",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+350",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+360",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+370",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+380",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+390",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+3b0",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+3c0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+3d0",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+3e0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+3f0",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+400",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+410",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+420",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+430",
+          283,
+          "regmap_read+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+440",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+44c",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+74",
+          275,
+          "string:25733a20537572676520636865636b202331206661696c65642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+78",
+          277,
+          "string:25733a20537572676520636865636b202331206661696c65642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+7c",
+          275,
+          "string:013625733a204578697420726574203d2025642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+80",
+          277,
+          "string:013625733a204578697420726574203d2025642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+84",
+          275,
+          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+88",
+          277,
+          "string:7763645f75736273735f69735f696e5f72657365745f7374617465"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+8c",
+          275,
+          "string:25733a20537572676520636865636b202332206661696c65642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+90",
+          277,
+          "string:25733a20537572676520636865636b202332206661696c65642c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+94",
+          275,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+98",
+          275,
+          "string:013625733a20456e7465722c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+9c",
+          277,
+          "string:013625733a20456e7465722c206361626c655f737461747573203d2025640a"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+a0",
+          275,
+          "string:7763645f75736273735f72657365745f726f7574696e65"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+a4",
+          277,
+          "string:7763645f75736273735f72657365745f726f7574696e65"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+b0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+b8",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+bc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+d0",
+          283,
+          "_printk+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+d4",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+dc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+e4",
+          283,
+          "msleep_interruptible+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+e8",
+          283,
+          "kthread_should_stop+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+f0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_surge_kthread_fn+fc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+100",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+148",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+16c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+170",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+180",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+1f4",
+          "wcd_usbss_switch_update+184",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+194",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_switch_update+198",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1a8",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1ac",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1bc",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1c0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1d0",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1d4",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1e4",
+          283,
+          "regmap_write+0"
+        ],
+        [
+          "wcd_usbss_switch_update+1e8",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+218",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+220",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+22c",
           275,
           "audio_fsm_mode+0"
         ],
         [
-          "wcd_usbss_switch_update+248",
+          "wcd_usbss_switch_update+23c",
           278,
           "audio_fsm_mode+0"
         ],
         [
-          "wcd_usbss_switch_update+24c",
+          "wcd_usbss_switch_update+240",
           283,
           "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+244",
+          278,
+          "audio_fsm_mode+0"
         ],
         [
           "wcd_usbss_switch_update+250",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+270",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+274",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+294",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+298",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+2b8",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+2bc",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+2dc",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+2e0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+300",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+304",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+324",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+328",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+348",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+34c",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+36c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+370",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+390",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+394",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+3b4",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+3b8",
           278,
           "audio_fsm_mode+0"
-        ],
-        [
-          "wcd_usbss_switch_update+25c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+27c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+280",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2a0",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2a4",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2c4",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2c8",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2e8",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+2ec",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+30c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+310",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+330",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+334",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+354",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+358",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+378",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+37c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+39c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+3a0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+3c0",
-          283,
-          "regmap_update_bits_base+0"
         ],
         [
           "wcd_usbss_switch_update+3c4",
-          278,
-          "audio_fsm_mode+0"
-        ],
-        [
-          "wcd_usbss_switch_update+3d0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+3f0",
+          "wcd_usbss_switch_update+3e4",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+3f4",
+          "wcd_usbss_switch_update+3e8",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+414",
+          "wcd_usbss_switch_update+408",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+418",
+          "wcd_usbss_switch_update+40c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+438",
+          "wcd_usbss_switch_update+42c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+43c",
+          "wcd_usbss_switch_update+430",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+45c",
+          "wcd_usbss_switch_update+450",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+460",
+          "wcd_usbss_switch_update+454",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+480",
+          "wcd_usbss_switch_update+474",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+484",
+          "wcd_usbss_switch_update+478",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+4a4",
+          "wcd_usbss_switch_update+498",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+4a8",
+          "wcd_usbss_switch_update+49c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+4c8",
+          "wcd_usbss_switch_update+4bc",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+4cc",
+          "wcd_usbss_switch_update+4c0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+4ec",
+          "wcd_usbss_switch_update+4e0",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+4f0",
+          "wcd_usbss_switch_update+4e4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+510",
+          "wcd_usbss_switch_update+504",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+514",
+          "wcd_usbss_switch_update+508",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+534",
+          "wcd_usbss_switch_update+528",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+538",
+          "wcd_usbss_switch_update+52c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+558",
+          "wcd_usbss_switch_update+54c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+568",
+          "wcd_usbss_switch_update+55c",
           283,
           "usleep_range_state+0"
         ],
         [
-          "wcd_usbss_switch_update+588",
+          "wcd_usbss_switch_update+57c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+5a8",
+          "wcd_usbss_switch_update+59c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+5ac",
+          "wcd_usbss_switch_update+5a0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+5bc",
+          "wcd_usbss_switch_update+5b0",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+5c",
-          283,
-          "cancel_delayed_work_sync+0"
-        ],
-        [
-          "wcd_usbss_switch_update+5c0",
+          "wcd_usbss_switch_update+5b4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+5d0",
+          "wcd_usbss_switch_update+5c4",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+5d4",
+          "wcd_usbss_switch_update+5c8",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+5e4",
+          "wcd_usbss_switch_update+5d8",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+5e8",
+          "wcd_usbss_switch_update+5dc",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+5f8",
+          "wcd_usbss_switch_update+5ec",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+5fc",
+          "wcd_usbss_switch_update+5f0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+60",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+60c",
+          "wcd_usbss_switch_update+600",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+620",
+          "wcd_usbss_switch_update+604",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+614",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+624",
+          "wcd_usbss_switch_update+618",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+650",
+          "wcd_usbss_switch_update+644",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+654",
+          "wcd_usbss_switch_update+648",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+674",
+          "wcd_usbss_switch_update+668",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+678",
+          "wcd_usbss_switch_update+66c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+68",
-          283,
-          "mutex_lock+0"
-        ],
-        [
-          "wcd_usbss_switch_update+698",
+          "wcd_usbss_switch_update+68c",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+69c",
+          "wcd_usbss_switch_update+690",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+6c",
-          275,
-          "string:013625733a206374797065203d2025642c20636f6e6e6563745f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_switch_update+6ec",
+          "wcd_usbss_switch_update+6e0",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+6f0",
+          "wcd_usbss_switch_update+6e4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+70",
-          277,
-          "string:013625733a206374797065203d2025642c20636f6e6e6563745f737461747573203d2025640a"
-        ],
-        [
-          "wcd_usbss_switch_update+710",
+          "wcd_usbss_switch_update+704",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+714",
+          "wcd_usbss_switch_update+708",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+73c",
+          "wcd_usbss_switch_update+730",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+74",
-          275,
-          "string:7763645f75736273735f7377697463685f757064617465"
-        ],
-        [
-          "wcd_usbss_switch_update+75c",
+          "wcd_usbss_switch_update+750",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+78",
-          277,
-          "string:7763645f75736273735f7377697463685f757064617465"
+          "wcd_usbss_switch_update+754",
+          286,
+          "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+780",
+          "wcd_usbss_switch_update+774",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+784",
+          "wcd_usbss_switch_update+778",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+7a4",
+          "wcd_usbss_switch_update+798",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+7a8",
+          "wcd_usbss_switch_update+79c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+7bc",
+          "wcd_usbss_switch_update+7b0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+7dc",
+          "wcd_usbss_switch_update+7d0",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+7e0",
+          "wcd_usbss_switch_update+7d4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+800",
+          "wcd_usbss_switch_update+7f4",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+804",
+          "wcd_usbss_switch_update+7f8",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+818",
+          "wcd_usbss_switch_update+80c",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+84",
-          283,
-          "_printk+0"
+          286,
+          "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+86c",
+          "wcd_usbss_switch_update+860",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+88",
-          286,
-          "wcd_usbss_ctxt_+0"
+          275,
+          "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025690a"
+        ],
+        [
+          "wcd_usbss_switch_update+88c",
+          283,
+          "regmap_update_bits_base+0"
         ],
         [
           "wcd_usbss_switch_update+898",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+8a4",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+8c4",
-          283,
-          "regmap_update_bits_base+0"
+          "wcd_usbss_switch_update+8c",
+          277,
+          "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025690a"
         ],
         [
-          "wcd_usbss_switch_update+8c8",
+          "wcd_usbss_switch_update+8d4",
           286,
           "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+8d8",
+          275,
+          "string:25733a20474e44204d4943205377617020726567697374657220757064617465732e2e0a"
         ],
         [
           "wcd_usbss_switch_update+8dc",
-          286,
-          "wcd_usbss_ctxt_+0"
+          277,
+          "string:25733a20474e44204d4943205377617020726567697374657220757064617465732e2e0a"
         ],
         [
           "wcd_usbss_switch_update+8e0",
           275,
-          "string:25733a20474e44204d4943205377617020726567697374657220757064617465732e2e0a"
+          "string:7763645f75736273735f7377697463685f757064617465"
         ],
         [
           "wcd_usbss_switch_update+8e4",
           277,
-          "string:25733a20474e44204d4943205377617020726567697374657220757064617465732e2e0a"
-        ],
-        [
-          "wcd_usbss_switch_update+8e8",
-          275,
           "string:7763645f75736273735f7377697463685f757064617465"
         ],
         [
           "wcd_usbss_switch_update+8ec",
-          277,
-          "string:7763645f75736273735f7377697463685f757064617465"
-        ],
-        [
-          "wcd_usbss_switch_update+8f4",
           283,
           "_dev_info+0"
         ],
         [
-          "wcd_usbss_switch_update+8f8",
+          "wcd_usbss_switch_update+8f0",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+918",
+          "wcd_usbss_switch_update+90",
+          275,
+          "string:7763645f75736273735f7377697463685f757064617465"
+        ],
+        [
+          "wcd_usbss_switch_update+910",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+91c",
+          "wcd_usbss_switch_update+914",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+92c",
+          "wcd_usbss_switch_update+924",
           283,
           "regmap_write+0"
         ],
         [
-          "wcd_usbss_switch_update+930",
+          "wcd_usbss_switch_update+928",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+95c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+960",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+98",
-          275,
-          "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_switch_update+980",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+984",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+9a4",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+9a8",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+9c",
-          277,
-          "string:25733a20616371756972655f72756e74696d655f656e76206661696c65643a2025690a"
-        ],
-        [
-          "wcd_usbss_switch_update+9c8",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+9cc",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+9ec",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a0",
-          275,
-          "string:7763645f75736273735f7377697463685f757064617465"
-        ],
-        [
-          "wcd_usbss_switch_update+a04",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a24",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a28",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a4",
+          "wcd_usbss_switch_update+94",
           277,
           "string:7763645f75736273735f7377697463685f757064617465"
         ],
         [
-          "wcd_usbss_switch_update+a48",
+          "wcd_usbss_switch_update+954",
           283,
           "regmap_update_bits_base+0"
         ],
         [
-          "wcd_usbss_switch_update+a4c",
+          "wcd_usbss_switch_update+958",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+978",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+97c",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+99c",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9a0",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9c0",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9c4",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9e4",
+          283,
+          "regmap_update_bits_base+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9e8",
+          286,
+          "wcd_usbss_ctxt_+0"
+        ],
+        [
+          "wcd_usbss_switch_update+9fc",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
           "wcd_usbss_switch_update+a6c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_switch_update+a74",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+aa8",
+          "wcd_usbss_switch_update+a8",
           283,
-          "queue_delayed_work_on+0"
+          "_dev_err+0"
         ],
         [
-          "wcd_usbss_switch_update+ab8",
-          283,
-          "wcd_usbss_dpdm_switch_update+0"
-        ],
-        [
-          "wcd_usbss_switch_update+ac8",
-          283,
-          "wcd_usbss_dpdm_switch_update+0"
-        ],
-        [
-          "wcd_usbss_switch_update+ad0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+ad4",
+          "wcd_usbss_switch_update+a90",
           275,
           "string:013625733a20457869742c206361626c655f737461747573203d2025640a"
         ],
         [
-          "wcd_usbss_switch_update+ad8",
+          "wcd_usbss_switch_update+a94",
           277,
           "string:013625733a20457869742c206361626c655f737461747573203d2025640a"
         ],
         [
-          "wcd_usbss_switch_update+adc",
+          "wcd_usbss_switch_update+a98",
           275,
           "string:7763645f75736273735f7377697463685f757064617465"
         ],
         [
-          "wcd_usbss_switch_update+ae0",
+          "wcd_usbss_switch_update+a9c",
           277,
           "string:7763645f75736273735f7377697463685f757064617465"
         ],
         [
-          "wcd_usbss_switch_update+ae8",
+          "wcd_usbss_switch_update+aa4",
           283,
           "_printk+0"
         ],
         [
-          "wcd_usbss_switch_update+aec",
+          "wcd_usbss_switch_update+aa8",
           286,
           "wcd_usbss_ctxt_+0"
         ],
         [
-          "wcd_usbss_switch_update+af4",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_switch_update+afc",
+          "wcd_usbss_switch_update+ab8",
           283,
           "mutex_unlock+0"
         ],
         [
-          "wcd_usbss_switch_update+b8",
+          "wcd_usbss_switch_update+acc",
           283,
-          "_dev_err+0"
+          "wcd_usbss_dpdm_switch_update+0"
         ],
         [
-          "wcd_usbss_switch_update+cc",
+          "wcd_usbss_switch_update+adc",
+          283,
+          "wcd_usbss_dpdm_switch_update+0"
+        ],
+        [
+          "wcd_usbss_switch_update+c0",
           286,
           "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+10",
-          275,
-          "kernel_kobj+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+18",
-          275,
-          "string:7763645f7573627373"
-        ],
-        [
-          "wcd_usbss_sysfs_init+1c",
-          277,
-          "string:7763645f7573627373"
-        ],
-        [
-          "wcd_usbss_sysfs_init+20",
-          286,
-          "kernel_kobj+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+24",
-          283,
-          "kobject_create_and_add+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+30",
-          275,
-          "wcd_usbss_surge_enable_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+34",
-          277,
-          "wcd_usbss_surge_enable_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+3c",
-          283,
-          "sysfs_create_file_ns+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+48",
-          275,
-          "wcd_usbss_surge_period_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+4c",
-          277,
-          "wcd_usbss_surge_period_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+54",
-          283,
-          "sysfs_create_file_ns+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+60",
-          275,
-          "wcd_usbss_standby_enable_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+64",
-          277,
-          "wcd_usbss_standby_enable_attribute+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+6c",
-          283,
-          "sysfs_create_file_ns+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+8c",
-          275,
-          "string:25733a207379736673206661696c65642c207375726765206b6f626a206e6f7420637265617465640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+90",
-          277,
-          "string:25733a207379736673206661696c65642c207375726765206b6f626a206e6f7420637265617465640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+94",
-          275,
-          "string:7763645f75736273735f73797366735f696e6974"
-        ],
-        [
-          "wcd_usbss_sysfs_init+98",
-          277,
-          "string:7763645f75736273735f73797366735f696e6974"
-        ],
-        [
-          "wcd_usbss_sysfs_init+9c",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_sysfs_init+ac",
-          275,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520656e61626c65206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+b0",
-          277,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520656e61626c65206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+bc",
-          275,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520706572696f64206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+c0",
-          277,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f20726567697374657220737572676520706572696f64206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+cc",
-          275,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f207265676973746572207374616e64627920656e61626c65206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+d0",
-          277,
-          "string:25733a207379736673206661696c65642c20756e61626c6520746f207265676973746572207374616e64627920656e61626c65206174747269627574652e2072633a2025640a"
-        ],
-        [
-          "wcd_usbss_sysfs_init+d8",
-          275,
-          "string:7763645f75736273735f73797366735f696e6974"
-        ],
-        [
-          "wcd_usbss_sysfs_init+dc",
-          277,
-          "string:7763645f75736273735f73797366735f696e6974"
-        ],
-        [
-          "wcd_usbss_sysfs_init+e8",
-          283,
-          "_dev_err+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+10",
-          275,
-          "audio_fsm_mode+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+1c",
-          278,
-          "audio_fsm_mode+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+3c",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+40",
-          275,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+4c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+64",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+68",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+88",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+8c",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+ac",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+cc",
-          283,
-          "regmap_update_bits_base+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+d0",
-          286,
-          "wcd_usbss_ctxt_+0"
-        ],
-        [
-          "wcd_usbss_update_reg_init+f0",
-          283,
-          "regmap_update_bits_base+0"
         ],
         [
           "wcd_usbss_usbc_analog_work_fn+88",
@@ -5108,7 +4488,7 @@
     ".rela.init.eh_frame": {
       "match": false,
       "stock_count": 42,
-      "candidate_count": 50,
+      "candidate_count": 42,
       "stock_only": [
         [
           ".init.eh_frame+144",
@@ -5410,17 +4790,17 @@
         [
           ".init.eh_frame+468",
           261,
-          "wcd_usbss_init_optional_reset_pins+0"
+          "wcd_usbss_readable_register+0"
         ],
         [
-          ".init.eh_frame+498",
+          ".init.eh_frame+47c",
           261,
-          "wcd_usbss_readable_register+0"
+          "wcd_usbss_mux_set+0"
         ],
         [
           ".init.eh_frame+4ac",
           261,
-          "wcd_usbss_sdam_registration+0"
+          "wcd_usbss_usbc_analog_work_fn+0"
         ],
         [
           ".init.eh_frame+4c",
@@ -5428,139 +4808,99 @@
           "acquire_runtime_env+0"
         ],
         [
-          ".init.eh_frame+4e0",
-          261,
-          "wcd_usbss_sdam_notifier_handler+0"
-        ],
-        [
-          ".init.eh_frame+51c",
-          261,
-          "wcd_usbss_mux_set+0"
-        ],
-        [
-          ".init.eh_frame+54c",
-          261,
-          "wcd_usbss_update_reg_init+0"
-        ],
-        [
-          ".init.eh_frame+57c",
-          261,
-          "wcd_usbss_usbc_analog_work_fn+0"
-        ],
-        [
-          ".init.eh_frame+5ac",
-          261,
-          "wcd_usbss_sysfs_init+0"
-        ],
-        [
-          ".init.eh_frame+5dc",
+          ".init.eh_frame+4dc",
           261,
           "wcd_usbss_enable_surge_kthread+0"
         ],
         [
-          ".init.eh_frame+610",
+          ".init.eh_frame+510",
           261,
-          "wcd_usbss_check_surge_work_fn+0"
+          "wcd_usbss_sdam_notifier_handler+0"
         ],
         [
-          ".init.eh_frame+640",
-          261,
-          "status_to_str+0"
-        ],
-        [
-          ".init.eh_frame+654",
+          ".init.eh_frame+548",
           261,
           "wcd_usbss_sdam_handle_events_locked+0"
         ],
         [
-          ".init.eh_frame+688",
+          ".init.eh_frame+57c",
           261,
           "wcd_usbss_surge_enable_store+0"
         ],
         [
-          ".init.eh_frame+6b8",
+          ".init.eh_frame+5ac",
           261,
           "wcd_usbss_surge_period_store+0"
         ],
         [
-          ".init.eh_frame+6e8",
+          ".init.eh_frame+5dc",
           261,
           "wcd_usbss_standby_store+0"
         ],
         [
-          ".init.eh_frame+71c",
+          ".init.eh_frame+610",
           261,
           "wcd_usbss_standby_control+0"
         ],
         [
-          ".init.eh_frame+750",
+          ".init.eh_frame+644",
           261,
           "wcd_usbss_surge_kthread_fn+0"
         ],
         [
-          ".init.eh_frame+780",
-          261,
-          "wcd_usbss_is_in_reset_state+0"
-        ],
-        [
-          ".init.eh_frame+7b8",
-          261,
-          "wcd_usbss_reset_routine+0"
-        ],
-        [
-          ".init.eh_frame+7e8",
+          ".init.eh_frame+690",
           261,
           "wcd_usbss_pm_suspend+0"
         ],
         [
-          ".init.eh_frame+814",
+          ".init.eh_frame+6bc",
           261,
           "wcd_usbss_pm_resume+0"
         ],
         [
-          ".init.eh_frame+85c",
+          ".init.eh_frame+704",
           261,
           "wcd_usbss_writeable_register+0"
         ],
         [
-          ".init.eh_frame+870",
+          ".init.eh_frame+718",
           261,
           "wcd_usbss_volatile_register+0"
         ],
         [
-          ".init.eh_frame+89c",
+          ".init.eh_frame+744",
           261,
           "wcd_usbss_regmap_init+0"
+        ],
+        [
+          ".init.eh_frame+770",
+          261,
+          "regmap_bus_write+0"
+        ],
+        [
+          ".init.eh_frame+79c",
+          261,
+          "regmap_bus_gather_write+0"
+        ],
+        [
+          ".init.eh_frame+7dc",
+          261,
+          "regmap_bus_read+0"
+        ],
+        [
+          ".init.eh_frame+82c",
+          261,
+          "wcd_usbss_page_write+0"
+        ],
+        [
+          ".init.eh_frame+868",
+          261,
+          "wcd_usbss_i2c_write_device+0"
         ],
         [
           ".init.eh_frame+8c",
           261,
           "release_runtime_env+0"
-        ],
-        [
-          ".init.eh_frame+8c8",
-          261,
-          "regmap_bus_write+0"
-        ],
-        [
-          ".init.eh_frame+8f4",
-          261,
-          "regmap_bus_gather_write+0"
-        ],
-        [
-          ".init.eh_frame+934",
-          261,
-          "regmap_bus_read+0"
-        ],
-        [
-          ".init.eh_frame+984",
-          261,
-          "wcd_usbss_page_write+0"
-        ],
-        [
-          ".init.eh_frame+9c0",
-          261,
-          "wcd_usbss_i2c_write_device+0"
         ],
         [
           ".init.eh_frame+bc",
@@ -5575,23 +4915,11 @@
       ]
     },
     ".rela.altinstructions": {
-      "match": false,
+      "match": true,
       "stock_count": 4,
       "candidate_count": 4,
-      "stock_only": [
-        [
-          ".altinstructions+c",
-          261,
-          "wcd_usbss_remove+e0"
-        ]
-      ],
-      "candidate_only": [
-        [
-          ".altinstructions+c",
-          261,
-          "wcd_usbss_remove+f0"
-        ]
-      ]
+      "stock_only": [],
+      "candidate_only": []
     },
     ".rela.gnu.linkonce.this_module": {
       "match": true,

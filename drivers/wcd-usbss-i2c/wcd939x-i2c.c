@@ -24,11 +24,6 @@
 #include <soc/oplus/system/oplus_mm_kevent_fb.h>
 #endif /*CONFIG_OPLUS_FEATURE_MM_FEEDBACK*/
 
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Add for type-c Certification */
-#define OPLUS_USB_SBU_COMPLIANCE
-//#endif /* OPLUS_ARCH_EXTENDS */
-
 #define WCD_USBSS_I2C_NAME	"wcd-usbss-i2c-driver"
 
 #define DEFAULT_SURGE_TIMER_PERIOD_MS 15000
@@ -39,10 +34,6 @@
 /* Stock retries runtime resume up to eight times. */
 #define PM_RUNTIME_RESUME_CNT 8
 #define PM_RUNTIME_RESUME_WAIT_MIN_US  5000
-
-//#ifdef OPLUS_BUG_COMPATIBILITY
-#define WCD_USBSS_OVP_CONFIG_4P2    1
-//endif /* OPLUS_BUG_COMPATIBILITY */
 
 enum {
 	WCD_USBSS_AUDIO_MANUAL,
@@ -121,42 +112,6 @@ static struct kobj_attribute wcd_usbss_surge_period_attribute =
 
 static struct kobj_attribute wcd_usbss_standby_enable_attribute =
 	__ATTR(standby_mode, 0220, NULL, wcd_usbss_standby_store);
-
-//#ifdef OPLUS_ARCH_EXTENDS
-#define COMMAND_LINE_UART_ENABLE "console=ttyMSM0,115200n8"
-#define COMMAND_LINE_FTM_MODE "oplus_ftm_mode=factory2"
-
-static bool wcd_usbss_is_standby_support(void)
-{
-	struct device_node * of_chosen = NULL;
-	char *bootargs = NULL;
-
-	of_chosen = of_find_node_by_path("/chosen");
-	if (of_chosen) {
-		bootargs = (char *)of_get_property(of_chosen, "bootargs", NULL);
-		if (!bootargs) {
-			pr_err("%s: failed to get bootargs\n", __func__);
-			return true;
-		}
-	} else {
-		pr_err("%s: failed to get /chosen \n", __func__);
-		return true;
-	}
-
-	if (strstr(bootargs, COMMAND_LINE_UART_ENABLE)) {
-		pr_info("%s: success to get %s in bootargs! uart enable\n", __func__, COMMAND_LINE_UART_ENABLE);
-		return false;
-	}
-
-	if (strstr(bootargs, COMMAND_LINE_FTM_MODE)) {
-		pr_info("%s: success to get %s in bootargs! ftm mode\n", __func__, COMMAND_LINE_FTM_MODE);
-		return false;
-	}
-
-	pr_info("%s: standby support\n", __func__);
-	return true;
-}
-//#endif /* OPLUS_ARCH_EXTENDS */
 
 static int acquire_runtime_env(struct wcd_usbss_ctxt *priv)
 {
@@ -718,37 +673,13 @@ static ssize_t wcd_usbss_standby_store(struct kobject *kobj,
 static int wcd_usbss_surge_kthread_fn(void *p)
 {
 	while (!kthread_should_stop()) {
-#if 0 //OPLUS_BUG_COMPATIBILITY
 		if (acquire_runtime_env(wcd_usbss_ctxt_) >= 0) {
-
 			if (wcd_usbss_ctxt_->surge_enable &&
 					wcd_usbss_is_in_reset_state())
 				wcd_usbss_reset_routine();
 
 			release_runtime_env(wcd_usbss_ctxt_);
 		}
-#else /* OPLUS_BUG_COMPATIBILITY */
-		if (wcd_usbss_ctxt_->cable_status &&
-			wcd_usbss_ctxt_->surge_enable &&
-			!wcd_usbss_ctxt_->suspended &&
-			(acquire_runtime_env(wcd_usbss_ctxt_) >= 0)) {
-			if (wcd_usbss_is_in_reset_state()) {
-				/* Checking whether the surge occurs */
-				if (wcd_usbss_ctxt_->check_surge_workqueue) {
-					cancel_delayed_work_sync(&wcd_usbss_ctxt_->check_surge_delaywork);
-				}
-				wcd_usbss_reset_routine();
-#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_FEEDBACK)
-				if (!(wcd_usbss_ctxt_->cable_status & (BIT(WCD_USBSS_USB) | BIT(WCD_USBSS_CHARGER)))) {
-					mm_fb_audio_kevent_named(OPLUS_AUDIO_EVENTID_HEADSET_DET, MM_FB_KEY_RATELIMIT_5MIN, \
-					"payload@@negative surge occurs, cable_status = %d", wcd_usbss_ctxt_->cable_status);
-				}
-#endif /*CONFIG_OPLUS_FEATURE_MM_FEEDBACK*/
-			}
-
-			release_runtime_env(wcd_usbss_ctxt_);
-		}
-#endif /* OPLUS_BUG_COMPATIBILITY */
 
 		msleep_interruptible(wcd_usbss_ctxt_->surge_timer_period_ms);
 	}
@@ -789,34 +720,6 @@ static void wcd_usbss_disable_surge_kthread(void)
 	kthread_stop(wcd_usbss_ctxt_->surge_thread);
 	wcd_usbss_ctxt_->surge_thread = NULL;
 }
-
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Checking whether the surge occurs */
-static void wcd_usbss_check_surge_work_fn(struct work_struct *work)
-{
-	struct wcd_usbss_ctxt *priv =
-		container_of(work, struct wcd_usbss_ctxt, check_surge_delaywork.work);
-
-	if (!priv) {
-		pr_err("%s: wcd usbss container invalid\n", __func__);
-		return;
-	}
-
-	if (priv->cable_status) {
-		if (acquire_runtime_env(wcd_usbss_ctxt_) >= 0) {
-			if(wcd_usbss_is_in_reset_state()) {
-				pr_err("%s: the surge event occurs, reset usbss\n", __func__);
-				wcd_usbss_reset_routine();
-#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_FEEDBACK)
-				mm_fb_audio_kevent_named(OPLUS_AUDIO_EVENTID_HEADSET_DET, MM_FB_KEY_RATELIMIT_5MIN, \
-					"payload@@usbss surge occurs, cable_status = %d", priv->cable_status);
-#endif /*CONFIG_OPLUS_FEATURE_MM_FEEDBACK*/
-			}
-			release_runtime_env(wcd_usbss_ctxt_);
-		}
-	}
-}
-//#endif /* OPLUS_ARCH_EXTENDS */
 
 static int wcd_usbss_sysfs_init(struct wcd_usbss_ctxt *priv)
 {
@@ -1255,12 +1158,7 @@ int wcd_usbss_switch_update(enum wcd_usbss_cable_types ctype,
 	if (!wcd_usbss_ctxt_->regmap)
 		return -EINVAL;
 
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Checking whether the surge occurs */
-	if (wcd_usbss_ctxt_->check_surge_workqueue) {
-		cancel_delayed_work_sync(&wcd_usbss_ctxt_->check_surge_delaywork);
-	}
-//#endif /* OPLUS_ARCH_EXTENDS */
+
 
 	mutex_lock(&wcd_usbss_ctxt_->switch_update_lock);
 
@@ -1517,14 +1415,7 @@ int wcd_usbss_switch_update(enum wcd_usbss_cable_types ctype,
 			wcd_usbss_ctxt_->wcd_standby_status = WCD_USBSS_AUDIO_MODE_SET;
 			dev_dbg(wcd_usbss_ctxt_->dev, "wcd state transition to %s complete\n",
 					status_to_str(wcd_usbss_ctxt_->wcd_standby_status));
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Checking whether the surge occurs */
-			if (wcd_usbss_ctxt_->check_surge_workqueue) {
-				dev_dbg(wcd_usbss_ctxt_->dev, "%s: queueing check_surge_workqueue\n",
-					__func__);
-				queue_delayed_work(wcd_usbss_ctxt_->check_surge_workqueue, &wcd_usbss_ctxt_->check_surge_delaywork, msecs_to_jiffies(200));
-			}
-//#endif /* OPLUS_ARCH_EXTENDS */
+
 		}
 	}
 
@@ -1776,13 +1667,7 @@ static irqreturn_t wcd_usbss_sdam_notifier_handler(int irq, void *data)
 	size_t len = 0;
 	int rc = 0;
 
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Add for avoiding ADSP notify wcd to switch to standy mode in the ftm mode */
-	if (!priv->is_standby_support) {
-		dev_info(priv->dev, "%s: standby mode is not supported, force return\n", __func__);
-		return 0;
-	}
-//#endif /* OPLUS_ARCH_EXTENDS */
+
 
 	buf = nvmem_cell_read(priv->nvmem_cell, &len);
 	if (IS_ERR(buf)) {
@@ -1861,15 +1746,7 @@ static int wcd_usbss_sdam_registration(struct wcd_usbss_ctxt *priv)
 	priv->sdam_handler = false;
 #endif /*CONFIG_OPLUS_FEATURE_MM_FEEDBACK*/
 	priv->wcd_standby_status = WCD_USBSS_USB_MODE_SET;
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Add for avoiding wcd switch to standy mode */
-	priv->is_standby_support = wcd_usbss_is_standby_support();
-	dev_dbg(priv->dev, "%s: is_standby_support: %d\n", __func__, priv->is_standby_support);
-	if (!priv->is_standby_support) {
-		dev_info(priv->dev, "%s: is_standby_support %d, standby disabled\n", __func__, priv->is_standby_support);
-		return -EINVAL;
-	}
-//#endif /* OPLUS_ARCH_EXTENDS */
+
 	priv->nvmem_cell = devm_nvmem_cell_get(priv->dev, "usb_mode");
 	if (IS_ERR(priv->nvmem_cell)) {
 		rc = PTR_ERR(priv->nvmem_cell);
@@ -1902,9 +1779,6 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 	struct device *dev = &i2c->dev;
 	int rc = 0, i;
 	unsigned int ver = 0;
-//#ifdef OPLUS_BUG_COMPATIBILITY
-	unsigned int ovp_config = 0;
-//#endif /* OPLUS_BUG_COMPATIBILITY */
 
 	priv = devm_kzalloc(&i2c->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -1979,35 +1853,14 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 		 * This is needed for USB compliance requirement (related to
 		 * impedance) on SBUx
 		 */
-#ifndef OPLUS_USB_SBU_COMPLIANCE
-/* Delete for type-c Certification */
 		regmap_update_bits(priv->regmap, WCD_USBSS_MG1_BIAS, 0x01, 0x00);
 		regmap_update_bits(priv->regmap, WCD_USBSS_MG2_BIAS, 0x01, 0x00);
-#endif /* OPLUS_USB_SBU_COMPLIANCE */
 	}
 
 	/* OVP-Fuse settings recommended from HW */
-#if 0 /* OPLUS_BUG_COMPATIBILITY */
 	regmap_update_bits(priv->regmap, WCD_USBSS_FSM_OVERRIDE, 0x77, 0x77);
 	regmap_update_bits(priv->regmap, WCD_USBSS_DP_EN, 0x0E, 0x08);
 	regmap_update_bits(priv->regmap, WCD_USBSS_DN_EN, 0x0E, 0x08);
-#else /* OPLUS_BUG_COMPATIBILITY */
-	device_property_read_u32(priv->dev, "oplus,wcd_usbss_ovp_config", &ovp_config);
-	dev_info(priv->dev, "wcd_usbss ovp config is %u", ovp_config);
-	if (ovp_config == WCD_USBSS_OVP_CONFIG_4P2) {
-		/*
-		 * Increase the ovp voltage to 4.2v to solve the problem of intermittent
-		 * charging after plugging and unplugging type-c in svooc charging scenario
-		 */
-		regmap_update_bits(priv->regmap, WCD_USBSS_FSM_OVERRIDE, 0x7F, 0x7F);
-		regmap_update_bits(priv->regmap, WCD_USBSS_DP_EN, 0x0E, 0x0C);
-		regmap_update_bits(priv->regmap, WCD_USBSS_DN_EN, 0x0E, 0x0C);
-	} else {
-		regmap_update_bits(priv->regmap, WCD_USBSS_FSM_OVERRIDE, 0x77, 0x77);
-		regmap_update_bits(priv->regmap, WCD_USBSS_DP_EN, 0x0E, 0x08);
-		regmap_update_bits(priv->regmap, WCD_USBSS_DN_EN, 0x0E, 0x08);
-	}
-#endif /* OPLUS_BUG_COMPATIBILITY */
 
 
 	/* Display common mode and OVP 4V updates */
@@ -2041,13 +1894,7 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 	rc = wcd_usbss_sdam_registration(priv);
 	if (rc == 0) {
 		priv->standby_enable = true;
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Fix for WCD restart is not in standby mode */
-		wcd_usbss_sdam_notifier_handler(0, priv);
-		dev_info(priv->dev, "call the sdam irq callback on probe()\n");
-//#endif /* OPLUS_ARCH_EXTENDS */
-	}
-	else
+	} else
 		dev_info(priv->dev, "wcd standby feature not enabled\n");
 
 	mux_desc.drvdata = priv;
@@ -2074,21 +1921,6 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 		wcd_usbss_enable_surge_kthread();
 	}
 
-//#ifdef OPLUS_ARCH_EXTENDS
-	/* Fix for WCD9395 USB1.1 camera device detection fail */
-	regmap_write(priv->regmap, WCD_USBSS_DP_BIAS, 0xCF);
-	regmap_write(priv->regmap, WCD_USBSS_DN_BIAS, 0xCF);
-//#endif /* OPLUS_ARCH_EXTENDS */
-
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Checking whether the surge occurs */
-	priv->check_surge_workqueue = create_singlethread_workqueue("wcd_usbss_check_surge_work_fn");
-	if (!priv->check_surge_workqueue) {
-		dev_err(priv->dev, "Failed to create_singlethread_workqueue\n");
-		goto err_data;
-	}
-	INIT_DELAYED_WORK(&priv->check_surge_delaywork, wcd_usbss_check_surge_work_fn);
-//#endif /* OPLUS_ARCH_EXTENDS */
 
 	release_runtime_env(wcd_usbss_ctxt_);
 	dev_info(priv->dev, "Probe completed!\n");
@@ -2136,12 +1968,7 @@ static void wcd_usbss_remove(struct i2c_client *i2c)
 	dev_set_drvdata(&i2c->dev, NULL);
 	wcd_usbss_ctxt_ = NULL;
 
-//#ifdef OPLUS_ARCH_EXTENDS
-/* Checking whether the surge occurs */
-	if (priv->check_surge_workqueue) {
-		cancel_delayed_work_sync(&priv->check_surge_delaywork);
-	}
-//#endif /* OPLUS_ARCH_EXTENDS */
+
 }
 
 #ifdef CONFIG_PM_SLEEP
