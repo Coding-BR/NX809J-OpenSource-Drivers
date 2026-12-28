@@ -2,11 +2,13 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qmp_dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O módulo mapeia portas e funções do microfone digital SDCA. A comparação reproduziu 55/55 CRCs, 32/32 funções e 4/4 exportações. As seções e relocações normalizadas coincidem. As seções de dados anônimos foram comparadas por intervalos mapeados e relocações.
 
-Teste no computador: `PASS: 6 simulated QMP port mapping checks`. A assinatura PKCS#7 Coding-BR foi verificada localmente. Os CRCs vieram da tabela diagnóstica. O prefixo de release de vermagic difere. A aceitação pelo kernel e o funcionamento físico permanecem sem teste. Nada foi instalado ou carregado.
+Teste no computador: `PASS: 6 simulated QMP port mapping checks`. A assinatura PKCS#7 Coding-BR foi verificada localmente. Os CRCs vieram da tabela diagnóstica. O prefixo de release de vermagic difere. A aceitação pelo kernel e o funcionamento físico permanecem sem teste. O estado acima corresponde à etapa offline anterior ao ensaio.
 
 [Fontes](../references/nx809j-qmp/SOURCE.md) · [Código](../drivers/qmp_dlkm/) · [Auditoria](../validation/qmp_dlkm-candidate.json) · [Funções](../validation/qmp_dlkm-function-comparison.json) · [Seções](../validation/qmp_dlkm-runtime-comparison.json) · [Teste](../validation/qmp_dlkm-host-test.txt) · [Certificado](../certificates/coding-br-qmp_dlkm.pem).
 
@@ -14,6 +16,6 @@ Teste no computador: `PASS: 6 simulated QMP port mapping checks`. A assinatura P
 
 **Offline candidate.** The module maps SDCA digital microphone ports and functions. Comparison reproduced 55/55 CRCs, 32/32 functions and 4/4 exports. Normalized sections and relocations match. Anonymous data sections were compared using mapped ranges and relocations.
 
-Host test: `PASS: 6 simulated QMP port mapping checks`. The Coding-BR PKCS#7 signature was verified locally. CRCs came from the diagnostic table. The vermagic release prefix differs. Kernel acceptance and physical behavior remain untested. Nothing was installed or loaded.
+Host test: `PASS: 6 simulated QMP port mapping checks`. The Coding-BR PKCS#7 signature was verified locally. CRCs came from the diagnostic table. The vermagic release prefix differs. Kernel acceptance and physical behavior remain untested. The offline assessment predates the device trial.
 
 [Sources](../references/nx809j-qmp/SOURCE.md) · [Code](../drivers/qmp_dlkm/) · [Audit](../validation/qmp_dlkm-candidate.json) · [Functions](../validation/qmp_dlkm-function-comparison.json) · [Sections](../validation/qmp_dlkm-runtime-comparison.json) · [Test](../validation/qmp_dlkm-host-test.txt) · [Certificate](../certificates/coding-br-qmp_dlkm.pem).
