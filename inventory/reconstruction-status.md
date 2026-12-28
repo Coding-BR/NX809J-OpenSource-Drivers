@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:52:16+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:56:01+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 177 |
-| 🟡 Comparação offline aprovada / offline match | 26 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 178 |
+| 🟡 Comparação offline aprovada / offline match | 25 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -153,7 +153,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `panel_event_notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pci-msm-drv.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/pci-msm-drv-candidate.json) |
 | `pcie-pdc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `pdr_interface.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pdr-interface-candidate.json) |
+| `pdr_interface.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `phy-generic.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `phy-msm-m31-eusb2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/phy-msm-m31-eusb2-candidate.json) |
 | `phy-msm-ssusb-qmp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-msm-ssusb-qmp-candidate.json) |

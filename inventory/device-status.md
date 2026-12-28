@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:52:16+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:56:01+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 177 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 125 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 178 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 124 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -203,7 +203,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:52:16+00:00` · Kernel `6.12.23-android
 | [panel_event_notifier](../drivers/panel_event_notifier/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/panel-event-notifier-device-trial.md) |
 | `pci-msm-drv` | 🔵 Original · ativo / live | — |
 | [pcie-pdc](../docs/pcie-pdc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pcie-pdc-device-trial.md) |
-| `pdr_interface` | 🔵 Original · ativo / live | — |
+| [pdr_interface](../docs/pdr-interface-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pdr-interface-device-trial.md) |
 | [phy-generic](../docs/phy-generic-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-generic-device-trial.md) |
 | `phy-msm-m31-eusb2` | 🔵 Original · ativo / live | — |
 | `phy-msm-ssusb-qmp` | 🔵 Original · ativo / live | — |

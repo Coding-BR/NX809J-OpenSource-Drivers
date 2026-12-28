@@ -189,7 +189,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_lpm` | 🟠 Offline, 86/86 funções / functions, 73/73 CRCs, 0 exportações / exports, ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Auditoria / Audit](qcom-lpm-reconstruction.md) |
 
-| `pdr_interface` | 🟠 Offline, 14/14 funções / functions, 46/46 CRCs, 4/4 exportações / exports | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Auditoria / Audit](pdr-interface-reconstruction.md) |
+| `pdr_interface` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Ensaio](pdr-interface-device-trial.md) · [Auditoria](pdr-interface-reconstruction.md) |
 
 | `rmnet_core` | 🟠 Offline, 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Auditoria / Audit](rmnet-core-reconstruction.md) |
 

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](pdr-interface-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo acompanha serviços de domínio de proteção e encaminha notificações por QMI. As 14 funções, 46 CRCs de importação, 4 exportações, dependências e seções e relocações verificadas coincidem com o original. A entrada da tabela de bugs também coincide, ignorando números de linha. Cinco verificações simuladas do registro de listeners passaram. A assinatura PKCS#7 local Coding-BR foi verificada.

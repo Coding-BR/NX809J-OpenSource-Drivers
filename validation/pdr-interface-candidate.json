@@ -3,8 +3,8 @@
   "candidate_build_id": "937a7b5b1030f19eb0456d22a30bade65b0b4456",
   "candidate_depends": "qcom_pdr_msg,qmi_helpers,rproc_qcom_common",
   "candidate_functions": 14,
-  "candidate_payload_sha256": "e1837be04f39f6f2e3477beaebf2505cdf453d0d84b85d19fef95faef53d1559",
-  "candidate_signed_sha256": "4e5c558ee8196526d01add46a00a8316abd95fbcfce9e7ccdf4674f445c66a23",
+  "candidate_payload_sha256": "f94fa4d2db236af6d9bf5a8393135e68b8c9214ff77207e53ad5f94e5181367c",
+  "candidate_signed_sha256": "aafc363bb47fab6ac84f524e5db2ae5027dcd53fbf2c305cdfb9386853c22c14",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -83,6 +83,13 @@
     "pdr_restart_pd"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "pdr-interface-unstripped-candidate.json",
+    "original_signed_sha256": "4e5c558ee8196526d01add46a00a8316abd95fbcfce9e7ccdf4674f445c66a23",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "85a2bda3abb2309d72116193115a0075d968dab2",
