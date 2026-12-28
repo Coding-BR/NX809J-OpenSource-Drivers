@@ -37,9 +37,12 @@ build "$OUT/module" "$OUT/diagnostic.symvers" \
  modules > "$OUT/build.log" 2>&1
 CANDIDATE="$OUT/module/msm_show_resume_irq.ko"
 "$TEST_PYTHON" "$ROOT/tools/test_msm_show_resume_irq.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/test_msm_show_resume_irq_lifecycle.py" --candidate "$CANDIDATE" > "$OUT/lifecycle.json"
 for tool in compare_all_function_symbols compare_module_versions compare_module_runtime; do
  rc=0
  "$TEST_PYTHON" "$ROOT/tools/$tool.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/$tool.json" || rc=$?
  [[ "$rc" -le 1 ]] || exit "$rc"
 done
+"$TEST_PYTHON" "$ROOT/tools/audit_msm_show_resume_irq.py" --stock "$STOCK" \
+ --candidate "$CANDIDATE" --report-dir "$OUT" > "$OUT/trial.json"
 echo "Offline review: $OUT"

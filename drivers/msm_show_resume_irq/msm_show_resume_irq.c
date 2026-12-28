@@ -261,20 +261,22 @@ static int msm_show_resume_probe(struct platform_device *pdev)
 	unfreeze_dev = device_create(&unfreeze_class, NULL, 0, NULL, "unfreezer");
 	if (IS_ERR(unfreeze_dev)) {
 		ret = PTR_ERR(unfreeze_dev);
+		unfreeze_dev = NULL;
 		goto err_class;
 	}
-	ret = sysfs_create_group(&unfreeze_dev->kobj, &unfreeze_group);
-	if (ret)
-		goto err_device;
+	/* Publish sysfs only after its workqueue is ready. */
 	unfreeze_queue = alloc_workqueue("send_unfreeze_event", __WQ_LEGACY | WQ_MEM_RECLAIM, 1);
 	if (!unfreeze_queue) {
 		ret = -ENOMEM;
-		goto err_group;
+		goto err_device;
 	}
+	ret = sysfs_create_group(&unfreeze_dev->kobj, &unfreeze_group);
+	if (ret)
+		goto err_queue;
 	base = of_iomap(pdev->dev.of_node, 0);
 	if (!base) {
 		ret = -ENXIO;
-		goto err_queue;
+		goto err_group;
 	}
 
 	ret = register_trace_android_vh_do_send_sig_info(signal_catch_for_freeze, NULL);
@@ -316,13 +318,14 @@ err_signal:
 err_map:
 	iounmap(base);
 	base = NULL;
+err_group:
+	sysfs_remove_group(&unfreeze_dev->kobj, &unfreeze_group);
 err_queue:
 	destroy_workqueue(unfreeze_queue);
 	unfreeze_queue = NULL;
-err_group:
-	sysfs_remove_group(&unfreeze_dev->kobj, &unfreeze_group);
 err_device:
-	device_unregister(unfreeze_dev);
+	/* This private class owns exactly one device with dev_t 0. */
+	device_destroy(&unfreeze_class, 0);
 	unfreeze_dev = NULL;
 err_class:
 	class_unregister(&unfreeze_class);
@@ -342,7 +345,8 @@ static void msm_show_resume_remove(struct platform_device *pdev)
 	sysfs_remove_group(&unfreeze_dev->kobj, &unfreeze_group);
 	destroy_workqueue(unfreeze_queue);
 	unfreeze_queue = NULL;
-	device_unregister(unfreeze_dev);
+	/* This private class owns exactly one device with dev_t 0. */
+	device_destroy(&unfreeze_class, 0);
 	unfreeze_dev = NULL;
 	class_unregister(&unfreeze_class);
 	iounmap(base);

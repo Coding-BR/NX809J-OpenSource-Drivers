@@ -1,6 +1,6 @@
 {
   "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
-  "candidate_sha256": "77bfed339d34001f4e5bd2efdb5866bf86820d87957e5d2ab1b6344093eb389e",
+  "candidate_sha256": "884cb0c4d41214eabe196893983308ed3760d632418741de5f4a3a731db3e413",
   "imports": {
     "stock_count": 41,
     "candidate_count": 47,
@@ -25,6 +25,7 @@
       "class_register",
       "class_unregister",
       "device_create",
+      "device_destroy",
       "iounmap",
       "kfree",
       "kmalloc_caches",
@@ -46,12 +47,9 @@
       "tracepoint_probe_unregister",
       "unregister_syscore_ops"
     ],
-    "stock_only": [
-      "device_destroy"
-    ],
+    "stock_only": [],
     "candidate_only": [
       "destroy_workqueue",
-      "device_unregister",
       "synchronize_rcu",
       "synchronize_srcu",
       "sysfs_emit",

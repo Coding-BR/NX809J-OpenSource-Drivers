@@ -539,7 +539,7 @@
 
 **Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-legacy-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
 
-**IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados. A candidata permanece parcial e não foi instalada.
+**IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados e 12 casos de ciclo de vida. Os 41 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
 **Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais e 13/13 prefixos KCFI emitidos coincidem. A candidata permanece parcial e não foi instalada.
 
@@ -1119,7 +1119,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-legacy-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
 
-**Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios. The candidate remains partial and was not installed.
+**Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios and 12 lifecycle cases. All 41 stock CRCs match. The candidate remains partial and was not installed.
 
 **Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs and 13/13 emitted KCFI prefixes match. The candidate remains partial and was not installed.
 

@@ -22,3 +22,9 @@ The following files come from `kernel_platform/common/` in the local NX809J Andr
 ## Additional reference / Referência adicional
 
 [Linux v6.12 legacy freezer](https://github.com/torvalds/linux/blob/v6.12/kernel/cgroup/legacy_freezer.c), tag `v6.12`, Git blob `074653f964c1d058f1dcc60dc395d77272a5ad04`, SHA-256 `373aed1343b96f57eb739b98e1ecf35d0f6847b546956c07b60d3bedb77bfab4`, LGPL-2.1 per header. Reviewed at `/tmp/nx-linux-v612-legacy-freezer.c`; the candidate uses the local kernel layout.
+
+## Lifecycle references reviewed / Referências de ciclo de vida consultadas
+
+- [Linux v6.12 tracepoint header](https://github.com/torvalds/linux/blob/v6.12/include/linux/tracepoint.h), GPL-2.0-only, Git blob `93a9f3070b481a7f30535d8f9eb5cb5f8f0ba88b006`, SHA-256 `3fd991d4107e3cc5d1d78c63572ba82b44fb553790cb6fa7540068693093a515`. Reviewed at `/tmp/nx-v612-tracepoint.h` for unregister synchronization.
+- [Linux v6.12 device core](https://github.com/torvalds/linux/blob/v6.12/drivers/base/core.c), GPL-2.0, Git blob `048ff98dbdfd846ae67729e46d7acc9cde546a70`, SHA-256 `b1e60062e15fb552d4a65f59280c8adf872d9dfa1cbee2a6967bc7b7f2e0f762`. Reviewed at `/tmp/nx-v612-core.c` for class device destruction.
+- [Kernel tracepoint documentation](https://docs.kernel.org/6.12/trace/tracepoints.html), v6.12 source [tracepoints.rst](https://github.com/torvalds/linux/blob/v6.12/Documentation/trace/tracepoints.rst), Git blob `decabcc77b567c9af7f0eace310f9efa57b063ca`, SHA-256 `c6fa34ffd134a232ed763b4daa2df004c67684425491a99d6fd8c1dc3dee911b`. Documentation reviewed at `/tmp/nx-v612-tracepoints.rst`; no file-level license header. No upstream files were copied into the candidate.
