@@ -19,10 +19,12 @@
   "provider_probe_total": 4,
   "runtime_sections_match": true,
   "shared_firmware_layout_verified": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_functions": 4,
   "stock_sha256": "8a3da4e66f3990750b707fa87a5a092c4a5b79a00eb81169e028dc483b3d833e",
   "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
   "version_entries": 16,
-  "versions_match": true
+  "versions_match": true,
+  "offline_scope": "All four function bytes, normalized runtime sections and relocations, 16 import versions, and four locally compared SMEM CRCs match. Remote firmware contract remains unverified.",
+  "offline_verification": "validation/smp2p-sleepstate-offline-verification.json"
 }
