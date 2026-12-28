@@ -10,9 +10,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 65 |
+| 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 8 |
+| 🟠 Build exploratório divergente / exploratory build differs | 7 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
 | ⚪ Sem pista neste índice / no lead in this index | 11 |
@@ -197,7 +197,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_pdr_msg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
 | `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `qcom_q6v5_pas.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_q6v5_pas.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/q6v5-pas-candidate.json) |
 | `qcom_ramdump.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-ramdump-candidate.json) |
 | `qcom_sdei.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-sdei-candidate.json) |
 | `qcom_smd.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

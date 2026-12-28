@@ -284,3 +284,6 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Pesquisa OnePlus / OnePlus research.** Bateria 10/127, Q6V5 9/22 e I3C 17/74 funções coincidentes. / Battery, Q6V5 and I3C matched 10/127, 9/22 and 17/74 functions. [Fontes e ensaios / Sources and trials](../references/nx809j-oneplus-source-review/SOURCE.md).
 
 **Repetidor eUSB2 / eUSB2 repeater.** A base OnePlus coincidiu em 6/19 funções e 24/44 CRCs. O original inclui uma estrutura adicional de ajuste Nubia. / The OnePlus base matched 6/19 functions and 24/44 CRCs. Stock includes an additional Nubia tuning framework. [Fontes / Sources](../references/nx809j-oneplus-source-review/SOURCE.md).
+
+
+**Q6V5 PAS.** 36/36 funções / functions, 142/142 CRCs, 1/1 exportação / export. Revisão de três tipos externos pendente / Three external types remain under review. Nada foi instalado / Nothing was installed. [Fontes / Sources](../references/nx809j-q6v5-pas/SOURCE.md) · [Código / Code](../drivers/q6v5-pas-reconstructed/) · [Auditoria / Audit](q6v5-pas-reconstruction.md).
