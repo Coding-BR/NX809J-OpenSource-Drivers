@@ -255,7 +255,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 | `ipclite_test` | 🟡 Offline, layout normalizado / normalized, 24/24 funções / functions, 45/45 CRCs | [Fontes / Sources](../references/nx809j-ipclite-test/SOURCE.md) · [Código / Code](../drivers/ipclite-test/) | [Auditoria / Audit](ipclite-test-reconstruction.md) |
 
-| `ipclite` | 🟡 Offline, 56/56 funções / functions, 50/50 CRCs, 22/22 exportações / exports | [Fontes / Sources](../references/nx809j-ipclite/SOURCE.md) · [Código / Code](../drivers/ipclite/) | [Auditoria / Audit](ipclite-reconstruction.md) |
+| `ipclite` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-ipclite/SOURCE.md) · [Código / Code](../drivers/ipclite/) | [Ensaio](ipclite-device-trial.md) · [Auditoria](ipclite-reconstruction.md) |
 
 | `spss_utils` | 🟡 Offline, 16/16 funções / functions, 52/52 CRCs | [Fontes / Sources](../references/nx809j-spss-utils/SOURCE.md) · [Código / Code](../drivers/spss-utils/) | [Auditoria / Audit](spss-utils-reconstruction.md) |
 
