@@ -1056,3 +1056,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **CoreSight TPDM offline.** 50/50 funções / functions, 41/41 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/coresight-tpdm-reconstruction.md).
 
 **zsmalloc offline.** 30/30 funções / functions, 46/46 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/zsmalloc-reconstruction.md).
+
+**USB cdev offline.** usb_f_cdev: 45/45 funções / functions, 75/75 CRCs. [Auditoria / Audit](docs/usb-f-cdev-reconstruction.md).

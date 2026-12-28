@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
-| 🟡 Comparação offline aprovada / offline match | 63 |
+| 🟡 Comparação offline aprovada / offline match | 64 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 33 |
-| ⚪ Sem pista neste índice / no lead in this index | 18 |
+| ⚪ Sem pista neste índice / no lead in this index | 17 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -293,7 +293,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `tz_log_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/tz-log-dlkm-candidate.json) |
 | `ucsi_qti_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ucsi-qti-glink-candidate.json) |
 | `usb_f_ccid.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
-| `usb_f_cdev.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `usb_f_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/usb-f-cdev-candidate.json) |
 | `usb_f_gsi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `usb_f_qdss.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `wcd9378_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9378_dlkm-candidate.json) |
