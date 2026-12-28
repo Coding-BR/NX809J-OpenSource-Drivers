@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "444c28618bc9e5809259b32b4b360bcf05da24ec",
   "candidate_functions": 18,
-  "candidate_payload_sha256": "40ae1e07b2e187a032443f74d85888182e77dd97cb1a14a8d03864d20bc589cc",
-  "candidate_signed_sha256": "c8331f8a3de700870b4579ed8def865bd6d1886c2c6d65667d2e2ffc582b78f7",
+  "candidate_payload_sha256": "69b17192028eaf61ee6f7b55a933cec81dd4372066e288af4948b4579830a412",
+  "candidate_signed_sha256": "e692fd654d039d980a91bcf66d4d14213a685c01c62bdba1b8f3d317ef839ce3",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-audpkt_ion_dlkm-review",
   "candidate_versions": {
@@ -81,6 +81,13 @@
     "msm_audio_update_fd_list"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "audpkt_ion_dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "c8331f8a3de700870b4579ed8def865bd6d1886c2c6d65667d2e2ffc582b78f7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "48e67e9727add32fc8febed4600f86afe57b3a16",
