@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:16:45+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:18:25+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 66 |
-| 🟡 Comparação offline aprovada / offline match | 90 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 67 |
+| 🟡 Comparação offline aprovada / offline match | 89 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -107,7 +107,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ipclite_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `leds-qcom-flash.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qcom-flash-candidate.json) |
 | `leds-qcom-lpg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `leds-qpnp-vibrator-ldo.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qpnp-vibrator-ldo-candidate.json) |
+| `leds-qpnp-vibrator-ldo.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `ledtrig-pattern.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `llcc_heuristics.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lmh_stats.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

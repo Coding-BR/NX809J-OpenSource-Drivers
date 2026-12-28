@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "dcbfb92be135be6aef8500a7f2282bccb41e7e1f",
   "candidate_functions": 13,
-  "candidate_payload_sha256": "7b661f7035acadb126b137068f5e2c8ff905bc7ad96f05eb8121b41bc94cc45b",
-  "candidate_signed_sha256": "9569feca16ff685dc0e80fe102285549de09e72f8c25e3ba24f4ba2ca92ac19d",
+  "candidate_payload_sha256": "aae9d71d16204b6bb29c7ab7c543b6433e11f20655dcb621955c5aa6c3ce7c3b",
+  "candidate_signed_sha256": "373569ccfa1bfe85cf577bdbe4d220350372996724ae8066b73ccd5d937e808e",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -63,6 +63,13 @@
     "vib_overdrive_timer"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "leds-qpnp-vibrator-ldo-unstripped-candidate.json",
+    "original_signed_sha256": "9569feca16ff685dc0e80fe102285549de09e72f8c25e3ba24f4ba2ca92ac19d",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "8fb4a3259f1583dabe5e3ee74e6e05e789abab01",
