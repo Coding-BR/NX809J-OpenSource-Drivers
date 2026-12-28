@@ -10,7 +10,7 @@ from elftools.elf.elffile import ELFFile
 from test_st54jese_ioctl_emulation import COMMANDS
 
 EXPECTED = {
-    "off_file_private_data": 0x20, "off_spi_device_dev": 0,
+    "off_inode_i_rdev": 0x4c, "off_file_private_data": 0x20, "off_spi_device_dev": 0,
     "off_spi_device_mode": 0x3b0, "off_spi_device_bits_per_word": 0x3ac,
     "off_spi_device_max_speed_hz": 0x398,
     **{"cmd_" + name: value for name, value in COMMANDS.items()
