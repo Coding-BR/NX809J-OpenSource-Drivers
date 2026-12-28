@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:37:33+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:41:15+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 151 |
-| 🟡 Comparação offline aprovada / offline match | 34 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 152 |
+| 🟡 Comparação offline aprovada / offline match | 33 |
 | 🟠 ABI pendente / ABI review | 70 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -252,7 +252,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rproc_qcom_common.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rproc-qcom-common-candidate.json) |
 | `sdca_registers_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `simple_amp_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `slc_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/slc-mpam-candidate.json) |
+| `slc_mpam.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `slc_perfmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/slc-perfmon-candidate.json) |
 | `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `slimbus.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/slimbus-candidate.json) |

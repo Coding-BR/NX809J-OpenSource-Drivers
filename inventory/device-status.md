@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:37:33+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:41:15+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 151 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 151 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 152 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 150 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -302,7 +302,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:37:33+00:00` · Kernel `6.12.23-android
 | `rproc_qcom_common` | 🔵 Original · ativo / live | — |
 | [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
 | [simple_amp_dlkm](../docs/simple-amp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/simple_amp_dlkm-device-trial.md) |
-| `slc_mpam` | 🔵 Original · ativo / live | — |
+| [slc_mpam](../docs/slc-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-mpam-device-trial.md) |
 | `slc_perfmon` | 🔵 Original · ativo / live | — |
 | `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |
 | `slimbus` | 🔵 Original · ativo / live | — |

@@ -1,0 +1,74 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 13,
+  "candidate_imports": 35,
+  "candidate_sha256": "e0fcd0adcf632dca697c456d90d20672b4b83410756722772b77c27d6ec22dc6",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {},
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "mpam_msc": {
+      "sha256": "f6baad459b692c81cfb6492989e9f5bb3477dc3d897a50654acc30c5c899a8d0",
+      "symbols": {
+        "msc_system_get_device_capability": "0x883549b2",
+        "msc_system_get_mpam_version": "0xd2fc5b24",
+        "msc_system_get_partition": "0x883549b2",
+        "msc_system_mon_config": "0x883549b2",
+        "msc_system_mon_read_all": "0x883549b2",
+        "msc_system_mon_stats_read": "0x883549b2",
+        "msc_system_set_partition": "0x883549b2",
+        "qcom_msc_lookup": "0x0e355d13"
+      }
+    },
+    "platform_mpam": {
+      "sha256": "f38bc2cabb8c996bf9e467a71c9503d11c9aa53ba095c1a274ea630728fb1372",
+      "symbols": {
+        "platform_mpam_get_root_group": "0x2cd6a839"
+      }
+    }
+  },
+  "signed": false,
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mpam/slc_mpam.c",
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "stock_exports": 0,
+  "stock_functions": 13,
+  "stock_imports": 35,
+  "stock_sha256": "78551609991dbb505b844982ecc9b97d7e185f574990e77edc48d9daf8116629",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
