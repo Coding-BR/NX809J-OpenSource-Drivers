@@ -92,6 +92,22 @@ def main():
     for item in read_json(REF / "oneplus-sm8850-recovery/sources.json"):
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
+    offline_reviews = {
+        "ipanetm": ("abi_review", "ipanetm-offline-review.json",
+            read_json(REF / "nx809j-ipanetm/sources.json")[0]["source_url"]),
+        "debugcc_alor": ("abi_review", "debugcc-alor-offline-review.json",
+            read_json(REF / "nx809j-debugcc-alor/sources.json")[0]["source_url"]),
+        "qcom_sdei": ("abi_review", "qcom-sdei-offline-review.json",
+            read_json(REF / "nx809j-qcom-sdei/sources.json")[0]["source_url"]),
+        "zte_reboot_ext": ("trial_partial", "zte-reboot-ext-offline-review.json",
+            "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/zte-drivers/zte_reboot_ext/zte_reboot_ext.c"),
+        "gpio_keys_nubia": ("trial_partial", "gpio-keys-nubia-review-summary.json",
+            "https://github.com/torvalds/linux/blob/2c85ebc57b3e1817b6ce1a6b703928e113a90442/drivers/input/keyboard/gpio_keys.c"),
+        "spcom": ("abi_review", "spcom-qualcomm-offline-review.json",
+            read_json(REF / "nx809j-spcom-qualcomm/sources.json")[0]["source_url"]),
+        "msm_hw_fence": ("offline_match", "msm-hw-fence-offline-review.json",
+            "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/hw_fence"),
+    }
     rows = []
     for item in inventory:
         key = norm(item["file"])
@@ -150,6 +166,13 @@ def main():
         if key == "snd_usb_audio_qmi" and (VAL / "snd-usb-audio-qmi-core-trial.json").exists():
             source_lead = read_json(VAL / "snd-usb-audio-qmi-core-trial.json")["source_url"]
             trial = "built_partial"
+        if key in offline_reviews and state != "device_coding_br_live":
+            review_state, review_file, source_lead = offline_reviews[key]
+            review = read_json(VAL / review_file)
+            if review["stock_sha256"] != item["sha256"]:
+                raise ValueError(f"Stock identity mismatch for {key}")
+            state, evidence = review_state, (VAL / review_file).relative_to(ROOT).as_posix()
+            trial = "built_abi_review" if review_state != "trial_partial" else "built_partial"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
