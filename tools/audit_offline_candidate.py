@@ -55,12 +55,20 @@ def main():
     p.add_argument("--require-depends-match", action="store_true")
     p.add_argument("--abi-review-note", help="Record an unresolved external ABI declaration")
     p.add_argument("--export-abi-review-note", help="Record an unresolved export CRC difference")
+    p.add_argument("--layout-result", type=Path, help="Verified reordered-layout comparison")
     a = p.parse_args()
     payload = verify_signature(a.candidate, a.certificate)
     stock_sha, candidate_sha = sha(a.stock.read_bytes()), sha(a.candidate.read_bytes())
     runtime = json.loads(a.runtime_result.read_text())
     if (runtime["stock_sha256"], runtime["candidate_sha256"]) != (stock_sha, candidate_sha):
         raise ValueError("Runtime report refers to different artifacts")
+    layout_match = False
+    if a.layout_result:
+        layout = json.loads(a.layout_result.read_text())
+        if (layout["stock_sha256"], layout["candidate_sha256"]) != (stock_sha, candidate_sha):
+            raise ValueError("Layout report refers to different artifacts")
+        layout_match = bool(layout["match"] and layout["checks"] and
+                            all(layout["checks"].values()) and layout["unwind_functions"] > 0)
     old, new = versions(a.stock), versions(a.candidate)
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     old_export_map = {name: crc for crc, name in (line.split() for line in old_exports)}
@@ -74,6 +82,7 @@ def main():
                           and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated Bluetooth codec state checks",
         "PASS: 12 simulated Bluetooth SoundWire codec checks",
         "PASS: 8 simulated ADC channel table checks",
         "PASS: 13 simulated bandwidth conversion and mapping checks",
@@ -252,10 +261,12 @@ def main():
                 if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
     report = {
         "status": ("OFFLINE_SCOPED_MATCH" if scoped_exports else
-                   "OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
+                   "OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else
+                   "OFFLINE_LAYOUT_MATCH" if layout_match else
+                   "OFFLINE_RUNTIME_MATCH")
                   if old == new and (old_exports == new_exports or scoped_exports) and magic_flags_match and host_passed
                   and (depends_match or not a.require_depends_match)
-                  and runtime["object_normalized_match"] and len(matching) == len(sf) == len(cf)
+                  and (runtime["object_normalized_match"] or layout_match) and len(matching) == len(sf) == len(cf)
                   else "REVIEW_REQUIRED",
         "abi_review_note": a.abi_review_note,
         "export_abi_review_note": a.export_abi_review_note,
@@ -274,6 +285,7 @@ def main():
         "version_entries": len(old), "cms_verified": True,
         "strict_runtime_match": runtime["match"],
         "object_normalized_match": runtime["object_normalized_match"],
+        "layout_normalized_match": layout_match,
         "stock_functions": len(sf), "candidate_functions": len(cf),
         "matching_function_bytes": len(matching), "matching_functions": matching,
         "host_result": host_result, "host_passed": host_passed,

@@ -1078,3 +1078,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_reboot_ext parcial / partial.** 8/14 funções / functions, 32/32 CRCs. [Revisão / Review](docs/zte-reboot-ext-partial.md).
 
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
+
+**btfmcodec offline.** 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized layout. [Auditoria / Audit](docs/btfmcodec-reconstruction.md).

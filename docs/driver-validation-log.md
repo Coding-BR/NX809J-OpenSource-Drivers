@@ -237,6 +237,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
 
+| `btfmcodec` | 🟡 Offline, 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Auditoria / Audit](btfmcodec-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

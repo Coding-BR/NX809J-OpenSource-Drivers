@@ -34,7 +34,8 @@ def main():
         obj = read_json(path)
         if obj.get("status") == "REVIEW_REQUIRED" and obj.get("stock_sha256"):
             trial_reports[obj["stock_sha256"]] = path.relative_to(ROOT).as_posix()
-    priority = {"OFFLINE_RUNTIME_MATCH": 3, "OFFLINE_MATCH_ABI_REVIEW": 2, "OFFLINE_SCOPED_MATCH": 1}
+    priority = {"OFFLINE_RUNTIME_MATCH": 3, "OFFLINE_LAYOUT_MATCH": 3,
+                "OFFLINE_MATCH_ABI_REVIEW": 2, "OFFLINE_SCOPED_MATCH": 1}
     for path in sorted(VAL.glob("*candidate.json")):
         obj = read_json(path)
         sha, state = obj.get("stock_sha256"), obj.get("status")
@@ -120,6 +121,7 @@ def main():
         if item["sha256"] in audits:
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",
+                     "OFFLINE_LAYOUT_MATCH": "offline_match",
                      "OFFLINE_MATCH_ABI_REVIEW": "abi_review",
                      "OFFLINE_SCOPED_MATCH": "scoped_review"}[audit_state]
         if key in live:
