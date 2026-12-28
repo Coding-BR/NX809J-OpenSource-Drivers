@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](bcl-pmic5-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com ABI e hardware pendentes.** O módulo monitora limites de corrente e tensão da bateria pelo PMIC. A nova compilação coincidiu em 20/20 funções brutas, 39/39 CRCs de importação, metadados e comparação normalizada de seções e relocações. Três builds limpos produziram o mesmo SHA-256. A assinatura local anterior está registrada separadamente.
@@ -33,3 +35,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_bcl_pmic5.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, Python com pyelftools e Unicorn e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 kernel build files, pyelftools, Unicorn and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-bcl-pmic5-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

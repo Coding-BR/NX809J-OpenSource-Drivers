@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:16:28+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:18:41+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 203 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 204 |
 | 🟡 Comparação offline aprovada / offline match | 1 |
-| 🟠 ABI pendente / ABI review | 51 |
+| 🟠 ABI pendente / ABI review | 50 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
@@ -30,7 +30,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `awp1921.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/awp1921-trial.json) |
 | `bam_dma.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `bcl_pmic5.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bcl-pmic5-offline-review.json) |
+| `bcl_pmic5.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `bcl_soc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `boot_stats.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `bt_fm_swr.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

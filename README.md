@@ -533,6 +533,8 @@
 
 **bam_dma Coding-BR ativo.** [Boot e identidade conferidos](docs/bam_dma-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**bcl_pmic5 Coding-BR ativo.** [Boot e identidade conferidos](docs/bcl-pmic5-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1164,6 +1166,8 @@ python3 lab-app/client.py sample both --seconds 8
 **msm_hw_fence Coding-BR is live.** [Boot and identity verified](docs/msm-hw-fence-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **bam_dma Coding-BR is live.** [Boot and identity verified](docs/bam_dma-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**bcl_pmic5 Coding-BR is live.** [Boot and identity verified](docs/bcl-pmic5-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
