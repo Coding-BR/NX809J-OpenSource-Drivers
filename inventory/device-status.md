@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T09:49:19+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T09:51:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 112 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 190 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 113 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 189 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -289,7 +289,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T09:49:19+00:00` · Kernel `6.12.23-android
 | [redriver](../docs/redriver-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/redriver-device-trial.md) |
 | `repeater-qti-pmic-eusb2` | 🔵 Original · ativo / live | — |
 | [repeater](../docs/repeater-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/repeater-device-trial.md) |
-| `rmnet_aps` | 🔵 Original · ativo / live | — |
+| [rmnet_aps](../docs/rmnet-aps-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_aps-device-trial.md) |
 | `rmnet_core` | 🔵 Original · ativo / live | — |
 | `rmnet_ctl` | 🔵 Original · ativo / live | — |
 | [rmnet_mem](../docs/rmnet-mem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_mem-device-trial.md) |

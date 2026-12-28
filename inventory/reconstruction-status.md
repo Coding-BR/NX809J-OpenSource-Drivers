@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T09:49:19+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T09:51:55+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 112 |
-| 🟡 Comparação offline aprovada / offline match | 66 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 113 |
+| 🟡 Comparação offline aprovada / offline match | 65 |
 | 🟠 ABI pendente / ABI review | 59 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
@@ -239,7 +239,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `redriver.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `repeater.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `rmnet_aps.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_aps-candidate.json) |
+| `rmnet_aps.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet-core-candidate.json) |
 | `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_mem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
