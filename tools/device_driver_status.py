@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm", "panel_event_notifier", "q6_dlkm", "snd_event_dlkm", "sdca_registers_dlkm", "cnss_nl", "qcom_pd_mapper", "sync_fence", "governor_gpubw_mon", "cnss_prealloc"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm", "panel_event_notifier", "q6_dlkm", "snd_event_dlkm", "sdca_registers_dlkm", "cnss_nl", "qcom_pd_mapper", "sync_fence", "governor_gpubw_mon", "cnss_prealloc", "qmi_helpers"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -110,6 +110,11 @@ def render(data):
     deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
     protected = json.loads((ROOT / "validation/zte-misc-protected-signature.json").read_text())
     trials = {
+        "qmi_helpers": (
+            json.loads((ROOT / "validation/qmi-helpers-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qmi-helpers-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qmi-helpers-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
         "cnss_prealloc": (
             json.loads((ROOT / "validation/cnss_prealloc-candidate.json").read_text()),
             json.loads((ROOT / "validation/cnss_prealloc-device-result.json").read_text()),
@@ -435,6 +440,11 @@ def render(data):
             candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_prealloc-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada / Image verified](../docs/cnss_prealloc-image-preflight.md)")
+        if name == "qmi_helpers":
+            link = "[qmi_helpers](../drivers/qmi-helpers/)"
+            candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmi-helpers-device-trial.md)"
+                         if trial_match and state == "Live" else
+                         "[Imagem verificada / Image verified](../docs/qmi-helpers-image-preflight.md)")
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):

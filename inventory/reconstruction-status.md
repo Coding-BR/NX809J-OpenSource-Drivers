@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:54:44+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:58:19+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 34 |
-| 🟡 Comparação offline aprovada / offline match | 122 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 35 |
+| 🟡 Comparação offline aprovada / offline match | 121 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -207,7 +207,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_va_minidump.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-va-minidump-candidate.json) |
 | `qcom_voltage_adj.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-voltage-adj-candidate.json) |
 | `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |
-| `qmi_helpers.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmi-helpers-candidate.json) |
+| `qmi_helpers.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qmp_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qmp_dlkm-candidate.json) |
 | `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qptf.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

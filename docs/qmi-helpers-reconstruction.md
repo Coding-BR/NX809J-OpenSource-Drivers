@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](qmi-helpers-device-trial.md)
+
 ## Português
 
 **Comparação offline aprovada.** As 21/21 funções, os 38/38 CRCs de importação e as 13/13 exportações coincidem. As seções e relocações selecionadas coincidem após normalização das linhas de alocação. A assinatura PKCS#7 local foi verificada.
