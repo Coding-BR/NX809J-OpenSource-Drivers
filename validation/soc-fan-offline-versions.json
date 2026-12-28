@@ -1,9 +1,9 @@
 {
   "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
-  "candidate_sha256": "ee307160b955e13371f839ed58cd40f24e6c85f430bc75b8b4b1f6d358199620",
+  "candidate_sha256": "2ea53c0e104f27e7f5d70121e2c359912a391d2658f56f4e5e530de40e65dfbb",
   "imports": {
     "stock_count": 41,
-    "candidate_count": 41,
+    "candidate_count": 46,
     "matching": [
       "__mutex_init",
       "__platform_driver_register",
@@ -48,7 +48,13 @@
       "sysfs_remove_group"
     ],
     "stock_only": [],
-    "candidate_only": [],
+    "candidate_only": [
+      "free_irq",
+      "gpio_free",
+      "hrtimer_cancel",
+      "kobject_put",
+      "regulator_put"
+    ],
     "crc_differences": {}
   },
   "exports": {

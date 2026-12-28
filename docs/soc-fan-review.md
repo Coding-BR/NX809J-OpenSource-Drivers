@@ -2,27 +2,27 @@
 
 ## Português
 
-A candidata recupera o registro da plataforma `soc,fan`, a leitura da árvore de dispositivos, a configuração PWM, os níveis, a alimentação e a contagem de pulsos por interrupção e temporizador. Os atributos sysfs ficam no grupo `fan`. A implementação foi inferida do módulo original e das interfaces da árvore local. Consulte a [procedência](../references/nx809j-soc-fan/SOURCE.md).
+**Parcial, sem instalação.** A candidata recupera o registro da plataforma `soc,fan`, a leitura da árvore de dispositivos, PWM, níveis, alimentação e contagem de pulsos. Os atributos sysfs ficam no grupo `fan`. A implementação foi inferida do módulo original e das interfaces locais. Consulte a [procedência](../references/nx809j-soc-fan/SOURCE.md).
 
-**Resultado parcial.** Os 41/41 CRCs importados coincidem. Os metadados selecionados coincidem, com a versão do kernel diferente. Quatro de 15 funções coincidem em bytes e as seções de execução diferem. Duas compilações limpas produziram o mesmo SHA-256.
+Os 41/41 CRCs de importação e 12/12 prefixos KCFI emitidos coincidem. Três das 15 funções examinadas não têm prefixo. Quatro funções coincidem em bytes brutos. As seções de execução ainda diferem. Os metadados comparados, incluindo `vermagic`, coincidem nesta compilação. Duas compilações limpas produziram o mesmo SHA-256.
 
-A emulação ARM64 comparou 3.072 cenários de controle e 204 cenários de inicialização e remoção. Os resultados observados coincidiram com PWM, GPIO, regulador, interrupções, temporizadores e árvore de dispositivos simulados. A emulação não mede rotação real, temporização ou concorrência. O acesso direto ao callback do provedor PWM segue o comportamento observado no original.
+A emulação comparou 3.072 cenários de controle com serviços simulados. Outros 228 casos examinaram inicialização e falhas. A candidata libera IRQ, GPIO, temporizador, objeto sysfs e referência do regulador. Uma remoção com a ventoinha ativa foi testada em emulação. A candidata também serializa a associação e rejeita uma segunda instância.
 
-A liberação de recursos em falhas e na remoção precisa de revisão. Os layouts privados foram inferidos. A compilação diagnóstica não gerou BTF e a aceitação pelo kernel do aparelho não foi verificada. Nenhum módulo foi assinado, carregado ou instalado.
+As diferenças deliberadas incluem aceitar um regulador já habilitado, rejeitar um nó sem PWM válido e tratar erro de conversão GPIO–IRQ. Os dados do dispositivo só são publicados após a criação do grupo sysfs. O estado do regulador quando compartilhado com outros consumidores continua pendente de revisão. A rotação real, a temporização, a concorrência e a aceitação pelo kernel do aparelho permanecem sem teste. Nada foi assinado ou instalado.
 
 ## English
 
-The candidate recovers the `soc,fan` platform registration, device-tree parsing, PWM configuration, levels, power control, and interrupt/timer pulse counting. Sysfs attributes use the `fan` group. The implementation was inferred from the stock module and local kernel interfaces.
+**Partial, without installation.** The candidate recovers the `soc,fan` platform registration, device-tree parsing, PWM, levels, power and pulse counting. Sysfs attributes are in the `fan` group. The implementation was inferred from stock and local interfaces. See [provenance](../references/nx809j-soc-fan/SOURCE.md).
 
-**Partial result.** All 41 import CRCs match. Selected metadata matches except for the kernel release string. Four of 15 functions match in raw bytes and runtime sections differ. Two clean builds produced the same SHA-256.
+All 41 import CRCs and 12 emitted KCFI prefixes match. Three of the 15 examined functions have no prefix. Four functions match as raw bytes. Runtime sections still differ. Compared metadata, including `vermagic`, matches in this build. Two clean builds produced the same SHA-256.
 
-ARM64 emulation compared 3,072 control scenarios and 204 probe/removal scenarios with mocked PWM, GPIO, regulator, interrupt, timer and device-tree services. Observed results matched. Real rotation, timing and concurrency remain untested. Direct use of the PWM provider callback follows the observed stock behavior.
+Emulation compared 3,072 control scenarios with mocked services. Another 228 cases examined probe and failure paths. The candidate releases IRQ, GPIO, timer, sysfs object and regulator references. One active-fan removal was tested in emulation. Binding is serialized and a second instance is rejected.
 
-Resource cleanup on failure and removal requires review. Private layouts are inferred. The diagnostic build lacked BTF and kernel acceptance on the device is unverified. Nothing was signed, loaded or installed.
+Intentional differences include accepting an already-enabled regulator, rejecting a node without a valid PWM and handling GPIO-to-IRQ conversion errors. Driver data is published after sysfs creation succeeds. Shared-regulator behavior remains open for review. Real rotation, timing, concurrency and device-kernel acceptance remain untested. Nothing was signed or installed.
 
 ## Evidências / Evidence
 
-[Code](../drivers/soc_fan/) · [Summary](../validation/soc-fan-trial.json) · [Ghidra](../validation/soc-fan-ghidra-review.json) · [Control](../validation/soc-fan-offline-emulation.json) · [Probe and removal](../validation/soc-fan-offline-probe-emulation.json) · [CRCs](../validation/soc-fan-offline-versions.json) · [Functions](../validation/soc-fan-offline-functions.json) · [Sections](../validation/soc-fan-offline-runtime.json) · [Metadata](../validation/soc-fan-offline-metadata.json)
+[Code](../drivers/soc_fan/) · [Summary](../validation/soc-fan-trial.json) · [Ghidra](../validation/soc-fan-ghidra-review.json) · [Control](../validation/soc-fan-offline-emulation.json) · [Probe and removal](../validation/soc-fan-offline-probe-emulation.json) · [CRCs](../validation/soc-fan-offline-versions.json) · [KCFI](../validation/soc-fan-offline-kcfi.json) · [Functions](../validation/soc-fan-offline-functions.json) · [Runtime](../validation/soc-fan-offline-runtime.json) · [Metadata](../validation/soc-fan-offline-metadata.json)
 
 ## Reproduzir / Reproduce
 
@@ -32,4 +32,4 @@ STOCK=/path/soc_fan.ko OUT=/tmp/new-fan-review \
 TEST_PYTHON=/path/venv/bin/python bash tools/build_soc_fan_review.sh
 ~~~
 
-A emulação exige pyelftools e Unicorn. Use a ferramenta Clang Android e o ambiente de compilação do projeto. `OUT` deve ser um diretório novo. A ferramenta só compila e compara arquivos locais. / Emulation requires pyelftools and Unicorn. Use the project's Android Clang toolchain and build environment. `OUT` must be a new directory. The script only builds and compares local files.
+Use o Clang Android do projeto e uma pasta de saída nova. A ferramenta compila e compara arquivos locais. A emulação exige pyelftools e Unicorn. / Use the project Android Clang and a new output directory. The tool only builds and compares local files. Emulation requires pyelftools and Unicorn.

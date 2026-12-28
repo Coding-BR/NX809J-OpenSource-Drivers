@@ -41,7 +41,7 @@ struct fan_chip {
 	struct kobject *kobj;
 	struct mutex lock;
 	struct regulator *supply;
-	u64 reserved;
+	bool supply_enabled;
 };
 
 static_assert(offsetof(struct fan_data, timer) == 0x28);
@@ -51,6 +51,7 @@ static_assert(offsetof(struct fan_chip, supply) == 0x48);
 static_assert(sizeof(struct fan_chip) == 0x58);
 
 static struct fan_chip *chip;
+static DEFINE_MUTEX(fan_bind_lock);
 static int rpm_reset_count;
 
 /* Match the provider call made by the stock module. */
@@ -69,13 +70,16 @@ static int fan_level_set(struct fan_data *fan, u8 level)
 	if (chip->supply) {
 		int enabled = regulator_is_enabled(chip->supply);
 
-		if (!level && enabled)
-			regulator_disable(chip->supply);
-		else if (level && !enabled) {
+		if (!level && enabled) {
+			if (!regulator_disable(chip->supply))
+				chip->supply_enabled = false;
+		} else if (level && !enabled) {
 			int power_ret = regulator_enable(chip->supply);
 
 			if (power_ret)
 				pr_err("soc_fan: regulator enable failed: %d\n", power_ret);
+			else
+				chip->supply_enabled = true;
 			msleep(10);
 		}
 	}
@@ -147,26 +151,28 @@ static int nb_fan_parse_dt(struct fan_chip *fc)
 		return -ENOMEM;
 	child = of_get_next_available_child(parent, NULL);
 	if (!child)
-		return 0;
+		return -ENODEV;
 	label = of_get_property(child, "label", NULL);
 	if (!label)
 		label = child->name;
-	if (!label)
-		return -ENODEV;
-	if (!strncmp(label, "fan", 3)) {
-		fc->fan->pwm = devm_fwnode_pwm_get(fc->dev, of_fwnode_handle(child), NULL);
-		if (IS_ERR(fc->fan->pwm))
-			return PTR_ERR(fc->fan->pwm);
-		state.period = fc->fan->pwm->args.period;
-		state.polarity = fc->fan->pwm->args.polarity;
-		state.usage_power = fc->fan->pwm->state.usage_power;
-		ret = fan_apply(fc->fan->pwm, &state);
-		if (ret)
-			return ret;
+	if (!label || strncmp(label, "fan", 3)) {
+		ret = -ENODEV;
+		goto out_put;
 	}
-	of_get_next_available_child(parent, child);
-	return 0;
+	fc->fan->pwm = devm_fwnode_pwm_get(fc->dev, of_fwnode_handle(child), NULL);
+	if (IS_ERR(fc->fan->pwm)) {
+		ret = PTR_ERR(fc->fan->pwm);
+		goto out_put;
+	}
+	state.period = fc->fan->pwm->args.period;
+	state.polarity = fc->fan->pwm->args.polarity;
+	state.usage_power = fc->fan->pwm->state.usage_power;
+	ret = fan_apply(fc->fan->pwm, &state);
+out_put:
+	of_node_put(child);
+	return ret;
 }
+
 
 static int nb_fan_gpio_proc(struct fan_chip *fc)
 {
@@ -182,16 +188,28 @@ static int nb_fan_gpio_proc(struct fan_chip *fc)
 	if (ret)
 		return ret;
 	fan->irq = gpiod_to_irq(gpio_to_desc(fan->speed_gpio));
+	if (fan->irq < 0) {
+		ret = fan->irq;
+		goto err_gpio;
+	}
 	ret = request_threaded_irq(fan->irq, fan_speed_irq_proc, NULL, 0x200002,
 				   "fan_speed_int", fc);
 	if (ret < 0)
-		return ret;
+		goto err_gpio;
 	disable_irq(fan->irq);
 	fan->pwm_gpio = of_get_named_gpio(fc->dev->of_node, "fan,pwm-gpio", 0);
-	if (fan->pwm_gpio < 0)
-		return fan->pwm_gpio;
+	if (fan->pwm_gpio < 0) {
+		ret = fan->pwm_gpio;
+		goto err_irq;
+	}
 	gpiod_get_raw_value(gpio_to_desc(fan->pwm_gpio));
 	return 0;
+
+err_irq:
+	free_irq(fan->irq, fc);
+err_gpio:
+	gpio_free(fan->speed_gpio);
+	return ret;
 }
 
 static ssize_t fan_enable_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf)
@@ -297,14 +315,17 @@ static ssize_t fan_speed_show(struct kobject *kobj, struct kobj_attribute *attr,
 		if (rpm_reset_count > 10)
 			goto out;
 		fan_level_set(fan, 0);
-		if (chip->supply && regulator_is_enabled(chip->supply))
-			regulator_disable(chip->supply);
+		if (chip->supply && regulator_is_enabled(chip->supply) &&
+		    !regulator_disable(chip->supply))
+			chip->supply_enabled = false;
 		msleep(50);
 		if (chip->supply && !regulator_is_enabled(chip->supply)) {
 			int power_ret = regulator_enable(chip->supply);
 
 			if (power_ret)
 				pr_err("soc_fan: regulator enable failed: %d\n", power_ret);
+			else
+				chip->supply_enabled = true;
 			msleep(10);
 		}
 		fan_level_set(fan, level);
@@ -327,59 +348,106 @@ static struct attribute *chip_attrs[] = {
 };
 static const struct attribute_group chip_attr_group = { .attrs = chip_attrs };
 
-static int nb_fan_probe(struct platform_device *pdev)
+static int nb_fan_probe_locked(struct platform_device *pdev)
 {
+	struct fan_chip *fc;
 	struct pinctrl *pinctrl;
 	struct pinctrl_state *state;
 	u32 voltage;
 	int ret;
 
-	chip = devm_kzalloc(&pdev->dev, sizeof(*chip), GFP_KERNEL);
-	if (!chip)
+	if (chip)
+		return -EBUSY;
+	fc = devm_kzalloc(&pdev->dev, sizeof(*fc), GFP_KERNEL);
+	if (!fc)
 		return -ENOMEM;
-	chip->dev = &pdev->dev;
-	chip->supply = regulator_get(chip->dev, "fan,avdd");
-	if (IS_ERR(chip->supply))
-		return PTR_ERR(chip->supply);
-	if (of_property_read_u32(chip->dev->of_node, "fan,voltage", &voltage))
+	fc->dev = &pdev->dev;
+	fc->supply = regulator_get(fc->dev, "fan,avdd");
+	if (IS_ERR(fc->supply))
+		return PTR_ERR(fc->supply);
+	if (of_property_read_u32(fc->dev->of_node, "fan,voltage", &voltage))
 		voltage = 2800000;
-	ret = regulator_set_voltage(chip->supply, voltage, voltage);
+	ret = regulator_set_voltage(fc->supply, voltage, voltage);
 	if (ret)
-		return ret;
-	ret = regulator_is_enabled(chip->supply);
-	if (ret)
-		return ret;
-	pinctrl = devm_pinctrl_get(chip->dev);
-	if (IS_ERR_OR_NULL(pinctrl))
-		return PTR_ERR_OR_ZERO(pinctrl);
+		goto err_supply;
+	ret = regulator_is_enabled(fc->supply);
+	if (ret < 0)
+		goto err_supply;
+	pinctrl = devm_pinctrl_get(fc->dev);
+	if (IS_ERR_OR_NULL(pinctrl)) {
+		ret = IS_ERR(pinctrl) ? PTR_ERR(pinctrl) : -ENODEV;
+		goto err_supply;
+	}
 	state = pinctrl_lookup_state(pinctrl, "default");
-	if (IS_ERR_OR_NULL(state))
-		return PTR_ERR_OR_ZERO(state);
+	if (IS_ERR_OR_NULL(state)) {
+		ret = IS_ERR(state) ? PTR_ERR(state) : -ENODEV;
+		goto err_supply;
+	}
 	ret = pinctrl_select_state(pinctrl, state);
 	if (ret)
-		return ret;
-	ret = nb_fan_parse_dt(chip);
+		goto err_supply;
+	ret = nb_fan_parse_dt(fc);
 	if (ret < 0)
-		return ret;
-	ret = nb_fan_gpio_proc(chip);
+		goto err_supply;
+	ret = nb_fan_gpio_proc(fc);
 	if (ret)
-		return ret;
-	mutex_init(&chip->lock);
-	hrtimer_init(&chip->fan->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
-	chip->fan->timer.function = fan_hrtimer_hander;
-	platform_set_drvdata(pdev, chip);
-	chip->kobj = kobject_create_and_add("fan", kernel_kobj);
-	if (!chip->kobj)
-		return -ENOMEM;
-	return sysfs_create_group(chip->kobj, &chip_attr_group);
+		goto err_supply;
+	mutex_init(&fc->lock);
+	hrtimer_init(&fc->fan->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+	fc->fan->timer.function = fan_hrtimer_hander;
+	fc->kobj = kobject_create_and_add("fan", kernel_kobj);
+	if (!fc->kobj) {
+		ret = -ENOMEM;
+		goto err_gpio;
+	}
+	/* Publish the global only while the sysfs callbacks can use it. */
+	chip = fc;
+	ret = sysfs_create_group(fc->kobj, &chip_attr_group);
+	if (ret)
+		goto err_kobj;
+	platform_set_drvdata(pdev, fc);
+	return 0;
+
+err_kobj:
+	chip = NULL;
+	kobject_put(fc->kobj);
+err_gpio:
+	hrtimer_cancel(&fc->fan->timer);
+	free_irq(fc->fan->irq, fc);
+	gpio_free(fc->fan->speed_gpio);
+err_supply:
+	regulator_put(fc->supply);
+	return ret;
+}
+
+static int nb_fan_probe(struct platform_device *pdev)
+{
+	int ret;
+
+	mutex_lock(&fan_bind_lock);
+	ret = nb_fan_probe_locked(pdev);
+	mutex_unlock(&fan_bind_lock);
+	return ret;
 }
 
 static void nb_fan_remove(struct platform_device *pdev)
 {
 	struct fan_chip *fc = platform_get_drvdata(pdev);
 
+	mutex_lock(&fan_bind_lock);
 	sysfs_remove_group(fc->kobj, &chip_attr_group);
+	hrtimer_cancel(&fc->fan->timer);
+	free_irq(fc->fan->irq, fc);
+	gpio_free(fc->fan->speed_gpio);
+	if (fc->fan->level)
+		fan_level_set(fc->fan, 0);
+	if (fc->supply_enabled && !regulator_disable(fc->supply))
+		fc->supply_enabled = false;
+	kobject_put(fc->kobj);
+	regulator_put(fc->supply);
+	chip = NULL;
 	platform_set_drvdata(pdev, NULL);
+	mutex_unlock(&fan_bind_lock);
 }
 
 static const struct of_device_id nubia_fan_of_match[] = {

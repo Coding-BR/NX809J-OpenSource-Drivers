@@ -43,4 +43,5 @@ set -e
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$C" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_soc_fan_emulation.py" --stock "$STOCK" --candidate "$C" > "$OUT/emulation.json"
 "$TEST_PYTHON" "$ROOT/tools/test_soc_fan_probe_emulation.py" --stock "$STOCK" --candidate "$C" > "$OUT/probe-emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_soc_fan_kcfi.py" --stock "$STOCK" --candidate "$C" > "$OUT/kcfi.json"
 echo "Offline reports in $OUT. Candidate remains unapproved for loading."

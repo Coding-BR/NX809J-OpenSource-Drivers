@@ -1,6 +1,6 @@
 {
   "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
-  "candidate_sha256": "ee307160b955e13371f839ed58cd40f24e6c85f430bc75b8b4b1f6d358199620",
+  "candidate_sha256": "2ea53c0e104f27e7f5d70121e2c359912a391d2658f56f4e5e530de40e65dfbb",
   "match": false,
   "named_rodata": {
     "match": false,
@@ -46,7 +46,7 @@
     ".rela.text": {
       "match": false,
       "stock_count": 563,
-      "candidate_count": 167,
+      "candidate_count": 189,
       "stock_only": [
         [
           "fan_enable_show+10",
@@ -2749,6 +2749,11 @@
           "chip+0"
         ],
         [
+          "nb_fan_probe+60",
+          286,
+          "chip+0"
+        ],
+        [
           "nb_fan_probe+a0",
           275,
           "string:66616e2c61766464"
@@ -2911,37 +2916,52 @@
           "enable_irq+0"
         ],
         [
-          "fan_level_set+120",
+          "fan_level_set+100",
           286,
           "chip+0"
         ],
         [
-          "fan_level_set+12c",
+          "fan_level_set+10c",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "fan_level_set+134",
+          "fan_level_set+114",
           283,
           "gpiod_direction_output_raw+0"
         ],
         [
-          "fan_level_set+1a0",
+          "fan_level_set+138",
+          286,
+          "chip+0"
+        ],
+        [
+          "fan_level_set+144",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "fan_level_set+14c",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "fan_level_set+1b8",
           275,
           "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
         ],
         [
-          "fan_level_set+1a4",
+          "fan_level_set+1bc",
           277,
           "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
         ],
         [
-          "fan_level_set+1a8",
+          "fan_level_set+1c0",
           283,
           "_printk+0"
         ],
         [
-          "fan_level_set+1b0",
+          "fan_level_set+1c8",
           283,
           "__stack_chk_fail+0"
         ],
@@ -2971,49 +2991,44 @@
           "regulator_disable+0"
         ],
         [
-          "fan_level_set+78",
+          "fan_level_set+6c",
           286,
           "chip+0"
         ],
         [
-          "fan_level_set+80",
-          283,
-          "regulator_enable+0"
+          "fan_level_set+7c",
+          286,
+          "chip+0"
         ],
         [
           "fan_level_set+8c",
           283,
+          "regulator_enable+0"
+        ],
+        [
+          "fan_level_set+94",
+          286,
+          "chip+0"
+        ],
+        [
+          "fan_level_set+a4",
+          283,
           "msleep+0"
         ],
         [
-          "fan_level_set+ac",
+          "fan_level_set+a8",
           286,
           "chip+0"
-        ],
-        [
-          "fan_level_set+d0",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "fan_level_set+d4",
-          283,
-          "gpiod_get_raw_value+0"
         ],
         [
           "fan_level_set+e8",
-          286,
-          "chip+0"
-        ],
-        [
-          "fan_level_set+f4",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "fan_level_set+fc",
+          "fan_level_set+ec",
           283,
-          "gpiod_direction_output_raw+0"
+          "gpiod_get_raw_value+0"
         ],
         [
           "fan_level_store+1c",
@@ -3132,88 +3147,98 @@
         ],
         [
           "fan_speed_show+11c",
-          283,
-          "msleep+0"
-        ],
-        [
-          "fan_speed_show+120",
           286,
           "chip+0"
         ],
         [
+          "fan_speed_show+128",
+          283,
+          "msleep+0"
+        ],
+        [
           "fan_speed_show+12c",
+          286,
+          "chip+0"
+        ],
+        [
+          "fan_speed_show+138",
           283,
           "regulator_is_enabled+0"
         ],
         [
-          "fan_speed_show+134",
+          "fan_speed_show+140",
           286,
           "chip+0"
-        ],
-        [
-          "fan_speed_show+13c",
-          283,
-          "regulator_enable+0"
         ],
         [
           "fan_speed_show+148",
           283,
-          "msleep+0"
+          "regulator_enable+0"
         ],
         [
-          "fan_speed_show+158",
-          285,
-          "rpm_reset_count+0"
-        ],
-        [
-          "fan_speed_show+160",
-          285,
-          "rpm_reset_count+0"
-        ],
-        [
-          "fan_speed_show+164",
+          "fan_speed_show+150",
           286,
           "chip+0"
         ],
         [
-          "fan_speed_show+16c",
+          "fan_speed_show+160",
+          283,
+          "msleep+0"
+        ],
+        [
+          "fan_speed_show+170",
+          285,
+          "rpm_reset_count+0"
+        ],
+        [
+          "fan_speed_show+178",
+          285,
+          "rpm_reset_count+0"
+        ],
+        [
+          "fan_speed_show+17c",
+          286,
+          "chip+0"
+        ],
+        [
+          "fan_speed_show+184",
           283,
           "mutex_unlock+0"
         ],
         [
-          "fan_speed_show+170",
+          "fan_speed_show+188",
           275,
           "string:25640a"
         ],
         [
-          "fan_speed_show+174",
+          "fan_speed_show+18c",
           277,
           "string:25640a"
         ],
         [
-          "fan_speed_show+180",
+          "fan_speed_show+198",
           283,
           "sprintf+0"
-        ],
-        [
-          "fan_speed_show+1a8",
-          275,
-          "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
-        ],
-        [
-          "fan_speed_show+1ac",
-          277,
-          "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
-        ],
-        [
-          "fan_speed_show+1b0",
-          283,
-          "_printk+0"
         ],
         [
           "fan_speed_show+1c",
           275,
           "chip+0"
+        ],
+        [
+          "fan_speed_show+1c0",
+          275,
+          "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
+        ],
+        [
+          "fan_speed_show+1c4",
+          277,
+          "string:0133736f635f66616e3a20726567756c61746f7220656e61626c65206661696c65643a2025640a"
+        ],
+        [
+          "fan_speed_show+1c8",
+          283,
+          "_printk+0"
         ],
         [
           "fan_speed_show+24",
@@ -3246,107 +3271,112 @@
           "rpm_reset_count+0"
         ],
         [
-          "nb_fan_gpio_proc+20",
+          "nb_fan_gpio_proc+24",
           275,
           "string:66616e2c73706565642d6770696f"
         ],
         [
-          "nb_fan_gpio_proc+24",
+          "nb_fan_gpio_proc+28",
           277,
           "string:66616e2c73706565642d6770696f"
         ],
         [
-          "nb_fan_gpio_proc+30",
+          "nb_fan_gpio_proc+34",
           283,
           "of_get_named_gpio+0"
         ],
         [
-          "nb_fan_gpio_proc+3c",
-          275,
-          "string:66616e5f73706565645f6770696f"
-        ],
-        [
           "nb_fan_gpio_proc+40",
-          277,
+          275,
           "string:66616e5f73706565645f6770696f"
         ],
         [
           "nb_fan_gpio_proc+44",
+          277,
+          "string:66616e5f73706565645f6770696f"
+        ],
+        [
+          "nb_fan_gpio_proc+48",
           283,
           "gpio_request+0"
         ],
         [
-          "nb_fan_gpio_proc+50",
+          "nb_fan_gpio_proc+54",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "nb_fan_gpio_proc+54",
+          "nb_fan_gpio_proc+58",
           283,
           "gpiod_to_irq+0"
         ],
         [
-          "nb_fan_gpio_proc+5c",
-          275,
-          "fan_speed_irq_proc+0"
-        ],
-        [
-          "nb_fan_gpio_proc+60",
-          277,
-          "fan_speed_irq_proc+0"
-        ],
-        [
-          "nb_fan_gpio_proc+64",
-          275,
-          "string:66616e5f73706565645f696e74"
-        ],
-        [
           "nb_fan_gpio_proc+68",
+          275,
+          "fan_speed_irq_proc+0"
+        ],
+        [
+          "nb_fan_gpio_proc+6c",
+          277,
+          "fan_speed_irq_proc+0"
+        ],
+        [
+          "nb_fan_gpio_proc+70",
+          275,
+          "string:66616e5f73706565645f696e74"
+        ],
+        [
+          "nb_fan_gpio_proc+74",
           277,
           "string:66616e5f73706565645f696e74"
         ],
         [
-          "nb_fan_gpio_proc+7c",
+          "nb_fan_gpio_proc+84",
           283,
           "request_threaded_irq+0"
         ],
         [
-          "nb_fan_gpio_proc+88",
+          "nb_fan_gpio_proc+90",
           283,
           "disable_irq+0"
         ],
         [
-          "nb_fan_gpio_proc+90",
+          "nb_fan_gpio_proc+98",
           275,
           "string:66616e2c70776d2d6770696f"
         ],
         [
-          "nb_fan_gpio_proc+94",
+          "nb_fan_gpio_proc+9c",
           277,
           "string:66616e2c70776d2d6770696f"
         ],
         [
-          "nb_fan_gpio_proc+a0",
+          "nb_fan_gpio_proc+a8",
           283,
           "of_get_named_gpio+0"
         ],
         [
-          "nb_fan_gpio_proc+ac",
+          "nb_fan_gpio_proc+b4",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "nb_fan_gpio_proc+b0",
+          "nb_fan_gpio_proc+b8",
           283,
           "gpiod_get_raw_value+0"
         ],
         [
-          "nb_fan_parse_dt+144",
+          "nb_fan_gpio_proc+d4",
           283,
-          "of_get_next_available_child+0"
+          "gpio_free+0"
         ],
         [
-          "nb_fan_parse_dt+194",
+          "nb_fan_gpio_proc+fc",
+          283,
+          "free_irq+0"
+        ],
+        [
+          "nb_fan_parse_dt+180",
           283,
           "__stack_chk_fail+0"
         ],
@@ -3386,229 +3416,319 @@
           "devm_fwnode_pwm_get+0"
         ],
         [
-          "nb_fan_probe+108",
-          283,
-          "pinctrl_select_state+0"
-        ],
-        [
-          "nb_fan_probe+110",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+11c",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+128",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+12c",
-          275,
-          "string:26636869702d3e6c6f636b"
-        ],
-        [
-          "nb_fan_probe+130",
-          277,
-          "string:26636869702d3e6c6f636b"
-        ],
-        [
-          "nb_fan_probe+134",
-          275,
-          "nb_fan_probe.__key+0"
-        ],
-        [
-          "nb_fan_probe+138",
-          277,
-          "nb_fan_probe.__key+0"
-        ],
-        [
-          "nb_fan_probe+140",
-          283,
-          "__mutex_init+0"
-        ],
-        [
-          "nb_fan_probe+144",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+158",
-          283,
-          "hrtimer_init+0"
-        ],
-        [
-          "nb_fan_probe+15c",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+160",
-          275,
-          "kernel_kobj+0"
-        ],
-        [
-          "nb_fan_probe+164",
-          275,
-          "fan_hrtimer_hander+0"
-        ],
-        [
-          "nb_fan_probe+168",
-          277,
-          "fan_hrtimer_hander+0"
-        ],
-        [
-          "nb_fan_probe+16c",
-          286,
-          "kernel_kobj+0"
-        ],
-        [
-          "nb_fan_probe+170",
-          275,
-          "string:66616e"
-        ],
-        [
-          "nb_fan_probe+174",
-          277,
-          "string:66616e"
-        ],
-        [
-          "nb_fan_probe+184",
-          283,
-          "kobject_create_and_add+0"
-        ],
-        [
-          "nb_fan_probe+188",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+194",
-          275,
-          "chip_attr_group+0"
-        ],
-        [
-          "nb_fan_probe+198",
-          277,
-          "chip_attr_group+0"
-        ],
-        [
-          "nb_fan_probe+19c",
-          283,
-          "sysfs_create_group+0"
-        ],
-        [
-          "nb_fan_probe+1ec",
-          283,
-          "__stack_chk_fail+0"
-        ],
-        [
-          "nb_fan_probe+3c",
-          283,
-          "devm_kmalloc+0"
-        ],
-        [
-          "nb_fan_probe+40",
-          275,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+44",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+50",
-          275,
-          "string:66616e2c61766464"
-        ],
-        [
-          "nb_fan_probe+54",
-          277,
-          "string:66616e2c61766464"
-        ],
-        [
-          "nb_fan_probe+5c",
-          283,
-          "regulator_get+0"
-        ],
-        [
-          "nb_fan_probe+74",
-          275,
-          "string:66616e2c766f6c74616765"
-        ],
-        [
-          "nb_fan_probe+78",
-          277,
-          "string:66616e2c766f6c74616765"
-        ],
-        [
-          "nb_fan_probe+8c",
-          283,
-          "of_property_read_variable_u32_array+0"
-        ],
-        [
-          "nb_fan_probe+a8",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+b4",
+          "nb_fan_probe+118",
           283,
           "regulator_set_voltage+0"
         ],
         [
-          "nb_fan_probe+bc",
-          286,
-          "chip+0"
+          "nb_fan_probe+128",
+          283,
+          "regulator_put+0"
         ],
         [
-          "nb_fan_probe+c4",
+          "nb_fan_probe+134",
           283,
           "regulator_is_enabled+0"
         ],
         [
-          "nb_fan_probe+cc",
-          286,
-          "chip+0"
-        ],
-        [
-          "nb_fan_probe+d4",
+          "nb_fan_probe+140",
           283,
           "devm_pinctrl_get+0"
         ],
         [
-          "nb_fan_probe+e4",
+          "nb_fan_probe+154",
           275,
           "string:64656661756c74"
         ],
         [
-          "nb_fan_probe+e8",
+          "nb_fan_probe+158",
           277,
           "string:64656661756c74"
         ],
         [
-          "nb_fan_probe+f0",
+          "nb_fan_probe+160",
           283,
           "pinctrl_lookup_state+0"
         ],
         [
-          "nb_fan_remove+18",
+          "nb_fan_probe+178",
+          283,
+          "pinctrl_select_state+0"
+        ],
+        [
+          "nb_fan_probe+1a0",
+          275,
+          "string:2666632d3e6c6f636b"
+        ],
+        [
+          "nb_fan_probe+1a4",
+          277,
+          "string:2666632d3e6c6f636b"
+        ],
+        [
+          "nb_fan_probe+1a8",
+          275,
+          "nb_fan_probe_locked.__key+0"
+        ],
+        [
+          "nb_fan_probe+1ac",
+          277,
+          "nb_fan_probe_locked.__key+0"
+        ],
+        [
+          "nb_fan_probe+1b4",
+          283,
+          "__mutex_init+0"
+        ],
+        [
+          "nb_fan_probe+1c8",
+          283,
+          "hrtimer_init+0"
+        ],
+        [
+          "nb_fan_probe+1cc",
+          275,
+          "kernel_kobj+0"
+        ],
+        [
+          "nb_fan_probe+1d4",
+          275,
+          "string:66616e"
+        ],
+        [
+          "nb_fan_probe+1d8",
+          277,
+          "string:66616e"
+        ],
+        [
+          "nb_fan_probe+1dc",
+          286,
+          "kernel_kobj+0"
+        ],
+        [
+          "nb_fan_probe+1e0",
+          275,
+          "fan_hrtimer_hander+0"
+        ],
+        [
+          "nb_fan_probe+1e4",
+          277,
+          "fan_hrtimer_hander+0"
+        ],
+        [
+          "nb_fan_probe+1ec",
+          283,
+          "kobject_create_and_add+0"
+        ],
+        [
+          "nb_fan_probe+1f8",
           275,
           "chip_attr_group+0"
         ],
         [
-          "nb_fan_remove+1c",
+          "nb_fan_probe+1fc",
           277,
           "chip_attr_group+0"
         ],
         [
-          "nb_fan_remove+24",
+          "nb_fan_probe+200",
+          286,
+          "chip+0"
+        ],
+        [
+          "nb_fan_probe+204",
+          283,
+          "sysfs_create_group+0"
+        ],
+        [
+          "nb_fan_probe+214",
+          286,
+          "chip+0"
+        ],
+        [
+          "nb_fan_probe+218",
+          283,
+          "kobject_put+0"
+        ],
+        [
+          "nb_fan_probe+24",
+          275,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_probe+258",
+          283,
+          "hrtimer_cancel+0"
+        ],
+        [
+          "nb_fan_probe+268",
+          283,
+          "free_irq+0"
+        ],
+        [
+          "nb_fan_probe+274",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "nb_fan_probe+28",
+          277,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_probe+284",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "nb_fan_probe+34",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "nb_fan_probe+38",
+          275,
+          "chip+0"
+        ],
+        [
+          "nb_fan_probe+3c",
+          286,
+          "chip+0"
+        ],
+        [
+          "nb_fan_probe+48",
+          275,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_probe+4c",
+          277,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_probe+50",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "nb_fan_probe+9c",
+          283,
+          "devm_kmalloc+0"
+        ],
+        [
+          "nb_fan_probe+ac",
+          275,
+          "string:66616e2c61766464"
+        ],
+        [
+          "nb_fan_probe+b0",
+          277,
+          "string:66616e2c61766464"
+        ],
+        [
+          "nb_fan_probe+b8",
+          283,
+          "regulator_get+0"
+        ],
+        [
+          "nb_fan_probe+e0",
+          275,
+          "string:66616e2c766f6c74616765"
+        ],
+        [
+          "nb_fan_probe+e4",
+          277,
+          "string:66616e2c766f6c74616765"
+        ],
+        [
+          "nb_fan_probe+f4",
+          283,
+          "of_property_read_variable_u32_array+0"
+        ],
+        [
+          "nb_fan_remove+18",
+          275,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_remove+1c",
+          277,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_remove+20",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "nb_fan_remove+28",
+          275,
+          "chip_attr_group+0"
+        ],
+        [
+          "nb_fan_remove+2c",
+          277,
+          "chip_attr_group+0"
+        ],
+        [
+          "nb_fan_remove+30",
           283,
           "sysfs_remove_group+0"
+        ],
+        [
+          "nb_fan_remove+3c",
+          283,
+          "hrtimer_cancel+0"
+        ],
+        [
+          "nb_fan_remove+4c",
+          283,
+          "free_irq+0"
+        ],
+        [
+          "nb_fan_remove+58",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "nb_fan_remove+80",
+          283,
+          "regulator_disable+0"
+        ],
+        [
+          "nb_fan_remove+90",
+          283,
+          "kobject_put+0"
+        ],
+        [
+          "nb_fan_remove+98",
+          283,
+          "regulator_put+0"
+        ],
+        [
+          "nb_fan_remove+9c",
+          275,
+          "chip+0"
+        ],
+        [
+          "nb_fan_remove+a0",
+          275,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_remove+a4",
+          277,
+          "fan_bind_lock+0"
+        ],
+        [
+          "nb_fan_remove+a8",
+          286,
+          "chip+0"
+        ],
+        [
+          "nb_fan_remove+b0",
+          283,
+          "mutex_unlock+0"
         ]
       ]
     },
@@ -3629,7 +3749,7 @@
     ".rela.data": {
       "match": false,
       "stock_count": 19,
-      "candidate_count": 18,
+      "candidate_count": 20,
       "stock_only": [
         [
           "chip_attr_group+18",
@@ -3637,7 +3757,18 @@
           "chip_attrs+0"
         ]
       ],
-      "candidate_only": []
+      "candidate_only": [
+        [
+          "fan_bind_lock+10",
+          257,
+          "fan_bind_lock+10"
+        ],
+        [
+          "fan_bind_lock+18",
+          257,
+          "fan_bind_lock+10"
+        ]
+      ]
     },
     ".rela__jump_table": {
       "match": true,
@@ -3763,29 +3894,24 @@
       ],
       "candidate_only": [
         [
-          ".init.eh_frame+110",
+          ".init.eh_frame+11c",
           261,
           "nb_fan_gpio_proc+0"
         ],
         [
-          ".init.eh_frame+140",
+          ".init.eh_frame+154",
           261,
           "fan_hrtimer_hander+0"
         ],
         [
-          ".init.eh_frame+170",
+          ".init.eh_frame+184",
           261,
           "fan_speed_irq_proc+0"
         ],
         [
-          ".init.eh_frame+184",
+          ".init.eh_frame+198",
           261,
           "fan_enable_show+0"
-        ],
-        [
-          ".init.eh_frame+1b0",
-          261,
-          "fan_enable_store+0"
         ],
         [
           ".init.eh_frame+1c",
@@ -3793,27 +3919,32 @@
           "init_module+0"
         ],
         [
-          ".init.eh_frame+1e8",
+          ".init.eh_frame+1c4",
+          261,
+          "fan_enable_store+0"
+        ],
+        [
+          ".init.eh_frame+1fc",
           261,
           "fan_level_set+0"
         ],
         [
-          ".init.eh_frame+220",
+          ".init.eh_frame+234",
           261,
           "fan_level_show+0"
         ],
         [
-          ".init.eh_frame+24c",
+          ".init.eh_frame+260",
           261,
           "fan_level_store+0"
         ],
         [
-          ".init.eh_frame+284",
+          ".init.eh_frame+298",
           261,
           "fan_pwm_store+0"
         ],
         [
-          ".init.eh_frame+2bc",
+          ".init.eh_frame+2d0",
           261,
           "fan_speed_show+0"
         ],
@@ -3828,12 +3959,12 @@
           "nb_fan_probe+0"
         ],
         [
-          ".init.eh_frame+ac",
+          ".init.eh_frame+b4",
           261,
           "nb_fan_remove+0"
         ],
         [
-          ".init.eh_frame+d8",
+          ".init.eh_frame+e4",
           261,
           "nb_fan_parse_dt+0"
         ]
