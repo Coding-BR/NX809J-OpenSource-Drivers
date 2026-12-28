@@ -1,0 +1,40 @@
+{
+  "status": "PASS_LOCAL_IMAGE_PREFLIGHT",
+  "observed_utc": "2026-12-28T10:11:00.211746+00:00",
+  "device": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot_completed": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "refcnt": 1,
+    "holders": [
+      "machine_dlkm"
+    ],
+    "stock_sha256": "204140a1e294a1c4d6fc5e2a270b9dc6ef4f80124535089a8e563caccb944f8a",
+    "update_state": "none",
+    "stock_build_id": "1bccf7db2a381f39a332472687598a124060808b"
+  },
+  "candidate_signed_sha256": "a6781bba7653ca269008adb46feed2c36ffde807f4c27bb64a3bccbbd605e980",
+  "test_sha256": {
+    "vendor_dlkm.img": "e18a0f0ef765b0bcbcc36f65efe271e94445d2a65cfed18e5bb99e2a1f904e8a",
+    "vbmeta.img": "1f0fbba0e53135960a9e534f0d797251463ba7f39630a8e55db8dfbc995a9e25"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "c747d62099a469a360508548926fe79eb6bdf9704509d203df44774926f1c059",
+    "vbmeta.img": "8b8a061f7bf94e7ab8f3476055e0bd4b1ded07ffa6a933d30041c43dae7901eb"
+  },
+  "checks": {
+    "recovery_matches_active": true,
+    "module_cms_verified": true,
+    "only_target_changed": true,
+    "metadata_paths_equal": 319,
+    "avb_verified": true,
+    "other_avb_descriptors_unchanged": 23,
+    "compression": "lz4hc",
+    "extended_options": "fragments,ztailpacking",
+    "max_physical_cluster_bytes": 65536
+  },
+  "device_writes": false,
+  "kernel_acceptance_tested": false
+}
