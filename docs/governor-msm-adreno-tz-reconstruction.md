@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](governor-msm-adreno-tz-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline com revisão de ABI pendente.** O governador de frequência Adreno apresentou 34/34 entradas de versão, 1/1 exportação e 14/14 funções com bytes idênticos. Cinco verificações simuladas cobrem o despacho SCM. As seções e relocações selecionadas coincidem após normalizar dois números de linha das etiquetas de alocação.
@@ -32,3 +34,7 @@ SCM/DCVS and QTEE declarations match the public OnePlus SM8850 headers. The type
 The command above builds locally with the matching toolchain and diagnostic symbol table. Signing requires a local private key and the kernel's `scripts/sign-file`. Private keys are not published.
 
 [Sondagem de ABI / ABI probe](../validation/governor-msm-adreno-tz-abi-probe.json) · [Fontes / Sources](../references/nx809j-governor-abi/SOURCE.md). Para reproduzir, execute `tools/build_governor_adreno_abi_probe.sh` com as mesmas variáveis de compilação e uma pasta `OUT` nova. Nunca carregue a sondagem. / Reproduce with the same build variables and a new `OUT` directory. Never load the probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-governor-msm-adreno-tz-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

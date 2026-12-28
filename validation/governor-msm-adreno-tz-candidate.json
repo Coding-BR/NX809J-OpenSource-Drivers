@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "All 12 SCM and QTEE type-probe CRCs match stock. Provider ownership was inferred from the stock qcom-scm dependency; the provider binary was unavailable.",
-  "candidate_build_id": "8db6e6f958cd273fa380965210c3f5a95ae8d588",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "a15c0fa2c6b7af1d7704f2cb5c861de4d6b4842e",
   "candidate_depends": "qcom-scm",
   "candidate_functions": 14,
-  "candidate_payload_sha256": "0794ddacda4dd83cf7de6eb717d9d09d3ee39f9b44087cfdbc7b4b10fa8208e5",
-  "candidate_signed_sha256": "eae53adc213f56b27d9c98fd5a185e603c89dc06d882edb9a384aee0ea18b937",
+  "candidate_payload_sha256": "a08dfb777698b965e6c48553c8ddcaeb398ace4017277f360956036c6461a491",
+  "candidate_signed_sha256": "6eb196dd62c325a2573bf776e8d10af99366700489d5e3f7105bf18595c95155",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-governor-msm-adreno-tz-1",
   "candidate_versions": {
@@ -43,7 +44,7 @@
     "scnprintf": "0xf4386284",
     "snprintf": "0xf4386284"
   },
-  "certificate_sha256": "1eec578ea9881cb909a3dd0b3da9c169d97b2c231da26b352487a1688153ec1a",
+  "certificate_sha256": "a9b8b70d22ac4071b1cf81469a489763d48b9e1517632f9210f010d87a526615",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -74,8 +75,16 @@
     "tz_handler"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "governor-msm-adreno-tz-unstripped-candidate.json",
+    "original_signed_sha256": "7fc21db652ff27ade3864a5c0b9ebab4c1f3cfe46960e582e989a21aaf52d352",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "All 12 SCM and QTEE type-probe CRCs match stock. Provider ownership was inferred from the stock qcom-scm dependency; the provider binary was unavailable.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "17a1c02167403172bb11e52800a2fb2dd28257a0",
   "stock_depends": "qcom-scm",
   "stock_functions": 14,
