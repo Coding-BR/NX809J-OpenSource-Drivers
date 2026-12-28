@@ -197,7 +197,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
 
-| `gh_tlmm_vm_mem_access` | 🟠 Offline, 9/9 funções / functions, 34/34 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Auditoria / Audit](gh-tlmm-vm-mem-access-reconstruction.md) |
+| `gh_tlmm_vm_mem_access` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Ensaio](gh-tlmm-vm-mem-access-device-trial.md) · [Auditoria](gh-tlmm-vm-mem-access-reconstruction.md) |
 
 | `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
 

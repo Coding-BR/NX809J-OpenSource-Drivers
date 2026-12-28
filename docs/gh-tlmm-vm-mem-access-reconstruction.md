@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](gh-tlmm-vm-mem-access-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com revisão de ABI pendente.** O módulo gerencia notificações e descritores de memória TLMM entre máquinas virtuais Gunyah. As nove funções, 34 CRCs de importação, dependências declaradas e seções e relocações verificadas coincidem com o original. Não há exportações. Oito verificações simuladas de descritores e chamadas ao provedor passaram. A assinatura PKCS#7 local Coding-BR foi verificada.
@@ -35,3 +37,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_gh_tlmm_vm_mem_access.sh
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, Python com pyelftools e compilador C local. O script gera um candidato sem assinatura.
 
 Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-gh-tlmm-vm-mem-access-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
