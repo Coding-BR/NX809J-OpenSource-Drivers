@@ -1,0 +1,66 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 19,
+  "candidate_imports": 46,
+  "candidate_sha256": "f660f9fa8adbec751d3b8a75c738cf0b88a1dd7632ee6179982c5511a6b03d9e",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".data..percpu": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {},
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "mpam": {
+      "sha256": "7e247b5ccb1c6f5c25eb2832785841ea3dbcbf8a34801c15c7a0850f8ef83ff3",
+      "symbols": {
+        "qcom_mpam_config_monitor": "0xb55deb98",
+        "qcom_mpam_get_cache_partition": "0xe756b7fc",
+        "qcom_mpam_get_version": "0xd0598d6a",
+        "qcom_mpam_set_cache_partition": "0x3eb9022e"
+      }
+    }
+  },
+  "signed": false,
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mpam/cpu_mpam.c",
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "stock_exports": 0,
+  "stock_functions": 19,
+  "stock_imports": 46,
+  "stock_sha256": "853f6121383afd11a489962777c2548b1e2a7ed9961d360d0623779e479c8bcc",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

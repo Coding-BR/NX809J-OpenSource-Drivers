@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T19:59:45+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:02:05+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 136 |
-| 🟡 Comparação offline aprovada / offline match | 49 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 137 |
+| 🟡 Comparação offline aprovada / offline match | 48 |
 | 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -64,7 +64,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-uetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-uetm-candidate.json) |
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cpu_hotplug.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `cpu_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cpu-mpam-candidate.json) |
+| `cpu_mpam.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cpucp_log.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpucp-log-candidate.json) |
 | `cpuss_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cpuss-telemetry-candidate.json) |
 | `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
