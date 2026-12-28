@@ -275,7 +275,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 | `spcom` | 🟠 Offline, 31/31 funções / functions, 73/73 CRCs, revisão IPC / IPC review | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Auditoria / Audit](spcom-reconstruction.md) |
 
-| `hvc_gunyah` | 🟠 Offline, 11/11 funções / functions, 26/26 CRCs, 8 tipos do provedor / provider types | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Auditoria / Audit](hvc-gunyah-reconstruction.md) |
+| `hvc_gunyah` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Ensaio](hvc-gunyah-device-trial.md) · [Auditoria](hvc-gunyah-reconstruction.md) |
 
 | `mpam` | 🟠 Offline, 19/19 funções / functions, 14/14 CRCs importados / imports, 10/10 exportados / exports | [Fontes / Sources](../references/nx809j-mpam/SOURCE.md) · [Código / Code](../drivers/mpam/) | [Auditoria / Audit](mpam-driver-reconstruction.md) |
 

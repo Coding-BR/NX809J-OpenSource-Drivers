@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T23:45:00+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T23:47:12+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 213 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 89 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 214 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 88 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -147,7 +147,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T23:45:00+00:00` · Kernel `6.12.23-android
 | [hdmi_dlkm](../docs/hdmi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hdmi-dlkm-device-trial.md) |
 | [heap_mem_ext_v01](../drivers/heap_mem_ext_v01/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e consumidor / Boot, identity and consumer](../docs/heap-mem-ext-v01-device-trial.md) |
 | [hung_task_enh](../docs/hung-task-enh-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hung-task-enh-device-trial.md) |
-| `hvc_gunyah` | 🔵 Original · ativo / live | — |
+| [hvc_gunyah](../docs/hvc-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hvc-gunyah-device-trial.md) |
 | [hwmon](../docs/hwmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hwmon-device-trial.md) |
 | `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
 | `icnss2` | ⚪ Não listado / not listed | — |

@@ -1,5 +1,7 @@
 # hvc_gunyah · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](hvc-gunyah-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão do provedor pendente.** O módulo oferece um console HVC para o Gunyah. A candidata ARM64 coincidiu em 11/11 funções ELF, 26/26 CRCs de importação, dependência declarada e seções e relocações normalizadas verificadas. A assinatura CMS local Coding-BR foi verificada. Doze verificações simuladas de identificadores de console passaram.
@@ -29,3 +31,7 @@ STOCK=/path/hvc_gunyah.ko OUT=/tmp/hvc-type-review bash tools/build_hvc_gunyah_t
 ~~~
 
 Use pastas de saída novas sem espaços ou parênteses. Os scripts não acessam o aparelho. / Use new output directories without spaces or parentheses. The scripts do not access the device.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-hvc-gunyah-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "Eight gh_rm_drv type probe CRCs match stock; provider ownership follows public Kbuild and stock dependency metadata. The original provider binary was unavailable for direct comparison.",
-  "candidate_build_id": "6279748d46b15fd4befd836185dc92ac1cd93a56",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "5f3e820393e09ea6bdd245d91e994a7f99b8fbc0",
   "candidate_depends": "gh_rm_drv",
   "candidate_functions": 11,
-  "candidate_payload_sha256": "adcda8ac4d387dbcb5ad0ada0f9a596cc1328a501c2549a282f53455f6b1a4d1",
-  "candidate_signed_sha256": "a8a712f0787186696b7000593f1b8f790fe2b987163bf57706e32d2b8726cd39",
+  "candidate_payload_sha256": "6c527a622a15ccda0e8a909503c8beca2b0239565fb253fb10c8251b03827774",
+  "candidate_signed_sha256": "2ef180dd151a6c4af47a0f2a06fcf2446d38de9547ceff4cace8aaf0a2d4dbd0",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -35,7 +36,7 @@
     "queue_work_on": "0x8f4cd990",
     "system_wq": "0x571c73d5"
   },
-  "certificate_sha256": "184971a3318a6bc8ab7ac59130cf1064330590ddd082aee317574e0ad0cdc91f",
+  "certificate_sha256": "e15bd58a636ecf5205821ea87eacafd74edf39ca3182d695fe6af7adf5530a7b",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -63,8 +64,16 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "hvc-gunyah-unstripped-candidate.json",
+    "original_signed_sha256": "0f32d4d6574b1ba94d7bdad53ae642051556be9d0d3f5d5ac9c7eb2fceea7044",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "Eight gh_rm_drv type probe CRCs match stock; provider ownership follows public Kbuild and stock dependency metadata. The original provider binary was unavailable for direct comparison.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "a65cc9695ae43df47ffa3b8b66e1ab1467c87b43",
   "stock_depends": "gh_rm_drv",
   "stock_functions": 11,

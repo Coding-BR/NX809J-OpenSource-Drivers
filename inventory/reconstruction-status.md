@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:45:00+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:47:12+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 213 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 214 |
 | 🟡 Comparação offline aprovada / offline match | 1 |
-| 🟠 ABI pendente / ABI review | 42 |
+| 🟠 ABI pendente / ABI review | 41 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 10 |
@@ -97,7 +97,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `hdmi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `heap_mem_ext_v01.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hung_task_enh.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `hvc_gunyah.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/hvc-gunyah-candidate.json) |
+| `hvc_gunyah.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `icnss2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/icnss2-candidate.json) |
