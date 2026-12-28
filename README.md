@@ -38,7 +38,7 @@
 
 **soc_fan parcial.** [3.276 cenários simulados](docs/soc-fan-review.md) coincidiram e 41/41 CRCs importados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
 
-**ftmmod parcial.** [768 cenários simulados](docs/ftmmod-review.md) coincidiram e 16/16 CRCs importados conferem. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified.
+**ftmmod parcial.** [768 cenários de comportamento e diagnósticos](docs/ftmmod-review.md) coincidiram após corrigir o tamanho do buffer SCM. 16/16 CRCs e 9/9 etiquetas KCFI conferem. Hardware pendente. Nada foi instalado. / Partial, with firmware and hardware unverified.
 
 **zlog_test parcial.** [960 sequências simuladas](docs/zlog-test-review.md) coincidiram. A integração com zte_misc e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime under review.
 
