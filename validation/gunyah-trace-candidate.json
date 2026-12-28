@@ -3,8 +3,8 @@
   "candidate_build_id": "66fb1a46d608cd6a43f6c05fde7ebca80fb5b13a",
   "candidate_depends": "",
   "candidate_functions": 12,
-  "candidate_payload_sha256": "f2fc1b3b7c85eb6afef2fe61e0fc58ad72fc80b522f76fc5a138c47725d15c87",
-  "candidate_signed_sha256": "841842ab2bd9642c6111dcc1025669338136513d2e495a2d20fd4ff9d2028457",
+  "candidate_payload_sha256": "0be8d695ff2d3fda8c5d9e7c3e8400bab8079c2b139fda6fafdbd400f4680cd0",
+  "candidate_signed_sha256": "8db47f71ce1539c031ecfeacbc69cda31b95bdc0a03c67d04cfbf49fc9888e7e",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -77,6 +77,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "gunyah-trace-unstripped-candidate.json",
+    "original_signed_sha256": "841842ab2bd9642c6111dcc1025669338136513d2e495a2d20fd4ff9d2028457",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "262a852c6b3f0c39009787735a5df3ff29dc1e7a",

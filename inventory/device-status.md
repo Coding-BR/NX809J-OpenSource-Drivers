@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:47:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:50:02+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 175 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 127 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 176 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 126 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -141,7 +141,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:47:30+00:00` · Kernel `6.12.23-android
 | `gpio_keys_nubia` | 🔵 Original · ativo / live | — |
 | [gpr_dlkm](../docs/gpr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gpr_dlkm-device-trial.md) |
 | `gsim` | 🔵 Original · ativo / live | — |
-| `gunyah_trace` | 🔵 Original · ativo / live | — |
+| [gunyah_trace](../docs/gunyah-trace-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gunyah-trace-device-trial.md) |
 | `haptic_86938` | 🔵 Original · ativo / live | — |
 | `hdcp_qseecom_dlkm` | 🔵 Original · ativo / live | — |
 | [hdmi_dlkm](../docs/hdmi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hdmi-dlkm-device-trial.md) |

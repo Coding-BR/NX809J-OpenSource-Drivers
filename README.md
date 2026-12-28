@@ -477,6 +477,8 @@
 
 **coresight-cti Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-cti-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**gunyah_trace Coding-BR ativo.** [Boot e identidade conferidos](docs/gunyah-trace-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1052,6 +1054,8 @@ python3 lab-app/client.py sample both --seconds 8
 **wlan_firmware_service Coding-BR is live.** [Boot and identity verified](docs/wlan_firmware_service-device-trial.md#english). Os valores de macros de comprimento máximo dos cabeçalhos não foram confirmados no original. As tabelas e o código em execução foram comparados.
 
 **coresight-cti Coding-BR is live.** [Boot and identity verified](docs/coresight-cti-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**gunyah_trace Coding-BR is live.** [Boot and identity verified](docs/gunyah-trace-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
