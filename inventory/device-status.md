@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T03:41:59+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T03:44:38+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 94 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 208 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 95 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 207 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -165,7 +165,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T03:41:59+00:00` · Kernel `6.12.23-android
 | [lpass_cdc_dlkm](../docs/lpass-cdc-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_dlkm-device-trial.md) |
 | [lpass_cdc_rx_macro_dlkm](../docs/lpass-cdc-rx-macro-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_rx_macro_dlkm-device-trial.md) |
 | [lpass_cdc_tx_macro_dlkm](../docs/lpass-cdc-tx-macro-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_tx_macro_dlkm-device-trial.md) |
-| `lpass_cdc_va_macro_dlkm` | 🔵 Original · ativo / live | — |
+| [lpass_cdc_va_macro_dlkm](../docs/lpass-cdc-va-macro-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/lpass_cdc_va_macro_dlkm-device-trial.md) |
 | `lpass_cdc_wsa2_macro_dlkm` | 🔵 Original · ativo / live | — |
 | `lpass_cdc_wsa_macro_dlkm` | 🔵 Original · ativo / live | — |
 | `lt9611uxc` | 🔵 Original · ativo / live | — |
