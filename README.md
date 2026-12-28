@@ -421,6 +421,8 @@
 
 **qcom-spmi-temp-alarm Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-spmi-temp-alarm-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**qcom-vadc-common Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-vadc-common-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -477,7 +479,7 @@
 
 **Estatísticas CPUSS com correspondência offline.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md) coincide em 17/17 funções, 22 CRCs e dependência de telemetria. Nada foi instalado.
 
-**Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
+**Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-legacy-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
 
 **IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados. A candidata permanece parcial e não foi instalada.
 
@@ -943,6 +945,8 @@ python3 lab-app/client.py sample both --seconds 8
 
 **qcom-spmi-temp-alarm Coding-BR is live.** [Boot and identity verified](docs/qcom-spmi-temp-alarm-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
+**qcom-vadc-common Coding-BR is live.** [Boot and identity verified](docs/qcom-vadc-common-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -999,7 +1003,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **CPUSS offline runtime match.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md#english) matches 17/17 functions, 22 CRCs and its telemetry dependency. Nothing was installed.
 
-**ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
+**ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-legacy-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
 
 **Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios. The candidate remains partial and was not installed.
 
