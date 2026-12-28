@@ -2,9 +2,21 @@
   "candidate_only": [
     {
       "count": 1,
+      "name": "cleanup_module",
+      "sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    {
+      "count": 1,
       "name": "enable_audio_stream",
       "sha256": "39e5df1ea7eb547788072f54938b33086aca84e59bc12cc3b26685c68fa6063d",
       "size": 592
+    },
+    {
+      "count": 1,
+      "name": "handle_uaudio_stream_req",
+      "sha256": "d2d12d1fb1db010bbd1498ac1a035ae9c87c6e01f5a610edaf0dbafb10459fc4",
+      "size": 36
     },
     {
       "count": 1,
@@ -14,9 +26,21 @@
     },
     {
       "count": 1,
+      "name": "prepare_qmi_response",
+      "sha256": "68fce6b488a9ca9fdf6057a0078e589a312f4800cc1c79e8ffbe0236c75c3e9a",
+      "size": 1888
+    },
+    {
+      "count": 1,
       "name": "uaudio_connect",
       "sha256": "201aaa84c9926ddfcf7ef7d3bf8aaf903386e7f475647b76e86f923172b0bc46",
       "size": 124
+    },
+    {
+      "count": 1,
+      "name": "uaudio_descriptor_stage_review",
+      "sha256": "b851a5ed754c84427a490c5d5a23e8156c2560df954a8970383361911410e6a2",
+      "size": 876
     },
     {
       "count": 1,
@@ -33,7 +57,7 @@
     {
       "count": 1,
       "name": "uaudio_disconnect",
-      "sha256": "5c66d0c27c074f38f568f79282ac520fc0c903c545aea63b2bfcd36544c021b5",
+      "sha256": "a1f9240072a6a13288d94d16861f17f74efb2b4e8daba6f7322d752438cfa0fb",
       "size": 484
     },
     {
@@ -81,7 +105,7 @@
     {
       "count": 1,
       "name": "uaudio_qmi_bye_cb",
-      "sha256": "a889c69545e24dfc6813b0f2e7baf12b63c07268b75841c69cf5e6f7458118ea",
+      "sha256": "78550f7c29223364320819806f1ba9ea38c7351ae94fec0f8bea313f2096577f",
       "size": 92
     },
     {
@@ -89,6 +113,12 @@
       "name": "uaudio_qmi_disconnect",
       "sha256": "8db3025fd02018485d3bab930ce69392f98bb7134828f0b3cce1c58dbe887d6e",
       "size": 424
+    },
+    {
+      "count": 1,
+      "name": "uaudio_qmi_plat_probe",
+      "sha256": "8b348b167946c866f767b29cb52931cecc6164635b44fc1c7bd79801d187ea89",
+      "size": 44
     },
     {
       "count": 1,
@@ -111,11 +141,23 @@
     {
       "count": 1,
       "name": "uaudio_qmi_svc_disconnect_cb",
-      "sha256": "35b5540e64ada34846250356e461741205bcc58b8e90ba92e553d6ee7dc1fbfd",
+      "sha256": "f9a4ae32b96157fa9ddcfb1b13ec54c23731581f55309c28b62a315325d9e14d",
       "size": 104
+    },
+    {
+      "count": 1,
+      "name": "uaudio_ring_acquire_review",
+      "sha256": "9e3c7ff0c8dd6b9639d21d0e3b32b30226f29f9ea7c9011b223c52a1ac584a53",
+      "size": 172
+    },
+    {
+      "count": 1,
+      "name": "uaudio_stream_request_review",
+      "sha256": "907aed025f458d4dc12193ffad59ff37e8ed44462f8cd77782c3f64b145fffc5",
+      "size": 1312
     }
   ],
-  "candidate_symbols": 21,
+  "candidate_symbols": 29,
   "duplicate_stock_names": {},
   "match": false,
   "stock_only": [
@@ -136,12 +178,6 @@
       "name": "handle_uaudio_stream_req",
       "sha256": "fc8ed40755f136c31ec49a6813d8c0deb1c2e81d59f40adef69e0dd850484735",
       "size": 3252
-    },
-    {
-      "count": 1,
-      "name": "init_module",
-      "sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
-      "size": 44
     },
     {
       "count": 1,

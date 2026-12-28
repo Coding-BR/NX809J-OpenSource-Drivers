@@ -30,9 +30,13 @@ class ProbeModule(AudioModule):
                 result = SERVICE if index == 0 else HANDLE
                 self.put(result, bytes(size))
         elif name == "qmi_handle_init":
-            ops = self.symbols["uaudio_svc_ops_options"] if self.stock_mode else OPS
-            handlers = self.symbols["uaudio_stream_req_handlers"] if self.stock_mode else HANDLERS
+            ops = self.symbols["uaudio_svc_ops_options"]
+            handlers = self.symbols["uaudio_stream_req_handlers"]
             assert (a, b, c, d) == (HANDLE, 0x2e, ops, handlers)
+            assert self.read(ops + 0x20, 8) == self.symbols["uaudio_qmi_bye_cb"]
+            assert self.read(ops + 0x28, 8) == self.symbols["uaudio_qmi_svc_disconnect_cb"]
+            assert self.read(handlers + 0x18, 8) == self.symbols["handle_uaudio_stream_req"]
+            assert self.read(handlers + 0x10, 8) == (46 if self.stock_mode else 48)
             self.events.append((name, b))
             result = -22 if self.failure == "qmi_init" else 0
         elif name == "qmi_add_server":
@@ -50,13 +54,13 @@ class ProbeModule(AudioModule):
             self.events.append((name, a, self.string(b).decode(), c))
             result = LOG
         elif name == "__platform_driver_register":
-            driver = self.symbols["uaudio_qmi_driver"] if self.stock_mode else DRIVER
-            owner = self.symbols["__this_module"] if self.stock_mode else OWNER
+            driver = self.symbols["uaudio_qmi_driver"]
+            owner = self.symbols["__this_module"]
             assert (a, b) == (driver, owner)
             self.events.append((name,))
             result = -16 if self.failure == "register" else 0
         elif name == "platform_driver_unregister":
-            driver = self.symbols["uaudio_qmi_driver"] if self.stock_mode else DRIVER
+            driver = self.symbols["uaudio_qmi_driver"]
             assert a == driver
             self.events.append((name,))
         elif name == "ipc_log_context_destroy":
@@ -116,8 +120,7 @@ class ProbeModule(AudioModule):
         self.setup_device(stock)
         self.u64(self.symbols["uaudio_svc"], SERVICE)
         self.u64(self.symbols["uaudio_qdev"], 0)
-        function = "uaudio_qmi_plat_probe" if stock else "uaudio_qmi_plat_probe_review"
-        result = signed32(self.invoke(function, PDEV, OPS, HANDLERS))
+        result = signed32(self.invoke("uaudio_qmi_plat_probe", PDEV))
         qdev = self.read(self.symbols["uaudio_qdev"], 8)
         assert qdev == (0 if failure == "alloc" else QDEV)
         state = None
@@ -138,8 +141,7 @@ class ProbeModule(AudioModule):
         self.setup_device(stock)
         self.u64(self.symbols["uaudio_svc"], 0)
         self.u64(self.symbols["uaudio_qdev"], 0)
-        fn = "uaudio_qmi_plat_probe" if stock else "uaudio_qmi_plat_probe_review"
-        result = signed32(self.invoke(fn, PDEV, OPS, HANDLERS))
+        result = signed32(self.invoke("uaudio_qmi_plat_probe", PDEV))
         svc = self.read(self.symbols["uaudio_svc"], 8)
         state = (svc, self.read(svc, 8), self.read(svc + 0x18, 8)) if svc else None
         qdev = self.read(self.symbols["uaudio_qdev"], 8)
@@ -152,16 +154,13 @@ class ProbeModule(AudioModule):
 
     def lifecycle(self, failure, stock):
         self.failure, self.events, self.stock_mode = failure, [], stock
-        fn = "init_module" if stock else "uaudio_platform_register_review"
-        args = () if stock else (DRIVER, OWNER)
-        result = signed32(self.invoke(fn, *args))
+        result = signed32(self.invoke("init_module"))
         events = list(self.events)
         self.events = []
         self.u64(self.symbols["uaudio_svc"], SERVICE)
         self.u64(SERVICE, HANDLE)
         self.u64(SERVICE + 0x18, LOG)
-        fn = "cleanup_module" if stock else "uaudio_platform_unregister_review"
-        self.invoke(fn, *(() if stock else (DRIVER,)))
+        self.invoke("cleanup_module")
         assert self.read(self.symbols["uaudio_svc"], 8) == 0
         return result, events, self.events
 
@@ -189,7 +188,7 @@ def main():
     candidate.events = []
     candidate.stock_mode = False
     candidate.u64(candidate.symbols["uaudio_svc"], 0)
-    candidate.invoke("uaudio_platform_unregister_review", DRIVER)
+    candidate.invoke("cleanup_module")
     assert candidate.events == [("platform_driver_unregister",)]
     print(json.dumps({"cases": len(cases) + len(service_cases) + len(lifecycle_cases),
                       "matched": len(cases) + len(service_cases) + len(lifecycle_cases),

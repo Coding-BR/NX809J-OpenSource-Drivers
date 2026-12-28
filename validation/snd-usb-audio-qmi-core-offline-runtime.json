@@ -1,6 +1,6 @@
 {
   "stock_sha256": "28e40855dff54fe21629fcf415b9abc0ae0d6df54f204fec08c2d3b4ab285dd9",
-  "candidate_sha256": "de3c519baf0398a30282ffcf02dbf7298102c0686b53699eb69c2528f4672d5a",
+  "candidate_sha256": "90a52f5af8fdd7dd0a9cb5c69dcd0036db38157d2bfb410becfde050f2011646",
   "match": false,
   "named_rodata": {
     "match": false,
@@ -10,7 +10,7 @@
     "match": false
   },
   "named_bss": {
-    "match": false,
+    "match": true,
     "objects": 4,
     "zero_padding_bytes": [
       0,
@@ -21,9 +21,14 @@
     "match": false,
     "line_differences": [
       {
+        "symbol": "prepare_qmi_response._alloc_tag",
+        "stock": 834,
+        "candidate": 1186
+      },
+      {
         "symbol": "uaudio_get_iova._alloc_tag",
         "stock": 280,
-        "candidate": 197
+        "candidate": 204
       }
     ]
   },
@@ -31,26 +36,26 @@
   "object_normalized_match": false,
   "content_sections": {
     ".text": false,
-    ".init.text": false,
+    ".init.text": true,
     ".exit.text": false,
     ".data": false,
-    "__jump_table": false,
-    ".init.data": false,
-    ".exit.data": false,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
     ".codetag.alloc_tags": false,
     ".rodata": false,
     ".rodata.str1.1": false,
-    ".data..percpu": false,
-    ".bss": false,
+    ".data..percpu": true,
+    ".bss": true,
     ".init.eh_frame": false,
-    ".altinstructions": false,
-    ".gnu.linkonce.this_module": false
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
   },
   "sections": {
     ".rela.text": {
       "match": false,
       "stock_count": 1028,
-      "candidate_count": 139,
+      "candidate_count": 211,
       "stock_only": [
         [
           "enable_audio_stream+16c",
@@ -5230,6 +5235,16 @@
           "memset+0"
         ],
         [
+          "handle_uaudio_stream_req+10",
+          277,
+          "prepare_qmi_response+0"
+        ],
+        [
+          "handle_uaudio_stream_req+c",
+          275,
+          "prepare_qmi_response+0"
+        ],
+        [
           "map_pcm_format+20",
           275,
           "map_pcm_format.formats+0"
@@ -5238,6 +5253,176 @@
           "map_pcm_format+24",
           277,
           "map_pcm_format.formats+0"
+        ],
+        [
+          "prepare_qmi_response+210",
+          275,
+          "string:78686369"
+        ],
+        [
+          "prepare_qmi_response+214",
+          277,
+          "string:78686369"
+        ],
+        [
+          "prepare_qmi_response+218",
+          283,
+          "of_alias_get_id+0"
+        ],
+        [
+          "prepare_qmi_response+244",
+          283,
+          "xhci_sideband_create_interrupter+0"
+        ],
+        [
+          "prepare_qmi_response+260",
+          283,
+          "xhci_sideband_get_event_buffer+0"
+        ],
+        [
+          "prepare_qmi_response+270",
+          275,
+          "memstart_addr+0"
+        ],
+        [
+          "prepare_qmi_response+27c",
+          286,
+          "memstart_addr+0"
+        ],
+        [
+          "prepare_qmi_response+2a4",
+          283,
+          "sg_free_table+0"
+        ],
+        [
+          "prepare_qmi_response+2fc",
+          275,
+          ".rodata+2b8"
+        ],
+        [
+          "prepare_qmi_response+300",
+          277,
+          ".rodata+2b8"
+        ],
+        [
+          "prepare_qmi_response+34",
+          275,
+          "uaudio_qdev+0"
+        ],
+        [
+          "prepare_qmi_response+390",
+          283,
+          "sg_free_table+0"
+        ],
+        [
+          "prepare_qmi_response+3c",
+          286,
+          "uaudio_qdev+0"
+        ],
+        [
+          "prepare_qmi_response+3c8",
+          283,
+          "xhci_sideband_remove_interrupter+0"
+        ],
+        [
+          "prepare_qmi_response+3e0",
+          283,
+          "xhci_sideband_remove_endpoint+0"
+        ],
+        [
+          "prepare_qmi_response+3f8",
+          283,
+          "xhci_sideband_remove_endpoint+0"
+        ],
+        [
+          "prepare_qmi_response+454",
+          283,
+          "usb_alloc_coherent+0"
+        ],
+        [
+          "prepare_qmi_response+480",
+          283,
+          "dma_get_sgtable_attrs+0"
+        ],
+        [
+          "prepare_qmi_response+4a0",
+          283,
+          "usb_free_coherent+0"
+        ],
+        [
+          "prepare_qmi_response+4ec",
+          283,
+          "sg_free_table+0"
+        ],
+        [
+          "prepare_qmi_response+530",
+          275,
+          "string:266465762d3e646973636f6e6e6563745f7771"
+        ],
+        [
+          "prepare_qmi_response+534",
+          277,
+          "string:266465762d3e646973636f6e6e6563745f7771"
+        ],
+        [
+          "prepare_qmi_response+538",
+          275,
+          "prepare_qmi_response.__key+0"
+        ],
+        [
+          "prepare_qmi_response+53c",
+          277,
+          "prepare_qmi_response.__key+0"
+        ],
+        [
+          "prepare_qmi_response+544",
+          283,
+          "__init_waitqueue_head+0"
+        ],
+        [
+          "prepare_qmi_response+580",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "prepare_qmi_response+59c",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "prepare_qmi_response+5bc",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "prepare_qmi_response+6b4",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "prepare_qmi_response+6f4",
+          275,
+          "prepare_qmi_response._alloc_tag+0"
+        ],
+        [
+          "prepare_qmi_response+6f8",
+          277,
+          "prepare_qmi_response._alloc_tag+0"
+        ],
+        [
+          "prepare_qmi_response+724",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "prepare_qmi_response+a0",
+          275,
+          "uadev+0"
+        ],
+        [
+          "prepare_qmi_response+a4",
+          277,
+          "uadev+0"
         ],
         [
           "uaudio_connect+40",
@@ -5251,6 +5436,31 @@
         ],
         [
           "uaudio_connect+58",
+          277,
+          "uadev+0"
+        ],
+        [
+          "uaudio_descriptor_stage_review+194",
+          275,
+          "uadev+0"
+        ],
+        [
+          "uaudio_descriptor_stage_review+198",
+          277,
+          "uadev+0"
+        ],
+        [
+          "uaudio_descriptor_stage_review+40",
+          283,
+          "usb_ifnum_to_if+0"
+        ],
+        [
+          "uaudio_descriptor_stage_review+84",
+          275,
+          "uadev+0"
+        ],
+        [
+          "uaudio_descriptor_stage_review+88",
           277,
           "uadev+0"
         ],
@@ -5538,6 +5748,26 @@
           "uaudio_qmi_disconnect+2c",
           277,
           "uadev+0"
+        ],
+        [
+          "uaudio_qmi_plat_probe+10",
+          277,
+          "uaudio_svc_ops_options+0"
+        ],
+        [
+          "uaudio_qmi_plat_probe+14",
+          275,
+          "uaudio_stream_req_handlers+0"
+        ],
+        [
+          "uaudio_qmi_plat_probe+18",
+          277,
+          "uaudio_stream_req_handlers+0"
+        ],
+        [
+          "uaudio_qmi_plat_probe+c",
+          275,
+          "uaudio_svc_ops_options+0"
         ],
         [
           "uaudio_qmi_plat_probe_device+104",
@@ -5838,46 +6068,167 @@
           "uaudio_qmi_svc_disconnect_cb+14",
           286,
           "uaudio_svc+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+28",
+          283,
+          "xhci_sideband_add_endpoint+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+38",
+          283,
+          "xhci_sideband_get_endpoint_buffer+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+48",
+          275,
+          "memstart_addr+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+50",
+          286,
+          "memstart_addr+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+78",
+          283,
+          "sg_free_table+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+84",
+          283,
+          "sg_free_table+0"
+        ],
+        [
+          "uaudio_ring_acquire_review+90",
+          283,
+          "xhci_sideband_remove_endpoint+0"
+        ],
+        [
+          "uaudio_stream_request_review+11c",
+          283,
+          "qmi_send_response+0"
+        ],
+        [
+          "uaudio_stream_request_review+154",
+          275,
+          "uadev+0"
+        ],
+        [
+          "uaudio_stream_request_review+158",
+          277,
+          "uadev+0"
+        ],
+        [
+          "uaudio_stream_request_review+28",
+          275,
+          "uaudio_svc+0"
+        ],
+        [
+          "uaudio_stream_request_review+318",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "uaudio_stream_request_review+330",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "uaudio_stream_request_review+390",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "uaudio_stream_request_review+3e4",
+          283,
+          "xhci_sideband_stop_endpoint+0"
+        ],
+        [
+          "uaudio_stream_request_review+3f0",
+          283,
+          "xhci_sideband_remove_endpoint+0"
+        ],
+        [
+          "uaudio_stream_request_review+42c",
+          283,
+          "xhci_sideband_stop_endpoint+0"
+        ],
+        [
+          "uaudio_stream_request_review+438",
+          283,
+          "xhci_sideband_remove_endpoint+0"
+        ],
+        [
+          "uaudio_stream_request_review+450",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "uaudio_stream_request_review+494",
+          283,
+          "__wake_up+0"
+        ],
+        [
+          "uaudio_stream_request_review+49c",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "uaudio_stream_request_review+4b8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "uaudio_stream_request_review+64",
+          286,
+          "uaudio_svc+0"
+        ],
+        [
+          "uaudio_stream_request_review+b0",
+          275,
+          "uaudio_qdev+0"
+        ],
+        [
+          "uaudio_stream_request_review+b4",
+          286,
+          "uaudio_qdev+0"
+        ],
+        [
+          "uaudio_stream_request_review+f0",
+          275,
+          "qmi_uaudio_stream_resp_msg_v01_ei+0"
+        ],
+        [
+          "uaudio_stream_request_review+f4",
+          277,
+          "qmi_uaudio_stream_resp_msg_v01_ei+0"
         ]
       ]
     },
     ".rela.init.text": {
       "match": false,
       "stock_count": 5,
-      "candidate_count": 0,
+      "candidate_count": 5,
       "stock_only": [
-        [
-          "init_module+10",
-          277,
-          "uaudio_qmi_driver+0"
-        ],
-        [
-          "init_module+14",
-          275,
-          "__this_module+0"
-        ],
-        [
-          "init_module+18",
-          277,
-          "__this_module+0"
-        ],
         [
           "init_module+1c",
           283,
           "__platform_driver_register+0"
-        ],
-        [
-          "init_module+c",
-          275,
-          "uaudio_qmi_driver+0"
         ]
       ],
-      "candidate_only": []
+      "candidate_only": [
+        [
+          "init_module+1c",
+          283,
+          "uaudio_platform_register_review+0"
+        ]
+      ]
     },
     ".rela.exit.text": {
       "match": false,
       "stock_count": 10,
-      "candidate_count": 0,
+      "candidate_count": 3,
       "stock_only": [
         [
           "cleanup_module+10",
@@ -5930,12 +6281,28 @@
           "platform_driver_unregister+0"
         ]
       ],
-      "candidate_only": []
+      "candidate_only": [
+        [
+          "cleanup_module+10",
+          277,
+          "uaudio_qmi_driver+0"
+        ],
+        [
+          "cleanup_module+14",
+          283,
+          "uaudio_platform_unregister_review+0"
+        ],
+        [
+          "cleanup_module+c",
+          275,
+          "uaudio_qmi_driver+0"
+        ]
+      ]
     },
     ".rela.data": {
       "match": false,
       "stock_count": 24,
-      "candidate_count": 2,
+      "candidate_count": 6,
       "stock_only": [
         [
           "apps_mem_info_v01_ei+18",
@@ -6008,24 +6375,9 @@
           "apps_mem_info_v01_ei+0"
         ],
         [
-          "uaudio_qmi_driver+0",
-          257,
-          "uaudio_qmi_plat_probe+0"
-        ],
-        [
-          "uaudio_qmi_driver+28",
-          257,
-          "string:75617564696f2d716d69"
-        ],
-        [
           "uaudio_qmi_driver+50",
           257,
           "__mod_of__of_uaudio_matach_device_table+0"
-        ],
-        [
-          "uaudio_qmi_driver+8",
-          257,
-          "uaudio_qmi_plat_remove+0"
         ],
         [
           "uaudio_stream_req_handlers+18",
@@ -6048,12 +6400,18 @@
           "uaudio_qmi_svc_disconnect_cb+0"
         ]
       ],
-      "candidate_only": []
+      "candidate_only": [
+        [
+          "uaudio_qmi_driver+50",
+          257,
+          "__mod_of__uaudio_qmi_match_device_table+0"
+        ]
+      ]
     },
     ".rela__jump_table": {
       "match": false,
       "stock_count": 12,
-      "candidate_count": 9,
+      "candidate_count": 12,
       "stock_only": [
         [
           "__jump_table+0",
@@ -6091,11 +6449,6 @@
           "uaudio_get_iova+3ac"
         ],
         [
-          "__jump_table+38",
-          260,
-          "mem_alloc_profiling_key+0"
-        ],
-        [
           "__jump_table+4",
           261,
           "uaudio_qmi_plat_probe+268"
@@ -6128,6 +6481,16 @@
           "uaudio_qmi_plat_probe_review+130"
         ],
         [
+          "__jump_table+30",
+          261,
+          "prepare_qmi_response+558"
+        ],
+        [
+          "__jump_table+34",
+          261,
+          "prepare_qmi_response+6e4"
+        ],
+        [
           "__jump_table+4",
           261,
           "uaudio_get_iova+198"
@@ -6135,65 +6498,33 @@
       ]
     },
     ".rela.init.data": {
-      "match": false,
+      "match": true,
       "stock_count": 1,
-      "candidate_count": 0,
-      "stock_only": [
-        [
-          "__UNIQUE_ID___addressable_init_module+0",
-          257,
-          "init_module+0"
-        ]
-      ],
+      "candidate_count": 1,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.exit.data": {
-      "match": false,
+      "match": true,
       "stock_count": 1,
-      "candidate_count": 0,
-      "stock_only": [
-        [
-          "__UNIQUE_ID___addressable_cleanup_module+0",
-          257,
-          "cleanup_module+0"
-        ]
-      ],
+      "candidate_count": 1,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.codetag.alloc_tags": {
       "match": false,
       "stock_count": 16,
-      "candidate_count": 12,
+      "candidate_count": 16,
       "stock_only": [
-        [
-          "prepare_qmi_response._alloc_tag+10",
-          257,
-          "string:707265706172655f716d695f726573706f6e7365"
-        ],
         [
           "prepare_qmi_response._alloc_tag+18",
           257,
           "string:2e2e2f736f632d7265706f2f736f756e642f7573622f7573625f617564696f5f716d695f7376632e63"
         ],
         [
-          "prepare_qmi_response._alloc_tag+20",
-          257,
-          "prepare_qmi_response._alloc_tag_cntr+0"
-        ],
-        [
-          "prepare_qmi_response._alloc_tag+8",
-          257,
-          "string:736e645f7573625f617564696f5f716d69"
-        ],
-        [
           "uaudio_get_iova._alloc_tag+18",
           257,
           "string:2e2e2f736f632d7265706f2f736f756e642f7573622f7573625f617564696f5f716d695f7376632e63"
-        ],
-        [
-          "uaudio_get_iova._alloc_tag+8",
-          257,
-          "string:736e645f7573625f617564696f5f716d69"
         ],
         [
           "uaudio_qmi_svc_init._alloc_tag+10",
@@ -6238,14 +6569,14 @@
       ],
       "candidate_only": [
         [
-          "uaudio_get_iova._alloc_tag+18",
+          "prepare_qmi_response._alloc_tag+18",
           257,
           "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f7a74652d647269766572732f736e642d7573622d617564696f2d716d692f736e645f7573625f617564696f5f716d695f636f72652e63"
         ],
         [
-          "uaudio_get_iova._alloc_tag+8",
+          "uaudio_get_iova._alloc_tag+18",
           257,
-          "string:736e645f7573625f617564696f5f716d695f636f72655f726576696577"
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f7a74652d647269766572732f736e642d7573622d617564696f2d716d692f736e645f7573625f617564696f5f716d695f636f72652e63"
         ],
         [
           "uaudio_qmi_plat_probe_review._alloc_tag+10",
@@ -6265,7 +6596,7 @@
         [
           "uaudio_qmi_plat_probe_review._alloc_tag+8",
           257,
-          "string:736e645f7573625f617564696f5f716d695f636f72655f726576696577"
+          "string:736e645f7573625f617564696f5f716d69"
         ],
         [
           "uaudio_qmi_plat_probe_review._alloc_tag.11+10",
@@ -6285,14 +6616,14 @@
         [
           "uaudio_qmi_plat_probe_review._alloc_tag.11+8",
           257,
-          "string:736e645f7573625f617564696f5f716d695f636f72655f726576696577"
+          "string:736e645f7573625f617564696f5f716d69"
         ]
       ]
     },
     ".rela.rodata": {
       "match": false,
       "stock_count": 0,
-      "candidate_count": 14,
+      "candidate_count": 18,
       "stock_only": [],
       "candidate_only": [
         [
@@ -6364,13 +6695,33 @@
           "qmi_uaudio_stream_resp_msg_v01_ei+2d8",
           257,
           "apps_mem_info_v01_ei+0"
+        ],
+        [
+          "uaudio_stream_req_handlers+18",
+          257,
+          "handle_uaudio_stream_req+0"
+        ],
+        [
+          "uaudio_stream_req_handlers+8",
+          257,
+          "qmi_uaudio_stream_req_msg_v01_ei+0"
+        ],
+        [
+          "uaudio_svc_ops_options+20",
+          257,
+          "uaudio_qmi_bye_cb+0"
+        ],
+        [
+          "uaudio_svc_ops_options+28",
+          257,
+          "uaudio_qmi_svc_disconnect_cb+0"
         ]
       ]
     },
     ".rela.init.eh_frame": {
       "match": false,
       "stock_count": 22,
-      "candidate_count": 21,
+      "candidate_count": 29,
       "stock_only": [
         [
           ".init.eh_frame+124",
@@ -6575,6 +6926,46 @@
           "uaudio_get_iova+0"
         ],
         [
+          ".init.eh_frame+440",
+          261,
+          "uaudio_stream_request_review+0"
+        ],
+        [
+          ".init.eh_frame+484",
+          261,
+          "uaudio_descriptor_stage_review+0"
+        ],
+        [
+          ".init.eh_frame+4c0",
+          261,
+          "prepare_qmi_response+0"
+        ],
+        [
+          ".init.eh_frame+510",
+          261,
+          "uaudio_ring_acquire_review+0"
+        ],
+        [
+          ".init.eh_frame+548",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+574",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+5a0",
+          261,
+          "uaudio_qmi_plat_probe+0"
+        ],
+        [
+          ".init.eh_frame+5cc",
+          261,
+          "handle_uaudio_stream_req+0"
+        ],
+        [
           ".init.eh_frame+84",
           261,
           "uaudio_put_iova+0"
@@ -6594,22 +6985,12 @@
     ".rela.altinstructions": {
       "match": false,
       "stock_count": 10,
-      "candidate_count": 2,
+      "candidate_count": 10,
       "stock_only": [
-        [
-          ".altinstructions+10",
-          261,
-          "alt_cb_patch_nops+0"
-        ],
         [
           ".altinstructions+18",
           261,
           "handle_uaudio_stream_req+a5c"
-        ],
-        [
-          ".altinstructions+1c",
-          261,
-          "alt_cb_patch_nops+0"
         ],
         [
           ".altinstructions+24",
@@ -6617,19 +6998,9 @@
           "handle_uaudio_stream_req+b5c"
         ],
         [
-          ".altinstructions+28",
-          261,
-          "alt_cb_patch_nops+0"
-        ],
-        [
           ".altinstructions+30",
           261,
           "prepare_qmi_response+aa8"
-        ],
-        [
-          ".altinstructions+34",
-          261,
-          "alt_cb_patch_nops+0"
         ],
         [
           ".altinstructions+c",
@@ -6637,24 +7008,34 @@
           "handle_uaudio_stream_req+228"
         ]
       ],
-      "candidate_only": []
-    },
-    ".rela.gnu.linkonce.this_module": {
-      "match": false,
-      "stock_count": 2,
-      "candidate_count": 0,
-      "stock_only": [
+      "candidate_only": [
         [
-          "__this_module+188",
-          257,
-          "init_module+0"
+          ".altinstructions+18",
+          261,
+          "uaudio_stream_request_review+394"
         ],
         [
-          "__this_module+5f8",
-          257,
-          "cleanup_module+0"
+          ".altinstructions+24",
+          261,
+          "uaudio_stream_request_review+460"
+        ],
+        [
+          ".altinstructions+30",
+          261,
+          "prepare_qmi_response+670"
+        ],
+        [
+          ".altinstructions+c",
+          261,
+          "uaudio_stream_request_review+31c"
         ]
-      ],
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
       "candidate_only": []
     }
   }

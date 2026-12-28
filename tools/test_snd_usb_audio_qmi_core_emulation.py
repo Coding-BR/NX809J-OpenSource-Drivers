@@ -312,6 +312,7 @@ class AudioModule(Module):
         self.u64(QDEV + 0x60, 1)
         self.u64(slots, usb)
         self.u32(slots + 0x10, 0)
+        self.u32(slots + 0x14, 3)
         self.u32(slots + 0x18, 1)
         self.u64(slots + 0x38, SIDEBAND)
         self.u32(slots + 0x40, 1)
