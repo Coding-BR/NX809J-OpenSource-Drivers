@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:37:42+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:40:29+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 191 |
-| 🟡 Comparação offline aprovada / offline match | 12 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 192 |
+| 🟡 Comparação offline aprovada / offline match | 11 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -293,7 +293,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `tz_log_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/tz-log-dlkm-candidate.json) |
 | `ucsi_qti_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ucsi-qti-glink-candidate.json) |
 | `usb_f_ccid.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `usb_f_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/usb-f-cdev-candidate.json) |
+| `usb_f_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `usb_f_gsi.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/usb-f-gsi-candidate.json) |
 | `usb_f_qdss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/usb-f-qdss-candidate.json) |
 | `wcd9378_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

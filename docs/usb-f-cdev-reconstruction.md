@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](usb-f-cdev-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O dispositivo serial USB coincidiu em 45/45 símbolos de função, 75/75 CRCs de importação e nas seções e relocações verificadas. As dependências coincidem e não há exportações. A assinatura PKCS#7 local Coding-BR foi verificada.
