@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**snd-usb-audio-qmi parcial / partial.** [17/22 funções e 12.759 cenários simulados](docs/snd-usb-audio-qmi-core-review.md). Os três descritores QMI coincidem. Integração e hardware pendentes. / Integration and hardware remain pending.
+
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
 **zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.

@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 17 |
+| 🟠 Build exploratório divergente / exploratory build differs | 18 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
-| 🔎 Pista de fonte / source lead | 20 |
+| 🔎 Pista de fonte / source lead | 19 |
 | ⚪ Sem pista neste índice / no lead in this index | 5 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -262,7 +262,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `smmu_proxy_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smmu-proxy-dlkm-candidate.json) |
 | `smp2p.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smp2p-candidate.json) |
 | `smp2p_sleepstate.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smp2p-sleepstate-candidate.json) |
-| `snd-usb-audio-qmi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `snd-usb-audio-qmi.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/snd-usb-audio-qmi-core-trial.json) |
 | `snd_event_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `soc_fan.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/soc-fan-trial.json) |
 | `spcom.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spcom-qualcomm-candidate.json) |
