@@ -672,3 +672,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **GLINK offline.** glink_probe: 9/9 funções / functions, 27/27 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/glink-probe-reconstruction.md).
 
 **CPUCP offline.** cpucp_log: 34/34 funções / functions, 60/60 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/cpucp-log-reconstruction.md).
+
+**dmesg_dumper offline.** 18/18 funções / functions, 63/63 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/dmesg-dumper-reconstruction.md).
+
+**gh_panic_notifier offline.** 15/15 funções / functions, 58/58 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/gh-panic-notifier-reconstruction.md).

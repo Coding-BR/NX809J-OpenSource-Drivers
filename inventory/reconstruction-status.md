@@ -10,11 +10,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 142 |
-| 🟠 ABI pendente / ABI review | 42 |
+| 🟠 ABI pendente / ABI review | 44 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
-| 🔴 Build exploratório falhou / exploratory build failed | 26 |
-| 🔎 Pista de fonte / source lead | 35 |
+| 🔴 Build exploratório falhou / exploratory build failed | 25 |
+| 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -70,7 +70,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
 | `ddr_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ddr-cdev-candidate.json) |
 | `debugcc-alor.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/debugcc-alor-candidate.json) |
-| `dmesg_dumper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `dmesg_dumper.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dmesg-dumper-candidate.json) |
 | `drm_display_helper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `dwc3-msm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `eud.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/eud-candidate.json) |
@@ -80,7 +80,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ftmmod.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `gh_ctrl.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gh-ctrl-candidate.json) |
 | `gh_irq_lend.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-irq-lend-candidate.json) |
-| `gh_panic_notifier.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gh_panic_notifier.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-panic-notifier-candidate.json) |
 | `gh_rm_booster.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-rm-booster-candidate.json) |
 | `gh_tlmm_vm_mem_access.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `glink_pkt.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-pkt-candidate.json) |

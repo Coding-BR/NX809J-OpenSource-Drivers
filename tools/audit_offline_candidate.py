@@ -64,6 +64,8 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 5 simulated dmesg time checks",
+        "PASS: 3 simulated Gunyah recovery name checks",
         "PASS: 4 simulated CPUCP log level checks",
         "PASS: 3 simulated GLINK notification checks",
         "PASS: 4 simulated cache allocation transactions",
