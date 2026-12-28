@@ -1176,3 +1176,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 ## AW882xx · Resultado offline / Offline result
 
 `aw882xx_dlkm` coincidiu em 294/294 funções e 77/77 CRCs de importação. O áudio físico e a aceitação pelo kernel seguem sem teste. Nada foi instalado nesta rodada. / The module matched 294/294 functions and 77/77 import CRCs. Physical audio and kernel acceptance remain untested. Nothing was installed in this round. [Relatório / Report](docs/aw882xx-dlkm-reconstruction.md).
+
+## WCD core · Revisão offline / Offline review
+
+`wcd_core_dlkm` coincidiu em 53/53 funções, 57/57 CRCs de importação e 27/27 de exportação. A propriedade do provedor pinctrl segue inferida. Nada foi instalado. / Provider ownership remains inferred. Nothing was installed. [Relatório / Report](docs/wcd-core-dlkm-reconstruction.md).
