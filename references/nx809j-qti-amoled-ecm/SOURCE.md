@@ -2,25 +2,12 @@
 
 | Arquivo / File | Origem / Origin | SHA-256 |
 |---|---|---|
-| `qti_amoled_ecm.c` | [Crisp Xiaomi SM8750](https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwmon/qti_amoled_ecm.c) | `b6d9c76783a8241943d2b8a1b78c2fd3d76531c7037bd9e5522da34da2e69602` |
-| `panel_event_notifier.h` | [Crisp Xiaomi SM8750](https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/include/linux/soc/qcom/panel_event_notifier.h) | `cdecf0aa8e974b1199e7bb8e1917b289e3b35083f3974f3c57ccdcd5ce12fbb5` |
+| `drivers/qti_amoled_ecm/qti_amoled_ecm.c` | [Crisp Xiaomi SM8750](https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwmon/qti_amoled_ecm.c), revisão / revision `e3790eee85fb8ebee9df53b6fe198980b5a76467`, GPL-2.0-only | `b6d9c76783a8241943d2b8a1b78c2fd3d76531c7037bd9e5522da34da2e69602` original |
+| `drivers/qti_amoled_ecm/panel_event_notifier.h` | [Cabeçalho do provedor reconstruído / Reconstructed provider header](../../drivers/panel_event_notifier/panel_event_notifier.h), GPL-2.0-only. Origem e revisão em [fontes do provedor](../nx809j-panel-event-notifier/SOURCE.md). | `676d362d82512450943c435b622eb52e87169f8abc5473b68da70ef49611851f` |
+| [`panel_event_notifier-public.h`](panel_event_notifier-public.h) | [Crisp Xiaomi SM8750](https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/include/linux/soc/qcom/panel_event_notifier.h), GPL-2.0-only. Revisado e substituído pelo cabeçalho do provedor / Reviewed and superseded by the provider header. | `cdecf0aa8e974b1199e7bb8e1917b289e3b35083f3974f3c57ccdcd5ce12fbb5` |
 
-Licença / License GPL-2.0-only. Revisão / Revision `e3790eee85fb8ebee9df53b6fe198980b5a76467`. [Código local / Local source](../../drivers/qti_amoled_ecm/) · [Alterações / Changes](changes.patch).
+O arquivo C usa o cabeçalho local e adapta o retorno de `remove` à API 6.12. A configuração de build habilita o notificador. A [alteração do C](changes.patch) é preservada. A [pesquisa anterior](header-survey.json) e o [probe anterior](../../validation/qti_amoled_ecm-public-header-abi.json) documentam a divergência histórica.
 
-O arquivo C usa o cabeçalho público ao lado do código e adapta o retorno de `remove` à API 6.12. A configuração do build habilita o notificador. O cabeçalho do kernel diagnóstico local tem enumerações e estruturas diferentes. / The C file includes the public header beside the source and adapts the `remove` return type for the 6.12 API. The build enables the notifier. The local diagnostic kernel header has different enums and structures.
+The C file uses the local header and adapts the `remove` return type to the 6.12 API. The build enables the notifier. The earlier header survey and probe retain the historical mismatch.
 
-O [probe de ABI](abi-probe/) compila exportações sintéticas com o cabeçalho público e o mesmo Kbuild diagnóstico. Produziu `0x5d4328dd` para register e `0xdc3bddd1` para unregister. O módulo original importa `0x055dab23` e `0xdc3bddd1`, respectivamente. O primeiro CRC permanece sem correspondência independente. O CRC importado pelo candidato vem da tabela diagnóstica e não prova compatibilidade com o provedor. / The synthetic ABI probe produced the CRCs above using the public header and diagnostic Kbuild. The original imports the latter pair. The register CRC remains unresolved. The candidate imports CRCs from the diagnostic table, which does not establish provider compatibility.
-
-[Resultado do probe / Probe result](../../validation/qti_amoled_ecm-panel-abi.json). Para reproduzir com o mesmo compilador e Kbuild / To reproduce with the same compiler and Kbuild
-
-~~~sh
-KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
-STOCK=/path/qti_amoled_ecm.ko OUT=/path/new-probe \
-bash tools/probe_panel_notifier_abi.sh
-~~~
-
-## Outras fontes examinadas / Other sources reviewed
-
-[A pesquisa de cabeçalhos](header-survey.json) registra revisões, hashes e CRCs dos probes sintéticos. Os cabeçalhos LineageOS e Peridot também divergiram. O cabeçalho Nubia usa outra interface e não foi usado no candidato. Nenhuma dessas fontes resolveu a ABI. / The header survey records revisions, hashes and synthetic probe CRCs. LineageOS and Peridot also differed. The Nubia header uses a different interface and was not used in the candidate. None resolved the ABI.
-
-Para testar outro cabeçalho com a mesma declaração do probe, defina `PANEL_HEADER` com o caminho do arquivo. / To test another header with the same probe declaration, set `PANEL_HEADER` to its path.
+A comparação direta dos módulos e cabeçalhos está na [evidência de ABI](../../validation/qti_amoled_ecm-panel-abi.json). / The [ABI evidence](../../validation/qti_amoled_ecm-panel-abi.json) compares the modules and headers directly.

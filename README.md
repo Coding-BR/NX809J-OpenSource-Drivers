@@ -32,7 +32,7 @@
 
 **QFPROM offline.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md). Nenhum módulo instalado.
 
-**CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI em revisão.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
+**CNSS offline.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md). **ABI do notificador conferida.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md). Nenhum foi instalado.
 
 **`heap_mem_ext_v01` Coding-BR ativo.** [Boot, identidade e vínculo com o consumidor aprovados](docs/heap-mem-ext-v01-device-trial.md). A troca de mensagens QMI permanece sem teste físico.
 
@@ -302,7 +302,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Offline QFPROM.** [nvmem_qfprom](docs/nvmem-qfprom-reconstruction.md#english). No module installed.
 
-**Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **ABI under review.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
+**Offline CNSS.** [cnss_prealloc](docs/cnss-prealloc-reconstruction.md#english). **Notifier ABI checked.** [qti_amoled_ecm](docs/qti-amoled-ecm-reconstruction.md#english). Neither was installed.
 
 **`heap_mem_ext_v01` Coding-BR is live.** [Boot, identity and consumer binding passed](docs/heap-mem-ext-v01-device-trial.md#english). Physical QMI message exchange remains untested.
 
