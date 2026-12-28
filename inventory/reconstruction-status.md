@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
-| 🟡 Comparação offline aprovada / offline match | 62 |
+| 🟡 Comparação offline aprovada / offline match | 63 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
-| 🔎 Pista de fonte / source lead | 34 |
+| 🔎 Pista de fonte / source lead | 33 |
 | ⚪ Sem pista neste índice / no lead in this index | 18 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -312,7 +312,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `zlog_exception.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `zram.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `zsmalloc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `zsmalloc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/zsmalloc-candidate.json) |
 | `zte_charger_policy.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zte_fingerprint.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-zte-reconstruction-review/results.json) |
 | `zte_imem_info.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

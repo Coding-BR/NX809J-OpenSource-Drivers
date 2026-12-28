@@ -1054,3 +1054,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **CoreSight CTI offline.** 90/90 símbolos de função / function symbols, 84/84 CRCs. [Auditoria / Audit](docs/coresight-cti-reconstruction.md).
 
 **CoreSight TPDM offline.** 50/50 funções / functions, 41/41 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/coresight-tpdm-reconstruction.md).
+
+**zsmalloc offline.** 30/30 funções / functions, 46/46 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/zsmalloc-reconstruction.md).
