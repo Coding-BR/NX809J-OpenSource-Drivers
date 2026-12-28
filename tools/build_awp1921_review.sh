@@ -20,6 +20,7 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
 C="$M/awp1921.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$C" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_awp1921_kcfi.py" --stock "$STOCK" --candidate "$C" > "$OUT/kcfi.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_metadata.py" --stock "$STOCK" --candidate "$C" > "$OUT/metadata.json"
 set +e
 "$TEST_PYTHON" "$ROOT/tools/compare_all_function_symbols.py" --stock "$STOCK" --candidate "$C" > "$OUT/functions.json"
 rc=$?
@@ -27,4 +28,5 @@ set -e
 (( rc <= 1 )) || exit "$rc"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$C" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_awp1921_emulation.py" --stock "$STOCK" --candidate "$C" > "$OUT/emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/test_awp1921_logs.py" --stock "$STOCK" --candidate "$C" > "$OUT/logs.json"
 echo "Offline reports in $OUT. Candidate remains unapproved for loading."

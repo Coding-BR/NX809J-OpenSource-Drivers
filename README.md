@@ -26,7 +26,7 @@
 
 **gpio_keys_nubia parcial.** [4.240 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs de importação. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
 
-**AWP1921 parcial.** [1.064 cenários simulados](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Dez diferenças de segurança foram registradas. Nada foi instalado. / Partial, with ten documented safety differences.
+**AWP1921 parcial.** [1.064 cenários simulados e 85 de diagnósticos](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Apenas 2/21 funções coincidem em bytes. Hardware pendente. Nada foi instalado. / Partial, with ten documented safety differences.
 
 **Repetidor eUSB2 parcial.** [2.929 cenários simulados](docs/repeater-eusb2-review.md) coincidiram. Os 44 CRCs de importação e dois de três de exportação conferem. A integração real permanece pendente. Nada foi instalado. / Partial, with one export CRC and real integration pending.
 
