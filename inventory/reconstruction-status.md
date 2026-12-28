@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T03:35:51+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T03:37:49+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 91 |
-| 🟡 Comparação offline aprovada / offline match | 65 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 92 |
+| 🟡 Comparação offline aprovada / offline match | 64 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -98,7 +98,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `heap_mem_ext_v01.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hung_task_enh.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hung-task-enh-candidate.json) |
 | `hvc_gunyah.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `hwmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hwmon-candidate.json) |
+| `hwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

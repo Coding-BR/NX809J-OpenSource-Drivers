@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "a5733479efd2c8c67517d8919828c4b5135c2bbc",
   "candidate_functions": 47,
-  "candidate_payload_sha256": "898de4ac05758114fe8df36b5bb4afc1e68317ade702377729707d0f39d53cbf",
-  "candidate_signed_sha256": "83ed111c3759045a7b683d0cff765693dad7cdf7a48edf543fbba7df11364e7c",
+  "candidate_payload_sha256": "bca2cd1908a91917be304ad4d1383ec87436620c703064f30a19ad131cfaeb20",
+  "candidate_signed_sha256": "90f950286fa328452ec46e630c218721cb177274c50c27ff39d51ca7c32ea9dc",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-hwmon-review",
   "candidate_versions": {
@@ -133,6 +133,13 @@
     "trace_raw_output_hwmon_attr_show_string"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "hwmon-unstripped-candidate.json",
+    "original_signed_sha256": "83ed111c3759045a7b683d0cff765693dad7cdf7a48edf543fbba7df11364e7c",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "0204e5639b346ee2ddc6cfdbc5067e79bc8d2bce",
