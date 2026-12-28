@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "ef8dfbf1fd8ea516df3e2dfa5ce6e9df08b7a187",
   "candidate_functions": 8,
-  "candidate_payload_sha256": "10e6d9e7b2c24e8aea4af44773102359c2c9877611f85719bb6118b0ddb495e3",
-  "candidate_signed_sha256": "f72d77e1a3a683358d24808795fe97137e74567673e61d397586555102444e59",
+  "candidate_payload_sha256": "23adcb16b0814ed544095e4a90b64a7f40bbc6b3a5e3aca7d783b7f4522806e0",
+  "candidate_signed_sha256": "a12a6de68873085a4bba94691e6240cfe9842d439503b30233cf4af0bceb0402",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -65,6 +65,13 @@
     "rdbg_write"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "rdbg-unstripped-candidate.json",
+    "original_signed_sha256": "f72d77e1a3a683358d24808795fe97137e74567673e61d397586555102444e59",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ee8810c39ba22d1cff6c22d798df1fc5360c6ba4",
