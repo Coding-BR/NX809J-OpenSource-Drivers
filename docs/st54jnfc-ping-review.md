@@ -1,5 +1,7 @@
 # st54jnfc · Revisão isolada de ping / Scoped ping review
 
+Registro histórico. A [candidata posterior](st54jnfc-review.md) inclui outros caminhos simulados. / Historical record. The later candidate covers additional simulated paths.
+
 ## Português
 
 Foi reconstruída a rotina `st21nfc_ping`, com uma estrutura diagnóstica que representa os campos acessados por ela. O objeto gerado não registra um driver I2C. Ele não representa o módulo completo e não deve ser instalado.

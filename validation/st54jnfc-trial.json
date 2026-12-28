@@ -1,0 +1,63 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "d07884f1bb01aecf30be9d7351000d5066de6b15845b5cab617cdbe89a02c068",
+  "candidate_sha256": "e712eef185ca83439bf18ea4dc6f29c9f06f70a86018be76e3c8d404b4981747",
+  "source_url": "https://android.googlesource.com/kernel/google-modules/nfc/+/bc086de230162e9fc77bd59f9791d30d7f2c9e47/st21nfc.c",
+  "stock_functions": 26,
+  "candidate_functions": 25,
+  "raw_matching_functions": 6,
+  "matching_import_crcs": 54,
+  "stock_import_crcs": 58,
+  "candidate_only_imports": [
+    "__arch_copy_from_user"
+  ],
+  "stock_only_imports": [
+    "_printk",
+    "desc_to_gpio",
+    "devm_gpiod_put",
+    "sysfs_remove_file_ns"
+  ],
+  "crc_differences": {},
+  "emulated_cases": 14808,
+  "emulation_differences": 0,
+  "emulation_scopes": {
+    "ping": {
+      "cases": 1872,
+      "mismatch_count": 0
+    },
+    "control": {
+      "cases": 10752,
+      "mismatch_count": 0
+    },
+    "io": {
+      "cases": 1008,
+      "mismatch_count": 0
+    },
+    "power": {
+      "cases": 576,
+      "mismatch_count": 0
+    },
+    "sysfs": {
+      "cases": 120,
+      "mismatch_count": 0
+    },
+    "probe": {
+      "cases": 480,
+      "mismatch_count": 0
+    }
+  },
+  "normalized_runtime_match": false,
+  "clean_builds_identical": 2,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "Mocked kernel services and I2C/GPIO; probe bypasses ping, which is tested separately",
+    "No hardware, real concurrency, module removal or end-to-end kernel integration tested",
+    "Runtime sections and most raw function bytes differ",
+    "Kernel release and compiler metadata differ; BTF was unavailable",
+    "Device-tree behavior and private layout inferred from the stock module",
+    "Resource cleanup uses device-managed GPIOs and destroys the workqueue explicitly"
+  ]
+}

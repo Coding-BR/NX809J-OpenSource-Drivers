@@ -305,3 +305,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **st54jese.** 49/49 CRCs importados e 4.608 cenários de alimentação simulados coincidentes. Sete de 23 funções coincidem em bytes. SPI, ioctl e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI, ioctl and hardware pending. [Revisão / Review](st54jese-review.md) · [Fontes / Sources](../references/nx809j-st54jese/SOURCE.md).
 
 **st54jnfc, revisão pontual / scoped review.** A rotina `st21nfc_ping` coincidiu em 1.872 cenários simulados. O objeto diagnóstico não registra um driver e o restante permanece pendente. Nada foi instalado. / Only the ping routine matched in simulation. [Revisão / Review](st54jnfc-ping-review.md) · [Fontes / Sources](../references/nx809j-st54jnfc/SOURCE.md).
+
+**st54jnfc, candidata parcial / partial candidate.** [14.808 cenários simulados](st54jnfc-review.md) coincidiram, com 54 CRCs compartilhados iguais. A comparação integral diverge e o hardware permanece sem validação. Nada foi instalado. / Full equivalence and hardware remain unverified.

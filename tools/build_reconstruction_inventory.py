@@ -118,7 +118,8 @@ def main():
                 evidence = "references/nx809j-public-tree-review/trials.json"
         if item["sha256"] in trial_reports:
             state, evidence = "trial_partial", trial_reports[item["sha256"]]
-        if item["sha256"] in audits:
+        if item["sha256"] in audits and not (item["sha256"] in trial_reports and
+                audits[item["sha256"]][0] == "OFFLINE_SCOPED_MATCH"):
             audit_state, evidence = audits[item["sha256"]]
             state = {"OFFLINE_RUNTIME_MATCH": "offline_match",
                      "OFFLINE_LAYOUT_MATCH": "offline_match",
