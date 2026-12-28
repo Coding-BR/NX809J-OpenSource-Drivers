@@ -276,3 +276,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 | `hvc_gunyah` | 🟠 Offline, 11/11 funções / functions, 26/26 CRCs, 8 tipos do provedor / provider types | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Auditoria / Audit](hvc-gunyah-reconstruction.md) |
 
 | `mpam` | 🟠 Offline, 19/19 funções / functions, 14/14 CRCs importados / imports, 10/10 exportados / exports | [Fontes / Sources](../references/nx809j-mpam/SOURCE.md) · [Código / Code](../drivers/mpam/) | [Auditoria / Audit](mpam-driver-reconstruction.md) |
+
+**QRTR Gunyah.** 12/12 funções / functions, 58/58 CRCs, 11/15 tipos externos / external types. A revisão de quatro tipos permanece pendente / Four types remain under review. Nada foi instalado / Nothing was installed. [Fontes / Sources](../references/nx809j-qrtr-gunyah/SOURCE.md) · [Código / Code](../drivers/qrtr-gunyah-reconstructed/) · [Auditoria / Audit](qrtr-gunyah-reconstruction.md).

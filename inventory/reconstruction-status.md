@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 64 |
+| 🟠 ABI pendente / ABI review | 65 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
-| ⚪ Sem pista neste índice / no lead in this index | 12 |
+| ⚪ Sem pista neste índice / no lead in this index | 11 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -212,7 +212,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qpace_drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qptf.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qptf-candidate.json) |
 | `qrng_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qrtr-gunyah.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qrtr-gunyah.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qrtr-gunyah-candidate.json) |
 | `qrtr-mhi.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qrtr-smd.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qrtr-smd-candidate.json) |
 | `qsee_ipc_irq_bridge.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qsee-ipc-irq-bridge-candidate.json) |
