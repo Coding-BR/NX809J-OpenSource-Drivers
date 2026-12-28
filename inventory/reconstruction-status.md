@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-27T23:57:51+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:00:33+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 21 |
-| 🟡 Comparação offline aprovada / offline match | 135 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 22 |
+| 🟡 Comparação offline aprovada / offline match | 134 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -194,7 +194,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_lpm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `qcom_lpm_monitor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_pd_mapper.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pd-mapper-candidate.json) |
-| `qcom_pdr_msg.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pdr-msg-candidate.json) |
+| `qcom_pdr_msg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
 | `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_q6v5_pas.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |

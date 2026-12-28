@@ -1,6 +1,6 @@
 # qcom_pdr_msg · Reconstrução / Reconstruction
 
-> **Atualização / Update** [Imagens e pré-verificação / Images and preflight](qcom-pdr-msg-image-preflight.md) preparados localmente. O original continua ativo. / Prepared locally. The original remains live.
+> **Atualização / Update** [Ensaio no aparelho / Device trial](qcom-pdr-msg-device-trial.md) confirmou boot, identidade e dependentes da variante Coding-BR. As transações QMI permanecem sem teste. / The Coding-BR variant is live. QMI transactions remain untested.
 
 [Português](#português) · [English](#english)
 

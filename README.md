@@ -102,7 +102,7 @@
 
 **Quatro candidatos offline.** Comparações e assinaturas verificadas. Nenhum foi instalado. [smem-mailbox](docs/smem-mailbox-reconstruction.md) · [cnss_nl](docs/cnss-nl-reconstruction.md) · [cnss_utils](docs/cnss-utils-reconstruction.md) · [qbt_handler](docs/qbt-handler-reconstruction.md).
 
-**Próximo ensaio preparado.** [qcom_pdr_msg](docs/qcom-pdr-msg-image-preflight.md) tem imagens verificadas localmente. O original continua ativo.
+**`qcom_pdr_msg` Coding-BR ativo.** [Boot, identidade e dependentes conferidos](docs/qcom-pdr-msg-device-trial.md). As transações QMI permanecem sem teste.
 
 **`stub_dlkm` Coding-BR ativo.** [Boot, identidade e ALSA conferidos](docs/stub-dlkm-device-trial.md). O áudio físico permanece sem teste.
 
@@ -370,7 +370,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Four offline candidates.** Comparisons and signatures verified. None were installed. [smem-mailbox](docs/smem-mailbox-reconstruction.md#english) · [cnss_nl](docs/cnss-nl-reconstruction.md#english) · [cnss_utils](docs/cnss-utils-reconstruction.md#english) · [qbt_handler](docs/qbt-handler-reconstruction.md#english).
 
-**Next trial prepared.** [qcom_pdr_msg](docs/qcom-pdr-msg-image-preflight.md#english) has locally verified images. The original remains live.
+**`qcom_pdr_msg` Coding-BR is live.** [Boot, identity and consumers verified](docs/qcom-pdr-msg-device-trial.md#english). QMI transactions remain untested.
 
 **`stub_dlkm` Coding-BR is live.** [Boot, identity and ALSA verified](docs/stub-dlkm-device-trial.md#english). Physical audio remains untested.
 

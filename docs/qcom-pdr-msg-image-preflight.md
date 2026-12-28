@@ -1,5 +1,7 @@
 # qcom_pdr_msg · Preparação do ensaio / Trial preparation
 
+> **Atualização / Update** [Ensaio no aparelho / Device trial](qcom-pdr-msg-device-trial.md) confirmou boot, identidade e dependentes. / Boot, identity and consumers passed. As notas abaixo descrevem a preparação.
+
 [Português](#português) · [English](#english)
 
 ## Português

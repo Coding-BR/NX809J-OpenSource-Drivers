@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{name}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -144,6 +144,11 @@ def render(data):
             json.loads((ROOT / "validation/ledtrig-pattern-candidate.json").read_text()),
             json.loads((ROOT / "validation/ledtrig-pattern-device-result.json").read_text()),
             json.loads((ROOT / "validation/ledtrig-pattern-trial-images.json").read_text())["candidate_build_id"],
+            "candidate_signed_sha256"),
+        "qcom_pdr_msg": (
+            json.loads((ROOT / "validation/qcom-pdr-msg-candidate.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pdr-msg-device-result.json").read_text()),
+            json.loads((ROOT / "validation/qcom-pdr-msg-trial-images.json").read_text())["candidate_build_id"],
             "candidate_signed_sha256"),
         "stub_dlkm": (
             json.loads((ROOT / "validation/stub_dlkm-candidate.json").read_text()),
@@ -261,7 +266,7 @@ def render(data):
             candidate = "[Boot, identidade e registro / Boot, identity and registration](../docs/ledtrig-pattern-device-trial.md)"
         if name == "qcom_pdr_msg":
             link = "[qcom_pdr_msg](../drivers/qcom_pdr_msg/)"
-            candidate = "[Imagens preparadas, ensaio pendente / Images prepared, trial pending](../docs/qcom-pdr-msg-image-preflight.md)"
+            candidate = "[Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md)"
         if name == "stub_dlkm":
             link = "[stub_dlkm](../drivers/stub_dlkm/)"
             candidate = "[Boot, identidade e ALSA / Boot, identity and ALSA](../docs/stub-dlkm-device-trial.md)"
@@ -300,7 +305,6 @@ def render(data):
             "qcom_voltage_adj": "qcom-voltage-adj",
             "qti_dynamic_hw_trip": "qti-dynamic-hw-trip",
             "tmecom-intf_dlkm": "tmecom-intf",
-            "qcom_pdr_msg": "qcom-pdr-msg",
             "governor_msm_adreno_tz": "governor-msm-adreno-tz",
             "phy-qcom-eusb2-repeater": "phy-qcom-eusb2-repeater",
             "phy-generic": "phy-generic",
