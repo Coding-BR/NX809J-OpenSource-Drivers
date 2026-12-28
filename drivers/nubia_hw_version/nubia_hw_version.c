@@ -15,11 +15,11 @@
 #include <linux/sysfs.h>
 #include <linux/slab.h>
 
-struct hw_pcb_gpio_map {
+struct hw_pcb_gpio_map_str {
 	u32 gpio1, gpio2, id;
 	char name[12];
 };
-struct hw_rf_band_gpio_map {
+struct hw_rf_band_gpio_map_str {
 	u32 gpio1, gpio2;
 	char name[12];
 };
@@ -34,18 +34,18 @@ int pcb_gpio3;
 static int debug_value;
 static struct kobject *hw_version_kobj;
 
-static const struct hw_pcb_gpio_map hw_pcb_gpio_map[] = {
+static const struct hw_pcb_gpio_map_str hw_pcb_gpio_map[] = {
 	{0, 0, 0, "MB_A"}, {0, 2, 1, "MB_B"}, {2, 0, 2, "MB_C"},
 	{2, 2, 3, "MB_D"}, {2, 1, 4, "MB_E"}, {1, 2, 5, "MB_E1"},
 	{1, 0, 6, "MB_F"}, {0, 1, 7, "MB_F1"}, {1, 1, 8, "MB_G"},
 	{3, 3, 9, "UNKNOW"},
 };
-static const struct hw_pcb_gpio_map * const pcb_map[3][3] = {
+static const struct hw_pcb_gpio_map_str * const pcb_map[3][3] = {
 	{ &hw_pcb_gpio_map[0], &hw_pcb_gpio_map[7], &hw_pcb_gpio_map[1] },
 	{ &hw_pcb_gpio_map[6], &hw_pcb_gpio_map[8], &hw_pcb_gpio_map[5] },
 	{ &hw_pcb_gpio_map[2], &hw_pcb_gpio_map[4], &hw_pcb_gpio_map[3] },
 };
-static const struct hw_rf_band_gpio_map hw_rf_band_gpio_map[] = {
+static const struct hw_rf_band_gpio_map_str hw_rf_band_gpio_map[] = {
 	{0, 0, "COMMON"}, {0, 2, "CHINA"}, {2, 0, "JAPAN"},
 	{2, 2, "SAUDI"}, {0, 1, "***"}, {2, 1, "***"}, {1, 0, "***"},
 };
@@ -54,7 +54,7 @@ static const unsigned long rf_map2[] = { 2, 5, 3 };
 static const char charge_names[3][4] = { "V2A", "V1A", "V1B" };
 static const int hml_values[] = { 0, 2, 1 };
 
-static const struct hw_pcb_gpio_map *nubia_pcb_entry(void)
+static const struct hw_pcb_gpio_map_str *nubia_pcb_entry(void)
 {
 	if (nubia_pcb_gpio1_v < 3 && nubia_pcb_gpio2_v < 3)
 		return pcb_map[nubia_pcb_gpio1_v][nubia_pcb_gpio2_v];
@@ -63,8 +63,8 @@ static const struct hw_pcb_gpio_map *nubia_pcb_entry(void)
 	return NULL;
 }
 
-const struct hw_pcb_gpio_map *nubia_get_pcb_table_item_by_gpio(
-		const struct hw_pcb_gpio_map *map, unsigned int count)
+const struct hw_pcb_gpio_map_str *nubia_get_pcb_table_item_by_gpio(
+		const struct hw_pcb_gpio_map_str *map, unsigned int count)
 {
 	if (!map)
 		return NULL;
@@ -79,7 +79,7 @@ const struct hw_pcb_gpio_map *nubia_get_pcb_table_item_by_gpio(
 
 int nubia_get_hw_id(void)
 {
-	const struct hw_pcb_gpio_map *entry = nubia_pcb_entry();
+	const struct hw_pcb_gpio_map_str *entry = nubia_pcb_entry();
 	int id = entry ? entry->id : 9;
 
 	if (debug_value == 1 && entry)
@@ -90,7 +90,7 @@ EXPORT_SYMBOL_GPL(nubia_get_hw_id);
 
 void nubia_get_hw_pcb_version(char *result)
 {
-	const struct hw_pcb_gpio_map *entry = nubia_pcb_entry();
+	const struct hw_pcb_gpio_map_str *entry = nubia_pcb_entry();
 	const char *name;
 	size_t len;
 
@@ -113,7 +113,7 @@ EXPORT_SYMBOL(charger_100W);
 int charger_80W(void) { return nubia_pcb_gpio3_v == 2; }
 EXPORT_SYMBOL(charger_80W);
 
-const char *nubia_get_rf_band_by_gpio(const struct hw_rf_band_gpio_map *map,
+const char *nubia_get_rf_band_by_gpio(const struct hw_rf_band_gpio_map_str *map,
 				     unsigned int count)
 {
 	if (map) {
@@ -204,7 +204,7 @@ static int nubia_hw_ver_probe(struct platform_device *pdev)
 {
 	struct device_node *np;
 	int pcb1, pcb2 = 0, rf1, rf2, n;
-	const struct hw_pcb_gpio_map *entry;
+	const struct hw_pcb_gpio_map_str *entry;
 
 	if (!pdev)
 		return -EPROBE_DEFER;
