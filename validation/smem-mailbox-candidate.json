@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "2d1b296348bb1563665c5ba294d9cd2b4b655fc9",
   "candidate_functions": 12,
-  "candidate_payload_sha256": "322907d9591b1f3620fa920b255cc8b83fcab7a8ab5f14da45308bd3a5c579c5",
-  "candidate_signed_sha256": "08af2ed5de4660c80bcdea41a736c15d2e40a1bf00c1c280fc666cbc0bde3f43",
+  "candidate_payload_sha256": "1502ce863341cdfb200f7927607c6575768fbc1968ab8f09377d3d3cf7a780f5",
+  "candidate_signed_sha256": "10f98face4cf0a3a936adaf188ef0e1d6874fd6e5ba8e16a6f2edcea9dd4cad9",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-smem-mailbox-review",
   "candidate_versions": {
@@ -54,6 +54,13 @@
     "smem_remove"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "smem-mailbox-unstripped-candidate.json",
+    "original_signed_sha256": "08af2ed5de4660c80bcdea41a736c15d2e40a1bf00c1c280fc666cbc0bde3f43",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "956a9f6eb489baec99210b74a23d71b368cc599f",
