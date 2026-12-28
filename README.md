@@ -412,6 +412,8 @@
 
 **Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
 
+**IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados. A candidata permanece parcial e não foi instalada.
+
 **Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
@@ -903,6 +905,8 @@ python3 lab-app/client.py sample both --seconds 8
 **CPUSS offline runtime match.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md#english) matches 17/17 functions, 22 CRCs and its telemetry dependency. Nothing was installed.
 
 **ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
+
+**Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios. The candidate remains partial and was not installed.
 
 **Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
 

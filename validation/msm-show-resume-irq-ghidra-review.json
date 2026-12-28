@@ -1,0 +1,39 @@
+{
+  "provider": "Ghidra 12.2 via REA",
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "scope": "Selected stock functions, checked against ARM64 instructions and local kernel type offsets",
+  "functions": [
+    "sendevent_handler",
+    "send",
+    "unfreeze_show_state",
+    "unfreeze_set_state",
+    "send_unfreeze_event_withpid",
+    "send_unfreeze_event",
+    "signal_catch_for_freeze",
+    "binder_catch_for_freeze_notify",
+    "binder_trans_for_freeze_notify",
+    "cgroup_freezing",
+    "cgroup_is_cgroup2_freezing",
+    "zte_thermal_pm_notify_suspend",
+    "msm_show_resume_probe",
+    "msm_show_resume_remove",
+    "msm_show_resume_irqs",
+    "gic_s2idle_enter",
+    "gic_s2idle_exit"
+  ],
+  "evidence_ids": [
+    "ev_58a6d945e9c20fd049e331a28cf90ed294cdf9ba608baf31c6a8ed7b417055c2",
+    "ev_53169a9e872eb32571f5eba38f41464237e5d5a60b679be58cacc250675b71a0",
+    "ev_c0adcdb1ffdd76e46d2fc94ad495d50f4847c605472decc9b53b53e3de5241a4"
+  ],
+  "findings": [
+    "Legacy freezer state follows css_set.subsys[freezer_cgrp_id] and is distinct from the default cgroup freezer flag",
+    "Binder transaction notification checks one-way flag, UID > 10000, freezer state and free async space < 0xc801",
+    "Stock maps GIC enabled and pending bits and reports interrupt IDs >= 32",
+    "Stock emits KILL and BINDER event prefixes and a UID field"
+  ],
+  "limitations": [
+    "Decompiler output is approximate. Selected decisions were additionally compared by emulation.",
+    "No device access or module loading"
+  ]
+}
