@@ -3,8 +3,8 @@
   "candidate_build_id": "12be807868999a27efebfa5a1d7c50b5fe5a1291",
   "candidate_depends": "btpower,swr_dlkm,btfmcodec",
   "candidate_functions": 28,
-  "candidate_payload_sha256": "c19e0092cc942bfc1bb9ff5cb5bdfb03e6a4593621aa68d360e0d0f7286d6f9f",
-  "candidate_signed_sha256": "37277c2b02223acd56656f295cea6acae9995b69a75e547a2a93a6e4863a97dc",
+  "candidate_payload_sha256": "1da3a187cd527ce25032dc93ec4e280f71826f6fe3c7214d55ad7438ab38f920",
+  "candidate_signed_sha256": "273432aae05e67c9d3791f8df19129b46e70a6d84dd3dc23fe255ad786da55af",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -78,6 +78,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "bt_fm_swr-unstripped-candidate.json",
+    "original_signed_sha256": "37277c2b02223acd56656f295cea6acae9995b69a75e547a2a93a6e4863a97dc",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "5661f128a21e0637c97e49cbe1a4c64897da6bd5",

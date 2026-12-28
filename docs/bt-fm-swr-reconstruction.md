@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](bt_fm_swr-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** Os 28/28 símbolos de função, 25/25 CRCs de importação, dependências e seções e relocações verificadas coincidem com o módulo original. O módulo não possui exportações. A assinatura PKCS#7 local Coding-BR foi verificada.

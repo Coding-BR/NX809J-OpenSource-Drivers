@@ -237,7 +237,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `zte_reboot_ext` | 🟠 Parcial offline, 8/14 funções em bytes / raw functions, 32/32 CRCs, 4.453 cenários / scenarios | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
 
-| `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
+| `bt_fm_swr` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Ensaio](bt_fm_swr-device-trial.md) · [Auditoria](bt-fm-swr-reconstruction.md) |
 
 | `btfmcodec` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Ensaio](btfmcodec-device-trial.md) · [Auditoria](btfmcodec-reconstruction.md) |
 
