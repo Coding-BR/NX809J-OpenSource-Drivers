@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T23:32:19+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T23:36:21+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 209 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 93 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 210 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 92 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -116,7 +116,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T23:32:19+00:00` · Kernel `6.12.23-android
 | [cpu_hotplug](../docs/cpu-hotplug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu_hotplug-device-trial.md) |
 | [cpu_mpam](../docs/cpu-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpu-mpam-device-trial.md) |
 | [cpucp_log](../docs/cpucp-log-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpucp-log-device-trial.md) |
-| `cpuss_telemetry` | 🔵 Original · ativo / live | — |
+| [cpuss_telemetry](../docs/cpuss-telemetry-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpuss-telemetry-device-trial.md) |
 | [dcc_v2](../docs/dcc-v2-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/dcc-v2-device-trial.md) |
 | [ddr_cdev](../docs/ddr-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ddr-cdev-device-trial.md) |
 | `debugcc-alor` | 🔵 Original · ativo / live | — |
