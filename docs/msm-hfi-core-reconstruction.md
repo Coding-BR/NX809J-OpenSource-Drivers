@@ -1,5 +1,7 @@
 # msm_hfi_core · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-hfi-core-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline aprovada.** A compilação local coincidiu em 113/113 funções ELF, 94/94 CRCs de importação, 10/10 CRCs de exportação e nas seções e relocações comparadas. A dependência declarada coincide. Sete verificações simuladas dos limites do buffer passaram. A assinatura PKCS#7 local foi verificada com o certificado público Coding-BR.
@@ -23,3 +25,7 @@ bash tools/build_msm_hfi_core.sh
 ~~~
 
 Use Clang Android 19 r536225 e pyelftools. O script produz um candidato sem assinatura. / Use Android Clang 19 r536225 and pyelftools. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-msm-hfi-core-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
