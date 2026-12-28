@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T23:11:46+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T23:11:51+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -188,7 +188,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_dynamic_ramoops.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_edac.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_fdcvs.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-glink-candidate.json) |
+| `qcom_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-glink-offline-review.json) |
 | `qcom_glink_smem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_glink_spss.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_lpm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-lpm-candidate.json) |

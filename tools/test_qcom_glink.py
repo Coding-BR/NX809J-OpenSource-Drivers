@@ -20,6 +20,11 @@ for source, pattern in patterns:
     if not match:
         raise ValueError(pattern)
     parts.append(match.group())
+original = (root / "references/nx809j-qcom-glink/upstream-qcom_glink_memshare.c").read_text()
+match = re.search(r"^void \*qcom_glink_prepare_da_for_cpu\(.*?^\}", original, re.M | re.S)
+if not match:
+    raise ValueError("original mapping helper")
+parts.append(match.group().replace("qcom_glink_prepare_da_for_cpu", "original_prepare_da_for_cpu", 1))
 prefix = r"""
 #include <assert.h>
 #include <stdbool.h>
@@ -85,6 +90,25 @@ int main(void) {
     assert(!qcom_glink_prepare_da_for_cpu(0x101f, 2));
     assert(!qcom_glink_prepare_da_for_cpu(0x2000, 1));
     assert(sync_count == 3);
+    /* The original truncates high address bits and permits size_t wrap. */
+    assert(original_prepare_da_for_cpu(0x100001000ULL, 1) == data);
+    assert(original_prepare_da_for_cpu(0x1001, SIZE_MAX) == data + 1);
+    sync_count = 0;
+    for (u64 delta = 0; delta <= 40; delta++) {
+        for (size_t len = 0; len <= 40; len++) {
+            int valid = delta <= sizeof(data) && len <= sizeof(data) - delta;
+            int before = sync_count;
+            void *ptr = qcom_glink_prepare_da_for_cpu(0x1000 + delta, len);
+            assert(ptr == (valid ? data + delta : NULL));
+            assert(sync_count == before + valid);
+            before = sync_count;
+            assert(!qcom_glink_prepare_da_for_cpu(0x100001000ULL + delta, len));
+            assert(sync_count == before);
+        }
+    }
+    assert(!qcom_glink_prepare_da_for_cpu(0x0fff, SIZE_MAX));
+    assert(!qcom_glink_prepare_da_for_cpu(0x1001, SIZE_MAX));
+    assert(!qcom_glink_prepare_da_for_cpu(UINT64_MAX, 1));
     qcom_glink_mem_entry_free(b);
     qcom_glink_mem_entry_free(a);
     assert(!qcom_glink_prepare_da_for_cpu(0x1000, 1));
@@ -93,7 +117,7 @@ int main(void) {
     assert(qcom_glink_is_wakeup(false) && glink_resume_pkt);
     assert(qcom_glink_is_wakeup(true) && !glink_resume_pkt);
     assert(!qcom_glink_is_wakeup(true));
-    puts("PASS: 12 simulated QCOM GLINK memory and wakeup checks");
+    puts("PASS: 3362 GLINK mapping boundary checks plus memory and wakeup checks");
     return 0;
 }
 """

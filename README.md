@@ -1440,7 +1440,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **RMNET Core offline.** 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports. [Auditoria / Audit](docs/rmnet-core-reconstruction.md).
 
-**QCOM GLINK offline.** 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-glink-reconstruction.md).
+**QCOM GLINK offline.** 49/50 funções idênticas / identical functions, 81/81 CRCs, 16/16 exportações / exports. Limites de memória corrigidos em 10.584 casos ARM64 / memory bounds corrected in 10,584 ARM64 cases. [Auditoria / Audit](docs/qcom-glink-reconstruction.md).
 
 **IPA late init offline.** ipanetm: 2/2 funções / functions, 8/8 CRCs, runtime normalizado e vermagic conferidos, 72 casos ARM64. Provedor IPC e hardware pendentes / IPC provider and hardware remain unverified. [Auditoria / Audit](docs/ipanetm-reconstruction.md).
 

@@ -72,18 +72,16 @@ void *qcom_glink_prepare_da_for_cpu(u64 da, size_t len)
 
 	spin_lock_irqsave(&qcom_glink_mem_entry_lock, flags);
 	list_for_each_entry(mem, &qcom_glink_mem_entries, node) {
-		int offset = da - mem->da;
+		u64 offset;
 
-		if (!mem->va)
+		if (!mem->va || da < mem->da)
 			continue;
 
-		if (offset < 0)
+		offset = da - mem->da;
+		if (offset > mem->len || len > mem->len - (size_t)offset)
 			continue;
 
-		if (offset + len > mem->len)
-			continue;
-
-		ptr = mem->va + offset;
+		ptr = mem->va + (size_t)offset;
 		dma_sync_single_for_cpu(mem->dev, da, len, DMA_FROM_DEVICE);
 
 		break;
