@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T10:55:53+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T19:47:03+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
-| 🟡 Comparação offline aprovada / offline match | 50 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 135 |
+| 🟡 Comparação offline aprovada / offline match | 49 |
 | 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
@@ -58,7 +58,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-tgu.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tmc-sec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tmc-sec-candidate.json) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `coresight-tpda.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tpda-candidate.json) |
+| `coresight-tpda.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tpdm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tpdm-candidate.json) |
 | `coresight-trace-noc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-trace-noc-candidate.json) |
 | `coresight-uetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-uetm-candidate.json) |

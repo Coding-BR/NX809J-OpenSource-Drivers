@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:55:53+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T19:47:03+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 134 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 168 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 135 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 167 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -108,7 +108,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:55:53+00:00` · Kernel `6.12.23-android
 | [coresight-tgu](../docs/coresight-tgu-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tgu-device-trial.md) |
 | `coresight-tmc-sec` | 🔵 Original · ativo / live | — |
 | `coresight-tmc` | 🔵 Original · ativo / live | — |
-| `coresight-tpda` | 🔵 Original · ativo / live | — |
+| [coresight-tpda](../docs/coresight-tpda-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpda-device-trial.md) |
 | `coresight-tpdm` | 🔵 Original · ativo / live | — |
 | `coresight-trace-noc` | 🔵 Original · ativo / live | — |
 | `coresight-uetm` | 🔵 Original · ativo / live | — |
