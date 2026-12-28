@@ -1,14 +1,24 @@
 {
   "stock_sha256": "a9d5fd9e5b33f2b0ec1f66e378c4bcae3f041fc3337cace11e351ad432416842",
-  "candidate_sha256": "668f90b88afe910bf888037789e8127cec67862ab85c79519a5f663519f652da",
-  "match": false,
+  "candidate_sha256": "0270fde1cc3a7d0a56da4574439c1cb0cadad0931a30cc051dc5fa9580fe37a4",
+  "match": true,
   "named_rodata": {
     "match": false,
     "reason": "Unidentified nonzero bytes in .rodata"
   },
   "named_data": {
     "match": true,
-    "objects": 10
+    "objects": 10,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_bss": {
+    "match": false
+  },
+  "allocation_tags": {
+    "match": false
   },
   "symbol_map": {
     "btfm_slim_probe.__key.48": "btfm_slim_probe.__key.49",
@@ -19,7 +29,7 @@
     ".text": true,
     ".init.text": true,
     ".exit.text": true,
-    ".data": false,
+    ".data": true,
     "__jump_table": true,
     ".init.data": true,
     ".exit.data": true,
