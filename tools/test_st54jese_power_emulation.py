@@ -46,6 +46,7 @@ class PowerModule(Module):
         self.u32(data + 0x7c, mode)
         self.u32(data + 0x80, power_gpio)
         self.u32(data + 0x84, chip_gpio)
+        self.u64(data + 0x98, (1 if chip_gpio else 0) | (2 if power_gpio else 0))
         for i in range(4):
             self.u32(data + 0x88 + i * 4, (flags >> i) & 1)
         self.now = 100000000

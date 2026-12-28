@@ -107,7 +107,8 @@ struct st54spi_data {
 	int sehal_needs_poweron;
 	int se_is_poweron;
 	int comm_poweron;
-	u64 reserved[3];
+	unsigned long gpio_owned;
+	u64 reserved[2];
 	ktime_t power_off_time;
 	ktime_t power_on_time;
 	ktime_t chip_en_time;
@@ -116,6 +117,7 @@ struct st54spi_data {
 static_assert(offsetof(struct st54spi_data, users) == 0x58);
 static_assert(offsetof(struct st54spi_data, speed_hz) == 0x78);
 static_assert(offsetof(struct st54spi_data, power_gpio_mode) == 0x7c);
+static_assert(offsetof(struct st54spi_data, gpio_owned) == 0x98);
 static_assert(offsetof(struct st54spi_data, power_off_time) == 0xb0);
 static_assert(sizeof(struct st54spi_data) == 0xc8);
 
@@ -124,6 +126,8 @@ static_assert(sizeof(struct st54spi_data) == 0xc8);
 #define POWER_MODE_ST54J 1
 #define POWER_MODE_ST54J_COMBO 2
 #define POWER_MODE_ST54L 3
+#define GPIO_OWNED_CHIP BIT(0)
+#define GPIO_OWNED_POWER BIT(1)
 
 static LIST_HEAD(device_list);
 static DEFINE_MUTEX(device_list_lock);
@@ -207,10 +211,13 @@ static ssize_t st54spi_read(struct file *filp, char __user *buf, size_t count,
 
 	st54spi = filp->private_data;
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi Read: %zu bytes\n", count);
-
-	st54spi_check_tready(st54spi);
 	mutex_lock(&st54spi->buf_lock);
+	if (!st54spi->spi) {
+		status = -ESHUTDOWN;
+		goto out_unlock;
+	}
+	dev_dbg(st54spi_log_dev(st54spi), "st54spi Read: %zu bytes\n", count);
+	st54spi_check_tready(st54spi);
 	status = st54spi_sync_read(st54spi, count);
 	if (status > 0) {
 		unsigned long missing;
@@ -221,10 +228,9 @@ static ssize_t st54spi_read(struct file *filp, char __user *buf, size_t count,
 		else
 			status = status - missing;
 	}
-	mutex_unlock(&st54spi->buf_lock);
-
 	dev_dbg(st54spi_log_dev(st54spi), "st54spi Read: status: %zd\n", status);
-
+out_unlock:
+	mutex_unlock(&st54spi->buf_lock);
 	return status;
 }
 
@@ -242,19 +248,21 @@ static ssize_t st54spi_write(struct file *filp, const char __user *buf,
 
 	st54spi = filp->private_data;
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi Write: %zu bytes\n", count);
-
-	st54spi_check_tready(st54spi);
 	mutex_lock(&st54spi->buf_lock);
+	if (!st54spi->spi) {
+		status = -ESHUTDOWN;
+		goto out_unlock;
+	}
+	dev_dbg(st54spi_log_dev(st54spi), "st54spi Write: %zu bytes\n", count);
+	st54spi_check_tready(st54spi);
 	missing = copy_from_user(st54spi->tx_buffer, buf, count);
 	if (missing == 0)
 		status = st54spi_sync_write(st54spi, count);
 	else
 		status = -EFAULT;
-	mutex_unlock(&st54spi->buf_lock);
-
 	dev_dbg(st54spi_log_dev(st54spi), "st54spi Write: status: %zd\n", status);
-
+out_unlock:
+	mutex_unlock(&st54spi->buf_lock);
 	return status;
 }
 
@@ -412,7 +420,7 @@ static struct device *st54spi_log_dev(struct st54spi_data *data)
 static noinline void st54spi_check_tready(struct st54spi_data *data)
 {
 	s64 elapsed;
-	if (!data || !data->power_gpio || !data->power_on_time)
+	if (!data || !(data->gpio_owned & GPIO_OWNED_POWER) || !data->power_on_time)
 		return;
 	elapsed = ktime_get() - data->power_on_time;
 	if (elapsed < 10000000) {
@@ -426,7 +434,7 @@ static noinline void st54spi_power_off(struct st54spi_data *data)
 {
 	if (!data->se_is_poweron)
 		return;
-	if (data->power_gpio) {
+	if (data->gpio_owned & GPIO_OWNED_POWER) {
 		gpiod_set_raw_value(gpio_to_desc(data->power_gpio), 1);
 		data->power_off_time = ktime_get();
 	}
@@ -438,7 +446,7 @@ static noinline void st54spi_power_off(struct st54spi_data *data)
 static noinline void st54spi_power_on(struct st54spi_data *data)
 {
 	s64 elapsed;
-	if (data->chip_en_gpio && data->chip_en_time) {
+	if ((data->gpio_owned & GPIO_OWNED_CHIP) && data->chip_en_time) {
 		elapsed = ktime_get() - data->chip_en_time;
 		if (elapsed < 10000000) {
 			elapsed = div_s64(elapsed, 1000000);
@@ -446,7 +454,7 @@ static noinline void st54spi_power_on(struct st54spi_data *data)
 		}
 		data->chip_en_time = 0;
 	}
-	if (data->power_gpio) {
+	if (data->gpio_owned & GPIO_OWNED_POWER) {
 		elapsed = ktime_get() - data->power_off_time;
 		if (elapsed < 3000000) {
 			elapsed = div_s64(elapsed, 1000000);
@@ -510,7 +518,7 @@ static noinline void st54spi_power_set(struct st54spi_data *data, int val)
 
 static noinline int st54spi_power_get(struct st54spi_data *data)
 {
-	if (data->power_gpio)
+	if (data->gpio_owned & GPIO_OWNED_POWER)
 		return gpiod_get_raw_value(gpio_to_desc(data->power_gpio));
 	return 0;
 }
@@ -545,14 +553,17 @@ static long st54spi_ioctl(struct file *filp, unsigned int cmd,
 	 * we issue this ioctl.
 	 */
 	st54spi = filp->private_data;
+	mutex_lock(&st54spi->buf_lock);
 	spin_lock_irq(&st54spi->spi_lock);
 	spi = spi_dev_get(st54spi->spi);
 	spin_unlock_irq(&st54spi->spi_lock);
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi ioctl cmd %d\n", cmd);
-
-	if (spi == NULL)
+	if (spi == NULL) {
+		mutex_unlock(&st54spi->buf_lock);
 		return -ESHUTDOWN;
+	}
+
+	dev_dbg(&spi->dev, "st54spi ioctl cmd %d\n", cmd);
 
 	/* use the buffer lock here for triple duty:
 	 *  - prevent I/O (from us) so calling spi_setup() is safe;
@@ -560,8 +571,6 @@ static long st54spi_ioctl(struct file *filp, unsigned int cmd,
 	 *    data fields while SPI_IOC_RD_* reads them;
 	 *  - SPI_IOC_MESSAGE needs the buffer locked "normally".
 	 */
-	mutex_lock(&st54spi->buf_lock);
-
 	switch (cmd) {
 		/* read requests */
 	case SPI_IOC_RD_MODE:
@@ -668,7 +677,7 @@ static long st54spi_ioctl(struct file *filp, unsigned int cmd,
 		break;
 	case _IO(SPI_IOC_MAGIC, 98): {
 		int old;
-		if (!st54spi->chip_en_gpio)
+		if (!(st54spi->gpio_owned & GPIO_OWNED_CHIP))
 			break;
 		retval = gpiod_direction_output_raw(gpio_to_desc(st54spi->chip_en_gpio), 1);
 		if (retval)
@@ -707,7 +716,7 @@ static long st54spi_ioctl(struct file *filp, unsigned int cmd,
 	mutex_unlock(&st54spi->buf_lock);
 	spi_dev_put(spi);
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi ioctl retval %d\n", retval);
+	pr_debug("st54spi ioctl retval %d\n", retval);
 
 	return retval;
 }
@@ -731,18 +740,19 @@ static long st54spi_compat_ioc_message(struct file *filp, unsigned int cmd,
 	 * we issue this ioctl.
 	 */
 	st54spi = filp->private_data;
+	mutex_lock(&st54spi->buf_lock);
 	spin_lock_irq(&st54spi->spi_lock);
 	spi = spi_dev_get(st54spi->spi);
 	spin_unlock_irq(&st54spi->spi_lock);
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi compat_ioctl cmd %d\n", cmd);
-
-	if (spi == NULL)
+	if (spi == NULL) {
+		mutex_unlock(&st54spi->buf_lock);
 		return -ESHUTDOWN;
+	}
 
 	/* SPI_IOC_MESSAGE needs the buffer locked "normally" */
+	dev_dbg(&spi->dev, "st54spi compat_ioctl cmd %d\n", cmd);
 	st54spi_check_tready(st54spi);
-	mutex_lock(&st54spi->buf_lock);
 
 	/* Check message and copy into scratch area */
 	ioc = st54spi_get_ioc_message(cmd, u_ioc, &n_ioc);
@@ -767,7 +777,7 @@ static long st54spi_compat_ioc_message(struct file *filp, unsigned int cmd,
 done:
 	mutex_unlock(&st54spi->buf_lock);
 	spi_dev_put(spi);
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi compat_ioctl retval %d\n", retval);
+	pr_debug("st54spi compat_ioctl retval %d\n", retval);
 	return retval;
 }
 
@@ -843,11 +853,10 @@ static int st54spi_open(struct inode *inode, struct file *filp)
 	filp->private_data = st54spi;
 	nonseekable_open(inode, filp);
 
-	mutex_unlock(&device_list_lock);
-
 	dev_dbg(st54spi_log_dev(st54spi), "st54spi: open - force power on\n");
 	st54spi_power_on(st54spi);
 	st54spi_power_on_for_comm(st54spi);
+	mutex_unlock(&device_list_lock);
 	return 0;
 
 err_alloc_rx_buf:
@@ -866,15 +875,14 @@ static int st54spi_release(struct inode *inode, struct file *filp)
 	st54spi = filp->private_data;
 	filp->private_data = NULL;
 
-	dev_dbg(st54spi_log_dev(st54spi), "st54spi: release\n");
+	pr_debug("st54spi: release\n");
 
 	/* last close? */
 	st54spi->users--;
 	if (!st54spi->users) {
 		int dofree;
 
-		dev_dbg(st54spi_log_dev(st54spi),
-			 "st54spi: release - may allow power off\n");
+		pr_debug("st54spi: release - may allow power off\n");
 		st54spi_power_off_for_comm(st54spi);
 		if (!st54spi->sehal_needs_poweron)
 			st54spi_power_off(st54spi);
@@ -971,21 +979,27 @@ static inline void st54spi_probe_acpi(struct spi_device *spi)
 
 /*-------------------------------------------------------------------------*/
 
-static int st54spi_parse_dt(struct device *dev, struct st54spi_data *data)
+static void st54spi_free_gpios(struct st54spi_data *data)
+{
+	if (data->gpio_owned & GPIO_OWNED_POWER)
+		gpio_free(data->power_gpio);
+	if (data->gpio_owned & GPIO_OWNED_CHIP)
+		gpio_free(data->chip_en_gpio);
+	data->gpio_owned = 0;
+}
+
+static int st54spi_parse_dt(struct st54spi_data *data)
 {
 	struct device_node *node;
 	const char *mode;
-	int gpio;
+	int chip, power, ret;
 
 	node = of_find_compatible_node(NULL, NULL, "st,st54spi");
 	if (!node)
 		return 0;
-	gpio = of_get_named_gpio(node, "gpio-chip_en-std", 0);
-	if (gpio >= 0)
-		data->chip_en_gpio = gpio;
-	gpio = of_get_named_gpio(node, "gpio-power_nreset-std", 0);
-	if (gpio >= 0)
-		data->power_gpio = gpio;
+
+	chip = of_get_named_gpio(node, "gpio-chip_en-std", 0);
+	power = of_get_named_gpio(node, "gpio-power_nreset-std", 0);
 	mode = of_get_property(node, "power_mode", NULL);
 	if (!mode || !strcmp(mode, "ST54J") || !strcmp(mode, "ST54L"))
 		data->power_gpio_mode = POWER_MODE_ST54J;
@@ -994,121 +1008,117 @@ static int st54spi_parse_dt(struct device *dev, struct st54spi_data *data)
 	else
 		data->power_gpio_mode = POWER_MODE_ST54H;
 	of_node_put(node);
-	if (data->chip_en_gpio) {
-		gpio_request(data->chip_en_gpio, "gpio-chip_en-std");
-		gpiod_direction_input(gpio_to_desc(data->chip_en_gpio));
+
+	/* Missing GPIO properties are optional. Preserve deferred probing. */
+	if (chip < 0 && chip != -ENOENT && chip != -ENODATA)
+		return chip;
+	if (power < 0 && power != -ENOENT && power != -ENODATA)
+		return power;
+	if (chip >= 0) {
+		ret = gpio_request(chip, "gpio-chip_en-std");
+		if (ret)
+			return ret;
+		data->chip_en_gpio = chip;
+		data->gpio_owned |= GPIO_OWNED_CHIP;
+		ret = gpiod_direction_input(gpio_to_desc(chip));
+		if (ret)
+			goto free_gpios;
 	}
-	if (data->power_gpio) {
-		gpio_request(data->power_gpio, "gpio-power_nreset-std");
-		gpiod_direction_output_raw(gpio_to_desc(data->power_gpio), 0);
-		gpiod_set_raw_value(gpio_to_desc(data->power_gpio), 0);
+	if (power >= 0) {
+		ret = gpio_request(power, "gpio-power_nreset-std");
+		if (ret)
+			goto free_gpios;
+		data->power_gpio = power;
+		data->gpio_owned |= GPIO_OWNED_POWER;
+		ret = gpiod_direction_output_raw(gpio_to_desc(power), 0);
+		if (ret)
+			goto free_gpios;
+		gpiod_set_raw_value(gpio_to_desc(power), 0);
 		data->power_off_time = ktime_get();
 	}
 	return 0;
+
+free_gpios:
+	st54spi_free_gpios(data);
+	return ret;
 }
 
 static int st54spi_probe(struct spi_device *spi)
 {
 	struct st54spi_data *st54spi;
-	int status;
+	struct device *dev;
 	unsigned long minor;
-#ifdef ST54NFC_QCOM
-	struct device *dev = &spi->dev;
-	struct spi_geni_qcom_ctrl_data *spi_param;
-#endif /* ST54NFC_QCOM */
-
-
-
-	/*
-	 * st54spi should never be referenced in DT without a specific
-	 * compatible string, it is a Linux implementation thing
-	 * rather than a description of the hardware.
-	 */
+	int status;
 
 	st54spi_probe_acpi(spi);
-
-	/* Allocate driver data */
-	dev_info(&spi->dev, "st54spi_probe\n");
 	st54spi = kzalloc(sizeof(*st54spi), GFP_KERNEL);
 	if (!st54spi)
 		return -ENOMEM;
 
-	/* Initialize the driver data */
 	st54spi->spi = spi;
 	spin_lock_init(&st54spi->spi_lock);
 	mutex_init(&st54spi->buf_lock);
-
 	INIT_LIST_HEAD(&st54spi->device_entry);
 
-	/* If we can allocate a minor number, hook up this device.
-	 * Reusing minors is fine so long as udev or mdev is working.
-	 */
-	mutex_lock(&device_list_lock);
-	minor = find_first_zero_bit(minors, N_SPI_MINORS);
-	if (minor < N_SPI_MINORS) {
-		struct device *dev;
+	/* Acquire and configure GPIOs before exposing the character device. */
+	status = st54spi_parse_dt(st54spi);
+	if (status)
+		goto free_data;
 
-		st54spi->devt = MKDEV(st54spi_major, minor);
-		dev = device_create(st54spi_class, &spi->dev, st54spi->devt,
-				    st54spi, "st54spi");
-		status = PTR_ERR_OR_ZERO(dev);
-	} else {
-		dev_dbg(&spi->dev, "%s : no minor number available!\n",
-			__FILE__);
-		status = -ENODEV;
-	}
-	if (status == 0) {
-		set_bit(minor, minors);
-		list_add(&st54spi->device_entry, &device_list);
-	}
-	mutex_unlock(&device_list_lock);
-
-	st54spi->speed_hz = spi->max_speed_hz;
-	dev_dbg(&spi->dev, "%s : st54spi->speed_hz=%d\n", __FILE__,
-		st54spi->speed_hz);
-
-	/* set timings for ST54 */
-#ifdef ST54NFC_QCOM
-	spi_param = devm_kzalloc(dev, sizeof(spi_param), GFP_KERNEL);
-	if (spi_param == NULL)
-		return -ENOMEM;
-
-	/* Initialize the driver data */
-	spi_param->spi_cs_clk_delay = 90;
-	spi->controller_data = spi_param;
-
-#else
 	/* The NX809J module requests a 20 us chip-select setup delay. */
 	spi->cs_setup.value = 20;
 	spi->cs_setup.unit = SPI_DELAY_UNIT_USECS;
-#endif
+	st54spi->speed_hz = spi->max_speed_hz;
 
-	if (status == 0) {
-		spi_set_drvdata(spi, st54spi);
-		(void)st54spi_parse_dt(&spi->dev, st54spi);
-	} else {
-		kfree(st54spi);
+	mutex_lock(&device_list_lock);
+	minor = find_first_zero_bit(minors, N_SPI_MINORS);
+	if (minor >= N_SPI_MINORS) {
+		status = -ENODEV;
+		goto unlock;
 	}
+	st54spi->devt = MKDEV(st54spi_major, minor);
+	dev = device_create(st54spi_class, &spi->dev, st54spi->devt,
+			    st54spi, "st54spi");
+	status = PTR_ERR_OR_ZERO(dev);
+	if (status)
+		goto unlock;
 
+	set_bit(minor, minors);
+	spi_set_drvdata(spi, st54spi);
+	list_add(&st54spi->device_entry, &device_list);
+	mutex_unlock(&device_list_lock);
+	return 0;
+
+unlock:
+	mutex_unlock(&device_list_lock);
+	st54spi_free_gpios(st54spi);
+free_data:
+	kfree(st54spi);
 	return status;
 }
 
 static void st54spi_remove(struct spi_device *spi)
 {
 	struct st54spi_data *st54spi = spi_get_drvdata(spi);
+	bool free_data;
 
-	/* make sure ops on existing fds can abort cleanly */
+	/* Serialize removal with open, release and all I/O using GPIOs. */
+	mutex_lock(&device_list_lock);
+	mutex_lock(&st54spi->buf_lock);
 	spin_lock_irq(&st54spi->spi_lock);
 	st54spi->spi = NULL;
 	st54spi->spi_reset = NULL;
 	spin_unlock_irq(&st54spi->spi_lock);
-
-	/* prevent new opens */
-	mutex_lock(&device_list_lock);
+	st54spi->comm_poweron = 0;
+	st54spi->se_is_poweron = 0;
+	st54spi_free_gpios(st54spi);
+	spi_set_drvdata(spi, NULL);
 	list_del(&st54spi->device_entry);
 	device_destroy(st54spi_class, st54spi->devt);
 	clear_bit(MINOR(st54spi->devt), minors);
-	if (st54spi->users == 0) {
+	free_data = !st54spi->users;
+	mutex_unlock(&st54spi->buf_lock);
+	if (free_data) {
 		kfree(st54spi->tx_buffer);
 		kfree(st54spi->rx_buffer);
 		kfree(st54spi->scratch_buffer);

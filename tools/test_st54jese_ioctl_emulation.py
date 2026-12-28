@@ -85,6 +85,7 @@ class IoctlModule(SpiModule):
         self.u32(data + 0x7c, 1)
         self.u32(data + 0x80, 17 if case["gpio"] else 0)
         self.u32(data + 0x84, 18 if case["gpio"] else 0)
+        self.u64(data + 0x98, 3 if case["gpio"] else 0)
         self.u32(data + 0x90, 1)
         self.u32(data + 0x94, 1)
         self.u32(spi + 0x3b0, case["mode"])

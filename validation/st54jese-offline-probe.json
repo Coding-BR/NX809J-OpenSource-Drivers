@@ -1,11 +1,13 @@
 {
   "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
-  "candidate_sha256": "6691bad6dc430ea68681ef182dfb5d1c524cf33f34c337847ce08296fdee7532",
-  "cases": 10240,
-  "differences": 0,
+  "candidate_sha256": "1f901c9aa2795d0767993e3bbdba66a860cf8aca1b05728d0d27bbf2eda534f3",
+  "cases": 25920,
+  "stock_success_comparisons": 240,
+  "candidate_failure_cleanup_cases": 23940,
+  "unexpected_differences": 0,
   "limitations": [
     "Device tree, GPIO, allocation and locks are mocked",
-    "GPIO request and direction errors are only observed, not repaired",
+    "Removal is sequential with or without an open file",
     "Real concurrency and hardware are untested"
   ]
 }
