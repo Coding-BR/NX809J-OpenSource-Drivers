@@ -676,3 +676,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **dmesg_dumper offline.** 18/18 funções / functions, 63/63 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/dmesg-dumper-reconstruction.md).
 
 **gh_panic_notifier offline.** 15/15 funções / functions, 58/58 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/gh-panic-notifier-reconstruction.md).
+
+**BCL PMIC5 offline.** bcl_pmic5: 20/20 funções / functions, 39/39 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
