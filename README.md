@@ -246,6 +246,8 @@
 
 **qcom_voltage_adj Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-voltage-adj-device-trial.md). A resposta de ajuste de tensão sob carga exige teste dedicado.
 
+**qti-fixed-regulator Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-fixed-regulator-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -629,6 +631,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qcom_smd Coding-BR is live.** [Boot and identity verified](docs/qcom-smd-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **qcom_voltage_adj Coding-BR is live.** [Boot and identity verified](docs/qcom-voltage-adj-device-trial.md#english). A resposta de ajuste de tensão sob carga exige teste dedicado.
+
+**qti-fixed-regulator Coding-BR is live.** [Boot and identity verified](docs/qti-fixed-regulator-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
