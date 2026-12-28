@@ -2,12 +2,12 @@
   "status": "REVIEW_REQUIRED",
   "reconstruction_stage": "PARTIAL",
   "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e",
-  "candidate_sha256": "fab27fbd9f6ae6dee857d5aab7eea758456958060fb328e28c3f350b007b8248",
+  "candidate_sha256": "70b1041b5a877a57b91d650ad5b52534c16a8a19022508c98ef818fafc35f09f",
   "stock_functions": 42,
   "named_stock_functions_present": 42,
-  "matching_raw_functions": 31,
+  "matching_raw_functions": 32,
   "matching_stock_import_crcs": 69,
-  "candidate_imports": 78,
+  "candidate_imports": 69,
   "matching_export_crcs": 12,
   "i2c_cases": 1200,
   "register_access_cases": 3780,
@@ -21,13 +21,15 @@
   "signed": false,
   "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom",
   "limitations": [
-    "Eleven function bodies differ in raw bytes, including probe, removal and surge handling",
-    "Nine additional imports and OnePlus-specific changes remain under review",
-    "Switch and SDAM comparisons use simulated services and selected initial states; full probe, surge handling and concurrency remain unverified",
+    "Ten function bodies differ in raw bytes, including probe, switching and surge monitoring",
+    "Probe comparisons stop before SDAM registration; hardware and real IRQ integration remain untested",
+    "Surge tests cover one iteration with mocked services and registers, without real concurrency",
     "Debug provider ownership is inferred from stock metadata",
-    "Normalized runtime differs; physical hardware and kernel integration remain untested",
-    "The local compiler differs from the original and BTF was skipped without vmlinux"
+    "Normalized runtime differs; the local compiler differs from stock and BTF was skipped without vmlinux"
   ],
   "sequence_cases": 1280,
-  "switch_cases": 5760
+  "switch_cases": 5760,
+  "probe_prefix_cases": 12,
+  "sdam_irq_cases": 720,
+  "surge_iteration_cases": 1280
 }
