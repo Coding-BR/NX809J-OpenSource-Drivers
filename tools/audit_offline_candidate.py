@@ -179,6 +179,7 @@ def main():
         "PASS: 12 simulated sysmon schema checks",
         "PASS: 12 simulated sys-pm driver table checks",
         "PASS: 12 simulated PMIC GLINK debug layout checks",
+        "PASS: 12 simulated charger ulog layout checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

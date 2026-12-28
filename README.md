@@ -632,3 +632,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Sys PM VX offline / Sys PM VX offline.** `sys_pm_vx`: 22/22 funções / functions, 42/42 CRCs. Provedor QMP pendente / QMP provider pending. [Auditoria / Audit](docs/sys-pm-vx-reconstruction.md).
 
 **PMIC GLINK debug offline / PMIC GLINK debug offline.** `pmic-glink-debug`: 12/12 funções / functions, 28/28 CRCs. [Auditoria / Audit](docs/pmic-glink-debug-reconstruction.md).
+
+**Charger ulog offline / Charger ulog offline.** `charger-ulog-glink`: 18/18 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/charger-ulog-glink-reconstruction.md).
