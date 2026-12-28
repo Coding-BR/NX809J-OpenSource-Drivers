@@ -4,21 +4,21 @@
 
 ## Português
 
-**Comparação offline aprovada com revisão de ABI pendente.** O driver BAM coincidiu em 33/33 símbolos de função, 82/82 CRCs de importação e nas seções e relocações verificadas. As dependências declaradas coincidem. Não há exportações. A assinatura PKCS#7 local Coding-BR foi verificada e passaram 8 verificações simuladas de configuração, pausa e retomada.
+**Candidato offline em revisão.** A base OnePlus correspondeu anteriormente em 33/33 funções. Na revisão atual, cinco chamadas de gerenciamento de energia foram alteradas para liberar a referência quando a retomada falha. A documentação do Linux explica a diferença. O candidato atual mantém 82/82 CRCs de importação e as dependências declaradas, mas apenas 15/33 funções têm bytes idênticos na comparação bruta. A comparação normalizada do módulo diverge. A versão anterior assinada permanece registrada separadamente.
 
-A propriedade de `ipc_log_context_create`, `ipc_log_context_destroy` e `ipc_log_string` foi inferida da dependência original `qcom_ipc_logging`. O binário do provedor não estava na coleta para comparação direta. Os CRCs correspondem à tabela de diagnóstico.
+A emulação ARM64 comparou 5.088 casos com serviços de energia, registradores, logs e travas simulados. Em 2.112 casos de falha, o candidato evitou o incremento retido no original. Não houve diferenças inesperadas nesses casos. A emulação cobre pausa, retomada, configuração, falhas de liberação e início, e interrupção sem canais. Liberação e início bem-sucedidos com descritores pendentes, concorrência e transferências físicas permanecem sem teste.
 
-O prefixo de versão de vermagic difere e o BTF não foi gerado por falta de vmlinux. A aceitação pelo kernel, a transferência DMA e o hardware seguem sem teste. Nada foi instalado ou gravado no smartphone.
+Dois builds limpos produziram o mesmo SHA-256. O candidato novo não foi assinado nem carregado. A aceitação pelo kernel e a operação no aparelho seguem sem validação. Nenhuma partição foi gravada.
 
 ## English
 
-**Offline comparison passed with ABI review pending.** The BAM driver matched 33/33 function symbols, 82/82 import CRCs and the checked sections and relocations. Declared dependencies match. There are no exports. The local Coding-BR PKCS#7 signature was verified and 8 simulated configuration, pause and resume checks passed.
+**Offline candidate under review.** The OnePlus baseline previously matched 33/33 functions. The current revision changes five runtime PM calls to balance the usage reference on failed resumes. Linux documentation describes the difference. The current candidate retains 82/82 import CRCs and declared dependencies, but only 15/33 functions match in the raw comparison. Normalized module comparison differs. The earlier signed version remains recorded separately.
 
-Ownership of `ipc_log_context_create`, `ipc_log_context_destroy` and `ipc_log_string` was inferred from the original `qcom_ipc_logging` dependency. The provider binary was unavailable for direct comparison. CRCs match the diagnostic table.
+ARM64 emulation compared 5,088 cases with mocked power management, registers, logging and locks. In 2,112 failure cases the candidate avoided the reference retained by the original. No unexpected differences were found in these cases. Coverage includes pause, resume, configuration, failed free and start, and interrupts without channels. Successful free and start with pending descriptors, concurrency and physical transfers remain untested.
 
-The vermagic release prefix differs and BTF was not generated because vmlinux was unavailable. Kernel acceptance, DMA transfers and hardware remain untested. Nothing was installed or written to the smartphone.
+Two clean builds produced the same SHA-256. The new candidate was not signed or loaded. Kernel acceptance and device operation remain unvalidated. No partitions were written.
 
-[Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) · [Auditoria / Audit](../validation/bam_dma-candidate.json) · [Funções / Functions](../validation/bam_dma-functions.json) · [Seções / Sections](../validation/bam_dma-runtime.json) · [Certificado / Certificate](../certificates/coding-br-bam-dma.pem)
+[Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) · [Funções / Functions](../validation/bam-dma-offline-functions.json) · [CRCs](../validation/bam-dma-offline-versions.json) · [Emulação / Emulation](../validation/bam-dma-offline-arm64.json) · [Revisão / Review](../validation/bam-dma-offline-review.json) · [Registro anterior / Earlier record](../validation/bam_dma-candidate.json)
 
 ## Reproduzir / Reproduce
 
@@ -28,4 +28,4 @@ STOCK=/path/bam_dma.ko OUT=/path/new-output \
 TEST_PYTHON=/path/venv/bin/python bash tools/build_bam_dma.sh
 ~~~
 
-Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools, Unicorn e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools, Unicorn and a host C compiler. The script produces an unsigned candidate.

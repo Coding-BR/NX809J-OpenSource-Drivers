@@ -1424,7 +1424,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **gh_panic_notifier offline.** 15/15 funções / functions, 58/58 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/gh-panic-notifier-reconstruction.md).
 
-**BCL PMIC5 offline.** bcl_pmic5: 20/20 funções / functions, 39/39 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
+**BCL PMIC5 offline.** 20/20 funções / functions, 39/39 CRCs e 3.136 casos ARM64 / ARM64 cases. ABI e hardware em revisão / ABI and hardware under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
 
 **Governador LPM offline / LPM governor offline.** qcom_lpm: 86/86 funções / functions, 73/73 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-lpm-reconstruction.md).
 
@@ -1446,7 +1446,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **SLIMbus offline.** 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports. [Auditoria / Audit](docs/slimbus-reconstruction.md).
 
-**BAM DMA offline.** 33/33 funções / functions, 82/82 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
+**BAM DMA offline.** 82/82 CRCs; correção de energia em revisão, 15/33 funções idênticas e 5.088 casos simulados. / PM fix under review, 15/33 identical functions and 5,088 simulated cases. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
 
 **QMP combo offline.** phy-qcom-qmp-combo: 39/39 funções / functions, 61/61 CRCs. [Auditoria / Audit](docs/phy-qcom-qmp-combo-reconstruction.md).
 

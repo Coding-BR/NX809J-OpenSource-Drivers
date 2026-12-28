@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_SCOPED_REVIEW_REQUIRED",
+  "source_sha256": "9c83bd80bad4b26b2c6d356a9b84f3e6a2fe1bcc571a48b5d5cd99e06211bbe6",
+  "upstream_sha256": "5521b42718df679a177b4294bdc0eb0bbee79862f0d9bb03d456e4ae91715ffd",
+  "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+  "candidate_sha256": "c0e66bc5381f848634ac28e4a666e594dc2cafd1bf4d4dcb99c177151e328458",
+  "clean_build_sha256": [
+    "c0e66bc5381f848634ac28e4a666e594dc2cafd1bf4d4dcb99c177151e328458",
+    "c0e66bc5381f848634ac28e4a666e594dc2cafd1bf4d4dcb99c177151e328458"
+  ],
+  "raw_function_matches": 15,
+  "stock_functions": 33,
+  "import_crc_matches": 82,
+  "stock_imports": 82,
+  "normalized_runtime_match": false,
+  "arm64_cases": 5088,
+  "corrected_pm_failure_references": 2112,
+  "unexpected_emulation_differences": 0,
+  "host_checks": 8,
+  "changes": "Five PM resume calls use pm_runtime_resume_and_get to balance failed resumes.",
+  "signed": false,
+  "installed": false,
+  "hardware_validated": false,
+  "limitations": [
+    "PM, MMIO, trace and spinlocks are mocked",
+    "Free and pending-start success paths are outside this test",
+    "No physical DMA or concurrent execution",
+    "Provider binary and live logging CRCs unavailable",
+    "BTF unavailable without vmlinux",
+    "Kernel build directory lacks Module.symvers; imported CRCs supplied by diagnostic symvers"
+  ]
+}

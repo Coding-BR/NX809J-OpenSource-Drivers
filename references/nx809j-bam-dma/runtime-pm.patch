@@ -1,0 +1,17 @@
+--- a/drivers/bam_dma/bam_dma.c
++++ b/drivers/bam_dma/bam_dma.c
+@@ -661 +661 @@
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+@@ -878 +878 @@
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+@@ -906 +906 @@
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+@@ -1015 +1015 @@
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);
+@@ -1137 +1137 @@
+-	ret = pm_runtime_get_sync(bdev->dev);
++	ret = pm_runtime_resume_and_get(bdev->dev);

@@ -1,0 +1,19 @@
+{
+  "stock_sha256": "926cf2ea80e5461589407b719b5b02acf2cba6532a6fef8655f845220d69642e",
+  "candidate_sha256": "71e2ad0220b8f773d240f1160d9bafd5737cc6bd9aa1b436a36b6147049e1eb9",
+  "cases": 3136,
+  "paths": {
+    "trend": 8,
+    "set_lbat": 24,
+    "read_vbat": 224,
+    "set_adc": 960,
+    "write_vbat": 1728,
+    "irq": 192
+  },
+  "unexpected_differences": 0,
+  "limitations": [
+    "Regmap, IRQ, thermal, logging and locks are mocked",
+    "Nested current and voltage sensors are absent in IRQ scenarios",
+    "No probe, concurrent IRQ, physical PMIC or hardware validation"
+  ]
+}
