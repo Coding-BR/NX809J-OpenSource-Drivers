@@ -1068,3 +1068,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **msm_sysstats offline.** 13/13 funções / functions, 48/48 CRCs. Comparação offline aprovada com ABI em revisão. [Auditoria / Audit](docs/msm-sysstats-reconstruction.md).
 
 **qti_pmic_glink offline.** 15/15 funções / functions, 61/61 CRCs. Comparação parcial offline com CRC de exportação divergente. [Auditoria / Audit](docs/qti-pmic-glink-reconstruction.md).
+
+**qcom_spss offline.** 23/23 funções / functions, 74/74 CRCs, 2/2 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spss-reconstruction.md).

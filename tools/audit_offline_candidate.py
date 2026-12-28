@@ -74,6 +74,7 @@ def main():
                           and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated SPSS image size checks",
         "PASS: 9 simulated system statistics checks",
         "PASS: 5 simulated PMIC GLINK restart checks",
         "PASS: 11 simulated USB GSI packet and alternate setting checks",

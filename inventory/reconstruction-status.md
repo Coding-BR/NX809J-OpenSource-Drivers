@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
 | 🟡 Comparação offline aprovada / offline match | 65 |
-| 🟠 ABI pendente / ABI review | 55 |
+| 🟠 ABI pendente / ABI review | 56 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
-| 🔴 Build exploratório falhou / exploratory build failed | 20 |
+| 🔴 Build exploratório falhou / exploratory build failed | 19 |
 | 🔎 Pista de fonte / source lead | 31 |
 | ⚪ Sem pista neste índice / no lead in this index | 15 |
 
@@ -201,7 +201,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_ramdump.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-ramdump-candidate.json) |
 | `qcom_sdei.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-sdei-candidate.json) |
 | `qcom_smd.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_spss.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qcom_spss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spss-candidate.json) |
 | `qcom_stats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-stats-candidate.json) |
 | `qcom_sysmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-sysmon-candidate.json) |
 | `qcom_va_minidump.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-va-minidump-candidate.json) |
