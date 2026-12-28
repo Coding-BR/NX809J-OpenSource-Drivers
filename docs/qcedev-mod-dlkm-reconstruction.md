@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcedev-mod-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão de dependência pendente.** O módulo oferece a interface de dispositivo para operações criptográficas QCE. As 46/46 funções coincidem em bytes, assim como os 91/91 CRCs de importação. As seções e relocações comparadas coincidem. O módulo não exporta símbolos. Passaram 22 verificações simuladas de parâmetros. A assinatura PKCS#7 Coding-BR foi verificada localmente.
@@ -32,3 +34,7 @@ bash tools/build_qcedev_mod_dlkm.sh
 ~~~
 
 Use Android Clang 19 r536225, an ARM64 kernel build tree and Python with pyelftools. The script builds and compares locally.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcedev-mod-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
