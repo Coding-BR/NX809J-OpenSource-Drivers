@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:45:04+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:48:01+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 153 |
-| 🟡 Comparação offline aprovada / offline match | 32 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 154 |
+| 🟡 Comparação offline aprovada / offline match | 31 |
 | 🟠 ABI pendente / ABI review | 70 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -287,7 +287,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `synx-driver.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/synx-driver-partial-trial.json) |
 | `sys_pm_vx.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/sys-pm-vx-candidate.json) |
 | `sysmon_subsystem_stats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/sysmon-subsystem-stats-candidate.json) |
-| `thermal_config.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/thermal-config-candidate.json) |
+| `thermal_config.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `thermal_pause.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/thermal-pause-candidate.json) |
 | `tmecom-intf_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `tz_log_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/tz-log-dlkm-candidate.json) |
