@@ -215,7 +215,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `coresight-tpdm` | 🟠 Offline, 50/50 funções / functions, 41/41 CRCs, ABI review | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Auditoria / Audit](coresight-tpdm-reconstruction.md) |
 
-| `zsmalloc` | 🟡 Offline, 30/30 funções / functions, 46/46 CRCs, 12/12 exportações / exports | [Fontes / Sources](../references/nx809j-zsmalloc/SOURCE.md) · [Código / Code](../drivers/zsmalloc/) | [Auditoria / Audit](zsmalloc-reconstruction.md) |
+| `zsmalloc` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-zsmalloc/SOURCE.md) · [Código / Code](../drivers/zsmalloc/) | [Ensaio](zsmalloc-device-trial.md) · [Auditoria](zsmalloc-reconstruction.md) |
 
 | `usb_f_cdev` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-cdev/SOURCE.md) · [Código / Code](../drivers/usb-f-cdev/) | [Ensaio](usb-f-cdev-device-trial.md) · [Auditoria](usb-f-cdev-reconstruction.md) |
 

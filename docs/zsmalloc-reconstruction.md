@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](zsmalloc-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O alocador coincidiu em 30/30 símbolos de função, 46/46 CRCs de importação, 12/12 exportações e nas seções e relocações verificadas. As dependências declaradas coincidem. A assinatura PKCS#7 local Coding-BR foi verificada.
