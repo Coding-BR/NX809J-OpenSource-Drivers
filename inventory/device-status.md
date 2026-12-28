@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T03:11:32+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T03:14:20+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 82 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 220 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 83 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 219 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -268,7 +268,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T03:11:32+00:00` · Kernel `6.12.23-android
 | `qsee_ipc_irq_bridge` | 🔵 Original · ativo / live | — |
 | [qti-fixed-regulator](../docs/qti-fixed-regulator-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-fixed-regulator-device-trial.md) |
 | [qti-glink-adc](../docs/qti-glink-adc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-glink-adc-device-trial.md) |
-| `qti-ocp-notifier` | 🔵 Original · ativo / live | — |
+| [qti-ocp-notifier](../docs/qti-ocp-notifier-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-ocp-notifier-device-trial.md) |
 | `qti_amoled_ecm` | 🔵 Original · ativo / live | — |
 | `qti_battery_charger` | 🔵 Original · ativo / live | — |
 | `qti_battery_debug` | 🔵 Original · ativo / live | — |
