@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:18:25+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:26:58+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 67 |
-| 🟡 Comparação offline aprovada / offline match | 89 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 68 |
+| 🟡 Comparação offline aprovada / offline match | 88 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -121,7 +121,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lt9611uxc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lt9611uxc-candidate.json) |
 | `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
-| `mbhc_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mbhc_dlkm-candidate.json) |
+| `mbhc_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mem-hooks.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-hooks-candidate.json) |
 | `mem-offline.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/mem-offline-candidate.json) |
 | `memlat.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/memlat-candidate.json) |
