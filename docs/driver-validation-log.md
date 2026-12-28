@@ -152,7 +152,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qti_dynamic_hw_trip` | 🟡 Offline, 6/6 funções, 16/16 CRCs de importação, 18 cenários ARM64 / Offline | [OnePlus SM8850](../references/nx809j-qti-dynamic-hw-trip/SOURCE.md) · [Código](../drivers/qti_dynamic_hw_trip/) | [Auditoria](qti-dynamic-hw-trip-reconstruction.md) |
 | `governor_msm_adreno_ro` | 🟢 Boot e identidade / Boot and identity | [Linux v6.12 e análise](../references/nx809j-governor-msm-adreno-ro/SOURCE.md) · [Código](../drivers/governor_msm_adreno_ro/) | [Ensaio](governor-msm-adreno-ro-device-trial.md) · [Auditoria](governor-msm-adreno-ro-reconstruction.md) · [Pré-verificação / Preflight](governor-msm-adreno-ro-image-preflight.md) |
 | `q6_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J](../references/nx809j-q6-dlkm/SOURCE.md) · [Código](../drivers/q6_dlkm/) | [Ensaio](q6-dlkm-device-trial.md) · [Auditoria](q6-dlkm-reconstruction.md) |
-| `tmecom-intf_dlkm` | 🟡 Offline, 8/8 funções, 27/27 CRCs de importação, 2/2 de exportação, 17 cenários / Offline | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Auditoria](tmecom-intf-reconstruction.md) |
+| `tmecom-intf_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Ensaio](tmecom-intf-device-trial.md) · [Auditoria](tmecom-intf-reconstruction.md) |
 
 ## Atualização contínua / Ongoing updates
 
