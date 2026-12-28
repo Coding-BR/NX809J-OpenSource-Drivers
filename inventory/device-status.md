@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:53:51+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:56:19+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 155 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 147 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 156 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 146 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -106,7 +106,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:53:51+00:00` · Kernel `6.12.23-android
 | [coresight-replicator](../docs/coresight-replicator-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-replicator-device-trial.md) |
 | [coresight-stm](../docs/coresight-stm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-stm-device-trial.md) |
 | [coresight-tgu](../docs/coresight-tgu-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tgu-device-trial.md) |
-| `coresight-tmc-sec` | 🔵 Original · ativo / live | — |
+| [coresight-tmc-sec](../docs/coresight-tmc-sec-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-sec-device-trial.md) |
 | `coresight-tmc` | 🔵 Original · ativo / live | — |
 | [coresight-tpda](../docs/coresight-tpda-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpda-device-trial.md) |
 | `coresight-tpdm` | 🔵 Original · ativo / live | — |
