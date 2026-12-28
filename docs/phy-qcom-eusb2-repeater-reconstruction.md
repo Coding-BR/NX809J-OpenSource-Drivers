@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](phy-qcom-eusb2-repeater-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** Repetidor eUSB2 da PMIC Qualcomm. 21/21 entradas de versão e 7/7 funções com bytes idênticos. A seção .rodata tem ordem diferente, mas os sete objetos nomeados e as relocações selecionadas coincidem. Dez verificações simuladas cobrem reguladores, ajustes, modos e timeout.

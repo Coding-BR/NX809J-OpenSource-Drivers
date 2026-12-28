@@ -290,6 +290,8 @@
 
 **msm_sharedmem Coding-BR ativo.** [Boot e identidade conferidos](docs/msm_sharedmem-device-trial.md). O acesso à memória compartilhada exige teste dedicado.
 
+**phy-qcom-eusb2-repeater Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-qcom-eusb2-repeater-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -717,6 +719,8 @@ python3 lab-app/client.py sample both --seconds 8
 **msm-mmrm Coding-BR is live.** [Boot and identity verified](docs/msm-mmrm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **msm_sharedmem Coding-BR is live.** [Boot and identity verified](docs/msm_sharedmem-device-trial.md#english). O acesso à memória compartilhada exige teste dedicado.
+
+**phy-qcom-eusb2-repeater Coding-BR is live.** [Boot and identity verified](docs/phy-qcom-eusb2-repeater-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
