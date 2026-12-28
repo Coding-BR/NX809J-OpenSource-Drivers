@@ -1,9 +1,9 @@
 {
   "status": "PARTIAL_OFFLINE",
   "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
-  "candidate_sha256": "08a0814b2f00e8b73fd3a0f120832e89756e670413889ea5dd35966e6a92786e",
+  "candidate_sha256": "35296d53351fb7fe1c7c52d2f62d39437ef34d921f5b1a76361b9aed17903fd6",
   "stock_functions": 14,
-  "matching_raw_functions": 10,
+  "matching_raw_functions": 11,
   "emulated_cases": {
     "panic_entry": 128,
     "panic_argument_position": 14,
@@ -20,9 +20,10 @@
   "device_access": false,
   "signed": false,
   "limitations": [
-    "Logging and actual kernel services are mocked or omitted",
+    "Kernel services are mocked. Log format strings and call order are compared, with formatted arguments unverified",
     "No real panic, NVMEM writes, kretprobe or hardware test",
-    "Four stock function byte sequences and normalized runtime sections still differ"
+    "Three stock function byte sequences and normalized runtime sections still differ"
   ],
-  "provider_abi": "qcom_q6v5 CRCs taken from the locally collected stock provider"
+  "provider_abi": "qcom_q6v5 CRCs taken from the locally collected stock provider",
+  "comparison_note": "Explicit return after copying the format buffer recovers fill_nvmem_buf byte for byte. Memory copy and zeroing calls are compared in emulation."
 }

@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
+
 **gpio_keys_nubia parcial.** [4.224 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
 
 **AWP1921 parcial.** [1.064 cenários simulados](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Dez diferenças de segurança foram registradas. Nada foi instalado. / Partial, with ten documented safety differences.

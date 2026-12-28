@@ -106,6 +106,8 @@ class Module:
         name = self.names[pc]
         a, b, c = self.x(0), self.x(1), self.x(2)
         result = 0
+        if name in ("_printk", "_dev_info", "_dev_err"):
+            self.logs.append((name, self.string(a if name == "_printk" else b)))
         if name == "strlen":
             result = len(self.string(a))
         elif name == "strcmp":
@@ -116,9 +118,11 @@ class Module:
             idx = data.find(bytes([b & 255]))
             result = a + idx if idx >= 0 else 0
         elif name == "memcpy":
+            self.memory_ops.append((name, a, b, c))
             self.put(a, bytes(uc.mem_read(b, c)) if c else b"")
             result = a
         elif name == "memset":
+            self.memory_ops.append((name, a, b & 255, c))
             self.put(a, bytes([b & 255]) * c)
             result = a
         elif name == "snprintf":
@@ -194,6 +198,8 @@ class Module:
         self.panics = []
         self.writes = []
         self.calls = []
+        self.memory_ops = []
+        self.logs = []
         self.options = {}
         self.terminal = False
 
@@ -215,7 +221,7 @@ class Module:
                 break
         saved = bytes(self.uc.mem_read(self.symbols["saved_nvmem_buf"], 12))
         count = bytes(self.uc.mem_read(self.symbols["once_entry_panic_count"], 4))
-        return saved, count, self.panics.copy()
+        return saved, count, self.panics.copy(), self.logs[:]
 
     def fill_case(self, first, fmt, offset, length):
         self.reset()
@@ -226,7 +232,7 @@ class Module:
         self.put(dest, bytes([0xa5]) * 96)
         self.invoke("fill_nvmem_buf", MEM + 0x1000 if first is not None else 0,
                     MEM + 0x2000 if fmt is not None else 0, dest, offset, length)
-        return bytes(self.uc.mem_read(dest, 96))
+        return bytes(self.uc.mem_read(dest, 96)), self.memory_ops[:]
 
     def count_case(self, fmt, null_index=False):
         self.reset()
@@ -242,7 +248,7 @@ class Module:
         for i, cell in enumerate(cells):
             self.put(MEM + 0x3000 + 0x80 + 8 * i, struct.pack("<Q", cell))
         self.invoke("save_panic_buf_data_to_nvmem", 0 if null else MEM + 0x3000)
-        return self.writes.copy()
+        return self.writes.copy(), self.logs[:]
 
     def probe_case(self, **options):
         self.reset()
@@ -250,7 +256,7 @@ class Module:
         result = self.invoke("zte_reboot_ext_probe", MEM + 0x9000) & 0xffffffff
         read = bytes(self.uc.mem_read(self.symbols["read_nvmem_buf"], 12))
         bound = struct.unpack("<Q", self.uc.mem_read(MEM + 0x90a8, 8))[0] != 0
-        return result, read, bound, self.calls.copy(), self.writes.copy()
+        return result, read, bound, self.calls.copy(), self.writes.copy(), self.logs[:]
 
 
 def main():
@@ -300,10 +306,14 @@ def main():
         assert values[0] == values[1], ("probe", opts, values)
         counts["probe"] = counts.get("probe", 0) + 1
     print(json.dumps({"scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
+                      "checks": ["buffer contents and copy/zeroing calls",
+                                 "log format strings and call order",
+                                 "NVMEM writes and probe service decisions"],
                       "stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
-                      "limitations": ["No actual panic, NVMEM or kernel execution"]},
+                      "limitations": ["Formatted log arguments are not compared",
+                                      "No actual panic, NVMEM or kernel execution"]},
                      indent=2))
 
 
