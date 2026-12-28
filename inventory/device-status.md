@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:25:31+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:27:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -200,7 +200,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:25:31+00:00` · Kernel `6.12.23-android
 | `nb7vpq904m` | 🔵 Original · ativo / live | — |
 | `nubia_hw_version` | 🔵 Original · ativo / live | — |
 | `nvmem_qfprom` | 🔵 Original · ativo / live | — |
-| `panel_event_notifier` | 🔵 Original · ativo / live | — |
+| [panel_event_notifier](../drivers/panel_event_notifier/) | 🔵 Original · ativo / live | [Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/panel-event-notifier-image-preflight.md) |
 | `pci-msm-drv` | 🔵 Original · ativo / live | — |
 | `pcie-pdc` | 🔵 Original · ativo / live | — |
 | `pdr_interface` | 🔵 Original · ativo / live | — |

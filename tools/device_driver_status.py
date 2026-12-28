@@ -345,6 +345,9 @@ def render(data):
             candidate = ("[Boot, identidade e dependente / Boot, identity and consumer](../docs/q6-pdr-dlkm-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/q6-pdr-dlkm-image-preflight.md)")
+        if name == "panel_event_notifier":
+            link = "[panel_event_notifier](../drivers/panel_event_notifier/)"
+            candidate = "[Imagem verificada, ensaio pendente / Image verified, trial pending](../docs/panel-event-notifier-image-preflight.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):
