@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "e0b69e02d115df0377deb4a95c0adbf204554f80",
   "candidate_functions": 10,
-  "candidate_payload_sha256": "34ca857c34d335e8e678a41ae84ed3b8670fda6c59c1fe825dce709a90fbaf68",
-  "candidate_signed_sha256": "c4962805f8b240d57ab14ab6ce6ded3e5f78488fdefc4fce89eea0e8e4a0e509",
+  "candidate_payload_sha256": "450f97afe89b11fe9805c78bbb4aa620dac13fb0e5e2a6b05051ad4e983a9931",
+  "candidate_signed_sha256": "ae9bb729de3f232d002ff99bd1d6f2d500d8539df76553a37dfb9fa66cd33986",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-redriver-review",
   "candidate_versions": {
@@ -39,6 +39,13 @@
     "usb_remove_redriver"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "redriver-unstripped-candidate.json",
+    "original_signed_sha256": "c4962805f8b240d57ab14ab6ce6ded3e5f78488fdefc4fce89eea0e8e4a0e509",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "6d01a9d9ae25b0d08475e27ffb2079f843c5c6ed",
