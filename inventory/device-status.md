@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:48:08+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:53:40+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 154 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 148 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 155 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 147 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -70,7 +70,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:48:08+00:00` · Kernel `6.12.23-android
 | Driver | Aparelho / Device | Fonte / Source |
 |---|---|---|
 | [adsp_loader_dlkm](../docs/adsp-loader-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-loader-dlkm-device-trial.md) |
-| `adsp_sleepmon` | 🔵 Original · ativo / live | — |
+| [adsp_sleepmon](../docs/adsp-sleepmon-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-sleepmon-device-trial.md) |
 | `altmode-glink` | 🔵 Original · ativo / live | — |
 | [audio_pkt_dlkm](../docs/audio-pkt-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_pkt_dlkm-device-trial.md) |
 | [audio_prm_dlkm](../docs/audio-prm-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_prm_dlkm-device-trial.md) |

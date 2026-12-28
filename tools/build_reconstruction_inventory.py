@@ -145,7 +145,7 @@ def main():
         if key in reviewed_candidates:
             candidate_file, evidence_file = reviewed_candidates[key]
             if (VAL / evidence_file).exists():
-                source_lead = read_json(VAL / candidate_file)["source_url"]
+                source_lead = read_json(VAL / candidate_file).get("source_url", source_lead)
                 trial = "built_abi_review"
         if key == "snd_usb_audio_qmi" and (VAL / "snd-usb-audio-qmi-core-trial.json").exists():
             source_lead = read_json(VAL / "snd-usb-audio-qmi-core-trial.json")["source_url"]
