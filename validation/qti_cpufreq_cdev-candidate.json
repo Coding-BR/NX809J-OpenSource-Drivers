@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "904f6e5fc57540d0c78801e00cbdb46fc1a8ecc2",
   "candidate_functions": 9,
-  "candidate_payload_sha256": "bbe690b9d07ee2590e4624c377b568b811814435b834c9b0bdcc65bf524824de",
-  "candidate_signed_sha256": "401e171006dfa90c9f7a1afe13d8a4066bf755f023c3d9a0143c2313e966c899",
+  "candidate_payload_sha256": "1612fe1910d3ccc79719ac58ccb27c791178124f389d8a80e1c773837061bf4e",
+  "candidate_signed_sha256": "2f14202cdebd7ef48780b1451d897be7ff5df24ab68800004a20f581fb75105d",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-qti_cpufreq_cdev-review",
   "candidate_versions": {
@@ -59,6 +59,13 @@
     "init_module"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qti_cpufreq_cdev-unstripped-candidate.json",
+    "original_signed_sha256": "401e171006dfa90c9f7a1afe13d8a4066bf755f023c3d9a0143c2313e966c899",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "3f51311902a0be4937f4ef48a58dfdd183edb96c",
