@@ -694,3 +694,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **USB M31 eUSB2 offline.** phy-msm-m31-eusb2: 16/16 funções / functions, 46/46 CRCs. ABI em revisão / ABI review. [Auditoria / Audit](docs/phy-msm-m31-eusb2-reconstruction.md).
 
 **USB QMP SuperSpeed offline.** phy-msm-ssusb-qmp: 14/14 funções / functions, 42/42 CRCs. Comparação offline / Offline match. [Auditoria / Audit](docs/phy-msm-ssusb-qmp-reconstruction.md).
+
+**Qualcomm M31 eUSB2 offline.** phy-qcom-m31-eusb2: 12/12 funções / functions, 37/37 CRCs. [Auditoria e ajuste opcional / Audit and optional fix](docs/phy-qcom-m31-eusb2-reconstruction.md).

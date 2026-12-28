@@ -1,0 +1,26 @@
+--- a/drivers/phy-qcom-m31-eusb2/phy-qcom-m31-eusb2.c
++++ b/drivers/phy-qcom-m31-eusb2/phy-qcom-m31-eusb2.c
+@@ -221,8 +221,13 @@
+ 		if (ret)
+ 			return ret;
+ 
+-		if (phy->ref_clk)
++		if (phy->ref_clk) {
+ 			ret = clk_prepare_enable(phy->ref_clk);
++			if (ret) {
++				clk_disable_unprepare(phy->ref_clk_src);
++				return ret;
++			}
++		}
+ 	} else {
+ 		if (phy->ref_clk)
+ 			clk_disable_unprepare(phy->ref_clk);
+@@ -331,7 +336,7 @@
+ disable_vreg:
+ 	m31eusb2_phy_power(phy, false);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int m31eusb2_phy_exit(struct phy *uphy)
