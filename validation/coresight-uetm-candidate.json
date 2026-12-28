@@ -1,78 +1,84 @@
 {
-  "allocation_tags": {
-    "line_differences": [],
-    "match": true
-  },
+  "abi_ownership_evidence": "validation/coresight-uetm-abi-owners.json",
+  "abi_review_note": null,
+  "candidate_build_id": "5fdd15a27494c88f6c47a53919d1d2ae27f5b5ef",
   "candidate_functions": 42,
-  "candidate_imports": 24,
-  "candidate_sha256": "faabe6b59bba0f4aee0b0e5af081fcf3f5ebfb2aa1cf67526feb7eac344767d8",
+  "candidate_payload_sha256": "3cd1ddbd8be576091fa018f96f40c231636bba28f30ceca8b106a71754b7eecf",
+  "candidate_signed_sha256": "3ee368928d2bb1ea84a08ded0ad7232a170bd542cf1986399068a1c79e611a51",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
-  "checks": {
-    "allocation_tags": true,
-    "contents": true,
-    "export_sections": true,
-    "exports": true,
-    "functions": true,
-    "imports": true,
-    "metadata": true,
-    "providers": true,
-    "relocations": true,
-    "vermagic_suffix": true
+  "candidate_versions": {
+    "__platform_driver_register": "0x26d0cf2d",
+    "__stack_chk_fail": "0xd272d446",
+    "_dev_err": "0x6b10178d",
+    "_printk": "0x16b5b21d",
+    "_raw_spin_lock": "0x7c62d7bb",
+    "_raw_spin_unlock": "0x7c62d7bb",
+    "alt_cb_patch_nops": "0xb8c8345a",
+    "coresight_alloc_device_name": "0x33049551",
+    "coresight_csr_set_etr_atid": "0xdbea7ff0",
+    "coresight_get_platform_data": "0x92ac5fc1",
+    "coresight_register": "0x6e922ca6",
+    "coresight_trace_id_get_system_id": "0x7851be11",
+    "coresight_trace_id_put_system_id": "0x87697d5a",
+    "coresight_unregister": "0x19925e8d",
+    "devm_ioremap": "0x6d7dac4a",
+    "devm_kmalloc": "0xd1263f9d",
+    "get_qcom_scmi_device": "0x7fbe66c9",
+    "kstrtoull": "0x3996d9b9",
+    "memset": "0x110f4d3a",
+    "module_layout": "0xe976b219",
+    "of_find_property": "0x9a0c7532",
+    "of_property_read_variable_u32_array": "0x5de0294f",
+    "platform_driver_unregister": "0x8af50346",
+    "scnprintf": "0xf4386284"
   },
-  "content_sections": {
-    ".altinstructions": true,
-    ".bss": true,
-    ".codetag.alloc_tags": true,
-    ".data": true,
-    ".exit.data": true,
-    ".exit.text": true,
-    ".gnu.linkonce.this_module": true,
-    ".init.data": true,
-    ".init.eh_frame": true,
-    ".init.text": true,
-    ".rodata": true,
-    ".rodata.str1.1": true,
-    ".text": true
-  },
-  "device_access": false,
+  "certificate_sha256": "0bed9f41cb86a49ddb3614fa3f5c83d63d342712f062e7dc0021c94c641b85f2",
+  "cms_verified": true,
+  "device_writes": false,
+  "export_entries": 0,
+  "exports_match": true,
   "hardware_tested": false,
-  "inferred_providers": {
-    "qcom_scmi_client": [
-      "get_qcom_scmi_device"
-    ]
-  },
+  "host_passed": true,
+  "host_result": "PASS: static function bytes, branches, CRCs, exports, runtime sections, signature and live export ownership",
   "kernel_acceptance_tested": false,
-  "metadata": {
-    "alias": true,
-    "depends": true,
-    "license": true
-  },
-  "providers": {
-    "coresight": {
-      "sha256": "cf84d331c792244f0a90775c65700726ac685650ee30120a2196b00634957f0d",
-      "symbols": {
-        "coresight_alloc_device_name": "0x33049551",
-        "coresight_get_platform_data": "0x92ac5fc1",
-        "coresight_register": "0x6e922ca6",
-        "coresight_trace_id_get_system_id": "0x7851be11",
-        "coresight_trace_id_put_system_id": "0x87697d5a",
-        "coresight_unregister": "0x19925e8d"
-      }
-    },
-    "coresight-csr": {
-      "sha256": "5af83b113c11dc8ea50ad52a4138d9c5dc1bbc1fadb4c6eadaa90a90415d0f3d",
-      "symbols": {
-        "coresight_csr_set_etr_atid": "0xdbea7ff0"
-      }
-    }
-  },
-  "signed": false,
-  "source_replacements": [],
-  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-uetm.c",
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
-  "stock_exports": 0,
+  "legacy_audit": "validation/coresight-uetm-legacy-candidate.json",
+  "matching_function_bytes": 42,
+  "object_normalized_match": true,
+  "original_audit": "validation/coresight-uetm-candidate.json",
+  "release_string_equal": false,
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "stock_build_id": "e20c5829b378f469e3c0bdbf0723587623a61dae",
   "stock_functions": 42,
-  "stock_imports": 24,
   "stock_sha256": "71cded8ae938df4f10c76c5808aa410bb8f4170756cadac1adf208ee39829104",
-  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+  "stock_versions": {
+    "__platform_driver_register": "0x26d0cf2d",
+    "__stack_chk_fail": "0xd272d446",
+    "_dev_err": "0x6b10178d",
+    "_printk": "0x16b5b21d",
+    "_raw_spin_lock": "0x7c62d7bb",
+    "_raw_spin_unlock": "0x7c62d7bb",
+    "alt_cb_patch_nops": "0xb8c8345a",
+    "coresight_alloc_device_name": "0x33049551",
+    "coresight_csr_set_etr_atid": "0xdbea7ff0",
+    "coresight_get_platform_data": "0x92ac5fc1",
+    "coresight_register": "0x6e922ca6",
+    "coresight_trace_id_get_system_id": "0x7851be11",
+    "coresight_trace_id_put_system_id": "0x87697d5a",
+    "coresight_unregister": "0x19925e8d",
+    "devm_ioremap": "0x6d7dac4a",
+    "devm_kmalloc": "0xd1263f9d",
+    "get_qcom_scmi_device": "0x7fbe66c9",
+    "kstrtoull": "0x3996d9b9",
+    "memset": "0x110f4d3a",
+    "module_layout": "0xe976b219",
+    "of_find_property": "0x9a0c7532",
+    "of_property_read_variable_u32_array": "0x5de0294f",
+    "platform_driver_unregister": "0x8af50346",
+    "scnprintf": "0xf4386284"
+  },
+  "strict_runtime_match": true,
+  "vermagic_flags_match_with_crcs": true,
+  "version_entries": 24,
+  "versions_match": true
 }

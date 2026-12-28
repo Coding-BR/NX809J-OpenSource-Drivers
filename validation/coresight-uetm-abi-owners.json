@@ -1,0 +1,104 @@
+{
+  "identity_observed_utc": "2026-12-28T03:13:57.827105+00:00",
+  "note": "Export ownership observed in live kernel. Stock import CRCs compared with candidate. Physical behavior remains untested.",
+  "observed_utc": "2026-12-28T03:07:10.105698+00:00",
+  "stock_identity": {
+    "build_id": "e20c5829b378f469e3c0bdbf0723587623a61dae",
+    "sha256": "71cded8ae938df4f10c76c5808aa410bb8f4170756cadac1adf208ee39829104",
+    "state": "live"
+  },
+  "stock_imports_and_live_exports": {
+    "__platform_driver_register": {
+      "owner": "vmlinux",
+      "stock_crc": "0x26d0cf2d"
+    },
+    "__stack_chk_fail": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "_dev_err": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6b10178d"
+    },
+    "_printk": {
+      "owner": "vmlinux",
+      "stock_crc": "0x16b5b21d"
+    },
+    "_raw_spin_lock": {
+      "owner": "vmlinux",
+      "stock_crc": "0x7c62d7bb"
+    },
+    "_raw_spin_unlock": {
+      "owner": "vmlinux",
+      "stock_crc": "0x7c62d7bb"
+    },
+    "alt_cb_patch_nops": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb8c8345a"
+    },
+    "coresight_alloc_device_name": {
+      "owner": "coresight",
+      "stock_crc": "0x33049551"
+    },
+    "coresight_csr_set_etr_atid": {
+      "owner": "coresight_csr",
+      "stock_crc": "0xdbea7ff0"
+    },
+    "coresight_get_platform_data": {
+      "owner": "coresight",
+      "stock_crc": "0x92ac5fc1"
+    },
+    "coresight_register": {
+      "owner": "coresight",
+      "stock_crc": "0x6e922ca6"
+    },
+    "coresight_trace_id_get_system_id": {
+      "owner": "coresight",
+      "stock_crc": "0x7851be11"
+    },
+    "coresight_trace_id_put_system_id": {
+      "owner": "coresight",
+      "stock_crc": "0x87697d5a"
+    },
+    "coresight_unregister": {
+      "owner": "coresight",
+      "stock_crc": "0x19925e8d"
+    },
+    "devm_ioremap": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6d7dac4a"
+    },
+    "devm_kmalloc": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd1263f9d"
+    },
+    "get_qcom_scmi_device": {
+      "owner": "qcom_scmi_client",
+      "stock_crc": "0x7fbe66c9"
+    },
+    "kstrtoull": {
+      "owner": "vmlinux",
+      "stock_crc": "0x3996d9b9"
+    },
+    "memset": {
+      "owner": "vmlinux",
+      "stock_crc": "0x110f4d3a"
+    },
+    "of_find_property": {
+      "owner": "vmlinux",
+      "stock_crc": "0x9a0c7532"
+    },
+    "of_property_read_variable_u32_array": {
+      "owner": "vmlinux",
+      "stock_crc": "0x5de0294f"
+    },
+    "platform_driver_unregister": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8af50346"
+    },
+    "scnprintf": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf4386284"
+    }
+  }
+}
