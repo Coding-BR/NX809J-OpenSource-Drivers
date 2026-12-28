@@ -10,12 +10,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 138 |
-| 🟠 ABI pendente / ABI review | 32 |
+| 🟠 ABI pendente / ABI review | 33 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
 | 🔴 Build exploratório falhou / exploratory build failed | 28 |
 | 🔎 Pista de fonte / source lead | 36 |
-| ⚪ Sem pista neste índice / no lead in this index | 30 |
+| ⚪ Sem pista neste índice / no lead in this index | 29 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -222,7 +222,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_amoled_ecm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_amoled_ecm-candidate.json) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qti_battery_debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-battery-debug-candidate.json) |
-| `qti_btl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `qti_btl.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-btl-candidate.json) |
 | `qti_cpufreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_cpufreq_cdev-candidate.json) |
 | `qti_devfreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-devfreq-cdev-candidate.json) |
 | `qti_dynamic_hw_trip.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-dynamic-hw-trip-candidate.json) |

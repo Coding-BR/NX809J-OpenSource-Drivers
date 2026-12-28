@@ -644,3 +644,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Sysmon de subsistemas offline / Subsystem Sysmon offline.** `sysmon_subsystem_stats`: 20/20 funções / functions, 28/28 CRCs, 7/7 exportações / exports. SMEM pendente / SMEM provider pending. [Auditoria / Audit](docs/sysmon-subsystem-stats-reconstruction.md).
 
 **Estatísticas Qualcomm offline / Qualcomm stats offline.** `qcom_stats`: 34/34 funções / functions, 53/53 CRCs, 11/11 exportações / exports. Dependências em revisão / Dependency review. [Auditoria / Audit](docs/qcom-stats-reconstruction.md).
+
+**Temperatura da bateria offline / Battery temperature offline.** qti_btl: 14/14 funções / functions, 17/17 CRCs, 0 exportações / exports. Provedor hwmon em revisão / hwmon provider under review. [Auditoria / Audit](docs/qti-btl-reconstruction.md).
