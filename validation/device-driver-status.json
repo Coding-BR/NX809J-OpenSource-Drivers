@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-12-28T03:28:34+00:00",
+  "collected_at_utc": "2026-12-28T03:31:03+00:00",
   "model": "NX809J",
   "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
   "slot": "_a",
@@ -106,7 +106,6 @@
     "ext4_inode_test": "Live",
     "f_fs_ipc_log": "Live",
     "fat_test": "Live",
-    "fp_goodix": "Live",
     "frpc_adsprpc": "Live",
     "ftdi_sio": "Live",
     "ftmmod": "Live",
@@ -505,6 +504,7 @@
     "zram": "Live",
     "zsmalloc": "Live",
     "zte_charger_policy": "Live",
+    "zte_fingerprint": "Live",
     "zte_imem_info": "Live",
     "zte_ir": "Live",
     "zte_led": "Live",
@@ -736,7 +736,7 @@
     "reboot-mode.ko": "5a48ebb4a5caac019c4d8f2acdd49ffa656ce0477640d9900f34e3bc010363ff",
     "redriver.ko": "ae9bb729de3f232d002ff99bd1d6f2d500d8539df76553a37dfb9fa66cd33986",
     "repeater-qti-pmic-eusb2.ko": "9b92e12d865a9289d49a090f3b1f5de2b0899bd6d0f399bb94988d333bba5d41",
-    "repeater.ko": "db75e2e90da0b464fb7c1cf0147af104cf1926441b44bae4e39d8c3b920b95d0",
+    "repeater.ko": "db247491cae3705c639da3be6dc46c70e2ae3bf552ce02c9d2a0885af8e03bc5",
     "rmnet_aps.ko": "75d832e393213febf54fb6b202b1f6195d07a4f14f4d793594a7f618338f5a49",
     "rmnet_core.ko": "00d2a58c38be752baecc2d71ca65cdbb5b9e247a8e1226429f50e7a0054ff86c",
     "rmnet_ctl.ko": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
@@ -902,7 +902,8 @@
     "qti_dynamic_hw_trip": "a7499fe63bc6a68bcba7bd5833102754bacf1e27",
     "qti_thermal_vendor_hooks": "a8c7e918910782ecac686d974cb686f637e58666",
     "rdbg": "ef8dfbf1fd8ea516df3e2dfa5ce6e9df08b7a187",
-    "redriver": "e0b69e02d115df0377deb4a95c0adbf204554f80"
+    "redriver": "e0b69e02d115df0377deb4a95c0adbf204554f80",
+    "repeater": "b577a725649a08878eb954906332d4bab7f46a54"
   },
   "sensor_srcversion": "8D2754D43224F18C8707F94",
   "protected_srcversions": {

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](repeater-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O framework USB apresentou 18/18 entradas de versão, 8/8 funções com bytes iguais e 7/7 exportações. As seções e relocações selecionadas coincidem. Quatro verificações simuladas cobrem a liberação de referências.
