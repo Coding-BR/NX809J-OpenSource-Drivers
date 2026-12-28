@@ -459,6 +459,8 @@
 
 **qcom_glink_smem Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-glink-smem-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**qcom_va_minidump Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-va-minidump-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1018,6 +1020,8 @@ python3 lab-app/client.py sample both --seconds 8
 **msm_performance Coding-BR is live.** [Boot and identity verified](docs/msm-performance-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **qcom_glink_smem Coding-BR is live.** [Boot and identity verified](docs/qcom-glink-smem-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**qcom_va_minidump Coding-BR is live.** [Boot and identity verified](docs/qcom-va-minidump-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
