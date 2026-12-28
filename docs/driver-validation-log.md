@@ -295,3 +295,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **ADSP sleep monitor.** 34/34 funções e 71/71 CRCs coincidem offline. A sondagem reproduziu o CRC de `qcom_smem_get`. O provedor permanece inferido e o aparelho não foi alterado. / The type CRC matches, with provider ownership inferred. No device changes. [Revisão / Review](adsp-sleepmon-review.md).
 
 **Nubia hardware version.** Reconstrução parcial com 25/25 CRCs importados, 4/5 exportados e 8.545 cenários simulados sem divergências observadas. O tipo RF e a equivalência integral permanecem pendentes. Nada foi instalado. / Partial reconstruction, with the RF type and full equivalence still pending. [Auditoria / Audit](nubia-hw-version-review.md).
+
+**zlog_test.** 18/18 CRCs importados com o provedor original e 960 sequências simuladas coincidentes. A ABI do provedor reconstruído e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with dependency ABI and workqueue lifetime pending. [Revisão / Review](zlog-test-review.md).

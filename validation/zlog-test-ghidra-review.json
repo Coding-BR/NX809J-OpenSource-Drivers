@@ -1,0 +1,57 @@
+{
+  "stock_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+  "evidence_id": "ev_e0635a8d2c84aff5f80e8d8c810b2596c1354589b532668632170d22b0873a81",
+  "provider": "rea-workflow",
+  "engine": "Ghidra 12.2",
+  "operation": "batch_decompile",
+  "results": [
+    {
+      "symbol": "init_module",
+      "status": "ok"
+    },
+    {
+      "symbol": "cleanup_module",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_enable_test_set",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_enable_test_get",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_test1_thread",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_test2_thread",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_test3_thread",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_test4_thread",
+      "status": "ok"
+    },
+    {
+      "symbol": "zlog_test5_thread",
+      "status": "ok"
+    },
+    {
+      "symbol": "dump",
+      "status": "ok"
+    },
+    {
+      "symbol": "poll",
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "Decompiled pseudocode was checked against local ARM64 disassembly and ELF relocations.",
+    "Function signatures and kernel types are inferred."
+  ]
+}

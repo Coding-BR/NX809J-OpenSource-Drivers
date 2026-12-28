@@ -12,10 +12,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 8 |
+| 🟠 Build exploratório divergente / exploratory build differs | 9 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
-| ⚪ Sem pista neste índice / no lead in this index | 10 |
+| ⚪ Sem pista neste índice / no lead in this index | 9 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -310,7 +310,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wsa884x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `zlog_exception.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `zlog_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `zlog_test.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/zlog-test-trial.json) |
 | `zram.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `zsmalloc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/zsmalloc-candidate.json) |
 | `zte_charger_policy.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

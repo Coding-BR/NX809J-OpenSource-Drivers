@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**zlog_test parcial.** [960 sequências simuladas](docs/zlog-test-review.md) coincidiram. A ABI de zte_misc e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with dependency ABI and workqueue lifetime under review.
+
 **Nubia hardware version parcial.** [8.545 cenários simulados passaram](docs/nubia-hw-version-review.md). Quatro de cinco CRCs de exportação coincidem. O tipo RF permanece pendente. Nada foi instalado. / Partial, with the RF export type under review.
 
 
