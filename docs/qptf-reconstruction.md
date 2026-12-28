@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qptf-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline aprovada.** O framework agrega energia e potência em uma hierarquia de zonas. As 39/39 funções, 29/29 CRCs de importação, 12/12 exportações e seções e relocações normalizadas coincidem com o original. A assinatura local Coding-BR PKCS#7 foi verificada. Seis verificações de agregação com árvores simuladas passaram.

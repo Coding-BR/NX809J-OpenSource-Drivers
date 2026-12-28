@@ -497,6 +497,8 @@
 
 **qcom_sysmon Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-sysmon-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**qptf Coding-BR ativo.** [Boot e identidade conferidos](docs/qptf-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1092,6 +1094,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qcom_cache_allocation Coding-BR is live.** [Boot and identity verified](docs/qcom-cache-allocation-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **qcom_sysmon Coding-BR is live.** [Boot and identity verified](docs/qcom-sysmon-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qptf Coding-BR is live.** [Boot and identity verified](docs/qptf-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
