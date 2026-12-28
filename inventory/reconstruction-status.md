@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:40:35+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:42:31+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 47 |
-| 🟡 Comparação offline aprovada / offline match | 109 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 48 |
+| 🟡 Comparação offline aprovada / offline match | 108 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -232,7 +232,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_qmi_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-qmi-cdev-candidate.json) |
 | `qti_qmi_sensor_v2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-qmi-sensor-v2-candidate.json) |
 | `qti_thermal_vendor_hooks.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-thermal-vendor-hooks-candidate.json) |
-| `qti_userspace_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_userspace_cdev-candidate.json) |
+| `qti_userspace_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `radio-i2c-rtc6226-qca.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `rdbg.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rdbg-candidate.json) |
 | `reboot-mode.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
