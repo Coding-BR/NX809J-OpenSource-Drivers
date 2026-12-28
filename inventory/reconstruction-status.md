@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 134 |
+| 🟡 Comparação offline aprovada / offline match | 135 |
 | 🟠 ABI pendente / ABI review | 22 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
 | 🔴 Build exploratório falhou / exploratory build failed | 34 |
-| 🔎 Pista de fonte / source lead | 39 |
+| 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -173,7 +173,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
 | `qbt_handler.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qbt_handler-candidate.json) |
 | `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `qce50_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qce50_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qce50-dlkm-candidate.json) |
 | `qcedev-mod_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom-amoled-regulator.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-amoled-regulator-candidate.json) |
 | `qcom-i2c-pmic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-i2c-pmic-candidate.json) |

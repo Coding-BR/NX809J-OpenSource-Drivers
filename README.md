@@ -618,3 +618,5 @@ Base em [Coding-BR/zte-kernel-nx809j-drivers](https://github.com/Coding-BR/zte-k
 Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize tests/run_host.py e registre as evidências em validation/. Separe compilação, simulação e teste no aparelho. Reserve magisk/NOME para variantes que usam esse mecanismo. Mantenha módulos proprietários, backups e chaves privadas fora do repositório.
 
 [English ↑](#english)
+
+**QCE50 offline / Offline.** `qce50_dlkm`: 59/59 funções / functions, 78/78 CRCs, 19/19 exportações / exports. Nenhuma instalação / No installation. [Auditoria / Audit](docs/qce50-dlkm-reconstruction.md).
