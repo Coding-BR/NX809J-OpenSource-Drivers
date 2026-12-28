@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](usb-f-ccid-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo de dispositivo de cartão inteligente USB coincidiu em 28/28 símbolos de função, 50/50 CRCs de importação, sem exportações e nas seções e relocações verificadas. As dependências coincidem e a assinatura PKCS#7 local Coding-BR foi verificada.

@@ -219,7 +219,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_cdev` | 🟡 Offline, 45/45 funções / functions, 75/75 CRCs | [Fontes / Sources](../references/nx809j-usb-f-cdev/SOURCE.md) · [Código / Code](../drivers/usb-f-cdev/) | [Auditoria / Audit](usb-f-cdev-reconstruction.md) |
 
-| `usb_f_ccid` | 🟡 Offline, 28/28 funções / functions, 50/50 CRCs | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Auditoria / Audit](usb-f-ccid-reconstruction.md) |
+| `usb_f_ccid` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Ensaio](usb-f-ccid-device-trial.md) · [Auditoria](usb-f-ccid-reconstruction.md) |
 
 | `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
 
