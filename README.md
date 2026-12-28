@@ -489,6 +489,8 @@
 
 **phy-qcom-qmp-combo Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-qcom-qmp-combo-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**pmic-glink-debug Coding-BR ativo.** [Boot e identidade conferidos](docs/pmic-glink-debug-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1076,6 +1078,8 @@ python3 lab-app/client.py sample both --seconds 8
 **phy-qcom-m31-eusb2 Coding-BR is live.** [Boot and identity verified](docs/phy-qcom-m31-eusb2-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **phy-qcom-qmp-combo Coding-BR is live.** [Boot and identity verified](docs/phy-qcom-qmp-combo-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**pmic-glink-debug Coding-BR is live.** [Boot and identity verified](docs/pmic-glink-debug-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

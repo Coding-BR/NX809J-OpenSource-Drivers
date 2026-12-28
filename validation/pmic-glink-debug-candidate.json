@@ -3,8 +3,8 @@
   "candidate_build_id": "1ee3f5b0bbbd10de99df0d9cfa33a170be7e780c",
   "candidate_depends": "qti_pmic_glink",
   "candidate_functions": 12,
-  "candidate_payload_sha256": "cd4e0ca6f0a8b1dd077ba8f607666ca1b1ec9a141ee1f8486893bce1f452523f",
-  "candidate_signed_sha256": "6541a8bfdcefe0281f45c7912268f32840306e8e4927c325e99fdfe64be9a1da",
+  "candidate_payload_sha256": "3bc162279b2b5bd98a616da6b662cfbe23f7eddfaa174cbaa6453df3ebf5e339",
+  "candidate_signed_sha256": "7fa066e145356b1dca57f60b97c6c5175785ef204a165b4ae50774432b0ff6b3",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -63,6 +63,13 @@
     "spmi_glink_write_cmd"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "pmic-glink-debug-unstripped-candidate.json",
+    "original_signed_sha256": "6541a8bfdcefe0281f45c7912268f32840306e8e4927c325e99fdfe64be9a1da",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "01c06636649aeff632306a463dbecaf2cc34c2a5",

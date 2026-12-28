@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](pmic-glink-debug-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo expõe controladores de depuração SPMI e I²C por PMIC GLINK. As 12/12 funções e os 28/28 CRCs de importação coincidem. As seções e relocações comparadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada.

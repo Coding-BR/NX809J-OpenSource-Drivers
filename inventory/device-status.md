@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T22:05:31+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T22:09:08+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 181 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 121 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 182 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 120 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -217,7 +217,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T22:05:31+00:00` · Kernel `6.12.23-android
 | [platform_mpam](../docs/platform-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/platform-mpam-device-trial.md) |
 | `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
 | `pm_debug` | 🔵 Original · ativo / live | — |
-| `pmic-glink-debug` | 🔵 Original · ativo / live | — |
+| [pmic-glink-debug](../docs/pmic-glink-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pmic-glink-debug-device-trial.md) |
 | [q6_dlkm](../drivers/q6_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6-dlkm-device-trial.md) |
 | [q6_notifier_dlkm](../docs/q6-notifier-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6_notifier_dlkm-device-trial.md) |
 | [q6_pdr_dlkm](../drivers/q6_pdr_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependente / Boot, identity and consumer](../docs/q6-pdr-dlkm-device-trial.md) |
