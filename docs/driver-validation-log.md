@@ -171,6 +171,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qti_btl` | 🟠 Offline, 14/14 funções, 17/17 CRCs, 0 exportações / ABI review | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Auditoria / Audit](qti-btl-reconstruction.md) |
 | `cpuss_telemetry` | 🟠 Offline, 13/13 funções, 35/35 CRCs, 2/2 exportações / ABI review | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Auditoria / Audit](cpuss-telemetry-reconstruction.md) |
 
+| `qcom_lpm_monitor` | 🟠 Offline, 10/10 funções, 34/34 CRCs, 1/1 exportação / ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Auditoria / Audit](qcom-lpm-monitor-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
