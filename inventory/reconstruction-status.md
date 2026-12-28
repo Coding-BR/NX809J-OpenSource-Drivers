@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 134 |
 | 🟡 Comparação offline aprovada / offline match | 51 |
-| 🟠 ABI pendente / ABI review | 60 |
+| 🟠 ABI pendente / ABI review | 61 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 9 |
-| 🔴 Build exploratório falhou / exploratory build failed | 14 |
+| 🔴 Build exploratório falhou / exploratory build failed | 13 |
 | 🔎 Pista de fonte / source lead | 24 |
 | ⚪ Sem pista neste índice / no lead in this index | 12 |
 
@@ -97,7 +97,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `hdmi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `heap_mem_ext_v01.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `hung_task_enh.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/hung-task-enh-candidate.json) |
-| `hvc_gunyah.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
+| `hvc_gunyah.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/hvc-gunyah-candidate.json) |
 | `hwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |

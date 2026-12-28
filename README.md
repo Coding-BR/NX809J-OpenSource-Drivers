@@ -1208,3 +1208,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. O firmware e a aceitação pelo kernel seguem sem teste. Nada foi instalado. / Firmware communication and kernel acceptance remain untested. Nothing was installed. [Relatório / Report](docs/msm-hfi-core-reconstruction.md).
 
 **spcom · Parcial / Partial.** 17/31 funções / functions, 73/73 CRCs importados / imports. Integração pendente / Integration pending. [Fontes e revisão / Sources and review](docs/spcom-reconstruction.md). Sem instalação / No installation.
+
+**hvc_gunyah · Correspondência offline / Offline match.** 11/11 funções / functions, 26/26 CRCs e / and 8 tipos do provedor / provider types. Revisão do provedor pendente / Provider review pending. [Auditoria / Audit](docs/hvc-gunyah-reconstruction.md). Sem instalação / No installation.
