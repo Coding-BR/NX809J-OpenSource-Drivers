@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:32:09+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:34:52+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 149 |
-| 🟡 Comparação offline aprovada / offline match | 36 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 150 |
+| 🟡 Comparação offline aprovada / offline match | 35 |
 | 🟠 ABI pendente / ABI review | 70 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -184,7 +184,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom-spmi-temp-alarm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-vadc-common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_cache_allocation.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cache-allocation-candidate.json) |
-| `qcom_cpuss_sleep_stats_v4.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cpuss-sleep-stats-v4-candidate.json) |
+| `qcom_cpuss_sleep_stats_v4.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_dynamic_ramoops.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_edac.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_fdcvs.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
