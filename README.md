@@ -338,6 +338,8 @@
 
 **bcl_soc Coding-BR ativo.** [Boot e identidade conferidos](docs/bcl-soc-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**coresight-csr Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-csr-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -813,6 +815,8 @@ python3 lab-app/client.py sample both --seconds 8
 **wsa884x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa884x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **bcl_soc Coding-BR is live.** [Boot and identity verified](docs/bcl-soc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**coresight-csr Coding-BR is live.** [Boot and identity verified](docs/coresight-csr-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
