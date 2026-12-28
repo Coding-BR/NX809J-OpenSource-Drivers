@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "c4d97b14940eccd494edd2c930e53eb132114b78",
   "candidate_functions": 21,
-  "candidate_payload_sha256": "2973663f7be8a4db271e6a2cb122146cdf22688117999a3e8eb29f28bb030a9d",
-  "candidate_signed_sha256": "b94cb331717228eaa95b5bea7248d0e132543d56ead67a253b80a89565532578",
+  "candidate_payload_sha256": "47b138be5da7add42549fb2fd6df29f70a55e7f376dd981705243fe495373523",
+  "candidate_signed_sha256": "9c0721056c705a12e7b912b569a44b045495acdbf4474a71de6ad11975b75199",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-swr_haptics_dlkm-review",
   "candidate_versions": {
@@ -83,6 +83,13 @@
     "swr_haptics_suspend"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "swr_haptics_dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "b94cb331717228eaa95b5bea7248d0e132543d56ead67a253b80a89565532578",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "b1b36978d90cede671b705cf10f0665d811d20e7",
