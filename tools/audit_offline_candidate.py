@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 6 simulated QCOM LPM gate checks",
         "PASS: 6 simulated BCL voltage conversion checks",
         "PASS: 5 simulated dmesg time checks",
         "PASS: 3 simulated Gunyah recovery name checks",
