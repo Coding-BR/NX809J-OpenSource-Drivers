@@ -1,6 +1,6 @@
 {
   "stock_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
-  "candidate_sha256": "8839c711f7ca29b6516b5514b5f15569a763e8cace1dccd5f346e70b11579bf3",
+  "candidate_sha256": "4598a52164df05799c6b0437b8d81b73f081fd34dab19dcc7b3dc2b28fe4fd30",
   "match": false,
   "named_rodata": {
     "match": false,
@@ -14,7 +14,7 @@
     "match": false
   },
   "named_bss": {
-    "match": false,
+    "match": true,
     "objects": 3,
     "zero_padding_bytes": [
       7,
@@ -22,12 +22,17 @@
     ]
   },
   "allocation_tags": {
-    "match": false,
+    "match": true,
     "line_differences": [
       {
         "symbol": "haptic_i2c_writes._alloc_tag",
         "stock": 44,
-        "candidate": 45
+        "candidate": 70
+      },
+      {
+        "symbol": "ram_load._alloc_tag",
+        "stock": 466,
+        "candidate": 266
       }
     ]
   },
@@ -36,25 +41,25 @@
   "content_sections": {
     ".text": false,
     ".init.text": false,
-    ".exit.text": false,
+    ".exit.text": true,
     ".data": false,
-    "__jump_table": false,
-    ".init.data": false,
-    ".exit.data": false,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
     ".codetag.alloc_tags": false,
     ".rodata": false,
     ".rodata.str1.1": false,
-    ".data..percpu": false,
+    ".data..percpu": true,
     ".bss": false,
     ".init.eh_frame": false,
-    ".altinstructions": false,
+    ".altinstructions": true,
     ".gnu.linkonce.this_module": false
   },
   "sections": {
     ".rela.text": {
       "match": false,
       "stock_count": 1154,
-      "candidate_count": 34,
+      "candidate_count": 269,
       "stock_only": [
         [
           "_inline_copy_from_user+94",
@@ -1877,16 +1882,6 @@
           "micro_pump_proc_entry+0"
         ],
         [
-          "aw_remove+44",
-          283,
-          "remove_proc_entry+0"
-        ],
-        [
-          "aw_remove+48",
-          286,
-          "micro_pump_proc_entry+0"
-        ],
-        [
           "aw_remove+4c",
           275,
           "string:7370656564"
@@ -1895,16 +1890,6 @@
           "aw_remove+50",
           277,
           "string:7370656564"
-        ],
-        [
-          "aw_remove+54",
-          283,
-          "remove_proc_entry+0"
-        ],
-        [
-          "aw_remove+58",
-          286,
-          "micro_pump_proc_entry+0"
         ],
         [
           "aw_remove+5c",
@@ -1917,16 +1902,6 @@
           "string:66726571"
         ],
         [
-          "aw_remove+64",
-          283,
-          "remove_proc_entry+0"
-        ],
-        [
-          "aw_remove+68",
-          286,
-          "micro_pump_proc_entry+0"
-        ],
-        [
           "aw_remove+6c",
           275,
           "string:726567"
@@ -1935,11 +1910,6 @@
           "aw_remove+70",
           277,
           "string:726567"
-        ],
-        [
-          "aw_remove+74",
-          283,
-          "remove_proc_entry+0"
         ],
         [
           "aw_remove+78",
@@ -1955,11 +1925,6 @@
           "aw_remove+80",
           277,
           "string:757064617465"
-        ],
-        [
-          "aw_remove+84",
-          283,
-          "remove_proc_entry+0"
         ],
         [
           "aw_remove+88",
@@ -2042,11 +2007,6 @@
           "string:01365b25735d5b253034645d25733a20656e7465720a"
         ],
         [
-          "create_pump_proc_entry+10",
-          275,
-          "string:6472697665722f6d6963726f70756d70"
-        ],
-        [
           "create_pump_proc_entry+104",
           283,
           "proc_create+0"
@@ -2085,11 +2045,6 @@
           "create_pump_proc_entry+13c",
           283,
           "_printk+0"
-        ],
-        [
-          "create_pump_proc_entry+14",
-          277,
-          "string:6472697665722f6d6963726f70756d70"
         ],
         [
           "create_pump_proc_entry+144",
@@ -2217,11 +2172,6 @@
           "string:61773836333230"
         ],
         [
-          "create_pump_proc_entry+1c",
-          283,
-          "proc_mkdir+0"
-        ],
-        [
           "create_pump_proc_entry+1c0",
           275,
           "string:6372656174655f70756d705f70726f635f656e747279"
@@ -2282,11 +2232,6 @@
           "string:01335b25735d5b253034645d25733a2070726f635f63726561746520757064617465206661696c6564210a0a"
         ],
         [
-          "create_pump_proc_entry+20",
-          275,
-          "micro_pump_proc_entry+0"
-        ],
-        [
           "create_pump_proc_entry+200",
           275,
           "string:61773836333230"
@@ -2345,36 +2290,6 @@
           "create_pump_proc_entry+238",
           283,
           "_printk+0"
-        ],
-        [
-          "create_pump_proc_entry+24",
-          286,
-          "micro_pump_proc_entry+0"
-        ],
-        [
-          "create_pump_proc_entry+30",
-          275,
-          "string:69636964"
-        ],
-        [
-          "create_pump_proc_entry+34",
-          277,
-          "string:69636964"
-        ],
-        [
-          "create_pump_proc_entry+38",
-          275,
-          "proc_ops_icid+0"
-        ],
-        [
-          "create_pump_proc_entry+3c",
-          277,
-          "proc_ops_icid+0"
-        ],
-        [
-          "create_pump_proc_entry+44",
-          283,
-          "proc_create+0"
         ],
         [
           "create_pump_proc_entry+4c",
@@ -2554,11 +2469,6 @@
         [
           "duration_show+28",
           275,
-          "g_aw86320+0"
-        ],
-        [
-          "duration_show+30",
-          286,
           "g_aw86320+0"
         ],
         [
@@ -3047,11 +2957,6 @@
           "g_aw86320+0"
         ],
         [
-          "enable_show+30",
-          286,
-          "g_aw86320+0"
-        ],
-        [
           "enable_show+74",
           275,
           "string:61773836333230"
@@ -3174,11 +3079,6 @@
         [
           "freq_show+28",
           275,
-          "g_aw86320+0"
-        ],
-        [
-          "freq_show+30",
-          286,
           "g_aw86320+0"
         ],
         [
@@ -5367,81 +5267,6 @@
           "ram_load+0"
         ],
         [
-          "ram_work_init+18",
-          275,
-          "delayed_work_timer_fn+0"
-        ],
-        [
-          "ram_work_init+1c",
-          277,
-          "delayed_work_timer_fn+0"
-        ],
-        [
-          "ram_work_init+38",
-          275,
-          "ram_work_routine+0"
-        ],
-        [
-          "ram_work_init+3c",
-          277,
-          "ram_work_routine+0"
-        ],
-        [
-          "ram_work_init+4c",
-          283,
-          "init_timer_key+0"
-        ],
-        [
-          "ram_work_init+50",
-          275,
-          "system_wq+0"
-        ],
-        [
-          "ram_work_init+5c",
-          286,
-          "system_wq+0"
-        ],
-        [
-          "ram_work_init+64",
-          283,
-          "queue_delayed_work_on+0"
-        ],
-        [
-          "ram_work_routine+14",
-          275,
-          "__this_module+0"
-        ],
-        [
-          "ram_work_routine+18",
-          277,
-          "__this_module+0"
-        ],
-        [
-          "ram_work_routine+1c",
-          275,
-          "string:6d69636f705f72616d2e62696e"
-        ],
-        [
-          "ram_work_routine+20",
-          277,
-          "string:6d69636f705f72616d2e62696e"
-        ],
-        [
-          "ram_work_routine+24",
-          275,
-          "ram_load+0"
-        ],
-        [
-          "ram_work_routine+28",
-          277,
-          "ram_load+0"
-        ],
-        [
-          "ram_work_routine+38",
-          283,
-          "request_firmware_nowait+0"
-        ],
-        [
           "reg_show+100",
           277,
           "string:61773836333230"
@@ -5627,11 +5452,6 @@
           "g_aw86320+0"
         ],
         [
-          "speed_show+30",
-          286,
-          "g_aw86320+0"
-        ],
-        [
           "speed_show+74",
           275,
           "string:61773836333230"
@@ -5794,6 +5614,21 @@
       ],
       "candidate_only": [
         [
+          "aw86320_copy_input+30",
+          283,
+          "__check_object_size+0"
+        ],
+        [
+          "aw86320_copy_input+78",
+          283,
+          "memset+0"
+        ],
+        [
+          "aw86320_copy_input+c0",
+          283,
+          "__arch_copy_from_user+0"
+        ],
+        [
           "aw86320_play_atsin0+38",
           275,
           "g_aw86320+0"
@@ -5842,6 +5677,726 @@
           "aw86320_timecheck_work_init+84",
           283,
           "queue_delayed_work_on+0"
+        ],
+        [
+          "aw_i2c_probe+10c",
+          283,
+          "of_find_property+0"
+        ],
+        [
+          "aw_i2c_probe+114",
+          275,
+          "string:69735f7265675f6d6574686f645f706c6179"
+        ],
+        [
+          "aw_i2c_probe+118",
+          277,
+          "string:69735f7265675f6d6574686f645f706c6179"
+        ],
+        [
+          "aw_i2c_probe+12c",
+          283,
+          "of_find_property+0"
+        ],
+        [
+          "aw_i2c_probe+134",
+          275,
+          "string:617473696e305f706f6c6f72"
+        ],
+        [
+          "aw_i2c_probe+138",
+          277,
+          "string:617473696e305f706f6c6f72"
+        ],
+        [
+          "aw_i2c_probe+154",
+          283,
+          "of_property_read_variable_u32_array+0"
+        ],
+        [
+          "aw_i2c_probe+158",
+          275,
+          "string:617473696e305f7068617365"
+        ],
+        [
+          "aw_i2c_probe+15c",
+          277,
+          "string:617473696e305f7068617365"
+        ],
+        [
+          "aw_i2c_probe+170",
+          283,
+          "of_property_read_variable_u32_array+0"
+        ],
+        [
+          "aw_i2c_probe+178",
+          275,
+          "irq_handle+0"
+        ],
+        [
+          "aw_i2c_probe+17c",
+          277,
+          "irq_handle+0"
+        ],
+        [
+          "aw_i2c_probe+180",
+          275,
+          "string:61773836333230"
+        ],
+        [
+          "aw_i2c_probe+184",
+          277,
+          "string:61773836333230"
+        ],
+        [
+          "aw_i2c_probe+198",
+          283,
+          "devm_request_threaded_irq+0"
+        ],
+        [
+          "aw_i2c_probe+1b8",
+          283,
+          "usleep_range_state+0"
+        ],
+        [
+          "aw_i2c_probe+1e4",
+          275,
+          "g_chip_id+0"
+        ],
+        [
+          "aw_i2c_probe+1f4",
+          286,
+          "g_chip_id+0"
+        ],
+        [
+          "aw_i2c_probe+1fc",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "aw_i2c_probe+200",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "aw_i2c_probe+208",
+          275,
+          "string:28737472756374206d75746578202a2928287538202a296177202b20307831663029"
+        ],
+        [
+          "aw_i2c_probe+20c",
+          277,
+          "string:28737472756374206d75746578202a2928287538202a296177202b20307831663029"
+        ],
+        [
+          "aw_i2c_probe+210",
+          275,
+          "aw_i2c_probe.__key+0"
+        ],
+        [
+          "aw_i2c_probe+214",
+          277,
+          "aw_i2c_probe.__key+0"
+        ],
+        [
+          "aw_i2c_probe+21c",
+          283,
+          "__mutex_init+0"
+        ],
+        [
+          "aw_i2c_probe+28c",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "aw_i2c_probe+2a8",
+          283,
+          "usleep_range_state+0"
+        ],
+        [
+          "aw_i2c_probe+2b8",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "aw_i2c_probe+2c0",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "aw_i2c_probe+2c8",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "aw_i2c_probe+308",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "aw_i2c_probe+78",
+          283,
+          "devm_kmalloc+0"
+        ],
+        [
+          "aw_i2c_probe+88",
+          275,
+          "string:706f7765722d656e"
+        ],
+        [
+          "aw_i2c_probe+8c",
+          277,
+          "string:706f7765722d656e"
+        ],
+        [
+          "aw_i2c_probe+9c",
+          283,
+          "of_get_named_gpio+0"
+        ],
+        [
+          "aw_i2c_probe+a8",
+          275,
+          "string:61777038363332305f706f7765725f656e"
+        ],
+        [
+          "aw_i2c_probe+ac",
+          277,
+          "string:61777038363332305f706f7765725f656e"
+        ],
+        [
+          "aw_i2c_probe+b4",
+          283,
+          "gpio_request+0"
+        ],
+        [
+          "aw_i2c_probe+c0",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "aw_i2c_probe+c8",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "aw_i2c_probe+cc",
+          275,
+          "string:6972712d6770696f"
+        ],
+        [
+          "aw_i2c_probe+d0",
+          277,
+          "string:6972712d6770696f"
+        ],
+        [
+          "aw_i2c_probe+dc",
+          283,
+          "of_get_named_gpio+0"
+        ],
+        [
+          "aw_i2c_probe+f0",
+          275,
+          "string:69735f6669666f5f6d6574686f645f706c6179"
+        ],
+        [
+          "aw_i2c_probe+f4",
+          277,
+          "string:69735f6669666f5f6d6574686f645f706c6179"
+        ],
+        [
+          "aw_remove+10",
+          275,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "aw_remove+18",
+          275,
+          "string:656e61626c65"
+        ],
+        [
+          "aw_remove+1c",
+          277,
+          "string:656e61626c65"
+        ],
+        [
+          "aw_remove+20",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "aw_remove+24",
+          283,
+          "remove_proc_entry+0"
+        ],
+        [
+          "aw_remove+28",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "aw_remove+2c",
+          275,
+          "string:7370656564"
+        ],
+        [
+          "aw_remove+30",
+          277,
+          "string:7370656564"
+        ],
+        [
+          "aw_remove+34",
+          283,
+          "remove_proc_entry+0"
+        ],
+        [
+          "aw_remove+38",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "aw_remove+3c",
+          275,
+          "string:66726571"
+        ],
+        [
+          "aw_remove+40",
+          277,
+          "string:66726571"
+        ],
+        [
+          "aw_remove+4c",
+          275,
+          "string:726567"
+        ],
+        [
+          "aw_remove+50",
+          277,
+          "string:726567"
+        ],
+        [
+          "aw_remove+5c",
+          275,
+          "string:757064617465"
+        ],
+        [
+          "aw_remove+60",
+          277,
+          "string:757064617465"
+        ],
+        [
+          "aw_remove+6c",
+          275,
+          "string:74696d65"
+        ],
+        [
+          "aw_remove+70",
+          277,
+          "string:74696d65"
+        ],
+        [
+          "aw_remove+78",
+          275,
+          "string:6472697665722f6d6963726f70756d70"
+        ],
+        [
+          "aw_remove+7c",
+          277,
+          "string:6472697665722f6d6963726f70756d70"
+        ],
+        [
+          "aw_remove+8c",
+          283,
+          "cancel_delayed_work_sync+0"
+        ],
+        [
+          "aw_remove+94",
+          283,
+          "cancel_delayed_work_sync+0"
+        ],
+        [
+          "create_pump_proc_entry+48",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+4c",
+          275,
+          "string:656e61626c65"
+        ],
+        [
+          "create_pump_proc_entry+50",
+          277,
+          "string:656e61626c65"
+        ],
+        [
+          "create_pump_proc_entry+54",
+          275,
+          "proc_ops_enable+0"
+        ],
+        [
+          "create_pump_proc_entry+58",
+          277,
+          "proc_ops_enable+0"
+        ],
+        [
+          "create_pump_proc_entry+60",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "create_pump_proc_entry+64",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+68",
+          275,
+          "string:7370656564"
+        ],
+        [
+          "create_pump_proc_entry+6c",
+          277,
+          "string:7370656564"
+        ],
+        [
+          "create_pump_proc_entry+70",
+          275,
+          "proc_ops_speed+0"
+        ],
+        [
+          "create_pump_proc_entry+74",
+          277,
+          "proc_ops_speed+0"
+        ],
+        [
+          "create_pump_proc_entry+7c",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "create_pump_proc_entry+80",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+84",
+          275,
+          "string:66726571"
+        ],
+        [
+          "create_pump_proc_entry+88",
+          277,
+          "string:66726571"
+        ],
+        [
+          "create_pump_proc_entry+8c",
+          275,
+          "proc_ops_freq+0"
+        ],
+        [
+          "create_pump_proc_entry+90",
+          277,
+          "proc_ops_freq+0"
+        ],
+        [
+          "create_pump_proc_entry+98",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "create_pump_proc_entry+9c",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+a0",
+          275,
+          "string:726567"
+        ],
+        [
+          "create_pump_proc_entry+a4",
+          277,
+          "string:726567"
+        ],
+        [
+          "create_pump_proc_entry+a8",
+          275,
+          "proc_ops_reg+0"
+        ],
+        [
+          "create_pump_proc_entry+ac",
+          277,
+          "proc_ops_reg+0"
+        ],
+        [
+          "create_pump_proc_entry+b4",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "create_pump_proc_entry+b8",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+bc",
+          275,
+          "string:757064617465"
+        ],
+        [
+          "create_pump_proc_entry+c0",
+          277,
+          "string:757064617465"
+        ],
+        [
+          "create_pump_proc_entry+c4",
+          275,
+          "proc_ops_update+0"
+        ],
+        [
+          "create_pump_proc_entry+c8",
+          277,
+          "proc_ops_update+0"
+        ],
+        [
+          "create_pump_proc_entry+d0",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "create_pump_proc_entry+d4",
+          286,
+          "micro_pump_proc_entry+0"
+        ],
+        [
+          "create_pump_proc_entry+d8",
+          275,
+          "string:74696d65"
+        ],
+        [
+          "create_pump_proc_entry+dc",
+          277,
+          "string:74696d65"
+        ],
+        [
+          "create_pump_proc_entry+e0",
+          275,
+          "proc_ops_duration+0"
+        ],
+        [
+          "create_pump_proc_entry+e4",
+          277,
+          "proc_ops_duration+0"
+        ],
+        [
+          "create_pump_proc_entry+ec",
+          283,
+          "proc_create+0"
+        ],
+        [
+          "duration_show+1c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "duration_show+54",
+          275,
+          "string:25750a"
+        ],
+        [
+          "duration_show+58",
+          277,
+          "string:25750a"
+        ],
+        [
+          "duration_show+64",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "duration_show+7c",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "duration_show+ac",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "duration_store+54",
+          283,
+          "kstrtouint+0"
+        ],
+        [
+          "duration_store+8c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "duration_store+98",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "duration_store+c4",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "enableMicroPump+20",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "enableMicroPump+28",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "enableMicroPump+88",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "enableMicroPump+90",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "enable_show+1c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "enable_show+54",
+          275,
+          "string:25750a"
+        ],
+        [
+          "enable_show+58",
+          277,
+          "string:25750a"
+        ],
+        [
+          "enable_show+64",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "enable_show+7c",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "enable_show+ac",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "enable_store+54",
+          283,
+          "kstrtouint+0"
+        ],
+        [
+          "enable_store+90",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "enable_store+94",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "enable_store+a8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "freq_show+1c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "freq_show+54",
+          275,
+          "string:25750a"
+        ],
+        [
+          "freq_show+58",
+          277,
+          "string:25750a"
+        ],
+        [
+          "freq_show+64",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "freq_show+7c",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "freq_show+ac",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "freq_store+54",
+          283,
+          "kstrtouint+0"
+        ],
+        [
+          "freq_store+8c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "freq_store+98",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "freq_store+c0",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "get_ic_id+28",
+          275,
+          "g_chip_id+0"
+        ],
+        [
+          "get_ic_id+2c",
+          277,
+          "g_chip_id+0"
+        ],
+        [
+          "get_ic_id+3c",
+          283,
+          "strnlen+0"
+        ],
+        [
+          "get_ic_id+4c",
+          275,
+          "g_chip_id+0"
+        ],
+        [
+          "get_ic_id+50",
+          277,
+          "g_chip_id+0"
+        ],
+        [
+          "get_ic_id+60",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "get_ic_id+84",
+          283,
+          "__fortify_panic+0"
         ],
         [
           "haptic_i2c_read+140",
@@ -5927,13 +6482,268 @@
           "irq_handle+54",
           283,
           "__stack_chk_fail+0"
+        ],
+        [
+          "ram_load+190",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "ram_load+1c0",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "ram_load+1e8",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "ram_load+1f0",
+          283,
+          "release_firmware+0"
+        ],
+        [
+          "ram_load+1f8",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "ram_load+21c",
+          283,
+          "usleep_range_state+0"
+        ],
+        [
+          "ram_load+278",
+          283,
+          "__const_udelay+0"
+        ],
+        [
+          "ram_load+2d4",
+          283,
+          "i2c_transfer+0"
+        ],
+        [
+          "ram_load+384",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "ram_load+3a0",
+          283,
+          "kfree+0"
+        ],
+        [
+          "ram_load+3a8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ram_load+3b8",
+          275,
+          "ram_load._alloc_tag+0"
+        ],
+        [
+          "ram_load+3bc",
+          277,
+          "ram_load._alloc_tag+0"
+        ],
+        [
+          "ram_load+3cc",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "ram_load+4c",
+          283,
+          "memset+0"
+        ],
+        [
+          "ram_load+74",
+          283,
+          "release_firmware+0"
+        ],
+        [
+          "ram_update_store+28",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "ram_update_store+2c",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "ram_update_store+5c",
+          283,
+          "kstrtouint+0"
+        ],
+        [
+          "ram_update_store+a0",
+          275,
+          "__this_module+0"
+        ],
+        [
+          "ram_update_store+a4",
+          277,
+          "__this_module+0"
+        ],
+        [
+          "ram_update_store+a8",
+          275,
+          "string:6d69636f705f72616d2e62696e"
+        ],
+        [
+          "ram_update_store+ac",
+          277,
+          "string:6d69636f705f72616d2e62696e"
+        ],
+        [
+          "ram_update_store+b0",
+          275,
+          "ram_load+0"
+        ],
+        [
+          "ram_update_store+b4",
+          277,
+          "ram_load+0"
+        ],
+        [
+          "ram_update_store+c8",
+          283,
+          "request_firmware_nowait+0"
+        ],
+        [
+          "ram_update_store+d0",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "reg_show+110",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "reg_show+4c",
+          283,
+          "memset+0"
+        ],
+        [
+          "reg_show+6c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "reg_show+74",
+          275,
+          "string:7265673a3078253032783d3078253034780a"
+        ],
+        [
+          "reg_show+78",
+          277,
+          "string:7265673a3078253032783d3078253034780a"
+        ],
+        [
+          "reg_show+7c",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "reg_show+a8",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "reg_show+d0",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "reg_store+4c",
+          275,
+          "string:2578202578"
+        ],
+        [
+          "reg_store+50",
+          277,
+          "string:2578202578"
+        ],
+        [
+          "reg_store+60",
+          283,
+          "sscanf+0"
+        ],
+        [
+          "reg_store+6c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "reg_store+74",
+          286,
+          "g_aw86320+0"
+        ],
+        [
+          "reg_store+a8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "speed_show+1c",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "speed_show+54",
+          275,
+          "string:25750a"
+        ],
+        [
+          "speed_show+58",
+          277,
+          "string:25750a"
+        ],
+        [
+          "speed_show+64",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "speed_show+7c",
+          283,
+          "simple_read_from_buffer+0"
+        ],
+        [
+          "speed_show+ac",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "speed_store+134",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "speed_store+b0",
+          283,
+          "kstrtouint+0"
+        ],
+        [
+          "speed_store+d8",
+          275,
+          "g_aw86320+0"
+        ],
+        [
+          "speed_store+e4",
+          286,
+          "g_aw86320+0"
         ]
       ]
     },
     ".rela.init.text": {
       "match": false,
       "stock_count": 21,
-      "candidate_count": 0,
+      "candidate_count": 5,
       "stock_only": [
         [
           "init_module+10",
@@ -6041,51 +6851,46 @@
           "_printk+0"
         ]
       ],
-      "candidate_only": []
-    },
-    ".rela.exit.text": {
-      "match": false,
-      "stock_count": 3,
-      "candidate_count": 0,
-      "stock_only": [
+      "candidate_only": [
         [
-          "cleanup_module+10",
+          "init_module+10",
+          277,
+          "__this_module+0"
+        ],
+        [
+          "init_module+14",
+          275,
+          "aw_i2c_driver+0"
+        ],
+        [
+          "init_module+18",
           277,
           "aw_i2c_driver+0"
         ],
         [
-          "cleanup_module+14",
+          "init_module+1c",
           283,
-          "i2c_del_driver+0"
+          "i2c_register_driver+0"
         ],
         [
-          "cleanup_module+c",
+          "init_module+c",
           275,
-          "aw_i2c_driver+0"
+          "__this_module+0"
         ]
-      ],
+      ]
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.data": {
       "match": false,
       "stock_count": 8,
-      "candidate_count": 0,
+      "candidate_count": 6,
       "stock_only": [
-        [
-          "aw_i2c_driver+10",
-          257,
-          "aw_remove+0"
-        ],
-        [
-          "aw_i2c_driver+18",
-          257,
-          "aw_shutdown+0"
-        ],
-        [
-          "aw_i2c_driver+30",
-          257,
-          "string:61773836333230"
-        ],
         [
           "aw_i2c_driver+40",
           257,
@@ -6095,21 +6900,6 @@
           "aw_i2c_driver+58",
           257,
           "aw_dt_match+0"
-        ],
-        [
-          "aw_i2c_driver+8",
-          257,
-          "aw_i2c_probe+0"
-        ],
-        [
-          "aw_i2c_driver+a8",
-          257,
-          "aw_pm_ops+0"
-        ],
-        [
-          "aw_i2c_driver+e0",
-          257,
-          "__mod_i2c__aw_i2c_id_device_table+0"
         ]
       ],
       "candidate_only": []
@@ -6117,7 +6907,7 @@
     ".rela__jump_table": {
       "match": false,
       "stock_count": 6,
-      "candidate_count": 3,
+      "candidate_count": 6,
       "stock_only": [
         [
           "__jump_table+0",
@@ -6135,11 +6925,6 @@
           "ram_load+468"
         ],
         [
-          "__jump_table+18",
-          260,
-          "mem_alloc_profiling_key+0"
-        ],
-        [
           "__jump_table+4",
           261,
           "haptic_i2c_writes+cc"
@@ -6152,6 +6937,16 @@
           "haptic_i2c_writes+34"
         ],
         [
+          "__jump_table+10",
+          261,
+          "ram_load+1b4"
+        ],
+        [
+          "__jump_table+14",
+          261,
+          "ram_load+3b0"
+        ],
+        [
           "__jump_table+4",
           261,
           "haptic_i2c_writes+a8"
@@ -6159,35 +6954,23 @@
       ]
     },
     ".rela.init.data": {
-      "match": false,
+      "match": true,
       "stock_count": 1,
-      "candidate_count": 0,
-      "stock_only": [
-        [
-          "__UNIQUE_ID___addressable_init_module+0",
-          257,
-          "init_module+0"
-        ]
-      ],
+      "candidate_count": 1,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.exit.data": {
-      "match": false,
+      "match": true,
       "stock_count": 1,
-      "candidate_count": 0,
-      "stock_only": [
-        [
-          "__UNIQUE_ID___addressable_cleanup_module+0",
-          257,
-          "cleanup_module+0"
-        ]
-      ],
+      "candidate_count": 1,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.codetag.alloc_tags": {
       "match": false,
       "stock_count": 8,
-      "candidate_count": 4,
+      "candidate_count": 8,
       "stock_only": [
         [
           "haptic_i2c_writes._alloc_tag+18",
@@ -6200,19 +6983,9 @@
           "string:61773836333230"
         ],
         [
-          "ram_load._alloc_tag+10",
-          257,
-          "string:72616d5f6c6f6164"
-        ],
-        [
           "ram_load._alloc_tag+18",
           257,
           "string:2e2e2f736f632d7265706f2f647269766572732f6d6973632f617738363332302f617738363332302e63"
-        ],
-        [
-          "ram_load._alloc_tag+20",
-          257,
-          "ram_load._alloc_tag_cntr+0"
         ],
         [
           "ram_load._alloc_tag+8",
@@ -6230,111 +7003,30 @@
           "haptic_i2c_writes._alloc_tag+8",
           257,
           "string:617738363332305f636f72655f726576696577"
+        ],
+        [
+          "ram_load._alloc_tag+18",
+          257,
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f7a74652d647269766572732f617738363332302f617738363332305f636f72655f7265766965772e63"
+        ],
+        [
+          "ram_load._alloc_tag+8",
+          257,
+          "string:617738363332305f636f72655f726576696577"
         ]
       ]
     },
     ".rela.rodata": {
-      "match": false,
+      "match": true,
       "stock_count": 18,
-      "candidate_count": 0,
-      "stock_only": [
-        [
-          "aw_pm_ops+10",
-          257,
-          "aw_i2c_suspend+0"
-        ],
-        [
-          "aw_pm_ops+18",
-          257,
-          "aw_i2c_resume+0"
-        ],
-        [
-          "aw_pm_ops+20",
-          257,
-          "aw_i2c_suspend+0"
-        ],
-        [
-          "aw_pm_ops+28",
-          257,
-          "aw_i2c_resume+0"
-        ],
-        [
-          "aw_pm_ops+30",
-          257,
-          "aw_i2c_suspend+0"
-        ],
-        [
-          "aw_pm_ops+38",
-          257,
-          "aw_i2c_resume+0"
-        ],
-        [
-          "proc_ops_duration+10",
-          257,
-          "duration_show+0"
-        ],
-        [
-          "proc_ops_duration+20",
-          257,
-          "duration_store+0"
-        ],
-        [
-          "proc_ops_enable+10",
-          257,
-          "enable_show+0"
-        ],
-        [
-          "proc_ops_enable+20",
-          257,
-          "enable_store+0"
-        ],
-        [
-          "proc_ops_freq+10",
-          257,
-          "freq_show+0"
-        ],
-        [
-          "proc_ops_freq+20",
-          257,
-          "freq_store+0"
-        ],
-        [
-          "proc_ops_icid+10",
-          257,
-          "get_ic_id+0"
-        ],
-        [
-          "proc_ops_reg+10",
-          257,
-          "reg_show+0"
-        ],
-        [
-          "proc_ops_reg+20",
-          257,
-          "reg_store+0"
-        ],
-        [
-          "proc_ops_speed+10",
-          257,
-          "speed_show+0"
-        ],
-        [
-          "proc_ops_speed+20",
-          257,
-          "speed_store+0"
-        ],
-        [
-          "proc_ops_update+20",
-          257,
-          "ram_update_store+0"
-        ]
-      ],
+      "candidate_count": 18,
+      "stock_only": [],
       "candidate_only": []
     },
     ".rela.init.eh_frame": {
       "match": false,
       "stock_count": 37,
-      "candidate_count": 12,
+      "candidate_count": 37,
       "stock_only": [
         [
           ".init.eh_frame+128",
@@ -6566,12 +7258,137 @@
         [
           ".init.eh_frame+258",
           261,
+          "ram_load+0"
+        ],
+        [
+          ".init.eh_frame+2a0",
+          261,
+          "ram_work_routine+0"
+        ],
+        [
+          ".init.eh_frame+2cc",
+          261,
+          "ram_work_init+0"
+        ],
+        [
+          ".init.eh_frame+2fc",
+          261,
+          "enableMicroPump+0"
+        ],
+        [
+          ".init.eh_frame+32c",
+          261,
           "irq_handle+0"
+        ],
+        [
+          ".init.eh_frame+358",
+          261,
+          "aw_i2c_suspend+0"
+        ],
+        [
+          ".init.eh_frame+384",
+          261,
+          "aw_i2c_resume+0"
+        ],
+        [
+          ".init.eh_frame+398",
+          261,
+          "aw_shutdown+0"
+        ],
+        [
+          ".init.eh_frame+3ac",
+          261,
+          "duration_show+0"
+        ],
+        [
+          ".init.eh_frame+3e4",
+          261,
+          "enable_show+0"
+        ],
+        [
+          ".init.eh_frame+41c",
+          261,
+          "freq_show+0"
+        ],
+        [
+          ".init.eh_frame+454",
+          261,
+          "speed_show+0"
+        ],
+        [
+          ".init.eh_frame+48c",
+          261,
+          "enable_store+0"
+        ],
+        [
+          ".init.eh_frame+4bc",
+          261,
+          "aw86320_copy_input+0"
+        ],
+        [
+          ".init.eh_frame+4f8",
+          261,
+          "ram_update_store+0"
+        ],
+        [
+          ".init.eh_frame+52c",
+          261,
+          "duration_store+0"
+        ],
+        [
+          ".init.eh_frame+55c",
+          261,
+          "freq_store+0"
+        ],
+        [
+          ".init.eh_frame+58c",
+          261,
+          "speed_store+0"
         ],
         [
           ".init.eh_frame+5c",
           261,
           "haptic_i2c_read+0"
+        ],
+        [
+          ".init.eh_frame+5c0",
+          261,
+          "reg_show+0"
+        ],
+        [
+          ".init.eh_frame+60c",
+          261,
+          "reg_store+0"
+        ],
+        [
+          ".init.eh_frame+63c",
+          261,
+          "get_ic_id+0"
+        ],
+        [
+          ".init.eh_frame+674",
+          261,
+          "create_pump_proc_entry+0"
+        ],
+        [
+          ".init.eh_frame+6a4",
+          261,
+          "aw_remove+0"
+        ],
+        [
+          ".init.eh_frame+6d4",
+          261,
+          "aw_i2c_probe+0"
+        ],
+        [
+          ".init.eh_frame+714",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+740",
+          261,
+          "cleanup_module+0"
         ],
         [
           ".init.eh_frame+90",
@@ -6588,7 +7405,7 @@
     ".rela.altinstructions": {
       "match": false,
       "stock_count": 4,
-      "candidate_count": 0,
+      "candidate_count": 4,
       "stock_only": [
         [
           ".altinstructions+0",
@@ -6611,24 +7428,34 @@
           "_inline_copy_from_user+9c"
         ]
       ],
-      "candidate_only": []
-    },
-    ".rela.gnu.linkonce.this_module": {
-      "match": false,
-      "stock_count": 2,
-      "candidate_count": 0,
-      "stock_only": [
+      "candidate_only": [
         [
-          "__this_module+188",
-          257,
-          "init_module+0"
+          ".altinstructions+0",
+          261,
+          "aw86320_copy_input+88"
         ],
         [
-          "__this_module+5f8",
-          257,
-          "cleanup_module+0"
+          ".altinstructions+10",
+          261,
+          ".text+1d2c"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+1d28"
+        ],
+        [
+          ".altinstructions+c",
+          261,
+          "aw86320_copy_input+c8"
         ]
-      ],
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
       "candidate_only": []
     }
   }

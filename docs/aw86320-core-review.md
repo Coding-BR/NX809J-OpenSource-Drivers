@@ -1,28 +1,32 @@
-# AW86320 · Revisão parcial / Partial review
+# AW86320 · Reconstrução offline / Offline reconstruction
 
 ## Português
 
-**Diagnóstico offline.** Foram reimplementadas 12 rotinas selecionadas de 37 símbolos de função do ELF original. O objeto não registra um driver e não tem ponto de entrada de módulo. As 12 sequências de bytes ainda diferem das originais. A comparação normalizada do runtime também diverge.
+**Candidata parcial, sem instalação.** O código agora inclui registro I²C, sondagem, controles proc, reprodução, temporização, firmware, energia e remoção. A compilação local contém ponto de entrada e saída do módulo. A equivalência integral permanece pendente.
 
-A emulação ARM64 comparou 1.569 cenários com serviços I²C, atrasos e filas simulados. Os campos observados coincidiram nos caminhos de leitura, escrita, máscaras, configuração de registradores, IRQ, reprodução selecionada e temporização. Os 17/17 CRCs importados pela candidata coincidem com os compartilhados pelo original, que importa 46. As mensagens de log foram omitidas. O código rejeita o comprimento máximo inválido para evitar estouro de alocação.
+A comparação ARM64 passou em 2.084 cenários com serviços simulados. Outros seis casos verificam apenas os limites da candidata para firmware inválido. Os testes cobrem transações I²C, configuração, IRQ, caminhos de reprodução, leitura e escrita dos controles, firmware e RAM, sondagem, registro e remoção. As chamadas de serviço e os campos observados coincidiram nos casos comparados.
 
-Duas compilações limpas produziram o mesmo objeto. A compilação avisou sobre a ausência de `Module.symvers` no diretório do kernel e sobre a versão diferente do compilador. Os CRCs foram comparados com as versões presentes nos objetos gerados. O BTF não foi gerado por falta de `vmlinux`.
+Os 44/44 CRCs importados pela candidata coincidem com os do original, que possui 46 importações. As duas importações ausentes correspondem aos logs omitidos. As 23/23 etiquetas KCFI verificadas coincidem. Há 36 símbolos de função com nome correspondente entre os 37 do original. A cópia interna de usuário foi substituída por um auxiliar que usa a API do kernel. Apenas 4/37 funções coincidem em bytes e o runtime normalizado diverge.
 
-Ainda faltam probe e remoção, integração com o dispositivo, firmware, reprodução completa e ciclo de energia. Não houve assinatura, acesso ao aparelho, instalação ou teste físico.
+Três compilações limpas produziram o mesmo objeto. A compilação avisou sobre a ausência de `Module.symvers` no diretório do kernel e a versão diferente do compilador. O BTF foi omitido por falta de `vmlinux`. Os CRCs foram comparados nos objetos gerados.
+
+A candidata rejeita firmware malformado ou maior que o buffer de leitura antes de acessar o dispositivo. O original pode disparar uma exceção em certos tamanhos. Logs foram omitidos. Firmware real, GPIO, concorrência, integração com o kernel do aparelho e comportamento físico continuam sem teste. Nenhum módulo foi assinado ou instalado. Não houve acesso ao smartphone nesta revisão.
 
 ## English
 
-**Offline diagnostic.** Twelve selected routines were reimplemented from 37 stock function symbols. The object has no driver registration or module entry point. All 12 raw function byte sequences differ from stock, as does the normalized runtime.
+**Partial candidate, no installation.** The code includes I2C registration, probe, proc controls, playback, timing, firmware, power and removal. The local build has module entry and exit points. Full equivalence remains pending.
 
-ARM64 emulation compared 1,569 scenarios using mocked I2C, delays and workqueues. Observed fields matched for reads, writes, masks, register setup, IRQ, selected playback and timing paths. All 17 candidate import CRCs match the shared stock imports, out of 46 stock imports. Logging is omitted. The candidate rejects the invalid maximum length to avoid allocation overflow.
+ARM64 comparison passed 2,084 scenarios with mocked services. Six additional cases check malformed firmware bounds on the candidate alone. Tests cover I2C, setup, IRQ, playback paths, controls, firmware and RAM, probe, registration and removal. Observed fields and service calls matched in the compared cases.
 
-Two clean builds produced identical objects. The build warned that the kernel output lacks `Module.symvers` and that the compiler version differs. CRCs were compared in the generated objects. BTF was skipped because `vmlinux` was unavailable.
+All 44 candidate import CRCs match stock, which has 46 imports. The two omitted imports are logging functions. All 23 checked KCFI tags match. Thirty-six of 37 stock function symbols have same-name counterparts. A local helper using the kernel API replaces the internal user-copy function. Only 4/37 functions match in raw bytes, and normalized runtime differs.
 
-Probe and removal, device integration, firmware, complete playback and power lifecycle remain pending. No signing, phone access, installation or physical testing occurred.
+Three clean builds produced identical objects. The build warned about missing kernel-output `Module.symvers` and a different compiler version. BTF was skipped without `vmlinux`. CRCs were compared in the generated objects.
+
+The candidate rejects malformed firmware or lengths exceeding the read buffer before device access. Stock can trap on certain sizes. Logging is omitted. Real firmware, GPIO, concurrency, target-kernel integration and physical behavior remain untested. No module was signed or installed. This review did not access the phone.
 
 ## Evidências / Evidence
 
-[Fontes / Sources](../references/nx809j-aw86320-core/SOURCE.md) · [Emulação / Emulation](../validation/aw86320-core-offline-emulation.json) · [CRCs](../validation/aw86320-core-offline-versions.json) · [Funções / Functions](../validation/aw86320-core-offline-functions.json) · [Runtime](../validation/aw86320-core-offline-runtime.json) · [Resumo / Summary](../validation/aw86320-core-trial.json)
+[Fontes / Sources](../references/nx809j-aw86320-core/SOURCE.md) · [Emulação / Emulation](../validation/aw86320-core-offline-emulation.json) · [CRCs](../validation/aw86320-core-offline-versions.json) · [KCFI](../validation/aw86320-core-offline-kcfi.json) · [Funções / Functions](../validation/aw86320-core-offline-functions.json) · [Runtime](../validation/aw86320-core-offline-runtime.json) · [Resumo / Summary](../validation/aw86320-core-trial.json)
 
 ## Reprodução / Reproduction
 

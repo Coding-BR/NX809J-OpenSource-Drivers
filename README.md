@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**aw86320 parcial / partial.** [1.569 cenários simulados](docs/aw86320-core-review.md) passaram para rotinas selecionadas. O driver completo e o hardware permanecem pendentes. / Selected routines passed in simulation. Full driver and hardware remain unverified.
+**aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
 **zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 

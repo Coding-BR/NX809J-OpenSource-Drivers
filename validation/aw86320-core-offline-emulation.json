@@ -1,13 +1,15 @@
 {
   "schema": 1,
   "status": "PASS",
-  "cases": 1569,
+  "cases": 2084,
+  "candidate_only_bounds_cases": 6,
   "stock_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
-  "candidate_sha256": "8839c711f7ca29b6516b5514b5f15569a763e8cace1dccd5f346e70b11579bf3",
-  "scope": "Selected I2C, register setup, IRQ, playback and time-check paths with mocked services",
+  "candidate_sha256": "4598a52164df05799c6b0437b8d81b73f081fd34dab19dcc7b3dc2b28fe4fd30",
+  "scope": "I2C, playback, firmware parsing and RAM verification, probe, proc controls, power and registration with mocked services",
   "limits": [
     "No hardware or module loading",
     "Logging and allocation internals omitted",
-    "No probe, firmware, complete playback or lifecycle validation"
+    "Concurrency, real firmware delivery, GPIO and kernel integration remain untested",
+    "Malformed firmware bounds are checked on the candidate only"
   ]
 }

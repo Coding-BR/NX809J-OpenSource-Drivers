@@ -19,3 +19,4 @@ CANDIDATE="$OUT/module/aw86320_core_review.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_all_function_symbols.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json" || [ "$?" = 1 ]
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_aw86320_core_emulation.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_aw86320_kcfi.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/kcfi.json"
