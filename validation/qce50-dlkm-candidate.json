@@ -3,8 +3,8 @@
   "candidate_build_id": "39c3c91595a32703e36375d85a5b91e102667155",
   "candidate_depends": "sps_drv",
   "candidate_functions": 59,
-  "candidate_payload_sha256": "3a8f10e94921ec48f2d28e60243f736195a3f08b5b64699f8a1bc388ae86486c",
-  "candidate_signed_sha256": "7a32f7d46b4b94a0e0eeea62415e8fc1734242169f578edecee5b1f8541f6541",
+  "candidate_payload_sha256": "387c9d4bba687148601d2289330ecdab746d8cb53e839171d4f6f64022fc2009",
+  "candidate_signed_sha256": "3ce834d94185ca84c6f82b869213036439c36c8ae3f583751f5307c8aae3e54f",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-qce50-dlkm",
   "candidate_versions": {
@@ -160,6 +160,13 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qce50-dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "7a32f7d46b4b94a0e0eeea62415e8fc1734242169f578edecee5b1f8541f6541",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "d4c200fdff4c131d03b9c6ca61e57311ac2eda33",

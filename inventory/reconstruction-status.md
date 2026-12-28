@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T22:09:08+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T22:12:14+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 182 |
-| 🟡 Comparação offline aprovada / offline match | 21 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 183 |
+| 🟡 Comparação offline aprovada / offline match | 20 |
 | 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -173,7 +173,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `q6_pdr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qbt_handler.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `qce50_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qce50-dlkm-candidate.json) |
+| `qce50_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcedev-mod_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcedev-mod-dlkm-candidate.json) |
 | `qcom-amoled-regulator.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-i2c-pmic.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T22:09:08+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T22:12:14+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 182 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 120 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 183 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 119 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -223,7 +223,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T22:09:08+00:00` · Kernel `6.12.23-android
 | [q6_pdr_dlkm](../drivers/q6_pdr_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependente / Boot, identity and consumer](../docs/q6-pdr-dlkm-device-trial.md) |
 | [qbt_handler](../docs/qbt-handler-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qbt_handler-device-trial.md) |
 | `qca_cld3_peach_v2` | 🔵 Original · ativo / live | — |
-| `qce50_dlkm` | 🔵 Original · ativo / live | — |
+| [qce50_dlkm](../docs/qce50-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qce50-dlkm-device-trial.md) |
 | `qcedev-mod_dlkm` | 🔵 Original · ativo / live | — |
 | [qcom-amoled-regulator](../docs/qcom-amoled-regulator-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-amoled-regulator-device-trial.md) |
 | [qcom-i2c-pmic](../docs/qcom-i2c-pmic-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-i2c-pmic-device-trial.md) |

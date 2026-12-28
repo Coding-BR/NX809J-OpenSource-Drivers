@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qce50-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline.** O driver controla o mecanismo criptográfico Qualcomm e suas transferências SPS. A compilação local apresentou 59/59 funções idênticas em bytes, 78/78 CRCs de importação e 19/19 exportações iguais ao original. As seções e relocações comparadas coincidiram. Os 13 CRCs SPS também coincidiram com as exportações do `sps_drv` original. Passaram 15 verificações simuladas das decisões de capacidades, interrupções e limpeza de estatísticas. A assinatura PKCS#7 Coding-BR foi verificada localmente. A dependência `sps_drv` coincide com o original após identificar os símbolos exportados pelo provedor.
