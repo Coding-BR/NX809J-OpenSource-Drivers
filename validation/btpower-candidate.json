@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "CNSS declaration and CRC verified against stock provider. Pinctrl type probe matches stock CRC. AOSS, pinctrl and rfkill provider ownership inferred from stock dependencies.",
-  "candidate_build_id": "bc6a8578dff2d78658e887ecc98576fe2ad18907",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "d8e1a51cecbe2ca1c097240939ef53a14a98e05f",
   "candidate_depends": "cnss_utils,qcom_aoss,pinctrl-msm,rfkill",
   "candidate_functions": 55,
-  "candidate_payload_sha256": "cbebaa5f0f885a884d146b202712a20240dc0e17a10ce9dc5a192d87ff296326",
-  "candidate_signed_sha256": "a917f906c0366b3b590e25c9567a1387350e858e3aedf2b48c968cffb47b587c",
+  "candidate_payload_sha256": "71e361ff91f950b8408068dd3fa610f1126834f312fb8115f0093440a2a5f117",
+  "candidate_signed_sha256": "9f6b3476cfe2ccdc2fa7f371d394943c4425478dafaa39c826e76cd9319c0525",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-btpower-offline-1",
   "candidate_versions": {
@@ -106,7 +107,7 @@
     "system_highpri_wq": "0x571c73d5",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "certificate_sha256": "45f42a0915d52fd7ce6e53bde494fea14ec4540418a1b888cf69d1be1b8df0b6",
+  "certificate_sha256": "0caa887c1a2296950d778742e184e68a08f816a9541acf54a17e318974cda9c4",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -178,8 +179,16 @@
     "vreg_disable"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "btpower-unstripped-candidate.json",
+    "original_signed_sha256": "426c77f87e7473745af44a1b281bd4b25c5081dea9b77891f43ba510c1c58cdd",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "CNSS declaration and CRC verified against stock provider. Pinctrl type probe matches stock CRC. AOSS, pinctrl and rfkill provider ownership inferred from stock dependencies.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "039318e006c9e81a40bb01c694aa039f2d27eed9",
   "stock_depends": "cnss_utils,qcom_aoss,pinctrl-msm,rfkill",
   "stock_functions": 55,

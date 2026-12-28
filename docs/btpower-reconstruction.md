@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](btpower-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline com revisão de ABI pendente.** O controle de alimentação Bluetooth apresentou 97/97 entradas de versão, 2/2 exportações e 55/55 funções com bytes idênticos. Sete verificações simuladas cobrem o registro de tensão dos reguladores.
@@ -32,3 +34,7 @@ Selected sections and relocations match after comparing named objects and mappin
 The command above builds locally with the matching toolchain and diagnostic symbol table. Private keys are not published.
 
 [Verificação pinctrl / Pinctrl probe](../validation/btpower-pinctrl-abi-probe.json). O script `tools/build_btpower_pinctrl_probe.sh` compila uma sondagem local de tipos e compara o CRC com o original. Nunca carregue a sondagem. / The script builds a local type probe and compares its CRC with stock. Never load the probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-btpower-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
