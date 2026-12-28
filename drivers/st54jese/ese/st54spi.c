@@ -62,7 +62,7 @@
  * particular SPI bus or device.
  */
 static int st54spi_major;
-#define N_SPI_MINORS 2 /* ... up to 256 */
+#define N_SPI_MINORS 1 /* The NX809J module exposes one fixed device. */
 
 static DECLARE_BITMAP(minors, N_SPI_MINORS);
 
@@ -1078,15 +1078,10 @@ static int st54spi_probe(struct spi_device *spi)
 	spi->controller_data = spi_param;
 
 #else
-	dev_err(&spi->dev, "%s : TSU_NSS configuration be implemented!\n",
-		__func__);
-	/*
-	 * platform-specific method to configure the delay between NSS
-	 * selection and the start of data transfer (clk).
-	 * If no specific method required, you can comment above line.
-	 */
+	/* The NX809J module requests a 20 us chip-select setup delay. */
+	spi->cs_setup.value = 20;
+	spi->cs_setup.unit = SPI_DELAY_UNIT_USECS;
 #endif
-	spi->bits_per_word = 8;
 
 	if (status == 0) {
 		spi_set_drvdata(spi, st54spi);
