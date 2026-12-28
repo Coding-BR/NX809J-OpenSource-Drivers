@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](msm-geni-serial-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com ABI em revisão.** Coincidem 89/89 funções, 136/136 CRCs de importação, dependências e seções verificadas. A assinatura PKCS#7 local Coding-BR foi verificada. Passaram 6 verificações simuladas de transmissão UART.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_msm_geni_serial.sh
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
 
 [Sondagem IPC / IPC probe](../validation/ipc-logging-abi-probe.json) · [Fontes / Sources](../references/nx809j-ipc-logging-abi/SOURCE.md). Reproduza com `tools/build_ipc_logging_abi_probe.sh` e `STOCK_DIR` apontando para os módulos originais. Nunca carregue a sondagem. / Reproduce with `STOCK_DIR` pointing to the original modules. Never load the probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-msm-geni-serial-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

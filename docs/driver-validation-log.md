@@ -241,7 +241,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `btfmcodec` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Ensaio](btfmcodec-device-trial.md) · [Auditoria](btfmcodec-reconstruction.md) |
 
-| `msm_geni_serial` | 🟠 Offline, 89/89 funções / functions, 136/136 CRCs, ABI review | [Fontes / Sources](../references/nx809j-msm-geni-serial/SOURCE.md) · [Código / Code](../drivers/msm-geni-serial/) | [Auditoria / Audit](msm-geni-serial-reconstruction.md) |
+| `msm_geni_serial` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-geni-serial/SOURCE.md) · [Código / Code](../drivers/msm-geni-serial/) | [Ensaio](msm-geni-serial-device-trial.md) · [Auditoria](msm-geni-serial-reconstruction.md) |
 
 ## Atualização contínua / Ongoing updates
 
