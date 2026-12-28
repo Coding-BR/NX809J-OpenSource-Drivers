@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:00:52+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:03:17+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 158 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 159 |
 | 🟡 Comparação offline aprovada / offline match | 31 |
-| 🟠 ABI pendente / ABI review | 66 |
+| 🟠 ABI pendente / ABI review | 65 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
@@ -73,7 +73,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `dmesg_dumper.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dmesg-dumper-candidate.json) |
 | `drm_display_helper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `dwc3-msm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `eud.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/eud-candidate.json) |
+| `eud.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `f_fs_ipc_log.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/f-fs-ipc-log-candidate.json) |
 | `fp_goodix.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/fp-goodix-candidate.json) |
 | `frpc-adsprpc.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
