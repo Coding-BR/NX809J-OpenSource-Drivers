@@ -239,6 +239,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `btfmcodec` | 🟡 Offline, 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized | [Fontes / Sources](../references/nx809j-btfmcodec/SOURCE.md) · [Código / Code](../drivers/btfmcodec/) | [Auditoria / Audit](btfmcodec-reconstruction.md) |
 
+| `msm_geni_serial` | 🟠 Offline, 89/89 funções / functions, 136/136 CRCs, ABI review | [Fontes / Sources](../references/nx809j-msm-geni-serial/SOURCE.md) · [Código / Code](../drivers/msm-geni-serial/) | [Auditoria / Audit](msm-geni-serial-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

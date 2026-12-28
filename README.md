@@ -1080,3 +1080,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
 
 **btfmcodec offline.** 59/59 funções / functions, 64/64 CRCs, layout normalizado / normalized layout. [Auditoria / Audit](docs/btfmcodec-reconstruction.md).
+
+**msm_geni_serial offline.** 89/89 funções / functions, 136/136 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/msm-geni-serial-reconstruction.md).
