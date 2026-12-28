@@ -83,6 +83,7 @@ def main():
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
         "PASS: 15 simulated MPAM dispatch checks",
+        "PASS: 21 simulated memshare allocation and client checks",
         "PASS: 12 simulated Gunyah console ID checks",
         "PASS: 8 simulated hardware fence handle checks",
         "PASS: 7 simulated HFI command buffer size checks",

@@ -1212,3 +1212,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **hvc_gunyah · Correspondência offline / Offline match.** 11/11 funções / functions, 26/26 CRCs e / and 8 tipos do provedor / provider types. Revisão do provedor pendente / Provider review pending. [Auditoria / Audit](docs/hvc-gunyah-reconstruction.md). Sem instalação / No installation.
 
 **mpam · Correspondência offline / Offline match.** 19/19 funções / functions, 14/14 CRCs importados / imports e 10/10 exportados / exports. Revisão do provedor pendente / Provider review pending. [Auditoria / Audit](docs/mpam-driver-reconstruction.md). Sem instalação / No installation.
+
+**msm_memshare · Correspondência offline / Offline match.** 16/16 funções / functions, 54/54 CRCs importados / imports. Revisão do provedor SCM pendente / SCM provider review pending. [Auditoria / Audit](docs/msm-memshare-reconstruction.md). Sem instalação / No installation.
