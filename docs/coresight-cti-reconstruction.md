@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](coresight-cti-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** Coincidiram 90/90 símbolos de função, incluindo dois nomes duplicados de auxiliares MMIO, 84/84 CRCs de importação e as seções e relocações verificadas. A auditoria por nome único registra 88 funções. As dependências declaradas coincidem e os CRCs do provedor CoreSight foram conferidos no binário coletado. Não há exportações. A assinatura PKCS#7 local Coding-BR foi verificada e passaram 12 verificações simuladas de canais.

@@ -3,8 +3,8 @@
   "candidate_build_id": "cc081d26696338d8cde68efcf7c273a9ca6dc291",
   "candidate_depends": "coresight",
   "candidate_functions": 88,
-  "candidate_payload_sha256": "09eaa9389bb9a37a100ab599f800b8e9164939267c798f9e191962ae32000861",
-  "candidate_signed_sha256": "e68b2ebf863ab7ea72b3bffd9cbf003175702c0fceff078656074c96997735c7",
+  "candidate_payload_sha256": "5fcc7eb15802f07f7dc180f3b19032856ead24421d14d1cd72e6a5ea733080d3",
+  "candidate_signed_sha256": "0dbb184f99d606d14d33d3a125424d15804a52c93d50fc3968e5f4ceff821b13",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -195,6 +195,13 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "coresight-cti-unstripped-candidate.json",
+    "original_signed_sha256": "e68b2ebf863ab7ea72b3bffd9cbf003175702c0fceff078656074c96997735c7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "9e6f1bb69627e76c10013e650356b7ae814b5f4b",

@@ -211,7 +211,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-qcom-qmp-combo` | 🟡 Offline, 39/39 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Auditoria / Audit](phy-qcom-qmp-combo-reconstruction.md) |
 
-| `coresight-cti` | 🟡 Offline, 90/90 símbolos de função / function symbols, 84/84 CRCs | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Auditoria / Audit](coresight-cti-reconstruction.md) |
+| `coresight-cti` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Ensaio](coresight-cti-device-trial.md) · [Auditoria](coresight-cti-reconstruction.md) |
 
 | `coresight-tpdm` | 🟠 Offline, 50/50 funções / functions, 41/41 CRCs, ABI review | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Auditoria / Audit](coresight-tpdm-reconstruction.md) |
 
