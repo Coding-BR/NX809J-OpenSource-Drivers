@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:09:05+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:12:20+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 140 |
-| 🟡 Comparação offline aprovada / offline match | 45 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 141 |
+| 🟡 Comparação offline aprovada / offline match | 44 |
 | 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -118,7 +118,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lpass_cdc_va_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_wsa2_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_wsa_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `lt9611uxc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/lt9611uxc-candidate.json) |
+| `lt9611uxc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `mbhc_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

@@ -405,6 +405,8 @@
 
 **leds-qcom-flash Coding-BR ativo.** [Boot e identidade conferidos](docs/leds-qcom-flash-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**lt9611uxc Coding-BR ativo.** [Boot e identidade conferidos](docs/lt9611uxc-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -910,6 +912,8 @@ python3 lab-app/client.py sample both --seconds 8
 **hung_task_enh Coding-BR is live.** [Boot and identity verified](docs/hung-task-enh-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **leds-qcom-flash Coding-BR is live.** [Boot and identity verified](docs/leds-qcom-flash-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**lt9611uxc Coding-BR is live.** [Boot and identity verified](docs/lt9611uxc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
