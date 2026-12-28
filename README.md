@@ -1108,3 +1108,11 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **IPCLITE offline.** [ipclite_test](docs/ipclite-test-reconstruction.md) coincide em 24/24 funções e 45/45 CRCs importados. Nada foi instalado.
 
 **IPCLITE offline.** [ipclite_test](docs/ipclite-test-reconstruction.md) matches 24/24 functions and 45/45 import CRCs. Nothing was installed.
+
+**Comunicação IPCLITE offline.** [ipclite](docs/ipclite-reconstruction.md) coincide em 56/56 funções, 50/50 CRCs importados e 22/22 exportados. Nada foi instalado.
+
+**IPCLITE communication offline.** [ipclite](docs/ipclite-reconstruction.md) matches 56/56 functions, 50/50 import CRCs and 22/22 exports. Nothing was installed.
+
+**SPSS offline.** [spss_utils](docs/spss-utils-reconstruction.md) coincide em 16/16 funções e 52/52 CRCs importados. Nada foi instalado.
+
+**SPSS offline.** [spss_utils](docs/spss-utils-reconstruction.md) matches 16/16 functions and 52/52 import CRCs. Nothing was installed.

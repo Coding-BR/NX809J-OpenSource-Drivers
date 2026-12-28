@@ -9,13 +9,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 115 |
-| 🟡 Comparação offline aprovada / offline match | 64 |
+| 🟡 Comparação offline aprovada / offline match | 66 |
 | 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
-| 🔴 Build exploratório falhou / exploratory build failed | 15 |
+| 🔴 Build exploratório falhou / exploratory build failed | 14 |
 | 🔎 Pista de fonte / source lead | 29 |
-| ⚪ Sem pista neste índice / no lead in this index | 13 |
+| ⚪ Sem pista neste índice / no lead in this index | 12 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -103,7 +103,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-candidate.json) |
-| `ipclite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `ipclite.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-candidate.json) |
 | `ipclite_test.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-test-candidate.json) |
 | `leds-qcom-flash.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qcom-flash-candidate.json) |
 | `leds-qcom-lpg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
@@ -270,7 +270,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `spi-msm-geni.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spi-msm-geni-candidate.json) |
 | `spmi-pmic-arb-debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spmi-pmic-arb-debug-candidate.json) |
 | `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `spss_utils.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `spss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spss-utils-candidate.json) |
 | `st54jese.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `st54jnfc.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `stm_console.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
