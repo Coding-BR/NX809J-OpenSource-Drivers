@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:25:28+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:25:33+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -10,8 +10,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 146 |
 | 🟡 Comparação offline aprovada / offline match | 39 |
-| 🟠 ABI pendente / ABI review | 69 |
-| 🟠 Comparação parcial / scoped comparison | 2 |
+| 🟠 ABI pendente / ABI review | 70 |
+| 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 18 |
@@ -166,7 +166,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pinctrl_lpi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
-| `pm_debug.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/pm-debug-candidate.json) |
+| `pm_debug.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/pm-debug-candidate.json) |
 | `pmic-glink-debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pmic-glink-debug-candidate.json) |
 | `q6_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `q6_notifier_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

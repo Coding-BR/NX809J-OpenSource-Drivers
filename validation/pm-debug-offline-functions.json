@@ -1,7 +1,7 @@
 {
   "stock_sha256": "2620130a995694eeeeab1cb91fe21e7f9c5c54ed38941346bcf6ee04676232a6",
-  "object_sha256": "b2c688006aefd7198086838c1e74607972429b207ff1de51b79490ab9a1c6068",
-  "scope": "24 helpers only, raw bytes before relocation",
+  "candidate_sha256": "6d2a71fb3fa6423bee433e5972c9618413503690a7e45c4143a493c33c808252",
+  "scope": "37 function symbols only, raw bytes before relocation",
   "raw_identical": [
     "can_glink_output",
     "can_qrtr_output",
@@ -12,12 +12,20 @@
     "param_set_trigger_wakepercent",
     "param_set_time_screen_off",
     "param_set_time_subsyswake",
-    "zte_pm_debug_remove"
+    "zte_pm_debug_remove",
+    "notify_tcp_param_change",
+    "zte_pm_debug_vendor_init",
+    "init_module",
+    "cleanup_module"
   ],
   "stock": {
     "clk_debug_suspend_trace_probe": {
       "size": 224,
       "sha256": "d4618fcab6615195aea1ea43555269e2acce82f688fc96d86f283302c7895de1"
+    },
+    "record_sleep_awake_time_vendor": {
+      "size": 1680,
+      "sha256": "f90f1aca8066f0117f6fbd293eca19fdf8ebebd053e1abbe36dd9d360844fb95"
     },
     "pm_modem_sleep_time_show": {
       "size": 132,
@@ -39,9 +47,17 @@
       "size": 44,
       "sha256": "0fd32b0c254868cbbb60b784c045e2da542af5da0385297d886e4780a2649ea8"
     },
+    "packet_v4_filter": {
+      "size": 972,
+      "sha256": "1728c5f0cbad2a027aa0ee307ac57b77d1209ce34e258f44f67e68bbf49b9982"
+    },
     "packet_v6_in_filter": {
       "size": 44,
       "sha256": "14cf07563082c4c49dbb6af614c4c22f2589499e70f330b4cc234dc7cee6babc"
+    },
+    "packet_v6_filter": {
+      "size": 964,
+      "sha256": "482b989cb0b4684b9827bb68bfce5baf91f9fa53d22a54cf297f5211cc117482"
     },
     "skb_header_pointer": {
       "size": 92,
@@ -79,6 +95,10 @@
       "size": 112,
       "sha256": "ed45bc166babe2dcf228b09bfed94546d165eca4082eca3810172d930822a8c3"
     },
+    "param_set_sleep_zswscnoff_state": {
+      "size": 464,
+      "sha256": "5c6d6f2ef4f479285589a067e1994244ac7dc199d8df31cf2413575de3c7d0a0"
+    },
     "param_set_aod_state": {
       "size": 104,
       "sha256": "d91a59cc041f8d26a483db03aff2f8627fca564ebcb5acc4f43b4c9b0eadba49"
@@ -110,6 +130,42 @@
     "can_qrtr_output": {
       "size": 32,
       "sha256": "71d992bf099f5a420e9609833d34c402c291146f0ed4a96a7fc2f0e0fdabbd85"
+    },
+    "zte_pm_debug_vendor_init": {
+      "size": 280,
+      "sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
+    },
+    "pm_subsystems_init": {
+      "size": 488,
+      "sha256": "b025eedd09f855f15c49f8ec2e149d16ad325dcb64c6789163e4cadf4af3dcaa"
+    },
+    "pm_subsystems_resume_suspend": {
+      "size": 256,
+      "sha256": "d4e762edbf7c06c6c59461cbec5eff084ee17b25d00264503998326cfec1b121"
+    },
+    "notify_tcp_param_change": {
+      "size": 240,
+      "sha256": "d1e0af12243dab029143c13dd051dd060fce583f2e83b8057ccb8ca36609c7a4"
+    },
+    "cleanup_module": {
+      "size": 36,
+      "sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c"
+    },
+    "init_module": {
+      "size": 280,
+      "sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
+    },
+    "zsw_pm_record_suspend_stats": {
+      "size": 216,
+      "sha256": "bcea499403df8acfe5170e503fe32b1188e2cc1588d1d95d0cc10adc096e1099"
+    },
+    "zsw_pm_record_resume_stats": {
+      "size": 272,
+      "sha256": "17366a1b840056962c59b9babb4cfc7c5d1bd0e9be8fd13c31ce82de685412c2"
+    },
+    "zsw_pm_resume_calculate_wakepercent": {
+      "size": 1636,
+      "sha256": "6e5efd4e76941c0004e2f37d6e4c67f448f9d40ce4785921adcd270de8fd81b0"
     }
   },
   "candidate": {
@@ -157,6 +213,10 @@
       "size": 84,
       "sha256": "50205e5159e325b69536a8a3f8b802dfdf7dfda2dfb3b82d5f2ab14acc4ac68e"
     },
+    "record_sleep_awake_time_vendor": {
+      "size": 1352,
+      "sha256": "00fd01ee5840e7ad8f91130d1c63636b155f1a0a02fe202e7a99bc2cdc839405"
+    },
     "zte_pm_debug_remove": {
       "size": 44,
       "sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d"
@@ -173,6 +233,14 @@
       "size": 44,
       "sha256": "02e5deb47e02acfe63c621546b864a9bd2e2d018a9952c9a39e0eddc507ab861"
     },
+    "packet_v4_filter": {
+      "size": 768,
+      "sha256": "253fc539176f0a93c3a696bf647bffc692ef984ea6a21666c02d8eb6dc6c9e91"
+    },
+    "can_print_packet": {
+      "size": 312,
+      "sha256": "2e0a171f2223d3711202aea7141c5b26ba51dc046bc732d76cd5973d6d2fc118"
+    },
     "packet_v4_out_filter": {
       "size": 44,
       "sha256": "f9d9c525a6d4ca943a96871a3b4eac0fc697b1bd1395fba5f79a21002ccd52ae"
@@ -181,9 +249,17 @@
       "size": 44,
       "sha256": "02e5deb47e02acfe63c621546b864a9bd2e2d018a9952c9a39e0eddc507ab861"
     },
+    "packet_v6_filter": {
+      "size": 896,
+      "sha256": "17456fd64e6de6393f5f12cd638c6df6aa3d0b1329fc297f24c118175404cfd9"
+    },
     "packet_v6_out_filter": {
       "size": 44,
       "sha256": "f9d9c525a6d4ca943a96871a3b4eac0fc697b1bd1395fba5f79a21002ccd52ae"
+    },
+    "notify_tcp_param_change": {
+      "size": 240,
+      "sha256": "d1e0af12243dab029143c13dd051dd060fce583f2e83b8057ccb8ca36609c7a4"
     },
     "pm_modem_sleep_time_show": {
       "size": 128,
@@ -203,12 +279,45 @@
     },
     "clk_debug_suspend_trace_probe": {
       "size": 196,
-      "sha256": "8bae65bdc5dbf0f59d5ee5644849051214ebff042eaec81a8430565cd6ac1200"
+      "sha256": "f2151d8b086835bf3bcd24f32eab4195894b72a44d7aeeb673d6e7ec0a0fa7bb"
     },
-    "can_print_packet": {
-      "size": 312,
-      "sha256": "2e0a171f2223d3711202aea7141c5b26ba51dc046bc732d76cd5973d6d2fc118"
+    "pm_subsystems_resume_suspend": {
+      "size": 256,
+      "sha256": "2a8ff7e1e0418a3bd35859055bcc624ec253a6e4e5b5f34d988e5e4c49e31d8f"
+    },
+    "zsw_pm_record_resume_stats": {
+      "size": 272,
+      "sha256": "594c9ed39baf5b5fe310072c3142ed40b25fc4ab83941e4fe7cb4d73fe93f23c"
+    },
+    "zsw_pm_resume_calculate_wakepercent": {
+      "size": 1604,
+      "sha256": "68b8cb0fd893f2aa73e84a6e23eb7580a9835a9ae493e52f3655361a116b86e5"
+    },
+    "param_set_sleep_zswscnoff_state": {
+      "size": 448,
+      "sha256": "7aa3b9d4fe3b432714a6f77514fce74626bb5d9541c9cb27b6acfdb15ae0f89c"
+    },
+    "pm_subsystems_init": {
+      "size": 688,
+      "sha256": "c2039a6a1e6e4fde311675abaa6ba7824d50a4fb90de26d356b881477680168e"
+    },
+    "zsw_pm_record_suspend_stats": {
+      "size": 216,
+      "sha256": "7963149a20aca03dbe5db50c029b4c0ce3f8e3683f6e6c91724ba5949bb21cb4"
+    },
+    "zte_pm_debug_vendor_init": {
+      "size": 280,
+      "sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
+    },
+    "cleanup_module": {
+      "size": 36,
+      "sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c"
+    },
+    "init_module": {
+      "size": 280,
+      "sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
     }
   },
-  "loadable_driver": false
+  "loadability_verified": false,
+  "candidate_is_linked_module": true
 }

@@ -1,23 +1,33 @@
-# pm_debug · Reconstrução parcial / Scoped reconstruction
+# pm_debug · Candidato offline / Offline candidate
 
 ## Português
 
-**24/37 símbolos de função com implementação parcial compilada.** O objeto contém auxiliares de contagem, consulta de UID, leitura de cabeçalho de pacote, parâmetros, suspensão, consultas de modem e encaminhamento de filtros. Dez funções coincidem em bytes brutos antes das relocações. O objeto foi compilado duas vezes com o mesmo SHA-256.
+O código local implementa os 37 símbolos de função identificados no módulo original. O Kbuild vinculou um `pm_debug.ko` candidato sem assinatura. O código inclui os filtros IPv4 e IPv6, a coleta SMEM, os cálculos de retomada, os parâmetros e o ciclo de vida do módulo.
 
-A emulação ARM64 passou em 4.508 casos selecionados. Os serviços de tempo, socket, cópia de pacote, registro, IMEM e chamadas de outras rotinas foram simulados. O teste de contagem de pacotes é sequencial e não comprova comportamento concorrente. As funções de encaminhamento usam filtros simulados.
+As comparações locais registraram 14/37 nomes com bytes brutos idênticos antes das relocações, 28/28 CRCs de importação, 2/2 CRCs de exportação, 15/15 parâmetros e 23/23 entradas KCFI verificadas. A emulação ARM64 passou em 18.382 cenários com serviços do kernel simulados. Duas compilações em diretórios distintos produziram o mesmo SHA-256.
 
-Ainda faltam os filtros IPv4 e IPv6, a coleta e o cálculo de estatísticas SMEM, o controle de registro de hooks, o parâmetro de tempo de tela, a inicialização de subsistemas e a entrada e saída do módulo. As rotinas externas usadas pelo objeto continuam sem implementação neste escopo. Nenhum módulo carregável foi produzido. Não há validação de ABI completa ou de hardware.
+O nome de versão do kernel foi configurado em uma saída isolada para coincidir com o `vermagic` original. Os CRCs de importação vieram da tabela diagnóstica e foram conferidos contra o módulo original. A associação de `qcom_smem_get` ao provedor `smem` foi inferida da dependência original e ainda requer conferência com o binário do provedor. O BTF foi omitido pelo Kbuild devido à ausência de `vmlinux`. O compilador local também difere daquele usado no kernel original.
+
+O candidato permanece em revisão de ABI. A emulação usa estados selecionados e chamadas simuladas. Concorrência, integração com o kernel, assinatura e comportamento no hardware continuam sem validação. Nenhum módulo foi assinado, instalado ou carregado. O smartphone não foi acessado.
 
 ## English
 
-**24/37 function symbols have scoped compiled implementations.** The object covers counter helpers, UID lookup, packet header access, parameters, suspend handling, modem queries and filter forwarding. Ten functions match raw bytes before relocations. Two clean builds produced the same object SHA-256.
+The local source implements the 37 function symbols identified in the original module. Kbuild linked an unsigned `pm_debug.ko` candidate. The source covers IPv4 and IPv6 filtering, SMEM collection, resume calculations, parameters and the module lifecycle.
 
-ARM64 emulation passed 4,508 selected cases. Time, socket, packet copy, logging, IMEM and calls to other routines were mocked. Packet rate tests are sequential and do not establish concurrent behavior. Forwarding functions use mocked filters.
+Local comparisons recorded 14/37 names with identical raw bytes before relocation, 28/28 import CRCs, 2/2 export CRCs, 15/15 parameters and 23/23 checked KCFI entry points. ARM64 emulation passed 18,382 scenarios with mocked kernel services. Two builds in separate directories produced the same SHA-256.
 
-IPv4 and IPv6 filters, SMEM statistics collection and calculation, hook registration, the screen-time parameter, subsystem initialization and module entry and exit remain pending. External routines used by the object remain unimplemented in this scope. No loadable module was produced. Full ABI and hardware validation remain pending.
+The kernel release string was configured in an isolated build output to match the original `vermagic`. Import CRCs came from the diagnostic table and were checked against the original module. Ownership of `qcom_smem_get` by `smem` was inferred from the original dependency and still needs verification against the provider binary. Kbuild skipped BTF because `vmlinux` was unavailable. The local compiler also differs from the original kernel compiler.
+
+The candidate remains under ABI review. Emulation covers selected states and mocked calls. Concurrency, kernel integration, signing and hardware behavior remain unverified. No module was signed, installed or loaded. The smartphone was not accessed.
 
 ## Evidências / Evidence
 
-[Fontes / Sources](../references/nx809j-pm-debug/SOURCE.md) · [Código / Code](../drivers/pm_debug/scoped/) · [Funções / Functions](../validation/pm-debug-offline-functions.json) · [Emulação / Emulation](../validation/pm-debug-offline-emulation.json) · [Reprodução / Reproducibility](../validation/pm-debug-reproducibility.json)
+[Fontes](../references/nx809j-pm-debug/SOURCE.md) · [Código](../drivers/pm_debug/) · [Funções](../validation/pm-debug-offline-functions.json) · [Emulação](../validation/pm-debug-offline-emulation.json) · [CRCs](../validation/pm-debug-offline-versions.json) · [Parâmetros](../validation/pm-debug-offline-params.json) · [KCFI](../validation/pm-debug-offline-kcfi.json) · [Metadados](../validation/pm-debug-offline-metadata.json) · [Reprodução](../validation/pm-debug-reproducibility.json)
 
-Execute [build_pm_debug_scoped.sh](../tools/build_pm_debug_scoped.sh) com `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK` e `OUT` definidos. Use uma saída nova, LLVM Android no `PATH` e Python com pyelftools e Unicorn. O script compila somente um objeto e executa comparações locais. O smartphone não foi acessado. / Set those variables, use a new output directory, Android LLVM on `PATH`, and Python with pyelftools and Unicorn. The script builds only an object and runs local comparisons. The phone was not accessed.
+## Reprodução / Reproduction
+
+Execute [build_pm_debug_module.sh](../tools/build_pm_debug_module.sh) com `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK`, `SYMVERS` e `OUT` definidos. Use uma saída nova sem espaços, LLVM Android no `PATH` e Python com pyelftools e Unicorn. `TEST_PYTHON` seleciona o interpretador. `SMEM` permite conferir o CRC diretamente quando o módulo provedor estiver disponível.
+
+O `KERNEL_OUT` usado foi uma cópia isolada dos cabeçalhos preparados, com `CONFIG_LOCALVERSION_AUTO` desativado e `CONFIG_LOCALVERSION="-maybe-dirty-4k"`. A tabela `SYMVERS` foi a tabela diagnóstica local com CRCs extraídos dos módulos originais. O script compila e compara arquivos locais.
+
+Run the linked script with a fresh output directory and the variables above. The isolated kernel output used the matching release configuration. The diagnostic symbol table supplies CRCs extracted from original modules. The script builds and compares local files only.
