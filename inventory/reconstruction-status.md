@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:20:35+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:25:31+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 132 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 25 |
+| 🟡 Comparação offline aprovada / offline match | 131 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -170,7 +170,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `pmic-glink-debug.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `q6_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-dlkm-candidate.json) |
 | `q6_notifier_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6_notifier_dlkm-candidate.json) |
-| `q6_pdr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/q6-pdr-dlkm-candidate.json) |
+| `q6_pdr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qbt_handler.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qbt_handler-candidate.json) |
 | `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `qce50_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

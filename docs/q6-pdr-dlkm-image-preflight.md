@@ -1,10 +1,12 @@
 # q6_pdr_dlkm · Pré-verificação / Image preflight
 
+> [Ensaio posterior / Subsequent trial](q6-pdr-dlkm-device-trial.md) confirmou boot e identidade. / Boot and identity passed.
+
 [Português](#português) · [English](#english)
 
 ## Português
 
-**Imagem verificada localmente. O original permanece ativo.** O módulo registra e remove a consulta ao domínio de proteção de áudio do ADSP. As duas funções exportadas usam a infraestrutura PDR.
+**Estado na pré-verificação. Imagem verificada localmente.** O módulo registra e remove a consulta ao domínio de proteção de áudio do ADSP. As duas funções exportadas usam a infraestrutura PDR.
 
 A auditoria confirmou 4/4 funções, 5/5 entradas de versão e 2/2 exportações. Os testes simulados de IDs válidos e inválidos passaram. A assinatura PKCS#7 Coding-BR foi verificada localmente. O prefixo de release de `vermagic` difere do original.
 
@@ -18,7 +20,7 @@ A gravação de `vendor_dlkm_a` e `vbmeta_a` pelo TWRP e a reinicialização exi
 
 ## English
 
-**Local image verification passed. The original remains live.** The module registers and removes the ADSP audio protection-domain lookup. Its two exported functions use the PDR infrastructure.
+**Preflight state. Local image verification passed.** The module registers and removes the ADSP audio protection-domain lookup. Its two exported functions use the PDR infrastructure.
 
 The audit matched 4/4 functions, 5/5 version entries and 2/2 exports. Valid and invalid ID simulations passed. The local Coding-BR PKCS#7 signature was verified. The vermagic release prefix differs from stock.
 

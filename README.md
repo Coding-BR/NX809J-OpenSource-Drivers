@@ -128,13 +128,13 @@
 
 **Dois novos candidatos Qualcomm offline.** `qcrypto-msm_dlkm` e `qrng_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. O hardware permanece sem teste. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md) · [QRNG](docs/qrng-dlkm-reconstruction.md).
 
-**Três novos candidatos de áudio offline.** `snd_event_dlkm`, `q6_pdr_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
+**Dois candidatos de áudio offline.** `snd_event_dlkm` e `wcd939x_slave_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Eventos](docs/snd-event-dlkm-reconstruction.md) · [PDR](docs/q6-pdr-dlkm-reconstruction.md) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md) · [Índice de funções](references/nx809j-function-index/SOURCE.md).
 
 **Dois candidatos offline do fornecedor.** `sync_fence` e `sdca_registers_dlkm` passaram nas comparações selecionadas e na verificação de assinatura. Nenhum foi instalado. [Sync](docs/sync-fence-reconstruction.md) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md) · [Pesquisa](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
-**Q6 PDR preparado.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md) passou na verificação local da imagem. O original segue ativo e a instalação aguarda autorização.
+**Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
 
@@ -400,13 +400,13 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Two new offline Qualcomm candidates.** `qcrypto-msm_dlkm` and `qrng_dlkm` passed selected comparisons and signature verification. Hardware remains untested. [QCrypto](docs/qcrypto-msm-dlkm-reconstruction.md#english) · [QRNG](docs/qrng-dlkm-reconstruction.md#english).
 
-**Three new offline audio candidates.** `snd_event_dlkm`, `q6_pdr_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
+**Two offline audio candidates.** `snd_event_dlkm` and `wcd939x_slave_dlkm` passed selected comparisons and signature verification. None was installed. [Events](docs/snd-event-dlkm-reconstruction.md#english) · [PDR](docs/q6-pdr-dlkm-reconstruction.md#english) · [WCD939x](docs/wcd939x-slave-dlkm-reconstruction.md#english) · [Function index](references/nx809j-function-index/SOURCE.md).
 
 **Two further offline vendor candidates.** `sync_fence` and `sdca_registers_dlkm` passed selected comparisons and signature verification. Neither was installed. [Sync](docs/sync-fence-reconstruction.md#english) · [SDCA](docs/sdca-registers-dlkm-reconstruction.md#english) · [SmartPA](docs/smartpa-stat-dlkm-reconstruction.md#english) · [Research](references/nx809j-vendor-build-review/SOURCE.md).
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 
-**Q6 PDR prepared.** [q6_pdr_dlkm](docs/q6-pdr-dlkm-image-preflight.md#english) passed local image verification. The original remains live and installation awaits authorization.
+**Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
 
