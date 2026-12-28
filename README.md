@@ -449,6 +449,8 @@
 
 **gh_rm_booster Coding-BR ativo.** [Boot e identidade conferidos](docs/gh-rm-booster-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**glink_pkt Coding-BR ativo.** [Boot e identidade conferidos](docs/glink-pkt-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -998,6 +1000,8 @@ python3 lab-app/client.py sample both --seconds 8
 **gh_irq_lend Coding-BR is live.** [Boot and identity verified](docs/gh-irq-lend-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **gh_rm_booster Coding-BR is live.** [Boot and identity verified](docs/gh-rm-booster-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**glink_pkt Coding-BR is live.** [Boot and identity verified](docs/glink-pkt-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

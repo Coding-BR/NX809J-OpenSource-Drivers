@@ -1,0 +1,74 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 30,
+  "candidate_imports": 98,
+  "candidate_sha256": "12fe2ccba028629876d01cd57cde3719021d4dc9e40992ae81a4e82de8c6effb",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".altinstructions": true,
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".data..percpu": true,
+    ".exit.data": true,
+    ".exit.text": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {
+    "qcom_ipc_logging": [
+      "ipc_log_context_create",
+      "ipc_log_string"
+    ]
+  },
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {
+    "qcom_glink": {
+      "sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+      "symbols": {
+        "qcom_glink_get_signals": "0xda0af3f4",
+        "qcom_glink_register_signals_cb": "0xec2f8f44",
+        "qcom_glink_rx_done": "0xb23bad39",
+        "qcom_glink_rx_done_supported": "0xa3b2a958",
+        "qcom_glink_set_signals": "0x2ea42dd5"
+      }
+    }
+  },
+  "signed": false,
+  "source_replacements": [],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/rpmsg/glink_pkt.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 0,
+  "stock_functions": 30,
+  "stock_imports": 98,
+  "stock_sha256": "5137bc11e9177c690ffdab74a2a3037a27292b136041f19c6fb475adda4457c5",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
