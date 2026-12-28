@@ -22,3 +22,9 @@ Arquivos obtidos do Linux v6.12, commit `adc218676eef25575469234709c2d87185ca223
 | [GPIO keys binding](https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/Documentation/devicetree/bindings/input/gpio-keys.yaml) | GPL-2.0-only | `4a0cfafc66eb6ff27616c3e24ee57e4cd10df1ca677c8e35b137db8fbd20a62e` |
 
 O binding genérico orienta a API e não documenta a propriedade Nubia `gpion`. / The generic binding informs API review and does not document the Nubia `gpion` property.
+
+## Revisão de logs / Log review
+
+A desmontagem do ELF original confirmou as mensagens de `GamekeyStatus` e dos auxiliares sysfs, incluindo a posição do log de escrita após validação do bitmap. A candidata tem SHA-256 `7f3c76f76ef6270175ef91770d6fd3fa29f83cf30c02f028c0d5c47051c7cc8f`. [Revisão atual](../../validation/gpio-keys-nubia-review-summary.json).
+
+Stock ELF disassembly confirmed the `GamekeyStatus` and sysfs helper messages, including the store log after bitmap validation. The current candidate hash is given above.

@@ -20,8 +20,30 @@ class KeysModule(Module):
         name = self.names[pc]
         a, b, c, d = (self.x(i) for i in range(4))
         result = 0
-        if name in ("_printk", "_dev_err", "mutex_lock", "mutex_unlock"):
+        if name == "_printk":
+            fmt = self.string(a)
+            if b"show GamekeyStatus" in fmt:
+                self.events.append((name, fmt.decode(), signed32(b)))
+            elif b"do not support store GamekeyStatus" in fmt:
+                self.events.append((name, fmt.decode()))
+            elif b"gpio_keys_attr_" in fmt:
+                self.events.append((name, fmt.decode(), signed32(b), signed32(c)))
+        elif name in ("_dev_err", "mutex_lock", "mutex_unlock"):
             pass
+        elif name == "bitmap_zalloc":
+            self.events.append((name, a & 0xffffffff))
+            result = MEM + 0x9000 if getattr(self, "bitmap_mode", None) else 0
+            if result:
+                self.put(result, bytes(0x100))
+        elif name == "bitmap_parselist":
+            self.events.append((name, c & 0xffffffff))
+            if self.bitmap_mode == "parse_error":
+                result = -22
+            elif self.bitmap_mode != "empty":
+                bit = 42 if self.bitmap_mode == "unsupported" else 15
+                self.u64(b + (bit // 64) * 8, 1 << (bit % 64))
+        elif name == "bitmap_free":
+            self.events.append((name,))
         elif name == "_raw_spin_lock_irqsave":
             result = 0
         elif name == "_raw_spin_unlock_irqrestore":
@@ -102,6 +124,26 @@ class KeysModule(Module):
         written = self.invoke("gpio_keys_store_GamekeyStatus", MEM + 0x1000, 0, 0, 19)
         return n, text, written, self.events[:]
 
+    def attribute_allocation_failure(self, case, typ, show, only_disabled):
+        self.setup(**case)
+        self.bitmap_mode = None
+        if show:
+            result = self.invoke("gpio_keys_attr_show_helper", MEM + 0x2000,
+                                 MEM + 0x6000, typ, only_disabled)
+        else:
+            result = self.invoke("gpio_keys_attr_store_helper", MEM + 0x2000,
+                                 MEM + 0x6000, typ)
+        return signed32(result), self.events[:]
+
+    def attribute_store(self, case, typ, mode):
+        self.setup(**case)
+        self.bitmap_mode = mode
+        offset = 0x30 if typ == 1 else 0xc8
+        self.u64(MEM + 0x5000 + offset, 1 << 15)
+        result = self.invoke("gpio_keys_attr_store_helper", MEM + 0x2000, MEM + 0x6000, typ)
+        self.bitmap_mode = None
+        return signed32(result), self.events[:]
+
     def irq(self, case, wakeup, suspended, pressed, delay, gpio):
         self.setup(**case)
         bdata = MEM + 0x2048
@@ -162,10 +204,26 @@ def main():
                       delay=delay, gpio=gpio)
         compare({**case, **params}, stock.irq(case, **params), candidate.irq(case, **params))
         irqs += 1
-    cases = reports + statuses + irqs
+    attributes = 0
+    for typ, show, only_disabled in product((1, 5), (False, True), (False, True)):
+        case = dict(code=15, typ=typ, secondary=True, logical=1,
+                    primary=0, other=1, state=0)
+        compare(dict(attribute_type=typ, show=show, only_disabled=only_disabled),
+                stock.attribute_allocation_failure(case, typ, show, only_disabled),
+                candidate.attribute_allocation_failure(case, typ, show, only_disabled))
+        attributes += 1
+    stores = 0
+    for typ, mode in product((1, 5), ("parse_error", "empty", "unsupported", "valid")):
+        case = dict(code=15, typ=typ, secondary=False, logical=1,
+                    primary=0, other=1, state=0)
+        compare(dict(attribute_type=typ, mode=mode), stock.attribute_store(case, typ, mode),
+                candidate.attribute_store(case, typ, mode))
+        stores += 1
+    cases = reports + statuses + irqs + attributes + stores
     print(json.dumps(dict(stock_sha256=hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
-                          report_cases=reports, status_cases=statuses, irq_cases=irqs, cases=cases,
+                          report_cases=reports, status_cases=statuses, irq_cases=irqs,
+                          attribute_allocation_failure_cases=attributes, attribute_store_cases=stores, cases=cases,
                           mismatch_count=mismatches, examples=examples,
                           limitations=["GPIO and input services are mocked",
                                        "Probe, concurrency, IRQ delivery and hardware are untested"]),

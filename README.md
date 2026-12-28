@@ -22,9 +22,9 @@
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
-**zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
+**zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 4.441 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 
-**gpio_keys_nubia parcial.** [4.224 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
+**gpio_keys_nubia parcial.** [4.240 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs de importação. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
 
 **AWP1921 parcial.** [1.064 cenários simulados](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Dez diferenças de segurança foram registradas. Nada foi instalado. / Partial, with ten documented safety differences.
 
@@ -1310,7 +1310,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
 
-**zte_reboot_ext parcial / partial.** 11/14 funções / functions, 32/32 CRCs, 3.673 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
+**zte_reboot_ext parcial / partial.** 11/14 funções / functions, 32/32 CRCs, 4.441 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
 
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
 

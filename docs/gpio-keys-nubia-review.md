@@ -1,24 +1,24 @@
-# gpio_keys_nubia · Reconstrução parcial / Partial reconstruction
+# gpio_keys_nubia · Revisão parcial / Partial review
 
 ## Português
 
-A candidata recupera o fluxo de entrada por GPIO e IRQ, a leitura dos sinais pareados, o botão de jogo e os atributos sysfs. A base é o driver Linux v5.10, adaptado com comportamento inferido do ELF original.
+**Parcial, sem instalação.** A candidata usa o driver Linux v5.10 como base e lógica Nubia inferida do ELF. A revisão recuperou mensagens de `GamekeyStatus` e dos auxiliares sysfs. A mensagem de escrita ocorre após a validação do bitmap, conforme a desmontagem.
 
-Os 63 CRCs de importação compartilhados e 21/21 etiquetas KCFI comparadas coincidem. O original também importa `_printk`. Dez de 24 funções coincidem em bytes brutos. As seções de execução normalizadas diferem e o `vermagic` da candidata difere do original.
+Na configuração isolada, 64/64 CRCs de importação, 21/21 etiquetas KCFI e os campos de nome, licença, dependências, aliases e vermagic coincidem. Nove de 24 funções coincidem em bytes brutos. As seções normalizadas ainda diferem e outros caminhos de log permanecem incompletos.
 
-A emulação ARM64 comparou 2.112 cenários de eventos, estado e interrupções, além de 2.112 cenários de inicialização com árvores de dispositivos e falhas simuladas. Nenhuma diferença apareceu nos campos observados. Os serviços do kernel e os GPIOs foram simulados. Dados de plataforma, concorrência, entrega real de IRQs e hardware permanecem sem validação. Nada foi assinado ou instalado.
+Passaram 2.128 cenários ARM64 de eventos, estado, IRQ e atributos, e 2.112 de inicialização. Os testes adicionais cobrem a ordem dos logs e falhas de alocação e análise de bitmap. Duas compilações limpas geraram o mesmo binário sem assinatura. Os serviços do kernel foram simulados. Dados de plataforma, concorrência, carregamento e hardware permanecem sem teste. BTF foi omitido por falta de vmlinux. Os CRCs vieram do conjunto de diagnóstico.
 
 ## English
 
-The candidate covers GPIO and IRQ input, paired signal handling, the game button and sysfs attributes. It uses Linux v5.10 as a base with behavior inferred from the stock ELF.
+**Partial, not installed.** The candidate uses Linux v5.10 and Nubia behavior inferred from the ELF. The review restored `GamekeyStatus` and sysfs helper messages. The store message follows bitmap validation, as observed in disassembly.
 
-The 63 shared import CRCs and 21/21 compared KCFI tags match. Stock also imports `_printk`. Ten of 24 functions match in raw bytes. Normalized runtime sections differ and the candidate vermagic differs from stock.
+In the isolated configuration, 64/64 import CRCs, 21/21 KCFI tags and name, license, dependencies, aliases and vermagic match. Nine of 24 functions match in raw bytes. Normalized sections still differ and other log paths remain incomplete.
 
-ARM64 emulation compared 2,112 event, state and interrupt scenarios and 2,112 probe scenarios with mocked device trees and failures. No differences appeared in the observed fields. Kernel services and GPIOs were mocked. Platform data, concurrency, actual IRQ delivery and hardware remain unverified. Nothing was signed or installed.
+2,128 ARM64 event, state, IRQ and attribute scenarios and 2,112 probe scenarios passed. Additional tests cover log order and allocation and bitmap parsing failures. Two clean builds produced the same unsigned binary. Kernel services were mocked. Platform data, concurrency, loading and hardware remain untested. BTF was skipped without vmlinux. CRCs came from the diagnostic set.
 
 ## Evidências / Evidence
 
-[Fontes / Sources](../references/nx809j-gpio-keys-nubia/SOURCE.md) · [Resumo / Summary](../validation/gpio-keys-nubia-trial.json) · [Ghidra](../validation/gpio-keys-nubia-ghidra-review.json) · [Eventos / Events](../validation/gpio-keys-nubia-offline-emulation.json) · [Inicialização / Probe](../validation/gpio-keys-nubia-offline-probe.json) · [CRCs](../validation/gpio-keys-nubia-offline-versions.json) · [KCFI](../validation/gpio-keys-nubia-offline-kcfi.json) · [Funções / Functions](../validation/gpio-keys-nubia-offline-functions.json) · [Runtime](../validation/gpio-keys-nubia-offline-runtime.json)
+[Resumo](../validation/gpio-keys-nubia-review-summary.json) · [CRCs](../validation/gpio-keys-nubia-review-versions.json) · [KCFI](../validation/gpio-keys-nubia-review-kcfi.json) · [Metadados](../validation/gpio-keys-nubia-review-metadata.json) · [Funções](../validation/gpio-keys-nubia-review-functions.json) · [Runtime](../validation/gpio-keys-nubia-review-runtime.json) · [Eventos](../validation/gpio-keys-nubia-review-emulation.json) · [Probe](../validation/gpio-keys-nubia-review-probe.json) · [Fontes](../references/nx809j-gpio-keys-nubia/SOURCE.md)
 
 ## Reproduzir / Reproduce
 
@@ -28,4 +28,4 @@ STOCK=/path/gpio_keys_nubia.ko OUT=/tmp/new-gpio-keys-review \
 TEST_PYTHON=/path/venv/bin/python bash tools/build_gpio_keys_nubia_review.sh
 ~~~
 
-Use o Clang Android do projeto, Python com pyelftools e Unicorn, e um diretório de saída novo. / Use the project's Android Clang, Python with pyelftools and Unicorn, and a new output directory. O script não acessa o aparelho. / The script does not access the device.
+Use o Clang Android do projeto e Python com pyelftools e Unicorn. / Use the project's Android Clang and Python with pyelftools and Unicorn. O script não acessa o aparelho. / The script does not access the device.

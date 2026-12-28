@@ -205,6 +205,7 @@ static ssize_t gpio_keys_attr_show_helper(struct gpio_keys_drvdata *ddata,
 	ssize_t ret;
 	int i;
 
+	printk(KERN_ERR "[gpio-keys_nubia] gpio_keys_attr_show_helper, n_events:%d, type:%d", n_events, type);
 	bits = bitmap_zalloc(n_events, GFP_KERNEL);
 	if (!bits)
 		return -ENOMEM;
@@ -268,6 +269,7 @@ static ssize_t gpio_keys_attr_store_helper(struct gpio_keys_drvdata *ddata,
 			goto out;
 		}
 	}
+	printk(KERN_ERR "[gpio-keys_nubia] gpio_keys_attr_store_helper, n_events:%d, type:%d", n_events, type);
 
 	for (i = 0; i < ddata->pdata->nbuttons; i++) {
 		struct gpio_button_data *bdata = &ddata->data[i];
@@ -379,12 +381,14 @@ static ssize_t gpio_keys_show_GamekeyStatus(struct device *dev,
 			break;
 		}
 	}
+	printk(KERN_ERR "[gpio-keys_nubia] show GamekeyStatus, state:%d", state);
 	return snprintf(buf, 4, "%d\n", state);
 }
 
 static ssize_t gpio_keys_store_GamekeyStatus(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
+	printk(KERN_ERR "[gpio-keys_nubia] do not support store GamekeyStatus");
 	return count;
 }
 static DEVICE_ATTR(GamekeyStatus, 0644, gpio_keys_show_GamekeyStatus,
