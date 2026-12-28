@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 147 |
+| 🟡 Comparação offline aprovada / offline match | 148 |
 | 🟠 ABI pendente / ABI review | 51 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 10 |
+| 🟠 Build exploratório divergente / exploratory build differs | 9 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 18 |
@@ -160,7 +160,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-qcom-emu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-emu-candidate.json) |
 | `phy-qcom-eusb2-repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-eusb2-repeater-candidate.json) |
 | `phy-qcom-m31-eusb2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-m31-eusb2-candidate.json) |
-| `phy-qcom-qmp-combo.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/phy-qcom-qmp-combo-trial.json) |
+| `phy-qcom-qmp-combo.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-qmp-combo-candidate.json) |
 | `pinctrl-spmi-gpio.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-gpio-candidate.json) |
 | `pinctrl-spmi-mpp.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-mpp-candidate.json) |
 | `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |
