@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:16:34+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:22:15+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 40 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 262 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 41 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 261 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -298,7 +298,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:16:34+00:00` · Kernel `6.12.23-android
 | [rmnet_perf_tether](../drivers/rmnet_perf_tether/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf_tether-device-trial.md) |
 | [rmnet_sch](../drivers/rmnet_sch/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_sch-device-trial.md) |
 | `rmnet_shs` | 🔵 Original · ativo / live | — |
-| `rmnet_wlan` | 🔵 Original · ativo / live | — |
+| [rmnet_wlan](../docs/rmnet-wlan-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_wlan-device-trial.md) |
 | `rproc_qcom_common` | 🔵 Original · ativo / live | — |
 | [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
 | `simple_amp_dlkm` | 🔵 Original · ativo / live | — |

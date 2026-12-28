@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "0272ff98a8659c25c04a3e70b029b2d8e35bcd37",
   "candidate_functions": 69,
-  "candidate_payload_sha256": "ae1d1ddde0cafe15cc7f9ed4ab3fe844ac31cf3e2bd51c9f112ebd4669a7fa09",
-  "candidate_signed_sha256": "9166b64084f7ed3ca9cd937b9fd42a4ad8d5d15df8eda635a142fa8b0bcf1cc9",
+  "candidate_payload_sha256": "93f1cd202dac2d9d6ca6291a5372c8aaf798c3721890488c4df4584affac7204",
+  "candidate_signed_sha256": "6c7cadb9e9780d0aab2bf93d5b00fe6de70bba45e3720bfda40d7caa8047435a",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-rmnet_wlan-review",
   "candidate_versions": {
@@ -160,6 +160,12 @@
     "skb_header_pointer"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "rmnet_wlan-unstripped-candidate.json",
+    "original_signed_sha256": "9166b64084f7ed3ca9cd937b9fd42a4ad8d5d15df8eda635a142fa8b0bcf1cc9",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "5592cdea09ad2c15c8002a604370ad91b6d0e3f2",
