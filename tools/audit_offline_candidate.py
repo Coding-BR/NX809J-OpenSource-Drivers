@@ -175,6 +175,7 @@ def main():
         "PASS: 15 simulated QCE capability checks",
         "PASS: 22 simulated QCE device validation checks",
         "PASS: 8 simulated TZ log delimiter checks",
+        "PASS: 10 simulated SMMU proxy message checks",
     )
     stock_magic = run("modinfo", "-F", "vermagic", str(a.stock))
     candidate_magic = run("modinfo", "-F", "vermagic", str(a.candidate))

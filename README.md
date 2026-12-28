@@ -624,3 +624,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **QCE device / Dispositivo QCE.** `qcedev-mod_dlkm`: 46/46 funções / functions, 91/91 CRCs. A ABI de memória permanece em revisão / Memory ABI review remains open. [Auditoria / Audit](docs/qcedev-mod-dlkm-reconstruction.md).
 
 **TZ log offline / Log TZ.** `tz_log_dlkm`: 19/19 funções / functions, 51/51 CRCs. O provedor SCM segue em revisão / SCM provider review remains open. [Auditoria / Audit](docs/tz-log-dlkm-reconstruction.md).
+
+**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs. Provedores pendentes / Provider review pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).

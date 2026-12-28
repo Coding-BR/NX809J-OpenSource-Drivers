@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 135 |
-| 🟠 ABI pendente / ABI review | 24 |
+| 🟠 ABI pendente / ABI review | 25 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
-| 🔴 Build exploratório falhou / exploratory build failed | 32 |
+| 🔴 Build exploratório falhou / exploratory build failed | 31 |
 | 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -259,7 +259,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `smartpa_stat_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `smcinvoke_dlkm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `smem-mailbox.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smem-mailbox-candidate.json) |
-| `smmu_proxy_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `smmu_proxy_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smmu-proxy-dlkm-candidate.json) |
 | `smp2p.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/smp2p-candidate.json) |
 | `smp2p_sleepstate.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smp2p-sleepstate-candidate.json) |
 | `snd-usb-audio-qmi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
