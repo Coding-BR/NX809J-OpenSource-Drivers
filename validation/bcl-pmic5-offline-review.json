@@ -1,0 +1,29 @@
+{
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_sha256": "926cf2ea80e5461589407b719b5b02acf2cba6532a6fef8655f845220d69642e",
+  "candidate_sha256": "71e2ad0220b8f773d240f1160d9bafd5737cc6bd9aa1b436a36b6147049e1eb9",
+  "source_sha256": "64bcbd93764226849f2d2dc6e5e85be6a68c7013935135fd1526c2d9bfdd5011",
+  "clean_build_sha256": [
+    "71e2ad0220b8f773d240f1160d9bafd5737cc6bd9aa1b436a36b6147049e1eb9",
+    "71e2ad0220b8f773d240f1160d9bafd5737cc6bd9aa1b436a36b6147049e1eb9",
+    "71e2ad0220b8f773d240f1160d9bafd5737cc6bd9aa1b436a36b6147049e1eb9"
+  ],
+  "raw_function_matches": 20,
+  "stock_functions": 20,
+  "import_crc_matches": 39,
+  "stock_imports": 39,
+  "normalized_runtime_match": true,
+  "arm64_cases": 3136,
+  "unexpected_emulation_differences": 0,
+  "signed": false,
+  "installed": false,
+  "hardware_validated": false,
+  "limitations": [
+    "Regmap, IRQ, thermal, logging and locks are mocked",
+    "Nested current and voltage sensors are absent in IRQ scenarios",
+    "No probe, concurrent IRQ, physical PMIC or hardware validation",
+    "IPC logging provider ownership observed; provider binary and live CRCs unavailable",
+    "BTF unavailable without vmlinux",
+    "Build directory lacks Module.symvers; import CRCs supplied by diagnostic symvers"
+  ]
+}

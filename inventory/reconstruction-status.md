@@ -29,8 +29,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `aw882xx_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `aw9620x.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `awp1921.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/awp1921-trial.json) |
-| `bam_dma.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bam_dma-candidate.json) |
-| `bcl_pmic5.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bcl-pmic5-candidate.json) |
+| `bam_dma.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bam-dma-offline-review.json) |
+| `bcl_pmic5.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bcl-pmic5-offline-review.json) |
 | `bcl_soc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `boot_stats.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `bt_fm_swr.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

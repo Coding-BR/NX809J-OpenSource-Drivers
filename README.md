@@ -1420,7 +1420,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **gh_panic_notifier offline.** 15/15 funções / functions, 58/58 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/gh-panic-notifier-reconstruction.md).
 
-**BCL PMIC5 offline.** bcl_pmic5: 20/20 funções / functions, 39/39 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
+**BCL PMIC5 offline.** 20/20 funções / functions, 39/39 CRCs e 3.136 casos ARM64 / ARM64 cases. ABI e hardware em revisão / ABI and hardware under review. [Auditoria / Audit](docs/bcl-pmic5-reconstruction.md).
 
 **Governador LPM offline / LPM governor offline.** qcom_lpm: 86/86 funções / functions, 73/73 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-lpm-reconstruction.md).
 

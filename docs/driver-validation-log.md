@@ -185,7 +185,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `cpucp_log` | 🟠 Offline, 34/34 funções, 60/60 CRCs / ABI review | [Fontes / Sources](../references/nx809j-cpucp-log/SOURCE.md) · [Código / Code](../drivers/cpucp_log/) | [Auditoria / Audit](cpucp-log-reconstruction.md) |
 | `dmesg_dumper` | 🟠 Offline, 18/18 funções, 63/63 CRCs / ABI review | [Fontes / Sources](../references/nx809j-dmesg-dumper/SOURCE.md) · [Código / Code](../drivers/dmesg_dumper/) | [Auditoria / Audit](dmesg-dumper-reconstruction.md) |
 | `gh_panic_notifier` | 🟠 Offline, 15/15 funções, 58/58 CRCs / ABI review | [Fontes / Sources](../references/nx809j-gh-panic-notifier/SOURCE.md) · [Código / Code](../drivers/gh_panic_notifier/) | [Auditoria / Audit](gh-panic-notifier-reconstruction.md) |
-| `bcl_pmic5` | 🟠 Offline, 20/20 funções, 39/39 CRCs / ABI review | [Fontes / Sources](../references/nx809j-bcl-pmic5/SOURCE.md) · [Código / Code](../drivers/bcl_pmic5/) | [Auditoria / Audit](bcl-pmic5-reconstruction.md) |
+| `bcl_pmic5` | 🟠 Offline, 20/20 funções, 39/39 CRCs, 3.136 casos ARM64 / ARM64 cases, ABI review | [Fontes / Sources](../references/nx809j-bcl-pmic5/SOURCE.md) · [Código / Code](../drivers/bcl_pmic5/) | [Auditoria / Audit](bcl-pmic5-reconstruction.md) |
 
 | `qcom_lpm` | 🟠 Offline, 86/86 funções / functions, 73/73 CRCs, 0 exportações / exports, ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Auditoria / Audit](qcom-lpm-reconstruction.md) |
 
