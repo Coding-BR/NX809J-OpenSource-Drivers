@@ -229,6 +229,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) |
 
+| `bwmon` | 🟠 Offline, 85/85 funções / functions, 65/65 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Auditoria / Audit](bwmon-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

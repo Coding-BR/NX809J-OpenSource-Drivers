@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
 | 🟡 Comparação offline aprovada / offline match | 65 |
-| 🟠 ABI pendente / ABI review | 56 |
+| 🟠 ABI pendente / ABI review | 57 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
-| 🔴 Build exploratório falhou / exploratory build failed | 19 |
+| 🔴 Build exploratório falhou / exploratory build failed | 18 |
 | 🔎 Pista de fonte / source lead | 31 |
 | ⚪ Sem pista neste índice / no lead in this index | 15 |
 
@@ -37,7 +37,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `btfm_slim_codec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btfm-slim-codec-candidate.json) |
 | `btfmcodec.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `btpower.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/btpower-candidate.json) |
-| `bwmon.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `bwmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/bwmon-candidate.json) |
 | `camera.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cdsprm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cfg80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

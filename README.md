@@ -1070,3 +1070,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **qti_pmic_glink offline.** 15/15 funções / functions, 61/61 CRCs. Comparação parcial offline com CRC de exportação divergente. [Auditoria / Audit](docs/qti-pmic-glink-reconstruction.md).
 
 **qcom_spss offline.** 23/23 funções / functions, 74/74 CRCs, 2/2 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spss-reconstruction.md).
+
+**bwmon offline.** 85/85 funções / functions, 65/65 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/bwmon-reconstruction.md).
