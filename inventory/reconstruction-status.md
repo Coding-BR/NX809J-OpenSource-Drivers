@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 135 |
+| 🟡 Comparação offline aprovada / offline match | 136 |
 | 🟠 ABI pendente / ABI review | 25 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 22 |
+| 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 31 |
 | 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
@@ -203,7 +203,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_smd.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-smd-candidate.json) |
 | `qcom_spss.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `qcom_stats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `qcom_sysmon.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `qcom_sysmon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-sysmon-candidate.json) |
 | `qcom_va_minidump.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-va-minidump-candidate.json) |
 | `qcom_voltage_adj.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-voltage-adj-candidate.json) |
 | `qcrypto-msm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcrypto-msm-dlkm-candidate.json) |

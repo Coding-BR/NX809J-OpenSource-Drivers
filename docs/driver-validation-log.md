@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qcom_sysmon` | 🟡 Offline, 21/21 funções, 50/50 CRCs, 4/4 exportações / exports | [Fontes](../references/nx809j-qcom-sysmon/SOURCE.md) · [Código](../drivers/qcom_sysmon/) | [Auditoria](qcom-sysmon-reconstruction.md) · [Provedores](../validation/qcom-sysmon-provider-abi.json) |
 | `eud` | 🟠 ABI pendente, 27/27 funções, 60/60 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/eud/) | [Auditoria](../validation/eud-candidate.json) |
 | `lt9611uxc` | 🟡 Offline, 39/39 funções, 97/97 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/lt9611uxc/) | [Auditoria](../validation/lt9611uxc-candidate.json) |
 | `spmi-pmic-arb-debug` | 🟡 Offline, 9/9 funções, 33/33 CRCs | [Fontes](../references/nx809j-display-debug/SOURCE.md) · [Código](../drivers/spmi_pmic_arb_debug/) | [Auditoria](../validation/spmi-pmic-arb-debug-candidate.json) |
