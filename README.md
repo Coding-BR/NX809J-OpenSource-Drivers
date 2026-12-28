@@ -252,6 +252,8 @@
 
 **qti-ocp-notifier Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-ocp-notifier-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**qti_devfreq_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-devfreq-cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -641,6 +643,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qti-glink-adc Coding-BR is live.** [Boot and identity verified](docs/qti-glink-adc-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **qti-ocp-notifier Coding-BR is live.** [Boot and identity verified](docs/qti-ocp-notifier-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**qti_devfreq_cdev Coding-BR is live.** [Boot and identity verified](docs/qti-devfreq-cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
