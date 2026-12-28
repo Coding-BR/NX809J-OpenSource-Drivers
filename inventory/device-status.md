@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:17:42+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:19:54+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 165 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 137 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 166 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 136 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -191,7 +191,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:17:42+00:00` · Kernel `6.12.23-android
 | `msm_hw_fence` | 🔵 Original · ativo / live | — |
 | `msm_kgsl` | 🔵 Original · ativo / live | — |
 | `msm_memshare` | 🔵 Original · ativo / live | — |
-| `msm_performance` | 🔵 Original · ativo / live | — |
+| [msm_performance](../docs/msm-performance-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-performance-device-trial.md) |
 | [msm_sharedmem](../docs/msm-sharedmem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm_sharedmem-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
 | `msm_show_resume_irq` | 🔵 Original · ativo / live | — |

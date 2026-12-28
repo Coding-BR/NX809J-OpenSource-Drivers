@@ -1,0 +1,64 @@
+{
+  "allocation_tags": {
+    "line_differences": [],
+    "match": true
+  },
+  "candidate_functions": 23,
+  "candidate_imports": 53,
+  "candidate_sha256": "071d96d513dd814745305cc21de6f274351e9c1fb1d5a57de0e90488dbd69856",
+  "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+  "checks": {
+    "allocation_tags": true,
+    "contents": true,
+    "export_sections": true,
+    "exports": true,
+    "functions": true,
+    "imports": true,
+    "metadata": true,
+    "providers": true,
+    "relocations": true,
+    "vermagic_suffix": true
+  },
+  "content_sections": {
+    ".altinstructions": true,
+    ".bss": true,
+    ".codetag.alloc_tags": true,
+    ".data": true,
+    ".data..percpu": true,
+    ".gnu.linkonce.this_module": true,
+    ".init.data": true,
+    ".init.eh_frame": true,
+    ".init.text": true,
+    ".rodata.str1.1": true,
+    ".text": true,
+    "__jump_table": true
+  },
+  "device_access": false,
+  "hardware_tested": false,
+  "inferred_providers": {
+    "qcom-pmu-lib": [
+      "qcom_pmu_event_supported",
+      "qcom_pmu_read"
+    ],
+    "sched-walt": [
+      "core_ctl_notifier_register",
+      "core_ctl_notifier_unregister"
+    ]
+  },
+  "kernel_acceptance_tested": false,
+  "metadata": {
+    "alias": true,
+    "depends": true,
+    "license": true
+  },
+  "providers": {},
+  "signed": false,
+  "source_replacements": [],
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/msm_performance.c",
+  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "stock_exports": 1,
+  "stock_functions": 23,
+  "stock_imports": 53,
+  "stock_sha256": "968577c9823fb79c354c0dab26dd3bce21121f79b7dadb5fe3f723d63af7005c",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

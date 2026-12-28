@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:17:42+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:19:54+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 165 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 166 |
 | 🟡 Comparação offline aprovada / offline match | 31 |
-| 🟠 ABI pendente / ABI review | 59 |
+| 🟠 ABI pendente / ABI review | 58 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
@@ -141,7 +141,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_hw_fence.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-hw-fence-offline-review.json) |
 | `msm_kgsl.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_memshare.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-memshare-candidate.json) |
-| `msm_performance.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-performance-candidate.json) |
+| `msm_performance.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_sharedmem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_show_epoch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_show_resume_irq.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/msm-show-resume-irq-trial.json) |

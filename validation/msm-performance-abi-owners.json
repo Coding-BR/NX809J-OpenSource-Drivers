@@ -1,0 +1,220 @@
+{
+  "identity_observed_utc": "2026-12-28T03:13:57.827105+00:00",
+  "note": "Export ownership observed in live kernel. Stock import CRCs compared with candidate. Physical behavior remains untested.",
+  "observed_utc": "2026-12-28T03:07:10.105698+00:00",
+  "stock_identity": {
+    "build_id": "9d578aca5a736ee42f95f296b6d5de4650d888ef",
+    "sha256": "968577c9823fb79c354c0dab26dd3bce21121f79b7dadb5fe3f723d63af7005c",
+    "state": "live"
+  },
+  "stock_imports_and_live_exports": {
+    "__cpu_online_mask": {
+      "owner": "vmlinux",
+      "stock_crc": "0x4e994f70"
+    },
+    "__cpu_possible_mask": {
+      "owner": "vmlinux",
+      "stock_crc": "0x4e994f70"
+    },
+    "__cpu_present_mask": {
+      "owner": "vmlinux",
+      "stock_crc": "0x4e994f70"
+    },
+    "__cpuhp_setup_state_cpuslocked": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd96d6f98"
+    },
+    "__kmalloc_cache_noprof": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6cc46e45"
+    },
+    "__kmalloc_noprof": {
+      "owner": "vmlinux",
+      "stock_crc": "0x27865ec7"
+    },
+    "__per_cpu_offset": {
+      "owner": "vmlinux",
+      "stock_crc": "0x0de4cab5"
+    },
+    "__stack_chk_fail": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "_printk": {
+      "owner": "vmlinux",
+      "stock_crc": "0x16b5b21d"
+    },
+    "_raw_spin_lock_irqsave": {
+      "owner": "vmlinux",
+      "stock_crc": "0xaa615763"
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "owner": "vmlinux",
+      "stock_crc": "0x582af1c8"
+    },
+    "alt_cb_patch_nops": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb8c8345a"
+    },
+    "complete": {
+      "owner": "vmlinux",
+      "stock_crc": "0x7da92691"
+    },
+    "core_ctl_notifier_register": {
+      "owner": "sched_walt",
+      "stock_crc": "0xdd98a2ad"
+    },
+    "core_ctl_notifier_unregister": {
+      "owner": "sched_walt",
+      "stock_crc": "0xdd98a2ad"
+    },
+    "cpu_scale": {
+      "owner": "vmlinux",
+      "stock_crc": "0xe82c42ee"
+    },
+    "cpufreq_cpu_get": {
+      "owner": "vmlinux",
+      "stock_crc": "0x742e40ff"
+    },
+    "cpufreq_cpu_put": {
+      "owner": "vmlinux",
+      "stock_crc": "0x5226b805"
+    },
+    "cpus_read_lock": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "cpus_read_unlock": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "freq_qos_add_request": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6ba5c55c"
+    },
+    "freq_qos_remove_request": {
+      "owner": "vmlinux",
+      "stock_crc": "0x61180d83"
+    },
+    "freq_qos_update_request": {
+      "owner": "vmlinux",
+      "stock_crc": "0xa67dc0a1"
+    },
+    "kernel_kobj": {
+      "owner": "vmlinux",
+      "stock_crc": "0x45e1f39a"
+    },
+    "kfree": {
+      "owner": "vmlinux",
+      "stock_crc": "0x31359e90"
+    },
+    "kmalloc_caches": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd6ce5659"
+    },
+    "kobject_create_and_add": {
+      "owner": "vmlinux",
+      "stock_crc": "0x3e531720"
+    },
+    "kobject_put": {
+      "owner": "vmlinux",
+      "stock_crc": "0x1291a453"
+    },
+    "kset_create_and_add": {
+      "owner": "vmlinux",
+      "stock_crc": "0x3138eb5c"
+    },
+    "kstrtobool": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb9f815fe"
+    },
+    "kstrtoll": {
+      "owner": "vmlinux",
+      "stock_crc": "0x43dff603"
+    },
+    "kthread_create_on_node": {
+      "owner": "vmlinux",
+      "stock_crc": "0x7672ba8d"
+    },
+    "kthread_should_stop": {
+      "owner": "vmlinux",
+      "stock_crc": "0x5e505530"
+    },
+    "ktime_get": {
+      "owner": "vmlinux",
+      "stock_crc": "0xff9a6e5c"
+    },
+    "mem_alloc_profiling_key": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8ee1928d"
+    },
+    "mutex_lock": {
+      "owner": "vmlinux",
+      "stock_crc": "0x995658e3"
+    },
+    "mutex_unlock": {
+      "owner": "vmlinux",
+      "stock_crc": "0x995658e3"
+    },
+    "nr_cpu_ids": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf296206e"
+    },
+    "qcom_pmu_event_supported": {
+      "owner": "qcom_pmu_lib",
+      "stock_crc": "0x4f0c2443"
+    },
+    "qcom_pmu_read": {
+      "owner": "qcom_pmu_lib",
+      "stock_crc": "0xcd29a3c9"
+    },
+    "queue_work_on": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8f4cd990"
+    },
+    "schedule": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "scnprintf": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf4386284"
+    },
+    "sscanf": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf5197fd4"
+    },
+    "strlen": {
+      "owner": "vmlinux",
+      "stock_crc": "0x90d19584"
+    },
+    "strnchr": {
+      "owner": "vmlinux",
+      "stock_crc": "0xc2528998"
+    },
+    "strpbrk": {
+      "owner": "vmlinux",
+      "stock_crc": "0x49bc7a43"
+    },
+    "sysfs_create_group": {
+      "owner": "vmlinux",
+      "stock_crc": "0x3ee3b24e"
+    },
+    "sysfs_notify": {
+      "owner": "vmlinux",
+      "stock_crc": "0x475824e6"
+    },
+    "system_wq": {
+      "owner": "vmlinux",
+      "stock_crc": "0x571c73d5"
+    },
+    "wait_for_completion_interruptible": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf8191fb5"
+    },
+    "wake_up_process": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb40d9875"
+    }
+  }
+}
