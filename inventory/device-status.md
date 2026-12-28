@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:15:56+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:17:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 122 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 180 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 123 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 179 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -352,7 +352,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:15:56+00:00` · Kernel `6.12.23-android
 | [wcd938x_slave_dlkm](../docs/wcd938x-slave-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd938x_slave_dlkm-device-trial.md) |
 | [wcd939x_dlkm](../docs/wcd939x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd939x_dlkm-device-trial.md) |
 | [wcd939x_slave_dlkm](../docs/wcd939x-slave-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd939x-slave-dlkm-device-trial.md) |
-| `wcd9xxx_dlkm` | 🔵 Original · ativo / live | — |
+| [wcd9xxx_dlkm](../docs/wcd9xxx-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd9xxx_dlkm-device-trial.md) |
 | `wcd_core_dlkm` | 🔵 Original · ativo / live | — |
 | `wcd_usbss_i2c` | 🔵 Original · ativo / live | — |
 | `wlan_firmware_service` | 🔵 Original · ativo / live | — |
