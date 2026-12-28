@@ -181,6 +181,12 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qptf` | 🟡 Offline, 39/39 funções, 29/29 CRCs, 12/12 exportações / Offline | [Fontes / Sources](../references/nx809j-qptf/SOURCE.md) · [Código / Code](../drivers/qptf/) | [Auditoria / Audit](qptf-reconstruction.md) |
 
+| `lmh_stats` | 🟠 Offline, 13/13 funções, 34/34 CRCs / passed | [Fontes / Sources](../references/nx809j-lmh-stats/SOURCE.md) · [Código / Code](../drivers/lmh_stats/) | [Auditoria / Audit](lmh-stats-reconstruction.md) |
+
+| `gunyah_trace` | 🟠 Offline, 12/12 funções, 42/42 CRCs / passed | [Fontes / Sources](../references/nx809j-gunyah-trace/SOURCE.md) · [Código / Code](../drivers/gunyah_trace/) | [Auditoria / Audit](gunyah-trace-reconstruction.md) |
+
+| `debugcc-alor` | 🟠 Offline, 2/2 funções, 12/12 CRCs / with ABI review pending | [Fontes / Sources](../references/nx809j-debugcc-alor/SOURCE.md) · [Código / Code](../drivers/debugcc-alor/) | [Auditoria / Audit](debugcc-alor-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

@@ -658,3 +658,9 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Telemetria de potência offline / Power telemetry offline.** qti_power_telemetry: 22/22 funções / functions, 50/50 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qti-power-telemetry-reconstruction.md).
 
 **Framework de potência offline / Power framework offline.** qptf: 39/39 funções / functions, 29/29 CRCs, 12/12 exportações / exports. [Auditoria / Audit](docs/qptf-reconstruction.md).
+
+**Estatísticas térmicas de frequência da CPU offline / CPU thermal frequency statistics offline.** lmh_stats: 13/13 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/lmh-stats-reconstruction.md).
+
+**Leitura de rastros Gunyah offline / Gunyah trace reading offline.** gunyah_trace: 12/12 funções / functions, 42/42 CRCs. [Auditoria / Audit](docs/gunyah-trace-reconstruction.md).
+
+**Relógios de depuração Alor offline / Alor debug clocks offline.** debugcc-alor: 2/2 funções / functions, 12/12 CRCs. [Auditoria / Audit](docs/debugcc-alor-reconstruction.md).
