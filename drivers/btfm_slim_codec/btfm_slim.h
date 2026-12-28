@@ -9,7 +9,7 @@
 #include <linux/slimbus.h>
 
 int slim_stream_unprepare_disconnect_port(struct slim_stream_runtime *stream,
-					  bool unprepare, bool disconnect);
+					  bool disconnect_ports, bool is_session_completed);
 
 #define BTFMSLIM_DBG(fmt, arg...)  pr_debug("%s: " fmt "\n", __func__, ## arg)
 #define BTFMSLIM_INFO(fmt, arg...) pr_info("%s: " fmt "\n", __func__, ## arg)

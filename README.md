@@ -386,7 +386,7 @@
 
 **Novo candidato QRTR offline.** `qrtr-smd` coincide em 6/6 funções e 23/23 CRCs de importação. Três CRCs do provedor continuam em revisão. Nada foi instalado. [Auditoria](docs/qrtr-smd-reconstruction.md).
 
-**Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btfm_slim_codec`, `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. O `phy-generic` passou a coincidir em 14/14 funções com Clang 12833971. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
+**Onze candidatos offline nesta rodada.** As comparações locais foram registradas. `btpower` e `governor_msm_adreno_tz` têm revisão de ABI pendente. A [revisão posterior de btfm_slim_codec](docs/btfm-slim-codec-reconstruction.md) conferiu os CRCs SLIM. O `phy-generic` passou a coincidir em 14/14 funções com Clang 12833971. Nenhum foi instalado. [Resultados e limites](docs/offline-reconstruction-round.md) · [Pesquisa de fontes](validation/offline-source-review.json).
 
 **`ledtrig-pattern` Coding-BR está ativo no NX809J.** Boot, identidade e registro do gatilho aprovados. O padrão físico dos LEDs permanece sem teste. [Ensaio](docs/ledtrig-pattern-device-trial.md) · [Reconstrução](docs/ledtrig-pattern-reconstruction.md).
 
@@ -844,7 +844,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **New offline QRTR candidate.** `qrtr-smd` matches 6/6 functions and 23/23 import CRCs. Three provider CRCs remain under review. Nothing was installed. [Audit](docs/qrtr-smd-reconstruction.md#english).
 
-**Eleven offline candidates in this round.** Selected local comparisons are recorded. `btfm_slim_codec`, `btpower` and `governor_msm_adreno_tz` need ABI review. `phy-generic` now matches 14/14 functions with Clang 12833971. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
+**Eleven offline candidates in this round.** Selected local comparisons are recorded. `btpower` and `governor_msm_adreno_tz` need ABI review. The [later btfm_slim_codec review](docs/btfm-slim-codec-reconstruction.md) checked SLIM CRCs. `phy-generic` now matches 14/14 functions with Clang 12833971. None was installed. [Results and limits](docs/offline-reconstruction-round.md#english).
 
 **`ledtrig-pattern` is live.** Boot, identity and trigger registration passed. Physical LED patterns remain untested. [Trial](docs/ledtrig-pattern-device-trial.md#english) · [Reconstruction](docs/ledtrig-pattern-reconstruction.md#english).
 
