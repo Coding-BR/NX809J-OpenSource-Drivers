@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**aw86320 parcial / partial.** [1.569 cenários simulados](docs/aw86320-core-review.md) passaram para rotinas selecionadas. O driver completo e o hardware permanecem pendentes. / Selected routines passed in simulation. Full driver and hardware remain unverified.
+
 **zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 
 **gpio_keys_nubia parcial.** [4.224 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
@@ -1004,7 +1006,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 10/14 matching functions, hardware untested |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 11/14 matching functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
 | [zte_tpd](drivers/zte_tpd/) | [26,178 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
@@ -1059,7 +1061,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 10/14 funções coincidem, sem ensaio físico |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 11/14 funções coincidem, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
 | [zte_tpd](drivers/zte_tpd/) | [26.178 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
@@ -1194,7 +1196,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
 
-**zte_reboot_ext parcial / partial.** 10/14 funções / functions, 32/32 CRCs, 3.673 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
+**zte_reboot_ext parcial / partial.** 11/14 funções / functions, 32/32 CRCs, 3.673 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
 
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
 
