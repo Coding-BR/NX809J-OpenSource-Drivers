@@ -1,15 +1,15 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T01:27:02+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T01:29:22+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 43 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 259 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 258 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
-| 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
+| 🟠 Arquivo diferente sem validação correspondente / changed | 1 |
 | 🟠 Estado transitório / other state | 0 |
 | Total | 305 |
 
@@ -263,7 +263,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T01:27:02+00:00` · Kernel `6.12.23-android
 | `qptf` | 🔵 Original · ativo / live | — |
 | `qrng_dlkm` | 🔵 Original · ativo / live | — |
 | `qrtr-gunyah` | 🔵 Original · ativo / live | — |
-| `qrtr-mhi` | 🔵 Original · ativo / live | — |
+| [qrtr-mhi](../docs/qrtr-mhi-reconstruction.md) | 🟠 Arquivo diferente / changed file | [Imagem verificada / Image verified](../docs/qrtr-mhi-image-preflight.md) |
 | `qrtr-smd` | 🔵 Original · ativo / live | — |
 | `qsee_ipc_irq_bridge` | 🔵 Original · ativo / live | — |
 | `qti-fixed-regulator` | 🔵 Original · ativo / live | — |
