@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**st54jese parcial.** [4.608 cenários de alimentação simulados](docs/st54jese-review.md) coincidiram e 49/49 CRCs importados conferem. SPI e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI and hardware unverified.
+
 **soc_fan parcial.** [3.276 cenários simulados](docs/soc-fan-review.md) coincidiram e 41/41 CRCs importados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
 
 **ftmmod parcial.** [768 cenários simulados](docs/ftmmod-review.md) coincidiram e 16/16 CRCs importados conferem. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified.

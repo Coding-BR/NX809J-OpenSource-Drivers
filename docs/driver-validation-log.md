@@ -301,3 +301,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **ftmmod.** 16/16 CRCs importados e 768 cenários simulados coincidentes. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified. [Revisão / Review](ftmmod-review.md).
 
 **soc_fan.** 41/41 CRCs importados e 3.276 cenários simulados coincidentes. Quatro de 15 funções coincidem em bytes. Limpeza de recursos, hardware e equivalência integral permanecem pendentes. Nada foi instalado. / Partial, with resource cleanup, hardware and full equivalence pending. [Revisão / Review](soc-fan-review.md) · [Fontes / Sources](../references/nx809j-soc-fan/SOURCE.md).
+
+**st54jese.** 49/49 CRCs importados e 4.608 cenários de alimentação simulados coincidentes. Sete de 23 funções coincidem em bytes. SPI, ioctl e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI, ioctl and hardware pending. [Revisão / Review](st54jese-review.md) · [Fontes / Sources](../references/nx809j-st54jese/SOURCE.md).
