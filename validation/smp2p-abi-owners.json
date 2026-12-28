@@ -1,0 +1,248 @@
+{
+  "identity_observed_utc": "2026-12-28T03:13:57.827105+00:00",
+  "note": "Export ownership observed in live kernel. Stock import CRCs compared with candidate. Physical behavior remains untested.",
+  "observed_utc": "2026-12-28T03:07:10.105698+00:00",
+  "stock_identity": {
+    "build_id": "e8a6cafedc9bcea127f2175e5219dc57f68d76f1",
+    "sha256": "a16f65c0caf703e4b31b6f346dfc8abe4903186f8f6da1f130e3c65bdba8bf63",
+    "state": "live"
+  },
+  "stock_imports_and_live_exports": {
+    "__fortify_panic": {
+      "owner": "vmlinux",
+      "stock_crc": "0x31b67631"
+    },
+    "__irq_resolve_mapping": {
+      "owner": "vmlinux",
+      "stock_crc": "0xae3967d3"
+    },
+    "__kmalloc_cache_noprof": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6cc46e45"
+    },
+    "__list_add_valid_or_report": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6fabd45b"
+    },
+    "__list_del_entry_valid_or_report": {
+      "owner": "vmlinux",
+      "stock_crc": "0x802f8919"
+    },
+    "__of_parse_phandle_with_args": {
+      "owner": "vmlinux",
+      "stock_crc": "0xe99699d5"
+    },
+    "__platform_driver_register": {
+      "owner": "vmlinux",
+      "stock_crc": "0x26d0cf2d"
+    },
+    "__stack_chk_fail": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd272d446"
+    },
+    "_dev_err": {
+      "owner": "vmlinux",
+      "stock_crc": "0x6b10178d"
+    },
+    "_raw_spin_lock_irqsave": {
+      "owner": "vmlinux",
+      "stock_crc": "0xaa615763"
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "owner": "vmlinux",
+      "stock_crc": "0x582af1c8"
+    },
+    "alt_cb_patch_nops": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb8c8345a"
+    },
+    "dev_pm_clear_wake_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0x1307906d"
+    },
+    "dev_pm_set_wake_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0xa6a0ff10"
+    },
+    "device_set_wakeup_capable": {
+      "owner": "vmlinux",
+      "stock_crc": "0x07ce4252"
+    },
+    "devm_kmalloc": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd1263f9d"
+    },
+    "devm_request_threaded_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0x4683501f"
+    },
+    "handle_level_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0x539a6488"
+    },
+    "handle_nested_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8e3336dd"
+    },
+    "ipc_log_context_create": {
+      "owner": "qcom_ipc_logging",
+      "stock_crc": "0x946a038b"
+    },
+    "ipc_log_string": {
+      "owner": "qcom_ipc_logging",
+      "stock_crc": "0x5feed93c"
+    },
+    "irq_domain_instantiate": {
+      "owner": "vmlinux",
+      "stock_crc": "0x57b09dd6"
+    },
+    "irq_domain_remove": {
+      "owner": "vmlinux",
+      "stock_crc": "0x372b9af9"
+    },
+    "irq_domain_xlate_twocell": {
+      "owner": "vmlinux",
+      "stock_crc": "0x543758db"
+    },
+    "irq_modify_status": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd467c05d"
+    },
+    "irq_set_chip_and_handler_name": {
+      "owner": "vmlinux",
+      "stock_crc": "0x0e68539a"
+    },
+    "irq_set_chip_data": {
+      "owner": "vmlinux",
+      "stock_crc": "0x151b1d14"
+    },
+    "irq_set_irq_wake": {
+      "owner": "vmlinux",
+      "stock_crc": "0xfe9be5a6"
+    },
+    "irq_set_parent": {
+      "owner": "vmlinux",
+      "stock_crc": "0x3fa81419"
+    },
+    "kasprintf": {
+      "owner": "vmlinux",
+      "stock_crc": "0xee6b5fe5"
+    },
+    "kfree": {
+      "owner": "vmlinux",
+      "stock_crc": "0x31359e90"
+    },
+    "kmalloc_caches": {
+      "owner": "vmlinux",
+      "stock_crc": "0xd6ce5659"
+    },
+    "log_post_read_mmio": {
+      "owner": "vmlinux",
+      "stock_crc": "0xec62c96b"
+    },
+    "log_post_write_mmio": {
+      "owner": "vmlinux",
+      "stock_crc": "0x295b83ed"
+    },
+    "log_read_mmio": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf5e9ca2e"
+    },
+    "log_write_mmio": {
+      "owner": "vmlinux",
+      "stock_crc": "0x295b83ed"
+    },
+    "mbox_client_txdone": {
+      "owner": "vmlinux",
+      "stock_crc": "0x746b8249"
+    },
+    "mbox_free_channel": {
+      "owner": "vmlinux",
+      "stock_crc": "0x087b6e13"
+    },
+    "mbox_request_channel": {
+      "owner": "vmlinux",
+      "stock_crc": "0x85106c3a"
+    },
+    "mbox_send_message": {
+      "owner": "vmlinux",
+      "stock_crc": "0xdf009b30"
+    },
+    "mem_alloc_profiling_key": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8ee1928d"
+    },
+    "memset": {
+      "owner": "vmlinux",
+      "stock_crc": "0x110f4d3a"
+    },
+    "of_find_property": {
+      "owner": "vmlinux",
+      "stock_crc": "0x9a0c7532"
+    },
+    "of_get_next_available_child": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf2308994"
+    },
+    "of_property_read_string": {
+      "owner": "vmlinux",
+      "stock_crc": "0xfc9f25c0"
+    },
+    "of_property_read_u32_index": {
+      "owner": "vmlinux",
+      "stock_crc": "0x81d71a58"
+    },
+    "of_property_read_variable_u32_array": {
+      "owner": "vmlinux",
+      "stock_crc": "0x5de0294f"
+    },
+    "platform_driver_unregister": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8af50346"
+    },
+    "platform_get_irq": {
+      "owner": "vmlinux",
+      "stock_crc": "0xa39e1523"
+    },
+    "qcom_smem_alloc": {
+      "owner": "smem",
+      "stock_crc": "0xabdd305c"
+    },
+    "qcom_smem_get": {
+      "owner": "smem",
+      "stock_crc": "0x869bde71"
+    },
+    "qcom_smem_state_register": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb4f40cf9"
+    },
+    "qcom_smem_state_unregister": {
+      "owner": "vmlinux",
+      "stock_crc": "0xc4ec5251"
+    },
+    "regmap_write": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8b1835dc"
+    },
+    "seq_printf": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8b6a8169"
+    },
+    "sized_strscpy": {
+      "owner": "vmlinux",
+      "stock_crc": "0x8f8e273c"
+    },
+    "strcmp": {
+      "owner": "vmlinux",
+      "stock_crc": "0xf5df0401"
+    },
+    "strnlen": {
+      "owner": "vmlinux",
+      "stock_crc": "0xb5bedffb"
+    },
+    "syscon_node_to_regmap": {
+      "owner": "vmlinux",
+      "stock_crc": "0x394986c6"
+    }
+  }
+}

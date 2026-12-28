@@ -463,6 +463,8 @@
 
 **qsee_ipc_irq_bridge Coding-BR ativo.** [Boot e identidade conferidos](docs/qsee-ipc-irq-bridge-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**smp2p Coding-BR ativo.** [Boot e identidade conferidos](docs/smp2p-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -509,7 +511,7 @@
 
 **GLINK SMEM com revisão de ABI pendente.** [qcom_glink_smem](docs/qcom-glink-smem-legacy-reconstruction.md) coincide em 13/13 funções e 35 CRCs. Dois provedores foram inferidos. Nada foi instalado.
 
-**SMP2P com revisão de ABI pendente.** [smp2p](docs/smp2p-reconstruction.md) coincide em 19/19 funções e 60 CRCs. A origem de dois provedores foi inferida. Nada foi instalado.
+**SMP2P com revisão de ABI pendente.** [smp2p](docs/smp2p-legacy-reconstruction.md) coincide em 19/19 funções e 60 CRCs. A origem de dois provedores foi inferida. Nada foi instalado.
 
 **MPAM com correspondência offline.** [platform_mpam](docs/platform-mpam-legacy-reconstruction.md) coincide em 11/11 funções e 34 CRCs. Nada foi instalado.
 
@@ -1027,6 +1029,8 @@ python3 lab-app/client.py sample both --seconds 8
 
 **qsee_ipc_irq_bridge Coding-BR is live.** [Boot and identity verified](docs/qsee-ipc-irq-bridge-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
+**smp2p Coding-BR is live.** [Boot and identity verified](docs/smp2p-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -1073,7 +1077,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **GLINK SMEM ABI review pending.** [qcom_glink_smem](docs/qcom-glink-smem-legacy-reconstruction.md#english) matches 13/13 functions and 35 CRCs. Two providers were inferred. Nothing was installed.
 
-**SMP2P ABI review pending.** [smp2p](docs/smp2p-reconstruction.md#english) matches 19/19 functions and 60 CRCs. Two provider identities were inferred. Nothing was installed.
+**SMP2P ABI review pending.** [smp2p](docs/smp2p-legacy-reconstruction.md#english) matches 19/19 functions and 60 CRCs. Two provider identities were inferred. Nothing was installed.
 
 **MPAM offline runtime match.** [platform_mpam](docs/platform-mpam-legacy-reconstruction.md#english) matches 11/11 functions and 34 CRCs. Nothing was installed.
 

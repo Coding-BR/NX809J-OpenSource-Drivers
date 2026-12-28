@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:27:17+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:29:35+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 169 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 133 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 170 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 132 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -310,7 +310,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:27:17+00:00` · Kernel `6.12.23-android
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
 | [smem-mailbox](../docs/smem-mailbox-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smem-mailbox-device-trial.md) |
 | `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
-| `smp2p` | 🔵 Original · ativo / live | — |
+| [smp2p](../docs/smp2p-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-device-trial.md) |
 | `smp2p_sleepstate` | 🔵 Original · ativo / live | — |
 | `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
 | [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
