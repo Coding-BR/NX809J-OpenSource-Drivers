@@ -2,28 +2,34 @@
 
 ## Português
 
-**Correspondência offline com revisão do provedor IPC pendente.** O SPCOM oferece comunicação com o processador seguro por RPMSG. A versão pública Qualcomm `spu-kernel.lnx.3.0.r10-rel` foi compilada para ARM64 com o ambiente do kernel 6.12.23.
+**Correspondência offline, provedor IPC pendente.** A candidata Qualcomm foi compilada para ARM64 na configuração isolada do kernel 6.12.23. Coincidem 31/31 funções em bytes brutos, 73/73 CRCs de importação, metadados selecionados e seções e relocações normalizadas. A comparação inclui a ordem dos objetos BSS normalizada e as etiquetas de alocação.
 
-A candidata coincidiu em 31/31 funções ELF, 73/73 CRCs de importação, dependências declaradas e seções e relocações comparadas. A comparação normalizou a ordem dos objetos BSS e conferiu as etiquetas de alocação. Não há exportações. Passaram 25 verificações simuladas dos tamanhos de IOCTL. A assinatura CMS local Coding-BR foi verificada.
+A validação de tamanhos de IOCTL passou em 3.036 cenários ARM64, com 12 comandos reconhecidos, tamanhos válidos e inválidos e comandos desconhecidos. Foram comparados o retorno e a ordem dos formatos de log. Os serviços de log foram simulados e os argumentos formatados permanecem sem comparação. Também passaram 25 verificações no computador.
 
-O original declara `qcom_ipc_logging` como dependência. A atribuição dos três símbolos IPC a esse provedor permanece inferida. Uma sondagem independente dos tipos públicos reproduziu os três CRCs observados no SPCOM. O binário do provedor não está na coleta. O prefixo de `vermagic` difere e BTF não foi gerado por falta de `vmlinux`. A aceitação pelo kernel e a comunicação com o firmware continuam sem teste. Nada foi instalado ou gravado no smartphone.
+Duas compilações limpas produziram o mesmo binário sem assinatura, SHA-256 `d365ac19354193084216ecdd5206fbd88c7bc9e3d1c5228dece4ca03548a40ee`. O caminho de depuração foi normalizado para permitir a reprodução. O prefixo de vermagic coincide na configuração isolada. BTF foi omitido por falta de vmlinux e os CRCs foram fornecidos pelo conjunto de diagnóstico.
+
+O original declara `qcom_ipc_logging` como dependência. A atribuição dos três símbolos IPC ao provedor permanece inferida. A sondagem independente dos tipos públicos reproduziu os três CRCs, mas o binário do provedor não está na coleta. Carregamento pelo kernel, despacho real de IOCTL e comunicação com firmware permanecem sem teste. Nada foi instalado.
 
 ## English
 
-**Offline match with IPC provider review pending.** SPCOM communicates with the secure processor over RPMSG. The public Qualcomm `spu-kernel.lnx.3.0.r10-rel` version was built for ARM64 in the 6.12.23 kernel environment.
+**Offline match, IPC provider pending.** The Qualcomm candidate was built for ARM64 in an isolated 6.12.23 configuration. All 31/31 raw function bodies, 73/73 import CRCs, selected metadata and normalized sections and relocations match. BSS object order and allocation tags are accounted for.
 
-The candidate matched 31/31 ELF functions, 73/73 import CRCs, declared dependencies and the compared sections and relocations. The comparison normalized BSS object order and checked allocation tags. There are no exports. Twenty-five simulated IOCTL size checks passed. The local Coding-BR CMS signature was verified.
+The IOCTL size check passed 3,036 ARM64 scenarios covering 12 recognized commands, valid and invalid sizes, and unknown commands. Return values and log format order were compared. Logging services were mocked and formatted arguments remain unverified. Twenty-five host checks also passed.
 
-The original declares `qcom_ipc_logging` as a dependency. Ownership of the three IPC symbols remains inferred. An independent public-type probe reproduced all three CRCs observed in SPCOM. The provider binary is absent from the capture. The `vermagic` prefix differs and BTF was not generated because `vmlinux` was unavailable. Kernel acceptance and firmware communication remain untested. Nothing was installed or written to the smartphone.
+Two clean builds produced the same unsigned binary with the SHA-256 shown above. Debug paths were normalized for reproducibility. Vermagic matches in the isolated configuration. BTF was skipped without vmlinux and CRCs came from the diagnostic set.
 
-[Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) · [Auditoria / Audit](../validation/spcom-qualcomm-candidate.json) · [Funções / Functions](../validation/spcom-qualcomm-functions.json) · [CRCs](../validation/spcom-qualcomm-versions.json) · [Seções / Sections](../validation/spcom-qualcomm-runtime.json) · [Sondagem / Probe](../validation/spcom-qualcomm-ipc-type-probe.json) · [Certificado / Certificate](../certificates/coding-br-spcom-qualcomm.pem)
+Stock declares `qcom_ipc_logging` as a dependency. Ownership of the three IPC symbols remains inferred. An independent public-type probe reproduced their CRCs, but the provider binary was absent from the capture. Kernel loading, real IOCTL dispatch and firmware communication remain untested. Nothing was installed.
+
+## Evidências / Evidence
+
+[Resumo](../validation/spcom-qualcomm-offline-review.json) · [Funções](../validation/spcom-qualcomm-offline-functions.json) · [CRCs](../validation/spcom-qualcomm-offline-versions.json) · [Runtime](../validation/spcom-qualcomm-offline-runtime.json) · [Metadados](../validation/spcom-qualcomm-offline-metadata.json) · [ARM64](../validation/spcom-qualcomm-offline-arm64.json) · [Sondagem IPC](../validation/spcom-qualcomm-ipc-type-probe.json) · [Fontes](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código](../drivers/spcom-qualcomm/)
 
 ## Reproduzir / Reproduce
 
 ~~~sh
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
-STOCK=/path/spcom.ko OUT=/tmp/spcom-qualcomm-review TEST_PYTHON=python3 \
+STOCK=/path/spcom.ko OUT=/tmp/spcom-new-review TEST_PYTHON=/path/venv/bin/python \
 bash tools/build_spcom_qualcomm.sh
 ~~~
 
-Use uma pasta nova sem espaços ou parênteses. O script gera uma candidata sem assinatura. A candidata antiga de 17/31 funções permanece em [drivers/spcom](../drivers/spcom/) para reproduzir a comparação anterior. / Use a new directory without spaces or parentheses. The script produces an unsigned candidate. The older 17/31 candidate remains available for reproducing the previous comparison.
+Use um diretório novo sem espaços ou parênteses e Python com pyelftools e Unicorn. / Use a new directory without spaces or parentheses and Python with pyelftools and Unicorn. O script não acessa o aparelho. / The script does not access the device.

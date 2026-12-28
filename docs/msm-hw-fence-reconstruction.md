@@ -8,7 +8,7 @@
 
 Os fontes C vieram do pacote local NX809J. Os cabeçalhos Synx combinam duas versões públicas, com a adaptação registrada no manifesto. A ordem dos objetos e a opção que habilita o driver por padrão foram confirmadas pelos dados do binário. A comparação anterior de 161/217 funções permanece no [registro histórico](../validation/msm-hw-fence-partial-trial.json).
 
-O prefixo de versão do vermagic difere. O BTF não foi gerado por falta de `vmlinux`. Alguns provedores foram atribuídos a partir das dependências declaradas. A aceitação pelo kernel e a comunicação com o hardware continuam sem teste. Nenhum módulo foi instalado ou gravado no smartphone.
+Na nova configuração isolada, o vermagic coincide com o original. Duas compilações limpas geraram o mesmo binário sem assinatura. A assinatura citada acima pertence à revisão anterior. O BTF não foi gerado por falta de `vmlinux`. Alguns provedores foram atribuídos a partir das dependências declaradas. A aceitação pelo kernel e a comunicação com o hardware continuam sem teste. Nenhum módulo foi instalado ou gravado no smartphone.
 
 ## English
 
@@ -16,7 +16,7 @@ O prefixo de versão do vermagic difere. O BTF não foi gerado por falta de `vml
 
 The C sources came from the local NX809J package. The Synx headers combine two public versions, with the adaptation recorded in the source manifest. Object order and the default-enable setting were checked against the binary. The earlier 161/217 comparison remains in the [historical record](../validation/msm-hw-fence-partial-trial.json).
 
-The vermagic release prefix differs. BTF was unavailable without `vmlinux`. Some providers were attributed using declared dependencies. Kernel acceptance and hardware communication remain untested. No module was installed or written to the smartphone.
+Vermagic matches in the new isolated configuration. Two clean builds produced the same unsigned binary. The signature mentioned above belongs to the earlier review. BTF was unavailable without `vmlinux`. Some providers were attributed using declared dependencies. Kernel acceptance and hardware communication remain untested. No module was installed or written to the smartphone.
 
 [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) · [Auditoria / Audit](../validation/msm-hw-fence-candidate.json) · [Funções / Functions](../validation/msm-hw-fence-functions.json) · [CRCs](../validation/msm-hw-fence-versions.json) · [Seções / Sections](../validation/msm-hw-fence-runtime.json) · [Certificado / Certificate](../certificates/coding-br-msm-hw-fence.pem)
 
@@ -29,3 +29,9 @@ OUT=/tmp/msm-hw-fence-review TEST_PYTHON=python3 bash tools/build_msm_hw_fence.s
 ~~~
 
 Use uma pasta de saída nova, sem espaços ou parênteses. Requer LLVM, Python, pyelftools e kmod. O script gera um candidato sem assinatura. A compilação usa a tabela de símbolos de diagnóstico fornecida, pois o diretório do kernel não contém `Module.symvers`. / Use a new output directory without spaces or parentheses. LLVM, Python, pyelftools and kmod are required. The script produces an unsigned candidate and uses the supplied diagnostic symbol table because the kernel output lacks `Module.symvers`.
+
+## Revisão offline atual / Current offline review
+
+[Resumo](../validation/msm-hw-fence-offline-review.json) · [Funções](../validation/msm-hw-fence-offline-functions.json) · [CRCs](../validation/msm-hw-fence-offline-versions.json) · [Runtime](../validation/msm-hw-fence-offline-runtime.json) · [Metadados](../validation/msm-hw-fence-offline-metadata.json).
+
+SHA-256 sem assinatura / unsigned SHA-256 `1809d390d60181e36ad013944bfcfa6ea6c688a3c046cd4d910300635a55ea3b`. Os provedores Gunyah e SCM permanecem inferidos. / Gunyah and SCM providers remain inferred.
