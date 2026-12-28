@@ -415,6 +415,8 @@
 
 **phy-generic Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-generic-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**pinctrl-spmi-gpio Coding-BR ativo.** [Boot e identidade conferidos](docs/pinctrl-spmi-gpio-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -467,7 +469,7 @@
 
 **CoreSight com correspondência offline.** [Replicator e funnel](docs/coresight-pm-reconstruction.md) coincidem em 19/19 e 22/22 funções, respectivamente. As dependências foram conferidas. Nada foi instalado.
 
-**GPIO com correspondência offline.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-reconstruction.md) coincide em 31/31 funções e 41 CRCs. Nada foi instalado.
+**GPIO com correspondência offline.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-legacy-reconstruction.md) coincide em 31/31 funções e 41 CRCs. Nada foi instalado.
 
 **Estatísticas CPUSS com correspondência offline.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md) coincide em 17/17 funções, 22 CRCs e dependência de telemetria. Nada foi instalado.
 
@@ -931,6 +933,8 @@ python3 lab-app/client.py sample both --seconds 8
 
 **phy-generic Coding-BR is live.** [Boot and identity verified](docs/phy-generic-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
+**pinctrl-spmi-gpio Coding-BR is live.** [Boot and identity verified](docs/pinctrl-spmi-gpio-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -983,7 +987,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **CoreSight offline runtime match.** [Replicator and funnel](docs/coresight-pm-reconstruction.md#english) match 19/19 and 22/22 functions respectively. Dependencies were checked. Nothing was installed.
 
-**GPIO offline runtime match.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-reconstruction.md#english) matches 31/31 functions and 41 CRCs. Nothing was installed.
+**GPIO offline runtime match.** [pinctrl-spmi-gpio](docs/pinctrl-spmi-gpio-legacy-reconstruction.md#english) matches 31/31 functions and 41 CRCs. Nothing was installed.
 
 **CPUSS offline runtime match.** [qcom_cpuss_sleep_stats_v4](docs/qcom-cpuss-sleep-stats-v4-reconstruction.md#english) matches 17/17 functions, 22 CRCs and its telemetry dependency. Nothing was installed.
 

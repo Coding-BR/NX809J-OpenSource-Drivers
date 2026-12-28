@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:22:54+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:25:28+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 145 |
-| 🟡 Comparação offline aprovada / offline match | 40 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 146 |
+| 🟡 Comparação offline aprovada / offline match | 39 |
 | 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -161,7 +161,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-qcom-eusb2-repeater.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `phy-qcom-m31-eusb2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-m31-eusb2-candidate.json) |
 | `phy-qcom-qmp-combo.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-qmp-combo-candidate.json) |
-| `pinctrl-spmi-gpio.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-gpio-candidate.json) |
+| `pinctrl-spmi-gpio.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pinctrl-spmi-mpp.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pinctrl_lpi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
