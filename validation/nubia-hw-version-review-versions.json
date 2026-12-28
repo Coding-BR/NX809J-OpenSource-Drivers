@@ -1,0 +1,56 @@
+{
+  "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+  "candidate_sha256": "5d3b2abb6d48b38c0310b510bfa17a67d7f57df2338ea3efe924bb6ace94a4ce",
+  "imports": {
+    "stock_count": 25,
+    "candidate_count": 25,
+    "matching": [
+      "__fortify_panic",
+      "__platform_driver_register",
+      "_dev_err",
+      "_printk",
+      "devm_kfree",
+      "devm_kmalloc",
+      "devm_pinctrl_get",
+      "devm_pinctrl_put",
+      "gpio_request",
+      "gpio_to_desc",
+      "gpiod_direction_input",
+      "gpiod_get_raw_value",
+      "kobject_create_and_add",
+      "kobject_put",
+      "memcpy",
+      "module_layout",
+      "msleep",
+      "of_get_named_gpio",
+      "pinctrl_lookup_state",
+      "pinctrl_select_state",
+      "snprintf",
+      "sscanf",
+      "strnlen",
+      "sysfs_create_group",
+      "sysfs_remove_group"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 5,
+    "candidate_count": 5,
+    "matching": [
+      "charger_100W",
+      "charger_80W",
+      "nubia_get_hw_id",
+      "nubia_get_hw_pcb_version"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {
+      "nubia_get_rf_band_by_gpio": {
+        "stock": "0x40f96b56",
+        "candidate": "0x2b8e1c80"
+      }
+    }
+  }
+}

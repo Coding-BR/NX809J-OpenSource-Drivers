@@ -18,6 +18,8 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
   KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/drivers/soc/qcom -fdebug-prefix-map=$M=../soc-repo/drivers/soc/qcom" \
   KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules > "$OUT/build.log" 2>&1
 C="$M/nubia_hw_version.ko"
+"$TEST_PYTHON" "$ROOT/tools/compare_nubia_hw_version_kcfi.py" --stock "$STOCK" --candidate "$C" > "$OUT/kcfi.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_metadata.py" --stock "$STOCK" --candidate "$C" > "$OUT/module-metadata.json"
 "$TEST_PYTHON" - "$STOCK" "$C" > "$OUT/metadata.json" <<'PY'
 import json
 import sys
