@@ -1,0 +1,17 @@
+--- a/ipa_net.c
++++ b/ipa_net.c
+@@ -18,10 +18,10 @@
+ #include <linux/init.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+-#include "ipa.h"
+-#include "ipa_i.h"
+-#include "ipa_qmi_service.h"
+-#include "rndis_ipa.h"
++#include "ipa_late_abi.h"
++
++
++
+ 
+ static int __init ipa_late_init(void)
+ {

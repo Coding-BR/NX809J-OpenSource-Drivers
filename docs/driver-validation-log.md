@@ -194,6 +194,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_glink` | 🟠 Offline, 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Auditoria / Audit](qcom-glink-reconstruction.md) |
 
+| `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

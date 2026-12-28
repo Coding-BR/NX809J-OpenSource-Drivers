@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 144 |
-| 🟠 ABI pendente / ABI review | 47 |
+| 🟠 ABI pendente / ABI review | 48 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 14 |
-| 🔴 Build exploratório falhou / exploratory build failed | 23 |
+| 🔴 Build exploratório falhou / exploratory build failed | 22 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
 
@@ -102,7 +102,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `icnss2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `ipanetm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |
+| `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-candidate.json) |
 | `ipclite.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `ipclite_test.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `leds-qcom-flash.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/leds-qcom-flash-candidate.json) |
