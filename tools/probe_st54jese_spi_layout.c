@@ -6,6 +6,7 @@
 #include <linux/fs.h>
 #define OFF(t, f) const unsigned long off_##t##_##f = offsetof(struct t, f)
 OFF(file, private_data);
+OFF(inode, i_rdev);
 OFF(spi_device, dev);
 OFF(spi_device, mode);
 OFF(spi_device, bits_per_word);

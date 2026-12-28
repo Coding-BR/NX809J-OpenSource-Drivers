@@ -800,7 +800,7 @@ static int st54spi_open(struct inode *inode, struct file *filp)
 	}
 
 	if (status) {
-		dev_dbg(st54spi_log_dev(st54spi), "st54spi: nothing for minor %d\n",
+		pr_debug("st54spi: nothing for minor %d\n",
 			iminor(inode));
 		goto err_find_dev;
 	}
@@ -833,6 +833,7 @@ static int st54spi_open(struct inode *inode, struct file *filp)
 	if (!st54spi->scratch_buffer) {
 		st54spi->scratch_buffer = kmalloc(bufsiz, GFP_KERNEL);
 		if (!st54spi->scratch_buffer) {
+			status = -ENOMEM;
 			kfree(st54spi->rx_buffer);
 			st54spi->rx_buffer = NULL;
 			goto err_alloc_rx_buf;
