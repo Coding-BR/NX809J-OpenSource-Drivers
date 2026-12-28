@@ -6,6 +6,45 @@
 
 ## Painel do projeto
 
+**pm_debug parcial / scoped.** [24/37 símbolos reconstruídos em objeto de teste](docs/pm-debug-review.md), com 10 funções idênticas em bytes brutos. O módulo completo permanece pendente. / The full module remains pending.
+
+**fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
+
+**pci-msm-drv candidato offline / offline candidate.** [177/177 funções iguais em bytes brutos](docs/pci-msm-drv-review.md), 201/201 CRCs de importação e 16/16 de exportação. PCIe real e integração permanecem pendentes. / Real PCIe and integration remain unverified.
+
+**icnss2 candidato offline / offline candidate.** [238/238 funções iguais em bytes brutos](docs/icnss2-review.md), 298/298 CRCs de importação e 60/60 de exportação. O runtime completo e o Wi-Fi real permanecem pendentes. / Full runtime and real Wi-Fi remain unverified.
+
+**wcd_usbss_i2c parcial / partial.** [42/42 nomes de funções](docs/wcd-usbss-i2c-review.md), 28/42 funções iguais em bytes brutos, 69/69 CRCs de importação e 12/12 de exportação. Sondagem e hardware permanecem pendentes. / Probe and hardware remain unverified.
+
+**qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+
+**snd-usb-audio-qmi candidato offline / offline candidate.** [22/22 funções nomeadas](docs/snd-usb-audio-qmi-core-review.md), 64/64 CRCs compartilhados e 7/7 etiquetas KCFI conferem. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+
+**aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
+
+**zte_reboot_ext parcial.** [11/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 3.673 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
+
+**gpio_keys_nubia parcial.** [4.224 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
+
+**AWP1921 parcial.** [1.064 cenários simulados](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Dez diferenças de segurança foram registradas. Nada foi instalado. / Partial, with ten documented safety differences.
+
+**Repetidor eUSB2 parcial.** [2.929 cenários simulados](docs/repeater-eusb2-review.md) coincidiram. Os 44 CRCs de importação e dois de três de exportação conferem. A integração real permanece pendente. Nada foi instalado. / Partial, with one export CRC and real integration pending.
+
+**st54jnfc parcial.** [14.808 cenários simulados](docs/st54jnfc-review.md) coincidiram e 54 CRCs compartilhados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
+
+**st54jese parcial.** [4.608 cenários de alimentação simulados](docs/st54jese-review.md) coincidiram e 49/49 CRCs importados conferem. SPI e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI and hardware unverified.
+
+**soc_fan parcial.** [3.276 cenários simulados](docs/soc-fan-review.md) coincidiram e 41/41 CRCs importados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
+
+**ftmmod parcial.** [768 cenários simulados](docs/ftmmod-review.md) coincidiram e 16/16 CRCs importados conferem. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified.
+
+**zlog_test parcial.** [960 sequências simuladas](docs/zlog-test-review.md) coincidiram. A integração com zte_misc e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime under review.
+
+**Nubia hardware version parcial.** [8.545 cenários simulados passaram](docs/nubia-hw-version-review.md). Quatro de cinco CRCs de exportação coincidem. O tipo RF permanece pendente. Nada foi instalado. / Partial, with the RF export type under review.
+
+
+**ADSP sleep monitor offline.** [9.184 casos simulados](docs/adsp-sleepmon-review.md) coincidiram e a sondagem SMEM reproduziu o CRC original. A origem do provedor permanece inferida. Nada foi instalado. / The SMEM probe reproduced the stock CRC. Provider ownership remains inferred.
+
 **Dezenove candidatas Qualcomm e periféricos.** [Comparação offline](docs/qcom-batch-reconstruction.md) concluída. Doze permanecem com revisão de ABI pendente. Nada foi instalado.
 
 **Auxiliares Qualcomm offline.** [Quatro candidatas](docs/qcom-helpers-reconstruction.md) coincidem nas comparações. DCC e VA Minidump mantêm revisão de ABI pendente. Nada foi instalado.
@@ -414,7 +453,9 @@
 
 **Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
 
-**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
+**IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados. A candidata permanece parcial e não foi instalada.
+
+**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
 
@@ -908,7 +949,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
 
-**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
+**Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios. The candidate remains partial and was not installed.
+
+**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
 
 **USB/DP PHY reconstruction in progress.** [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md#english) matches 61/61 import CRCs and 117 USB entries and passed 1,821 emulated scenarios. DisplayPort, power and other paths remain under review. Nothing was installed.
 
@@ -981,7 +1024,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 10/14 matching functions, hardware untested |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 11/14 matching functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
 | [zte_tpd](drivers/zte_tpd/) | [26,178 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
@@ -1036,7 +1079,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 10/14 funções coincidem, sem ensaio físico |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 11/14 funções coincidem, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
 | [zte_tpd](drivers/zte_tpd/) | [26.178 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
@@ -1171,7 +1214,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **qcom-spmi-adc5-gen3 offline.** 26/26 funções / functions, 56/56 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-spmi-adc5-gen3-reconstruction.md).
 
-**zte_reboot_ext parcial / partial.** 10/14 funções / functions, 32/32 CRCs. [Revisão / Review](docs/zte-reboot-ext-partial.md).
+**zte_reboot_ext parcial / partial.** 11/14 funções / functions, 32/32 CRCs, 3.673 cenários emulados / emulated scenarios. [Revisão / Review](docs/zte-reboot-ext-partial.md).
 
 **bt_fm_swr offline.** 28/28 funções / functions, 25/25 CRCs. [Auditoria / Audit](docs/bt-fm-swr-reconstruction.md).
 
@@ -1179,7 +1222,9 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **msm_geni_serial offline.** 89/89 funções / functions, 136/136 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/msm-geni-serial-reconstruction.md).
 
-**msm_hw_fence · Parcial offline / Offline partial.** 161/217 funções / functions, 108/108 CRCs importados / imports e 17/22 exportados / exports. [Revisão e fontes / Review and sources](docs/msm-hw-fence-reconstruction.md). O aparelho não foi alterado / The device was unchanged.
+**synx-driver · Parcial / Partial.** 144/216 funções / functions, 105/105 CRCs importados / imports e 28/28 exportados / exports. As seções ainda divergem / Sections still differ. [Revisão / Review](docs/synx-driver-reconstruction.md).
+
+**msm_hw_fence · Correspondência offline / Offline match.** 217/217 funções / functions, 108/108 CRCs importados / imports e 22/22 exportados / exports. [Auditoria e fontes / Audit and sources](docs/msm-hw-fence-reconstruction.md). Sem instalação no aparelho / No device installation.
 
 **Controle RMNET offline.** [rmnet_ctl](docs/rmnet-ctl-reconstruction.md) coincide em 16/16 funções, 27/27 CRCs importados e 6/6 exportados. A atribuição do provedor de log IPC ainda requer revisão. Nada foi instalado.
 
@@ -1208,3 +1253,21 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 ## HFI core · Resultado offline / Offline result
 
 `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. O firmware e a aceitação pelo kernel seguem sem teste. Nada foi instalado. / Firmware communication and kernel acceptance remain untested. Nothing was installed. [Relatório / Report](docs/msm-hfi-core-reconstruction.md).
+
+**spcom · Correspondência offline / Offline match.** 31/31 funções / functions, 73/73 CRCs importados / imports. Provedor IPC ainda inferido / IPC provider ownership remains inferred. [Auditoria / Audit](docs/spcom-reconstruction.md). Sem instalação / No installation.
+
+**hvc_gunyah · Correspondência offline / Offline match.** 11/11 funções / functions, 26/26 CRCs e / and 8 tipos do provedor / provider types. Revisão do provedor pendente / Provider review pending. [Auditoria / Audit](docs/hvc-gunyah-reconstruction.md). Sem instalação / No installation.
+
+**mpam · Correspondência offline / Offline match.** 19/19 funções / functions, 14/14 CRCs importados / imports e 10/10 exportados / exports. Revisão do provedor pendente / Provider review pending. [Auditoria / Audit](docs/mpam-driver-reconstruction.md). Sem instalação / No installation.
+
+**msm_memshare · Correspondência offline / Offline match.** 16/16 funções / functions, 54/54 CRCs importados / imports. Revisão do provedor SCM pendente / SCM provider review pending. [Auditoria / Audit](docs/msm-memshare-reconstruction.md). Sem instalação / No installation.
+
+**qcom_q6v5 · Parcial / Partial.** 18/22 funções coincidem em bytes, 47/47 CRCs importados e 13/13 exportados. A emulação comparou 17.115 cenários sem divergências nos campos observados. / 18/22 functions match in raw bytes, with 47/47 import and 13/13 export CRCs. Emulation found no differences in 17,115 scenarios. [Auditoria / Audit](docs/qcom-q6v5-oneplus-trial.md). Sem instalação / No installation.
+
+**Q6V5 PAS · Correspondência offline / Offline match.** 36/36 funções / functions, 142/142 CRCs importados / imports, 1/1 exportado / export. Três tipos externos divergem / Three external types differ. [Auditoria / Audit](docs/q6v5-pas-reconstruction.md). Sem instalação / No installation.
+
+**qrtr-gunyah · Correspondência offline / Offline match.** 12/12 funções / functions, 58/58 CRCs importados / imports. Quatro tipos externos ainda divergem / Four external types still differ. [Auditoria / Audit](docs/qrtr-gunyah-reconstruction.md). Sem instalação / No installation.
+
+**Pesquisa Realme / Realme research.** [Fontes consultadas e ensaios divergentes / Sources reviewed and differing trials](references/nx809j-realme-source-review/SOURCE.md). Nenhuma dessas tentativas foi instalada / None of these trials was installed.
+
+**Pesquisa OnePlus / OnePlus research.** [Ensaios de bateria, Q6V5 e I3C](references/nx809j-oneplus-source-review/SOURCE.md) ainda divergem / still differ. Nenhum foi instalado / None was installed.

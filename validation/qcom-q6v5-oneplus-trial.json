@@ -1,0 +1,33 @@
+{
+  "candidate_sha256": "4e9b2a1a5bc9ce949d054540539d913e109de810ce99ca54b47a65882e6a0f14",
+  "device_loaded": false,
+  "device_writes": false,
+  "export_crc_differences": {},
+  "ghidra_review": "validation/qcom-q6v5-ghidra-review.json",
+  "host_irq_test": "6 simulated interrupt scenarios",
+  "host_test": "13 simulated marker checks",
+  "limitations": [
+    "Four functions still differ in raw bytes; normalized runtime differs",
+    "Emulated IRQ, wait and initialization scenarios use mocked kernel services and unpatched trace keys",
+    "Import CRCs use diagnostic table; three qmp and three smem provider assignments are inferred",
+    "No real concurrency, kernel execution or hardware validation"
+  ],
+  "matching_direct_external_branches": 22,
+  "matching_export_crcs": 13,
+  "matching_import_crcs": 47,
+  "matching_raw_functions": 18,
+  "normalized_runtime_match": false,
+  "reconstruction_stage": "PARTIAL",
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/remoteproc/qcom_q6v5.c",
+  "status": "REVIEW_REQUIRED",
+  "stock_export_crcs": 13,
+  "stock_functions": 22,
+  "stock_import_crcs": 47,
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "arm64_emulation": {
+    "cases": 17115,
+    "differing_cases": 0,
+    "report": "validation/qcom-q6v5-offline-emulation.json"
+  },
+  "reproducibility": "validation/qcom-q6v5-reproducibility.json"
+}

@@ -21,3 +21,8 @@ The local original and pinned GitHub blob agree. The [candidate](../../drivers/p
 ## Stock evidence / Evidência original
 
 The stock `pm8941-pwrkey.ko` used for emulation has SHA-256 `4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6`. It was read from the existing local module collection. No phone was accessed during this reconstruction. Os CRCs foram obtidos da tabela diagnóstica local usada no build.
+
+## Timer behavior reviewed / Comportamento do temporizador consultado
+
+- [Linux v6.12 timer implementation](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c), tag `v6.12`, SPDX `GPL-2.0`, Git blob `0fc9d066a7be46a18617b728ca8e0116a51f030e`, SHA-256 `04d3df1d76d244c33714f73176b1f60b055b50fe56e836567af77e889cc1cf5d`. Reviewed only, downloaded to `/tmp/nx-linux-v612-timer.c`. The local build tree also contains `kernel/time/timer.c` with SHA-256 `710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8`.
+- The stock module was reviewed with Ghidra 12.2 via REA. [Review](../../validation/pm8941-pwrkey-ghidra-review.json) records the selected functions and findings. O teste emulado verifica a diferença na entrada de `mod_timer`.

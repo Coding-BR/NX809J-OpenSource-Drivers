@@ -1,0 +1,15 @@
+{
+  "scope": "ARM64 hook and GIC decisions with mocked RCU, events and MMIO",
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "candidate_sha256": "77bfed339d34001f4e5bd2efdb5866bf86820d87957e5d2ab1b6344093eb389e",
+  "passed": {
+    "signal_catch_for_freeze": 210,
+    "binder_catch_for_freeze_notify": 160,
+    "binder_trans_for_freeze_notify": 480,
+    "gic_mmio": 56
+  },
+  "total": 906,
+  "limitations": [
+    "No actual tracepoint, workqueue, uevent, MMIO or device execution"
+  ]
+}

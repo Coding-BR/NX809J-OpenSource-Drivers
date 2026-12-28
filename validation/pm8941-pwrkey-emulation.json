@@ -1,12 +1,13 @@
 {
   "scope": "ARM64 emulation with mocked kernel services",
   "stock_sha256": "4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6",
-  "candidate_sha256": "fae400f6072798ec9d36e9a2c7f962ddf4f89a75c9226ddf2b9820b8b13e3b28",
+  "candidate_sha256": "ffebbd85ba6081a7847146a29333fabb4bd3dc05bcc3ebdd997e31db46d5cbc6",
   "passed": {
     "hardware_init": 64,
     "irq": 64,
     "reboot_notifier": 32,
     "longpress_timer": 2,
+    "timer_entry_difference_review": 4,
     "power_management": 32,
     "timer_work_dispatch": 2,
     "longpress_work": 144,
@@ -15,9 +16,10 @@
     "probe_debounce_and_codes": 36,
     "candidate_cleanup_failure": 1
   },
-  "total": 456,
+  "total": 460,
   "limitations": [
     "No real workqueue, suspend or hardware execution",
-    "No kernel loading"
+    "No kernel loading",
+    "Timer entry review assumes the examined HZ=250 ABI; no timer wheel is emulated"
   ]
 }

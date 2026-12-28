@@ -125,6 +125,8 @@ void fill_nvmem_buf(char *s, const char *fmt, u8 *dest,
 		size_t to_copy_fmt = (len_fmt >= remaining) ? remaining : len_fmt;
 		memcpy(dest + to_copy + offset, fmt, to_copy_fmt);
 		to_copy += to_copy_fmt;
+		if (to_copy >= max_len)
+			return;
 	}
 
 	if (max_len > to_copy) {

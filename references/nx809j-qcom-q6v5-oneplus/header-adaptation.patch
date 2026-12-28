@@ -1,0 +1,11 @@
+--- a/qcom_q6v5.h
++++ b/qcom_q6v5.h
+@@ -12,7 +12,7 @@
+ struct qcom_smem_state;
+ struct qcom_sysmon;
+ 
+-#define PING_TIMEOUT 500 /* in milliseconds */
++#define PING_TIMEOUT 1000 /* in milliseconds, matching the stock timeout */
+ #define PING_TEST_WAIT 500 /* in milliseconds */
+ 
+ struct string_node {

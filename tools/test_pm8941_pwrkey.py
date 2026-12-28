@@ -220,6 +220,9 @@ class Module:
             result = self.options.get("ftm", 0)
         elif name == "mod_timer":
             self.calls.append((name, x[0], x[1]))
+            # timer_list.expires is at offset 0x10 on the examined ARM64 ABI.
+            # Observe the value on entry, before the mocked kernel can change it.
+            self.timer_entry_expires = self.get(x[0] + 0x10, "<Q")
         elif name == "timer_delete":
             self.calls.append((name, x[0]))
         elif name == "strcmp":
@@ -238,6 +241,7 @@ class Module:
         self.calls = []
         self.options = options
         self.terminal = False
+        self.timer_entry_expires = None
         self.put(self.gpio_initialized, "<B", 0)
         self.put(MEM + 0x7400, "<Q", MEM + 0x7500)
         self.uc.mem_write(MEM + 0x7500, self.options.get("child_name", "vol_up").encode() + b"\0")
@@ -344,6 +348,18 @@ def run(args):
             m.invoke("zte_set_timer", p)
             out.append(m.calls.copy())
         compare("longpress_timer", out)
+    # Stock writes timer->expires before mod_timer. The candidate leaves the
+    # field to the kernel API, which is important when a timer is pending.
+    # This is an intentional difference, not a claim of timer-wheel emulation.
+    for ftm, initial in itertools.product((0, 1), (0, 12345)):
+        for m in modules:
+            p = m.fixture(ftm=ftm)
+            m.put(p + 0x78, "<Q", initial)
+            m.invoke("zte_set_timer", p)
+        expected = 12345 + (750 if ftm else 2500)
+        assert modules[0].timer_entry_expires == expected
+        assert modules[1].timer_entry_expires == initial
+        counts["timer_entry_difference_review"] = counts.get("timer_entry_difference_review", 0) + 1
     for callback, suspend, wake, error in itertools.product(
             ("freeze", "restore", "suspend", "resume"), (0, 3), (0, 1), (0, -5)):
         out = []
@@ -408,7 +424,8 @@ def run(args):
                       "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
-                      "limitations": ["No real workqueue, suspend or hardware execution", "No kernel loading"]}, indent=2))
+                      "limitations": ["No real workqueue, suspend or hardware execution", "No kernel loading",
+                                      "Timer entry review assumes the examined HZ=250 ABI; no timer wheel is emulated"]}, indent=2))
 
 
 if __name__ == "__main__":

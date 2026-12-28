@@ -1,0 +1,83 @@
+{
+  "all_match": false,
+  "device_loaded": false,
+  "matching": 11,
+  "scope": "Public declaration probe. Differences remain for QRTR endpoint and doorbell send types.",
+  "symbols": {
+    "gh_dbl_rx_register": {
+      "match": true,
+      "probe": "0x3642c53b",
+      "stock": "0x3642c53b"
+    },
+    "gh_dbl_rx_unregister": {
+      "match": true,
+      "probe": "0x63821090",
+      "stock": "0x63821090"
+    },
+    "gh_dbl_send": {
+      "match": false,
+      "probe": "0xeb73143e",
+      "stock": "0x052b3656"
+    },
+    "gh_dbl_tx_register": {
+      "match": true,
+      "probe": "0xe69d4fab",
+      "stock": "0xe69d4fab"
+    },
+    "gh_dbl_tx_unregister": {
+      "match": true,
+      "probe": "0x63821090",
+      "stock": "0x63821090"
+    },
+    "ghd_rm_get_vmid": {
+      "match": true,
+      "probe": "0x7d5243e3",
+      "stock": "0x7d5243e3"
+    },
+    "ghd_rm_mem_reclaim": {
+      "match": true,
+      "probe": "0xf745ea32",
+      "stock": "0xf745ea32"
+    },
+    "ghd_rm_mem_share": {
+      "match": true,
+      "probe": "0xa94c6b48",
+      "stock": "0xa94c6b48"
+    },
+    "gunyah_qtvm_register_notifier": {
+      "match": true,
+      "probe": "0x0a227d4d",
+      "stock": "0x0a227d4d"
+    },
+    "gunyah_qtvm_unregister_notifier": {
+      "match": true,
+      "probe": "0x0a227d4d",
+      "stock": "0x0a227d4d"
+    },
+    "qcom_scm_assign_mem": {
+      "match": true,
+      "probe": "0xad9b4ffa",
+      "stock": "0xad9b4ffa"
+    },
+    "qrtr_endpoint_post": {
+      "match": false,
+      "probe": "0xd1d6bff3",
+      "stock": "0x0acf70bf"
+    },
+    "qrtr_endpoint_register": {
+      "match": false,
+      "probe": "0x1dd7f908",
+      "stock": "0x0af04991"
+    },
+    "qrtr_endpoint_unregister": {
+      "match": false,
+      "probe": "0xff47c8de",
+      "stock": "0xe9f01881"
+    },
+    "qrtr_peek_pkt_size": {
+      "match": true,
+      "probe": "0x3a8614ca",
+      "stock": "0x3a8614ca"
+    }
+  }
+}

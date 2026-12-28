@@ -1,0 +1,30 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "source_url": "https://github.com/torvalds/linux/blob/2c85ebc57b3e1817b6ce1a6b703928e113a90442/drivers/input/keyboard/gpio_keys.c",
+  "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+  "candidate_sha256": "45337e6361cbbea5aa11412a332e41bf90493302b5415e7ec6a47341f7b0f851",
+  "stock_functions": 24,
+  "raw_matching_functions": 10,
+  "matching_import_crcs": 63,
+  "stock_import_crcs": 64,
+  "stock_only_imports": [
+    "_printk"
+  ],
+  "matching_kcfi_tags": 21,
+  "emulated_cases": 2112,
+  "probe_cases": 2112,
+  "unexplained_differences": 0,
+  "clean_builds_identical": 2,
+  "normalized_runtime_match": false,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "Stock has one additional _printk import",
+    "Raw functions and normalized runtime sections differ",
+    "Probe, GPIO, IRQ and input services are simulated",
+    "Platform-data boards, concurrency, actual kernel acceptance and hardware are unverified",
+    "Candidate vermagic differs from stock"
+  ]
+}

@@ -33,7 +33,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `pinctrl-spmi-gpio` | 🟡 Offline, 31/31 funções, 41/41 CRCs / Offline | [Fontes](../references/nx809j-pinctrl-spmi-gpio/SOURCE.md) · [Código](../drivers/pinctrl_spmi_gpio/) | [Auditoria](pinctrl-spmi-gpio-reconstruction.md) |
 | `qcom_cpuss_sleep_stats_v4` | 🟡 Offline, 17/17 funções, 22/22 CRCs / Offline | [Fontes](../references/nx809j-qcom-cpuss-sleep-stats-v4/SOURCE.md) · [Código](../drivers/qcom_cpuss_sleep_stats_v4/) | [Auditoria](qcom-cpuss-sleep-stats-v4-reconstruction.md) |
 | `qcom-vadc-common` | 🟡 Offline, 33/33 funções, 11/11 exportações / Offline | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Auditoria](qcom-vadc-common-reconstruction.md) |
-| `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
+| `msm_show_resume_irq` | 🟠 Parcial, 40/41 CRCs, 906 cenários emulados / Partial | [Fontes](../references/nx809j-msm-show-resume-irq/SOURCE.md) · [Código](../drivers/msm_show_resume_irq/) | [Auditoria](msm-show-resume-irq-reconstruction.md) · [ABI](../validation/msm-show-resume-irq-abi-probe.json) |
+| `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos e 4 diferenças de temporizador verificadas / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
 | `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.178 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟢 Boot e identidade / Boot and identity | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Ensaio](mem-offline-device-trial.md) · [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
@@ -233,7 +234,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom-spmi-adc5-gen3` | 🟠 Offline, 26/26 funções / functions, 56/56 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spmi-adc5-gen3/SOURCE.md) · [Código / Code](../drivers/qcom-spmi-adc5-gen3/) | [Auditoria / Audit](qcom-spmi-adc5-gen3-reconstruction.md) |
 
-| `zte_reboot_ext` | 🟠 Parcial offline, 10/14 funções / functions, 32/32 CRCs | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
+| `zte_reboot_ext` | 🟠 Parcial offline, 10/14 funções / functions, 32/32 CRCs, 3.673 cenários / scenarios | [Fontes / Sources](../references/nx809j-zte-reboot-ext-review/SOURCE.md) · [Código / Code](../drivers/zte_reboot_ext/) | [Revisão / Review](zte-reboot-ext-partial.md) |
 
 | `bt_fm_swr` | 🟡 Offline, 28/28 funções / functions, 25/25 CRCs | [Fontes / Sources](../references/nx809j-bt-fm-swr/SOURCE.md) · [Código / Code](../drivers/bt_fm_swr/) | [Auditoria / Audit](bt-fm-swr-reconstruction.md) |
 
@@ -270,3 +271,71 @@ When a new source is found, record its URL, version or commit, license, hash and
 **WCD core.** `wcd_core_dlkm` coincidiu em 53/53 funções, 57/57 CRCs de importação e 27/27 de exportação. A propriedade do provedor pinctrl permanece inferida. Nada foi instalado. / The provider ownership remains inferred. Nothing was installed. [Fontes / Sources](../references/nx809j-wcd-core/SOURCE.md) · [Auditoria / Audit](wcd-core-dlkm-reconstruction.md).
 
 **HFI core.** `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. A adaptação de estado foi conferida pela desmontagem. Nada foi instalado. / The state adaptation was checked against disassembly. Nothing was installed. [Fontes / Sources](../references/nx809j-msm-hfi-core/SOURCE.md) · [Auditoria / Audit](msm-hfi-core-reconstruction.md).
+
+| `spcom` | 🟠 Offline, 31/31 funções / functions, 73/73 CRCs, revisão IPC / IPC review | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Auditoria / Audit](spcom-reconstruction.md) |
+
+| `hvc_gunyah` | 🟠 Offline, 11/11 funções / functions, 26/26 CRCs, 8 tipos do provedor / provider types | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Auditoria / Audit](hvc-gunyah-reconstruction.md) |
+
+| `mpam` | 🟠 Offline, 19/19 funções / functions, 14/14 CRCs importados / imports, 10/10 exportados / exports | [Fontes / Sources](../references/nx809j-mpam/SOURCE.md) · [Código / Code](../drivers/mpam/) | [Auditoria / Audit](mpam-driver-reconstruction.md) |
+
+**QRTR Gunyah.** 12/12 funções / functions, 58/58 CRCs, 11/15 tipos externos / external types. A revisão de quatro tipos permanece pendente / Four types remain under review. Nada foi instalado / Nothing was installed. [Fontes / Sources](../references/nx809j-qrtr-gunyah/SOURCE.md) · [Código / Code](../drivers/qrtr-gunyah-reconstructed/) · [Auditoria / Audit](qrtr-gunyah-reconstruction.md).
+
+**Pesquisa Realme / Realme research.** A tentativa de IRQ coincidiu em 6/20 funções e a de bateria em 9/127. A bateria manteve um símbolo sem resolução. / The IRQ trial matched 6/20 functions and the battery trial 9/127. The battery trial retained an unresolved symbol. [Fontes e limites / Sources and limits](../references/nx809j-realme-source-review/SOURCE.md).
+
+**Pesquisa OnePlus / OnePlus research.** Bateria 10/127, Q6V5 9/22 e I3C 17/74 funções coincidentes. / Battery, Q6V5 and I3C matched 10/127, 9/22 and 17/74 functions. [Fontes e ensaios / Sources and trials](../references/nx809j-oneplus-source-review/SOURCE.md).
+
+**Repetidor eUSB2 / eUSB2 repeater.** A base OnePlus coincidiu em 6/19 funções e 24/44 CRCs. O original inclui uma estrutura adicional de ajuste Nubia. / The OnePlus base matched 6/19 functions and 24/44 CRCs. Stock includes an additional Nubia tuning framework. [Fontes / Sources](../references/nx809j-oneplus-source-review/SOURCE.md).
+
+
+**Q6V5 PAS.** 36/36 funções / functions, 142/142 CRCs, 1/1 exportação / export. Revisão de três tipos externos pendente / Three external types remain under review. Nada foi instalado / Nothing was installed. [Fontes / Sources](../references/nx809j-q6v5-pas/SOURCE.md) · [Código / Code](../drivers/q6v5-pas-reconstructed/) · [Auditoria / Audit](q6v5-pas-reconstruction.md).
+
+
+**qcom_q6v5, tentativa parcial / partial trial.** 18/22 funções / functions, 47/47 CRCs importados / imports, 13/13 exportados / exports. Quatro funções diferem em bytes. A emulação comparou 17.115 cenários sem divergências nos campos observados. / Four functions differ in bytes. Emulation compared 17,115 scenarios with no differences in the observed fields. Nada foi instalado / Nothing was installed. [Relatório / Report](qcom-q6v5-oneplus-trial.md).
+
+**ADSP sleep monitor.** 34/34 funções e 71/71 CRCs coincidem offline. A sondagem reproduziu o CRC de `qcom_smem_get`. O provedor permanece inferido e o aparelho não foi alterado. / The type CRC matches, with provider ownership inferred. No device changes. [Revisão / Review](adsp-sleepmon-review.md).
+
+**Nubia hardware version.** Reconstrução parcial com 25/25 CRCs importados, 4/5 exportados e 8.545 cenários simulados sem divergências observadas. O tipo RF e a equivalência integral permanecem pendentes. Nada foi instalado. / Partial reconstruction, with the RF type and full equivalence still pending. [Auditoria / Audit](nubia-hw-version-review.md).
+
+**zlog_test.** 18/18 CRCs importados com o provedor original e 960 sequências simuladas coincidentes. A integração com o provedor reconstruído e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime pending. [Revisão / Review](zlog-test-review.md).
+
+**ftmmod.** 16/16 CRCs importados e 768 cenários simulados coincidentes. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified. [Revisão / Review](ftmmod-review.md).
+
+**soc_fan.** 41/41 CRCs importados e 3.276 cenários simulados coincidentes. Quatro de 15 funções coincidem em bytes. Limpeza de recursos, hardware e equivalência integral permanecem pendentes. Nada foi instalado. / Partial, with resource cleanup, hardware and full equivalence pending. [Revisão / Review](soc-fan-review.md) · [Fontes / Sources](../references/nx809j-soc-fan/SOURCE.md).
+
+**st54jese.** 49/49 CRCs importados e 4.608 cenários de alimentação simulados coincidentes. Sete de 23 funções coincidem em bytes. SPI, ioctl e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI, ioctl and hardware pending. [Revisão / Review](st54jese-review.md) · [Fontes / Sources](../references/nx809j-st54jese/SOURCE.md).
+
+**st54jnfc, revisão pontual / scoped review.** A rotina `st21nfc_ping` coincidiu em 1.872 cenários simulados. O objeto diagnóstico não registra um driver e o restante permanece pendente. Nada foi instalado. / Only the ping routine matched in simulation. [Revisão / Review](st54jnfc-ping-review.md) · [Fontes / Sources](../references/nx809j-st54jnfc/SOURCE.md).
+
+**st54jnfc, candidata parcial / partial candidate.** [14.808 cenários simulados](st54jnfc-review.md) coincidiram, com 54 CRCs compartilhados iguais. A comparação integral diverge e o hardware permanece sem validação. Nada foi instalado. / Full equivalence and hardware remain unverified.
+
+**Repetidor eUSB2 parcial / partial.** [2.929 cenários simulados](repeater-eusb2-review.md) coincidiram. Um CRC de exportação e a integração real permanecem pendentes. Nada foi instalado. / One export CRC and real integration remain pending.
+
+**AWP1921.** 35/35 CRCs importados e 14/14 etiquetas KCFI coincidem. A emulação executou 1.064 cenários, com dez diferenças deliberadas de segurança e nenhuma diferença inexplicada nos campos observados. Hardware e concorrência permanecem sem validação. Nada foi instalado. / Partial, with hardware and concurrency unverified. [Revisão / Review](awp1921-review.md).
+
+**gpio_keys_nubia.** 63 CRCs compartilhados e 21/21 etiquetas KCFI coincidem. A emulação comparou 4.224 cenários de eventos e inicialização sem diferenças nos campos observados. A equivalência integral e o hardware permanecem pendentes. Nada foi instalado. / Partial, with full equivalence and hardware pending. [Revisão / Review](gpio-keys-nubia-review.md) · [Fontes / Sources](../references/nx809j-gpio-keys-nubia/SOURCE.md).
+
+**zte_reboot_ext, revisão adicional / additional review.** O retorno de `fill_nvmem_buf` recuperou 11/14 funções idênticas em bytes. Os 3.673 cenários ARM64 passaram, incluindo a comparação das chamadas de cópia e preenchimento. As seções normalizadas ainda diferem. Nada foi instalado. / Eleven of fourteen functions match, with runtime differences remaining. [Revisão / Review](zte-reboot-ext-partial.md).
+
+**AW86320.** 12 rotinas selecionadas, 17/17 CRCs compartilhados e 1.569 cenários simulados coincidentes. Nenhuma função coincide em bytes. Integração e hardware pendentes. Nada foi instalado. / Selected routines passed in simulation. Full integration remains pending. [Revisão / Review](aw86320-core-review.md) · [Fontes / Sources](../references/nx809j-aw86320-core/SOURCE.md).
+
+**AW86320, revisão ampliada / extended review.** Sondagem, firmware, controles e registro adicionados. 2.084 cenários simulados e 23/23 etiquetas KCFI coincidem. Apenas 4/37 funções coincidem em bytes. Nada foi instalado. / Full equivalence and hardware remain unverified. [Revisão / Review](aw86320-core-review.md) · [Fontes / Sources](../references/nx809j-aw86320-core/SOURCE.md).
+
+**snd-usb-audio-qmi parcial / partial.** 17/22 funções nomeadas, 37/37 CRCs compartilhados, três descritores QMI e 12.759 cenários simulados coincidem. Duas funções coincidem em bytes. Registro, processamento completo das mensagens, integração e hardware permanecem pendentes. Nada foi instalado. / Registration, full message handling, integration and hardware remain pending. [Revisão / Review](snd-usb-audio-qmi-core-review.md) · [Fontes / Sources](../references/nx809j-snd-usb-audio-qmi-core/SOURCE.md).
+
+**snd-usb-audio-qmi, plataforma / platform.** 20 comparações simuladas de inicialização, registro e liberação coincidem, além dos 12.759 cenários auxiliares. 50/50 CRCs compartilhados e três descritores QMI conferem. A integração e o processamento completo permanecem pendentes. Nada foi instalado. / Integration and full processing remain pending. [Revisão / Review](snd-usb-audio-qmi-core-review.md).
+
+**snd-usb-audio-qmi, candidata ampliada / extended candidate.** 22/22 funções nomeadas, 64/64 CRCs compartilhados e 7/7 etiquetas KCFI. Passaram 20 casos de plataforma, 62 de despacho e 19 de descritores. Recursos coincidiram em 23/26 casos, com três diferenças de limpeza documentadas. O `vermagic` diverge e o hardware permanece sem validação. Nada foi instalado. / Loading and hardware remain unverified. [Revisão / Review](snd-usb-audio-qmi-core-review.md).
+
+**qpace_drv, candidata offline / offline candidate.** 22/22 funções nomeadas presentes, 20/22 iguais em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação iguais. Os 1.856 cenários simulados coincidiram. O runtime normalizado e o `vermagic` diferem. Hardware e carregamento permanecem pendentes. Nada foi instalado. / Hardware and loading remain unverified. [Revisão / Review](qpace-drv-review.md) · [Fontes / Sources](../references/oneplus-sm8845-qpace/SOURCE.md).
+
+**wcd_usbss_i2c, candidata parcial / partial candidate.** 42/42 nomes presentes, 28/42 funções iguais em bytes brutos, 69/69 CRCs de importação e 12/12 de exportação. Passaram 7.268 casos simulados de I2C, permissões de registradores, trabalho analógico e notificadores. O runtime e o `vermagic` diferem. Sondagem completa e hardware permanecem pendentes. Nada foi instalado. / Full probe and hardware remain unverified. [Revisão / Review](wcd-usbss-i2c-review.md) · [Fontes / Sources](../references/oneplus-sm8850-wcd-usbss/SOURCE.md).
+
+**adsp_sleepmon, revisão ampliada / extended review.** 34/34 funções e 71/71 CRCs de importação conferem. Os 9.184 casos simulados de controles, suspensão e áudio coincidiram. A origem de `qcom_smem_get` permanece inferida. Comunicação real e hardware pendentes. Nada foi instalado. / Real communication and hardware remain unverified. [Revisão / Review](adsp-sleepmon-review.md) · [Fontes / Sources](../references/nx809j-adsp-sleepmon-review/SOURCE.md).
+
+**icnss2, candidata offline / offline candidate.** 238/238 funções coincidem em bytes brutos, 298/298 CRCs de importação e 60/60 de exportação conferem. Passaram 434 casos simulados. A comparação normalizada e o Wi-Fi real permanecem pendentes. Nada foi instalado. / Normalized runtime and real Wi-Fi remain unverified. [Revisão / Review](icnss2-review.md) · [Fontes / Sources](../references/oneplus-sm8850-icnss2/SOURCE.md).
+
+**pci-msm-drv, candidata offline / offline candidate.** 177/177 funções coincidem em bytes brutos, 201/201 CRCs de importação e 16/16 de exportação conferem. Passaram 512 casos simulados de escrita mascarada. O runtime normalizado e o PCIe real permanecem pendentes. Nada foi instalado. / Normalized runtime and real PCIe remain unverified. [Revisão / Review](pci-msm-drv-review.md) · [Fontes / Sources](../references/oneplus-sm8850-pci-msm/SOURCE.md).
+
+**fp_goodix, candidata offline parcial / partial offline candidate.** 30/30 funções presentes, 25/30 idênticas em bytes brutos, 74/74 CRCs de importação e 23/23 etiquetas KCFI coincidem. Passaram 270 casos ARM64 selecionados e duas execuções dos testes de host. O runtime completo e o sensor real permanecem pendentes. Nada foi instalado. / Full runtime and the physical sensor remain unverified. [Revisão / Review](fp-goodix-review.md) · [Fontes / Sources](../references/coding-br-fp-goodix/SOURCE.md).
+
+**pm_debug, reconstrução parcial / scoped reconstruction.** 24/37 símbolos com implementações selecionadas, 10 com bytes brutos idênticos e 4.508 casos simulados. Duas compilações do objeto coincidiram. Filtros de rede, estatísticas e integração permanecem pendentes. Nenhum módulo carregável foi produzido ou instalado. / Network filters, statistics and integration remain pending. [Revisão / Review](pm-debug-review.md) · [Fontes / Sources](../references/nx809j-pm-debug/SOURCE.md).

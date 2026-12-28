@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "ipc_log_context_create": {
+      "match": true,
+      "probe_crc": "0x946a038b",
+      "stock_crc": "0x946a038b"
+    },
+    "ipc_log_context_destroy": {
+      "match": true,
+      "probe_crc": "0x059e503c",
+      "stock_crc": "0x059e503c"
+    },
+    "ipc_log_string": {
+      "match": true,
+      "probe_crc": "0x5feed93c",
+      "stock_crc": "0x5feed93c"
+    }
+  },
+  "device_loaded": false,
+  "probe_evidence": "ipc-logging-abi-probe.json",
+  "provider_ownership": "inferred from stock qcom_ipc_logging dependency"
+}

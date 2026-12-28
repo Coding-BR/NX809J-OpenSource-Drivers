@@ -1,0 +1,282 @@
+{
+  "stock": {
+    "origin": "local:vendor_dlkm/pm_debug.ko",
+    "sha256": "2620130a995694eeeeab1cb91fe21e7f9c5c54ed38941346bcf6ee04676232a6",
+    "license_metadata": "GPL",
+    "binary_published": false
+  },
+  "headers": [
+    {
+      "path": "kernel_platform/common/include/linux/netfilter.h",
+      "sha256": "2b0c8d175b80cbdde271a90aa3cbf7e2af05bb9633b7a47cf1ebaa00b6218648",
+      "role": "build and layout reference",
+      "license": "See upstream file"
+    },
+    {
+      "path": "kernel_platform/common/include/linux/skbuff.h",
+      "sha256": "e440c2a313657f706f2cbbd15145a1bbcd8fd077c4fab340fa05e0b793a72179",
+      "role": "build and layout reference",
+      "license": "See upstream file"
+    },
+    {
+      "path": "kernel_platform/common/include/net/sock.h",
+      "sha256": "fb246c168aa12e11e390fbe767db71f52efca01575d327dce3a009d57ecac928",
+      "role": "build and layout reference",
+      "license": "See upstream file"
+    },
+    {
+      "path": "kernel_platform/common/include/linux/moduleparam.h",
+      "sha256": "6abdfa37f2e1207aedb9f6f3ba4fd65a2fe83fc3bc309419f2bb9867ba2bbac5",
+      "role": "build and layout reference",
+      "license": "See upstream file"
+    },
+    {
+      "path": "kernel_platform/common/include/linux/rcupdate.h",
+      "sha256": "bb261edc777df8a67d6ab94f05c8b4beed032973bf255b836c47d00aeefdbb63",
+      "role": "build and layout reference",
+      "license": "See upstream file"
+    }
+  ],
+  "analysis": {
+    "provider": "Ghidra 12.2 via REA",
+    "evidence_ids": [
+      "ev_a86b7d0cf944b7143e5751a8e2c737659ae62aebf9b7da7237c7f8b13da24fa7",
+      "ev_eac2992283d3146f4f4284864ea5ccf119656f0a424ec7bf0c8fbb83c3f20807"
+    ],
+    "evidence_scope": "Session-local analysis; raw binary and compiler comparisons can be reproduced from the local stock file"
+  },
+  "documentation": [
+    {
+      "url": "https://docs.kernel.org/networking/kapi.html",
+      "role": "reviewed Linux networking API"
+    },
+    {
+      "url": "https://docs.kernel.org/RCU/whatisRCU.html",
+      "role": "reviewed RCU concepts"
+    }
+  ],
+  "functions": [
+    {
+      "name": "can_glink_output",
+      "section": ".text",
+      "size": 32,
+      "raw_sha256": "71d992bf099f5a420e9609833d34c402c291146f0ed4a96a7fc2f0e0fdabbd85"
+    },
+    {
+      "name": "can_print_packet",
+      "section": ".text",
+      "size": 320,
+      "raw_sha256": "8f2ee6b9850070bf1269817a32aad6421737c35dd922b6979fb636aa6ec72625"
+    },
+    {
+      "name": "can_qrtr_output",
+      "section": ".text",
+      "size": 32,
+      "raw_sha256": "71d992bf099f5a420e9609833d34c402c291146f0ed4a96a7fc2f0e0fdabbd85"
+    },
+    {
+      "name": "cleanup_module",
+      "section": ".exit.text",
+      "size": 36,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c"
+    },
+    {
+      "name": "clk_debug_suspend_trace_probe",
+      "section": ".text",
+      "size": 224,
+      "raw_sha256": "d4618fcab6615195aea1ea43555269e2acce82f688fc96d86f283302c7895de1"
+    },
+    {
+      "name": "get_uid_from_state",
+      "section": ".text",
+      "size": 116,
+      "raw_sha256": "bd349c567fcb3e68342cb93abdd782643bd2330ffdbef43a5da18cce582fdb81"
+    },
+    {
+      "name": "init_module",
+      "section": ".init.text",
+      "size": 280,
+      "raw_sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
+    },
+    {
+      "name": "notify_tcp_param_change",
+      "section": ".text",
+      "size": 240,
+      "raw_sha256": "d1e0af12243dab029143c13dd051dd060fce583f2e83b8057ccb8ca36609c7a4"
+    },
+    {
+      "name": "packet_v4_filter",
+      "section": ".text",
+      "size": 972,
+      "raw_sha256": "1728c5f0cbad2a027aa0ee307ac57b77d1209ce34e258f44f67e68bbf49b9982"
+    },
+    {
+      "name": "packet_v4_in_filter",
+      "section": ".text",
+      "size": 44,
+      "raw_sha256": "0fd32b0c254868cbbb60b784c045e2da542af5da0385297d886e4780a2649ea8"
+    },
+    {
+      "name": "packet_v4_out_filter",
+      "section": ".text",
+      "size": 44,
+      "raw_sha256": "66ca599966f53893344724a7b666ace6a77dde07972e4d0a5b0fdbde8e8c0edc"
+    },
+    {
+      "name": "packet_v6_filter",
+      "section": ".text",
+      "size": 964,
+      "raw_sha256": "482b989cb0b4684b9827bb68bfce5baf91f9fa53d22a54cf297f5211cc117482"
+    },
+    {
+      "name": "packet_v6_in_filter",
+      "section": ".text",
+      "size": 44,
+      "raw_sha256": "14cf07563082c4c49dbb6af614c4c22f2589499e70f330b4cc234dc7cee6babc"
+    },
+    {
+      "name": "packet_v6_out_filter",
+      "section": ".text",
+      "size": 44,
+      "raw_sha256": "df5a59ec85fcc54daf07eab41779823485049af93034a0e830354c0bf9a41cbc"
+    },
+    {
+      "name": "param_set_aod_state",
+      "section": ".text",
+      "size": 104,
+      "raw_sha256": "d91a59cc041f8d26a483db03aff2f8627fca564ebcb5acc4f43b4c9b0eadba49"
+    },
+    {
+      "name": "param_set_forcetrigger_which",
+      "section": ".text",
+      "size": 104,
+      "raw_sha256": "d91a59cc041f8d26a483db03aff2f8627fca564ebcb5acc4f43b4c9b0eadba49"
+    },
+    {
+      "name": "param_set_sleep_zswscnoff_state",
+      "section": ".text",
+      "size": 464,
+      "raw_sha256": "5c6d6f2ef4f479285589a067e1994244ac7dc199d8df31cf2413575de3c7d0a0"
+    },
+    {
+      "name": "param_set_time_nexttrigger",
+      "section": ".text",
+      "size": 104,
+      "raw_sha256": "d91a59cc041f8d26a483db03aff2f8627fca564ebcb5acc4f43b4c9b0eadba49"
+    },
+    {
+      "name": "param_set_time_screen_off",
+      "section": ".text",
+      "size": 120,
+      "raw_sha256": "d0b0da448f18ca1b7aa1d3a65464df202612aaf7e00232b40e78efd01eef25de"
+    },
+    {
+      "name": "param_set_time_subsyswake",
+      "section": ".text",
+      "size": 120,
+      "raw_sha256": "d0b0da448f18ca1b7aa1d3a65464df202612aaf7e00232b40e78efd01eef25de"
+    },
+    {
+      "name": "param_set_trigger_wakepercent",
+      "section": ".text",
+      "size": 104,
+      "raw_sha256": "d91a59cc041f8d26a483db03aff2f8627fca564ebcb5acc4f43b4c9b0eadba49"
+    },
+    {
+      "name": "pm_modem_awake_time_show",
+      "section": ".text",
+      "size": 132,
+      "raw_sha256": "bac2e3aa753fca255938f10d3dc6b503f3ae5cd21815734a672e254c578943a6"
+    },
+    {
+      "name": "pm_modem_phys_link_time_show",
+      "section": ".text",
+      "size": 116,
+      "raw_sha256": "82b928e9356150960ed3c95cb6023edbe1f04d55e4d83188195f805b6d9a2a8c"
+    },
+    {
+      "name": "pm_modem_sleep_or_awake_show",
+      "section": ".text",
+      "size": 116,
+      "raw_sha256": "63d9558b3df022fa743e51ddc2e8af8f36801ef1798e3ff61b321762b5804721"
+    },
+    {
+      "name": "pm_modem_sleep_time_show",
+      "section": ".text",
+      "size": 132,
+      "raw_sha256": "154cc3ae8319c9d29be7c5d5d51add0e84805a5b481f94adc8bd6c613dcc3f96"
+    },
+    {
+      "name": "pm_subsystems_init",
+      "section": ".text",
+      "size": 488,
+      "raw_sha256": "b025eedd09f855f15c49f8ec2e149d16ad325dcb64c6789163e4cadf4af3dcaa"
+    },
+    {
+      "name": "pm_subsystems_resume_suspend",
+      "section": ".text",
+      "size": 256,
+      "raw_sha256": "d4e762edbf7c06c6c59461cbec5eff084ee17b25d00264503998326cfec1b121"
+    },
+    {
+      "name": "record_sleep_awake_time_vendor",
+      "section": ".text",
+      "size": 1680,
+      "raw_sha256": "f90f1aca8066f0117f6fbd293eca19fdf8ebebd053e1abbe36dd9d360844fb95"
+    },
+    {
+      "name": "skb_header_pointer",
+      "section": ".text",
+      "size": 92,
+      "raw_sha256": "2bc47f6598a8066b25eab82f2a13ec7057d3d912b447d6844860c7da9392263f"
+    },
+    {
+      "name": "zsw_pm_record_resume_stats",
+      "section": ".text",
+      "size": 272,
+      "raw_sha256": "17366a1b840056962c59b9babb4cfc7c5d1bd0e9be8fd13c31ce82de685412c2"
+    },
+    {
+      "name": "zsw_pm_record_suspend_stats",
+      "section": ".text",
+      "size": 216,
+      "raw_sha256": "bcea499403df8acfe5170e503fe32b1188e2cc1588d1d95d0cc10adc096e1099"
+    },
+    {
+      "name": "zsw_pm_resume_calculate_wakepercent",
+      "section": ".text",
+      "size": 1636,
+      "raw_sha256": "6e5efd4e76941c0004e2f37d6e4c67f448f9d40ce4785921adcd270de8fd81b0"
+    },
+    {
+      "name": "zte_pm_debug_probe",
+      "section": ".text",
+      "size": 84,
+      "raw_sha256": "84e687861efc0f1fe0d926ba30dc0cd49edaf01007bc1cf7926a97e1326cd183"
+    },
+    {
+      "name": "zte_pm_debug_remove",
+      "section": ".text",
+      "size": 44,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d"
+    },
+    {
+      "name": "zte_pm_debug_resume",
+      "section": ".text",
+      "size": 112,
+      "raw_sha256": "ed45bc166babe2dcf228b09bfed94546d165eca4082eca3810172d930822a8c3"
+    },
+    {
+      "name": "zte_pm_debug_suspend",
+      "section": ".text",
+      "size": 100,
+      "raw_sha256": "fc35735505e5f4b71dd8611308ca3464a12f505f1247141a34ea101b4dc8c0a2"
+    },
+    {
+      "name": "zte_pm_debug_vendor_init",
+      "section": ".init.text",
+      "size": 280,
+      "raw_sha256": "df5230c5d7896d1cd8e534a81623a54e4e0a90970f6ede82efc6cb333b4659b9"
+    }
+  ]
+}

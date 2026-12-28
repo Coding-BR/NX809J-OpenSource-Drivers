@@ -1,0 +1,22 @@
+{
+  "provider": "Ghidra 12.2 via REA",
+  "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+  "evidence_id": "ev_588887978a7da148764e4acc265c5724d8025e0b462653d21f72e77c2dd9bf21",
+  "functions": [
+    "entry_panic",
+    "fill_nvmem_buf",
+    "save_panic_buf_data_to_nvmem",
+    "zte_reboot_ext_probe"
+  ],
+  "findings": [
+    "Stock records the panic marker even when the format is null or too long.",
+    "The examined entry path passes a maximum length of one to fill_nvmem_buf.",
+    "NVMEM writes use one byte per cell, including the panic extension cell.",
+    "The probe continues after individual NVMEM read or acquisition failures and after a kretprobe registration failure.",
+    "The panic callback is registered in the kretprobe entry_handler field."
+  ],
+  "limitations": [
+    "Decompiler output is approximate; selected decisions were checked in ARM64 emulation.",
+    "No real kernel or device execution."
+  ]
+}

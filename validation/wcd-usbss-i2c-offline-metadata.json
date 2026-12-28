@@ -1,0 +1,151 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "wcd_usbss_i2c"
+      ],
+      "candidate": [
+        "wcd_usbss_i2c"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "qti-regmap-debugfs"
+      ],
+      "candidate": [
+        "qti-regmap-debugfs"
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "of:N*T*Cqcom,wcd939x-i2c",
+        "of:N*T*Cqcom,wcd939x-i2cC*",
+        "i2c:wcd939x"
+      ],
+      "candidate": [
+        "of:N*T*Cqcom,wcd939x-i2c",
+        "of:N*T*Cqcom,wcd939x-i2cC*",
+        "i2c:wcd939x"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": false
+    }
+  },
+  "stock_function_names": [
+    "acquire_runtime_env",
+    "cleanup_module",
+    "init_module",
+    "regmap_bus_gather_write",
+    "regmap_bus_read",
+    "regmap_bus_write",
+    "release_runtime_env",
+    "wcd_usbss_audio_config",
+    "wcd_usbss_display_port_switch_update",
+    "wcd_usbss_dpdm_switch_update",
+    "wcd_usbss_enable_surge_kthread",
+    "wcd_usbss_get_sbu_switch_orientation",
+    "wcd_usbss_i2c_write_device",
+    "wcd_usbss_linearizer_rdac_cal_code_select",
+    "wcd_usbss_mux_set",
+    "wcd_usbss_page_write",
+    "wcd_usbss_pd_pu_enable",
+    "wcd_usbss_pm_resume",
+    "wcd_usbss_pm_suspend",
+    "wcd_usbss_probe",
+    "wcd_usbss_readable_register",
+    "wcd_usbss_reg_notifier",
+    "wcd_usbss_register_update",
+    "wcd_usbss_regmap_init",
+    "wcd_usbss_remove",
+    "wcd_usbss_sdam_handle_events_locked",
+    "wcd_usbss_sdam_notifier_handler",
+    "wcd_usbss_set_linearizer_sw_tap",
+    "wcd_usbss_set_switch_settings_enable",
+    "wcd_usbss_standby_control",
+    "wcd_usbss_standby_control_locked",
+    "wcd_usbss_standby_store",
+    "wcd_usbss_surge_enable_store",
+    "wcd_usbss_surge_kthread_fn",
+    "wcd_usbss_surge_period_store",
+    "wcd_usbss_switch_update",
+    "wcd_usbss_switch_update_defaults",
+    "wcd_usbss_unreg_notifier",
+    "wcd_usbss_update_default_trim",
+    "wcd_usbss_usbc_analog_work_fn",
+    "wcd_usbss_volatile_register",
+    "wcd_usbss_writeable_register"
+  ],
+  "candidate_function_names": [
+    "acquire_runtime_env",
+    "cleanup_module",
+    "init_module",
+    "regmap_bus_gather_write",
+    "regmap_bus_read",
+    "regmap_bus_write",
+    "release_runtime_env",
+    "status_to_str",
+    "wcd_usbss_audio_config",
+    "wcd_usbss_check_surge_work_fn",
+    "wcd_usbss_display_port_switch_update",
+    "wcd_usbss_dpdm_switch_update",
+    "wcd_usbss_enable_surge_kthread",
+    "wcd_usbss_get_sbu_switch_orientation",
+    "wcd_usbss_i2c_write_device",
+    "wcd_usbss_init_optional_reset_pins",
+    "wcd_usbss_is_in_reset_state",
+    "wcd_usbss_linearizer_rdac_cal_code_select",
+    "wcd_usbss_mux_set",
+    "wcd_usbss_page_write",
+    "wcd_usbss_pd_pu_enable",
+    "wcd_usbss_pm_resume",
+    "wcd_usbss_pm_suspend",
+    "wcd_usbss_probe",
+    "wcd_usbss_readable_register",
+    "wcd_usbss_reg_notifier",
+    "wcd_usbss_register_update",
+    "wcd_usbss_regmap_init",
+    "wcd_usbss_remove",
+    "wcd_usbss_reset_routine",
+    "wcd_usbss_sdam_handle_events_locked",
+    "wcd_usbss_sdam_notifier_handler",
+    "wcd_usbss_sdam_registration",
+    "wcd_usbss_set_linearizer_sw_tap",
+    "wcd_usbss_set_switch_settings_enable",
+    "wcd_usbss_standby_control",
+    "wcd_usbss_standby_control_locked",
+    "wcd_usbss_standby_store",
+    "wcd_usbss_surge_enable_store",
+    "wcd_usbss_surge_kthread_fn",
+    "wcd_usbss_surge_period_store",
+    "wcd_usbss_switch_update",
+    "wcd_usbss_switch_update_defaults",
+    "wcd_usbss_sysfs_init",
+    "wcd_usbss_unreg_notifier",
+    "wcd_usbss_update_default_trim",
+    "wcd_usbss_update_reg_init",
+    "wcd_usbss_usbc_analog_work_fn",
+    "wcd_usbss_volatile_register",
+    "wcd_usbss_writeable_register"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 42
+}

@@ -20,18 +20,7 @@
 #endif
 #include <soc/qcom/secure_buffer.h>
 #include <linux/kthread.h>
-#include <linux/interrupt.h>
 #include <uapi/linux/sched/types.h>
-
-#ifndef PERM_READ
-#define PERM_READ QCOM_SCM_PERM_READ
-#endif
-#ifndef PERM_WRITE
-#define PERM_WRITE QCOM_SCM_PERM_WRITE
-#endif
-#ifndef PERM_EXEC
-#define PERM_EXEC QCOM_SCM_PERM_EXEC
-#endif
 #if (KERNEL_VERSION(6, 1, 25) <= LINUX_VERSION_CODE)
 #include <linux/remoteproc/qcom_rproc.h>
 #endif

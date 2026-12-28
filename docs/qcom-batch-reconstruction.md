@@ -6,7 +6,7 @@
 
 | Módulo | Funções | CRCs de importação | Exportações | Estado |
 |---|---:|---:|---:|---|
-| `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI pendente |
+| `adsp_sleepmon` | 34/34 | 71/71 | 1 | CRC do tipo SMEM conferido, provedor inferido |
 | `gh_irq_lend` | 15/15 | 21/21 | 10 | ABI pendente |
 | `gh_rm_booster` | 9/9 | 30/30 | 0 | ABI pendente |
 | `memlat` | 51/51 | 60/60 | 0 | ABI pendente |
@@ -57,7 +57,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 | `gh_rm_booster` | [JSON](../validation/gh-rm-booster-candidate.json) · [2 builds](../validation/gh-rm-booster-reproducibility.json) |
 | `memlat` | [JSON](../validation/memlat-candidate.json) · [2 builds](../validation/memlat-reproducibility.json) |
 | `gh_irq_lend` | [JSON](../validation/gh-irq-lend-candidate.json) · [2 builds](../validation/gh-irq-lend-reproducibility.json) |
-| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
+| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) · [SMEM](../validation/adsp-sleepmon-smem-review.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
 | `f_fs_ipc_log` | [JSON](../validation/f-fs-ipc-log-candidate.json) · [2 builds](../validation/f-fs-ipc-log-reproducibility.json) |
@@ -72,7 +72,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDE
 
 | Module | Functions | Import CRCs | Exports | Status |
 |---|---:|---:|---:|---|
-| `adsp_sleepmon` | 34/34 | 71/71 | 1 | ABI review |
+| `adsp_sleepmon` | 34/34 | 71/71 | 1 | SMEM type CRC checked, provider inferred |
 | `gh_irq_lend` | 15/15 | 21/21 | 10 | ABI review |
 | `gh_rm_booster` | 9/9 | 30/30 | 0 | ABI review |
 | `memlat` | 51/51 | 60/60 | 0 | ABI review |
@@ -123,7 +123,7 @@ To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `PROVIDER_DIR`
 | `gh_rm_booster` | [JSON](../validation/gh-rm-booster-candidate.json) · [2 builds](../validation/gh-rm-booster-reproducibility.json) |
 | `memlat` | [JSON](../validation/memlat-candidate.json) · [2 builds](../validation/memlat-reproducibility.json) |
 | `gh_irq_lend` | [JSON](../validation/gh-irq-lend-candidate.json) · [2 builds](../validation/gh-irq-lend-reproducibility.json) |
-| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) |
+| `adsp_sleepmon` | [JSON](../validation/adsp-sleepmon-candidate.json) · [2 builds](../validation/adsp-sleepmon-reproducibility.json) · [SMEM](../validation/adsp-sleepmon-smem-review.json) |
 | `coresight-dummy` | [JSON](../validation/coresight-dummy-candidate.json) · [2 builds](../validation/coresight-dummy-reproducibility.json) |
 | `coresight-uetm` | [JSON](../validation/coresight-uetm-candidate.json) · [2 builds](../validation/coresight-uetm-reproducibility.json) |
 | `f_fs_ipc_log` | [JSON](../validation/f-fs-ipc-log-candidate.json) · [2 builds](../validation/f-fs-ipc-log-reproducibility.json) |

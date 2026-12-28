@@ -1,0 +1,88 @@
+{
+  "provider": "REA / Ghidra 12.2",
+  "evidence_id": "ev_2667fbcace13ff7e2b55290863294e6188376e132b372609978f785c8328b24b",
+  "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+  "operation": "batch_decompile",
+  "functions": [
+    {
+      "name": "init_module",
+      "address": "0x101acc",
+      "status": "ok"
+    },
+    {
+      "name": "cleanup_module",
+      "address": "0x101afc",
+      "status": "ok"
+    },
+    {
+      "name": "nb_fan_probe",
+      "address": "0x10052c",
+      "status": "ok"
+    },
+    {
+      "name": "nb_fan_parse_dt",
+      "address": "0x100a90",
+      "status": "ok"
+    },
+    {
+      "name": "fan_speed_show",
+      "address": "0x1017f4",
+      "status": "ok"
+    },
+    {
+      "name": "fan_level_set",
+      "address": "0x10127c",
+      "status": "ok"
+    },
+    {
+      "name": "nb_fan_gpio_proc",
+      "address": "0x100dac",
+      "status": "ok"
+    },
+    {
+      "name": "fan_pwm_store",
+      "address": "0x101654",
+      "status": "ok"
+    },
+    {
+      "name": "fan_enable_store",
+      "address": "0x101114",
+      "status": "ok"
+    },
+    {
+      "name": "fan_level_store",
+      "address": "0x10150c",
+      "status": "ok"
+    },
+    {
+      "name": "fan_hrtimer_hander",
+      "address": "0x100f80",
+      "status": "ok"
+    },
+    {
+      "name": "fan_enable_show",
+      "address": "0x10109c",
+      "status": "ok"
+    },
+    {
+      "name": "fan_level_show",
+      "address": "0x1014c0",
+      "status": "ok"
+    },
+    {
+      "name": "nb_fan_remove",
+      "address": "0x100a54",
+      "status": "ok"
+    },
+    {
+      "name": "fan_speed_irq_proc",
+      "address": "0x1004ec",
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "Decompiler pseudocode is inferred and is not the original source",
+    "Control flow and structure layouts were checked against ARM64 and relocation evidence",
+    "REA evidence identifiers refer to the local analysis session"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "provider": "REA / Ghidra 12.2",
+  "evidence_id": "ev_8d13b5991289dfa0217ee787aab1788c26e822d18258edfdeb15f3675f30a67d",
+  "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
+  "operation": "batch_decompile",
+  "functions": [
+    {
+      "name": "st54spi_check_tready",
+      "address": "0x1018d8",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_get",
+      "address": "0x101b80",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_set",
+      "address": "0x101ba8",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_off",
+      "address": "0x101c68",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_on",
+      "address": "0x101d24",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_on_for_comm",
+      "address": "0x1024a8",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_power_off_for_comm",
+      "address": "0x10251c",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_probe",
+      "address": "0x1025cc",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_remove",
+      "address": "0x102ac0",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_open",
+      "address": "0x1015e8",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_release",
+      "address": "0x101834",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_read",
+      "address": "0x1007dc",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_write",
+      "address": "0x100a1c",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_ioctl",
+      "address": "0x100c5c",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_compat_ioctl",
+      "address": "0x1013e4",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_message",
+      "address": "0x101fd0",
+      "status": "ok"
+    },
+    {
+      "name": "st54spi_get_ioc_message",
+      "address": "0x101e88",
+      "status": "ok"
+    },
+    {
+      "name": "init_module",
+      "address": "0x102c0c",
+      "status": "ok"
+    },
+    {
+      "name": "cleanup_module",
+      "address": "0x102d08",
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "Decompiler output is inferred and is not the original source",
+    "ARM64 and relocation evidence were used to check GPIO and power behavior",
+    "REA evidence identifiers refer to the local analysis session"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "candidate_sha256": "77bfed339d34001f4e5bd2efdb5866bf86820d87957e5d2ab1b6344093eb389e",
+  "imports": {
+    "stock_count": 41,
+    "candidate_count": 47,
+    "matching": [
+      "__kmalloc_cache_noprof",
+      "__num_online_cpus",
+      "__platform_driver_register",
+      "__rcu_read_lock",
+      "__rcu_read_unlock",
+      "__stack_chk_fail",
+      "__tracepoint_android_vh_binder_proc_transaction_finish",
+      "__tracepoint_android_vh_binder_trans",
+      "__tracepoint_android_vh_cpuidle_psci_enter",
+      "__tracepoint_android_vh_cpuidle_psci_exit",
+      "__tracepoint_android_vh_do_send_sig_info",
+      "__tracepoint_android_vh_thermal_pm_notify_suspend",
+      "_find_first_bit",
+      "_find_next_bit",
+      "_printk",
+      "alloc_workqueue",
+      "alt_cb_patch_nops",
+      "class_register",
+      "class_unregister",
+      "device_create",
+      "iounmap",
+      "kfree",
+      "kmalloc_caches",
+      "kobject_uevent_env",
+      "kstrtoint",
+      "log_post_read_mmio",
+      "log_read_mmio",
+      "mem_alloc_profiling_key",
+      "module_layout",
+      "of_iomap",
+      "param_ops_int",
+      "platform_driver_unregister",
+      "queue_work_on",
+      "register_syscore_ops",
+      "snprintf",
+      "sysfs_create_group",
+      "tracepoint_probe_register",
+      "tracepoint_probe_register_prio",
+      "tracepoint_probe_unregister",
+      "unregister_syscore_ops"
+    ],
+    "stock_only": [
+      "device_destroy"
+    ],
+    "candidate_only": [
+      "destroy_workqueue",
+      "device_unregister",
+      "synchronize_rcu",
+      "synchronize_srcu",
+      "sysfs_emit",
+      "sysfs_remove_group",
+      "tracepoint_srcu"
+    ],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 0,
+    "candidate_count": 0,
+    "matching": [],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {}
+  }
+}

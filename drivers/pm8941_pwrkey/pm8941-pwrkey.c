@@ -510,6 +510,8 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
 		error = devm_add_action_or_reset(&pdev->dev, pm8941_longpress_cleanup, pwrkey);
 		if (error)
 			return error;
+	} else {
+		dev_err(&pdev->dev, "skip zte set timer part 1\n");
 	}
 
 	error = devm_request_threaded_irq(&pdev->dev, pwrkey->irq,

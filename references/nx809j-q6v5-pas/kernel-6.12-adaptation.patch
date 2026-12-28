@@ -1,0 +1,24 @@
+--- a/qcom_q6v5_pas.c
++++ b/qcom_q6v5_pas.c
+@@ -23,10 +23,10 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+-#include <linux/firmware/qcom/qcom_scm.h>
++#include "include/linux/firmware/qcom/qcom_scm.h"
+ #include <linux/regulator/consumer.h>
+ #include <linux/remoteproc.h>
+-#include <linux/soc/qcom/mdt_loader.h>
++#include "include/linux/soc/qcom/mdt_loader.h"
+ #include <linux/soc/qcom/smem.h>
+ #include <linux/soc/qcom/smem_state.h>
+ #include <linux/soc/qcom/qcom_aoss.h>
+@@ -613,7 +613,7 @@
+ 
+ static int adsp_shutdown_poll_decrypt(struct qcom_adsp *adsp)
+ {
+-	unsigned int retry_num = 200;
++	unsigned int retry_num = 50;
+ 	int ret;
+ 
+ 	do {

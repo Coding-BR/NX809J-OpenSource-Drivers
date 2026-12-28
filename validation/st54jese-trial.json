@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
+  "candidate_sha256": "31f38fe51b94bd5d50491d1b5433ff91e356d26998e15de7c9d8b0c2b7e06ee6",
+  "stock_functions": 23,
+  "raw_matching_functions": 7,
+  "matching_import_crcs": 49,
+  "stock_import_crcs": 49,
+  "emulated_cases": 4608,
+  "emulation_differences": 0,
+  "normalized_runtime_match": false,
+  "selected_metadata_match": true,
+  "clean_builds_identical": 2,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "Power and GPIO tests use mocked services",
+    "SPI transfers, ioctl, probe, removal and concurrency are not comprehensively tested",
+    "Kernel release and build-tool metadata differ; diagnostic build lacks BTF",
+    "Private layouts and device-tree behavior are inferred",
+    "Runtime sections and most raw function bytes differ"
+  ]
+}

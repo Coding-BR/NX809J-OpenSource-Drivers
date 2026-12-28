@@ -1,0 +1,217 @@
+--- a/qcom_q6v5.c
++++ b/qcom_q6v5.c
+@@ -20,10 +20,58 @@
+ #include <linux/delay.h>
+ #include <asm/timex.h>
+ 
++#include "zlog_common.h"
+ #include "qcom_common.h"
+ #include "qcom_q6v5.h"
+ #include <trace/events/rproc_qcom.h>
+ 
++static struct zlog_mod_info zlog_q6v5_dev = {
++	.module_no = 8,
++	.client_name = "Q6V5",
++	.device_name = "Q6V5",
++	.ic_name = "Q6V5",
++	.module_name = "subsys",
++};
++static struct zlog_client *zlog_q6v5_client;
++
++/* NX809J crash marker handling, reconstructed from the stock module. */
++static int ss_atomic_panic_intval = '9';
++
++u8 get_ss_panic_buf_byte(void);
++void set_ss_panic_buf_byte(u8 val);
++int get_ss_symbol_from_rproc_name(struct qcom_q6v5 *q6v5);
++
++u8 get_ss_panic_buf_byte(void)
++{
++	return ss_atomic_panic_intval;
++}
++EXPORT_SYMBOL(get_ss_panic_buf_byte);
++
++void set_ss_panic_buf_byte(u8 val)
++{
++	ss_atomic_panic_intval = val & 0xff;
++}
++EXPORT_SYMBOL(set_ss_panic_buf_byte);
++
++noinline int get_ss_symbol_from_rproc_name(struct qcom_q6v5 *q6v5)
++{
++	const char *name;
++
++	if (!q6v5 || !q6v5->rproc || !(name = q6v5->rproc->name))
++		return '9';
++	if (strstr(name, "remoteproc-mss"))
++		return 'M';
++	if (strstr(name, "remoteproc-adsp"))
++		return 'A';
++	if (strstr(name, "remoteproc-slpi"))
++		return 'S';
++	if (strstr(name, "remoteproc-cdsp"))
++		return 'C';
++	if (strstr(name, "remoteproc-spss"))
++		return 'E';
++	return strstr(name, "remoteproc-soccp") ? 'O' : 'U';
++}
++
+ #define Q6V5_LOAD_STATE_MSG_LEN	64
+ #define Q6V5_PANIC_DELAY_MS	200
+ 
+@@ -311,8 +359,10 @@
+ 			subdev->stop(subdev, true);
+ 	}
+ 
+-	mutex_unlock(&rproc->lock);
+-
++	/*
++	 * The stock crash handler retains the lock through the terminal panic.
++	 * The early return above releases it.
++	 */
+ 	/*
+ 	 * Temporary workaround until ramdump userspace application calls
+ 	 * sync() and fclose() on attempting the dump.
+@@ -390,17 +440,32 @@
+ 	if (!IS_ERR(msg) && len > 0 && msg[0]) {
+ 		dev_err(q6v5->dev, "watchdog received: %s\n", msg);
+ 		qcom_q6v5_conditional_recovery(q6v5, msg);
++		if (!zlog_q6v5_client) {
++			dev_err(q6v5->dev, "can't report subsys watchdog info to zlog\n");
++		} else if (q6v5->rproc && q6v5->rproc->name &&
++			   strstr(q6v5->rproc->name, "remoteproc-mss")) {
++			zlog_client_record(zlog_q6v5_client, "watchdog received: %s\n", msg);
++			zlog_client_notify(zlog_q6v5_client, 0x100);
++		}
+ 	} else
+ 		dev_err(q6v5->dev, "watchdog without message\n");
+ 
++	set_ss_panic_buf_byte(get_ss_symbol_from_rproc_name(q6v5));
++	dev_info(q6v5->dev, "ztedbg w byte %x\n", get_ss_panic_buf_byte() & 0xff);
++
++	if (q6v5->crash_stack) {
++		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
++		if (!IS_ERR(msg) && len > 0 && msg[0])
++			dev_err(q6v5->dev, "%s\n", msg);
++	}
++
+ 	q6v5->running = false;
+ 
+ 	if (q6v5->ssr_subdev)
+ 		qcom_notify_early_ssr_clients(q6v5->ssr_subdev);
+ 
+ 	if (q6v5->rproc->recovery_disabled) {
+-		panic("Panicking, remoteproc %s crashed reason: %s\n", q6v5->rproc->name, msg);
+-		//queue_work(system_unbound_wq, &q6v5->crash_handler);
++		queue_work(system_unbound_wq, &q6v5->crash_handler);
+ 	} else {
+ 		__pm_stay_awake(q6v5->ws);
+ 		rproc_report_crash(q6v5->rproc, RPROC_WATCHDOG);
+@@ -466,16 +531,6 @@
+ 	}
+ #endif
+ 
+-	dev_err(q6v5->dev, "return watchdog IRQ_HANDLED at cycle:%llu, crash_stack state: %s\n",
+-		get_cycles(),
+-		q6v5->crash_stack ? "q6v5->crash_stack is true" :
+-		"q6v5->crash_stack is false");
+-
+-	if (q6v5->crash_stack) {
+-		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
+-		if (!IS_ERR(msg) && len > 0 && msg[0])
+-			dev_err(q6v5->dev, "%s\n", msg);
+-	}
+ 	trace_rproc_qcom_event(dev_name(q6v5->dev), "q6v5_wdog", msg);
+ 
+ 	return IRQ_HANDLED;
+@@ -508,17 +563,32 @@
+ 	if (!IS_ERR(msg) && len > 0 && msg[0]) {
+ 		dev_err(q6v5->dev, "fatal error received: %s\n", msg);
+ 		qcom_q6v5_conditional_recovery(q6v5, msg);
++		if (!zlog_q6v5_client) {
++			dev_err(q6v5->dev, "can't report subsys fatal error info to zlog\n");
++		} else if (q6v5->rproc && q6v5->rproc->name &&
++			   strstr(q6v5->rproc->name, "remoteproc-mss")) {
++			zlog_client_record(zlog_q6v5_client, "fatal error received: %s\n", msg);
++			zlog_client_notify(zlog_q6v5_client, 0x100);
++		}
+ 	} else
+ 		dev_err(q6v5->dev, "fatal error without message\n");
+ 
++	set_ss_panic_buf_byte(get_ss_symbol_from_rproc_name(q6v5));
++	dev_info(q6v5->dev, "ztedbg f byte %x\n", get_ss_panic_buf_byte() & 0xff);
++
++	if (q6v5->crash_stack) {
++		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
++		if (!IS_ERR(msg) && len > 0 && msg[0])
++			dev_err(q6v5->dev, "%s\n", msg);
++	}
++
+ 	q6v5->running = false;
+ 
+ 	if (q6v5->ssr_subdev)
+ 		qcom_notify_early_ssr_clients(q6v5->ssr_subdev);
+ 
+ 	if (q6v5->rproc->recovery_disabled) {
+-		panic("Panicking, remoteproc %s crashed reason: %s\n", q6v5->rproc->name, msg);
+-		//queue_work(system_unbound_wq, &q6v5->crash_handler);
++		queue_work(system_unbound_wq, &q6v5->crash_handler);
+ 	} else {
+ 		__pm_stay_awake(q6v5->ws);
+ 		rproc_report_crash(q6v5->rproc, RPROC_FATAL_ERROR);
+@@ -585,16 +655,6 @@
+ 	}
+ #endif
+ 
+-	dev_err(q6v5->dev, "return fatal error IRQ_HANDLED at cycle:%llu, crash_stack state: %s\n",
+-		get_cycles(),
+-		q6v5->crash_stack ? "q6v5->crash_stack is true" :
+-		"q6v5->crash_stack is false");
+-
+-	if (q6v5->crash_stack) {
+-		msg = qcom_smem_get(q6v5->smem_host_id, q6v5->crash_stack, &len);
+-		if (!IS_ERR(msg) && len > 0 && msg[0])
+-			dev_err(q6v5->dev, "%s\n", msg);
+-	}
+ 	trace_rproc_qcom_event(dev_name(q6v5->dev), "q6v5_fatal", msg);
+ 
+ 	return IRQ_HANDLED;
+@@ -626,13 +686,23 @@
+  */
+ int qcom_q6v5_wait_for_start(struct qcom_q6v5 *q6v5, int timeout)
+ {
+-	int ret;
++	int ret, symbol;
+ 
+ 	ret = wait_for_completion_timeout(&q6v5->start_done, timeout);
+-	if (!ret)
++	if (!ret) {
+ 		disable_irq(q6v5->handover_irq);
+-
+-	return !ret ? -ETIMEDOUT : 0;
++		dev_info(q6v5->dev, "ztedbg ss recover timeout\n");
++		return -ETIMEDOUT;
++	}
++	symbol = get_ss_symbol_from_rproc_name(q6v5);
++	if ((ss_atomic_panic_intval & 0xff) == (symbol & 0xff)) {
++		dev_info(q6v5->dev, "ztedbg clear ss panic tag %x\n", ss_atomic_panic_intval & 0xff);
++		ss_atomic_panic_intval = '2';
++	} else {
++		dev_info(q6v5->dev, "ztedbg skip clear ss panic tag %x %x\n",
++			 ss_atomic_panic_intval & 0xff, symbol & 0xff);
++	}
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(qcom_q6v5_wait_for_start);
+ 
+@@ -859,6 +929,10 @@
+ 		return ret;
+ 	}
+ 
++	zlog_q6v5_client = zlog_register_client(&zlog_q6v5_dev);
++	if (!zlog_q6v5_client)
++		dev_err(&pdev->dev, "zlog failed to register client for q6v5\n");
++
+ 	q6v5->ready_irq = platform_get_irq_byname(pdev, "ready");
+ 	if (q6v5->ready_irq < 0)
+ 		return q6v5->ready_irq;

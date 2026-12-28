@@ -1,0 +1,53 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "source_url": "https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/repeater/repeater-qti-pmic-eusb2.c",
+  "stock_sha256": "9b92e12d865a9289d49a090f3b1f5de2b0899bd6d0f399bb94988d333bba5d41",
+  "candidate_sha256": "9241031189f5e285d842f7dcc14dbb4a3d661d2908557ab440d488dd5020f993",
+  "stock_functions": 19,
+  "candidate_functions": 18,
+  "raw_matching_functions": 10,
+  "matching_import_crcs": 44,
+  "stock_import_crcs": 44,
+  "matching_export_crcs": 2,
+  "stock_export_crcs": 3,
+  "export_crc_differences": {
+    "eusb2_repeater_register_tune_register": {
+      "stock": "0xd67047ca",
+      "candidate": "0xc88847d4"
+    }
+  },
+  "matching_kcfi_tags": 5,
+  "emulated_cases": 2929,
+  "emulation_differences": 0,
+  "emulation_scopes": {
+    "emulation": {
+      "cases": 705,
+      "mismatch_count": 0
+    },
+    "tune_emulation": {
+      "cases": 432,
+      "mismatch_count": 0
+    },
+    "probe_emulation": {
+      "cases": 1760,
+      "mismatch_count": 0
+    },
+    "remove_emulation": {
+      "cases": 32,
+      "mismatch_count": 0
+    }
+  },
+  "normalized_runtime_match": false,
+  "clean_builds_identical": 2,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "The registration export CRC differs despite matching KCFI tags",
+    "Regulators, regmap, device tree and kernel services are mocked",
+    "Runtime sections and most raw function bytes differ",
+    "Kernel release and compiler metadata differ; BTF unavailable",
+    "Private structures and parameter names are inferred; real concurrency and USB hardware remain untested"
+  ]
+}

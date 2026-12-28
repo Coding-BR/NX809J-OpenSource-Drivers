@@ -1,0 +1,23 @@
+{
+  "scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
+  "checks": [
+    "buffer contents and copy/zeroing calls",
+    "log format strings and call order",
+    "NVMEM writes and probe service decisions"
+  ],
+  "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+  "candidate_sha256": "35296d53351fb7fe1c7c52d2f62d39437ef34d921f5b1a76361b9aed17903fd6",
+  "passed": {
+    "panic_entry": 128,
+    "panic_argument_position": 14,
+    "fill": 240,
+    "count": 3112,
+    "nvmem_write_decisions": 162,
+    "probe": 17
+  },
+  "total": 3673,
+  "limitations": [
+    "Formatted log arguments are not compared",
+    "No actual panic, NVMEM or kernel execution"
+  ]
+}

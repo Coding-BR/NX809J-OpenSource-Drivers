@@ -1,0 +1,49 @@
+--- a/qti_battery_charger.c
++++ b/qti_battery_charger.c
+@@ -1178,18 +1178,7 @@
+ 	POWER_SUPPLY_PROP_TEMP,
+ };
+ 
+-static enum power_supply_usb_type usb_psy_supported_types[] = {
+-	POWER_SUPPLY_USB_TYPE_UNKNOWN,
+-	POWER_SUPPLY_USB_TYPE_SDP,
+-	POWER_SUPPLY_USB_TYPE_DCP,
+-	POWER_SUPPLY_USB_TYPE_CDP,
+-	POWER_SUPPLY_USB_TYPE_ACA,
+-	POWER_SUPPLY_USB_TYPE_C,
+-	POWER_SUPPLY_USB_TYPE_PD,
+-	POWER_SUPPLY_USB_TYPE_PD_DRP,
+-	POWER_SUPPLY_USB_TYPE_PD_PPS,
+-	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID,
+-};
++
+ 
+ static struct power_supply_desc usb_psy_desc = {
+ 	.name			= "usb",
+@@ -1198,8 +1187,7 @@
+ 	.num_properties		= ARRAY_SIZE(usb_props),
+ 	.get_property		= usb_psy_get_prop,
+ 	.set_property		= usb_psy_set_prop,
+-	.usb_types		= usb_psy_supported_types,
+-	.num_usb_types		= ARRAY_SIZE(usb_psy_supported_types),
++	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_SDP) | BIT(POWER_SUPPLY_USB_TYPE_DCP) | BIT(POWER_SUPPLY_USB_TYPE_CDP) | BIT(POWER_SUPPLY_USB_TYPE_ACA) | BIT(POWER_SUPPLY_USB_TYPE_C) | BIT(POWER_SUPPLY_USB_TYPE_PD) | BIT(POWER_SUPPLY_USB_TYPE_PD_DRP) | BIT(POWER_SUPPLY_USB_TYPE_PD_PPS) | BIT(POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID),
+ 	.property_is_writeable	= usb_psy_prop_is_writeable,
+ };
+ 
+@@ -2659,7 +2647,7 @@
+ 	return rc;
+ }
+ 
+-static int battery_chg_remove(struct platform_device *pdev)
++static void battery_chg_remove(struct platform_device *pdev)
+ {
+ 	struct battery_chg_dev *bcdev = platform_get_drvdata(pdev);
+ 
+@@ -2680,7 +2668,6 @@
+ 	cancel_work_sync(&bcdev->battery_check_work);
+ 	unregister_reboot_notifier(&bcdev->reboot_notifier);
+ 
+-	return 0;
+ }
+ 
+ static const struct of_device_id battery_chg_match_table[] = {

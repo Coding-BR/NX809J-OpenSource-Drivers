@@ -1,0 +1,118 @@
+{
+  "provider": "REA / Ghidra 12.2",
+  "evidence_id": "ev_0f33b42e5f0431caeed3f20140200f83695abf28cdd94ffe0127bb3e2d56838e",
+  "stock_sha256": "d07884f1bb01aecf30be9d7351000d5066de6b15845b5cab617cdbe89a02c068",
+  "operation": "batch_decompile",
+  "functions": [
+    {
+      "name": "st21nfc_register_st54spi_cb",
+      "address": "0x10074c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_unregister_st54spi_cb",
+      "address": "0x100764",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_probe",
+      "address": "0x10077c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_remove",
+      "address": "0x100f48",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_ping",
+      "address": "0x101220",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_read",
+      "address": "0x10148c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_write",
+      "address": "0x1016b4",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_ioctl",
+      "address": "0x10188c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_open",
+      "address": "0x101e30",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_release",
+      "address": "0x101e88",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_poll",
+      "address": "0x1017a8",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_loc_set_polaritymode",
+      "address": "0x102050",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_irq_handler",
+      "address": "0x10214c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_pstate_wq",
+      "address": "0x10104c",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_dev_power_stats_handler",
+      "address": "0x1011f0",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_suspend",
+      "address": "0x102514",
+      "status": "ok"
+    },
+    {
+      "name": "st21nfc_resume",
+      "address": "0x10257c",
+      "status": "ok"
+    },
+    {
+      "name": "power_stats_show",
+      "address": "0x10230c",
+      "status": "ok"
+    },
+    {
+      "name": "i2c_addr_store",
+      "address": "0x102220",
+      "status": "ok"
+    },
+    {
+      "name": "init_module",
+      "address": "0x102624",
+      "status": "ok"
+    },
+    {
+      "name": "cleanup_module",
+      "address": "0x102668",
+      "status": "ok"
+    }
+  ],
+  "limitations": [
+    "Decompiler output is inferred and is not the original source",
+    "The ping success condition was checked against ARM64 instructions and emulation",
+    "REA evidence identifiers refer to the local analysis session"
+  ]
+}

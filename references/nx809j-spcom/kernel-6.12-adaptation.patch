@@ -1,0 +1,144 @@
+--- a/drivers/soc/qcom/spcom.c
++++ b/drivers/soc/qcom/spcom.c
+@@ -523,10 +523,10 @@
+ 		mutex_unlock(&ch->lock); /* unlock while waiting */
+ 		/* wait for rx response */
+ 		if (timeout_msec)
+-			timeleft = wait_for_completion_interruptible_timeout(
++			timeleft = wait_for_completion_killable_timeout(
+ 						     &ch->rx_done, jiffies);
+ 		else
+-			ret = wait_for_completion_interruptible(&ch->rx_done);
++			ret = wait_for_completion_killable(&ch->rx_done);
+ 		mutex_lock(&ch->lock);
+ 
+ 		if (timeout_msec && timeleft == 0) {
+@@ -917,7 +917,7 @@
+ 		goto mem_map_table_failed;
+ 	}
+ 
+-	sg = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
++	sg = dma_buf_map_attachment_unlocked(attach, DMA_BIDIRECTIONAL);
+ 	if (IS_ERR_OR_NULL(sg)) {
+ 		ret = PTR_ERR(sg);
+ 		spcom_pr_err("fail to get sg table of dma buf %d\n", ret);
+@@ -956,7 +956,7 @@
+ 	return 0;
+ 
+ mem_map_sg_failed:
+-	dma_buf_unmap_attachment(attach, sg, DMA_BIDIRECTIONAL);
++	dma_buf_unmap_attachment_unlocked(attach, sg, DMA_BIDIRECTIONAL);
+ mem_map_table_failed:
+ 	dma_buf_detach(dma_buf, attach);
+ 	dma_buf_put(dma_buf);
+@@ -1202,7 +1202,7 @@
+ 	spcom_pr_dbg("unlock dmbuf fd [%d], PID [%u]\n", info->fd, pid);
+ 
+ 	if (info->attach) {
+-		dma_buf_unmap_attachment(info->attach, info->sg, DMA_BIDIRECTIONAL);
++		dma_buf_unmap_attachment_unlocked(info->attach, info->sg, DMA_BIDIRECTIONAL);
+ 		dma_buf_detach(info->handle, info->attach);
+ 		info->attach = NULL;
+ 		info->sg = NULL;
+@@ -2721,7 +2721,7 @@
+ 	int fd = 0;
+ 	int i = 0;
+ 
+-	spcom_pr_dbg("Lock dmabuf cmd arg: ch_name[%s], fd[%d], padding[%u], PID[%ld]\n",
++	spcom_pr_dbg("Lock dmabuf cmd arg: ch_name[%s], fd[%d], padding[%u], PID[%u]\n",
+ 		arg->ch_name, arg->fd, arg->padding, current_pid());
+ 
+ 	ch_name = arg->ch_name;
+@@ -2824,7 +2824,7 @@
+ 	int ret = 0;
+ 	bool unlock_all = false;
+ 
+-	spcom_pr_dbg("Unlock dmabuf cmd arg: ch_name[%s], fd[%d], padding[%u], PID[%ld]\n",
++	spcom_pr_dbg("Unlock dmabuf cmd arg: ch_name[%s], fd[%d], padding[%u], PID[%u]\n",
+ 		arg->ch_name, arg->fd, arg->padding, current_pid());
+ 
+ 	ch_name = arg->ch_name;
+@@ -2915,7 +2915,7 @@
+ 
+ 	/* DEVICE_NAME name is reserved for control channel */
+ 	if (is_control_channel_name(ch_name)) {
+-		spcom_pr_err("cannot send message on management channel\n", ch_name);
++		spcom_pr_err("cannot send message on management channel [%s]\n", ch_name);
+ 		return -EFAULT;
+ 	}
+ 
+@@ -2982,7 +2982,7 @@
+ 	spcom_pr_dbg("copying message to user space, size: [%d]\n", msg_sz);
+ 	ret = copy_to_user(user_buffer, hdr->buf, msg_sz);
+ 	if (ret) {
+-		spcom_pr_err("failed to copy to user, ret [%d]\n");
++		spcom_pr_err("failed to copy to user, ret [%d]\n", ret);
+ 		ret = -EFAULT;
+ 		goto get_message_out;
+ 	}
+@@ -3217,12 +3217,12 @@
+ 		expected_size = sizeof(struct spcom_ioctl_dmabuf_lock);
+ 		break;
+ 	default:
+-		spcom_pr_err("No userspace data for ioctl cmd[%ld]\n", cmd);
++		spcom_pr_err("No userspace data for ioctl cmd[%u]\n", cmd);
+ 		return false;
+ 	}
+ 
+ 	if (arg_size != expected_size) {
+-		spcom_pr_err("Invalid cmd size: cmd[%ld], arg size[%u], expected[%u]\n",
++		spcom_pr_err("Invalid cmd size: cmd[%u], arg size[%u], expected[%u]\n",
+ 				cmd, arg_size, expected_size);
+ 		return false;
+ 	}
+@@ -3474,7 +3474,7 @@
+ 		return ret;
+ 	}
+ 
+-	spcom_dev->driver_class = class_create(THIS_MODULE, DEVICE_NAME);
++	spcom_dev->driver_class = class_create(DEVICE_NAME);
+ 	if (IS_ERR(spcom_dev->driver_class)) {
+ 		ret = -ENOMEM;
+ 		spcom_pr_err("class_create failed %d\n", ret);
+@@ -3658,7 +3658,7 @@
+ 	}
+ 	ch = dev_get_drvdata(&rpdev->dev);
+ 	if (!ch) {
+-		spcom_pr_err("%s: invalid ch\n");
++		spcom_pr_err("invalid ch\n");
+ 		return -EINVAL;
+ 	}
+ 	if (len > SPCOM_RX_BUF_SIZE || len <= 0) {
+@@ -3936,7 +3936,7 @@
+ 	return -ENODEV;
+ }
+ 
+-static int spcom_remove(struct platform_device *pdev)
++static void spcom_remove(struct platform_device *pdev)
+ {
+ 	int ret;
+ 	struct rx_buff_list *rx_item;
+@@ -3960,7 +3960,7 @@
+ 		if (ret) {
+ 			spcom_pr_err("failed to destroy chardev [%s], ret [%d]\n",
+ 			       name, ret);
+-			return -EFAULT;
++			return;
+ 		}
+ 		spcom_pr_dbg("destroyed channel %s", name);
+ 	}
+@@ -3993,7 +3993,7 @@
+ 	spcom_dev = NULL;
+ 	pr_info("successfully released all module resources\n");
+ 
+-	return 0;
++	return;
+ }
+ 
+ static void spcom_release_all_channels_of_process(u32 pid)
+@@ -4118,3 +4118,5 @@
+ MODULE_SOFTDEP("pre: spss_utils");
+ MODULE_LICENSE("GPL v2");
+ MODULE_DESCRIPTION("Secure Processor Communication");
++
++MODULE_IMPORT_NS(DMA_BUF);

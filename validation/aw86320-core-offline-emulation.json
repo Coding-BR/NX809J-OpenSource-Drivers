@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "cases": 2084,
+  "candidate_only_bounds_cases": 6,
+  "stock_sha256": "0ea02c77294f3cc5eeafb1ae1c47cd4e6e1d9f3491662f17ed26d3da2224fddc",
+  "candidate_sha256": "4598a52164df05799c6b0437b8d81b73f081fd34dab19dcc7b3dc2b28fe4fd30",
+  "scope": "I2C, playback, firmware parsing and RAM verification, probe, proc controls, power and registration with mocked services",
+  "limits": [
+    "No hardware or module loading",
+    "Logging and allocation internals omitted",
+    "Concurrency, real firmware delivery, GPIO and kernel integration remain untested",
+    "Malformed firmware bounds are checked on the candidate only"
+  ]
+}

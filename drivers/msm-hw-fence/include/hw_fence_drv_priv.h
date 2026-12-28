@@ -17,14 +17,11 @@
 #include <linux/remoteproc.h>
 #include <linux/kthread.h>
 #include "msm_hw_fence.h"
-#ifndef SYNX_HW_FENCE_HANDLE_FLAG
-#define SYNX_HW_FENCE_HANDLE_FLAG 0
-#endif
-
 #if IS_ENABLED(CONFIG_QTI_HW_FENCE_USE_SYNX)
 #include <synx_interop.h>
 #include "hw_fence_drv_interop.h"
 #else
+#define SYNX_HW_FENCE_HANDLE_FLAG 0
 #define SYNX_STATE_SIGNALED_CANCEL 4
 
 static inline int hw_fence_interop_signal_synx_fence(struct hw_fence_driver_data *drv_data,

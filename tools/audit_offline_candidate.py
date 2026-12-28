@@ -82,6 +82,13 @@ def main():
                           and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 8 simulated Q6V5 PAS shutdown checks",
+        "PASS: 544320 simulated QRTR Gunyah FIFO checks",
+        "PASS: 25 simulated SPCOM ioctl size checks",
+        "PASS: 15 simulated MPAM dispatch checks",
+        "PASS: 21 simulated memshare allocation and client checks",
+        "PASS: 12 simulated Gunyah console ID checks",
+        "PASS: 8 simulated hardware fence handle checks",
         "PASS: 7 simulated HFI command buffer size checks",
         "PASS: 13 simulated WCD supply selection checks",
         "PASS: 7 simulated AW882xx binary parser checks",
