@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "948668e57f238d7d2374b291327ee3818c1722fb",
   "candidate_functions": 9,
-  "candidate_payload_sha256": "77f8388ceb1169bf262d50068a6dde3fbddb1088c197df2661aa39e99c660595",
-  "candidate_signed_sha256": "f5de2f56376a4eeb231602893b2dce2c6a11b9ed48cf2789db0e6242473f4b96",
+  "candidate_payload_sha256": "a15abd5812d02aa8aca385296611c8eb812a072c2e2054a15dd5cdc16b8be50f",
+  "candidate_signed_sha256": "76e28affcc5a6b5df3e57e86d4e650a5ee2cda90ba76bea25d12cd54e1ce50ac",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -75,6 +75,13 @@
     "writel"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "nvmem_qfprom-unstripped-candidate.json",
+    "original_signed_sha256": "f5de2f56376a4eeb231602893b2dce2c6a11b9ed48cf2789db0e6242473f4b96",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "056663599c3bbb414f93e0fc62efe97c604d411e",

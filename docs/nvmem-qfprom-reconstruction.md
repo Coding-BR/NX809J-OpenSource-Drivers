@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](nvmem_qfprom-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** 45/45 entradas de versão, 9/9 funções com bytes iguais e seções e relocações normalizadas coincidentes. A assinatura PKCS#7 foi verificada localmente. Quatro testes simulados cobrem leitura alinhada, seleção da região e falha de alocação.
