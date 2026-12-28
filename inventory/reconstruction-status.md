@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:40:05+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:49:52+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 75 |
-| 🟡 Comparação offline aprovada / offline match | 81 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 76 |
+| 🟡 Comparação offline aprovada / offline match | 80 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -186,7 +186,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_cache_allocation.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cpuss-sleep-stats-v4-candidate.json) |
 | `qcom_dynamic_ramoops.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_edac.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-edac-candidate.json) |
+| `qcom_edac.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_fdcvs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-fdcvs-candidate.json) |
 | `qcom_glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_glink_smem.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-glink-smem-candidate.json) |

@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "4407f990039c8a4d4f8b1fc75725b9af69f7555b",
   "candidate_functions": 7,
-  "candidate_payload_sha256": "435fc98dc11e96c10d5949ae93bf68c2cc76502e2dcab160868453d9a29c25e0",
-  "candidate_signed_sha256": "2c19411d6d183a441602a85e97034e23d82bf7a0eefb2d40495c45234a8cd2d1",
+  "candidate_payload_sha256": "8eceb976cb9226741913208bc90b3044b8390dea5ab64b7067d0094e7b3a9b17",
+  "candidate_signed_sha256": "f38d1018f4a5c11416e2cc58e3a1d4b4b130f7537843a0a5803efca141672529",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -48,6 +48,13 @@
   ],
   "metadata_checks_passed": true,
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-edac-unstripped-candidate.json",
+    "original_signed_sha256": "2c19411d6d183a441602a85e97034e23d82bf7a0eefb2d40495c45234a8cd2d1",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "signer": "Coding-BR qcom_edac offline candidate",
   "status": "OFFLINE_RUNTIME_MATCH",
