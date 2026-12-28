@@ -246,3 +246,13 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
 
 When a new source is found, record its URL, version or commit, license, hash and local file. Mark whether it was used or reviewed. After a driver passes validation, update this log, the README, dashboard and driver report with results, limitations and evidence. Keep untested functions marked pending.
+
+| `msm_hw_fence` | 🟠 Parcial / Partial, 161/217 funções / functions, 108/108 CRCs importados / imports, 17/22 exportados / exports | [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) | [Revisão / Review](msm-hw-fence-reconstruction.md) |
+
+| `rmnet_ctl` | 🟠 Offline, revisão de ABI / ABI review, 16/16 funções / functions, 27/27 CRCs, 6/6 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Auditoria / Audit](rmnet-ctl-reconstruction.md) |
+
+| `ipclite_test` | 🟡 Offline, layout normalizado / normalized, 24/24 funções / functions, 45/45 CRCs | [Fontes / Sources](../references/nx809j-ipclite-test/SOURCE.md) · [Código / Code](../drivers/ipclite-test/) | [Auditoria / Audit](ipclite-test-reconstruction.md) |
+
+| `ipclite` | 🟡 Offline, 56/56 funções / functions, 50/50 CRCs, 22/22 exportações / exports | [Fontes / Sources](../references/nx809j-ipclite/SOURCE.md) · [Código / Code](../drivers/ipclite/) | [Auditoria / Audit](ipclite-reconstruction.md) |
+
+| `spss_utils` | 🟡 Offline, 16/16 funções / functions, 52/52 CRCs | [Fontes / Sources](../references/nx809j-spss-utils/SOURCE.md) · [Código / Code](../drivers/spss-utils/) | [Auditoria / Audit](spss-utils-reconstruction.md) |

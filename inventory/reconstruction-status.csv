@@ -83,8 +83,8 @@ i3c-master-msm-geni.ko,trial_failed,references/nx809j-public-tree-review/trials.
 icnss2.ko,unmapped,,,
 ipam.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa.c,
 ipanetm.ko,abi_review,validation/ipanetm-candidate.json,,failed
-ipclite.ko,unmapped,,,
-ipclite_test.ko,unmapped,,,
+ipclite.ko,offline_match,validation/ipclite-candidate.json,,
+ipclite_test.ko,offline_match,validation/ipclite-test-candidate.json,,
 leds-qcom-flash.ko,offline_match,validation/leds-qcom-flash-candidate.json,common/drivers/leds/flash/leds-qcom-flash.c,built
 leds-qcom-lpg.ko,device_coding_br_live,inventory/device-status.md,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/leds/rgb/leds-qcom-lpg.c,
 leds-qpnp-vibrator-ldo.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/leds/leds-qpnp-vibrator-ldo.c,build_failed
@@ -118,7 +118,7 @@ msm_drm.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/o
 msm_ext_display.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/mm-drivers/msm_ext_display/src/msm_ext_display.c,
 msm_geni_serial.ko,abi_review,validation/msm-geni-serial-candidate.json,common/drivers/spi/spi-bcm63xx-hsspi.c,
 msm_hfi_core.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/mm-drivers/hfi_core/src/hfi_core_debug.c,
-msm_hw_fence.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/mm-drivers/hw_fence/src/hw_fence_drv_priv.c,
+msm_hw_fence.ko,trial_partial,validation/msm-hw-fence-partial-trial.json,https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/hw_fence,built_partial
 msm_kgsl.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/graphics-kernel/kgsl.c,
 msm_memshare.ko,trial_failed,references/nx809j-public-tree-review/trials.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/memshare/msm_memshare.c,build_failed
 msm_performance.ko,abi_review,validation/msm-performance-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/msm_performance.c,build_failed
@@ -221,7 +221,7 @@ repeater-qti-pmic-eusb2.ko,source_lead,references/nx809j-function-index/index.js
 repeater.ko,device_coding_br_live,inventory/device-status.md,,
 rmnet_aps.ko,device_coding_br_live,inventory/device-status.md,,
 rmnet_core.ko,offline_match,validation/rmnet-core-candidate.json,common/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c,built
-rmnet_ctl.ko,unmapped,,,
+rmnet_ctl.ko,abi_review,validation/rmnet-ctl-candidate.json,,
 rmnet_mem.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_dp.c,
 rmnet_offload.ko,device_coding_br_live,inventory/device-status.md,,
 rmnet_perf.ko,device_coding_br_live,inventory/device-status.md,,
@@ -250,7 +250,7 @@ spf_core_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/op
 spi-msm-geni.ko,abi_review,validation/spi-msm-geni-candidate.json,common/drivers/spi/spi-geni-qcom.c,
 spmi-pmic-arb-debug.ko,offline_match,validation/spmi-pmic-arb-debug-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/spmi/spmi-pmic-arb-debug.c,built
 sps_drv.ko,source_lead,references/nx809j-function-index/index.json,vendor/qcom/opensource/securemsm-kernel/crypto-qti/qce50.c,
-spss_utils.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spss_utils.c,build_failed
+spss_utils.ko,offline_match,validation/spss-utils-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/spss_utils.c,build_failed
 st54jese.ko,unmapped,,,
 st54jnfc.ko,unmapped,,,
 stm_console.ko,device_coding_br_live,inventory/device-status.md,common/drivers/hwtracing/stm/console.c,

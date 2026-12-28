@@ -25,3 +25,9 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qti_pmic_glink.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+### Revisão da configuração / Configuration review
+
+Uma segunda compilação usou uma configuração preparada a partir da coleta do aparelho. O CRC de registro continuou `0xe4412139` frente a `0xb0110b62` do original. Os 15 bytes de função e as seções normalizadas continuaram coincidentes. A preparação desabilitou Rust por falta da cadeia compatível e utilizou uma lista vazia de módulos protegidos somente no ambiente temporário de compilação. A configuração não é idêntica à do aparelho. Nenhum CRC foi sobrescrito. [Registro](../validation/qti-pmic-glink-config-review.json).
+
+A second build used a configuration prepared from the device capture. The registration CRC remained `0xe4412139` versus stock `0xb0110b62`. All 15 function byte sequences and normalized sections still matched. Preparation disabled Rust because the matching toolchain was unavailable and used an empty protected-module list only in the temporary build environment. The configuration is not identical to the device's. No CRC was overridden. [Record](../validation/qti-pmic-glink-config-review.json).

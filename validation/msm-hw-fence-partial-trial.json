@@ -1,0 +1,54 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "88c8ad486fdfb6558cfe349f7608977496b8112c083a50edb352d0a8500b34cc",
+  "candidate_signed_sha256": "1bd886a454118bbe16a04df017be9acdf030bff988360c32c56a307299c7507c",
+  "certificate_sha256": "2745b40ca9d6ae6b29733285bedd90a11363be957dc974895700ec491232cd5d",
+  "stock_functions": 217,
+  "candidate_functions": 216,
+  "matching_function_bytes": 161,
+  "stock_imports": 108,
+  "matching_import_crcs": 108,
+  "stock_exports": 22,
+  "matching_export_crcs": 17,
+  "export_crc_differences": {
+    "synx_hwfence_enable_resources": {
+      "stock": "0x5e9b97cd",
+      "candidate": "0xcdb5eb92"
+    },
+    "synx_hwfence_init_interops": {
+      "stock": "0x9e6fc681",
+      "candidate": "0x2cf3f6da"
+    },
+    "synx_hwfence_init_ops": {
+      "stock": "0xa5dde4f2",
+      "candidate": "0x503e9ef4"
+    },
+    "synx_hwfence_initialize": {
+      "stock": "0x3f5ed08e",
+      "candidate": "0x6aae88cf"
+    },
+    "synx_hwfence_recover": {
+      "stock": "0xdd8aa364",
+      "candidate": "0x2eb031c5"
+    }
+  },
+  "normalized_runtime_match": false,
+  "stock_depends": [
+    "gh_dbl",
+    "rproc_qcom_common",
+    "gh_rm_drv",
+    "qcom-scm"
+  ],
+  "candidate_depends": [
+    "rproc_qcom_common",
+    "gh_dbl",
+    "gh_rm_drv",
+    "qcom-scm"
+  ],
+  "signature_verified": true,
+  "hardware_tested": false,
+  "device_writes": false,
+  "source_url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/vendor/qcom/opensource/mm-drivers/hw_fence",
+  "abi_review": "Five synx export CRCs differ. Gunyah and SCM provider names are inferred from stock dependencies. No hardware or kernel acceptance test."
+}

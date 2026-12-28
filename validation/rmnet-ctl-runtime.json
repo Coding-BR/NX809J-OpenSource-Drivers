@@ -1,0 +1,293 @@
+{
+  "stock_sha256": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
+  "candidate_sha256": "16c1b1096d2cb1cf7a091f22cbde306ec1b407586b083e10a0b12e3db9cf7829",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 0,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 4,
+    "zero_padding_bytes": [
+      7,
+      4
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".bss": false,
+    ".init.eh_frame": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 195,
+      "candidate_count": 195,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 9,
+      "candidate_count": 9,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 16,
+      "candidate_count": 16,
+      "stock_only": [
+        [
+          ".init.eh_frame+124",
+          261,
+          "rmnet_ctl_send_ipa+0"
+        ],
+        [
+          ".init.eh_frame+16c",
+          261,
+          "rmnet_ctl_set_dbgfs+0"
+        ],
+        [
+          ".init.eh_frame+19c",
+          261,
+          "rmnet_ctl_endpoint_setdev+0"
+        ],
+        [
+          ".init.eh_frame+1b0",
+          261,
+          "rmnet_ctl_endpoint_post+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+1e8",
+          261,
+          "rmnet_ctl_log+0"
+        ],
+        [
+          ".init.eh_frame+214",
+          261,
+          "rmnet_ctl_register_client+0"
+        ],
+        [
+          ".init.eh_frame+24c",
+          261,
+          "rmnet_ctl_unregister_client+0"
+        ],
+        [
+          ".init.eh_frame+27c",
+          261,
+          "rmnet_ctl_send_client+0"
+        ],
+        [
+          ".init.eh_frame+2b0",
+          261,
+          "rmnet_ctl_if+0"
+        ],
+        [
+          ".init.eh_frame+2c4",
+          261,
+          "rmnet_ctl_get_stats+0"
+        ],
+        [
+          ".init.eh_frame+48",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+74",
+          261,
+          "rmnet_ctl_ipa_ready+0"
+        ],
+        [
+          ".init.eh_frame+a0",
+          261,
+          "rmnet_ctl_probe+0"
+        ],
+        [
+          ".init.eh_frame+cc",
+          261,
+          "rmnet_ctl_remove+0"
+        ],
+        [
+          ".init.eh_frame+f8",
+          261,
+          "rmnet_ctl_dl_callback+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+12c",
+          261,
+          "rmnet_ctl_send_client+0"
+        ],
+        [
+          ".init.eh_frame+160",
+          261,
+          "rmnet_ctl_if+0"
+        ],
+        [
+          ".init.eh_frame+174",
+          261,
+          "rmnet_ctl_get_stats+0"
+        ],
+        [
+          ".init.eh_frame+1bc",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "rmnet_ctl_set_dbgfs+0"
+        ],
+        [
+          ".init.eh_frame+1e8",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+214",
+          261,
+          "rmnet_ctl_ipa_ready+0"
+        ],
+        [
+          ".init.eh_frame+240",
+          261,
+          "rmnet_ctl_probe+0"
+        ],
+        [
+          ".init.eh_frame+26c",
+          261,
+          "rmnet_ctl_remove+0"
+        ],
+        [
+          ".init.eh_frame+298",
+          261,
+          "rmnet_ctl_dl_callback+0"
+        ],
+        [
+          ".init.eh_frame+2c4",
+          261,
+          "rmnet_ctl_send_ipa+0"
+        ],
+        [
+          ".init.eh_frame+4c",
+          261,
+          "rmnet_ctl_endpoint_setdev+0"
+        ],
+        [
+          ".init.eh_frame+60",
+          261,
+          "rmnet_ctl_endpoint_post+0"
+        ],
+        [
+          ".init.eh_frame+98",
+          261,
+          "rmnet_ctl_log+0"
+        ],
+        [
+          ".init.eh_frame+c4",
+          261,
+          "rmnet_ctl_register_client+0"
+        ],
+        [
+          ".init.eh_frame+fc",
+          261,
+          "rmnet_ctl_unregister_client+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

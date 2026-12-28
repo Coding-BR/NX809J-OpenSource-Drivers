@@ -1,0 +1,37 @@
+# rmnet_ctl · Reconstrução / Reconstruction
+
+[Português](#português) · [English](#english)
+
+## Português
+
+**Candidata offline com revisão de ABI pendente.** O módulo liga a interface de controle RMNET ao transporte IPA. A fonte pública OnePlus SM8850 foi compilada localmente para ARM64 com o ambiente do kernel 6.12.23.
+
+- Os bytes das 16 funções coincidem com os do original. Os 27 CRCs importados e os seis CRCs exportados coincidem.
+- A comparação normalizada verificou funções, relocações, dados nomeados, strings e 16 registros de desenrolamento de pilha. A ordem das funções e o preenchimento de `.bss` diferem.
+- Os provedores IPA foram conferidos diretamente no módulo original `ipam`. A atribuição dos símbolos de log IPC a `qcom_ipc_logging` foi inferida pelas dependências e ainda exige confirmação independente.
+- Passaram 21 verificações de ciclo de vida em ambiente simulado. Elas não exercitam o hardware ou a concorrência real. A assinatura CMS local foi verificada com o certificado de teste Coding-BR.
+- O BTF não foi gerado por falta de `vmlinux`. O prefixo da versão do kernel difere, embora os demais indicadores de vermagic coincidam. A aceitação pelo kernel e o funcionamento físico seguem sem teste. Nenhum módulo foi instalado.
+
+[Fontes](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código](../drivers/rmnet-ctl/) · [Auditoria](../validation/rmnet-ctl-candidate.json) · [Funções](../validation/rmnet-ctl-functions.json) · [Seções](../validation/rmnet-ctl-runtime.json) · [Layout](../validation/rmnet-ctl-layout.json) · [Testes](../validation/rmnet-ctl-host-test.txt) · [Certificado](../certificates/coding-br-rmnet-ctl.pem)
+
+## English
+
+**Offline candidate with ABI review pending.** The module connects RMNET control to the IPA transport. The public OnePlus SM8850 source was built locally for ARM64 using the 6.12.23 kernel environment.
+
+- All 16 function byte sequences match stock. All 27 import CRCs and six export CRCs match.
+- Normalized comparison checked functions, relocations, named data, strings and 16 stack unwind records. Function order and `.bss` padding differ.
+- The IPA provider was checked directly against stock `ipam`. Ownership of IPC logging symbols by `qcom_ipc_logging` was inferred from dependencies and needs independent confirmation.
+- 21 simulated lifecycle checks passed. They do not exercise hardware or real concurrency. The local CMS signature was verified with the Coding-BR test certificate.
+- BTF was unavailable without `vmlinux`. The kernel release prefix differs while the remaining vermagic flags match. Kernel acceptance and physical operation remain untested. No module was installed.
+
+[Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Code](../drivers/rmnet-ctl/) · [Audit](../validation/rmnet-ctl-candidate.json) · [Functions](../validation/rmnet-ctl-functions.json) · [Sections](../validation/rmnet-ctl-runtime.json) · [Layout](../validation/rmnet-ctl-layout.json) · [Tests](../validation/rmnet-ctl-host-test.txt) · [Certificate](../certificates/coding-br-rmnet-ctl.pem)
+
+## Reproduzir / Reproduce
+
+```sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
+STOCK=/path/rmnet_ctl.ko PROVIDER_DIR=/path/stock-modules \
+OUT=/tmp/rmnet-ctl-review TEST_PYTHON=python3 bash tools/build_rmnet_ctl.sh
+```
+
+Use uma pasta de saída nova sem espaços ou parênteses. O script gera uma candidata sem assinatura e relatórios locais. Requer LLVM, Python, pyelftools e kmod. / Use a new output directory without spaces or parentheses. The script produces an unsigned candidate and local reports. LLVM, Python, pyelftools and kmod are required.
