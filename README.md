@@ -1250,7 +1250,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **QCOM GLINK offline.** 50/50 símbolos de função / function symbols, 81/81 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-glink-reconstruction.md).
 
-**IPA late init offline.** ipanetm: 2/2 funções / functions, 8/8 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/ipanetm-reconstruction.md).
+**IPA late init offline.** ipanetm: 2/2 funções / functions, 8/8 CRCs, runtime normalizado e vermagic conferidos, 72 casos ARM64. Provedor IPC e hardware pendentes / IPC provider and hardware remain unverified. [Auditoria / Audit](docs/ipanetm-reconstruction.md).
 
 **TLMM Gunyah offline.** gh_tlmm_vm_mem_access: 9/9 funções / functions, 34/34 CRCs. ABI em revisão / ABI under review. [Auditoria e falha de alocação / Audit and allocation issue](docs/gh-tlmm-vm-mem-access-reconstruction.md).
 
