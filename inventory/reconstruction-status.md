@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T04:20:17+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T04:22:04+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 104 |
-| 🟡 Comparação offline aprovada / offline match | 52 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 105 |
+| 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -163,7 +163,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-qcom-qmp-combo.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/phy-qcom-qmp-combo-trial.json) |
 | `pinctrl-spmi-gpio.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl-spmi-gpio-candidate.json) |
 | `pinctrl-spmi-mpp.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `pinctrl_lpi_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pinctrl_lpi_dlkm-candidate.json) |
+| `pinctrl_lpi_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `platform_mpam.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/platform-mpam-candidate.json) |
 | `pm8941-pwrkey.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/pm8941-pwrkey-trial.json) |
 | `pm_debug.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
