@@ -29,3 +29,7 @@ Para repetir localmente, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK
 [Sources](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Code](../drivers/pm8941_pwrkey/) · [Audit](../validation/pm8941-pwrkey-trial.json) · [Emulation](../validation/pm8941-pwrkey-emulation.json) · [Reproducibility](../validation/pm8941-pwrkey-reproducibility.json)
 
 To repeat locally, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PYTHON` and `OUT`, then run `tools/build_pm8941_pwrkey.sh` with a new output directory. The script does not access the phone.
+
+## Fonte adicional consultada / Additional source reviewed
+
+A versão [Realme](../references/nx809j-realme-source-review/pm8941-pwrkey.c) não contém a política de pressão longa da candidata anterior. O relatório parcial permanece válido. / The Realme version lacks the previous candidate’s vendor long-press policy. The partial report remains in effect. [Proveniência / Provenance](../references/nx809j-realme-source-review/SOURCE.md).

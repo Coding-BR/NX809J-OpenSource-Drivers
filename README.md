@@ -1216,3 +1216,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **msm_memshare · Correspondência offline / Offline match.** 16/16 funções / functions, 54/54 CRCs importados / imports. Revisão do provedor SCM pendente / SCM provider review pending. [Auditoria / Audit](docs/msm-memshare-reconstruction.md). Sem instalação / No installation.
 
 **qrtr-gunyah · Correspondência offline / Offline match.** 12/12 funções / functions, 58/58 CRCs importados / imports. Quatro tipos externos ainda divergem / Four external types still differ. [Auditoria / Audit](docs/qrtr-gunyah-reconstruction.md). Sem instalação / No installation.
+
+**Pesquisa Realme / Realme research.** [Fontes consultadas e ensaios divergentes / Sources reviewed and differing trials](references/nx809j-realme-source-review/SOURCE.md). Nenhuma dessas tentativas foi instalada / None of these trials was installed.
