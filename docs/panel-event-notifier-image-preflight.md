@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> [Ensaio posterior / Subsequent trial](panel-event-notifier-device-trial.md) confirmou boot e identidade. / Boot and identity passed.
+
 ## Português
 
 **Imagem verificada localmente. O original permanece ativo.** A auditoria confirmou 5/5 funções, 4/4 CRCs de importação e 3/3 exportações. Doze cenários emulados passaram. A assinatura PKCS#7 Coding-BR foi verificada. O prefixo de release de vermagic difere do original.

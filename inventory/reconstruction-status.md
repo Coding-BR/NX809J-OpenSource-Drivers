@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:27:55+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:30:26+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 25 |
-| 🟡 Comparação offline aprovada / offline match | 131 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 26 |
+| 🟡 Comparação offline aprovada / offline match | 130 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -150,7 +150,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `nb7vpq904m.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nb7vpq904m-candidate.json) |
 | `nubia_hw_version.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `nvmem_qfprom.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nvmem_qfprom-candidate.json) |
-| `panel_event_notifier.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/panel-event-notifier-candidate.json) |
+| `panel_event_notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `pci-msm-drv.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `pcie-pdc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/pcie-pdc-candidate.json) |
 | `pdr_interface.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/supplemental.json) |

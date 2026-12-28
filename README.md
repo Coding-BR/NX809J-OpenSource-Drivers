@@ -134,7 +134,9 @@
 
 **Três novos candidatos offline.** `pinctrl-spmi-mpp`, `qcom-pon` e `qcom_smd` passaram nas comparações locais selecionadas e na verificação de assinatura. Nenhum foi instalado. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md) · [PON](docs/qcom-pon-reconstruction.md) · [SMD](docs/qcom-smd-reconstruction.md) · [Fontes revisadas](references/nx809j-kbuild-review/SOURCE.md).
 
-**Notificador de painel preparado.** [panel_event_notifier](docs/panel-event-notifier-image-preflight.md) passou na verificação local da imagem. O original segue ativo.
+
+
+**panel_event_notifier Coding-BR ativo.** [Boot e identidade conferidos](docs/panel-event-notifier-device-trial.md). A entrega real de eventos do painel permanece sem teste.
 
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
@@ -408,7 +410,9 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Three new offline candidates.** `pinctrl-spmi-mpp`, `qcom-pon` and `qcom_smd` passed selected local comparisons and signature verification. None was installed. [MPP](docs/pinctrl-spmi-mpp-reconstruction.md#english) · [PON](docs/qcom-pon-reconstruction.md#english) · [SMD](docs/qcom-smd-reconstruction.md#english) · [Sources reviewed](references/nx809j-kbuild-review/SOURCE.md).
 
-**Panel notifier prepared.** [panel_event_notifier](docs/panel-event-notifier-image-preflight.md#english) passed local image verification. The original remains live.
+
+
+**panel_event_notifier Coding-BR is live.** [Boot and identity verified](docs/panel-event-notifier-device-trial.md#english). A entrega real de eventos do painel permanece sem teste.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

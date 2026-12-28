@@ -4,6 +4,8 @@
 
 [Pré-verificação / Image preflight](panel-event-notifier-image-preflight.md)
 
+[Ensaio no aparelho / Device trial](panel-event-notifier-device-trial.md)
+
 ## Português
 
 **Comparação offline aprovada.** As 5/5 funções, os 4/4 CRCs de importação e as 3/3 exportações com CRCs coincidem. As seções e relocações comparadas coincidem. A assinatura PKCS#7 local foi verificada. Doze cenários emulados cobriram registro, entradas inválidas, duplicação, entrega por painel e etiqueta e cancelamento.
