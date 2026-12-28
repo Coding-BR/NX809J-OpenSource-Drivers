@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:25:33+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:27:51+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 146 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 156 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 147 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 155 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -214,7 +214,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:25:33+00:00` · Kernel `6.12.23-android
 | [pinctrl-spmi-gpio](../docs/pinctrl-spmi-gpio-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-gpio-device-trial.md) |
 | [pinctrl-spmi-mpp](../docs/pinctrl-spmi-mpp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-mpp-device-trial.md) |
 | [pinctrl_lpi_dlkm](../docs/pinctrl-lpi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl_lpi_dlkm-device-trial.md) |
-| `platform_mpam` | 🔵 Original · ativo / live | — |
+| [platform_mpam](../docs/platform-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/platform-mpam-device-trial.md) |
 | `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
 | `pm_debug` | 🔵 Original · ativo / live | — |
 | `pmic-glink-debug` | 🔵 Original · ativo / live | — |

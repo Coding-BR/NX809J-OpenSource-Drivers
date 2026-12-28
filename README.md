@@ -417,6 +417,8 @@
 
 **pinctrl-spmi-gpio Coding-BR ativo.** [Boot e identidade conferidos](docs/pinctrl-spmi-gpio-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**platform_mpam Coding-BR ativo.** [Boot e identidade conferidos](docs/platform-mpam-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -465,7 +467,7 @@
 
 **SMP2P com revisão de ABI pendente.** [smp2p](docs/smp2p-reconstruction.md) coincide em 19/19 funções e 60 CRCs. A origem de dois provedores foi inferida. Nada foi instalado.
 
-**MPAM com correspondência offline.** [platform_mpam](docs/platform-mpam-reconstruction.md) coincide em 11/11 funções e 34 CRCs. Nada foi instalado.
+**MPAM com correspondência offline.** [platform_mpam](docs/platform-mpam-legacy-reconstruction.md) coincide em 11/11 funções e 34 CRCs. Nada foi instalado.
 
 **CoreSight com correspondência offline.** [Replicator e funnel](docs/coresight-pm-reconstruction.md) coincidem em 19/19 e 22/22 funções, respectivamente. As dependências foram conferidas. Nada foi instalado.
 
@@ -935,6 +937,8 @@ python3 lab-app/client.py sample both --seconds 8
 
 **pinctrl-spmi-gpio Coding-BR is live.** [Boot and identity verified](docs/pinctrl-spmi-gpio-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
+**platform_mpam Coding-BR is live.** [Boot and identity verified](docs/platform-mpam-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -983,7 +987,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **SMP2P ABI review pending.** [smp2p](docs/smp2p-reconstruction.md#english) matches 19/19 functions and 60 CRCs. Two provider identities were inferred. Nothing was installed.
 
-**MPAM offline runtime match.** [platform_mpam](docs/platform-mpam-reconstruction.md#english) matches 11/11 functions and 34 CRCs. Nothing was installed.
+**MPAM offline runtime match.** [platform_mpam](docs/platform-mpam-legacy-reconstruction.md#english) matches 11/11 functions and 34 CRCs. Nothing was installed.
 
 **CoreSight offline runtime match.** [Replicator and funnel](docs/coresight-pm-reconstruction.md#english) match 19/19 and 22/22 functions respectively. Dependencies were checked. Nothing was installed.
 
