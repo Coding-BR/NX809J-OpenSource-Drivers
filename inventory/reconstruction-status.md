@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:49:52+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:52:28+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 76 |
-| 🟡 Comparação offline aprovada / offline match | 80 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 77 |
+| 🟡 Comparação offline aprovada / offline match | 79 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -187,7 +187,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_cpuss_sleep_stats_v4.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-cpuss-sleep-stats-v4-candidate.json) |
 | `qcom_dynamic_ramoops.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_edac.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_fdcvs.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-fdcvs-candidate.json) |
+| `qcom_fdcvs.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `qcom_glink_smem.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-glink-smem-candidate.json) |
 | `qcom_glink_spss.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom_glink_spss-candidate.json) |
