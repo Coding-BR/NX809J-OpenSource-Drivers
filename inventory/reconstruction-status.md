@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 213 |
-| 🟡 Comparação offline aprovada / offline match | 1 |
+| 🟡 Comparação offline aprovada / offline match | 2 |
 | 🟠 ABI pendente / ABI review | 42 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
-| 🔴 Build exploratório falhou / exploratory build failed | 10 |
+| 🔴 Build exploratório falhou / exploratory build failed | 9 |
 | 🔎 Pista de fonte / source lead | 18 |
 | ⚪ Sem pista neste índice / no lead in this index | 0 |
 
@@ -57,7 +57,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-stm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tgu.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tmc-sec.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-tmc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tmc-offline-review.json) |
 | `coresight-tpda.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tpdm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-trace-noc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
