@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "get_qcom_scmi_device type probe reproduces the stock CRC. Provider ownership follows the stock dependency; the original qcom_scmi_client binary is unavailable.",
-  "candidate_build_id": "4729fcdbf856307b575725cfaad175f8a06ca880",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "7e0a7836ca2dea0fe9ae17592722437fa8f85f76",
   "candidate_depends": "qcom_scmi_client",
   "candidate_functions": 19,
-  "candidate_payload_sha256": "1fcc262431ada0db61b42e25e6328bb1ad213f8243c224ba56956ddc134b1c85",
-  "candidate_signed_sha256": "9f4baff114e5d4e50d5275f151081d3a6507554bc65aa381f60e8f1347e1893d",
+  "candidate_payload_sha256": "febd50ea1aa33292f1b78372f392a12a634775b37bb0bbd7c23b1605d2ab4051",
+  "candidate_signed_sha256": "888b15f472f19c2c8b2d1d6c7577b0b213d6a8f6022a78582cef552b88dbe22a",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -23,7 +24,7 @@
     "unregister_rpmsg_driver": "0x19f15c28",
     "wait_for_completion_timeout": "0x6dc35028"
   },
-  "certificate_sha256": "9dd5494a5c49ef8052ac41db1b3e44d7ac511c264a93427e048f1369e41aad96",
+  "certificate_sha256": "ce5ee495a94f9f7770d0b5a63e175f0d40b95f241bbcf4970bf344130e65f03c",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -59,8 +60,16 @@
     "qcom_mpam_set_platform_bw_monitor"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "mpam-driver-unstripped-candidate.json",
+    "original_signed_sha256": "a06da7073150c685936394338f9576c4278ea0d388404e8f7c162666ade90cac",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "get_qcom_scmi_device type probe reproduces the stock CRC. Provider ownership follows the stock dependency; the original qcom_scmi_client binary is unavailable.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ce329ce831e5c63472536c9931fcaf73a3814ec7",
   "stock_depends": "qcom_scmi_client",
   "stock_functions": 19,

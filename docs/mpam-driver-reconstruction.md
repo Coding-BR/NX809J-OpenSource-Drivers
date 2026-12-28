@@ -1,5 +1,7 @@
 # mpam · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](mpam-driver-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão do provedor pendente.** O módulo controla recursos MPAM por SCMI e troca mensagens de limite de banda com o DSP. As fontes públicas OnePlus SM8850 foram preservadas sem alterações.
@@ -29,3 +31,7 @@ STOCK=/path/mpam.ko OUT=/tmp/mpam-type-review bash tools/build_mpam_type_probe.s
 ~~~
 
 Use pastas novas sem espaços ou parênteses. A sondagem de tipos nunca deve ser carregada. / Use new directories without spaces or parentheses. The type probe must never be loaded.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-mpam-driver-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
