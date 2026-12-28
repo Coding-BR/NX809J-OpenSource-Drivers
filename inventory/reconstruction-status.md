@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:34:57+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:37:33+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 150 |
-| 🟡 Comparação offline aprovada / offline match | 35 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 151 |
+| 🟡 Comparação offline aprovada / offline match | 34 |
 | 🟠 ABI pendente / ABI review | 70 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -198,7 +198,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_pil_info.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-pil-info-candidate.json) |
 | `qcom_q6v5.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qcom-q6v5-oneplus-trial.json) |
 | `qcom_q6v5_pas.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/q6v5-pas-candidate.json) |
-| `qcom_ramdump.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qcom-ramdump-candidate.json) |
+| `qcom_ramdump.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_sdei.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-sdei-candidate.json) |
 | `qcom_smd.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_spss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spss-candidate.json) |
