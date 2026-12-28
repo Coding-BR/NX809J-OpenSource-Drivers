@@ -1064,3 +1064,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **USB qdss offline.** usb_f_qdss: 27/27 funções / functions, 54/54 CRCs. [Auditoria / Audit](docs/usb-f-qdss-reconstruction.md).
 
 **USB GSI offline.** 85/85 funções / functions, 109/109 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/usb-f-gsi-reconstruction.md).
+
+**msm_sysstats offline.** 13/13 funções / functions, 48/48 CRCs. Comparação offline aprovada com ABI em revisão. [Auditoria / Audit](docs/msm-sysstats-reconstruction.md).
+
+**qti_pmic_glink offline.** 15/15 funções / functions, 61/61 CRCs. Comparação parcial offline com CRC de exportação divergente. [Auditoria / Audit](docs/qti-pmic-glink-reconstruction.md).

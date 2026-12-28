@@ -10,11 +10,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
 | 🟡 Comparação offline aprovada / offline match | 65 |
-| 🟠 ABI pendente / ABI review | 54 |
-| 🟠 Comparação parcial / scoped comparison | 0 |
+| 🟠 ABI pendente / ABI review | 55 |
+| 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
-| 🔴 Build exploratório falhou / exploratory build failed | 21 |
-| 🔎 Pista de fonte / source lead | 32 |
+| 🔴 Build exploratório falhou / exploratory build failed | 20 |
+| 🔎 Pista de fonte / source lead | 31 |
 | ⚪ Sem pista neste índice / no lead in this index | 15 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -145,7 +145,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_sharedmem.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_show_epoch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_show_resume_irq.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `msm_sysstats.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_sysstats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-sysstats-candidate.json) |
 | `msm_video.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `nb7vpq904m.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nb7vpq904m-candidate.json) |
 | `nubia_hw_version.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
@@ -226,7 +226,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti_cpufreq_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_devfreq_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qti_dynamic_hw_trip.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qti_pmic_glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qti_pmic_glink.ko` | 🟠 Comparação parcial / scoped comparison | [Registro / Record](../validation/qti-pmic-glink-candidate.json) |
 | `qti_power_telemetry.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-power-telemetry-candidate.json) |
 | `qti_ptd_share.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qti-ptd-share-candidate.json) |
 | `qti_qmi_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

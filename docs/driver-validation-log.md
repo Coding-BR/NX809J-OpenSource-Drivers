@@ -223,6 +223,10 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
 
+| `msm_sysstats` | 🟠 Offline, ABI review, 13/13 funções / functions, 48/48 CRCs | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Auditoria / Audit](msm-sysstats-reconstruction.md) |
+
+| `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

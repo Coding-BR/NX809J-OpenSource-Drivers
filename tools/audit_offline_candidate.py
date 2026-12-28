@@ -54,6 +54,7 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--require-depends-match", action="store_true")
     p.add_argument("--abi-review-note", help="Record an unresolved external ABI declaration")
+    p.add_argument("--export-abi-review-note", help="Record an unresolved export CRC difference")
     a = p.parse_args()
     payload = verify_signature(a.candidate, a.certificate)
     stock_sha, candidate_sha = sha(a.stock.read_bytes()), sha(a.candidate.read_bytes())
@@ -62,8 +63,19 @@ def main():
         raise ValueError("Runtime report refers to different artifacts")
     old, new = versions(a.stock), versions(a.candidate)
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
+    old_export_map = {name: crc for crc, name in (line.split() for line in old_exports)}
+    new_export_map = {name: crc for crc, name in (line.split() for line in new_exports)}
+    export_differences = {
+        name: {"stock": old_export_map.get(name), "candidate": new_export_map.get(name)}
+        for name in sorted(old_export_map.keys() | new_export_map.keys())
+        if old_export_map.get(name) != new_export_map.get(name)
+    }
+    scoped_exports = bool(a.export_abi_review_note and export_differences
+                          and old_export_map.keys() == new_export_map.keys())
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 9 simulated system statistics checks",
+        "PASS: 5 simulated PMIC GLINK restart checks",
         "PASS: 11 simulated USB GSI packet and alternate setting checks",
         "PASS: 12 simulated USB CCID control checks",
         "PASS: 8 simulated USB QDSS endpoint checks",
@@ -235,12 +247,15 @@ def main():
     matching = [name for name in sorted(sf.keys() & cf.keys())
                 if sf[name]["raw_sha256"] == cf[name]["raw_sha256"]]
     report = {
-        "status": ("OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
-                  if old == new and old_exports == new_exports and magic_flags_match and host_passed
+        "status": ("OFFLINE_SCOPED_MATCH" if scoped_exports else
+                   "OFFLINE_MATCH_ABI_REVIEW" if a.abi_review_note else "OFFLINE_RUNTIME_MATCH")
+                  if old == new and (old_exports == new_exports or scoped_exports) and magic_flags_match and host_passed
                   and (depends_match or not a.require_depends_match)
                   and runtime["object_normalized_match"] and len(matching) == len(sf) == len(cf)
                   else "REVIEW_REQUIRED",
         "abi_review_note": a.abi_review_note,
+        "export_abi_review_note": a.export_abi_review_note,
+        "export_differences": export_differences,
         "stock_sha256": stock_sha, "candidate_signed_sha256": candidate_sha,
         "candidate_payload_sha256": sha(payload), "certificate_sha256": sha(a.certificate.read_bytes()),
         "stock_build_id": build_id(a.stock), "candidate_build_id": build_id(a.candidate),
