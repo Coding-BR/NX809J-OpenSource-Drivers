@@ -8,7 +8,7 @@
 
 - Os bytes das 16 funções coincidem com os do original. Os 27 CRCs importados e os seis CRCs exportados coincidem.
 - A comparação normalizada verificou funções, relocações, dados nomeados, strings e 16 registros de desenrolamento de pilha. A ordem das funções e o preenchimento de `.bss` diferem.
-- Os provedores IPA foram conferidos diretamente no módulo original `ipam`. A atribuição dos símbolos de log IPC a `qcom_ipc_logging` foi inferida pelas dependências e ainda exige confirmação independente.
+- Os provedores IPA foram conferidos diretamente no módulo original `ipam`. A atribuição dos símbolos de log IPC a `qcom_ipc_logging` foi inferida pelas dependências. Uma sondagem reproduziu os três CRCs IPC originais.
 - Passaram 21 verificações de ciclo de vida em ambiente simulado. Elas não exercitam o hardware ou a concorrência real. A assinatura CMS local foi verificada com o certificado de teste Coding-BR.
 - O BTF não foi gerado por falta de `vmlinux`. O prefixo da versão do kernel difere, embora os demais indicadores de vermagic coincidam. A aceitação pelo kernel e o funcionamento físico seguem sem teste. Nenhum módulo foi instalado.
 
@@ -20,7 +20,7 @@
 
 - All 16 function byte sequences match stock. All 27 import CRCs and six export CRCs match.
 - Normalized comparison checked functions, relocations, named data, strings and 16 stack unwind records. Function order and `.bss` padding differ.
-- The IPA provider was checked directly against stock `ipam`. Ownership of IPC logging symbols by `qcom_ipc_logging` was inferred from dependencies and needs independent confirmation.
+- The IPA provider was checked directly against stock `ipam`. Ownership of IPC logging symbols by `qcom_ipc_logging` was inferred from dependencies. A type probe reproduced the three stock IPC CRCs.
 - 21 simulated lifecycle checks passed. They do not exercise hardware or real concurrency. The local CMS signature was verified with the Coding-BR test certificate.
 - BTF was unavailable without `vmlinux`. The kernel release prefix differs while the remaining vermagic flags match. Kernel acceptance and physical operation remain untested. No module was installed.
 
@@ -35,3 +35,5 @@ OUT=/tmp/rmnet-ctl-review TEST_PYTHON=python3 bash tools/build_rmnet_ctl.sh
 ```
 
 Use uma pasta de saída nova sem espaços ou parênteses. O script gera uma candidata sem assinatura e relatórios locais. Requer LLVM, Python, pyelftools e kmod. / Use a new output directory without spaces or parentheses. The script produces an unsigned candidate and local reports. LLVM, Python, pyelftools and kmod are required.
+
+[Sondagem IPC / IPC probe](../validation/ipc-logging-abi-probe.json) · [Fontes / Sources](../references/nx809j-ipc-logging-abi/SOURCE.md).
