@@ -9,10 +9,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 143 |
+| 🟡 Comparação offline aprovada / offline match | 144 |
 | 🟠 ABI pendente / ABI review | 46 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 16 |
+| 🟠 Build exploratório divergente / exploratory build differs | 15 |
 | 🔴 Build exploratório falhou / exploratory build failed | 23 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
@@ -240,7 +240,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `repeater-qti-pmic-eusb2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/repeater-candidate.json) |
 | `rmnet_aps.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_aps-candidate.json) |
-| `rmnet_core.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-offline-round-review/results.json) |
+| `rmnet_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet-core-candidate.json) |
 | `rmnet_ctl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `rmnet_mem.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_mem-candidate.json) |
 | `rmnet_offload.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/rmnet_offload-candidate.json) |

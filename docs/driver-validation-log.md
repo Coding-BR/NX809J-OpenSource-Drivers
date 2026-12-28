@@ -190,6 +190,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `pdr_interface` | 🟠 Offline, 14/14 funções / functions, 46/46 CRCs, 4/4 exportações / exports | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Auditoria / Audit](pdr-interface-reconstruction.md) |
 
+| `rmnet_core` | 🟠 Offline, 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Auditoria / Audit](rmnet-core-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

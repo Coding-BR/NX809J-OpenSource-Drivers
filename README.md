@@ -682,3 +682,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Governador LPM offline / LPM governor offline.** qcom_lpm: 86/86 funções / functions, 73/73 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/qcom-lpm-reconstruction.md).
 
 **PDR offline.** pdr_interface: 14/14 funções / functions, 46/46 CRCs, 4/4 exportações / exports. [Auditoria / Audit](docs/pdr-interface-reconstruction.md).
+
+**RMNET Core offline.** 443/443 símbolos de função / function symbols, 156/156 CRCs, 140/140 exportações / exports. [Auditoria / Audit](docs/rmnet-core-reconstruction.md).
