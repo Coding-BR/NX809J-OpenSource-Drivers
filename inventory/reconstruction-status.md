@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T20:17:07+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T20:19:42+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 143 |
-| 🟡 Comparação offline aprovada / offline match | 42 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 144 |
+| 🟡 Comparação offline aprovada / offline match | 41 |
 | 🟠 ABI pendente / ABI review | 69 |
 | 🟠 Comparação parcial / scoped comparison | 2 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
@@ -147,7 +147,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_show_resume_irq.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/msm-show-resume-irq-trial.json) |
 | `msm_sysstats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-sysstats-candidate.json) |
 | `msm_video.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `nb7vpq904m.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/nb7vpq904m-candidate.json) |
+| `nb7vpq904m.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `nubia_hw_version.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/nubia-hw-version-trial.json) |
 | `nvmem_qfprom.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `panel_event_notifier.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

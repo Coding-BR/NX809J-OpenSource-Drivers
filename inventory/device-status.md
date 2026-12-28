@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T20:17:07+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T20:19:42+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 143 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 159 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 144 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 158 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -197,7 +197,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T20:17:07+00:00` · Kernel `6.12.23-android
 | `msm_show_resume_irq` | 🔵 Original · ativo / live | — |
 | `msm_sysstats` | 🔵 Original · ativo / live | — |
 | `msm_video` | 🔵 Original · ativo / live | — |
-| `nb7vpq904m` | 🔵 Original · ativo / live | — |
+| [nb7vpq904m](../docs/nb7vpq904m-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/nb7vpq904m-device-trial.md) |
 | `nubia_hw_version` | 🔵 Original · ativo / live | — |
 | [nvmem_qfprom](../docs/nvmem-qfprom-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/nvmem_qfprom-device-trial.md) |
 | [panel_event_notifier](../drivers/panel_event_notifier/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/panel-event-notifier-device-trial.md) |

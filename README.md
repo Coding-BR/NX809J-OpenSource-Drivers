@@ -411,6 +411,8 @@
 
 **mpam_msc Coding-BR ativo.** [Boot e identidade conferidos](docs/mpam-msc-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**nb7vpq904m Coding-BR ativo.** [Boot e identidade conferidos](docs/nb7vpq904m-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -922,6 +924,8 @@ python3 lab-app/client.py sample both --seconds 8
 **mem-hooks Coding-BR is live.** [Boot and identity verified](docs/mem-hooks-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **mpam_msc Coding-BR is live.** [Boot and identity verified](docs/mpam-msc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**nb7vpq904m Coding-BR is live.** [Boot and identity verified](docs/nb7vpq904m-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
