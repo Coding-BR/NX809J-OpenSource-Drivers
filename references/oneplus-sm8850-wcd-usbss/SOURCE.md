@@ -1,0 +1,7 @@
+# wcd_usbss_i2c · Fontes / Sources
+
+A base utilizada é [OnePlusOSS sm8850](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom), revisão fixa `d56830f69fa7cdda22716d65c8a7c89848938cf2`. O [manifesto](sources.json) registra URLs, revisões, licenças, hashes Git e SHA-256 e caminhos locais. As cópias da base estão em [source](source/). / The manifest also records the OnePlus sm8845 and Android MSM 5.15 sources reviewed. Identical files share a local copy.
+
+O [código candidato](../../drivers/wcd-usbss-i2c/) adapta a função de notificação analógica ao comportamento observado no ELF. A base contém mudanças específicas do OnePlus ainda em revisão. O ELF local é `../nx809j-imem-magisk/.build/zte-misc-protected-image/tree/lib/modules/wcd_usbss_i2c.ko`, SHA-256 `5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e`. O original declara GPL. / The analog notification helper was adapted against stock. OnePlus-specific changes remain under review.
+
+O provedor `qti-regmap-debugfs` foi atribuído ao símbolo `devm_regmap_qti_debugfs_register` pela dependência declarada no ELF original. O CRC vem da tabela diagnóstica local. A propriedade do provedor permanece inferida, pois o ELF do provedor não foi localizado na coleta. / Provider ownership is inferred from stock metadata and the symbol CRC comes from the diagnostic table. The provider ELF was not found in the collection.

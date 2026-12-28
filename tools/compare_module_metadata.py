@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Compare QPaCE module metadata and named function coverage."""
+"""Compare module metadata and named function coverage."""
 import argparse
 import json
 from pathlib import Path

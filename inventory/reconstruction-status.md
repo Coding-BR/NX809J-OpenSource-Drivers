@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 19 |
+| 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
-| 🔎 Pista de fonte / source lead | 19 |
+| 🔎 Pista de fonte / source lead | 18 |
 | ⚪ Sem pista neste índice / no lead in this index | 4 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -304,7 +304,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `wcd939x_slave_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd9xxx_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wcd_core_dlkm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/wcd-core-dlkm-candidate.json) |
-| `wcd_usbss_i2c.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `wcd_usbss_i2c.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/wcd-usbss-i2c-trial.json) |
 | `wlan_firmware_service.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wlan_firmware_service-candidate.json) |
 | `wsa883x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `wsa884x_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

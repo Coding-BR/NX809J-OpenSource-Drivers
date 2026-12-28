@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**wcd_usbss_i2c parcial / partial.** [42/42 nomes de funções](docs/wcd-usbss-i2c-review.md), 28/42 funções iguais em bytes brutos, 69/69 CRCs de importação e 12/12 de exportação. Sondagem e hardware permanecem pendentes. / Probe and hardware remain unverified.
+
 **qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
 
 **snd-usb-audio-qmi candidato offline / offline candidate.** [22/22 funções nomeadas](docs/snd-usb-audio-qmi-core-review.md), 64/64 CRCs compartilhados e 7/7 etiquetas KCFI conferem. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
