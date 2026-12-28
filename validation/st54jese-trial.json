@@ -2,9 +2,9 @@
   "status": "REVIEW_REQUIRED",
   "reconstruction_stage": "PARTIAL",
   "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
-  "candidate_sha256": "6691bad6dc430ea68681ef182dfb5d1c524cf33f34c337847ce08296fdee7532",
+  "candidate_sha256": "1f901c9aa2795d0767993e3bbdba66a860cf8aca1b05728d0d27bbf2eda534f3",
   "stock_functions": 23,
-  "raw_matching_functions": 7,
+  "raw_matching_functions": 4,
   "matching_import_crcs": 49,
   "stock_import_crcs": 49,
   "emulated_cases": 4608,
@@ -16,13 +16,12 @@
   "signed": false,
   "installed": false,
   "limitations": [
-    "Power, SPI messages and user copies are mocked",
-    "Other user-memory faults, real removal and concurrency remain unverified",
+    "Kernel services, SPI, GPIO, user copies and locks are mocked",
     "Private layouts and device-tree behavior are inferred",
-    "Build-tool metadata differs; diagnostic build lacks BTF",
+    "Build-tool metadata differs and diagnostic build lacks BTF",
     "Runtime sections and most raw function bytes differ",
-    "No real secure element, SPI bus or kernel acceptance test",
-    "Stock-style GPIO request and direction errors are ignored; safe hardware recovery remains unresolved"
+    "GPIO ownership and cleanup intentionally differ from stock on failure and removal",
+    "Real concurrency, secure element, SPI bus and kernel acceptance remain untested"
   ],
   "spi_message_cases": 650,
   "ioctl_message_helper_cases": 288,
@@ -36,9 +35,18 @@
   "open_release_cases": 64,
   "open_release_unexpected_differences": 0,
   "open_release_intentional_cleanup_differences": 2,
-  "probe_remove_cases": 10240,
+  "probe_remove_cases": 25920,
   "probe_remove_differences": 0,
   "probe_gpio_error_handling": "Matches stock; errors ignored and not repaired",
   "chip_select_setup_us": 20,
-  "device_minors": 1
+  "device_minors": 1,
+  "candidate_import_crcs": 50,
+  "additional_imports": [
+    "gpio_free"
+  ],
+  "probe_stock_success_comparisons": 240,
+  "probe_failure_cleanup_cases": 23940,
+  "detach_cases": 6,
+  "read_write_connected_cases": 40,
+  "read_write_detached_cases": 40
 }

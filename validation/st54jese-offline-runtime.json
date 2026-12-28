@@ -1,6 +1,6 @@
 {
   "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
-  "candidate_sha256": "6691bad6dc430ea68681ef182dfb5d1c524cf33f34c337847ce08296fdee7532",
+  "candidate_sha256": "1f901c9aa2795d0767993e3bbdba66a860cf8aca1b05728d0d27bbf2eda534f3",
   "match": false,
   "named_rodata": {
     "match": true,
@@ -42,7 +42,7 @@
     ".rela.text": {
       "match": false,
       "stock_count": 422,
-      "candidate_count": 265,
+      "candidate_count": 264,
       "stock_only": [
         [
           "_inline_copy_to_user+74",
@@ -193,16 +193,6 @@
           "st54spi_ioctl+4a8",
           283,
           "gpiod_direction_output_raw+0"
-        ],
-        [
-          "st54spi_ioctl+4b4",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "st54spi_ioctl+4bc",
-          283,
-          "gpiod_set_raw_value+0"
         ],
         [
           "st54spi_ioctl+4e4",
@@ -603,6 +593,16 @@
           "st54spi_open+f0",
           283,
           "kfree+0"
+        ],
+        [
+          "st54spi_power_get+14",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "st54spi_power_get+18",
+          283,
+          "gpiod_get_raw_value+0"
         ],
         [
           "st54spi_power_off+20",
@@ -1805,6 +1805,106 @@
           "_dev_info+0"
         ],
         [
+          "st54spi_remove+18",
+          283,
+          "_raw_spin_lock_irq+0"
+        ],
+        [
+          "st54spi_remove+24",
+          283,
+          "_raw_spin_unlock_irq+0"
+        ],
+        [
+          "st54spi_remove+28",
+          275,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+2c",
+          277,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+30",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "st54spi_remove+64",
+          275,
+          "st54spi_class+0"
+        ],
+        [
+          "st54spi_remove+70",
+          286,
+          "st54spi_class+0"
+        ],
+        [
+          "st54spi_remove+80",
+          283,
+          "device_destroy+0"
+        ],
+        [
+          "st54spi_remove+98",
+          275,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+9c",
+          277,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+b4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_remove+bc",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_remove+c4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_remove+cc",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_remove+d0",
+          275,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+d4",
+          277,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+d8",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_remove+ec",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "st54spi_remove+f4",
+          275,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+f8",
+          277,
+          "minors+0"
+        ],
+        [
           "st54spi_write+108",
           283,
           "mutex_lock+0"
@@ -1882,49 +1982,54 @@
       ],
       "candidate_only": [
         [
-          "st54spi_compat_ioctl+118",
+          "st54spi_compat_ioctl+120",
           283,
           "kfree+0"
         ],
         [
-          "st54spi_compat_ioctl+128",
+          "st54spi_compat_ioctl+130",
           283,
           "mutex_unlock+0"
         ],
         [
-          "st54spi_compat_ioctl+130",
+          "st54spi_compat_ioctl+138",
           283,
           "put_device+0"
         ],
         [
-          "st54spi_compat_ioctl+164",
+          "st54spi_compat_ioctl+16c",
           283,
           "__stack_chk_fail+0"
         ],
         [
           "st54spi_compat_ioctl+58",
           283,
+          "mutex_lock+0"
+        ],
+        [
+          "st54spi_compat_ioctl+60",
+          283,
           "_raw_spin_lock_irq+0"
         ],
         [
-          "st54spi_compat_ioctl+68",
+          "st54spi_compat_ioctl+70",
           283,
           "get_device+0"
         ],
         [
-          "st54spi_compat_ioctl+78",
+          "st54spi_compat_ioctl+80",
           283,
           "_raw_spin_unlock_irq+0"
-        ],
-        [
-          "st54spi_compat_ioctl+88",
-          283,
-          "mutex_lock+0"
         ],
         [
           "st54spi_compat_ioctl+bc",
           283,
           "_raw_spin_unlock_irq+0"
+        ],
+        [
+          "st54spi_compat_ioctl+c4",
+          283,
+          "mutex_unlock+0"
         ],
         [
           "st54spi_ioctl+190",
@@ -1937,104 +2042,99 @@
           "_raw_spin_unlock_irq+0"
         ],
         [
-          "st54spi_ioctl+3f0",
-          283,
-          "spi_setup+0"
-        ],
-        [
-          "st54spi_ioctl+458",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "st54spi_ioctl+460",
-          283,
-          "gpiod_direction_output_raw+0"
-        ],
-        [
-          "st54spi_ioctl+470",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "st54spi_ioctl+478",
-          283,
-          "gpiod_set_raw_value+0"
-        ],
-        [
-          "st54spi_ioctl+4a0",
-          283,
-          "usleep_range_state+0"
-        ],
-        [
-          "st54spi_ioctl+4a8",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "st54spi_ioctl+4b0",
-          283,
-          "gpiod_set_raw_value+0"
-        ],
-        [
-          "st54spi_ioctl+4b4",
-          283,
-          "ktime_get+0"
-        ],
-        [
-          "st54spi_ioctl+4c4",
-          283,
-          "gpio_to_desc+0"
-        ],
-        [
-          "st54spi_ioctl+4c8",
-          283,
-          "gpiod_direction_input+0"
-        ],
-        [
-          "st54spi_ioctl+534",
-          283,
-          "spi_setup+0"
-        ],
-        [
-          "st54spi_ioctl+678",
+          "st54spi_ioctl+1b4",
           283,
           "mutex_unlock+0"
         ],
         [
-          "st54spi_ioctl+680",
+          "st54spi_ioctl+3f8",
+          283,
+          "spi_setup+0"
+        ],
+        [
+          "st54spi_ioctl+464",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "st54spi_ioctl+46c",
+          283,
+          "gpiod_direction_output_raw+0"
+        ],
+        [
+          "st54spi_ioctl+47c",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "st54spi_ioctl+484",
+          283,
+          "gpiod_set_raw_value+0"
+        ],
+        [
+          "st54spi_ioctl+4ac",
+          283,
+          "usleep_range_state+0"
+        ],
+        [
+          "st54spi_ioctl+4c0",
+          283,
+          "ktime_get+0"
+        ],
+        [
+          "st54spi_ioctl+4d0",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "st54spi_ioctl+4d4",
+          283,
+          "gpiod_direction_input+0"
+        ],
+        [
+          "st54spi_ioctl+540",
+          283,
+          "spi_setup+0"
+        ],
+        [
+          "st54spi_ioctl+684",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_ioctl+68c",
           283,
           "put_device+0"
         ],
         [
-          "st54spi_ioctl+6e0",
+          "st54spi_ioctl+6ec",
           283,
           "kfree+0"
         ],
         [
-          "st54spi_ioctl+6e8",
+          "st54spi_ioctl+6f4",
           283,
           "__stack_chk_fail+0"
         ],
         [
           "st54spi_ioctl+cc",
           283,
+          "mutex_lock+0"
+        ],
+        [
+          "st54spi_ioctl+d4",
+          283,
           "_raw_spin_lock_irq+0"
         ],
         [
-          "st54spi_ioctl+dc",
+          "st54spi_ioctl+e4",
           283,
           "get_device+0"
         ],
         [
-          "st54spi_ioctl+e8",
-          283,
-          "_raw_spin_unlock_irq+0"
-        ],
-        [
           "st54spi_ioctl+f0",
           283,
-          "mutex_lock+0"
+          "_raw_spin_unlock_irq+0"
         ],
         [
           "st54spi_message+324",
@@ -2087,132 +2187,117 @@
           "__stack_chk_fail+0"
         ],
         [
-          "st54spi_open+120",
+          "st54spi_open+114",
           275,
           "string:616c7265616479206f70656e0a"
         ],
         [
-          "st54spi_open+124",
+          "st54spi_open+118",
           277,
           "string:616c7265616479206f70656e0a"
         ],
         [
-          "st54spi_open+128",
+          "st54spi_open+11c",
           283,
           "_dev_err+0"
         ],
         [
-          "st54spi_open+12c",
+          "st54spi_open+128",
           275,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_open+130",
-          277,
-          "device_list_lock+0"
+          "bufsiz+0"
         ],
         [
           "st54spi_open+134",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "st54spi_open+140",
-          275,
-          "bufsiz+0"
-        ],
-        [
-          "st54spi_open+14c",
           285,
           "bufsiz+0"
         ],
         [
-          "st54spi_open+150",
+          "st54spi_open+138",
           275,
           "st54spi_open._alloc_tag+0"
         ],
         [
-          "st54spi_open+154",
+          "st54spi_open+13c",
           277,
           "st54spi_open._alloc_tag+0"
         ],
         [
-          "st54spi_open+160",
+          "st54spi_open+148",
           283,
           "__kmalloc_noprof+0"
         ],
         [
-          "st54spi_open+174",
+          "st54spi_open+15c",
           275,
           "bufsiz+0"
         ],
         [
-          "st54spi_open+180",
+          "st54spi_open+168",
           285,
           "bufsiz+0"
         ],
         [
-          "st54spi_open+184",
+          "st54spi_open+16c",
           275,
           "st54spi_open._alloc_tag.12+0"
         ],
         [
-          "st54spi_open+188",
+          "st54spi_open+170",
           277,
           "st54spi_open._alloc_tag.12+0"
         ],
         [
-          "st54spi_open+194",
+          "st54spi_open+17c",
           283,
           "__kmalloc_noprof+0"
         ],
         [
-          "st54spi_open+1a8",
+          "st54spi_open+190",
           275,
           "bufsiz+0"
         ],
         [
-          "st54spi_open+1b4",
+          "st54spi_open+19c",
           285,
           "bufsiz+0"
         ],
         [
-          "st54spi_open+1b8",
+          "st54spi_open+1a0",
           275,
           "st54spi_open._alloc_tag.14+0"
         ],
         [
-          "st54spi_open+1bc",
+          "st54spi_open+1a4",
           277,
           "st54spi_open._alloc_tag.14+0"
         ],
         [
-          "st54spi_open+1c8",
+          "st54spi_open+1b0",
           283,
           "__kmalloc_noprof+0"
+        ],
+        [
+          "st54spi_open+1c4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_open+1d0",
+          283,
+          "kfree+0"
         ],
         [
           "st54spi_open+1dc",
-          283,
-          "kfree+0"
-        ],
-        [
-          "st54spi_open+1e8",
-          283,
-          "kfree+0"
-        ],
-        [
-          "st54spi_open+1f4",
           275,
           "device_list_lock+0"
         ],
         [
-          "st54spi_open+1f8",
+          "st54spi_open+1e0",
           277,
           "device_list_lock+0"
         ],
         [
-          "st54spi_open+1fc",
+          "st54spi_open+1e4",
           283,
           "mutex_unlock+0"
         ],
@@ -2267,57 +2352,52 @@
           "nonseekable_open+0"
         ],
         [
-          "st54spi_open+e8",
-          275,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_open+ec",
-          277,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_open+f0",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "st54spi_power_off+24",
+          "st54spi_power_get+20",
           283,
           "gpio_to_desc+0"
         ],
         [
+          "st54spi_power_get+24",
+          283,
+          "gpiod_get_raw_value+0"
+        ],
+        [
           "st54spi_power_off+2c",
+          283,
+          "gpio_to_desc+0"
+        ],
+        [
+          "st54spi_power_off+34",
           283,
           "gpiod_set_raw_value+0"
         ],
         [
-          "st54spi_power_off+30",
+          "st54spi_power_off+38",
           283,
           "ktime_get+0"
         ],
         [
-          "st54spi_power_off+60",
-          275,
-          "string:2573203a205354353448206973206e6f7420737570706f727465640a"
-        ],
-        [
-          "st54spi_power_off+64",
-          277,
-          "string:2573203a205354353448206973206e6f7420737570706f727465640a"
-        ],
-        [
-          "st54spi_power_off+68",
-          275,
-          "string:737435347370695f706f7765725f6f6666"
-        ],
-        [
-          "st54spi_power_off+6c",
-          277,
-          "string:737435347370695f706f7765725f6f6666"
-        ],
-        [
           "st54spi_power_off+70",
+          275,
+          "string:2573203a205354353448206973206e6f7420737570706f727465640a"
+        ],
+        [
+          "st54spi_power_off+74",
+          277,
+          "string:2573203a205354353448206973206e6f7420737570706f727465640a"
+        ],
+        [
+          "st54spi_power_off+78",
+          275,
+          "string:737435347370695f706f7765725f6f6666"
+        ],
+        [
+          "st54spi_power_off+7c",
+          277,
+          "string:737435347370695f706f7765725f6f6666"
+        ],
+        [
+          "st54spi_power_off+88",
           283,
           "_dev_err+0"
         ],
@@ -2407,442 +2487,437 @@
           "_raw_spin_unlock_irq+0"
         ],
         [
-          "st54spi_probe+108",
-          275,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_probe+10c",
-          277,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_probe+110",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "st54spi_probe+11c",
-          275,
-          "string:73742c73743534737069"
-        ],
-        [
-          "st54spi_probe+120",
-          277,
-          "string:73742c73743534737069"
-        ],
-        [
-          "st54spi_probe+13c",
-          283,
-          "of_find_compatible_node+0"
-        ],
-        [
-          "st54spi_probe+14",
-          275,
-          "string:737435347370695f70726f62650a"
-        ],
-        [
-          "st54spi_probe+144",
+          "st54spi_probe+148",
           275,
           "string:6770696f2d636869705f656e2d737464"
         ],
         [
-          "st54spi_probe+148",
+          "st54spi_probe+14c",
           277,
           "string:6770696f2d636869705f656e2d737464"
         ],
         [
           "st54spi_probe+154",
           283,
-          "of_get_named_gpio+0"
-        ],
-        [
-          "st54spi_probe+160",
-          275,
-          "string:6770696f2d706f7765725f6e72657365742d737464"
-        ],
-        [
-          "st54spi_probe+164",
-          277,
-          "string:6770696f2d706f7765725f6e72657365742d737464"
-        ],
-        [
-          "st54spi_probe+170",
-          283,
-          "of_get_named_gpio+0"
-        ],
-        [
-          "st54spi_probe+17c",
-          275,
-          "string:706f7765725f6d6f6465"
-        ],
-        [
-          "st54spi_probe+18",
-          277,
-          "string:737435347370695f70726f62650a"
-        ],
-        [
-          "st54spi_probe+180",
-          277,
-          "string:706f7765725f6d6f6465"
-        ],
-        [
-          "st54spi_probe+18c",
-          283,
-          "of_get_property+0"
-        ],
-        [
-          "st54spi_probe+194",
-          275,
-          "string:535435344a"
-        ],
-        [
-          "st54spi_probe+198",
-          277,
-          "string:535435344a"
-        ],
-        [
-          "st54spi_probe+1a0",
-          283,
-          "strcmp+0"
-        ],
-        [
-          "st54spi_probe+1a8",
-          275,
-          "string:535435344c"
-        ],
-        [
-          "st54spi_probe+1ac",
-          277,
-          "string:535435344c"
-        ],
-        [
-          "st54spi_probe+1b4",
-          283,
-          "strcmp+0"
-        ],
-        [
-          "st54spi_probe+1bc",
-          275,
-          "string:6e6f6e65"
-        ],
-        [
-          "st54spi_probe+1c0",
-          277,
-          "string:6e6f6e65"
-        ],
-        [
-          "st54spi_probe+1c8",
-          283,
-          "strcmp+0"
-        ],
-        [
-          "st54spi_probe+1e4",
-          275,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_probe+1e8",
-          277,
-          "device_list_lock+0"
-        ],
-        [
-          "st54spi_probe+1ec",
-          283,
-          "mutex_unlock+0"
-        ],
-        [
-          "st54spi_probe+20",
-          283,
-          "_dev_info+0"
-        ],
-        [
-          "st54spi_probe+208",
-          283,
-          "kfree+0"
-        ],
-        [
-          "st54spi_probe+220",
-          275,
-          "string:6770696f2d636869705f656e2d737464"
-        ],
-        [
-          "st54spi_probe+224",
-          277,
-          "string:6770696f2d636869705f656e2d737464"
-        ],
-        [
-          "st54spi_probe+228",
-          283,
           "gpio_request+0"
         ],
         [
-          "st54spi_probe+230",
+          "st54spi_probe+174",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "st54spi_probe+234",
+          "st54spi_probe+178",
           283,
           "gpiod_direction_input+0"
         ],
         [
-          "st54spi_probe+240",
+          "st54spi_probe+188",
           275,
           "string:6770696f2d706f7765725f6e72657365742d737464"
         ],
         [
-          "st54spi_probe+244",
+          "st54spi_probe+18c",
           277,
           "string:6770696f2d706f7765725f6e72657365742d737464"
         ],
         [
-          "st54spi_probe+248",
+          "st54spi_probe+194",
           283,
           "gpio_request+0"
         ],
         [
-          "st54spi_probe+250",
+          "st54spi_probe+1b4",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "st54spi_probe+258",
+          "st54spi_probe+1bc",
           283,
           "gpiod_direction_output_raw+0"
         ],
         [
-          "st54spi_probe+260",
+          "st54spi_probe+1cc",
           283,
           "gpio_to_desc+0"
         ],
         [
-          "st54spi_probe+268",
+          "st54spi_probe+1d4",
           283,
           "gpiod_set_raw_value+0"
         ],
         [
-          "st54spi_probe+26c",
+          "st54spi_probe+1d8",
           283,
           "ktime_get+0"
         ],
         [
-          "st54spi_probe+28",
-          275,
-          "kmalloc_caches+40"
-        ],
-        [
-          "st54spi_probe+28c",
-          275,
-          "device_list+0"
-        ],
-        [
-          "st54spi_probe+290",
-          277,
-          "device_list+0"
-        ],
-        [
-          "st54spi_probe+298",
-          283,
-          "__list_add_valid_or_report+0"
-        ],
-        [
-          "st54spi_probe+2a0",
-          275,
-          "kmalloc_caches+40"
-        ],
-        [
-          "st54spi_probe+2ac",
-          286,
-          "kmalloc_caches+40"
-        ],
-        [
-          "st54spi_probe+2b0",
-          275,
-          "st54spi_probe._alloc_tag+0"
-        ],
-        [
-          "st54spi_probe+2b4",
-          277,
-          "st54spi_probe._alloc_tag+0"
-        ],
-        [
-          "st54spi_probe+2c4",
-          283,
-          "__kmalloc_cache_noprof+0"
-        ],
-        [
-          "st54spi_probe+2f0",
-          275,
-          "minors+0"
-        ],
-        [
-          "st54spi_probe+2f4",
-          277,
-          "minors+0"
-        ],
-        [
-          "st54spi_probe+34",
-          286,
-          "kmalloc_caches+40"
-        ],
-        [
-          "st54spi_probe+38",
-          283,
-          "__kmalloc_cache_noprof+0"
-        ],
-        [
-          "st54spi_probe+44",
-          275,
-          "string:26737435347370692d3e6275665f6c6f636b"
-        ],
-        [
-          "st54spi_probe+48",
-          277,
-          "string:26737435347370692d3e6275665f6c6f636b"
-        ],
-        [
-          "st54spi_probe+4c",
-          275,
-          "st54spi_probe.__key+0"
-        ],
-        [
-          "st54spi_probe+50",
-          277,
-          "st54spi_probe.__key+0"
-        ],
-        [
-          "st54spi_probe+60",
-          283,
-          "__mutex_init+0"
-        ],
-        [
-          "st54spi_probe+68",
+          "st54spi_probe+1e8",
           275,
           "device_list_lock+0"
         ],
         [
-          "st54spi_probe+6c",
+          "st54spi_probe+1ec",
           277,
           "device_list_lock+0"
         ],
         [
-          "st54spi_probe+78",
+          "st54spi_probe+1fc",
           283,
           "mutex_lock+0"
         ],
         [
-          "st54spi_probe+7c",
+          "st54spi_probe+20",
+          275,
+          "kmalloc_caches+40"
+        ],
+        [
+          "st54spi_probe+200",
           275,
           "minors+0"
         ],
         [
-          "st54spi_probe+80",
+          "st54spi_probe+204",
           278,
           "minors+0"
         ],
         [
-          "st54spi_probe+88",
+          "st54spi_probe+20c",
           275,
           "st54spi_major+0"
         ],
         [
-          "st54spi_probe+8c",
+          "st54spi_probe+210",
           275,
           "string:73743534737069"
         ],
         [
-          "st54spi_probe+90",
+          "st54spi_probe+214",
           277,
           "string:73743534737069"
         ],
         [
-          "st54spi_probe+94",
+          "st54spi_probe+218",
           285,
           "st54spi_major+0"
         ],
         [
-          "st54spi_probe+a4",
+          "st54spi_probe+228",
           275,
           "st54spi_class+0"
         ],
         [
-          "st54spi_probe+a8",
+          "st54spi_probe+22c",
           286,
           "st54spi_class+0"
         ],
         [
-          "st54spi_probe+b0",
+          "st54spi_probe+234",
           283,
           "device_create+0"
         ],
         [
-          "st54spi_probe+cc",
+          "st54spi_probe+250",
           275,
           "minors+0"
         ],
         [
-          "st54spi_probe+d0",
+          "st54spi_probe+254",
           277,
           "minors+0"
         ],
         [
-          "st54spi_probe+d8",
+          "st54spi_probe+25c",
           275,
           "device_list+0"
         ],
         [
-          "st54spi_probe+dc",
+          "st54spi_probe+264",
           286,
           "device_list+0"
         ],
         [
-          "st54spi_probe+ec",
+          "st54spi_probe+274",
           275,
           "device_list+0"
         ],
         [
-          "st54spi_probe+f0",
+          "st54spi_probe+278",
           277,
           "device_list+0"
         ],
         [
-          "st54spi_read+124",
-          283,
-          "__check_object_size+0"
+          "st54spi_probe+290",
+          275,
+          "device_list_lock+0"
         ],
         [
-          "st54spi_read+190",
-          283,
-          "__arch_copy_to_user+0"
+          "st54spi_probe+294",
+          277,
+          "device_list_lock+0"
         ],
         [
-          "st54spi_read+1d8",
+          "st54spi_probe+298",
           283,
           "mutex_unlock+0"
         ],
         [
-          "st54spi_read+210",
+          "st54spi_probe+2a8",
+          275,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_probe+2ac",
+          277,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_probe+2b0",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_probe+2c",
+          286,
+          "kmalloc_caches+40"
+        ],
+        [
+          "st54spi_probe+2c4",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "st54spi_probe+2d4",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "st54spi_probe+2e0",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_probe+30",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "st54spi_probe+300",
+          275,
+          "device_list+0"
+        ],
+        [
+          "st54spi_probe+304",
+          277,
+          "device_list+0"
+        ],
+        [
+          "st54spi_probe+30c",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "st54spi_probe+314",
+          275,
+          "kmalloc_caches+40"
+        ],
+        [
+          "st54spi_probe+320",
+          286,
+          "kmalloc_caches+40"
+        ],
+        [
+          "st54spi_probe+324",
+          275,
+          "st54spi_probe._alloc_tag+0"
+        ],
+        [
+          "st54spi_probe+328",
+          277,
+          "st54spi_probe._alloc_tag+0"
+        ],
+        [
+          "st54spi_probe+338",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "st54spi_probe+368",
+          275,
+          "minors+0"
+        ],
+        [
+          "st54spi_probe+36c",
+          277,
+          "minors+0"
+        ],
+        [
+          "st54spi_probe+3c",
+          275,
+          "string:26737435347370692d3e6275665f6c6f636b"
+        ],
+        [
+          "st54spi_probe+40",
+          277,
+          "string:26737435347370692d3e6275665f6c6f636b"
+        ],
+        [
+          "st54spi_probe+44",
+          275,
+          "st54spi_probe.__key+0"
+        ],
+        [
+          "st54spi_probe+48",
+          277,
+          "st54spi_probe.__key+0"
+        ],
+        [
+          "st54spi_probe+58",
+          283,
+          "__mutex_init+0"
+        ],
+        [
+          "st54spi_probe+60",
+          275,
+          "string:73742c73743534737069"
+        ],
+        [
+          "st54spi_probe+64",
+          277,
+          "string:73742c73743534737069"
+        ],
+        [
+          "st54spi_probe+78",
+          283,
+          "of_find_compatible_node+0"
+        ],
+        [
+          "st54spi_probe+80",
+          275,
+          "string:6770696f2d636869705f656e2d737464"
+        ],
+        [
+          "st54spi_probe+84",
+          277,
+          "string:6770696f2d636869705f656e2d737464"
+        ],
+        [
+          "st54spi_probe+90",
+          283,
+          "of_get_named_gpio+0"
+        ],
+        [
+          "st54spi_probe+98",
+          275,
+          "string:6770696f2d706f7765725f6e72657365742d737464"
+        ],
+        [
+          "st54spi_probe+9c",
+          277,
+          "string:6770696f2d706f7765725f6e72657365742d737464"
+        ],
+        [
+          "st54spi_probe+a8",
+          283,
+          "of_get_named_gpio+0"
+        ],
+        [
+          "st54spi_probe+b0",
+          275,
+          "string:706f7765725f6d6f6465"
+        ],
+        [
+          "st54spi_probe+b4",
+          277,
+          "string:706f7765725f6d6f6465"
+        ],
+        [
+          "st54spi_probe+c0",
+          283,
+          "of_get_property+0"
+        ],
+        [
+          "st54spi_probe+c8",
+          275,
+          "string:535435344a"
+        ],
+        [
+          "st54spi_probe+cc",
+          277,
+          "string:535435344a"
+        ],
+        [
+          "st54spi_probe+d4",
+          283,
+          "strcmp+0"
+        ],
+        [
+          "st54spi_probe+dc",
+          275,
+          "string:535435344c"
+        ],
+        [
+          "st54spi_probe+e0",
+          277,
+          "string:535435344c"
+        ],
+        [
+          "st54spi_probe+e8",
+          283,
+          "strcmp+0"
+        ],
+        [
+          "st54spi_probe+f0",
+          275,
+          "string:6e6f6e65"
+        ],
+        [
+          "st54spi_probe+f4",
+          277,
+          "string:6e6f6e65"
+        ],
+        [
+          "st54spi_probe+fc",
+          283,
+          "strcmp+0"
+        ],
+        [
+          "st54spi_read+12c",
+          283,
+          "__check_object_size+0"
+        ],
+        [
+          "st54spi_read+198",
+          283,
+          "__arch_copy_to_user+0"
+        ],
+        [
+          "st54spi_read+1e0",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_read+218",
           283,
           "__stack_chk_fail+0"
         ],
         [
-          "st54spi_read+58",
+          "st54spi_read+50",
           283,
           "mutex_lock+0"
         ],
         [
-          "st54spi_read+d8",
+          "st54spi_read+e0",
           283,
           "_raw_spin_lock_irq+0"
         ],
         [
-          "st54spi_read+e4",
+          "st54spi_read+ec",
           283,
           "_raw_spin_unlock_irq+0"
         ],
         [
-          "st54spi_read+f4",
+          "st54spi_read+fc",
           283,
           "spi_sync+0"
         ],
@@ -2897,37 +2972,157 @@
           "mutex_unlock+0"
         ],
         [
-          "st54spi_write+10c",
+          "st54spi_remove+104",
           283,
-          "_raw_spin_lock_irq+0"
+          "kfree+0"
         ],
         [
-          "st54spi_write+118",
+          "st54spi_remove+10c",
           283,
-          "_raw_spin_unlock_irq+0"
+          "kfree+0"
         ],
         [
-          "st54spi_write+128",
-          283,
-          "spi_sync+0"
+          "st54spi_remove+110",
+          275,
+          "device_list_lock+0"
         ],
         [
-          "st54spi_write+144",
+          "st54spi_remove+114",
+          277,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+118",
           283,
           "mutex_unlock+0"
         ],
         [
-          "st54spi_write+188",
+          "st54spi_remove+12c",
           283,
-          "__stack_chk_fail+0"
+          "__list_del_entry_valid_or_report+0"
         ],
         [
-          "st54spi_write+58",
+          "st54spi_remove+134",
+          275,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+138",
+          277,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+18",
+          275,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+1c",
+          277,
+          "device_list_lock+0"
+        ],
+        [
+          "st54spi_remove+20",
           283,
           "mutex_lock+0"
         ],
         [
-          "st54spi_write+74",
+          "st54spi_remove+28",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "st54spi_remove+30",
+          283,
+          "_raw_spin_lock_irq+0"
+        ],
+        [
+          "st54spi_remove+3c",
+          283,
+          "_raw_spin_unlock_irq+0"
+        ],
+        [
+          "st54spi_remove+50",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "st54spi_remove+60",
+          283,
+          "gpio_free+0"
+        ],
+        [
+          "st54spi_remove+9c",
+          275,
+          "st54spi_class+0"
+        ],
+        [
+          "st54spi_remove+a8",
+          286,
+          "st54spi_class+0"
+        ],
+        [
+          "st54spi_remove+b8",
+          283,
+          "device_destroy+0"
+        ],
+        [
+          "st54spi_remove+d0",
+          275,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+d4",
+          277,
+          "minors+0"
+        ],
+        [
+          "st54spi_remove+e8",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_remove+f4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_remove+fc",
+          283,
+          "kfree+0"
+        ],
+        [
+          "st54spi_write+11c",
+          283,
+          "_raw_spin_lock_irq+0"
+        ],
+        [
+          "st54spi_write+128",
+          283,
+          "_raw_spin_unlock_irq+0"
+        ],
+        [
+          "st54spi_write+138",
+          283,
+          "spi_sync+0"
+        ],
+        [
+          "st54spi_write+154",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "st54spi_write+198",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "st54spi_write+50",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "st54spi_write+7c",
           283,
           "__check_object_size+0"
         ]
@@ -3378,7 +3573,7 @@
         [
           "__jump_table+14",
           261,
-          "st54spi_open+174"
+          "st54spi_open+15c"
         ],
         [
           "__jump_table+20",
@@ -3388,12 +3583,12 @@
         [
           "__jump_table+24",
           261,
-          "st54spi_open+1a8"
+          "st54spi_open+190"
         ],
         [
           "__jump_table+4",
           261,
-          "st54spi_open+140"
+          "st54spi_open+128"
         ],
         [
           "__jump_table+44",
@@ -3403,12 +3598,12 @@
         [
           "__jump_table+50",
           261,
-          "st54spi_probe+24"
+          "st54spi_probe+1c"
         ],
         [
           "__jump_table+54",
           261,
-          "st54spi_probe+2a0"
+          "st54spi_probe+314"
         ]
       ]
     },
@@ -3750,7 +3945,7 @@
           "st54spi_probe+0"
         ],
         [
-          ".init.eh_frame+454",
+          ".init.eh_frame+458",
           261,
           "st54spi_remove+0"
         ],
@@ -3842,6 +4037,11 @@
           "st54spi_probe+e4"
         ],
         [
+          ".altinstructions+84",
+          261,
+          "st54spi_remove+94"
+        ],
+        [
           ".altinstructions+c",
           261,
           "_inline_copy_to_user+7c"
@@ -3851,47 +4051,47 @@
         [
           ".altinstructions+0",
           261,
-          "st54spi_read+158"
+          "st54spi_read+160"
         ],
         [
           ".altinstructions+10",
           261,
-          ".text+1eb4"
+          ".text+1fa0"
         ],
         [
           ".altinstructions+1c",
           261,
-          ".text+1eb8"
+          ".text+1fa4"
         ],
         [
           ".altinstructions+28",
           261,
-          ".text+1ebc"
+          ".text+1fa8"
         ],
         [
           ".altinstructions+34",
           261,
-          ".text+1ec0"
+          ".text+1fac"
         ],
         [
           ".altinstructions+4",
           261,
-          ".text+1eb0"
+          ".text+1f9c"
         ],
         [
           ".altinstructions+40",
           261,
-          ".text+1ec4"
+          ".text+1fb0"
         ],
         [
           ".altinstructions+4c",
           261,
-          ".text+1ec8"
+          ".text+1fb4"
         ],
         [
           ".altinstructions+58",
           261,
-          ".text+1ecc"
+          ".text+1fb8"
         ],
         [
           ".altinstructions+60",
@@ -3901,7 +4101,7 @@
         [
           ".altinstructions+64",
           261,
-          ".text+1ed0"
+          ".text+1fbc"
         ],
         [
           ".altinstructions+6c",
@@ -3911,17 +4111,22 @@
         [
           ".altinstructions+70",
           261,
-          ".text+1ed4"
+          ".text+1fc0"
         ],
         [
           ".altinstructions+78",
           261,
-          "st54spi_probe+c4"
+          "st54spi_probe+248"
+        ],
+        [
+          ".altinstructions+84",
+          261,
+          "st54spi_remove+cc"
         ],
         [
           ".altinstructions+c",
           261,
-          "st54spi_read+198"
+          "st54spi_read+1a0"
         ]
       ]
     },
