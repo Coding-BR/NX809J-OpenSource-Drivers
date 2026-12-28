@@ -1,0 +1,36 @@
+{
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "stock_sha256": "8848750f0886eed29112d3858dec31ab7b51ec0efd79a4b8f22741e0002a3257",
+  "candidate_sha256": "c9240b871ec594272f7f8d708fe86c7deb556e71f1fa9251ea96f3bc2cd1e45a",
+  "clean_build_sha256": [
+    "c9240b871ec594272f7f8d708fe86c7deb556e71f1fa9251ea96f3bc2cd1e45a",
+    "c9240b871ec594272f7f8d708fe86c7deb556e71f1fa9251ea96f3bc2cd1e45a"
+  ],
+  "raw_function_matches": 112,
+  "stock_functions": 112,
+  "import_crc_matches": 141,
+  "stock_imports": 141,
+  "export_crc_matches": 11,
+  "stock_exports": 11,
+  "normalized_runtime_match": true,
+  "runtime_checks": {
+    "function_bytes": true,
+    "prefixes": true,
+    "alternatives": true,
+    "unwind": true,
+    "strings": true,
+    "relocations": true,
+    "other_sections": true,
+    "named_objects": true,
+    "allocation_tags": true
+  },
+  "layout_checks": 15,
+  "metadata": "Name, license, aliases and vermagic match. Dependency sets match with different ordering.",
+  "provider_ownership": "coresight, coresight-csr and usb_f_qdss checked against extracted modules. qcom_iommu_util ownership inferred from stock dependency metadata.",
+  "limitations": [
+    "No device loading, signing or physical tracing was performed.",
+    "BTF was not generated because vmlinux was unavailable.",
+    "The normalized comparison ignores ELF ordering, debug data and source-line differences in allocation tags.",
+    "Concurrent behavior and hardware operation remain unverified."
+  ]
+}

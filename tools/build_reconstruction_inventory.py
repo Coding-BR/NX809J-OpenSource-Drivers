@@ -93,6 +93,8 @@ def main():
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
     offline_reviews = {
+        "coresight_tmc": ("offline_match", "coresight-tmc-offline-review.json",
+            read_json(REF / "nx809j-coresight-tmc/sources.json")[0]["source_url"]),
         "stm_core": ("abi_review", "stm-core-offline-review.json",
             read_json(REF / "nx809j-stm-core/sources.json")[0]["source_url"]),
         "qcom_glink": ("abi_review", "qcom-glink-offline-review.json",
@@ -182,7 +184,8 @@ def main():
             if review["stock_sha256"] != item["sha256"]:
                 raise ValueError(f"Stock identity mismatch for {key}")
             state, evidence = review_state, (VAL / review_file).relative_to(ROOT).as_posix()
-            trial = "built_abi_review" if review_state != "trial_partial" else "built_partial"
+            trial = ("built_offline_match" if review_state == "offline_match" else
+                     "built_partial" if review_state == "trial_partial" else "built_abi_review")
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"

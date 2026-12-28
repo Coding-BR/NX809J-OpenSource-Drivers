@@ -1,0 +1,67 @@
+--- a/coresight-byte-cntr.c
++++ b/coresight-byte-cntr.c
+@@ -33,12 +33,8 @@
+ 
+ 	actual = tmc_etr_buf_get_data(etr_buf, offset, *len, bufp);
+ 	*len = actual;
+-	if ((actual == bytes || (actual + (uint32_t)offset) % bytes == 0)) {
+-		if (atomic_dec_if_positive(&byte_cntr_data->irq_cnt) < 0) {
+-			/* Counter was already zero, restore it */
+-			atomic_inc(&byte_cntr_data->irq_cnt);
+-		}
+-	}
++	if (actual == bytes || (actual + (uint32_t)offset) % bytes == 0)
++		atomic_dec(&byte_cntr_data->irq_cnt);
+ }
+ 
+ 
+@@ -98,7 +94,6 @@
+ 	char *bufp = NULL;
+ 	long actual;
+ 	int ret = 0;
+-	long rwp_offset, req_size = 0;
+ 
+ 	if (!data)
+ 		return -EINVAL;
+@@ -118,37 +113,13 @@
+ 
+ 	if (byte_cntr_data->enable) {
+ 		if (!atomic_read(&byte_cntr_data->irq_cnt)) {
+-			rwp_offset = tmc_get_rwp_offset(tmcdrvdata);
+-			req_size = ((rwp_offset < byte_cntr_data->offset) ?
+-				    tmcdrvdata->size : 0)
+-				    + rwp_offset - byte_cntr_data->offset;
+ 			mutex_unlock(&byte_cntr_data->byte_cntr_lock);
+-			ret = wait_event_interruptible_timeout(byte_cntr_data->wq,
++			if (wait_event_interruptible(byte_cntr_data->wq,
+ 				atomic_read(&byte_cntr_data->irq_cnt) > 0
+-				|| !byte_cntr_data->enable
+-				|| (req_size > byte_cntr_data->block_size),
+-				msecs_to_jiffies(5000));
+-			mutex_lock(&byte_cntr_data->byte_cntr_lock);
+-			if (!ret) {
+-				dev_dbg(&tmcdrvdata->csdev->dev,
+-					"timeout: irq_cnt: %d, req_size: 0x%lx, rwp offset %lx, offset %lx\n",
+-					atomic_read(&byte_cntr_data->irq_cnt),
+-					req_size, rwp_offset, byte_cntr_data->offset);
+-				actual = tmc_etr_flush_remaining_bytes(tmcdrvdata,
+-						byte_cntr_data->offset, len, &bufp);
+-				if (actual > 0) {
+-					len = actual;
+-					goto copy;
+-				} else {
+-					ret = -EINVAL;
+-					goto err0;
+-				}
+-			} else if (ret < 0) {
+-				mutex_unlock(&byte_cntr_data->byte_cntr_lock);
++				|| !byte_cntr_data->enable))
+ 				return -ERESTARTSYS;
+-			}
+-			if (!byte_cntr_data->read_active
+-			    || !atomic_read(&byte_cntr_data->irq_cnt)) {
++			mutex_lock(&byte_cntr_data->byte_cntr_lock);
++			if (!byte_cntr_data->read_active) {
+ 				actual = tmc_etr_flush_remaining_bytes(tmcdrvdata,
+ 						byte_cntr_data->offset, len, &bufp);
+ 				if (actual > 0) {
