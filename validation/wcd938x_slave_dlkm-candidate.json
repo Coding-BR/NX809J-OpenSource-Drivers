@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "3b8eea64823e024b0928ca37df53e15caff9348a",
   "candidate_functions": 12,
-  "candidate_payload_sha256": "bfa2405e6bb2089e3d474287314f08ea9794a18910cce4637367eab6855c851c",
-  "candidate_signed_sha256": "8e16c56523847a0e30a1871bbe9adeea77f8bac002588ffb0c9801cfaadb21f5",
+  "candidate_payload_sha256": "09e7955fdaf7a1cd9fd20b5e2a3d54d053662d6933e9b1ab75dfd3f7cef1de10",
+  "candidate_signed_sha256": "db2b822c58c10936a94d0573ed241705908c4b876d461bf63124cf66e3909b1a",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "coding-br-wcd938x_slave_dlkm-review",
   "candidate_versions": {
@@ -62,6 +62,13 @@
     "wcd938x_swr_remove"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "wcd938x_slave_dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "8e16c56523847a0e30a1871bbe9adeea77f8bac002588ffb0c9801cfaadb21f5",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "7037bf8e22526a0c59f5aad2de80a4a8f3270461",

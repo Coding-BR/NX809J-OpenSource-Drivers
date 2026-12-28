@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](wcd938x_slave_dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** A comparação encontrou 29/29 entradas de versão e 12/12 funções com bytes iguais. As seções e relocações selecionadas coincidem. O módulo original não possui exportações. Os testes simulados cobrem limites de endereços legíveis no SoundWire.
