@@ -36,7 +36,7 @@
 
 **st54jese parcial.** [4.608 cenários de alimentação simulados](docs/st54jese-review.md) coincidiram e 49/49 CRCs importados conferem. SPI e hardware permanecem pendentes. Nada foi instalado. / Partial, with SPI and hardware unverified.
 
-**soc_fan parcial.** [3.276 cenários simulados](docs/soc-fan-review.md) coincidiram e 41/41 CRCs importados conferem. A equivalência integral e o hardware permanecem sem validação. Nada foi instalado. / Partial, with full equivalence and hardware unverified.
+**soc_fan parcial.** [3.072 cenários de controle, 228 de inicialização e uma remoção ativa](docs/soc-fan-review.md) foram testados. 41/41 CRCs e 12/12 prefixos KCFI coincidem. Há diferenças deliberadas de limpeza. Hardware pendente. Nada foi instalado. / Partial, with hardware unverified.
 
 **ftmmod parcial.** [768 cenários de comportamento e diagnósticos](docs/ftmmod-review.md) coincidiram após corrigir o tamanho do buffer SCM. 16/16 CRCs e 9/9 etiquetas KCFI conferem. Hardware pendente. Nada foi instalado. / Partial, with firmware and hardware unverified.
 
