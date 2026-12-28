@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T04:27:53+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T04:29:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 108 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 194 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 109 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 193 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -261,7 +261,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T04:27:53+00:00` · Kernel `6.12.23-android
 | [qmp_dlkm](../docs/qmp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmp_dlkm-device-trial.md) |
 | `qpace_drv` | 🔵 Original · ativo / live | — |
 | `qptf` | 🔵 Original · ativo / live | — |
-| `qrng_dlkm` | 🔵 Original · ativo / live | — |
+| [qrng_dlkm](../docs/qrng-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md) |
 | `qrtr-gunyah` | 🔵 Original · ativo / live | — |
 | [qrtr-mhi](../docs/qrtr-mhi-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-mhi-device-trial.md) |
 | `qrtr-smd` | 🔵 Original · ativo / live | — |

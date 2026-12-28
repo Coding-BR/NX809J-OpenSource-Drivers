@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qrng-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline.** O módulo de interface de números aleatórios Qualcomm apresentou 44/44 entradas de versão, 13/13 funções com bytes iguais e 0/0 exportações. As seções e relocações selecionadas coincidem. O mapa normaliza um contador de chave gerado pelo compilador. Três verificações simuladas cobrem leitura, suspensão e reset. A qualidade da entropia permanece sem teste.
