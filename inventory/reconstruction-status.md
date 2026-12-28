@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:14:59+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:16:45+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 65 |
-| 🟡 Comparação offline aprovada / offline match | 91 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 66 |
+| 🟡 Comparação offline aprovada / offline match | 90 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -68,7 +68,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `cpucp_log.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `cpuss_telemetry.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `dcc_v2.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/dcc-v2-candidate.json) |
-| `ddr_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ddr-cdev-candidate.json) |
+| `ddr_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `debugcc-alor.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `dmesg_dumper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `drm_display_helper.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |

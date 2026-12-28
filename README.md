@@ -216,6 +216,8 @@
 
 **cpu_hotplug Coding-BR ativo.** [Boot e identidade conferidos](docs/cpu_hotplug-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**ddr_cdev Coding-BR ativo.** [Boot e identidade conferidos](docs/ddr-cdev-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -569,6 +571,8 @@ python3 lab-app/client.py sample both --seconds 8
 **audio_pkt_dlkm Coding-BR is live.** [Boot and identity verified](docs/audio_pkt_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **cpu_hotplug Coding-BR is live.** [Boot and identity verified](docs/cpu_hotplug-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**ddr_cdev Coding-BR is live.** [Boot and identity verified](docs/ddr-cdev-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
