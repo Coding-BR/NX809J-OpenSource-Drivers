@@ -1180,3 +1180,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 ## WCD core · Revisão offline / Offline review
 
 `wcd_core_dlkm` coincidiu em 53/53 funções, 57/57 CRCs de importação e 27/27 de exportação. A propriedade do provedor pinctrl segue inferida. Nada foi instalado. / Provider ownership remains inferred. Nothing was installed. [Relatório / Report](docs/wcd-core-dlkm-reconstruction.md).
+
+## HFI core · Resultado offline / Offline result
+
+`msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. O firmware e a aceitação pelo kernel seguem sem teste. Nada foi instalado. / Firmware communication and kernel acceptance remain untested. Nothing was installed. [Relatório / Report](docs/msm-hfi-core-reconstruction.md).

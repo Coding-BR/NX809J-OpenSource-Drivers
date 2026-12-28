@@ -9,12 +9,12 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 129 |
-| 🟡 Comparação offline aprovada / offline match | 54 |
+| 🟡 Comparação offline aprovada / offline match | 55 |
 | 🟠 ABI pendente / ABI review | 60 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 8 |
 | 🔴 Build exploratório falhou / exploratory build failed | 14 |
-| 🔎 Pista de fonte / source lead | 27 |
+| 🔎 Pista de fonte / source lead | 26 |
 | ⚪ Sem pista neste índice / no lead in this index | 12 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -137,7 +137,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `msm_drm.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_ext_display.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `msm_geni_serial.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/msm-geni-serial-candidate.json) |
-| `msm_hfi_core.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `msm_hfi_core.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/msm-hfi-core-candidate.json) |
 | `msm_hw_fence.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/msm-hw-fence-partial-trial.json) |
 | `msm_kgsl.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `msm_memshare.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
