@@ -18,4 +18,6 @@ make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
   KBUILD_EXTRA_SYMBOLS="$OUT/probe-providers.symvers" modules > "$OUT/probe-build.log" 2>&1
 "$TEST_PYTHON" "$ROOT/tools/verify_adsp_sleepmon_smem.py" \
   --stock "$STOCK" --probe "$OUT/probe/Module.symvers" --audit "$OUT/candidate/audit.json" > "$OUT/smem-review.json"
+"$TEST_PYTHON" "$ROOT/tools/test_adsp_sleepmon_offline.py" \
+  --stock "$STOCK" --candidate "$OUT/candidate/module/adsp_sleepmon.ko" > "$OUT/emulation.json"
 echo "Offline review complete. Never load the outputs."

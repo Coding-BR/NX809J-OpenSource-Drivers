@@ -134,6 +134,10 @@ def main():
             if report.get("reconstruction_stage") == "PARTIAL":
                 trial = "built_partial"
                 source_lead = report.get("source_url", source_lead)
+        # The reviewed ADSP candidate supersedes the historical failed build.
+        if key == "adsp_sleepmon" and (VAL / "adsp-sleepmon-offline-emulation.json").exists():
+            source_lead = read_json(VAL / "adsp-sleepmon-candidate.json")["source_url"]
+            trial = "built_abi_review"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
