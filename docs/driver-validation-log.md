@@ -209,7 +209,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `bam_dma` | 🟠 Offline, 33/33 funções / functions, 82/82 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) | [Auditoria / Audit](bam-dma-reconstruction.md) |
 
-| `phy-qcom-qmp-combo` | 🟡 Offline, 39/39 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Auditoria / Audit](phy-qcom-qmp-combo-reconstruction.md) |
+| `phy-qcom-qmp-combo` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Ensaio](phy-qcom-qmp-combo-device-trial.md) · [Auditoria](phy-qcom-qmp-combo-reconstruction.md) |
 
 | `coresight-cti` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Ensaio](coresight-cti-device-trial.md) · [Auditoria](coresight-cti-reconstruction.md) |
 

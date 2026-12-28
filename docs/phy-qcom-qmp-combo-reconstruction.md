@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](phy-qcom-qmp-combo-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O PHY combinado USB e DisplayPort coincidiu em 39/39 símbolos de função, 61/61 CRCs de importação e nas seções e relocações verificadas. As dependências declaradas coincidem. O módulo não exporta símbolos. A assinatura PKCS#7 local Coding-BR foi verificada e passaram 18 verificações simuladas de modos, orientação e clocks.
