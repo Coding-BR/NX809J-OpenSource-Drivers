@@ -1,7 +1,7 @@
 file,state,evidence,source_lead,trial
 adsp_loader_dlkm.ko,offline_match,validation/adsp-loader-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/adsp-loader.c,built
 adsp_sleepmon.ko,abi_review,validation/adsp-sleepmon-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/adsp_sleepmon.c,build_failed
-altmode-glink.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,vendor/qcom/opensource/display-drivers/msm/dp/dp_altmode.c,build_failed
+altmode-glink.ko,abi_review,validation/altmode-glink-candidate.json,vendor/qcom/opensource/display-drivers/msm/dp/dp_altmode.c,build_failed
 audio_pkt_dlkm.ko,offline_match,validation/audio_pkt_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/ipc/audio-pkt.c,failed
 audio_prm_dlkm.ko,offline_match,validation/audio_prm_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/audio_prm.c,
 audpkt_ion_dlkm.ko,offline_match,validation/audpkt_ion_dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/dsp/msm_audio_ion.c,
@@ -201,7 +201,7 @@ qti-glink-adc.ko,offline_match,validation/qti-glink-adc-candidate.json,https://g
 qti-ocp-notifier.ko,offline_match,validation/qti-ocp-notifier-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/regulator/qti-ocp-notifier.c,built
 qti_amoled_ecm.ko,offline_match,validation/qti_amoled_ecm-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/hwmon/qti_amoled_ecm.c,build_failed
 qti_battery_charger.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/swr-haptics.c,build_failed
-qti_battery_debug.ko,trial_failed,references/nx809j-legacy-source-review/trials.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/qti_battery_debug.c,build_failed
+qti_battery_debug.ko,offline_match,validation/qti-battery-debug-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/qti_battery_debug.c,build_failed
 qti_btl.ko,unmapped,,,
 qti_cpufreq_cdev.ko,offline_match,validation/qti_cpufreq_cdev-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/qti_cpufreq_cdev.c,built
 qti_devfreq_cdev.ko,offline_match,validation/qti-devfreq-cdev-candidate.json,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/qti_devfreq_cdev.c,build_failed

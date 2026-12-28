@@ -1,0 +1,28 @@
+--- upstream-altmode-glink.c
++++ altmode-glink.c
+@@ -12,6 +12,7 @@
+ #include <linux/ipc_logging.h>
+ #include <linux/ktime.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+@@ -753,7 +754,7 @@
+ 	return rc;
+ }
+ 
+-static int altmode_remove(struct platform_device *pdev)
++static void altmode_remove(struct platform_device *pdev)
+ {
+ 	int rc;
+ 	struct altmode_dev *amdev = platform_get_drvdata(pdev);
+@@ -788,7 +789,7 @@
+ 		dev_err(amdev->dev, "Error in pmic_glink de-registration: %d\n",
+ 				rc);
+ 
+-	return rc;
++	return;
+ }
+ 
+ static const struct of_device_id altmode_match_table[] = {

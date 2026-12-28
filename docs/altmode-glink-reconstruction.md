@@ -1,0 +1,34 @@
+# altmode-glink · Reconstrução / Reconstruction
+
+[Português](#português) · [English](#english)
+
+## Português
+
+**Comparação offline aprovada, com revisão de ABI pendente.** Trata mensagens de modos alternativos USB-C por PMIC GLINK. As 16/16 funções, os 42/42 CRCs de importação, as 5 exportações e as seções e relocações comparadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. Doze verificações de formato de mensagem passaram no computador.
+
+A propriedade de logging foi inferida dos metadados de dependência. O binário original de `qcom_ipc_logging` ainda não foi localizado para conferir suas exportações.
+
+A compilação usou uma tabela diagnóstica de símbolos. O prefixo de release de `vermagic` difere e o BTF não foi gerado por falta de `vmlinux`. A aceitação pelo kernel e o funcionamento com o firmware seguem sem teste. Nada foi instalado ou gravado no aparelho.
+
+[Fontes](../references/nx809j-altmode-glink/SOURCE.md) · [Código](../drivers/altmode_glink/) · [Auditoria](../validation/altmode-glink-candidate.json) · [Funções](../validation/altmode-glink-function-comparison.json) · [Seções](../validation/altmode-glink-runtime-comparison.json) · [Provedores](../validation/altmode-glink-provider-abi.json) · [Certificado](../certificates/coding-br-altmode-glink.pem)
+
+## English
+
+**Offline comparison passed, with ABI review pending.** Handles USB-C alternate mode messages over PMIC GLINK. All 16 functions, 42 import CRCs, 5 exports, and compared sections and relocations match. The local Coding-BR PKCS#7 signature was verified. Twelve host message layout checks passed.
+
+Logging ownership was inferred from dependency metadata. The original `qcom_ipc_logging` binary has yet to be located to verify its exports.
+
+The build used a diagnostic symbol table. The `vermagic` release prefix differs and BTF was not generated because `vmlinux` was unavailable. Kernel acceptance and firmware operation remain untested. Nothing was installed or written to the device.
+
+[Sources](../references/nx809j-altmode-glink/SOURCE.md) · [Code](../drivers/altmode_glink/) · [Audit](../validation/altmode-glink-candidate.json) · [Functions](../validation/altmode-glink-function-comparison.json) · [Sections](../validation/altmode-glink-runtime-comparison.json) · [Providers](../validation/altmode-glink-provider-abi.json) · [Certificate](../certificates/coding-br-altmode-glink.pem)
+
+## Reproduzir / Reproduce
+
+~~~sh
+DRIVER=altmode-glink KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build \
+SYMVERS=/path/diagnostic.symvers STOCK=/path/altmode-glink.ko \
+GLINK_PROVIDER=/path/qti_pmic_glink.ko OUT=/path/new-output \
+TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_glink_candidates.sh
+~~~
+
+Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.

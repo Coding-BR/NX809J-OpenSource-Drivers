@@ -1,0 +1,24 @@
+--- upstream-qti_battery_debug.c
++++ qti_battery_debug.c
+@@ -789,7 +789,7 @@
+ 	return rc;
+ }
+ 
+-static int battery_dbg_remove(struct platform_device *pdev)
++static void battery_dbg_remove(struct platform_device *pdev)
+ {
+ 	struct battery_dbg_dev *bd = platform_get_drvdata(pdev);
+ 	int rc;
+@@ -799,10 +799,10 @@
+ 	rc = pmic_glink_unregister_client(bd->client);
+ 	if (rc < 0) {
+ 		pr_err("Error unregistering from pmic_glink, rc=%d\n", rc);
+-		return rc;
++		return;
+ 	}
+ 
+-	return 0;
++	return;
+ }
+ 
+ static const struct of_device_id battery_dbg_match_table[] = {

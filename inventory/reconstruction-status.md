@@ -9,11 +9,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
-| 🟡 Comparação offline aprovada / offline match | 137 |
-| 🟠 ABI pendente / ABI review | 27 |
+| 🟡 Comparação offline aprovada / offline match | 138 |
+| 🟠 ABI pendente / ABI review | 28 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 18 |
-| 🔴 Build exploratório falhou / exploratory build failed | 31 |
+| 🔴 Build exploratório falhou / exploratory build failed | 29 |
 | 🔎 Pista de fonte / source lead | 38 |
 | ⚪ Sem pista neste índice / no lead in this index | 30 |
 
@@ -21,7 +21,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---|---|
 | `adsp_loader_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/adsp-loader-dlkm-candidate.json) |
 | `adsp_sleepmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/adsp-sleepmon-candidate.json) |
-| `altmode-glink.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `altmode-glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/altmode-glink-candidate.json) |
 | `audio_pkt_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_pkt_dlkm-candidate.json) |
 | `audio_prm_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audio_prm_dlkm-candidate.json) |
 | `audpkt_ion_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/audpkt_ion_dlkm-candidate.json) |
@@ -221,7 +221,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qti-ocp-notifier.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-ocp-notifier-candidate.json) |
 | `qti_amoled_ecm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_amoled_ecm-candidate.json) |
 | `qti_battery_charger.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
-| `qti_battery_debug.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `qti_battery_debug.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-battery-debug-candidate.json) |
 | `qti_btl.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `qti_cpufreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti_cpufreq_cdev-candidate.json) |
 | `qti_devfreq_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/qti-devfreq-cdev-candidate.json) |

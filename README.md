@@ -634,3 +634,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **PMIC GLINK debug offline / PMIC GLINK debug offline.** `pmic-glink-debug`: 12/12 funções / functions, 28/28 CRCs. [Auditoria / Audit](docs/pmic-glink-debug-reconstruction.md).
 
 **Charger ulog offline / Charger ulog offline.** `charger-ulog-glink`: 18/18 funções / functions, 34/34 CRCs. [Auditoria / Audit](docs/charger-ulog-glink-reconstruction.md).
+
+**Altmode e bateria offline / Altmode and battery offline.** [altmode-glink](docs/altmode-glink-reconstruction.md) · [qti_battery_debug](docs/qti-battery-debug-reconstruction.md).
