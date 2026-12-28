@@ -10,9 +10,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 149 |
-| 🟠 ABI pendente / ABI review | 51 |
+| 🟠 ABI pendente / ABI review | 52 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
-| 🟠 Build exploratório divergente / exploratory build differs | 8 |
+| 🟠 Build exploratório divergente / exploratory build differs | 7 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
 | 🔎 Pista de fonte / source lead | 34 |
 | ⚪ Sem pista neste índice / no lead in this index | 18 |
@@ -59,7 +59,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-tmc-sec.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tmc-sec-candidate.json) |
 | `coresight-tmc.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `coresight-tpda.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tpda-candidate.json) |
-| `coresight-tpdm.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
+| `coresight-tpdm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-tpdm-candidate.json) |
 | `coresight-trace-noc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-trace-noc-candidate.json) |
 | `coresight-uetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/coresight-uetm-candidate.json) |
 | `coresight.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |

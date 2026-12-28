@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 8 simulated CoreSight TPDM callback checks",
         "PASS: 12 simulated CoreSight CTI channel checks",
         "PASS: 18 simulated QMP combo mode and clock checks",
         "PASS: 8 simulated BAM DMA callback checks",

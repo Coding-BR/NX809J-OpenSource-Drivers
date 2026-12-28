@@ -212,6 +212,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `coresight-cti` | 🟡 Offline, 90/90 símbolos de função / function symbols, 84/84 CRCs | [Fontes / Sources](../references/nx809j-coresight-cti/SOURCE.md) · [Código / Code](../drivers/coresight-cti/) | [Auditoria / Audit](coresight-cti-reconstruction.md) |
 
+| `coresight-tpdm` | 🟠 Offline, 50/50 funções / functions, 41/41 CRCs, ABI review | [Fontes / Sources](../references/nx809j-coresight-tpdm/SOURCE.md) · [Código / Code](../drivers/coresight-tpdm/) | [Auditoria / Audit](coresight-tpdm-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
