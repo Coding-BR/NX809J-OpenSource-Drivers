@@ -457,6 +457,8 @@
 
 **msm_performance Coding-BR ativo.** [Boot e identidade conferidos](docs/msm-performance-device-trial.md). Os testes físicos específicos continuam pendentes.
 
+**qcom_glink_smem Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-glink-smem-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -501,7 +503,7 @@
 
 **Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-legacy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
-**GLINK SMEM com revisão de ABI pendente.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md) coincide em 13/13 funções e 35 CRCs. Dois provedores foram inferidos. Nada foi instalado.
+**GLINK SMEM com revisão de ABI pendente.** [qcom_glink_smem](docs/qcom-glink-smem-legacy-reconstruction.md) coincide em 13/13 funções e 35 CRCs. Dois provedores foram inferidos. Nada foi instalado.
 
 **SMP2P com revisão de ABI pendente.** [smp2p](docs/smp2p-reconstruction.md) coincide em 19/19 funções e 60 CRCs. A origem de dois provedores foi inferida. Nada foi instalado.
 
@@ -1015,6 +1017,8 @@ python3 lab-app/client.py sample both --seconds 8
 
 **msm_performance Coding-BR is live.** [Boot and identity verified](docs/msm-performance-device-trial.md#english). Os testes físicos específicos continuam pendentes.
 
+**qcom_glink_smem Coding-BR is live.** [Boot and identity verified](docs/qcom-glink-smem-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -1059,7 +1063,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-legacy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
 
-**GLINK SMEM ABI review pending.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md#english) matches 13/13 functions and 35 CRCs. Two providers were inferred. Nothing was installed.
+**GLINK SMEM ABI review pending.** [qcom_glink_smem](docs/qcom-glink-smem-legacy-reconstruction.md#english) matches 13/13 functions and 35 CRCs. Two providers were inferred. Nothing was installed.
 
 **SMP2P ABI review pending.** [smp2p](docs/smp2p-reconstruction.md#english) matches 19/19 functions and 60 CRCs. Two provider identities were inferred. Nothing was installed.
 
