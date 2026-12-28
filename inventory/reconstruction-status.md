@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T21:29:35+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T21:32:13+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 170 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 171 |
 | 🟡 Comparação offline aprovada / offline match | 31 |
-| 🟠 ABI pendente / ABI review | 54 |
+| 🟠 ABI pendente / ABI review | 53 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 20 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
@@ -267,7 +267,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `soc_fan.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/soc-fan-trial.json) |
 | `spcom.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spcom-qualcomm-offline-review.json) |
 | `spf_core_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `spi-msm-geni.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spi-msm-geni-candidate.json) |
+| `spi-msm-geni.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `spmi-pmic-arb-debug.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `sps_drv.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `spss_utils.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/spss-utils-candidate.json) |

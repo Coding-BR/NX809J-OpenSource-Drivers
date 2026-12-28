@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T21:29:35+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T21:32:13+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 170 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 132 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 171 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 131 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -317,7 +317,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T21:29:35+00:00` · Kernel `6.12.23-android
 | `soc_fan` | 🔵 Original · ativo / live | — |
 | `spcom` | 🔵 Original · ativo / live | — |
 | [spf_core_dlkm](../docs/spf-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spf_core_dlkm-device-trial.md) |
-| `spi-msm-geni` | 🔵 Original · ativo / live | — |
+| [spi-msm-geni](../docs/spi-msm-geni-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spi-msm-geni-device-trial.md) |
 | [spmi-pmic-arb-debug](../docs/spmi-pmic-arb-debug-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spmi-pmic-arb-debug-device-trial.md) |
 | `sps_drv` | 🔵 Original · ativo / live | — |
 | `spss_utils` | 🔵 Original · ativo / live | — |
