@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T02:30:32+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T02:32:23+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 70 |
-| 🟡 Comparação offline aprovada / offline match | 86 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 71 |
+| 🟡 Comparação offline aprovada / offline match | 85 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -157,7 +157,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `phy-generic.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-generic-candidate.json) |
 | `phy-msm-m31-eusb2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `phy-msm-ssusb-qmp.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
-| `phy-qcom-emu.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-emu-candidate.json) |
+| `phy-qcom-emu.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `phy-qcom-eusb2-repeater.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/phy-qcom-eusb2-repeater-candidate.json) |
 | `phy-qcom-m31-eusb2.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
 | `phy-qcom-qmp-combo.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/phy-qcom-qmp-combo-trial.json) |

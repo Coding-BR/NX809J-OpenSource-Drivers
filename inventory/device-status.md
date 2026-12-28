@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T02:30:32+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T02:32:23+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 70 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 232 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 71 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 231 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -207,7 +207,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T02:30:32+00:00` · Kernel `6.12.23-android
 | [phy-generic](../drivers/phy_generic/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-generic-reconstruction.md) |
 | `phy-msm-m31-eusb2` | 🔵 Original · ativo / live | — |
 | `phy-msm-ssusb-qmp` | 🔵 Original · ativo / live | — |
-| `phy-qcom-emu` | 🔵 Original · ativo / live | — |
+| [phy-qcom-emu](../docs/phy-qcom-emu-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-emu-device-trial.md) |
 | [phy-qcom-eusb2-repeater](../drivers/phy_qcom_eusb2_repeater/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/phy-qcom-eusb2-repeater-reconstruction.md) |
 | `phy-qcom-m31-eusb2` | 🔵 Original · ativo / live | — |
 | `phy-qcom-qmp-combo` | 🔵 Original · ativo / live | — |

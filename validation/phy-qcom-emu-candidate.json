@@ -2,8 +2,8 @@
   "abi_review_note": null,
   "candidate_build_id": "78be47be9ff6d3413c47bbbce70f3c1a02f63f6f",
   "candidate_functions": 7,
-  "candidate_payload_sha256": "7e4cd6c89aedf4488024bdc6ec8283e46324016d7e78d9f4b59bcc10c16b08ba",
-  "candidate_signed_sha256": "4b5648d1ad921a709f9f512e2d6cbe0685bb50265a14487d63ef0013888b170d",
+  "candidate_payload_sha256": "c2ca515f2712e992319357670441eef38a499cd32d6556477d36450db681e447",
+  "candidate_signed_sha256": "f258fcc30f725573a367c4231bfb240a41cb7ad94e41c5c3868409c999e5b63b",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -48,6 +48,13 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "phy-qcom-emu-unstripped-candidate.json",
+    "original_signed_sha256": "4b5648d1ad921a709f9f512e2d6cbe0685bb50265a14487d63ef0013888b170d",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "ab9aeb7467cebc0ec6a7220d839564c776019876",
