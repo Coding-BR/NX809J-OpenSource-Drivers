@@ -1,0 +1,30 @@
+{
+  "scope": "Offline Ghidra review of selected stock functions",
+  "provider": "Ghidra 12.2 via REA",
+  "stock_sha256": "4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6",
+  "functions": [
+    "pm8941_pwrkey_irq",
+    "pm8941_pwrkey_probe",
+    "pm8941_pwrkey_restore",
+    "pm8941_pwrkey_resume",
+    "pwrkey_poweroff",
+    "vendor_mod_ponreg",
+    "zte_set_timer",
+    "pm8941_pwrkey_hw_init",
+    "pm8941_reboot_notify"
+  ],
+  "findings": [
+    "Stock writes timer_list.expires before calling mod_timer. Candidate delegates the update to mod_timer.",
+    "Stock logs a skipped timer for pmic_resin; candidate now reproduces that probe log.",
+    "Stock uses 750 or 2500 ticks at HZ=250. Candidate uses 3 or 10 times HZ.",
+    "Managed cleanup remains an intentional candidate-only change."
+  ],
+  "evidence_ids": [
+    "ev_7e5d094615e576421732b25ba691b541ddee38f06a396d66c05e380e6d5f1eb6",
+    "ev_2df09da194dc771da71ee64c32eecd529cefb62673bbbeb1e4633118cce6d5cd"
+  ],
+  "limitations": [
+    "Decompiler output is approximate. The timer-entry behavior was checked by ARM64 emulation.",
+    "No kernel loading, physical timer-wheel test or device access."
+  ]
+}

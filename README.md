@@ -412,7 +412,7 @@
 
 **Conversor ADC com correspondência offline.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md) coincide em 33/33 funções, 11 exportações e seções de execução comparadas. Nada foi instalado.
 
-**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
+**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
 
@@ -904,7 +904,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **ADC offline runtime match.** [qcom-vadc-common](docs/qcom-vadc-common-reconstruction.md#english) matches 33/33 functions, 11 exports and compared runtime sections. Nothing was installed.
 
-**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
+**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs match. The candidate remains partial and was not installed.
 
 **USB/DP PHY reconstruction in progress.** [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md#english) matches 61/61 import CRCs and 117 USB entries and passed 1,821 emulated scenarios. DisplayPort, power and other paths remain under review. Nothing was installed.
 
