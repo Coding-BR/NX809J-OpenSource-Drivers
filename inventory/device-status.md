@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T10:34:05+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 125 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 177 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 129 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 173 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -54,7 +54,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -81,7 +81,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android
 | `awp1921` | 🔵 Original · ativo / live | — |
 | `bam_dma` | 🔵 Original · ativo / live | — |
 | `bcl_pmic5` | 🔵 Original · ativo / live | — |
-| `bcl_soc` | 🔵 Original · ativo / live | — |
+| [bcl_soc](../docs/bcl-soc-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/bcl-soc-device-trial.md) |
 | [boot_stats](../drivers/boot_stats/) | 🟢 Coding-BR · ativo / live | [Ensaio físico / Physical trial](../docs/boot-stats-device-trial.md) |
 | `bt_fm_swr` | 🔵 Original · ativo / live | — |
 | [btfm_slim_codec](../drivers/btfm_slim_codec/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/btfm-slim-codec-reconstruction.md) |
@@ -97,10 +97,10 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android
 | [cnss_plat_ipc_qmi_svc](../docs/cnss-plat-ipc-qmi-svc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_plat_ipc_qmi_svc-device-trial.md) |
 | [cnss_prealloc](../drivers/cnss_prealloc/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_prealloc-device-trial.md) |
 | [cnss_utils](../docs/cnss-utils-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_utils-device-trial.md) |
-| `coresight-csr` | 🔵 Original · ativo / live | — |
+| [coresight-csr](../docs/coresight-csr-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-csr-device-trial.md) |
 | `coresight-cti` | 🔵 Original · ativo / live | — |
-| `coresight-dummy` | 🔵 Original · ativo / live | — |
-| `coresight-funnel` | 🔵 Original · ativo / live | — |
+| [coresight-dummy](../docs/coresight-dummy-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-dummy-device-trial.md) |
+| [coresight-funnel](../docs/coresight-funnel-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-funnel-device-trial.md) |
 | `coresight-qmi` | 🔵 Original · ativo / live | — |
 | `coresight-remote-etm` | 🔵 Original · ativo / live | — |
 | `coresight-replicator` | 🔵 Original · ativo / live | — |
@@ -125,7 +125,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | `eud` | 🔵 Original · ativo / live | — |
 | `f_fs_ipc_log` | 🔵 Original · ativo / live | — |
-| `fp_goodix` | ⚪ Não listado / not listed | — |
+| `fp_goodix` | 🔵 Original · ativo / live | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | `gh_ctrl` | 🔵 Original · ativo / live | — |
@@ -364,7 +364,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T10:23:32+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | `zsmalloc` | 🔵 Original · ativo / live | — |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |

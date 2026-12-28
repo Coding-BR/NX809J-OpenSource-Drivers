@@ -16,7 +16,7 @@
 
 **Auxiliares do sistema offline.** [hung_task_enh e qcom_ramdump](docs/system-helpers-reconstruction.md) coincidem em 6/6 e 8/8 funções e 22/22 e 35/35 CRCs. Nada foi instalado.
 
-**BCL SoC offline.** [bcl_soc](docs/bcl-soc-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
+**BCL SoC offline.** [bcl_soc](docs/bcl-soc-legacy-reconstruction.md) coincide em 10/10 funções e 20/20 CRCs após adaptar o cabeçalho térmico. Nada foi instalado.
 
 **CoreSight TPDA offline.** [coresight-tpda](docs/core-thermal-reconstruction.md) coincide em 29/29 funções e 34/34 CRCs. Nada foi instalado.
 
@@ -336,6 +336,14 @@
 
 **wsa884x_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wsa884x_dlkm-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**bcl_soc Coding-BR ativo.** [Boot e identidade conferidos](docs/bcl-soc-device-trial.md). Os testes físicos específicos continuam pendentes.
+
+**coresight-csr Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-csr-device-trial.md). Os testes físicos específicos continuam pendentes.
+
+**coresight-dummy Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-dummy-device-trial.md). Os testes físicos específicos continuam pendentes.
+
+**coresight-funnel Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-funnel-device-trial.md). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -378,7 +386,7 @@
 
 **Novo candidato PIL offline.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md) coincide em 5/5 funções, 17/17 CRCs de importação e duas exportações. A ordem das strings difere. Nada foi instalado.
 
-**Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
+**Ensaio CoreSight offline.** [coresight-dummy](docs/coresight-dummy-legacy-reconstruction.md) compila, mas 2/9 funções e uma importação adicional exigem revisão. Nada foi instalado.
 
 **GLINK SMEM com revisão de ABI pendente.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md) coincide em 13/13 funções e 35 CRCs. Dois provedores foram inferidos. Nada foi instalado.
 
@@ -488,7 +496,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **System helpers offline matches.** [hung_task_enh and qcom_ramdump](docs/system-helpers-reconstruction.md#english) match 6/6 and 8/8 functions and 22/22 and 35/35 CRCs. Nothing was installed.
 
-**BCL SoC offline match.** [bcl_soc](docs/bcl-soc-reconstruction.md#english) matches 10/10 functions and 20/20 CRCs after adapting the thermal header. Nothing was installed.
+**BCL SoC offline match.** [bcl_soc](docs/bcl-soc-legacy-reconstruction.md#english) matches 10/10 functions and 20/20 CRCs after adapting the thermal header. Nothing was installed.
 
 **CoreSight TPDA offline match.** [coresight-tpda](docs/core-thermal-reconstruction.md#english) matches 29/29 functions and 34/34 CRCs. Nothing was installed.
 
@@ -810,6 +818,14 @@ python3 lab-app/client.py sample both --seconds 8
 
 **wsa884x_dlkm Coding-BR is live.** [Boot and identity verified](docs/wsa884x_dlkm-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**bcl_soc Coding-BR is live.** [Boot and identity verified](docs/bcl-soc-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**coresight-csr Coding-BR is live.** [Boot and identity verified](docs/coresight-csr-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**coresight-dummy Coding-BR is live.** [Boot and identity verified](docs/coresight-dummy-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
+**coresight-funnel Coding-BR is live.** [Boot and identity verified](docs/coresight-funnel-device-trial.md#english). Os testes físicos específicos continuam pendentes.
+
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
 **SmartPA Coding-BR is live.** [Boot, identity and status verified](docs/smartpa-stat-dlkm-device-trial.md#english). Physical audio output remains untested.
@@ -852,7 +868,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **New offline PIL candidate.** [qcom_pil_info](docs/qcom-pil-info-reconstruction.md#english) matches 5/5 functions, 17/17 import CRCs and both exports. String ordering differs. Nothing was installed.
 
-**Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
+**Offline CoreSight trial.** [coresight-dummy](docs/coresight-dummy-legacy-reconstruction.md#english) builds, but 2/9 functions and one additional import need review. Nothing was installed.
 
 **GLINK SMEM ABI review pending.** [qcom_glink_smem](docs/qcom-glink-smem-reconstruction.md#english) matches 13/13 functions and 35 CRCs. Two providers were inferred. Nothing was installed.
 
