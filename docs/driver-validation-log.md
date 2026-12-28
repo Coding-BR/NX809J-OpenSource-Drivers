@@ -201,7 +201,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
 
-| `phy-msm-ssusb-qmp` | 🟡 Offline, 14/14 funções / functions, 42/42 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Auditoria / Audit](phy-msm-ssusb-qmp-reconstruction.md) |
+| `phy-msm-ssusb-qmp` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Ensaio](phy-msm-ssusb-qmp-device-trial.md) · [Auditoria](phy-msm-ssusb-qmp-reconstruction.md) |
 
 | `phy-qcom-m31-eusb2` | 🟡 Offline, 12/12 funções / functions, 37/37 CRCs | [Fontes / Sources](../references/nx809j-phy-qcom-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-qcom-m31-eusb2/) | [Auditoria / Audit](phy-qcom-m31-eusb2-reconstruction.md) |
 

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](phy-msm-ssusb-qmp-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada / passed.** O PHY USB QMP SuperSpeed coincidiu em 14/14 símbolos de função, 42/42 CRCs de importação e nas seções e relocações verificadas. As dependências declaradas coincidem. O módulo não exporta símbolos. Passaram 6 verificações simuladas de callbacks. A assinatura PKCS#7 local Coding-BR foi verificada com o certificado publicado.
