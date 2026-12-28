@@ -549,6 +549,8 @@
 
 **gh_tlmm_vm_mem_access Coding-BR ativo.** [Boot e identidade conferidos](docs/gh-tlmm-vm-mem-access-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**glink_probe Coding-BR ativo.** [Boot e identidade conferidos](docs/glink-probe-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1196,6 +1198,8 @@ python3 lab-app/client.py sample both --seconds 8
 **cpuss_telemetry Coding-BR is live.** [Boot and identity verified](docs/cpuss-telemetry-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **gh_tlmm_vm_mem_access Coding-BR is live.** [Boot and identity verified](docs/gh-tlmm-vm-mem-access-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**glink_probe Coding-BR is live.** [Boot and identity verified](docs/glink-probe-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
