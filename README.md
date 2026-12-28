@@ -1226,7 +1226,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **Leitura de rastros Gunyah offline / Gunyah trace reading offline.** gunyah_trace: 12/12 funções / functions, 42/42 CRCs. [Auditoria / Audit](docs/gunyah-trace-reconstruction.md).
 
-**Relógios de depuração Alor offline / Alor debug clocks offline.** debugcc-alor: 2/2 funções / functions, 12/12 CRCs. [Auditoria / Audit](docs/debugcc-alor-reconstruction.md).
+**Relógios de depuração Alor offline / Alor debug clocks offline.** debugcc-alor: 2/2 funções / functions, 12/12 CRCs, 106 casos ARM64. Provedores e hardware pendentes / Providers and hardware remain unverified. [Auditoria / Audit](docs/debugcc-alor-reconstruction.md).
 
 **Monitor SLC offline / SLC monitor offline.** slc_perfmon: 16/16 funções / functions, 43/43 CRCs. ABI em revisão / ABI under review. [Auditoria / Audit](docs/slc-perfmon-reconstruction.md).
 
