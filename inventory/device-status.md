@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:40:59+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:43:45+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 30 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 272 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 31 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 271 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -39,7 +39,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:40:59+00:00` · Kernel `6.12.23-android
 | [qcom-pmic-ecid](../variants/managed/qcom-pmic-ecid/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e atributos / Boot, identity and attributes](../docs/qcom-pmic-ecid-managed-device-trial.md) |
 | [qcom-rng](../drivers/qcom_rng/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-rng-reconstruction.md) |
 | [qcom_edac](../drivers/qcom_edac/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-edac-reconstruction.md) |
-| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pd-mapper-reconstruction.md) |
+| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |
 | [qcom_voltage_adj](../drivers/qcom_voltage_adj/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-voltage-adj-reconstruction.md) |
 | [qti_dynamic_hw_trip](../drivers/qti_dynamic_hw_trip/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qti-dynamic-hw-trip-reconstruction.md) |
@@ -243,7 +243,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:40:59+00:00` · Kernel `6.12.23-android
 | `qcom_glink_spss` | 🔵 Original · ativo / live | — |
 | `qcom_lpm` | 🔵 Original · ativo / live | — |
 | `qcom_lpm_monitor` | 🔵 Original · ativo / live | — |
-| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🔵 Original · ativo / live | [Candidato offline, ensaio pendente / Offline candidate, trial pending](../docs/qcom-pd-mapper-reconstruction.md) |
+| [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |
 | `qcom_pil_info` | 🔵 Original · ativo / live | — |
 | `qcom_q6v5` | 🔵 Original · ativo / live | — |

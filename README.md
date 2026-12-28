@@ -146,6 +146,8 @@
 
 **cnss_nl Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_nl-device-trial.md). O tráfego Wi-Fi e as mensagens netlink permanecem sem teste funcional.
 
+**qcom_pd_mapper Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-pd-mapper-device-trial.md). A comunicação com os domínios de proteção não foi exercitada.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -429,6 +431,8 @@ python3 lab-app/client.py sample both --seconds 8
 **sdca_registers_dlkm Coding-BR is live.** [Boot and identity verified](docs/sdca-registers-dlkm-device-trial.md#english). A leitura e escrita dos registradores SDCA permanecem sem teste físico.
 
 **cnss_nl Coding-BR is live.** [Boot and identity verified](docs/cnss_nl-device-trial.md#english). O tráfego Wi-Fi e as mensagens netlink permanecem sem teste funcional.
+
+**qcom_pd_mapper Coding-BR is live.** [Boot and identity verified](docs/qcom-pd-mapper-device-trial.md#english). A comunicação com os domínios de proteção não foi exercitada.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
