@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](rmnet_perf_tether-device-trial.md)
+
 ## Português
 
 **Candidato offline.** A fonte OnePlus SM8850 reproduziu 27/27 CRCs e 12/12 funções com bytes iguais. O módulo não exporta símbolos. As seções e relocações coincidem após mapear dois nomes de símbolos de alocação gerados pelo compilador. Seis verificações simuladas cobrem a manipulação de opções TCP.
