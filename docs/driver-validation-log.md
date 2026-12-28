@@ -207,7 +207,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `slimbus` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-slimbus/SOURCE.md) · [Código / Code](../drivers/slimbus/) | [Ensaio](slimbus-device-trial.md) · [Auditoria](slimbus-reconstruction.md) |
 
-| `bam_dma` | 🟠 Offline, 33/33 funções / functions, 82/82 CRCs, ABI review | [Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) | [Auditoria / Audit](bam-dma-reconstruction.md) |
+| `bam_dma` | 🟠 Offline, 82/82 CRCs, 15/33 funções idênticas / identical functions, 5.088 casos / cases, PM review | [Fontes / Sources](../references/nx809j-bam-dma/SOURCE.md) · [Código / Code](../drivers/bam_dma/) | [Auditoria / Audit](bam-dma-reconstruction.md) |
 
 | `phy-qcom-qmp-combo` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-qcom-qmp-combo/SOURCE.md) · [Código / Code](../drivers/phy-qcom-qmp-combo/) | [Ensaio](phy-qcom-qmp-combo-device-trial.md) · [Auditoria](phy-qcom-qmp-combo-reconstruction.md) |
 

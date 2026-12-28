@@ -45,7 +45,7 @@ struct dma_chan { struct bam_chan *owner; };
 #define spin_unlock_irqrestore(l, f) (assert(*(l)), *(l) = 0, (void)(f))
 static char events[32]; static int count, pm_error;
 static void event(char c) { assert(count < 30); events[count++] = c; events[count] = 0; }
-static int pm_runtime_get_sync(struct device *d) { assert(d); event('G'); return pm_error; }
+static int pm_runtime_resume_and_get(struct device *d) { assert(d); event('G'); return pm_error; }
 static void pm_runtime_mark_last_busy(struct device *d) { assert(d); event('B'); }
 static void pm_runtime_put_autosuspend(struct device *d) { assert(d); event('P'); }
 static u32 *bam_addr(struct bam_device *b, int id, int reg) { assert(id < 4 && reg < 3); return &b->regs[id][reg]; }

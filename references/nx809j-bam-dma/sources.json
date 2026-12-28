@@ -3,9 +3,10 @@
     "path": "drivers/bam_dma/bam_dma.c",
     "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma/qcom/bam_dma.c",
     "source_sha256": "5521b42718df679a177b4294bdc0eb0bbee79862f0d9bb03d456e4ae91715ffd",
-    "local_sha256": "5521b42718df679a177b4294bdc0eb0bbee79862f0d9bb03d456e4ae91715ffd",
+    "local_sha256": "9c83bd80bad4b26b2c6d356a9b84f3e6a2fe1bcc571a48b5d5cd99e06211bbe6",
     "license": "GPL-2.0-only",
-    "change": "None"
+    "change": "Five pm_runtime_get_sync calls replaced with pm_runtime_resume_and_get to balance failed resumes. Original preserved in references/nx809j-bam-dma/upstream-bam_dma.c.",
+    "original_local_path": "references/nx809j-bam-dma/upstream-bam_dma.c"
   },
   {
     "path": "drivers/bam_dma/bam_dma_trace.h",
