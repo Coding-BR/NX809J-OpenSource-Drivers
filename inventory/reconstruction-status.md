@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T00:43:45+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T00:49:59+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 31 |
-| 🟡 Comparação offline aprovada / offline match | 125 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 32 |
+| 🟡 Comparação offline aprovada / offline match | 124 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -283,7 +283,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `swr_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dlkm-candidate.json) |
 | `swr_dmic_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr-dmic-dlkm-candidate.json) |
 | `swr_haptics_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/swr_haptics_dlkm-candidate.json) |
-| `sync_fence.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/sync-fence-candidate.json) |
+| `sync_fence.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `synx-driver.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `sys_pm_vx.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `sysmon_subsystem_stats.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |

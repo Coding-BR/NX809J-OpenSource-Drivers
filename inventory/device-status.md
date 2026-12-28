@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-28T00:43:45+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-28T00:49:59+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 31 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 271 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 32 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 270 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -333,7 +333,7 @@ Coleta UTC / Snapshot UTC `2026-12-28T00:43:45+00:00` · Kernel `6.12.23-android
 | `swr_dlkm` | 🔵 Original · ativo / live | — |
 | `swr_dmic_dlkm` | 🔵 Original · ativo / live | — |
 | `swr_haptics_dlkm` | 🔵 Original · ativo / live | — |
-| `sync_fence` | 🔵 Original · ativo / live | — |
+| [sync_fence](../drivers/sync_fence/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sync-fence-device-trial.md) |
 | `synx-driver` | 🔵 Original · ativo / live | — |
 | `sys_pm_vx` | 🔵 Original · ativo / live | — |
 | `sysmon_subsystem_stats` | 🔵 Original · ativo / live | — |
