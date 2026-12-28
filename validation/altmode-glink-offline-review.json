@@ -1,0 +1,23 @@
+{
+  "status": "OFFLINE_MATCH_LOGGING_PROVIDER_UNCONFIRMED",
+  "stock_sha256": "d348070e12c78fcad66003e51ac1002dd233eafb1a56079c3b77f5db915fd13c",
+  "candidate_sha256": "78a6bc3e844224bc226bceca1b552df96d7f92fea58b3396b3519c0ac5b61c36",
+  "matching_raw_functions": 16,
+  "stock_functions": 16,
+  "matching_import_crcs": 42,
+  "matching_export_crcs": 5,
+  "normalized_runtime_match": true,
+  "metadata_match_in_isolated_config": true,
+  "arm64_send_cases": 135,
+  "arm64_callback_cases": 2952,
+  "host_checks": 12,
+  "identical_clean_builds": 2,
+  "signed_in_this_review": false,
+  "device_access": false,
+  "limitations": [
+    "qti_pmic_glink exports were checked against the collected provider; qcom_ipc_logging ownership remains inferred",
+    "GLINK, workqueues, IDR and completion were mocked; log arguments were not compared",
+    "No actual kernel loading, firmware or hardware test",
+    "BTF skipped without vmlinux; diagnostic symbol versions used"
+  ]
+}
