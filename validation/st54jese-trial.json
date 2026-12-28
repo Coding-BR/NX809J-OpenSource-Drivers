@@ -2,7 +2,7 @@
   "status": "REVIEW_REQUIRED",
   "reconstruction_stage": "PARTIAL",
   "stock_sha256": "0aa21cab37aa5c45ca339945f881849dcd81c46ce6aa9d7ce9c26898ecb8c0c0",
-  "candidate_sha256": "31f38fe51b94bd5d50491d1b5433ff91e356d26998e15de7c9d8b0c2b7e06ee6",
+  "candidate_sha256": "f8006c188bafc1e586b60706c782ed5c5b78187a7afb6fb2af805b6dad81d1da",
   "stock_functions": 23,
   "raw_matching_functions": 7,
   "matching_import_crcs": 49,
@@ -16,10 +16,16 @@
   "signed": false,
   "installed": false,
   "limitations": [
-    "Power and GPIO tests use mocked services",
-    "SPI transfers, ioctl, probe, removal and concurrency are not comprehensively tested",
-    "Kernel release and build-tool metadata differ; diagnostic build lacks BTF",
+    "Power, SPI messages and user copies are mocked",
+    "Full ioctl dispatch, probe, removal and concurrency remain unverified",
     "Private layouts and device-tree behavior are inferred",
-    "Runtime sections and most raw function bytes differ"
-  ]
+    "Build-tool metadata differs; diagnostic build lacks BTF",
+    "Runtime sections and most raw function bytes differ",
+    "No real secure element, SPI bus or kernel acceptance test"
+  ],
+  "spi_message_cases": 650,
+  "ioctl_message_helper_cases": 288,
+  "spi_differences": 0,
+  "spi_layout_checked": true,
+  "metadata_vermagic_match": true
 }

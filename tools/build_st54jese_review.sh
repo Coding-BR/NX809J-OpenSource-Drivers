@@ -28,6 +28,17 @@ for pair in "compare_all_function_symbols:functions" "compare_module_versions:ve
 done
 "$TEST_PYTHON" "$ROOT/tools/test_st54jese_power_emulation.py" --stock "$STOCK" \
   --candidate "$C" > "$OUT/power.json"
+
+mkdir "$OUT/layout"
+cp "$ROOT/tools/probe_st54jese_spi_layout.c" "$OUT/layout/layout.c"
+printf 'obj-m += layout.o\n' > "$OUT/layout/Makefile"
+make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
+  M="$OUT/layout" layout.o > "$OUT/layout-build.log" 2>&1
+"$TEST_PYTHON" "$ROOT/tools/verify_st54jese_spi_layout.py" \
+  "$OUT/layout/layout.o" > "$OUT/spi-layout.json"
+"$TEST_PYTHON" "$ROOT/tools/test_st54jese_spi_emulation.py" --stock "$STOCK" \
+  --candidate "$C" > "$OUT/spi.json"
+
 "$TEST_PYTHON" - "$STOCK" "$C" > "$OUT/metadata.json" <<'PY'
 import json
 import subprocess
