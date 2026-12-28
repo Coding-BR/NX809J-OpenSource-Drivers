@@ -1,0 +1,25 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "reconstruction_stage": "PARTIAL",
+  "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+  "candidate_sha256": "ee307160b955e13371f839ed58cd40f24e6c85f430bc75b8b4b1f6d358199620",
+  "stock_functions": 15,
+  "raw_matching_functions": 4,
+  "matching_import_crcs": 41,
+  "stock_import_crcs": 41,
+  "emulated_cases": 3276,
+  "emulation_differences": 0,
+  "normalized_runtime_match": false,
+  "selected_metadata_match": true,
+  "clean_builds_identical": 2,
+  "device_access": false,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "PWM, GPIO, regulator, IRQ and timers are mocked; actual hardware and timing are unverified",
+    "Private layouts and device-tree behavior are inferred",
+    "Resource cleanup on failure and removal needs review before any deployment",
+    "Kernel release differs and diagnostic build lacks BTF; kernel acceptance is unverified",
+    "Runtime sections and most raw function bytes differ"
+  ]
+}

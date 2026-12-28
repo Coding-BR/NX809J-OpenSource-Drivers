@@ -299,3 +299,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zlog_test.** 18/18 CRCs importados com o provedor original e 960 sequências simuladas coincidentes. A integração com o provedor reconstruído e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime pending. [Revisão / Review](zlog-test-review.md).
 
 **ftmmod.** 16/16 CRCs importados e 768 cenários simulados coincidentes. Firmware e hardware permanecem sem validação. Nada foi instalado. / Partial, with firmware and hardware unverified. [Revisão / Review](ftmmod-review.md).
+
+**soc_fan.** 41/41 CRCs importados e 3.276 cenários simulados coincidentes. Quatro de 15 funções coincidem em bytes. Limpeza de recursos, hardware e equivalência integral permanecem pendentes. Nada foi instalado. / Partial, with resource cleanup, hardware and full equivalence pending. [Revisão / Review](soc-fan-review.md) · [Fontes / Sources](../references/nx809j-soc-fan/SOURCE.md).

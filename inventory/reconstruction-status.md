@@ -12,10 +12,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 10 |
+| 🟠 Build exploratório divergente / exploratory build differs | 11 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
 | 🔎 Pista de fonte / source lead | 24 |
-| ⚪ Sem pista neste índice / no lead in this index | 8 |
+| ⚪ Sem pista neste índice / no lead in this index | 7 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
 |---|---|---|
@@ -264,7 +264,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `smp2p_sleepstate.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/smp2p-sleepstate-candidate.json) |
 | `snd-usb-audio-qmi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `snd_event_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `soc_fan.ko` | ⚪ Sem pista neste índice / no lead in this index | — |
+| `soc_fan.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/soc-fan-trial.json) |
 | `spcom.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spcom-qualcomm-candidate.json) |
 | `spf_core_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `spi-msm-geni.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spi-msm-geni-candidate.json) |
