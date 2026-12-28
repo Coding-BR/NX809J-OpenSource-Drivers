@@ -10,10 +10,10 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 24 |
 | 🟡 Comparação offline aprovada / offline match | 142 |
-| 🟠 ABI pendente / ABI review | 40 |
+| 🟠 ABI pendente / ABI review | 41 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 17 |
-| 🔴 Build exploratório falhou / exploratory build failed | 28 |
+| 🔴 Build exploratório falhou / exploratory build failed | 27 |
 | 🔎 Pista de fonte / source lead | 35 |
 | ⚪ Sem pista neste índice / no lead in this index | 19 |
 
@@ -84,7 +84,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `gh_rm_booster.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/gh-rm-booster-candidate.json) |
 | `gh_tlmm_vm_mem_access.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `glink_pkt.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-pkt-candidate.json) |
-| `glink_probe.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
+| `glink_probe.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/glink-probe-candidate.json) |
 | `governor_gpubw_mon.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/governor-gpubw-mon-candidate.json) |
 | `governor_msm_adreno_ro.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `governor_msm_adreno_tz.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/governor-msm-adreno-tz-candidate.json) |

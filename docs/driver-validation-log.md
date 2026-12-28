@@ -180,6 +180,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `slc_perfmon` | 🟠 Offline, 16/16 funções, 43/43 CRCs / ABI review | [Fontes / Sources](../references/nx809j-slc-perfmon/SOURCE.md) · [Código / Code](../drivers/slc_perfmon/) | [Auditoria / Audit](slc-perfmon-reconstruction.md) |
 | `qcom_cache_allocation` | 🟡 Offline, 62/62 funções, 48/48 CRCs | [Fontes / Sources](../references/nx809j-qcom-cache-allocation/SOURCE.md) · [Código / Code](../drivers/qcom_cache_allocation/) | [Auditoria / Audit](qcom-cache-allocation-reconstruction.md) |
 
+| `glink_probe` | 🟠 Offline, 9/9 funções, 27/27 CRCs / ABI review | [Fontes / Sources](../references/nx809j-glink-probe/SOURCE.md) · [Código / Code](../drivers/glink_probe/) | [Auditoria / Audit](glink-probe-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.
