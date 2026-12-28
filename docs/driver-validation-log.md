@@ -311,3 +311,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Repetidor eUSB2 parcial / partial.** [2.929 cenários simulados](repeater-eusb2-review.md) coincidiram. Um CRC de exportação e a integração real permanecem pendentes. Nada foi instalado. / One export CRC and real integration remain pending.
 
 **AWP1921.** 35/35 CRCs importados e 14/14 etiquetas KCFI coincidem. A emulação executou 1.064 cenários, com dez diferenças deliberadas de segurança e nenhuma diferença inexplicada nos campos observados. Hardware e concorrência permanecem sem validação. Nada foi instalado. / Partial, with hardware and concurrency unverified. [Revisão / Review](awp1921-review.md).
+
+**gpio_keys_nubia.** 63 CRCs compartilhados e 21/21 etiquetas KCFI coincidem. A emulação comparou 4.224 cenários de eventos e inicialização sem diferenças nos campos observados. A equivalência integral e o hardware permanecem pendentes. Nada foi instalado. / Partial, with full equivalence and hardware pending. [Revisão / Review](gpio-keys-nubia-review.md) · [Fontes / Sources](../references/nx809j-gpio-keys-nubia/SOURCE.md).

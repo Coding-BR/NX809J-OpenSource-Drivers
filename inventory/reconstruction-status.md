@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 51 |
 | 🟠 ABI pendente / ABI review | 66 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 15 |
+| 🟠 Build exploratório divergente / exploratory build differs | 16 |
 | 🔴 Build exploratório falhou / exploratory build failed | 11 |
-| 🔎 Pista de fonte / source lead | 22 |
+| 🔎 Pista de fonte / source lead | 21 |
 | ⚪ Sem pista neste índice / no lead in this index | 5 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -88,7 +88,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `governor_gpubw_mon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `governor_msm_adreno_ro.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `governor_msm_adreno_tz.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/governor-msm-adreno-tz-candidate.json) |
-| `gpio_keys_nubia.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `gpio_keys_nubia.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/gpio-keys-nubia-trial.json) |
 | `gpr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `gsim.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `gunyah_trace.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/gunyah-trace-candidate.json) |
