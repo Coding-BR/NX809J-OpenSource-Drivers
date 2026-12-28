@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+[Ensaio no aparelho / Device trial](governor-gpubw-mon-device-trial.md)
+
 ## Português
 
 **Candidato offline.** Governador de largura de banda da GPU. 15/15 entradas de versão e 9/9 funções com bytes idênticos. As seções selecionadas e relocações coincidem. Oito verificações simuladas cobrem os sinais de votação.
