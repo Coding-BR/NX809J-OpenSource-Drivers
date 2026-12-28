@@ -64,6 +64,7 @@ def main():
     old_exports, new_exports = exports(a.stock), exports(a.candidate)
     host_result = a.host_result.read_text().strip()
     host_passed = host_result in (
+        "PASS: 11 simulated USB GSI packet and alternate setting checks",
         "PASS: 12 simulated USB CCID control checks",
         "PASS: 8 simulated USB QDSS endpoint checks",
         "PASS: 18 simulated USB cdev modem control checks",

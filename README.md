@@ -1062,3 +1062,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **USB ccid offline.** usb_f_ccid: 28/28 funções / functions, 50/50 CRCs. [Auditoria / Audit](docs/usb-f-ccid-reconstruction.md).
 
 **USB qdss offline.** usb_f_qdss: 27/27 funções / functions, 54/54 CRCs. [Auditoria / Audit](docs/usb-f-qdss-reconstruction.md).
+
+**USB GSI offline.** 85/85 funções / functions, 109/109 CRCs, 16/16 exportações / exports. ABI em revisão / ABI under review. [Auditoria / Audit](docs/usb-f-gsi-reconstruction.md).

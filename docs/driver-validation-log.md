@@ -221,6 +221,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
 
+| `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
+
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, versão ou commit, licença, hash e arquivo local. Indique se foi usada ou apenas consultada. Ao validar um driver, atualize este registro, o README, o painel e o relatório do driver com os resultados, limites e evidências. Preserve o estado pendente de funções ainda não testadas.

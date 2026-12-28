@@ -10,11 +10,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 111 |
 | 🟡 Comparação offline aprovada / offline match | 65 |
-| 🟠 ABI pendente / ABI review | 53 |
+| 🟠 ABI pendente / ABI review | 54 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 7 |
 | 🔴 Build exploratório falhou / exploratory build failed | 21 |
-| 🔎 Pista de fonte / source lead | 33 |
+| 🔎 Pista de fonte / source lead | 32 |
 | ⚪ Sem pista neste índice / no lead in this index | 15 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -294,7 +294,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ucsi_qti_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ucsi-qti-glink-candidate.json) |
 | `usb_f_ccid.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/usb-f-ccid-candidate.json) |
 | `usb_f_cdev.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/usb-f-cdev-candidate.json) |
-| `usb_f_gsi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `usb_f_gsi.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/usb-f-gsi-candidate.json) |
 | `usb_f_qdss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/usb-f-qdss-candidate.json) |
 | `wcd9378_dlkm.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/wcd9378_dlkm-candidate.json) |
 | `wcd9378_slave_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
