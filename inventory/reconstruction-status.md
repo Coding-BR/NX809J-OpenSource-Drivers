@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-28T01:24:59+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-28T01:27:02+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,8 +8,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 42 |
-| 🟡 Comparação offline aprovada / offline match | 114 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 43 |
+| 🟡 Comparação offline aprovada / offline match | 113 |
 | 🟠 ABI pendente / ABI review | 24 |
 | 🟠 Comparação parcial / scoped comparison | 0 |
 | 🟠 Build exploratório divergente / exploratory build differs | 22 |
@@ -44,7 +44,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `charger-ulog-glink.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-legacy-source-review/trials.json) |
 | `cnss2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cnss_nl.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `cnss_plat_ipc_qmi_svc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/cnss_plat_ipc_qmi_svc-candidate.json) |
+| `cnss_plat_ipc_qmi_svc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cnss_prealloc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cnss_utils.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-csr.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-csr-candidate.json) |

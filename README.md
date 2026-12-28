@@ -170,6 +170,8 @@
 
 **rmnet_mem Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet_mem-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
+**cnss_plat_ipc_qmi_svc Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss_plat_ipc_qmi_svc-device-trial.md). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -477,6 +479,8 @@ python3 lab-app/client.py sample both --seconds 8
 **rmnet_wlan Coding-BR is live.** [Boot and identity verified](docs/rmnet_wlan-device-trial.md#english). O caminho WLAN sob tráfego exige teste dedicado.
 
 **rmnet_mem Coding-BR is live.** [Boot and identity verified](docs/rmnet_mem-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
+
+**cnss_plat_ipc_qmi_svc Coding-BR is live.** [Boot and identity verified](docs/cnss_plat_ipc_qmi_svc-device-trial.md#english). O comportamento físico e a equivalência funcional integral exigem testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
