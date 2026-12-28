@@ -3,8 +3,8 @@
   "candidate_build_id": "13df65b898b7453ef84e546d09508f11fcdb034d",
   "candidate_depends": "qmi_helpers,rproc_qcom_common",
   "candidate_functions": 21,
-  "candidate_payload_sha256": "4116fd52c05f5d2516c335e8f3602814b12c37b2d411b18337132e974dd3d9aa",
-  "candidate_signed_sha256": "26f8998f891f974749b27df8d1f17cb163411520619b548ca0291b62602764ef",
+  "candidate_payload_sha256": "09f5574cfea5d8f85e53130afda1007ef0c307b15f05bbd3c929ba57a711902f",
+  "candidate_signed_sha256": "8644701cd2c822ae3d8fea40fbecca80aa7725965f8d8f171dbaac266927fedb",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -94,6 +94,13 @@
     "sysmon_unprepare"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-sysmon-unstripped-candidate.json",
+    "original_signed_sha256": "26f8998f891f974749b27df8d1f17cb163411520619b548ca0291b62602764ef",
+    "runtime_sections_and_relocations_unchanged": true
+  },
   "release_string_equal": false,
   "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "2e39c9f5597be0977e54449dbcc3cd1bc9a8d282",

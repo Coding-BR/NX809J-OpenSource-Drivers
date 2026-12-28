@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-sysmon-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada.** O módulo coordena notificações de estado entre processadores remotos Qualcomm. As 21/21 funções coincidem em bytes, assim como os 50/50 CRCs de importação e as 4/4 exportações. As seções e relocações comparadas coincidem após normalizar os números de linha das tags de alocação. A assinatura local Coding-BR PKCS#7 foi verificada.
