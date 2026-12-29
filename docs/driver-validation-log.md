@@ -484,3 +484,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Câmera e display Qualcomm.** camcc-alor, camcc-canoe e dispcc-canoe coincidiram offline em funções, CRCs de importação e layout. O provedor de clocks permanece parcial. [Relatório / Report](clock-controller-source-batch.md). Sem instalação.
 
 **Depuração de clocks.** clk-dummy e debugcc-canoe coincidiram offline com dependência parcial de clk-qcom. A função map_debug_bases veio da fonte NX769J. [Resultados e fontes / Results and sources](clock-debug-source-recovery.md). Sem instalação.
+
+**Qualcomm DCVS.** 69/69 funções, 68/68 CRCs de importação e 27/27 de exportação coincidem offline. [Fontes e resultados / Sources and results](qcom-dcvs-source-recovery.md). Sem instalação.

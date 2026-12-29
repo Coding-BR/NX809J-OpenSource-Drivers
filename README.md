@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Qualcomm DCVS.** [69 funções e 95 CRCs coincidem offline](docs/qcom-dcvs-source-recovery.md). Sem instalação. / Offline comparison, uninstalled.
+
 **Depuração de clocks / Clock debugging.** [Duas candidatas offline](docs/clock-debug-source-recovery.md) com provedor parcial, sem instalação. / Two offline candidates with a partial provider, uninstalled.
 
 **Controladores de clock / Clock controllers.** [Nove candidatas comparadas offline](docs/clock-controller-source-batch.md) com `clk-qcom` parcial, sem instalação. / Nine offline candidates with a partial provider, uninstalled.
