@@ -1,0 +1,92 @@
+{
+  "configuration": {
+    "IPC_LOGGING": 1,
+    "IPC_LOG_MINIDUMP_BUFFERS": 16,
+    "QCOM_MINIDUMP": 1
+  },
+  "exports": {
+    "add_deserialization_func": {
+      "crc": "0x763341b0",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "check_and_create_debugfs": {
+      "crc": "0xd272d446",
+      "source": "kernel/trace/ipc_logging_debug.c"
+    },
+    "create_ctx_debugfs": {
+      "crc": "0xbeaebeba",
+      "source": "kernel/trace/ipc_logging_debug.c"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "ipc_log_extract": {
+      "crc": "0x3e42e04d",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "ipc_log_write": {
+      "crc": "0xaa11add7",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "msg_encode_end": {
+      "crc": "0xa91a0e70",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "msg_encode_start": {
+      "crc": "0x16221056",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_byte_array_read": {
+      "crc": "0xbff20bdf",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_byte_array_write": {
+      "crc": "0x32cdba5b",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_int32_read": {
+      "crc": "0x0bd3b3e2",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_int32_write": {
+      "crc": "0x1dbc8e36",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_pointer_read": {
+      "crc": "0xbff20bdf",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_pointer_write": {
+      "crc": "0x1ae07681",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_qtimer_read": {
+      "crc": "0xbff20bdf",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_qtimer_write": {
+      "crc": "0x26613681",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_timestamp_read": {
+      "crc": "0xbff20bdf",
+      "source": "kernel/trace/ipc_logging.c"
+    },
+    "tsv_timestamp_write": {
+      "crc": "0x26613681",
+      "source": "kernel/trace/ipc_logging.c"
+    }
+  },
+  "matching_exports": 20,
+  "scope": "Static export CRC comparison of two source objects with stock IPC logging",
+  "stock_sha256": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add"
+}

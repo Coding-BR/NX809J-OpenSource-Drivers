@@ -6,6 +6,12 @@
 
 ## Painel do projeto
 
+**gh_msgq · comparação offline aprovada / offline match.** [13/13 funções, 24/24 CRCs de importação e 7/7 de exportação](docs/gh-msgq-reconstruction.md). Sem assinatura ou teste no aparelho / Unsigned and untested on the device.
+
+**qcom_ipc_logging · comparação offline aprovada / offline match.** [31/31 funções, 49/49 CRCs de importação e 20/20 de exportação](docs/qcom-ipc-logging-reconstruction.md). Candidata sem assinatura, sem teste no aparelho. / Unsigned and untested on the device.
+
+**Inventário ampliado / Expanded inventory.** [416 módulos distintos nas coletas originais / distinct modules in the stock snapshots](docs/stock-boot-provider-index.md), incluindo 111 exclusivos de vendor_boot / including 111 boot-only modules. A reconstrução de todos permanece pendente / Full reconstruction remains pending.
+
 **Provedores offline.** [Lote de objetos do kernel](docs/kernel-provider-batch.md) compara CRCs calculados de fontes com as importações dos módulos. Uma alternativa QMI reproduziu 10 CRCs divergentes da árvore local. A candidata [qcom_spss](docs/qcom-spss-reconstruction.md) usa 41 CRCs do lote e seis de provedores Qualcomm compilados. `qmp_get` permanece inferido. Nenhum módulo foi instalado. / No modules were installed.
 
 
@@ -1469,7 +1475,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **TZ log offline / Log TZ.** `tz_log_dlkm`: 19/19 funções / functions, 51/51 CRCs. O provedor SCM segue em revisão / SCM provider review remains open. [Auditoria / Audit](docs/tz-log-dlkm-reconstruction.md).
 
-**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs de importação coincidentes / matching import CRCs. Provedores / Providers: 28 do kernel compilado / compiled kernel, 1 original, 9 pendentes / pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
+**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs de importação coincidentes / matching import CRCs. Provedores / Providers: 28 do kernel compilado / compiled kernel, 9 de provedores SM8850 compilados / compiled SM8850 providers, 1 original. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
 
 **Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
 

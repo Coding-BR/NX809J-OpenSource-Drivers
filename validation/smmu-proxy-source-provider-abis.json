@@ -2,8 +2,9 @@
   "candidate_imports_match_stock": true,
   "counts": {
     "source_built_kernel": 28,
+    "source_built_vendor": 9,
     "stock_smcinvoke": 1,
-    "unverified_provider": 9
+    "unverified_provider": 0
   },
   "imports": {
     "___ratelimit": {
@@ -108,23 +109,27 @@
     },
     "gh_msgq_recv": {
       "crc": "0x15cc1466",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
     },
     "gh_msgq_register": {
       "crc": "0x7cf556c5",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
     },
     "gh_msgq_send": {
       "crc": "0x5e4deb10",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
     },
     "gh_msgq_unregister": {
       "crc": "0x7e9f6ebf",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
     },
     "kfree": {
       "crc": "0x31359e90",
@@ -143,23 +148,27 @@
     },
     "mem_buf_dma_buf_exclusive_owner": {
       "crc": "0x4094732d",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
     },
     "mem_buf_dma_buf_get_memparcel_hdl": {
       "crc": "0xb45db298",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
     },
     "mem_buf_dma_buf_set_destructor": {
       "crc": "0x8f210a20",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
     },
     "mem_buf_lend": {
       "crc": "0xa0606a8f",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
     },
     "memset": {
       "crc": "0x110f4d3a",
@@ -188,8 +197,9 @@
     },
     "qti_smmu_proxy_register_callbacks": {
       "crc": "0xdb6380e9",
-      "source": null,
-      "state": "unverified_provider"
+      "source": "drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "state": "source_built_vendor",
+      "stock_provider": "qcom_dma_heaps"
     },
     "unregister_chrdev_region": {
       "crc": "0x0bc5fb0d",

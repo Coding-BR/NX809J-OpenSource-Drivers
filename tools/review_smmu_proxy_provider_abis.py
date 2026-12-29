@@ -13,6 +13,7 @@ def main():
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--smcinvoke", type=Path, required=True)
     parser.add_argument("--source-report", type=Path, action="append", required=True)
+    parser.add_argument("--stock-provider-evidence", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
@@ -27,13 +28,24 @@ def main():
             sources[symbol] = item
     if stock != candidate:
         raise SystemExit("Candidate import versions differ from stock")
+    observed = {}
+    if args.stock_provider_evidence:
+        evidence = json.loads(args.stock_provider_evidence.read_text())
+        if evidence["stock_sha256"] != hashlib.sha256(args.stock.read_bytes()).hexdigest():
+            raise SystemExit("Stock evidence SHA-256 mismatch")
+        observed = evidence["symbols"]
+        for symbol, item in observed.items():
+            if stock.get(symbol) != item["crc"] or sources.get(symbol, {}).get("compiled_crc") != item["crc"]:
+                raise SystemExit("Stock evidence CRC mismatch: " + symbol)
     records = {}
     for symbol, crc in sorted(stock.items()):
         if symbol in sources:
             compiled = sources[symbol]
             if compiled["compiled_crc"] != crc:
                 raise SystemExit("Source-built CRC mismatch: " + symbol)
-            state = "source_built_kernel"
+            state = compiled.get("kind", "source_built_kernel")
+            if state not in ("source_built_kernel", "source_built_vendor"):
+                raise SystemExit("Unknown source provider kind: " + state)
             source = compiled["source"]
         elif symbol in provider:
             if provider[symbol] != crc:
@@ -44,8 +56,11 @@ def main():
             state = "unverified_provider"
             source = None
         records[symbol] = {"crc": crc, "state": state, "source": source}
+        if symbol in observed:
+            records[symbol]["stock_provider"] = observed[symbol]["provider"]
     counts = {state: sum(r["state"] == state for r in records.values())
-              for state in ("source_built_kernel", "stock_smcinvoke", "unverified_provider")}
+              for state in ("source_built_kernel", "source_built_vendor",
+                            "stock_smcinvoke", "unverified_provider")}
     report = {
         "scope": "Static import CRC comparison only; no device validation",
         "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
