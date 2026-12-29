@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**DCVS fast path.** [Candidato comparado offline](docs/dcvs-fp-source-recovery.md), sem instalação. / Offline candidate, uninstalled.
+
 **Pinctrl Qualcomm / Qualcomm pinctrl.** [Quatro módulos comparados offline](docs/pinctrl-msm-source-recovery.md), sem instalação. / Four modules compared offline, uninstalled.
 
 **Interconexão e RPMh / Interconnect and RPMh.** [Cinco módulos comparados offline com provedores de fonte](docs/icc-rpmh-source-recovery.md). Sem instalação ou teste no aparelho. / No device installation or testing.
