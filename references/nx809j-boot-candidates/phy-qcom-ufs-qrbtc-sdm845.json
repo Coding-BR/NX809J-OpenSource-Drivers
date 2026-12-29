@@ -1,0 +1,66 @@
+{
+  "module": "phy-qcom-ufs-qrbtc-sdm845",
+  "module_providers": {
+    "phy-qcom-ufs": "references/nx809j-boot-candidates/phy-qcom-ufs.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "sha256": "80f8f168734ce045d654d6c46937c2d18c6889066aec9762cfa81f34842e9e6c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qrbtc-sdm845/drivers/phy/qualcomm/phy-qcom-ufs-i.h"
+    },
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.c",
+      "sha256": "5e7ce4e194fb7b3ed2fce02b0c681ab56b862d4d6c731d2c2b3be7cb9a616fdb",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qrbtc-sdm845/drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.c"
+    },
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.h",
+      "sha256": "4a2f4340fa357e2794d49d87db87cd5f174278e305a066ca90f10b3857985e32",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qrbtc-sdm845/drivers/phy/qualcomm/phy-qcom-ufs-qrbtc-sdm845.h"
+    },
+    {
+      "kernel_path": "include/linux/phy/phy-qcom-ufs.h",
+      "sha256": "fffe5326f07fd624adb891830ceff5e93e302b0a9b898900135d773b50ae1e56",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/phy/phy-qcom-ufs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qrbtc-sdm845/include/linux/phy/phy-qcom-ufs.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "arch/arm64/kernel/cpufeature.c",
+      "sha256": "8596cafff91fd70b51512655539854c2f47264129a04979498b0e15e2c08527d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/cpufeature.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "arm64_use_ng_mappings"
+      ]
+    },
+    {
+      "kernel_path": "mm/ioremap.c",
+      "sha256": "0fbda7e24749b383c432c86b2d011ff03f41f7eb90d5209a149739ae642df348",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "iounmap"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/ioremap.c",
+      "sha256": "b16662203c8756436f717c8b68868e1a2018586865e7b553d89ca7f7d70efc44",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "ioremap_prot"
+      ]
+    }
+  ],
+  "makefile": "drivers/phy-qcom-ufs-qrbtc-sdm845/Makefile"
+}

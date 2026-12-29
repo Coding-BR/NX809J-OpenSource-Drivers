@@ -444,3 +444,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Logbuf · Provedor parcial / Partial provider.** Duas candidatas passaram nas comparações de código e CRCs de importação gerados de fontes. O `minidump` ainda está parcial. Sem instalação. [Relatório / Report](logbuf-source-reconstruction.md).
 
 **stub-regulator · Comparação offline / Offline comparison.** 13/13 funções, 12/12 CRCs de importação e seções normalizadas coincidem. Um CRC vem da exportação de `debug-regulator` compilado de fonte. Sem instalação. [Fonte e compilação](../references/nx809j-boot-candidates/stub-regulator.json).
+
+**SCSI e UFS · Auditoria Kbuild / Kbuild audit.** Quatro candidatas coincidiram nas comparações offline. A auditoria de 66 relatórios encontrou zero divergências nos CRCs de kernel registrados. Sem instalação. [Relatório / Report](kbuild-crc-audit.md).

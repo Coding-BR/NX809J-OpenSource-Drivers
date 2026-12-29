@@ -1,0 +1,87 @@
+{
+  "module": "phy-qcom-ufs",
+  "sources": [
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "sha256": "80f8f168734ce045d654d6c46937c2d18c6889066aec9762cfa81f34842e9e6c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs/drivers/phy/qualcomm/phy-qcom-ufs-i.h"
+    },
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs.c",
+      "sha256": "cfd3204d62078760ff2a39bebf192c63b0a1a178279d5c7648f265b346cb0218",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs/drivers/phy/qualcomm/phy-qcom-ufs.c"
+    },
+    {
+      "kernel_path": "include/linux/phy/phy-qcom-ufs.h",
+      "sha256": "fffe5326f07fd624adb891830ceff5e93e302b0a9b898900135d773b50ae1e56",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/phy/phy-qcom-ufs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs/include/linux/phy/phy-qcom-ufs.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/reset/core.c",
+      "sha256": "9f8c95d56aa7638785209b784a55cc47a271d9d0fdc40b7c5c5455c4a48b3cd9",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/reset/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "reset_control_assert",
+        "reset_control_deassert",
+        "__devm_reset_control_get"
+      ]
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap_resource"
+      ]
+    },
+    {
+      "kernel_path": "drivers/phy/phy-core.c",
+      "sha256": "277215588ed3ace60c4d33c793ccc0dea20f9cfafe37b9a8b61ae8268302977f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/phy/phy-core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_phy_simple_xlate",
+        "__devm_of_phy_provider_register",
+        "devm_phy_create"
+      ]
+    },
+    {
+      "kernel_path": "drivers/clk/clk-devres.c",
+      "sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_clk_get"
+      ]
+    },
+    {
+      "kernel_path": "drivers/regulator/devres.c",
+      "sha256": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_regulator_get"
+      ]
+    },
+    {
+      "kernel_path": "lib/hexdump.c",
+      "sha256": "140a2d3793e01a5a80f6b8e23b24256a5072ab4edf0e69796944d61cb65baa87",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/hexdump.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "print_hex_dump"
+      ]
+    }
+  ],
+  "makefile": "drivers/phy-qcom-ufs/Makefile"
+}

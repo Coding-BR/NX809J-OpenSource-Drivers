@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**SCSI e UFS / SCSI and UFS.** [Quatro candidatas e auditoria de CRCs do Kbuild](docs/kbuild-crc-audit.md) concluídas offline. Sem instalação / No installation.
+
 **stub-regulator · Comparação offline / Offline comparison.** [13/13 funções e 12/12 CRCs de importação](validation/boot-stub-regulator-candidate.json) coincidem. Depende de `debug-regulator`. Sem instalação / No installation.
 
 **Logbuf · Provedor parcial / Partial provider.** [Duas candidatas coincidem offline](docs/logbuf-source-reconstruction.md) em funções e CRCs de importação. O provedor `minidump` permanece parcial. Sem instalação / No installation.

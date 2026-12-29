@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 from audit_stock_provider_abis import read_versions
 
@@ -53,24 +54,20 @@ def main():
             if name in sources and sources[name]["compiled_crc"] != item["compiled_crc"]:
                 raise SystemExit("Conflicting source CRC: " + name)
             sources[name] = item
-    generator = a.kernel_out / "scripts/gendwarfksyms/gendwarfksyms"
     for item in config["kernel_sources"]:
         path, names = item["kernel_path"], item["symbols"]
         if hashlib.sha256((a.kernel_source / path).read_bytes()).hexdigest() != item["sha256"]:
             raise SystemExit("Kernel source hash mismatch: " + path)
         if not names:
             continue
-        # Kbuild generates a C type-information object for assembly exports.
-        suffix = ".gendwarfksyms.o" if Path(path).suffix == ".S" else ".o"
-        obj = a.kernel_out / Path(path).with_suffix(suffix)
-        proc = subprocess.run([str(generator), "-s", str(obj)], input="\n".join(names) + "\n",
-                              text=True, capture_output=True, check=True)
-        found = {}
-        for line in proc.stdout.splitlines():
-            tag, name, crc = line.split()
-            if tag != "#SYMVER" or name not in names:
-                raise SystemExit("Unexpected generated version: " + line)
-            found[name] = {"compiled_crc": f"0x{int(crc, 16):08x}", "source": path}
+        # Use Kbuild's complete export set. Running gendwarfksyms with a
+        # subset can change type expansion and therefore the generated CRC.
+        obj = a.kernel_out / Path(path).with_suffix(".o")
+        command = obj.with_name("." + obj.name + ".cmd")
+        versions = dict(re.findall(r"^#SYMVER (\S+) (0x[0-9a-fA-F]+)$",
+                                   command.read_text(), re.MULTILINE))
+        found = {name: {"compiled_crc": f"0x{int(versions[name], 16):08x}", "source": path}
+                 for name in names if name in versions}
         if set(found) != set(names):
             raise SystemExit("Missing generated version: " + path)
         for name, item in found.items():

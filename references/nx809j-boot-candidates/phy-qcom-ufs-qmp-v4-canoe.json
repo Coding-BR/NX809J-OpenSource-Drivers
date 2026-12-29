@@ -1,0 +1,49 @@
+{
+  "module": "phy-qcom-ufs-qmp-v4-canoe",
+  "module_providers": {
+    "phy-qcom-ufs": "references/nx809j-boot-candidates/phy-qcom-ufs.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "sha256": "80f8f168734ce045d654d6c46937c2d18c6889066aec9762cfa81f34842e9e6c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-i.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qmp-v4-canoe/drivers/phy/qualcomm/phy-qcom-ufs-i.h"
+    },
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.c",
+      "sha256": "12a38ecc0e590ced555595bb3e97859d47ea95f5d5d7d39d378b6fd075d90b72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qmp-v4-canoe/drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.c"
+    },
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.h",
+      "sha256": "59ea9861cef846e7f4315956a6a19369e313569c19e45dca3ecc09dd09d6a634",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qmp-v4-canoe/drivers/phy/qualcomm/phy-qcom-ufs-qmp-v4-canoe.h"
+    },
+    {
+      "kernel_path": "include/linux/phy/phy-qcom-ufs.h",
+      "sha256": "fffe5326f07fd624adb891830ceff5e93e302b0a9b898900135d773b50ae1e56",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/phy/phy-qcom-ufs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/phy-qcom-ufs-qmp-v4-canoe/include/linux/phy/phy-qcom-ufs.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/reset/core.c",
+      "sha256": "9f8c95d56aa7638785209b784a55cc47a271d9d0fdc40b7c5c5455c4a48b3cd9",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/reset/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "reset_control_assert",
+        "reset_control_deassert"
+      ]
+    }
+  ],
+  "makefile": "drivers/phy-qcom-ufs-qmp-v4-canoe/Makefile"
+}
