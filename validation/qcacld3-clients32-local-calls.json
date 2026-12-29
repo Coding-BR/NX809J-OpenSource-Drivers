@@ -1,0 +1,549 @@
+{
+  "scope": "Selected equal-size instruction differences after relocation masking. Local BL targets must resolve to the same function names. Other direct relocations are not compared.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+  "selected_count": 70,
+  "local_call_only_count": 30,
+  "functions": {
+    "ce_cancel_send_next_srng": [
+      {
+        "offset": 84,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "ce_completed_recv_next_nolock_srng": [
+      {
+        "offset": 84,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "ce_completed_send_next_nolock_srng": [
+      {
+        "offset": 84,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "ce_recv_buf_enqueue_srng": [
+      {
+        "offset": 128,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "ce_ring_setup_srng": [
+      {
+        "offset": 168,
+        "targets": [
+          "ce_srng_msi_ring_params_setup"
+        ]
+      },
+      {
+        "offset": 300,
+        "targets": [
+          "ce_srng_msi_ring_params_setup"
+        ]
+      },
+      {
+        "offset": 444,
+        "targets": [
+          "ce_srng_msi_ring_params_setup"
+        ]
+      }
+    ],
+    "ce_send_entries_done_nolock_srng": [
+      {
+        "offset": 28,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "ce_send_nolock_srng": [
+      {
+        "offset": 140,
+        "targets": [
+          "hal_srng_access_start"
+        ]
+      }
+    ],
+    "dp_rx_fisa_flush_by_vdev_id": [
+      {
+        "offset": 64,
+        "targets": [
+          "dp_vdev_get_ref_by_id"
+        ]
+      },
+      {
+        "offset": 220,
+        "targets": [
+          "dp_rx_fisa_flush_flow"
+        ]
+      }
+    ],
+    "dp_rx_fisa_flush_flow": [
+      {
+        "offset": 692,
+        "targets": [
+          "dp_vdev_get_ref_by_id"
+        ]
+      },
+      {
+        "offset": 736,
+        "targets": [
+          "dp_vdev_get_ref_by_id"
+        ]
+      },
+      {
+        "offset": 836,
+        "targets": [
+          "dp_vdev_get_ref_by_id"
+        ]
+      }
+    ],
+    "hdd_chan_change_notify_work_handler": [
+      {
+        "offset": 696,
+        "targets": [
+          "hdd_create_chandef"
+        ]
+      },
+      {
+        "offset": 812,
+        "targets": [
+          "hdd_create_chandef"
+        ]
+      }
+    ],
+    "hdd_config_tx_rx_nss_per_band": [
+      {
+        "offset": 472,
+        "targets": [
+          "hdd_set_tx_rx_nss_per_band"
+        ]
+      }
+    ],
+    "hdd_config_vdev_chains_per_band": [
+      {
+        "offset": 768,
+        "targets": [
+          "hdd_update_vdev_nss_chains_config"
+        ]
+      }
+    ],
+    "hdd_softap_deauth_current_sta": [
+      {
+        "offset": 156,
+        "targets": [
+          "hdd_softap_set_sta_info_deauth_flag"
+        ]
+      },
+      {
+        "offset": 272,
+        "targets": [
+          "hdd_softap_set_sta_info_deauth_flag"
+        ]
+      },
+      {
+        "offset": 604,
+        "targets": [
+          "hdd_softap_set_sta_info_deauth_flag"
+        ]
+      }
+    ],
+    "hdd_wmm_delts": [
+      {
+        "offset": 736,
+        "targets": [
+          "hdd_wmm_free_context"
+        ]
+      }
+    ],
+    "hdd_wmm_sme_callback": [
+      {
+        "offset": 352,
+        "targets": [
+          "hdd_wmm_notify_app"
+        ]
+      },
+      {
+        "offset": 408,
+        "targets": [
+          "hdd_wmm_enable_inactivity_timer"
+        ]
+      },
+      {
+        "offset": 1488,
+        "targets": [
+          "hdd_wmm_notify_app"
+        ]
+      },
+      {
+        "offset": 1496,
+        "targets": [
+          "hdd_wmm_enable_tl_uapsd"
+        ]
+      },
+      {
+        "offset": 1616,
+        "targets": [
+          "hdd_wmm_enable_tl_uapsd"
+        ]
+      },
+      {
+        "offset": 1700,
+        "targets": [
+          "hdd_wmm_notify_app"
+        ]
+      },
+      {
+        "offset": 1760,
+        "targets": [
+          "hdd_wmm_notify_app"
+        ]
+      },
+      {
+        "offset": 1976,
+        "targets": [
+          "hdd_wmm_disable_tl_uapsd"
+        ]
+      },
+      {
+        "offset": 2116,
+        "targets": [
+          "hdd_wmm_notify_app"
+        ]
+      },
+      {
+        "offset": 2236,
+        "targets": [
+          "hdd_wmm_free_context"
+        ]
+      }
+    ],
+    "target_if_direct_buf_rx_rsp_event_handler": [
+      {
+        "offset": 1104,
+        "targets": [
+          "target_if_get_dbr_data"
+        ]
+      },
+      {
+        "offset": 1348,
+        "targets": [
+          "target_if_dbr_replenish_ring"
+        ]
+      }
+    ],
+    "wlan_dp_stc_flow_monitor_work_handler": [
+      {
+        "offset": 2040,
+        "targets": [
+          "wlan_dp_stc_remove_sampling_table_entry"
+        ]
+      },
+      {
+        "offset": 2364,
+        "targets": [
+          "wlan_dp_stc_remove_sampling_table_entry"
+        ]
+      },
+      {
+        "offset": 2736,
+        "targets": [
+          "wlan_dp_stc_remove_sampling_table_entry"
+        ]
+      },
+      {
+        "offset": 3276,
+        "targets": [
+          "wlan_dp_stc_remove_sampling_table_entry"
+        ]
+      },
+      {
+        "offset": 3320,
+        "targets": [
+          "wlan_dp_stc_inc_traffic_type"
+        ]
+      },
+      {
+        "offset": 3692,
+        "targets": [
+          "wlan_dp_stc_dec_traffic_type"
+        ]
+      },
+      {
+        "offset": 4180,
+        "targets": [
+          "wlan_dp_stc_dec_traffic_type"
+        ]
+      },
+      {
+        "offset": 4572,
+        "targets": [
+          "wlan_dp_stc_inc_traffic_type"
+        ]
+      }
+    ],
+    "wlan_dp_stc_flow_sampling_timer": [
+      {
+        "offset": 392,
+        "targets": [
+          "wlan_dp_stc_save_burst_samples"
+        ]
+      },
+      {
+        "offset": 424,
+        "targets": [
+          "wlan_dp_stc_stop_flow_tracking"
+        ]
+      },
+      {
+        "offset": 1888,
+        "targets": [
+          "wlan_dp_stc_save_burst_samples"
+        ]
+      },
+      {
+        "offset": 1924,
+        "targets": [
+          "wlan_dp_stc_stop_flow_tracking"
+        ]
+      }
+    ],
+    "wlan_dp_stc_remove_sampling_table_entry": [
+      {
+        "offset": 408,
+        "targets": [
+          "dp_print_tuple_to_str"
+        ]
+      }
+    ],
+    "wlan_hdd_add_key_vdev": [
+      {
+        "offset": 656,
+        "targets": [
+          "cdp_peer_flush_frags"
+        ]
+      },
+      {
+        "offset": 988,
+        "targets": [
+          "wlan_hdd_add_key_sta"
+        ]
+      },
+      {
+        "offset": 1052,
+        "targets": [
+          "wlan_hdd_add_vlan"
+        ]
+      },
+      {
+        "offset": 1076,
+        "targets": [
+          "wlan_hdd_add_key_sap"
+        ]
+      },
+      {
+        "offset": 1228,
+        "targets": [
+          "hdd_mlo_vdev_allow_pairwise_without_peer"
+        ]
+      },
+      {
+        "offset": 1308,
+        "targets": [
+          "wlan_hdd_mlo_link_add_pairwise_key"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_concurrent_session_policy": [
+      {
+        "offset": 472,
+        "targets": [
+          "__wlan_hdd_cfg80211_dual_sta_policy"
+        ]
+      },
+      {
+        "offset": 492,
+        "targets": [
+          "__wlan_hdd_cfg80211_ap_policy"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_offloaded_packets": [
+      {
+        "offset": 468,
+        "targets": [
+          "wlan_hdd_add_tx_ptrn"
+        ]
+      },
+      {
+        "offset": 500,
+        "targets": [
+          "wlan_hdd_del_tx_ptrn"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_p2p_chan_usage_req": [
+      {
+        "offset": 356,
+        "targets": [
+          "wlan_cfg80211_nla_parse_nested"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_set_action_oui": [
+      {
+        "offset": 912,
+        "targets": [
+          "ucfg_action_oui_extension_store"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_set_roam_policy": [
+      {
+        "offset": 660,
+        "targets": [
+          "wlan_hdd_cfg80211_set_fast_roaming"
+        ]
+      },
+      {
+        "offset": 732,
+        "targets": [
+          "wlan_hdd_cfg80211_set_aggressive_roaming"
+        ]
+      }
+    ],
+    "wlan_hdd_cfg80211_set_wifi_test_config": [
+      {
+        "offset": 96,
+        "targets": [
+          "__wlan_hdd_cfg80211_set_wifi_test_config"
+        ]
+      }
+    ],
+    "wlan_hdd_chan_info_cb": [
+      {
+        "offset": 396,
+        "targets": [
+          "hdd_update_chan_info"
+        ]
+      },
+      {
+        "offset": 700,
+        "targets": [
+          "hdd_update_chan_info"
+        ]
+      }
+    ],
+    "wma_add_peer": [
+      {
+        "offset": 236,
+        "targets": [
+          "qdf_is_macaddr_equal"
+        ]
+      },
+      {
+        "offset": 572,
+        "targets": [
+          "cdp_peer_create"
+        ]
+      },
+      {
+        "offset": 852,
+        "targets": [
+          "cdp_peer_set_peer_as_tdls"
+        ]
+      },
+      {
+        "offset": 1068,
+        "targets": [
+          "cdp_cfg_get_peer_unmap_conf_support"
+        ]
+      },
+      {
+        "offset": 1092,
+        "targets": [
+          "cdp_peer_delete_sync"
+        ]
+      },
+      {
+        "offset": 1116,
+        "targets": [
+          "cdp_peer_delete"
+        ]
+      }
+    ],
+    "wma_add_sta": [
+      {
+        "offset": 1576,
+        "targets": [
+          "wma_set_peer_pmf_status"
+        ]
+      },
+      {
+        "offset": 3828,
+        "targets": [
+          "wma_vdev_set_bss_params"
+        ]
+      },
+      {
+        "offset": 4104,
+        "targets": [
+          "wma_send_bss_color_change_enable"
+        ]
+      },
+      {
+        "offset": 5084,
+        "targets": [
+          "wma_set_peer_pmf_status"
+        ]
+      },
+      {
+        "offset": 5288,
+        "targets": [
+          "cdp_peer_state_update"
+        ]
+      },
+      {
+        "offset": 5456,
+        "targets": [
+          "cdp_peer_state_update"
+        ]
+      },
+      {
+        "offset": 5508,
+        "targets": [
+          "cdp_peer_state_update"
+        ]
+      },
+      {
+        "offset": 5900,
+        "targets": [
+          "wma_set_mgmt_frame_protection"
+        ]
+      },
+      {
+        "offset": 5912,
+        "targets": [
+          "wma_set_peer_pmf_status"
+        ]
+      }
+    ],
+    "wma_update_iface_params": [
+      {
+        "offset": 128,
+        "targets": [
+          "wma_set_peer_pmf_status"
+        ]
+      }
+    ]
+  }
+}

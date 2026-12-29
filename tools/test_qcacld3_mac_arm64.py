@@ -16,7 +16,8 @@ MASK = (1 << 64) - 1
 KNOWN = {"request_firmware", "firmware_request_nowarn", "hdd_firmware_request_nowarn",
          "release_firmware", "__qdf_mem_malloc", "__qdf_mem_free", "qdf_mem_copy",
          "qdf_mem_set", "sscanf", "hex2bin", "qdf_trace_msg", "hdd_populate_random_mac_addr",
-         "sme_set_custom_mac_addr", "__stack_chk_fail", "strncmp", "memcpy", "memset"}
+         "sme_set_custom_mac_addr", "__stack_chk_fail", "strncmp", "memcpy", "memset",
+         "strlen", "strnchr"}
 
 
 class Emulator:
@@ -59,7 +60,12 @@ class Emulator:
             fn = symbols[0]
             self.start, self.end = address(fn), address(fn) + fn["st_size"]
             idx = fn["st_shndx"]
-            lo, hi = fn["st_value"], fn["st_value"] + fn["st_size"]
+            selected = [fn]
+            for helper in ("i_trim", "get_next_line", "update_mac_from_string"):
+                selected.extend(s for s in (table.get_symbol_by_name(helper) or [])
+                                if s["st_shndx"] == idx and s["st_size"])
+            self.ranges = [(address(s), address(s) + s["st_size"]) for s in selected]
+            offsets = [(s["st_value"], s["st_value"] + s["st_size"]) for s in selected]
             for sym in table.iter_symbols():
                 if sym.name in KNOWN and isinstance(sym["st_shndx"], int) and sym["st_shndx"] in bases:
                     self.names[address(sym)] = sym.name
@@ -67,7 +73,7 @@ class Emulator:
                 if sec["sh_type"] != "SHT_RELA" or sec["sh_info"] != idx:
                     continue
                 for pos, info, add in struct.iter_unpack("<QQq", sec.data()):
-                    if not lo <= pos < hi:
+                    if not any(lo <= pos < hi for lo, hi in offsets):
                         continue
                     typ, symidx = info & 0xffffffff, info >> 32
                     if not typ:
@@ -117,7 +123,7 @@ class Emulator:
         return self.uc.reg_read(arm.UC_ARM64_REG_X0 + n)
 
     def sscanf(self, data, fmt):
-        # Only the fixed wifiaddr format and short synthetic inputs are supported.
+    # Only fixed wifiaddr formats and short synthetic inputs are supported.
         args = [self.x(i) for i in range(2, 8)]
         n, pos = 0, 0
         for token in re.findall(rb"%[0-9]*s|[ \t\n]+|.", fmt):
@@ -143,7 +149,7 @@ class Emulator:
         return n
 
     def hook(self, uc, pc, size, _):
-        if self.start <= pc < self.end or pc == STOP:
+        if any(lo <= pc < hi for lo, hi in self.ranges) or pc == STOP:
             return
         name = self.names.get(pc)
         if name is None:
@@ -154,8 +160,10 @@ class Emulator:
             path = self.string(b).decode()
             self.events.append(("request", path))
             self.u64(a, 0)
-            if path.endswith("wifimac.dat") and self.case["input"] is not None:
-                data = self.case["input"]
+            data = (self.case["input"] if path.endswith("wifimac.dat")
+                    else self.case.get("standard_input") if path.endswith("wlan_mac.bin")
+                    else None)
+            if data is not None:
                 self.u64(MEM + 0x4100, len(data))
                 self.u64(MEM + 0x4108, MEM + 0x4200)
                 self.put(MEM + 0x4200, data + b"\0")
@@ -199,6 +207,12 @@ class Emulator:
         elif name == "strncmp":
             x, y = self.string(a)[:c], self.string(b)[:c]
             result = (x > y) - (x < y)
+        elif name == "strlen":
+            result = len(self.string(a))
+        elif name == "strnchr":
+            data = bytes(uc.mem_read(a, b))
+            index = data.find(bytes([c & 255]))
+            result = a + index if index >= 0 and b"\0" not in data[:index] else 0
         elif name == "__stack_chk_fail":
             raise AssertionError("Stack canary failure")
         else:
@@ -219,9 +233,13 @@ class Emulator:
         self.uc.reg_write(arm.UC_ARM64_REG_SP, STACK + 0x3ff0)
         self.uc.emu_start(self.start, STOP, count=50000)
         assert self.uc.reg_read(arm.UC_ARM64_REG_PC) == STOP
-        return {"status": self.x(0) & 0xffffffff, "events": self.events,
+        observation = {"status": self.x(0) & 0xffffffff, "events": self.events,
                 "provisioned": bytes(self.uc.mem_read(MEM + 0x1000 + 0xeaf, 6)).hex(),
                 "count": self.read(MEM + 0x1000 + 0xf04, 4)}
+        if case.get("capture_addresses"):
+            observation["address_bytes"] = bytes(
+                self.uc.mem_read(MEM + 0x1000 + 0xeaf, 42)).hex()
+        return observation
 
 
 def main():

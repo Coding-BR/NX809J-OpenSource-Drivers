@@ -1,0 +1,47 @@
+{
+  "scope": "ARM64 APF initializer only. qdf_event_create is mocked. Offsets are relative to the adapter.",
+  "stock": {
+    "sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+    "event_offset": 52224,
+    "writes_relative_to_event": [
+      {
+        "offset": 64,
+        "size": 4,
+        "value": 0
+      },
+      {
+        "offset": 72,
+        "size": 8,
+        "value": 0
+      },
+      {
+        "offset": 40,
+        "size": 1,
+        "value": 1
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+    "event_offset": 52224,
+    "writes_relative_to_event": [
+      {
+        "offset": 64,
+        "size": 4,
+        "value": 0
+      },
+      {
+        "offset": 72,
+        "size": 8,
+        "value": 0
+      },
+      {
+        "offset": 40,
+        "size": 1,
+        "value": 1
+      }
+    ]
+  },
+  "relative_writes_match": true,
+  "limitation": "Different private adapter offsets do not alone establish an external ABI mismatch."
+}

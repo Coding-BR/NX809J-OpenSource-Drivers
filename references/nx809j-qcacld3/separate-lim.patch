@@ -1,0 +1,44 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
+@@ -714,8 +714,39 @@
+ 		$(MAC_SRC_DIR)/pe/lim/lim_trace.o \
+ 		$(MAC_SRC_DIR)/pe/lim/lim_utils.o
+ else
+-#composite of all of the above is in lim.c
+-MAC_LIM_OBJS := $(MAC_SRC_DIR)/pe/lim/lim.o
++# Compile LIM sources separately without requiring nested composites.
++MAC_LIM_OBJS := $(MAC_SRC_DIR)/pe/lim/lim_aid_mgmt.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_admit_control.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_api.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_assoc_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_ft.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_link_monitoring_algo.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_action_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_assoc_req_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_assoc_rsp_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_auth_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_beacon_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_cfg_updates.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_deauth_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_disassoc_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_message_queue.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_mlm_req_messages.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_mlm_rsp_messages.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_probe_req_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_probe_rsp_frame.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_process_sme_req_messages.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_prop_exts_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_scan_result_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_security_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_send_management_frames.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_send_messages.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_send_sme_rsp_messages.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_session.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_session_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_sme_req_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_timer_utils.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_trace.o \
++		$(MAC_SRC_DIR)/pe/lim/lim_utils.o
+ endif
+ 
+ ifeq ($(CONFIG_QCOM_TDLS), y)
