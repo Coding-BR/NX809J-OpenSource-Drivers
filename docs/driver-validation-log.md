@@ -4,6 +4,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `nvmem_qcom-spmi-sdam` | 🟠 Offline, 5/5 funções e 12/12 CRCs / Offline match | [Código](../drivers/nvmem_qcom-spmi-sdam/) · [Fontes](../references/nx809j-nvmem-spmi-sdam/) | [Auditoria](nvmem-spmi-sdam-reconstruction.md) |
+| `qcom_hwspinlock` | 🟠 Offline, 6/6 funções e 17/17 CRCs / Offline match | [Código](../drivers/qcom_hwspinlock/) · [Fontes](../references/nx809j-qcom-hwspinlock/) | [Auditoria](qcom-hwspinlock-reconstruction.md) |
+| `qcom-reboot-reason` | 🟠 Offline, 5/5 funções e 9/9 CRCs / Offline match | [Código](../drivers/qcom-reboot-reason/) · [Fontes](../references/nx809j-qcom-reboot-reason/) | [Auditoria](qcom-reboot-reason-reconstruction.md) |
 | `gh_mem_notifier` | 🟠 Offline, 5/5 funções, 6/6 CRCs de importação e 2/2 de exportação / Offline match | [Código](../drivers/gh_mem_notifier/) · [Fontes](../references/nx809j-gh-mem-notifier/sources.json) | [Auditoria](gh-mem-notifier-reconstruction.md) |
 | `deferred-free-helper` | 🟠 Offline, 6/6 funções, 17 CRCs de fonte e 1 CRC original / One source CRC mismatch | [Código](../drivers/deferred-free-helper/) · [Fontes](../references/nx809j-deferred-free-helper/sources.json) | [Auditoria](deferred-free-helper-reconstruction.md) |
 | `gh_msgq` | 🟠 Offline, 13/13 funções, 24/24 CRCs importados, 7/7 exportados / Offline match | [Código](../drivers/gh_msgq/) · [Fontes](../references/nx809j-gh-msgq/sources.json) | [Auditoria](gh-msgq-reconstruction.md) |

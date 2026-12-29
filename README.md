@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Três candidatas offline / Three offline candidates.** [NVMEM SDAM](docs/nvmem-spmi-sdam-reconstruction.md) coincide em 5/5 funções e 12/12 CRCs. [Hardware spinlock](docs/qcom-hwspinlock-reconstruction.md) coincide em 6/6 e 17/17. [Reboot reason](docs/qcom-reboot-reason-reconstruction.md) coincide em 5/5 e 9/9 após recuperar duas entradas da tabela original. Sem assinatura ou instalação / Unsigned and uninstalled.
+
 **gh_mem_notifier · comparação offline aprovada / offline match.** [5/5 funções, 6/6 CRCs de importação e 2/2 de exportação](docs/gh-mem-notifier-reconstruction.md). Provedor conferido por sondagem e módulo original. Sem instalação / Provider checked by source probe and stock module. No installation.
 
 **deferred-free-helper · comparação offline parcial / partial offline comparison.** [6/6 funções e 18/18 CRCs coincidem](docs/deferred-free-helper-reconstruction.md). Um CRC do escalonador usa o valor original por divergência na fonte local. Sem instalação / One scheduler CRC uses the stock value because the local source differs. No installation.

@@ -26,3 +26,7 @@ python3 tools/audit_vendor_boot_providers.py \
 ~~~
 
 O script verifica os hashes das duas coletas antes da comparação. / The script verifies both snapshot hashes before comparison.
+
+## Candidatos adicionais / Additional candidates
+
+[SDAM](nvmem-spmi-sdam-reconstruction.md) · [Hardware spinlock](qcom-hwspinlock-reconstruction.md) · [Reboot reason](qcom-reboot-reason-reconstruction.md). Comparações offline aprovadas, sem instalação. / Offline comparisons passed, without installation.
