@@ -1,0 +1,83 @@
+{
+  "candidate_sha256": "0180a0cfabb722cba1add6129d7e38c6be52d679f55ce97b6f6aa0411368d859",
+  "dependencies_match": true,
+  "detail_report": "validation/source-abi/qcom-sysmon/report.json",
+  "device_test": false,
+  "diagnostic_provider_imports": {
+    "qcom_glink_smem_early_ssr_notify": {
+      "crc": "0x5021396c",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_register": {
+      "crc": "0xbd6f521f",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_start": {
+      "crc": "0x5d223fc9",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_smem_unregister": {
+      "crc": "0x8847cfcc",
+      "owner": "qcom_glink_smem"
+    },
+    "qcom_glink_ssr_notify": {
+      "crc": "0xe24c2ffa",
+      "owner": "qcom_glink"
+    },
+    "qcom_smd_register_edge": {
+      "crc": "0xd0ad77ec",
+      "owner": "qcom_smd"
+    },
+    "qcom_smd_unregister_edge": {
+      "crc": "0x395069d1",
+      "owner": "qcom_smd"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    }
+  },
+  "emulation_cases": 10,
+  "emulation_match": true,
+  "export_count": 22,
+  "export_versions_match": true,
+  "function_count": 48,
+  "import_count": 82,
+  "import_versions_match": true,
+  "kcfi": {
+    "function_exports": 18,
+    "match": true,
+    "prefixes": {
+      "__traceiter_rproc_qcom_event": "0xc2bccd00",
+      "qcom_add_glink_subdev": "0x6fea21f7",
+      "qcom_add_pdm_subdev": "0x1edea1f1",
+      "qcom_add_smd_subdev": "0xf1e6ffb2",
+      "qcom_add_ssr_subdev": "0x7b487e58",
+      "qcom_minidump": "0x555b54c7",
+      "qcom_notify_early_ssr_clients": "0x12d14ad7",
+      "qcom_notify_ssr_clients": "0xd96b1bfe",
+      "qcom_register_dump_segments": "0xcb437ee3",
+      "qcom_register_early_ssr_notifier": "0xc8ec5fb0",
+      "qcom_register_ssr_notifier": "0xc8ec5fb0",
+      "qcom_remove_glink_subdev": "0x5a1bcd9f",
+      "qcom_remove_pdm_subdev": "0x1edea1f1",
+      "qcom_remove_smd_subdev": "0xf1e6ffb2",
+      "qcom_remove_ssr_subdev": "0x962770d7",
+      "qcom_ssr_get_subsys": "0xb3ba6074",
+      "qcom_unregister_early_ssr_notifier": "0x64c69fc8",
+      "qcom_unregister_ssr_notifier": "0x64c69fc8"
+    }
+  },
+  "kernel_source_imports": 74,
+  "matching_normalized_functions": 44,
+  "matching_raw_functions": 43,
+  "module_provider_states": {},
+  "normalized_runtime_match": false,
+  "provider_counts": {
+    "source_built_kernel": 74,
+    "stock_provider": 8
+  },
+  "source_provider_imports": {},
+  "state": "partial_offline",
+  "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686"
+}

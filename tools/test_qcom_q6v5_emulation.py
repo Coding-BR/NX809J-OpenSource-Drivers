@@ -17,7 +17,7 @@ MASK = (1 << 64) - 1
 
 
 class Module:
-    def __init__(self, path):
+    def __init__(self, path, entry_names=None):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.externals, self.names, self.symbols = {}, {}, {}
         for addr, size in ((STUB, 0x10000), (MEM, 0x10000),
@@ -48,7 +48,7 @@ class Module:
                     return self.externals[sym.name]
                 return bases[idx] + sym["st_value"]
 
-            for name in ("q6v5_fatal_interrupt", "q6v5_wdog_interrupt",
+            for name in entry_names or ("q6v5_fatal_interrupt", "q6v5_wdog_interrupt",
                          "qcom_q6v5_wait_for_start", "qcom_q6v5_init", "ss_atomic_panic_intval",
                          "zlog_q6v5_client", "q6v5_ready_interrupt", "q6v5_handover_interrupt",
                          "q6v5_stop_interrupt", "qcom_q6v5_crash_handler_work"):

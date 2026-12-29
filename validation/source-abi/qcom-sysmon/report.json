@@ -1,0 +1,185 @@
+{
+  "device_test": false,
+  "modules": {
+    "qcom_sysmon": {
+      "candidate_sha256": "473f6e5c473740c305ca5f4c0d6a34b9f32f4ca26ff2c0135db9229a26d1a2a5",
+      "dependencies_match": true,
+      "diagnostic_provider_imports": {},
+      "export_count": 4,
+      "export_versions_match": true,
+      "function_count": 21,
+      "import_count": 50,
+      "import_versions_match": true,
+      "kcfi": {
+        "function_exports": 4,
+        "match": true,
+        "prefixes": {
+          "qcom_add_sysmon_subdev": "0xa1123387",
+          "qcom_remove_sysmon_subdev": "0x3492f0cb",
+          "qcom_sysmon_get_txn_id": "0x21860381",
+          "qcom_sysmon_shutdown_acked": "0x4551d45b"
+        }
+      },
+      "kernel_source_imports": 40,
+      "matching_normalized_functions": 21,
+      "matching_raw_functions": 21,
+      "normalized_runtime_match": true,
+      "source_provider_imports": {
+        "__traceiter_rproc_qcom_event": {
+          "crc": "0x205ca9be",
+          "owner": "rproc_qcom_common"
+        },
+        "__tracepoint_rproc_qcom_event": {
+          "crc": "0x7c5aa8a7",
+          "owner": "rproc_qcom_common"
+        },
+        "qmi_add_lookup": {
+          "crc": "0x25fd8f30",
+          "owner": "qmi_helpers"
+        },
+        "qmi_handle_init": {
+          "crc": "0x202daefb",
+          "owner": "qmi_helpers"
+        },
+        "qmi_handle_release": {
+          "crc": "0x43e77c9f",
+          "owner": "qmi_helpers"
+        },
+        "qmi_response_type_v01_ei": {
+          "crc": "0x77b5c22d",
+          "owner": "qmi_helpers"
+        },
+        "qmi_send_request": {
+          "crc": "0xe4ad36b0",
+          "owner": "qmi_helpers"
+        },
+        "qmi_txn_cancel": {
+          "crc": "0x01f951b1",
+          "owner": "qmi_helpers"
+        },
+        "qmi_txn_init": {
+          "crc": "0xf0cd9030",
+          "owner": "qmi_helpers"
+        },
+        "qmi_txn_wait": {
+          "crc": "0xdb001aa5",
+          "owner": "qmi_helpers"
+        }
+      },
+      "stock_sha256": "80ddd7cc4881c94b21025503b880de13c5ecad10a6fad5a3924092c9b5b68505"
+    },
+    "qmi_helpers": {
+      "candidate_sha256": "26ed49ce85f7e77499ff0d2be5752bdce6d29aee9072500e476f4bbc6a89e029",
+      "dependencies_match": true,
+      "diagnostic_provider_imports": {},
+      "emulation_cases": 8,
+      "emulation_match": true,
+      "export_count": 13,
+      "export_versions_match": true,
+      "function_count": 21,
+      "import_count": 38,
+      "import_versions_match": true,
+      "kcfi": {
+        "function_exports": 12,
+        "match": true,
+        "prefixes": {
+          "qmi_add_lookup": "0x8a6f23fb",
+          "qmi_add_server": "0x8a6f23fb",
+          "qmi_decode_message": "0xb977e321",
+          "qmi_encode_message": "0xf8c9affd",
+          "qmi_handle_init": "0xded85d4f",
+          "qmi_handle_release": "0xaafa232a",
+          "qmi_send_indication": "0x22e8f152",
+          "qmi_send_request": "0x06c2ed4b",
+          "qmi_send_response": "0x06c2ed4b",
+          "qmi_txn_cancel": "0x33255b90",
+          "qmi_txn_init": "0x9fc4db75",
+          "qmi_txn_wait": "0xfb573bd8"
+        }
+      },
+      "kernel_source_imports": 38,
+      "matching_normalized_functions": 21,
+      "matching_raw_functions": 21,
+      "normalized_runtime_match": true,
+      "source_provider_imports": {},
+      "stock_sha256": "05cfee16fadf0335645b5fc3346782f6c8924eeffb9350301aa45e4834946bff"
+    },
+    "rproc_qcom_common": {
+      "candidate_sha256": "0180a0cfabb722cba1add6129d7e38c6be52d679f55ce97b6f6aa0411368d859",
+      "dependencies_match": true,
+      "diagnostic_provider_imports": {
+        "qcom_glink_smem_early_ssr_notify": {
+          "crc": "0x5021396c",
+          "owner": "qcom_glink_smem"
+        },
+        "qcom_glink_smem_register": {
+          "crc": "0xbd6f521f",
+          "owner": "qcom_glink_smem"
+        },
+        "qcom_glink_smem_start": {
+          "crc": "0x5d223fc9",
+          "owner": "qcom_glink_smem"
+        },
+        "qcom_glink_smem_unregister": {
+          "crc": "0x8847cfcc",
+          "owner": "qcom_glink_smem"
+        },
+        "qcom_glink_ssr_notify": {
+          "crc": "0xe24c2ffa",
+          "owner": "qcom_glink"
+        },
+        "qcom_smd_register_edge": {
+          "crc": "0xd0ad77ec",
+          "owner": "qcom_smd"
+        },
+        "qcom_smd_unregister_edge": {
+          "crc": "0x395069d1",
+          "owner": "qcom_smd"
+        },
+        "qcom_smem_get": {
+          "crc": "0x869bde71",
+          "owner": "smem"
+        }
+      },
+      "emulation_cases": 10,
+      "emulation_match": true,
+      "export_count": 22,
+      "export_versions_match": true,
+      "function_count": 48,
+      "import_count": 82,
+      "import_versions_match": true,
+      "kcfi": {
+        "function_exports": 18,
+        "match": true,
+        "prefixes": {
+          "__traceiter_rproc_qcom_event": "0xc2bccd00",
+          "qcom_add_glink_subdev": "0x6fea21f7",
+          "qcom_add_pdm_subdev": "0x1edea1f1",
+          "qcom_add_smd_subdev": "0xf1e6ffb2",
+          "qcom_add_ssr_subdev": "0x7b487e58",
+          "qcom_minidump": "0x555b54c7",
+          "qcom_notify_early_ssr_clients": "0x12d14ad7",
+          "qcom_notify_ssr_clients": "0xd96b1bfe",
+          "qcom_register_dump_segments": "0xcb437ee3",
+          "qcom_register_early_ssr_notifier": "0xc8ec5fb0",
+          "qcom_register_ssr_notifier": "0xc8ec5fb0",
+          "qcom_remove_glink_subdev": "0x5a1bcd9f",
+          "qcom_remove_pdm_subdev": "0x1edea1f1",
+          "qcom_remove_smd_subdev": "0xf1e6ffb2",
+          "qcom_remove_ssr_subdev": "0x962770d7",
+          "qcom_ssr_get_subsys": "0xb3ba6074",
+          "qcom_unregister_early_ssr_notifier": "0x64c69fc8",
+          "qcom_unregister_ssr_notifier": "0x64c69fc8"
+        }
+      },
+      "kernel_source_imports": 74,
+      "matching_normalized_functions": 44,
+      "matching_raw_functions": 43,
+      "normalized_runtime_match": false,
+      "source_provider_imports": {},
+      "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686"
+    }
+  },
+  "scope": "Kernel CRCs and QMI/remoteproc exports generated from source. Remoteproc own imports from four external modules still use stock diagnostic metadata.",
+  "state": "partial_offline"
+}

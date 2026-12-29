@@ -1,0 +1,124 @@
+{
+  "stock_sha256": "05cfee16fadf0335645b5fc3346782f6c8924eeffb9350301aa45e4834946bff",
+  "candidate_sha256": "26ed49ce85f7e77499ff0d2be5752bdce6d29aee9072500e476f4bbc6a89e029",
+  "match": true,
+  "case_count": 8,
+  "cases": [
+    {
+      "case": "byte",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "output": "2a",
+        "events": []
+      },
+      "candidate": {
+        "return": 4,
+        "output": "2a",
+        "events": []
+      }
+    },
+    {
+      "case": "word",
+      "match": true,
+      "stock": {
+        "return": 5,
+        "output": "3412",
+        "events": []
+      },
+      "candidate": {
+        "return": 5,
+        "output": "3412",
+        "events": []
+      }
+    },
+    {
+      "case": "dword",
+      "match": true,
+      "stock": {
+        "return": 7,
+        "output": "78563412",
+        "events": []
+      },
+      "candidate": {
+        "return": 7,
+        "output": "78563412",
+        "events": []
+      }
+    },
+    {
+      "case": "array",
+      "match": true,
+      "stock": {
+        "return": 6,
+        "output": "010203",
+        "events": []
+      },
+      "candidate": {
+        "return": 6,
+        "output": "010203",
+        "events": []
+      }
+    },
+    {
+      "case": "optional",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "output": "0155",
+        "events": []
+      },
+      "candidate": {
+        "return": 4,
+        "output": "0155",
+        "events": []
+      }
+    },
+    {
+      "case": "unknown_optional",
+      "match": true,
+      "stock": {
+        "return": 4,
+        "output": "00",
+        "events": []
+      },
+      "candidate": {
+        "return": 4,
+        "output": "00",
+        "events": []
+      }
+    },
+    {
+      "case": "unknown_required",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "output": "00",
+        "events": [
+          "_printk"
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "output": "00",
+        "events": [
+          "_printk"
+        ]
+      }
+    },
+    {
+      "case": "truncated_header",
+      "match": true,
+      "stock": {
+        "return": -22,
+        "output": "00",
+        "events": []
+      },
+      "candidate": {
+        "return": -22,
+        "output": "00",
+        "events": []
+      }
+    }
+  ]
+}
