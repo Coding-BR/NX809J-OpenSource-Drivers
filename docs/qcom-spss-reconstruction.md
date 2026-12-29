@@ -29,3 +29,28 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_spss.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+## Provedores compilados / Source-built providers
+
+A revisão adicional compilou fontes de QMP, SCM e MDT. Seis dos sete CRCs conferem com o original. `qmp_get` gerou `0x1e68b427` frente a `0x91c79421` e continua inferido. A candidata recompilada usa os seis CRCs gerados pelas fontes e 41 CRCs de importação calculados no lote de objetos do kernel. Os 74 CRCs de importação, 2 de exportação, 23 símbolos de função e as seções verificadas coincidem. Os seis testes simulados passaram. Os demais CRCs ainda dependem da tabela diagnóstica ou de provedores de módulos originais. A assinatura, o carregamento e o hardware não foram testados nesta revisão. A versão vermagic difere e não houve geração de BTF.
+
+The additional review compiled QMP, SCM and MDT sources. Six of seven CRCs match stock. `qmp_get` generated `0x1e68b427` versus `0x91c79421` and remains inferred. The rebuilt candidate uses the six source-generated CRCs and 41 import CRCs calculated in the kernel object batch. All 74 import CRCs, 2 export CRCs, 23 function symbols and checked sections match. Six simulated tests passed. Other CRCs still rely on the diagnostic table or stock module providers. Signing, loading and hardware were not tested in this review. Vermagic differs and BTF was not generated.
+
+[Comparação de provedores](../validation/qcom-spss-compiled-provider-abis.json) · [Candidata / Candidate](../validation/qcom-spss-compiled-provider-candidate.json) · [Fontes / Sources](../references/nx809j-qcom-spss-provider-review/sources.json) · [Lote / Batch](kernel-provider-batch.md)
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
+STOCK=/path/qcom_spss.ko OUT=/path/new-provider-review \
+bash tools/review_qcom_spss_providers.sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/new-provider-review/kernel-out \
+SYMVERS=/path/diagnostic.symvers STOCK=/path/qcom_spss.ko \
+PROVIDER_DIR=/path/verified-original-modules \
+COMPILED_PROVIDER_DIR=/path/new-provider-review/matched \
+SOURCE_VERIFIED_ABIS=/path/kernel-provider-batch-abis.json \
+TEST_PYTHON=/path/venv/bin/python OUT=/path/new-candidate \
+bash tools/build_qcom_spss.sh
+~~~
+
+A tabela diagnóstica é usada para os símbolos ainda sem compilação independente. O script recusa CRCs diferentes para as entradas verificadas. / The diagnostic table supplies symbols without independent source builds. The script rejects differing CRCs for verified entries.
+
+A [sondagem estática de `get_spss_image_size`](../validation/qcom-spss-rea-function-review.json) no binário original registrou a chamada de mapeamento, leitura, desmontagem do mapeamento e a multiplicação por quatro. Os tipos exibidos pelo descompilador são inferidos. O pacote completo de evidências permanece no cache local. / The complete evidence bundle remains in the local cache. No hardware execution was performed.

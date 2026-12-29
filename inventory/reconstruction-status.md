@@ -172,7 +172,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `q6_notifier_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `q6_pdr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qbt_handler.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qca_cld3_peach_v2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qcacld3-trial.json) |
+| `qca_cld3_peach_v2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qcacld3-qmi-oneplus-baseline.json) |
 | `qce50_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcedev-mod_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-amoled-regulator.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
@@ -201,7 +201,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `qcom_ramdump.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_sdei.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-sdei-offline-review.json) |
 | `qcom_smd.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qcom_spss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spss-candidate.json) |
+| `qcom_spss.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-spss-compiled-provider-candidate.json) |
 | `qcom_stats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/qcom-stats-candidate.json) |
 | `qcom_sysmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom_va_minidump.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

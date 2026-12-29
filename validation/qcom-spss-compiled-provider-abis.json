@@ -1,0 +1,51 @@
+{
+  "limitation": "Matching CRCs do not prove runtime behavior or actual device provider ownership.",
+  "matching": 6,
+  "scope": "Compiled provider symbol versions only",
+  "stock_sha256": "9bf9c85a28fac0d1bab2c6ab29313121597e3fd9736a3ea9bea76a0c4cc4b280",
+  "symbols": {
+    "qcom_mdt_load": {
+      "compiled_crc": "0x921ff29b",
+      "match": true,
+      "provider_source": "mdt_loader",
+      "stock_import_crc": "0x921ff29b"
+    },
+    "qcom_scm_assign_mem": {
+      "compiled_crc": "0xad9b4ffa",
+      "match": true,
+      "provider_source": "qcom-scm",
+      "stock_import_crc": "0xad9b4ffa"
+    },
+    "qcom_scm_is_available": {
+      "compiled_crc": "0x5e505530",
+      "match": true,
+      "provider_source": "qcom-scm",
+      "stock_import_crc": "0x5e505530"
+    },
+    "qcom_scm_pas_auth_and_reset": {
+      "compiled_crc": "0xcea87bad",
+      "match": true,
+      "provider_source": "qcom-scm",
+      "stock_import_crc": "0xcea87bad"
+    },
+    "qcom_scm_pas_shutdown": {
+      "compiled_crc": "0xcea87bad",
+      "match": true,
+      "provider_source": "qcom-scm",
+      "stock_import_crc": "0xcea87bad"
+    },
+    "qmp_get": {
+      "compiled_crc": "0x1e68b427",
+      "match": false,
+      "provider_source": "qcom_aoss",
+      "stock_import_crc": "0x91c79421"
+    },
+    "qmp_send": {
+      "compiled_crc": "0x887664c0",
+      "match": true,
+      "provider_source": "qcom_aoss",
+      "stock_import_crc": "0x887664c0"
+    }
+  },
+  "total": 7
+}

@@ -6,7 +6,10 @@
 
 ## Painel do projeto
 
-**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; 14.681 funções coincidem na comparação com relocações e 4.556 continuam diferentes ou sem resolução. A sondagem SMMU/IOMMU apoia o perfil inferido. A comparação de inicialização coincide sob hipótese booleana e o teste de modo difere por um número de linha. O build ZTE segue sem confirmação. A emulação MAC cobriu nove casos e encontrou uma diferença na liberação após falha de alocação. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
+**Provedores offline.** [Lote de objetos do kernel](docs/kernel-provider-batch.md) compara CRCs calculados de fontes com as importações dos módulos. Uma alternativa QMI reproduziu 10 CRCs divergentes da árvore local. A candidata [qcom_spss](docs/qcom-spss-reconstruction.md) usa 41 CRCs do lote e seis de provedores Qualcomm compilados. `qmp_get` permanece inferido. Nenhum módulo foi instalado. / No modules were installed.
+
+
+**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; No perfil QMI controlado, 17.096 nomes de função coincidem na comparação com relocações e 2.124 continuam diferentes ou sem resolução. O controle com o cabeçalho do kernel obteve 17.091. A sondagem SMMU/IOMMU apoia o perfil inferido. A comparação de inicialização coincide sob hipótese booleana e o teste de modo difere por um número de linha. O build ZTE segue sem confirmação. A emulação MAC cobriu nove casos e encontrou uma diferença na liberação após falha de alocação. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
 
 **cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
 

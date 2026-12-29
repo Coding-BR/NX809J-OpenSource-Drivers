@@ -229,7 +229,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
 
-| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) |
+| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, 41 kernel + 6 Qualcomm source-built, `qmp_get` pendente / pending | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) · [Comparação](../validation/qcom-spss-compiled-provider-candidate.json) |
 
 | `bwmon` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Ensaio](bwmon-device-trial.md) · [Auditoria](bwmon-reconstruction.md) |
 
@@ -398,3 +398,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 **qca_cld3_peach_v2, testmode e MAC / test mode and MAC.** Em `wlan_hdd_cfg80211_testmode`, 207 instruções normalizadas diferem apenas no número de linha passado à alocação QDF. Em `hdd_update_mac_config`, 58 grupos de diferenças incluem layout de pilha e caminhos de erro. A candidata mantém a validação mais restrita de MAC. As referências de chamadas locais não entram na contagem de relocações. / [Test mode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json). Nenhum teste no aparelho ocorreu.
 
 **qca_cld3_peach_v2, emulação MAC / MAC emulation.** Nove cenários sintéticos em ARM64 tiveram os mesmos estados e contagens. Oito coincidiram nos eventos. Na falha de alocação, o stock chamou a liberação com ponteiro nulo e a candidata evitou a chamada. O firmware de fallback e os auxiliares foram simulados. A pilha foi zerada e entradas longas no parser stock ficaram fora do teste. Nenhum teste de hardware ou instalação. / [Relatório / Report](../validation/qcacld3-137c-mac-arm64.json).
+
+[Provedores compilados do kernel / Compiled kernel providers](kernel-provider-batch.md) · [Índice dos módulos / Module index](../validation/stock-provider-abi-index.json).
+
+**2026-12-29 · Provedores e Wi-Fi / Providers and Wi-Fi.** [52 objetos do kernel e a alternativa QMI](kernel-provider-batch.md) reproduziram 700 símbolos e 10.375 importações coincidentes, incluindo `module_layout`. O perfil QMI do [Wi-Fi](qcacld3-review.md) coincidiu em cinco nomes adicionais, sem perdas no controle. A [candidata qcom_spss](qcom-spss-reconstruction.md) usou 41 CRCs do lote e seis de provedores Qualcomm compilados. O [registro PMIC](qti-pmic-glink-reconstruction.md) continua com CRC divergente. Nenhum módulo foi instalado ou carregado. / No modules were installed or loaded.

@@ -11,6 +11,21 @@ case "$QCACLD3_IOMMU_PROFILE" in
     kernel) IOMMU_FLAGS='' ;;
     *) echo "Unknown QCACLD3_IOMMU_PROFILE: $QCACLD3_IOMMU_PROFILE" >&2; exit 1 ;;
 esac
+: "${QCACLD3_QMI_PROFILE:=kernel}"
+case "$QCACLD3_QMI_PROFILE" in
+    kernel) ;;
+    oneplus)
+        python3 - "$ROOT" <<'PY'
+import hashlib,json,pathlib,sys
+root=pathlib.Path(sys.argv[1])
+for entry in json.loads((root/"references/nx809j-qmi-provider/sources.json").read_text()):
+    path=root/entry["local_path"]
+    if hashlib.sha256(path.read_bytes()).hexdigest()!=entry["sha256"]:
+        raise SystemExit("QMI source hash mismatch: "+str(path))
+PY
+        ;;
+    *) echo "Unknown QCACLD3_QMI_PROFILE: $QCACLD3_QMI_PROFILE" >&2; exit 1 ;;
+esac
 CLANG_VERSION=$("$ANDROID_CLANG_BIN/clang" --version | sed -n '1p')
 if [[ "$CLANG_VERSION" != *"12833971"* || "$CLANG_VERSION" != *"r536225"* ]]; then
     echo "Expected NX809J kernel Clang build 12833971 (r536225); got: $CLANG_VERSION" >&2
@@ -34,7 +49,14 @@ copy_header_if_changed "$ROOT/drivers/cnss2/include/linux/qcom-iommu-util.h" "$I
 copy_header_if_changed "$ROOT/drivers/cnss2/include/soc/qcom/secure_buffer.h" "$INC/soc/qcom/secure_buffer.h"
 copy_header_if_changed "$ROOT/drivers/cnss2/include/soc/qcom/minidump.h" "$INC/soc/qcom/minidump.h"
 copy_header_if_changed "$ROOT/references/oneplus-sm8850-qcacld3/headers/walt.h" "$INC/linux/sched/walt.h"
+QMI_MAKE_ARGS=()
+if [[ "$QCACLD3_QMI_PROFILE" == oneplus ]]; then
+    mkdir -p "$INC/qmi-overlay/linux/soc/qcom"
+    copy_header_if_changed "$ROOT/references/nx809j-qmi-provider/qmi.h" "$INC/qmi-overlay/linux/soc/qcom/qmi.h"
+    QMI_MAKE_ARGS+=("NOSTDINC_FLAGS=-nostdinc -I$INC/qmi-overlay")
+fi
 make -j"$JOBS" -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
+    "${QMI_MAKE_ARGS[@]}" \
     M="$W/qcacld-3.0" WLAN_ROOT="$W/qcacld-3.0" WLAN_COMMON_ROOT=cmn \
     WLAN_COMMON_INC="$W/qca-wifi-host-cmn" WLAN_FW_API="$W/fw-api" \
     WLAN_PLATFORM_INC="$W/platform/inc" DATA_IPA_INC="$S/vendor/qcom/opensource/dataipa/drivers/platform/msm/include" \

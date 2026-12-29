@@ -1,0 +1,33 @@
+{
+  "compiled": {
+    "core": {
+      "get_device": "0x2d56d2a6",
+      "pmic_register": "0x8db27e82",
+      "put_device": "0x2aa807c4"
+    },
+    "core-providers": {
+      "get_device": "0x2d56d2a6",
+      "put_device": "0x2aa807c4"
+    },
+    "device": {
+      "get_device": "0x0d118397",
+      "pmic_register": "0x657fc7a9",
+      "put_device": "0x56b561a8"
+    },
+    "driver": {
+      "get_device": "0x22cb2fb8",
+      "pmic_register": "0xef081c11",
+      "put_device": "0x266de88c"
+    }
+  },
+  "limitation": "Probe types are diagnostic. Private kernel headers must not be added to the driver to force CRCs.",
+  "stock_expected": {
+    "get_device": "0x2d56d2a6",
+    "pmic_register": "0xb0110b62",
+    "put_device": "0x2aa807c4"
+  },
+  "stock_sha256": {
+    "audpkt_ion_dlkm.ko": "86133655b08d59e5f409e0c050fd4b6a44e91e3f3834e2df3a6d5c82e4d6d118",
+    "qti_pmic_glink.ko": "9c8d38a07997941c4b21a91f0b8edb86a11f91302734e709a856ad66a83cda0f"
+  }
+}

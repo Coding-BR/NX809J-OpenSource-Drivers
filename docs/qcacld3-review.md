@@ -8,7 +8,7 @@
 
 A fonte pública mais próxima é a OnePlus SM8850, revisão `c36883418ca9ecd2c1e6e4a917ee319e3adaa6be`, release WLAN `5.2.1.137C`. O commit público do CodeLinaro `f201e98c46c924067e528fbcc0484841dc59ce04` também é `5.2.1.137C`; ambos foram registrados separadamente porque usam árvores de dependência diferentes. A fonte ZTE correspondente não foi localizada. O [aviso de auditoria do kernel NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/main/GPL_COMPLIANCE_NOTICE_ZTE.md) também registra a pasta QCACLD ausente no pacote publicado. Isso é um registro de auditoria do projeto, não uma confirmação da ZTE.
 
-A compilação limpa mais recente usa Android Clang build `12833971 (r536225)`, a versão registrada pelo kernel NX809J, e agora passa `CHIP_NAME=peach_v2`, que gera o nome de interface e os caminhos `peach_v2`. O artefato tem SHA-256 `5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900`. O Kbuild ainda avisa que falta `./Module.symvers`; foi usada uma tabela diagnóstica de provedores. O arquivo WALT não existe na árvore local, então o suporte WALT foi informado explicitamente. BTF não foi gerado porque não há `vmlinux` correspondente.
+Uma compilação anterior usa Android Clang build `12833971 (r536225)`, a versão registrada pelo kernel NX809J, e agora passa `CHIP_NAME=peach_v2`, que gera o nome de interface e os caminhos `peach_v2`. O artefato tem SHA-256 `5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900`. O Kbuild ainda avisa que falta `./Module.symvers`; foi usada uma tabela diagnóstica de provedores. O arquivo WALT não existe na árvore local, então o suporte WALT foi informado explicitamente. BTF não foi gerado porque não há `vmlinux` correspondente.
 
 ### Comparação estática
 
@@ -183,3 +183,28 @@ Install the pinned host dependencies in a local Python environment using `tools/
 python3 tools/test_qcacld3_mac_arm64.py --stock "$STOCK" \
   --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko"
 ```
+
+
+## Provedores QMI / QMI providers
+
+O [lote de provedores](kernel-provider-batch.md) encontrou 233/595 importações com CRCs coincidentes em fontes compiladas. Sete importações QMI que divergiam na árvore local coincidem com a alternativa OnePlus. Isso não altera os resultados de comparação das funções do Wi-Fi nem comprova o funcionamento do hardware.
+
+The [provider batch](kernel-provider-batch.md) found matching source-built CRCs for 233/595 imports. Seven QMI imports that differed in the local tree match the OnePlus alternative. Wi-Fi function comparisons remain unchanged and hardware operation is unverified.
+
+
+## Perfil QMI controlado / Controlled QMI profile
+
+O cabeçalho QMI OnePlus corresponde aos dez CRCs do provedor encontrados nos módulos originais. A comparação Wi-Fi usa o mesmo checkout, diretório de build, compilador e tabela de símbolos nos dois perfis. O perfil do kernel obteve 17.091 nomes de função coincidentes com referências e 2.129 divergentes ou sem resolução. O perfil OnePlus obteve 17.096 e 2.124. Ambos mantêm 595/595 CRCs de importação e os metadados verificados. Cinco funções adicionais da família `os_if_qmi_wfds` coincidiram, sem perda de nomes antes coincidentes. A diferença pequena não comprova equivalência funcional. O candidato continua parcial e não foi instalado.
+
+The OnePlus QMI header matches the ten provider CRCs found in the original modules. The Wi-Fi comparison uses the same checkout, build directory, compiler and symbol table for both profiles. The kernel profile matched 17,091 function names with references and left 2,129 different or unresolved. The OnePlus profile matched 17,096 and left 2,124. Both retain 595/595 import CRCs and the checked metadata. Five additional `os_if_qmi_wfds` functions matched, with no previously matching names lost. The small difference does not establish functional equivalence. The candidate remains partial and was not installed.
+
+[Comparação / Comparison](../validation/qcacld3-qmi-profile-comparison.json) · [Relocações OnePlus](../validation/qcacld3-qmi-oneplus-relocations.json) · [Diferenças OnePlus](../validation/qcacld3-qmi-oneplus-differences.json) · [Controle](../validation/qcacld3-qmi-kernel-control-relocations.json) · [Fontes QMI](../references/nx809j-qmi-provider/sources.json)
+
+Use `QCACLD3_QMI_PROFILE=oneplus` em uma cópia dedicada do checkout. O script sobrepõe apenas o cabeçalho QMI pela ordem de busca de includes. O padrão `kernel` mantém o cabeçalho do kernel. / The default uses the kernel header.
+
+~~~sh
+QCACLD3_QMI_PROFILE=oneplus bash tools/build_qcacld3_review.sh
+QCACLD3_QMI_PROFILE=kernel bash tools/build_qcacld3_review.sh
+~~~
+
+As variáveis de compilação da seção de reprodução continuam necessárias. Preserve o primeiro artefato antes da segunda compilação. / The build variables in the reproduction section remain required. Preserve the first artifact before the second build.
