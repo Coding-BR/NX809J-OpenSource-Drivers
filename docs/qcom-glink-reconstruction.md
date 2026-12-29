@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-glink-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato offline com revisão de ABI pendente.** O módulo implementa comunicação GLINK entre processadores. A nova compilação coincide em 49/50 funções brutas, 81/81 CRCs de importação, 16/16 exportações e metadados. As seis entradas de bugs coincidem ao ignorar números de linha. A comparação normalizada diverge após a correção de limites descrita abaixo.
@@ -33,3 +35,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_glink.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools, Unicorn e compilador C local. O script gera uma candidata sem assinatura. / Requires Android Clang 19 r536225, ARM64 kernel build files, pyelftools, Unicorn and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-glink-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

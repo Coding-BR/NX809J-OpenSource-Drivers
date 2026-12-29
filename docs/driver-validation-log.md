@@ -193,7 +193,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `rmnet_core` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-rmnet-core/SOURCE.md) · [Código / Code](../drivers/rmnet_core/) | [Ensaio](rmnet-core-device-trial.md) · [Auditoria](rmnet-core-reconstruction.md) |
 
-| `qcom_glink` | 🟠 Offline, 49/50 funções idênticas / identical functions, 81/81 CRCs, 16/16 exportações / exports, 10.584 casos / cases | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Auditoria / Audit](qcom-glink-reconstruction.md) |
+| `qcom_glink` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Ensaio](qcom-glink-device-trial.md) · [Auditoria](qcom-glink-reconstruction.md) |
 
 | `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
 

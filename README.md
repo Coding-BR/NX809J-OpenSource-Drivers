@@ -567,6 +567,8 @@
 
 **qcom-spmi-adc5-gen3 Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-spmi-adc5-gen3-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**qcom_glink Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-glink-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1232,6 +1234,8 @@ python3 lab-app/client.py sample both --seconds 8
 **qcedev-mod_dlkm Coding-BR is live.** [Boot and identity verified](docs/qcedev-mod-dlkm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **qcom-spmi-adc5-gen3 Coding-BR is live.** [Boot and identity verified](docs/qcom-spmi-adc5-gen3-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qcom_glink Coding-BR is live.** [Boot and identity verified](docs/qcom-glink-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 
