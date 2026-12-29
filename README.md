@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Fontes ZTE em investigação / ZTE source leads.** [Cinco ensaios diagnósticos](docs/zte-source-leads.md) continuam divergentes. / Five diagnostic probes remain divergent.
+
 **Qualcomm DCVS.** [69 funções e 95 CRCs coincidem offline](docs/qcom-dcvs-source-recovery.md). Sem instalação. / Offline comparison, uninstalled.
 
 **Depuração de clocks / Clock debugging.** [Duas candidatas offline](docs/clock-debug-source-recovery.md) com provedor parcial, sem instalação. / Two offline candidates with a partial provider, uninstalled.
