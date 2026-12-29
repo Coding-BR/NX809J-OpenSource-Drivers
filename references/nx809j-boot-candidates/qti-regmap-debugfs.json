@@ -1,0 +1,75 @@
+{
+  "module": "qti-regmap-debugfs",
+  "sources": [
+    {
+      "kernel_path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "local_path": "candidates/boot/qti-regmap-debugfs/drivers/base/regmap/qti-regmap-debugfs.c",
+      "sha256": "8afcf2e78d7dbf3bf903a99adc228593e48749616ef5363e71f7b17107d81c25",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/base/regmap/qti-regmap-debugfs.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/qti-regmap-debugfs.h",
+      "local_path": "candidates/boot/qti-regmap-debugfs/include/linux/qti-regmap-debugfs.h",
+      "sha256": "92f541421966c25689ec454806e5b01164fd99481431fe5e3bd37de90e9f2a69",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-regmap-debugfs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "fs/dcache.c",
+      "sha256": "de2901c84400151c871272826d4a8a642728757465d9c6d122409d89a5afa998",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/dcache.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dput"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/regmap/regmap.c",
+      "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/regmap/regmap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "regmap_check_range_table"
+      ]
+    },
+    {
+      "kernel_path": "kernel/params.c",
+      "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/params.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "param_ops_int"
+      ]
+    },
+    {
+      "kernel_path": "fs/read_write.c",
+      "sha256": "5ca4291e5dcea76325f269247ad8ef0994245315b9016f045db50bc4393b8b73",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/read_write.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "default_llseek"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/qti-regmap-debugfs/Makefile",
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "before": "#ifdef CONFIG_REGMAP_QTI_DEBUGFS_ALLOW_WRITE\n",
+      "after": "#ifdef CONFIG_REGMAP_QTI_DEBUGFS_ALLOW_WRITE\n\nint regmap_data_write;\nmodule_param(regmap_data_write, int, 0600);\n"
+    },
+    {
+      "kernel_path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "before": "\tbuf_size = min(count, (sizeof(buf)-1));",
+      "after": "\tif (regmap_data_write < 5)\n\t\treturn -EFAULT;\n\n\tbuf_size = min(count, (sizeof(buf)-1));"
+    },
+    {
+      "kernel_path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "before": "\t/* Userspace has been fiddling around behind the kernel's back */\n\tadd_taint(TAINT_USER, LOCKDEP_STILL_OK);\n\n",
+      "after": ""
+    }
+  ]
+}

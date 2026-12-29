@@ -1,6 +1,12 @@
 # Provedores Qualcomm e candidatas dependentes
 
-## Resultados offline
+## Atualização do regmap
+
+O [qti-regmap-debugfs](../references/nx809j-boot-candidates/qti-regmap-debugfs.json) agora coincide em 13/13 funções, 37/37 CRCs de importação, 4/4 de exportação e seções normalizadas. O parâmetro `regmap_data_write` e sua condição de escrita foram inferidos do módulo original e registrados nas substituições do manifesto. A chamada a `add_taint` presente na fonte de referência foi removida na compilação para corresponder ao original. As candidatas [qcom-spmi-pmic](../validation/boot-qcom-spmi-pmic-candidate.json) e [qcom-i2c-pmic](../validation/vendor-qcom-i2c-pmic-candidate.json) foram recompiladas com as exportações dessa fonte. Sem teste no aparelho.
+
+The regmap candidate now matches 13/13 functions, 37/37 import CRCs, 4/4 export CRCs and normalized sections offline. The recorded source substitutions reproduce the observed write-control parameter and remove the upstream taint call. The two dependent candidates were rebuilt with its source-generated exports. No device testing occurred.
+
+## Resultados offline históricos
 
 | Módulo | Funções iguais | CRCs de importação | CRCs de exportação | Estado |
 |---|---:|---:|---:|---|
