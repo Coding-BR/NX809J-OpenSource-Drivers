@@ -200,6 +200,12 @@ def main():
             state, evidence = review_state, (VAL / review_file).relative_to(ROOT).as_posix()
             trial = ("built_offline_match" if review_state == "offline_match" else
                      "built_partial" if review_state == "trial_partial" else "built_abi_review")
+        if key == "icnss2" and (VAL / "icnss2-device-result.json").exists():
+            installed = read_json(VAL / "icnss2-device-result.json")
+            if (installed.get("status") == "PASS" and installed.get("loaded") is False
+                    and snapshot["vendor_module_sha256"].get(item["file"]) == installed.get("candidate_file_sha256")
+                    and key not in snapshot["loaded_modules"]):
+                state, evidence = "device_installed_inactive", "docs/icnss2-device-trial.md"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"

@@ -1372,6 +1372,11 @@ def render(data):
             inactive_match = (not state and installed.get("status") == "PASS"
                               and installed.get("loaded") is False
                               and hashes[file] == installed.get("candidate_file_sha256"))
+        if name == "icnss2" and (ROOT / "validation/icnss2-device-result.json").exists():
+            installed = json.loads((ROOT / "validation/icnss2-device-result.json").read_text())
+            inactive_match = (not state and installed.get("status") == "PASS"
+                              and installed.get("loaded") is False
+                              and hashes[file] == installed.get("candidate_file_sha256"))
         if inactive_match:
             key = "installed_inactive"
         elif state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
@@ -2617,6 +2622,9 @@ def render(data):
             candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada / Image verified](../docs/coresight-tmc-image-preflight.md)")
+        if name == "icnss2" and inactive_match:
+            link = "[icnss2](../docs/icnss2-reconstruction.md)"
+            candidate = "[Arquivo instalado, módulo não carregado / File installed, module not loaded](../docs/icnss2-device-trial.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):

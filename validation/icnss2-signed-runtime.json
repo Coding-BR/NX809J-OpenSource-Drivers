@@ -1,0 +1,169 @@
+{
+  "match": true,
+  "checks": {
+    "function_bytes": true,
+    "prefixes": true,
+    "alternatives": true,
+    "unwind": true,
+    "strings": true,
+    "objects:.rodata": true,
+    "objects:.data": true,
+    "objects:.bss": true,
+    "objects:.data..percpu": true,
+    "references:.text": true,
+    "references:.rodata": true,
+    "references:.data": true,
+    "records:__bug_table": true,
+    "records:__ksymtab": true,
+    "records:__jump_table": true,
+    "relocations:.rela.init.text": true,
+    "relocations:.rela.exit.text": true,
+    "relocations:.rela.data": true,
+    "relocations:.rela__jump_table": true,
+    "relocations:.rela.init.data": true,
+    "relocations:.rela.exit.data": true,
+    "relocations:.rela.codetag.alloc_tags": true,
+    "relocations:.rela.gnu.linkonce.this_module": true,
+    "section:.init.text": true,
+    "section:.exit.text": true,
+    "section:__jump_table": true,
+    "section:.init.data": true,
+    "section:.exit.data": true,
+    "section:.data..percpu": true,
+    "section:.gnu.linkonce.this_module": true,
+    "allocation_tags": true,
+    "allocated_section_names": true,
+    "allocated:.exit.data": true,
+    "allocated:.exit.text": true,
+    "allocated:.gnu.linkonce.this_module": true,
+    "allocated:.hyp.bss": true,
+    "allocated:.hyp.data": true,
+    "allocated:.hyp.event_ids": true,
+    "allocated:.hyp.patchable_function_entries": true,
+    "allocated:.hyp.rodata": true,
+    "allocated:.hyp.text": true,
+    "allocated:.init.data": true,
+    "allocated:.init.plt": true,
+    "allocated:.init.text": true,
+    "allocated:.note.Linux": true,
+    "allocated:.note.gnu.property": true,
+    "allocated:.plt": true,
+    "allocated:.rodata.__llvm_fs_discriminator__": true,
+    "allocated:.rodata.str": true,
+    "allocated:.text.ftrace_trampoline": true,
+    "allocated:__kcrctab": true,
+    "allocated:__ksymtab_strings": true,
+    "bug_line_locations": true
+  },
+  "bug_line_differences": [
+    {
+      "location": "('.text', ('symbol', 'icnss_driver_event_fw_ready_ind', 1460), 1204)",
+      "stock": 203,
+      "candidate": 204
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_driver_event_post', 948), 940)",
+      "stock": 203,
+      "candidate": 204
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_driver_event_work', 7580), 7572)",
+      "stock": 203,
+      "candidate": 204
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_remove', 1212), 1044)",
+      "stock": 5450,
+      "candidate": 5451
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_soc_wake_event_post', 956), 948)",
+      "stock": 203,
+      "candidate": 204
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_soc_wake_msg_work', 1212), 1204)",
+      "stock": 203,
+      "candidate": 204
+    },
+    {
+      "location": "('.text', ('symbol', 'icnss_sysfs_create', 436), 428)",
+      "stock": 5450,
+      "candidate": 5451
+    }
+  ],
+  "allocation_tag_line_differences": [
+    {
+      "symbol": "icnss_collect_host_dump_info._alloc_tag",
+      "stock": 1916,
+      "candidate": 1917
+    },
+    {
+      "symbol": "icnss_create_ramdump_device._alloc_tag",
+      "stock": 3642,
+      "candidate": 3643
+    },
+    {
+      "symbol": "icnss_do_host_ramdump._alloc_tag",
+      "stock": 1826,
+      "candidate": 1827
+    },
+    {
+      "symbol": "icnss_do_host_ramdump._alloc_tag.159",
+      "stock": 1853,
+      "candidate": 1854
+    },
+    {
+      "symbol": "icnss_do_host_ramdump._alloc_tag.162",
+      "stock": 1874,
+      "candidate": 1875
+    },
+    {
+      "symbol": "icnss_driver_event_post._alloc_tag",
+      "stock": 330,
+      "candidate": 331
+    },
+    {
+      "symbol": "icnss_modem_notifier_nb._alloc_tag",
+      "stock": 3209,
+      "candidate": 3210
+    },
+    {
+      "symbol": "icnss_pdr_notifier_cb._alloc_tag",
+      "stock": 3519,
+      "candidate": 3520
+    },
+    {
+      "symbol": "icnss_register_bus_scale._alloc_tag",
+      "stock": 495,
+      "candidate": 496
+    },
+    {
+      "symbol": "icnss_soc_wake_event_post._alloc_tag",
+      "stock": 402,
+      "candidate": 403
+    },
+    {
+      "symbol": "icnss_thermal_cdev_register._alloc_tag",
+      "stock": 3881,
+      "candidate": 3882
+    },
+    {
+      "symbol": "icnss_update_hang_event_data._alloc_tag",
+      "stock": 2472,
+      "candidate": 2473
+    },
+    {
+      "symbol": "icnss_wpss_notifier_nb._alloc_tag",
+      "stock": 3111,
+      "candidate": 3112
+    },
+    {
+      "symbol": "rproc_restart_level_notifier._alloc_tag",
+      "stock": 6146,
+      "candidate": 6147
+    }
+  ],
+  "stock_sha256": "de9ac427d8057863e054b3c543c204cee9b3d7015e21e5b42510104b4bd8d124",
+  "candidate_sha256": "46b891c94755c7100d125767d953613ae4e5401f1ec7b9bc764be029acfe18bd"
+}
