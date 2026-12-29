@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:20:25+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:22:04+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 233 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 234 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 21 |
+| 🟠 ABI pendente / ABI review | 20 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -291,7 +291,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `thermal_pause.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `tmecom-intf_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `tz_log_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `ucsi_qti_glink.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ucsi-qti-glink-candidate.json) |
+| `ucsi_qti_glink.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `usb_f_ccid.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `usb_f_cdev.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `usb_f_gsi.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/usb-f-gsi-candidate.json) |
