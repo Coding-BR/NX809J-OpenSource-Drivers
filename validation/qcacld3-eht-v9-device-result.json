@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "scope": "Boot, identity, selected 5 GHz connectivity, reconnect and local TCP only. Full compatibility unproven.",
+  "observed_utc": "2026-12-29T23:44:20.353959+00:00",
+  "candidate_signed_sha256": "985405c07c7951e55235562673a36c9c01517492e38c01d87d3b314e7dd0e92a",
+  "candidate_build_id": "ed7559faa8b83cb8368822152ec08e9e41d60013",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "wlan_state": "up",
+    "wlan_carrier": "1",
+    "module": "985405c07c7951e55235562673a36c9c01517492e38c01d87d3b314e7dd0e92a",
+    "vendor": "aead7af45211e5d430a785cfd0c4eec82bd2e46bfcddc256d6c2123ed2a025b1",
+    "vbmeta": "4b5105d5f3e7a1426e10a0cd5f761116d29235bd3b7816da1b85e6d3426d13ec",
+    "build_id": "ed7559faa8b83cb8368822152ec08e9e41d60013"
+  },
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "twrp_preconditions_and_readback_verified": true,
+  "rollback_performed": false,
+  "boot_completed_poll_seconds_approx": 20,
+  "observed_frequency_mhz": [
+    5745
+  ],
+  "gateway_ping": {
+    "transmitted": 10,
+    "received": 10,
+    "loss_percent": 0
+  },
+  "wifi_toggle_disabled_confirmed": true,
+  "reconnect_pings": [
+    {
+      "transmitted": 10,
+      "received": 10,
+      "loss_percent": 0
+    },
+    {
+      "transmitted": 10,
+      "received": 10,
+      "loss_percent": 0
+    }
+  ],
+  "local_tcp_result": "validation/qcacld3-eht-v9-extended-tcp.json",
+  "kernel_log_snapshot_marker_counts": {
+    "Kernel panic": 0,
+    "Unable to handle kernel": 0,
+    "Internal error: Oops": 0,
+    "BUG:": 0,
+    "Call trace:": 0,
+    "hif_wake_interrupt_handler": 0
+  },
+  "log_caveat": "Ring buffer snapshot only.",
+  "remaining_tests": [
+    "other bands and access points",
+    "long-duration power and suspend/resume",
+    "hotspot and Wi-Fi/Bluetooth coexistence",
+    "roaming and firmware recovery"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Boot, signed identity, selected Wi-Fi connectivity and local TCP tests only. Full compatibility remains unproven.",
+  "observed_utc": "2026-12-29T23:17:20.752462+00:00",
+  "candidate_signed_sha256": "09796f137341dd264ba397500a431d31bf55c07889f4b165bf7c1ac610db3e1c",
+  "candidate_build_id": "598c26ef689fda5da9d703f8f72f705ed802b5b0",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "wlan_state": "up",
+    "wlan_carrier": "1",
+    "module": "09796f137341dd264ba397500a431d31bf55c07889f4b165bf7c1ac610db3e1c",
+    "vendor": "a40eaf7783d5f903101de6ca3ad6f70c4b3ae502eb14cfcf1a6c43d5198e5e16",
+    "vbmeta": "1b3f694d2997aa15795b220a47f5414512dfb9576e158e1c9396105f66846e28",
+    "build_id": "598c26ef689fda5da9d703f8f72f705ed802b5b0"
+  },
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "twrp_preconditions_and_readback_verified": true,
+  "rollback_performed": false,
+  "boot_completed_poll_seconds_approx": 18,
+  "observed_frequency_mhz": [
+    5745
+  ],
+  "gateway_ping": {
+    "transmitted": 10,
+    "received": 10,
+    "loss_percent": 0
+  },
+  "wifi_toggle_disabled_confirmed": true,
+  "first_reconnect_ping": {
+    "transmitted": 5,
+    "received": 3,
+    "loss_percent": 40
+  },
+  "stabilized_reconnect_pings": [
+    {
+      "transmitted": 10,
+      "received": 10,
+      "loss_percent": 0
+    },
+    {
+      "transmitted": 10,
+      "received": 10,
+      "loss_percent": 0
+    }
+  ],
+  "local_tcp_result": "validation/qcacld3-eht-v8-extended-tcp.json",
+  "kernel_log_snapshot_marker_counts": {
+    "Kernel panic": 0,
+    "Unable to handle kernel": 0,
+    "Internal error: Oops": 0,
+    "BUG:": 0,
+    "Call trace:": 0,
+    "hif_wake_interrupt_handler": 1
+  },
+  "log_caveat": "Ring buffer snapshot only. Counts do not establish cause or absence of all errors.",
+  "remaining_tests": [
+    "other bands and access points",
+    "long-duration power and suspend/resume",
+    "hotspot and Wi-Fi/Bluetooth coexistence",
+    "roaming and firmware recovery"
+  ]
+}

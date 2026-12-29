@@ -542,3 +542,11 @@ A [revisão MiCode e ZTE](qcacld3-micode-dp-review.md) registra a fonte fixada, 
 ## 2026-12-29 · Ensaio físico de QCACLD3
 
 O [resultado](../validation/qcacld3-v7-device-result.json) confirma boot, identidade Coding-BR, conexão em 5 GHz e reconexão. A [transferência TCP local](../validation/qcacld3-v7-local-tcp.json) confirmou 64 MiB em cada sentido em um teste curto. A [repetição ampliada](../validation/qcacld3-v7-extended-tcp.json) transferiu 512 MiB em cada sentido sem aumento dos contadores de erros ou descartes. O par anterior foi preservado. As diferenças de código e os testes pendentes mantêm a reconstrução parcial.
+
+## 2026-12-29 · QCACLD3 EHT v8
+
+A [revisão v8](qcacld3-eht-security-v8.md) corrigiu uma diferença na decisão de segurança sem RSN. O ensaio confirmou boot, identidade e conectividade em 5 GHz. A primeira checagem após religar o Wi-Fi perdeu dois de cinco pacotes. Duas checagens estabilizadas receberam 10/10 cada. A [transferência local](../validation/qcacld3-eht-v8-extended-tcp.json) passou sem aumento de erros ou descartes.
+
+## 2026-12-29 · QCACLD3 EHT v9
+
+A [v9](qcacld3-eht-security-v9.md) substituiu a v8 após autorização e passou no boot, na identidade e nos testes selecionados de Wi-Fi em 5 GHz. A [transferência local](../validation/qcacld3-eht-v9-extended-tcp.json) confirmou 512 MiB em cada sentido sem aumento dos contadores de erros ou descartes. A equivalência integral continua sem comprovação.

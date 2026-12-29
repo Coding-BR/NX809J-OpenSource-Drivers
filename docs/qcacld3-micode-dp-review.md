@@ -2,7 +2,7 @@
 
 ## Estado
 
-A candidata `qca_cld3_peach_v2` está ativa no NX809J após o ensaio autorizado. O boot, a identidade do módulo e a conectividade Wi-Fi em 5 GHz foram confirmados. A reconstrução permanece parcial e a compatibilidade integral ainda não foi demonstrada.
+A candidata v7 `qca_cld3_peach_v2` foi testada no NX809J. A [v9 está ativa](qcacld3-eht-security-v9.md). O boot, a identidade do módulo e a conectividade Wi-Fi em 5 GHz foram confirmados. A reconstrução permanece parcial e a compatibilidade integral ainda não foi demonstrada.
 
 A [fonte MiCode 137C](../references/micode-sm8850-qcacld3-137c/SOURCE.md) foi localizada em uma revisão fixada e comparada à base OnePlus. Ela compartilha a versão declarada do original, mas não foi identificada como a árvore exata da ZTE.
 
@@ -21,7 +21,7 @@ A revisão compara funções e referências ELF diretas, com campos de relocaç�
 
 Os testes ARM64 simulam serviços externos. FISA e STC usam layouts inferidos, enquanto os testes de largura de canal, endereço MAC, pré-alocação e comandos de país exercitam entradas selecionadas. O teste de canal coincidiu em 17 cenários e o de comandos privados em 11. Os 17 cenários de fallback de MAC coincidiram. No teste de MAC com falha de alocação, o original chamou a liberação com ponteiro nulo e a candidata não. O retorno coincidiu. As tabelas de configuração e os CRCs são verificados separadamente. A auditoria da pilha utiliza também uma tabela diagnóstica de provedores externos.
 
-O [comparador completo](../validation/qcacld3-micode-dp-v7-full.json) encontrou 18.287 nomes coincidentes com referências diretas e 929 diferentes ou sem resolução. Há 17 diferenças de tamanho na comparação de instruções. Entre elas está `wlan_cm_is_eht_allowed_for_current_security`, que ainda requer revisão. A [triagem](../validation/qcacld3-micode-dp-v7-instruction-classes.json) distingue diferenças de tamanho, imediatos e nomes duplicados. Os 14 casos selecionados de instruções tiveram chamadas locais normalizadas coincidentes. Essa análise não resolve todas as diferenças de referências.
+O [comparador completo](../validation/qcacld3-micode-dp-v7-full.json) encontrou 18.287 nomes coincidentes com referências diretas e 929 diferentes ou sem resolução. Há 17 diferenças de tamanho na comparação de instruções. Entre elas está `wlan_cm_is_eht_allowed_for_current_security`, cuja revisão está na [v9](qcacld3-eht-security-v9.md). A [triagem](../validation/qcacld3-micode-dp-v7-instruction-classes.json) distingue diferenças de tamanho, imediatos e nomes duplicados. Os 14 casos selecionados de instruções tiveram chamadas locais normalizadas coincidentes. Essa análise não resolve todas as diferenças de referências.
 
 O Kbuild avisou que `Module.symvers` do kernel não estava disponível e omitiu BTF pela ausência de `vmlinux`. A [auditoria independente](../validation/wifi-stack-micode-dp-v7-closure.json) confere os 595 CRCs de importação de QCACLD3 e os provedores selecionados da pilha. A compilação limpa de 837 objetos reproduziu o arquivo incremental no mesmo caminho de trabalho. A [evidência de compilação](../validation/qcacld3-micode-dp-v7-build.json) registra os hashes e os patches.
 
@@ -31,7 +31,7 @@ O módulo recebeu uma assinatura de teste com o certificado público [Coding-BR 
 
 O [pré-teste das imagens](../validation/qcacld3-v7-image-preflight.json) verificou conteúdo, metadados, assinatura e AVB. Somente o arquivo do módulo foi trocado. O par anterior em `.build/qcacld3-v7-prepared/recovery/` coincide com os hashes lidos do aparelho. O par candidato está em `.build/qcacld3-v7-prepared/test/`. A [leitura anterior](../validation/qcacld3-v7-device-baseline.json) encontrou o módulo original ativo, slot A, boot concluído e portadora Wi-Fi ativa. O TWRP foi reconferido antes da gravação.
 
-## Ensaio no aparelho
+## Ensaio v7 no aparelho
 
 O TWRP conferiu o slot A, os mapeamentos, os tamanhos, as montagens e os hashes das duas partições e dos backups. Foram gravadas `vendor_dlkm_a` e `vbmeta_a`. A leitura posterior confirmou os hashes. O par de restauração permaneceu disponível e não precisou ser gravado.
 
