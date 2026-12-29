@@ -235,7 +235,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
 
-| `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
+| `usb_f_gsi` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Ensaio](usb-f-gsi-device-trial.md) · [Auditoria](usb-f-gsi-reconstruction.md) |
 
 | `msm_sysstats` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Ensaio](msm-sysstats-device-trial.md) · [Auditoria](msm-sysstats-reconstruction.md) |
 
