@@ -436,3 +436,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **qcom-ipcc.** Fonte OnePlusOSS fixada, 14/14 funções e 29/29 CRCs gerados do kernel coincidem offline. Sem instalação. [Relatório / Report](qcom-ipcc-reconstruction.md).
 
 **SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram nas comparações offline. Sem instalação. [Relatório / Report](smem-cpucp-source-reconstruction.md).
+
+**PCIe PDC, USB e pinctrl.** Três candidatas coincidiram nas comparações offline. Sem instalação. [Relatório / Report](pcie-usb-pinctrl-source-reconstruction.md).

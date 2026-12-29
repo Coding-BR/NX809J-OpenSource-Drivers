@@ -1,0 +1,44 @@
+{
+  "module": "phy-qcom-eusb2-repeater",
+  "sources": [
+    {
+      "kernel_path": "drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c",
+      "sha256": "3232a6da5db97cc3a8fec219795d7f66bfa555e16dac2049021d603bbf238cba",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/phy-qcom-eusb2-repeater/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/device.c",
+      "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/device.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/regulator/devres.c",
+      "sha256": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_regulator_bulk_get"
+      ]
+    },
+    {
+      "kernel_path": "drivers/phy/phy-core.c",
+      "sha256": "277215588ed3ace60c4d33c793ccc0dea20f9cfafe37b9a8b61ae8268302977f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/phy/phy-core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_phy_create",
+        "of_phy_simple_xlate",
+        "__devm_of_phy_provider_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/phy-qcom-eusb2-repeater/Makefile"
+}

@@ -1,0 +1,84 @@
+{
+  "module": "pinctrl-spmi-gpio",
+  "sources": [
+    {
+      "kernel_path": "drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "sha256": "1d3f93a1fe605eaa7db9099ecb3c8ec53cdbef9935da75fadb92b4499addab27",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/pinctrl-spmi-gpio/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/property.c",
+      "sha256": "50cedf4cfa801f99c11b87c834a9f5d67dd34ffc858a60d11e9de92e829cf9c7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "device_get_match_data",
+        "__dev_fwnode"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/irq.c",
+      "sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/irq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_irq_find_parent"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_find_matching_fwspec"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/chip.c",
+      "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/chip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "handle_level_irq",
+        "irq_chip_mask_parent",
+        "irq_chip_unmask_parent",
+        "irq_chip_ack_parent",
+        "irq_chip_set_type_parent",
+        "irq_chip_set_wake_parent"
+      ]
+    },
+    {
+      "kernel_path": "drivers/pinctrl/pinconf-generic.c",
+      "sha256": "dd63986f747c6ca72f6cacdb3443e8b3959c1b566c4fb09fcc0b18ef248caa12",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/pinctrl/pinconf-generic.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pinconf_generic_dt_node_to_map"
+      ]
+    },
+    {
+      "kernel_path": "kernel/power/suspend.c",
+      "sha256": "f52421529ad1d23a0e534016c002797382c6afdf55e00d39cc116442c3111ac1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/power/suspend.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pm_suspend_target_state"
+      ]
+    },
+    {
+      "kernel_path": "drivers/pinctrl/pinctrl-utils.c",
+      "sha256": "6677c0909181e3aa1ab586d15b9bf560f0f490f932fb80ced579d2b05245cbb8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/pinctrl/pinctrl-utils.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pinctrl_utils_free_map"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/pinctrl-spmi-gpio/Makefile"
+}

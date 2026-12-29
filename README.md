@@ -1672,3 +1672,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **qcom-ipcc.** 14/14 funções e 29/29 CRCs de importação coincidem offline. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/qcom-ipcc-reconstruction.md).
 
 **SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram na comparação offline com CRCs do kernel. Sem instalação. / Four offline matches, uninstalled. [Relatório / Report](docs/smem-cpucp-source-reconstruction.md).
+
+**PCIe PDC, USB e pinctrl.** Três candidatas coincidiram offline com CRCs do kernel. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/pcie-usb-pinctrl-source-reconstruction.md).
