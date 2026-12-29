@@ -14,6 +14,7 @@ import time
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adb", default="adb")
+    parser.add_argument("--mib", type=int, default=64, choices=range(1, 513), metavar="1..512")
     args = parser.parse_args()
 
     def phone(command, timeout=15):
@@ -33,7 +34,7 @@ def main():
     if not host_ip or "dev wlan0" not in phone("ip route get " + host_ip):
         raise SystemExit("No wired LAN endpoint routed through wlan0")
 
-    size = 64 * 1024 * 1024
+    size = args.mib * 1024 * 1024
     results = {}
     for direction in ("download", "upload"):
         with socket.socket() as listener:
@@ -49,14 +50,15 @@ def main():
                     with conn:
                         if peer[0] != str(phone_ip.ip):
                             raise ValueError("Unexpected peer")
-                        conn.settimeout(25)
+                        conn.settimeout(90)
                         count = 0
                         start = time.monotonic()
                         if direction == "download":
                             block = bytes(262144)
                             while count < size:
-                                conn.sendall(block)
-                                count += len(block)
+                                chunk = block[:min(len(block), size - count)]
+                                conn.sendall(chunk)
+                                count += len(chunk)
                             conn.shutdown(socket.SHUT_WR)
                         else:
                             while count < size:
@@ -71,12 +73,12 @@ def main():
             worker = threading.Thread(target=serve, daemon=True)
             worker.start()
             if direction == "download":
-                command = f"nc -w 5 -W 25 {host_ip} {port} </dev/null | wc -c"
+                command = f"nc -w 5 -W 90 {host_ip} {port} </dev/null | wc -c"
             else:
-                command = (f"dd if=/dev/zero bs=65536 count=1024 2>/dev/null | "
-                           f"nc -q 1 -w 5 -W 25 {host_ip} {port} >/dev/null")
+                command = (f"dd if=/dev/zero bs=65536 count={args.mib * 16} 2>/dev/null | "
+                           f"nc -q 1 -w 5 -W 90 {host_ip} {port} >/dev/null")
             start = time.monotonic()
-            output = phone(command, timeout=35)
+            output = phone(command, timeout=105)
             elapsed = time.monotonic() - start
             worker.join(2)
             if worker.is_alive() or result.get("bytes") != size:
