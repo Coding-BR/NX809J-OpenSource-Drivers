@@ -504,3 +504,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **kmparam · correspondência offline / offline match.** [6 CRCs de importação e 11 de exportação coincidem](kmparam-reconstruction.md). 13/13 funções em bytes, layout normalizado coincidente e 1.303 cenários emulados sem divergências observadas. Sem instalação ou teste físico. / No installation or physical test.
 
 **zlog_exception · parcial / partial.** [28 CRCs originais e um de limpeza gerados do kernel](zlog-exception-source-abi.md). A exportação coincide. 4/11 funções coincidem em bytes. Runtime divergente, testes locais sanitizados passaram. Sem instalação. / Runtime differs. Sanitized host tests passed. No installation.
+
+**zte_sensor_sensitivity · parcial / partial.** [19 CRCs originais e o CRC de limpeza foram gerados do kernel](zte-sensor-sensitivity-source-abi.md). 560 cenários emulados dos callbacks sem diferenças observadas. Apenas 1/21 funções coincide em bytes; runtime divergente. Sem instalação. / Runtime differs. No installation.

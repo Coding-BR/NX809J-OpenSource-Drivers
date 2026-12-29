@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Sensor sensitivity · parcial / partial.** [19 CRCs originais gerados do kernel e 560 cenários de callbacks sem diferenças observadas](docs/zte-sensor-sensitivity-source-abi.md). O layout e o ciclo de vida ainda exigem revisão. Sem instalação. / Layout and lifecycle still need review. No installation.
+
 **Watchdog Qualcomm · parcial / partial.** [qcom_soc_wdt e núcleo candidato](docs/qcom-soc-wdt-reconstruction.md) coincidem em 9/9 funções do módulo SoC; o núcleo passou emulação de bite e pet, com layout ainda divergente. / SoC matches 9/9 using candidate core CRCs. Sem instalação.
 
 **Ramdisk reboot · parcial / partial.** [30 CRCs de importação, CRC de exportação e 1.464 casos emulados](docs/zte-ramdisk-reboot-reconstruction.md) coincidem. Layout divergente, sem instalação. / CRCs match; layout differs. No installation.
