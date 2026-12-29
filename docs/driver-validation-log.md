@@ -4,6 +4,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `deferred-free-helper` | 🟠 Offline, 6/6 funções, 17 CRCs de fonte e 1 CRC original / One source CRC mismatch | [Código](../drivers/deferred-free-helper/) · [Fontes](../references/nx809j-deferred-free-helper/sources.json) | [Auditoria](deferred-free-helper-reconstruction.md) |
 | `gh_msgq` | 🟠 Offline, 13/13 funções, 24/24 CRCs importados, 7/7 exportados / Offline match | [Código](../drivers/gh_msgq/) · [Fontes](../references/nx809j-gh-msgq/sources.json) | [Auditoria](gh-msgq-reconstruction.md) |
 | `qcom_ipc_logging` | 🟠 Offline, 31/31 funções, 49/49 CRCs importados, 20/20 exportados / Offline match | [Código](../drivers/qcom_ipc_logging/) · [Fontes](../references/nx809j-sm8850-vendor-providers/sources.json) | [Auditoria](qcom-ipc-logging-reconstruction.md) · [Índice original](stock-boot-provider-index.md) |
 | `pm_debug` | 🟠 Candidato vinculado offline, 37/37 símbolos, 28/28 CRCs de importação, 2/2 de exportação, 18.382 cenários / Linked offline candidate | [Fontes](../references/nx809j-pm-debug/SOURCE.md) · [Código](../drivers/pm_debug/) | [Revisão](pm-debug-review.md) · [Registro](../validation/pm-debug-candidate.json) |

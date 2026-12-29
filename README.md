@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**deferred-free-helper · comparação offline parcial / partial offline comparison.** [6/6 funções e 18/18 CRCs coincidem](docs/deferred-free-helper-reconstruction.md). Um CRC do escalonador usa o valor original por divergência na fonte local. Sem instalação / One scheduler CRC uses the stock value because the local source differs. No installation.
+
 **gh_msgq · comparação offline aprovada / offline match.** [13/13 funções, 24/24 CRCs de importação e 7/7 de exportação](docs/gh-msgq-reconstruction.md). Sem assinatura ou teste no aparelho / Unsigned and untested on the device.
 
 **qcom_ipc_logging · comparação offline aprovada / offline match.** [31/31 funções, 49/49 CRCs de importação e 20/20 de exportação](docs/qcom-ipc-logging-reconstruction.md). Candidata sem assinatura, sem teste no aparelho. / Unsigned and untested on the device.
