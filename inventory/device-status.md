@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:45:44+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 246 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 56 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 247 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 55 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -249,7 +249,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | `qcom_q6v5` | 🔵 Original · ativo / live | — |
 | [qcom_q6v5_pas](../docs/q6v5-pas-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6v5-pas-device-trial.md) |
 | [qcom_ramdump](../docs/qcom-ramdump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-ramdump-device-trial.md) |
-| `qcom_sdei` | 🔵 Original · ativo / live | — |
+| [qcom_sdei](../docs/qcom-sdei-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-sdei-device-trial.md) |
 | [qcom_smd](../docs/qcom-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md) |
 | [qcom_spss](../docs/qcom-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spss-device-trial.md) |
 | [qcom_stats](../docs/qcom-stats-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-stats-device-trial.md) |
