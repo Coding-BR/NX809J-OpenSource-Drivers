@@ -1,14 +1,95 @@
 {
   "device_tested": false,
-  "remaining_exports_verified": false,
-  "scope": "Only the qcom_is_dma_buf_file export is verified. The provider remains partial.",
-  "stock_sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841",
-  "verified_exports": {
+  "export_crc_mismatches": {},
+  "matching_export_crcs": 21,
+  "matching_functions": 81,
+  "mismatching_functions": [],
+  "other_export_names": [
+    "qcom_sg_buf_ops"
+  ],
+  "scope": "Partial provider. Function bytes and direct external branches are compared. Export CRCs alone do not verify data or remaining implementation.",
+  "stock_export_count": 21,
+  "stock_function_count": 81,
+  "verified_function_exports": {
     "qcom_is_dma_buf_file": {
-      "compiled_crc": "0xaa8d9d73",
-      "compiled_function_sha256": "8ef0af4f80c0b0a2c3a718782f43e2a86e49901d7a0ee751bc1b469f58009efa",
-      "stock_crc": "0xaa8d9d73",
-      "stock_function_sha256": "8ef0af4f80c0b0a2c3a718782f43e2a86e49901d7a0ee751bc1b469f58009efa"
+      "crc": "0xaa8d9d73",
+      "function_sha256": "8ef0af4f80c0b0a2c3a718782f43e2a86e49901d7a0ee751bc1b469f58009efa"
+    },
+    "qcom_secure_system_heap_drain": {
+      "crc": "0xfdd3aebc",
+      "function_sha256": "7b80d51e55eb4726d341b6850ac422f89c80c88097a827d00a6c6d5f0c38e25e"
+    },
+    "qcom_secure_system_heap_prefetch": {
+      "crc": "0xfdd3aebc",
+      "function_sha256": "8a47e031603a24581810c76ad408650cc8fb2acd0358b2836004e7a138136b4b"
+    },
+    "qcom_sg_attach": {
+      "crc": "0x03d6052f",
+      "function_sha256": "d69f7b53007df506a371c38fdbdd20c09e3e82e880a126382c516cbb20b4824c"
+    },
+    "qcom_sg_buffer_init": {
+      "crc": "0xfc932632",
+      "function_sha256": "51029127ec9ea183555a97bcbc41f33b228e8e5f1177ba704f879997ca24b502"
+    },
+    "qcom_sg_detach": {
+      "crc": "0x7b758643",
+      "function_sha256": "40541c1b4a72c47000ddd4df12192d4d2f1956d7a244e5f0aa2fad2ef54bf060"
+    },
+    "qcom_sg_dma_buf_begin_cpu_access": {
+      "crc": "0x860cd483",
+      "function_sha256": "9f59052958cb433ff9ade94ca013976414003fdc9baf0c974d9bb7273ec1024e"
+    },
+    "qcom_sg_dma_buf_begin_cpu_access_partial": {
+      "crc": "0x0aa980c1",
+      "function_sha256": "cb049b049f52d1ae01094bccbe6131ad30ee14538a7a5239ad56e9ea8b7739d0"
+    },
+    "qcom_sg_dma_buf_end_cpu_access": {
+      "crc": "0x860cd483",
+      "function_sha256": "9f59052958cb433ff9ade94ca013976414003fdc9baf0c974d9bb7273ec1024e"
+    },
+    "qcom_sg_dma_buf_end_cpu_access_partial": {
+      "crc": "0xc7f8743a",
+      "function_sha256": "d5c626ab00835ba1a37cd5f420cf0167c2458c864d89ad3d2989918e6f65c94d"
+    },
+    "qcom_sg_dmabuf_release": {
+      "crc": "0xc66431b5",
+      "function_sha256": "bd47d1999d72e229ecb73df0e0110136417dfb727847a6d6e9fc40f2dc293a39"
+    },
+    "qcom_sg_lookup_vmperm": {
+      "crc": "0x9c04fbbf",
+      "function_sha256": "4d504413191d721ab5f57995c3a6a90840b1f3bc4f4672a110e8303c2d661a5a"
+    },
+    "qcom_sg_map_dma_buf": {
+      "crc": "0xaf4287a4",
+      "function_sha256": "93478260083e91304a67d60c68ea7969e270029f7da96e8a77edb1db7bf49e18"
+    },
+    "qcom_sg_mmap": {
+      "crc": "0xb3c290d0",
+      "function_sha256": "3931aedb16d506f319d035b26bc077dfe7fb5587794aaf26e62f402fac456e10"
+    },
+    "qcom_sg_release": {
+      "crc": "0xcdb1c41f",
+      "function_sha256": "74e1b450a0db91356248ac11f8d056d389f5e89a35b24f132b4c8b7ca02251dd"
+    },
+    "qcom_sg_unmap_dma_buf": {
+      "crc": "0x0da2c234",
+      "function_sha256": "ed17791825cce42c77863df3697989890e1a800e10cc347e69ba233a14a0b77e"
+    },
+    "qcom_sg_vmap": {
+      "crc": "0xcc06f3c6",
+      "function_sha256": "5f7af4cdd49a1b2a14cbb2fd4b8ee258c85fc3f01e5b9621012380d0c01f508c"
+    },
+    "qcom_sg_vunmap": {
+      "crc": "0xfac6eed3",
+      "function_sha256": "1f6a3388f7da2f7727372ffdc5846d47beb69fd330977ece9d53a815d98ecfc5"
+    },
+    "qcom_store_dma_buf_fops": {
+      "crc": "0x2db3fb24",
+      "function_sha256": "1de9acfc3c260078edba4b975a0e8dd6f78ab6f029ab1425fafb2acd7b3dfa8a"
+    },
+    "qti_smmu_proxy_register_callbacks": {
+      "crc": "0xdb6380e9",
+      "function_sha256": "f84d148b9a51b38edaaafa219307a44a26ea38ea778919e51aa9e34db498c0f5"
     }
   }
 }

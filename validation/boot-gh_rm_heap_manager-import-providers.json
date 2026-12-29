@@ -1,0 +1,125 @@
+{
+  "counts": {
+    "source_built_kernel": 11,
+    "source_built_module_export": 8
+  },
+  "imports": {
+    "__kmalloc_cache_noprof": {
+      "crc": "0x6cc46e45",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__list_add_valid_or_report": {
+      "crc": "0x6fabd45b",
+      "source": "lib/list_debug.c",
+      "state": "source_built_kernel"
+    },
+    "__list_del_entry_valid_or_report": {
+      "crc": "0x802f8919",
+      "source": "lib/list_debug.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "gh_rm_add_heap_memory": {
+      "crc": "0x83aa1bd5",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "gh_rm_heap_query": {
+      "crc": "0x172e1a0b",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "gh_rm_remove_heap_memory": {
+      "crc": "0x83aa1bd5",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "gh_rm_vm_get_hyp_res": {
+      "crc": "0xb0b72cf1",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "ghd_rm_mem_lend": {
+      "crc": "0xa94c6b48",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "ghd_rm_mem_reclaim": {
+      "crc": "0xf745ea32",
+      "provider": "gh_rm_drv",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/gh_rm_drv.json",
+      "state": "source_built_module_export"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kmalloc_caches": {
+      "crc": "0xd6ce5659",
+      "source": "mm/slab_common.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "mem_prot_pool_alloc": {
+      "crc": "0x9975bbef",
+      "provider": "mem-prot",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/mem-prot.json",
+      "state": "source_built_module_export"
+    },
+    "mem_prot_pool_free": {
+      "crc": "0xb5ddfb2e",
+      "provider": "mem-prot",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/mem-prot.json",
+      "state": "source_built_module_export"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "gh_rm_drv": "offline_candidate",
+    "mem-prot": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "c23e890439dbc8349565f95e5e88d88158d9fab11612a007469189d1bc7d9289"
+}

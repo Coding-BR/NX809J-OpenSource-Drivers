@@ -169,19 +169,24 @@ def compare_codetag_lines(stock, candidate, aliases=None):
                 line = struct.unpack_from("<I", item, 4)[0]
                 item[4:8] = b"\0" * 4
                 name = symbol_aliases.get(sym.name, sym.name)
-                if name in result:
-                    raise ValueError("Duplicate allocation tag alias")
-                result[name] = (bytes(item).hex(), line)
+                result.setdefault(name, []).append((bytes(item).hex(), line))
                 covered[start:start + size] = b"\1" * size
             if any(value for i, value in enumerate(data) if not covered[i]):
                 raise ValueError("Unidentified allocation tag bytes")
-            return result
+            return {name: sorted(items) for name, items in result.items()}
     try:
         a, b = tags(stock, {}), tags(candidate, aliases)
-        same = a.keys() == b.keys() and all(a[k][0] == b[k][0] for k in a)
-        return {"match": same, "line_differences": [
-            {"symbol": k, "stock": a[k][1], "candidate": b[k][1]}
-            for k in sorted(a.keys() & b.keys()) if a[k][1] != b[k][1]]}
+        same = a.keys() == b.keys() and all(
+            [item[0] for item in a[k]] == [item[0] for item in b[k]] for k in a)
+        differences = []
+        for name in sorted(a.keys() & b.keys()):
+            for index, (old, new) in enumerate(zip(a[name], b[name])):
+                if old[1] != new[1]:
+                    entry = {"symbol": name, "stock": old[1], "candidate": new[1]}
+                    if len(a[name]) > 1 or len(b[name]) > 1:
+                        entry["occurrence"] = index
+                    differences.append(entry)
+        return {"match": same, "line_differences": differences}
     except ValueError as exc:
         return {"match": False, "reason": str(exc)}
 

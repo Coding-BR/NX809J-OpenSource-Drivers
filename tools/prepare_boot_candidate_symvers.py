@@ -75,6 +75,11 @@ def main():
                 raise SystemExit("Conflicting source CRC: " + name)
             sources[name] = item
     imports = read_versions(a.stock, "--show-modversions")
+    diagnostic = config.get("diagnostic_stock_kernel_imports", {})
+    if diagnostic and config.get("state") not in ("partial_diagnostic", "offline_match_with_partial_provider"):
+        raise SystemExit("Stock kernel CRCs are permitted only for explicit partial diagnostics")
+    if not set(diagnostic) <= set(imports):
+        raise SystemExit("Unknown diagnostic import")
     records, lines = {}, []
     for name, crc in sorted(imports.items()):
         if name in module_sources:
@@ -86,6 +91,16 @@ def main():
                              "provider": provider,
                              "provider_implementation_state": entry["implementation_state"]}
             lines.append("\t".join((crc, name, provider, item["kind"], item["namespace"])))
+            continue
+        if name in diagnostic:
+            entry = diagnostic[name]
+            if (name not in sources or sources[name]["compiled_crc"] != entry["source_crc"]
+                    or crc != entry["stock_crc"] or entry["source_crc"] == crc):
+                raise SystemExit("Diagnostic CRC evidence changed: " + name)
+            records[name] = {"crc": crc, "source": sources[name]["source"],
+                             "source_compiled_crc": sources[name]["compiled_crc"],
+                             "state": "diagnostic_stock_kernel_crc", "reason": entry["reason"]}
+            lines.append("\t".join((crc, name, "vmlinux", "EXPORT_SYMBOL", "")))
             continue
         if name not in sources or sources[name]["compiled_crc"] != crc:
             raise SystemExit("Unverified import: " + name)
@@ -101,7 +116,7 @@ def main():
               "module_provider_states": {name: value["implementation_state"] for name, value in
                                          (providers if dependencies else {}).items()}, "imports": records}
     a.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"Matched {len(records)} source-built CRCs")
+    print(f"Matched {len(records)} imports: {counts}")
 
 
 if __name__ == "__main__":

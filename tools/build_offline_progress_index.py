@@ -22,6 +22,8 @@ def classify(report):
         states = report.get("module_provider_states", {})
         if any(state in ("partial_diagnostic", "offline_match_with_partial_provider") for state in states.values()):
             return "offline_match_with_partial_provider"
+        if counts and set(counts) <= {"source_built_kernel", "source_built_module_export", "diagnostic_stock_kernel_crc"} and "diagnostic_stock_kernel_crc" in counts:
+            return "offline_match_with_stock_provider"
         if counts and set(counts) <= {"source_built_kernel", "source_built_module_export"}:
             return "offline_match_source_crc"
         if counts and set(counts) <= {"source_built_kernel", "stock_provider", "source_probe_and_stock_provider", "source_type_probe_and_stock_provider"}:

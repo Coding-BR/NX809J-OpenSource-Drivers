@@ -1,0 +1,65 @@
+{
+  "module": "deferred-free-helper",
+  "sources": [
+    {
+      "kernel_path": "drivers/dma-buf/heaps/deferred-free-helper.c",
+      "sha256": "c482084eb69a66230b14f4c19c678970bb94ce848c4a862e6a52e801dec936e1",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/deferred-free-helper.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
+      "local_path": "candidates/boot/deferred-free-helper/drivers/dma-buf/heaps/deferred-free-helper.c"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/deferred-free-helper.h",
+      "sha256": "2a153d3f1124c9293bdf6d3e72c98264092b4b47ba854107598672872f6b4d4b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/deferred-free-helper.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/deferred-free-helper/drivers/dma-buf/heaps/deferred-free-helper.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/kthread.c",
+      "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/kthread.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kthread_create_on_node",
+        "kthread_stop"
+      ]
+    },
+    {
+      "kernel_path": "kernel/sched/syscalls.c",
+      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sched_set_normal"
+      ]
+    },
+    {
+      "kernel_path": "mm/shrinker.c",
+      "sha256": "24c72a87eb748cbda1bb8eab127e3fa1d5ec1419d92c4cffcf5db462db6f4172",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/shrinker.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "shrinker_alloc",
+        "shrinker_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/deferred-free-helper/Makefile",
+  "state": "partial_diagnostic",
+  "verified_export_subset": [
+    "deferred_free"
+  ],
+  "verified_function_exports": [
+    "deferred_free"
+  ],
+  "diagnostic_stock_kernel_imports": {
+    "sched_set_normal": {
+      "source_crc": "0x6f137c35",
+      "stock_crc": "0x22433bac",
+      "reason": "Kernel source type version differs from stock; original CRC used for diagnostic comparison only."
+    }
+  }
+}

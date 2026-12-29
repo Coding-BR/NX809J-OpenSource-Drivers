@@ -3,241 +3,316 @@
   "state": "partial_diagnostic",
   "stock_sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841",
   "verified_export_subset": [
-    "qcom_is_dma_buf_file"
+    "qcom_store_dma_buf_fops",
+    "qcom_is_dma_buf_file",
+    "qcom_sg_attach",
+    "qcom_sg_detach",
+    "qcom_sg_map_dma_buf",
+    "qcom_sg_unmap_dma_buf",
+    "qcom_sg_dma_buf_begin_cpu_access",
+    "qcom_sg_dma_buf_end_cpu_access",
+    "qcom_sg_dma_buf_begin_cpu_access_partial",
+    "qcom_sg_dma_buf_end_cpu_access_partial",
+    "qcom_sg_mmap",
+    "qcom_sg_vmap",
+    "qcom_sg_vunmap",
+    "qcom_sg_buffer_init",
+    "qcom_sg_release",
+    "qcom_sg_dmabuf_release",
+    "qcom_sg_lookup_vmperm",
+    "qti_smmu_proxy_register_callbacks",
+    "qcom_secure_system_heap_prefetch",
+    "qcom_secure_system_heap_drain"
+  ],
+  "verified_function_exports": [
+    "qcom_store_dma_buf_fops",
+    "qcom_is_dma_buf_file",
+    "qcom_sg_attach",
+    "qcom_sg_detach",
+    "qcom_sg_map_dma_buf",
+    "qcom_sg_unmap_dma_buf",
+    "qcom_sg_dma_buf_begin_cpu_access",
+    "qcom_sg_dma_buf_end_cpu_access",
+    "qcom_sg_dma_buf_begin_cpu_access_partial",
+    "qcom_sg_dma_buf_end_cpu_access_partial",
+    "qcom_sg_mmap",
+    "qcom_sg_vmap",
+    "qcom_sg_vunmap",
+    "qcom_sg_buffer_init",
+    "qcom_sg_release",
+    "qcom_sg_dmabuf_release",
+    "qcom_sg_lookup_vmperm",
+    "qti_smmu_proxy_register_callbacks",
+    "qcom_secure_system_heap_prefetch",
+    "qcom_secure_system_heap_drain"
   ],
   "sources": [
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_dma_heap.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dma_heap.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dma_heap.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "2338a5cde55a0117cd01141fb93264ba6b747092464d656d35f63b55f6ba97d5"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dma_heap.c",
+      "sha256": "8ae38cf93c4734108ff130f0598041d19abd5f5d4047a6ccdef3d5c86891a986",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dma_heap.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/qcom_tvm_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/qcom_tvm_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom_tvm_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "47cd731dbc0fc1fcde0a33504a7f821852a76a72b0367458f6d8ed6a7915395b"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_dt_parser.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dt_parser.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dt_parser.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "85677fdab82c506a5b167b68f3200809a83bf303b22dcaa9704816024a333ea3"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "c40d6a7c6afd5889b60da0f37abdaed4971f5a4cd487b0aad250802c37a96c36"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/qcom_tvm_heap.h",
+      "sha256": "3684a5b1f76bed157e217bc0068dbf4e743c590067b4b32ad096abf5093e7e04",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_tvm_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_cma_heap.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_cma_heap.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_cma_heap.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "e345a3408de28819c1436e0e7921ea00a938f14da3e7af420510cd5b2568cf47"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_secure_system_heap.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_secure_system_heap.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_secure_system_heap.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "5203f32e357979560f6f97f0d0998eae013624e89b5b200a5b69f82d51909083"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_cma_heap.c",
+      "sha256": "398665235add02eb1c02673086586c1792144906d5b3989b1654a1bff881c88a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_cma_heap.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_carveout_heap.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_carveout_heap.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_carveout_heap.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "a24d0c6040640ca8eea8eff01d0046f1e0f0bad3620eb9465be1dfc50174f642"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_carveout_heap.c",
+      "sha256": "1c43502f1021322c2f42e92b39fe1178edc35aa58f79f8740b3b8b222f7d309a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_carveout_heap.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_dt_parser.c",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dt_parser.c",
+      "sha256": "85677fdab82c506a5b167b68f3200809a83bf303b22dcaa9704816024a333ea3",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dt_parser.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
+      "sha256": "2118dde8f69482ceee9f5bca47286cbd56c247e2364cb1b5028a7076a06a6464",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dynamic_page_pool.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_secure_system_heap.c",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_secure_system_heap.c",
+      "sha256": "4a87e5c4b624586dfea3aedd5ea82400451092bc2f9c0bceb49d8465bf5522ef",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_secure_system_heap.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_sg_ops.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_sg_ops.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "2c89570cac1946ab7dc7139359b7554152bdd7bdbd0ab36d33030aeeb175cc14"
-    },
-    {
-      "kernel_path": "include/linux/qcom_dma_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/qcom_dma_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom_dma_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "ccc6604081fa7c26882b89d7f759821dd643b0529b15e92479a6be4318f803cc"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "sha256": "953989df384858b53868ecc0d4fcc8b514f44c583bcb5f62f45baf9207f683cf",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "0bf760aa5f8cd9bdaa7cac910fb837f88b192cce6fb887de0eaf834373b2a1a0"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.c",
+      "sha256": "0bf760aa5f8cd9bdaa7cac910fb837f88b192cce6fb887de0eaf834373b2a1a0",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/qcom_dma_heap.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/qcom_dma_heap.h",
+      "sha256": "3fa119133d639fb892fbe12d32bc04a1fcd191b438b199f047896e0e1850819b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_dma_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_system_heap.c",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_system_heap.c",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "96e2c72c3c742545a5c8b4b867b441fb01f365bac903bd41d2dab85d067e6308"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_cma_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_cma_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_cma_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "e4d0d5b899c6819354c3b169efbd7da512dcd16fd3a8d3f2a8b99f76d06bad0a"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_system_heap.c",
+      "sha256": "1a36f99ca5f15237bfc0496381c046381e6b954c02edc4af675a70692a4fc6b0",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_system_heap.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "1e50a989eda904410743ab86ea6d8cbd852ece0ef286ee0b5e51359cb9be017d"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
+      "sha256": "1e50a989eda904410743ab86ea6d8cbd852ece0ef286ee0b5e51359cb9be017d",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_cma_heap.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_cma_heap.h",
+      "sha256": "e4d0d5b899c6819354c3b169efbd7da512dcd16fd3a8d3f2a8b99f76d06bad0a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_cma_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "5fe92c9d42af3ce27e1ae65685303417c93ef9a4f2559857d4a53d0a2a2c71ec"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_dt_parser.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dt_parser.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dt_parser.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "c37491f209a0872aae3221e079b79a1f72f336d1f165f10c191f5e5a8fedbf83"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.h",
+      "sha256": "5fe92c9d42af3ce27e1ae65685303417c93ef9a4f2559857d4a53d0a2a2c71ec",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dma_heap_secure_utils.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_system_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_system_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "5e5117e9b98e7f710399b0cff30f2921bf834902fbc87ce264455915f9c212ae"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_system_heap.h",
+      "sha256": "6da5021773bfb47a78869a16284f3e901bd7955943242f4fdfd60602ad028e6e",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_system_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_secure_system_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_secure_system_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_secure_system_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "256a0b6b50285d3a173897022fa8d596de9ff6ee272293abab3f0ac101530a73"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_secure_system_heap.h",
+      "sha256": "aca39e1f95b0995e5b29a68318b4303028b6783cb190b75b2c59b065806c5b0b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_secure_system_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_system_movable_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_system_movable_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_system_movable_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "f2d0596fe28cf0d29936ac2ddbf59ca00df59da2ed30de4d7236cf9891e47c3e"
-    },
-    {
-      "kernel_path": "drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "96370b26ba2bd0a3b5a224812ec04298025789262e8529621ac12c2cbe30a15c"
+      "kernel_path": "drivers/dma-buf/heaps/qcom_dt_parser.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dt_parser.h",
+      "sha256": "c37491f209a0872aae3221e079b79a1f72f336d1f165f10c191f5e5a8fedbf83",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dt_parser.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_sg_ops.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_sg_ops.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "b21ec1a6e24dd7e020488da0a52e55aa531f5fc1dcdabc4170fdf7f22cb57d33"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_sg_ops.h",
+      "sha256": "f3b81fa76bd089a54df4351cd9fe78c58718e41a63187ec9d4f8b90525fc41df",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_sg_ops.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
+      "sha256": "96370b26ba2bd0a3b5a224812ec04298025789262e8529621ac12c2cbe30a15c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dynamic_page_pool.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_movable_heap.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_system_movable_heap.h",
+      "sha256": "f2d0596fe28cf0d29936ac2ddbf59ca00df59da2ed30de4d7236cf9891e47c3e",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_system_movable_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_carveout_heap.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/qcom_carveout_heap.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/qcom_carveout_heap.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "510739774d9df102aff69ed2f98809eea8c5501384231143e47d9094eee6920c"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_carveout_heap.h",
+      "sha256": "82aa7de01572b57e82b9e7ecf2f1908927cb7f75fc587f4caa3ec8073c4579a2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_carveout_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_dma_trace.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/qcom_dma_trace.h",
+      "sha256": "a0709549d5f8d7041a6190f0be8140e726a0c895eb01b19b836381940d092548",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/qcom_dma_trace.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "drivers/dma-buf/heaps/deferred-free-helper.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/drivers/dma-buf/heaps/deferred-free-helper.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/dma-buf/heaps/deferred-free-helper.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "2a153d3f1124c9293bdf6d3e72c98264092b4b47ba854107598672872f6b4d4b"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/deferred-free-helper.h",
+      "sha256": "2a153d3f1124c9293bdf6d3e72c98264092b4b47ba854107598672872f6b4d4b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/deferred-free-helper.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/qcom_dma_heap_dt_constants.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/qcom_dma_heap_dt_constants.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom_dma_heap_dt_constants.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "bb1fde04b48528b0b67220773e72f8c7ab5a823b99ce3ec5fd832477c6b8eb68"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/qcom_dma_heap_dt_constants.h",
+      "sha256": "6c52de923ea87f08405f53edd1dd68057df9152c8f38e6c35d0f7572616e7221",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_dma_heap_dt_constants.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/mem-buf.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/mem-buf.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/mem-buf.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "d4ca6730c3942342bc43d6d4cacabcf2e667ce92fc5855f26b9e97735028fe4a"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/mem-buf.h",
+      "sha256": "d4ca6730c3942342bc43d6d4cacabcf2e667ce92fc5855f26b9e97735028fe4a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/mem-buf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/msm_dma_iommu_mapping.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/msm_dma_iommu_mapping.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/msm_dma_iommu_mapping.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "3df550d1305f1be25cdfa9db116cc2b65906929738b1f6240c2459febe235055"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/msm_dma_iommu_mapping.h",
+      "sha256": "3df550d1305f1be25cdfa9db116cc2b65906929738b1f6240c2459febe235055",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/msm_dma_iommu_mapping.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/mem-buf-exporter.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/mem-buf-exporter.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/mem-buf-exporter.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "f944d7852a9ca0659145fe0fbcfea3a0ff36785309ffb413d42c27b876c33cbc"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/mem-buf-exporter.h",
+      "sha256": "5723941378a9b4aca7cc4eb2ee163be6653d251464394703c6b289baa213fb2d",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/mem-buf-exporter.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/qcom-dma-mapping.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/qcom-dma-mapping.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom-dma-mapping.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "eaae785aa9c32aa6e6031e33b500635baa1ca1291c5f2b89e91ab3e0ab3dd971"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/qcom-dma-mapping.h",
+      "sha256": "eaae785aa9c32aa6e6031e33b500635baa1ca1291c5f2b89e91ab3e0ab3dd971",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom-dma-mapping.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/gunyah/gh_rm_drv.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/gunyah/gh_rm_drv.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/gunyah/gh_rm_drv.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "8d05783370d67992f1ab9c0d6e982853a6238238199b38daf35861ea887f63e6"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/gunyah/gh_rm_drv.h",
+      "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_rm_drv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/qti-smmu-proxy-callbacks.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/qti-smmu-proxy-callbacks.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qti-smmu-proxy-callbacks.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "2d7acb1bcac28626247213f0df66b2ce5d43e4806d0a34270d5aa28fc920f37a"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/qti-smmu-proxy-callbacks.h",
+      "sha256": "2d7acb1bcac28626247213f0df66b2ce5d43e4806d0a34270d5aa28fc920f37a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-smmu-proxy-callbacks.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/linux/gunyah/gh_common.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/gunyah/gh_common.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/gunyah/gh_common.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "9c2f5dffa3d4394ba3f42d47431be03bdf47ec0bfe0be7bd080d7183ca77dbae"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/linux/gunyah/gh_common.h",
+      "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/soc/qcom/secure_buffer.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/soc/qcom/secure_buffer.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/soc/qcom/secure_buffer.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "7ba9f7b4d209c3fb65d02b563d7cdc39c4f2c3ac7ead0f383d7f8e1f39781e11"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/soc/qcom/secure_buffer.h",
+      "sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/secure_buffer.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
       "kernel_path": "include/uapi/linux/mem-buf.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/uapi/linux/mem-buf.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/uapi/linux/mem-buf.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580"
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/include/uapi/linux/mem-buf.h",
+      "sha256": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/uapi/linux/mem-buf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     },
     {
-      "kernel_path": "include/linux/soc/qcom/sc_tcm.h",
-      "local_path": "candidates/partial/qcom_dma_heaps/include/linux/soc/qcom/sc_tcm.h",
-      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/soc/qcom/sc_tcm.h",
-      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
-      "sha256": "21bb081570ee80840ecc07e7384b77c69472606fffcb21c0380c07239c6695b1"
+      "kernel_path": "drivers/dma-buf/heaps/../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+      "local_path": "candidates/partial/qcom_dma_heaps_oneplus/drivers/dma-buf/heaps/../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+      "sha256": "2572db96a97ef542b92fe84c78e3094f48c3c1ef5b1fcab6b46872d7cd993109",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/dma-buf/heaps/../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
     }
   ],
-  "makefile": "candidates/partial/qcom_dma_heaps/Makefile",
-  "notes": "Only the named export is verified. Other functions and exports differ from stock."
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "before": "#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n#include \"aizerofs/aizerofs_shrink.h\"\n#include \"../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h\"\n#endif\n\n#include \"qcom_sg_ops.h\"\n#include \"qcom_dma_trace.h\"\n#include \"../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h\"\n\n\n",
+      "after": "#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n#include \"aizerofs/aizerofs_shrink.h\"\n#endif\n\n#include \"qcom_sg_ops.h\"\n\n\n"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "before": "\tstruct qcom_sg_buffer *buffer = dmabuf->priv;\n\n\ttrace_qcom_dma_free(buffer->len, dmabuf->__kabi_reserved2,\n\t\t\t    dmabuf->exp_name ? : \"NULL\");\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n\tif (handle_dbuf_cache_release(dmabuf))\n",
+      "after": "\tstruct qcom_sg_buffer *buffer = dmabuf->priv;\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n\tif (handle_dbuf_cache_release(dmabuf))\n"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c",
+      "before": "//add  for dma debug\n#define CREATE_TRACE_POINTS\n#include \"qcom_dma_trace.h\"\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n",
+      "after": "//add  for dma debug\n#define CREATE_TRACE_POINTS\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c",
+      "before": "\t\tspin_unlock_irqrestore(&pools[i]->lock, flags);\n\n\t\tmemalloc_boost_save();\n\t\tif (!page && movable)\n\t\t\tpage = qcom_movable_heap_alloc_pages(pools[i]);\n\t\tif (!page)\n\t\t\tpage = alloc_pages(pools[i]->gfp_mask, pools[i]->order);\n\t\tmemalloc_boost_restore();\n\t\tif (!page)\n\t\t\tcontinue;\n",
+      "after": "\t\tspin_unlock_irqrestore(&pools[i]->lock, flags);\n\n\t\tif (!page && movable)\n\t\t\tpage = qcom_movable_heap_alloc_pages(pools[i]);\n\t\tif (!page)\n\t\t\tpage = alloc_pages(pools[i]->gfp_mask, pools[i]->order);\n\t\tif (!page)\n\t\t\tcontinue;\n"
+    },
+    {
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c",
+      "before": "\tdbuf_cache_init_dbuf(dbuf_cache, dmabuf);\n#endif\n\t//add  for dma debug\n\t/*\n\t* use android_kabi_reserved2 as inode no. but it has potential risk if\n\t* google uses it.\n\t*/\n\tdmabuf->__kabi_reserved2 = file_inode(dmabuf->file)->i_ino;\n\ttrace_qcom_dma_alloc(len, dmabuf->__kabi_reserved2,\n\t\t\t\t\texp_info.exp_name ?: \"NULL\");\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n\tatomic64_add(dmabuf->size, &qcom_system_heap_total);\n",
+      "after": "\tdbuf_cache_init_dbuf(dbuf_cache, dmabuf);\n#endif\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n\tatomic64_add(dmabuf->size, &qcom_system_heap_total);\n"
+    }
+  ],
+  "makefile": "candidates/partial/qcom_dma_heaps_oneplus/Makefile",
+  "notes": "The diagnostic build matches all compared runtime sections and relocation identities after normalizing allocation-tag line numbers. All 21 export CRCs match. Only 20 function exports are verified here. Import CRCs in the diagnostic probe are placeholders. Recorded build-time changes omit vendor tracing, allocation-boost helpers and inode debug instrumentation."
 }

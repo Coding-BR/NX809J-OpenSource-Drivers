@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Quatro candidatas com CRCs de fonte e duas comparações parciais. Sem instalação ou teste no aparelho nesta rodada. / Four source-CRC candidates and two partial comparisons. No device installation or testing in this round.
+
 **Reconstrução offline / Offline reconstruction.** [Índice dos 416 módulos](inventory/offline-progress.csv) · [Gunyah e SCM](docs/gunyah-source-batch.md) · [Minidump e dependentes](docs/minidump-source-batch.md) · [Auditoria Kbuild](docs/kbuild-crc-audit.md). A reconstrução completa permanece pendente. Nesta rodada não houve instalação ou teste no aparelho. / Full reconstruction remains pending. No device installation or testing in this round.
 
 

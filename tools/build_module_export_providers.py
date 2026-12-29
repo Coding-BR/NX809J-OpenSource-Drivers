@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -104,9 +105,28 @@ def main():
             symvers = {k: symvers[k] for k in subset}
         elif not actual or actual != expected:
             raise SystemExit("Provider export CRC mismatch: " + name)
+        function_exports = m.get("verified_function_exports", [])
+        function_hashes = {}
+        if function_exports:
+            if subset is None or not set(function_exports) <= set(subset):
+                raise SystemExit("Invalid function export declaration: " + name)
+            comparison = subprocess.check_output([
+                os.environ.get("TEST_PYTHON", "python3"),
+                str(root / "tools/compare_ledtrig_functions.py"),
+                "--stock", str(stock), "--candidate", str(dest / (name + ".o"))
+            ], text=True)
+            functions = json.loads(comparison)
+            for symbol in function_exports:
+                item = functions.get(symbol, {})
+                original, compiled = item.get("stock"), item.get("candidate")
+                if not original or not compiled or original["raw_sha256"] != compiled["raw_sha256"] or not item["direct_external_branches_match"]:
+                    raise SystemExit("Partial provider function mismatch: " + symbol)
+                function_hashes[symbol] = compiled["raw_sha256"]
         result[name] = {"manifest": manifest_path, "stock_sha256": expected_hash,
                         "implementation_state": m.get("state", "offline_candidate"),
                         "exports": symvers}
+        if function_hashes:
+            result[name]["verified_function_sha256"] = function_hashes
     a.report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 

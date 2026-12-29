@@ -2,7 +2,7 @@
 
 A ferramenta de reconstrução agora lê os registros `#SYMVER` produzidos pelo Kbuild para cada objeto. A execução isolada de `gendwarfksyms` com um subconjunto de símbolos pode alterar a expansão dos tipos e gerar CRCs diferentes.
 
-A [auditoria](../validation/kbuild-crc-audit.json) conferiu 101 relatórios e 232 objetos, sem divergências nos CRCs de kernel registrados como provenientes de fonte. O resultado cobre os relatórios presentes nessa rodada. A auditoria não verifica a implementação de módulos fornecedores nem a execução no aparelho.
+A [auditoria](../validation/kbuild-crc-audit.json) conferiu 107 relatórios e 236 objetos, sem divergências nos CRCs de kernel registrados como provenientes de fonte. O resultado cobre os relatórios presentes nessa rodada. A auditoria não verifica a implementação de módulos fornecedores nem a execução no aparelho.
 
 Para repetir, use a árvore de kernel e a configuração preparadas para a compilação offline. Gere a lista com `python3 tools/audit_kbuild_import_crcs.py --validation validation --targets /caminho/targets.txt`. Compile os objetos listados com Kbuild, `KBUILD_GENDWARFKSYMS_STABLE=1` e `KBUILD_SYMTYPES=1`. Depois execute `python3 tools/audit_kbuild_import_crcs.py --validation validation --kernel-out /caminho/kernel-out --output /caminho/audit.json`. A ferramenta retorna erro se faltar um CRC ou houver divergência.
 
@@ -22,4 +22,4 @@ As sete passaram também na comparação de seções normalizadas. As variantes 
 
 ## English
 
-The build uses the complete Kbuild export version records. The audit found no mismatches across 101 reports and 232 kernel objects. Seven new candidates matched function bytes, normalized runtime sections and import CRCs offline. The two UFS variants depend on source-built `phy-qcom-ufs` exports. No device installation or testing occurred.
+The build uses the complete Kbuild export version records. The audit found no mismatches across 107 reports and 236 kernel objects. Seven new candidates matched function bytes, normalized runtime sections and import CRCs offline. The two UFS variants depend on source-built `phy-qcom-ufs` exports. No device installation or testing occurred.

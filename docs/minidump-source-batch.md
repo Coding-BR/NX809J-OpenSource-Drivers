@@ -4,7 +4,7 @@ O [minidump](../references/nx809j-boot-candidates/minidump.json) coincidiu em 77
 
 A configuração remove `CONFIG_MINIDUMP_ALL_TASK_INFO` e ordena os objetos conforme a comparação com o original. A substituição registrada no manifesto reproduz a busca de `qcom,ramoops` e de sua região de memória. A fonte original de referência permanece intacta.
 
-Os 120 CRCs de kernel foram obtidos de objetos Kbuild. Os quatro restantes vêm de exportações de módulos compilados. Para `qcom_dma_heaps`, apenas `qcom_is_dma_buf_file` foi admitido como exportação verificada. Seus bytes e CRC coincidem com o original, conforme o [registro](../validation/qcom-dma-heaps-partial-export.json). O provedor completo ainda diverge em funções e exportações. A lista permitida está no [manifesto parcial](../references/nx809j-partial-candidates/qcom_dma_heaps.json).
+Os 120 CRCs de kernel foram obtidos de objetos Kbuild. Os quatro restantes vêm de exportações de módulos compilados. Para `qcom_dma_heaps`, o [manifesto parcial](../references/nx809j-partial-candidates/qcom_dma_heaps.json) agora permite 20 exportações de função verificadas por bytes, relocações externas e CRC. O [registro](../validation/qcom-dma-heaps-partial-export.json) conserva a verificação. A [comparação ampliada](memory-source-batch.md) ainda depende de CRC de diagnóstico e de um provedor parcial.
 
 | Dependente | Funções | CRCs importados | CRCs exportados |
 |---|---:|---:|---:|
@@ -18,4 +18,4 @@ Para reproduzir, configure o ambiente descrito em [auditoria Kbuild](kbuild-crc-
 
 ## English
 
-The minidump candidate matches the listed functions, CRCs and normalized sections offline. Only one export from the partial `qcom_dma_heaps` provider is verified. Three direct dependents were rebuilt with the new minidump exports. All remain unsigned and untested on hardware in this round.
+The minidump candidate matches the listed functions, CRCs and normalized sections offline. Twenty function exports from the partial `qcom_dma_heaps` provider are verified. Three direct dependents were rebuilt with the new minidump exports. All remain unsigned and untested on hardware in this round.
