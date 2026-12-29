@@ -70,6 +70,11 @@ def main():
                        "--kernel-source", str(kernel), "--kernel-out", str(build),
                        "--stock", str(a.provider_directory.resolve() / (name + ".ko")),
                        "--test-python", str(a.test_python), "--output", str(provider)]
+            if spec.get("provider_stock"):
+                nested = spec["provider_stock"]
+                if not re.fullmatch(r"[a-z0-9_]+", nested):
+                    raise SystemExit("Invalid nested provider")
+                command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
             with (out / ("provider-" + name + ".log")).open("w") as stream:
                 subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
             build = provider / "kernel-out"
@@ -96,6 +101,9 @@ def main():
     else:
         build = out / "kernel-out"
         shutil.copytree(a.kernel_out, build, symlinks=True)
+    # Nested providers own the build tree. Expose a stable path to callers.
+    if build != out / "kernel-out":
+        (out / "kernel-out").symlink_to(build.relative_to(out), target_is_directory=True)
     make = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
             "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
             "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES="]

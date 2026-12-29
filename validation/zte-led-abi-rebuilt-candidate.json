@@ -1,0 +1,57 @@
+{
+  "additional_exports": {},
+  "additional_imports": [
+    "__put_task_struct",
+    "alt_cb_patch_nops",
+    "cancel_work_sync",
+    "hrtimer_cancel",
+    "kthread_should_stop",
+    "kthread_stop",
+    "param_ops_bool",
+    "refcount_warn_saturate",
+    "scnprintf"
+  ],
+  "candidate_sha256": "ee23d62988f050ecf67ecd6653dd3984e907b7ef83a1fd3060b7e071ec6c0e0f",
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 63,
+  "generated_exports": {},
+  "kernel_source_imports": 58,
+  "matching_export_count": 0,
+  "matching_raw_functions": 12,
+  "normalized_runtime_match": false,
+  "omitted_stock_imports": [
+    "request_firmware_nowait"
+  ],
+  "scope": "Kernel and ZLOG provider CRCs are source generated and match stock. Firmware loading remains synchronous. Runtime and device behavior remain unverified.",
+  "source_provider_imports": {
+    "zlog_client_notify": {
+      "crc": "0xd8fcc09c",
+      "owner": "zlog_common"
+    },
+    "zlog_client_record": {
+      "crc": "0x6935e881",
+      "owner": "zlog_common"
+    },
+    "zlog_register_client": {
+      "crc": "0x4da5b954",
+      "owner": "zlog_common"
+    },
+    "zlog_unregister_client": {
+      "crc": "0x5256c993",
+      "owner": "zlog_common"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "zlog_common",
+      "provider_stock": "zlog_exception",
+      "reference": "nx809j-zlog-common-abi-rebuilt"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_import_count": 62,
+  "stock_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668",
+  "unused_validated_provider_exports": []
+}

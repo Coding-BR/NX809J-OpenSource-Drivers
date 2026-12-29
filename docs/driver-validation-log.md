@@ -526,3 +526,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](zte-charger-policy-protected-source-abi.md). Os dois provedores foram compilados das fontes. Testes locais passaram, runtime divergente. Sem instalação nesta revisão. / Both providers built from source. Host tests passed, runtime differs. No installation in this review.
 
 **msm_show_resume_irq · parcial / partial.** [41 CRCs originais e seis adicionais gerados do kernel](msm-show-resume-source-abi.md). 906 cenários emulados e 12 de ciclo de vida passaram. Runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zlog_common · ABI reconstruída / rebuilt ABI.** [5/5 CRCs e KCFI coincidem](zlog-common-abi-rebuilt.md) sem sobrescrever metadados. Fonte pública NX769J registrada. Testes locais e auditoria de sete consumidores passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
+**zte_led · parcial / partial.** [61/62 CRCs originais coincidem](zte-led-abi-rebuilt.md) com o provedor ZLOG reconstruído. Testes de host passaram. Firmware síncrono, runtime divergente e sem instalação. / Host tests passed. Synchronous firmware, different runtime and no installation.
