@@ -492,3 +492,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Fontes ZTE em investigação / ZTE source leads.** Cinco ensaios apresentaram diferenças de layout e permanecem diagnósticos. [Resultados e fontes / Results and sources](zte-source-leads.md). Sem instalação.
 
 **Qualcomm em investigação / Qualcomm review.** [ICE, IOMMU e clocks RPMh](qualcomm-source-review.md) permanecem divergentes nos ensaios offline. Sem instalação.
+
+**zte_ramdisk_reboot · parcial / partial.** [30 CRCs de importação gerados pelo Kbuild e 1.464 casos emulados](zte-ramdisk-reboot-reconstruction.md). Oito de 13 funções coincidem em bytes. CRC exportado e layout divergem. Sem instalação ou teste físico. / Export CRC and layout differ. No installation or hardware test.

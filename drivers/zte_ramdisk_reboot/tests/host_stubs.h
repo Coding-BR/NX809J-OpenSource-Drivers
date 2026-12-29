@@ -12,6 +12,7 @@
 #include <sys/types.h>
 
 #define __iomem
+#define __section(name) __attribute__((section(name)))
 #define __used __attribute__((used))
 #define noinline __attribute__((noinline))
 #define GFP_KERNEL 0x0dc0u
@@ -105,6 +106,7 @@ void fake_log(const char *format, ...);
 #define pr_err(format, ...) fake_log(format, ##__VA_ARGS__)
 #define pr_info(format, ...) fake_log(format, ##__VA_ARGS__)
 
+#define EXPORT_SYMBOL(symbol)
 #define EXPORT_SYMBOL_GPL(symbol)
 #define MODULE_DEVICE_TABLE(type, table)
 #define module_platform_driver(driver) \
