@@ -2,6 +2,60 @@
 
 ## Português
 
+## Estado atual · 29 de dezembro de 2026
+
+A candidata local de `mac80211` passou a coincidir em **142/142 CRCs de exportação**, incluindo `ieee802_11_parse_elems_full = 0x8be0daf5`. Dos 318 imports originais, 316 coincidem. Dois deixaram de ser usados após manter a correção upstream de bloqueio. A candidata usa `wiphy_delayed_work_pending`, cujo CRC `0x13addbcd` foi conferido no `cfg80211` original.
+
+| Verificação | Resultado |
+|---|---|
+| Exportações `mac80211` | 142/142 |
+| Importações originais coincidentes | 316/318 |
+| Importação adicional | 1/1 conferida no provedor original |
+| BTF de módulo | Gerado com BTF do aparelho e interpretado no computador |
+| Funcionamento no aparelho | Ainda não testado |
+
+A diferença do CRC veio dos campos `ml_epcs` e `ml_epcs_len` introduzidos pelo [commit público de suporte EPCS](https://github.com/aosp-mirror/kernel_common/commit/8ae5106e5df84c4d79aa2e2bfd9f935202e14a6d). A estrutura anterior, na [revisão 9dedafd86e4d](https://github.com/aosp-mirror/kernel_common/commit/9dedafd86e4dec2b8c299b4f68db1bb994c0ea0d), gerou o CRC original em compilação. O [ajuste local](../references/nx809j-wireless-stack/pre-epcs-abi.patch) remove essa extensão e mantém as correções posteriores de herança de elementos e de bloqueio. Assim, a candidata deixa de oferecer o processamento EPCS acrescentado naquele commit.
+
+A configuração Minstrel foi desativada porque o módulo original não contém o parâmetro `minstrel_vht_only` nem suas funções. O controle de taxa fornecido pelo driver de hardware ainda precisa de ensaio. As comparações de código e dados apresentam diferenças. O vermagic também difere no primeiro campo. A compilação não prova equivalência integral ou funcionamento no aparelho.
+
+### Evidências e reprodução da candidata atual
+
+- [Auditoria de CRCs e BTF](../validation/mac80211-target-abi.json)
+- [Compilação local](../tools/build_mac80211_target_abi.sh) e [auditoria](../tools/audit_mac80211_target_abi.py)
+- [Geração de BTF com a base do aparelho](../tools/add_module_btf_from_device.sh)
+- [Fontes públicas e hashes](../references/nx809j-wireless-stack/target-abi-sources.json)
+
+O script de compilação exige a árvore preparada e a tabela de provedores da [revisão da pilha](#reprodução). A base BTF deve ser capturada do kernel em execução e ter seu hash conferido. Foi usado BTF dividido sem `.BTF.base`, pois a base do aparelho contém tipos de mesmo nome e tamanho que tornaram ambígua a resolução da base compactada no computador. O arquivo BTF foi interpretado pelo bpftool e passou pelo resolve_btfids local. A aceitação pelo kernel do aparelho permanece sem teste.
+
+~~~sh
+bash tools/build_mac80211_target_abi.sh \
+  "$KERNEL_SOURCE" "$PREPARED_KERNEL_OUT" "$CLANG_BIN" \
+  "$MAC_PROVIDER_SYMVERS" "$NEW_OUTPUT_DIR"
+
+python3 tools/audit_mac80211_target_abi.py \
+  --stock "$STOCK_MAC_KO" --candidate "$CANDIDATE_KO" \
+  --cfg-provider "$STOCK_CFG_KO"
+~~~
+
+Para reproduzir o BTF, capture a base com leitura pelo ADB e confira o hash. O comando abaixo grava o arquivo somente no computador. Use um caminho novo em `DEVICE_BTF`.
+
+~~~sh
+adb exec-out 'su -c "cat /sys/kernel/btf/vmlinux"' > "$DEVICE_BTF"
+sha256sum "$DEVICE_BTF"
+bash tools/add_module_btf_from_device.sh \
+  "$CANDIDATE_KO" "$DEVICE_BTF" "$EXPECTED_BTF_SHA256" \
+  "$RESOLVE_BTFIDS" "$NEW_BTF_KO"
+python3 tools/audit_mac80211_target_abi.py \
+  --stock "$STOCK_MAC_KO" --candidate "$NEW_BTF_KO" \
+  --cfg-provider "$STOCK_CFG_KO" --btf-base "$DEVICE_BTF"
+~~~
+
+A candidata auditada permaneceu sem assinatura. A política de assinatura e proteção de módulos do kernel precisa ser verificada antes de qualquer ensaio. O BTF foi adicionado antes de qualquer eventual assinatura.
+
+Nenhum módulo foi instalado ou carregado nesta etapa. Uma eventual instalação exige autorização específica e plano de restauração.
+
+## Histórico da revisão
+
 A opção `CONFIG_DEBUG_INFO_BTF_MODULES` alterava a definição de `struct module` usada no cálculo dos CRCs. A compilação anterior a desativava. Com a opção habilitada, a candidata `cfg80211` passou de 38/161 para 161/161 CRCs de exportação coincidentes. Um teste isolado manteve a proteção por assinatura desativada e confirmou os mesmos 161/161. A comparação usa CRCs gerados pela compilação, sem substituir valores nas exportações.
 
 | Verificação | cfg80211 | mac80211 |
@@ -51,6 +105,12 @@ Na preparação de símbolos, excluir o provedor que se pretende usar remove seu
 Investigar a origem da diferença de `ieee802_11_parse_elems_full` e confirmar o comportamento de bloqueio no gerenciamento de colisão de cor. Recompilar os consumidores com os provedores corrigidos e comparar código e dados antes de planejar qualquer ensaio no telefone. Uma instalação exige autorização específica e plano de restauração.
 
 ## English
+
+The current offline candidate matches 142/142 export CRCs, including the parser CRC `0x8be0daf5`. It matches 316/318 stock imports. The two omitted imports are replaced by the upstream wiphy work approach, which uses one additional symbol verified against the stock cfg80211 provider. The local ABI patch removes the EPCS extension and retains the later inheritance and locking fixes. Minstrel is disabled to match the stock module configuration.
+
+Split BTF was generated against the device's exact kernel BTF and parsed on the host. Code and data differences remain, as does a vermagic difference. Device loading and behavior remain untested. No module was installed or loaded. See the current Portuguese section for reproduction and evidence.
+
+### Earlier review
 
 Enabling `CONFIG_DEBUG_INFO_BTF_MODULES` restored the `struct module` layout used for version calculation. The locally generated cfg80211 exports now match 161/161 stock CRCs. An isolated test confirmed the result with module signature protection disabled. The mac80211 candidate matches 316/318 imports and 141/142 exports. Its remaining export mismatch is `ieee802_11_parse_elems_full`.
 
