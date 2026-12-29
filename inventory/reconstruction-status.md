@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:11:45+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:13:29+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 228 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 229 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 26 |
+| 🟠 ABI pendente / ABI review | 25 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -253,7 +253,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `sdca_registers_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `simple_amp_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `slc_mpam.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `slc_perfmon.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/slc-perfmon-candidate.json) |
+| `slc_perfmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `slim-qcom-ngd-ctrl.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `slimbus.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `smartpa_stat_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
