@@ -6,13 +6,16 @@
 
 ## Painel do projeto
 
+**Reconstrução offline / Offline reconstruction.** [Índice dos 416 módulos](inventory/offline-progress.csv) · [Gunyah e SCM](docs/gunyah-source-batch.md) · [Minidump e dependentes](docs/minidump-source-batch.md) · [Auditoria Kbuild](docs/kbuild-crc-audit.md). A reconstrução completa permanece pendente. Nesta rodada não houve instalação ou teste no aparelho. / Full reconstruction remains pending. No device installation or testing in this round.
+
+
 **Sete candidatas de vendor_dlkm / Seven vendor candidates.** [Resultados, dependências e fontes](docs/vendor-mixed-provider-batch.md). Sem instalação / No installation.
 
 **Oito candidatas de sistema e energia / Eight system and power candidates.** [Comparações offline e fontes](docs/boot-small-source-batch.md). Sem instalação / No installation.
 
 **IPC, AOSS e energia / IPC, AOSS and power.** [Cinco candidatas com dependências parciais e diagnóstico de stats](docs/qualcomm-partial-providers.md). Sem instalação / No installation.
 
-**Qualcomm · Comparação offline com dependências parciais / Offline comparison with partial providers.** [Quatro candidatas e duas investigações de provedores](docs/qualcomm-partial-providers.md). SCM e regmap permanecem parciais. Nada foi instalado / No installation.
+**Qualcomm · Comparação offline com dependências parciais / Offline comparison with partial providers.** [Quatro candidatas e duas investigações de provedores](docs/qualcomm-partial-providers.md). Os resultados posteriores de SCM e regmap estão no painel de reconstrução offline. Nada foi instalado / No installation.
 
 **Socinfo.** [67/67 funções e 31/31 CRCs de importação](references/nx809j-boot-candidates/socinfo.json) coincidem offline. Sem instalação / No installation.
 
