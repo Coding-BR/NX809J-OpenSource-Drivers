@@ -514,3 +514,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_imem_info · parcial / partial.** [12 CRCs originais e dois adicionais gerados do kernel](zte-imem-info-source-abi.md). A exportação coincide. 33 cenários de leitura emulados sem diferenças observadas; 2/8 funções coincidem em bytes. Runtime divergente. Sem instalação. / Runtime differs. No installation.
 
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
+
+**zte_power_supply · parcial / partial.** [66 CRCs originais e um adicional gerados do kernel](zte-power-supply-source-abi.md). 28/47 funções e 7/28 exportações coincidem. Corrigidas a alocação da lista de fontes, referências de nós e a limpeza após falha. Testes locais sanitizados passaram. Sem instalação. / No installation.

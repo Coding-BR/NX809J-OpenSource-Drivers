@@ -67,23 +67,93 @@ void *host_kzalloc(size_t size, gfp_t flags)
 	return calloc(1, size);
 }
 
-void *host_devm_kmalloc(struct device *dev, size_t size, gfp_t flags)
+/* Model device-managed allocations and their release callbacks. */
+struct host_resource {
+	struct host_resource *next;
+	struct device *owner;
+	void (*release)(struct device *, void *);
+	max_align_t alignment;
+	unsigned char data[];
+};
+
+static struct host_resource *host_resources;
+
+static struct host_resource *resource_header(void *data)
 {
-	(void)dev;
-	(void)flags;
+	return (struct host_resource *)((char *)data - offsetof(struct host_resource, data));
+}
+
+static void *resource_alloc(size_t size, void (*release)(struct device *, void *))
+{
+	struct host_resource *resource;
+
 	if (host.fail_devm_alloc)
 		return NULL;
-	host.devm_allocs++;
-	return calloc(1, size);
+	resource = calloc(1, sizeof(*resource) + size);
+	if (!resource)
+		return NULL;
+	resource->release = release;
+	return resource->data;
+}
+
+static void resource_add(struct device *dev, void *data)
+{
+	struct host_resource *resource = resource_header(data);
+
+	resource->owner = dev;
+	resource->next = host_resources;
+	host_resources = resource;
+}
+
+static void release_device_resources(struct device *dev)
+{
+	struct host_resource **link, *resource;
+
+	for (;;) {
+		for (link = &host_resources; *link && (*link)->owner != dev;
+		     link = &(*link)->next)
+			;
+		resource = *link;
+		if (!resource)
+			return;
+		*link = resource->next;
+		if (resource->release)
+			resource->release(dev, resource->data);
+		else
+			host.devm_frees++;
+		free(resource);
+	}
+}
+
+void *host_devm_kmalloc(struct device *dev, size_t size, gfp_t flags)
+{
+	void *data;
+
+	(void)flags;
+	data = resource_alloc(size, NULL);
+	if (data) {
+		host.devm_allocs++;
+		resource_add(dev, data);
+	}
+	return data;
 }
 
 void host_devm_kfree(struct device *dev, const void *pointer)
 {
-	(void)dev;
-	if (pointer) {
-		host.devm_frees++;
-		free((void *)pointer);
+	struct host_resource **link, *resource;
+
+	if (!pointer)
+		return;
+	for (link = &host_resources; *link; link = &(*link)->next) {
+		resource = *link;
+		if (resource->data == pointer && resource->owner == dev) {
+			*link = resource->next;
+			host.devm_frees++;
+			free(resource);
+			return;
+		}
 	}
+	CHECK(false);
 }
 
 char *host_kasprintf(gfp_t flags, const char *format, ...)
@@ -159,9 +229,10 @@ int device_add(struct device *dev)
 	return 0;
 }
 
-void device_unregister(struct device *dev)
+void device_del(struct device *dev)
 {
 	int i;
+
 	for (i = 0; i < dev->class->device_count; i++) {
 		if (dev->class->devices[i] == dev) {
 			memmove(&dev->class->devices[i], &dev->class->devices[i + 1],
@@ -171,11 +242,14 @@ void device_unregister(struct device *dev)
 		}
 	}
 	dev->added = false;
+	release_device_resources(dev);
+}
+
+void device_unregister(struct device *dev)
+{
 	host.device_unregisters++;
-	if (dev->type && dev->type->release) {
-		host.device_releases++;
-		dev->type->release(dev);
-	}
+	device_del(dev);
+	put_device(dev);
 }
 
 struct device *get_device(struct device *dev)
@@ -186,9 +260,12 @@ struct device *get_device(struct device *dev)
 
 void put_device(struct device *dev)
 {
-	if (dev->added)
+	if (dev->added) {
 		host.borrowed_puts++;
-	if (!dev->added && dev->type && dev->type->release) {
+		return;
+	}
+	release_device_resources(dev);
+	if (dev->type && dev->type->release) {
 		host.device_releases++;
 		dev->type->release(dev);
 	}
@@ -343,21 +420,19 @@ const __be32 *host_of_get_property(struct device_node *node, const char *propert
 void *host_devres_alloc(void (*release)(struct device *, void *), size_t size,
 			gfp_t flags)
 {
-	(void)release;
 	(void)flags;
-	return calloc(1, size);
+	return resource_alloc(size, release);
 }
 
 void devres_add(struct device *dev, void *resource)
 {
-	(void)dev;
-	(void)resource;
 	host.devres_adds++;
+	resource_add(dev, resource);
 }
 
 void devres_free(void *resource)
 {
-	free(resource);
+	free(resource_header(resource));
 }
 
 int sysfs_create_link(struct kobject *source, struct kobject *target, const char *name)
@@ -690,6 +765,52 @@ static void test_register_lookup_change_and_unregister(void)
 	zte_power_supply_exit();
 }
 
+static void test_multiple_supplies(void)
+{
+	struct device_node usb_node = { .id = 30 };
+	struct device_node aux_node = { .id = 31 };
+	struct device_node holder = { .id = 32 };
+	struct device parent = { 0 };
+	struct power_supply_config usb_cfg = { .of_node = &usb_node };
+	struct power_supply_config aux_cfg = { .of_node = &aux_node };
+	struct power_supply_config battery_cfg = { .of_node = &holder };
+	struct zte_power_supply_desc aux_desc = usb_desc;
+	struct zte_power_supply *usb, *aux, *battery;
+
+	aux_desc.name = "aux";
+	CHECK(zte_power_supply_init() == 0);
+	usb = zte_power_supply_register(&parent, &usb_desc, &usb_cfg);
+	aux = zte_power_supply_register(&parent, &aux_desc, &aux_cfg);
+	CHECK(!IS_ERR(usb) && !IS_ERR(aux));
+	holder.power_supplies[0] = &usb_node;
+	holder.power_supplies[1] = &aux_node;
+	holder.power_supply_count = 2;
+	host.fail_devm_alloc = 1;
+	battery = zte_power_supply_register(&parent, &battery_desc, &battery_cfg);
+	CHECK(IS_ERR(battery) && PTR_ERR(battery) == -ENOMEM);
+	host.fail_devm_alloc = 0;
+	battery = zte_power_supply_register(&parent, &battery_desc, &battery_cfg);
+	CHECK(!IS_ERR(battery));
+	if (!IS_ERR(battery)) {
+		CHECK(battery->num_supplies == 2);
+		CHECK(!strcmp(battery->supplied_from[0], "usb"));
+		CHECK(!strcmp(battery->supplied_from[1], "aux"));
+		zte_power_supply_unregister(battery);
+	}
+	holder.power_supplies[1] = &usb_node;
+	battery = zte_power_supply_register(&parent, &battery_desc, &battery_cfg);
+	CHECK(!IS_ERR(battery));
+	if (!IS_ERR(battery)) {
+		CHECK(battery->num_supplies == 2);
+		CHECK(!strcmp(battery->supplied_from[0], "usb"));
+		CHECK(!strcmp(battery->supplied_from[1], "usb"));
+		zte_power_supply_unregister(battery);
+	}
+	zte_power_supply_unregister(aux);
+	zte_power_supply_unregister(usb);
+	zte_power_supply_exit();
+}
+
 static void test_failure_paths_and_devm(void)
 {
 	struct supply_values values = { 0 };
@@ -711,15 +832,19 @@ static void test_failure_paths_and_devm(void)
 	result = zte_power_supply_register(&parent, &battery_desc, &cfg);
 	CHECK(IS_ERR(result) && PTR_ERR(result) == -EIO);
 	host.fail_device_add = 0;
+	host.fail_wakeup = 1;
+	result = zte_power_supply_register(&parent, &battery_desc, &cfg);
+	CHECK(IS_ERR(result) && PTR_ERR(result) == -EIO);
+	CHECK(zte_power_supply_class->device_count == 0);
+	host.fail_wakeup = 0;
 	result = zte_devm_power_supply_register(&parent, &battery_desc, &cfg);
 	CHECK(!IS_ERR(result));
 	CHECK(host.devres_adds >= 1);
-	zte_power_supply_unregister(result);
 
 	result = zte_devm_power_supply_register_no_ws(&parent, &battery_desc, &cfg);
 	CHECK(!IS_ERR(result));
 	CHECK(!result->dev.wakeup_enabled);
-	zte_power_supply_unregister(result);
+	release_device_resources(&parent);
 	zte_power_supply_exit();
 }
 
@@ -729,7 +854,9 @@ int main(void)
 	test_interpolation_and_battery_info();
 	test_property_sysfs_and_uevent();
 	test_register_lookup_change_and_unregister();
+	test_multiple_supplies();
 	test_failure_paths_and_devm();
+	CHECK(host_resources == NULL);
 	if (host.failures) {
 		fprintf(stderr, "zte_power_supply host tests: %d failure(s)\n", host.failures);
 		return 1;

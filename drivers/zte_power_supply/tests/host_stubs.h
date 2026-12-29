@@ -306,6 +306,7 @@ int class_for_each_device(struct class *class_value, struct device *start,
 			  void *data, int (*callback)(struct device *, void *));
 void device_initialize(struct device *dev);
 int device_add(struct device *dev);
+void device_del(struct device *dev);
 void device_unregister(struct device *dev);
 struct device *get_device(struct device *dev);
 void put_device(struct device *dev);
@@ -349,9 +350,9 @@ int kobject_uevent(struct kobject *kobject, int action);
 #define kzalloc(size, flags) host_kzalloc((size), (flags))
 #define kfree(pointer) free((void *)(pointer))
 #define devm_kmalloc(dev, size, flags) host_devm_kmalloc((dev), (size), (flags))
-#define devm_kzalloc(dev, size, flags) calloc(1, (size))
-#define devm_kcalloc(dev, count, size, flags) calloc((count), (size))
-#define devm_kmalloc_array(dev, count, size, flags) calloc((count), (size))
+#define devm_kzalloc(dev, size, flags) host_devm_kmalloc((dev), (size), (flags))
+#define devm_kcalloc(dev, count, size, flags) host_devm_kmalloc((dev), (count) * (size), (flags))
+#define devm_kmalloc_array(dev, count, size, flags) host_devm_kmalloc((dev), (count) * (size), (flags))
 #define devm_kfree(dev, pointer) host_devm_kfree((dev), (pointer))
 #define kasprintf(flags, format, ...) host_kasprintf((flags), (format), ##__VA_ARGS__)
 #define class_create(name) host_class_create(name)
