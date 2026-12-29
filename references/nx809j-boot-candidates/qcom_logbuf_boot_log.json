@@ -1,0 +1,45 @@
+{
+  "module": "qcom_logbuf_boot_log",
+  "module_providers": {
+    "minidump": "references/nx809j-partial-candidates/minidump.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_logbuf_boot_log.c",
+      "sha256": "7d7a18be3dcefbed67c4910d0a8170f5970719e2ba218963bdc64580f5547d93",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_logbuf_boot_log.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_logbuf_boot_log/drivers/soc/qcom/qcom_logbuf_boot_log.c"
+    },
+    {
+      "kernel_path": "include/soc/qcom/minidump.h",
+      "sha256": "cf4b98adea59a85ba37940a0e197e675b48f5b3f41742782cfaa5db881c081cf",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/minidump.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_logbuf_boot_log/include/soc/qcom/minidump.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/kthread.c",
+      "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/kthread.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kthread_should_stop",
+        "kthread_create_on_node",
+        "kthread_stop"
+      ]
+    },
+    {
+      "kernel_path": "kernel/printk/printk.c",
+      "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/printk/printk.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kmsg_dump_get_line"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom_logbuf_boot_log/Makefile"
+}

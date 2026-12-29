@@ -17,6 +17,7 @@ def main():
     inventory.add_argument("--boot-manifest", type=Path)
     inventory.add_argument("--vendor-inventory", type=Path)
     p.add_argument("--source-report", type=Path, action="append", required=True)
+    p.add_argument("--module-provider-report", type=Path)
     a = p.parse_args()
     config = json.loads(a.manifest.read_text())
     stock_name = config["module"] + ".ko"
@@ -30,8 +31,22 @@ def main():
             entry = next(e for e in csv.DictReader(stream) if e["file"] == stock_name)
     if hashlib.sha256(a.stock.read_bytes()).hexdigest() != entry["sha256"]:
         raise SystemExit("Stock hash mismatch")
-    if subprocess.check_output(["modinfo", "-F", "depends", str(a.stock)], text=True).strip():
+    depends = subprocess.check_output(["modinfo", "-F", "depends", str(a.stock)], text=True).strip()
+    dependencies = set(filter(None, depends.split(",")))
+    if dependencies != set(config.get("module_providers", {})):
         raise SystemExit("Unexpected stock dependencies")
+    module_sources = {}
+    if dependencies:
+        if not a.module_provider_report:
+            raise SystemExit("Missing module provider report")
+        providers = json.loads(a.module_provider_report.read_text())
+        if set(providers) != dependencies:
+            raise SystemExit("Module provider set mismatch")
+        for provider, entry in providers.items():
+            for name, item in entry["exports"].items():
+                if name in module_sources:
+                    raise SystemExit("Duplicate module export: " + name)
+                module_sources[name] = (provider, entry, item)
     sources = {}
     for report in a.source_report:
         for name, item in json.loads(report.read_text())["symbols"].items():
@@ -65,15 +80,31 @@ def main():
     imports = read_versions(a.stock, "--show-modversions")
     records, lines = {}, []
     for name, crc in sorted(imports.items()):
+        if name in module_sources:
+            provider, entry, item = module_sources[name]
+            if item["compiled_crc"] != crc:
+                raise SystemExit("Module export CRC mismatch: " + name)
+            records[name] = {"crc": crc, "source": entry["manifest"],
+                             "state": "source_built_module_export",
+                             "provider": provider,
+                             "provider_implementation_state": entry["implementation_state"]}
+            lines.append("\t".join((crc, name, provider, item["kind"], item["namespace"])))
+            continue
         if name not in sources or sources[name]["compiled_crc"] != crc:
             raise SystemExit("Unverified import: " + name)
         records[name] = {"crc": crc, "source": sources[name]["source"], "state": "source_built_kernel"}
         lines.append("\t".join((crc, name, "vmlinux", "EXPORT_SYMBOL", "")))
     a.symvers.write_text("\n".join(lines) + "\n")
-    report = {"scope": "Source-built kernel CRCs compared with stock imports",
-              "stock_sha256": entry["sha256"], "counts": {"source_built_kernel": len(records)}, "imports": records}
+    counts = {}
+    for record in records.values():
+        state = record["state"]
+        counts[state] = counts.get(state, 0) + 1
+    report = {"scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+              "stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(), "counts": counts,
+              "module_provider_states": {name: value["implementation_state"] for name, value in
+                                         (providers if dependencies else {}).items()}, "imports": records}
     a.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    print(f"Matched {len(records)} source-built kernel CRCs")
+    print(f"Matched {len(records)} source-built CRCs")
 
 
 if __name__ == "__main__":

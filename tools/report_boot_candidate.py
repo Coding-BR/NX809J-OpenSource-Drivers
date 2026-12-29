@@ -38,6 +38,7 @@ def main():
     report = {"scope": "Offline comparisons only. No kernel acceptance or device testing.",
               "stock_sha256": providers["stock_sha256"], "import_versions": comparisons["--show-modversions"],
               "export_versions": comparisons["--show-exports"], "provider_counts": providers["counts"],
+              "module_provider_states": providers.get("module_provider_states", {}),
               "matching_function_bytes": len(functions), "normalized_runtime_match": True,
               "metadata": metadata, "signed": False}
     a.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

@@ -55,12 +55,20 @@ if (("${#targets[@]}" )); then
   KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= \
   -j4 "${targets[@]}" > "$OUT/build.log" 2>&1
 fi
+module_provider_args=()
+if python3 -c 'import json,sys; sys.exit(not bool(json.load(open(sys.argv[1])).get("module_providers")))' "$MANIFEST"; then
+ [[ "$SCOPE" == boot ]] || { echo "Module providers require a boot inventory" >&2; exit 1; }
+ python3 "$ROOT/tools/build_module_export_providers.py" --root "$ROOT" --manifest "$MANIFEST" \
+  --boot-manifest "$BOOT_MANIFEST" --stock-dir "$VENDOR_BOOT" --kernel-source "$KERNEL_SOURCE" \
+  --kernel-out "$OUT/kernel-out" --output-dir "$OUT/module-providers" --report "$OUT/module-providers.json"
+ module_provider_args=(--module-provider-report "$OUT/module-providers.json")
+fi
 python3 "$ROOT/tools/prepare_boot_candidate_symvers.py" --manifest "$MANIFEST" --stock "$STOCK" \
  "${INVENTORY_ARGS[@]}" --kernel-source "$KERNEL_SOURCE" --kernel-out "$OUT/kernel-out" \
  --source-report "$ROOT/validation/kernel-provider-batch-abis.json" \
  --source-report "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
  --source-report "$ROOT/validation/ipc-kernel-provider-abis.json" \
- --symvers "$OUT/providers.symvers" --output "$OUT/providers.json"
+ "${module_provider_args[@]}" --symvers "$OUT/providers.symvers" --output "$OUT/providers.json"
 make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
  KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= M="$OUT/module" \
  KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo" KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" \

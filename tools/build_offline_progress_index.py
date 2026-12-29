@@ -11,6 +11,7 @@ RANK = {
     "legacy_normalized_report": 2,
     "legacy_strict_report": 3,
     "offline_match_with_stock_provider": 4,
+    "offline_match_with_partial_provider": 4,
     "offline_match_source_crc": 5,
 }
 
@@ -18,7 +19,10 @@ RANK = {
 def classify(report):
     if report.get("normalized_runtime_match") is True:
         counts = report.get("provider_counts", {})
-        if counts and set(counts) == {"source_built_kernel"}:
+        states = report.get("module_provider_states", {})
+        if any(state == "partial_diagnostic" for state in states.values()):
+            return "offline_match_with_partial_provider"
+        if counts and set(counts) <= {"source_built_kernel", "source_built_module_export"}:
             return "offline_match_source_crc"
         if counts and set(counts) <= {"source_built_kernel", "stock_provider", "source_probe_and_stock_provider", "source_type_probe_and_stock_provider"}:
             return "offline_match_with_stock_provider"

@@ -6,8 +6,9 @@ O campo `historical_device_state` preserva o registro anterior de vendor_dlkm. E
 
 ## Estados / States
 
-- `offline_match_source_crc` registra uma comparação normalizada aprovada com CRCs de importação produzidos a partir de objetos do kernel.
+- `offline_match_source_crc` registra uma comparação normalizada aprovada com CRCs de importação produzidos a partir de objetos do kernel ou exportações de módulos compilados de fonte.
 - `offline_match_with_stock_provider` registra uma comparação normalizada aprovada que ainda usa pelo menos um CRC de provedor original ou sondagem parcial.
+- `offline_match_with_partial_provider` registra uma comparação normalizada aprovada com CRCs de exportação gerados de fonte de um provedor cuja implementação permanece parcial.
 - `legacy_strict_report` e `legacy_normalized_report` reproduzem os resultados declarados nos relatórios anteriores, conforme seus campos de comparação. Não atestam a origem dos CRCs.
 - `partial_report` indica que o relatório selecionado não satisfaz os critérios acima.
 - `no_indexed_candidate` indica ausência de relatório candidato associado pelo hash. Pode haver pesquisas ou fontes em andamento.

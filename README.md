@@ -6,6 +6,10 @@
 
 ## Painel do projeto
 
+**stub-regulator · Comparação offline / Offline comparison.** [13/13 funções e 12/12 CRCs de importação](validation/boot-stub-regulator-candidate.json) coincidem. Depende de `debug-regulator`. Sem instalação / No installation.
+
+**Logbuf · Provedor parcial / Partial provider.** [Duas candidatas coincidem offline](docs/logbuf-source-reconstruction.md) em funções e CRCs de importação. O provedor `minidump` permanece parcial. Sem instalação / No installation.
+
 **QSEECom e DMA offline.** [qseecom_proxy e msm_dma_iommu_mapping](docs/boot-qseecom-dma-reconstruction.md) coincidem em funções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.
 
 **Três candidatas adicionais / Three additional candidates.** [qnoc-qos, debug_symbol e icc-clk](docs/boot-qnoc-debug-icc-reconstruction.md) coincidem em funções, seções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.

@@ -440,3 +440,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 **PCIe PDC, USB e pinctrl.** Três candidatas coincidiram nas comparações offline. Sem instalação. [Relatório / Report](pcie-usb-pinctrl-source-reconstruction.md).
 
 **minidump · Parcial / Partial.** 74/77 funções coincidem em bytes brutos. A comparação normalizada falhou e os CRCs são provisórios. Sem instalação. [Investigação / Investigation](minidump-partial-reconstruction.md).
+
+**Logbuf · Provedor parcial / Partial provider.** Duas candidatas passaram nas comparações de código e CRCs de importação gerados de fontes. O `minidump` ainda está parcial. Sem instalação. [Relatório / Report](logbuf-source-reconstruction.md).
+
+**stub-regulator · Comparação offline / Offline comparison.** 13/13 funções, 12/12 CRCs de importação e seções normalizadas coincidem. Um CRC vem da exportação de `debug-regulator` compilado de fonte. Sem instalação. [Fonte e compilação](../references/nx809j-boot-candidates/stub-regulator.json).

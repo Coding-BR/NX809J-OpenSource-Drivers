@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "source_built_kernel": 11,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kstrdup": {
+      "crc": "0x63b8d0f8",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "provider": "debug-regulator",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug-regulator.json",
+      "state": "source_built_module_export"
+    },
+    "devm_regulator_register": {
+      "crc": "0x3d34a210",
+      "source": "drivers/regulator/devres.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_regulator_init_data": {
+      "crc": "0xe56d3b9b",
+      "source": "drivers/regulator/of_regulator.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "rdev_get_drvdata": {
+      "crc": "0x337abd2f",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "debug-regulator": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "7c8f85baa8396fc532a6a9b44002e86d22f9f9b0385a32312c41c98b4d802a9c"
+}

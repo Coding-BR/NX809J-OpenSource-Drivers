@@ -1,0 +1,32 @@
+{
+  "module": "qcom_logbuf_vendor_hooks",
+  "module_providers": {
+    "minidump": "references/nx809j-partial-candidates/minidump.json",
+    "debug_symbol": "references/nx809j-boot-candidates/debug_symbol.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/debug_symbol.h",
+      "sha256": "3f4a30dabf41282973dc909163b1ea16af977b461ed982a14fd4c038f528eb5c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/debug_symbol.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_logbuf_vendor_hooks/drivers/soc/qcom/debug_symbol.h"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_logbuf_vendor_hooks.c",
+      "sha256": "83a57c89cd5459bf2696f290aea08b3cb9c2de8949cc5bfda3cce9821f29a003",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_logbuf_vendor_hooks.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_logbuf_vendor_hooks/drivers/soc/qcom/qcom_logbuf_vendor_hooks.c"
+    },
+    {
+      "kernel_path": "include/soc/qcom/minidump.h",
+      "sha256": "cf4b98adea59a85ba37940a0e197e675b48f5b3f41742782cfaa5db881c081cf",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/minidump.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_logbuf_vendor_hooks/include/soc/qcom/minidump.h"
+    }
+  ],
+  "kernel_sources": [],
+  "makefile": "drivers/qcom_logbuf_vendor_hooks/Makefile"
+}

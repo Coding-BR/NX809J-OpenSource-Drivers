@@ -1,0 +1,100 @@
+{
+  "counts": {
+    "source_built_kernel": 16,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__kmalloc_large_noprof": {
+      "crc": "0x27865ec7",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kimage_voffset": {
+      "crc": "0x7f175992",
+      "source": "arch/arm64/mm/mmu.c",
+      "state": "source_built_kernel"
+    },
+    "kmsg_dump_get_buffer": {
+      "crc": "0xdbea05be",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "kmsg_dump_get_line": {
+      "crc": "0xfc941761",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "kmsg_dump_rewind": {
+      "crc": "0x347133ff",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "kthread_create_on_node": {
+      "crc": "0x7672ba8d",
+      "source": "kernel/kthread.c",
+      "state": "source_built_kernel"
+    },
+    "kthread_should_stop": {
+      "crc": "0x5e505530",
+      "source": "kernel/kthread.c",
+      "state": "source_built_kernel"
+    },
+    "kthread_stop": {
+      "crc": "0x50760532",
+      "source": "kernel/kthread.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "memstart_addr": {
+      "crc": "0xc9a2f5d2",
+      "source": "arch/arm64/mm/init.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "provider": "minidump",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/minidump.json",
+      "state": "source_built_module_export"
+    },
+    "schedule_timeout_interruptible": {
+      "crc": "0x0bac81a1",
+      "source": "kernel/time/timer.c",
+      "state": "source_built_kernel"
+    },
+    "wake_up_process": {
+      "crc": "0xb40d9875",
+      "source": "kernel/sched/core.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "minidump": "partial_diagnostic"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "3c4b87aa1e590ed6e21e05f2d895ee70a678bc7ae152365f64c9336e32b5e0a0"
+}
