@@ -1,7 +1,7 @@
 {
   "module": "qcom_logbuf_vendor_hooks",
   "module_providers": {
-    "minidump": "references/nx809j-partial-candidates/minidump.json",
+    "minidump": "references/nx809j-boot-candidates/minidump.json",
     "debug_symbol": "references/nx809j-boot-candidates/debug_symbol.json"
   },
   "sources": [
@@ -28,5 +28,6 @@
     }
   ],
   "kernel_sources": [],
-  "makefile": "drivers/qcom_logbuf_vendor_hooks/Makefile"
+  "makefile": "drivers/qcom_logbuf_vendor_hooks/Makefile",
+  "state": "offline_match_with_partial_provider"
 }

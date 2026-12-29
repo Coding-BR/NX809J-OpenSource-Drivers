@@ -1,0 +1,771 @@
+{
+  "module": "minidump",
+  "module_providers": {
+    "debug_symbol": "references/nx809j-boot-candidates/debug_symbol.json",
+    "qcom_dma_heaps": "references/nx809j-partial-candidates/qcom_dma_heaps.json",
+    "smem": "references/nx809j-boot-candidates/smem.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/debug_symbol.h",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/debug_symbol.h",
+      "sha256": "3f4a30dabf41282973dc909163b1ea16af977b461ed982a14fd4c038f528eb5c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/debug_symbol.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/elf.h",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/elf.h",
+      "sha256": "f28781d54bcc84b7e74e6df3e853a4abec70876606f6ca54e6b9b61f53e4426b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/elf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_log.c",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/minidump_log.c",
+      "sha256": "4add4887ac6306d5a74d4fff993fffb88d6adb019927c51e05e9a93ca7284fb2",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/6aed8ab06b00d1672ac3e48917973f4dac7087fe/drivers/soc/qcom/minidump_log.c",
+      "revision": "6aed8ab06b00d1672ac3e48917973f4dac7087fe"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_memory.c",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/minidump_memory.c",
+      "sha256": "3658d8f78264330e5b0cb711ca6311a44cb06d06aa64ffe9bff58c2a478285b7",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/minidump_memory.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_memory.h",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/minidump_memory.h",
+      "sha256": "9fe51425b9e2aff6001f47235fdc10559b3b234723d7af1dbbcf3b844d091bba",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/minidump_memory.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_private.h",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/minidump_private.h",
+      "sha256": "9050fe35a76cdf706dd4c2d882fe93c937b8e7a61cc75c47f1135ef02e9dd169",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/minidump_private.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_smem.c",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/minidump_smem.c",
+      "sha256": "1e9ed7f9076b37c782c77c08fb193c62a3b71a15c42af1c031cd6923d86e6879",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/minidump_smem.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/msm_minidump.c",
+      "local_path": "candidates/partial/minidump/drivers/soc/qcom/msm_minidump.c",
+      "sha256": "d1ced6248477b25ee1d1638b0cd7913d94985ab6be80fc04b56f313e148375e9",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/msm_minidump.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_common.h",
+      "local_path": "candidates/partial/minidump/include/linux/gunyah/gh_common.h",
+      "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_rm_drv.h",
+      "local_path": "candidates/partial/minidump/include/linux/gunyah/gh_rm_drv.h",
+      "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_rm_drv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/qcom_dma_heap.h",
+      "local_path": "candidates/partial/minidump/include/linux/qcom_dma_heap.h",
+      "sha256": "3fa119133d639fb892fbe12d32bc04a1fcd191b438b199f047896e0e1850819b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_dma_heap.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/qcom_dma_heap_dt_constants.h",
+      "local_path": "candidates/partial/minidump/include/linux/qcom_dma_heap_dt_constants.h",
+      "sha256": "6c52de923ea87f08405f53edd1dd68057df9152c8f38e6c35d0f7572616e7221",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_dma_heap_dt_constants.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/linux/sched/walt.h",
+      "local_path": "candidates/partial/minidump/include/linux/sched/walt.h",
+      "sha256": "f6d537eec3e6f3f76b51fcacbd1a3d6524a0b3608b0ecb367d001c72801981fa",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/sched/walt.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    },
+    {
+      "kernel_path": "include/soc/qcom/minidump.h",
+      "local_path": "candidates/partial/minidump/include/soc/qcom/minidump.h",
+      "sha256": "cf4b98adea59a85ba37940a0e197e675b48f5b3f41742782cfaa5db881c081cf",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/minidump.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "arch/arm64/kernel/alternative.c",
+      "sha256": "cf944f4d2c87d3e095ac1d16b76f228f90474c565d4a95018c0cc66de7405e7e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/alternative.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "alt_cb_patch_nops"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/kernel/stacktrace.c",
+      "sha256": "83ec81498ced5e415b77b756800c7b705e8d6413137df8c592a99b4b15242681",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/stacktrace.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "arch_stack_walk"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/copy_from_user.S",
+      "sha256": "503ca9882cd8e5cafa9a668cf957a3196d24c02f709de43ea28dd550ceec666c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/copy_from_user.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__arch_copy_from_user"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/memcpy.S",
+      "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/memcpy.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "memcpy",
+        "memmove"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/memset.S",
+      "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/memset.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "memset"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/strcmp.S",
+      "sha256": "5d321aedc07042aa5b89a2a9ece5f3e4019e993de0ecfcca9382e10dbb6c1ef6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strcmp.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "strcmp"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/strlen.S",
+      "sha256": "8cfd3c168d0d984be42c2855b0f027d8cbba3059937cb1b83cb76ce3c8e2cfbd",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strlen.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "strlen"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/lib/strnlen.S",
+      "sha256": "ca947eb6c61d229a069f71ceaa84f0e3da61184acdfd1e83aaad7f5868a360d7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strnlen.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "strnlen"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/init.c",
+      "sha256": "581d885294c4c806cec27cf39aa798b94accb54e67abf4bff18c6267411cf34c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/init.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "memstart_addr"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/mmu.c",
+      "sha256": "b6f85b071468c43ae537c84e0d1b678e35ccae1dac0ef918d1c9d86de3260484",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/mmu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kimage_voffset"
+      ]
+    },
+    {
+      "kernel_path": "drivers/android/vendor_hooks.c",
+      "sha256": "3644da10d742a099c3abb7ed714cdd59721528d8448ea192c5b6532327bccb8c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/android/vendor_hooks.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__tracepoint_android_vh_cpufreq_fast_switch",
+        "__tracepoint_android_vh_cpufreq_resolve_freq",
+        "__tracepoint_android_vh_cpufreq_target",
+        "__tracepoint_android_vh_ftrace_dump_buffer",
+        "__tracepoint_android_vh_ftrace_format_check",
+        "__tracepoint_android_vh_ftrace_oops_enter",
+        "__tracepoint_android_vh_ftrace_oops_exit",
+        "__tracepoint_android_vh_ipi_stop"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/arch_topology.c",
+      "sha256": "413e8292a57aec8e14cd9cf4ae1f4c96e61c2314bdc68d45f409c476468a7fe8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/arch_topology.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "cpu_topology"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/platform.c",
+      "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__platform_driver_register",
+        "platform_driver_unregister"
+      ]
+    },
+    {
+      "kernel_path": "drivers/dma-buf/dma-buf.c",
+      "sha256": "80cd184851ff3a23b9fe92d24eafcf7a8e1fc42739606c3e1deedbce6d13c376",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/dma-buf/dma-buf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "get_dmabuf_debugfs_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/dma-buf/dma-fence.c",
+      "sha256": "2145c984d6b5f1bdaf0f08bf5cd5a925b16c231984b04c7b5a9851055d800a68",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/dma-buf/dma-fence.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dma_fence_release",
+        "dma_fence_signal"
+      ]
+    },
+    {
+      "kernel_path": "drivers/dma-buf/dma-resv.c",
+      "sha256": "2de926b93bed0449a3f0d208fddaf1c60350250808d82edad1b61a60e62d0080",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/dma-buf/dma-resv.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dma_resv_iter_first",
+        "dma_resv_iter_next"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/address.c",
+      "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/address.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_address_to_resource"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/base.c",
+      "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/base.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__of_parse_phandle_with_args",
+        "of_find_compatible_node"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/of_reserved_mem.c",
+      "sha256": "abfec92e83f7d2376fe465039e05855e3e3f3c38b4d93ba38acc7ec26664d84f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/of_reserved_mem.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_reserved_mem_lookup"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/property.c",
+      "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_property_read_variable_u32_array"
+      ]
+    },
+    {
+      "kernel_path": "fs/debugfs/inode.c",
+      "sha256": "9acab4098946bfe90a431ef4fd3a77c9ccd2d954fcd0cfa43cbb50f38e4d0268",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/debugfs/inode.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "debugfs_create_dir",
+        "debugfs_create_file"
+      ]
+    },
+    {
+      "kernel_path": "fs/file.c",
+      "sha256": "a77f1b0b30826e18892b48cc608b038b971fdecbdf14ef820b2de33265ff22b7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/file.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "iterate_fd"
+      ]
+    },
+    {
+      "kernel_path": "fs/libfs.c",
+      "sha256": "e6196e1ef7bc9d77f2d6695a39b8d8f69f77410d26802ad709ece017ba6c40c0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/libfs.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "simple_open",
+        "simple_read_from_buffer"
+      ]
+    },
+    {
+      "kernel_path": "init/init_task.c",
+      "sha256": "d2ad646f4fb32418226c538c3fe1c8992031c36f8dd7b64da787886c01d559ad",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/init/init_task.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "init_task",
+        "vendor_data_pad"
+      ]
+    },
+    {
+      "kernel_path": "kernel/cpu.c",
+      "sha256": "d96e0dfa725d293425af62629157366d0de8ba1e603a05d068e207354115293a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/cpu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__cpu_possible_mask"
+      ]
+    },
+    {
+      "kernel_path": "kernel/dma/contiguous.c",
+      "sha256": "aabe9864dd1eca32bd1bdabbc5628b414400451ae659ef1a221571d91f5ba9fc",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/dma/contiguous.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dma_contiguous_default_area"
+      ]
+    },
+    {
+      "kernel_path": "kernel/locking/mutex.c",
+      "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/locking/mutex.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mutex_lock",
+        "mutex_trylock",
+        "mutex_unlock",
+        "ww_mutex_lock",
+        "ww_mutex_unlock"
+      ]
+    },
+    {
+      "kernel_path": "kernel/locking/spinlock.c",
+      "sha256": "ad0959a4499a6d63778884b78d264050360f4c74bc3b9396dacedec8944b02c6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/locking/spinlock.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "_raw_read_lock_irqsave",
+        "_raw_read_unlock_irqrestore",
+        "_raw_spin_lock",
+        "_raw_spin_lock_irqsave",
+        "_raw_spin_unlock",
+        "_raw_spin_unlock_irqrestore",
+        "_raw_write_lock",
+        "_raw_write_unlock"
+      ]
+    },
+    {
+      "kernel_path": "kernel/module/main.c",
+      "sha256": "4aee1e6e6f0fe3ba14bd03e36f4e0382a906eec69f0b08d967df2358bf8be5c1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/module/main.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "upstream_sha256": "59ac8a6ba1bedda5311205a834a4210d2f4f37f37d67afac8f872f5b1a5f3354",
+      "source_difference": "blank lines only; local original retained",
+      "symbols": [
+        "register_module_notifier"
+      ]
+    },
+    {
+      "kernel_path": "kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/module/version.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "upstream_sha256": "1af132532098ec7f5d73c863b01b14eb64bd9676180eee21ba2346f6f6c3732c",
+      "source_difference": "other functions differ; module_layout definition identical; local source retained",
+      "symbols": [
+        "module_layout"
+      ]
+    },
+    {
+      "kernel_path": "kernel/notifier.c",
+      "sha256": "1f4a1b2384a8751d780d39a748ef5beda21149f6e715af54df131ff9add2c44e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/notifier.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "atomic_notifier_chain_register",
+        "register_die_notifier"
+      ]
+    },
+    {
+      "kernel_path": "kernel/panic.c",
+      "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/panic.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__stack_chk_fail",
+        "panic_notifier_list"
+      ]
+    },
+    {
+      "kernel_path": "kernel/params.c",
+      "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/params.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "param_array_ops",
+        "param_get_int",
+        "param_ops_bool",
+        "param_ops_charp",
+        "param_set_int"
+      ]
+    },
+    {
+      "kernel_path": "kernel/printk/printk.c",
+      "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/printk/printk.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "_printk",
+        "_printk_deferred"
+      ]
+    },
+    {
+      "kernel_path": "kernel/rcu/tree.c",
+      "sha256": "9286ae757ea9881f05ba3c99c24b9ae267b57ef8d844cfd67a62b676773b58d4",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/rcu/tree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__rcu_read_lock",
+        "__rcu_read_unlock"
+      ]
+    },
+    {
+      "kernel_path": "kernel/sched/build_utility.c",
+      "sha256": "9291d5887b521d3636e12ad4cff09feda4a8ff8f30980109478ef2edc16451e4",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/build_utility.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sched_clock"
+      ]
+    },
+    {
+      "kernel_path": "kernel/sched/core.c",
+      "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "preempt_schedule",
+        "runqueues"
+      ]
+    },
+    {
+      "kernel_path": "kernel/time/jiffies.c",
+      "sha256": "4da861220f197e9e575030475981865c966f431bcfdd48aa91eac1650c134a9c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/time/jiffies.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "jiffies"
+      ]
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "tracepoint_probe_register"
+      ]
+    },
+    {
+      "kernel_path": "lib/alloc_tag.c",
+      "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/alloc_tag.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mem_alloc_profiling_key"
+      ]
+    },
+    {
+      "kernel_path": "lib/ctype.c",
+      "sha256": "1675d7654e76e66979b031d05570f73438f1f3808fca8c6f1d51274181ad2d59",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/ctype.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "_ctype"
+      ]
+    },
+    {
+      "kernel_path": "lib/find_bit.c",
+      "sha256": "a5484f9e5401c7576e11bc5e16498fdaf15ede985823e760d5f855b1eec7bdab",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/find_bit.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "_find_first_bit",
+        "_find_next_bit"
+      ]
+    },
+    {
+      "kernel_path": "lib/kstrtox.c",
+      "sha256": "624d0c0cd47d987682b75ff98d407bd067965a0e5364e6e1cfb6450441585917",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/kstrtox.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kstrtoul_from_user",
+        "kstrtoull_from_user"
+      ]
+    },
+    {
+      "kernel_path": "lib/list_debug.c",
+      "sha256": "5b3bba2beed4629aee9fa0f3fcab346713d5e9b057c8911dde6b3e0e6f202ee2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/list_debug.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__list_add_valid_or_report",
+        "__list_del_entry_valid_or_report"
+      ]
+    },
+    {
+      "kernel_path": "lib/ratelimit.c",
+      "sha256": "54807885d6de71d13e5024652b279a3613882bd525462b851cd37bdd52613b16",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/ratelimit.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "___ratelimit"
+      ]
+    },
+    {
+      "kernel_path": "lib/rbtree.c",
+      "sha256": "af9e0683db2dc9ce457a3262d9aaa8c73ce46cb5019e1a968502bb30d69f5dd5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/rbtree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "rb_first",
+        "rb_next"
+      ]
+    },
+    {
+      "kernel_path": "lib/refcount.c",
+      "sha256": "d35f23e0b0e7b5c1348009c7bb0dddfdd5826cb26d0fdb35ddef2ba19e34b1e8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/refcount.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "refcount_warn_saturate"
+      ]
+    },
+    {
+      "kernel_path": "lib/seq_buf.c",
+      "sha256": "7ffaa2b3cdf9b3c70b704c935a95375b196eaaef46e482257da03a1bbbca4415",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/seq_buf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "seq_buf_printf"
+      ]
+    },
+    {
+      "kernel_path": "lib/stackdepot.c",
+      "sha256": "c42a529b4b62d6bcd72bbd5ecd17f339b0daed10bb786467dd2ae4d8bc24d1e4",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/stackdepot.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "stack_depot_fetch"
+      ]
+    },
+    {
+      "kernel_path": "lib/string.c",
+      "sha256": "edcf49d4e8fbffdcf735dd2330b24d23803e99c7938b4dd2a17045c5b2a6dd0a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/string.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sized_strscpy",
+        "strnstr"
+      ]
+    },
+    {
+      "kernel_path": "lib/string_helpers.c",
+      "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/string_helpers.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__fortify_panic"
+      ]
+    },
+    {
+      "kernel_path": "lib/vsprintf.c",
+      "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/vsprintf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "scnprintf",
+        "snprintf"
+      ]
+    },
+    {
+      "kernel_path": "mm/cma.c",
+      "sha256": "47e58bbd109cf31437b344fa8d4de57c1df906358a99c2d1a3744e85dcf528da",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/cma.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "cma_alloc",
+        "cma_release"
+      ]
+    },
+    {
+      "kernel_path": "mm/kasan/hw_tags.c",
+      "sha256": "f8a6e0952377bb6ffd8ce91e27a9d6bb2f0b76fe933b9b61601e3e61d547c093",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/kasan/hw_tags.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kasan_flag_enabled"
+      ]
+    },
+    {
+      "kernel_path": "mm/maccess.c",
+      "sha256": "d4315109d1ca8688c93d6a1cbbeaad9945339d8c1466ffb7ef31c30405741994",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/maccess.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "copy_from_kernel_nofault"
+      ]
+    },
+    {
+      "kernel_path": "mm/page_ext.c",
+      "sha256": "7fea6b1abc1c6d3c1cecd4d7b2a9d3013356aae7f90b547a1730d07b46a1cd35",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/page_ext.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "page_ext_get",
+        "page_ext_put"
+      ]
+    },
+    {
+      "kernel_path": "mm/page_owner.c",
+      "sha256": "0b92f245861c1f995f9b25af0c30021ced5e1660c06f6475d9f981633dba8777",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/page_owner.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "get_page_owner_handle"
+      ]
+    },
+    {
+      "kernel_path": "mm/percpu.c",
+      "sha256": "19a8c19360d9218f706b18f423620847dd5d3d55a6869679bc815d778f49b651",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/percpu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__per_cpu_offset",
+        "pcpu_nr_pages",
+        "per_cpu_ptr_to_phys"
+      ]
+    },
+    {
+      "kernel_path": "mm/show_mem.c",
+      "sha256": "68041dd3d112eaa6190edebff5b8bcad1d433a47a9d76b13963de6695611842d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/show_mem.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "si_mem_available",
+        "si_meminfo"
+      ]
+    },
+    {
+      "kernel_path": "mm/slab_common.c",
+      "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/slab_common.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kmalloc_caches"
+      ]
+    },
+    {
+      "kernel_path": "mm/slub.c",
+      "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/slub.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__kmalloc_cache_noprof",
+        "__kmalloc_large_noprof",
+        "__kmalloc_noprof",
+        "get_each_kmemcache_object",
+        "get_slabinfo",
+        "get_track",
+        "kfree"
+      ]
+    },
+    {
+      "kernel_path": "mm/sparse.c",
+      "sha256": "503a13aa5ce6e70cefed00fcac8414fd4adf68b328f51455fa352755d2794f88",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/sparse.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mem_section"
+      ]
+    },
+    {
+      "kernel_path": "mm/swapfile.c",
+      "sha256": "940c82aab254689e9b36233a0df6632b785ffe3f94b04afeb9dca4fd457bce7b",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/swapfile.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "si_swapinfo"
+      ]
+    },
+    {
+      "kernel_path": "mm/usercopy.c",
+      "sha256": "82e69aaedcf0d71acc72df580ff6b0701d26ab7209e27a6c354f9e97c1d42fc3",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/usercopy.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__check_object_size"
+      ]
+    },
+    {
+      "kernel_path": "mm/vmalloc.c",
+      "sha256": "61dd30ed67896f1ecb40e4c4ed52251213985319f5a1e4032d30ccb7327c3767",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/vmalloc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "vmalloc_nr_pages",
+        "vmalloc_to_page"
+      ]
+    },
+    {
+      "kernel_path": "mm/vmstat.c",
+      "sha256": "187e4917ac8b74bbfe4e9ee84192dad9bd87969db691fd7488eb4fb5c65d3210",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/vmstat.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "vm_node_stat",
+        "vm_zone_stat"
+      ]
+    }
+  ],
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/soc/qcom/minidump_log.c",
+      "before": "\tnode = tmp_node = of_find_compatible_node(NULL, NULL, \"ramoops\");\n\tif (IS_ERR_OR_NULL(tmp_node)) {\n\t\tnode = of_find_compatible_node(NULL, NULL, \"qcom,ramoops\");\n\t\tif (IS_ERR_OR_NULL(node)) {\n\t\t\tpr_err(\"Failed to get ramoops node\\n\");\n\t\t\treturn;\n\t\t}\n\n\t\ttmp_node = of_parse_phandle(node, \"memory-region\", 0);\n\t\tif (!tmp_node) {\n\t\t\tpr_err(\"Failed to parse ramoops memory-region\\n\");\n\t\t\treturn;\n\t\t}\n",
+      "after": "\tnode = of_find_compatible_node(NULL, NULL, \"qcom,ramoops\");\n\tif (IS_ERR_OR_NULL(node)) {\n\t\tpr_err(\"Failed to get ramoops node\\n\");\n\t\treturn;\n\t}\n\ttmp_node = of_parse_phandle(node, \"memory-region\", 0);\n\tif (!tmp_node) {\n\t\tpr_err(\"Failed to parse ramoops memory-region\\n\");\n\t\treturn;\n"
+    }
+  ],
+  "makefile": "candidates/boot/minidump/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

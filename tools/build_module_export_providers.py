@@ -95,7 +95,14 @@ def main():
             symvers[symbol] = {"compiled_crc": crc, "kind": kind,
                               "namespace": namespace[0] if namespace else ""}
         actual = {k: v["compiled_crc"] for k, v in symvers.items()}
-        if not actual or actual != expected:
+        subset = m.get("verified_export_subset")
+        if subset is not None:
+            if m.get("state") != "partial_diagnostic" or not subset or len(set(subset)) != len(subset):
+                raise SystemExit("Invalid partial export declaration: " + name)
+            if any(k not in expected or actual.get(k) != expected[k] for k in subset):
+                raise SystemExit("Partial provider export CRC mismatch: " + name)
+            symvers = {k: symvers[k] for k in subset}
+        elif not actual or actual != expected:
             raise SystemExit("Provider export CRC mismatch: " + name)
         result[name] = {"manifest": manifest_path, "stock_sha256": expected_hash,
                         "implementation_state": m.get("state", "offline_candidate"),
