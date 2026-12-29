@@ -41,7 +41,7 @@ extern int qcom_scm_sec_wdog_deactivate(void);
 
 static struct msm_watchdog_data *wdog_data;
 static int zte_trigger_wdt;
-static unsigned char zte_wdt_bark_flag = 'W';
+static unsigned char wdt_char_str = 'W';
 
 extern int zte_ramdisk_reboot_write(u8 *ptr, int len);
 
@@ -681,7 +681,7 @@ static irqreturn_t qcom_wdt_bark_handler(int irq, void *dev_id)
 	nanosec_rem = do_div(last_pet, 1000000000);
 	dev_info(wdog_dd->dev, "QCOM Apps Watchdog last pet at %lu.%06lu\n",
 			(unsigned long) last_pet, nanosec_rem / 1000);
-	if (!zte_ramdisk_reboot_write(&zte_wdt_bark_flag, 1))
+	if (!zte_ramdisk_reboot_write(&wdt_char_str, 1))
 		dev_info(wdog_dd->dev, "ztedbg write wdt flag\n");
 	else
 		dev_err(wdog_dd->dev, "ztedbg write wdt failed\n");

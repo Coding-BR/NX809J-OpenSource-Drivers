@@ -113,6 +113,8 @@ def main():
     flags += "-DCONFIG_QCOM_WATCHDOG_IPI_PING=1 -DCONFIG_QCOM_WATCHDOG_WAKEUP_ENABLE=1"
     flags += " -DCONFIG_QCOM_MINIDUMP_PANIC_DUMP=1 -DCONFIG_QCOM_FORCE_WDOG_BITE_ON_PANIC=1"
     flags += " -DCONFIG_QCOM_MINIDUMP=1"
+    flags += f" -fmacro-prefix-map={module}=../soc-repo/drivers/soc/qcom"
+    flags += f" -fdebug-prefix-map={module}=../soc-repo/drivers/soc/qcom"
     cmd = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(out), "ARCH=arm64", "LLVM=1",
            "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1", "CONFIG_DEBUG_INFO_BTF=",
            "CONFIG_DEBUG_INFO_BTF_MODULES=", "M=" + str(module), "KCFLAGS=" + flags,

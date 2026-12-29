@@ -1,6 +1,6 @@
 {
   "stock_sha256": "a57116071fd10f6653349c689ea65d386a6cd158178c3befabfedd1764aec16a",
-  "candidate_sha256": "3da82b2985967aca712dcf1aeef60034e71857b3527fdcf762798d8e51278ca6",
+  "candidate_sha256": "1969826fe28838f7281ee58d773902771590f287ab89d38a2c1f1f0706a7d95b",
   "match": false,
   "named_rodata": {
     "match": true,
@@ -33,7 +33,7 @@
     ".data": false,
     "__jump_table": true,
     ".codetag.alloc_tags": false,
-    ".rodata.str1.1": false,
+    ".rodata.str1.1": true,
     ".data..percpu": true,
     ".bss": true,
     ".init.eh_frame": false,
@@ -46,16 +46,6 @@
       "stock_count": 298,
       "candidate_count": 297,
       "stock_only": [
-        [
-          "qcom_wdt_bark_handler+94",
-          275,
-          "wdt_char_str+0"
-        ],
-        [
-          "qcom_wdt_bark_handler+98",
-          277,
-          "wdt_char_str+0"
-        ],
         [
           "qcom_wdt_register+2c4",
           275,
@@ -329,24 +319,14 @@
       ],
       "candidate_only": [
         [
-          "qcom_wdt_bark_handler+94",
-          275,
-          "zte_wdt_bark_flag+0"
-        ],
-        [
-          "qcom_wdt_bark_handler+98",
-          277,
-          "zte_wdt_bark_flag+0"
-        ],
-        [
           "qcom_wdt_register+2c4",
           275,
-          "qcom_wdt_init.__key.24+0"
+          "qcom_wdt_init.__key.25+0"
         ],
         [
           "qcom_wdt_register+2c8",
           277,
-          "qcom_wdt_init.__key.24+0"
+          "qcom_wdt_init.__key.25+0"
         ],
         [
           "qcom_wdt_trigger_bite+198",
@@ -648,23 +628,11 @@
       "candidate_only": []
     },
     ".rela.codetag.alloc_tags": {
-      "match": false,
+      "match": true,
       "stock_count": 4,
       "candidate_count": 4,
-      "stock_only": [
-        [
-          "qcom_wdt_init._alloc_tag+18",
-          257,
-          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f71636f6d5f7764745f636f72652e63"
-        ]
-      ],
-      "candidate_only": [
-        [
-          "qcom_wdt_init._alloc_tag+18",
-          257,
-          "string:2f686f6d652f61647269616e6f6a7235392f2e63616368652f6e783830396a2d72616d6469736b2d7265636f766572792d32303236313232392f7761746368646f672f706169722d736c6f74732d76657269666965642f636f72652f6d6f64756c652f71636f6d5f7764745f636f72652e63"
-        ]
-      ]
+      "stock_only": [],
+      "candidate_only": []
     },
     ".rela.rodata": {
       "match": true,
