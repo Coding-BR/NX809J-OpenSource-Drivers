@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Build a registered boot-module candidate offline. Never load a module.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+: "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${VENDOR_BOOT:?}" "${BOOT_MANIFEST:?}" "${OUT:?}"
+: "${TEST_PYTHON:=python3}"
+MODULE=${1:?Pass a registered module name}
+[[ "$MODULE" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "Invalid module name" >&2; exit 1; }
+MANIFEST="$ROOT/references/nx809j-boot-candidates/$MODULE.json"
+mkdir "$OUT"
+OUT=$(cd "$OUT" && pwd)
+python3 - "$ROOT" "$MANIFEST" "$OUT" > "$OUT/kernel-targets.txt" <<'PY'
+import hashlib, json, pathlib, shutil, sys
+root, manifest, out = map(pathlib.Path, sys.argv[1:])
+config = json.loads(manifest.read_text())
+for entry in config["sources"]:
+    source = root / entry["local_path"]
+    if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
+        raise SystemExit("Source hash mismatch: " + str(source))
+    target = out / "module" / entry["kernel_path"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, target)
+shutil.copyfile(root / config["makefile"], out / "module/Makefile")
+for entry in config["kernel_sources"]:
+    if entry["symbols"]:
+        print(pathlib.Path(entry["kernel_path"]).with_suffix(".o"))
+PY
+cp -a --reflink=auto "$KERNEL_OUT" "$OUT/kernel-out"
+mapfile -t targets < "$OUT/kernel-targets.txt"
+if (("${#targets[@]}" )); then
+ make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
+  KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= \
+  -j4 "${targets[@]}" > "$OUT/build.log" 2>&1
+fi
+STOCK="$VENDOR_BOOT/$MODULE.ko"
+python3 "$ROOT/tools/prepare_boot_candidate_symvers.py" --manifest "$MANIFEST" --stock "$STOCK" \
+ --boot-manifest "$BOOT_MANIFEST" --kernel-source "$KERNEL_SOURCE" --kernel-out "$OUT/kernel-out" \
+ --source-report "$ROOT/validation/kernel-provider-batch-abis.json" \
+ --source-report "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
+ --source-report "$ROOT/validation/ipc-kernel-provider-abis.json" \
+ --symvers "$OUT/providers.symvers" --output "$OUT/providers.json"
+make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
+ KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= M="$OUT/module" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo" KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" \
+ -j1 modules >> "$OUT/build.log" 2>&1
+CANDIDATE="$OUT/module/$MODULE.ko"
+"$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"
+python3 "$ROOT/tools/report_boot_candidate.py" --stock "$STOCK" --candidate "$CANDIDATE" \
+ --runtime "$OUT/runtime.json" --functions "$OUT/functions.json" --providers "$OUT/providers.json" --output "$OUT/report.json"

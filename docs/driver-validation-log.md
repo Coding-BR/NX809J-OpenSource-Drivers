@@ -4,6 +4,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qnoc-qos` | 🟠 Offline, 1/1 função, 2/2 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/qnoc-qos.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
+| `debug_symbol` | 🟠 Offline, 3/3 funções, 10/10 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/debug_symbol.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
+| `icc-clk` | 🟠 Offline, 6/6 funções, 19/19 CRCs de importação e 3/3 de exportação | [Fontes](../references/nx809j-boot-candidates/icc-clk.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
 | `nvmem_qcom-spmi-sdam` | 🟠 Offline, 5/5 funções e 12/12 CRCs / Offline match | [Código](../drivers/nvmem_qcom-spmi-sdam/) · [Fontes](../references/nx809j-nvmem-spmi-sdam/) | [Auditoria](nvmem-spmi-sdam-reconstruction.md) |
 | `qcom_hwspinlock` | 🟠 Offline, 6/6 funções e 17/17 CRCs / Offline match | [Código](../drivers/qcom_hwspinlock/) · [Fontes](../references/nx809j-qcom-hwspinlock/) | [Auditoria](qcom-hwspinlock-reconstruction.md) |
 | `qcom-reboot-reason` | 🟠 Offline, 5/5 funções e 9/9 CRCs / Offline match | [Código](../drivers/qcom-reboot-reason/) · [Fontes](../references/nx809j-qcom-reboot-reason/) | [Auditoria](qcom-reboot-reason-reconstruction.md) |
