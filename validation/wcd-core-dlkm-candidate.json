@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "msm_gpio_mpm_wake_set CRC was reproduced by the public pinctrl type probe. Provider ownership is inferred from the stock dependency pinctrl-msm; the provider binary is absent from the captured module set.",
-  "candidate_build_id": "a92ce55d16975e1bdb06a8b52140113b2100fb0e",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "07b1962a5f3cb8dad0d7061f8b0a4198c5b7ce6e",
   "candidate_depends": "pinctrl-msm",
   "candidate_functions": 53,
-  "candidate_payload_sha256": "844a40287b913b6efdebf03c6f8e5a10840a0d5bfa5c2d49add1e7600680b708",
-  "candidate_signed_sha256": "80a86e0c53267a0ee02e1e171c8adde7fcaa5d622fa8ceda2a55c2d4c77c1470",
+  "candidate_payload_sha256": "ec8351592cad1430b8811bb881f108f5f6dcdeaab6ff3f6199985a46f617d08f",
+  "candidate_signed_sha256": "7e27986252bd6e3a1a1acee09ae664b4053d72115ba0970d25e6f95992b0889d",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -66,7 +67,7 @@
     "snprintf": "0xf4386284",
     "strcmp": "0xf5df0401"
   },
-  "certificate_sha256": "b91a7f2ce8bca6044a953b71b23d8bc0c769138b9266a59376101e0ccaa007cc",
+  "certificate_sha256": "50c9747b60cdcbd27b4cc1d78f0677f8546426f91318e14c6e2ffdabc0f9f74f",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -136,8 +137,16 @@
     "writel"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "wcd-core-dlkm-unstripped-candidate.json",
+    "original_signed_sha256": "21313bc82b26de51844055ea90378063ff731fea85d3a0497dabea63a7027eff",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "msm_gpio_mpm_wake_set CRC was reproduced by the public pinctrl type probe. Provider ownership is inferred from the stock dependency pinctrl-msm; the provider binary is absent from the captured module set.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "e1ab471389e862fd85cd51f4b41466e9377968a7",
   "stock_depends": "pinctrl-msm",
   "stock_functions": 53,

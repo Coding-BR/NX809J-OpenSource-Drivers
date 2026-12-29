@@ -1,5 +1,7 @@
 # wcd_core_dlkm · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](wcd-core-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão de ABI pendente.** A compilação usou as quatro unidades do pacote NX809J selecionadas pela configuração V2. Coincidiram 53/53 funções ELF, 57/57 CRCs de importação, 27/27 CRCs de exportação, a dependência pinctrl-msm e as seções e relocações comparadas. A assinatura PKCS#7 local foi verificada com o certificado público Coding-BR. Treze verificações simuladas de seleção de alimentação passaram.
@@ -23,3 +25,7 @@ bash tools/build_wcd_core_dlkm.sh
 ~~~
 
 Use Clang Android 19 r536225 e pyelftools. O script gera um candidato sem assinatura. / Use Android Clang 19 r536225 and pyelftools. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-wcd-core-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

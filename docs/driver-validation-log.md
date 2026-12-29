@@ -53,7 +53,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟢 Boot e identidade / Boot and identity | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Ensaio](cnss_prealloc-device-trial.md) · [Auditoria](cnss-prealloc-reconstruction.md) |
 | `smmu_proxy_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-smmu-proxy/SOURCE.md) · [Código](../drivers/smmu_proxy_dlkm/) | [Ensaio](smmu-proxy-dlkm-device-trial.md) · [Auditoria](smmu-proxy-dlkm-reconstruction.md) |
-| `tz_log_dlkm` | 🟠 ABI pendente, 19/19 funções, 51/51 CRCs, 7/7 tipos SCM / ABI review | [Fontes](../references/nx809j-tz-log/SOURCE.md) · [Código](../drivers/tz_log_dlkm/) | [Auditoria](tz-log-dlkm-reconstruction.md) · [SCM](../validation/tz-log-dlkm-scm-abi.json) |
+| `tz_log_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-tz-log/SOURCE.md) · [Código](../drivers/tz_log_dlkm/) | [Ensaio](tz-log-dlkm-device-trial.md) · [Auditoria](tz-log-dlkm-reconstruction.md) |
 | `qcedev-mod_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qcedev-mod-dlkm/SOURCE.md) · [Código](../drivers/qcedev-mod_dlkm/) | [Ensaio](qcedev-mod-dlkm-device-trial.md) · [Auditoria](qcedev-mod-dlkm-reconstruction.md) |
 | `qce50_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qce50-dlkm/SOURCE.md) · [Código](../drivers/qce50_dlkm/) | [Ensaio](qce50-dlkm-device-trial.md) · [Auditoria](qce50-dlkm-reconstruction.md) |
 | `qti_amoled_ecm` | 🟢 Boot e identidade / Boot and identity | [Xiaomi](../references/nx809j-qti-amoled-ecm/SOURCE.md) · [Código](../drivers/qti_amoled_ecm/) | [Ensaio](qti_amoled_ecm-device-trial.md) · [Auditoria](qti-amoled-ecm-reconstruction.md) |
@@ -177,9 +177,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `q6_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J](../references/nx809j-q6-dlkm/SOURCE.md) · [Código](../drivers/q6_dlkm/) | [Ensaio](q6-dlkm-device-trial.md) · [Auditoria](q6-dlkm-reconstruction.md) |
 | `tmecom-intf_dlkm` | 🟢 Boot e identidade / Boot and identity | [NX809J e Android MSM](../references/nx809j-tmecom-intf/SOURCE.md) · [Código](../drivers/tmecom_intf_dlkm/) | [Ensaio](tmecom-intf-device-trial.md) · [Auditoria](tmecom-intf-reconstruction.md) |
 | `rproc_qcom_common` | 🟠 Offline, 48/48 funções, 82/82 CRCs, 22/22 exportações, 14 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-rproc-qcom-common/SOURCE.md) · [Código / Code](../drivers/rproc_qcom_common/) | [Auditoria / Audit](rproc-qcom-common-reconstruction.md) |
-| `ucsi_qti_glink` | 🟠 Offline, 17/17 funções, 39/39 CRCs, 12 verificações de formato / ABI review | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Auditoria / Audit](ucsi-qti-glink-reconstruction.md) |
+| `ucsi_qti_glink` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-ucsi-qti-glink/SOURCE.md) · [Código / Code](../drivers/ucsi_qti_glink/) | [Ensaio](ucsi-qti-glink-device-trial.md) · [Auditoria](ucsi-qti-glink-reconstruction.md) |
 | `sysmon_subsystem_stats` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-sysmon-subsystem-stats/SOURCE.md) · [Código / Code](../drivers/sysmon_subsystem_stats/) | [Ensaio](sysmon-subsystem-stats-device-trial.md) · [Auditoria](sysmon-subsystem-stats-reconstruction.md) |
-| `qcom_stats` | 🟠 Offline, 34/34 funções, 53/53 CRCs, 11/11 exportações / ABI review | [Fontes / Sources](../references/nx809j-qcom-stats/SOURCE.md) · [Código / Code](../drivers/qcom_stats/) | [Auditoria / Audit](qcom-stats-reconstruction.md) |
+| `qcom_stats` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-stats/SOURCE.md) · [Código / Code](../drivers/qcom_stats/) | [Ensaio](qcom-stats-device-trial.md) · [Auditoria](qcom-stats-reconstruction.md) |
 | `qti_btl` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Ensaio](qti-btl-device-trial.md) · [Auditoria](qti-btl-reconstruction.md) |
 | `cpuss_telemetry` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Ensaio](cpuss-telemetry-device-trial.md) · [Auditoria](cpuss-telemetry-reconstruction.md) |
 | `qcom_lpm_monitor` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Ensaio](qcom-lpm-monitor-device-trial.md) · [Auditoria](qcom-lpm-monitor-reconstruction.md) |
@@ -195,8 +195,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `glink_probe` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-glink-probe/SOURCE.md) · [Código / Code](../drivers/glink_probe/) | [Ensaio](glink-probe-device-trial.md) · [Auditoria](glink-probe-reconstruction.md) |
 | `cpucp_log` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-cpucp-log/SOURCE.md) · [Código / Code](../drivers/cpucp_log/) | [Ensaio](cpucp-log-device-trial.md) · [Auditoria](cpucp-log-reconstruction.md) |
-| `dmesg_dumper` | 🟠 Offline, 18/18 funções, 63/63 CRCs / ABI review | [Fontes / Sources](../references/nx809j-dmesg-dumper/SOURCE.md) · [Código / Code](../drivers/dmesg_dumper/) | [Auditoria / Audit](dmesg-dumper-reconstruction.md) |
-| `gh_panic_notifier` | 🟠 Offline, 15/15 funções, 58/58 CRCs / ABI review | [Fontes / Sources](../references/nx809j-gh-panic-notifier/SOURCE.md) · [Código / Code](../drivers/gh_panic_notifier/) | [Auditoria / Audit](gh-panic-notifier-reconstruction.md) |
+| `dmesg_dumper` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-dmesg-dumper/SOURCE.md) · [Código / Code](../drivers/dmesg_dumper/) | [Ensaio](dmesg-dumper-device-trial.md) · [Auditoria](dmesg-dumper-reconstruction.md) |
+| `gh_panic_notifier` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-gh-panic-notifier/SOURCE.md) · [Código / Code](../drivers/gh_panic_notifier/) | [Ensaio](gh-panic-notifier-device-trial.md) · [Auditoria](gh-panic-notifier-reconstruction.md) |
 | `bcl_pmic5` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bcl-pmic5/SOURCE.md) · [Código / Code](../drivers/bcl_pmic5/) | [Ensaio](bcl-pmic5-device-trial.md) · [Auditoria](bcl-pmic5-reconstruction.md) |
 
 | `qcom_lpm` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Ensaio](qcom-lpm-device-trial.md) · [Auditoria](qcom-lpm-reconstruction.md) |
@@ -211,7 +211,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `gh_tlmm_vm_mem_access` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Ensaio](gh-tlmm-vm-mem-access-device-trial.md) · [Auditoria](gh-tlmm-vm-mem-access-reconstruction.md) |
 
-| `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
+| `phy-msm-m31-eusb2` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Ensaio](phy-msm-m31-eusb2-device-trial.md) · [Auditoria](phy-msm-m31-eusb2-reconstruction.md) |
 
 | `phy-msm-ssusb-qmp` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Ensaio](phy-msm-ssusb-qmp-device-trial.md) · [Auditoria](phy-msm-ssusb-qmp-reconstruction.md) |
 
@@ -233,9 +233,9 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_ccid` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Ensaio](usb-f-ccid-device-trial.md) · [Auditoria](usb-f-ccid-reconstruction.md) |
 
-| `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
+| `usb_f_qdss` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Ensaio](usb-f-qdss-device-trial.md) · [Auditoria](usb-f-qdss-reconstruction.md) |
 
-| `usb_f_gsi` | 🟠 Offline, 85/85 funções / functions, 109/109 CRCs, ABI review | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Auditoria / Audit](usb-f-gsi-reconstruction.md) |
+| `usb_f_gsi` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Ensaio](usb-f-gsi-device-trial.md) · [Auditoria](usb-f-gsi-reconstruction.md) |
 
 | `msm_sysstats` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-sysstats/SOURCE.md) · [Código / Code](../drivers/msm-sysstats/) | [Ensaio](msm-sysstats-device-trial.md) · [Auditoria](msm-sysstats-reconstruction.md) |
 

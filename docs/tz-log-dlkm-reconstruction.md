@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](tz-log-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão do provedor pendente.** O módulo expõe registros de diagnóstico do ambiente de execução confiável. As 19/19 funções coincidem em bytes, assim como os 51/51 CRCs de importação. As seções e relocações comparadas coincidem. Passaram oito verificações simuladas de delimitadores do log. A assinatura PKCS#7 Coding-BR foi verificada.
@@ -32,3 +34,7 @@ OUT=/path/new-probe bash tools/build_tz_log_scm_probe.sh
 ~~~
 
 Use Android Clang 19 r536225, an ARM64 kernel build tree and Python with pyelftools. The probe produces type-only exports for CRC comparison. Never load the probe. The private signing key is excluded from the repository.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-tz-log-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

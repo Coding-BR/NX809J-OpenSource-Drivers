@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "repeater provider CRCs verified against stock; qcom_scm_io_writel ownership inferred from qcom-scm dependency, provider binary unavailable",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
   "candidate_build_id": "d5eec14cef144b8fd5c07c958ff0445db725ab26",
   "candidate_depends": "repeater,qcom-scm",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "821365201d7dee9a5e23bf24cf630e4980a0fd56a4d0706b527788130a8185e4",
-  "candidate_signed_sha256": "827dfeea95e05c4309e391e2d3935f7bdf8156dfa6ae1eca73c08a23b397cff5",
+  "candidate_payload_sha256": "5175a4b26254f104d259038336df975ca03d744135ee0222a17027367a429ad3",
+  "candidate_signed_sha256": "9211d9eb679b81f7f8932047ef1ce1388a5c2bf40b1d893c0e1bd79b11eff9ae",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -55,16 +56,19 @@
     "usb_remove_phy": "0x93130171",
     "usleep_range_state": "0xfdbae8c6"
   },
-  "certificate_sha256": "351c23da0579746b398057bdc1a193a1f3a70d6c51fa509d0c26927a83c995be",
+  "certificate_sha256": "3d1544e4ec397609f1cce044fc745cdc8aa1ecaf22040110acef22cc5dc34dec",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
+  "export_abi_review_note": null,
+  "export_differences": {},
   "export_entries": 0,
   "exports_match": true,
   "hardware_tested": false,
   "host_passed": true,
   "host_result": "PASS: 8 simulated M31 USB PHY checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 16,
   "matching_functions": [
     "cleanup_module",
@@ -85,8 +89,16 @@
     "writel_relaxed"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "phy-msm-m31-eusb2-unstripped-candidate.json",
+    "original_signed_sha256": "83eef1b3cc62818403d100ac403281e7bded8328950091b9ccc52d05287888f7",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "repeater provider CRCs verified against stock; qcom_scm_io_writel ownership inferred from qcom-scm dependency, provider binary unavailable",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "45d98dca75ebe3e32f895e2d3701132a7ead44cf",
   "stock_depends": "repeater,qcom-scm",
   "stock_functions": 16,

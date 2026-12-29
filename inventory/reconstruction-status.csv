@@ -50,7 +50,7 @@ cpuss_telemetry.ko,device_coding_br_live,inventory/device-status.md,,
 dcc_v2.ko,device_coding_br_live,inventory/device-status.md,common/drivers/s390/crypto/ap_card.c,build_failed
 ddr_cdev.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/ddr_cdev.c,build_failed
 debugcc-alor.ko,abi_review,validation/debugcc-alor-offline-review.json,https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/clk/qcom/debugcc-alor.c,built_abi_review
-dmesg_dumper.ko,abi_review,validation/dmesg-dumper-candidate.json,common/arch/arm/mm/dma-mapping.c,build_failed
+dmesg_dumper.ko,device_coding_br_live,inventory/device-status.md,common/arch/arm/mm/dma-mapping.c,build_failed
 drm_display_helper.ko,trial_failed,references/nx809j-batch-review/results.json,common/drivers/gpu/drm/display/drm_dp_helper.c,failed
 dwc3-msm.ko,source_lead,references/nx809j-function-index/index.json,common/drivers/usb/musb/musb_core.c,
 eud.ko,device_coding_br_live,inventory/device-status.md,common/drivers/acpi/cppc_acpi.c,build_failed
@@ -60,7 +60,7 @@ frpc-adsprpc.ko,source_lead,references/nx809j-function-index/index.json,common/d
 ftmmod.ko,trial_partial,validation/ftmmod-trial.json,,built_partial
 gh_ctrl.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/virt/gunyah/gh_ctrl.c,build_failed
 gh_irq_lend.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/camera-kernel/drivers/cam_vmrm/cam_vmrm_gh_wrapper.c,
-gh_panic_notifier.ko,abi_review,validation/gh-panic-notifier-candidate.json,common/drivers/remoteproc/remoteproc_sysfs.c,
+gh_panic_notifier.ko,device_coding_br_live,inventory/device-status.md,common/drivers/remoteproc/remoteproc_sysfs.c,
 gh_rm_booster.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/virt/gunyah/gh_rm_booster.c,build_failed
 gh_tlmm_vm_mem_access.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/gh_tlmm_vm_mem_access.c,build_failed
 glink_pkt.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/soc/qcom/glink_pkt.c,build_failed
@@ -135,7 +135,7 @@ pci-msm-drv.ko,abi_review,validation/pci-msm-drv-candidate.json,https://github.c
 pcie-pdc.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/soc/qcom/pcie-pdc.c,build_failed
 pdr_interface.ko,device_coding_br_live,inventory/device-status.md,common/drivers/soc/qcom/pdr_interface.c,built
 phy-generic.ko,device_coding_br_live,inventory/device-status.md,common/drivers/usb/phy/phy-generic.c,
-phy-msm-m31-eusb2.ko,abi_review,validation/phy-msm-m31-eusb2-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-msm-m31-eusb2.c,built
+phy-msm-m31-eusb2.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-msm-m31-eusb2.c,built
 phy-msm-ssusb-qmp.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-msm-ssusb-qmp.c,built
 phy-qcom-emu.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/phy/phy-qcom-emu.c,built
 phy-qcom-eusb2-repeater.ko,device_coding_br_live,inventory/device-status.md,common/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c,
@@ -182,7 +182,7 @@ qcom_ramdump.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/ope
 qcom_sdei.ko,abi_review,validation/qcom-sdei-offline-review.json,https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_sdei.c,built_abi_review
 qcom_smd.ko,device_coding_br_live,inventory/device-status.md,common/drivers/rpmsg/qcom_smd.c,
 qcom_spss.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/remoteproc/qcom_spss.c,build_failed
-qcom_stats.ko,abi_review,validation/qcom-stats-candidate.json,common/drivers/soc/qcom/qcom_stats.c,
+qcom_stats.ko,device_coding_br_live,inventory/device-status.md,common/drivers/soc/qcom/qcom_stats.c,
 qcom_sysmon.ko,device_coding_br_live,inventory/device-status.md,common/drivers/remoteproc/qcom_sysmon.c,built
 qcom_va_minidump.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/graphics-kernel/kgsl_util.c,build_failed
 qcom_voltage_adj.ko,device_coding_br_live,inventory/device-status.md,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_voltage_adj.c,
@@ -270,12 +270,12 @@ sysmon_subsystem_stats.ko,device_coding_br_live,inventory/device-status.md,https
 thermal_config.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/thermal_config.c,build_failed
 thermal_pause.ko,device_coding_br_live,inventory/device-status.md,https://android.googlesource.com/kernel/msm/+/67e8fd9e7d595f3edbf9a28fc380b083b1cc2953/drivers/thermal/qcom/thermal_pause.c,build_failed
 tmecom-intf_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/securemsm-kernel/tmecom/tmecom.c,
-tz_log_dlkm.ko,abi_review,validation/tz-log-dlkm-candidate.json,vendor/qcom/opensource/securemsm-kernel/tz_log/tz_log.c,failed
-ucsi_qti_glink.ko,abi_review,validation/ucsi-qti-glink-candidate.json,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/typec/ucsi/ucsi_qti_glink.c,build_failed
+tz_log_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/securemsm-kernel/tz_log/tz_log.c,failed
+ucsi_qti_glink.ko,device_coding_br_live,inventory/device-status.md,https://github.com/Crisp-los/android_kernel_xiaomi_sm8750/blob/e3790eee85fb8ebee9df53b6fe198980b5a76467/drivers/usb/typec/ucsi/ucsi_qti_glink.c,build_failed
 usb_f_ccid.ko,device_coding_br_live,inventory/device-status.md,,
 usb_f_cdev.ko,device_coding_br_live,inventory/device-status.md,,
-usb_f_gsi.ko,abi_review,validation/usb-f-gsi-candidate.json,common/drivers/usb/gadget/function/rndis.c,
-usb_f_qdss.ko,abi_review,validation/usb-f-qdss-candidate.json,,
+usb_f_gsi.ko,device_coding_br_live,inventory/device-status.md,common/drivers/usb/gadget/function/rndis.c,
+usb_f_qdss.ko,device_coding_br_live,inventory/device-status.md,,
 wcd9378_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378.c,failed
 wcd9378_slave_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378-slave.c,
 wcd938x_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd938x/wcd938x.c,failed
@@ -283,7 +283,7 @@ wcd938x_slave_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qc
 wcd939x_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c,failed
 wcd939x_slave_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x-slave.c,
 wcd9xxx_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd-clsh.c,built
-wcd_core_dlkm.ko,abi_review,validation/wcd-core-dlkm-candidate.json,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c,
+wcd_core_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.c,
 wcd_usbss_i2c.ko,trial_partial,validation/wcd-usbss-i2c-trial.json,https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom,built_partial
 wlan_firmware_service.ko,device_coding_br_live,inventory/device-status.md,,
 wsa883x_dlkm.ko,device_coding_br_live,inventory/device-status.md,vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa883x/wsa883x.c,

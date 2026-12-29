@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "gh_dbl, gh_rm_drv, qcom-scm and other unavailable provider ownership inferred from original dependency metadata and public sources; direct provider binary comparison pending.",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
   "candidate_build_id": "53d2ffb35c34b319ddd4d07b8b176e3f7cc46925",
   "candidate_depends": "gh_rm_drv,gh_ctrl,gh_panic_notifier,gh_dbl,minidump,qcom-scm",
   "candidate_functions": 18,
-  "candidate_payload_sha256": "be3aed7e92ce0c153195d0fe5105e2abdf432cdf696580f284b38e62656af8e8",
-  "candidate_signed_sha256": "247a4ce2d720b055cb32360f647d290f655b94aba18e504d64bfd91c11559752",
+  "candidate_payload_sha256": "69ac255e42f945ecbc7add4723c0fd6addbe0c68d22bbd64da88b1639b5ecee2",
+  "candidate_signed_sha256": "9a8a675e5220154fe85594b3fb833c5495788e0b2363d0042bfddd46faa29eec",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -72,16 +73,19 @@
     "wakeup_source_register": "0x6f3ab219",
     "wakeup_source_unregister": "0xa2abfdcd"
   },
-  "certificate_sha256": "cf429662c146716dc3091c2584493240a1d47ac9831232f3eea26da2fbfb8957",
+  "certificate_sha256": "3456ebb78818349e755cecf0d189a2bd6d4449055086054bfe61c18f474b35d7",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
+  "export_abi_review_note": null,
+  "export_differences": {},
   "export_entries": 0,
   "exports_match": true,
   "hardware_tested": false,
   "host_passed": true,
   "host_result": "PASS: 5 simulated dmesg time checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 18,
   "matching_functions": [
     "_inline_copy_to_user",
@@ -104,8 +108,16 @@
     "reverse_rec_time"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "dmesg-dumper-unstripped-candidate.json",
+    "original_signed_sha256": "56a759a4a99937e789a5f5fb7868597156ee822c9d9f37341566e7000bf9115d",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "gh_dbl, gh_rm_drv, qcom-scm and other unavailable provider ownership inferred from original dependency metadata and public sources; direct provider binary comparison pending.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "6bdb7c90d8038ad87e1583db2cfded012aa41894",
   "stock_depends": "gh_ctrl,gh_panic_notifier,gh_dbl,gh_rm_drv,minidump,qcom-scm",
   "stock_functions": 18,

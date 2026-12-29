@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](phy-msm-m31-eusb2-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline com revisão de ABI pendente / with ABI review pending.** O PHY USB M31 eUSB2 coincidiu em 16/16 símbolos de função, 46/46 CRCs de importação e nas seções e relocações verificadas. As dependências declaradas coincidem. O módulo não exporta símbolos. Passaram 8 verificações simuladas de callbacks. A assinatura PKCS#7 local Coding-BR foi verificada com o certificado publicado.
@@ -30,3 +32,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_usb_phy.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-phy-msm-m31-eusb2-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

@@ -630,6 +630,24 @@
 
 **sysmon_subsystem_stats Coding-BR ativo.** [Boot e identidade conferidos](docs/sysmon-subsystem-stats-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**tz_log_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/tz-log-dlkm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**ucsi_qti_glink Coding-BR ativo.** [Boot e identidade conferidos](docs/ucsi-qti-glink-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**usb_f_gsi Coding-BR ativo.** [Boot e identidade conferidos](docs/usb-f-gsi-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**usb_f_qdss Coding-BR ativo.** [Boot e identidade conferidos](docs/usb-f-qdss-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**wcd_core_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/wcd-core-dlkm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**dmesg_dumper Coding-BR ativo.** [Boot e identidade conferidos](docs/dmesg-dumper-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**gh_panic_notifier Coding-BR ativo.** [Boot e identidade conferidos](docs/gh-panic-notifier-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**phy-msm-m31-eusb2 Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-msm-m31-eusb2-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qcom_stats Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-stats-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1319,6 +1337,24 @@ python3 lab-app/client.py sample both --seconds 8
 **sys_pm_vx Coding-BR is live.** [Boot and identity verified](docs/sys-pm-vx-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **sysmon_subsystem_stats Coding-BR is live.** [Boot and identity verified](docs/sysmon-subsystem-stats-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**tz_log_dlkm Coding-BR is live.** [Boot and identity verified](docs/tz-log-dlkm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**ucsi_qti_glink Coding-BR is live.** [Boot and identity verified](docs/ucsi-qti-glink-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**usb_f_gsi Coding-BR is live.** [Boot and identity verified](docs/usb-f-gsi-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**usb_f_qdss Coding-BR is live.** [Boot and identity verified](docs/usb-f-qdss-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**wcd_core_dlkm Coding-BR is live.** [Boot and identity verified](docs/wcd-core-dlkm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**dmesg_dumper Coding-BR is live.** [Boot and identity verified](docs/dmesg-dumper-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**gh_panic_notifier Coding-BR is live.** [Boot and identity verified](docs/gh-panic-notifier-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**phy-msm-m31-eusb2 Coding-BR is live.** [Boot and identity verified](docs/phy-msm-m31-eusb2-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qcom_stats Coding-BR is live.** [Boot and identity verified](docs/qcom-stats-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

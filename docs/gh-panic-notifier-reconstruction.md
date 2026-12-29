@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](gh-panic-notifier-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo distribui notificações de falha entre ambientes Gunyah. As 15 funções, 58 CRCs de importação, exportações, dependências e seções e relocações normalizadas coincidem com o original. Três verificações de nomes de recuperação passaram no computador. A assinatura PKCS#7 local Coding-BR foi verificada.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_gunyah_candidate.sh gh_panic_
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, Python com pyelftools e compilador C local. O script gera um candidato sem assinatura.
 
 Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools, and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-gh-panic-notifier-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
