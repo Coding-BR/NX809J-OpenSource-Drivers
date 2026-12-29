@@ -1,51 +1,7 @@
 {
   "module": "qcom_dma_heaps",
-  "state": "partial_diagnostic",
+  "state": "offline_candidate",
   "stock_sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841",
-  "verified_export_subset": [
-    "qcom_store_dma_buf_fops",
-    "qcom_is_dma_buf_file",
-    "qcom_sg_attach",
-    "qcom_sg_detach",
-    "qcom_sg_map_dma_buf",
-    "qcom_sg_unmap_dma_buf",
-    "qcom_sg_dma_buf_begin_cpu_access",
-    "qcom_sg_dma_buf_end_cpu_access",
-    "qcom_sg_dma_buf_begin_cpu_access_partial",
-    "qcom_sg_dma_buf_end_cpu_access_partial",
-    "qcom_sg_mmap",
-    "qcom_sg_vmap",
-    "qcom_sg_vunmap",
-    "qcom_sg_buffer_init",
-    "qcom_sg_release",
-    "qcom_sg_dmabuf_release",
-    "qcom_sg_lookup_vmperm",
-    "qti_smmu_proxy_register_callbacks",
-    "qcom_secure_system_heap_prefetch",
-    "qcom_secure_system_heap_drain"
-  ],
-  "verified_function_exports": [
-    "qcom_store_dma_buf_fops",
-    "qcom_is_dma_buf_file",
-    "qcom_sg_attach",
-    "qcom_sg_detach",
-    "qcom_sg_map_dma_buf",
-    "qcom_sg_unmap_dma_buf",
-    "qcom_sg_dma_buf_begin_cpu_access",
-    "qcom_sg_dma_buf_end_cpu_access",
-    "qcom_sg_dma_buf_begin_cpu_access_partial",
-    "qcom_sg_dma_buf_end_cpu_access_partial",
-    "qcom_sg_mmap",
-    "qcom_sg_vmap",
-    "qcom_sg_vunmap",
-    "qcom_sg_buffer_init",
-    "qcom_sg_release",
-    "qcom_sg_dmabuf_release",
-    "qcom_sg_lookup_vmperm",
-    "qti_smmu_proxy_register_callbacks",
-    "qcom_secure_system_heap_prefetch",
-    "qcom_secure_system_heap_drain"
-  ],
   "sources": [
     {
       "kernel_path": "drivers/dma-buf/heaps/qcom_dma_heap.c",
@@ -459,9 +415,9 @@
       ]
     },
     {
-      "kernel_path": "kernel/sched/syscalls.c",
-      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
-      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c",
+      "kernel_path": "kernel/sched/build_policy.c",
+      "sha256": "0205f9dcb2a2742a045d1bccc220252600fd3015cff51dcff96a462b822003ec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/build_policy.c",
       "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
       "symbols": [
         "sched_setattr"
@@ -568,11 +524,13 @@
       ]
     }
   ],
-  "diagnostic_stock_kernel_imports": {
-    "sched_setattr": {
-      "source_crc": "0x21cb191c",
-      "stock_crc": "0xf221af0f",
-      "reason": "Kernel source type version differs from stock; original CRC used for diagnostic comparison only."
+  "included_kernel_sources": [
+    {
+      "kernel_path": "kernel/sched/syscalls.c",
+      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "included_by": "kernel/sched/build_policy.c"
     }
-  }
+  ]
 }

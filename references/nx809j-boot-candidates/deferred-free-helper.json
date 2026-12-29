@@ -28,9 +28,9 @@
       ]
     },
     {
-      "kernel_path": "kernel/sched/syscalls.c",
-      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
-      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c",
+      "kernel_path": "kernel/sched/build_policy.c",
+      "sha256": "0205f9dcb2a2742a045d1bccc220252600fd3015cff51dcff96a462b822003ec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/build_policy.c",
       "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
       "symbols": [
         "sched_set_normal"
@@ -48,18 +48,14 @@
     }
   ],
   "makefile": "candidates/boot/deferred-free-helper/Makefile",
-  "state": "partial_diagnostic",
-  "verified_export_subset": [
-    "deferred_free"
-  ],
-  "verified_function_exports": [
-    "deferred_free"
-  ],
-  "diagnostic_stock_kernel_imports": {
-    "sched_set_normal": {
-      "source_crc": "0x6f137c35",
-      "stock_crc": "0x22433bac",
-      "reason": "Kernel source type version differs from stock; original CRC used for diagnostic comparison only."
+  "state": "offline_candidate",
+  "included_kernel_sources": [
+    {
+      "kernel_path": "kernel/sched/syscalls.c",
+      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "included_by": "kernel/sched/build_policy.c"
     }
-  }
+  ]
 }

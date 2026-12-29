@@ -1,5 +1,7 @@
 # Memória e Gunyah · reconstrução offline
 
+> **Atualização posterior / Later update.** [A compilação correta do escalonador recuperou os CRCs e atualizou esta cadeia](scheduler-kbuild-provider-recovery.md). As limitações descritas abaixo registram a investigação anterior. / The limitations below describe the earlier investigation.
+
 As fontes foram compiladas com Kbuild para AArch64 e comparadas com os módulos originais do inventário NX809J. Os manifestos guardam a revisão, o endereço e o SHA-256 de cada fonte. Os relatórios registram a origem de cada CRC. Os candidatos permanecem sem assinatura e não foram instalados ou testados no aparelho nesta rodada.
 
 | Módulo | Funções nomeadas iguais | CRCs de importação | CRCs de exportação | Estado |

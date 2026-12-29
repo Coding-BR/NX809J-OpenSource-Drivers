@@ -1,7 +1,6 @@
 {
   "counts": {
-    "diagnostic_stock_kernel_crc": 1,
-    "source_built_kernel": 17
+    "source_built_kernel": 18
   },
   "imports": {
     "__init_waitqueue_head": {
@@ -71,10 +70,8 @@
     },
     "sched_set_normal": {
       "crc": "0x22433bac",
-      "reason": "Kernel source type version differs from stock; original CRC used for diagnostic comparison only.",
-      "source": "kernel/sched/syscalls.c",
-      "source_compiled_crc": "0x6f137c35",
-      "state": "diagnostic_stock_kernel_crc"
+      "source": "kernel/sched/build_policy.c",
+      "state": "source_built_kernel"
     },
     "schedule": {
       "crc": "0xd272d446",

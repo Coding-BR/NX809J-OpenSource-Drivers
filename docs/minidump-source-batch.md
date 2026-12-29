@@ -1,5 +1,7 @@
 # Minidump e dependentes · comparação offline
 
+> **Atualização posterior / Later update.** [A compilação correta do escalonador recuperou os CRCs e atualizou esta cadeia](scheduler-kbuild-provider-recovery.md). As limitações descritas abaixo registram a investigação anterior. / The limitations below describe the earlier investigation.
+
 O [minidump](../references/nx809j-boot-candidates/minidump.json) coincidiu em 77/77 funções, 124/124 CRCs de importação, 14/14 de exportação e nas seções normalizadas e metadados comparados. O [relatório](../validation/boot-minidump-candidate.json) classifica a candidata com provedor parcial.
 
 A configuração remove `CONFIG_MINIDUMP_ALL_TASK_INFO` e ordena os objetos conforme a comparação com o original. A substituição registrada no manifesto reproduz a busca de `qcom,ramoops` e de sua região de memória. A fonte original de referência permanece intacta.

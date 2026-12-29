@@ -23,9 +23,18 @@ esac
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 python3 - "$ROOT" "$MANIFEST" "$OUT" > "$OUT/kernel-targets.txt" <<'PY'
-import hashlib, json, pathlib, shutil, sys
+import hashlib, json, os, pathlib, re, shutil, sys
 root, manifest, out = map(pathlib.Path, sys.argv[1:])
 config = json.loads(manifest.read_text())
+kernel_root = pathlib.Path(os.environ["KERNEL_SOURCE"])
+for entry in config.get("included_kernel_sources", []):
+    source = kernel_root / entry["kernel_path"]
+    parent = kernel_root / entry["included_by"]
+    if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
+        raise SystemExit("Included kernel source hash mismatch: " + str(source))
+    include = re.escape(str(source.relative_to(parent.parent)).encode())
+    if not re.search(rb'^\s*#\s*include\s+"' + include + rb'"', parent.read_bytes(), re.MULTILINE):
+        raise SystemExit("Kernel source inclusion not found: " + str(source))
 for entry in config["sources"]:
     source = root / entry["local_path"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
@@ -53,7 +62,7 @@ mapfile -t targets < "$OUT/kernel-targets.txt"
 if (("${#targets[@]}" )); then
  make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
   KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= \
-  -j4 "${targets[@]}" > "$OUT/build.log" 2>&1
+  -j1 "${targets[@]}" > "$OUT/build.log" 2>&1
 fi
 module_provider_args=()
 if python3 -c 'import json,sys; sys.exit(not bool(json.load(open(sys.argv[1])).get("module_providers")))' "$MANIFEST"; then

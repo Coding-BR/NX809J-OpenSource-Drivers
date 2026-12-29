@@ -1,7 +1,6 @@
 {
   "counts": {
-    "diagnostic_stock_kernel_crc": 1,
-    "source_built_kernel": 96,
+    "source_built_kernel": 97,
     "source_built_module_export": 17
   },
   "imports": {
@@ -178,7 +177,7 @@
     "deferred_free": {
       "crc": "0xa7b76e07",
       "provider": "deferred-free-helper",
-      "provider_implementation_state": "partial_diagnostic",
+      "provider_implementation_state": "offline_candidate",
       "source": "references/nx809j-boot-candidates/deferred-free-helper.json",
       "state": "source_built_module_export"
     },
@@ -531,10 +530,8 @@
     },
     "sched_setattr": {
       "crc": "0xf221af0f",
-      "reason": "Kernel source type version differs from stock; original CRC used for diagnostic comparison only.",
-      "source": "kernel/sched/syscalls.c",
-      "source_compiled_crc": "0x21cb191c",
-      "state": "diagnostic_stock_kernel_crc"
+      "source": "kernel/sched/build_policy.c",
+      "state": "source_built_kernel"
     },
     "schedule": {
       "crc": "0xd272d446",
@@ -613,7 +610,7 @@
     }
   },
   "module_provider_states": {
-    "deferred-free-helper": "partial_diagnostic",
+    "deferred-free-helper": "offline_candidate",
     "mem_buf_dev": "offline_candidate",
     "msm_dma_iommu_mapping": "offline_candidate",
     "qcom-scm": "offline_candidate",

@@ -1,5 +1,7 @@
 # deferred-free-helper · Reconstrução / Reconstruction
 
+> **Atualização posterior / Later update.** [A compilação correta do escalonador recuperou os CRCs e atualizou esta cadeia](scheduler-kbuild-provider-recovery.md). As limitações descritas abaixo registram a investigação anterior. / The limitations below describe the earlier investigation.
+
 ## Português
 
 **Candidata offline com um CRC de origem pendente.** As seis funções nomeadas coincidem em bytes brutos. As seções e relocações comparadas coincidem após normalização. Os 18 CRCs de importação e o CRC de exportação coincidem com o módulo original. Os campos `depends`, `vermagic` e `license` também coincidem.
