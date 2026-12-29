@@ -1,0 +1,197 @@
+{
+  "scope": "Only dp_fisa_cfg_init writes are measured. Configuration reads are mocked. Offsets alone do not prove an external ABI mismatch.",
+  "stock": {
+    "sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+    "writes": {
+      "off": [
+        {
+          "offset": 184,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "offset": 194,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 195,
+          "size": 1,
+          "value": 0
+        }
+      ],
+      "first": [
+        {
+          "offset": 184,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "offset": 194,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 195,
+          "size": 1,
+          "value": 0
+        }
+      ],
+      "second": [
+        {
+          "offset": 184,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "offset": 194,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 195,
+          "size": 1,
+          "value": 1
+        }
+      ],
+      "on": [
+        {
+          "offset": 184,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "offset": 194,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 195,
+          "size": 1,
+          "value": 1
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "sha256": "c9bf907d71b2b0f68d5e3281f1fc67844558dcfbfd8833b1f804ca4d9f19a383",
+    "writes": {
+      "off": [
+        {
+          "offset": 190,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 192,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 191,
+          "size": 1,
+          "value": 0
+        }
+      ],
+      "first": [
+        {
+          "offset": 190,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 192,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 191,
+          "size": 1,
+          "value": 1
+        }
+      ],
+      "second": [
+        {
+          "offset": 190,
+          "size": 1,
+          "value": 0
+        },
+        {
+          "offset": 192,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 191,
+          "size": 1,
+          "value": 0
+        }
+      ],
+      "on": [
+        {
+          "offset": 190,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 192,
+          "size": 1,
+          "value": 1
+        },
+        {
+          "offset": 191,
+          "size": 1,
+          "value": 1
+        }
+      ]
+    }
+  },
+  "writes_match": false,
+  "inferred_field_values": {
+    "stock": {
+      "off": {
+        "rx_fisa": 0,
+        "aggr": 0,
+        "lru": 0
+      },
+      "first": {
+        "rx_fisa": 1,
+        "aggr": 1,
+        "lru": 0
+      },
+      "second": {
+        "rx_fisa": 0,
+        "aggr": 0,
+        "lru": 1
+      },
+      "on": {
+        "rx_fisa": 1,
+        "aggr": 1,
+        "lru": 1
+      }
+    },
+    "candidate": {
+      "off": {
+        "rx_fisa": 0,
+        "lru": 0,
+        "aggr": 0
+      },
+      "first": {
+        "rx_fisa": 1,
+        "lru": 0,
+        "aggr": 1
+      },
+      "second": {
+        "rx_fisa": 0,
+        "lru": 1,
+        "aggr": 0
+      },
+      "on": {
+        "rx_fisa": 1,
+        "lru": 1,
+        "aggr": 1
+      }
+    }
+  },
+  "inferred_field_values_match": true
+}

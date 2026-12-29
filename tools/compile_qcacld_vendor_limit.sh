@@ -15,6 +15,22 @@ jobs=$6
 [[ $jobs =~ ^[1-9][0-9]*$ ]]
 export PATH="$clang_bin:$PATH"
 extra=()
+for setting in MAX_CLIENTS RELEASE; do
+    marker="$S/.nx-qcacld3-${setting,,}"
+    variable="NX_QCACLD_$setting"
+    if [[ -f $marker ]]; then
+        saved=$(cat "$marker")
+        if [[ -n ${!variable:-} && ${!variable} != "$saved" ]]; then
+            echo "Conflicting saved profile for $variable" >&2
+            exit 2
+        fi
+        printf -v "$variable" '%s' "$saved"
+    fi
+done
+if [[ -n "${NX_QCACLD_RELEASE:-}" ]]; then
+    [[ $NX_QCACLD_RELEASE =~ ^6\.12\.23[-a-zA-Z0-9._+]*$ ]] || { echo "Invalid kernel release" >&2; exit 2; }
+    extra+=("KERNELRELEASE=$NX_QCACLD_RELEASE")
+fi
 if [[ -n "${NX_QCACLD_MAX_CLIENTS:-}" ]]; then
     [[ $NX_QCACLD_MAX_CLIENTS =~ ^[1-9][0-9]*$ ]] || { echo "Invalid client count" >&2; exit 2; }
     extra+=("CONFIG_MAX_CLIENTS_ALLOWED=$NX_QCACLD_MAX_CLIENTS")

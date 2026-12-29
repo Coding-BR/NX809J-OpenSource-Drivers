@@ -1,0 +1,101 @@
+{
+  "revision": "f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322",
+  "scope": "Source comparison only. The public 152V revision differs from the stock 137C version string.",
+  "files": {
+    "components/dp/core/src/wlan_dp_main.c": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_main.c",
+      "local_sha256": "f881369fbc9335d32877c50bc9a4421ca452d494a93f149a7c89956faaa5781e",
+      "public_sha256": "59c84ad041839caffbdf56bf6e6d70c719316abc24a4d3592e08c129a040eb1e",
+      "file_diff_lines": 74,
+      "functions": {
+        "dp_direct_link_init": {
+          "same_source": true,
+          "diff_lines": 0
+        }
+      }
+    },
+    "components/dp/core/src/wlan_dp_rx_fst.c": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_rx_fst.c",
+      "local_sha256": "5d01d448fb5e74308cefc73ced45f3757382db8d6ca1d4e8c725198b2ebeac6b",
+      "public_sha256": "8d03e629f6c5e4ffa3ff5a24c88a09569d74b2f5baab0a0e32be2ee08000a401",
+      "file_diff_lines": 24,
+      "functions": {
+        "dp_fisa_cfg_init": {
+          "same_source": true,
+          "diff_lines": 0
+        }
+      }
+    },
+    "components/dp/core/src/wlan_dp_fisa_rx.c": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_fisa_rx.c",
+      "local_sha256": "f478d3f58e7bb07f77db09c861d3dbc50cc0a47cbbdd63882ed004d4bf8be407",
+      "public_sha256": "3046ae711a6d981d472a627f7dc37c21bf5ae7d3e3d36c36f53f02e2ed315b76",
+      "file_diff_lines": 101,
+      "functions": {
+        "dp_fisa_calc_flow_stats_avg": {
+          "same_source": true,
+          "diff_lines": 0
+        }
+      }
+    },
+    "components/dp/core/src/wlan_dp_bus_bandwidth.c": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_bus_bandwidth.c",
+      "local_sha256": "73407cdb5ccd721a484bcef7ed603ab970baf35d12b40c83554cfa142a1dbd08",
+      "public_sha256": "0a49d07a62eba035ab38f5af3a5812cf519452366c6d2353a61b828335bd7231",
+      "file_diff_lines": 225,
+      "functions": {
+        "dp_pld_request_bus_bandwidth": {
+          "same_source": true,
+          "diff_lines": 0
+        }
+      }
+    },
+    "core/hdd/src/wlan_hdd_cfg80211.c": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c",
+      "local_sha256": "8d453bde4b6e85b42e30a38c388edae108915d81b2f8ed3df6d9ec304d3f89cd",
+      "public_sha256": "81a123621937305763b2ed254d088616f931d9f5f5fa0930befde7bbf90d5f8b",
+      "file_diff_lines": 2764,
+      "functions": {
+        "hdd_set_channel_width": {
+          "same_source": false,
+          "diff_lines": 11,
+          "diff": [
+            "--- \n",
+            "+++ \n",
+            "@@ -14,3 +14,2 @@\n",
+            " \tstruct nlattr *curr_attr, *chn_bd = NULL, *mlo_link_id;",
+            "-\tenum eSirMacHTChannelWidth chwidth;",
+            " \tstruct wlan_objmgr_psoc *psoc;",
+            "@@ -19,2 +18,4 @@\n",
+            " \tbool update_cw_allowed;",
+            "+\t/* Default or safe chan width fallback */",
+            "+\tenum eSirMacHTChannelWidth chwidth = eHT_CHANNEL_WIDTH_20MHZ;",
+            " "
+          ]
+        },
+        "hdd_config_tx_rx_nss_per_band": {
+          "same_source": true,
+          "diff_lines": 0
+        },
+        "wlan_hdd_cfg80211_wifi_configuration_get": {
+          "same_source": true,
+          "diff_lines": 0
+        }
+      }
+    },
+    "components/dp/core/inc/wlan_dp_priv.h": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/components/dp/core/inc/wlan_dp_priv.h",
+      "local_sha256": "7172946bcd1b47be25569c2c8f1058cbd2db63beb38d6b48f8fb78ec091b0df8",
+      "public_sha256": "2f80052d591783bd0db5c9e67e2a40f36ac595e3c133a42ac8e4117ec406909a",
+      "file_diff_lines": 86,
+      "functions": {}
+    },
+    "core/mac/inc/qwlan_version.h": {
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850-modules/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0/core/mac/inc/qwlan_version.h",
+      "local_sha256": "209d776adf8f3274cbafa95e2ad945f42d8597ab44e469b9dc7011f8681cb091",
+      "public_sha256": "c13eb1536cf43e282ba596be7ffc195f7a06ffe1afbc70338d33630c9c508f49",
+      "file_diff_lines": 15,
+      "functions": {}
+    }
+  }
+}

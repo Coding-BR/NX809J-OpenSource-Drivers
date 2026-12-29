@@ -1,0 +1,508 @@
+{
+  "scope": "ARM64 handler only; services and strict netlink parsing are mocked.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "c9bf907d71b2b0f68d5e3281f1fc67844558dcfbfd8833b1f804ca4d9f19a383",
+  "matching_cases": 17,
+  "behavior_matching_cases": 17,
+  "total_cases": 17,
+  "cases": {
+    "non_mlo_valid": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 255,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 255,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "non_mlo_invalid": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "missing_width": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "no_vdev": {
+      "stock": {
+        "status": -22,
+        "events": []
+      },
+      "candidate": {
+        "status": -22,
+        "events": []
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "disabled": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_valid": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 1,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 1,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_missing_width": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_missing_id": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_invalid_width": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_invalid_id": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_two_links": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 2,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 2,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_empty": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 255,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 255,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_extra_132": {
+      "stock": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 1,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "update",
+            "width": 0,
+            "bonding": 0,
+            "link_id": 1,
+            "restore": 1
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_extra_133": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_extra_136": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_extra_137": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    },
+    "mlo_extra_138": {
+      "stock": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          {
+            "service": "parse",
+            "max_type": 132
+          },
+          {
+            "service": "put_vdev"
+          }
+        ]
+      },
+      "match": true,
+      "behavior_match": true
+    }
+  }
+}
