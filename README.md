@@ -1660,3 +1660,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **2026-12-29 · Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais de funções, seções e CRCs gerados de fontes do kernel. Nada foi instalado. / 14 offline matches, uninstalled. [Resultados e fontes / Results and sources](docs/vendor-source-crc-batch.md).
 
 **Segundo lote vendor_dlkm.** Mais seis candidatas coincidiram nas comparações offline. Nada foi instalado. / Six additional offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-2.md).
+
+**Terceiro lote vendor_dlkm.** Três candidatas coincidiram offline, incluindo a adaptação documentada de `qcom_dynamic_ramoops`. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-3.md).

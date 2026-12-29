@@ -1,0 +1,53 @@
+{
+  "module": "phy-generic",
+  "sources": [
+    {
+      "kernel_path": "drivers/usb/phy/phy-generic.c",
+      "local_path": "candidates/vendor/phy-generic/drivers/usb/phy/phy-generic.c",
+      "sha256": "7583379d0c15507abf1ac53501d60586126eba04ca150fe3ed1680dad6f06f73",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/usb/phy/phy-generic.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/gpio/gpiolib-devres.c",
+      "sha256": "14274c94c56e81cf6dd1e1eb65d17922a54b6539ababf3523660f059be7025b9",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpio/gpiolib-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_gpiod_get_optional"
+      ]
+    },
+    {
+      "kernel_path": "drivers/clk/clk-devres.c",
+      "sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_clk_get"
+      ]
+    },
+    {
+      "kernel_path": "drivers/regulator/devres.c",
+      "sha256": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_regulator_get_optional",
+        "devm_regulator_get_exclusive"
+      ]
+    },
+    {
+      "kernel_path": "drivers/usb/phy/phy.c",
+      "sha256": "294936fe180d34919add113929a2b1a279d77e72fced262cc88f1e9c32a8d637",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/usb/phy/phy.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "usb_add_phy_dev",
+        "usb_remove_phy"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/phy-generic/Makefile"
+}

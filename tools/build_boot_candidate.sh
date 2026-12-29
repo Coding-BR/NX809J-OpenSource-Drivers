@@ -33,6 +33,16 @@ for entry in config["sources"]:
     target = out / "module" / entry["kernel_path"]
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
+for entry in config.get("source_replacements", []):
+    path = entry["kernel_path"]
+    if path not in {source["kernel_path"] for source in config["sources"]}:
+        raise SystemExit("Replacement target is not a verified source: " + path)
+    target = out / "module" / path
+    data = target.read_bytes()
+    before, after = entry["before"].encode(), entry["after"].encode()
+    if data.count(before) != 1:
+        raise SystemExit("Replacement does not match exactly once: " + path)
+    target.write_bytes(data.replace(before, after))
 shutil.copyfile(root / config["makefile"], out / "module/Makefile")
 for entry in config["kernel_sources"]:
     if entry["symbols"]:

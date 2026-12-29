@@ -1,0 +1,32 @@
+{
+  "module": "qcom_dynamic_ramoops",
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_dynamic_ramoops.c",
+      "local_path": "candidates/vendor/qcom_dynamic_ramoops/drivers/soc/qcom/qcom_dynamic_ramoops.c",
+      "sha256": "9f5032cc46b9dfc5b97de43631ba3468d37889db7ff8d14f92b762f7d0684b0c",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/soc/qcom/qcom_dynamic_ramoops.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/of_reserved_mem.c",
+      "sha256": "abfec92e83f7d2376fe465039e05855e3e3f3c38b4d93ba38acc7ec26664d84f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/of_reserved_mem.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_reserved_mem_lookup"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/qcom_dynamic_ramoops/Makefile",
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_dynamic_ramoops.c",
+      "before": "platform_device_register_data(NULL, \"ramoops\", -1,",
+      "after": "platform_device_register_data(NULL, \"qcom-ramoops\", -1,",
+      "evidence": "The original qcom_ramoops_probe has a relocation to the qcom-ramoops string at +0x2a0/+0x2a4. The upstream source uses ramoops."
+    }
+  ]
+}
