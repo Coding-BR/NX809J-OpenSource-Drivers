@@ -86,15 +86,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--candidate-layout", choices=("current", "stock"), default="current")
     args = parser.parse_args()
     # Field mappings inferred from disassembly and candidate DWARF.
-    stock = probe(args.stock, {"stc": 0xc8, "rtpm": 0xc9, "fisa": 0xb8})
-    candidate = probe(args.candidate, {"stc": 0xc5, "rtpm": 0xc6, "fisa": 0xbe})
+    stock = probe(args.stock, {"stc": 0xc8, "rtpm": 0xc9, "fisa": 0xc2})
+    layout = ({"stc": 0xc8, "rtpm": 0xc9, "fisa": 0xc2} if args.candidate_layout == "stock"
+              else {"stc": 0xc5, "rtpm": 0xc6, "fisa": 0xbe})
+    candidate = probe(args.candidate, layout)
     mismatches = [name for name in stock["cases"]
                   if stock["cases"][name]["values"] != candidate["cases"][name]["values"]]
     print(json.dumps({"scope": "Only STC initializer with mocked reads and inferred field layouts. "
                       "Runtime consequences remain unverified.",
-                      "stock": stock, "candidate": candidate, "mismatching_cases": mismatches}, indent=2))
+                      "candidate_layout": args.candidate_layout, "stock": stock,
+                      "candidate": candidate, "mismatching_cases": mismatches}, indent=2))
 
 
 if __name__ == "__main__":

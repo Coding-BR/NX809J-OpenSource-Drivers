@@ -1,0 +1,28 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/dispatcher/src/wlan_dp_ucfg_api.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/dispatcher/src/wlan_dp_ucfg_api.c
+@@ -2933,9 +2933,22 @@
+ 
+ QDF_STATUS ucfg_dp_prealloc_init(struct cdp_ctrl_objmgr_psoc *ctrl_psoc)
+ {
+-	wlan_dp_select_profile_cfg((struct wlan_objmgr_psoc *)ctrl_psoc);
+-	return dp_prealloc_init(ctrl_psoc);
+-}
++	QDF_STATUS status;
++	int attempt;
++
++	for (attempt = 0; attempt < 4; attempt++) {
++		status = dp_prealloc_init(ctrl_psoc);
++		if (QDF_IS_STATUS_SUCCESS(status))
++			return status;
++
++		QDF_TRACE_WARN_NO_FL(QDF_MODULE_ID_DP,
++			"%s: prealloc_init failed for %d times", __func__,
++			attempt);
++	}
++
++	return QDF_STATUS_E_FAILURE;
++}
++#line 2939 /* Preserve diagnostic line numbers */
+ 
+ void ucfg_dp_prealloc_deinit(void)
+ {

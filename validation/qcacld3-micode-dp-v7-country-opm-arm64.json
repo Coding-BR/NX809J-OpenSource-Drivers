@@ -1,0 +1,364 @@
+{
+  "scope": "Country command only, with mocked synchronization and power services.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "e222c81e1728e3b586952b358d13ef9891ff2a2dadfa514f8dd2bfe3df72e491",
+  "cases": {
+    "country": {
+      "stock": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "US"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "US"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "spaces": {
+      "stock": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "BR"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "BR"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "power_off": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            0
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            0
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "power_on": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "power_error": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "other": {
+      "stock": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "P2"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -5,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "country",
+            true,
+            "P2"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "suffix": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "power",
+            true,
+            true,
+            1
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "empty": {
+      "stock": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "short": {
+      "stock": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "no_space": {
+      "stock": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -22,
+        "events": [
+          [
+            "start"
+          ],
+          [
+            "stop",
+            true
+          ]
+        ]
+      }
+    },
+    "sync_error": {
+      "stock": {
+        "status": -16,
+        "events": [
+          [
+            "start"
+          ]
+        ]
+      },
+      "candidate": {
+        "status": -16,
+        "events": [
+          [
+            "start"
+          ]
+        ]
+      }
+    }
+  },
+  "mismatching_cases": []
+}

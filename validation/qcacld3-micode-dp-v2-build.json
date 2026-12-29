@@ -1,0 +1,24 @@
+{
+  "scope": "Local build evidence. Clean and incremental builds used the same source path and kernel output. No module was installed.",
+  "unstripped_sha256": "18ab5088a4e0566e3ed7a1fa66f41b7bd2188e08fcdd1f7bb8287efc2b707d88",
+  "stripped_sha256": "31a1f52a19d99eff585450a38ddab136fcf19ae0fa050e72d9d3a21c522068fd",
+  "clean_matches_incremental": true,
+  "clean_compiled_object_lines": 837,
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "profile": {
+    "max_clients": 32,
+    "separate_lim": true,
+    "separate_sme": true,
+    "channel_width_limit": true,
+    "config132": true,
+    "stock_defaults": true,
+    "micode_dp_layout": true
+  },
+  "warnings": {
+    "kernel_module_symvers_missing": true,
+    "btf_skipped": true
+  },
+  "strip_command": "llvm-strip --strip-debug",
+  "artifact_local": ".build/qca-micode-dp-v2-artifact/qca_cld3_peach_v2.ko",
+  "signature": "No new module signature was added."
+}

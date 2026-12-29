@@ -1,0 +1,256 @@
+{
+  "scope": "Instruction-bit triage after relocation masking. A field label does not establish equivalent targets, layouts or behavior.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "e222c81e1728e3b586952b358d13ef9891ff2a2dadfa514f8dd2bfe3df72e491",
+  "functions": {
+    "ce_cancel_send_next_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "940004e1",
+          "candidate": "940004df"
+        }
+      ]
+    },
+    "ce_completed_recv_next_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "940003e9",
+          "candidate": "940003e7"
+        }
+      ]
+    },
+    "ce_completed_send_next_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "94000316",
+          "candidate": "94000314"
+        }
+      ]
+    },
+    "ce_recv_buf_enqueue_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 128,
+          "field": "branch_target",
+          "stock": "94000483",
+          "candidate": "94000481"
+        }
+      ]
+    },
+    "ce_ring_setup_srng": {
+      "fields": {
+        "branch_target": 3
+      },
+      "changes": [
+        {
+          "offset": 168,
+          "field": "branch_target",
+          "stock": "94000630",
+          "candidate": "9400062e"
+        },
+        {
+          "offset": 300,
+          "field": "branch_target",
+          "stock": "9400060f",
+          "candidate": "9400060d"
+        },
+        {
+          "offset": 444,
+          "field": "branch_target",
+          "stock": "940005eb",
+          "candidate": "940005e9"
+        }
+      ]
+    },
+    "ce_send_entries_done_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 28,
+          "field": "branch_target",
+          "stock": "940002b5",
+          "candidate": "940002b3"
+        }
+      ]
+    },
+    "ce_send_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 140,
+          "field": "branch_target",
+          "stock": "940005dd",
+          "candidate": "940005db"
+        }
+      ]
+    },
+    "hdd_chan_change_notify_work_handler": {
+      "fields": {
+        "branch_target": 2
+      },
+      "changes": [
+        {
+          "offset": 696,
+          "field": "branch_target",
+          "stock": "940030cf",
+          "candidate": "940030db"
+        },
+        {
+          "offset": 812,
+          "field": "branch_target",
+          "stock": "940030b2",
+          "candidate": "940030be"
+        }
+      ]
+    },
+    "hdd_wmm_addts": {
+      "fields": {
+        "mov_immediate": 1,
+        "branch_target": 4
+      },
+      "changes": [
+        {
+          "offset": 260,
+          "field": "mov_immediate",
+          "stock": "52816462",
+          "candidate": "52816642"
+        },
+        {
+          "offset": 1188,
+          "field": "branch_target",
+          "stock": "97fffb84",
+          "candidate": "97fffb7e"
+        },
+        {
+          "offset": 1276,
+          "field": "branch_target",
+          "stock": "97fffb6e",
+          "candidate": "97fffb68"
+        },
+        {
+          "offset": 1332,
+          "field": "branch_target",
+          "stock": "97fffb60",
+          "candidate": "97fffb5a"
+        },
+        {
+          "offset": 1388,
+          "field": "branch_target",
+          "stock": "97fffb52",
+          "candidate": "97fffb4c"
+        }
+      ]
+    },
+    "hdd_wmm_delts": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 736,
+          "field": "branch_target",
+          "stock": "97fff82c",
+          "candidate": "97fff826"
+        }
+      ]
+    },
+    "hdd_wmm_sme_callback": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 2236,
+          "field": "branch_target",
+          "stock": "97fff91a",
+          "candidate": "97fff914"
+        }
+      ]
+    },
+    "wma_add_peer": {
+      "fields": {
+        "branch_target": 2
+      },
+      "changes": [
+        {
+          "offset": 572,
+          "field": "branch_target",
+          "stock": "94002295",
+          "candidate": "940022a7"
+        },
+        {
+          "offset": 852,
+          "field": "branch_target",
+          "stock": "9400226c",
+          "candidate": "9400227e"
+        }
+      ]
+    },
+    "wma_add_sta": {
+      "fields": {
+        "branch_target": 4
+      },
+      "changes": [
+        {
+          "offset": 1576,
+          "field": "branch_target",
+          "stock": "94000d11",
+          "candidate": "94000d23"
+        },
+        {
+          "offset": 4104,
+          "field": "branch_target",
+          "stock": "94000ad5",
+          "candidate": "94000ae7"
+        },
+        {
+          "offset": 5084,
+          "field": "branch_target",
+          "stock": "940009a4",
+          "candidate": "940009b6"
+        },
+        {
+          "offset": 5912,
+          "field": "branch_target",
+          "stock": "940008d5",
+          "candidate": "940008e7"
+        }
+      ]
+    },
+    "wma_update_iface_params": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 128,
+          "field": "branch_target",
+          "stock": "9400113c",
+          "candidate": "9400114e"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "scope": "Selected equal-size instruction differences after relocation masking. Local BL targets must resolve to the same function names. Optional allocation line arguments are normalized. Other direct relocations are not compared.",
+  "allocation_lines_normalized": true,
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "e222c81e1728e3b586952b358d13ef9891ff2a2dadfa514f8dd2bfe3df72e491",
+  "selected_count": 14,
+  "normalized_match_count": 14,
+  "functions": {
+    "ce_cancel_send_next_srng": {
+      "local_calls": [
+        {
+          "offset": 84,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_completed_recv_next_nolock_srng": {
+      "local_calls": [
+        {
+          "offset": 84,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_completed_send_next_nolock_srng": {
+      "local_calls": [
+        {
+          "offset": 84,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_recv_buf_enqueue_srng": {
+      "local_calls": [
+        {
+          "offset": 128,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_ring_setup_srng": {
+      "local_calls": [
+        {
+          "offset": 168,
+          "targets": [
+            "ce_srng_msi_ring_params_setup"
+          ]
+        },
+        {
+          "offset": 300,
+          "targets": [
+            "ce_srng_msi_ring_params_setup"
+          ]
+        },
+        {
+          "offset": 444,
+          "targets": [
+            "ce_srng_msi_ring_params_setup"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_send_entries_done_nolock_srng": {
+      "local_calls": [
+        {
+          "offset": 28,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "ce_send_nolock_srng": {
+      "local_calls": [
+        {
+          "offset": 140,
+          "targets": [
+            "hal_srng_access_start"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "hdd_chan_change_notify_work_handler": {
+      "local_calls": [
+        {
+          "offset": 696,
+          "targets": [
+            "hdd_create_chandef"
+          ]
+        },
+        {
+          "offset": 812,
+          "targets": [
+            "hdd_create_chandef"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "hdd_wmm_addts": {
+      "local_calls": [
+        {
+          "offset": 1188,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        },
+        {
+          "offset": 1276,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        },
+        {
+          "offset": 1332,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        },
+        {
+          "offset": 1388,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        }
+      ],
+      "allocation_lines": [
+        {
+          "offset": 260,
+          "stock": 2851,
+          "candidate": 2866
+        }
+      ]
+    },
+    "hdd_wmm_delts": {
+      "local_calls": [
+        {
+          "offset": 736,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "hdd_wmm_sme_callback": {
+      "local_calls": [
+        {
+          "offset": 352,
+          "targets": [
+            "hdd_wmm_notify_app"
+          ]
+        },
+        {
+          "offset": 408,
+          "targets": [
+            "hdd_wmm_enable_inactivity_timer"
+          ]
+        },
+        {
+          "offset": 1488,
+          "targets": [
+            "hdd_wmm_notify_app"
+          ]
+        },
+        {
+          "offset": 1496,
+          "targets": [
+            "hdd_wmm_enable_tl_uapsd"
+          ]
+        },
+        {
+          "offset": 1616,
+          "targets": [
+            "hdd_wmm_enable_tl_uapsd"
+          ]
+        },
+        {
+          "offset": 1700,
+          "targets": [
+            "hdd_wmm_notify_app"
+          ]
+        },
+        {
+          "offset": 1760,
+          "targets": [
+            "hdd_wmm_notify_app"
+          ]
+        },
+        {
+          "offset": 1976,
+          "targets": [
+            "hdd_wmm_disable_tl_uapsd"
+          ]
+        },
+        {
+          "offset": 2116,
+          "targets": [
+            "hdd_wmm_notify_app"
+          ]
+        },
+        {
+          "offset": 2236,
+          "targets": [
+            "hdd_wmm_free_context"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "wma_add_peer": {
+      "local_calls": [
+        {
+          "offset": 236,
+          "targets": [
+            "qdf_is_macaddr_equal"
+          ]
+        },
+        {
+          "offset": 572,
+          "targets": [
+            "cdp_peer_create"
+          ]
+        },
+        {
+          "offset": 852,
+          "targets": [
+            "cdp_peer_set_peer_as_tdls"
+          ]
+        },
+        {
+          "offset": 1068,
+          "targets": [
+            "cdp_cfg_get_peer_unmap_conf_support"
+          ]
+        },
+        {
+          "offset": 1092,
+          "targets": [
+            "cdp_peer_delete_sync"
+          ]
+        },
+        {
+          "offset": 1116,
+          "targets": [
+            "cdp_peer_delete"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "wma_add_sta": {
+      "local_calls": [
+        {
+          "offset": 1576,
+          "targets": [
+            "wma_set_peer_pmf_status"
+          ]
+        },
+        {
+          "offset": 3828,
+          "targets": [
+            "wma_vdev_set_bss_params"
+          ]
+        },
+        {
+          "offset": 4104,
+          "targets": [
+            "wma_send_bss_color_change_enable"
+          ]
+        },
+        {
+          "offset": 5084,
+          "targets": [
+            "wma_set_peer_pmf_status"
+          ]
+        },
+        {
+          "offset": 5288,
+          "targets": [
+            "cdp_peer_state_update"
+          ]
+        },
+        {
+          "offset": 5456,
+          "targets": [
+            "cdp_peer_state_update"
+          ]
+        },
+        {
+          "offset": 5508,
+          "targets": [
+            "cdp_peer_state_update"
+          ]
+        },
+        {
+          "offset": 5900,
+          "targets": [
+            "wma_set_mgmt_frame_protection"
+          ]
+        },
+        {
+          "offset": 5912,
+          "targets": [
+            "wma_set_peer_pmf_status"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    },
+    "wma_update_iface_params": {
+      "local_calls": [
+        {
+          "offset": 128,
+          "targets": [
+            "wma_set_peer_pmf_status"
+          ]
+        }
+      ],
+      "allocation_lines": []
+    }
+  }
+}

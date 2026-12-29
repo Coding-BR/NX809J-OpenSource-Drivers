@@ -91,7 +91,7 @@ original. A auditoria dos quatro módulos não encontrou falhas de CRC.
 
 ## Relação entre STC e FISA
 
-Na [emulação do inicializador STC](../validation/qcacld3-config132-stc-arm64.json),
+Na [emulação do inicializador STC da candidata anterior](../validation/qcacld3-config132-stc-arm64.json),
 o original preserva o valor de FISA. A candidata ativa FISA quando STC está
 habilitado. Dois dos oito cenários diferiram, ambos com STC ligado e FISA
 inicialmente desligado. Os offsets dos campos foram inferidos e diferem entre
@@ -125,9 +125,11 @@ O teste [FISA](../validation/qcacld3-config132-fisa-layout-arm64.json)
 mostra escritas em offsets e tamanhos diferentes no estado privado.
 O original escreve 4 bytes no primeiro campo observado e a candidata escreve
 1 byte. Isso exige investigação da disposição e dos consumidores do estado.
-Nos quatro vetores simulados, os valores coincidiram após mapear os campos
-pelos offsets inferidos. Esse mapeamento é uma hipótese limitada aos
-inicializadores. A diferença isolada não comprova uma falha de ABI externa.
+Nos quatro vetores simulados, os valores de entrada coincidiram após mapear
+os campos correspondentes às leituras de configuração. Os campos físicos
+e seus significados diferem. A [variante MiCode](qcacld3-micode-dp-review.md)
+reproduziu as escritas do original nesses vetores. A diferença isolada não
+comprova uma falha de ABI externa.
 
 A auditoria de CRC usa os quatro módulos selecionados e uma tabela externa
 de diagnóstico. O módulo não foi assinado nem carregado. A compilação

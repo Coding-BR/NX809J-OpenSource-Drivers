@@ -1,0 +1,253 @@
+{
+  "scope": "Function and selected table bytes with supported relocation-owned fields zeroed, plus direct ELF relocation tuples by section, target name and offset or literal. Unknown relocation kinds and unresolved targets prevent a match. Anonymous section offsets can cause false mismatches. No transitive data, runtime or firmware equivalence.",
+  "stock_build_id": "c2428b9288cba7f23c8bc76096d140a064a9a3e6",
+  "candidate_build_id": "72c61e4e93af4142d08496fc1ae69ffff9cc79d0",
+  "matching_function_names_with_references": 18283,
+  "nonmatching_or_unresolved_names": 933,
+  "stock_coverage": {
+    "function_relocation_entries": 318103,
+    "unresolved_targets": 1270
+  },
+  "candidate_coverage": {
+    "function_relocation_entries": 318080,
+    "unresolved_targets": 1270
+  },
+  "stock_paths": [
+    "wlan/qca_cld/peach_v2/WCNSS_qcom_cfg.ini",
+    "wlan/qca_cld/peach_v2/wifimac.dat",
+    "wlan/qca_cld/peach_v2/wlan_mac.bin"
+  ],
+  "candidate_paths": [
+    "wlan/qca_cld/peach_v2/WCNSS_qcom_cfg.ini",
+    "wlan/qca_cld/peach_v2/wifimac.dat",
+    "wlan/qca_cld/peach_v2/wlan_mac.bin"
+  ],
+  "expected_paths_match": true,
+  "selected_functions": {
+    "init_module": {
+      "stock_sizes": [
+        40
+      ],
+      "candidate_sizes": [
+        40
+      ],
+      "match": true
+    },
+    "cleanup_module": {
+      "stock_sizes": [
+        28
+      ],
+      "candidate_sizes": [
+        28
+      ],
+      "match": true
+    },
+    "hdd_driver_load": {
+      "stock_sizes": [
+        1392
+      ],
+      "candidate_sizes": [
+        1392
+      ],
+      "match": false
+    },
+    "hdd_driver_unload": {
+      "stock_sizes": [
+        696
+      ],
+      "candidate_sizes": [
+        696
+      ],
+      "match": false
+    },
+    "hdd_update_mac_config": {
+      "stock_sizes": [
+        1580
+      ],
+      "candidate_sizes": [
+        1420
+      ],
+      "match": false
+    },
+    "hdd_populate_random_mac_addr": {
+      "stock_sizes": [
+        268
+      ],
+      "candidate_sizes": [
+        268
+      ],
+      "match": true
+    },
+    "hdd_wlan_start_modules": {
+      "stock_sizes": [
+        2432
+      ],
+      "candidate_sizes": [
+        2432
+      ],
+      "match": true
+    },
+    "wlan_hdd_cfg80211_testmode": {
+      "stock_sizes": [
+        828
+      ],
+      "candidate_sizes": [
+        828
+      ],
+      "match": false
+    },
+    "ucfg_mgmt_rx_srng_init": {
+      "stock_sizes": [
+        332
+      ],
+      "candidate_sizes": [
+        332
+      ],
+      "match": true
+    },
+    "wlan_ipa_logging_sock_init": {
+      "stock_sizes": [
+        576
+      ],
+      "candidate_sizes": [
+        576
+      ],
+      "match": true
+    }
+  },
+  "selected_tables": {
+    ".data/pld_pcie_ops": {
+      "stock_size": 168,
+      "candidate_size": 168,
+      "stock_refs": 20,
+      "candidate_refs": 20,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".data/runtime_pm_ops": {
+      "stock_size": 16,
+      "candidate_size": 16,
+      "stock_refs": 2,
+      "candidate_refs": 2,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".data/tlv_ops": {
+      "stock_size": 5184,
+      "candidate_size": 5184,
+      "stock_refs": 300,
+      "candidate_refs": 300,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".data/wlan_drv_ops": {
+      "stock_size": 144,
+      "candidate_size": 144,
+      "stock_refs": 18,
+      "candidate_refs": 18,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".data/wlan_hdd_cfg80211_ops": {
+      "stock_size": 1048,
+      "candidate_size": 1048,
+      "stock_refs": 65,
+      "candidate_refs": 65,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".rodata/con_mode_ftm_ops": {
+      "stock_size": 32,
+      "candidate_size": 32,
+      "stock_refs": 2,
+      "candidate_refs": 2,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".rodata/con_mode_ops": {
+      "stock_size": 32,
+      "candidate_size": 32,
+      "stock_refs": 2,
+      "candidate_refs": 2,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".rodata/hdd_wiphy_vendor_commands": {
+      "stock_size": 7000,
+      "candidate_size": 7000,
+      "stock_refs": 221,
+      "candidate_refs": 221,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".rodata/wlan_drv_ops": {
+      "stock_size": 720,
+      "candidate_size": 720,
+      "stock_refs": 12,
+      "candidate_refs": 12,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    ".rodata/wlan_hdd_cfg80211_vendor_events": {
+      "stock_size": 616,
+      "candidate_size": 616,
+      "stock_refs": 0,
+      "candidate_refs": 0,
+      "non_relocation_bytes_match": true,
+      "targets_match": true,
+      "unresolved": [
+        0,
+        0
+      ],
+      "match": true
+    }
+  },
+  "review_required": true,
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "7f70764d0f1dc8b9657ebe486e7c5fa13381e5554cee3d1f3cfb7eaeadadc022"
+}

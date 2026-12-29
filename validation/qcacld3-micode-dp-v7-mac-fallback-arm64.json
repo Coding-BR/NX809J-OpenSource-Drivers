@@ -1,0 +1,1042 @@
+{
+  "scope": "ARM64 hdd_update_mac_config standard wlan_mac.bin fallback",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "e222c81e1728e3b586952b358d13ef9891ff2a2dadfa514f8dd2bfe3df72e491",
+  "limitations": [
+    "Only the selected function executes; firmware, memory services, hex2bin, MAC population and SME are mocked.",
+    "Context offsets are inferred and the stack starts zeroed.",
+    "The first 42 provisioned bytes are captured. No kernel, firmware or hardware is exercised."
+  ],
+  "cases": {
+    "missing": {
+      "stock": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "empty": {
+      "stock": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "null"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "null"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "one": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "two": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            5
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 2,
+        "address_bytes": "021122334455061122334466000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            5
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 2,
+        "address_bytes": "021122334455061122334466000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "whitespace_crlf": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "no_final_newline": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "zero": {
+      "stock": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "bad_hex": {
+      "stock": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "bad_second": {
+      "stock": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 0,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 0,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "short_value": {
+      "stock": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "comments_only": {
+      "stock": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "no_separator": {
+      "stock": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 4,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "allocation_failure": {
+      "stock": {
+        "status": 2,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "null"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 2,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "free",
+            "null"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "000000000000",
+        "count": 0,
+        "address_bytes": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "custom_failure": {
+      "stock": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "candidate": {
+        "status": 16,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            6
+          ],
+          [
+            "custom",
+            "021122334455"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334455",
+        "count": 1,
+        "address_bytes": "021122334455000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "6_addresses": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            1
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 6,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405000000000000"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            1
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 6,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405000000000000"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "7_addresses": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            0
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 7,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405021122334406"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            0
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 7,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405021122334406"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    },
+    "8_addresses": {
+      "stock": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            0
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 7,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405021122334406"
+      },
+      "candidate": {
+        "status": 0,
+        "events": [
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wifimac.dat"
+          ],
+          [
+            "request",
+            "wlan/qca_cld/peach_v2/wlan_mac.bin"
+          ],
+          [
+            "populate",
+            0
+          ],
+          [
+            "custom",
+            "021122334400"
+          ],
+          [
+            "free",
+            "allocated"
+          ],
+          [
+            "release",
+            true
+          ]
+        ],
+        "provisioned": "021122334400",
+        "count": 7,
+        "address_bytes": "021122334400021122334401021122334402021122334403021122334404021122334405021122334406"
+      },
+      "status_matches": true,
+      "addresses_match": true,
+      "count_matches": true,
+      "events_match": true
+    }
+  }
+}
