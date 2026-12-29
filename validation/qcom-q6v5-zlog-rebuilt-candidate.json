@@ -1,0 +1,66 @@
+{
+  "candidate_sha256": "79c4f1044d8c1cdfab91a51072e0d7034c839c661551831e09584d09a03a98a2",
+  "dependencies_match": true,
+  "device_test": false,
+  "emulation_cases": 17115,
+  "emulation_differences": 0,
+  "export_versions_match": true,
+  "function_count": 22,
+  "import_versions_match": true,
+  "kernel_source_imports": 36,
+  "matching_raw_functions": 18,
+  "normalized_runtime_match": false,
+  "provider_proofs": {
+    "qcom_aoss": {
+      "exports_used": {
+        "qmp_get": "0x91c79421",
+        "qmp_put": "0xb6f23ecd",
+        "qmp_send": "0x887664c0"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/qcom_aoss.json"
+    },
+    "qcom_sysmon": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "qcom_sysmon_shutdown_acked": "0x435dd66a"
+      },
+      "own_imports": "stock diagnostic metadata",
+      "sha256": "b37694bf1c6e1a1ada5f7b57f47cadf9cc539c3a62066761c1f135a87e895b16",
+      "state": "partial_diagnostic"
+    },
+    "rproc_qcom_common": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "__traceiter_rproc_qcom_event": "0x205ca9be",
+        "__tracepoint_rproc_qcom_event": "0x7c5aa8a7",
+        "qcom_notify_early_ssr_clients": "0xd4ddcdda"
+      },
+      "own_imports": "stock diagnostic metadata",
+      "sha256": "0651029180b443814b97953ae1053edc2e27b75c23591e82a35dacd8e9519d5a",
+      "state": "partial_diagnostic"
+    },
+    "smem": {
+      "exports_used": {
+        "qcom_smem_get": "0x869bde71"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/smem.json"
+    },
+    "zlog_common": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "zlog_client_notify": "0xd8fcc09c",
+        "zlog_client_record": "0x6935e881",
+        "zlog_register_client": "0x4da5b954"
+      },
+      "sha256": "a2c3a150071fe8fe8f4588cf6e132cd0d17c69a38b29e8b1c5a10d93e0bf3741",
+      "source_reference": "nx809j-zlog-common-abi-rebuilt",
+      "state": "partial_diagnostic"
+    }
+  },
+  "scope": "Kernel and ZLOG CRCs are source-built without export overrides. Other module providers remain partial and use diagnostic imports.",
+  "state": "partial_diagnostic",
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "zlog_export_metadata_bridge": false
+}

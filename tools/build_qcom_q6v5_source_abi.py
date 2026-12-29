@@ -41,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "boot-manifest", "test-python", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--rebuilt-zlog", action="store_true", help="Use source-matched ZLOG and its matching Q6V5 client")
     a = parser.parse_args()
     kernel, stock, out = a.kernel_source.resolve(), a.stock_dir.resolve(), a.output.resolve()
     target = stock / "qcom_q6v5.ko"
@@ -61,6 +62,11 @@ def main():
     for entry in json.loads((ROOT / "references/nx809j-qcom-q6v5-oneplus/module-providers.json").read_text()):
         if sha(ROOT / entry["path"]) != entry["sha256"]:
             raise SystemExit("Provider source hash mismatch: " + entry["path"])
+
+    if a.rebuilt_zlog:
+        for entry in json.loads((ROOT / "references/nx809j-qcom-q6v5-zlog-rebuilt/sources.json").read_text()):
+            if sha(ROOT / entry["path"]) != entry["sha256"]:
+                raise SystemExit("Rebuilt q6v5 source hash mismatch: " + entry["path"])
 
     out.mkdir()
     build = out / "kernel-out"
@@ -111,20 +117,24 @@ def main():
         proofs[provider] = {"manifest": boot[provider]["manifest"], "exports_used": used,
                             "implementation_state": boot[provider]["implementation_state"]}
 
-    # Build the ZLOG exception provider from source as well. Its own cleanup
-    # import differs from stock, but its exported write CRC is generated.
-    exception = out / "zlog-exception-source"
-    run_logged([str(a.test_python), str(ROOT / "tools/build_zlog_exception_source_abi.py"),
-                "--kernel-source", str(kernel), "--kernel-out", str(build),
-                "--stock", str(stock / "zlog_exception.ko"), "--test-python", str(a.test_python),
-                "--output", str(exception)], out / "zlog-exception-source-build.log", env)
-    exception_module = exception / "module/zlog_exception.ko"
-    exception_crc = versions(exception_module, "--show-exports")["zlog_write_internal"]
+    if not a.rebuilt_zlog:
+        # Build the ZLOG exception provider from source as well. Its own cleanup
+        # import differs from stock, but its exported write CRC is generated.
+        exception = out / "zlog-exception-source"
+        run_logged([str(a.test_python), str(ROOT / "tools/build_zlog_exception_source_abi.py"),
+                    "--kernel-source", str(kernel), "--kernel-out", str(build),
+                    "--stock", str(stock / "zlog_exception.ko"), "--test-python", str(a.test_python),
+                    "--output", str(exception)], out / "zlog-exception-source-build.log", env)
+        exception_module = exception / "module/zlog_exception.ko"
+        exception_crc = versions(exception_module, "--show-exports")["zlog_write_internal"]
 
     # These three providers are partial reconstructions. Their own imports
     # use stock diagnostic metadata. ZLOG additionally needs its audited
     # experimental export-metadata bridge.
-    for name in ("qcom_sysmon", "rproc_qcom_common", "zlog_common"):
+    module_names = ("qcom_sysmon", "rproc_qcom_common")
+    if not a.rebuilt_zlog:
+        module_names += ("zlog_common",)
+    for name in module_names:
         dest = out / name
         shutil.copytree(ROOT / "drivers" / name, dest)
         if name == "qcom_sysmon":
@@ -193,17 +203,43 @@ def main():
                 "zlog_write_internal": {"provider": "zlog_exception", "crc": exception_crc,
                                         "sha256": sha(exception_module)}}
 
+    if a.rebuilt_zlog:
+        zlog = out / "zlog-source"
+        run_logged([str(a.test_python), str(ROOT / "tools/build_source_diagnostic.py"),
+                    "--module", "zlog_common", "--reference", "nx809j-zlog-common-abi-rebuilt",
+                    "--kernel-source", str(kernel), "--kernel-out", str(build),
+                    "--stock", str(stock / "zlog_common.ko"),
+                    "--provider-stock", str(stock / "zlog_exception.ko"),
+                    "--test-python", str(a.test_python), "--output", str(zlog)],
+                   out / "zlog-source-build.log")
+        candidate = zlog / "module/zlog_common.ko"
+        expected = versions(stock / "zlog_common.ko", "--show-exports")
+        actual = versions(candidate, "--show-exports")
+        if actual != expected:
+            raise SystemExit("Source-built ZLOG export CRC mismatch")
+        used = {n: c for n, c in actual.items() if n in imports and n not in found}
+        if not used or any(imports[n] != c for n, c in used.items()):
+            raise SystemExit("Source-built ZLOG import CRC mismatch")
+        for n, c in used.items():
+            found[n] = (c, "zlog_common")
+        proofs["zlog_common"] = {"sha256": sha(candidate), "exports_used": used,
+                                "state": "partial_diagnostic", "export_metadata_bridge": False,
+                                "source_reference": "nx809j-zlog-common-abi-rebuilt"}
+
     if set(found) != set(imports):
         raise SystemExit("Uncovered imports: " + ", ".join(sorted(set(imports) - set(found))))
     symvers = out / "q6-providers.symvers"
     symvers.write_text("".join(f"{c}\t{n}\t{owner}\tEXPORT_SYMBOL\t\n"
                                for n, (c, owner) in sorted(found.items())))
     dest = out / "q6"
-    shutil.copytree(ROOT / "drivers/qcom-q6v5-oneplus-trial", dest)
+    q6_source = ROOT / ("variants/abi-rebuilt/qcom_q6v5" if a.rebuilt_zlog
+                        else "drivers/qcom-q6v5-oneplus-trial")
+    shutil.copytree(q6_source, dest)
+    zlog_include = ROOT / ("variants/abi-rebuilt/zlog_common" if a.rebuilt_zlog else "drivers/zlog_common")
     flags = (f"-fmacro-prefix-map={dest}=../soc-repo/drivers/remoteproc "
              f"-fdebug-prefix-map={dest}=../soc-repo/drivers/remoteproc "
              f"-fdebug-prefix-map={build}=../nx809j-kernel-out -I{dest} "
-             f"-I{ROOT}/drivers/q6v5-pas-reconstructed/include -I{kernel} -I{ROOT}/drivers/zlog_common "
+             f"-I{ROOT}/drivers/q6v5-pas-reconstructed/include -I{kernel} -I{zlog_include} "
              "-DCONFIG_QCOM_SYSMON=1 -DCONFIG_QCOM_AOSS_QMP=1 -Wno-error=macro-redefined")
     run_logged(make + ["M=" + str(dest), "KCFLAGS=" + flags, "KBUILD_EXTRA_SYMBOLS=" + str(symvers), "modules"],
                out / "q6-build.log")
@@ -234,13 +270,18 @@ def main():
     report = {"stock_sha256": sha(target), "candidate_sha256": sha(candidate),
               "kernel_source_imports": sum(owner == "vmlinux" for _, owner in found.values()),
               "provider_proofs": proofs, "import_versions_match": True, "export_versions_match": True,
-              "dependencies_match": True, "zlog_executable_sections_unchanged": True,
+              "dependencies_match": True, "zlog_export_metadata_bridge": not a.rebuilt_zlog,
               "matching_raw_functions": matching, "function_count": len(functions),
               "normalized_runtime_match": runtime["object_normalized_match"],
               "emulation_cases": sum(emulation["cases"].values()), "emulation_differences": emulation["differing_cases"],
               "state": "partial_diagnostic", "device_test": False,
-              "scope": "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental "
-                       "export metadata bridge. Three providers still use stock diagnostic metadata for some imports."}
+              "scope": ("Kernel and ZLOG CRCs are source-built without export overrides. "
+                        "Other module providers remain partial and use diagnostic imports."
+                        if a.rebuilt_zlog else
+                        "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental "
+                        "export metadata bridge. Three providers still use stock diagnostic metadata for some imports.")}
+    if not a.rebuilt_zlog:
+        report["zlog_executable_sections_unchanged"] = True
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "provider_proofs"}, sort_keys=True))
 

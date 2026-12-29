@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-source = (root / "drivers/qcom-q6v5-oneplus-trial/qcom_q6v5.c").read_text()
+source = Path(os.environ.get("Q6V5_SOURCE", root / "drivers/qcom-q6v5-oneplus-trial/qcom_q6v5.c")).read_text()
 start = source.index("static int ss_atomic_panic_intval")
 end = source.index("#define Q6V5_LOAD_STATE_MSG_LEN", start)
 prefix = """

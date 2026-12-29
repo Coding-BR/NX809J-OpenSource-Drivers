@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**qcom_q6v5 · parcial / partial.** [47/47 CRCs de importação, 13/13 de exportação e KCFI coincidem](docs/qcom-q6v5-zlog-rebuilt.md). ZLOG recompilado sem ponte de metadados. Runtime divergente, sem instalação. / No installation.
+
 **zlog_common · ABI reconstruída / rebuilt ABI.** [5/5 CRCs e prefixos KCFI coincidem sem sobrescrever metadados](docs/zlog-common-abi-rebuilt.md). Runtime divergente, sem instalação. / Runtime differs. No installation.
 
 **zte_led · parcial / partial.** [61/62 CRCs originais coincidem com o ZLOG reconstruído](docs/zte-led-abi-rebuilt.md). O carregamento de firmware continua síncrono. Sem instalação. / Firmware loading remains synchronous. No installation.
