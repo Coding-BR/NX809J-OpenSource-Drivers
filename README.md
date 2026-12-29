@@ -1656,3 +1656,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **2026-12-29 · qcom_scmi_vendor e cmd-db.** 7/7 e 11/11 funções, 7/7 e 18/18 CRCs de importação e 0 e 6/6 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-scmi-vendor-cmd-db-reconstruction.md).
 
 **2026-12-29 · proxy-consumer, debug-regulator, qcom_llcc_pmu.** 10/10, 31/31 e 15/15 funções coincidem offline. Sem instalação. [Relatório / Report](docs/boot-regulator-llcc-reconstruction.md). O [índice de progresso](docs/offline-progress-index.md) separa evidência offline e histórico do aparelho.
+
+**2026-12-29 · Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais de funções, seções e CRCs gerados de fontes do kernel. Nada foi instalado. / 14 offline matches, uninstalled. [Resultados e fontes / Results and sources](docs/vendor-source-crc-batch.md).

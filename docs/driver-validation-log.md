@@ -420,3 +420,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **qcom_scmi_vendor e cmd-db.** Funções, seções e CRCs coincidem offline. Nada foi instalado. [Relatório](boot-scmi-vendor-cmd-db-reconstruction.md).
 
 **proxy-consumer, debug-regulator e qcom_llcc_pmu.** Comparações offline aprovadas. Sem instalação. [Relatório](boot-regulator-llcc-reconstruction.md).
+
+**Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais, sem instalação. [Relatório](vendor-source-crc-batch.md).

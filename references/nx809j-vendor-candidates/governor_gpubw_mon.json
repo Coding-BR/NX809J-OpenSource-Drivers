@@ -1,0 +1,32 @@
+{
+  "module": "governor_gpubw_mon",
+  "sources": [
+    {
+      "kernel_path": "drivers/devfreq/governor_gpubw_mon.c",
+      "local_path": "candidates/vendor/governor_gpubw_mon/drivers/devfreq/governor_gpubw_mon.c",
+      "sha256": "0ce074b1c6ff8fa9fdb32f9bb0f07f769aa024f31cca210011bc542fa2798ee8",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/devfreq/governor_gpubw_mon.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/soc/qcom/msm_adreno_devfreq.h",
+      "local_path": "candidates/vendor/governor_gpubw_mon/include/linux/soc/qcom/msm_adreno_devfreq.h",
+      "sha256": "02675bd676be7e13db2ca1665e5da226de608e8605444ed0285f215350c854b3",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/soc/qcom/msm_adreno_devfreq.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/devfreq/devfreq.c",
+      "sha256": "8bfd01cb92ac27774d092c849cd20d13eeb190696c2ffff149bf89d9a6dfa57d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/devfreq/devfreq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devfreq_add_governor",
+        "devfreq_remove_governor"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/governor_gpubw_mon/Makefile"
+}

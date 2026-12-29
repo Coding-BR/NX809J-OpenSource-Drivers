@@ -2,11 +2,24 @@
 # Build a registered boot-module candidate offline. Never load a module.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-: "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${VENDOR_BOOT:?}" "${BOOT_MANIFEST:?}" "${OUT:?}"
+: "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${OUT:?}"
 : "${TEST_PYTHON:=python3}"
 MODULE=${1:?Pass a registered module name}
 [[ "$MODULE" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "Invalid module name" >&2; exit 1; }
-MANIFEST="$ROOT/references/nx809j-boot-candidates/$MODULE.json"
+SCOPE=${CANDIDATE_SCOPE:-boot}
+case "$SCOPE" in
+ boot)
+  MANIFEST="$ROOT/references/nx809j-boot-candidates/$MODULE.json"
+  STOCK="${VENDOR_BOOT:?}/$MODULE.ko"
+  INVENTORY_ARGS=(--boot-manifest "${BOOT_MANIFEST:?}")
+  ;;
+ vendor)
+  MANIFEST="$ROOT/references/nx809j-vendor-candidates/$MODULE.json"
+  STOCK="${VENDOR_DLK:?}/$MODULE.ko"
+  INVENTORY_ARGS=(--vendor-inventory "$ROOT/inventory/vendor_dlkm.csv")
+  ;;
+ *) echo "Invalid candidate scope" >&2; exit 1 ;;
+esac
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 python3 - "$ROOT" "$MANIFEST" "$OUT" > "$OUT/kernel-targets.txt" <<'PY'
@@ -32,9 +45,8 @@ if (("${#targets[@]}" )); then
   KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= \
   -j4 "${targets[@]}" > "$OUT/build.log" 2>&1
 fi
-STOCK="$VENDOR_BOOT/$MODULE.ko"
 python3 "$ROOT/tools/prepare_boot_candidate_symvers.py" --manifest "$MANIFEST" --stock "$STOCK" \
- --boot-manifest "$BOOT_MANIFEST" --kernel-source "$KERNEL_SOURCE" --kernel-out "$OUT/kernel-out" \
+ "${INVENTORY_ARGS[@]}" --kernel-source "$KERNEL_SOURCE" --kernel-out "$OUT/kernel-out" \
  --source-report "$ROOT/validation/kernel-provider-batch-abis.json" \
  --source-report "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
  --source-report "$ROOT/validation/ipc-kernel-provider-abis.json" \

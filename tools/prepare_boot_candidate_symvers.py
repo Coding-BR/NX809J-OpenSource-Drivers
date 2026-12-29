@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify source-built kernel CRCs for an offline boot-module candidate."""
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -10,16 +11,23 @@ from audit_stock_provider_abis import read_versions
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for name in ("manifest", "stock", "boot-manifest", "kernel-source", "kernel-out", "symvers", "output"):
+    for name in ("manifest", "stock", "kernel-source", "kernel-out", "symvers", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    inventory = p.add_mutually_exclusive_group(required=True)
+    inventory.add_argument("--boot-manifest", type=Path)
+    inventory.add_argument("--vendor-inventory", type=Path)
     p.add_argument("--source-report", type=Path, action="append", required=True)
     a = p.parse_args()
     config = json.loads(a.manifest.read_text())
-    manifest = json.loads(a.boot_manifest.read_text())
-    if manifest["device"]["codename"] != "NX809J":
-        raise SystemExit("Unexpected device")
     stock_name = config["module"] + ".ko"
-    entry = next(e for e in manifest["entries"] if Path(e["path"]).name == stock_name)
+    if a.boot_manifest:
+        manifest = json.loads(a.boot_manifest.read_text())
+        if manifest["device"]["codename"] != "NX809J":
+            raise SystemExit("Unexpected device")
+        entry = next(e for e in manifest["entries"] if Path(e["path"]).name == stock_name)
+    else:
+        with a.vendor_inventory.open(newline="") as stream:
+            entry = next(e for e in csv.DictReader(stream) if e["file"] == stock_name)
     if hashlib.sha256(a.stock.read_bytes()).hexdigest() != entry["sha256"]:
         raise SystemExit("Stock hash mismatch")
     if subprocess.check_output(["modinfo", "-F", "depends", str(a.stock)], text=True).strip():
@@ -37,7 +45,9 @@ def main():
             raise SystemExit("Kernel source hash mismatch: " + path)
         if not names:
             continue
-        obj = a.kernel_out / Path(path).with_suffix(".o")
+        # Kbuild generates a C type-information object for assembly exports.
+        suffix = ".gendwarfksyms.o" if Path(path).suffix == ".S" else ".o"
+        obj = a.kernel_out / Path(path).with_suffix(suffix)
         proc = subprocess.run([str(generator), "-s", str(obj)], input="\n".join(names) + "\n",
                               text=True, capture_output=True, check=True)
         found = {}
