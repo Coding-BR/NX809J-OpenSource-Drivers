@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:15:15+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:16:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 230 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 72 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 231 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 71 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -335,7 +335,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:15:15+00:00` · Kernel `6.12.23-android
 | [swr_haptics_dlkm](../docs/swr-haptics-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr_haptics_dlkm-device-trial.md) |
 | [sync_fence](../drivers/sync_fence/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sync-fence-device-trial.md) |
 | `synx-driver` | 🔵 Original · ativo / live | — |
-| `sys_pm_vx` | 🔵 Original · ativo / live | — |
+| [sys_pm_vx](../docs/sys-pm-vx-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sys-pm-vx-device-trial.md) |
 | `sysmon_subsystem_stats` | 🔵 Original · ativo / live | — |
 | [thermal_config](../docs/thermal-config-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/thermal-config-device-trial.md) |
 | [thermal_pause](../docs/thermal-pause-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/thermal-pause-device-trial.md) |

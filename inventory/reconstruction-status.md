@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:15:15+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:16:55+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 230 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 231 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 24 |
+| 🟠 ABI pendente / ABI review | 23 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -285,7 +285,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `swr_haptics_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `sync_fence.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `synx-driver.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/synx-driver-partial-trial.json) |
-| `sys_pm_vx.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/sys-pm-vx-candidate.json) |
+| `sys_pm_vx.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `sysmon_subsystem_stats.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/sysmon-subsystem-stats-candidate.json) |
 | `thermal_config.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `thermal_pause.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](sys-pm-vx-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com revisão do provedor pendente.** O módulo monitora condições que impedem o repouso de energia. As 22/22 funções, 42/42 CRCs de importação e 2/2 exportações coincidem. As seções e relocações comparadas coincidem após normalizar linhas de alocação. A assinatura local Coding-BR PKCS#7 foi verificada.
@@ -31,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_sys_pm_vx.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-sys-pm-vx-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
