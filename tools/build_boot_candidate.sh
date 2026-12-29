@@ -88,5 +88,11 @@ make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKS
 CANDIDATE="$OUT/module/$MODULE.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_ledtrig_functions.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"
+layout_args=()
+if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("layout_comparison", False))' "$MANIFEST"; then
+ "$TEST_PYTHON" "$ROOT/tools/compare_aarch64_module_layout.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/layout.json"
+ layout_args=(--layout "$OUT/layout.json")
+fi
 python3 "$ROOT/tools/report_boot_candidate.py" --stock "$STOCK" --candidate "$CANDIDATE" \
- --runtime "$OUT/runtime.json" --functions "$OUT/functions.json" --providers "$OUT/providers.json" --output "$OUT/report.json"
+ --runtime "$OUT/runtime.json" --functions "$OUT/functions.json" --providers "$OUT/providers.json" \
+ "${layout_args[@]}" --output "$OUT/report.json"

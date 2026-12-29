@@ -1,0 +1,85 @@
+{
+  "module": "qnoc-canoe",
+  "state": "offline_match_source_crc",
+  "module_providers": {
+    "icc-rpmh": "references/nx809j-boot-candidates/icc-rpmh.json",
+    "qnoc-qos": "references/nx809j-boot-candidates/qnoc-qos.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/interconnect/qcom/canoe.c",
+      "local_path": "candidates/boot/qnoc-canoe/drivers/interconnect/qcom/canoe.c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/interconnect/qcom/canoe.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "7ff8bd19d024d45ed5df6f3200ec341b7ec474d3cf0a76eb73fc4e19276af836"
+    },
+    {
+      "kernel_path": "include/dt-bindings/interconnect/qcom,canoe.h",
+      "local_path": "candidates/boot/qnoc-canoe/include/dt-bindings/interconnect/qcom,canoe.h",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/dt-bindings/interconnect/qcom,canoe.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "9487c5cbf4451805a3235678cc2689b283cd99ccc03dbd3b0d77b296adf3c10d"
+    },
+    {
+      "kernel_path": "drivers/interconnect/qcom/icc-rpmh.h",
+      "local_path": "candidates/boot/icc-rpmh/drivers/interconnect/qcom/icc-rpmh.h",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/interconnect/qcom/icc-rpmh.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "d96b4869a17486bf1e8526a91c9bb2c3f4eee4ccabf2022619f7aee812c81da0"
+    },
+    {
+      "kernel_path": "drivers/interconnect/qcom/qnoc-qos.h",
+      "local_path": "candidates/boot/icc-rpmh/drivers/interconnect/qcom/qnoc-qos.h",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/interconnect/qcom/qnoc-qos.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "edfc9d987adee0d39bdeb144cc93c52fc6f69f4d3a949062afee2003ba8c93f3"
+    },
+    {
+      "kernel_path": "include/soc/qcom/crm.h",
+      "local_path": "candidates/boot/icc-rpmh/include/soc/qcom/crm.h",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/crm.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "413c1a7543f9a4e29d7e80ca9db7064f8c7484410e53a02970ed347a7e32c378"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/platform.c",
+      "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__platform_driver_register"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/core.c",
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dev_err_probe",
+        "_dev_info"
+      ]
+    },
+    {
+      "kernel_path": "drivers/interconnect/core.c",
+      "sha256": "adcb29a97c7eb51c68c0b8c2ff5bd000c9fd00b281cde99dfd0005e96ace61e7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/interconnect/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "icc_sync_state"
+      ]
+    },
+    {
+      "kernel_path": "kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/module/version.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "module_layout"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/qnoc-canoe/Makefile"
+}

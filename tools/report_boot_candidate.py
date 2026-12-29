@@ -11,6 +11,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "runtime", "functions", "providers", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--layout", type=Path, help="Additional layout-normalized comparison")
     a = p.parse_args()
     comparisons = {}
     for option in ("--show-modversions", "--show-exports"):
@@ -27,7 +28,11 @@ def main():
             raise SystemExit("Metadata mismatch: " + field)
         metadata[field] = values[0]
     runtime = json.loads(a.runtime.read_text())
-    if not runtime["object_normalized_match"]:
+    layout = json.loads(a.layout.read_text()) if a.layout else None
+    if layout and (layout["stock_sha256"] != runtime["stock_sha256"]
+                   or layout["candidate_sha256"] != runtime["candidate_sha256"]):
+        raise SystemExit("Layout comparison artifact mismatch")
+    if not runtime["object_normalized_match"] and not (layout and layout["layout_match"]):
         raise SystemExit("Normalized runtime sections differ")
     functions = json.loads(a.functions.read_text())
     for name, item in functions.items():
@@ -41,6 +46,9 @@ def main():
               "module_provider_states": providers.get("module_provider_states", {}),
               "matching_function_bytes": len(functions), "normalized_runtime_match": True,
               "metadata": metadata, "signed": False}
+    if layout:
+        report["section_layout_match"] = runtime["object_normalized_match"]
+        report["layout_normalized_match"] = layout["layout_match"]
     a.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))
 

@@ -112,7 +112,8 @@ def main():
         function_exports = m.get("verified_function_exports", [])
         function_hashes = {}
         if function_exports:
-            if subset is None or not set(function_exports) <= set(subset):
+            allowed_exports = set(subset) if subset is not None else set(symvers)
+            if not set(function_exports) <= allowed_exports:
                 raise SystemExit("Invalid function export declaration: " + name)
             comparison = subprocess.check_output([
                 os.environ.get("TEST_PYTHON", "python3"),

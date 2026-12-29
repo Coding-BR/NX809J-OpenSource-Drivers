@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Interconexão e RPMh / Interconnect and RPMh.** [Cinco módulos comparados offline com provedores de fonte](docs/icc-rpmh-source-recovery.md). Sem instalação ou teste no aparelho. / No device installation or testing.
+
 **Clocks e estatísticas Qualcomm / Qualcomm clocks and statistics.** [Recuperação offline de `qcom_stats` e diagnóstico de `clk-qcom`](docs/clk-qcom-stats-recovery.md). O provedor de clocks permanece parcial. / The clock provider remains partial. Nenhuma instalação nesta rodada. / No installation in this round.
 
 **Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Resultados atualizados na [recuperação de CRCs do escalonador](docs/scheduler-kbuild-provider-recovery.md). Sem instalação ou teste no aparelho nesta rodada. / Scheduler CRC recovery and rebuilt dependency chain. No device installation or testing in this round.

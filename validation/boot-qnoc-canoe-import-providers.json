@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "source_built_kernel": 5,
+    "source_built_module_export": 4
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_info": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "dev_err_probe": {
+      "crc": "0xde026a97",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "icc_qnoc_qos_regs": {
+      "crc": "0x439bdd74",
+      "provider": "qnoc-qos",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qnoc-qos.json",
+      "state": "source_built_module_export"
+    },
+    "icc_sync_state": {
+      "crc": "0x8c082a8d",
+      "source": "drivers/interconnect/core.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "qcom_icc_rpmh_probe": {
+      "crc": "0xbb6067c0",
+      "provider": "icc-rpmh",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/icc-rpmh.json",
+      "state": "source_built_module_export"
+    },
+    "qcom_icc_rpmh_remove": {
+      "crc": "0xb3033c61",
+      "provider": "icc-rpmh",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/icc-rpmh.json",
+      "state": "source_built_module_export"
+    },
+    "qcom_qnoc4_ops": {
+      "crc": "0xdc08f78c",
+      "provider": "qnoc-qos",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qnoc-qos.json",
+      "state": "source_built_module_export"
+    }
+  },
+  "module_provider_states": {
+    "icc-rpmh": "offline_match_source_crc",
+    "qnoc-qos": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "a766968594bffe2d6e4ffc7e2d248c35eb884796a84c7c57e1e7b252f4bbfc87"
+}

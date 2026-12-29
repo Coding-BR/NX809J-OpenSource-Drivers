@@ -1,0 +1,976 @@
+{
+  "stock_sha256": "3b11dbc9e3cdbf9387a01440c80c25c6626f5faf50e2cbaa82e21ae2cff8e383",
+  "candidate_sha256": "8b59a7665ea12e1de7aa6fcd0b3e4248defff55f74dec7f21702d3525e2cb1b9",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": false
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata": true,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 635,
+      "candidate_count": 635,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 76,
+      "candidate_count": 76,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 78,
+      "candidate_count": 78,
+      "stock_only": [
+        [
+          ".init.eh_frame+1024",
+          261,
+          "rpmh_write_sleep_and_wake_no_child+0"
+        ],
+        [
+          ".init.eh_frame+104",
+          261,
+          "__traceiter_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+1060",
+          261,
+          "rpmh_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+1090",
+          261,
+          "rpmh_mode_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+10c4",
+          261,
+          "rpmh_init_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+10fc",
+          261,
+          "rpmh_update_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+1138",
+          261,
+          "rpmh_get_device+0"
+        ],
+        [
+          ".init.eh_frame+1164",
+          261,
+          "rpmh_drv_start+0"
+        ],
+        [
+          ".init.eh_frame+1194",
+          261,
+          "rpmh_drv_stop+0"
+        ],
+        [
+          ".init.eh_frame+13c",
+          261,
+          "__probestub_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+150",
+          261,
+          "__traceiter_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+188",
+          261,
+          "__probestub_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+19c",
+          261,
+          "trace_event_raw_event_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "__traceiter_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+1e0",
+          261,
+          "perf_trace_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+230",
+          261,
+          "trace_event_raw_event_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+27c",
+          261,
+          "perf_trace_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+2cc",
+          261,
+          "trace_event_raw_event_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+30c",
+          261,
+          "perf_trace_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+358",
+          261,
+          "trace_event_raw_event_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+39c",
+          261,
+          "perf_trace_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+3ec",
+          261,
+          "trace_event_raw_event_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+430",
+          261,
+          "perf_trace_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+480",
+          261,
+          "__bpf_trace_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+4ac",
+          261,
+          "__bpf_trace_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+4d8",
+          261,
+          "__bpf_trace_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+504",
+          261,
+          "__bpf_trace_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+530",
+          261,
+          "__bpf_trace_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+54",
+          261,
+          "__probestub_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+55c",
+          261,
+          "rpmh_rsc_get_channel+0"
+        ],
+        [
+          ".init.eh_frame+58c",
+          261,
+          "readl_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+5c0",
+          261,
+          "rpmh_rsc_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+5f0",
+          261,
+          "tcs_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+634",
+          261,
+          "rpmh_rsc_send_data+0"
+        ],
+        [
+          ".init.eh_frame+68",
+          261,
+          "__traceiter_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+684",
+          261,
+          "claim_tcs_for_req+0"
+        ],
+        [
+          ".init.eh_frame+6cc",
+          261,
+          "write_tcs_reg_sync+0"
+        ],
+        [
+          ".init.eh_frame+708",
+          261,
+          "__tcs_buffer_write+0"
+        ],
+        [
+          ".init.eh_frame+754",
+          261,
+          "__tcs_set_trigger+0"
+        ],
+        [
+          ".init.eh_frame+790",
+          261,
+          "rpmh_rsc_write_ctrl_data+0"
+        ],
+        [
+          ".init.eh_frame+7cc",
+          261,
+          "rpmh_rsc_debug_channel_busy+0"
+        ],
+        [
+          ".init.eh_frame+814",
+          261,
+          "rpmh_rsc_debug+0"
+        ],
+        [
+          ".init.eh_frame+864",
+          261,
+          "print_tcs_info+0"
+        ],
+        [
+          ".init.eh_frame+8b4",
+          261,
+          "rpmh_rsc_write_next_wakeup+0"
+        ],
+        [
+          ".init.eh_frame+8e4",
+          261,
+          "writel_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+91c",
+          261,
+          "rpmh_rsc_mode_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+958",
+          261,
+          "rpmh_rsc_ctrlr_is_busy+0"
+        ],
+        [
+          ".init.eh_frame+98c",
+          261,
+          "rpmh_rsc_is_tcs_completed+0"
+        ],
+        [
+          ".init.eh_frame+9c8",
+          261,
+          "rpmh_rsc_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+9f8",
+          261,
+          "rpmh_rsc_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+a38",
+          261,
+          "rpmh_rsc_init_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+a70",
+          261,
+          "rpmh_rsc_update_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+a8",
+          261,
+          "__probestub_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+ac8",
+          261,
+          "rpmh_rsc_get_device+0"
+        ],
+        [
+          ".init.eh_frame+b04",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+b30",
+          261,
+          "trace_raw_output_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+b64",
+          261,
+          "trace_raw_output_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+ba0",
+          261,
+          "trace_raw_output_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+bc",
+          261,
+          "__traceiter_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+bd4",
+          261,
+          "trace_raw_output_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+c08",
+          261,
+          "trace_raw_output_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+c3c",
+          261,
+          "writel+0"
+        ],
+        [
+          ".init.eh_frame+c74",
+          261,
+          "readl+0"
+        ],
+        [
+          ".init.eh_frame+ca8",
+          261,
+          "rpmh_rsc_probe+0"
+        ],
+        [
+          ".init.eh_frame+cf8",
+          261,
+          "rpmh_rsc_cpu_pm_callback+0"
+        ],
+        [
+          ".init.eh_frame+d34",
+          261,
+          "tcs_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+d84",
+          261,
+          "rpmh_rsc_pd_callback+0"
+        ],
+        [
+          ".init.eh_frame+db8",
+          261,
+          "rpmh_rsc_poweroff_noirq+0"
+        ],
+        [
+          ".init.eh_frame+dcc",
+          261,
+          "rpmh_rsc_restore_noirq+0"
+        ],
+        [
+          ".init.eh_frame+e1c",
+          261,
+          "rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+e48",
+          261,
+          "rpmh_write_async+0"
+        ],
+        [
+          ".init.eh_frame+e90",
+          261,
+          "__rpmh_write+0"
+        ],
+        [
+          ".init.eh_frame+ed8",
+          261,
+          "rpmh_write+0"
+        ],
+        [
+          ".init.eh_frame+f0",
+          261,
+          "__probestub_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+f20",
+          261,
+          "rpmh_write_batch+0"
+        ],
+        [
+          ".init.eh_frame+f68",
+          261,
+          "_rpmh_flush+0"
+        ],
+        [
+          ".init.eh_frame+fb8",
+          261,
+          "rpmh_flush+0"
+        ],
+        [
+          ".init.eh_frame+fec",
+          261,
+          "rpmh_write_sleep_and_wake+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+1034",
+          261,
+          "readl+0"
+        ],
+        [
+          ".init.eh_frame+1068",
+          261,
+          "rpmh_rsc_probe+0"
+        ],
+        [
+          ".init.eh_frame+10b8",
+          261,
+          "rpmh_rsc_cpu_pm_callback+0"
+        ],
+        [
+          ".init.eh_frame+10f4",
+          261,
+          "tcs_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+1144",
+          261,
+          "rpmh_rsc_pd_callback+0"
+        ],
+        [
+          ".init.eh_frame+1178",
+          261,
+          "rpmh_rsc_poweroff_noirq+0"
+        ],
+        [
+          ".init.eh_frame+118c",
+          261,
+          "rpmh_rsc_restore_noirq+0"
+        ],
+        [
+          ".init.eh_frame+120",
+          261,
+          "rpmh_write_batch+0"
+        ],
+        [
+          ".init.eh_frame+168",
+          261,
+          "_rpmh_flush+0"
+        ],
+        [
+          ".init.eh_frame+1b8",
+          261,
+          "rpmh_flush+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+1ec",
+          261,
+          "rpmh_write_sleep_and_wake+0"
+        ],
+        [
+          ".init.eh_frame+224",
+          261,
+          "rpmh_write_sleep_and_wake_no_child+0"
+        ],
+        [
+          ".init.eh_frame+260",
+          261,
+          "rpmh_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+290",
+          261,
+          "rpmh_mode_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+2c4",
+          261,
+          "rpmh_init_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+2fc",
+          261,
+          "rpmh_update_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+338",
+          261,
+          "rpmh_get_device+0"
+        ],
+        [
+          ".init.eh_frame+364",
+          261,
+          "rpmh_drv_start+0"
+        ],
+        [
+          ".init.eh_frame+394",
+          261,
+          "rpmh_drv_stop+0"
+        ],
+        [
+          ".init.eh_frame+3dc",
+          261,
+          "__traceiter_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+414",
+          261,
+          "__probestub_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+428",
+          261,
+          "__traceiter_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+468",
+          261,
+          "__probestub_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+47c",
+          261,
+          "__traceiter_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+48",
+          261,
+          "rpmh_write_async+0"
+        ],
+        [
+          ".init.eh_frame+4b0",
+          261,
+          "__probestub_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+4c4",
+          261,
+          "__traceiter_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+4fc",
+          261,
+          "__probestub_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+510",
+          261,
+          "__traceiter_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+548",
+          261,
+          "__probestub_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+55c",
+          261,
+          "trace_event_raw_event_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+5a0",
+          261,
+          "perf_trace_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+5f0",
+          261,
+          "trace_event_raw_event_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+63c",
+          261,
+          "perf_trace_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+68c",
+          261,
+          "trace_event_raw_event_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+6cc",
+          261,
+          "perf_trace_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+718",
+          261,
+          "trace_event_raw_event_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+75c",
+          261,
+          "perf_trace_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+7ac",
+          261,
+          "trace_event_raw_event_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+7f0",
+          261,
+          "perf_trace_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+840",
+          261,
+          "__bpf_trace_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+86c",
+          261,
+          "__bpf_trace_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+898",
+          261,
+          "__bpf_trace_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+8c4",
+          261,
+          "__bpf_trace_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+8f0",
+          261,
+          "__bpf_trace_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+90",
+          261,
+          "__rpmh_write+0"
+        ],
+        [
+          ".init.eh_frame+91c",
+          261,
+          "rpmh_rsc_get_channel+0"
+        ],
+        [
+          ".init.eh_frame+94c",
+          261,
+          "readl_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+980",
+          261,
+          "rpmh_rsc_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+9b0",
+          261,
+          "tcs_invalidate+0"
+        ],
+        [
+          ".init.eh_frame+9f4",
+          261,
+          "rpmh_rsc_send_data+0"
+        ],
+        [
+          ".init.eh_frame+a44",
+          261,
+          "claim_tcs_for_req+0"
+        ],
+        [
+          ".init.eh_frame+a8c",
+          261,
+          "write_tcs_reg_sync+0"
+        ],
+        [
+          ".init.eh_frame+ac8",
+          261,
+          "__tcs_buffer_write+0"
+        ],
+        [
+          ".init.eh_frame+b14",
+          261,
+          "__tcs_set_trigger+0"
+        ],
+        [
+          ".init.eh_frame+b50",
+          261,
+          "rpmh_rsc_write_ctrl_data+0"
+        ],
+        [
+          ".init.eh_frame+b8c",
+          261,
+          "rpmh_rsc_debug_channel_busy+0"
+        ],
+        [
+          ".init.eh_frame+bd4",
+          261,
+          "rpmh_rsc_debug+0"
+        ],
+        [
+          ".init.eh_frame+c24",
+          261,
+          "print_tcs_info+0"
+        ],
+        [
+          ".init.eh_frame+c74",
+          261,
+          "rpmh_rsc_write_next_wakeup+0"
+        ],
+        [
+          ".init.eh_frame+ca4",
+          261,
+          "writel_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+cdc",
+          261,
+          "rpmh_rsc_mode_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+d18",
+          261,
+          "rpmh_rsc_ctrlr_is_busy+0"
+        ],
+        [
+          ".init.eh_frame+d4c",
+          261,
+          "rpmh_rsc_is_tcs_completed+0"
+        ],
+        [
+          ".init.eh_frame+d8",
+          261,
+          "rpmh_write+0"
+        ],
+        [
+          ".init.eh_frame+d88",
+          261,
+          "rpmh_rsc_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+db8",
+          261,
+          "rpmh_rsc_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+df8",
+          261,
+          "rpmh_rsc_init_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+e30",
+          261,
+          "rpmh_rsc_update_fast_path+0"
+        ],
+        [
+          ".init.eh_frame+e88",
+          261,
+          "rpmh_rsc_get_device+0"
+        ],
+        [
+          ".init.eh_frame+ec4",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+ef0",
+          261,
+          "trace_raw_output_rpmh_tx_done+0"
+        ],
+        [
+          ".init.eh_frame+f24",
+          261,
+          "trace_raw_output_rpmh_send_msg+0"
+        ],
+        [
+          ".init.eh_frame+f60",
+          261,
+          "trace_raw_output_rpmh_solver_set+0"
+        ],
+        [
+          ".init.eh_frame+f94",
+          261,
+          "trace_raw_output_rpmh_switch_channel+0"
+        ],
+        [
+          ".init.eh_frame+fc8",
+          261,
+          "trace_raw_output_rpmh_drv_enable+0"
+        ],
+        [
+          ".init.eh_frame+ffc",
+          261,
+          "writel+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 26,
+      "candidate_count": 26,
+      "stock_only": [
+        [
+          ".altinstructions+10",
+          261,
+          ".text+549c"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          ".text+54a0"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          ".text+54a4"
+        ],
+        [
+          ".altinstructions+34",
+          261,
+          ".text+54a8"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+5498"
+        ],
+        [
+          ".altinstructions+40",
+          261,
+          ".text+54ac"
+        ],
+        [
+          ".altinstructions+64",
+          261,
+          ".text+54b0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+10",
+          261,
+          ".text+641c"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          ".text+6420"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          ".text+6424"
+        ],
+        [
+          ".altinstructions+34",
+          261,
+          ".text+6428"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+6418"
+        ],
+        [
+          ".altinstructions+40",
+          261,
+          ".text+642c"
+        ],
+        [
+          ".altinstructions+64",
+          261,
+          ".text+6430"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}
