@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:10:06+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:11:45+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 227 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 75 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 228 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 74 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -54,7 +54,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:10:06+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -125,7 +125,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:10:06+00:00` · Kernel `6.12.23-android
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | [eud](../docs/eud-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/eud-device-trial.md) |
 | [f_fs_ipc_log](../docs/f-fs-ipc-log-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/f-fs-ipc-log-device-trial.md) |
-| `fp_goodix` | 🔵 Original · ativo / live | — |
+| `fp_goodix` | ⚪ Não listado / not listed | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | [gh_ctrl](../docs/gh-ctrl-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gh-ctrl-device-trial.md) |
@@ -278,7 +278,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:10:06+00:00` · Kernel `6.12.23-android
 | [qti_dynamic_hw_trip](../docs/qti-dynamic-hw-trip-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-dynamic-hw-trip-device-trial.md) |
 | `qti_pmic_glink` | 🔵 Original · ativo / live | — |
 | [qti_power_telemetry](../docs/qti-power-telemetry-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-power-telemetry-device-trial.md) |
-| `qti_ptd_share` | 🔵 Original · ativo / live | — |
+| [qti_ptd_share](../docs/qti-ptd-share-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-ptd-share-device-trial.md) |
 | [qti_qmi_cdev](../docs/qti-qmi-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-cdev-device-trial.md) |
 | [qti_qmi_sensor_v2](../docs/qti-qmi-sensor-v2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-sensor-v2-device-trial.md) |
 | [qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md) |
@@ -364,7 +364,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:10:06+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | [zsmalloc](../docs/zsmalloc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/zsmalloc-device-trial.md) |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
