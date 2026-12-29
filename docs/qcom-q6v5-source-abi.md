@@ -6,6 +6,8 @@ A compilação offline conferiu 47/47 CRCs de importação e 13/13 de exportaç�
 
 Os candidatos auxiliares continuam sujeitos às limitações de suas próprias reconstruções. Três foram compilados com metadados diagnósticos de importação do original. O ZLOG usa a ponte experimental de CRCs de exportação. As seções executáveis do ZLOG permaneceram idênticas antes e depois da ponte.
 
+A importação `zlog_write_internal` do `zlog_common` foi conferida também contra o [candidato `zlog_exception` compilado de fonte](zlog-exception-source-abi.md). Esse candidato permanece parcial.
+
 As dependências declaradas coincidem. São 18/22 funções coincidentes em bytes e chamadas diretas. A comparação normalizada de execução ainda falha. Em 17.115 cenários emulados com serviços simulados, não houve divergências nos campos observados. Duas compilações limpas produziram o mesmo SHA-256 após normalizar os caminhos de depuração.
 
 Não houve instalação ou teste físico. A revisão atual substitui a atribuição apenas inferida dos símbolos QMP e SMEM no [relatório anterior](qcom-q6v5-oneplus-trial.md).
@@ -15,6 +17,8 @@ Não houve instalação ou teste físico. A revisão atual substitui a atribuiç
 The offline build matched 47/47 import and 13/13 export CRCs. Kernel source generated 36 CRCs. The other 11 came from the five compiled candidates listed above.
 
 The auxiliary candidates retain their own reconstruction limitations. Three used stock diagnostic import metadata. ZLOG uses an experimental export CRC bridge. Its executable sections remained unchanged by the bridge.
+
+The `zlog_write_internal` import in `zlog_common` was also checked against the [source-built `zlog_exception` candidate](zlog-exception-source-abi.md). That candidate remains partial.
 
 Declared dependencies match. Eighteen of 22 functions match in raw bytes and direct calls. Normalized runtime still differs. Emulation observed no differences in 17,115 scenarios with modeled services. Two clean builds produced the same SHA-256 after debug path normalization. No device installation or physical testing occurred.
 

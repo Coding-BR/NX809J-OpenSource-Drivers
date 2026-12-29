@@ -26,7 +26,7 @@
         "qcom_sysmon_shutdown_acked": "0x435dd66a"
       },
       "own_imports": "stock diagnostic metadata",
-      "sha256": "68873315d864595d19f8ebbe9bf11f6a6b8fa6e446fa4abb6d5c35ba9908cf4a",
+      "sha256": "4769fbb00734d479850ced1af71342bfaeddeda4254d8302de7c348d65174c27",
       "state": "partial_diagnostic"
     },
     "rproc_qcom_common": {
@@ -37,7 +37,7 @@
         "qcom_notify_early_ssr_clients": "0xd4ddcdda"
       },
       "own_imports": "stock diagnostic metadata",
-      "sha256": "8fe446491e4017cc50bf2fafcfea88e6a4db21db70cd99af40d36ada4eecaea6",
+      "sha256": "4a6979df91606d2c420d83c2abcbcb661e4004206c7b783d2b2ba7182671f964",
       "state": "partial_diagnostic"
     },
     "smem": {
@@ -55,11 +55,18 @@
         "zlog_register_client": "0x4da5b954"
       },
       "own_imports": "stock diagnostic metadata",
-      "sha256": "cf0505cde2cf3a16e0750dd54d847c7cfec180551417088c7d706a33dcb5e8be",
+      "sha256": "c25afa92e1222227f8448b3618ef758079ca405542a80001c8f674f91a933dbe",
+      "source_built_imports": {
+        "zlog_write_internal": {
+          "crc": "0xa6ebd9da",
+          "provider": "zlog_exception",
+          "sha256": "8e9cf1e90333c4df352b600f7522c7edc144679dcdc7a4af2f175d4b5966b1c8"
+        }
+      },
       "state": "partial_diagnostic"
     }
   },
-  "scope": "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental export metadata bridge and three providers use stock diagnostic import metadata.",
+  "scope": "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental export metadata bridge. Three providers still use stock diagnostic metadata for some imports.",
   "state": "partial_diagnostic",
   "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
   "zlog_executable_sections_unchanged": true

@@ -96,6 +96,8 @@
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
+**zlog_exception · parcial.** [28 CRCs do kernel e a exportação coincidem](docs/zlog-exception-source-abi.md). Sem instalação nesta revisão. / Partial offline review.
+
 **kmparam · correspondência offline.** [13/13 funções](docs/kmparam-reconstruction.md), 6/6 CRCs de importação e 11/11 de exportação coincidem. Sem teste físico. / Offline match, hardware untested.
 
 **zte_reboot_ext parcial.** [8/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 4.453 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.

@@ -111,6 +111,16 @@ def main():
         proofs[provider] = {"manifest": boot[provider]["manifest"], "exports_used": used,
                             "implementation_state": boot[provider]["implementation_state"]}
 
+    # Build the ZLOG exception provider from source as well. Its own cleanup
+    # import differs from stock, but its exported write CRC is generated.
+    exception = out / "zlog-exception-source"
+    run_logged([str(a.test_python), str(ROOT / "tools/build_zlog_exception_source_abi.py"),
+                "--kernel-source", str(kernel), "--kernel-out", str(build),
+                "--stock", str(stock / "zlog_exception.ko"), "--test-python", str(a.test_python),
+                "--output", str(exception)], out / "zlog-exception-source-build.log", env)
+    exception_module = exception / "module/zlog_exception.ko"
+    exception_crc = versions(exception_module, "--show-exports")["zlog_write_internal"]
+
     # These three providers are partial reconstructions. Their own imports
     # use stock diagnostic metadata. ZLOG additionally needs its audited
     # experimental export-metadata bridge.
@@ -138,6 +148,9 @@ def main():
             owners.update({symbol: dep for symbol in versions(stock / (dep + ".ko"), "--show-exports")})
         if name == "zlog_common":
             diagnostic.update(auxiliary)
+            if diagnostic.get("zlog_write_internal") != exception_crc:
+                raise SystemExit("ZLOG exception provider CRC mismatch")
+            diagnostic["zlog_write_internal"] = exception_crc
         symvers = out / (name + ".symvers")
         symvers.write_text("".join(f"{c}\t{n}\t{owners.get(n, 'vmlinux')}\tEXPORT_SYMBOL\t\n"
                                    for n, c in diagnostic.items()))
@@ -175,6 +188,10 @@ def main():
         proofs[name] = {"sha256": sha(candidate), "exports_used": used, "state": "partial_diagnostic",
                         "export_metadata_bridge": name == "zlog_common",
                         "own_imports": "stock diagnostic metadata"}
+        if name == "zlog_common":
+            proofs[name]["source_built_imports"] = {
+                "zlog_write_internal": {"provider": "zlog_exception", "crc": exception_crc,
+                                        "sha256": sha(exception_module)}}
 
     if set(found) != set(imports):
         raise SystemExit("Uncovered imports: " + ", ".join(sorted(set(imports) - set(found))))
@@ -223,7 +240,7 @@ def main():
               "emulation_cases": sum(emulation["cases"].values()), "emulation_differences": emulation["differing_cases"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental "
-                       "export metadata bridge and three providers use stock diagnostic import metadata."}
+                       "export metadata bridge. Three providers still use stock diagnostic metadata for some imports."}
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "provider_proofs"}, sort_keys=True))
 
