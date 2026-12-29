@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "source_built_kernel": 13,
+    "source_built_module_export": 3
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_nvmem_device_get": {
+      "crc": "0xb070a40c",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_device_read": {
+      "crc": "0x9cf885fe",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "of_count_phandle_with_args": {
+      "crc": "0x8144ad5b",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "panic": {
+      "crc": "0x1127e91b",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_match_with_partial_provider"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "385bfbf7508beb1ea50cae32755111cc61f17ff21f06539d4b27b04d0c686962"
+}

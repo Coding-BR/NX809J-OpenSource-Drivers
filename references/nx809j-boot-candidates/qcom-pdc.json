@@ -1,0 +1,107 @@
+{
+  "module": "qcom-pdc",
+  "module_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+    "qcom-scm": "references/nx809j-boot-candidates/qcom-scm.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/irqchip/qcom-pdc.c",
+      "sha256": "d689dd320a56e0f1d784b1e6e8562ac37d00996788a939a96aa71ba107e2339b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/irqchip/qcom-pdc.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/qcom-pdc/drivers/irqchip/qcom-pdc.c"
+    },
+    {
+      "kernel_path": "include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/qcom-pdc/include/linux/ipc_logging.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/address.c",
+      "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/address.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_address_to_resource"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/kernel/cpufeature.c",
+      "sha256": "8596cafff91fd70b51512655539854c2f47264129a04979498b0e15e2c08527d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/cpufeature.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "arm64_use_ng_mappings"
+      ]
+    },
+    {
+      "kernel_path": "mm/ioremap.c",
+      "sha256": "0fbda7e24749b383c432c86b2d011ff03f41f7eb90d5209a149739ae642df348",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "iounmap"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_find_matching_fwspec",
+        "irq_domain_create_hierarchy",
+        "irq_domain_update_bus_token",
+        "irq_domain_translate_twocell",
+        "irq_domain_set_hwirq_and_chip",
+        "irq_domain_disconnect_hierarchy",
+        "irq_domain_alloc_irqs_parent",
+        "irq_domain_free_irqs_common"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/chip.c",
+      "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/chip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_chip_enable_parent",
+        "irq_chip_disable_parent",
+        "irq_chip_set_type_parent",
+        "irq_chip_set_parent_state",
+        "irq_chip_mask_parent",
+        "irq_chip_unmask_parent",
+        "irq_chip_eoi_parent",
+        "irq_chip_set_affinity_parent",
+        "irq_chip_retrigger_hierarchy",
+        "irq_chip_get_parent_state",
+        "irq_chip_set_vcpu_affinity_parent"
+      ]
+    },
+    {
+      "kernel_path": "drivers/irqchip/irqchip.c",
+      "sha256": "ce468d13caa0605b128da6dbcf19fcfebc4bfd381ad7eb0e9a8cea93409cd014",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/irqchip/irqchip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "platform_irqchip_probe"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/ioremap.c",
+      "sha256": "b16662203c8756436f717c8b68868e1a2018586865e7b553d89ca7f7d70efc44",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "ioremap_prot"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/qcom-pdc/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

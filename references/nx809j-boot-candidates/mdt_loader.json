@@ -1,0 +1,59 @@
+{
+  "module": "mdt_loader",
+  "module_providers": {
+    "qcom-scm": "references/nx809j-boot-candidates/qcom-scm.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/mdt_loader.c",
+      "sha256": "771f5d9cfc1a266ef0326be4f891ede86572bfbe11bca3260a3eaaa71472d09a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mdt_loader.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mdt_loader/drivers/soc/qcom/mdt_loader.c"
+    },
+    {
+      "kernel_path": "include/linux/firmware/qcom/qcom_scm.h",
+      "sha256": "2d12008e58d3702020b6c2cc9b297eeb83cf7752bc3d670b1f1cd3d12d8a1d00",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/firmware/qcom/qcom_scm.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mdt_loader/include/linux/firmware/qcom/qcom_scm.h"
+    },
+    {
+      "kernel_path": "include/linux/soc/qcom/mdt_loader.h",
+      "sha256": "a1e50acac18e516965d3e47f5d7e99c94be6573c8793284e2c0563c17f1c41e2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/mdt_loader.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mdt_loader/include/linux/soc/qcom/mdt_loader.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "arch/arm64/lib/strlen.S",
+      "sha256": "8cfd3c168d0d984be42c2855b0f027d8cbba3059937cb1b83cb76ce3c8e2cfbd",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strlen.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "strlen"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/firmware_loader/main.c",
+      "sha256": "271dab9b1aaea7f53b44b2b438b3466f988e0692c0529b7094bfbfa049e94a2f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/firmware_loader/main.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "request_firmware_into_buf",
+        "release_firmware"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/mdt_loader/Makefile",
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/soc/qcom/mdt_loader.c",
+      "before": "\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\tkfree(metadata);\n\tif (ret) {\n\t\t/* Invalid firmware metadata */\n\t\tdev_err(dev, \"error %d initializing firmware %s\\n\", ret, fw_name);\n\t\tgoto out;\n\t}\n",
+      "after": "\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\tif (ret && strstr(fw_name, \"adsp\")) {\n\t\tdev_err(dev, \"error %d initializing firmware %s, try again\\n\", ret, fw_name);\n\t\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\t}\n\tkfree(metadata);\n\tif (ret) {\n\t\tdev_err(dev, \"error %d initializing firmware %s\\n\", ret, fw_name);\n\t\tif (strstr(fw_name, \"adsp\"))\n\t\t\tpanic(\"initializing firmware %s failed\\n\", fw_name);\n\t\tgoto out;\n\t}\n"
+    }
+  ],
+  "notes": "ADSP retry and panic behavior inferred from the stock binary. Offline byte comparison only."
+}

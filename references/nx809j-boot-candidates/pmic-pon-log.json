@@ -1,0 +1,36 @@
+{
+  "module": "pmic-pon-log",
+  "module_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/pmic-pon-log.c",
+      "sha256": "89c84b36f75e5b72aa8bff70868262d2e576fac7cf00c98b0bc94e8e1bc4cdce",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/pmic-pon-log.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/pmic-pon-log/drivers/soc/qcom/pmic-pon-log.c"
+    },
+    {
+      "kernel_path": "include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/pmic-pon-log/include/linux/ipc_logging.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/nvmem/core.c",
+      "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/nvmem/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_nvmem_device_get",
+        "nvmem_device_read"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/pmic-pon-log/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

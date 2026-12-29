@@ -1,0 +1,204 @@
+{
+  "module": "gh_vcpu_mgr",
+  "module_providers": {
+    "gh_rm_drv": "references/nx809j-boot-candidates/gh_rm_drv.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "arch/arm64/include/asm/gunyah/hcall.h",
+      "sha256": "9deb6066351926dff56a7125246fa6f7177abee79fecde2c09464313e4fdb4b0",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/arch/arm64/include/asm/gunyah/hcall.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/arch/arm64/include/asm/gunyah/hcall.h"
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/gh_vcpu_mgr.c",
+      "sha256": "1604c56e2c30482ee077c152828063e5d36a3ab41c081ffeabe8b8d8020606a2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_vcpu_mgr.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/drivers/virt/gunyah/gh_vcpu_mgr.c"
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/gh_vcpu_mgr.h",
+      "sha256": "4c336a9760d93ddf0501c5cb049498c163d0e9491ed2986c6fb2c72f535df532",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_vcpu_mgr.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/drivers/virt/gunyah/gh_vcpu_mgr.h"
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/gh_vcpu_mgr_trace.h",
+      "sha256": "96e8f8c3494f4eee14cb850427ebbc0cdae22eec5ba46a1d32003e4d00dabedc",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gh_vcpu_mgr_trace.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/drivers/virt/gunyah/gh_vcpu_mgr_trace.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_common.h",
+      "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/include/linux/gunyah/gh_common.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_errno.h",
+      "sha256": "f9a68d76aa4c56a17fda7b5a14212e953a4c9cb53314c08a09e085d919d454fd",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_errno.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/include/linux/gunyah/gh_errno.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_rm_drv.h",
+      "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_rm_drv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/include/linux/gunyah/gh_rm_drv.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_vm.h",
+      "sha256": "94c1b7d0edb80d932efee9f421562bf8bcbee3a1cf9bf886448e9e9ecbbaa08f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_vm.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/include/linux/gunyah/gh_vm.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/hcall_common.h",
+      "sha256": "5cdb6be093f410cfd75a232ed8081cf29affca3e9e16065bf4bf09a0d11f35a0",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/hcall_common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/gh_vcpu_mgr/include/linux/gunyah/hcall_common.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/trace/trace.c",
+      "sha256": "cf647e5e94e25bb31c001eac0984499b457ef980dfb65a38cdb6b1139532ea34",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "trace_event_buffer_commit",
+        "trace_handle_return"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_events_trigger.c",
+      "sha256": "598e05cb633ba3fbdb1ade7737c7383ee2627893127b173c3ded5b7edc6efaf2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_events_trigger.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__trace_trigger_soft_disabled"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_event_perf.c",
+      "sha256": "ee835803aba2fde3d5d8835652246289ab31346c04edff2d5ca7eafb0d06db13",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_event_perf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "perf_trace_buf_alloc"
+      ]
+    },
+    {
+      "kernel_path": "kernel/events/core.c",
+      "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/events/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "perf_trace_run_bpf_submit"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/bpf_trace.c",
+      "sha256": "7ccb0b8865f9ce2ba1e696115b79bf8616477e3f318bf2785fcd43f11273a95a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/bpf_trace.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "bpf_trace_run6"
+      ]
+    },
+    {
+      "kernel_path": "lib/xarray.c",
+      "sha256": "34b1800a58931a13cda948ab8ef5ae66e06cf91714618af887c24b03e32f2c32",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/xarray.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "xa_load",
+        "xa_destroy",
+        "xa_store",
+        "xa_erase"
+      ]
+    },
+    {
+      "kernel_path": "drivers/android/vendor_hooks.c",
+      "sha256": "3644da10d742a099c3abb7ed714cdd59721528d8448ea192c5b6532327bccb8c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/android/vendor_hooks.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__tracepoint_android_rvh_gh_before_vcpu_run",
+        "__tracepoint_android_rvh_gh_after_vcpu_run",
+        "__tracepoint_android_rvh_gh_vcpu_release",
+        "__tracepoint_android_rvh_gh_vm_release"
+      ]
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "android_rvh_probe_register"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_output.c",
+      "sha256": "9c39eb4f57a79689b2f982e9e6c50904326787f538be0a09637b13a53b23a9d5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_output.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "trace_raw_output_prep",
+        "trace_event_printf"
+      ]
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/vm_mgr.c",
+      "sha256": "bd44912ab8e8553aad0ad13734d507f89a5a751022b5bfde78c2216cc08f018a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/virt/gunyah/vm_mgr.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gunyah_vm_get",
+        "gunyah_vm_put"
+      ]
+    },
+    {
+      "kernel_path": "kernel/kthread.c",
+      "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/kthread.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kthread_create_on_node",
+        "kthread_should_stop"
+      ]
+    },
+    {
+      "kernel_path": "kernel/freezer.c",
+      "sha256": "07ead6551d3cd1d5df3b71f9c6cfb800f298fa3ea5bb8e2210192da253b52da1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/freezer.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "set_freezable",
+        "freezer_active",
+        "freezing_slow_path",
+        "__refrigerator"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/gunyah/gunyah_hypercall.c",
+      "sha256": "db4be47bd8f02467d13d3f8e6b74c50fb02c821a2c2fdfc0c26d206a2b449afd",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/gunyah/gunyah_hypercall.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gunyah_hypercall_vcpu_run"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/gh_vcpu_mgr/Makefile"
+}

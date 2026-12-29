@@ -1,0 +1,88 @@
+{
+  "module": "mem_buf_msgq",
+  "module_providers": {
+    "mem_buf_dev": "references/nx809j-boot-candidates/mem_buf_dev.json",
+    "gh_msgq": "references/nx809j-boot-candidates/gh_msgq.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/mem_buf/mem-buf-msgq.c",
+      "sha256": "40a25bc856e8a025a804624772828b80b0c1d4dad92a649b8df2fa9c3755a579",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mem_buf/mem-buf-msgq.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/drivers/soc/qcom/mem_buf/mem-buf-msgq.c"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/mem_buf/mem-buf-msgq.h",
+      "sha256": "0a51226f455fdee3aab2cac3d7a8684b88be727e5857044a9ea6b0a88581a90e",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mem_buf/mem-buf-msgq.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/drivers/soc/qcom/mem_buf/mem-buf-msgq.h"
+    },
+    {
+      "kernel_path": "drivers/soc/qcom/mem_buf/trace-mem-buf.h",
+      "sha256": "6d90ab5e7854cec6f1413bca64c170817de04c517cce3c6a02e5bd9acf2cdf70",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mem_buf/trace-mem-buf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/drivers/soc/qcom/mem_buf/trace-mem-buf.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_common.h",
+      "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/include/linux/gunyah/gh_common.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_msgq.h",
+      "sha256": "5319d95f9a4f10a731de580f7f21aee3283e064c27cce9d126e7d2cbb7be5bde",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_msgq.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/include/linux/gunyah/gh_msgq.h"
+    },
+    {
+      "kernel_path": "include/linux/gunyah/gh_rm_drv.h",
+      "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/gunyah/gh_rm_drv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/include/linux/gunyah/gh_rm_drv.h"
+    },
+    {
+      "kernel_path": "include/linux/mem-buf.h",
+      "sha256": "d4ca6730c3942342bc43d6d4cacabcf2e667ce92fc5855f26b9e97735028fe4a",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/mem-buf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/include/linux/mem-buf.h"
+    },
+    {
+      "kernel_path": "include/uapi/linux/mem-buf.h",
+      "sha256": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/uapi/linux/mem-buf.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/mem_buf_msgq/include/uapi/linux/mem-buf.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/kthread.c",
+      "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/kthread.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kthread_create_on_node",
+        "kthread_should_stop",
+        "kthread_stop"
+      ]
+    },
+    {
+      "kernel_path": "lib/radix-tree.c",
+      "sha256": "71b4e536fcdc6bc52857bdb255f06d4b303e9e5e9c3d63f621ef1e91d103421e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/radix-tree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "idr_destroy"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/mem_buf_msgq/Makefile"
+}

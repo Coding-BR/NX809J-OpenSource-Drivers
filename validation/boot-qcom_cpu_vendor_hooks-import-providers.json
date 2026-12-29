@@ -1,0 +1,122 @@
+{
+  "counts": {
+    "source_built_kernel": 19,
+    "source_built_module_export": 2
+  },
+  "imports": {
+    "__per_cpu_offset": {
+      "crc": "0x0de4cab5",
+      "source": "mm/percpu.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__tracepoint_android_vh_ipi_stop": {
+      "crc": "0x7c5aa8a7",
+      "source": "drivers/android/vendor_hooks.c",
+      "state": "source_built_kernel"
+    },
+    "__tracepoint_android_vh_printk_hotplug": {
+      "crc": "0x7c5aa8a7",
+      "source": "drivers/android/vendor_hooks.c",
+      "state": "source_built_kernel"
+    },
+    "__tracepoint_android_vh_timer_calc_index": {
+      "crc": "0x7c5aa8a7",
+      "source": "drivers/android/vendor_hooks.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_lock_irqsave": {
+      "crc": "0xaa615763",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "crc": "0x582af1c8",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "debug_symbol_available": {
+      "crc": "0x5e505530",
+      "provider": "debug_symbol",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug_symbol.json",
+      "state": "source_built_module_export"
+    },
+    "debug_symbol_lookup_name": {
+      "crc": "0x3bb0d406",
+      "provider": "debug_symbol",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug_symbol.json",
+      "state": "source_built_module_export"
+    },
+    "iounmap": {
+      "crc": "0xfbb66790",
+      "source": "mm/ioremap.c",
+      "state": "source_built_kernel"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "source": "arch/arm64/lib/memcpy.S",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_compatible_node": {
+      "crc": "0x730d7351",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_iomap": {
+      "crc": "0xe2ff4068",
+      "source": "drivers/of/address.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "register_syscore_ops": {
+      "crc": "0x93441c02",
+      "source": "drivers/base/syscore.c",
+      "state": "source_built_kernel"
+    },
+    "show_regs": {
+      "crc": "0x2f5740f5",
+      "source": "arch/arm64/kernel/process.c",
+      "state": "source_built_kernel"
+    },
+    "tracepoint_probe_register": {
+      "crc": "0x15cb871d",
+      "source": "kernel/tracepoint.c",
+      "state": "source_built_kernel"
+    },
+    "tracepoint_probe_unregister": {
+      "crc": "0x15cb871d",
+      "source": "kernel/tracepoint.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "debug_symbol": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "d17e4441dce89ab16545f4aefee53151be6f0cfefddc5eb2f789a424edd9a3c1"
+}
