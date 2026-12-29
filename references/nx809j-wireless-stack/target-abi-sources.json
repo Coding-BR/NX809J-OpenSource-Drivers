@@ -1,0 +1,53 @@
+{
+  "scope": "Sources used to identify the mac80211 parser ABI and retain later upstream fixes.",
+  "base_revision": "f1bdb13583da85a47fcf1632a78ef52d6e6da651",
+  "base_files": [
+    {
+      "path": "net/mac80211/ieee80211_i.h",
+      "sha256": "e51da160d5b1ac03f578117e6a91738d28df10fd0b7dd96750bd81966f6c0f33",
+      "url": "https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/net/mac80211/ieee80211_i.h",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "net/mac80211/parse.c",
+      "sha256": "8f8c8af3f75a4746edbd3e14c4ffe489d6683d48c86000c39b34b381ef78e908",
+      "url": "https://android.googlesource.com/kernel/common/+/f1bdb13583da85a47fcf1632a78ef52d6e6da651/net/mac80211/parse.c",
+      "license": "GPL-2.0-only"
+    }
+  ],
+  "historical_revision": {
+    "revision": "9dedafd86e4dec2b8c299b4f68db1bb994c0ea0d",
+    "header_sha256": "ee8653d9518d7b847c5b61d0e547ca5a62f44730add6cde97aa4895b66a3a7aa",
+    "parse_sha256": "4a2f41e78234cd547e09186391c1cbc8030951b78268ba2fb84f2c9a8744e4b5",
+    "use": "Historical source compiled in isolation to identify the matching CRC.",
+    "url": "https://github.com/aosp-mirror/kernel_common/commit/9dedafd86e4dec2b8c299b4f68db1bb994c0ea0d"
+  },
+  "upstream_changes": [
+    {
+      "revision": "8ae5106e5df84c4d79aa2e2bfd9f935202e14a6d",
+      "url": "https://github.com/aosp-mirror/kernel_common/commit/8ae5106e5df84c4d79aa2e2bfd9f935202e14a6d",
+      "downloaded_patch_sha256": "543e62e07ec72bdedfd1c15469e2723036b8286611673ca1ba3ae175aae00523",
+      "use": "Introduced EPCS fields removed by the local ABI adaptation."
+    },
+    {
+      "revision": "03b6e5e86827ef696cbfd5fc2625e35f1abab72d",
+      "url": "https://github.com/aosp-mirror/kernel_common/commit/03b6e5e86827ef696cbfd5fc2625e35f1abab72d",
+      "use": "MLE non-inheritance correction retained."
+    },
+    {
+      "revision": "05d9eaa44498e01040da6344558bdd4342afd065",
+      "url": "https://github.com/aosp-mirror/kernel_common/commit/05d9eaa44498e01040da6344558bdd4342afd065",
+      "use": "Vendor-specific inheritance correction retained."
+    },
+    {
+      "revision": "4cc6f3e5e5765abad9c091989970d67d8c1d2204",
+      "url": "https://github.com/torvalds/linux/commit/4cc6f3e5e5765abad9c091989970d67d8c1d2204",
+      "use": "Wiphy work locking correction retained."
+    }
+  ],
+  "local_patch": {
+    "path": "pre-epcs-abi.patch",
+    "sha256": "6f0a6bd4f1b3d689f7124975d21b9d772dda0d252f52a0f7092b54b65b6313be",
+    "use": "Removes the EPCS extension to restore the target parser ABI while preserving later fixes."
+  }
+}
