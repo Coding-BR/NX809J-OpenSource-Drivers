@@ -364,7 +364,8 @@ static int __zte_power_supply_changed_work(struct device *dev, void *data)
 	if (!changed_psy->desc->name || !psy->num_supplies)
 		return 0;
 	for (i = 0; i < psy->num_supplies; i++)
-		if (!strcmp(changed_psy->desc->name, psy->supplied_from[i]))
+		if (psy->supplied_from[i] &&
+		    !strcmp(changed_psy->desc->name, psy->supplied_from[i]))
 			goto changed;
 	return 0;
 
@@ -422,21 +423,20 @@ static int __zte_power_supply_populate_supplied_from(struct device *dev, void *d
 	struct zte_power_supply *psy = dev_get_drvdata(dev);
 	struct zte_power_supply *target = data;
 	struct of_phandle_args args;
-	int index = -1;
+	size_t index;
 
-	do {
-		index++;
+	for (index = 0; index < target->num_supplies; index++) {
 		if (of_parse_phandle_with_args(target->of_node, "power-supplies",
 					       NULL, index, &args) || !args.np)
-			return 0;
+			break;
 		if (args.np == psy->of_node) {
 			dev_info(&target->dev, "%s: Found supply : %s\n",
 				 target->desc->name, psy->desc->name);
 			target->supplied_from[index] = psy->desc->name;
-			target->num_supplies++;
-			return 0;
 		}
-	} while (true);
+		of_node_put(args.np);
+	}
+	return 0;
 }
 
 static noinline int zte_power_supply_check_supplies(struct zte_power_supply *psy)
@@ -455,6 +455,7 @@ static noinline int zte_power_supply_check_supplies(struct zte_power_supply *psy
 		count++;
 		ret = class_for_each_device(zte_power_supply_class, NULL, args.np,
 					    __zte_power_supply_find_supply_from_node);
+		of_node_put(args.np);
 		if (ret == 1)
 			ret = 0;
 		else if (!ret)
@@ -468,15 +469,12 @@ static noinline int zte_power_supply_check_supplies(struct zte_power_supply *psy
 	if (count == 0)
 		return 0;
 
-	psy->supplied_from = devm_kzalloc(&psy->dev,
+	psy->supplied_from = devm_kcalloc(&psy->dev, count,
 					  sizeof(*psy->supplied_from), GFP_KERNEL);
 	if (!psy->supplied_from)
 		return -ENOMEM;
-	psy->supplied_from[0] = devm_kcalloc(&psy->dev, count,
-					    sizeof(*psy->supplied_from), GFP_KERNEL);
-	if (!psy->supplied_from[0])
-		return -ENOMEM;
 
+	psy->num_supplies = count;
 	ret = class_for_each_device(zte_power_supply_class, NULL, psy,
 				    __zte_power_supply_populate_supplied_from);
 	dev_info(&psy->dev, "%s %d\n",
@@ -565,8 +563,10 @@ __zte_power_supply_register(struct device *parent, const struct zte_power_supply
 		goto put_device;
 
 	ret = device_init_wakeup(&psy->dev, wakeup);
-	if (ret)
+	if (ret) {
+		device_del(&psy->dev);
 		goto put_device;
+	}
 
 	atomic_inc(&psy->use_cnt);
 	psy->initialized = true;

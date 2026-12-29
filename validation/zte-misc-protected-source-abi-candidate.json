@@ -1,0 +1,50 @@
+{
+  "additional_exports": {
+    "zte_misc_register_owned": "0x6af9a6f7",
+    "zte_misc_unregister_owned": "0x6af9a6f7"
+  },
+  "additional_imports": [
+    "__kmalloc_cache_noprof",
+    "__srcu_read_lock",
+    "__srcu_read_unlock",
+    "delayed_work_timer_fn",
+    "kfree",
+    "kmalloc_caches",
+    "mem_alloc_profiling_key",
+    "memset",
+    "module_put",
+    "mutex_lock",
+    "mutex_unlock",
+    "synchronize_srcu",
+    "try_module_get"
+  ],
+  "candidate_sha256": "8531eaebc5215039315cd86c60de7bf501318147a5f54a8b4be5bdad5e140dc4",
+  "device_test": false,
+  "export_versions_match": false,
+  "function_count": 20,
+  "generated_exports": {
+    "zte_misc_get_node_val": "0x61792b78",
+    "zte_misc_register_callback": "0xfd820cec",
+    "zte_misc_register_owned": "0x6af9a6f7",
+    "zte_misc_unregister_owned": "0x6af9a6f7",
+    "zte_poweroff_charging_status": "0x7851be11"
+  },
+  "kernel_source_imports": 24,
+  "matching_export_count": 3,
+  "matching_raw_functions": 6,
+  "normalized_runtime_match": false,
+  "omitted_stock_imports": [
+    "__fortify_panic",
+    "strlen",
+    "strnlen"
+  ],
+  "scope": "Protected reconstruction. All original and additional kernel CRCs are generated from source. The candidate omits three unused stock imports and adds two owned-callback exports. Runtime remains unverified.",
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "zte_misc_get_node_val": "0x61792b78",
+    "zte_misc_register_callback": "0xfd820cec",
+    "zte_poweroff_charging_status": "0x7851be11"
+  },
+  "stock_import_count": 27,
+  "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d"
+}

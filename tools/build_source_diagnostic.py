@@ -28,11 +28,16 @@ def main():
     for name in ("kernel-source", "kernel-out", "stock", "test-python", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--module", required=True)
+    parser.add_argument("--reference", help="Registered reference directory name")
     parser.add_argument("--provider-stock", type=Path)
+    parser.add_argument("--provider-directory", type=Path)
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_]+", a.module):
         raise SystemExit("Invalid module name")
-    reference = ROOT / "references" / ("nx809j-" + a.module.replace("_", "-"))
+    reference_name = a.reference or ("nx809j-" + a.module.replace("_", "-"))
+    if not re.fullmatch(r"nx809j-[a-z0-9-]+", reference_name):
+        raise SystemExit("Invalid reference name")
+    reference = ROOT / "references" / reference_name
     config = json.loads((reference / "diagnostic.json").read_text())
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     if sha(a.stock) != config["stock_sha256"]:
@@ -48,7 +53,40 @@ def main():
     out.mkdir()
     provider_exports = {}
     provider_name = config.get("source_provider")
-    if provider_name:
+    source_providers = config.get("source_providers", [])
+    provider_symbols = config.get("provider_symbols", {})
+    provider_versions = {}
+    if source_providers and (provider_name or not a.provider_directory):
+        raise SystemExit("Source providers require a stock module directory")
+    if source_providers:
+        build = a.kernel_out.resolve()
+        for spec in source_providers:
+            name = spec["module"]
+            if not re.fullmatch(r"[a-z0-9_]+", name):
+                raise SystemExit("Invalid provider name")
+            provider = out / ("provider-" + name)
+            command = [str(a.test_python), str(Path(__file__).resolve()),
+                       "--module", name, "--reference", spec["reference"],
+                       "--kernel-source", str(kernel), "--kernel-out", str(build),
+                       "--stock", str(a.provider_directory.resolve() / (name + ".ko")),
+                       "--test-python", str(a.test_python), "--output", str(provider)]
+            if spec.get("provider_stock"):
+                nested = spec["provider_stock"]
+                if not re.fullmatch(r"[a-z0-9_]+", nested):
+                    raise SystemExit("Invalid nested provider")
+                command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
+            with (out / ("provider-" + name + ".log")).open("w") as stream:
+                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            build = provider / "kernel-out"
+            exports = versions(provider / "module" / (name + ".ko"), "--show-exports")
+            for symbol, owner in provider_symbols.items():
+                if owner == name:
+                    if symbol not in exports:
+                        raise SystemExit("Missing source provider export: " + symbol)
+                    provider_versions[symbol] = exports[symbol]
+        if set(provider_versions) != set(provider_symbols):
+            raise SystemExit("Unknown source provider")
+    elif provider_name:
         if provider_name != "zlog_exception" or a.provider_stock is None:
             raise SystemExit("A supported source provider and its stock module are required")
         provider = out / "provider-zlog-exception"
@@ -63,6 +101,9 @@ def main():
     else:
         build = out / "kernel-out"
         shutil.copytree(a.kernel_out, build, symlinks=True)
+    # Nested providers own the build tree. Expose a stable path to callers.
+    if build != out / "kernel-out":
+        (out / "kernel-out").symlink_to(build.relative_to(out), target_is_directory=True)
     make = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
             "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
             "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES="]
@@ -72,6 +113,7 @@ def main():
             subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
+    # Separate Kbuild goals can invoke overlapping sub-makes in the same directory.
     run(make + ["-j1", *targets], "kernel-build.log")
     imports = versions(a.stock, "--show-modversions")
     found = {}
@@ -86,14 +128,20 @@ def main():
                 raise SystemExit("Stock CRC mismatch: " + name)
             found[name] = {"crc": crc, "source": entry["kernel_path"]}
     provider_imports = config.get("provider_imports", {})
+    imports_from_sources = {**provider_imports, **provider_versions}
     for name, crc in provider_imports.items():
         if provider_exports.get(name) != crc or imports.get(name) != crc:
             raise SystemExit("Source provider CRC mismatch: " + name)
-    if set(found) != (set(imports) - set(provider_imports)) | set(config["extra_imports"]):
+    for name, crc in provider_versions.items():
+        if name in imports and imports[name] != crc:
+            raise SystemExit("Source provider CRC mismatch: " + name)
+    if set(found) != (set(imports) - set(imports_from_sources)) | set(config["extra_imports"]):
         raise SystemExit("Kernel import coverage mismatch")
     symvers = out / "providers.symvers"
     lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
     lines += [f"{c}\t{n}\t{provider_name}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
+    lines += [f"{c}\t{n}\t{provider_symbols[n]}\tEXPORT_SYMBOL\t\n"
+              for n, c in sorted(provider_versions.items())]
     symvers.write_text("".join(lines))
     module = out / "module"
     module.mkdir()
@@ -103,11 +151,22 @@ def main():
     flags = (f"-fmacro-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={build}=../nx809j-kernel-out")
+    for directory in config.get("include_dirs", []):
+        include = (ROOT / directory).resolve()
+        if not include.is_relative_to(ROOT) or not include.is_dir():
+            raise SystemExit("Invalid include directory")
+        flags += " -I" + str(include)
     run(make + ["M=" + str(module), "KCFLAGS=" + flags, "KBUILD_EXTRA_SYMBOLS=" + str(symvers),
                 "modules"], "module-build.log")
     candidate = module / (a.module + ".ko")
     actual = versions(candidate, "--show-modversions")
-    if actual != {**imports, **{n: found[n]["crc"] for n in config["extra_imports"]}}:
+    omitted = set(config.get("omitted_imports", []))
+    if not omitted <= set(imports):
+        raise SystemExit("Invalid omitted import")
+    expected_imports = {n: c for n, c in imports.items() if n not in omitted}
+    expected_imports.update({n: found[n]["crc"] for n in config["extra_imports"]})
+    expected_imports.update({n: c for n, c in provider_versions.items() if n not in omitted})
+    if actual != expected_imports:
         raise SystemExit("Unexpected candidate import set")
     actual_exports = versions(candidate, "--show-exports")
     stock_exports = versions(a.stock, "--show-exports")
@@ -126,7 +185,7 @@ def main():
     matches = sum(bool(v["stock"] and v["candidate"] and v["direct_external_branches_match"]
                        and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]) for v in functions.values())
     report = {"stock_sha256": sha(a.stock), "candidate_sha256": sha(candidate),
-              "kernel_source_imports": len(imports) - len(provider_imports), "additional_imports": config["extra_imports"],
+              "kernel_source_imports": len(set(imports) - set(imports_from_sources) - omitted), "additional_imports": config["extra_imports"],
               "export_versions_match": exports_match, "matching_raw_functions": matches,
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
@@ -134,10 +193,26 @@ def main():
     if provider_name:
         report["source_provider"] = provider_name
         report["source_provider_imports"] = provider_imports
-    if config.get("allow_export_mismatch"):
+    if source_providers:
+        report["source_providers"] = source_providers
+        report["source_provider_imports"] = {n: {"crc": c, "owner": provider_symbols[n]}
+                                             for n, c in sorted(provider_versions.items()) if n not in omitted}
+        report["unused_validated_provider_exports"] = sorted(set(provider_versions) & omitted)
+    if config.get("report_exports") or config.get("allow_export_mismatch"):
         report["stock_exports"] = stock_exports
         report["generated_exports"] = actual_exports
         report["matching_export_count"] = sum(actual_exports.get(n) == c for n, c in stock_exports.items())
+    if omitted:
+        report["stock_import_count"] = len(imports)
+        report["omitted_stock_imports"] = sorted(omitted)
+    if "expected_extra_exports" in config:
+        extra_exports = set(actual_exports) - set(stock_exports)
+        if extra_exports != set(config["expected_extra_exports"]):
+            raise SystemExit("Unexpected additional exports")
+        report["additional_exports"] = {n: actual_exports[n] for n in sorted(extra_exports)}
+    if "expected_export_matches" in config:
+        if sum(actual_exports.get(n) == c for n, c in stock_exports.items()) != config["expected_export_matches"]:
+            raise SystemExit("Unexpected number of matching export CRCs")
     if config.get("emulation_tool"):
         subprocess.run([str(a.test_python), str(ROOT / "tools" / config["emulation_tool"]),
                         "--stock", str(a.stock), "--candidate", str(candidate),

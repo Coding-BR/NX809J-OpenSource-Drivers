@@ -1,0 +1,74 @@
+{
+  "additional_imports": [
+    "alarm_cancel",
+    "cancel_delayed_work_sync",
+    "destroy_workqueue",
+    "power_supply_register",
+    "power_supply_unregister"
+  ],
+  "candidate_sha256": "77d7756d07a662c70634b733cd11b96de0a303da4c64faa05a2966d07380fea6",
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 39,
+  "generated_exports": {
+    "charger_policy_get_status": "0x5e505530"
+  },
+  "kernel_source_imports": 33,
+  "matching_export_count": 1,
+  "matching_raw_functions": 9,
+  "normalized_runtime_match": false,
+  "omitted_stock_imports": [
+    "devm_power_supply_register",
+    "zte_misc_register_callback"
+  ],
+  "scope": "Protected policy candidate. Kernel and two ZTE provider CRCs generated from source. Callback lifetime and resource cleanup differ from stock. No device validation.",
+  "source_provider_imports": {
+    "zte_misc_register_owned": {
+      "crc": "0x6af9a6f7",
+      "owner": "zte_misc"
+    },
+    "zte_misc_unregister_owned": {
+      "crc": "0x6af9a6f7",
+      "owner": "zte_misc"
+    },
+    "zte_power_supply_get_by_name": {
+      "crc": "0x2442e63e",
+      "owner": "zte_power_supply"
+    },
+    "zte_power_supply_get_property": {
+      "crc": "0x99e4d443",
+      "owner": "zte_power_supply"
+    },
+    "zte_power_supply_put": {
+      "crc": "0x37f3a7b5",
+      "owner": "zte_power_supply"
+    },
+    "zte_power_supply_set_property": {
+      "crc": "0xa1d8d1c7",
+      "owner": "zte_power_supply"
+    },
+    "zte_poweroff_charging_status": {
+      "crc": "0x7851be11",
+      "owner": "zte_misc"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "zte_misc",
+      "reference": "nx809j-zte-misc-protected"
+    },
+    {
+      "module": "zte_power_supply",
+      "reference": "nx809j-zte-power-supply-u30"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "charger_policy_get_status": "0x5e505530"
+  },
+  "stock_import_count": 40,
+  "stock_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c",
+  "unused_validated_provider_exports": [
+    "zte_misc_register_callback"
+  ]
+}

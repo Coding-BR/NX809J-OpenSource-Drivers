@@ -459,6 +459,16 @@ ssize_t simple_read_from_buffer(void *to, size_t count, loff_t *position,
 	return (ssize_t)copied;
 }
 
+#ifdef ZTE_LED_REBUILT_ZLOG_API
+struct zlog_client *zlog_register_client(struct zlog_mod_info *module_info)
+{ (void)module_info; return (struct zlog_client *)&host; }
+void zlog_unregister_client(struct zlog_client *client)
+{ (void)client; host.zlog_unregisters++; }
+int zlog_client_record(struct zlog_client *client, const char *format, ...)
+{ (void)client; (void)format; host.zlog_records++; return 0; }
+void zlog_client_notify(struct zlog_client *client, int event)
+{ (void)client; (void)event; host.zlog_notifications++; }
+#else
 void *zlog_register_client(struct zlog_module_info *module_info)
 { (void)module_info; return &host; }
 void zlog_unregister_client(void *client)
@@ -467,6 +477,8 @@ void zlog_client_record(void *client, const char *format, ...)
 { (void)client; (void)format; host.zlog_records++; }
 void zlog_client_notify(void *client, u32 event)
 { (void)client; (void)event; host.zlog_notifications++; }
+
+#endif
 
 static void init_aw(struct aw22xxx *aw, struct i2c_client *client)
 {
@@ -521,7 +533,7 @@ static void test_i2c_hardware_irq(void)
 	CHECK(aw22xxx_led_imax_cfg(&aw) == 0 && aw.imax == 7);
 	CHECK(aw22xxx_interrupt_setup(&aw) >= 0);
 	host.registers[10] = 0x10;
-	aw.zlog_client = &host;
+	aw.zlog_client = (void *)&host;
 	CHECK(aw22xxx_irq(108, &aw) == IRQ_HANDLED);
 	CHECK(aw.recover_work.pending && host.zlog_notifications == 1);
 	host.registers[10] = 0x11;

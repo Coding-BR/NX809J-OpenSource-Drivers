@@ -256,10 +256,19 @@ void remove_proc_entry(const char *name, struct proc_dir_entry *parent);
 ssize_t simple_read_from_buffer(void *to, size_t count, loff_t *position,
 				const void *from, size_t available);
 
+#ifdef ZTE_LED_REBUILT_ZLOG_API
+struct zlog_client;
+struct zlog_mod_info;
+struct zlog_client *zlog_register_client(struct zlog_mod_info *module_info);
+void zlog_unregister_client(struct zlog_client *client);
+int zlog_client_record(struct zlog_client *client, const char *format, ...);
+void zlog_client_notify(struct zlog_client *client, int event);
+#else
 void *zlog_register_client(struct zlog_module_info *module_info);
 void zlog_unregister_client(void *client);
 void zlog_client_record(void *client, const char *format, ...);
 void zlog_client_notify(void *client, u32 event);
+#endif
 
 #define pr_info(...) host_log(__VA_ARGS__)
 #define pr_err(...) host_log(__VA_ARGS__)

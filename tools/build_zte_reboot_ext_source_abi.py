@@ -29,7 +29,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "test-python", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--rebuilt-q6", action="store_true", help="Build Q6V5 with source-matched ZLOG")
+    p.add_argument("--boot-manifest", type=Path)
     a = p.parse_args()
+    if a.rebuilt_q6 and not a.boot_manifest:
+        p.error("--rebuilt-q6 requires --boot-manifest")
     out = a.output.resolve()
     stock = a.stock_dir / "zte_reboot_ext.ko"
     if sha(stock) != STOCK_SHA or sha(a.stock_dir / "qcom_q6v5.ko") != Q6_SHA:
@@ -63,21 +67,30 @@ def main():
             crcs[name] = crc
     if set(crcs) | {"get_ss_panic_buf_byte"} != set(imports):
         raise SystemExit("Import coverage mismatch")
-    # Build the repository's partial q6v5 provider. Its own dependencies use
-    # diagnostic CRCs, as documented by the existing q6v5 trial script.
     q6_stock = a.stock_dir / "qcom_q6v5.ko"
-    q6_symvers = out / "q6v5-diagnostic.symvers"
-    q6_symvers.write_text("".join(f"{crc}\t{name}\tvmlinux\tEXPORT_SYMBOL\t\n"
-                                  for name, crc in versions(q6_stock, "--show-modversions").items()))
-    env = os.environ.copy()
-    env.update(KERNEL_SOURCE=str(a.kernel_source.resolve()), KERNEL_OUT=str(kernel_out),
-               SYMVERS=str(q6_symvers), STOCK=str(q6_stock.resolve()),
-               PROVIDERS=str(a.stock_dir.resolve()), OUT=str(out / "q6v5"),
-               TEST_PYTHON=str(a.test_python.absolute()))
-    with (out / "q6v5-build.log").open("w") as log:
-        subprocess.run(["bash", str(ROOT / "tools/build_qcom_q6v5_oneplus_trial.sh")],
-                       env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    q6_module = out / "q6v5/module/qcom_q6v5.ko"
+    if a.rebuilt_q6:
+        with (out / "q6v5-build.log").open("w") as log:
+            subprocess.run([str(a.test_python), str(ROOT / "tools/build_qcom_q6v5_source_abi.py"),
+                            "--rebuilt-zlog", "--kernel-source", str(a.kernel_source.resolve()),
+                            "--kernel-out", str(kernel_out), "--stock-dir", str(a.stock_dir.resolve()),
+                            "--boot-manifest", str(a.boot_manifest.resolve()),
+                            "--test-python", str(a.test_python), "--output", str(out / "q6v5")],
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+        q6_module = out / "q6v5/q6/qcom_q6v5.ko"
+    else:
+        # Historical diagnostic provider, retained for reproducibility.
+        q6_symvers = out / "q6v5-diagnostic.symvers"
+        q6_symvers.write_text("".join(f"{crc}\t{name}\tvmlinux\tEXPORT_SYMBOL\t\n"
+                                      for name, crc in versions(q6_stock, "--show-modversions").items()))
+        env = os.environ.copy()
+        env.update(KERNEL_SOURCE=str(a.kernel_source.resolve()), KERNEL_OUT=str(kernel_out),
+                   SYMVERS=str(q6_symvers), STOCK=str(q6_stock.resolve()),
+                   PROVIDERS=str(a.stock_dir.resolve()), OUT=str(out / "q6v5"),
+                   TEST_PYTHON=str(a.test_python.absolute()))
+        with (out / "q6v5-build.log").open("w") as log:
+            subprocess.run(["bash", str(ROOT / "tools/build_qcom_q6v5_oneplus_trial.sh")],
+                           env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+        q6_module = out / "q6v5/module/qcom_q6v5.ko"
     q6_exports = versions(q6_module, "--show-exports")
     if q6_exports.get("get_ss_panic_buf_byte") != imports["get_ss_panic_buf_byte"]:
         raise SystemExit("Candidate q6v5 export CRC mismatch")
@@ -114,12 +127,18 @@ def main():
     report = {"stock_sha256": sha(stock), "candidate_sha256": sha(candidate),
               "kernel_source_imports": crcs,
               "candidate_provider": {"module": "qcom_q6v5", "sha256": sha(q6_module),
-                                     "source_sha256": sha(ROOT / "drivers/qcom-q6v5-oneplus-trial/qcom_q6v5.c"),
+                                     "source_sha256": sha(ROOT / ("variants/abi-rebuilt/qcom_q6v5/qcom_q6v5.c"
+                                                       if a.rebuilt_q6 else "drivers/qcom-q6v5-oneplus-trial/qcom_q6v5.c")),
                                      "export": {"get_ss_panic_buf_byte": q6_exports["get_ss_panic_buf_byte"]}},
               "import_versions_match": True, "matching_raw_functions": matching,
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
-              "scope": "Kernel CRCs are source-built. The qcom_q6v5 provider remains partial and uses diagnostic dependency CRCs."}
+              "scope": ("Kernel and Q6V5 export CRCs are source-built. Q6V5 uses the source-matched ZLOG provider; "
+                        "its other providers remain partial." if a.rebuilt_q6 else
+                        "Kernel CRCs are source-built. The qcom_q6v5 provider remains partial and uses diagnostic dependency CRCs.")}
+    if a.rebuilt_q6:
+        report["candidate_provider"]["source_reference"] = "nx809j-qcom-q6v5-zlog-rebuilt"
+        report["candidate_provider"]["zlog_export_metadata_bridge"] = False
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "kernel_source_imports"}, sort_keys=True))
 

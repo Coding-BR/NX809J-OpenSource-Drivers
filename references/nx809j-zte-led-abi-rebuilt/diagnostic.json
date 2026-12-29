@@ -1,0 +1,34 @@
+{
+  "expected_export_matches": 0,
+  "expected_extra_exports": [],
+  "extra_imports": [
+    "__put_task_struct",
+    "alt_cb_patch_nops",
+    "cancel_work_sync",
+    "hrtimer_cancel",
+    "kthread_should_stop",
+    "kthread_stop",
+    "param_ops_bool",
+    "refcount_warn_saturate",
+    "scnprintf"
+  ],
+  "omitted_imports": [
+    "request_firmware_nowait"
+  ],
+  "provider_symbols": {
+    "zlog_client_notify": "zlog_common",
+    "zlog_client_record": "zlog_common",
+    "zlog_register_client": "zlog_common",
+    "zlog_unregister_client": "zlog_common"
+  },
+  "report_exports": true,
+  "scope": "Kernel and ZLOG provider CRCs are source generated and match stock. Firmware loading remains synchronous. Runtime and device behavior remain unverified.",
+  "source_providers": [
+    {
+      "module": "zlog_common",
+      "provider_stock": "zlog_exception",
+      "reference": "nx809j-zlog-common-abi-rebuilt"
+    }
+  ],
+  "stock_sha256": "2aefcaaaae64006ddfcb21205ce2d0ffb55349c9506d06ed29d346c3f567c668"
+}

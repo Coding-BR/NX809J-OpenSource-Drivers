@@ -517,6 +517,24 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
 
+**zte_power_supply · parcial / partial.** [66 CRCs originais e um adicional gerados do kernel](zte-power-supply-source-abi.md). 28/47 funções e 7/28 exportações coincidem. Corrigidas a alocação da lista de fontes, referências de nós e a limpeza após falha. Testes locais sanitizados passaram. Sem instalação. / No installation.
+
+**zte_power_supply · variante U30 reconstruída / rebuilt U30 variant.** [66 CRCs de importação e 28/28 exportações coincidem](zte-power-supply-u30-source-abi.md). O runtime continua divergente. Testes locais com detecção de vazamentos passaram. Sem instalação nesta revisão. / No installation in this review.
+
+**zte_misc protegido · parcial / protected partial.** [Três exportações legadas coincidem](zte-misc-protected-source-abi.md), com 24 importações originais e 13 adicionais geradas de fonte. Duas exportações novas. KCFI e 79 casos de bateria passaram. Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
+
+**zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](zte-charger-policy-protected-source-abi.md). Os dois provedores foram compilados das fontes. Testes locais passaram, runtime divergente. Sem instalação nesta revisão. / Both providers built from source. Host tests passed, runtime differs. No installation in this review.
+
+**msm_show_resume_irq · parcial / partial.** [41 CRCs originais e seis adicionais gerados do kernel](msm-show-resume-source-abi.md). 906 cenários emulados e 12 de ciclo de vida passaram. Runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zlog_common · ABI reconstruída / rebuilt ABI.** [5/5 CRCs e KCFI coincidem](zlog-common-abi-rebuilt.md) sem sobrescrever metadados. Fonte pública NX769J registrada. Testes locais e auditoria de sete consumidores passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
+**zte_led · parcial / partial.** [61/62 CRCs originais coincidem](zte-led-abi-rebuilt.md) com o provedor ZLOG reconstruído. Testes de host passaram. Firmware síncrono, runtime divergente e sem instalação. / Host tests passed. Synchronous firmware, different runtime and no installation.
+
+**qcom_q6v5 · parcial / partial.** [47/47 CRCs de importação, 13/13 de exportação e KCFI coincidem](qcom-q6v5-zlog-rebuilt.md). ZLOG sem ponte de metadados. Runtime divergente. Sem instalação. / ZLOG without a metadata bridge. Runtime differs. No installation.
+
+**zte_reboot_ext · parcial / partial.** [32/32 CRCs coincidem com Q6V5 reconstruído](zte-reboot-ext-q6-rebuilt.md). 4.453 cenários emulados passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
 ## 2026-12-29 · QCACLD3 e Wi-Fi
 
 A [revisão MiCode e ZTE](qcacld3-micode-dp-review.md) registra a fonte fixada, os ajustes de layout e os testes ARM64. A [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json) e a [sondagem ADB](../validation/wifi-live-micode-dp-v7-readonly.json) documentam o estado observado. Nenhum módulo foi instalado ou carregado nesta revisão.

@@ -58,13 +58,17 @@ def main():
     with (ROOT / "inventory/reconstruction-status.csv").open(newline="") as stream:
         snapshot = {row["file"]: row["state"] for row in csv.DictReader(stream)}
     reports = {sha: [] for sha in inventory}
+    export_matches = {}
     for path in sorted((ROOT / "validation").glob("*candidate.json")):
         report = json.loads(path.read_text())
         if not isinstance(report, dict):
             continue
         sha = report.get("stock_sha256")
         if isinstance(sha, str) and sha in reports:
-            reports[sha].append((classify(report), str(path.relative_to(ROOT))))
+            relative = str(path.relative_to(ROOT))
+            count = report.get("matching_export_count", 0)
+            export_matches[relative] = count if isinstance(count, int) else 0
+            reports[sha].append((classify(report), relative))
     # Older trials use several naming conventions. Index a conservative
     # partial record when no candidate-named report exists for the same stock.
     fallback = {sha: [] for sha, entries in reports.items() if not entries}
@@ -87,7 +91,8 @@ def main():
             reports[sha].append(("partial_report", min(entries)[1]))
     output = []
     for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
-        evidence = sorted(reports[sha], key=lambda item: (-RANK[item[0]], item[1]))
+        evidence = sorted(reports[sha], key=lambda item: (
+            -RANK[item[0]], -export_matches.get(item[1], 0), item[1]))
         state, path = evidence[0] if evidence else ("no_indexed_candidate", "")
         output.append((name, sha, origin, snapshot.get(name, ""), state, path, len(evidence)))
     target = ROOT / "inventory/offline-progress.csv"

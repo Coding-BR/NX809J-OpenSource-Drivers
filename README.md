@@ -6,6 +6,22 @@
 
 ## Painel do projeto
 
+**zte_reboot_ext · parcial / partial.** [32/32 CRCs coincidem com Q6V5 reconstruído](docs/zte-reboot-ext-q6-rebuilt.md). 4.453 cenários emulados passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
+**qcom_q6v5 · parcial / partial.** [47/47 CRCs de importação, 13/13 de exportação e KCFI coincidem](docs/qcom-q6v5-zlog-rebuilt.md). ZLOG recompilado sem ponte de metadados. Runtime divergente, sem instalação. / No installation.
+
+**zlog_common · ABI reconstruída / rebuilt ABI.** [5/5 CRCs e prefixos KCFI coincidem sem sobrescrever metadados](docs/zlog-common-abi-rebuilt.md). Runtime divergente, sem instalação. / Runtime differs. No installation.
+
+**zte_led · parcial / partial.** [61/62 CRCs originais coincidem com o ZLOG reconstruído](docs/zte-led-abi-rebuilt.md). O carregamento de firmware continua síncrono. Sem instalação. / Firmware loading remains synchronous. No installation.
+
+**msm_show_resume_irq · parcial / partial.** [41 CRCs originais e seis adicionais gerados do kernel](docs/msm-show-resume-source-abi.md). 906 cenários emulados e 12 de ciclo de vida passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
+**zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](docs/zte-charger-policy-protected-source-abi.md). Dependências ZTE geradas de fonte. Runtime divergente, sem instalação nesta revisão. / Runtime differs. No installation in this review.
+
+**zte_misc protegido · parcial / protected partial.** [24 importações originais e 13 adicionais geradas do kernel](docs/zte-misc-protected-source-abi.md). Três exportações legadas coincidem e duas são novas. Sem instalação nesta revisão. / Three legacy exports match and two are new. No installation in this review.
+
+**zte_power_supply · parcial / partial.** [Variante U30 reconstruída com 66 CRCs de importação e 28/28 exportações coincidentes](docs/zte-power-supply-u30-source-abi.md). Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
+
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados das fontes](docs/zte-ir-source-abi.md). Código e runtime ainda divergem. Sem instalação nesta revisão. / Code and runtime still differ. No installation in this review.
 
 **zte_imem_info · parcial / partial.** [12 CRCs de importação e a exportação coincidem](docs/zte-imem-info-source-abi.md). 33 cenários emulados sem diferenças observadas nas leituras. Runtime divergente. Sem instalação. / Runtime differs. No installation.

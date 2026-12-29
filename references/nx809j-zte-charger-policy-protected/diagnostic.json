@@ -1,0 +1,41 @@
+{
+  "expected_export_matches": 1,
+  "extra_imports": [
+    "alarm_cancel",
+    "cancel_delayed_work_sync",
+    "destroy_workqueue",
+    "power_supply_register",
+    "power_supply_unregister"
+  ],
+  "include_dirs": [
+    "variants/protected/zte_charger_policy",
+    "variants/protected/zte_misc"
+  ],
+  "omitted_imports": [
+    "devm_power_supply_register",
+    "zte_misc_register_callback"
+  ],
+  "provider_symbols": {
+    "zte_misc_register_callback": "zte_misc",
+    "zte_misc_register_owned": "zte_misc",
+    "zte_misc_unregister_owned": "zte_misc",
+    "zte_power_supply_get_by_name": "zte_power_supply",
+    "zte_power_supply_get_property": "zte_power_supply",
+    "zte_power_supply_put": "zte_power_supply",
+    "zte_power_supply_set_property": "zte_power_supply",
+    "zte_poweroff_charging_status": "zte_misc"
+  },
+  "report_exports": true,
+  "scope": "Protected policy candidate. Kernel and two ZTE provider CRCs generated from source. Callback lifetime and resource cleanup differ from stock. No device validation.",
+  "source_providers": [
+    {
+      "module": "zte_misc",
+      "reference": "nx809j-zte-misc-protected"
+    },
+    {
+      "module": "zte_power_supply",
+      "reference": "nx809j-zte-power-supply-u30"
+    }
+  ],
+  "stock_sha256": "0513da230bbc9b82efacdac8309bbc24f94c9ae40f7faefc617ca7e86bf8316c"
+}

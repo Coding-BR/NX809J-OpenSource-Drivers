@@ -1,0 +1,29 @@
+# zte_reboot_ext com Q6V5 reconstruído / Rebuilt Q6V5
+
+## Português
+
+A candidata usa o [Q6V5 com ZLOG reconstruído](qcom-q6v5-zlog-rebuilt.md). O CRC de `get_ss_panic_buf_byte` vem da exportação compilada do Q6V5, sem ponte de metadados. Os outros 31 CRCs de importação foram gerados do kernel. Os 32 imports coincidem com o original.
+
+A emulação passou em 4.453 cenários com serviços simulados. Oito de 14 funções coincidem em bytes e chamadas externas diretas. O runtime normalizado diverge. O Q6V5 continua parcial e seus outros provedores ainda usam metadados diagnósticos. Não houve assinatura, instalação ou teste físico.
+
+## English
+
+The candidate uses [Q6V5 with rebuilt ZLOG](qcom-q6v5-zlog-rebuilt.md). The `get_ss_panic_buf_byte` CRC comes from the compiled Q6V5 export without a metadata bridge. The other 31 import CRCs were generated from kernel source. All 32 imports match stock.
+
+Emulation passed 4,453 scenarios with modeled services. Eight of 14 functions match in raw bytes and direct external calls. Normalized runtime differs. Q6V5 remains partial and its other providers still use diagnostic metadata. No signing, installation or physical test occurred.
+
+[Relatório / Report](../validation/zte-reboot-ext-q6-rebuilt-candidate.json) · [Emulação / Emulation](../validation/zte-reboot-ext-q6-rebuilt-emulation.json) · [Runtime](../validation/zte-reboot-ext-q6-rebuilt-runtime.json) · [CRCs](../validation/zte-reboot-ext-q6-rebuilt-versions.json)
+
+## Reproduzir / Reproduce
+
+~~~sh
+"$TEST_PYTHON" tools/build_zte_reboot_ext_source_abi.py --rebuilt-q6 \
+  --boot-manifest "$BOOT_MANIFEST" --kernel-source "$KERNEL_SOURCE" \
+  --kernel-out "$KERNEL_OUT" --stock-dir "$VENDOR_BOOT" \
+  --test-python "$TEST_PYTHON" --output /tmp/zte-reboot-q6-review
+"$TEST_PYTHON" tools/test_zte_reboot_ext_emulation.py \
+  --stock "$VENDOR_BOOT/zte_reboot_ext.ko" \
+  --candidate /tmp/zte-reboot-q6-review/module/zte_reboot_ext.ko
+~~~
+
+Use uma pasta de saída nova. / Use a new output directory.

@@ -1,0 +1,30 @@
+{
+  "kernel_license_sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
+  "kernel_license_url": "https://github.com/szescxz/android_kernel_nubia_nx769j/blob/90a9c609ce3d7eeeb38d21893555bef0e3598b64/COPYING",
+  "limitations": "CRC and KCFI matching establish the checked ABI properties only. Runtime behavior and device acceptance remain unverified.",
+  "method": "Compiled public type declarations as a header with NX809J kernel gendwarfksyms --stable. Four export CRCs matched. The register function matched after using the public source parameter name mod_info. The full rebuilt provider independently generated all five CRCs.",
+  "probe_with_parameter_info": {
+    "zlog_register_client": "0x842c09f0"
+  },
+  "rebuilt_export_crcs": {
+    "zlog_client_notify": "0xd8fcc09c",
+    "zlog_client_record": "0x6935e881",
+    "zlog_register_client": "0x4da5b954",
+    "zlog_reset_client": "0x5256c993",
+    "zlog_unregister_client": "0x5256c993"
+  },
+  "sources": [
+    {
+      "path": "include/vendor/comdef/zlog_common_base.h",
+      "revision": "90a9c609ce3d7eeeb38d21893555bef0e3598b64",
+      "sha256": "c0b3665db068a524c9e0ea662ab727fc3b9bab3a57a549f9a97cce31973b9c3e",
+      "source_url": "https://github.com/szescxz/android_kernel_nubia_nx769j/blob/90a9c609ce3d7eeeb38d21893555bef0e3598b64/include/vendor/comdef/zlog_common_base.h"
+    },
+    {
+      "path": "drivers/vendor/common/zlog/zlog_common/zlog_common.c",
+      "revision": "90a9c609ce3d7eeeb38d21893555bef0e3598b64",
+      "sha256": "51c80307ed1745dd75164cd5b437cda235be33d82cc5d45999b19488c3700990",
+      "source_url": "https://github.com/szescxz/android_kernel_nubia_nx769j/blob/90a9c609ce3d7eeeb38d21893555bef0e3598b64/drivers/vendor/common/zlog/zlog_common/zlog_common.c"
+    }
+  ]
+}
