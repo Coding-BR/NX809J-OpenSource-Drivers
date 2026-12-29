@@ -1,0 +1,57 @@
+{
+  "module": "smem",
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/smem.c",
+      "sha256": "3a04c0438d5e035d76d82fb28e488874caae2a29d262c587d64943d93fa6eef6",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/smem.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/smem/drivers/soc/qcom/smem.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/hwspinlock/hwspinlock_core.c",
+      "sha256": "2a7606231e2b1fd9fa1d80802b9b38db65490c4b788e10ac4619e412a6412441",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/hwspinlock/hwspinlock_core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "hwspin_lock_bust",
+        "__hwspin_lock_timeout",
+        "__hwspin_unlock",
+        "of_hwspin_lock_get_id",
+        "hwspin_lock_request_specific",
+        "hwspin_lock_free"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/of_reserved_mem.c",
+      "sha256": "abfec92e83f7d2376fe465039e05855e3e3f3c38b4d93ba38acc7ec26664d84f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/of_reserved_mem.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_reserved_mem_lookup"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/address.c",
+      "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/address.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_address_to_resource"
+      ]
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap_wc",
+        "devm_iounmap"
+      ]
+    }
+  ],
+  "makefile": "drivers/smem/Makefile"
+}

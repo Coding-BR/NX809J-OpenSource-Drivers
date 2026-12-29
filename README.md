@@ -1670,3 +1670,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **iommu-logger e gh_dbl.** As opções de compilação foram identificadas e as comparações offline passaram. Sem instalação. / Build options identified and offline comparisons passed. [Relatório / Report](docs/iommu-gunyah-config-reconstruction.md).
 
 **qcom-ipcc.** 14/14 funções e 29/29 CRCs de importação coincidem offline. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/qcom-ipcc-reconstruction.md).
+
+**SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram na comparação offline com CRCs do kernel. Sem instalação. / Four offline matches, uninstalled. [Relatório / Report](docs/smem-cpucp-source-reconstruction.md).

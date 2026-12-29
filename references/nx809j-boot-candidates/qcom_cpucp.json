@@ -1,0 +1,44 @@
+{
+  "module": "qcom_cpucp",
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_cpucp.c",
+      "sha256": "99904aa84479bee3b12e359b03ef3fed5c0789f833dedc318f140fa37248ace2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/qcom_cpucp.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_cpucp/drivers/soc/qcom/qcom_cpucp.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/property.c",
+      "sha256": "50cedf4cfa801f99c11b87c834a9f5d67dd34ffc858a60d11e9de92e829cf9c7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap"
+      ]
+    },
+    {
+      "kernel_path": "drivers/mailbox/mailbox.c",
+      "sha256": "df931bd7b0774e2a92c24c9ec6f4e889d3a9ab5a5a90e0d82867b7278d6ea86a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/mailbox/mailbox.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mbox_controller_register",
+        "mbox_controller_unregister",
+        "mbox_chan_received_data"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom_cpucp/Makefile"
+}

@@ -434,3 +434,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **iommu-logger e gh_dbl.** Passaram 2/2 e 15/15 funções e os CRCs de importação e exportação. As opções de configuração estão registradas. Sem instalação. [Relatório / Report](iommu-gunyah-config-reconstruction.md).
 
 **qcom-ipcc.** Fonte OnePlusOSS fixada, 14/14 funções e 29/29 CRCs gerados do kernel coincidem offline. Sem instalação. [Relatório / Report](qcom-ipcc-reconstruction.md).
+
+**SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram nas comparações offline. Sem instalação. [Relatório / Report](smem-cpucp-source-reconstruction.md).

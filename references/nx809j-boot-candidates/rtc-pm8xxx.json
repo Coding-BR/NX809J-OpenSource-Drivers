@@ -1,0 +1,65 @@
+{
+  "module": "rtc-pm8xxx",
+  "sources": [
+    {
+      "kernel_path": "drivers/rtc/rtc-pm8xxx.c",
+      "sha256": "75bf4dd0c9a8f9bff624e347c9c1d014f6c8119168db00e5b5e136660ebb4b6f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/rtc/rtc-pm8xxx.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/rtc-pm8xxx/drivers/rtc/rtc-pm8xxx.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/nvmem/core.c",
+      "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/nvmem/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_nvmem_cell_get",
+        "nvmem_cell_read",
+        "nvmem_cell_write"
+      ]
+    },
+    {
+      "kernel_path": "drivers/rtc/class.c",
+      "sha256": "0b84945b63b948fb904fa7ded2f41828b3031c89da64f5630fdda0cf768f5d65",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rtc/class.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_rtc_allocate_device",
+        "__devm_rtc_register_device"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/power/wakeirq.c",
+      "sha256": "a9323b166cc0024346cf979d66da9a04b316a8b2fd4fd17881c75ae7ec232888",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/power/wakeirq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "dev_pm_set_wake_irq",
+        "dev_pm_clear_wake_irq"
+      ]
+    },
+    {
+      "kernel_path": "drivers/rtc/interface.c",
+      "sha256": "a480220a8d55f080bdd66e1c3e05ed704d9056e72f6b33874c12e2cd55854b3d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rtc/interface.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "rtc_update_irq"
+      ]
+    },
+    {
+      "kernel_path": "drivers/rtc/lib.c",
+      "sha256": "3563fbb9478a4243715740c257089c7bcf35476d96b78a1c6a8aee11e301b3d0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/rtc/lib.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "rtc_time64_to_tm",
+        "rtc_tm_to_time64"
+      ]
+    }
+  ],
+  "makefile": "drivers/rtc-pm8xxx/Makefile"
+}
