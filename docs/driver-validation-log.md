@@ -512,3 +512,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zlog_common · parcial / partial.** [31 CRCs do kernel e um do provedor gerados de fonte](zlog-common-source-abi.md). As cinco exportações geradas divergem. 31 cenários de ciclo de vida emulados, com oito diferenças intencionais documentadas. Sem instalação. / All five generated export CRCs differ. No installation.
 
 **zte_imem_info · parcial / partial.** [12 CRCs originais e dois adicionais gerados do kernel](zte-imem-info-source-abi.md). A exportação coincide. 33 cenários de leitura emulados sem diferenças observadas; 2/8 funções coincidem em bytes. Runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
