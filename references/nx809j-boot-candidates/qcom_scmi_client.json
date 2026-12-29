@@ -1,0 +1,32 @@
+{
+  "module": "qcom_scmi_client",
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/dcvs/qcom_scmi_client.c",
+      "sha256": "3f3f507aeebd23cbafa3fbb5d74d3d3f3582967406fc625ad390d1df0bbd4943",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/dcvs/qcom_scmi_client.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_scmi_client/drivers/soc/qcom/dcvs/qcom_scmi_client.c"
+    },
+    {
+      "kernel_path": "include/linux/qcom_scmi_vendor.h",
+      "sha256": "d4f38b98f96b8a82f11dafad55e5fdee81568c8c698473388cd41ad13324e08b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_scmi_vendor.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_scmi_client/include/linux/qcom_scmi_vendor.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/firmware/arm_scmi/bus.c",
+      "sha256": "80b2cf3700e5dcc548ce102a2bbe77a9a7d2ca85d6cde2ca277b25934e857a20",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/firmware/arm_scmi/bus.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "scmi_driver_register",
+        "scmi_driver_unregister"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom_scmi_client/Makefile"
+}

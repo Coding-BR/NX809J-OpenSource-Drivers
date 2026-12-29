@@ -426,3 +426,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Segundo lote vendor_dlkm.** Seis candidatas coincidiram offline. [Relatório](vendor-source-crc-batch-2.md).
 
 **Terceiro lote vendor_dlkm.** Três candidatas coincidiram offline. [Relatório](vendor-source-crc-batch-3.md).
+
+**Fontes alternativas SM8850.** Seis candidatas passaram nas comparações offline com CRCs importados gerados do kernel. A seleção do provedor ARM64 de `ioremap_prot` foi verificada. Sem instalação. [Resultados e fontes / Results and sources](oneplus-source-crc-batch.md).
