@@ -211,7 +211,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `gh_tlmm_vm_mem_access` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Ensaio](gh-tlmm-vm-mem-access-device-trial.md) · [Auditoria](gh-tlmm-vm-mem-access-reconstruction.md) |
 
-| `phy-msm-m31-eusb2` | 🟠 ABI em revisão / ABI review, 16/16 funções / functions, 46/46 CRCs | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Auditoria / Audit](phy-msm-m31-eusb2-reconstruction.md) |
+| `phy-msm-m31-eusb2` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-m31-eusb2/SOURCE.md) · [Código / Code](../drivers/phy-msm-m31-eusb2/) | [Ensaio](phy-msm-m31-eusb2-device-trial.md) · [Auditoria](phy-msm-m31-eusb2-reconstruction.md) |
 
 | `phy-msm-ssusb-qmp` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-phy-msm-ssusb-qmp/SOURCE.md) · [Código / Code](../drivers/phy-msm-ssusb-qmp/) | [Ensaio](phy-msm-ssusb-qmp-device-trial.md) · [Auditoria](phy-msm-ssusb-qmp-reconstruction.md) |
 

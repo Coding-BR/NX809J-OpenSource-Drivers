@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:30:47+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:32:36+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 239 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 63 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 240 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 62 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -205,7 +205,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:30:47+00:00` · Kernel `6.12.23-android
 | [pcie-pdc](../docs/pcie-pdc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pcie-pdc-device-trial.md) |
 | [pdr_interface](../docs/pdr-interface-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pdr-interface-device-trial.md) |
 | [phy-generic](../docs/phy-generic-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-generic-device-trial.md) |
-| `phy-msm-m31-eusb2` | 🔵 Original · ativo / live | — |
+| [phy-msm-m31-eusb2](../docs/phy-msm-m31-eusb2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-msm-m31-eusb2-device-trial.md) |
 | [phy-msm-ssusb-qmp](../docs/phy-msm-ssusb-qmp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-msm-ssusb-qmp-device-trial.md) |
 | [phy-qcom-emu](../docs/phy-qcom-emu-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-emu-device-trial.md) |
 | [phy-qcom-eusb2-repeater](../docs/phy-qcom-eusb2-repeater-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/phy-qcom-eusb2-repeater-device-trial.md) |
