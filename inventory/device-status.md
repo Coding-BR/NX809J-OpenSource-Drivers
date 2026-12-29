@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:13:29+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:15:15+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 229 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 73 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 230 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 72 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -309,7 +309,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:13:29+00:00` · Kernel `6.12.23-android
 | [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
 | [smem-mailbox](../docs/smem-mailbox-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smem-mailbox-device-trial.md) |
-| `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
+| [smmu_proxy_dlkm](../docs/smmu-proxy-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smmu-proxy-dlkm-device-trial.md) |
 | [smp2p](../docs/smp2p-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-device-trial.md) |
 | [smp2p_sleepstate](../docs/smp2p-sleepstate-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-sleepstate-device-trial.md) |
 | `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |

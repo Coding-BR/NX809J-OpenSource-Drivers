@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](smmu-proxy-dlkm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidato verificado offline.** As 11/11 funções e as seções comparadas coincidem com o original. Os 38/38 CRCs de importação e os 2/2 de exportação coincidem. Dez testes simulados passaram.
@@ -37,3 +39,7 @@ OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python bash tools/build_smmu_pro
 ~~~
 
 Without the optional stock snapshot, the build falls back to inferred dependency names. The source-backed and stock CRC comparisons are recorded independently of runtime testing. / Sem o snapshot opcional, a compilação usa nomes de dependências inferidos. As comparações de CRC são registradas separadamente dos testes em execução.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-smmu-proxy-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
