@@ -1,5 +1,7 @@
 # zlog_exception · Candidato Coding-BR / Coding-BR candidate
 
+**Revisão atual offline / Current offline review.** Os [28 CRCs originais e o CRC adicional de limpeza](zlog-exception-source-abi.md) foram gerados das fontes do kernel. A revisão segue parcial e não foi instalada. / This revision remains partial and was not installed.
+
 > **Atualização / Update:** O substituto está ativo após instalação pelo TWRP e passou pelo teste de escrita. As notas abaixo registram a etapa anterior. / The replacement is live after TWRP installation and passed the write test. Notes below record the earlier stage. [Resultado / Result](zlog-exception-deployment.md).
 
 [Auditoria / Audit evidence](../validation/zlog-exception-audit.json) · [Fonte / Source](../drivers/zlog_exception/) · [Certificado / Certificate](../validation/certificates/coding-br-zlog-exception.pem)

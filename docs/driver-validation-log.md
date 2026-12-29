@@ -498,3 +498,11 @@ When a new source is found, record its URL, version or commit, license, hash and
 **qcom_soc_wdt e qcom_wdt_core · parcial / partial.** [9/9 funções do SoC e layout coincidem offline](qcom-soc-wdt-reconstruction.md). O núcleo candidato fornece quatro CRCs ao SoC, tem 6/6 exportações e 74/74 importações coincidentes e passou 234 cenários emulados. Layout do núcleo ainda divergente. Sem instalação. / Core layout remains different.
 
 **2026-12-29 · qca_cld3_peach_v2, configuração 132 / configuration 132.** A candidata recompilada mantém o perfil de 32 clientes, limita a política de configuração ao índice 132 e usa os provedores observados para os metadados. Os 595 CRCs coincidem. A emulação de canal passou em 17 casos. A disposição interna FISA ainda difere. Nenhum módulo foi instalado. / The candidate remains partial and untested on the radio. [Revisão / Review](qcacld3-config132-review.md).
+
+**zte_reboot_ext · parcial / partial.** [32 CRCs coincidentes](zte-reboot-ext-partial.md), com 31 gerados do kernel e um do candidato Q6V5. 4.453 cenários emulados, 8/14 funções em bytes e runtime divergente. Sem instalação. / The Q6V5 provider remains partial.
+
+**qcom_q6v5 · provedores / providers.** [36 CRCs do kernel e 11 dos candidatos auxiliares](qcom-q6v5-source-abi.md). 18/22 funções em bytes, 17.115 cenários emulados sem divergências observadas. Runtime divergente. Sem instalação. / Runtime still differs. No installation.
+
+**kmparam · correspondência offline / offline match.** [6 CRCs de importação e 11 de exportação coincidem](kmparam-reconstruction.md). 13/13 funções em bytes, layout normalizado coincidente e 1.303 cenários emulados sem divergências observadas. Sem instalação ou teste físico. / No installation or physical test.
+
+**zlog_exception · parcial / partial.** [28 CRCs originais e um de limpeza gerados do kernel](zlog-exception-source-abi.md). A exportação coincide. 4/11 funções coincidem em bytes. Runtime divergente, testes locais sanitizados passaram. Sem instalação. / Runtime differs. Sanitized host tests passed. No installation.

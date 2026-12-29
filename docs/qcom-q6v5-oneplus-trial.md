@@ -1,5 +1,7 @@
 # qcom_q6v5 · Tentativa parcial / Partial trial
 
+**Atualização / Update.** A [revisão dos provedores](qcom-q6v5-source-abi.md) conferiu os 47 CRCs com fontes do kernel e candidatos auxiliares. O histórico abaixo registra a tentativa anterior. / The provider review supersedes the earlier inferred assignments below.
+
 ## Português
 
 A nova tentativa ajusta também o tempo de espera do ping para 1.000 ms conforme a desmontagem do original. Usa a base OnePlus SM8850 e adapta os marcadores de subsistema, a integração ZLOG e a fila de recuperação a partir da análise do módulo original. A comparação bruta coincidiu em **18/22 funções**, contra 9/22 na tentativa OnePlus anterior. A comparação normalizada de execução ainda diverge.

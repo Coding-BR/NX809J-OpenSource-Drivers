@@ -101,6 +101,10 @@ if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1])).get("l
  "$TEST_PYTHON" "$ROOT/tools/compare_aarch64_module_layout.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/layout.json"
  layout_args=(--layout "$OUT/layout.json")
 fi
+report_args=()
+if python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); sys.exit(not (d.get("state") == "partial_diagnostic" and d.get("diagnostic_report") is True))' "$MANIFEST"; then
+ report_args=(--allow-partial)
+fi
 python3 "$ROOT/tools/report_boot_candidate.py" --stock "$STOCK" --candidate "$CANDIDATE" \
  --runtime "$OUT/runtime.json" --functions "$OUT/functions.json" --providers "$OUT/providers.json" \
- "${layout_args[@]}" --output "$OUT/report.json"
+ "${layout_args[@]}" "${report_args[@]}" --output "$OUT/report.json"

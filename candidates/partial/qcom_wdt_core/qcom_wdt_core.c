@@ -41,7 +41,7 @@ extern int qcom_scm_sec_wdog_deactivate(void);
 
 static struct msm_watchdog_data *wdog_data;
 static int zte_trigger_wdt;
-static unsigned char zte_wdt_bark_flag = 'W';
+static unsigned char wdt_char_str = 'W';
 
 extern int zte_ramdisk_reboot_write(u8 *ptr, int len);
 
@@ -76,25 +76,25 @@ static __always_inline void qcom_wdt_print_top_irqs(void)
 	unsigned int irq = nr_ipi_get() + 1;
 	unsigned long long now = sched_clock(), last = wdog_data->last_pet;
 	unsigned long long elapsed;
-	unsigned int i;
+	unsigned int i, lowest = 0;
 
 	rcu_read_lock();
 	for (; irq < nr_irqs; irq++) {
 		struct irq_desc *desc = irq_to_desc(irq);
 		unsigned int count;
-		unsigned int lowest = 0;
 
 		if (!desc)
 			continue;
 		count = kstat_irqs_usr(irq) - (unsigned int)desc->android_vendor_data1;
-		for (i = 1; i < ARRAY_SIZE(top); i++)
-			if (top[i].count < top[lowest].count)
-				lowest = i;
 		if (count <= top[lowest].count)
 			continue;
 		top[lowest].irq = irq;
 		top[lowest].count = count;
 		top[lowest].desc = desc;
+		lowest = 0;
+		for (i = 1; i < ARRAY_SIZE(top); i++)
+			if (top[i].count < top[lowest].count)
+				lowest = i;
 	}
 	rcu_read_unlock();
 	elapsed = now - last;
@@ -681,7 +681,7 @@ static irqreturn_t qcom_wdt_bark_handler(int irq, void *dev_id)
 	nanosec_rem = do_div(last_pet, 1000000000);
 	dev_info(wdog_dd->dev, "QCOM Apps Watchdog last pet at %lu.%06lu\n",
 			(unsigned long) last_pet, nanosec_rem / 1000);
-	if (!zte_ramdisk_reboot_write(&zte_wdt_bark_flag, 1))
+	if (!zte_ramdisk_reboot_write(&wdt_char_str, 1))
 		dev_info(wdog_dd->dev, "ztedbg write wdt flag\n");
 	else
 		dev_err(wdog_dd->dev, "ztedbg write wdt failed\n");

@@ -1,0 +1,73 @@
+{
+  "candidate_sha256": "9d2cf4035807042ad0c486f2e481cc8b8ef415aa562ed93f0758c1fad5c66a36",
+  "dependencies_match": true,
+  "device_test": false,
+  "emulation_cases": 17115,
+  "emulation_differences": 0,
+  "export_versions_match": true,
+  "function_count": 22,
+  "import_versions_match": true,
+  "kernel_source_imports": 36,
+  "matching_raw_functions": 18,
+  "normalized_runtime_match": false,
+  "provider_proofs": {
+    "qcom_aoss": {
+      "exports_used": {
+        "qmp_get": "0x91c79421",
+        "qmp_put": "0xb6f23ecd",
+        "qmp_send": "0x887664c0"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/qcom_aoss.json"
+    },
+    "qcom_sysmon": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "qcom_sysmon_shutdown_acked": "0x435dd66a"
+      },
+      "own_imports": "stock diagnostic metadata",
+      "sha256": "4769fbb00734d479850ced1af71342bfaeddeda4254d8302de7c348d65174c27",
+      "state": "partial_diagnostic"
+    },
+    "rproc_qcom_common": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "__traceiter_rproc_qcom_event": "0x205ca9be",
+        "__tracepoint_rproc_qcom_event": "0x7c5aa8a7",
+        "qcom_notify_early_ssr_clients": "0xd4ddcdda"
+      },
+      "own_imports": "stock diagnostic metadata",
+      "sha256": "4a6979df91606d2c420d83c2abcbcb661e4004206c7b783d2b2ba7182671f964",
+      "state": "partial_diagnostic"
+    },
+    "smem": {
+      "exports_used": {
+        "qcom_smem_get": "0x869bde71"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/smem.json"
+    },
+    "zlog_common": {
+      "export_metadata_bridge": true,
+      "exports_used": {
+        "zlog_client_notify": "0xd8fcc09c",
+        "zlog_client_record": "0x6935e881",
+        "zlog_register_client": "0x4da5b954"
+      },
+      "own_imports": "stock diagnostic metadata",
+      "sha256": "c25afa92e1222227f8448b3618ef758079ca405542a80001c8f674f91a933dbe",
+      "source_built_imports": {
+        "zlog_write_internal": {
+          "crc": "0xa6ebd9da",
+          "provider": "zlog_exception",
+          "sha256": "8e9cf1e90333c4df352b600f7522c7edc144679dcdc7a4af2f175d4b5966b1c8"
+        }
+      },
+      "state": "partial_diagnostic"
+    }
+  },
+  "scope": "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental export metadata bridge. Three providers still use stock diagnostic metadata for some imports.",
+  "state": "partial_diagnostic",
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "zlog_executable_sections_unchanged": true
+}
