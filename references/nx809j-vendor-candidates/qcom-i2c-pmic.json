@@ -1,0 +1,79 @@
+{
+  "module": "qcom-i2c-pmic",
+  "module_providers": {
+    "qti-regmap-debugfs": "references/nx809j-partial-candidates/qti-regmap-debugfs.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/mfd/qcom-i2c-pmic.c",
+      "sha256": "72c195b7437218c4e91413dd0d776eed74c15a0ee263954ad6c4ce3ec02643fa",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/mfd/qcom-i2c-pmic.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qcom-i2c-pmic/drivers/mfd/qcom-i2c-pmic.c"
+    },
+    {
+      "kernel_path": "include/linux/qti-regmap-debugfs.h",
+      "sha256": "92f541421966c25689ec454806e5b01164fd99481431fe5e3bd37de90e9f2a69",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-regmap-debugfs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qcom-i2c-pmic/include/linux/qti-regmap-debugfs.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/i2c/i2c-core-base.c",
+      "sha256": "d74e0b1b0ae799285a7a9928c2a9c1ca00aa71557a9cd48f897677cdc9e8e6d7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/i2c/i2c-core-base.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "i2c_register_driver",
+        "i2c_del_driver"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/regmap/regmap-i2c.c",
+      "sha256": "6900f436ba20cd39d8413a25e86bb4d925d09aebe6647af9b998883d0a90f4b1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/regmap/regmap-i2c.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__devm_regmap_init_i2c"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_domain_instantiate",
+        "irq_domain_remove",
+        "__irq_resolve_mapping"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/platform.c",
+      "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_platform_populate",
+        "of_platform_depopulate"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/chip.c",
+      "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/chip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "handle_nested_irq",
+        "irq_set_chip_data",
+        "handle_level_irq",
+        "irq_set_chip_and_handler_name",
+        "irq_modify_status"
+      ]
+    }
+  ],
+  "makefile": "candidates/source-verified/vendor/qcom-i2c-pmic/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

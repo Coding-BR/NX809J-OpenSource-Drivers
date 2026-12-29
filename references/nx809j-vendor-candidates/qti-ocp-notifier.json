@@ -1,0 +1,45 @@
+{
+  "module": "qti-ocp-notifier",
+  "module_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/regulator/qti-ocp-notifier.c",
+      "sha256": "01dd938ee6fa09ea915f36cf3a9d3e2211497078f53d1abe6ecd6e98d732c52c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/regulator/qti-ocp-notifier.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti-ocp-notifier/drivers/regulator/qti-ocp-notifier.c"
+    },
+    {
+      "kernel_path": "include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti-ocp-notifier/include/linux/ipc_logging.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/nvmem/core.c",
+      "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/nvmem/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_nvmem_cell_get",
+        "nvmem_cell_read"
+      ]
+    },
+    {
+      "kernel_path": "lib/radix-tree.c",
+      "sha256": "71b4e536fcdc6bc52857bdb255f06d4b303e9e5e9c3d63f621ef1e91d103421e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/radix-tree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "idr_destroy"
+      ]
+    }
+  ],
+  "makefile": "candidates/source-verified/vendor/qti-ocp-notifier/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

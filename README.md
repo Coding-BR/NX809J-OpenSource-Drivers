@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Sete candidatas de vendor_dlkm / Seven vendor candidates.** [Resultados, dependências e fontes](docs/vendor-mixed-provider-batch.md). Sem instalação / No installation.
+
 **Oito candidatas de sistema e energia / Eight system and power candidates.** [Comparações offline e fontes](docs/boot-small-source-batch.md). Sem instalação / No installation.
 
 **IPC, AOSS e energia / IPC, AOSS and power.** [Cinco candidatas com dependências parciais e diagnóstico de stats](docs/qualcomm-partial-providers.md). Sem instalação / No installation.

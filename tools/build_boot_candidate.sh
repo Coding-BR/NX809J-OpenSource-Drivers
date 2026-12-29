@@ -57,9 +57,12 @@ if (("${#targets[@]}" )); then
 fi
 module_provider_args=()
 if python3 -c 'import json,sys; sys.exit(not bool(json.load(open(sys.argv[1])).get("module_providers")))' "$MANIFEST"; then
- [[ "$SCOPE" == boot ]] || { echo "Module providers require a boot inventory" >&2; exit 1; }
+ provider_stock_args=()
+ if [[ -n "${VENDOR_DLK:-}" ]]; then
+  provider_stock_args=(--vendor-dir "$VENDOR_DLK" --vendor-inventory "$ROOT/inventory/vendor_dlkm.csv")
+ fi
  python3 "$ROOT/tools/build_module_export_providers.py" --root "$ROOT" --manifest "$MANIFEST" \
-  --boot-manifest "$BOOT_MANIFEST" --stock-dir "$VENDOR_BOOT" --kernel-source "$KERNEL_SOURCE" \
+  --boot-manifest "${BOOT_MANIFEST:?}" --stock-dir "${VENDOR_BOOT:?}" "${provider_stock_args[@]}" --kernel-source "$KERNEL_SOURCE" \
   --kernel-out "$OUT/kernel-out" --output-dir "$OUT/module-providers" --report "$OUT/module-providers.json"
  module_provider_args=(--module-provider-report "$OUT/module-providers.json")
 fi

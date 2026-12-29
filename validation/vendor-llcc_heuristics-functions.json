@@ -1,0 +1,140 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "heuristics_scid_probe": {
+    "candidate": {
+      "external_branches": {
+        "dev_err_probe": 1,
+        "get_qcom_scmi_device": 1,
+        "of_find_property": 1,
+        "of_property_count_elems_of_size": 1,
+        "of_property_match_string": 1,
+        "of_property_read_variable_u32_array": 1
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "4a297dfbd9080b8a61006a2b29d1b6b63a02ff7ef45c8056418b71533a823a42",
+      "size": 316
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "dev_err_probe": 1,
+        "get_qcom_scmi_device": 1,
+        "of_find_property": 1,
+        "of_property_count_elems_of_size": 1,
+        "of_property_match_string": 1,
+        "of_property_read_variable_u32_array": 1
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "4a297dfbd9080b8a61006a2b29d1b6b63a02ff7ef45c8056418b71533a823a42",
+      "size": 316
+    }
+  },
+  "heuristics_scid_remove": {
+    "candidate": {
+      "external_branches": {
+        "of_property_match_string": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3fa1501cfd8314115c29fd5f938693d612bb282b859c08129d3784ce6889ae41",
+      "size": 100
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "of_property_match_string": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "3fa1501cfd8314115c29fd5f938693d612bb282b859c08129d3784ce6889ae41",
+      "size": 100
+    }
+  },
+  "heuristics_set_param": {
+    "candidate": {
+      "external_branches": {
+        "dev_err_probe": 2,
+        "devm_kmalloc": 1,
+        "of_property_read_u32_index": 6
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "0691ef157df477115a6b68f3924988693e5202db5f171e3ee53f30cd167f324c",
+      "size": 664
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "dev_err_probe": 2,
+        "devm_kmalloc": 1,
+        "of_property_read_u32_index": 6
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "0691ef157df477115a6b68f3924988693e5202db5f171e3ee53f30cd167f324c",
+      "size": 664
+    }
+  },
+  "heuristics_set_param_v2": {
+    "candidate": {
+      "external_branches": {
+        "dev_err_probe": 4,
+        "devm_kmalloc": 1,
+        "of_property_read_u32_index": 2
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "d3563abc81321d7639e181b5c684d7d21692b7c3c34af195fda89933f326b9e1",
+      "size": 528
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "dev_err_probe": 4,
+        "devm_kmalloc": 1,
+        "of_property_read_u32_index": 2
+      },
+      "indirect_calls": 2,
+      "raw_sha256": "d3563abc81321d7639e181b5c684d7d21692b7c3c34af195fda89933f326b9e1",
+      "size": 528
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    }
+  }
+}

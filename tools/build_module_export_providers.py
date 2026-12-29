@@ -5,6 +5,7 @@ Only exports are verified here. A partial provider's implementation remains
 partial, and unresolved provider imports are deliberately not used as evidence.
 """
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -19,13 +20,21 @@ def main():
     for name in ("root", "manifest", "boot-manifest", "stock-dir", "kernel-source",
                  "kernel-out", "output-dir", "report"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--vendor-dir", type=Path)
+    p.add_argument("--vendor-inventory", type=Path)
     a = p.parse_args()
+    if bool(a.vendor_dir) != bool(a.vendor_inventory):
+        p.error("--vendor-dir and --vendor-inventory must be provided together")
     root = a.root.resolve()
     config = json.loads(a.manifest.read_text())
     inventory = json.loads(a.boot_manifest.read_text())
     if inventory["device"]["codename"] != "NX809J":
         raise SystemExit("Unexpected device")
     entries = {Path(e["path"]).name: e for e in inventory["entries"]}
+    vendor_entries = {}
+    if a.vendor_inventory:
+        with a.vendor_inventory.open(newline="") as stream:
+            vendor_entries = {e["file"]: e for e in csv.DictReader(stream)}
     result = {}
     for name, manifest_path in config.get("module_providers", {}).items():
         if not name.replace("_", "").replace("-", "").isalnum():
@@ -34,8 +43,18 @@ def main():
         m = json.loads(manifest.read_text())
         if m["module"] != name:
             raise SystemExit("Provider name mismatch")
-        stock = a.stock_dir / (name + ".ko")
-        expected_hash = entries[stock.name]["sha256"]
+        stock_name = name + ".ko"
+        vendor_manifest = manifest_path.startswith("references/nx809j-vendor-candidates/")
+        if vendor_manifest or stock_name not in entries:
+            if not a.vendor_dir or stock_name not in vendor_entries:
+                raise SystemExit("Missing vendor provider stock: " + name)
+            stock = a.vendor_dir / stock_name
+            expected_hash = vendor_entries[stock_name]["sha256"]
+        else:
+            stock = a.stock_dir / stock_name
+            expected_hash = entries[stock_name]["sha256"]
+        if m.get("stock_sha256", expected_hash) != expected_hash:
+            raise SystemExit("Provider manifest stock hash mismatch: " + name)
         if hashlib.sha256(stock.read_bytes()).hexdigest() != expected_hash:
             raise SystemExit("Provider stock hash mismatch: " + name)
         dest = (a.output_dir / name).resolve()

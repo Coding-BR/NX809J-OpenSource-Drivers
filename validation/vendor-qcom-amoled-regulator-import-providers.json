@@ -1,0 +1,130 @@
+{
+  "counts": {
+    "source_built_kernel": 22,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__of_get_address": {
+      "crc": "0xc07a2e81",
+      "source": "drivers/of/address.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "dev_get_regmap": {
+      "crc": "0x38acd0f5",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_nvmem_cell_get": {
+      "crc": "0x8ac07a09",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "provider": "debug-regulator",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug-regulator.json",
+      "state": "source_built_module_export"
+    },
+    "devm_regulator_register": {
+      "crc": "0x3d34a210",
+      "source": "drivers/regulator/devres.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_cell_write": {
+      "crc": "0x791ba436",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_next_available_child": {
+      "crc": "0xf2308994",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_property": {
+      "crc": "0x25eb83ce",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_regulator_init_data": {
+      "crc": "0xe56d3b9b",
+      "source": "drivers/regulator/of_regulator.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_count_elems_of_size": {
+      "crc": "0xa657ffb0",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "rdev_get_drvdata": {
+      "crc": "0x337abd2f",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    },
+    "regmap_bulk_read": {
+      "crc": "0x230bd3d9",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    },
+    "regmap_bulk_write": {
+      "crc": "0xce3989f1",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    },
+    "regmap_update_bits_base": {
+      "crc": "0x807ee877",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "debug-regulator": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "de4a0212e0e04da51b0cfa901e3f8594845e70848bc2dcadeea8d7dae7980b75"
+}

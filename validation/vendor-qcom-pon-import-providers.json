@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "source_built_kernel": 10,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "dev_get_regmap": {
+      "crc": "0x38acd0f5",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_of_platform_populate": {
+      "crc": "0x0bab1c4d",
+      "source": "drivers/of/platform.c",
+      "state": "source_built_kernel"
+    },
+    "devm_reboot_mode_register": {
+      "crc": "0x17956f05",
+      "provider": "reboot-mode",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/reboot-mode.json",
+      "state": "source_built_module_export"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_device_get_match_data": {
+      "crc": "0xbe4e2011",
+      "source": "drivers/of/device.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "regmap_update_bits_base": {
+      "crc": "0x807ee877",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "reboot-mode": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "e299194a358da4b3b4518dc2e7300c8205544e801d9b8b922d3b5f335efcceed"
+}

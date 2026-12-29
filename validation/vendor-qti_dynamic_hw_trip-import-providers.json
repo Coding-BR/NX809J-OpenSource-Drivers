@@ -1,0 +1,102 @@
+{
+  "counts": {
+    "source_built_kernel": 12,
+    "source_built_module_export": 4
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "platform_get_qcom_scmi_device": {
+      "crc": "0xa86763e6",
+      "provider": "qcom_scmi_client",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qcom_scmi_client.json",
+      "state": "source_built_module_export"
+    },
+    "sched_clock": {
+      "crc": "0xf018baf9",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "snprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "thermal_zone_device_priv": {
+      "crc": "0x414a80a5",
+      "source": "drivers/thermal/thermal_core.c",
+      "state": "source_built_kernel"
+    },
+    "thermal_zone_device_register_with_trips": {
+      "crc": "0x4cb924df",
+      "source": "drivers/thermal/thermal_core.c",
+      "state": "source_built_kernel"
+    },
+    "thermal_zone_device_unregister": {
+      "crc": "0xd2811e7e",
+      "source": "drivers/thermal/thermal_core.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_match_with_partial_provider",
+    "qcom_scmi_client": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "56b0bbd669d5648d4c251853d6917ed09d23187de0d4ab88ea5ccdb7b50d24b5"
+}
