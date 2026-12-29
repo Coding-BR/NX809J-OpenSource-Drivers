@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**zte_imem_info · parcial / partial.** [12 CRCs de importação e a exportação coincidem](docs/zte-imem-info-source-abi.md). 33 cenários emulados sem diferenças observadas nas leituras. Runtime divergente. Sem instalação. / Runtime differs. No installation.
+
 **zlog_common · parcial / partial.** [31 CRCs do kernel e um do provedor gerados de fonte](docs/zlog-common-source-abi.md). As cinco exportações ainda divergem. Sem instalação. / All five export CRCs differ. No installation.
 
 **Sensor sensitivity · parcial / partial.** [19 CRCs originais gerados do kernel e 560 cenários de callbacks sem diferenças observadas](docs/zte-sensor-sensitivity-source-abi.md). O layout e o ciclo de vida ainda exigem revisão. Sem instalação. / Layout and lifecycle still need review. No installation.
