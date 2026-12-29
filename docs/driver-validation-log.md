@@ -522,3 +522,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_power_supply · variante U30 reconstruída / rebuilt U30 variant.** [66 CRCs de importação e 28/28 exportações coincidem](zte-power-supply-u30-source-abi.md). O runtime continua divergente. Testes locais com detecção de vazamentos passaram. Sem instalação nesta revisão. / No installation in this review.
 
 **zte_misc protegido · parcial / protected partial.** [Três exportações legadas coincidem](zte-misc-protected-source-abi.md), com 24 importações originais e 13 adicionais geradas de fonte. Duas exportações novas. KCFI e 79 casos de bateria passaram. Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
+
+**zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](zte-charger-policy-protected-source-abi.md). Os dois provedores foram compilados das fontes. Testes locais passaram, runtime divergente. Sem instalação nesta revisão. / Both providers built from source. Host tests passed, runtime differs. No installation in this review.
