@@ -458,3 +458,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Dependências Qualcomm · Provedores parciais / Partial providers.** `arm_smmu_pmu`, `mem-prot`, `gic_intr_routing` e `qcom-spmi-pmic` coincidem em funções, seções normalizadas e CRCs de importação offline. Os provedores SCM e regmap continuam parciais. Nada foi instalado. [Relatório / Report](qualcomm-partial-providers.md).
 
 **IPC e AOSS.** `qcom_ipc_logging`, `qcom_aoss`, `mem-offline`, `qcom_fdcvs` e `sys_pm_vx` coincidem em funções, seções normalizadas e CRCs de importação offline. A cadeia inclui provedores parciais. `qcom_stats` tem 27/34 funções e 11/11 exportações coincidentes. [Fontes e limites / Sources and limits](qualcomm-partial-providers.md). Sem instalação.
+
+**Sistema e energia.** Oito candidatas coincidem nas comparações offline com CRCs gerados do kernel. [Resultados e fontes / Results and sources](boot-small-source-batch.md). Sem instalação.
