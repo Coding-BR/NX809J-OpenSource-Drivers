@@ -646,6 +646,8 @@
 
 **phy-msm-m31-eusb2 Coding-BR ativo.** [Boot e identidade conferidos](docs/phy-msm-m31-eusb2-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**qcom_stats Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-stats-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1351,6 +1353,8 @@ python3 lab-app/client.py sample both --seconds 8
 **gh_panic_notifier Coding-BR is live.** [Boot and identity verified](docs/gh-panic-notifier-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **phy-msm-m31-eusb2 Coding-BR is live.** [Boot and identity verified](docs/phy-msm-m31-eusb2-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qcom_stats Coding-BR is live.** [Boot and identity verified](docs/qcom-stats-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:32:36+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 240 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 62 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 241 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 61 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -252,7 +252,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:32:36+00:00` · Kernel `6.12.23-android
 | `qcom_sdei` | 🔵 Original · ativo / live | — |
 | [qcom_smd](../docs/qcom-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md) |
 | [qcom_spss](../docs/qcom-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spss-device-trial.md) |
-| `qcom_stats` | 🔵 Original · ativo / live | — |
+| [qcom_stats](../docs/qcom-stats-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-stats-device-trial.md) |
 | [qcom_sysmon](../docs/qcom-sysmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-sysmon-device-trial.md) |
 | [qcom_va_minidump](../docs/qcom-va-minidump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-va-minidump-device-trial.md) |
 | [qcom_voltage_adj](../docs/qcom-voltage-adj-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-voltage-adj-device-trial.md) |
