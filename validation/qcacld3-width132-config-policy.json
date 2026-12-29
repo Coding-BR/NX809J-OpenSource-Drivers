@@ -1,0 +1,144 @@
+{
+  "scope": "Nearby MOVZ W1 is a heuristic, not full register data flow. Policy entries are raw 16-byte records; relocations are not resolved.",
+  "stock": {
+    "sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+    "symbols": {
+      "hdd_set_channel_width": {
+        "size": 904,
+        "parse_calls": [
+          {
+            "offset": 264,
+            "nearby_movz_w1": {
+              "offset": 248,
+              "value": 132
+            }
+          }
+        ]
+      },
+      "hdd_set_ul_mu_config": {
+        "size": 880,
+        "parse_calls": [
+          {
+            "offset": 324,
+            "nearby_movz_w1": {
+              "offset": 308,
+              "value": 132
+            }
+          }
+        ]
+      },
+      "wlan_hdd_cfg80211_wifi_configuration_set": {
+        "size": 704,
+        "parse_calls": [
+          {
+            "offset": 256,
+            "nearby_movz_w1": {
+              "offset": 236,
+              "value": 132
+            }
+          }
+        ]
+      },
+      "wlan_hdd_cfg80211_wifi_configuration_get": {
+        "size": 752,
+        "parse_calls": [
+          {
+            "offset": 248,
+            "nearby_movz_w1": {
+              "offset": 228,
+              "value": 132
+            }
+          }
+        ]
+      },
+      "wlan_hdd_wifi_config_policy": {
+        "size": 2128,
+        "sha256_raw": "edc4390456d24db3d1b0c74e50be2855af57b23eaa987e56898870bb3f085798"
+      }
+    }
+  },
+  "candidate": {
+    "sha256": "964538e61788d3401772ceab0ebaeee6a336434d25ef47bed495d81518b6417a",
+    "symbols": {
+      "hdd_set_channel_width": {
+        "size": 904,
+        "parse_calls": [
+          {
+            "offset": 264,
+            "nearby_movz_w1": {
+              "offset": 248,
+              "value": 132
+            }
+          }
+        ]
+      },
+      "hdd_set_ul_mu_config": {
+        "size": 880,
+        "parse_calls": [
+          {
+            "offset": 324,
+            "nearby_movz_w1": {
+              "offset": 308,
+              "value": 137
+            }
+          }
+        ]
+      },
+      "wlan_hdd_cfg80211_wifi_configuration_set": {
+        "size": 704,
+        "parse_calls": [
+          {
+            "offset": 256,
+            "nearby_movz_w1": {
+              "offset": 236,
+              "value": 137
+            }
+          }
+        ]
+      },
+      "wlan_hdd_cfg80211_wifi_configuration_get": {
+        "size": 752,
+        "parse_calls": [
+          {
+            "offset": 248,
+            "nearby_movz_w1": {
+              "offset": 228,
+              "value": 137
+            }
+          }
+        ]
+      },
+      "wlan_hdd_wifi_config_policy": {
+        "size": 2208,
+        "sha256_raw": "8adfdcf4352597972ee0e11d106c9feecdcebe112612805e3db1569898f9ec89"
+      }
+    }
+  },
+  "policy_entry_differences": [
+    {
+      "index": 133,
+      "stock": null,
+      "candidate": "00000000000000000000000000000000"
+    },
+    {
+      "index": 134,
+      "stock": null,
+      "candidate": "00000000000000000000000000000000"
+    },
+    {
+      "index": 135,
+      "stock": null,
+      "candidate": "00000000000000000000000000000000"
+    },
+    {
+      "index": 136,
+      "stock": null,
+      "candidate": "01000000000000000000000000000000"
+    },
+    {
+      "index": 137,
+      "stock": null,
+      "candidate": "01000000000000000000000000000000"
+    }
+  ]
+}

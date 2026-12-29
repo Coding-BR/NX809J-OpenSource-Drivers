@@ -1,0 +1,20 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c
+@@ -12946,7 +12946,7 @@
+ 	int rem, ret;
+ 	uint8_t nl80211_chwidth = CH_WIDTH_INVALID;
+ 	uint8_t link_id = WLAN_INVALID_LINK_ID;
+-	struct nlattr *tb2[QCA_WLAN_VENDOR_ATTR_CONFIG_MAX + 1];
++	struct nlattr *tb2[QCA_WLAN_VENDOR_ATTR_CONFIG_EHT_EMLSR_LINKS + 1];
+ 	struct nlattr *curr_attr, *chn_bd = NULL, *mlo_link_id;
+ 	enum eSirMacHTChannelWidth chwidth;
+ 	struct wlan_objmgr_psoc *psoc;
+@@ -13006,7 +13006,7 @@
+ 	nla_for_each_nested(curr_attr,
+ 			    tb[QCA_WLAN_VENDOR_ATTR_CONFIG_MLO_LINKS], rem) {
+ 		if (wlan_cfg80211_nla_parse_nested(tb2,
+-						QCA_WLAN_VENDOR_ATTR_CONFIG_MAX,
++						QCA_WLAN_VENDOR_ATTR_CONFIG_EHT_EMLSR_LINKS,
+ 						   curr_attr,
+ 						  wlan_hdd_wifi_config_policy)){
+ 			hdd_err_rl("[MLO] nla_parse failed");

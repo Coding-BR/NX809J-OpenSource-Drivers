@@ -21,7 +21,7 @@ KNOWN = {"request_firmware", "firmware_request_nowarn", "hdd_firmware_request_no
 
 
 class Emulator:
-    def __init__(self, path):
+    def __init__(self, path, function="hdd_update_mac_config", helpers=None, services=None):
         self.uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         for base, size in ((STUB, 0x10000), (MEM, 0x10000), (STACK, 0x4000), (STOP, 0x1000)):
             self.uc.mem_map(base, size)
@@ -55,20 +55,34 @@ class Emulator:
                 if idx == "SHN_ABS":
                     return sym["st_value"]
                 return bases[idx] + sym["st_value"]
-            symbols = table.get_symbol_by_name("hdd_update_mac_config")
+            wanted = set(helpers if helpers is not None else
+                         ("i_trim", "get_next_line", "update_mac_from_string"))
+            service_names = KNOWN if services is None else services
+            wanted.update(service_names)
+            wanted.add(function)
+            string_table = sections[table["sh_link"]].data()
+            found = {}
+            for i, (offset, *_rest) in enumerate(struct.iter_unpack("<IBBHQQ", table.data())):
+                end = string_table.index(b"\0", offset)
+                name = string_table[offset:end].decode()
+                if name in wanted:
+                    found.setdefault(name, []).append(table.get_symbol(i))
+            symbols = found.get(function, [])
             assert len(symbols) == 1
             fn = symbols[0]
             self.start, self.end = address(fn), address(fn) + fn["st_size"]
             idx = fn["st_shndx"]
             selected = [fn]
-            for helper in ("i_trim", "get_next_line", "update_mac_from_string"):
-                selected.extend(s for s in (table.get_symbol_by_name(helper) or [])
+            for helper in (helpers if helpers is not None else
+                           ("i_trim", "get_next_line", "update_mac_from_string")):
+                selected.extend(s for s in found.get(helper, [])
                                 if s["st_shndx"] == idx and s["st_size"])
             self.ranges = [(address(s), address(s) + s["st_size"]) for s in selected]
             offsets = [(s["st_value"], s["st_value"] + s["st_size"]) for s in selected]
-            for sym in table.iter_symbols():
-                if sym.name in KNOWN and isinstance(sym["st_shndx"], int) and sym["st_shndx"] in bases:
-                    self.names[address(sym)] = sym.name
+            for name in service_names:
+                for sym in found.get(name, []):
+                    if isinstance(sym["st_shndx"], int) and sym["st_shndx"] in bases:
+                        self.names[address(sym)] = name
             for sec in sections:
                 if sec["sh_type"] != "SHT_RELA" or sec["sh_info"] != idx:
                     continue

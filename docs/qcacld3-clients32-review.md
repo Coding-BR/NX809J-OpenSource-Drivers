@@ -65,12 +65,32 @@ chamadas BL que resolvem aos mesmos nomes locais. Outros 80 nomes tiveram
 diferenças limitadas a MOVZ W2 imediatamente antes de
 `__qdf_mem_malloc`, cujo terceiro argumento é a linha de origem. Essa
 informação pode aparecer em diagnósticos de falha. A auditoria não compara
-todas as referências diretas desses casos.
+todas as referências diretas desses casos. Com a normalização adicional
+dos argumentos de linha de alocação, 35 dos 70 casos coincidiram nessa
+comparação limitada. Veja as [chamadas e linhas](../validation/qcacld3-clients32-local-calls-and-lines.json).
 
 [Instruções](../validation/qcacld3-clients32-instructions.json) ·
 [Lista para revisão](../validation/qcacld3-clients32-review-list.json) ·
 [Chamadas locais](../validation/qcacld3-clients32-local-calls.json) ·
 [Linhas de alocação](../validation/qcacld3-clients32-allocation-lines.json)
+
+## Consulta a outra revisão pública
+
+A versão registrada no original é `5.2.1.137C`. A
+[revisão pública 152V](https://github.com/LineageOS/android_kernel_qcom_sm8850-modules/tree/f2ecb6a09ea56bd8ec9a0bfd2e97f45e200ab322/qcom/opensource/wlan/qcacld-3.0)
+foi consultada para investigar diferenças do datapath. Seis das sete funções
+selecionadas mantêm o mesmo texto da fonte 137C.
+`hdd_set_channel_width` ganhou uma inicialização de fallback na revisão
+posterior. O cabeçalho do datapath também mudou. Essas mudanças ainda não
+foram aplicadas à candidata.
+
+O cabeçalho `wlan_dp_priv.h` consultado no ramo público Oppo coincidiu em
+SHA-256 com o da fonte OnePlus usada como base. A comparação detalhada da
+revisão fixa 152V registra URLs e hashes em
+[fontes comparadas](../validation/qcacld3-public-152v-source-comparison.json).
+A procedência está em [fontes consultadas](../references/lineage-sm8850-qcacld3-152v/SOURCE.md).
+O [comparador](../tools/compare_qcacld3_public_revision.py) pode ser executado
+com `--source "$PREPARED_QCACLD"`.
 
 ## Testes locais
 
@@ -105,3 +125,5 @@ A compilação não instala o módulo. O próximo trabalho é revisar as diferen
 de datapath e as estruturas compartilhadas, depois planejar um teste no
 aparelho com recuperação preparada e autorização específica. Não há
 comprovação de compatibilidade de 100%.
+
+A revisão posterior do limite de atributos está em [configuração 132](qcacld3-config132-review.md).
