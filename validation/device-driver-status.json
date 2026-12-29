@@ -1,5 +1,5 @@
 {
-  "collected_at_utc": "2026-12-29T09:59:08+00:00",
+  "collected_at_utc": "2026-12-29T10:05:32+00:00",
   "model": "NX809J",
   "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
   "slot": "_a",
@@ -106,6 +106,7 @@
     "ext4_inode_test": "Live",
     "f_fs_ipc_log": "Live",
     "fat_test": "Live",
+    "fp_goodix": "Live",
     "frpc_adsprpc": "Live",
     "ftdi_sio": "Live",
     "ftmmod": "Live",
@@ -504,7 +505,6 @@
     "zram": "Live",
     "zsmalloc": "Live",
     "zte_charger_policy": "Live",
-    "zte_fingerprint": "Live",
     "zte_imem_info": "Live",
     "zte_ir": "Live",
     "zte_led": "Live",
@@ -540,7 +540,7 @@
     "cdsprm.ko": "7a05a1762ac8b2f4a83b0e8693326922258c711c279fa88b032d820d31ec4206",
     "cfg80211.ko": "07faf241c362ed215b6273f58dda1e43c49b10238f0299c2ee544374c13c6533",
     "charger-ulog-glink.ko": "a21cf8205deb50a982f9914c474535028bf3df3e03ce4f18bbc55908bfbcbf7a",
-    "cnss2.ko": "c5d0df2847437956770935f7d30c625d8c503d49e4c5c711ffb71b3a6f9542aa",
+    "cnss2.ko": "4ed6b866cdabb3c318c418425792c1427c05e4e3fa92c54f52fde9e8a3c30540",
     "cnss_nl.ko": "f3c50b406f205921e250702a4a4c7934245f9c0660a05cf68e2a493018cd2f29",
     "cnss_plat_ipc_qmi_svc.ko": "0aef482b1f049fd824aa5881f5cc3cf2b8e788bc6352dfc19f6a7cfe4b1a01ae",
     "cnss_prealloc.ko": "ad43cfb099fc1631c69752b87caa6e4ab1512aedfb335d113b422b085130a589",
@@ -1065,7 +1065,8 @@
     "qrtr_smd": "a16f53ba2a8060952131dee1ec6247c7661f93ff",
     "spcom": "dee291d11548b4c1bdda0d3af88d33ded3ee35e3",
     "rmnet_ctl": "113ddd2745873723bdf34a404937a7692c20de53",
-    "coresight_tmc": "4a3f19bc7637fdaaabc8f61ac103a85ef6942ce7"
+    "coresight_tmc": "4a3f19bc7637fdaaabc8f61ac103a85ef6942ce7",
+    "cnss2": "9f07ba22e467d50bb7618b3b587c176f42931f8c"
   },
   "sensor_srcversion": "8D2754D43224F18C8707F94",
   "protected_srcversions": {
