@@ -1,0 +1,50 @@
+{
+  "scope": "Only selected functions. Relocation fields are zeroed. QDF line argument roles are inferred from local QDF macros.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "e222c81e1728e3b586952b358d13ef9891ff2a2dadfa514f8dd2bfe3df72e491",
+  "functions": {
+    "hdd_driver_load": {
+      "source_line_arguments": [
+        {
+          "offset": 884,
+          "call": "__qdf_wake_lock_create",
+          "register": 3,
+          "stock_line": 21926,
+          "candidate_line": 22006
+        },
+        {
+          "offset": 1364,
+          "call": "__qdf_wake_lock_destroy",
+          "register": 2,
+          "stock_line": 22003,
+          "candidate_line": 22087
+        }
+      ],
+      "other_masked_word_differences": []
+    },
+    "hdd_driver_unload": {
+      "source_line_arguments": [
+        {
+          "offset": 396,
+          "call": "__qdf_wake_lock_destroy",
+          "register": 2,
+          "stock_line": 22132,
+          "candidate_line": 22228
+        }
+      ],
+      "other_masked_word_differences": []
+    },
+    "wlan_hdd_cfg80211_testmode": {
+      "source_line_arguments": [
+        {
+          "offset": 648,
+          "call": "__qdf_mem_malloc",
+          "register": 2,
+          "stock_line": 32098,
+          "candidate_line": 32682
+        }
+      ],
+      "other_masked_word_differences": []
+    }
+  }
+}

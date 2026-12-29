@@ -516,3 +516,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_imem_info · parcial / partial.** [12 CRCs originais e dois adicionais gerados do kernel](zte-imem-info-source-abi.md). A exportação coincide. 33 cenários de leitura emulados sem diferenças observadas; 2/8 funções coincidem em bytes. Runtime divergente. Sem instalação. / Runtime differs. No installation.
 
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
+
+## 2026-12-29 · QCACLD3 e Wi-Fi
+
+A [revisão MiCode e ZTE](qcacld3-micode-dp-review.md) registra a fonte fixada, os ajustes de layout e os testes ARM64. A [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json) e a [sondagem ADB](../validation/wifi-live-micode-dp-v7-readonly.json) documentam o estado observado. Nenhum módulo foi instalado ou carregado nesta revisão.

@@ -1,0 +1,30 @@
+{
+  "scope": "Local image preflight only. No device writes or module loads.",
+  "image_sha256": {
+    "test": {
+      "vendor_dlkm.img": "57c0f684ac874dcec058fd034f8529f6697a0a4a1143488433c49627194605ce",
+      "vbmeta.img": "7c68ab23a7ae26341656fecabb96bc56ea924a49b94f48c2d83450560897bdc4"
+    },
+    "recovery": {
+      "vendor_dlkm.img": "e3057561b0af8bd4694af63821884eb06444f8dcbafe1e93214ea331b214f9c7",
+      "vbmeta.img": "15ece129f2e863e17466b9e3f0a6cced7b34efd7274bc484c4cace5c5877bc7f"
+    }
+  },
+  "candidate_signed_sha256": "79dafd0cf3cdcdd1a5f4344d231312edff11c3a9beeb47a877c3e984b88cb6e4",
+  "baseline_record": "validation/qcacld3-v7-device-baseline.json",
+  "checks": {
+    "recovery_matches_readonly_baseline": true,
+    "module_cms_verified": true,
+    "only_target_changed": true,
+    "metadata_paths_equal": 319,
+    "avb_verified": true,
+    "other_avb_descriptors_unchanged": 23,
+    "compression": "lz4hc",
+    "extended_options": "fragments,ztailpacking",
+    "max_physical_cluster_bytes": 65536,
+    "twrp_revalidated": false,
+    "kernel_loader_acceptance": false,
+    "hardware_function_tested": false
+  },
+  "local_output": ".build/qcacld3-v7-prepared"
+}

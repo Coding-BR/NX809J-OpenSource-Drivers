@@ -83,12 +83,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--candidate-layout", choices=("current", "stock"), default="current")
     a = p.parse_args()
     stock, candidate = probe(a.stock), probe(a.candidate)
-    # These offsets were inferred from the selected 137C source and the
-    # configuration keys read by the two inspected initializers.
-    layouts = {"stock": {184: "rx_fisa", 194: "aggr", 195: "lru"},
+    # The MiCode 137C header identifies the stock-shaped fields. The current
+    # OnePlus layout has a different set of fields.
+    layouts = {"stock": {184: "fisa_enable", 194: "rx_fisa", 195: "lru"},
                "candidate": {190: "rx_fisa", 192: "lru", 191: "aggr"}}
+    if a.candidate_layout == "stock":
+        layouts["candidate"] = layouts["stock"]
     values = {}
     for label, probe_result in (("stock", stock), ("candidate", candidate)):
         values[label] = {}
@@ -99,10 +102,22 @@ def main():
                                    {w["offset"] for w in writes} == set(layout) else None)
     logical_values_match = (all(v is not None for v in values["stock"].values()) and
                             values["stock"] == values["candidate"])
+    input_mapping = ({"fisa_enable": "fisa_enable", "rx_fisa": "rx_fisa", "lru": "lru"}
+                     if a.candidate_layout == "stock" else
+                     {"fisa_enable": "rx_fisa", "rx_fisa": "aggr", "lru": "lru"})
+    input_values_match = all(
+        all(values["stock"][case][key] == values["candidate"][case][other]
+            for key, other in input_mapping.items())
+        for case in stock["writes"]
+        if values["stock"][case] is not None and values["candidate"][case] is not None)
+    input_values_match = input_values_match and all(
+        values[label][case] is not None for label in values for case in stock["writes"])
     print(json.dumps({"scope": "Only dp_fisa_cfg_init writes are measured. Configuration reads are mocked. Offsets alone do not prove an external ABI mismatch.",
+                      "candidate_layout": a.candidate_layout,
                       "stock": stock, "candidate": candidate,
                       "writes_match": stock["writes"] == candidate["writes"],
                       "inferred_field_values": values,
+                      "input_value_pattern_match": input_values_match,
                       "inferred_field_values_match": logical_values_match}, indent=2))
 
 

@@ -1,0 +1,22 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_ioctl.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_ioctl.c
+@@ -2826,6 +2826,19 @@
+ 	if (*country_code == '\0' || *(country_code + 1) == '\0')
+ 		return -EINVAL;
+ 
++	if (country_code[0] == 'P' &&
++	    (country_code[1] == '0' || country_code[1] == '1')) {
++		enum qca_wlan_vendor_opm_mode opm_mode =
++			country_code[1] == '0' ?
++			QCA_WLAN_VENDOR_OPM_MODE_DISABLE :
++			QCA_WLAN_VENDOR_OPM_MODE_ENABLE;
++
++		hdd_debug("drv_cmd_country country_code as opm %s .",
++			  country_code);
++		hdd_set_power_config(hdd_ctx, link_info->adapter, &opm_mode);
++		return 0;
++	}
++#line 2829 /* Preserve diagnostic line numbers */
+ 	return hdd_reg_set_country(hdd_ctx, country_code);
+ }
+ 

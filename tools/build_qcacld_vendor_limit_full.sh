@@ -31,10 +31,36 @@ case "${NX_QCACLD_CONFIG132:-0}" in
        patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/config-policy-132.patch" ;;
     *) echo "NX_QCACLD_CONFIG132 must be 0 or 1" >&2; exit 2 ;;
 esac
+case "${NX_QCACLD_CONFIG_ENUM132:-0}" in
+    0) ;;
+    1) [[ "${NX_QCACLD_CONFIG132:-0}" == 1 ]] || { echo "CONFIG_ENUM132 requires CONFIG132" >&2; exit 2; }
+       patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/config-enum-132.patch" ;;
+    *) echo "NX_QCACLD_CONFIG_ENUM132 must be 0 or 1" >&2; exit 2 ;;
+esac
 case "${NX_QCACLD_STOCK_DEFAULTS:-0}" in
     0) ;;
     1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/stock-config-defaults.patch" ;;
     *) echo "NX_QCACLD_STOCK_DEFAULTS must be 0 or 1" >&2; exit 2 ;;
+esac
+case "${NX_QCACLD_MICODE_DP_LAYOUT:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/micode-dp-layout-experimental.patch" ;;
+    *) echo "NX_QCACLD_MICODE_DP_LAYOUT must be 0 or 1" >&2; exit 2 ;;
+esac
+case "${NX_QCACLD_PREALLOC_RETRY:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/prealloc-retry.patch" ;;
+    *) echo "NX_QCACLD_PREALLOC_RETRY must be 0 or 1" >&2; exit 2 ;;
+esac
+case "${NX_QCACLD_LAPB_GUARD:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/lapb-feature-guard.patch" ;;
+    *) echo "NX_QCACLD_LAPB_GUARD must be 0 or 1" >&2; exit 2 ;;
+esac
+case "${NX_QCACLD_COUNTRY_OPM:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/country-opm-experimental.patch" ;;
+    *) echo "NX_QCACLD_COUNTRY_OPM must be 0 or 1" >&2; exit 2 ;;
 esac
 case "${NX_QCACLD_SEPARATE_LIM:-0}" in
     0) ;;
@@ -50,6 +76,11 @@ cp -a "$kernel_out" "$out/kernel-out"
 if [[ -n "${NX_QCACLD_MAX_CLIENTS:-}" ]]; then
     printf '%s\n' "$NX_QCACLD_MAX_CLIENTS" > "$out/source/.nx-qcacld3-max_clients"
 fi
+case "${NX_QCACLD_STOCK_PROFILE_LAYOUT:-0}" in
+    0) ;;
+    1) printf '1\n' > "$out/source/.nx-qcacld3-stock-profile-layout" ;;
+    *) echo "NX_QCACLD_STOCK_PROFILE_LAYOUT must be 0 or 1" >&2; exit 2 ;;
+esac
 if [[ -n "${NX_QCACLD_STOCK_MODULE:-}" ]]; then
     NX_QCACLD_RELEASE=$(python3 "$root/tools/configure_qcacld3_release.py" \
         --stock "$NX_QCACLD_STOCK_MODULE" --kernel-out "$out/kernel-out")

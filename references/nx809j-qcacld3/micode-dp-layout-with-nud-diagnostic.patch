@@ -1,0 +1,254 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/inc/wlan_dp_priv.h
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/inc/wlan_dp_priv.h
+@@ -116,6 +116,7 @@
+  * @enable_dp_trace: Enable/Disable DP trace
+  * @dp_trace_config: DP trace configuration
+  * @enable_nud_tracking: Enable/Disable nud tracking
++ * @enable_nud_failure_event_notify: Enable/Disable nud failure evenn notify
+  * @pkt_bundle_threshold_high: tx bundle high threshold
+  * @pkt_bundle_threshold_low: tx bundle low threshold
+  * @pkt_bundle_timer_value: tx bundle timer value in ms
+@@ -128,7 +129,6 @@
+  * @lro_enable: Enable/Disable lro
+  * @gro_enable: Enable/Disable gro
+  * @is_rx_fisa_enabled: flag to enable/disable FISA Rx
+- * @is_fisa_aggr_enabled: flag to check FISA aggregation enable/disable
+  * @is_rx_fisa_lru_del_enabled: flag to enable/disable FST entry delete
+  * @is_direct_link_enabled: indicates whether direct link is enabled or not
+  * @wlm_rx_aggr_control: Control Rx aggregation based on WLM state
+@@ -195,6 +195,7 @@
+ 	uint8_t dp_trace_config[DP_TRACE_CONFIG_STRING_LENGTH];
+ #endif
+ 	uint8_t enable_nud_tracking;
++	uint8_t enable_nud_failure_event_notify;
+ 
+ #ifdef WLAN_SUPPORT_TXRX_HL_BUNDLE
+ 	uint32_t pkt_bundle_threshold_high;
+@@ -203,6 +204,7 @@
+ 	uint16_t pkt_bundle_size;
+ #endif
+ 	uint32_t dp_proto_event_bitmap;
++	uint32_t fisa_enable;
+ 
+ 	int icmp_req_to_fw_mark_interval;
+ 
+@@ -210,7 +212,6 @@
+ 	bool gro_enable;
+ #ifdef WLAN_SUPPORT_RX_FISA
+ 	bool is_rx_fisa_enabled;
+-	bool is_fisa_aggr_enabled;
+ 	bool is_rx_fisa_lru_del_enabled;
+ #endif
+ #ifdef FEATURE_DIRECT_LINK
+@@ -604,8 +605,6 @@
+  * @rx_toeplitz_hash_key: hash key
+  * @rx_pkt_tlv_size: RX packet TLV size
+  * @add_tcp_flow_to_fst: Add tcp flow to the FST table
+- * @fisa_initialized: flag to check FISA initialization status
+- * @is_fisa_aggr_enabled: flag to check FISA aggregation enable/disable
+  */
+ struct dp_rx_fst {
+ 	uint8_t *base;
+@@ -643,8 +642,6 @@
+ 	uint8_t *rx_toeplitz_hash_key;
+ 	uint16_t rx_pkt_tlv_size;
+ 	bool add_tcp_flow_to_fst;
+-	bool fisa_initialized;
+-	bool is_fisa_aggr_enabled;
+ };
+ 
+ /**
+@@ -1046,6 +1043,7 @@
+ 	struct dp_rx_fst *rx_fst;
+ 	uint64_t fst_cmem_base;
+ 	bool fst_in_cmem;
++	uint8_t fisa_enable;
+ 	uint8_t fisa_lru_del_enable;
+ 	bool fisa_dynamic_aggr_size_support;
+ 	/*
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_stc.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_stc.c
+@@ -2697,13 +2697,6 @@
+ 			  struct wlan_objmgr_psoc *psoc)
+ {
+ 	config->stc_enable = cfg_get(psoc, CFG_DP_STC_ENABLE);
+-
+-	/* Ensure FISA is enabled when STC is enabled
+-	 * to prevent crash due to missing FISA context
+-	 */
+-	if (config->stc_enable)
+-		config->is_rx_fisa_enabled = true;
+-
+ 	config->stc_rtpm_control = cfg_get(psoc, CFG_DP_STC_RTPM_CONTROL);
+ }
+ 
+@@ -2786,13 +2779,6 @@
+ 	dp_ctx->dp_stc = dp_stc;
+ 	dp_stc->dp_ctx = dp_ctx;
+ 
+-	/* Init timer */
+-	qdf_hrtimer_init(&dp_stc->flow_sampling_timer,
+-			 wlan_dp_stc_flow_sampling_timer, QDF_CLOCK_MONOTONIC,
+-			 QDF_HRTIMER_MODE_REL, QDF_CONTEXT_HARDWARE);
+-
+-	dp_stc->sample_timer_state = WLAN_DP_STC_TIMER_INIT;
+-
+ 	/* Init periodic work */
+ 	status = qdf_periodic_work_create(&dp_stc->flow_monitor_work,
+ 					  wlan_dp_stc_flow_monitor_work_handler,
+@@ -2815,6 +2801,12 @@
+ 	if (dp_stc->rtpm_control)
+ 		hif_rtpm_register(HIF_RTPM_ID_DP_STC, NULL);
+ 
++	/* Init timer */
++	qdf_hrtimer_init(&dp_stc->flow_sampling_timer,
++			 wlan_dp_stc_flow_sampling_timer, QDF_CLOCK_MONOTONIC,
++			 QDF_HRTIMER_MODE_REL, QDF_CONTEXT_HARDWARE);
++
++	dp_stc->sample_timer_state = WLAN_DP_STC_TIMER_INIT;
+ 	dp_fisa_rx_add_tcp_flow_to_fst(dp_ctx);
+ 	/* Enable basic STC logs */
+ 	dp_stc->logmask = WLAN_DP_STC_LOGMASK_VERBOSE_L1;
+@@ -2847,9 +2839,9 @@
+ 	}
+ 
+ 	dp_info("STC: detach");
++	qdf_hrtimer_cancel(&dp_stc->flow_sampling_timer);
+ 	qdf_periodic_work_stop_sync(&dp_stc->flow_monitor_work);
+ 	qdf_periodic_work_destroy(&dp_stc->flow_monitor_work);
+-	qdf_hrtimer_cancel(&dp_stc->flow_sampling_timer);
+ 
+ 	if (dp_stc->rtpm_control) {
+ 		if (dp_stc->rtpm_control_flow_cnt)
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_rx_fst.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_rx_fst.c
+@@ -533,8 +533,7 @@
+ 	fst->soc_hdl = soc;
+ 	fst->dp_ctx = dp_ctx;
+ 	dp_ctx->rx_fst = fst;
+-	fst->fisa_initialized = true;
+-	fst->is_fisa_aggr_enabled = dp_cfg->is_fisa_aggr_enabled;
++	dp_ctx->fisa_enable = true;
+ 	dp_ctx->fisa_lru_del_enable =
+ 				wlan_dp_cfg_is_rx_fisa_lru_del_enabled(dp_cfg);
+ 
+@@ -749,7 +748,7 @@
+ 	struct dp_rx_fst *fst = dp_ctx->rx_fst;
+ 
+ 	/* Check if it is enabled in the INI */
+-	if (!fst || !fst->fisa_initialized) {
++	if (!dp_ctx->fisa_enable) {
+ 		dp_err("RX FISA feature is disabled");
+ 		return QDF_STATUS_E_NOSUPPORT;
+ 	}
+@@ -805,10 +804,10 @@
+ void dp_fisa_cfg_init(struct wlan_dp_psoc_cfg *config,
+ 		      struct wlan_objmgr_psoc *psoc)
+ {
++	config->fisa_enable = cfg_get(psoc, CFG_DP_RX_FISA_ENABLE);
+ 	config->is_rx_fisa_enabled = cfg_get(psoc, CFG_DP_RX_FISA_ENABLE);
+ 	config->is_rx_fisa_lru_del_enabled =
+ 				cfg_get(psoc, CFG_DP_RX_FISA_LRU_DEL_ENABLE);
+-	config->is_fisa_aggr_enabled = cfg_get(psoc, CFG_DP_RX_FISA_ENABLE);
+ }
+ #else /* WLAN_SUPPORT_RX_FISA */
+ 
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_fisa_rx.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_fisa_rx.c
+@@ -2757,8 +2757,8 @@
+ 		}
+ 
+ 		/* Do not FISA aggregate IPSec packets */
+-		if ((fisa_flow && fisa_flow->rx_flow_tuple_info.is_exception) ||
+-		    !dp_fisa_rx_hdl->is_fisa_aggr_enabled) {
++		if (fisa_flow &&
++		    fisa_flow->rx_flow_tuple_info.is_exception) {
+ 			dp_rx_fisa_release_ft_lock(dp_fisa_rx_hdl, reo_id);
+ 			goto pull_nbuf;
+ 		}
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_main.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/core/src/wlan_dp_main.c
+@@ -751,10 +751,28 @@
+ {
+ 	config->enable_nud_tracking = cfg_get(psoc, CFG_DP_ENABLE_NUD_TRACKING);
+ }
++
++/**
++ * dp_nud_failure_event_notify() - initialize config of nud_failure_event
++ * If enable_nud_failure_event_notify is true, after nud_failed roam fail,
++ * it will notify nud_failed event to fwk, but it won't disconncet;
++ * @config : Configuration parameters
++ * @psoc: psoc handle
++ */
++static void
++dp_nud_failure_event_notify(struct wlan_dp_psoc_cfg *config, struct wlan_objmgr_psoc *psoc){
++	config->enable_nud_failure_event_notify = cfg_get(psoc, CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY);
++}
++
+ #else
+ static void
+ dp_nud_tracking_cfg_update(struct wlan_dp_psoc_cfg *config,
+ 			   struct wlan_objmgr_psoc *psoc)
++{
++}
++
++static void
++dp_nud_failure_event_notify(struct wlan_dp_psoc_cfg *config, struct wlan_objmgr_psoc *psoc)
+ {
+ }
+ #endif
+@@ -963,6 +981,7 @@
+ 
+ 	dp_trace_cfg_update(config, psoc);
+ 	dp_nud_tracking_cfg_update(config, psoc);
++	dp_nud_failure_event_notify(config, psoc);
+ 	dp_trace_cfg_update(config, psoc);
+ 	dp_fisa_cfg_init(config, psoc);
+ 	dp_direct_link_cfg_init(config, psoc);
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/dispatcher/inc/wlan_dp_cfg.h
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/dp/dispatcher/inc/wlan_dp_cfg.h
+@@ -1134,8 +1134,36 @@
+ 
+ #define CFG_DP_ENABLE_NUD_TRACKING_ALL \
+ 			CFG(CFG_DP_ENABLE_NUD_TRACKING)
++
++/*
++ * <ini>
++ * gEnableNUDFailureNotify - Will enable or disable notify NUD failure event to fwk
++ * @Min: 0
++ * @Max: 4
++ * @Default: 0
++ *
++ * 0: Driver will track the NUD failures, and follow gEnableNUDTracking.
++ * 4: Driver will track the NUD failures, and notify nud failed event to fwk and
++ * driver won't disconnect AP;
++ *
++ * Supported Feature: STA
++ *
++ * Usage: External
++ *
++ * <ini>
++ */
++#define CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY \
++		CFG_INI_UINT("gEnableNUDFailureNotify", \
++		 0, \
++		 4, \
++		 0, \
++		 CFG_VALUE_OR_DEFAULT, "Driver NUD failure event notify")
++
++#define CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY_ALL \
++	CFG(CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY)
+ #else
+ #define CFG_DP_ENABLE_NUD_TRACKING_ALL
++#define CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY_ALL
+ #endif
+ 
+ #ifdef WLAN_SUPPORT_TXRX_HL_BUNDLE
+@@ -1662,6 +1690,7 @@
+ 	CFG_DP_BUS_BANDWIDTH \
+ 	CFG_DP_DRIVER_TCP_DELACK \
+ 	CFG_DP_ENABLE_NUD_TRACKING_ALL \
++	CFG_DP_ENABLE_NUD_FAILURE_EVENT_NOTIFY_ALL \
+ 	CFG_DP_CONFIG_DP_TRACE_ALL \
+ 	CFG_DP_HL_BUNDLE \
+ 	CFG_DP_FISA \

@@ -80,7 +80,7 @@
 **Provedores offline.** [Lote de objetos do kernel](docs/kernel-provider-batch.md) compara CRCs calculados de fontes com as importações dos módulos. Uma alternativa QMI reproduziu 10 CRCs divergentes da árvore local. A candidata [qcom_spss](docs/qcom-spss-reconstruction.md) usa 41 CRCs do lote e seis de provedores Qualcomm compilados. `qmp_get` permanece inferido. Nenhum módulo foi instalado. / No modules were installed.
 
 
-**qca_cld3_peach_v2 · candidata parcial / partial candidate.** A [revisão de configuração 132](docs/qcacld3-config132-review.md) registra 18.237 nomes coincidentes com referências diretas e 980 diferentes ou sem resolução. Os 595 CRCs e os metadados selecionados coincidem. A candidata segue sem instalação e sem teste do rádio. / The candidate remains partial and has not been installed or tested on the radio.
+**qca_cld3_peach_v2 · candidata parcial / partial candidate.** A [revisão do caminho Wi-Fi](docs/qcacld3-micode-dp-review.md) registra correções de layout, pré-alocação, LAPB e comandos privados, com validação offline. Os 595 CRCs coincidem. A candidata segue sem instalação e sem teste do rádio. / The candidate remains partial and has not been installed or tested on the radio.
 
 **Pilha Wi-Fi · ABI revisada offline / Offline ABI review.** [cfg80211 e mac80211](docs/wireless-stack-review.md) coincidem em 161/161 e 142/142 CRCs de exportação. A candidata mac80211 usa um símbolo adicional conferido no provedor original. O funcionamento no aparelho ainda não foi testado. / Device behavior remains untested.
 

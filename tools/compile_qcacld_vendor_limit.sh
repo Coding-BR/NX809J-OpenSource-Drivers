@@ -35,6 +35,19 @@ if [[ -n "${NX_QCACLD_MAX_CLIENTS:-}" ]]; then
     [[ $NX_QCACLD_MAX_CLIENTS =~ ^[1-9][0-9]*$ ]] || { echo "Invalid client count" >&2; exit 2; }
     extra+=("CONFIG_MAX_CLIENTS_ALLOWED=$NX_QCACLD_MAX_CLIENTS")
 fi
+stock_profile=${NX_QCACLD_STOCK_PROFILE_LAYOUT:-}
+if [[ -f "$S/.nx-qcacld3-stock-profile-layout" ]]; then
+    saved=$(cat "$S/.nx-qcacld3-stock-profile-layout")
+    [[ $saved == 1 && ( -z $stock_profile || $stock_profile == 1 ) ]] || {
+        echo "Conflicting stock profile layout" >&2; exit 2;
+    }
+    stock_profile=1
+fi
+case "$stock_profile" in
+    ""|0) ;;
+    1) extra+=("CONFIG_CFG_PMO_WOW_FILTERS_MAX=32" "CONFIG_DBR_HOLD_LARGE_MEM=n") ;;
+    *) echo "NX_QCACLD_STOCK_PROFILE_LAYOUT must be 0 or 1" >&2; exit 2 ;;
+esac
 W="$S/vendor/qcom/opensource/wlan"
 INC="$S/.nx-qcacld3-include"
 test -f "$INC/qmi-overlay/linux/soc/qcom/qmi.h"
