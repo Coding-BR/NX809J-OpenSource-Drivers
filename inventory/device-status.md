@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:38:01+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:39:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 243 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 59 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 244 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 58 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -71,7 +71,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:38:01+00:00` · Kernel `6.12.23-android
 |---|---|---|
 | [adsp_loader_dlkm](../docs/adsp-loader-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-loader-dlkm-device-trial.md) |
 | [adsp_sleepmon](../docs/adsp-sleepmon-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-sleepmon-device-trial.md) |
-| `altmode-glink` | 🔵 Original · ativo / live | — |
+| [altmode-glink](../docs/altmode-glink-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/altmode-glink-device-trial.md) |
 | [audio_pkt_dlkm](../docs/audio-pkt-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_pkt_dlkm-device-trial.md) |
 | [audio_prm_dlkm](../docs/audio-prm-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_prm_dlkm-device-trial.md) |
 | [audpkt_ion_dlkm](../docs/audpkt-ion-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audpkt_ion_dlkm-device-trial.md) |

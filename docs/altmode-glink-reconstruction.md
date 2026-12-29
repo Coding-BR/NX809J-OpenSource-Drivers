@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](altmode-glink-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** Trata mensagens de modos alternativos USB-C por PMIC GLINK. As 16/16 funções, os 42/42 CRCs de importação, as 5 exportações e as seções e relocações comparadas coincidem. A assinatura Coding-BR PKCS#7 da candidata anterior foi verificada. Doze verificações de formato de mensagem passaram no computador.
@@ -40,3 +42,7 @@ Na configuração isolada, o vermagic e os metadados selecionados coincidem. Pas
 In the isolated configuration, vermagic and selected metadata match. 135 send and 2,952 callback ARM64 scenarios passed with mocked services. The comparison covers transmitted bytes, returns, work decisions and log formats. Formatted log arguments and firmware integration remain untested. Two clean builds produced the same unsigned binary with the SHA-256 above. The logging provider ownership was confirmed by the read-only snapshot. Its binary remains unverified.
 
 [Resumo](../validation/altmode-glink-offline-review.json) · [ARM64](../validation/altmode-glink-offline-arm64.json) · [Metadados](../validation/altmode-glink-offline-metadata.json) · [ABI](../validation/altmode-glink-offline-abi.json) · [Runtime](../validation/altmode-glink-offline-runtime.json).
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-altmode-glink-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
