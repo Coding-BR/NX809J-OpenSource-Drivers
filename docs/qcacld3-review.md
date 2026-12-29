@@ -8,7 +8,7 @@ The [rebuilt profile](../validation/qcacld3-wifi-btf-profile.json) uses the loca
 
 ## Português
 
-O [diagnóstico do limite de configuração](qcacld3-vendor-limit.md) recompilou um objeto com ajuste experimental. A tabela de comandos coincidiu com a original. A política ainda tem entradas adicionais e o módulo completo segue sem essa alteração.
+O [ajuste do limite de configuração](qcacld3-vendor-limit.md) foi recompilado no módulo completo. As dez tabelas selecionadas coincidiram com as originais. A política ainda tem entradas adicionais e a equivalência de execução continua pendente.
 
 **Estado: candidata parcial; não foi instalada no aparelho.** A investigação encontrou evidência a favor do perfil SMMU/IOMMU inferido. O comando de build ZTE exato permanece desconhecido e o código ainda apresenta diferenças. O source ZTE exato continua ausente das fontes públicas localizadas.
 

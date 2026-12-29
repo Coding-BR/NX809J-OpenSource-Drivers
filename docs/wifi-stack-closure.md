@@ -9,7 +9,9 @@ A auditoria leu os CRCs dos próprios arquivos ELF selecionados. A candidata `ma
 | cnss2 | 372 | 78 | 0 |
 | qca_cld3_peach_v2 | 595 | 0 | 0 |
 
-A tabela externa ainda inclui provedores originais e dados de diagnóstico. A auditoria não verifica carregamento, assinatura, firmware, DMA, rádio, suspensão ou recuperação. `qca_cld3_peach_v2` continua parcial e tem diferenças de código. Nenhum módulo foi carregado nesta etapa. O aparelho não estava disponível no ADB durante a verificação.
+A tabela externa ainda inclui provedores originais e dados de diagnóstico. A auditoria não verifica carregamento, assinatura, firmware, DMA, rádio, suspensão ou recuperação. `qca_cld3_peach_v2` continua parcial e tem diferenças de código. Nenhum módulo foi carregado nesta etapa.
+
+Na sondagem ADB posterior, `wlan0` estava ativo com portadora. Os [identificadores lidos](../validation/wifi-stack-live-identities.json) coincidiram com os originais de `cfg80211`, `mac80211` e `qca_cld3_peach_v2`. O identificador de `cnss2` coincidiu com a candidata registrada na [revisão CNSS2](cnss2-review.md).
 
 [Resultado com hashes e símbolos](../validation/wifi-stack-closure.json) · [Auditor](../tools/audit_wifi_stack_closure.py) · [Revisão mac80211](mac80211-data-and-source-diagnostics.md) · [Revisão QCACLD3](qcacld3-review.md)
 
