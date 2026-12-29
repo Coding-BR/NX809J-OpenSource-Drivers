@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:51:55+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:55:08+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -9,7 +9,8 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | Estado / State | Quantidade / Count |
 |---|---:|
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 250 |
-| 🟡 Comparação offline aprovada / offline match | 4 |
+| 🟡 Coding-BR instalado, não carregado / installed, not loaded | 1 |
+| 🟡 Comparação offline aprovada / offline match | 3 |
 | 🟠 ABI pendente / ABI review | 4 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
@@ -104,7 +105,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `ipanetm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `ipclite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `ipclite_test.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-test-candidate.json) |
+| `ipclite_test.ko` | 🟡 Coding-BR instalado, não carregado / installed, not loaded | [Registro / Record](../docs/ipclite-test-device-trial.md) |
 | `leds-qcom-flash.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `leds-qcom-lpg.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `leds-qpnp-vibrator-ldo.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

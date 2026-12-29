@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> [Ensaio no aparelho / Device trial](ipclite-test-device-trial.md) confirmou o arquivo instalado e o boot. O módulo permaneceu não carregado. / The file and boot were verified. The module remained unloaded.
+
 ## Português
 
 **Correspondência de layout offline.** Este módulo contém testes de comunicação IPCLITE entre processadores. A fonte pública OnePlus SM8850 foi compilada localmente para ARM64.

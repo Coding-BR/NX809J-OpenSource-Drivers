@@ -1361,7 +1361,15 @@ def render(data):
                            and hashes[file] == audit[hash_key]
                            and data.get("trial_build_ids", {}).get(norm(name)) == build_id
                            and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
-        if state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
+        inactive_match = False
+        if name == "ipclite_test" and (ROOT / "validation/ipclite-test-device-result.json").exists():
+            installed = json.loads((ROOT / "validation/ipclite-test-device-result.json").read_text())
+            inactive_match = (not state and installed.get("status") == "PASS"
+                              and installed.get("loaded") is False
+                              and hashes[file] == installed.get("candidate_file_sha256"))
+        if inactive_match:
+            key = "installed_inactive"
+        elif state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -1376,6 +1384,7 @@ def render(data):
         link = f"[{name}](../{source}/)" if source != "?" else f"`{name}`"
         labels = {
             "coding": "🟢 Coding-BR · ativo / live",
+            "installed_inactive": "🟡 Coding-BR · instalado, não carregado / installed, not loaded",
             "changed": "🟠 Arquivo diferente / changed file",
             "original_live": "🔵 Original · ativo / live",
             "other_state": "🟠 Estado transitório / other state",
@@ -2595,6 +2604,9 @@ def render(data):
             candidate = ("[Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet-ctl-device-trial.md)"
                          if trial_match and state == "Live" else
                          "[Imagem verificada / Image verified](../docs/rmnet-ctl-image-preflight.md)")
+        if name == "ipclite_test" and inactive_match:
+            link = "[ipclite_test](../docs/ipclite-test-reconstruction.md)"
+            candidate = "[Arquivo instalado, módulo não carregado / File installed, module not loaded](../docs/ipclite-test-device-trial.md)"
         entry = f"| {link} | {labels[key]} | {candidate} |"
         table.append(entry)
         if source != "?" or name in ("boot_stats", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot-mode", "ledtrig-pattern", "qcom-pmic-ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm"):
@@ -2613,6 +2625,7 @@ def render(data):
     ]
     for key, label in [
         ("coding", "🟢 Coding-BR ativo, arquivo e identidade conferidos / active"),
+        ("installed_inactive", "🟡 Coding-BR instalado, não carregado / installed, not loaded"),
         ("original_live", "🔵 Original ativo, arquivo igual ao inventário / original live"),
         ("not_listed", "⚪ Não listado em /proc/modules / not listed"),
         ("changed", "🟠 Arquivo diferente sem validação correspondente / changed"),
