@@ -18,6 +18,8 @@ A diferença do CRC veio dos campos `ml_epcs` e `ml_epcs_len` introduzidos pelo 
 
 A configuração Minstrel foi desativada porque o módulo original não contém o parâmetro `minstrel_vht_only` nem suas funções. O controle de taxa fornecido pelo driver de hardware ainda precisa de ensaio. As comparações de código e dados apresentam diferenças. O vermagic também difere no primeiro campo. A compilação não prova equivalência integral ou funcionamento no aparelho.
 
+A [investigação de código](mac80211-code-investigation.md) separou diferenças de layout interno, correções upstream e referências ainda pendentes.
+
 ### Evidências e reprodução da candidata atual
 
 - [Auditoria de CRCs e BTF](../validation/mac80211-target-abi.json)
