@@ -474,3 +474,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Wi-Fi · correção de configuração / configuration correction.** [Revisão da pilha](wireless-stack-review.md). Com BTF de módulos habilitado, `cfg80211` coincide em 195/195 CRCs de importação e 161/161 de exportação. `mac80211` coincide em 316/318 e 141/142. Os candidatos permanecem sem teste no aparelho. / Both candidates remain untested on the device.
 
 **Wi-Fi · diagnóstico de mac80211.** A reversão isolada do [ajuste upstream de bloqueio](../references/nx809j-wireless-stack/color-collision-upstream.patch) coincidiu em 318/318 CRCs de importação, com 141/142 de exportação. A reversão pode reintroduzir o problema de bloqueio e não deve ser instalada. [Resultado](../validation/mac80211-color-diagnostic.json) · [Qualcomm recompilado](../validation/qcacld3-wifi-btf-profile.json). / Offline diagnostic only.
+
+**TCSR Canoe.** 4/4 funções e 9/9 CRCs coincidem offline. O `clk-qcom` permanece parcial. [Fontes e limites / Sources and limits](tcsrcc-canoe-source-recovery.md). Sem instalação.

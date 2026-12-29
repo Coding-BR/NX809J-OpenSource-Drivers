@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**TCSR Canoe.** [Comparação offline com provedor parcial](docs/tcsrcc-canoe-source-recovery.md), sem instalação. / Offline comparison with a partial provider, uninstalled.
+
 **RPMh regulator.** [Candidato comparado offline](docs/rpmh-regulator-source-recovery.md), sem instalação. / Offline candidate, uninstalled.
 
 **DCVS fast path.** [Candidato comparado offline](docs/dcvs-fp-source-recovery.md), sem instalação. / Offline candidate, uninstalled.

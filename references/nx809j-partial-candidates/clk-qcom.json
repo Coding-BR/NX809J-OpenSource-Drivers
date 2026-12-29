@@ -4,11 +4,18 @@
   "stock_sha256": "f22b752f45bc0191f39980d086eb4cc221b773adca04473206293f6d6df48bea",
   "verified_export_subset": [
     "debug_suspend_enabled",
-    "debug_suspend_disable"
+    "debug_suspend_disable",
+    "qcom_cc_map",
+    "qcom_cc_really_probe",
+    "qcom_cc_sync_state",
+    "clk_branch2_ops"
   ],
   "verified_function_exports": [
     "debug_suspend_enabled",
-    "debug_suspend_disable"
+    "debug_suspend_disable",
+    "qcom_cc_map",
+    "qcom_cc_really_probe",
+    "qcom_cc_sync_state"
   ],
   "sources": [
     {
@@ -334,5 +341,20 @@
       "sha256": "d483e2cf98613ccb89bdfd04ef43331c4f5a4d29b1784a32c953afde45590c85"
     }
   ],
-  "notes": "Full clock source probe. Only debug_suspend_enabled and debug_suspend_disable are verified for use as provider exports. Other functions differ from stock. The NX769J setter and wrappers are applied during compilation."
+  "notes": "Partial clock provider. Only the declared export subset is available to consumers. Function bytes and direct branches are checked for declared functions, including the support functions referenced by verified_object_exports. The full module remains unverified. The NX769J setter and wrappers are applied during compilation.",
+  "verified_support_functions": [
+    "clk_prepare_regmap",
+    "clk_unprepare_regmap",
+    "clk_branch2_enable",
+    "clk_branch2_disable",
+    "clk_is_enabled_regmap",
+    "clk_branch_restore_context",
+    "clk_branch2_init",
+    "clk_branch_debug_init",
+    "clk_pre_change_regmap",
+    "clk_post_change_regmap"
+  ],
+  "verified_object_exports": [
+    "clk_branch2_ops"
+  ]
 }

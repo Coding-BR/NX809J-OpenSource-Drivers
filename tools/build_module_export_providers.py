@@ -119,10 +119,15 @@ def main():
         elif not actual or actual != expected:
             raise SystemExit("Provider export CRC mismatch: " + name)
         function_exports = m.get("verified_function_exports", [])
+        support_functions = m.get("verified_support_functions", [])
+        object_exports = m.get("verified_object_exports", [])
         function_hashes = {}
-        if function_exports:
+        object_proofs = {}
+        if function_exports or support_functions or object_exports:
             allowed_exports = set(subset) if subset is not None else set(symvers)
-            if not set(function_exports) <= allowed_exports:
+            if (not set(function_exports) <= allowed_exports
+                    or not set(object_exports) <= allowed_exports
+                    or set(function_exports) & set(object_exports)):
                 raise SystemExit("Invalid function export declaration: " + name)
             comparison = subprocess.check_output([
                 os.environ.get("TEST_PYTHON", "python3"),
@@ -130,17 +135,27 @@ def main():
                 "--stock", str(stock), "--candidate", str(dest / (name + ".o"))
             ], text=True)
             functions = json.loads(comparison)
-            for symbol in function_exports:
+            for symbol in sorted(set(function_exports) | set(support_functions)):
                 item = functions.get(symbol, {})
                 original, compiled = item.get("stock"), item.get("candidate")
                 if not original or not compiled or original["raw_sha256"] != compiled["raw_sha256"] or not item["direct_external_branches_match"]:
                     raise SystemExit("Partial provider function mismatch: " + symbol)
                 function_hashes[symbol] = compiled["raw_sha256"]
+            for symbol in object_exports:
+                proof = subprocess.check_output([
+                    os.environ.get("TEST_PYTHON", "python3"),
+                    str(root / "tools/compare_export_objects.py"),
+                    "--stock", str(stock), "--candidate", str(dest / (name + ".o")),
+                    "--object", symbol, "--verified-functions", *sorted(function_hashes)
+                ], text=True)
+                object_proofs[symbol] = json.loads(proof)
         result[name] = {"manifest": manifest_path, "stock_sha256": expected_hash,
                         "implementation_state": m.get("state", "offline_candidate"),
                         "exports": symvers}
         if function_hashes:
             result[name]["verified_function_sha256"] = function_hashes
+        if object_proofs:
+            result[name]["verified_object_exports"] = object_proofs
         if m.get("layout_comparison"):
             comparison = json.loads(subprocess.check_output([
                 os.environ.get("TEST_PYTHON", "python3"),

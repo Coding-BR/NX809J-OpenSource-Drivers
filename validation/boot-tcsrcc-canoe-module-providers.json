@@ -1,0 +1,74 @@
+{
+  "clk-qcom": {
+    "exports": {
+      "clk_branch2_ops": {
+        "compiled_crc": "0x885fbfd6",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "debug_suspend_disable": {
+        "compiled_crc": "0xd272d446",
+        "kind": "EXPORT_SYMBOL",
+        "namespace": ""
+      },
+      "debug_suspend_enabled": {
+        "compiled_crc": "0xd272d446",
+        "kind": "EXPORT_SYMBOL",
+        "namespace": ""
+      },
+      "qcom_cc_map": {
+        "compiled_crc": "0x60e78d81",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_cc_really_probe": {
+        "compiled_crc": "0x91741fe0",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_cc_sync_state": {
+        "compiled_crc": "0xcb661904",
+        "kind": "EXPORT_SYMBOL",
+        "namespace": ""
+      }
+    },
+    "implementation_state": "partial_diagnostic",
+    "manifest": "references/nx809j-partial-candidates/clk-qcom.json",
+    "stock_sha256": "f22b752f45bc0191f39980d086eb4cc221b773adca04473206293f6d6df48bea",
+    "verified_function_sha256": {
+      "clk_branch2_disable": "a73ca5abea02e701aa9f0ff5071a4ac75af179788b0fdf7a7211330f3e30e18b",
+      "clk_branch2_enable": "375499237a079728a664c5f3a3c291e7fe268b508e1cbb9c6c02b7c0878c87c8",
+      "clk_branch2_init": "d9ce963a96960ab3319895aef9b46d2bea971723688aebd702a2b22f26010c13",
+      "clk_branch_debug_init": "d0cb9cdd6281c364098a8d52757737de829ddc24e1a007c9ae00f0de9e2b5e3d",
+      "clk_branch_restore_context": "3e3c9ac67b677640be0dd13f1e7e980b56a777ea5ef405ea650514bda56c841b",
+      "clk_is_enabled_regmap": "1a60d16cd4d3d986e2408d4c50c979f6c0a528fc890f8923463eb5679f413810",
+      "clk_post_change_regmap": "393fb8faaf0d1461c670b072b55a3ee631eaa053fe01ac97dae4ef3e99e83c03",
+      "clk_pre_change_regmap": "5e22739434585e944dfb56a0bf392d67e357dee02307db500af369183178d160",
+      "clk_prepare_regmap": "f4a421f5d701c0a8b1d1857630feba88e39a47e09d449312c4578dd32a6013d8",
+      "clk_unprepare_regmap": "17a56da046a7f79cada1abca661b74dc5204ceb1526689d81e70f4610ff506ce",
+      "debug_suspend_disable": "4321cdcf6911ed2d73e6eaabcd4a4205675aff97132f3febb3bc8898e7e8f2e0",
+      "debug_suspend_enabled": "e51335b56e74ba1339b1945b61645e2dc2e02b7b1028bd4a762652662a539f64",
+      "qcom_cc_map": "53e75b7a0dcfbee7665cbd4da6285ab48012d6b7b9291d218484f43e1b391092",
+      "qcom_cc_really_probe": "1c3710c9a347d9dfeeb4847070ed08831a9f1390a665118f1aa186d9a77e2fdc",
+      "qcom_cc_sync_state": "25dc71de6ffa1fc7f3b893e856ccea8e3a382c9a20e1bf77581c8116f16c2e80"
+    },
+    "verified_object_exports": {
+      "clk_branch2_ops": {
+        "relocations": 10,
+        "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+        "targets": [
+          "clk_branch2_disable",
+          "clk_branch2_enable",
+          "clk_branch2_init",
+          "clk_branch_debug_init",
+          "clk_branch_restore_context",
+          "clk_is_enabled_regmap",
+          "clk_post_change_regmap",
+          "clk_pre_change_regmap",
+          "clk_prepare_regmap",
+          "clk_unprepare_regmap"
+        ]
+      }
+    }
+  }
+}
