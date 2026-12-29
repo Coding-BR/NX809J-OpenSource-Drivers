@@ -56,7 +56,7 @@
 
 **qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; No perfil QMI controlado, 17.096 nomes de função coincidem na comparação com relocações e 2.124 continuam diferentes ou sem resolução. O controle com o cabeçalho do kernel obteve 17.091. A sondagem SMMU/IOMMU apoia o perfil inferido. A comparação de inicialização coincide sob hipótese booleana e o teste de modo difere por um número de linha. O build ZTE segue sem confirmação. A emulação MAC cobriu nove casos e encontrou uma diferença na liberação após falha de alocação. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
 
-**Pilha Wi-Fi · revisão de ABI / ABI review.** [cfg80211 e mac80211](docs/wireless-stack-review.md) compilaram offline. Os CRCs de exportação coincidem em 38/161 e 63/142, respectivamente. Ambos permanecem parciais. / Both candidates remain partial.
+**Pilha Wi-Fi · CRCs de cfg80211 corrigidos offline / cfg80211 CRCs corrected offline.** [cfg80211 e mac80211](docs/wireless-stack-review.md) coincidem em 161/161 e 141/142 CRCs de exportação. `cfg80211` também coincide em 195/195 importações. `mac80211` ainda tem diferenças. Nenhum foi instalado. / Neither was installed.
 
 **Wi-Fi · revisão em andamento / review in progress.** O [teste WMI](docs/qcacld3-review.md) confirmou a decisão local para booleanos e ponteiros nulos. O [MHI público](docs/mhi-wifi-review.md) compilou offline com diferenças de ABI. O Wi-Fi segue com o módulo stock ativo na sondagem. Nenhum candidato foi instalado. / Both candidates remain partial.
 

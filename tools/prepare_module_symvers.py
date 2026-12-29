@@ -33,6 +33,8 @@ owners = {}
 for item in a.provider:
     name, path = item.split("=", 1)
     for symbol, crc in exports(Path(path)).items():
+        if symbol in excluded:
+            raise ValueError("Provider overlaps excluded module: " + symbol)
         if symbol in owners:
             raise ValueError("Duplicate provider: " + symbol)
         owners[symbol] = (name, crc)

@@ -1,0 +1,62 @@
+{
+  "scope": "Offline cfg80211 export CRC comparisons; no injected CRCs",
+  "experiments": [
+    {
+      "profile": "testmode",
+      "local_path": ".build/wifi-testmode-stack-repro/wireless/cfg80211.ko",
+      "sha256": "45bd024a72cb9edab2eeb412daf0d61353ee986f9c8c89b7851ec8fd3b482cac",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "scheduler-defines",
+      "local_path": ".build/wifi-sched-ext-test/wireless/cfg80211.ko",
+      "sha256": "524f580276bb4fa8f6f198d75e7f3e07a6bbc77e769f65d520f8b0dd64c4453b",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "btf-and-scheduler-config",
+      "local_path": ".build/wifi-btf-config-test/wireless/cfg80211.ko",
+      "sha256": "c408b9e7a86e22665cc56210425f6300afed5b56f7c3804d44d6f99839232346",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "regdb-config",
+      "local_path": ".build/wifi-regdb-config-test/wireless/cfg80211.ko",
+      "sha256": "a584b2cf9fc7dbe6f38523f047148077df88a193e6c857630f250f6c1f6f15e0",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "qpr1-headers",
+      "local_path": ".build/wifi-abi-investigation/cfg-qpr1-headers/cfg80211.ko",
+      "sha256": "a1c06ce117ad0fd9b86226de69d9ef68448afe421218c9153647df7a3e6ef1a7",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "qpr1-gendwarf",
+      "local_path": ".build/wifi-abi-investigation/cfg-qpr1-tool/cfg80211.ko",
+      "sha256": "b341008dbe08122d3246ca81a611773fff7c6f9f88698a7cf474cab60239a75c",
+      "matching_exports": 38,
+      "stock_exports": 161
+    },
+    {
+      "profile": "btf-modules-only",
+      "local_path": ".build/wifi-btf-only-test/wireless/cfg80211.ko",
+      "sha256": "cd27bd89fc1c867856b2e64c799219fb6d7c7b02c5334fa525bf05b78af693a4",
+      "matching_exports": 161,
+      "stock_exports": 161
+    },
+    {
+      "profile": "reproducible-btf-profile",
+      "local_path": ".build/wifi-btf-repro/wireless/cfg80211.ko",
+      "sha256": "54364713bd74a8c1f436d9b358a87cc89d2e2ab4b329547e240647b42694c85b",
+      "matching_exports": 161,
+      "stock_exports": 161
+    }
+  ],
+  "finding": "CONFIG_DEBUG_INFO_BTF_MODULES adds fields to struct module. The isolated BTF modules test retained all 161 stock export CRCs with signature protection disabled."
+}

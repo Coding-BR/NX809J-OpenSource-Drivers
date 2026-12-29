@@ -27,12 +27,20 @@ PY
 cp -a --reflink=auto "$kernel_out" "$out/kernel-out"
 cp -a "$kernel/net/wireless" "$out/wireless"
 cp -a "$kernel/net/mac80211" "$out/mac80211"
+# Symbol protection policy is outside this offline ABI comparison.
+# Avoid requiring the device's unavailable protected-module list.
 "$kernel/scripts/config" --file "$out/kernel-out/.config" \
-    -e WLAN -m CFG80211 -m MAC80211 -d DEBUG_INFO_BTF -d DEBUG_INFO_BTF_MODULES
+    -e WLAN -m CFG80211 -m MAC80211 -e NL80211_TESTMODE -d CFG80211_CRDA_SUPPORT \
+    -e DEBUG_INFO_BTF -e DEBUG_INFO_BTF_MODULES -e MODULE_ALLOW_BTF_MISMATCH \
+    -e SCHED_CLASS_EXT -e EXT_GROUP_SCHED \
+    --set-str MODULE_SIG_PROTECT_LIST ""
+# prepare0 supplies generated headers without requiring a full vmlinux or
+# resolve_btfids. The input must already be a prepared kernel output.
 make -C "$kernel" O="$out/kernel-out" ARCH=arm64 LLVM=1 \
-    olddefconfig prepare modules_prepare > "$out/prepare.log" 2>&1
+    olddefconfig prepare0 > "$out/prepare.log" 2>&1
 grep -qx 'CONFIG_CFG80211=m' "$out/kernel-out/.config"
 grep -qx 'CONFIG_MAC80211=m' "$out/kernel-out/.config"
+grep -qx 'CONFIG_DEBUG_INFO_BTF_MODULES=y' "$out/kernel-out/.config"
 python3 "$root/tools/imem_diagnostic_symvers.py" "$stock" "$out/base.symvers"
 args=()
 while read -r crc name; do args+=(--inferred "$name=rfkill"); done < <(

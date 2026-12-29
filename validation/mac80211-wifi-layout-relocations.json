@@ -1,0 +1,42 @@
+{
+  "scope": "Function and selected table bytes with supported relocation-owned fields zeroed, plus direct ELF relocation tuples by section, target name and offset or literal. Unknown relocation kinds and unresolved targets prevent a match. Anonymous section offsets can cause false mismatches. No transitive data, runtime or firmware equivalence.",
+  "stock_build_id": "c2d5730e4babfe9090a26e1e46f6359f5a8b2bfa",
+  "candidate_build_id": "15706951d404954eb2fe7a4b1a15654d28fd79e3",
+  "matching_function_names_with_references": 979,
+  "nonmatching_or_unresolved_names": 656,
+  "stock_coverage": {
+    "function_relocation_entries": 10427,
+    "unresolved_targets": 52
+  },
+  "candidate_coverage": {
+    "function_relocation_entries": 10574,
+    "unresolved_targets": 52
+  },
+  "stock_paths": [],
+  "candidate_paths": [],
+  "expected_paths_match": false,
+  "selected_functions": {
+    "init_module": {
+      "stock_sizes": [
+        80
+      ],
+      "candidate_sizes": [
+        100
+      ],
+      "match": false
+    },
+    "cleanup_module": {
+      "stock_sizes": [
+        48
+      ],
+      "candidate_sizes": [
+        52
+      ],
+      "match": false
+    }
+  },
+  "selected_tables": {},
+  "review_required": true,
+  "stock_sha256": "bd2a606cbed65c56f97d5bd2b935a772116f5ff791df33e0ce2e056e62c16939",
+  "candidate_sha256": "1535e64c43abd63fce7d6bcedcaf2fa379e53fff7020712f95de559aaba7b8e8"
+}
