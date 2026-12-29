@@ -1,4 +1,6 @@
-# zte_power_supply · Revisão offline / Offline review
+# zte_power_supply · Variante antiga / Legacy variant
+
+A [variante U30 reconstruída](zte-power-supply-u30-source-abi.md) é a referência preferida para a próxima revisão. / The rebuilt U30 variant is preferred for further review.
 
 ## Português
 

@@ -28,11 +28,15 @@ def main():
     for name in ("kernel-source", "kernel-out", "stock", "test-python", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--module", required=True)
+    parser.add_argument("--reference", help="Registered reference directory name")
     parser.add_argument("--provider-stock", type=Path)
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_]+", a.module):
         raise SystemExit("Invalid module name")
-    reference = ROOT / "references" / ("nx809j-" + a.module.replace("_", "-"))
+    reference_name = a.reference or ("nx809j-" + a.module.replace("_", "-"))
+    if not re.fullmatch(r"nx809j-[a-z0-9-]+", reference_name):
+        raise SystemExit("Invalid reference name")
+    reference = ROOT / "references" / reference_name
     config = json.loads((reference / "diagnostic.json").read_text())
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     if sha(a.stock) != config["stock_sha256"]:
@@ -72,7 +76,8 @@ def main():
             subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
-    run(make + ["-j1", *targets], "kernel-build.log")
+    jobs = min(4, max(1, int(config.get("build_jobs", 1))))
+    run(make + [f"-j{jobs}", *targets], "kernel-build.log")
     imports = versions(a.stock, "--show-modversions")
     found = {}
     for entry in manifest:
@@ -134,10 +139,13 @@ def main():
     if provider_name:
         report["source_provider"] = provider_name
         report["source_provider_imports"] = provider_imports
-    if config.get("allow_export_mismatch"):
+    if config.get("report_exports") or config.get("allow_export_mismatch"):
         report["stock_exports"] = stock_exports
         report["generated_exports"] = actual_exports
         report["matching_export_count"] = sum(actual_exports.get(n) == c for n, c in stock_exports.items())
+    if "expected_export_matches" in config:
+        if sum(actual_exports.get(n) == c for n, c in stock_exports.items()) != config["expected_export_matches"]:
+            raise SystemExit("Unexpected number of matching export CRCs")
     if config.get("emulation_tool"):
         subprocess.run([str(a.test_python), str(ROOT / "tools" / config["emulation_tool"]),
                         "--stock", str(a.stock), "--candidate", str(candidate),

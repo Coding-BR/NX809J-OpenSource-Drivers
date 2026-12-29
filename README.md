@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**zte_power_supply · parcial / partial.** [66 CRCs de importação e 7/28 exportações coincidem](docs/zte-power-supply-source-abi.md). Corrigida a gestão de fontes e a limpeza após falha. Sem instalação. / No installation.
+**zte_power_supply · parcial / partial.** [Variante U30 reconstruída com 66 CRCs de importação e 28/28 exportações coincidentes](docs/zte-power-supply-u30-source-abi.md). Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
 
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados das fontes](docs/zte-ir-source-abi.md). Código e runtime ainda divergem. Sem instalação nesta revisão. / Code and runtime still differ. No installation in this review.
 

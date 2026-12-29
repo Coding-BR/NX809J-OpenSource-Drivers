@@ -518,3 +518,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
 
 **zte_power_supply · parcial / partial.** [66 CRCs originais e um adicional gerados do kernel](zte-power-supply-source-abi.md). 28/47 funções e 7/28 exportações coincidem. Corrigidas a alocação da lista de fontes, referências de nós e a limpeza após falha. Testes locais sanitizados passaram. Sem instalação. / No installation.
+
+**zte_power_supply · variante U30 reconstruída / rebuilt U30 variant.** [66 CRCs de importação e 28/28 exportações coincidem](zte-power-supply-u30-source-abi.md). O runtime continua divergente. Testes locais com detecção de vazamentos passaram. Sem instalação nesta revisão. / No installation in this review.

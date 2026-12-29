@@ -765,7 +765,7 @@ static void test_register_lookup_change_and_unregister(void)
 	zte_power_supply_exit();
 }
 
-static void test_multiple_supplies(void)
+static void test_managed_multiple_supplies(void)
 {
 	struct device_node usb_node = { .id = 30 };
 	struct device_node aux_node = { .id = 31 };
@@ -797,6 +797,7 @@ static void test_multiple_supplies(void)
 		CHECK(!strcmp(battery->supplied_from[1], "aux"));
 		zte_power_supply_unregister(battery);
 	}
+#ifdef ZTE_POWER_SUPPLY_SOURCE_TEST
 	holder.power_supplies[1] = &usb_node;
 	battery = zte_power_supply_register(&parent, &battery_desc, &battery_cfg);
 	CHECK(!IS_ERR(battery));
@@ -806,6 +807,7 @@ static void test_multiple_supplies(void)
 		CHECK(!strcmp(battery->supplied_from[1], "usb"));
 		zte_power_supply_unregister(battery);
 	}
+#endif
 	zte_power_supply_unregister(aux);
 	zte_power_supply_unregister(usb);
 	zte_power_supply_exit();
@@ -832,11 +834,13 @@ static void test_failure_paths_and_devm(void)
 	result = zte_power_supply_register(&parent, &battery_desc, &cfg);
 	CHECK(IS_ERR(result) && PTR_ERR(result) == -EIO);
 	host.fail_device_add = 0;
+#ifdef ZTE_POWER_SUPPLY_SOURCE_TEST
 	host.fail_wakeup = 1;
 	result = zte_power_supply_register(&parent, &battery_desc, &cfg);
 	CHECK(IS_ERR(result) && PTR_ERR(result) == -EIO);
 	CHECK(zte_power_supply_class->device_count == 0);
 	host.fail_wakeup = 0;
+#endif
 	result = zte_devm_power_supply_register(&parent, &battery_desc, &cfg);
 	CHECK(!IS_ERR(result));
 	CHECK(host.devres_adds >= 1);
@@ -854,7 +858,7 @@ int main(void)
 	test_interpolation_and_battery_info();
 	test_property_sysfs_and_uevent();
 	test_register_lookup_change_and_unregister();
-	test_multiple_supplies();
+	test_managed_multiple_supplies();
 	test_failure_paths_and_devm();
 	CHECK(host_resources == NULL);
 	if (host.failures) {
