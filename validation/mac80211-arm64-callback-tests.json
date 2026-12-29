@@ -1,0 +1,28 @@
+{
+  "scope": "Candidate ARM64 instructions in Unicorn with synthetic memory and mocked driver, link, trace and scheduling services. No device or firmware execution.",
+  "candidate_sha256": "a4b15198bc833e6315b15bc96bdfa7d865be41cebddbea6cde2ed769aeb3edbe",
+  "layout_from_candidate_dwarf": {
+    "wiphy.priv": 1536,
+    "ieee80211_local.hw": 0,
+    "ieee80211_local.ops": 464,
+    "ieee80211_local.emulate_chanctx": 1400,
+    "ieee80211_hw.conf": 0,
+    "ieee80211_conf.power_level": 4,
+    "ieee80211_sub_if_data.wdev": 16,
+    "ieee80211_sub_if_data.flags": 1624,
+    "ieee80211_sub_if_data.vif": 4688,
+    "ieee80211_vif.bss_conf": 88,
+    "ieee80211_bss_conf.txpower": 228,
+    "ieee80211_ops.get_txpower": 720,
+    "wireless_dev.valid_links": 1472
+  },
+  "passed": [
+    "link mask passed to cleanup; original bitmap preserved",
+    "stopped interface uses emulated channel power",
+    "interface power and unset error",
+    "active interface calls driver",
+    "driver error propagated",
+    "tracepoint and preemption bookkeeping",
+    "missing driver callback falls back"
+  ]
+}
