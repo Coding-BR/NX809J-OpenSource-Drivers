@@ -20,6 +20,10 @@ A configuração Minstrel foi desativada porque o módulo original não contém 
 
 A [investigação de código](mac80211-code-investigation.md) separou diferenças de layout interno, correções upstream e referências ainda pendentes.
 
+A [investigação das tabelas e callbacks](mac80211-data-and-source-diagnostics.md) compara os destinos das cinco tabelas principais e registra testes locais de quatro funções. A validação no aparelho permanece pendente.
+
+A [auditoria conjunta](wifi-stack-closure.md) confere os CRCs entre as candidatas de `cfg80211`, `mac80211`, `cnss2` e `qca_cld3_peach_v2`.
+
 ### Evidências e reprodução da candidata atual
 
 - [Auditoria de CRCs e BTF](../validation/mac80211-target-abi.json)

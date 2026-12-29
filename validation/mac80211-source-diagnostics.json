@@ -1,0 +1,388 @@
+{
+  "scope": "Selected static comparisons. The diagnostic variants revert upstream fixes and/or modify private layouts. They must never be installed.",
+  "stock_sha256": "bd2a606cbed65c56f97d5bd2b935a772116f5ff791df33e0ce2e056e62c16939",
+  "variants": {
+    "baseline": {
+      "sha256": "a4b15198bc833e6315b15bc96bdfa7d865be41cebddbea6cde2ed769aeb3edbe",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 14,
+        "instruction_changed": 550,
+        "normalized_match": 996,
+        "reference_changed": 3,
+        "size_changed": 26,
+        "unresolved_reference": 19
+      }
+    },
+    "cfg": {
+      "sha256": "63a98bb5a53684d2e594e7515845a0c23b884cce708ab573527f5e789f5dde8f",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 14,
+        "instruction_changed": 550,
+        "normalized_match": 997,
+        "reference_changed": 3,
+        "size_changed": 25,
+        "unresolved_reference": 19
+      }
+    },
+    "cfg_padding": {
+      "sha256": "de994e6caab80352d95e0771a8f1cd77a342aa42c9680db396bf6907f8cd55f4",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 5,
+        "instruction_changed": 40,
+        "normalized_match": 1507,
+        "reference_changed": 12,
+        "size_changed": 25,
+        "unresolved_reference": 19
+      }
+    },
+    "main": {
+      "sha256": "29e41d3bf555c031e526872fc970929dd2e71e5b843142f71d602a3724ab500e",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 14,
+        "instruction_changed": 550,
+        "normalized_match": 996,
+        "reference_changed": 3,
+        "size_changed": 26,
+        "unresolved_reference": 19
+      }
+    },
+    "main_padding": {
+      "sha256": "d1d294b1038c3483440d6bf2fd582e51b5cf87ab6d899d8f622ea67cf6ad11e4",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 5,
+        "instruction_changed": 40,
+        "normalized_match": 1506,
+        "reference_changed": 12,
+        "size_changed": 26,
+        "unresolved_reference": 19
+      }
+    },
+    "main_util_padding": {
+      "sha256": "7ae6ac3369773af605a7b60752eb4f6054c9d21f5e564b048d5c360fa7d3bcef",
+      "counts": {
+        "duplicate_name_review": 6,
+        "instruction_and_reference_changed": 5,
+        "instruction_changed": 40,
+        "normalized_match": 1506,
+        "reference_changed": 12,
+        "size_changed": 26,
+        "unresolved_reference": 19
+      }
+    }
+  },
+  "functions": [
+    {
+      "name": "ieee80211_del_intf_link",
+      "stock_sizes": [
+        44
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            52
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            44
+          ],
+          "status": "normalized_match"
+        },
+        "cfg_padding": {
+          "sizes": [
+            44
+          ],
+          "status": "normalized_match"
+        },
+        "main": {
+          "sizes": [
+            52
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            52
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            52
+          ],
+          "status": "size_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_get_tx_power",
+      "stock_sizes": [
+        288
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            296
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            288
+          ],
+          "status": "instruction_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            288
+          ],
+          "status": "normalized_match"
+        },
+        "main": {
+          "sizes": [
+            296
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            296
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            296
+          ],
+          "status": "size_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_set_tx_power",
+      "stock_sizes": [
+        508
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            552
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            492
+          ],
+          "status": "size_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            492
+          ],
+          "status": "size_changed"
+        },
+        "main": {
+          "sizes": [
+            552
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            552
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            552
+          ],
+          "status": "size_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_start_ap",
+      "stock_sizes": [
+        1600
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            1600
+          ],
+          "status": "instruction_and_reference_changed"
+        },
+        "cfg": {
+          "sizes": [
+            1600
+          ],
+          "status": "instruction_and_reference_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            1600
+          ],
+          "status": "reference_changed"
+        },
+        "main": {
+          "sizes": [
+            1600
+          ],
+          "status": "instruction_and_reference_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            1600
+          ],
+          "status": "reference_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            1600
+          ],
+          "status": "reference_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_register_hw",
+      "stock_sizes": [
+        3260
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            3312
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            3312
+          ],
+          "status": "size_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            3312
+          ],
+          "status": "size_changed"
+        },
+        "main": {
+          "sizes": [
+            3204
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            3204
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            3204
+          ],
+          "status": "size_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_reconfig",
+      "stock_sizes": [
+        5824
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            5920
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            5920
+          ],
+          "status": "size_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            5920
+          ],
+          "status": "size_changed"
+        },
+        "main": {
+          "sizes": [
+            5920
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            5920
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            5832
+          ],
+          "status": "size_changed"
+        }
+      }
+    },
+    {
+      "name": "ieee80211_check_rate_mask",
+      "stock_sizes": [
+        124
+      ],
+      "variants": {
+        "baseline": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        },
+        "cfg": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        },
+        "cfg_padding": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        },
+        "main": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        },
+        "main_padding": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        },
+        "main_util_padding": {
+          "sizes": [
+            180
+          ],
+          "status": "size_changed"
+        }
+      }
+    }
+  ]
+}

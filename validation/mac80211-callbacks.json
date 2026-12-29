@@ -1,0 +1,834 @@
+{
+  "scope": "Field names come from candidate DWARF. Matching tables establish equal data and relocation identities within the audited objects. Function status refers to the separate code audit and does not establish runtime behavior.",
+  "stock_sha256": "bd2a606cbed65c56f97d5bd2b935a772116f5ff791df33e0ce2e056e62c16939",
+  "candidate_sha256": "a4b15198bc833e6315b15bc96bdfa7d865be41cebddbea6cde2ed769aeb3edbe",
+  "tables": [
+    {
+      "name": "mac80211_config_ops",
+      "candidate_type": "cfg80211_ops",
+      "table_status": "normalized_match",
+      "function_status_counts": {
+        "duplicate_name_review": 1,
+        "instruction_and_reference_changed": 1,
+        "instruction_changed": 50,
+        "normalized_match": 42,
+        "size_changed": 3
+      },
+      "entries": [
+        {
+          "offset": 0,
+          "field": "suspend",
+          "target": "ieee80211_suspend",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 8,
+          "field": "resume",
+          "target": "ieee80211_resume",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 16,
+          "field": "set_wakeup",
+          "target": "ieee80211_set_wakeup",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 24,
+          "field": "add_virtual_intf",
+          "target": "ieee80211_add_iface",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 32,
+          "field": "del_virtual_intf",
+          "target": "ieee80211_del_iface",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 40,
+          "field": "change_virtual_intf",
+          "target": "ieee80211_change_iface",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 48,
+          "field": "add_intf_link",
+          "target": "ieee80211_add_intf_link",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 56,
+          "field": "del_intf_link",
+          "target": "ieee80211_del_intf_link",
+          "function_status": "size_changed"
+        },
+        {
+          "offset": 64,
+          "field": "add_key",
+          "target": "ieee80211_add_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 72,
+          "field": "get_key",
+          "target": "ieee80211_get_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 80,
+          "field": "del_key",
+          "target": "ieee80211_del_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 88,
+          "field": "set_default_key",
+          "target": "ieee80211_config_default_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 96,
+          "field": "set_default_mgmt_key",
+          "target": "ieee80211_config_default_mgmt_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 104,
+          "field": "set_default_beacon_key",
+          "target": "ieee80211_config_default_beacon_key",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 112,
+          "field": "start_ap",
+          "target": "ieee80211_start_ap",
+          "function_status": "instruction_and_reference_changed"
+        },
+        {
+          "offset": 120,
+          "field": "change_beacon",
+          "target": "ieee80211_change_beacon",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 128,
+          "field": "stop_ap",
+          "target": "ieee80211_stop_ap",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 136,
+          "field": "add_station",
+          "target": "ieee80211_add_station",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 144,
+          "field": "del_station",
+          "target": "ieee80211_del_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 152,
+          "field": "change_station",
+          "target": "ieee80211_change_station",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 160,
+          "field": "get_station",
+          "target": "ieee80211_get_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 168,
+          "field": "dump_station",
+          "target": "ieee80211_dump_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 264,
+          "field": "join_ocb",
+          "target": "ieee80211_join_ocb",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 272,
+          "field": "leave_ocb",
+          "target": "ieee80211_leave_ocb",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 280,
+          "field": "change_bss",
+          "target": "ieee80211_change_bss",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 288,
+          "field": "inform_bss",
+          "target": "ieee80211_inform_bss",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 296,
+          "field": "set_txq_params",
+          "target": "ieee80211_set_txq_params",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 312,
+          "field": "set_monitor_channel",
+          "target": "ieee80211_set_monitor_channel",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 320,
+          "field": "scan",
+          "target": "ieee80211_scan",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 328,
+          "field": "abort_scan",
+          "target": "ieee80211_abort_scan",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 336,
+          "field": "auth",
+          "target": "ieee80211_auth",
+          "function_status": "duplicate_name_review"
+        },
+        {
+          "offset": 344,
+          "field": "assoc",
+          "target": "ieee80211_assoc",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 352,
+          "field": "deauth",
+          "target": "ieee80211_deauth",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 360,
+          "field": "disassoc",
+          "target": "ieee80211_disassoc",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 392,
+          "field": "join_ibss",
+          "target": "ieee80211_join_ibss",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 400,
+          "field": "leave_ibss",
+          "target": "ieee80211_leave_ibss",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 408,
+          "field": "set_mcast_rate",
+          "target": "ieee80211_set_mcast_rate",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 416,
+          "field": "set_wiphy_params",
+          "target": "ieee80211_set_wiphy_params",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 424,
+          "field": "set_tx_power",
+          "target": "ieee80211_set_tx_power",
+          "function_status": "size_changed"
+        },
+        {
+          "offset": 432,
+          "field": "get_tx_power",
+          "target": "ieee80211_get_tx_power",
+          "function_status": "size_changed"
+        },
+        {
+          "offset": 440,
+          "field": "rfkill_poll",
+          "target": "ieee80211_rfkill_poll",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 448,
+          "field": "testmode_cmd",
+          "target": "ieee80211_testmode_cmd",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 456,
+          "field": "testmode_dump",
+          "target": "ieee80211_testmode_dump",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 464,
+          "field": "set_bitrate_mask",
+          "target": "ieee80211_set_bitrate_mask",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 472,
+          "field": "dump_survey",
+          "target": "ieee80211_dump_survey",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 504,
+          "field": "remain_on_channel",
+          "target": "ieee80211_remain_on_channel",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 512,
+          "field": "cancel_remain_on_channel",
+          "target": "ieee80211_cancel_remain_on_channel",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 520,
+          "field": "mgmt_tx",
+          "target": "ieee80211_mgmt_tx",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 528,
+          "field": "mgmt_tx_cancel_wait",
+          "target": "ieee80211_mgmt_tx_cancel_wait",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 536,
+          "field": "set_power_mgmt",
+          "target": "ieee80211_set_power_mgmt",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 544,
+          "field": "set_cqm_rssi_config",
+          "target": "ieee80211_set_cqm_rssi_config",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 552,
+          "field": "set_cqm_rssi_range_config",
+          "target": "ieee80211_set_cqm_rssi_range_config",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 568,
+          "field": "update_mgmt_frame_registrations",
+          "target": "ieee80211_update_mgmt_frame_registrations",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 576,
+          "field": "set_antenna",
+          "target": "ieee80211_set_antenna",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 584,
+          "field": "get_antenna",
+          "target": "ieee80211_get_antenna",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 592,
+          "field": "sched_scan_start",
+          "target": "ieee80211_sched_scan_start",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 600,
+          "field": "sched_scan_stop",
+          "target": "ieee80211_sched_scan_stop",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 608,
+          "field": "set_rekey_data",
+          "target": "ieee80211_set_rekey_data",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 616,
+          "field": "tdls_mgmt",
+          "target": "ieee80211_tdls_mgmt",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 624,
+          "field": "tdls_oper",
+          "target": "ieee80211_tdls_oper",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 632,
+          "field": "probe_client",
+          "target": "ieee80211_probe_client",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 640,
+          "field": "set_noack_map",
+          "target": "ieee80211_set_noack_map",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 648,
+          "field": "get_channel",
+          "target": "ieee80211_cfg_get_channel",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 656,
+          "field": "start_p2p_device",
+          "target": "ieee80211_start_p2p_device",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 664,
+          "field": "stop_p2p_device",
+          "target": "ieee80211_stop_p2p_device",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 680,
+          "field": "start_radar_detection",
+          "target": "ieee80211_start_radar_detection",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 688,
+          "field": "end_cac",
+          "target": "ieee80211_end_cac",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 728,
+          "field": "channel_switch",
+          "target": "ieee80211_channel_switch",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 736,
+          "field": "set_qos_map",
+          "target": "ieee80211_set_qos_map",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 744,
+          "field": "set_ap_chanwidth",
+          "target": "ieee80211_set_ap_chanwidth",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 752,
+          "field": "add_tx_ts",
+          "target": "ieee80211_add_tx_ts",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 760,
+          "field": "del_tx_ts",
+          "target": "ieee80211_del_tx_ts",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 768,
+          "field": "tdls_channel_switch",
+          "target": "ieee80211_tdls_channel_switch",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 776,
+          "field": "tdls_cancel_channel_switch",
+          "target": "ieee80211_tdls_cancel_channel_switch",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 784,
+          "field": "start_nan",
+          "target": "ieee80211_start_nan",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 792,
+          "field": "stop_nan",
+          "target": "ieee80211_stop_nan",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 800,
+          "field": "add_nan_func",
+          "target": "ieee80211_add_nan_func",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 808,
+          "field": "del_nan_func",
+          "target": "ieee80211_del_nan_func",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 816,
+          "field": "nan_change_conf",
+          "target": "ieee80211_nan_change_conf",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 824,
+          "field": "set_multicast_to_unicast",
+          "target": "ieee80211_set_multicast_to_unicast",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 832,
+          "field": "get_txq_stats",
+          "target": "ieee80211_get_txq_stats",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 864,
+          "field": "tx_control_port",
+          "target": "ieee80211_tx_control_port",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 872,
+          "field": "get_ftm_responder_stats",
+          "target": "ieee80211_get_ftm_responder_stats",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 880,
+          "field": "start_pmsr",
+          "target": "ieee80211_start_pmsr",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 888,
+          "field": "abort_pmsr",
+          "target": "ieee80211_abort_pmsr",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 904,
+          "field": "probe_mesh_link",
+          "target": "ieee80211_probe_mesh_link",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 912,
+          "field": "set_tid_config",
+          "target": "ieee80211_set_tid_config",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 920,
+          "field": "reset_tid_config",
+          "target": "ieee80211_reset_tid_config",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 928,
+          "field": "set_sar_specs",
+          "target": "ieee80211_set_sar_specs",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 936,
+          "field": "color_change",
+          "target": "ieee80211_color_change",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 952,
+          "field": "set_radar_background",
+          "target": "ieee80211_set_radar_background",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 960,
+          "field": "add_link_station",
+          "target": "ieee80211_add_link_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 968,
+          "field": "mod_link_station",
+          "target": "ieee80211_mod_link_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 976,
+          "field": "del_link_station",
+          "target": "ieee80211_del_link_station",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 984,
+          "field": "set_hw_timestamp",
+          "target": "ieee80211_set_hw_timestamp",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 992,
+          "field": "set_ttlm",
+          "target": "ieee80211_set_ttlm",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 1000,
+          "field": "get_radio_mask",
+          "target": "ieee80211_get_radio_mask",
+          "function_status": "instruction_changed"
+        }
+      ]
+    },
+    {
+      "name": "ieee80211_ethtool_ops",
+      "candidate_type": "ethtool_ops",
+      "table_status": "normalized_match",
+      "function_status_counts": {
+        "external_or_unclassified": 2,
+        "instruction_changed": 3,
+        "normalized_match": 4
+      },
+      "entries": [
+        {
+          "offset": 24,
+          "field": "get_drvinfo",
+          "target": "cfg80211_get_drvinfo",
+          "function_status": "external_or_unclassified"
+        },
+        {
+          "offset": 32,
+          "field": "get_regs_len",
+          "target": "ieee80211_get_regs_len",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 40,
+          "field": "get_regs",
+          "target": "ieee80211_get_regs",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 88,
+          "field": "get_link",
+          "target": "ethtool_op_get_link",
+          "function_status": "external_or_unclassified"
+        },
+        {
+          "offset": 152,
+          "field": "get_ringparam",
+          "target": "ieee80211_get_ringparam",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 160,
+          "field": "set_ringparam",
+          "target": "ieee80211_set_ringparam",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 200,
+          "field": "get_strings",
+          "target": "ieee80211_get_strings",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 216,
+          "field": "get_ethtool_stats",
+          "target": "ieee80211_get_stats",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 256,
+          "field": "get_sset_count",
+          "target": "ieee80211_get_sset_count",
+          "function_status": "instruction_changed"
+        }
+      ]
+    },
+    {
+      "name": "ieee80211_dataif_ops",
+      "candidate_type": "net_device_ops",
+      "table_status": "normalized_match",
+      "function_status_counts": {
+        "instruction_changed": 5,
+        "normalized_match": 2
+      },
+      "entries": [
+        {
+          "offset": 8,
+          "field": "ndo_uninit",
+          "target": "ieee80211_uninit",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 16,
+          "field": "ndo_open",
+          "target": "ieee80211_open",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 24,
+          "field": "ndo_stop",
+          "target": "ieee80211_stop",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 32,
+          "field": "ndo_start_xmit",
+          "target": "ieee80211_subif_start_xmit",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 64,
+          "field": "ndo_set_rx_mode",
+          "target": "ieee80211_set_multicast_list",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 72,
+          "field": "ndo_set_mac_address",
+          "target": "ieee80211_change_mac",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 312,
+          "field": "ndo_setup_tc",
+          "target": "ieee80211_netdev_setup_tc",
+          "function_status": "instruction_changed"
+        }
+      ]
+    },
+    {
+      "name": "ieee80211_dataif_8023_ops",
+      "candidate_type": "net_device_ops",
+      "table_status": "normalized_match",
+      "function_status_counts": {
+        "instruction_changed": 6,
+        "normalized_match": 2
+      },
+      "entries": [
+        {
+          "offset": 8,
+          "field": "ndo_uninit",
+          "target": "ieee80211_uninit",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 16,
+          "field": "ndo_open",
+          "target": "ieee80211_open",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 24,
+          "field": "ndo_stop",
+          "target": "ieee80211_stop",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 32,
+          "field": "ndo_start_xmit",
+          "target": "ieee80211_subif_start_xmit_8023",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 64,
+          "field": "ndo_set_rx_mode",
+          "target": "ieee80211_set_multicast_list",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 72,
+          "field": "ndo_set_mac_address",
+          "target": "ieee80211_change_mac",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 312,
+          "field": "ndo_setup_tc",
+          "target": "ieee80211_netdev_setup_tc",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 624,
+          "field": "ndo_fill_forward_path",
+          "target": "ieee80211_netdev_fill_forward_path",
+          "function_status": "instruction_changed"
+        }
+      ]
+    },
+    {
+      "name": "ieee80211_monitorif_ops",
+      "candidate_type": "net_device_ops",
+      "table_status": "normalized_match",
+      "function_status_counts": {
+        "instruction_changed": 4,
+        "normalized_match": 3
+      },
+      "entries": [
+        {
+          "offset": 8,
+          "field": "ndo_uninit",
+          "target": "ieee80211_uninit",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 16,
+          "field": "ndo_open",
+          "target": "ieee80211_open",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 24,
+          "field": "ndo_stop",
+          "target": "ieee80211_stop",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 32,
+          "field": "ndo_start_xmit",
+          "target": "ieee80211_monitor_start_xmit",
+          "function_status": "instruction_changed"
+        },
+        {
+          "offset": 48,
+          "field": "ndo_select_queue",
+          "target": "ieee80211_monitor_select_queue",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 64,
+          "field": "ndo_set_rx_mode",
+          "target": "ieee80211_set_multicast_list",
+          "function_status": "normalized_match"
+        },
+        {
+          "offset": 72,
+          "field": "ndo_set_mac_address",
+          "target": "ieee80211_change_mac",
+          "function_status": "instruction_changed"
+        }
+      ]
+    }
+  ]
+}

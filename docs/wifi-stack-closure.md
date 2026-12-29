@@ -1,0 +1,23 @@
+# Wi-Fi · dependências entre candidatas
+
+A auditoria leu os CRCs dos próprios arquivos ELF selecionados. A candidata `mac80211` usa 110 símbolos da candidata `cfg80211`. A candidata `qca_cld3_peach_v2` usa 43 símbolos de `cfg80211` e 66 de `cnss2`. Os CRCs dessas referências coincidiram. Os demais imports foram conferidos na tabela externa de diagnóstico.
+
+| Módulo | Imports | Exportações | Falhas de CRC |
+| --- | ---: | ---: | ---: |
+| cfg80211 | 195 | 161 | 0 |
+| mac80211 | 317 | 142 | 0 |
+| cnss2 | 372 | 78 | 0 |
+| qca_cld3_peach_v2 | 595 | 0 | 0 |
+
+A tabela externa ainda inclui provedores originais e dados de diagnóstico. A auditoria não verifica carregamento, assinatura, firmware, DMA, rádio, suspensão ou recuperação. `qca_cld3_peach_v2` continua parcial e tem diferenças de código. Nenhum módulo foi carregado nesta etapa. O aparelho não estava disponível no ADB durante a verificação.
+
+[Resultado com hashes e símbolos](../validation/wifi-stack-closure.json) · [Auditor](../tools/audit_wifi_stack_closure.py) · [Revisão mac80211](mac80211-data-and-source-diagnostics.md) · [Revisão QCACLD3](qcacld3-review.md)
+
+Para reproduzir, forneça os arquivos das quatro candidatas e a tabela externa usada no Kbuild.
+
+~~~sh
+python3 tools/audit_wifi_stack_closure.py \
+  --module "cfg80211=$CFG_KO" --module "mac80211=$MAC_KO" \
+  --module "cnss2=$CNSS_KO" --module "qca_cld3_peach_v2=$QCA_KO" \
+  --external-symvers "$EXTERNAL_SYMVERS"
+~~~

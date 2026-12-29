@@ -1,0 +1,20 @@
+{
+  "scope": "Selected candidate C functions with host-side synthetic kernel services. No kernel, firmware, radio or device runtime validation.",
+  "source_sha256": {
+    "cfg.c": "9a7034dfa88a14fb38a6ac48a6aaa8d267b93f68d9a983bf7efb901a6ed09476",
+    "rate.c": "d19af9c2bdcc34da7a926678bd04ca2f7569d6bc3d2c5646b143c17e965e5d0f"
+  },
+  "functions": [
+    "ieee80211_set_tx_power",
+    "ieee80211_get_tx_power",
+    "ieee80211_del_intf_link",
+    "ieee80211_check_rate_mask"
+  ],
+  "compiler": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "undefined_behavior_sanitizer": true,
+  "passed": [
+    "power paths passed",
+    "link deletion paths passed",
+    "rate mask paths passed"
+  ]
+}
