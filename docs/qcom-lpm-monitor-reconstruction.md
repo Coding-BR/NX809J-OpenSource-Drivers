@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-lpm-monitor-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão pendente.** O módulo recebe estatísticas de baixa energia via QMI e expõe dados de clocks. As 10/10 funções, 34/34 CRCs de importação, 1/1 exportação e seções e relocações normalizadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. Seis verificações de cópia de estatísticas passaram no computador.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_lpm_monitor.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-lpm-monitor-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
