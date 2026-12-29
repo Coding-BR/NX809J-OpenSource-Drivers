@@ -20,7 +20,7 @@ def classify(report):
     if report.get("normalized_runtime_match") is True:
         counts = report.get("provider_counts", {})
         states = report.get("module_provider_states", {})
-        if any(state == "partial_diagnostic" for state in states.values()):
+        if any(state in ("partial_diagnostic", "offline_match_with_partial_provider") for state in states.values()):
             return "offline_match_with_partial_provider"
         if counts and set(counts) <= {"source_built_kernel", "source_built_module_export"}:
             return "offline_match_source_crc"

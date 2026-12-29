@@ -2,6 +2,8 @@
 
 ## Português
 
+A comparação mais recente gera os dois CRCs de minidump a partir da fonte do provedor parcial. A cadeia permanece sem teste no aparelho. [Novo relatório](qualcomm-partial-providers.md) · [Manifesto](../references/nx809j-boot-candidates/qcom_ipc_logging.json).
+
 **Candidata validada offline.** A compilação ARM64 reproduziu os bytes das 31 funções nomeadas, os 49 CRCs de importação e os 20 CRCs de exportação do módulo original. As seções e relocações comparadas coincidiram após normalização. Os campos `depends`, `vermagic` e `license` coincidem.
 
 O código usa [ipc_logging.c da OnePlus SM8850](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2) e o objeto de depuração e cabeçalhos da [árvore LineageOS SM8850](https://github.com/LineageOS/android_kernel_qcom_sm8850/tree/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4). O código OnePlus preserva a conversão de endereço observada no original. A configuração de 16 buffers de minidump foi inferida da comparação de limite em `register_minidump` e do código público.
@@ -11,6 +13,8 @@ Dos 49 CRCs importados, 47 foram reproduzidos de objetos compilados do kernel. O
 A candidata está sem assinatura. O BTF foi omitido por falta de `vmlinux`. A aceitação pelo kernel, o comportamento em execução e a integração com o hardware permanecem sem teste. Nenhum módulo foi instalado ou carregado no aparelho.
 
 ## English
+
+The latest comparison generates both minidump CRCs from the partial provider source. The dependency chain remains untested on hardware. [Updated report](qualcomm-partial-providers.md).
 
 **Offline-verified candidate.** The ARM64 build reproduced the bytes of all 31 named functions, 49 import CRCs and 20 export CRCs of the original module. Compared sections and relocations matched after normalization. The `depends`, `vermagic` and `license` fields match.
 

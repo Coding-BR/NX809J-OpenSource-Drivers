@@ -24,3 +24,22 @@ Os relatórios completos estão em [SCM](../validation/boot-qcom-scm-diagnostic-
 ## English
 
 The SCM and regmap implementations remain partial. Their source-generated export CRCs match the stock modules. Four dependent candidates match function bytes, normalized runtime sections and import CRCs offline, with partial providers. Diagnostic builds use stock import CRC placeholders. All candidates remain unsigned, uninstalled and untested on hardware.
+
+## IPC, AOSS e gerenciamento de energia
+
+| Módulo | Funções iguais | CRCs de importação | CRCs de exportação | Estado |
+|---|---:|---:|---:|---|
+| [qcom_ipc_logging](../references/nx809j-boot-candidates/qcom_ipc_logging.json) | 31/31 | 49/49 | 20/20 | Depende de minidump parcial |
+| [qcom_aoss](../references/nx809j-boot-candidates/qcom_aoss.json) | 34/34 | 74/74 | 3/3 | Depende de IPC |
+| [mem-offline](../references/nx809j-boot-candidates/mem-offline.json) | 21/21 | 46/46 | 0 | Depende de AOSS |
+| [qcom_fdcvs](../references/nx809j-boot-candidates/qcom_fdcvs.json) | 8/8 | 18/18 | 0 | Depende de AOSS |
+| [qcom_stats](../references/nx809j-partial-candidates/qcom_stats.json) | 27/34 | diagnóstico | 11/11 | Parcial |
+| [sys_pm_vx](../references/nx809j-boot-candidates/sys_pm_vx.json) | 22/22 | 42/42 | 2/2 | Depende de AOSS e stats parcial |
+
+As candidatas dependentes coincidem também nas seções normalizadas. A cadeia de estados acompanha as dependências transitivas. O build de `qcom_aoss` requer `CONFIG_IPC_LOGGING=1`. Em `qcom_fdcvs`, o limite de perfil foi inferido da comparação de instruções e ajustado de 6 para 10 durante a compilação. A substituição exata está no manifesto. O build diagnóstico de `qcom_stats` usa CRCs provisórios nas importações. Suas funções e seções ainda apresentam diferenças. Nenhum módulo foi instalado.
+
+O [script de diagnóstico de stats](../tools/build_partial_qcom_stats.sh) reproduz a comparação com `STOCK` apontando para o original. O [relatório](../validation/boot-qcom_stats-diagnostic-candidate.json) registra as diferenças. Os [CRCs do kernel](../validation/kbuild-crc-audit.json) são auditados em objetos Kbuild completos.
+
+### English
+
+IPC logging, AOSS, mem-offline, FDCVS and system power management match the offline comparisons with partial dependencies. The FDCVS profile limit was inferred from the stock instruction and recorded as a build-time source replacement. Stats remains partial. No modules were installed.

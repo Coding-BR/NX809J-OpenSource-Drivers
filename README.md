@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**IPC, AOSS e energia / IPC, AOSS and power.** [Cinco candidatas com dependências parciais e diagnóstico de stats](docs/qualcomm-partial-providers.md). Sem instalação / No installation.
+
 **Qualcomm · Comparação offline com dependências parciais / Offline comparison with partial providers.** [Quatro candidatas e duas investigações de provedores](docs/qualcomm-partial-providers.md). SCM e regmap permanecem parciais. Nada foi instalado / No installation.
 
 **Socinfo.** [67/67 funções e 31/31 CRCs de importação](references/nx809j-boot-candidates/socinfo.json) coincidem offline. Sem instalação / No installation.

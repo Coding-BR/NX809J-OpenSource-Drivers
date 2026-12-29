@@ -1,0 +1,36 @@
+{
+  "module": "sys_pm_vx",
+  "module_providers": {
+    "qcom_aoss": "references/nx809j-boot-candidates/qcom_aoss.json",
+    "qcom_stats": "references/nx809j-partial-candidates/qcom_stats.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/sys_pm_vx.c",
+      "sha256": "a1851b50334914d9e54b74e8605ccefcf703cb86066beda094603d684c1bfbc2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/sys_pm_vx.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/sys_pm_vx/drivers/soc/qcom/sys_pm_vx.c"
+    },
+    {
+      "kernel_path": "include/soc/qcom/qcom_stats.h",
+      "sha256": "94ad92f3049c26649a5cdf181db9e4907a1f90e55fb6626727fd7fc146e4da15",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/qcom_stats.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/sys_pm_vx/include/soc/qcom/qcom_stats.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/address.c",
+      "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/address.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_iomap"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/sys_pm_vx/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

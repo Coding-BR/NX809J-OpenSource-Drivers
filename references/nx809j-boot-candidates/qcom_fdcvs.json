@@ -1,0 +1,26 @@
+{
+  "module": "qcom_fdcvs",
+  "module_providers": {
+    "qcom_aoss": "references/nx809j-boot-candidates/qcom_aoss.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_fdcvs.c",
+      "sha256": "f4a7e756310f1fbf76ca8b966283cb7a829195d27db28e4507f67ec252484194",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/soc/qcom/qcom_fdcvs.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
+      "local_path": "candidates/boot/qcom_fdcvs/drivers/soc/qcom/qcom_fdcvs.c"
+    }
+  ],
+  "kernel_sources": [],
+  "makefile": "candidates/boot/qcom_fdcvs/Makefile",
+  "state": "offline_match_with_partial_provider",
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_fdcvs.c",
+      "before": "#define NUM_AVAILABlE_PROFILE 6",
+      "after": "#define NUM_AVAILABlE_PROFILE 10",
+      "reason": "Stock profile_index_store compares against 11. The inferred upper bound 10 reproduces the stock instruction and normalized sections."
+    }
+  ]
+}
