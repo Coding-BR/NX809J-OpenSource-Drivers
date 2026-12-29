@@ -285,7 +285,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **HFI core.** `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. A adaptação de estado foi conferida pela desmontagem. Nada foi instalado. / The state adaptation was checked against disassembly. Nothing was installed. [Fontes / Sources](../references/nx809j-msm-hfi-core/SOURCE.md) · [Auditoria / Audit](msm-hfi-core-reconstruction.md).
 
-| `spcom` | 🟠 Offline, 31/31 funções / functions, 73/73 CRCs, revisão IPC / IPC review | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Auditoria / Audit](spcom-reconstruction.md) |
+| `spcom` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Ensaio](spcom-qualcomm-device-trial.md) · [Auditoria](spcom-qualcomm-reconstruction.md) |
 
 | `hvc_gunyah` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Ensaio](hvc-gunyah-device-trial.md) · [Auditoria](hvc-gunyah-reconstruction.md) |
 

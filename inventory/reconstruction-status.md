@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:48:13+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:50:14+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 248 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 249 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 6 |
+| 🟠 ABI pendente / ABI review | 5 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -265,7 +265,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `snd-usb-audio-qmi.ko` | 🟠 Candidata offline, 22/22 funções nomeadas, 64/67 CRCs, hardware e carregamento pendentes / offline candidate, hardware and loading pending | [Registro / Record](../validation/snd-usb-audio-qmi-core-trial.json) |
 | `snd_event_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `soc_fan.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/soc-fan-trial.json) |
-| `spcom.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/spcom-qualcomm-offline-review.json) |
+| `spcom.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `spf_core_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `spi-msm-geni.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `spmi-pmic-arb-debug.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

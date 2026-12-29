@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "IPC logging provider ownership inferred from stock qcom_ipc_logging dependency; three CRCs independently reproduced by the IPC logging type probe. Provider binary was not available.",
-  "candidate_build_id": "8f38a88cde5751a09f9c5b764d51470dccc7f86c",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "dee291d11548b4c1bdda0d3af88d33ded3ee35e3",
   "candidate_depends": "qcom_ipc_logging",
   "candidate_functions": 31,
-  "candidate_payload_sha256": "f59de589562d4e0272696d40fc0f7fa24aa469541e83dde27ec83e3cf88e1be5",
-  "candidate_signed_sha256": "3f5c95c5aa30e06288c106e6441cd81564ace0903999f52629c7c2e9bb113414",
+  "candidate_payload_sha256": "313cec204b006c8a6cc29585d38446bd935d29f2099b18c3dc1ff7075471a507",
+  "candidate_signed_sha256": "01a05850f540f70d4c3434ae92742cf61b4533679156f4ef9a4c5837f0b08927",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -82,7 +83,7 @@
     "wakeup_source_register": "0x6f3ab219",
     "wakeup_source_unregister": "0xa2abfdcd"
   },
-  "certificate_sha256": "69ebbdfa525298c9141c29276e8039078e6ed5662ac35fadb688c9ca83622128",
+  "certificate_sha256": "55f0e47c893fb4e0a936befee39b61923234c953f34d024e8d0c2c025a2b1c6f",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -130,8 +131,16 @@
     "uaccess_ttbr0_disable"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "spcom-qualcomm-unstripped-candidate.json",
+    "original_signed_sha256": "84d741cd25cc9024295a245a64124653ec3d941aa27f6237f19ffa83dfa24279",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "IPC logging provider ownership inferred from stock qcom_ipc_logging dependency; three CRCs independently reproduced by the IPC logging type probe. Provider binary was not available.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "1f9c6b0e876cec1fc5cece36ff601c6a8e158786",
   "stock_depends": "qcom_ipc_logging",
   "stock_functions": 31,
