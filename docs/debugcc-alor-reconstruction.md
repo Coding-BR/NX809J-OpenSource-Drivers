@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](debugcc-alor-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com revisão dos provedores pendente.** Relógios de depuração Alor. 2/2 funções, 12/12 CRCs de importação, 0/0 exportações e seções e relocações normalizadas coincidem. A assinatura Coding-BR PKCS#7 foi verificada na candidata anterior. Passaram 9 verificações de tabelas e 106 cenários ARM64 com provedores simulados. Duas compilações limpas coincidiram.
@@ -31,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_debugcc_alor.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-debugcc-alor-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
