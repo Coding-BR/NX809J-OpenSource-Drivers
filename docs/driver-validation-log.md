@@ -4,6 +4,8 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qseecom_proxy` | 🟠 Offline, 5/5 funções, 3/3 CRCs importados e 5/5 exportados | [Fontes](../references/nx809j-boot-candidates/qseecom_proxy.json) | [Auditoria](boot-qseecom-dma-reconstruction.md) |
+| `msm_dma_iommu_mapping` | 🟠 Offline, 6/6 funções, 28/28 CRCs importados e 4/4 exportados | [Fontes](../references/nx809j-boot-candidates/msm_dma_iommu_mapping.json) | [Auditoria](boot-qseecom-dma-reconstruction.md) |
 | `qnoc-qos` | 🟠 Offline, 1/1 função, 2/2 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/qnoc-qos.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
 | `debug_symbol` | 🟠 Offline, 3/3 funções, 10/10 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/debug_symbol.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
 | `icc-clk` | 🟠 Offline, 6/6 funções, 19/19 CRCs de importação e 3/3 de exportação | [Fontes](../references/nx809j-boot-candidates/icc-clk.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |

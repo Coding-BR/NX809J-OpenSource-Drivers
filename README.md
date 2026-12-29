@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**QSEECom e DMA offline.** [qseecom_proxy e msm_dma_iommu_mapping](docs/boot-qseecom-dma-reconstruction.md) coincidem em funções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.
+
 **Três candidatas adicionais / Three additional candidates.** [qnoc-qos, debug_symbol e icc-clk](docs/boot-qnoc-debug-icc-reconstruction.md) coincidem em funções, seções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.
 
 **Três candidatas offline / Three offline candidates.** [NVMEM SDAM](docs/nvmem-spmi-sdam-reconstruction.md) coincide em 5/5 funções e 12/12 CRCs. [Hardware spinlock](docs/qcom-hwspinlock-reconstruction.md) coincide em 6/6 e 17/17. [Reboot reason](docs/qcom-reboot-reason-reconstruction.md) coincide em 5/5 e 9/9 após recuperar duas entradas da tabela original. Sem assinatura ou instalação / Unsigned and uninstalled.

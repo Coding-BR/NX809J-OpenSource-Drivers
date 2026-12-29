@@ -1,0 +1,52 @@
+{
+  "module": "msm_dma_iommu_mapping",
+  "sources": [
+    {
+      "kernel_path": "drivers/iommu/msm_dma_iommu_mapping.c",
+      "local_path": "drivers/msm_dma_iommu_mapping/msm_dma_iommu_mapping.c",
+      "sha256": "22f0e92b2fb0925576deeaeb8015cdcf5dc8d9cfc70484f00825ca9ffe5dcfd3",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/iommu/msm_dma_iommu_mapping.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/msm_dma_iommu_mapping.h",
+      "local_path": "drivers/msm_dma_iommu_mapping/include/linux/msm_dma_iommu_mapping.h",
+      "sha256": "3df550d1305f1be25cdfa9db116cc2b65906929738b1f6240c2459febe235055",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/msm_dma_iommu_mapping.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/qcom-dma-mapping.h",
+      "local_path": "drivers/msm_dma_iommu_mapping/include/linux/qcom-dma-mapping.h",
+      "sha256": "eaae785aa9c32aa6e6031e33b500635baa1ca1291c5f2b89e91ab3e0ab3dd971",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom-dma-mapping.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/rbtree.c",
+      "symbols": [
+        "rb_insert_color",
+        "rb_erase",
+        "rb_first",
+        "rb_next"
+      ],
+      "sha256": "af9e0683db2dc9ce457a3262d9aaa8c73ce46cb5019e1a968502bb30d69f5dd5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/rbtree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "lib/scatterlist.c",
+      "symbols": [
+        "sg_next",
+        "sg_alloc_table",
+        "sg_free_table"
+      ],
+      "sha256": "c95406351e0759def30e8d938fbbe486716719fde66e81bdb63c96e320bc9aa5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/scatterlist.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/msm_dma_iommu_mapping/Makefile"
+}
