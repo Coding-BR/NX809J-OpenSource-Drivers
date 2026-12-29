@@ -182,7 +182,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom_stats` | 🟠 Offline, 34/34 funções, 53/53 CRCs, 11/11 exportações / ABI review | [Fontes / Sources](../references/nx809j-qcom-stats/SOURCE.md) · [Código / Code](../drivers/qcom_stats/) | [Auditoria / Audit](qcom-stats-reconstruction.md) |
 | `qti_btl` | 🟠 Offline, 14/14 funções, 17/17 CRCs, 0 exportações / ABI review | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Auditoria / Audit](qti-btl-reconstruction.md) |
 | `cpuss_telemetry` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Ensaio](cpuss-telemetry-device-trial.md) · [Auditoria](cpuss-telemetry-reconstruction.md) |
-| `qcom_lpm_monitor` | 🟠 Offline, 10/10 funções, 34/34 CRCs, 1/1 exportação / ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Auditoria / Audit](qcom-lpm-monitor-reconstruction.md) |
+| `qcom_lpm_monitor` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Ensaio](qcom-lpm-monitor-device-trial.md) · [Auditoria](qcom-lpm-monitor-reconstruction.md) |
 | `qcom_sdei` | 🟠 Offline, 7/7 funções, 14/14 CRCs, 6 cenários simulados / firmware review | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Auditoria / Audit](qcom-sdei-reconstruction.md) |
 | `qti_ptd_share` | 🟠 Offline, 8/8 funções, 24/24 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-ptd-share/SOURCE.md) · [Código / Code](../drivers/qti_ptd_share/) | [Auditoria / Audit](qti-ptd-share-reconstruction.md) |
 | `qti_power_telemetry` | 🟠 Offline, 22/22 funções, 50/50 CRCs / ABI review | [Fontes / Sources](../references/nx809j-qti-power-telemetry/SOURCE.md) · [Código / Code](../drivers/qti_power_telemetry/) | [Auditoria / Audit](qti-power-telemetry-reconstruction.md) |
@@ -241,7 +241,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
 
-| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, 41 kernel + 6 Qualcomm source-built, `qmp_get` pendente / pending | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) · [Comparação](../validation/qcom-spss-compiled-provider-candidate.json) |
+| `qcom_spss` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Ensaio](qcom-spss-device-trial.md) · [Auditoria](qcom-spss-reconstruction.md) |
 
 | `bwmon` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Ensaio](bwmon-device-trial.md) · [Auditoria](bwmon-reconstruction.md) |
 

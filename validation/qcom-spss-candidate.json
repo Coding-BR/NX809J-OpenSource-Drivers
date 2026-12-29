@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "Ownership of QMP, SCM and MDT symbols was inferred from stock dependencies. The provider ABIs remain unverified.",
-  "candidate_build_id": "9888ef12dd5b0f432cf9f410c03ef6c0967c20c6",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "c2ee2de818bc65576dd29bd34ec435ee97b57aa0",
   "candidate_depends": "qcom_aoss,qcom-scm,rproc_qcom_common,qcom_sysmon,mdt_loader,qcom_glink_spss,qcom_glink",
   "candidate_functions": 23,
-  "candidate_payload_sha256": "f381ece0cb2d1c929fa2b82cebd98e1f649e428ec260ebd728b35f8605a7e7db",
-  "candidate_signed_sha256": "8bb9393ada160e509ac4c9332a46aba23c43c7f640c9855ac508cc719f47967c",
+  "candidate_payload_sha256": "daefe3c06342c47d8fff3b76b31e4d652fbfd24e2403482077041d40ae17523d",
+  "candidate_signed_sha256": "b1de300eec63b5b324950c02c049028ed79ef2fc76ecbeda4293babc7e3acf27",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -83,7 +84,7 @@
     "snprintf": "0xf4386284",
     "wait_for_completion_timeout": "0x6dc35028"
   },
-  "certificate_sha256": "5434d9135b2ef1cce4786ab6d7925272887db0e7a7f567f8f02e3e4cf0550dbb",
+  "certificate_sha256": "0422e4ac22ebb9ff41334e2ad001a66ed02ff893d342c666c8bee40d78a939be",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -95,6 +96,7 @@
   "host_passed": true,
   "host_result": "PASS: 6 simulated SPSS image size checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 23,
   "matching_functions": [
     "cleanup_module",
@@ -122,8 +124,16 @@
     "spss_stop"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-spss-unstripped-candidate.json",
+    "original_signed_sha256": "c0a0a934ddc20420dde4aeac71b136b5ab93a6c4e744f7821367d3f40733cadc",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "Ownership of QMP, SCM and MDT symbols was inferred from stock dependencies. The provider ABIs remain unverified.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "f906151c46aed11142880b4027c45c180d9ba162",
   "stock_depends": "qcom_aoss,qcom-scm,rproc_qcom_common,qcom_sysmon,mdt_loader,qcom_glink_spss,qcom_glink",
   "stock_functions": 23,

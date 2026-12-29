@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T00:03:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 222 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 80 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 224 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 78 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -242,7 +242,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T00:03:30+00:00` · Kernel `6.12.23-android
 | [qcom_glink_smem](../docs/qcom-glink-smem-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-glink-smem-device-trial.md) |
 | [qcom_glink_spss](../docs/qcom-glink-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom_glink_spss-device-trial.md) |
 | [qcom_lpm](../docs/qcom-lpm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-lpm-device-trial.md) |
-| `qcom_lpm_monitor` | 🔵 Original · ativo / live | — |
+| [qcom_lpm_monitor](../docs/qcom-lpm-monitor-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-lpm-monitor-device-trial.md) |
 | [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |
 | [qcom_pil_info](../docs/qcom-pil-info-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pil-info-device-trial.md) |
@@ -251,7 +251,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T00:03:30+00:00` · Kernel `6.12.23-android
 | [qcom_ramdump](../docs/qcom-ramdump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-ramdump-device-trial.md) |
 | `qcom_sdei` | 🔵 Original · ativo / live | — |
 | [qcom_smd](../docs/qcom-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md) |
-| `qcom_spss` | 🔵 Original · ativo / live | — |
+| [qcom_spss](../docs/qcom-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spss-device-trial.md) |
 | `qcom_stats` | 🔵 Original · ativo / live | — |
 | [qcom_sysmon](../docs/qcom-sysmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-sysmon-device-trial.md) |
 | [qcom_va_minidump](../docs/qcom-va-minidump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-va-minidump-device-trial.md) |
