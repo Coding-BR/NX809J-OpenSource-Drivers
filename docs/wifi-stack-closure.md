@@ -9,7 +9,7 @@ A auditoria leu os CRCs dos próprios arquivos ELF selecionados. A candidata `ma
 | cnss2 | 372 | 78 | 0 |
 | qca_cld3_peach_v2 | 595 | 0 | 0 |
 
-A tabela externa ainda inclui provedores originais e dados de diagnóstico. A auditoria não verifica carregamento, assinatura, firmware, DMA, rádio, suspensão ou recuperação. `qca_cld3_peach_v2` continua parcial e tem diferenças de código. Nenhum módulo foi carregado nesta etapa.
+A tabela externa ainda inclui provedores originais e dados de diagnóstico. A auditoria não verifica carregamento, assinatura, firmware, DMA, rádio, suspensão ou recuperação. `qca_cld3_peach_v2` continua parcial e tem diferenças de código. Nenhum módulo foi carregado durante essa auditoria offline.
 
 Na sondagem ADB posterior, `wlan0` estava ativo com portadora. Os [identificadores lidos](../validation/wifi-stack-live-identities.json) coincidiram com os originais de `cfg80211`, `mac80211` e `qca_cld3_peach_v2`. O identificador de `cnss2` coincidiu com a candidata registrada na [revisão CNSS2](cnss2-review.md).
 
@@ -28,4 +28,4 @@ A [revisão posterior com 32 clientes](qcacld3-clients32-review.md) tem sua pró
 
 A [revisão de configuração 132](qcacld3-config132-review.md) tem uma [nova auditoria da pilha](../validation/wifi-stack-config132-closure.json). Os CRCs auditados coincidem. O módulo QCACLD3 continua sem teste no aparelho.
 
-A [revisão do caminho Wi-Fi](qcacld3-micode-dp-review.md) registra a candidata QCACLD3 atual e a [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json). A validação física permanece pendente.
+A [revisão do caminho Wi-Fi](qcacld3-micode-dp-review.md) registra a candidata QCACLD3 atual e a [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json). O [ensaio físico](qcacld3-micode-dp-review.md#ensaio-no-aparelho) confirmou boot, identidade e conectividade selecionada.

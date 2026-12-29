@@ -538,3 +538,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 ## 2026-12-29 · QCACLD3 e Wi-Fi
 
 A [revisão MiCode e ZTE](qcacld3-micode-dp-review.md) registra a fonte fixada, os ajustes de layout e os testes ARM64. A [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json) e a [sondagem ADB](../validation/wifi-live-micode-dp-v7-readonly.json) documentam o estado observado. Nenhum módulo foi instalado ou carregado nesta revisão.
+
+## 2026-12-29 · Ensaio físico de QCACLD3
+
+O [resultado](../validation/qcacld3-v7-device-result.json) confirma boot, identidade Coding-BR, conexão em 5 GHz e reconexão. A [transferência TCP local](../validation/qcacld3-v7-local-tcp.json) confirmou 64 MiB em cada sentido em um teste curto. O par anterior foi preservado. As diferenças de código e os testes pendentes mantêm a reconstrução parcial.

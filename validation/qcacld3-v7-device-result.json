@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "scope": "Boot, signed module identity and selected real Wi-Fi connectivity checks only. Full compatibility remains unproven.",
+  "observed_utc": "2026-12-29T22:43:54+00:00",
+  "candidate_signed_sha256": "79dafd0cf3cdcdd1a5f4344d231312edff11c3a9beeb47a877c3e984b88cb6e4",
+  "candidate_build_id": "ce9d66a57ccd879e5f935bd48a2f360efa82dafa",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "wlan_state": "up",
+    "wlan_carrier": "1",
+    "module": "79dafd0cf3cdcdd1a5f4344d231312edff11c3a9beeb47a877c3e984b88cb6e4",
+    "vendor": "57c0f684ac874dcec058fd034f8529f6697a0a4a1143488433c49627194605ce",
+    "vbmeta": "7c68ab23a7ae26341656fecabb96bc56ea924a49b94f48c2d83450560897bdc4",
+    "build_id": "ce9d66a57ccd879e5f935bd48a2f360efa82dafa"
+  },
+  "boot_completed_poll_seconds_approx": 25,
+  "twrp_version": "3.7.1_16-ZTE-SM88XX",
+  "written_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "twrp_preconditions_and_readback_verified": true,
+  "rollback_performed": false,
+  "gateway_ping": {
+    "transmitted": 10,
+    "received": 10,
+    "loss_percent": 0
+  },
+  "wifi_toggle_disabled_confirmed": true,
+  "reconnect_gateway_ping": {
+    "transmitted": 5,
+    "received": 5,
+    "loss_percent": 0
+  },
+  "observed_frequency_mhz": [
+    5745
+  ],
+  "observation_45s": {
+    "seconds": 45,
+    "before": {
+      "wake_alerts": 0,
+      "channel_width_missing": 0,
+      "kernel_fatal_markers": 0,
+      "wifi_stats": {
+        "rx_packets": "262",
+        "tx_packets": "341",
+        "rx_errors": "0",
+        "tx_errors": "0",
+        "rx_dropped": "0",
+        "tx_dropped": "2"
+      }
+    },
+    "after": {
+      "wake_alerts": 1,
+      "channel_width_missing": 0,
+      "kernel_fatal_markers": 0,
+      "wifi_stats": {
+        "rx_packets": "285",
+        "tx_packets": "364",
+        "rx_errors": "0",
+        "tx_errors": "0",
+        "rx_dropped": "0",
+        "tx_dropped": "2"
+      }
+    },
+    "wake_alert_delta": 1
+  },
+  "log_caveat": "Kernel ring-buffer counts are snapshots and may wrap. HIF wake messages use fatal log severity in the shared source; compare with stock before judging power behavior.",
+  "remaining_tests": [
+    "other bands and access points",
+    "sustained throughput",
+    "suspend and resume",
+    "hotspot and Wi-Fi/Bluetooth coexistence",
+    "firmware recovery and roaming"
+  ]
+}

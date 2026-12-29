@@ -2,7 +2,7 @@
 
 ## Estado
 
-A candidata (`qca_cld3_peach_v2`) permanece experimental e sem instalação. A análise compara código compilado, CRCs e alguns caminhos ARM64 com o módulo original do NX809J. A sondagem ADB é somente leitura. Os testes físicos do rádio e a aceitação pelo carregador continuam pendentes. Um par de imagens de teste e uma cópia de restauração foram preparados localmente.
+A candidata `qca_cld3_peach_v2` está ativa no NX809J após o ensaio autorizado. O boot, a identidade do módulo e a conectividade Wi-Fi em 5 GHz foram confirmados. A reconstrução permanece parcial e a compatibilidade integral ainda não foi demonstrada.
 
 A [fonte MiCode 137C](../references/micode-sm8850-qcacld3-137c/SOURCE.md) foi localizada em uma revisão fixada e comparada à base OnePlus. Ela compartilha a versão declarada do original, mas não foi identificada como a árvore exata da ZTE.
 
@@ -27,18 +27,21 @@ O Kbuild avisou que `Module.symvers` do kernel não estava disponível e omitiu 
 
 ## Assinatura e imagens locais
 
-O módulo recebeu uma assinatura de teste com o certificado público [Coding-BR QCACLD3 trial](../certificates/coding-br-qcacld3-trial.pem). A verificação CMS passou e o conteúdo assinado coincide com o ELF reduzido. A confiança do kernel nessa chave permanece sem teste. A chave privada fica somente na máquina local.
+O módulo recebeu uma assinatura de teste com o certificado público [Coding-BR QCACLD3 trial](../certificates/coding-br-qcacld3-trial.pem). A verificação CMS passou e o conteúdo assinado coincide com o ELF reduzido. O ensaio confirmou que o kernel carregou o arquivo assinado. A política de exigência de assinatura e a origem da confiança na chave não foram isoladas. A chave privada fica somente na máquina local.
 
-O [pré-teste das imagens](../validation/qcacld3-v7-image-preflight.json) verificou conteúdo, metadados, assinatura e AVB. Somente o arquivo do módulo foi trocado. O par anterior em `.build/qcacld3-v7-prepared/recovery/` coincide com os hashes lidos do aparelho. O par candidato está em `.build/qcacld3-v7-prepared/test/`. A [leitura atual](../validation/qcacld3-v7-device-baseline.json) encontrou o módulo original ativo, slot A, boot concluído e portadora Wi-Fi ativa. A disponibilidade atual do TWRP ainda precisa ser reconferida antes de gravar.
+O [pré-teste das imagens](../validation/qcacld3-v7-image-preflight.json) verificou conteúdo, metadados, assinatura e AVB. Somente o arquivo do módulo foi trocado. O par anterior em `.build/qcacld3-v7-prepared/recovery/` coincide com os hashes lidos do aparelho. O par candidato está em `.build/qcacld3-v7-prepared/test/`. A [leitura anterior](../validation/qcacld3-v7-device-baseline.json) encontrou o módulo original ativo, slot A, boot concluído e portadora Wi-Fi ativa. O TWRP foi reconferido antes da gravação.
 
-## Próxima validação física
+## Ensaio no aparelho
 
-1. Conferir o estado atual do aparelho, o slot ativo e a disponibilidade de recuperação pelo TWRP. Preservar cópias verificadas das partições e da configuração de boot.
-2. Registrar uma linha de base do Wi-Fi original, incluindo associação, tráfego, bandas disponíveis, ponto de acesso e suspensão.
-3. Solicitar autorização específica antes de qualquer carregamento, remoção, substituição ou gravação no aparelho. Preparar a restauração antes do teste.
-4. Após autorização, reconferir o par ativo e a recuperação no TWRP. Se os pré-requisitos coincidirem, testar o par candidato e conferir identidade carregada e logs, associação e tráfego, reconexão, ponto de acesso, suspensão e recuperação. Restaurar a linha de base se houver falhas.
+O TWRP conferiu o slot A, os mapeamentos, os tamanhos, as montagens e os hashes das duas partições e dos backups. Foram gravadas `vendor_dlkm_a` e `vbmeta_a`. A leitura posterior confirmou os hashes. O par de restauração permaneceu disponível e não precisou ser gravado.
 
-Mesmo com esses testes, a conclusão deve se limitar aos cenários observados. A equivalência integral com o original exige evidência adicional.
+O Android concluiu o boot com SELinux enforcing. O Build ID carregado coincide com o da candidata assinada Coding-BR. A conexão em 5745 MHz respondeu a 10/10 pacotes ao gateway. Após desligar e ligar o Wi-Fi, a reconexão respondeu a 5/5 pacotes. [Resultado no aparelho](../validation/qcacld3-v7-device-result.json) · [Pré-teste das imagens](../validation/qcacld3-v7-image-preflight.json)
+
+O registro do kernel contém mensagens de interrupção de despertar HIF com nível de log fatal. A função correspondente coincidiu em instruções mascaradas com a original. Também apareceu uma mensagem de atributo de largura de canal ausente durante a alternância. [Comparação das funções](../validation/qcacld3-v7-wake-log-comparison.json) Os contadores do buffer de logs podem variar com a rotação. O ensaio não estabeleceu o impacto energético dessas mensagens.
+
+Uma transferência TCP sintética local enviou 64 MiB em cada sentido pela interface Wi-Fi até um computador cabeado. As contagens coincidiram. O servidor mediu aproximadamente 202 Mbit/s no envio ao telefone e 314 Mbit/s no recebimento. O teste foi curto e o envio inclui o efeito dos buffers de rede. [Medições](../validation/qcacld3-v7-local-tcp.json) · [Procedimento reproduzível](../tools/measure_qcacld3_local_tcp.py)
+
+Ainda faltam testes de vazão prolongada, outras bandas e pontos de acesso, suspensão e retomada, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware. As diferenças de código e esses cenários impedem afirmar compatibilidade de 100%.
 
 ## Reprodução
 
@@ -56,4 +59,4 @@ NX_QCACLD_LAPB_GUARD=1 NX_QCACLD_COUNTRY_OPM=1 NX_QCACLD_STOCK_MODULE="$STOCK" \
 
 ## English summary
 
-The experimental QCACLD3 candidate includes the pinned MiCode datapath layout and targeted fixes inferred from the NX809J stock module. Offline ELF, CRC, selected ARM64 emulation, signing and local image checks passed within the stated scope. Code differences remain. The module is uninstalled and hardware compatibility is unproven. A controlled device test requires specific authorization and a verified recovery path.
+The signed Coding-BR candidate is live on the NX809J. Boot, loaded identity and selected 5 GHz connectivity and reconnection checks passed. Full equivalence remains unproven. The remaining tests and HIF wake-log observations are documented above.
