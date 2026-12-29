@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:34:23+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:36:09+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 241 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 242 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 13 |
+| 🟠 ABI pendente / ABI review | 12 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -249,7 +249,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `rmnet_sch.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_shs.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `rmnet_wlan.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `rproc_qcom_common.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/rproc-qcom-common-candidate.json) |
+| `rproc_qcom_common.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `sdca_registers_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `simple_amp_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `slc_mpam.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
