@@ -1,0 +1,58 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4f128b9dad518f8b3f042bb277b43a5844da66124dbcdbf16d76704a5a91efc8",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 5,
+  "kcfi": {
+    "qcom_cpucp_fast_probe": {
+      "candidate": "0xc7f8c87c",
+      "match": true,
+      "stock": "0xc7f8c87c"
+    },
+    "qcom_cpucp_fast_remove": {
+      "candidate": "0x24a11bb9",
+      "match": true,
+      "stock": "0x24a11bb9"
+    },
+    "qcom_cpucp_fast_rx": {
+      "candidate": "0x974478ce",
+      "match": true,
+      "stock": "0x974478ce"
+    }
+  },
+  "kernel_source_imports": 14,
+  "matching_raw_functions": 5,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 14,
+    "source_type_probe_and_stock_provider": 1
+  },
+  "scope": "Kernel CRCs and WALT type-probe CRC generated from source. WALT implementation remains unverified. No hardware test.",
+  "state": "partial_diagnostic",
+  "stock_sha256": "aeadb478eac0095face803846ef7c55813c840851488fef5208dfa7045e8d4b1",
+  "type_provider": {
+    "header": {
+      "path": "drivers/cpucp_fast/walt.h",
+      "sha256": "f6d537eec3e6f3f76b51fcacbd1a3d6524a0b3608b0ecb367d001c72801981fa"
+    },
+    "name": "sched-walt",
+    "scope": "Type-only object, not the WALT implementation. No module is linked from the probe.",
+    "signature_evidence": {
+      "path": "references/nx809j-cpucp-fast-source-abi/upstream-walt_lb.c",
+      "sha256": "1c582bbb9af3ac9cb15a4da3750e5a9e4746e11dd6dc39e13890e0bc13cb1cc2",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/kernel/sched/walt/walt_lb.c"
+    },
+    "source": {
+      "path": "references/nx809j-cpucp-fast-source-abi/sched-walt-type-probe.c",
+      "sha256": "aae451492dff0d743da38fd167bd0cde167c2758d28581a1d83c8f0aa7098a6d"
+    },
+    "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d"
+  },
+  "type_provider_imports": {
+    "sched_walt_oscillate": "0xfa585d9f"
+  },
+  "versions_match": true
+}

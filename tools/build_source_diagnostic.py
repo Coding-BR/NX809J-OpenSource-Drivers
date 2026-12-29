@@ -53,6 +53,9 @@ def main():
     out.mkdir()
     provider_exports = {}
     provider_name = config.get("source_provider")
+    type_provider = config.get("type_provider")
+    if type_provider and (provider_name or config.get("source_providers") or not a.provider_stock):
+        raise SystemExit("A type probe requires its pinned original provider")
     source_providers = config.get("source_providers", [])
     provider_symbols = config.get("provider_symbols", {})
     provider_versions = {}
@@ -115,6 +118,26 @@ def main():
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
     # Separate Kbuild goals can invoke overlapping sub-makes in the same directory.
     run(make + ["-j1", *targets], "kernel-build.log")
+    if type_provider:
+        if sha(a.provider_stock) != type_provider["stock_sha256"]:
+            raise SystemExit("Type probe provider hash mismatch")
+        evidence = type_provider.get("signature_evidence")
+        if evidence and sha(ROOT / evidence["path"]) != evidence["sha256"]:
+            raise SystemExit("Type probe signature evidence hash mismatch")
+        probe = out / "type-probe"
+        probe.mkdir()
+        for key, target in (("source", "probe.c"), ("header", "walt.h")):
+            entry = type_provider[key]
+            if sha(ROOT / entry["path"]) != entry["sha256"]:
+                raise SystemExit("Type probe source hash mismatch: " + entry["path"])
+            shutil.copyfile(ROOT / entry["path"], probe / target)
+        (probe / "Makefile").write_text("obj-m += probe.o\nccflags-y += -DCONFIG_SCHED_WALT=1\n")
+        run(make + ["M=" + str(probe), "probe.o"], "type-probe-build.log")
+        command = (probe / ".probe.o.cmd").read_text()
+        provider_exports = dict(re.findall(r"^#SYMVER (\S+) (0x[0-9a-f]+)$", command, re.M))
+        original_exports = versions(a.provider_stock, "--show-exports")
+        if any(original_exports.get(n) != c for n, c in provider_exports.items()) or not provider_exports:
+            raise SystemExit("Type probe does not match the original provider")
     imports = versions(a.stock, "--show-modversions")
     found = {}
     for entry in manifest:
@@ -139,7 +162,8 @@ def main():
         raise SystemExit("Kernel import coverage mismatch")
     symvers = out / "providers.symvers"
     lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
-    lines += [f"{c}\t{n}\t{provider_name}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
+    provider_owner = type_provider["name"] if type_provider else provider_name
+    lines += [f"{c}\t{n}\t{provider_owner}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
     lines += [f"{c}\t{n}\t{provider_symbols[n]}\tEXPORT_SYMBOL\t\n"
               for n, c in sorted(provider_versions.items())]
     symvers.write_text("".join(lines))
@@ -148,7 +172,8 @@ def main():
     for entry in sources:
         source = ROOT / entry["path"]
         shutil.copyfile(source, module / source.name)
-    flags = (f"-fmacro-prefix-map={module}=../soc-repo/drivers/zte "
+    prefix = config.get("macro_prefix", "../soc-repo/drivers/zte")
+    flags = (f"-fmacro-prefix-map={module}={prefix} "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={build}=../nx809j-kernel-out")
     for directory in config.get("include_dirs", []):
@@ -193,6 +218,28 @@ def main():
     if provider_name:
         report["source_provider"] = provider_name
         report["source_provider_imports"] = provider_imports
+    if type_provider:
+        report["type_provider"] = type_provider
+        report["type_provider_imports"] = provider_imports
+        report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"],
+                                     "source_type_probe_and_stock_provider": len(provider_imports)}
+        report["versions_match"] = True
+        report["exports_match"] = exports_match
+    if config.get("kcfi_symbols"):
+        command = [str(a.test_python), str(ROOT / "tools/check_zte_misc_kcfi.py"),
+                   "--stock", str(a.stock), "--candidate", str(candidate)]
+        for symbol in config["kcfi_symbols"]:
+            command += ["--symbol", symbol]
+        with (out / "kcfi.json").open("w") as stream:
+            subprocess.run(command, stdout=stream, check=True)
+        report["kcfi"] = json.loads((out / "kcfi.json").read_text())
+    if config.get("verify_dependencies"):
+        def depends(path):
+            value = subprocess.check_output(["modinfo", "-F", "depends", str(path)], text=True).strip()
+            return set(filter(None, value.split(",")))
+        if depends(a.stock) != depends(candidate):
+            raise SystemExit("Module dependency mismatch")
+        report["dependencies_match"] = True
     if source_providers:
         report["source_providers"] = source_providers
         report["source_provider_imports"] = {n: {"crc": c, "owner": provider_symbols[n]}
