@@ -438,3 +438,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram nas comparações offline. Sem instalação. [Relatório / Report](smem-cpucp-source-reconstruction.md).
 
 **PCIe PDC, USB e pinctrl.** Três candidatas coincidiram nas comparações offline. Sem instalação. [Relatório / Report](pcie-usb-pinctrl-source-reconstruction.md).
+
+**minidump · Parcial / Partial.** 74/77 funções coincidem em bytes brutos. A comparação normalizada falhou e os CRCs são provisórios. Sem instalação. [Investigação / Investigation](minidump-partial-reconstruction.md).

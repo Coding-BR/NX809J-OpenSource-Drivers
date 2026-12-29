@@ -1674,3 +1674,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram na comparação offline com CRCs do kernel. Sem instalação. / Four offline matches, uninstalled. [Relatório / Report](docs/smem-cpucp-source-reconstruction.md).
 
 **PCIe PDC, USB e pinctrl.** Três candidatas coincidiram offline com CRCs do kernel. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/pcie-usb-pinctrl-source-reconstruction.md).
+
+**minidump · Parcial / Partial.** A candidata de diagnóstico reproduziu 74/77 funções. As diferenças de código e a validação dos provedores permanecem pendentes. Sem instalação. [Investigação / Investigation](docs/minidump-partial-reconstruction.md).
