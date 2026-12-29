@@ -432,3 +432,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **ifas_inner.** 2/2 funções, 1/1 CRC de importação e 6/6 de exportação coincidem offline. Sem instalação. [Relatório / Report](ifas-inner-reconstruction.md).
 
 **iommu-logger e gh_dbl.** Passaram 2/2 e 15/15 funções e os CRCs de importação e exportação. As opções de configuração estão registradas. Sem instalação. [Relatório / Report](iommu-gunyah-config-reconstruction.md).
+
+**qcom-ipcc.** Fonte OnePlusOSS fixada, 14/14 funções e 29/29 CRCs gerados do kernel coincidem offline. Sem instalação. [Relatório / Report](qcom-ipcc-reconstruction.md).
