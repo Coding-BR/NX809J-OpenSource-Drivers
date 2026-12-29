@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**zte_misc protegido · parcial / protected partial.** [24 importações originais e 13 adicionais geradas do kernel](docs/zte-misc-protected-source-abi.md). Três exportações legadas coincidem e duas são novas. Sem instalação nesta revisão. / Three legacy exports match and two are new. No installation in this review.
+
 **zte_power_supply · parcial / partial.** [Variante U30 reconstruída com 66 CRCs de importação e 28/28 exportações coincidentes](docs/zte-power-supply-u30-source-abi.md). Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
 
 **zte_ir · parcial / partial.** [28 CRCs de importação gerados das fontes](docs/zte-ir-source-abi.md). Código e runtime ainda divergem. Sem instalação nesta revisão. / Code and runtime still differ. No installation in this review.

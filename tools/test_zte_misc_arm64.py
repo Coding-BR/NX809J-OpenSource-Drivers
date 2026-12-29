@@ -98,6 +98,9 @@ class Machine:
         if kind == 257:  # ABS64
             self.uc.mem_write(p, struct.pack('<Q', s & MASK))
             return
+        if kind == 260:  # PREL64
+            self.uc.mem_write(p, struct.pack('<Q', (s - p) & MASK))
+            return
         if kind == 261:  # PREL32
             self.uc.mem_write(p, struct.pack('<I', (s - p) & 0xffffffff))
             return

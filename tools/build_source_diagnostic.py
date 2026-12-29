@@ -76,8 +76,8 @@ def main():
             subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
-    jobs = min(4, max(1, int(config.get("build_jobs", 1))))
-    run(make + [f"-j{jobs}", *targets], "kernel-build.log")
+    # Separate Kbuild goals can invoke overlapping sub-makes in the same directory.
+    run(make + ["-j1", *targets], "kernel-build.log")
     imports = versions(a.stock, "--show-modversions")
     found = {}
     for entry in manifest:
@@ -108,11 +108,21 @@ def main():
     flags = (f"-fmacro-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={build}=../nx809j-kernel-out")
+    for directory in config.get("include_dirs", []):
+        include = (ROOT / directory).resolve()
+        if not include.is_relative_to(ROOT) or not include.is_dir():
+            raise SystemExit("Invalid include directory")
+        flags += " -I" + str(include)
     run(make + ["M=" + str(module), "KCFLAGS=" + flags, "KBUILD_EXTRA_SYMBOLS=" + str(symvers),
                 "modules"], "module-build.log")
     candidate = module / (a.module + ".ko")
     actual = versions(candidate, "--show-modversions")
-    if actual != {**imports, **{n: found[n]["crc"] for n in config["extra_imports"]}}:
+    omitted = set(config.get("omitted_imports", []))
+    if not omitted <= set(imports):
+        raise SystemExit("Invalid omitted import")
+    expected_imports = {n: c for n, c in imports.items() if n not in omitted}
+    expected_imports.update({n: found[n]["crc"] for n in config["extra_imports"]})
+    if actual != expected_imports:
         raise SystemExit("Unexpected candidate import set")
     actual_exports = versions(candidate, "--show-exports")
     stock_exports = versions(a.stock, "--show-exports")
@@ -131,7 +141,7 @@ def main():
     matches = sum(bool(v["stock"] and v["candidate"] and v["direct_external_branches_match"]
                        and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]) for v in functions.values())
     report = {"stock_sha256": sha(a.stock), "candidate_sha256": sha(candidate),
-              "kernel_source_imports": len(imports) - len(provider_imports), "additional_imports": config["extra_imports"],
+              "kernel_source_imports": len(imports) - len(provider_imports) - len(omitted), "additional_imports": config["extra_imports"],
               "export_versions_match": exports_match, "matching_raw_functions": matches,
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
@@ -143,6 +153,14 @@ def main():
         report["stock_exports"] = stock_exports
         report["generated_exports"] = actual_exports
         report["matching_export_count"] = sum(actual_exports.get(n) == c for n, c in stock_exports.items())
+    if omitted:
+        report["stock_import_count"] = len(imports)
+        report["omitted_stock_imports"] = sorted(omitted)
+    if "expected_extra_exports" in config:
+        extra_exports = set(actual_exports) - set(stock_exports)
+        if extra_exports != set(config["expected_extra_exports"]):
+            raise SystemExit("Unexpected additional exports")
+        report["additional_exports"] = {n: actual_exports[n] for n in sorted(extra_exports)}
     if "expected_export_matches" in config:
         if sum(actual_exports.get(n) == c for n, c in stock_exports.items()) != config["expected_export_matches"]:
             raise SystemExit("Unexpected number of matching export CRCs")

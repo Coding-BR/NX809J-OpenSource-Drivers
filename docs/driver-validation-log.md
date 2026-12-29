@@ -520,3 +520,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_power_supply · parcial / partial.** [66 CRCs originais e um adicional gerados do kernel](zte-power-supply-source-abi.md). 28/47 funções e 7/28 exportações coincidem. Corrigidas a alocação da lista de fontes, referências de nós e a limpeza após falha. Testes locais sanitizados passaram. Sem instalação. / No installation.
 
 **zte_power_supply · variante U30 reconstruída / rebuilt U30 variant.** [66 CRCs de importação e 28/28 exportações coincidem](zte-power-supply-u30-source-abi.md). O runtime continua divergente. Testes locais com detecção de vazamentos passaram. Sem instalação nesta revisão. / No installation in this review.
+
+**zte_misc protegido · parcial / protected partial.** [Três exportações legadas coincidem](zte-misc-protected-source-abi.md), com 24 importações originais e 13 adicionais geradas de fonte. Duas exportações novas. KCFI e 79 casos de bateria passaram. Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
