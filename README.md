@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**gh_mem_notifier · comparação offline aprovada / offline match.** [5/5 funções, 6/6 CRCs de importação e 2/2 de exportação](docs/gh-mem-notifier-reconstruction.md). Provedor conferido por sondagem e módulo original. Sem instalação / Provider checked by source probe and stock module. No installation.
+
 **deferred-free-helper · comparação offline parcial / partial offline comparison.** [6/6 funções e 18/18 CRCs coincidem](docs/deferred-free-helper-reconstruction.md). Um CRC do escalonador usa o valor original por divergência na fonte local. Sem instalação / One scheduler CRC uses the stock value because the local source differs. No installation.
 
 **gh_msgq · comparação offline aprovada / offline match.** [13/13 funções, 24/24 CRCs de importação e 7/7 de exportação](docs/gh-msgq-reconstruction.md). Sem assinatura ou teste no aparelho / Unsigned and untested on the device.

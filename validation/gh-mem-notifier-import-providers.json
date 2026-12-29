@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "source_built_kernel": 4,
+    "source_probe_and_stock_provider": 2
+  },
+  "gh_rm_drv_sha256": "41bfd45b7f1f33dad56d6f81b82bd212c86738b1ece1933a150cabb4bee5c343",
+  "imports": {
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "owner": "vmlinux",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "gh_rm_register_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv",
+      "source": "drivers/virt/gunyah/gh_rm_core.c",
+      "state": "source_probe_and_stock_provider"
+    },
+    "gh_rm_unregister_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv",
+      "source": "drivers/virt/gunyah/gh_rm_core.c",
+      "state": "source_probe_and_stock_provider"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "owner": "vmlinux",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "owner": "vmlinux",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "owner": "vmlinux",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "scope": "Kernel objects and isolated source functions checked against stock provider exports",
+  "stock_sha256": "d21b2b9ad981fe260f28d6aabf667275f37aaa955d326589ed66b1ba72e18c20"
+}

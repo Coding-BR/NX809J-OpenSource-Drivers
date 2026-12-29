@@ -6,7 +6,7 @@ A coleta original do NX809J contém 305 módulos em `vendor_dlkm` e 335 em `vend
 
 O [índice de ABI](../validation/stock-boot-and-dlkm-abi-index.json) compara as importações com as exportações dos módulos originais. Foram encontradas 580 importações adicionais de `vendor_dlkm` atendidas pelos 111 módulos exclusivos de `vendor_boot`. Na união inteira, 1.073 importações correspondem a esses provedores e 1.894 a provedores de `vendor_dlkm`. Outras 20.579 não têm exportação de módulo correspondente neste índice e podem vir do kernel integrado.
 
-Os números representam relações estáticas entre binários da coleta. Não demonstram que os 416 módulos foram reconstruídos ou carregados. Dois candidatos adicionais passaram na comparação offline, [qcom_ipc_logging](qcom-ipc-logging-reconstruction.md) e [gh_msgq](gh-msgq-reconstruction.md). [deferred-free-helper](deferred-free-helper-reconstruction.md) tem uma divergência de CRC de origem.
+Os números representam relações estáticas entre binários da coleta. Não demonstram que os 416 módulos foram reconstruídos ou carregados. Três candidatos adicionais passaram na comparação offline, [gh_mem_notifier](gh-mem-notifier-reconstruction.md), [qcom_ipc_logging](qcom-ipc-logging-reconstruction.md) e [gh_msgq](gh-msgq-reconstruction.md). [deferred-free-helper](deferred-free-helper-reconstruction.md) tem uma divergência de CRC de origem.
 
 ## English
 
@@ -14,7 +14,7 @@ The original NX809J snapshot contains 305 `vendor_dlkm` modules and 335 `vendor_
 
 The [ABI index](../validation/stock-boot-and-dlkm-abi-index.json) compares imports against original module exports. The 111 boot-only providers account for 580 additional matching `vendor_dlkm` imports. Across the union, 1,073 imports match boot-only providers and 1,894 match `vendor_dlkm` providers. Another 20,579 have no matching module export in the index and may be built into the kernel.
 
-These are static relationships in the captured binaries. The counts do not establish reconstruction or loading of all 416 modules. Two additional candidates passed offline comparison, [qcom_ipc_logging](qcom-ipc-logging-reconstruction.md) and [gh_msgq](gh-msgq-reconstruction.md). [deferred-free-helper](deferred-free-helper-reconstruction.md) has one source CRC mismatch.
+These are static relationships in the captured binaries. The counts do not establish reconstruction or loading of all 416 modules. Three additional candidates passed offline comparison, [gh_mem_notifier](gh-mem-notifier-reconstruction.md), [qcom_ipc_logging](qcom-ipc-logging-reconstruction.md) and [gh_msgq](gh-msgq-reconstruction.md). [deferred-free-helper](deferred-free-helper-reconstruction.md) has one source CRC mismatch.
 
 ## Reproduzir / Reproduce
 
