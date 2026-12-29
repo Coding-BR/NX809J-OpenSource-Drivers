@@ -508,3 +508,11 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zlog_exception · parcial / partial.** [28 CRCs originais e um de limpeza gerados do kernel](zlog-exception-source-abi.md). A exportação coincide. 4/11 funções coincidem em bytes. Runtime divergente, testes locais sanitizados passaram. Sem instalação. / Runtime differs. Sanitized host tests passed. No installation.
 
 **Wi-Fi · valores padrão de QCACLD3.** Três valores de configuração foram alinhados ao original por desmontagem e layout inferido. `cfg_parse` coincide após mascarar relocações. A candidata tem 595/595 CRCs de importação coincidentes e 980 nomes de referência diferentes ou sem resolução. [Revisão e limites](qcacld3-config132-review.md) · [Evidência](../validation/qcacld3-config-defaults-evidence.json). A sondagem ADB encontrou o módulo original ativo. Sem instalação ou teste físico. / Stock remains active. The candidate has not been installed or tested on the radio.
+
+**zte_sensor_sensitivity · parcial / partial.** [19 CRCs originais e o CRC de limpeza foram gerados do kernel](zte-sensor-sensitivity-source-abi.md). 560 cenários emulados dos callbacks sem diferenças observadas. Apenas 1/21 funções coincide em bytes; runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zlog_common · parcial / partial.** [31 CRCs do kernel e um do provedor gerados de fonte](zlog-common-source-abi.md). As cinco exportações geradas divergem. 31 cenários de ciclo de vida emulados, com oito diferenças intencionais documentadas. Sem instalação. / All five generated export CRCs differ. No installation.
+
+**zte_imem_info · parcial / partial.** [12 CRCs originais e dois adicionais gerados do kernel](zte-imem-info-source-abi.md). A exportação coincide. 33 cenários de leitura emulados sem diferenças observadas; 2/8 funções coincidem em bytes. Runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zte_ir · parcial / partial.** [28 CRCs de importação gerados do kernel](zte-ir-source-abi.md). Nenhuma de 11 funções coincide em bytes. Testes locais sanitizados e 89 casos de comparação do codificador no host passaram. Sem instalação nesta revisão. / No installation in this review.
