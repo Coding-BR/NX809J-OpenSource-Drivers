@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**msm_show_resume_irq · parcial / partial.** [41 CRCs originais e seis adicionais gerados do kernel](docs/msm-show-resume-source-abi.md). 906 cenários emulados e 12 de ciclo de vida passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
+
 **zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](docs/zte-charger-policy-protected-source-abi.md). Dependências ZTE geradas de fonte. Runtime divergente, sem instalação nesta revisão. / Runtime differs. No installation in this review.
 
 **zte_misc protegido · parcial / protected partial.** [24 importações originais e 13 adicionais geradas do kernel](docs/zte-misc-protected-source-abi.md). Três exportações legadas coincidem e duas são novas. Sem instalação nesta revisão. / Three legacy exports match and two are new. No installation in this review.

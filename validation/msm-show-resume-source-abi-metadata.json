@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "msm_show_resume_irq"
+      ],
+      "candidate": [
+        "msm_show_resume_irq"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        ""
+      ],
+      "candidate": [
+        ""
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "of:N*T*Cqcom,show-resume-irqs",
+        "of:N*T*Cqcom,show-resume-irqsC*"
+      ],
+      "candidate": [
+        "of:N*T*Cqcom,show-resume-irqs",
+        "of:N*T*Cqcom,show-resume-irqsC*"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "binder_catch_for_freeze_notify",
+    "binder_trans_for_freeze_notify",
+    "cgroup_freezing",
+    "cgroup_is_cgroup2_freezing",
+    "cleanup_module",
+    "gic_s2idle_enter",
+    "gic_s2idle_exit",
+    "init_module",
+    "msm_show_resume_irqs",
+    "msm_show_resume_probe",
+    "msm_show_resume_remove",
+    "readl_relaxed",
+    "send",
+    "send_unfreeze_event",
+    "send_unfreeze_event_withpid",
+    "sendevent_handler",
+    "signal_catch_for_freeze",
+    "unfreeze_set_state",
+    "unfreeze_show_state",
+    "zte_thermal_pm_notify_suspend"
+  ],
+  "candidate_function_names": [
+    "binder_catch_for_freeze_notify",
+    "binder_trans_for_freeze_notify",
+    "cleanup_module",
+    "gic_s2idle_enter",
+    "gic_s2idle_exit",
+    "init_module",
+    "msm_show_resume_irqs",
+    "msm_show_resume_probe",
+    "msm_show_resume_remove",
+    "queue_unfreeze_event",
+    "readl_relaxed",
+    "sendevent_handler",
+    "signal_catch_for_freeze",
+    "state_show",
+    "state_store",
+    "test_store",
+    "zte_thermal_pm_notify_suspend"
+  ],
+  "missing_stock_names": [
+    "cgroup_freezing",
+    "cgroup_is_cgroup2_freezing",
+    "send",
+    "send_unfreeze_event",
+    "send_unfreeze_event_withpid",
+    "unfreeze_set_state",
+    "unfreeze_show_state"
+  ],
+  "shared_names": 13
+}

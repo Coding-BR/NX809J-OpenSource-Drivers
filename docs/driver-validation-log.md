@@ -524,3 +524,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_misc protegido · parcial / protected partial.** [Três exportações legadas coincidem](zte-misc-protected-source-abi.md), com 24 importações originais e 13 adicionais geradas de fonte. Duas exportações novas. KCFI e 79 casos de bateria passaram. Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
 
 **zte_charger_policy · parcial / partial.** [CRC de exportação e KCFI coincidem](zte-charger-policy-protected-source-abi.md). Os dois provedores foram compilados das fontes. Testes locais passaram, runtime divergente. Sem instalação nesta revisão. / Both providers built from source. Host tests passed, runtime differs. No installation in this review.
+
+**msm_show_resume_irq · parcial / partial.** [41 CRCs originais e seis adicionais gerados do kernel](msm-show-resume-source-abi.md). 906 cenários emulados e 12 de ciclo de vida passaram. Runtime divergente. Sem instalação. / Runtime differs. No installation.
