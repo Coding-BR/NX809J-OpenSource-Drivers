@@ -48,13 +48,15 @@ A análise Ghidra do stock confirmou a ordem: solicitar primeiro `wifimac.dat`, 
 
 A comparação de instruções de `hdd_update_mac_config` tem 395 instruções no stock e 354 na candidata, com 58 grupos de diferenças após normalização. A pilha e os caminhos de erro também diferem. A contagem não mede defeitos. As relocações de chamadas mostram quatro referências extras a `qdf_trace_msg` no stock e referências extras a liberação de memória e firmware, `strncmp` e dois auxiliares de MAC na candidata. Chamadas resolvidas localmente ficam fora dessa contagem.
 
+A rotina `hdd_update_mac_config` foi executada em emulação ARM64 com nove entradas sintéticas e serviços simulados. Os estados de retorno e a quantidade de endereços provisionados coincidiram nos nove casos. Os eventos coincidiram em oito. Na falha de alocação, o stock chamou a liberação com ponteiro nulo e a candidata a evitou. A emulação usa pilha inicializada com zeros, não testa tokens com mais de dois bytes no parser stock e simula ausência do firmware de fallback. Os auxiliares de MAC e SME foram simulados. O teste não comprova operação do Wi-Fi.
+
 Em `wlan_hdd_cfg80211_testmode`, as 207 instruções normalizadas diferem apenas em um imediato, de 32098 para 32682. Na candidata ele é passado a `__qdf_mem_malloc` como número de linha, conforme a macro `qdf_mem_malloc`. As referências diretas coincidem. O comportamento de teste no aparelho permanece sem validação.
 
 ### Próximo passo
 
 Verificar a identidade do campo e a vida útil dos flags no trecho de limpeza. Aprofundar os caminhos de erro de `hdd_update_mac_config` e as funções ainda não resolvidas, incluindo dados indiretos. Buscar o comando original de compilação ZTE quando disponível. Um teste no telefone exige autorização específica para instalar/carregar o módulo Wi-Fi e rollback preparado. Nada foi assinado, carregado, removido ou gravado nesta investigação.
 
-Evidência adicional [perfil SMMU/IOMMU](../validation/qcacld3-iommu-profile-comparison.json) · [sondagem por unidade](../validation/qcacld3-iommu-unit-profiles.json) · [referências diretas](../validation/qcacld3-iommu-references.json) · [instruções selecionadas](../validation/qcacld3-137c-selected-instructions.json) · [fluxo de controle](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [testmode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
+Evidência adicional [perfil SMMU/IOMMU](../validation/qcacld3-iommu-profile-comparison.json) · [sondagem por unidade](../validation/qcacld3-iommu-unit-profiles.json) · [referências diretas](../validation/qcacld3-iommu-references.json) · [instruções selecionadas](../validation/qcacld3-137c-selected-instructions.json) · [fluxo de controle](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [emulação MAC](../validation/qcacld3-137c-mac-arm64.json) · [testmode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
 
 Relatórios: [comparação de funções](../validation/qcacld3-137c-baseline.json) · [comparação com relocações](../validation/qcacld3-137c-relocation-summary.json) · [reprodutibilidade](../validation/qcacld3-137c-reproducibility.json) · [relocações entre builds](../validation/qcacld3-137c-reproducibility-relocations.json) · [coleta atual do aparelho](../validation/qcacld3-device-readonly-current.json) · [fontes OnePlus](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [fontes CodeLinaro](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
@@ -106,13 +108,15 @@ Ghidra analysis of the stock module confirmed this order: request `wifimac.dat`,
 
 The normalized instruction comparison for `hdd_update_mac_config` has 395 stock instructions and 354 candidate instructions, with 58 change groups. Stack layout and error paths also differ. This count does not measure defects. Call relocations show four extra `qdf_trace_msg` references in stock and extra memory and firmware release, `strncmp`, and two MAC helper references in the candidate. Locally resolved calls are outside this count.
 
+The `hdd_update_mac_config` routine ran under ARM64 emulation with nine synthetic inputs and mocked services. Return statuses and provisioned counts matched in all nine cases. Events matched in eight. On allocation failure, stock called the free helper with a null pointer and the candidate avoided that call. The emulator starts with a zeroed stack, excludes stock parser tokens longer than two bytes, and models fallback firmware as missing. MAC and SME helpers were mocked. This does not establish Wi-Fi operation.
+
 For `wlan_hdd_cfg80211_testmode`, the 207 normalized instructions differ only in one immediate, from 32098 to 32682. In the candidate this is passed to `__qdf_mem_malloc` as a source line number through the `qdf_mem_malloc` macro. Direct references match. Device test-mode behavior remains unverified.
 
 ### Next step
 
 Verify field identity and condition-flag liveness in the cleanup sequence. Review error paths in `hdd_update_mac_config` and unresolved functions, including indirect data. Seek the original ZTE build command if it becomes available. A device test requires specific authorization to install/load the Wi-Fi module and a prepared rollback. This investigation did not sign, load, remove, or write anything on the phone.
 
-Additional evidence [SMMU/IOMMU profile](../validation/qcacld3-iommu-profile-comparison.json) · [unit probe](../validation/qcacld3-iommu-unit-profiles.json) · [direct references](../validation/qcacld3-iommu-references.json) · [selected instructions](../validation/qcacld3-137c-selected-instructions.json) · [control flow](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [test mode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
+Additional evidence [SMMU/IOMMU profile](../validation/qcacld3-iommu-profile-comparison.json) · [unit probe](../validation/qcacld3-iommu-unit-profiles.json) · [direct references](../validation/qcacld3-iommu-references.json) · [selected instructions](../validation/qcacld3-137c-selected-instructions.json) · [control flow](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [MAC emulation](../validation/qcacld3-137c-mac-arm64.json) · [test mode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
 
 Reports: [function comparison](../validation/qcacld3-137c-baseline.json) · [relocation comparison](../validation/qcacld3-137c-relocation-summary.json) · [reproducibility](../validation/qcacld3-137c-reproducibility.json) · [between-build relocations](../validation/qcacld3-137c-reproducibility-relocations.json) · [current device snapshot](../validation/qcacld3-device-readonly-current.json) · [OnePlus source](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [CodeLinaro source](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
@@ -169,4 +173,13 @@ python3 tools/compare_qcacld3_control_flow.py --stock "$STOCK" \
   --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko" \
   --function hdd_wlan_start_modules --objdump llvm-objdump \
   --bool-branch-offset 0x6a8
+```
+
+### MAC ARM64 emulation
+
+Install the pinned host dependencies in a local Python environment using `tools/requirements-zte-misc-emulation.txt`. The test runs the selected instructions with mocked firmware, allocation, parsing, and MAC services.
+
+```bash
+python3 tools/test_qcacld3_mac_arm64.py --stock "$STOCK" \
+  --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko"
 ```
