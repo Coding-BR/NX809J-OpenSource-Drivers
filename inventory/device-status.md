@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:06:18+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 224 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 78 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 225 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 77 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -262,7 +262,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android
 | `qpace_drv` | 🔵 Original · ativo / live | — |
 | [qptf](../docs/qptf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qptf-device-trial.md) |
 | [qrng_dlkm](../docs/qrng-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md) |
-| `qrtr-gunyah` | 🔵 Original · ativo / live | — |
+| [qrtr-gunyah](../docs/qrtr-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-gunyah-device-trial.md) |
 | [qrtr-mhi](../docs/qrtr-mhi-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-mhi-device-trial.md) |
 | `qrtr-smd` | 🔵 Original · ativo / live | — |
 | [qsee_ipc_irq_bridge](../docs/qsee-ipc-irq-bridge-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qsee-ipc-irq-bridge-device-trial.md) |
