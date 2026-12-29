@@ -636,6 +636,8 @@
 
 **usb_f_gsi Coding-BR ativo.** [Boot e identidade conferidos](docs/usb-f-gsi-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**usb_f_qdss Coding-BR ativo.** [Boot e identidade conferidos](docs/usb-f-qdss-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1331,6 +1333,8 @@ python3 lab-app/client.py sample both --seconds 8
 **ucsi_qti_glink Coding-BR is live.** [Boot and identity verified](docs/ucsi-qti-glink-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **usb_f_gsi Coding-BR is live.** [Boot and identity verified](docs/usb-f-gsi-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**usb_f_qdss Coding-BR is live.** [Boot and identity verified](docs/usb-f-qdss-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

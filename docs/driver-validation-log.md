@@ -233,7 +233,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `usb_f_ccid` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-ccid/SOURCE.md) · [Código / Code](../drivers/usb-f-ccid/) | [Ensaio](usb-f-ccid-device-trial.md) · [Auditoria](usb-f-ccid-reconstruction.md) |
 
-| `usb_f_qdss` | 🟠 Offline, ABI review, 27/27 funções / functions, 54/54 CRCs | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Auditoria / Audit](usb-f-qdss-reconstruction.md) |
+| `usb_f_qdss` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-qdss/SOURCE.md) · [Código / Code](../drivers/usb-f-qdss/) | [Ensaio](usb-f-qdss-device-trial.md) · [Auditoria](usb-f-qdss-reconstruction.md) |
 
 | `usb_f_gsi` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-usb-f-gsi/SOURCE.md) · [Código / Code](../drivers/usb-f-gsi/) | [Ensaio](usb-f-gsi-device-trial.md) · [Auditoria](usb-f-gsi-reconstruction.md) |
 
