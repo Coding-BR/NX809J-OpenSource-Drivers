@@ -1,0 +1,35 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
+@@ -873,7 +873,31 @@
+ 		$(SME_NAN_OBJS) \
+ 		$(SME_NDP_OBJS)
+ else # KERNEL_SUPPORTS_NESTED_COMPOSITES
+-SME_OBJS := $(SME_SRC_DIR)/sme.o
++# Compile SME sources separately without requiring nested composites.
++SME_CSR_OBJS := $(SME_SRC_DIR)/csr/csr_api_roam.o \
++		$(SME_SRC_DIR)/csr/csr_api_scan.o \
++		$(SME_SRC_DIR)/csr/csr_cmd_process.o \
++		$(SME_SRC_DIR)/csr/csr_link_list.o \
++		$(SME_SRC_DIR)/csr/csr_util.o \
++
++SME_QOS_OBJS := $(SME_SRC_DIR)/qos/sme_qos.o
++
++SME_CMN_OBJS := $(SME_SRC_DIR)/common/sme_api.o \
++		$(SME_SRC_DIR)/common/sme_power_save.o \
++		$(SME_SRC_DIR)/common/sme_trace.o
++
++SME_RRM_OBJS := $(SME_SRC_DIR)/rrm/sme_rrm.o
++
++ifeq ($(CONFIG_QCACLD_FEATURE_NAN), y)
++SME_NDP_OBJS += $(SME_SRC_DIR)/nan/nan_datapath_api.o
++endif
++
++SME_OBJS :=	$(SME_CMN_OBJS) \
++		$(SME_CSR_OBJS) \
++		$(SME_QOS_OBJS) \
++		$(SME_RRM_OBJS) \
++		$(SME_NAN_OBJS) \
++		$(SME_NDP_OBJS)
+ endif
+ $(call add-wlan-objs,sme,$(SME_OBJS))
+ 

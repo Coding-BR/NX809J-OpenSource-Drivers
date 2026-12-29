@@ -1,0 +1,638 @@
+{
+  "scope": "Equal-sized functions with masked relocations and only MOVZ w2 differences immediately before calls to __qdf_mem_malloc. Direct relocation targets elsewhere are not compared.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+  "function_count": 80,
+  "functions": {
+    "__hdd_set_multicast_list": [
+      {
+        "offset": 280,
+        "stock_line": 6991,
+        "candidate_line": 7063
+      }
+    ],
+    "__qdf_minidump_log": [
+      {
+        "offset": 60,
+        "stock_line": 4502,
+        "candidate_line": 4548
+      }
+    ],
+    "cds_alloc_context": [
+      {
+        "offset": 200,
+        "stock_line": 1779,
+        "candidate_line": 1780
+      }
+    ],
+    "cds_dp_get_vdev_stats": [
+      {
+        "offset": 40,
+        "stock_line": 2986,
+        "candidate_line": 2987
+      }
+    ],
+    "cm_check_and_set_sae_single_pmk_cap": [
+      {
+        "offset": 312,
+        "stock_line": 6186,
+        "candidate_line": 6302
+      },
+      {
+        "offset": 472,
+        "stock_line": 6206,
+        "candidate_line": 6322
+      },
+      {
+        "offset": 548,
+        "stock_line": 6224,
+        "candidate_line": 6340
+      }
+    ],
+    "cm_find_roam_candidate": [
+      {
+        "offset": 96,
+        "stock_line": 7258,
+        "candidate_line": 7374
+      },
+      {
+        "offset": 268,
+        "stock_line": 7299,
+        "candidate_line": 7415
+      }
+    ],
+    "cm_roam_stats_print_roam_result": [
+      {
+        "offset": 76,
+        "stock_line": 3852,
+        "candidate_line": 3877
+      }
+    ],
+    "cm_roam_stats_print_scan_info": [
+      {
+        "offset": 92,
+        "stock_line": 3782,
+        "candidate_line": 3807
+      },
+      {
+        "offset": 256,
+        "stock_line": 3804,
+        "candidate_line": 3829
+      }
+    ],
+    "cm_send_roam_invoke_req": [
+      {
+        "offset": 508,
+        "stock_line": 7507,
+        "candidate_line": 7623
+      }
+    ],
+    "cm_store_sae_single_pmk_to_global_cache": [
+      {
+        "offset": 172,
+        "stock_line": 6118,
+        "candidate_line": 6234
+      }
+    ],
+    "drv_cmd_get_ani_level": [
+      {
+        "offset": 720,
+        "stock_line": 7304,
+        "candidate_line": 7303
+      }
+    ],
+    "drv_cmd_set_disable_chan_list": [
+      {
+        "offset": 476,
+        "stock_line": 6979,
+        "candidate_line": 6978
+      }
+    ],
+    "hdd_driver_command": [
+      {
+        "offset": 228,
+        "stock_line": 7652,
+        "candidate_line": 7651
+      }
+    ],
+    "hdd_driver_rxfilter_command_handler": [
+      {
+        "offset": 224,
+        "stock_line": 5892,
+        "candidate_line": 5891
+      }
+    ],
+    "hdd_fill_station_info": [
+      {
+        "offset": 1564,
+        "stock_line": 1835,
+        "candidate_line": 2000
+      },
+      {
+        "offset": 1956,
+        "stock_line": 1852,
+        "candidate_line": 2017
+      },
+      {
+        "offset": 2008,
+        "stock_line": 1859,
+        "candidate_line": 2024
+      }
+    ],
+    "hdd_get_roam_scan_ch_cb": [
+      {
+        "offset": 528,
+        "stock_line": 3592,
+        "candidate_line": 3579
+      }
+    ],
+    "hdd_init_channel_avoidance": [
+      {
+        "offset": 116,
+        "stock_line": 14796,
+        "candidate_line": 14868
+      }
+    ],
+    "hdd_restore_sme_config_cb": [
+      {
+        "offset": 264,
+        "stock_line": 2575,
+        "candidate_line": 2606
+      }
+    ],
+    "hdd_send_coex_config_params": [
+      {
+        "offset": 220,
+        "stock_line": 8925,
+        "candidate_line": 8997
+      }
+    ],
+    "hdd_set_denylist_bssid": [
+      {
+        "offset": 248,
+        "stock_line": 5989,
+        "candidate_line": 6004
+      }
+    ],
+    "hdd_set_master_channel_list": [
+      {
+        "offset": 56,
+        "stock_line": 14664,
+        "candidate_line": 14903
+      }
+    ],
+    "hdd_start_vendor_acs": [
+      {
+        "offset": 136,
+        "stock_line": 3324,
+        "candidate_line": 3329
+      }
+    ],
+    "hdd_update_config": [
+      {
+        "offset": 412,
+        "stock_line": 16658,
+        "candidate_line": 16730
+      },
+      {
+        "offset": 668,
+        "stock_line": 16757,
+        "candidate_line": 16829
+      }
+    ],
+    "hdd_update_hw_sw_info": [
+      {
+        "offset": 172,
+        "stock_line": 4057,
+        "candidate_line": 4129
+      }
+    ],
+    "hdd_update_phymode": [
+      {
+        "offset": 380,
+        "stock_line": 2198,
+        "candidate_line": 2229
+      }
+    ],
+    "hif_exec_create": [
+      {
+        "offset": 88,
+        "stock_line": 963,
+        "candidate_line": 970
+      },
+      {
+        "offset": 200,
+        "stock_line": 1018,
+        "candidate_line": 1025
+      }
+    ],
+    "lim_cleanup_rx_path": [
+      {
+        "offset": 324,
+        "stock_line": 4893,
+        "candidate_line": 4896
+      }
+    ],
+    "lim_process_abort_scan_ind": [
+      {
+        "offset": 108,
+        "stock_line": 1667,
+        "candidate_line": 1707
+      }
+    ],
+    "lim_process_dual_mac_cfg_resp": [
+      {
+        "offset": 72,
+        "stock_line": 298,
+        "candidate_line": 338
+      },
+      {
+        "offset": 132,
+        "stock_line": 298,
+        "candidate_line": 338
+      }
+    ],
+    "lim_process_sae_msg": [
+      {
+        "offset": 848,
+        "stock_line": 107,
+        "candidate_line": 112
+      },
+      {
+        "offset": 876,
+        "stock_line": 111,
+        "candidate_line": 116
+      }
+    ],
+    "lim_process_set_antenna_resp": [
+      {
+        "offset": 72,
+        "stock_line": 408,
+        "candidate_line": 448
+      },
+      {
+        "offset": 132,
+        "stock_line": 408,
+        "candidate_line": 448
+      }
+    ],
+    "lim_process_set_hw_mode_resp": [
+      {
+        "offset": 72,
+        "stock_line": 347,
+        "candidate_line": 387
+      },
+      {
+        "offset": 268,
+        "stock_line": 347,
+        "candidate_line": 387
+      }
+    ],
+    "lim_sta_send_add_bss_pre_assoc": [
+      {
+        "offset": 68,
+        "stock_line": 4310,
+        "candidate_line": 4313
+      },
+      {
+        "offset": 96,
+        "stock_line": 4315,
+        "candidate_line": 4318
+      }
+    ],
+    "sme_create_mon_session": [
+      {
+        "offset": 36,
+        "stock_line": 13204,
+        "candidate_line": 13251
+      }
+    ],
+    "sme_delete_mon_session": [
+      {
+        "offset": 32,
+        "stock_line": 13220,
+        "candidate_line": 13267
+      }
+    ],
+    "sme_process_channel_change_resp": [
+      {
+        "offset": 40,
+        "stock_line": 8994,
+        "candidate_line": 9041
+      }
+    ],
+    "sme_reconfig_obss_scan_param": [
+      {
+        "offset": 40,
+        "stock_line": 13473,
+        "candidate_line": 13520
+      }
+    ],
+    "sme_set_default_scan_ie": [
+      {
+        "offset": 72,
+        "stock_line": 13686,
+        "candidate_line": 13733
+      }
+    ],
+    "sme_set_he_bss_color": [
+      {
+        "offset": 160,
+        "stock_line": 13449,
+        "candidate_line": 13496
+      }
+    ],
+    "sme_set_mlo_max_links": [
+      {
+        "offset": 104,
+        "stock_line": 15866,
+        "candidate_line": 15913
+      }
+    ],
+    "sme_set_pdev_ht_vht_ies": [
+      {
+        "offset": 92,
+        "stock_line": 13326,
+        "candidate_line": 13373
+      }
+    ],
+    "sme_update_sta_inactivity_timeout": [
+      {
+        "offset": 56,
+        "stock_line": 8691,
+        "candidate_line": 8738
+      }
+    ],
+    "wlan_cm_roam_stats_info_get": [
+      {
+        "offset": 252,
+        "stock_line": 4936,
+        "candidate_line": 4961
+      }
+    ],
+    "wlan_cm_update_mlme_fils_info": [
+      {
+        "offset": 68,
+        "stock_line": 2446,
+        "candidate_line": 2471
+      }
+    ],
+    "wlan_cm_update_offload_ssid_from_candidate": [
+      {
+        "offset": 212,
+        "stock_line": 5909,
+        "candidate_line": 6013
+      }
+    ],
+    "wlan_crypto_build_rsnie_with_pmksa": [
+      {
+        "offset": 308,
+        "stock_line": 3174,
+        "candidate_line": 3237
+      }
+    ],
+    "wlan_crypto_set_peer_wep_keys": [
+      {
+        "offset": 304,
+        "stock_line": 3819,
+        "candidate_line": 3882
+      }
+    ],
+    "wlan_hdd_add_tx_ptrn": [
+      {
+        "offset": 100,
+        "stock_line": 18356,
+        "candidate_line": 18596
+      }
+    ],
+    "wlan_hdd_alloc_iface_combination_mem": [
+      {
+        "offset": 32,
+        "stock_line": 26643,
+        "candidate_line": 27227
+      }
+    ],
+    "wlan_hdd_cfg80211_del_pmksa": [
+      {
+        "offset": 300,
+        "stock_line": 31314,
+        "candidate_line": 31898
+      }
+    ],
+    "wlan_hdd_cfg80211_external_auth": [
+      {
+        "offset": 308,
+        "stock_line": 32986,
+        "candidate_line": 33570
+      }
+    ],
+    "wlan_hdd_cfg80211_get_wifi_info": [
+      {
+        "offset": 480,
+        "stock_line": 8939,
+        "candidate_line": 9013
+      }
+    ],
+    "wlan_hdd_cfg80211_set_mon_ch": [
+      {
+        "offset": 952,
+        "stock_line": 32592,
+        "candidate_line": 33176
+      }
+    ],
+    "wlan_hdd_cfg80211_set_pmksa": [
+      {
+        "offset": 312,
+        "stock_line": 31215,
+        "candidate_line": 31799
+      }
+    ],
+    "wlan_hdd_cfg80211_set_rekey_data": [
+      {
+        "offset": 256,
+        "stock_line": 31753,
+        "candidate_line": 32337
+      }
+    ],
+    "wlan_hdd_cfg80211_start_ap": [
+      {
+        "offset": 3148,
+        "stock_line": 9456,
+        "candidate_line": 9649
+      }
+    ],
+    "wlan_hdd_cfg80211_testmode": [
+      {
+        "offset": 648,
+        "stock_line": 32098,
+        "candidate_line": 32682
+      }
+    ],
+    "wlan_hdd_cfg80211_tpc_backoff": [
+      {
+        "offset": 336,
+        "stock_line": 24237,
+        "candidate_line": 24787
+      }
+    ],
+    "wlan_hdd_cfg80211_update_connect_params": [
+      {
+        "offset": 328,
+        "stock_line": 32756,
+        "candidate_line": 33340
+      }
+    ],
+    "wlan_hdd_del_tx_ptrn": [
+      {
+        "offset": 284,
+        "stock_line": 18519,
+        "candidate_line": 18759
+      }
+    ],
+    "wlan_hdd_display_netif_queue_history": [
+      {
+        "offset": 628,
+        "stock_line": 14041,
+        "candidate_line": 14113
+      }
+    ],
+    "wlan_hdd_handle_zero_acs_list": [
+      {
+        "offset": 216,
+        "stock_line": 3490,
+        "candidate_line": 3495
+      }
+    ],
+    "wlan_hdd_init_chan_info": [
+      {
+        "offset": 48,
+        "stock_line": 33352,
+        "candidate_line": 33936
+      }
+    ],
+    "wlan_hdd_set_mon_chan": [
+      {
+        "offset": 556,
+        "stock_line": 11346,
+        "candidate_line": 11418
+      }
+    ],
+    "wlan_hdd_set_pmksa_cache": [
+      {
+        "offset": 112,
+        "stock_line": 30979,
+        "candidate_line": 31563
+      }
+    ],
+    "wlan_hdd_validate_operation_channel": [
+      {
+        "offset": 156,
+        "stock_line": 27277,
+        "candidate_line": 27861
+      }
+    ],
+    "wma_get_apf_caps_event_handler": [
+      {
+        "offset": 72,
+        "stock_line": 4915,
+        "candidate_line": 5077
+      }
+    ],
+    "wma_get_rx_retry_cnt": [
+      {
+        "offset": 48,
+        "stock_line": 272,
+        "candidate_line": 282
+      }
+    ],
+    "wma_get_snr": [
+      {
+        "offset": 144,
+        "stock_line": 246,
+        "candidate_line": 256
+      }
+    ],
+    "wma_process_add_periodic_tx_ptrn_ind": [
+      {
+        "offset": 144,
+        "stock_line": 4200,
+        "candidate_line": 4362
+      }
+    ],
+    "wma_process_tsm_stats_req": [
+      {
+        "offset": 480,
+        "stock_line": 4123,
+        "candidate_line": 4285
+      }
+    ],
+    "wma_roam_scan_send_hlp": [
+      {
+        "offset": 40,
+        "stock_line": 8938,
+        "candidate_line": 8944
+      }
+    ],
+    "wma_sar_event_handler": [
+      {
+        "offset": 136,
+        "stock_line": 5628,
+        "candidate_line": 5790
+      }
+    ],
+    "wma_send_pdev_set_dual_mac_config": [
+      {
+        "offset": 184,
+        "stock_line": 10369,
+        "candidate_line": 10375
+      }
+    ],
+    "wma_send_pdev_set_hw_mode_cmd": [
+      {
+        "offset": 172,
+        "stock_line": 10301,
+        "candidate_line": 10307
+      }
+    ],
+    "wma_unified_beacon_debug_stats_event_handler": [
+      {
+        "offset": 80,
+        "stock_line": 5952,
+        "candidate_line": 6114
+      }
+    ],
+    "wma_update_set_key": [
+      {
+        "offset": 208,
+        "stock_line": 6437,
+        "candidate_line": 6599
+      },
+      {
+        "offset": 396,
+        "stock_line": 6449,
+        "candidate_line": 6611
+      }
+    ],
+    "wma_update_tdls_peer_state": [
+      {
+        "offset": 272,
+        "stock_line": 4752,
+        "candidate_line": 4914
+      }
+    ],
+    "wma_vdev_bss_color_collision_info_handler": [
+      {
+        "offset": 44,
+        "stock_line": 6524,
+        "candidate_line": 6686
+      }
+    ],
+    "wma_vdev_obss_detection_info_handler": [
+      {
+        "offset": 44,
+        "stock_line": 6385,
+        "candidate_line": 6547
+      }
+    ]
+  }
+}

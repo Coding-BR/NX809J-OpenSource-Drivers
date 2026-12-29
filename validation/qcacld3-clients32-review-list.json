@@ -1,0 +1,2858 @@
+{
+  "scope": "Instruction review only. Relocation destinations are not compared.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+  "functions": {
+    "__os_timer_shim": {
+      "category": "duplicate",
+      "stock_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "candidate_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    "__qdf_hrtimer_cb": {
+      "category": "duplicate",
+      "stock_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "candidate_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56
+      ]
+    },
+    "__wlan_hdd_cfg80211_set_wifi_test_config": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        8680
+      ],
+      "candidate_sizes": [
+        8680
+      ],
+      "first_changed_words": [
+        {
+          "offset": 168,
+          "stock": "0x52881542",
+          "candidate": "0x52883342"
+        },
+        {
+          "offset": 5212,
+          "stock": "0x52887b82",
+          "candidate": "0x52889982"
+        },
+        {
+          "offset": 5712,
+          "stock": "0x97ffeb87",
+          "candidate": "0x97ffeb03"
+        },
+        {
+          "offset": 6108,
+          "stock": "0x97ffeafb",
+          "candidate": "0x97ffea77"
+        },
+        {
+          "offset": 6132,
+          "stock": "0x97ffeb0f",
+          "candidate": "0x97ffea8b"
+        }
+      ]
+    },
+    "_inline_copy_from_user": {
+      "category": "duplicate",
+      "stock_sizes": [
+        244,
+        236,
+        244,
+        236
+      ],
+      "candidate_sizes": [
+        244,
+        236,
+        236,
+        244
+      ]
+    },
+    "_inline_copy_to_user": {
+      "category": "duplicate",
+      "stock_sizes": [
+        180,
+        180,
+        172
+      ],
+      "candidate_sizes": [
+        180,
+        180,
+        172
+      ]
+    },
+    "cdp_peer_state_update": {
+      "category": "duplicate",
+      "stock_sizes": [
+        112,
+        112
+      ],
+      "candidate_sizes": [
+        112,
+        112
+      ]
+    },
+    "cdp_rx_get_pending": {
+      "category": "duplicate",
+      "stock_sizes": [
+        200,
+        200
+      ],
+      "candidate_sizes": [
+        200,
+        200
+      ]
+    },
+    "cds_is_driver_unloading": {
+      "category": "duplicate",
+      "stock_sizes": [
+        80,
+        32
+      ],
+      "candidate_sizes": [
+        32,
+        80
+      ]
+    },
+    "ce_cancel_send_next_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        328
+      ],
+      "candidate_sizes": [
+        328
+      ],
+      "first_changed_words": [
+        {
+          "offset": 84,
+          "stock": "0x940004e1",
+          "candidate": "0x940004df"
+        }
+      ]
+    },
+    "ce_completed_recv_next_nolock_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        840
+      ],
+      "candidate_sizes": [
+        840
+      ],
+      "first_changed_words": [
+        {
+          "offset": 84,
+          "stock": "0x940003e9",
+          "candidate": "0x940003e7"
+        }
+      ]
+    },
+    "ce_completed_send_next_nolock_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        392
+      ],
+      "candidate_sizes": [
+        392
+      ],
+      "first_changed_words": [
+        {
+          "offset": 84,
+          "stock": "0x94000316",
+          "candidate": "0x94000314"
+        }
+      ]
+    },
+    "ce_get_direct_link_srng_info": {
+      "category": "size",
+      "stock_sizes": [
+        1012
+      ],
+      "candidate_sizes": [
+        1004
+      ]
+    },
+    "ce_recv_buf_enqueue_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        644
+      ],
+      "candidate_sizes": [
+        644
+      ],
+      "first_changed_words": [
+        {
+          "offset": 128,
+          "stock": "0x94000483",
+          "candidate": "0x94000481"
+        }
+      ]
+    },
+    "ce_ring_setup_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        544
+      ],
+      "candidate_sizes": [
+        544
+      ],
+      "first_changed_words": [
+        {
+          "offset": 168,
+          "stock": "0x94000630",
+          "candidate": "0x9400062e"
+        },
+        {
+          "offset": 300,
+          "stock": "0x9400060f",
+          "candidate": "0x9400060d"
+        },
+        {
+          "offset": 444,
+          "stock": "0x940005eb",
+          "candidate": "0x940005e9"
+        }
+      ]
+    },
+    "ce_send_entries_done_nolock_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        160
+      ],
+      "candidate_sizes": [
+        160
+      ],
+      "first_changed_words": [
+        {
+          "offset": 28,
+          "stock": "0x940002b5",
+          "candidate": "0x940002b3"
+        }
+      ]
+    },
+    "ce_send_nolock_srng": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        560
+      ],
+      "candidate_sizes": [
+        560
+      ],
+      "first_changed_words": [
+        {
+          "offset": 140,
+          "stock": "0x940005dd",
+          "candidate": "0x940005db"
+        }
+      ]
+    },
+    "cfg_parse": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        7732
+      ],
+      "candidate_sizes": [
+        7732
+      ],
+      "first_changed_words": [
+        {
+          "offset": 1580,
+          "stock": "0xf2c00c89",
+          "candidate": "0xf2c14149"
+        },
+        {
+          "offset": 2468,
+          "stock": "0x392b235f",
+          "candidate": "0x392b235b"
+        },
+        {
+          "offset": 2624,
+          "stock": "0x79173359",
+          "candidate": "0x7917335f"
+        }
+      ]
+    },
+    "device_mode_to_string": {
+      "category": "duplicate",
+      "stock_sizes": [
+        36,
+        36,
+        36
+      ],
+      "candidate_sizes": [
+        36,
+        36,
+        36
+      ]
+    },
+    "dp_config_debug_sniffer": {
+      "category": "duplicate",
+      "stock_sizes": [
+        8,
+        8
+      ],
+      "candidate_sizes": [
+        8,
+        8
+      ]
+    },
+    "dp_direct_link_init": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        636
+      ],
+      "candidate_sizes": [
+        636
+      ],
+      "first_changed_words": [
+        {
+          "offset": 52,
+          "stock": "0x39437285",
+          "candidate": "0x39436685"
+        }
+      ]
+    },
+    "dp_fim_parse_skb_flow_info": {
+      "category": "duplicate",
+      "stock_sizes": [
+        504,
+        504
+      ],
+      "candidate_sizes": [
+        504,
+        504
+      ]
+    },
+    "dp_fisa_calc_flow_stats_avg": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        460
+      ],
+      "candidate_sizes": [
+        460
+      ],
+      "first_changed_words": [
+        {
+          "offset": 0,
+          "stock": "0x39437c08",
+          "candidate": "0x39437008"
+        }
+      ]
+    },
+    "dp_fisa_cfg_init": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        104
+      ],
+      "candidate_sizes": [
+        104
+      ],
+      "first_changed_words": [
+        {
+          "offset": 48,
+          "stock": "0xb900ba88",
+          "candidate": "0x3902fa88"
+        },
+        {
+          "offset": 56,
+          "stock": "0x38756808",
+          "candidate": "0x52821128"
+        },
+        {
+          "offset": 60,
+          "stock": "0xaa1303e0",
+          "candidate": "0x38686808"
+        },
+        {
+          "offset": 64,
+          "stock": "0x39030a88",
+          "candidate": "0xaa1303e0"
+        },
+        {
+          "offset": 68,
+          "stock": "0x00000000",
+          "candidate": "0x39030288"
+        },
+        {
+          "offset": 72,
+          "stock": "0x52821128",
+          "candidate": "0x00000000"
+        },
+        {
+          "offset": 76,
+          "stock": "0x38686808",
+          "candidate": "0x38756808"
+        },
+        {
+          "offset": 80,
+          "stock": "0x39030e88",
+          "candidate": "0x3902fe88"
+        }
+      ]
+    },
+    "dp_fisa_rx": {
+      "category": "size",
+      "stock_sizes": [
+        5660
+      ],
+      "candidate_sizes": [
+        5600
+      ]
+    },
+    "dp_fisa_rx_fst_inv_peer_id": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        312
+      ],
+      "candidate_sizes": [
+        312
+      ],
+      "first_changed_words": [
+        {
+          "offset": 28,
+          "stock": "0x39436808",
+          "candidate": "0x39435808"
+        }
+      ]
+    },
+    "dp_fisa_rx_fst_update_work": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        2852
+      ],
+      "candidate_sizes": [
+        2852
+      ],
+      "first_changed_words": [
+        {
+          "offset": 1184,
+          "stock": "0x940009af",
+          "candidate": "0x940009a0"
+        },
+        {
+          "offset": 2200,
+          "stock": "0x39436d08",
+          "candidate": "0x39436108"
+        },
+        {
+          "offset": 2288,
+          "stock": "0x9400089b",
+          "candidate": "0x9400088c"
+        },
+        {
+          "offset": 2532,
+          "stock": "0x940009b0",
+          "candidate": "0x940009a1"
+        },
+        {
+          "offset": 2544,
+          "stock": "0x940009e6",
+          "candidate": "0x940009d7"
+        }
+      ]
+    },
+    "dp_htt_h2t_send_complete_free_netbuf": {
+      "category": "duplicate",
+      "stock_sizes": [
+        36,
+        36
+      ],
+      "candidate_sizes": [
+        36,
+        36
+      ]
+    },
+    "dp_mon_invalid_peer_update_pdev_stats": {
+      "category": "duplicate",
+      "stock_sizes": [
+        4,
+        4
+      ],
+      "candidate_sizes": [
+        4,
+        4
+      ]
+    },
+    "dp_mon_pdev_params_rssi_dbm_conv": {
+      "category": "duplicate",
+      "stock_sizes": [
+        8,
+        8
+      ],
+      "candidate_sizes": [
+        8,
+        8
+      ]
+    },
+    "dp_mon_peer_attach": {
+      "category": "duplicate",
+      "stock_sizes": [
+        8,
+        8
+      ],
+      "candidate_sizes": [
+        8,
+        8
+      ]
+    },
+    "dp_mon_peer_get_stats": {
+      "category": "duplicate",
+      "stock_sizes": [
+        4,
+        4
+      ],
+      "candidate_sizes": [
+        4,
+        4
+      ]
+    },
+    "dp_mon_peer_get_stats_param": {
+      "category": "duplicate",
+      "stock_sizes": [
+        8,
+        8
+      ],
+      "candidate_sizes": [
+        8,
+        8
+      ]
+    },
+    "dp_mon_peer_reset_stats": {
+      "category": "duplicate",
+      "stock_sizes": [
+        4,
+        4
+      ],
+      "candidate_sizes": [
+        4,
+        4
+      ]
+    },
+    "dp_peer_get_ref_by_id": {
+      "category": "duplicate",
+      "stock_sizes": [
+        388,
+        372,
+        376
+      ],
+      "candidate_sizes": [
+        372,
+        376,
+        388
+      ]
+    },
+    "dp_peer_update_state": {
+      "category": "duplicate",
+      "stock_sizes": [
+        420,
+        364
+      ],
+      "candidate_sizes": [
+        420,
+        364
+      ]
+    },
+    "dp_pld_request_bus_bandwidth": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        5804
+      ],
+      "candidate_sizes": [
+        5804
+      ],
+      "first_changed_words": [
+        {
+          "offset": 868,
+          "stock": "0xb940e6d6",
+          "candidate": "0xb940e2d6"
+        },
+        {
+          "offset": 1076,
+          "stock": "0xb940eac8",
+          "candidate": "0xb940e6c8"
+        },
+        {
+          "offset": 1164,
+          "stock": "0xb940eaca",
+          "candidate": "0xb940e6ca"
+        },
+        {
+          "offset": 1376,
+          "stock": "0xb940eac8",
+          "candidate": "0xb940e6c8"
+        }
+      ]
+    },
+    "dp_print_fisa_rx_stats": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        844
+      ],
+      "candidate_sizes": [
+        844
+      ],
+      "first_changed_words": [
+        {
+          "offset": 76,
+          "stock": "0x39436808",
+          "candidate": "0x39435808"
+        },
+        {
+          "offset": 244,
+          "stock": "0x39436808",
+          "candidate": "0x39435808"
+        }
+      ]
+    },
+    "dp_print_tuple_to_str": {
+      "category": "duplicate",
+      "stock_sizes": [
+        228,
+        228,
+        228
+      ],
+      "candidate_sizes": [
+        228,
+        228,
+        228
+      ]
+    },
+    "dp_psoc_obj_create_notification": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1292
+      ],
+      "candidate_sizes": [
+        1292
+      ],
+      "first_changed_words": [
+        {
+          "offset": 488,
+          "stock": "0x39037a88",
+          "candidate": "0x39036e88"
+        },
+        {
+          "offset": 508,
+          "stock": "0x39037e88",
+          "candidate": "0x39037288"
+        },
+        {
+          "offset": 960,
+          "stock": "0xb900d688",
+          "candidate": "0xb900d288"
+        },
+        {
+          "offset": 1164,
+          "stock": "0x39037288",
+          "candidate": "0x39036688"
+        },
+        {
+          "offset": 1188,
+          "stock": "0x3903b288",
+          "candidate": "0x3903a288"
+        },
+        {
+          "offset": 1204,
+          "stock": "0xb900e688",
+          "candidate": "0xb900e288"
+        },
+        {
+          "offset": 1220,
+          "stock": "0xb900ea88",
+          "candidate": "0xb900e688"
+        }
+      ]
+    },
+    "dp_rx_fisa_config": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        252
+      ],
+      "candidate_sizes": [
+        252
+      ],
+      "first_changed_words": [
+        {
+          "offset": 44,
+          "stock": "0x39576c08",
+          "candidate": "0x39576808"
+        }
+      ]
+    },
+    "dp_rx_fisa_flush_by_vdev_id": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        640
+      ],
+      "candidate_sizes": [
+        640
+      ],
+      "first_changed_words": [
+        {
+          "offset": 64,
+          "stock": "0x97fff8b8",
+          "candidate": "0x97fff8c7"
+        }
+      ]
+    },
+    "dp_rx_fisa_flush_flow": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1040
+      ],
+      "candidate_sizes": [
+        1040
+      ],
+      "first_changed_words": [
+        {
+          "offset": 692,
+          "stock": "0x97fff920",
+          "candidate": "0x97fff92f"
+        },
+        {
+          "offset": 736,
+          "stock": "0x97fff915",
+          "candidate": "0x97fff924"
+        },
+        {
+          "offset": 836,
+          "stock": "0x97fff8fc",
+          "candidate": "0x97fff90b"
+        }
+      ]
+    },
+    "dp_rx_flush_packet_cbk": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        320
+      ],
+      "candidate_sizes": [
+        320
+      ],
+      "first_changed_words": [
+        {
+          "offset": 76,
+          "stock": "0x39436ac8",
+          "candidate": "0x39435ac8"
+        }
+      ]
+    },
+    "dp_rx_fst_attach": {
+      "category": "size",
+      "stock_sizes": [
+        944
+      ],
+      "candidate_sizes": [
+        952
+      ]
+    },
+    "dp_rx_fst_target_config": {
+      "category": "size",
+      "stock_sizes": [
+        808
+      ],
+      "candidate_sizes": [
+        812
+      ]
+    },
+    "dp_rx_ol_init": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1152
+      ],
+      "candidate_sizes": [
+        1152
+      ],
+      "first_changed_words": [
+        {
+          "offset": 892,
+          "stock": "0x39436668",
+          "candidate": "0x39435668"
+        },
+        {
+          "offset": 920,
+          "stock": "0x39436268",
+          "candidate": "0x39435268"
+        }
+      ]
+    },
+    "dp_rx_set_reo_ctx_mapping_lock_required": {
+      "category": "duplicate",
+      "stock_sizes": [
+        328,
+        328
+      ],
+      "candidate_sizes": [
+        328,
+        328
+      ]
+    },
+    "dp_set_fisa_dynamic_aggr_size_support": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        44
+      ],
+      "candidate_sizes": [
+        44
+      ],
+      "first_changed_words": [
+        {
+          "offset": 24,
+          "stock": "0x39176c13",
+          "candidate": "0x39176813"
+        }
+      ]
+    },
+    "dp_start_xmit": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        3036
+      ],
+      "candidate_sizes": [
+        3036
+      ],
+      "first_changed_words": [
+        {
+          "offset": 432,
+          "stock": "0xb940d6f5",
+          "candidate": "0xb940d2f5"
+        }
+      ]
+    },
+    "dp_tx_dump_tx_desc": {
+      "category": "duplicate",
+      "stock_sizes": [
+        392,
+        392
+      ],
+      "candidate_sizes": [
+        392,
+        392
+      ]
+    },
+    "dp_tx_hw_enqueue_be": {
+      "category": "size",
+      "stock_sizes": [
+        1520
+      ],
+      "candidate_sizes": [
+        1532
+      ]
+    },
+    "dp_txrx_peer_get_ref_by_id": {
+      "category": "duplicate",
+      "stock_sizes": [
+        408,
+        412
+      ],
+      "candidate_sizes": [
+        412,
+        408
+      ]
+    },
+    "dp_vdev_get_ref_by_id": {
+      "category": "duplicate",
+      "stock_sizes": [
+        364,
+        364,
+        368,
+        360,
+        360,
+        364
+      ],
+      "candidate_sizes": [
+        368,
+        364,
+        364,
+        364,
+        360,
+        360
+      ]
+    },
+    "drv_cmd_country": {
+      "category": "size",
+      "stock_sizes": [
+        332
+      ],
+      "candidate_sizes": [
+        224
+      ]
+    },
+    "hal_read32_mb": {
+      "category": "duplicate",
+      "stock_sizes": [
+        496,
+        552,
+        552
+      ],
+      "candidate_sizes": [
+        552,
+        496,
+        552
+      ]
+    },
+    "hal_reo_qdesc_setup_be": {
+      "category": "size",
+      "stock_sizes": [
+        448
+      ],
+      "candidate_sizes": [
+        476
+      ]
+    },
+    "hal_rx_flow_cmem_update_reo_dst_ind": {
+      "category": "duplicate",
+      "stock_sizes": [
+        656,
+        72
+      ],
+      "candidate_sizes": [
+        656,
+        72
+      ]
+    },
+    "hal_rx_msdu_list_get": {
+      "category": "duplicate",
+      "stock_sizes": [
+        824,
+        824
+      ],
+      "candidate_sizes": [
+        824,
+        824
+      ]
+    },
+    "hal_srng_access_start": {
+      "category": "duplicate",
+      "stock_sizes": [
+        292,
+        292,
+        308,
+        308,
+        308,
+        292,
+        292
+      ],
+      "candidate_sizes": [
+        292,
+        308,
+        308,
+        292,
+        308,
+        292,
+        292
+      ]
+    },
+    "hal_write32_mb": {
+      "category": "duplicate",
+      "stock_sizes": [
+        528,
+        564,
+        564
+      ],
+      "candidate_sizes": [
+        564,
+        528,
+        564
+      ]
+    },
+    "hdd_add_wowl_ptrn": {
+      "category": "size",
+      "stock_sizes": [
+        1444
+      ],
+      "candidate_sizes": [
+        1476
+      ]
+    },
+    "hdd_add_wowl_ptrn_debugfs": {
+      "category": "size",
+      "stock_sizes": [
+        776
+      ],
+      "candidate_sizes": [
+        772
+      ]
+    },
+    "hdd_chan_change_notify_work_handler": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1320
+      ],
+      "candidate_sizes": [
+        1320
+      ],
+      "first_changed_words": [
+        {
+          "offset": 696,
+          "stock": "0x940030cf",
+          "candidate": "0x940030db"
+        },
+        {
+          "offset": 812,
+          "stock": "0x940030b2",
+          "candidate": "0x940030be"
+        }
+      ]
+    },
+    "hdd_config_set_tx_chain_mask_per_band": {
+      "category": "missing",
+      "stock_sizes": [],
+      "candidate_sizes": [
+        524
+      ]
+    },
+    "hdd_config_tx_rx_nss_per_band": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        512
+      ],
+      "candidate_sizes": [
+        512
+      ],
+      "first_changed_words": [
+        {
+          "offset": 472,
+          "stock": "0x94000128",
+          "candidate": "0x940001ac"
+        }
+      ]
+    },
+    "hdd_config_vdev_chains_per_band": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        780
+      ],
+      "candidate_sizes": [
+        780
+      ],
+      "first_changed_words": [
+        {
+          "offset": 768,
+          "stock": "0x940000fa",
+          "candidate": "0x9400017e"
+        }
+      ]
+    },
+    "hdd_del_wowl_ptrn": {
+      "category": "size",
+      "stock_sizes": [
+        420
+      ],
+      "candidate_sizes": [
+        424
+      ]
+    },
+    "hdd_del_wowl_ptrn_debugfs": {
+      "category": "size",
+      "stock_sizes": [
+        308
+      ],
+      "candidate_sizes": [
+        304
+      ]
+    },
+    "hdd_free_user_wowl_ptrns": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        308
+      ],
+      "candidate_sizes": [
+        308
+      ],
+      "first_changed_words": [
+        {
+          "offset": 40,
+          "stock": "0xf104029f",
+          "candidate": "0xf102c29f"
+        },
+        {
+          "offset": 80,
+          "stock": "0xf104029f",
+          "candidate": "0xf102c29f"
+        },
+        {
+          "offset": 92,
+          "stock": "0xf94082a0",
+          "candidate": "0xf9405aa0"
+        },
+        {
+          "offset": 104,
+          "stock": "0xf90082bf",
+          "candidate": "0xf9005abf"
+        },
+        {
+          "offset": 124,
+          "stock": "0xf104029f",
+          "candidate": "0xf102c29f"
+        },
+        {
+          "offset": 136,
+          "stock": "0xf94102a0",
+          "candidate": "0xf940b2a0"
+        },
+        {
+          "offset": 148,
+          "stock": "0xf90102bf",
+          "candidate": "0xf900b2bf"
+        },
+        {
+          "offset": 168,
+          "stock": "0xf104029f",
+          "candidate": "0xf102c29f"
+        }
+      ]
+    },
+    "hdd_hostapd_sap_event_cb": {
+      "category": "size",
+      "stock_sizes": [
+        6028
+      ],
+      "candidate_sizes": [
+        6076
+      ]
+    },
+    "hdd_set_channel_width": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        904
+      ],
+      "candidate_sizes": [
+        904
+      ],
+      "first_changed_words": [
+        {
+          "offset": 32,
+          "stock": "0xd11103ff",
+          "candidate": "0xd111c3ff"
+        },
+        {
+          "offset": 52,
+          "stock": "0x910023e0",
+          "candidate": "0x910043e0"
+        },
+        {
+          "offset": 60,
+          "stock": "0x52808502",
+          "candidate": "0x52808a02"
+        },
+        {
+          "offset": 88,
+          "stock": "0x390013ff",
+          "candidate": "0x390033ff"
+        },
+        {
+          "offset": 120,
+          "stock": "0x910013e1",
+          "candidate": "0x910033e1"
+        },
+        {
+          "offset": 128,
+          "stock": "0x394013e8",
+          "candidate": "0x394033e8"
+        },
+        {
+          "offset": 200,
+          "stock": "0x910023fb",
+          "candidate": "0x910043fb"
+        },
+        {
+          "offset": 236,
+          "stock": "0x910023e0",
+          "candidate": "0x910043e0"
+        }
+      ]
+    },
+    "hdd_set_ul_mu_config": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        880
+      ],
+      "candidate_sizes": [
+        880
+      ],
+      "first_changed_words": [
+        {
+          "offset": 32,
+          "stock": "0xd11143ff",
+          "candidate": "0xd11203ff"
+        },
+        {
+          "offset": 72,
+          "stock": "0xa9017fff",
+          "candidate": "0xa901ffff"
+        },
+        {
+          "offset": 80,
+          "stock": "0xa9007fff",
+          "candidate": "0xa900ffff"
+        },
+        {
+          "offset": 156,
+          "stock": "0x911143ff",
+          "candidate": "0x911203ff"
+        },
+        {
+          "offset": 196,
+          "stock": "0x910083e0",
+          "candidate": "0x9100a3e0"
+        },
+        {
+          "offset": 204,
+          "stock": "0x52808502",
+          "candidate": "0x52808a02"
+        },
+        {
+          "offset": 244,
+          "stock": "0x910003e8",
+          "candidate": "0x910023e8"
+        },
+        {
+          "offset": 296,
+          "stock": "0x910083e0",
+          "candidate": "0x9100a3e0"
+        }
+      ]
+    },
+    "hdd_softap_deauth_current_sta": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        856
+      ],
+      "candidate_sizes": [
+        856
+      ],
+      "first_changed_words": [
+        {
+          "offset": 156,
+          "stock": "0x94003e73",
+          "candidate": "0x94003ef7"
+        },
+        {
+          "offset": 272,
+          "stock": "0x94003e56",
+          "candidate": "0x94003eda"
+        },
+        {
+          "offset": 604,
+          "stock": "0x94003e03",
+          "candidate": "0x94003e87"
+        }
+      ]
+    },
+    "hdd_sysfs_set_vdev": {
+      "category": "duplicate",
+      "stock_sizes": [
+        156,
+        156
+      ],
+      "candidate_sizes": [
+        156,
+        156
+      ]
+    },
+    "hdd_update_mac_config": {
+      "category": "size",
+      "stock_sizes": [
+        1580
+      ],
+      "candidate_sizes": [
+        1420
+      ]
+    },
+    "hdd_wmm_addts": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1420
+      ],
+      "candidate_sizes": [
+        1420
+      ],
+      "first_changed_words": [
+        {
+          "offset": 260,
+          "stock": "0x52816462",
+          "candidate": "0x52816642"
+        },
+        {
+          "offset": 1188,
+          "stock": "0x97fffb84",
+          "candidate": "0x97fffb7e"
+        },
+        {
+          "offset": 1276,
+          "stock": "0x97fffb6e",
+          "candidate": "0x97fffb68"
+        },
+        {
+          "offset": 1332,
+          "stock": "0x97fffb60",
+          "candidate": "0x97fffb5a"
+        },
+        {
+          "offset": 1388,
+          "stock": "0x97fffb52",
+          "candidate": "0x97fffb4c"
+        }
+      ]
+    },
+    "hdd_wmm_delts": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        752
+      ],
+      "candidate_sizes": [
+        752
+      ],
+      "first_changed_words": [
+        {
+          "offset": 736,
+          "stock": "0x97fff82c",
+          "candidate": "0x97fff826"
+        }
+      ]
+    },
+    "hdd_wmm_select_queue": {
+      "category": "size",
+      "stock_sizes": [
+        1504
+      ],
+      "candidate_sizes": [
+        1528
+      ]
+    },
+    "hdd_wmm_sme_callback": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        2448
+      ],
+      "candidate_sizes": [
+        2448
+      ],
+      "first_changed_words": [
+        {
+          "offset": 2236,
+          "stock": "0x97fff91a",
+          "candidate": "0x97fff914"
+        }
+      ]
+    },
+    "hif_check_and_apply_irq_affinity": {
+      "category": "size",
+      "stock_sizes": [
+        492
+      ],
+      "candidate_sizes": [
+        516
+      ]
+    },
+    "hif_print_ce": {
+      "category": "size",
+      "stock_sizes": [
+        604
+      ],
+      "candidate_sizes": [
+        552
+      ]
+    },
+    "lim_check_and_announce_join_success": {
+      "category": "size",
+      "stock_sizes": [
+        1028
+      ],
+      "candidate_sizes": [
+        984
+      ]
+    },
+    "local_bh_enable": {
+      "category": "duplicate",
+      "stock_sizes": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "candidate_sizes": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    "mlo_update_connected_links": {
+      "category": "duplicate",
+      "stock_sizes": [
+        152,
+        152
+      ],
+      "candidate_sizes": [
+        152,
+        152
+      ]
+    },
+    "ol_target_failure": {
+      "category": "duplicate",
+      "stock_sizes": [
+        4,
+        4
+      ],
+      "candidate_sizes": [
+        4,
+        4
+      ]
+    },
+    "osif_disconnect_handler": {
+      "category": "size",
+      "stock_sizes": [
+        912
+      ],
+      "candidate_sizes": [
+        916
+      ]
+    },
+    "pld_pcie_uevent": {
+      "category": "size",
+      "stock_sizes": [
+        180
+      ],
+      "candidate_sizes": [
+        188
+      ]
+    },
+    "qdf_is_macaddr_equal": {
+      "category": "duplicate",
+      "stock_sizes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "candidate_sizes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "qdf_is_macaddr_zero": {
+      "category": "duplicate",
+      "stock_sizes": [
+        88,
+        88
+      ],
+      "candidate_sizes": [
+        88,
+        88
+      ]
+    },
+    "qdf_nbuf_map_nbytes_single": {
+      "category": "duplicate",
+      "stock_sizes": [
+        332,
+        320
+      ],
+      "candidate_sizes": [
+        332,
+        320
+      ]
+    },
+    "qdf_nbuf_reset": {
+      "category": "duplicate",
+      "stock_sizes": [
+        188,
+        200
+      ],
+      "candidate_sizes": [
+        188,
+        200
+      ]
+    },
+    "qdf_nbuf_set_pktlen": {
+      "category": "duplicate",
+      "stock_sizes": [
+        180,
+        180
+      ],
+      "candidate_sizes": [
+        180,
+        180
+      ]
+    },
+    "qdf_nbuf_unmap_nbytes_single": {
+      "category": "duplicate",
+      "stock_sizes": [
+        172,
+        160
+      ],
+      "candidate_sizes": [
+        172,
+        160
+      ]
+    },
+    "qdf_spin_lock_bh": {
+      "category": "duplicate",
+      "stock_sizes": [
+        112,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "candidate_sizes": [
+        96,
+        96,
+        96,
+        96,
+        112,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    "qdf_spin_unlock_bh": {
+      "category": "duplicate",
+      "stock_sizes": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "candidate_sizes": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ]
+    },
+    "qdf_timer_mod": {
+      "category": "duplicate",
+      "stock_sizes": [
+        68,
+        88,
+        60
+      ],
+      "candidate_sizes": [
+        60,
+        88,
+        68
+      ]
+    },
+    "readl": {
+      "category": "duplicate",
+      "stock_sizes": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "candidate_sizes": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ]
+    },
+    "reg_skip_invalid_chan_freq": {
+      "category": "size",
+      "stock_sizes": [
+        1252
+      ],
+      "candidate_sizes": [
+        1280
+      ]
+    },
+    "target_if_dbr_fill_ring": {
+      "category": "size",
+      "stock_sizes": [
+        412
+      ],
+      "candidate_sizes": [
+        892
+      ]
+    },
+    "target_if_dbr_mem_put": {
+      "category": "missing",
+      "stock_sizes": [],
+      "candidate_sizes": [
+        364
+      ]
+    },
+    "target_if_dbr_set_event_handler_ctx": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        184
+      ],
+      "candidate_sizes": [
+        184
+      ],
+      "first_changed_words": [
+        {
+          "offset": 96,
+          "stock": "0xb9001813",
+          "candidate": "0xb9004013"
+        }
+      ]
+    },
+    "target_if_deinit_dbr_ring": {
+      "category": "size",
+      "stock_sizes": [
+        772
+      ],
+      "candidate_sizes": [
+        788
+      ]
+    },
+    "target_if_direct_buf_rx_psoc_create_handler": {
+      "category": "size",
+      "stock_sizes": [
+        256
+      ],
+      "candidate_sizes": [
+        396
+      ]
+    },
+    "target_if_direct_buf_rx_psoc_destroy_handler": {
+      "category": "size",
+      "stock_sizes": [
+        188
+      ],
+      "candidate_sizes": [
+        396
+      ]
+    },
+    "target_if_direct_buf_rx_register_events": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        256
+      ],
+      "candidate_sizes": [
+        256
+      ],
+      "first_changed_words": [
+        {
+          "offset": 64,
+          "stock": "0xb9401803",
+          "candidate": "0xb9404003"
+        },
+        {
+          "offset": 92,
+          "stock": "0xb9401a64",
+          "candidate": "0xb9404264"
+        }
+      ]
+    },
+    "target_if_direct_buf_rx_rsp_event_handler": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1440
+      ],
+      "candidate_sizes": [
+        1440
+      ],
+      "first_changed_words": [
+        {
+          "offset": 1104,
+          "stock": "0x940001bd",
+          "candidate": "0x94000290"
+        }
+      ]
+    },
+    "ucfg_dp_fim_update_metadata": {
+      "category": "size",
+      "stock_sizes": [
+        236
+      ],
+      "candidate_sizes": [
+        200
+      ]
+    },
+    "ucfg_dp_fisa_route_to_latency_sensitive_reo": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        320
+      ],
+      "candidate_sizes": [
+        320
+      ],
+      "first_changed_words": [
+        {
+          "offset": 136,
+          "stock": "0x39436929",
+          "candidate": "0x39435929"
+        }
+      ]
+    },
+    "ucfg_dp_is_ndp_bw_flow_ctrl_enabled": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        80
+      ],
+      "candidate_sizes": [
+        80
+      ],
+      "first_changed_words": [
+        {
+          "offset": 24,
+          "stock": "0x3943b008",
+          "candidate": "0x3943a008"
+        }
+      ]
+    },
+    "ucfg_dp_prealloc_init": {
+      "category": "size",
+      "stock_sizes": [
+        212
+      ],
+      "candidate_sizes": [
+        28
+      ]
+    },
+    "ucfg_dp_softap_register_txrx_ops": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        696
+      ],
+      "candidate_sizes": [
+        696
+      ],
+      "first_changed_words": [
+        {
+          "offset": 240,
+          "stock": "0x39436908",
+          "candidate": "0x39435908"
+        }
+      ]
+    },
+    "ucfg_dp_sta_register_txrx_ops": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        788
+      ],
+      "candidate_sizes": [
+        788
+      ],
+      "first_changed_words": [
+        {
+          "offset": 284,
+          "stock": "0x39436908",
+          "candidate": "0x39435908"
+        }
+      ]
+    },
+    "ucfg_dp_tdlsta_register_txrx_ops": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        780
+      ],
+      "candidate_sizes": [
+        780
+      ],
+      "first_changed_words": [
+        {
+          "offset": 284,
+          "stock": "0x39436908",
+          "candidate": "0x39435908"
+        }
+      ]
+    },
+    "ucfg_dp_update_config": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        632
+      ],
+      "candidate_sizes": [
+        632
+      ],
+      "first_changed_words": [
+        {
+          "offset": 128,
+          "stock": "0x390362c8",
+          "candidate": "0x390352c8"
+        },
+        {
+          "offset": 268,
+          "stock": "0x390366c8",
+          "candidate": "0x390356c8"
+        },
+        {
+          "offset": 280,
+          "stock": "0x394366c9",
+          "candidate": "0x394356c9"
+        },
+        {
+          "offset": 312,
+          "stock": "0x390376ca",
+          "candidate": "0x39036aca"
+        }
+      ]
+    },
+    "update_mac_from_string": {
+      "category": "missing",
+      "stock_sizes": [],
+      "candidate_sizes": [
+        360
+      ]
+    },
+    "util_scan_copy_cache_entry": {
+      "category": "duplicate",
+      "stock_sizes": [
+        1956,
+        1956
+      ],
+      "candidate_sizes": [
+        1956,
+        1956
+      ]
+    },
+    "util_scan_free_cache_entry": {
+      "category": "duplicate",
+      "stock_sizes": [
+        72,
+        72,
+        72,
+        68
+      ],
+      "candidate_sizes": [
+        68,
+        72,
+        72,
+        72
+      ]
+    },
+    "wlan_cfg80211_nla_parse_nested": {
+      "category": "duplicate",
+      "stock_sizes": [
+        80,
+        92,
+        92
+      ],
+      "candidate_sizes": [
+        80,
+        92,
+        92
+      ]
+    },
+    "wlan_cm_is_eht_allowed_for_current_security": {
+      "category": "size",
+      "stock_sizes": [
+        792
+      ],
+      "candidate_sizes": [
+        688
+      ]
+    },
+    "wlan_dp_lb_compute_stats_average": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1400
+      ],
+      "candidate_sizes": [
+        1400
+      ],
+      "first_changed_words": [
+        {
+          "offset": 60,
+          "stock": "0x39437b08",
+          "candidate": "0x39436f08"
+        }
+      ]
+    },
+    "wlan_dp_lb_handler": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1980
+      ],
+      "candidate_sizes": [
+        1980
+      ],
+      "first_changed_words": [
+        {
+          "offset": 736,
+          "stock": "0x39437e68",
+          "candidate": "0x39437268"
+        },
+        {
+          "offset": 768,
+          "stock": "0x39436a68",
+          "candidate": "0x39435a68"
+        },
+        {
+          "offset": 1304,
+          "stock": "0x39436a68",
+          "candidate": "0x39435a68"
+        }
+      ]
+    },
+    "wlan_dp_load_balancer_deinit": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        52
+      ],
+      "candidate_sizes": [
+        52
+      ],
+      "first_changed_words": [
+        {
+          "offset": 20,
+          "stock": "0x39437808",
+          "candidate": "0x39436c08"
+        }
+      ]
+    },
+    "wlan_dp_load_balancer_init": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        312
+      ],
+      "candidate_sizes": [
+        312
+      ],
+      "first_changed_words": [
+        {
+          "offset": 36,
+          "stock": "0x39437808",
+          "candidate": "0x39436c08"
+        }
+      ]
+    },
+    "wlan_dp_rx_aggr_dis_req": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        176
+      ],
+      "candidate_sizes": [
+        176
+      ],
+      "first_changed_words": [
+        {
+          "offset": 64,
+          "stock": "0x39437508",
+          "candidate": "0x39436908"
+        }
+      ]
+    },
+    "wlan_dp_stc_attach": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        868
+      ],
+      "candidate_sizes": [
+        868
+      ],
+      "first_changed_words": [
+        {
+          "offset": 28,
+          "stock": "0x39438008",
+          "candidate": "0x39437408"
+        },
+        {
+          "offset": 36,
+          "stock": "0x36000b08",
+          "candidate": "0x36000c88"
+        },
+        {
+          "offset": 88,
+          "stock": "0xb4000aa0",
+          "candidate": "0xb4000c20"
+        },
+        {
+          "offset": 116,
+          "stock": "0xb4000ae0",
+          "candidate": "0xb4000c60"
+        },
+        {
+          "offset": 192,
+          "stock": "0xb40009a0",
+          "candidate": "0xb4000b20"
+        },
+        {
+          "offset": 224,
+          "stock": "0xb40009c0",
+          "candidate": "0xb4000b40"
+        },
+        {
+          "offset": 228,
+          "stock": "0xaa0003f9",
+          "candidate": "0xaa0003f8"
+        },
+        {
+          "offset": 252,
+          "stock": "0xb4000a00",
+          "candidate": "0xb4000b80"
+        }
+      ]
+    },
+    "wlan_dp_stc_cfg_init": {
+      "category": "size",
+      "stock_sizes": [
+        80
+      ],
+      "candidate_sizes": [
+        92
+      ]
+    },
+    "wlan_dp_stc_detach": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        280
+      ],
+      "candidate_sizes": [
+        280
+      ],
+      "first_changed_words": [
+        {
+          "offset": 68,
+          "stock": "0x91028280",
+          "candidate": "0x91004280"
+        },
+        {
+          "offset": 80,
+          "stock": "0x00000000",
+          "candidate": "0xaa1603e1"
+        },
+        {
+          "offset": 84,
+          "stock": "0x91004280",
+          "candidate": "0x52816462"
+        },
+        {
+          "offset": 88,
+          "stock": "0xaa1603e1",
+          "candidate": "0x00000000"
+        },
+        {
+          "offset": 92,
+          "stock": "0x52816382",
+          "candidate": "0x91028280"
+        }
+      ]
+    },
+    "wlan_dp_stc_flow_monitor_work_handler": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        6016
+      ],
+      "candidate_sizes": [
+        6016
+      ],
+      "first_changed_words": [
+        {
+          "offset": 2040,
+          "stock": "0x94000669",
+          "candidate": "0x940004fd"
+        },
+        {
+          "offset": 2364,
+          "stock": "0x94000618",
+          "candidate": "0x940004ac"
+        },
+        {
+          "offset": 2736,
+          "stock": "0x940005bb",
+          "candidate": "0x9400044f"
+        },
+        {
+          "offset": 3276,
+          "stock": "0x94000534",
+          "candidate": "0x940003c8"
+        },
+        {
+          "offset": 3320,
+          "stock": "0x940005bc",
+          "candidate": "0x94000450"
+        },
+        {
+          "offset": 3692,
+          "stock": "0x940005d8",
+          "candidate": "0x9400046c"
+        },
+        {
+          "offset": 4180,
+          "stock": "0x9400055e",
+          "candidate": "0x940003f2"
+        },
+        {
+          "offset": 4572,
+          "stock": "0x94000483",
+          "candidate": "0x94000317"
+        }
+      ]
+    },
+    "wlan_dp_stc_flow_sampling_timer": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        2208
+      ],
+      "candidate_sizes": [
+        2208
+      ],
+      "first_changed_words": [
+        {
+          "offset": 392,
+          "stock": "0x940003bf",
+          "candidate": "0x94000828"
+        },
+        {
+          "offset": 424,
+          "stock": "0x940003a3",
+          "candidate": "0x9400080c"
+        },
+        {
+          "offset": 1888,
+          "stock": "0x94000249",
+          "candidate": "0x940006b2"
+        },
+        {
+          "offset": 1924,
+          "stock": "0x9400022c",
+          "candidate": "0x94000695"
+        }
+      ]
+    },
+    "wlan_dp_stc_remove_sampling_table_entry": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        588
+      ],
+      "candidate_sizes": [
+        588
+      ],
+      "first_changed_words": [
+        {
+          "offset": 408,
+          "stock": "0x97fff383",
+          "candidate": "0x97fff2c3"
+        }
+      ]
+    },
+    "wlan_hdd_add_key_vdev": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1516
+      ],
+      "candidate_sizes": [
+        1516
+      ],
+      "first_changed_words": [
+        {
+          "offset": 656,
+          "stock": "0x97ffa2d7",
+          "candidate": "0x97ffa253"
+        },
+        {
+          "offset": 988,
+          "stock": "0x97ffa2a0",
+          "candidate": "0x97ffa21c"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_concurrent_session_policy": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        636
+      ],
+      "candidate_sizes": [
+        636
+      ],
+      "first_changed_words": [
+        {
+          "offset": 472,
+          "stock": "0x94005c05",
+          "candidate": "0x94005c89"
+        },
+        {
+          "offset": 492,
+          "stock": "0x94005c23",
+          "candidate": "0x94005ca7"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_get_preferred_freq_list": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1368
+      ],
+      "candidate_sizes": [
+        1368
+      ],
+      "first_changed_words": [
+        {
+          "offset": 464,
+          "stock": "0x528942e2",
+          "candidate": "0x528960e2"
+        },
+        {
+          "offset": 692,
+          "stock": "0x528946e2",
+          "candidate": "0x528964e2"
+        },
+        {
+          "offset": 724,
+          "stock": "0x9400618d",
+          "candidate": "0x94006211"
+        },
+        {
+          "offset": 1300,
+          "stock": "0x9400616d",
+          "candidate": "0x940061f1"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_get_usable_channel": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        780
+      ],
+      "candidate_sizes": [
+        780
+      ],
+      "first_changed_words": [
+        {
+          "offset": 204,
+          "stock": "0x528b1ee2",
+          "candidate": "0x528b63a2"
+        },
+        {
+          "offset": 340,
+          "stock": "0x9400530b",
+          "candidate": "0x9400538f"
+        },
+        {
+          "offset": 732,
+          "stock": "0x940052be",
+          "candidate": "0x94005342"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_offloaded_packets": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        552
+      ],
+      "candidate_sizes": [
+        552
+      ],
+      "first_changed_words": [
+        {
+          "offset": 468,
+          "stock": "0x94005fe6",
+          "candidate": "0x9400606a"
+        },
+        {
+          "offset": 500,
+          "stock": "0x940060e1",
+          "candidate": "0x94006165"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_p2p_chan_usage_req": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        744
+      ],
+      "candidate_sizes": [
+        744
+      ],
+      "first_changed_words": [
+        {
+          "offset": 356,
+          "stock": "0x9400385f",
+          "candidate": "0x940038e3"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_action_oui": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1156
+      ],
+      "candidate_sizes": [
+        1156
+      ],
+      "first_changed_words": [
+        {
+          "offset": 912,
+          "stock": "0x94004c33",
+          "candidate": "0x94004cb7"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_ext_roam_params": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1380
+      ],
+      "candidate_sizes": [
+        1380
+      ],
+      "first_changed_words": [
+        {
+          "offset": 224,
+          "stock": "0x5283e4c2",
+          "candidate": "0x5283ee02"
+        },
+        {
+          "offset": 252,
+          "stock": "0x5283e542",
+          "candidate": "0x5283ee82"
+        },
+        {
+          "offset": 1020,
+          "stock": "0x94005e36",
+          "candidate": "0x94005eba"
+        },
+        {
+          "offset": 1064,
+          "stock": "0x94005c87",
+          "candidate": "0x94005d0b"
+        },
+        {
+          "offset": 1104,
+          "stock": "0x940061c1",
+          "candidate": "0x94006245"
+        },
+        {
+          "offset": 1136,
+          "stock": "0x94005bbd",
+          "candidate": "0x94005c41"
+        },
+        {
+          "offset": 1164,
+          "stock": "0x94005d31",
+          "candidate": "0x94005db5"
+        },
+        {
+          "offset": 1260,
+          "stock": "0x9400621f",
+          "candidate": "0x940062a3"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_roam_policy": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        792
+      ],
+      "candidate_sizes": [
+        792
+      ],
+      "first_changed_words": [
+        {
+          "offset": 660,
+          "stock": "0x940055f1",
+          "candidate": "0x94005675"
+        },
+        {
+          "offset": 732,
+          "stock": "0x9400563a",
+          "candidate": "0x940056be"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_sap_suspend_resume": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        816
+      ],
+      "candidate_sizes": [
+        816
+      ],
+      "first_changed_words": [
+        {
+          "offset": 32,
+          "stock": "0xd11143ff",
+          "candidate": "0xd11203ff"
+        },
+        {
+          "offset": 76,
+          "stock": "0x910003e1",
+          "candidate": "0x910023e1"
+        },
+        {
+          "offset": 80,
+          "stock": "0xf90003ff",
+          "candidate": "0xf90007ff"
+        },
+        {
+          "offset": 100,
+          "stock": "0x910083e0",
+          "candidate": "0x9100a3e0"
+        },
+        {
+          "offset": 108,
+          "stock": "0x52808502",
+          "candidate": "0x52808a02"
+        },
+        {
+          "offset": 148,
+          "stock": "0xf90007e9",
+          "candidate": "0xf9000be9"
+        },
+        {
+          "offset": 152,
+          "stock": "0xa9017fe8",
+          "candidate": "0xa901ffe8"
+        },
+        {
+          "offset": 212,
+          "stock": "0x910083e0",
+          "candidate": "0x9100a3e0"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_wifi_test_config": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        176
+      ],
+      "candidate_sizes": [
+        176
+      ],
+      "first_changed_words": [
+        {
+          "offset": 96,
+          "stock": "0x940053f6",
+          "candidate": "0x9400547a"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_wifi_configuration_get": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        752
+      ],
+      "candidate_sizes": [
+        752
+      ],
+      "first_changed_words": [
+        {
+          "offset": 32,
+          "stock": "0xd11103ff",
+          "candidate": "0xd11183ff"
+        },
+        {
+          "offset": 76,
+          "stock": "0x910023e1",
+          "candidate": "0x910003e1"
+        },
+        {
+          "offset": 80,
+          "stock": "0xf90007ff",
+          "candidate": "0xf90003ff"
+        },
+        {
+          "offset": 100,
+          "stock": "0x910043e0",
+          "candidate": "0x910023e0"
+        },
+        {
+          "offset": 108,
+          "stock": "0x52808502",
+          "candidate": "0x52808a02"
+        },
+        {
+          "offset": 224,
+          "stock": "0x910043e0",
+          "candidate": "0x910023e0"
+        },
+        {
+          "offset": 228,
+          "stock": "0x52801081",
+          "candidate": "0x52801121"
+        },
+        {
+          "offset": 288,
+          "stock": "0xf9404fe8",
+          "candidate": "0xf9404be8"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_wifi_configuration_set": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        704
+      ],
+      "candidate_sizes": [
+        704
+      ],
+      "first_changed_words": [
+        {
+          "offset": 32,
+          "stock": "0xd11103ff",
+          "candidate": "0xd11183ff"
+        },
+        {
+          "offset": 76,
+          "stock": "0x910023e1",
+          "candidate": "0x910003e1"
+        },
+        {
+          "offset": 80,
+          "stock": "0xf90007ff",
+          "candidate": "0xf90003ff"
+        },
+        {
+          "offset": 100,
+          "stock": "0x910043e0",
+          "candidate": "0x910023e0"
+        },
+        {
+          "offset": 108,
+          "stock": "0x52808502",
+          "candidate": "0x52808a02"
+        },
+        {
+          "offset": 232,
+          "stock": "0x910043e0",
+          "candidate": "0x910023e0"
+        },
+        {
+          "offset": 236,
+          "stock": "0x52801081",
+          "candidate": "0x52801121"
+        },
+        {
+          "offset": 300,
+          "stock": "0xf94197e8",
+          "candidate": "0xf94193e8"
+        }
+      ]
+    },
+    "wlan_hdd_chan_info_cb": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        840
+      ],
+      "candidate_sizes": [
+        840
+      ],
+      "first_changed_words": [
+        {
+          "offset": 396,
+          "stock": "0x94003bb3",
+          "candidate": "0x94003c37"
+        },
+        {
+          "offset": 700,
+          "stock": "0x94003b67",
+          "candidate": "0x94003beb"
+        }
+      ]
+    },
+    "wlan_vdev_obj_lock": {
+      "category": "duplicate",
+      "stock_sizes": [
+        104,
+        104
+      ],
+      "candidate_sizes": [
+        104,
+        104
+      ]
+    },
+    "wlan_vdev_obj_unlock": {
+      "category": "duplicate",
+      "stock_sizes": [
+        60,
+        60
+      ],
+      "candidate_sizes": [
+        60,
+        60
+      ]
+    },
+    "wma_add_peer": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        1320
+      ],
+      "candidate_sizes": [
+        1320
+      ],
+      "first_changed_words": [
+        {
+          "offset": 572,
+          "stock": "0x94002295",
+          "candidate": "0x940022a7"
+        },
+        {
+          "offset": 852,
+          "stock": "0x9400226c",
+          "candidate": "0x9400227e"
+        }
+      ]
+    },
+    "wma_add_sta": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        5984
+      ],
+      "candidate_sizes": [
+        5984
+      ],
+      "first_changed_words": [
+        {
+          "offset": 1576,
+          "stock": "0x94000d11",
+          "candidate": "0x94000d23"
+        },
+        {
+          "offset": 4104,
+          "stock": "0x94000ad5",
+          "candidate": "0x94000ae7"
+        },
+        {
+          "offset": 5084,
+          "stock": "0x940009a4",
+          "candidate": "0x940009b6"
+        },
+        {
+          "offset": 5912,
+          "stock": "0x940008d5",
+          "candidate": "0x940008e7"
+        }
+      ]
+    },
+    "wma_print_wow_stats": {
+      "category": "size",
+      "stock_sizes": [
+        432
+      ],
+      "candidate_sizes": [
+        520
+      ]
+    },
+    "wma_update_iface_params": {
+      "category": "other_instruction_changes",
+      "stock_sizes": [
+        204
+      ],
+      "candidate_sizes": [
+        204
+      ],
+      "first_changed_words": [
+        {
+          "offset": 128,
+          "stock": "0x9400113c",
+          "candidate": "0x9400114e"
+        }
+      ]
+    },
+    "wma_validate_txrx_chain_mask": {
+      "category": "size",
+      "stock_sizes": [
+        508
+      ],
+      "candidate_sizes": [
+        580
+      ]
+    },
+    "wma_vdev_update_pause_bitmap": {
+      "category": "duplicate",
+      "stock_sizes": [
+        160,
+        164
+      ],
+      "candidate_sizes": [
+        164,
+        160
+      ]
+    },
+    "wma_wow_wakeup_host_event": {
+      "category": "size",
+      "stock_sizes": [
+        6472
+      ],
+      "candidate_sizes": [
+        6496
+      ]
+    },
+    "writel": {
+      "category": "duplicate",
+      "stock_sizes": [
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124
+      ],
+      "candidate_sizes": [
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124,
+        124
+      ]
+    }
+  }
+}

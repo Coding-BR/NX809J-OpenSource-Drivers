@@ -16,6 +16,42 @@ A [classificação das instruções](../validation/qcacld3-instruction-classes.j
 
 [Classificador de instruções](../tools/classify_qcacld_differences.py)
 
+## Configuração de endereço MAC
+
+A [emulação do caminho alternativo](../validation/qcacld3-vendor-limit-mac-fallback-arm64.json)
+executou as instruções ARM64 de `hdd_update_mac_config` e dos auxiliares locais
+selecionados nos dois módulos. Os 16 casos coincidiram em status, quantidade,
+42 bytes de endereços e sequência de serviços. Os casos incluem até oito
+endereços de entrada, com limite observado de sete, arquivos inválidos e falhas
+de alocação e de configuração.
+
+Firmware, memória, conversão hexadecimal e chamadas SME foram simulados.
+O contexto e os deslocamentos foram inferidos do binário. O teste não executa
+o kernel nem comprova funcionamento do rádio. A análise adicional pelo
+descompilador foi preservada localmente em
+`.build/qcacld3-stock-mac-rea-evidence.json`, SHA-256
+`29adffb1bc6283b7e448a02a87f37feec017e3ba585756a6293b909c66368dd7`.
+
+~~~sh
+python3 tools/test_qcacld3_mac_fallback_arm64.py \
+  --stock "$STOCK_QCA_KO" --candidate "$CANDIDATE_QCA_KO"
+~~~
+
+O teste requer Python, pyelftools e Unicorn. Para o arquivo específico da ZTE,
+use `tools/test_qcacld3_mac_arm64.py`. O tratamento de entradas incompletas
+difere deliberadamente no candidato, que limita a leitura dos octetos.
+
+Com os arquivos lidos do aparelho por ADB, a emulação também coincidiu nos
+dois caminhos. O arquivo ZTE resultou em sucesso e um endereço provisionado.
+O arquivo alternativo retornou status 4 e nenhum endereço em ambos. O
+[relatório](../validation/qcacld3-vendor-limit-device-mac-arm64.json) omite
+os endereços e o conteúdo dos arquivos. A leitura não instalou o candidato.
+
+~~~sh
+python3 tools/test_qcacld3_device_mac_arm64.py --adb "$ADB" \
+  --stock "$STOCK_QCA_KO" --candidate "$CANDIDATE_QCA_KO"
+~~~
+
 O executor reproduz a compilação de um objeto usando o comando Kbuild da candidata anterior. Os caminhos do kernel e da saída Kbuild registrados nesse comando precisam estar disponíveis. Use uma pasta de saída nova. O comando Kbuild deve vir da compilação local confiável.
 
 ~~~sh

@@ -1,0 +1,57 @@
+{
+  "scope": "Direct ARM64 B/BL references within executable sections. Indirect calls and data references are excluded.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "3c11e32a2ed770710889168d360bf5bfbf8594bccc30ca4294d2763cf5e4967f",
+  "missing_by_name": {
+    "lim_configure_ap_start_bss_session": [
+      {
+        "caller": "__lim_process_sme_start_bss_req",
+        "offset": 1444,
+        "caller_in_candidate": true
+      }
+    ],
+    "lim_get_rf_band": [
+      {
+        "caller": "__lim_process_sme_start_bss_req",
+        "offset": 2160,
+        "caller_in_candidate": true
+      }
+    ],
+    "lim_handle_pmfcomeback_timer": [
+      {
+        "caller": "lim_process_assoc_rsp_frame",
+        "offset": 2584,
+        "caller_in_candidate": true
+      }
+    ],
+    "lim_start_bss_update_add_ie_buffer": [
+      {
+        "caller": "__lim_process_sme_start_bss_req",
+        "offset": 540,
+        "caller_in_candidate": true
+      },
+      {
+        "caller": "__lim_process_sme_start_bss_req",
+        "offset": 568,
+        "caller_in_candidate": true
+      },
+      {
+        "caller": "__lim_process_sme_start_bss_req",
+        "offset": 596,
+        "caller_in_candidate": true
+      }
+    ],
+    "qdf_is_macaddr_zero": [
+      {
+        "caller": "lim_delete_sta_context",
+        "offset": 720,
+        "caller_in_candidate": true
+      },
+      {
+        "caller": "lim_send_assoc_ind_to_sme",
+        "offset": 5396,
+        "caller_in_candidate": true
+      }
+    ]
+  }
+}

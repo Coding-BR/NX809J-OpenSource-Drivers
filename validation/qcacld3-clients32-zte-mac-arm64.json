@@ -1,0 +1,219 @@
+{
+  "scope": "ARM64 hdd_update_mac_config with synthetic inputs and mocked services",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+  "limitations": [
+    "Only the selected function executes. MAC population and SME are mocked.",
+    "The standard firmware fallback is modeled as missing.",
+    "The stack starts zeroed. Short input may behave differently on a real kernel.",
+    "Context offsets are inferred from disassembly and shared by both test fixtures.",
+    "The sscanf mock rejects tokens longer than two bytes to avoid overflowing stock buffers.",
+    "No kernel, firmware or hardware is exercised."
+  ],
+  "cases": {
+    "disabled": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [],
+      "candidate_event_kinds": [],
+      "stock_frees_null": false
+    },
+    "missing": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "request"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "request"
+      ],
+      "stock_frees_null": false
+    },
+    "empty": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "release",
+        "request"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "release",
+        "request"
+      ],
+      "stock_frees_null": false
+    },
+    "valid": {
+      "status": [
+        0,
+        0
+      ],
+      "provisioned_count": [
+        1,
+        1
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "populate",
+        "custom",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "populate",
+        "custom",
+        "free",
+        "release"
+      ],
+      "stock_frees_null": false
+    },
+    "zero": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "stock_frees_null": false
+    },
+    "invalid_hex": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "stock_frees_null": false
+    },
+    "short": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "stock_frees_null": false
+    },
+    "allocation_failure": {
+      "status": [
+        2,
+        2
+      ],
+      "provisioned_count": [
+        0,
+        0
+      ],
+      "provisioned_matches": true,
+      "events_match": false,
+      "stock_event_kinds": [
+        "request",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "release"
+      ],
+      "stock_frees_null": true
+    },
+    "custom_failure": {
+      "status": [
+        16,
+        16
+      ],
+      "provisioned_count": [
+        1,
+        1
+      ],
+      "provisioned_matches": true,
+      "events_match": true,
+      "stock_event_kinds": [
+        "request",
+        "populate",
+        "custom",
+        "free",
+        "release"
+      ],
+      "candidate_event_kinds": [
+        "request",
+        "populate",
+        "custom",
+        "free",
+        "release"
+      ],
+      "stock_frees_null": false
+    }
+  }
+}

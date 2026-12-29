@@ -54,10 +54,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--review-list", type=Path,
+                        help="Write names and sizes requiring further instruction review")
     args = parser.parse_args()
     ah, a = read(args.stock)
     bh, b = read(args.candidate)
-    counts, examples = Counter(), []
+    counts, examples, review = Counter(), [], {}
     for name in sorted(a.keys() | b.keys()):
         x, y = a.get(name, []), b.get(name, [])
         if not x or not y:
@@ -82,6 +84,18 @@ def main():
                 examples.append({"name": name, "changes": [[off, (u >> 5) & 0xffff,
                                  (v >> 5) & 0xffff] for off, u, v in diffs[:8]]})
         counts[status] += 1
+        if status not in ("same_masked_bytes", "mov_immediate_only"):
+            review[name] = {"category": status, "stock_sizes": [len(v[0]) for v in x],
+                            "candidate_sizes": [len(v[0]) for v in y]}
+            if status == "other_instruction_changes":
+                review[name]["first_changed_words"] = [
+                    {"offset": off, "stock": f"0x{u:08x}", "candidate": f"0x{v:08x}"}
+                    for off, u, v in diffs[:8]]
+    if args.review_list:
+        args.review_list.write_text(json.dumps({
+            "scope": "Instruction review only. Relocation destinations are not compared.",
+            "stock_sha256": ah, "candidate_sha256": bh, "functions": review,
+        }, indent=2) + "\n")
     print(json.dumps({"scope": "Relocation fields zeroed. Equal masked bytes do not establish equal "
                      "relocation targets. MOV immediate changes require semantic review.",
                       "stock_sha256": ah, "candidate_sha256": bh, "counts": dict(sorted(counts.items())),

@@ -1,0 +1,1363 @@
+{
+  "scope": "Selected module exports are read from the ELF files. External providers come from the supplied diagnostic symvers and may be stock or reconstructed. CRC agreement does not prove loadability or behavior.",
+  "external_symvers_sha256": "3a0f1e01f41f01258bbb669a26b40c1a95f3f72a0a6a70382065d037dc81dc09",
+  "modules": {
+    "cfg80211": {
+      "sha256": "54364713bd74a8c1f436d9b358a87cc89d2e2ab4b329547e240647b42694c85b",
+      "imports": 195,
+      "exports": 161,
+      "selected_provider_imports": [],
+      "external_provider_counts": {
+        "vmlinux": 195
+      },
+      "failures": []
+    },
+    "mac80211": {
+      "sha256": "a4b15198bc833e6315b15bc96bdfa7d865be41cebddbea6cde2ed769aeb3edbe",
+      "imports": 317,
+      "exports": 142,
+      "selected_provider_imports": [
+        {
+          "symbol": "__cfg80211_get_bss",
+          "expected": "0x559c4ac3",
+          "actual": "0x559c4ac3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "__cfg80211_radar_event",
+          "expected": "0x1cad86be",
+          "actual": "0x1cad86be",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "bridge_tunnel_header",
+          "expected": "0x5c22d607",
+          "actual": "0x5c22d607",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_any_usable_channels",
+          "expected": "0xbe8c76c3",
+          "actual": "0xbe8c76c3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_assoc_comeback",
+          "expected": "0x68ef3c2f",
+          "actual": "0x68ef3c2f",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_assoc_failure",
+          "expected": "0x2a1a40a5",
+          "actual": "0x2a1a40a5",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_auth_timeout",
+          "expected": "0xfd9771ef",
+          "actual": "0xfd9771ef",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_bss_color_notify",
+          "expected": "0x50eaf9aa",
+          "actual": "0x50eaf9aa",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_cac_event",
+          "expected": "0xacc1b6f2",
+          "actual": "0xacc1b6f2",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_calculate_bitrate",
+          "expected": "0x78e323da",
+          "actual": "0x78e323da",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ch_switch_notify",
+          "expected": "0x394176e9",
+          "actual": "0x394176e9",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ch_switch_started_notify",
+          "expected": "0x9cdcbbce",
+          "actual": "0x9cdcbbce",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_compatible",
+          "expected": "0x5784bb96",
+          "actual": "0x5784bb96",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_create",
+          "expected": "0x0d58c13a",
+          "actual": "0x0d58c13a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_dfs_required",
+          "expected": "0xcb542843",
+          "actual": "0xcb542843",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_primary",
+          "expected": "0x233ccf40",
+          "actual": "0x233ccf40",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_usable",
+          "expected": "0xe11e4460",
+          "actual": "0xe11e4460",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_valid",
+          "expected": "0xb71e8e18",
+          "actual": "0xb71e8e18",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_check_combinations",
+          "expected": "0xfe5b0e60",
+          "actual": "0xfe5b0e60",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_check_station_change",
+          "expected": "0xbf3d9618",
+          "actual": "0xbf3d9618",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_classify8021d",
+          "expected": "0xce3be673",
+          "actual": "0xce3be673",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_control_port_tx_status",
+          "expected": "0xb27ac4b7",
+          "actual": "0xb27ac4b7",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_cqm_beacon_loss_notify",
+          "expected": "0x3aff2ffe",
+          "actual": "0x3aff2ffe",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_cqm_pktloss_notify",
+          "expected": "0x29d1eb52",
+          "actual": "0x29d1eb52",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_cqm_rssi_notify",
+          "expected": "0x8de0589f",
+          "actual": "0x8de0589f",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_defragment_element",
+          "expected": "0x79976f20",
+          "actual": "0x79976f20",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_del_sta_sinfo",
+          "expected": "0x9d355bfc",
+          "actual": "0x9d355bfc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_find_elem_match",
+          "expected": "0x24aea745",
+          "actual": "0x24aea745",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_free_nan_func",
+          "expected": "0xd6488dfc",
+          "actual": "0xd6488dfc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_get_drvinfo",
+          "expected": "0x69224677",
+          "actual": "0x69224677",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_get_iftype_ext_capa",
+          "expected": "0xb48bad5f",
+          "actual": "0xb48bad5f",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_get_p2p_attr",
+          "expected": "0x36f528c7",
+          "actual": "0x36f528c7",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_gtk_rekey_notify",
+          "expected": "0xb1b38571",
+          "actual": "0xb1b38571",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ibss_joined",
+          "expected": "0x301384f8",
+          "actual": "0x301384f8",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_iftype_allowed",
+          "expected": "0xd18e74db",
+          "actual": "0xd18e74db",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_inform_bss_frame_data",
+          "expected": "0x6fee3562",
+          "actual": "0x6fee3562",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_is_element_inherited",
+          "expected": "0xf6017a73",
+          "actual": "0xf6017a73",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_iter_combinations",
+          "expected": "0xf698bae1",
+          "actual": "0xf698bae1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_iter_rnr",
+          "expected": "0x1aa02f77",
+          "actual": "0x1aa02f77",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_links_removed",
+          "expected": "0x396b4e72",
+          "actual": "0x396b4e72",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_merge_profile",
+          "expected": "0xb0e0d803",
+          "actual": "0xb0e0d803",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_mgmt_tx_status_ext",
+          "expected": "0xcc9cb1ba",
+          "actual": "0xcc9cb1ba",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_michael_mic_failure",
+          "expected": "0x874b344c",
+          "actual": "0x874b344c",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_nan_func_terminated",
+          "expected": "0x1021f4d0",
+          "actual": "0x1021f4d0",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_nan_match",
+          "expected": "0xee8dd5b5",
+          "actual": "0xee8dd5b5",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_new_sta",
+          "expected": "0x9d355bfc",
+          "actual": "0x9d355bfc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_probe_status",
+          "expected": "0xbe5e82a1",
+          "actual": "0xbe5e82a1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_put_bss",
+          "expected": "0xf8c7e162",
+          "actual": "0xf8c7e162",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_radio_chandef_valid",
+          "expected": "0x5959032d",
+          "actual": "0x5959032d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ready_on_channel",
+          "expected": "0xfcca714c",
+          "actual": "0xfcca714c",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ref_bss",
+          "expected": "0xf8c7e162",
+          "actual": "0xf8c7e162",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_reg_check_beaconing",
+          "expected": "0x26c82701",
+          "actual": "0x26c82701",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_register_netdevice",
+          "expected": "0xdae0e24d",
+          "actual": "0xdae0e24d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_remain_on_channel_expired",
+          "expected": "0x6e740279",
+          "actual": "0x6e740279",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_report_obss_beacon_khz",
+          "expected": "0x02570517",
+          "actual": "0x02570517",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_report_wowlan_wakeup",
+          "expected": "0x6e7b641e",
+          "actual": "0x6e7b641e",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_assoc_resp",
+          "expected": "0xde02c4c5",
+          "actual": "0xde02c4c5",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_control_port",
+          "expected": "0x1afcc673",
+          "actual": "0x1afcc673",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_mgmt_ext",
+          "expected": "0xb102330a",
+          "actual": "0xb102330a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_mlme_mgmt",
+          "expected": "0x0d8be454",
+          "actual": "0x0d8be454",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_spurious_frame",
+          "expected": "0xcec2e808",
+          "actual": "0xcec2e808",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_unexpected_4addr_frame",
+          "expected": "0xcec2e808",
+          "actual": "0xcec2e808",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_unprot_mlme_mgmt",
+          "expected": "0xfac63342",
+          "actual": "0xfac63342",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_scan_done",
+          "expected": "0x2db12b4a",
+          "actual": "0x2db12b4a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_sched_scan_results",
+          "expected": "0xddd23172",
+          "actual": "0xddd23172",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_sched_scan_stopped_locked",
+          "expected": "0xddd23172",
+          "actual": "0xddd23172",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_schedule_channels_check",
+          "expected": "0xb118ec41",
+          "actual": "0xb118ec41",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_send_layer2_update",
+          "expected": "0x71aef36e",
+          "actual": "0x71aef36e",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_shutdown_all_interfaces",
+          "expected": "0x27c25465",
+          "actual": "0x27c25465",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_sinfo_alloc_tid_stats",
+          "expected": "0xbb2e59fc",
+          "actual": "0xbb2e59fc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_sta_opmode_change_notify",
+          "expected": "0xafc87da1",
+          "actual": "0xafc87da1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_stop_iface",
+          "expected": "0x225af2d1",
+          "actual": "0x225af2d1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_tdls_oper_request",
+          "expected": "0xb48b6a1d",
+          "actual": "0xb48b6a1d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_tx_mgmt_expired",
+          "expected": "0x6e740279",
+          "actual": "0x6e740279",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_tx_mlme_mgmt",
+          "expected": "0xfd172dc6",
+          "actual": "0xfd172dc6",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_unlink_bss",
+          "expected": "0xf8c7e162",
+          "actual": "0xf8c7e162",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_unregister_wdev",
+          "expected": "0x11058fab",
+          "actual": "0x11058fab",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "freq_reg_info",
+          "expected": "0x54449cec",
+          "actual": "0x54449cec",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_amsdu_to_8023s",
+          "expected": "0xe59ffddf",
+          "actual": "0xe59ffddf",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_bss_get_elem",
+          "expected": "0xf0b8a3de",
+          "actual": "0xf0b8a3de",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_chandef_to_operating_class",
+          "expected": "0x32e4286c",
+          "actual": "0x32e4286c",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_channel_to_freq_khz",
+          "expected": "0xb0e3a978",
+          "actual": "0xb0e3a978",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_data_to_8023_exthdr",
+          "expected": "0x8cb40922",
+          "actual": "0x8cb40922",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_fragment_element",
+          "expected": "0x532b69a3",
+          "actual": "0x532b69a3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_freq_khz_to_channel",
+          "expected": "0x7295b8c3",
+          "actual": "0x7295b8c3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_get_channel_khz",
+          "expected": "0xc5698fa3",
+          "actual": "0xc5698fa3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_hdrlen",
+          "expected": "0x849a38a6",
+          "actual": "0x849a38a6",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_ie_split_ric",
+          "expected": "0xd474f1e8",
+          "actual": "0xd474f1e8",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_is_valid_amsdu",
+          "expected": "0x9b86f871",
+          "actual": "0x9b86f871",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_mandatory_rates",
+          "expected": "0x05c61f3a",
+          "actual": "0x05c61f3a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_operating_class_to_band",
+          "expected": "0xd99bfcbf",
+          "actual": "0xd99bfcbf",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_operating_class_to_chandef",
+          "expected": "0x6135f8e4",
+          "actual": "0x6135f8e4",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_radiotap_iterator_init",
+          "expected": "0xe93865f4",
+          "actual": "0xe93865f4",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_radiotap_iterator_next",
+          "expected": "0x66a02827",
+          "actual": "0x66a02827",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_s1g_channel_width",
+          "expected": "0x6672ddac",
+          "actual": "0x6672ddac",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "nl80211_chan_width_to_mhz",
+          "expected": "0x9b55ab84",
+          "actual": "0x9b55ab84",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "regulatory_pre_cac_allowed",
+          "expected": "0x10ba5b10",
+          "actual": "0x10ba5b10",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "rfc1042_header",
+          "expected": "0x5c22d607",
+          "actual": "0x5c22d607",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_delayed_work_cancel",
+          "expected": "0xd36f10a1",
+          "actual": "0xd36f10a1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_delayed_work_flush",
+          "expected": "0xd36f10a1",
+          "actual": "0xd36f10a1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_delayed_work_pending",
+          "expected": "0x13addbcd",
+          "actual": "0x13addbcd",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_delayed_work_queue",
+          "expected": "0x080f9ccd",
+          "actual": "0x080f9ccd",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_delayed_work_timer",
+          "expected": "0xb0f9b474",
+          "actual": "0xb0f9b474",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_free",
+          "expected": "0x27c25465",
+          "actual": "0x27c25465",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_new_nm",
+          "expected": "0x8f4cead3",
+          "actual": "0x8f4cead3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_register",
+          "expected": "0x2cd5222d",
+          "actual": "0x2cd5222d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_unregister",
+          "expected": "0x27c25465",
+          "actual": "0x27c25465",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_work_cancel",
+          "expected": "0x9796c5c5",
+          "actual": "0x9796c5c5",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_work_flush",
+          "expected": "0x9796c5c5",
+          "actual": "0x9796c5c5",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_work_queue",
+          "expected": "0x9796c5c5",
+          "actual": "0x9796c5c5",
+          "provider": "cfg80211"
+        }
+      ],
+      "external_provider_counts": {
+        "libarc4": 2,
+        "vmlinux": 205
+      },
+      "failures": []
+    },
+    "cnss2": {
+      "sha256": "4ed6b866cdabb3c318c418425792c1427c05e4e3fa92c54f52fde9e8a3c30540",
+      "imports": 372,
+      "exports": 78,
+      "selected_provider_imports": [],
+      "external_provider_counts": {
+        "vmlinux": 372
+      },
+      "failures": []
+    },
+    "qca_cld3_peach_v2": {
+      "sha256": "d279f703a79cdc9e8a0e8527946a21b1b66c7e9cacf74e6b7e21b109571c2322",
+      "imports": 595,
+      "exports": 0,
+      "selected_provider_imports": [
+        {
+          "symbol": "__cfg80211_alloc_event_skb",
+          "expected": "0xff32918b",
+          "actual": "0xff32918b",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "__cfg80211_alloc_reply_skb",
+          "expected": "0x5ec362c1",
+          "actual": "0x5ec362c1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "__cfg80211_get_bss",
+          "expected": "0x559c4ac3",
+          "actual": "0x559c4ac3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "__cfg80211_send_event_skb",
+          "expected": "0xb566e976",
+          "actual": "0xb566e976",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_calculate_bitrate",
+          "expected": "0x78e323da",
+          "actual": "0x78e323da",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ch_switch_notify",
+          "expected": "0x394176e9",
+          "actual": "0x394176e9",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ch_switch_started_notify",
+          "expected": "0x9cdcbbce",
+          "actual": "0x9cdcbbce",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_chandef_create",
+          "expected": "0x0d58c13a",
+          "actual": "0x0d58c13a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_connect_done",
+          "expected": "0x5219fd99",
+          "actual": "0x5219fd99",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_del_sta_sinfo",
+          "expected": "0x9d355bfc",
+          "actual": "0x9d355bfc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_disconnected",
+          "expected": "0x7bd0f5ea",
+          "actual": "0x7bd0f5ea",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_external_auth_request",
+          "expected": "0x1acb2223",
+          "actual": "0x1acb2223",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_gtk_rekey_notify",
+          "expected": "0xb1b38571",
+          "actual": "0xb1b38571",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_inform_bss_frame_data",
+          "expected": "0x6fee3562",
+          "actual": "0x6fee3562",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_mgmt_tx_status_ext",
+          "expected": "0xcc9cb1ba",
+          "actual": "0xcc9cb1ba",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_michael_mic_failure",
+          "expected": "0x874b344c",
+          "actual": "0x874b344c",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_new_sta",
+          "expected": "0x9d355bfc",
+          "actual": "0x9d355bfc",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_pmksa_candidate_notify",
+          "expected": "0xdee7e12a",
+          "actual": "0xdee7e12a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_put_bss",
+          "expected": "0xf8c7e162",
+          "actual": "0xf8c7e162",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_ready_on_channel",
+          "expected": "0xfcca714c",
+          "actual": "0xfcca714c",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_register_netdevice",
+          "expected": "0xdae0e24d",
+          "actual": "0xdae0e24d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_remain_on_channel_expired",
+          "expected": "0x6e740279",
+          "actual": "0x6e740279",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_roamed",
+          "expected": "0xd696766f",
+          "actual": "0xd696766f",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_mgmt_ext",
+          "expected": "0xb102330a",
+          "actual": "0xb102330a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_rx_unprot_mlme_mgmt",
+          "expected": "0xfac63342",
+          "actual": "0xfac63342",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_scan_done",
+          "expected": "0x2db12b4a",
+          "actual": "0x2db12b4a",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_sched_scan_results",
+          "expected": "0xddd23172",
+          "actual": "0xddd23172",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_stop_iface",
+          "expected": "0x225af2d1",
+          "actual": "0x225af2d1",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_tdls_oper_request",
+          "expected": "0xb48b6a1d",
+          "actual": "0xb48b6a1d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_unlink_bss",
+          "expected": "0xf8c7e162",
+          "actual": "0xf8c7e162",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_unregister_wdev",
+          "expected": "0x11058fab",
+          "actual": "0x11058fab",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_update_owe_info_event",
+          "expected": "0x37a1dca7",
+          "actual": "0x37a1dca7",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_vendor_cmd_get_sender",
+          "expected": "0x3527275d",
+          "actual": "0x3527275d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cfg80211_vendor_cmd_reply",
+          "expected": "0x30183edf",
+          "actual": "0x30183edf",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "cnss_athdiag_read",
+          "expected": "0xbefb549e",
+          "actual": "0xbefb549e",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_athdiag_write",
+          "expected": "0xb554d8e2",
+          "actual": "0xb554d8e2",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_audio_is_direct_link_supported",
+          "expected": "0x08cd7e37",
+          "actual": "0x08cd7e37",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_audio_smmu_map",
+          "expected": "0xcbfa3fc1",
+          "actual": "0xcbfa3fc1",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_audio_smmu_unmap",
+          "expected": "0xee8446d5",
+          "actual": "0xee8446d5",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_auto_resume",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_auto_suspend",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_device_crashed",
+          "expected": "0xb7934d23",
+          "actual": "0xb7934d23",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_force_collect_rddm",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_force_fw_assert",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_audio_shared_iommu_group_cap",
+          "expected": "0x08cd7e37",
+          "actual": "0x08cd7e37",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_curr_therm_cdev_state",
+          "expected": "0x0a55a656",
+          "actual": "0x0a55a656",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_direct_link_sid",
+          "expected": "0x3245affa",
+          "actual": "0x3245affa",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_fw_cap",
+          "expected": "0x641e8f60",
+          "actual": "0x641e8f60",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_fw_files_for_target",
+          "expected": "0x17a0b769",
+          "actual": "0x17a0b769",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_fw_lpass_shared_mem",
+          "expected": "0x280b1fd6",
+          "actual": "0x280b1fd6",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_msi_address",
+          "expected": "0x71b3b443",
+          "actual": "0x71b3b443",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_msi_irq",
+          "expected": "0x69463789",
+          "actual": "0x69463789",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_pci_slot",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_platform_cap",
+          "expected": "0x1c3a5d53",
+          "actual": "0x1c3a5d53",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_soc_info",
+          "expected": "0xaf79ebc6",
+          "actual": "0xaf79ebc6",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_user_msi_assignment",
+          "expected": "0x3f9a64d6",
+          "actual": "0x3f9a64d6",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_virt_ramdump_mem",
+          "expected": "0x562064cf",
+          "actual": "0x562064cf",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_wifi_kobj",
+          "expected": "0xf5fad3ca",
+          "actual": "0xf5fad3ca",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_get_wlan_tsf_gpio",
+          "expected": "0x48a459e8",
+          "actual": "0x48a459e8",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_idle_restart",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_idle_shutdown",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_ipa_wlan_shared_smmu_supported",
+          "expected": "0x08cd7e37",
+          "actual": "0x08cd7e37",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_allow_l1",
+          "expected": "0x2b716b84",
+          "actual": "0x2b716b84",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_force_wake_release",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_force_wake_request",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_force_wake_request_sync",
+          "expected": "0x7358f748",
+          "actual": "0x7358f748",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_get_iova_info",
+          "expected": "0xcd5cfa4d",
+          "actual": "0xcd5cfa4d",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_is_device_awake",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_is_device_down",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_is_drv_connected",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_link_down",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_lock_reg_window",
+          "expected": "0xe71c94af",
+          "actual": "0xe71c94af",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_prevent_l1",
+          "expected": "0x2d22de33",
+          "actual": "0x2d22de33",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_pci_unlock_reg_window",
+          "expected": "0xe71c94af",
+          "actual": "0xe71c94af",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_qmi_send",
+          "expected": "0x0a2c53c6",
+          "actual": "0x0a2c53c6",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_qmi_send_get",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_qmi_send_put",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_register_driver_async_data_cb",
+          "expected": "0x9a170497",
+          "actual": "0x9a170497",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_remove_pm_qos",
+          "expected": "0xb7934d23",
+          "actual": "0xb7934d23",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_request_bus_bandwidth",
+          "expected": "0x5ccca258",
+          "actual": "0x5ccca258",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_request_pm_qos",
+          "expected": "0x9748de5c",
+          "actual": "0x9748de5c",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_reset_time_sync_period",
+          "expected": "0x2d4a277f",
+          "actual": "0x2d4a277f",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_schedule_recovery",
+          "expected": "0xe59a2250",
+          "actual": "0xe59a2250",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_self_recovery",
+          "expected": "0x56b02725",
+          "actual": "0x56b02725",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_set_fw_log_mode",
+          "expected": "0x762b67df",
+          "actual": "0x762b67df",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_set_host_param",
+          "expected": "0x97250b48",
+          "actual": "0x97250b48",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_set_pcie_gen_speed",
+          "expected": "0x1f7c0704",
+          "actual": "0x1f7c0704",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_set_wfc_mode",
+          "expected": "0xd81f6636",
+          "actual": "0xd81f6636",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_smmu_get_domain",
+          "expected": "0x03bf11c2",
+          "actual": "0x03bf11c2",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_smmu_map",
+          "expected": "0xfbf77bb9",
+          "actual": "0xfbf77bb9",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_smmu_unmap",
+          "expected": "0x567c2c43",
+          "actual": "0x567c2c43",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_thermal_cdev_register",
+          "expected": "0xa2deb0eb",
+          "actual": "0xa2deb0eb",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_thermal_cdev_unregister",
+          "expected": "0xf88c2919",
+          "actual": "0xf88c2919",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_update_time_sync_period",
+          "expected": "0x2810382b",
+          "actual": "0x2810382b",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_disable",
+          "expected": "0x8e2e1367",
+          "actual": "0x8e2e1367",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_enable",
+          "expected": "0x09d600bf",
+          "actual": "0x09d600bf",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_hw_enable",
+          "expected": "0x7851be11",
+          "actual": "0x7851be11",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_pm_control",
+          "expected": "0x761081f3",
+          "actual": "0x761081f3",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_register_driver",
+          "expected": "0x65d9877a",
+          "actual": "0x65d9877a",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "cnss_wlan_unregister_driver",
+          "expected": "0xd214f0f9",
+          "actual": "0xd214f0f9",
+          "provider": "cnss2"
+        },
+        {
+          "symbol": "ieee80211_freq_khz_to_channel",
+          "expected": "0x7295b8c3",
+          "actual": "0x7295b8c3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_get_channel_khz",
+          "expected": "0xc5698fa3",
+          "actual": "0xc5698fa3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "ieee80211_hdrlen",
+          "expected": "0x849a38a6",
+          "actual": "0x849a38a6",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "regulatory_set_wiphy_regd",
+          "expected": "0xceaa8c43",
+          "actual": "0xceaa8c43",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "regulatory_set_wiphy_regd_sync",
+          "expected": "0xceaa8c43",
+          "actual": "0xceaa8c43",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_free",
+          "expected": "0x27c25465",
+          "actual": "0x27c25465",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_new_nm",
+          "expected": "0x8f4cead3",
+          "actual": "0x8f4cead3",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_register",
+          "expected": "0x2cd5222d",
+          "actual": "0x2cd5222d",
+          "provider": "cfg80211"
+        },
+        {
+          "symbol": "wiphy_unregister",
+          "expected": "0x27c25465",
+          "actual": "0x27c25465",
+          "provider": "cfg80211"
+        }
+      ],
+      "external_provider_counts": {
+        "vmlinux": 486
+      },
+      "failures": []
+    }
+  }
+}
