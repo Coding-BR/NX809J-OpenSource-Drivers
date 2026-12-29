@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "gh_dbl, gh_rm_drv, qcom-scm and other unavailable provider ownership inferred from original dependency metadata and public sources; direct provider binary comparison pending.",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
   "candidate_build_id": "8ce09da2c43fa182ce367f7c3ddd20039b1e082e",
   "candidate_depends": "gh_dbl,gh_rm_drv,qcom-scm,gh_vcpu_mgr",
   "candidate_functions": 15,
-  "candidate_payload_sha256": "704bc3d60fa4dda866bcdba1755106f0d89ba3f06e3c11824a6c906bdc6aecbc",
-  "candidate_signed_sha256": "c5bf2499357ef026c37d2e976079719fac3bea9f11c17693786402a225d54f08",
+  "candidate_payload_sha256": "d7a7482d2d85ad120c8d5156f978301b4287e28f7ec73025b05e9941f309e779",
+  "candidate_signed_sha256": "b63af9da93fd1aa5cb5775ef504eb3885ee7292d918f483e91b8c07775138770",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -67,16 +68,19 @@
     "wakeup_source_register": "0x6f3ab219",
     "wakeup_source_unregister": "0xa2abfdcd"
   },
-  "certificate_sha256": "dc926d6372ab44fc84ddab4b17ee26a2fcf8bee87485ca505473fcb7dd5d564a",
+  "certificate_sha256": "d0af833317350b4e5cb8c53980a8a3e4e01e1b5df52c47a74a3552c312838076",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
+  "export_abi_review_note": null,
+  "export_differences": {},
   "export_entries": 2,
   "exports_match": true,
   "hardware_tested": false,
   "host_passed": true,
   "host_result": "PASS: 3 simulated Gunyah recovery name checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 15,
   "matching_functions": [
     "cleanup_module",
@@ -96,8 +100,16 @@
     "recovery_store"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "gh-panic-notifier-unstripped-candidate.json",
+    "original_signed_sha256": "8703bab1761a1217f4ad9bdd4b7252e9f48a0131375bdda649482e457b17777a",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "gh_dbl, gh_rm_drv, qcom-scm and other unavailable provider ownership inferred from original dependency metadata and public sources; direct provider binary comparison pending.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "2717f9efeb76348bcaa86b39f545e8cd050afaa4",
   "stock_depends": "gh_dbl,gh_rm_drv,qcom-scm,gh_vcpu_mgr",
   "stock_functions": 15,
