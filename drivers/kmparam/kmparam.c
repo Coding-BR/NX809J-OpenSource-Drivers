@@ -8,16 +8,16 @@
 #include <linux/string.h>
 #endif
 
-static int s2_warm_reset;
+static char *boot_mode = "normal";
 static int secboot_status = -1;
 static unsigned int debug_policy;
+static int s2_warm_reset;
 static int g_boot_mode;
-static char *boot_mode = "normal";
 
-module_param(s2_warm_reset, int, 0444);
-module_param(secboot_status, int, 0444);
-module_param(debug_policy, uint, 0444);
 module_param_named(mode, boot_mode, charp, 0444);
+module_param(debug_policy, uint, 0444);
+module_param(secboot_status, int, 0444);
+module_param(s2_warm_reset, int, 0444);
 
 int socinfo_get_ftm_flag(void) { return g_boot_mode == 1; }
 int socinfo_get_ffbm_flag(void) { return g_boot_mode == 5; }

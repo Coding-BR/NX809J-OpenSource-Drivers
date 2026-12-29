@@ -54,7 +54,8 @@ def main():
     if providers["stock_sha256"] != identities[0]:
         raise SystemExit("Provider comparison artifact mismatch")
     report = {"scope": "Offline comparisons only. No kernel acceptance or device testing.",
-              "stock_sha256": providers["stock_sha256"], "import_versions": comparisons["--show-modversions"],
+              "stock_sha256": providers["stock_sha256"], "candidate_sha256": identities[1],
+              "import_versions": comparisons["--show-modversions"],
               "export_versions": comparisons["--show-exports"], "provider_counts": providers["counts"],
               "module_provider_states": providers.get("module_provider_states", {}),
               "matching_function_bytes": matching, "function_count": len(functions),

@@ -1,22 +1,22 @@
-# kmparam · Reconstrução parcial / Partial reconstruction
+# kmparam · Correspondência offline / Offline match
 
 ## Português
 
 O código foi reconstruído da desmontagem ARM64 do módulo do NX809J. O parâmetro `mode` seleciona `g_boot_mode` pelos prefixos `ffbm-99`, `ffbm-02`, `recovery` e `charger`. O parâmetro `debug_policy` permanece independente e fornece os bits consultados pelos indicadores. A separação foi confirmada pelos endereços das variáveis e pelas comparações em emulação.
 
-Os 6 CRCs importados foram gerados das fontes do kernel. Os 11 CRCs exportados e os metadados comparados coincidem. Em 12/13 funções, os bytes e destinos das chamadas externas diretas coincidem. A inicialização ainda difere em bytes e a comparação das seções de execução normalizadas falha.
+Os 6 CRCs importados foram gerados das fontes do kernel. Os 11 CRCs exportados e os metadados comparados coincidem. As 13/13 funções coincidem em bytes e destinos das chamadas externas diretas. As comparações de seções normalizadas e de layout passaram após alinhar a ordem das declarações.
 
-A emulação ARM64 comparou 13 modos e 1.290 combinações de indicadores, com `printk` e `strncmp` simulados, sem divergências observadas. Os testes locais em C também passaram. Não houve assinatura, instalação ou teste no aparelho.
+A emulação ARM64 comparou 13 modos e 1.290 combinações de indicadores, com `printk` e `strncmp` simulados, sem divergências observadas. Os testes locais em C também passaram. Não houve assinatura, instalação ou teste no aparelho. A aceitação pelo kernel e o acesso real ao IMEM continuam sem validação.
 
-[Código](../drivers/kmparam/) · [Fontes e hashes](../references/nx809j-boot-candidates/kmparam.json) · [Resultado](../validation/kmparam-source-abi-candidate.json) · [Funções](../validation/kmparam-source-abi-functions.json) · [Runtime](../validation/kmparam-source-abi-runtime.json) · [CRCs](../validation/kmparam-source-abi-providers.json) · [Emulação](../validation/kmparam-source-abi-emulation.json)
+[Código](../drivers/kmparam/) · [Fontes e hashes](../references/nx809j-boot-candidates/kmparam.json) · [Resultado](../validation/kmparam-source-abi-candidate.json) · [Funções](../validation/kmparam-source-abi-functions.json) · [Runtime](../validation/kmparam-source-abi-runtime.json) · [Layout](../validation/kmparam-source-abi-layout.json) · [CRCs](../validation/kmparam-source-abi-providers.json) · [Emulação](../validation/kmparam-source-abi-emulation.json)
 
 ## English
 
 The source was reconstructed from the NX809J ARM64 module disassembly. The `mode` parameter selects `g_boot_mode` by prefix. The independent `debug_policy` parameter supplies the flag bits. Variable addresses and emulation confirmed the distinction.
 
-All six import CRCs were generated from kernel source. All 11 export CRCs and compared metadata match. Twelve of 13 functions match in raw bytes and direct external calls. Initialization still differs in bytes and normalized runtime sections differ.
+All six import CRCs were generated from kernel source. All 11 export CRCs and compared metadata match. All 13 functions match in raw bytes and direct external calls. Normalized section and layout comparisons passed after aligning declaration order.
 
-ARM64 emulation compared 13 modes and 1,290 flag combinations with modeled `printk` and `strncmp`, with no observed differences. Host C tests passed. No signing, installation or device testing occurred.
+ARM64 emulation compared 13 modes and 1,290 flag combinations with modeled `printk` and `strncmp`, with no observed differences. Host C tests passed. No signing, installation or device testing occurred. Kernel acceptance and real IMEM access remain unverified.
 
 ## Reproduzir / Reproduce
 
@@ -30,4 +30,4 @@ cc -Wall -Wextra -Werror drivers/kmparam/tests/host_test.c -o /tmp/kmparam-host-
 /tmp/kmparam-host-test
 ```
 
-`KERNEL_SOURCE`, `KERNEL_OUT`, `VENDOR_BOOT`, `BOOT_MANIFEST` e `TEST_PYTHON` seguem o [processo de compilação](boot-qseecom-dma-reconstruction.md). O relatório parcial precisa ser revisado antes de qualquer uso. / These variables follow the linked build process. Review the partial report before any use.
+`KERNEL_SOURCE`, `KERNEL_OUT`, `VENDOR_BOOT`, `BOOT_MANIFEST` e `TEST_PYTHON` seguem o [processo de compilação](boot-qseecom-dma-reconstruction.md). A correspondência offline ainda exige validação no aparelho. / These variables follow the linked build process. The offline match still requires device validation.

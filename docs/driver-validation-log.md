@@ -501,4 +501,4 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **qcom_q6v5 · provedores / providers.** [36 CRCs do kernel e 11 dos candidatos auxiliares](qcom-q6v5-source-abi.md). 18/22 funções em bytes, 17.115 cenários emulados sem divergências observadas. Runtime divergente. Sem instalação. / Runtime still differs. No installation.
 
-**kmparam · parcial / partial.** [6 CRCs de importação e 11 de exportação coincidem](kmparam-reconstruction.md). 12/13 funções em bytes, 1.303 cenários emulados sem divergências observadas. Inicialização e runtime ainda divergem. Sem instalação. / Initialization and runtime still differ. No installation.
+**kmparam · correspondência offline / offline match.** [6 CRCs de importação e 11 de exportação coincidem](kmparam-reconstruction.md). 13/13 funções em bytes, layout normalizado coincidente e 1.303 cenários emulados sem divergências observadas. Sem instalação ou teste físico. / No installation or physical test.

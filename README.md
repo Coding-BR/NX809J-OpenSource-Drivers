@@ -96,7 +96,7 @@
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
-**kmparam parcial.** [12/13 funções](docs/kmparam-reconstruction.md) e 11/11 CRCs de exportação coincidem. A inicialização segue em revisão. / Initialization remains under review.
+**kmparam · correspondência offline.** [13/13 funções](docs/kmparam-reconstruction.md), 6/6 CRCs de importação e 11/11 de exportação coincidem. Sem teste físico. / Offline match, hardware untested.
 
 **zte_reboot_ext parcial.** [8/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 4.453 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 
@@ -1570,7 +1570,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARTIAL | [Offline emulation passed](docs/zte-ramdisk-reboot-reconstruction.md), export CRC matches, layout differs |
-| [kmparam](drivers/kmparam/) | PARTIAL | [12/13 raw functions](docs/kmparam-reconstruction.md), 6 kernel imports, 11 exports, hardware untested |
+| [kmparam](drivers/kmparam/) | OFFLINE MATCH | [13/13 raw functions](docs/kmparam-reconstruction.md), 6 kernel imports, 11 exports, hardware untested |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | [31 kernel CRCs and one partial provider](docs/zte-reboot-ext-partial.md), 8/14 raw functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
@@ -1626,7 +1626,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARCIAL | [Emulação offline aprovada](docs/zte-ramdisk-reboot-reconstruction.md), CRC de exportação coincidente, layout divergente |
-| [kmparam](drivers/kmparam/) | PARCIAL | [12/13 funções em bytes](docs/kmparam-reconstruction.md), 6 importações do kernel e 11 exportações, sem ensaio físico |
+| [kmparam](drivers/kmparam/) | CORRESPONDÊNCIA OFFLINE | [13/13 funções em bytes](docs/kmparam-reconstruction.md), 6 importações do kernel e 11 exportações, sem ensaio físico |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | [31 CRCs do kernel e um provedor parcial](docs/zte-reboot-ext-partial.md), 8/14 funções em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
