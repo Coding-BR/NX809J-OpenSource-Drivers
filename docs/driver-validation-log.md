@@ -418,3 +418,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **clk-scmi e icc-debug.** Funções, seções e CRCs coincidem na comparação offline. Nada foi instalado. [Relatório](boot-clk-scmi-icc-debug-reconstruction.md).
 
 **qcom_scmi_vendor e cmd-db.** Funções, seções e CRCs coincidem offline. Nada foi instalado. [Relatório](boot-scmi-vendor-cmd-db-reconstruction.md).
+
+**proxy-consumer, debug-regulator e qcom_llcc_pmu.** Comparações offline aprovadas. Sem instalação. [Relatório](boot-regulator-llcc-reconstruction.md).

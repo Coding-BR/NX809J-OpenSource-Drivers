@@ -1654,3 +1654,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **2026-12-29 · clk-scmi e icc-debug.** 16/16 e 8/8 funções, 12/12 e 21/21 CRCs de importação e 0 e 2/2 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-clk-scmi-icc-debug-reconstruction.md).
 
 **2026-12-29 · qcom_scmi_vendor e cmd-db.** 7/7 e 11/11 funções, 7/7 e 18/18 CRCs de importação e 0 e 6/6 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-scmi-vendor-cmd-db-reconstruction.md).
+
+**2026-12-29 · proxy-consumer, debug-regulator, qcom_llcc_pmu.** 10/10, 31/31 e 15/15 funções coincidem offline. Sem instalação. [Relatório / Report](docs/boot-regulator-llcc-reconstruction.md). O [índice de progresso](docs/offline-progress-index.md) separa evidência offline e histórico do aparelho.

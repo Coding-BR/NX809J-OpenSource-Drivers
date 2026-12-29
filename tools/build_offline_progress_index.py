@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Index existing offline reports by original module hash without changing live status."""
+import csv
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RANK = {
+    "no_indexed_candidate": 0,
+    "partial_report": 1,
+    "legacy_normalized_report": 2,
+    "legacy_strict_report": 3,
+    "offline_match_with_stock_provider": 4,
+    "offline_match_source_crc": 5,
+}
+
+
+def classify(report):
+    if report.get("normalized_runtime_match") is True:
+        counts = report.get("provider_counts", {})
+        if counts and set(counts) == {"source_built_kernel"}:
+            return "offline_match_source_crc"
+        if counts and set(counts) <= {"source_built_kernel", "stock_provider", "source_probe_and_stock_provider"}:
+            return "offline_match_with_stock_provider"
+        return "partial_report"
+    if (report.get("object_normalized_match") is True
+            and report.get("versions_match") is True
+            and report.get("exports_match") is True):
+        if report.get("strict_runtime_match") is True:
+            return "legacy_strict_report"
+        return "legacy_normalized_report"
+    return "partial_report"
+
+
+def main():
+    inventory = {}
+    for name in ("vendor_dlkm.csv", "vendor_boot_only.csv"):
+        with (ROOT / "inventory" / name).open(newline="") as stream:
+            for row in csv.DictReader(stream):
+                sha = row["sha256"]
+                if sha in inventory:
+                    raise ValueError("Duplicate inventory hash: " + sha)
+                inventory[sha] = (row["file"], name.removesuffix(".csv"))
+    with (ROOT / "inventory/reconstruction-status.csv").open(newline="") as stream:
+        snapshot = {row["file"]: row["state"] for row in csv.DictReader(stream)}
+    reports = {sha: [] for sha in inventory}
+    for path in sorted((ROOT / "validation").glob("*candidate.json")):
+        report = json.loads(path.read_text())
+        if not isinstance(report, dict):
+            continue
+        sha = report.get("stock_sha256")
+        if isinstance(sha, str) and sha in reports:
+            reports[sha].append((classify(report), str(path.relative_to(ROOT))))
+    output = []
+    for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
+        evidence = sorted(reports[sha], key=lambda item: (-RANK[item[0]], item[1]))
+        state, path = evidence[0] if evidence else ("no_indexed_candidate", "")
+        output.append((name, sha, origin, snapshot.get(name, ""), state, path, len(evidence)))
+    target = ROOT / "inventory/offline-progress.csv"
+    with target.open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(("file", "sha256", "inventory", "historical_device_state",
+                         "offline_report_state", "best_report", "report_count"))
+        writer.writerows(output)
+    from collections import Counter
+    print(f"{len(output)} original modules")
+    print(dict(sorted(Counter(row[4] for row in output).items())))
+
+
+if __name__ == "__main__":
+    main()

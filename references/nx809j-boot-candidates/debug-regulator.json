@@ -1,0 +1,71 @@
+{
+  "module": "debug-regulator",
+  "sources": [
+    {
+      "kernel_path": "drivers/regulator/debug-regulator.c",
+      "local_path": "drivers/debug-regulator/drivers/regulator/debug-regulator.c",
+      "sha256": "e3a7c3f30c3ab6e1a505b23d9abdec6cb7972d5090bf25a8722a5f72813bd8ed",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/regulator/debug-regulator.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/regulator/debug-regulator.h",
+      "local_path": "drivers/debug-regulator/include/linux/regulator/debug-regulator.h",
+      "sha256": "a9510e4a15452c34b0c16457a66fd428f095f37002c32c221b5790d6ab3ab1ad",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/regulator/debug-regulator.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "fs/dcache.c",
+      "symbols": [
+        "dput"
+      ],
+      "sha256": "de2901c84400151c871272826d4a8a642728757465d9c6d122409d89a5afa998",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/dcache.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "kernel/trace/power-traces.c",
+      "symbols": [
+        "__tracepoint_suspend_resume"
+      ],
+      "sha256": "415e0a72757582ee2022d78cdb65d4564262cd7fc2c20579606deea62cf2abd2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/power-traces.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "symbols": [
+        "tracepoint_probe_unregister",
+        "tracepoint_probe_register"
+      ],
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "kernel/locking/mutex.c",
+      "symbols": [
+        "ww_mutex_lock",
+        "ww_mutex_unlock"
+      ],
+      "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/locking/mutex.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "drivers/regulator/core.c",
+      "symbols": [
+        "regulator_allow_bypass",
+        "regulator_force_disable",
+        "regulator_get_voltage_rdev"
+      ],
+      "sha256": "ac7b4b2956a253bb31849b5db5f61239bd924df09ccd4be1f05e68dfff1c83c6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/debug-regulator/Makefile"
+}
