@@ -1,0 +1,86 @@
+{
+  "module": "debugcc-canoe",
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "7cdfd14880f8d90539833e75098c3c0597fe1530f5426fce3cbde7a3dbe240da",
+  "sources": [
+    {
+      "kernel_path": "drivers/clk/qcom/clk-debug.h",
+      "local_path": "candidates/boot/debugcc-canoe/drivers/clk/qcom/clk-debug.h",
+      "sha256": "1bf08facd2a492eb433ad8e6a5844a6fbef4dceba61b1a299aa034805361b835",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/clk/qcom/clk-debug.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "kernel_path": "drivers/clk/qcom/common.h",
+      "local_path": "candidates/boot/debugcc-canoe/drivers/clk/qcom/common.h",
+      "sha256": "8bd5a25b90b21efe4e00dd6985545160830174634ae316562f91f9bcb47ea340",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/clk/qcom/common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "kernel_path": "drivers/clk/qcom/debugcc-canoe.c",
+      "local_path": "candidates/boot/debugcc-canoe/drivers/clk/qcom/debugcc-canoe.c",
+      "sha256": "9f1a1acd735341152ac6c907c72526cd7b1d9d213b6496028ff00aa1998099c5",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/clk/qcom/debugcc-canoe.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "license": "GPL-2.0-only"
+    }
+  ],
+  "makefile": "candidates/boot/debugcc-canoe/Makefile",
+  "layout_comparison": true,
+  "module_providers": {
+    "clk-qcom": "references/nx809j-partial-candidates/clk-qcom.json",
+    "clk-dummy": "references/nx809j-boot-candidates/clk-dummy.json"
+  },
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/core.c",
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "_dev_err",
+        "_dev_info"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/platform.c",
+      "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__platform_driver_register"
+      ]
+    },
+    {
+      "kernel_path": "drivers/clk/clk-devres.c",
+      "sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_clk_get"
+      ]
+    },
+    {
+      "kernel_path": "drivers/clk/clk.c",
+      "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "clk_hw_get_name",
+        "devm_clk_register"
+      ]
+    },
+    {
+      "kernel_path": "kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/module/version.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "module_layout"
+      ]
+    }
+  ]
+}

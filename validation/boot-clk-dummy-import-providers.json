@@ -1,0 +1,95 @@
+{
+  "counts": {
+    "source_built_kernel": 15,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_info": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "clk_debug_measure_add": {
+      "crc": "0x6c116257",
+      "provider": "clk-qcom",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/clk-qcom.json",
+      "state": "source_built_module_export"
+    },
+    "devm_clk_register": {
+      "crc": "0xc7d38f09",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_reset_controller_register": {
+      "crc": "0xbe6e8a92",
+      "source": "drivers/reset/core.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_clk_add_provider": {
+      "crc": "0xa9c912f0",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "of_clk_del_provider": {
+      "crc": "0x0be35e1e",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "of_clk_src_simple_get": {
+      "crc": "0xd093b91e",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "of_genpd_add_provider_simple": {
+      "crc": "0x6bec91a5",
+      "source": "drivers/pmdomain/core.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_string": {
+      "crc": "0xfc9f25c0",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "pm_genpd_init": {
+      "crc": "0x921fd077",
+      "source": "drivers/pmdomain/core.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "clk-qcom": "partial_diagnostic"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "a9dd1741461af40e6cb04996c5bf36ee29d9e64244a2f0b86b1511b413159b25"
+}

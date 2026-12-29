@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Depuração de clocks / Clock debugging.** [Duas candidatas offline](docs/clock-debug-source-recovery.md) com provedor parcial, sem instalação. / Two offline candidates with a partial provider, uninstalled.
+
 **Controladores de clock / Clock controllers.** [Nove candidatas comparadas offline](docs/clock-controller-source-batch.md) com `clk-qcom` parcial, sem instalação. / Nine offline candidates with a partial provider, uninstalled.
 
 **TCSR Canoe.** [Comparação offline com provedor parcial](docs/tcsrcc-canoe-source-recovery.md), sem instalação. / Offline comparison with a partial provider, uninstalled.

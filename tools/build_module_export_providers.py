@@ -125,6 +125,18 @@ def main():
         function_hashes = {}
         object_proofs = {}
         kernel_proofs = {}
+        module_proofs = {}
+        for item in m.get("verified_module_targets", []):
+            symbol, provider = item["symbol"], item["provider"]
+            previous = result.get(provider, {})
+            exported = previous.get("exports", {}).get(symbol, {})
+            digest = previous.get("verified_function_sha256", {}).get(symbol)
+            stock_imports = read_versions(stock, "--show-modversions")
+            if (not digest or not exported or symbol not in stock_imports
+                    or int(exported["compiled_crc"], 16) != int(stock_imports[symbol], 16)):
+                raise SystemExit("Unverified or out-of-order module target: " + symbol)
+            module_proofs[symbol] = {"provider": provider, "sha256": digest,
+                                     "crc": exported["compiled_crc"]}
         for item in m.get("verified_kernel_targets", []):
             symbol, path = item["symbol"], item["kernel_path"]
             if hashlib.sha256((a.kernel_source / path).read_bytes()).hexdigest() != item["sha256"]:
@@ -161,7 +173,7 @@ def main():
                     str(root / "tools/compare_export_objects.py"),
                     "--stock", str(stock), "--candidate", str(dest / (name + ".o")),
                     "--object", *object_exports, "--verified-functions",
-                    *sorted(set(function_hashes) | set(kernel_proofs))
+                    *sorted(set(function_hashes) | set(kernel_proofs) | set(module_proofs))
                 ], text=True)
                 object_proofs = json.loads(proof)
         result[name] = {"manifest": manifest_path, "stock_sha256": expected_hash,
@@ -173,6 +185,8 @@ def main():
             result[name]["verified_object_exports"] = object_proofs
         if kernel_proofs:
             result[name]["verified_kernel_targets"] = kernel_proofs
+        if module_proofs:
+            result[name]["verified_module_targets"] = module_proofs
         if m.get("layout_comparison"):
             comparison = json.loads(subprocess.check_output([
                 os.environ.get("TEST_PYTHON", "python3"),

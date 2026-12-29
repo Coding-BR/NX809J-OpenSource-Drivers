@@ -1,0 +1,84 @@
+{
+  "counts": {
+    "source_built_kernel": 7,
+    "source_built_module_export": 5
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_info": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "clk_debug_measure_register": {
+      "crc": "0x1a957651",
+      "provider": "clk-qcom",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/clk-qcom.json",
+      "state": "source_built_module_export"
+    },
+    "clk_debug_mux_ops": {
+      "crc": "0x8de8b78b",
+      "provider": "clk-qcom",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/clk-qcom.json",
+      "state": "source_built_module_export"
+    },
+    "clk_dummy_ops": {
+      "crc": "0xeffa3a35",
+      "provider": "clk-dummy",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/clk-dummy.json",
+      "state": "source_built_module_export"
+    },
+    "clk_hw_get_name": {
+      "crc": "0xe2b77b90",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_clk_get": {
+      "crc": "0xf92eae1a",
+      "source": "drivers/clk/clk-devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_clk_register": {
+      "crc": "0xc7d38f09",
+      "source": "drivers/clk/clk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_clk_register_debug_mux": {
+      "crc": "0xfce71402",
+      "provider": "clk-qcom",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/clk-qcom.json",
+      "state": "source_built_module_export"
+    },
+    "map_debug_bases": {
+      "crc": "0x53edd1ac",
+      "provider": "clk-qcom",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/clk-qcom.json",
+      "state": "source_built_module_export"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "clk-dummy": "offline_match_with_partial_provider",
+    "clk-qcom": "partial_diagnostic"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "7cdfd14880f8d90539833e75098c3c0597fe1530f5426fce3cbde7a3dbe240da"
+}

@@ -38,7 +38,12 @@
     "qcom_cc_runtime_init",
     "qcom_cc_runtime_resume",
     "qcom_cc_runtime_suspend",
-    "qcom_cc_sync_state"
+    "qcom_cc_sync_state",
+    "clk_debug_measure_add",
+    "map_debug_bases",
+    "devm_clk_register_debug_mux",
+    "clk_debug_measure_register",
+    "clk_debug_mux_ops"
   ],
   "verified_function_exports": [
     "clk_lucid_evo_pll_configure",
@@ -53,7 +58,11 @@
     "qcom_cc_runtime_init",
     "qcom_cc_runtime_resume",
     "qcom_cc_runtime_suspend",
-    "qcom_cc_sync_state"
+    "qcom_cc_sync_state",
+    "clk_debug_measure_add",
+    "map_debug_bases",
+    "devm_clk_register_debug_mux",
+    "clk_debug_measure_register"
   ],
   "sources": [
     {
@@ -368,6 +377,11 @@
       "kernel_path": "drivers/clk/qcom/clk-debug.c",
       "before": "static int clk_debug_suspend_enable_set(void *data, u64 val)\n{\n\tint ret;\n\n\tval = !!val;\n\tif (val == debug_suspend)\n\t\treturn 0;\n\n\tif (val)\n\t\tret = register_trace_suspend_resume(\n\t\t\tclk_debug_suspend_trace_probe, NULL);\n\telse\n\t\tret = unregister_trace_suspend_resume(\n\t\t\tclk_debug_suspend_trace_probe, NULL);\n\tif (ret) {\n\t\tpr_err(\"%s: Failed to %sregister suspend trace callback, ret=%d\\n\",\n\t\t\t__func__, val ? \"\" : \"un\", ret);\n\t\treturn ret;\n\t}\n\tdebug_suspend = val;\n\n\treturn 0;\n}\n",
       "after": "static int clk_debug_suspend_enable_set(void *data, u64 val)\n{\n\n\tval = !!val;\n\tif (val == debug_suspend)\n\t\treturn 0;\n\n\n\tdebug_suspend = val;\n\n\treturn 0;\n}\n"
+    },
+    {
+      "kernel_path": "drivers/clk/qcom/clk-debug.c",
+      "before": "int map_debug_bases(struct platform_device *pdev, const char *base,\n\t\t    struct clk_debug_mux *mux)\n{\n\tstruct device_node *syscon_np;\n  \n\tif (!of_get_property(pdev->dev.of_node, base, NULL))\n\t\treturn -EBADR;\n\tsyscon_np = of_parse_phandle(pdev->dev.of_node, base, 0);\n\tif (!syscon_np)\n\t\treturn -ENODEV;\n  \tmux->regmap = device_node_to_regmap(syscon_np);\n\tif (IS_ERR(mux->regmap)) {\n\t\tpr_err(\"Failed to map %s (ret=%ld)\\n\", base,\n\t\t\t\tPTR_ERR(mux->regmap));\n\t\treturn PTR_ERR(mux->regmap);\n\t}\n\n\treturn 0;\n}\n",
+      "after": "int map_debug_bases(struct platform_device *pdev, const char *base,\n\t\t    struct clk_debug_mux *mux)\n{\n\tif (!of_get_property(pdev->dev.of_node, base, NULL))\n\t\treturn -EBADR;\n\n\tmux->regmap = syscon_regmap_lookup_by_phandle(pdev->dev.of_node,\n\t\t\t\t\t\t     base);\n\tif (IS_ERR(mux->regmap)) {\n\t\tpr_err(\"Failed to map %s (ret=%ld)\\n\", base,\n\t\t\t\tPTR_ERR(mux->regmap));\n\t\treturn PTR_ERR(mux->regmap);\n\t}\n\n\t/*\n\t * syscon_regmap_lookup_by_phandle prepares the 0th clk handle provided\n\t * in the device node. The debug clock controller prepares/enables/\n\t * disables the required clock, thus detach the clock.\n\t */\n\tregmap_mmio_detach_clk(mux->regmap);\n\n\treturn 0;\n}\n"
     }
   ],
   "makefile": "candidates/partial/clk-qcom/Makefile",
@@ -466,7 +480,10 @@
     "div_round_ro_rate",
     "div_set_rate",
     "mux_get_parent",
-    "mux_set_parent"
+    "mux_set_parent",
+    "clk_debug_mux_set_parent",
+    "clk_debug_mux_get_parent",
+    "clk_debug_mux_init"
   ],
   "verified_object_exports": [
     "clk_alpha_pll_crm_lucid_evo_ops",
@@ -491,11 +508,17 @@
     "clk_rcg2_ops",
     "clk_regmap_div_ops",
     "clk_regmap_div_ro_ops",
-    "clk_regmap_mux_closest_ops"
+    "clk_regmap_mux_closest_ops",
+    "clk_debug_mux_ops"
   ],
   "verified_kernel_targets": [
     {
       "symbol": "__clk_mux_determine_rate_closest",
+      "kernel_path": "drivers/clk/clk.c",
+      "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680"
+    },
+    {
+      "symbol": "clk_hw_determine_rate_no_reparent",
       "kernel_path": "drivers/clk/clk.c",
       "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680"
     }
