@@ -532,3 +532,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_led · parcial / partial.** [61/62 CRCs originais coincidem](zte-led-abi-rebuilt.md) com o provedor ZLOG reconstruído. Testes de host passaram. Firmware síncrono, runtime divergente e sem instalação. / Host tests passed. Synchronous firmware, different runtime and no installation.
 
 **qcom_q6v5 · parcial / partial.** [47/47 CRCs de importação, 13/13 de exportação e KCFI coincidem](qcom-q6v5-zlog-rebuilt.md). ZLOG sem ponte de metadados. Runtime divergente. Sem instalação. / ZLOG without a metadata bridge. Runtime differs. No installation.
+
+**zte_reboot_ext · parcial / partial.** [32/32 CRCs coincidem com Q6V5 reconstruído](zte-reboot-ext-q6-rebuilt.md). 4.453 cenários emulados passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.

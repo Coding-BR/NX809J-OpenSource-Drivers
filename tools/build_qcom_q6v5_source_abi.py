@@ -282,6 +282,8 @@ def main():
                         "export metadata bridge. Three providers still use stock diagnostic metadata for some imports.")}
     if not a.rebuilt_zlog:
         report["zlog_executable_sections_unchanged"] = True
+    else:
+        report["matching_export_count"] = len(versions(target, "--show-exports"))
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "provider_proofs"}, sort_keys=True))
 
