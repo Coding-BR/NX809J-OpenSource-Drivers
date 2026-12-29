@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Instalação no NX809J / NX809J installation.** [Auditoria final de 29/12/2026 / Final audit](docs/installation-batch-20261229.md) · 252 ativos com identidade Coding-BR / 252 live with Coding-BR identity · 2 arquivos instalados sem carregamento / 2 files installed without loading.
+
 **Reconstrução offline / Offline reconstruction.** [Índice dos 416 módulos](inventory/offline-progress.csv) · [Gunyah e SCM](docs/gunyah-source-batch.md) · [Minidump e dependentes](docs/minidump-source-batch.md) · [Auditoria Kbuild](docs/kbuild-crc-audit.md). A reconstrução completa permanece pendente. Nesta rodada não houve instalação ou teste no aparelho. / Full reconstruction remains pending. No device installation or testing in this round.
 
 
