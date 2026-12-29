@@ -614,6 +614,20 @@
 
 **qcom_spss Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-spss-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**qrtr-gunyah Coding-BR ativo.** [Boot e identidade conferidos](docs/qrtr-gunyah-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qti_btl Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-btl-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qti_power_telemetry Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-power-telemetry-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qti_ptd_share Coding-BR ativo.** [Boot e identidade conferidos](docs/qti-ptd-share-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**slc_perfmon Coding-BR ativo.** [Boot e identidade conferidos](docs/slc-perfmon-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**smmu_proxy_dlkm Coding-BR ativo.** [Boot e identidade conferidos](docs/smmu-proxy-dlkm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**sys_pm_vx Coding-BR ativo.** [Boot e identidade conferidos](docs/sys-pm-vx-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1287,6 +1301,20 @@ python3 lab-app/client.py sample both --seconds 8
 **qcom_lpm_monitor Coding-BR is live.** [Boot and identity verified](docs/qcom-lpm-monitor-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **qcom_spss Coding-BR is live.** [Boot and identity verified](docs/qcom-spss-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qrtr-gunyah Coding-BR is live.** [Boot and identity verified](docs/qrtr-gunyah-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qti_btl Coding-BR is live.** [Boot and identity verified](docs/qti-btl-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qti_power_telemetry Coding-BR is live.** [Boot and identity verified](docs/qti-power-telemetry-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qti_ptd_share Coding-BR is live.** [Boot and identity verified](docs/qti-ptd-share-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**slc_perfmon Coding-BR is live.** [Boot and identity verified](docs/slc-perfmon-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**smmu_proxy_dlkm Coding-BR is live.** [Boot and identity verified](docs/smmu-proxy-dlkm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**sys_pm_vx Coding-BR is live.** [Boot and identity verified](docs/sys-pm-vx-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

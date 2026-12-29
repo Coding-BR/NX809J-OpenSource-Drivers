@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qti-ptd-share-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** 8/8 funções, 24/24 CRCs de importação e seções e relocações normalizadas coincidem. Não há exportações. A assinatura local Coding-BR PKCS#7 foi verificada. O módulo compartilha informações de energia e potência em memória SMEM. O teste local exercita o formato dos registros e erros de entrada. Os acessos SMEM usam campos compactados e exigem revisão de alinhamento e limites antes de qualquer teste no aparelho.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qti_ptd_share.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qti-ptd-share-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

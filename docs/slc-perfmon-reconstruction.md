@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](slc-perfmon-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo configura contadores e filtros de desempenho SLC via SCMI. As 16/16 funções, 43/43 CRCs de importação e seções e relocações normalizadas coincidem. Não há exportações. A assinatura local Coding-BR PKCS#7 foi verificada. Oito verificações de filtros passaram no computador.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_slc_perfmon.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-slc-perfmon-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

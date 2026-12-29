@@ -1,5 +1,7 @@
 # qrtr-gunyah · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qrtr-gunyah-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão dos provedores pendente.** O módulo transporta pacotes QRTR por uma fila compartilhada com Gunyah e usa campainhas para notificação.
@@ -31,3 +33,7 @@ bash tools/build_qrtr_gunyah_type_probe.sh
 ~~~
 
 Use pastas novas sem espaços ou parênteses. A compilação gera uma candidata sem assinatura. Nunca carregue a sondagem de tipos. / Use new directories without spaces or parentheses. The build produces an unsigned candidate. Never load the type probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qrtr-gunyah-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

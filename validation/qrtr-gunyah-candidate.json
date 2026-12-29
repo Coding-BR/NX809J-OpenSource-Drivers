@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "Provider ownership inferred from the stock dependency list. Public type probe matched 11/15 external CRCs; gh_dbl_send and three QRTR endpoint declarations still differ. Provider binaries absent.",
-  "candidate_build_id": "78492b44dce866eddeb864a272d766c713911d76",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "bc16b653f9d9dca8a36b9af3a4eb850a4af7133f",
   "candidate_depends": "gh_dbl,qrtr,gh_rm_drv,qcom-scm",
   "candidate_functions": 12,
-  "candidate_payload_sha256": "53843248609e06040b4a37ed19c97b641b35458ea206732d6c0d5ac10196ef1c",
-  "candidate_signed_sha256": "a3860a149b197db04f9d19f1063f685aacaf56fe98ff9a4deff9b4c474c36df3",
+  "candidate_payload_sha256": "83291c7eea5af009322c6882051da1f5480193b80189a25e1d46d48bd77baadb",
+  "candidate_signed_sha256": "96c71d48093e532acb8ac44cffea7ec725a690d16b6a1703eb4f0f14b8fbdf3b",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -67,7 +68,7 @@
     "skb_to_sgvec": "0x31161749",
     "system_wq": "0x571c73d5"
   },
-  "certificate_sha256": "ff710201e380930dc59381ded43f7cca1ac2246d596184d6cb5b638dc14cdcb7",
+  "certificate_sha256": "59d10bb8d43da7d29959f2f3bbc6fbccb0bfedb26005be7eb4299f694dc766dc",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -96,8 +97,16 @@
     "qrtr_gunyah_vm_cb"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qrtr-gunyah-unstripped-candidate.json",
+    "original_signed_sha256": "8bac1e68e30e5c2dd5ac610609ab811716e840856975e3c26f798efd5d462776",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "Provider ownership inferred from the stock dependency list. Public type probe matched 11/15 external CRCs; gh_dbl_send and three QRTR endpoint declarations still differ. Provider binaries absent.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "6f5cf87642ecea7703ac78b9c6293c7a27edd3e9",
   "stock_depends": "gh_dbl,qrtr,gh_rm_drv,qcom-scm",
   "stock_functions": 12,

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qti-power-telemetry-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** 22/22 funções, 50/50 CRCs de importação e seções e relocações normalizadas coincidem. Não há exportações. A assinatura local Coding-BR PKCS#7 foi verificada. O módulo lê dados SDAM e expõe canais de potência. O teste local cobre a decodificação de 40 bits e a leitura de energia e potência. O cálculo de médias depende de períodos e contagens válidos. Os caminhos de interrupção e leitura NVMEM exigem revisão com o hardware.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qti_power_telemetry.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qti-power-telemetry-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

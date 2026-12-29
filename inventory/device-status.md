@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:16:55+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 224 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 78 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 231 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 71 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -262,7 +262,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android
 | `qpace_drv` | 🔵 Original · ativo / live | — |
 | [qptf](../docs/qptf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qptf-device-trial.md) |
 | [qrng_dlkm](../docs/qrng-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md) |
-| `qrtr-gunyah` | 🔵 Original · ativo / live | — |
+| [qrtr-gunyah](../docs/qrtr-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-gunyah-device-trial.md) |
 | [qrtr-mhi](../docs/qrtr-mhi-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-mhi-device-trial.md) |
 | `qrtr-smd` | 🔵 Original · ativo / live | — |
 | [qsee_ipc_irq_bridge](../docs/qsee-ipc-irq-bridge-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qsee-ipc-irq-bridge-device-trial.md) |
@@ -272,13 +272,13 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android
 | [qti_amoled_ecm](../docs/qti-amoled-ecm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_amoled_ecm-device-trial.md) |
 | `qti_battery_charger` | 🔵 Original · ativo / live | — |
 | [qti_battery_debug](../docs/qti-battery-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-battery-debug-device-trial.md) |
-| `qti_btl` | 🔵 Original · ativo / live | — |
+| [qti_btl](../docs/qti-btl-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-btl-device-trial.md) |
 | [qti_cpufreq_cdev](../docs/qti-cpufreq-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_cpufreq_cdev-device-trial.md) |
 | [qti_devfreq_cdev](../docs/qti-devfreq-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-devfreq-cdev-device-trial.md) |
 | [qti_dynamic_hw_trip](../docs/qti-dynamic-hw-trip-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-dynamic-hw-trip-device-trial.md) |
 | `qti_pmic_glink` | 🔵 Original · ativo / live | — |
-| `qti_power_telemetry` | 🔵 Original · ativo / live | — |
-| `qti_ptd_share` | 🔵 Original · ativo / live | — |
+| [qti_power_telemetry](../docs/qti-power-telemetry-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-power-telemetry-device-trial.md) |
+| [qti_ptd_share](../docs/qti-ptd-share-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-ptd-share-device-trial.md) |
 | [qti_qmi_cdev](../docs/qti-qmi-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-cdev-device-trial.md) |
 | [qti_qmi_sensor_v2](../docs/qti-qmi-sensor-v2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-sensor-v2-device-trial.md) |
 | [qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md) |
@@ -303,13 +303,13 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android
 | [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
 | [simple_amp_dlkm](../docs/simple-amp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/simple_amp_dlkm-device-trial.md) |
 | [slc_mpam](../docs/slc-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-mpam-device-trial.md) |
-| `slc_perfmon` | 🔵 Original · ativo / live | — |
+| [slc_perfmon](../docs/slc-perfmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-perfmon-device-trial.md) |
 | `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |
 | [slimbus](../docs/slimbus-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slimbus-device-trial.md) |
 | [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |
 | [smem-mailbox](../docs/smem-mailbox-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smem-mailbox-device-trial.md) |
-| `smmu_proxy_dlkm` | 🔵 Original · ativo / live | — |
+| [smmu_proxy_dlkm](../docs/smmu-proxy-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smmu-proxy-dlkm-device-trial.md) |
 | [smp2p](../docs/smp2p-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-device-trial.md) |
 | [smp2p_sleepstate](../docs/smp2p-sleepstate-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-sleepstate-device-trial.md) |
 | `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
@@ -335,7 +335,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:04:30+00:00` · Kernel `6.12.23-android
 | [swr_haptics_dlkm](../docs/swr-haptics-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/swr_haptics_dlkm-device-trial.md) |
 | [sync_fence](../drivers/sync_fence/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sync-fence-device-trial.md) |
 | `synx-driver` | 🔵 Original · ativo / live | — |
-| `sys_pm_vx` | 🔵 Original · ativo / live | — |
+| [sys_pm_vx](../docs/sys-pm-vx-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sys-pm-vx-device-trial.md) |
 | `sysmon_subsystem_stats` | 🔵 Original · ativo / live | — |
 | [thermal_config](../docs/thermal-config-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/thermal-config-device-trial.md) |
 | [thermal_pause](../docs/thermal-pause-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/thermal-pause-device-trial.md) |
