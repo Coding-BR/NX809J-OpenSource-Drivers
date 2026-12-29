@@ -1,0 +1,60 @@
+{
+  "status": "PASS_LOCAL_IMAGE_PREFLIGHT",
+  "observed_utc": "2026-12-29T09:35:02.242138+00:00",
+  "device": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot_completed": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "refcnt": 21,
+    "holders": [
+      "adsp_sleepmon",
+      "btfmcodec",
+      "glink_probe",
+      "ipam",
+      "microdump_collector",
+      "msm_hw_fence",
+      "msm_memshare",
+      "pci_msm_drv",
+      "pdr_interface",
+      "q6_notifier_dlkm",
+      "qca_cld3_peach_v2",
+      "qcom_q6v5",
+      "qcom_q6v5_pas",
+      "qcom_spss",
+      "qcom_sysmon",
+      "qsee_ipc_irq_bridge",
+      "qti_pmic_glink",
+      "slim_qcom_ngd_ctrl",
+      "spss_utils",
+      "swr_haptics_dlkm",
+      "synx_driver"
+    ],
+    "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686",
+    "update_state": "none",
+    "stock_build_id": "b9b0f0c5c74c67c1d0ca6e9ad747f17ed505fcac"
+  },
+  "candidate_signed_sha256": "515d83bc80dcee0ac8e8eff3567be7b20e56240fcc94b60b82a17ac029175ead",
+  "test_sha256": {
+    "vendor_dlkm.img": "0dc6aad050439454d6819dca30b714cf8ffb002f16cbce6960c4ecf286d6b078",
+    "vbmeta.img": "1002e82520ab490469fde535964e18deea2fbcd9181a121027184cec98f1f23c"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "a7ce3aa1eded4df4c930e5f291472a03673a6ac7147d785142ad52970d24e6dc",
+    "vbmeta.img": "e74cb6a4b67c161c416e1ae6b49a933828c8a270634d562b3ba0b782a397a7c4"
+  },
+  "checks": {
+    "recovery_matches_active": true,
+    "module_cms_verified": true,
+    "only_target_changed": true,
+    "metadata_paths_equal": 319,
+    "avb_verified": true,
+    "other_avb_descriptors_unchanged": 23,
+    "compression": "lz4hc",
+    "extended_options": "fragments,ztailpacking",
+    "max_physical_cluster_bytes": 65536
+  },
+  "device_writes": false,
+  "kernel_acceptance_tested": false
+}

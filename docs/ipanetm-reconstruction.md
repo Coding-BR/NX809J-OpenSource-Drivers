@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](ipanetm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com propriedade do logging observada.** O módulo inicia e encerra os componentes tardios WWAN e RNDIS do IPA. As duas funções, os oito CRCs de importação, as dependências e as seções e relocações verificadas coincidem com o original. O módulo não exporta símbolos. Passaram oito testes de host e 72 cenários ARM64 com provedores simulados. Duas compilações limpas coincidiram.
@@ -37,3 +39,7 @@ Requer Clang Android 19 r536225, arquivos de compilação ARM64, o módulo origi
 Requires Android Clang 19 r536225, ARM64 kernel build files, the original ipam module, Python with pyelftools and Unicorn, and a host C compiler. The script produces an unsigned candidate.
 
 [Propriedade observada / Observed ownership](../validation/qcom-ipc-logging-live-ownership.json) · [CRCs dos consumidores / Consumer CRCs](../validation/qcom-ipc-logging-consumers.json). Duas novas compilações reproduziram a candidata anterior sem assinatura. / Two new builds reproduced the previous unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-ipanetm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

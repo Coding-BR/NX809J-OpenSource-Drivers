@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 241 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 61 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 246 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 56 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -54,7 +54,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |
@@ -71,7 +71,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 |---|---|---|
 | [adsp_loader_dlkm](../docs/adsp-loader-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-loader-dlkm-device-trial.md) |
 | [adsp_sleepmon](../docs/adsp-sleepmon-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/adsp-sleepmon-device-trial.md) |
-| `altmode-glink` | 🔵 Original · ativo / live | — |
+| [altmode-glink](../docs/altmode-glink-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/altmode-glink-device-trial.md) |
 | [audio_pkt_dlkm](../docs/audio-pkt-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_pkt_dlkm-device-trial.md) |
 | [audio_prm_dlkm](../docs/audio-prm-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audio_prm_dlkm-device-trial.md) |
 | [audpkt_ion_dlkm](../docs/audpkt-ion-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/audpkt_ion_dlkm-device-trial.md) |
@@ -119,13 +119,13 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | [cpuss_telemetry](../docs/cpuss-telemetry-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cpuss-telemetry-device-trial.md) |
 | [dcc_v2](../docs/dcc-v2-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/dcc-v2-device-trial.md) |
 | [ddr_cdev](../docs/ddr-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ddr-cdev-device-trial.md) |
-| `debugcc-alor` | 🔵 Original · ativo / live | — |
+| [debugcc-alor](../docs/debugcc-alor-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/debugcc-alor-device-trial.md) |
 | [dmesg_dumper](../docs/dmesg-dumper-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/dmesg-dumper-device-trial.md) |
 | `drm_display_helper` | 🔵 Original · ativo / live | — |
 | `dwc3-msm` | 🔵 Original · ativo / live | — |
 | [eud](../docs/eud-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/eud-device-trial.md) |
 | [f_fs_ipc_log](../docs/f-fs-ipc-log-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/f-fs-ipc-log-device-trial.md) |
-| `fp_goodix` | ⚪ Não listado / not listed | — |
+| `fp_goodix` | 🔵 Original · ativo / live | — |
 | `frpc-adsprpc` | 🔵 Original · ativo / live | — |
 | `ftmmod` | 🔵 Original · ativo / live | — |
 | [gh_ctrl](../docs/gh-ctrl-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gh-ctrl-device-trial.md) |
@@ -152,7 +152,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
 | `icnss2` | ⚪ Não listado / not listed | — |
 | `ipam` | 🔵 Original · ativo / live | — |
-| `ipanetm` | 🔵 Original · ativo / live | — |
+| [ipanetm](../docs/ipanetm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipanetm-device-trial.md) |
 | [ipclite](../docs/ipclite-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipclite-device-trial.md) |
 | `ipclite_test` | ⚪ Não listado / not listed | — |
 | [leds-qcom-flash](../docs/leds-qcom-flash-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qcom-flash-device-trial.md) |
@@ -247,7 +247,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |
 | [qcom_pil_info](../docs/qcom-pil-info-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pil-info-device-trial.md) |
 | `qcom_q6v5` | 🔵 Original · ativo / live | — |
-| `qcom_q6v5_pas` | 🔵 Original · ativo / live | — |
+| [qcom_q6v5_pas](../docs/q6v5-pas-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6v5-pas-device-trial.md) |
 | [qcom_ramdump](../docs/qcom-ramdump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-ramdump-device-trial.md) |
 | `qcom_sdei` | 🔵 Original · ativo / live | — |
 | [qcom_smd](../docs/qcom-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md) |
@@ -299,7 +299,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | [rmnet_sch](../drivers/rmnet_sch/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_sch-device-trial.md) |
 | [rmnet_shs](../docs/rmnet-shs-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_shs-device-trial.md) |
 | [rmnet_wlan](../docs/rmnet-wlan-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_wlan-device-trial.md) |
-| `rproc_qcom_common` | 🔵 Original · ativo / live | — |
+| [rproc_qcom_common](../docs/rproc-qcom-common-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rproc-qcom-common-device-trial.md) |
 | [sdca_registers_dlkm](../drivers/sdca_registers_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/sdca-registers-dlkm-device-trial.md) |
 | [simple_amp_dlkm](../docs/simple-amp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/simple_amp_dlkm-device-trial.md) |
 | [slc_mpam](../docs/slc-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-mpam-device-trial.md) |
@@ -364,7 +364,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:34:23+00:00` · Kernel `6.12.23-android
 | `zram` | 🔵 Original · ativo / live | — |
 | [zsmalloc](../docs/zsmalloc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/zsmalloc-device-trial.md) |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
-| [zte_fingerprint](../drivers/zte_fingerprint/) | 🔵 Original · ativo / live | Fonte candidata / candidate |
+| [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
 | [zte_imem_info](../drivers/zte_imem_info/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_ir](../drivers/zte_ir/) | 🟢 Coding-BR · ativo / live | [Vínculo e controle testados / binding and control tested](../docs/zte-ir-deployment.md) |
 | [zte_led](../drivers/zte_led/) | 🟢 Coding-BR · ativo / live | [Vínculo e configurações observados / binding and configuration observed](../docs/zte-led-deployment-v2.md) |

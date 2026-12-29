@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](rproc-qcom-common-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo fornece auxiliares Qualcomm para remoteproc, GLINK, SMD, notificações SSR e minidump. As 48/48 funções têm bytes idênticos aos do original. Os 82/82 CRCs de importação, as 22/22 exportações e as seções e relocações normalizadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada e 14 verificações de formato de minidump passaram no computador.
@@ -33,3 +35,7 @@ bash tools/build_rproc_qcom_common.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-rproc-qcom-common-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

@@ -1,5 +1,7 @@
 # qcom_q6v5_pas · Reconstrução / Reconstruction
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](q6v5-pas-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Correspondência offline com revisão de ABI pendente.** O módulo controla a inicialização e a parada de processadores remotos Qualcomm. A candidata coincidiu em 36/36 funções ELF, 142/142 CRCs importados e 1/1 CRC exportado. As dependências declaradas coincidem. A comparação de seções e relocações coincide após normalizar os números de linha de marcações de alocação e os nomes de símbolos BSS. A comparação estrita ainda difere. O prefixo de `vermagic` difere e não foi gerado BTF por falta de `vmlinux`.
@@ -27,3 +29,7 @@ bash tools/build_q6v5_pas_type_probe.sh
 ~~~
 
 Use novas pastas sem espaços ou parênteses. A compilação gera uma candidata sem assinatura. Nunca carregue a sondagem de tipos. / Use new directories without spaces or parentheses. The build produces an unsigned candidate. Never load the type probe.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-q6v5-pas-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
