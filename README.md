@@ -50,6 +50,10 @@
 
 **qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; No perfil QMI controlado, 17.096 nomes de função coincidem na comparação com relocações e 2.124 continuam diferentes ou sem resolução. O controle com o cabeçalho do kernel obteve 17.091. A sondagem SMMU/IOMMU apoia o perfil inferido. A comparação de inicialização coincide sob hipótese booleana e o teste de modo difere por um número de linha. O build ZTE segue sem confirmação. A emulação MAC cobriu nove casos e encontrou uma diferença na liberação após falha de alocação. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
 
+**Pilha Wi-Fi · revisão de ABI / ABI review.** [cfg80211 e mac80211](docs/wireless-stack-review.md) compilaram offline. Os CRCs de exportação coincidem em 38/161 e 63/142, respectivamente. Ambos permanecem parciais. / Both candidates remain partial.
+
+**Wi-Fi · revisão em andamento / review in progress.** O [teste WMI](docs/qcacld3-review.md) confirmou a decisão local para booleanos e ponteiros nulos. O [MHI público](docs/mhi-wifi-review.md) compilou offline com diferenças de ABI. O Wi-Fi segue com o módulo stock ativo na sondagem. Nenhum candidato foi instalado. / Both candidates remain partial.
+
 **cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
 
 **pm_debug candidato offline / offline candidate.** [37/37 símbolos implementados](docs/pm-debug-review.md), 28/28 CRCs de importação, 2/2 de exportação e 18.382 cenários emulados. A integração e o hardware permanecem sem teste. / Kernel integration and hardware remain untested.

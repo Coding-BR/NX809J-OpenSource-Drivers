@@ -1,0 +1,98 @@
+{
+  "stock_sha256": "bd2a606cbed65c56f97d5bd2b935a772116f5ff791df33e0ce2e056e62c16939",
+  "candidate_sha256": "35f2eb702f73ee26400eee16ae49e3a079124235ab9dfc9f55513af8d9f5c0c2",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": false
+  },
+  "allocation_tags": {
+    "match": false
+  },
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": false,
+    ".exit.text": false,
+    ".data": false,
+    "__jump_table": false,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": false,
+    ".rodata.str1.1": false,
+    ".data..percpu": false,
+    ".bss": false,
+    ".init.eh_frame": false,
+    ".altinstructions": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "relocation_sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 10416,
+      "candidate_count": 10552
+    },
+    ".rela.init.text": {
+      "match": false,
+      "stock_count": 7,
+      "candidate_count": 17
+    },
+    ".rela.exit.text": {
+      "match": false,
+      "stock_count": 4,
+      "candidate_count": 5
+    },
+    ".rela.data": {
+      "match": false,
+      "stock_count": 2124,
+      "candidate_count": 2124
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 1056,
+      "candidate_count": 1065
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": false,
+      "stock_count": 216,
+      "candidate_count": 228
+    },
+    ".rela.rodata": {
+      "match": false,
+      "stock_count": 252,
+      "candidate_count": 260
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 1625,
+      "candidate_count": 1644
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 626,
+      "candidate_count": 628
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": false,
+      "stock_count": 2,
+      "candidate_count": 2
+    }
+  }
+}
