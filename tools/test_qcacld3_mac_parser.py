@@ -42,7 +42,7 @@ int main(void)
         "wifiaddr: 0x2 0x11 0x22 0x33 0xaa 0xff",
         "other: 0x02 0x11 0x22 0x33 0xaa 0xff"
     };
-    if (!hdd_parse_zte_mac("wifiaddr: 0x02 0x11 0x22 0x33 0xAA 0xff\\n", &mac)
+    if (!hdd_parse_zte_mac("wifiaddr: 0x02 0x11 0x22 0x33 0xAA 0xff\n", &mac)
         || memcmp(mac.bytes, expected, sizeof(expected)))
         return 1;
     for (unsigned int i = 0; i < sizeof(bad)/sizeof(bad[0]); i++)
@@ -58,7 +58,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     a = p.parse_args()
-    path = a.source / "vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c"
+    root = a.source
+    if not (root / "core/hdd/src/wlan_hdd_cfg.c").is_file():
+        root = root / "vendor/qcom/opensource/wlan/qcacld-3.0"
+    path = root / "core/hdd/src/wlan_hdd_cfg.c"
     source = path.read_text()
     start = source.index("static bool hdd_parse_zte_mac(")
     end = source.index("\n}\n", start) + len("\n}\n")

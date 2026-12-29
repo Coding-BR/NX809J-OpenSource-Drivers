@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). Os 595 CRCs de importação coincidem. Permanecem diferenças de funções e comportamento sem validação. Nada foi instalado. / Function differences and runtime behavior remain unverified. Nothing was installed.
+**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; 14.681 funções coincidem na comparação com relocações e 4.556 continuam diferentes ou sem resolução. A sondagem SMMU/IOMMU apoia o perfil inferido, ainda sem confirmação do build ZTE. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
 
 **cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
 

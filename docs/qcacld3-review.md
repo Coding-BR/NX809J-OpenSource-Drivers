@@ -2,52 +2,120 @@
 
 ## Português
 
-**Candidata parcial. Ainda não foi instalada nem testada no aparelho.** O `qca_cld3_peach_v2` é o driver host Wi-Fi e depende de `cnss2`. A fonte exata da ZTE permanece desconhecida.
+**Estado: candidata parcial; não foi instalada no aparelho.** A investigação encontrou evidência a favor do perfil SMMU/IOMMU inferido. O comando de build ZTE exato permanece desconhecido e o código ainda apresenta diferenças. O source ZTE exato continua ausente das fontes públicas localizadas.
 
-A base pública usada foi [OnePlus SM8850](../references/oneplus-sm8850-qcacld3/SOURCE.md), fixada por revisão e árvores Git no [manifesto](../references/oneplus-sm8850-qcacld3/manifest.json). O [patch](../references/oneplus-sm8850-qcacld3/compatibility.patch) registra todas as alterações. O perfil `canoe_gki_peach-v2` e as opções Qualcomm são hipóteses de compilação inferidas do original. Foram desabilitados caminhos específicos da OnePlus sem correspondência observada, habilitada a consulta WALT e acrescentada uma leitura experimental de `wifimac.dat` antes do caminho padrão. O novo parser limita cada token a dois caracteres e rejeita entradas incompletas e MAC zero. A equivalência desse tratamento com todas as entradas do original permanece pendente.
+### Fontes e build
 
-| Verificação estática | Resultado |
-|---|---|
-| Importações e CRCs | 595/595 coincidem |
-| Exportações | Nenhuma em ambos os módulos |
-| Nome, licença, dependências, aliases e vermagic | Coincidem |
-| Nomes únicos de funções | 19.152 compartilhados de 19.215 no original |
-| Diferenças de nomes | 63 só no original e 26 só na candidata |
-| Entradas de função com bytes brutos iguais | 16.263 |
-| Parser ZTE | 7 casos passaram em teste local com funções de suporte simuladas |
+A fonte pública mais próxima é a OnePlus SM8850, revisão `c36883418ca9ecd2c1e6e4a917ee319e3adaa6be`, release WLAN `5.2.1.137C`. O commit público do CodeLinaro `f201e98c46c924067e528fbcc0484841dc59ce04` também é `5.2.1.137C`; ambos foram registrados separadamente porque usam árvores de dependência diferentes. A fonte ZTE correspondente não foi localizada. O [aviso de auditoria do kernel NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/main/GPL_COMPLIANCE_NOTICE_ZTE.md) também registra a pasta QCACLD ausente no pacote publicado. Isso é um registro de auditoria do projeto, não uma confirmação da ZTE.
 
-Os bytes brutos foram comparados sem resolver relocações. Os resultados não comprovam equivalência de execução, estruturas ou tabelas. A tabela de símbolos usada no build é diagnóstica e inclui proprietários inferidos a partir dos módulos originais. O Kbuild avisou sobre a ausência de `./Module.symvers`. Os CRCs foram conferidos separadamente com os [dados de referência](../validation/qcacld3-stock-abi.json). Os hashes dos [insumos locais](../validation/qcacld3-build-inputs.json) registram a tabela e os módulos provedores. A detecção automática de WALT também informou a ausência de `kernel/sched/walt/walt.c` na árvore usada. A opção de consulta WALT foi fornecida explicitamente. BTF foi omitido pela ausência de vmlinux.
+A compilação limpa mais recente usa Android Clang build `12833971 (r536225)`, a versão registrada pelo kernel NX809J, e agora passa `CHIP_NAME=peach_v2`, que gera o nome de interface e os caminhos `peach_v2`. O artefato tem SHA-256 `5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900`. O Kbuild ainda avisa que falta `./Module.symvers`; foi usada uma tabela diagnóstica de provedores. O arquivo WALT não existe na árvore local, então o suporte WALT foi informado explicitamente. BTF não foi gerado porque não há `vmlinux` correspondente.
 
-A [sondagem ADB](../validation/qcacld3-device-readonly.json) foi somente leitura. O NX809J userdebug estava com `cnss2` e `qca_cld3_peach_v2` carregados e `wlan0` ativo. O sistema não expôs versão ou srcversion dos módulos. A sondagem não identifica a candidata como o driver em execução. Não houve assinatura, carregamento, remoção ou gravação no telefone.
+### Comparação estática
 
-Uma segunda compilação partiu de uma nova cópia da fonte e foi retomada após uma interrupção da sessão. As 19.347 entradas de função coincidem em bytes brutos entre as duas compilações. Os arquivos completos têm hashes diferentes. Entre as 47 seções alocadas, diferem o identificador de build e duas seções de strings. Os conjuntos de strings coincidem após normalizar o caminho da fonte. A comparação de relocações continua pendente. [Relatório entre builds](../validation/qcacld3-build-comparison.json) e [segunda comparação com o original](../validation/qcacld3-clean-build.json).
+| Verificação | Resultado da compilação limpa |
+|---|---:|
+| CRCs de importação | 595/595 iguais |
+| Exportações | Nenhuma nos dois módulos |
+| Nome, licença, dependências, aliases e vermagic | Iguais |
+| Nomes de função compartilhados | 19.204 |
+| Nomes exclusivos do stock / candidato | 11 / 22 |
+| Entradas de função iguais em bytes brutos | 15.217 |
+| Funções com referências diretas suportadas que coincidem | 14.681 |
+| Outras funções | 4.556 não coincidentes ou não resolvidas |
+| Tabelas selecionadas | 9/10 coincidem |
 
-A [comparação](../validation/qcacld3-baseline.json) e a [lista de diferenças](../validation/qcacld3-function-name-differences.json) servem de ponto de partida para revisar funções, dados e caminhos específicos da ZTE. A próxima etapa é comparar relocações, tabelas, inicialização e caminhos de erro, e investigar as funções ainda diferentes. Qualquer teste físico exige autorização específica e plano de recuperação.
+O comparador zera somente campos de relocação suportados e compara alvos diretos. Símbolos indiretos, relocações sem resolução e dados apontados transitivamente continuam fora da prova. Os resultados não demonstram equivalência de execução, estrutura, firmware ou hardware. Entre as funções principais, coincidem `init_module`, `cleanup_module`, `hdd_populate_random_mac_addr`, `ucfg_mgmt_rx_srng_init` e `wlan_ipa_logging_sock_init`. Ainda diferem `hdd_driver_load`, `hdd_driver_unload`, `hdd_update_mac_config`, `hdd_wlan_start_modules` e `wlan_hdd_cfg80211_testmode`.
+
+Um artefato anterior, SHA-256 `84c3e0053a6a3b6b5d55795823782aaad90c64b3d4eab29b4c8de575463e3571`, apresentou 17.091 funções coincidentes no comparador com relocações. A compilação limpa reproduzível não repetiu esse resultado: obteve 14.681. O artefato anterior tem as mesmas árvores de fonte registradas, mas suas opções efetivas de Kbuild não foram atestadas por completo. Por isso, a métrica maior não é tratada como resultado reproduzido. As duas compilações limpas têm 16.225 entradas de função iguais entre si; os arquivos e as relocações ainda diferem.
+
+### O que foi confirmado no telefone
+
+A coleta ADB de 2026-12-29 foi somente leitura. O NX809J userdebug está com root; `cnss2` e `qca_cld3_peach_v2` estão carregados, `wlan0` está `up` e o estado reportado pelo serviço WLAN é `ok`. O hash do módulo em `/vendor_dlkm` é o do stock (`e3c69b59…207c2`). O Build ID lido do módulo carregado também coincide com o stock (`c2428b92…a9a3e6`). Portanto, o candidato local não está em execução.
+
+O caminho do firmware `/vendor/firmware/wlan/qca_cld/peach_v2/wifimac.dat` aponta para `/mnt/vendor/persist/wifimac.dat`. O arquivo está legível e passa a checagem de formato com seis octetos hexadecimais. O link de `wlan_mac.bin` existe, mas o destino não está legível. A coleta registra apenas caminhos, estado e formato; não contém o endereço MAC. As mensagens de sucesso ou falha de `hdd_update_mac_config` não estavam retidas nos logs consultados, então a sondagem confirma a entrada disponível, mas não prova que a rotina a processou nesta sessão.
+
+### Perfil SMMU/IOMMU e diferenças de instruções
+
+`/proc/config.gz` informa `# CONFIG_ARM_SMMU is not set`. A build sem os dois defines de SMMU/IOMMU falhou em `cds_api.c:3015` por falta da declaração de `qdf_iommu_domain_get_attr`. A configuração do kernel em execução não determina, por si só, os defines de um módulo externo.
+
+O stock e a candidata referenciam diretamente `qcom_iommu_get_mappings_configuration` três vezes em `qdf_iommu_domain_get_attr`. Em uma compilação isolada de QDF, essa referência apareceu com `CONFIG_ARM_SMMU=1` e `CONFIG_QCOM_IOMMU_UTIL=1` juntos. Com apenas SMMU, apareceu `iommu_iova_to_phys`, mas não a chamada QCOM. O perfil inferido foi mantido para análise offline. Os flags exatos da ZTE seguem sem confirmação.
+
+Em `hdd_driver_load` e `hdd_driver_unload`, após mascarar relocações suportadas, as únicas diferenças de instruções observadas são três imediatos. Os valores da candidata correspondem a linhas passadas aos auxiliares de wake lock. As referências diretas dessas rotinas coincidem. Em `hdd_wlan_start_modules`, a limpeza contém uma comparação com 1 no stock e um teste de valor não zero na candidata. O acessor público de `wmi_ready` retorna `bool`, portanto os testes concordam para valores booleanos válidos se os campos correspondem. Essa correspondência e as demais diferenças da função ainda precisam de análise.
+
+### Rotina de MAC
+
+A análise Ghidra do stock confirmou a ordem: solicitar primeiro `wifimac.dat`, converter os seis octetos, gravar um endereço provisionado, gerar seis endereços adicionais e chamar `sme_set_custom_mac_addr`; se o arquivo ZTE falhar ou estiver vazio, tentar `wlan_mac.bin`. A candidata implementa os mesmos caminhos e passa sete casos locais de parser. Ela usa `%2s` e verifica que `sscanf` retornou seis campos; o stock usa `%s` sem limite nem verificação direta da contagem e valida depois com `hex2bin`. A candidata é mais restrita para dados malformados. O arquivo atual tem o formato esperado, mas ainda não houve teste do candidato com o Wi-Fi real.
+
+### Próximo passo
+
+Continuar a análise das diferenças em `hdd_wlan_start_modules` e das funções ainda não resolvidas, incluindo caminhos de erro e dados indiretos. Buscar o comando original de compilação ZTE quando disponível. Um teste no telefone exige autorização específica para instalar/carregar o módulo Wi-Fi e rollback preparado. Nada foi assinado, carregado, removido ou gravado nesta investigação.
+
+Evidência adicional [perfil SMMU/IOMMU](../validation/qcacld3-iommu-profile-comparison.json) · [sondagem por unidade](../validation/qcacld3-iommu-unit-profiles.json) · [referências diretas](../validation/qcacld3-iommu-references.json) · [instruções selecionadas](../validation/qcacld3-137c-selected-instructions.json).
+
+Relatórios: [comparação de funções](../validation/qcacld3-137c-baseline.json) · [comparação com relocações](../validation/qcacld3-137c-relocation-summary.json) · [reprodutibilidade](../validation/qcacld3-137c-reproducibility.json) · [relocações entre builds](../validation/qcacld3-137c-reproducibility-relocations.json) · [coleta atual do aparelho](../validation/qcacld3-device-readonly-current.json) · [fontes OnePlus](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [fontes CodeLinaro](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
 ## English
 
-**Partial candidate. It has not been installed or tested on the device.** `qca_cld3_peach_v2` is the Wi-Fi host driver and depends on `cnss2`. The exact ZTE source remains unknown.
+**Status: partial candidate; it has not been installed on the device.** The investigation found evidence supporting the inferred SMMU/IOMMU profile. The exact ZTE build command remains unknown and code differences remain. The exact ZTE source was not found in the public sources reviewed.
 
-The [OnePlus SM8850 source](../references/oneplus-sm8850-qcacld3/SOURCE.md) is pinned in the [manifest](../references/oneplus-sm8850-qcacld3/manifest.json). All changes are recorded in the [patch](../references/oneplus-sm8850-qcacld3/compatibility.patch). The `canoe_gki_peach-v2` profile and Qualcomm options are build hypotheses inferred from the original. OnePlus-specific paths without an observed counterpart were disabled, WALT CPU queries were enabled, and an experimental `wifimac.dat` read was added before the standard path. The parser limits each token to two characters and rejects incomplete and zero addresses. Full equivalence of its input handling remains unverified.
+### Sources and build
 
-All 595 import CRCs match. Neither module exports symbols. Name, license, dependencies, aliases and vermagic match. The modules share 19,152 unique function names, with 63 stock-only and 26 candidate-only names. There are 16,263 matching raw function entries. Seven host parser cases passed using support shims.
+The closest public source is OnePlus SM8850 revision `c36883418ca9ecd2c1e6e4a917ee319e3adaa6be`, WLAN release `5.2.1.137C`. The CodeLinaro commit `f201e98c46c924067e528fbcc0484841dc59ce04` is also `5.2.1.137C`; both are recorded separately because their dependency trees differ. The matching ZTE source was not located. The project’s [NX809J kernel audit note](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/blob/main/GPL_COMPLIANCE_NOTICE_ZTE.md) also records QCACLD as missing from the published package. This is a project audit record, not confirmation from ZTE.
 
-Raw bytes were compared without resolving relocations. Runtime behavior, structures and tables remain unverified. The build used a diagnostic symbol table with some provider ownership inferred from original modules. Kbuild warned about missing `./Module.symvers`. CRCs were checked separately against the [reference data](../validation/qcacld3-stock-abi.json). The [local input record](../validation/qcacld3-build-inputs.json) hashes the symbol table and provider modules. Automatic WALT detection also reported that `kernel/sched/walt/walt.c` was absent from the build tree. The WALT query option was supplied explicitly. BTF was omitted without vmlinux.
+The latest clean build uses Android Clang build `12833971 (r536225)`, the version recorded by the NX809J kernel, and now passes `CHIP_NAME=peach_v2`, producing the expected interface name and `peach_v2` paths. The artifact SHA-256 is `5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900`. Kbuild still warns that `./Module.symvers` is missing; a diagnostic provider table was supplied. The local tree lacks the WALT source file, so WALT support was passed explicitly. BTF was skipped because the matching `vmlinux` is unavailable.
 
-The [ADB snapshot](../validation/qcacld3-device-readonly.json) was read-only. The userdebug device had both stock-named modules live and `wlan0` up. The system exposed no version or srcversion. The snapshot does not identify the candidate as the live driver. No signing, loading, removal or device writes occurred.
+### Static comparison
 
-A second build started from a fresh source checkout and resumed after a session interruption. All 19,347 function entries match in raw bytes between builds. Full file hashes differ. The build ID and two string sections differ among 47 allocated sections. String multisets match after source-path normalization. Relocations remain unverified. See the [build comparison](../validation/qcacld3-build-comparison.json) and [second stock comparison](../validation/qcacld3-clean-build.json).
+| Check | Latest clean build |
+|---|---:|
+| Import CRCs | 595/595 match |
+| Exports | None in either module |
+| Name, license, dependencies, aliases and vermagic | Match |
+| Shared function names | 19,204 |
+| Stock-only / candidate-only names | 11 / 22 |
+| Raw-identical function entries | 15,217 |
+| Functions matching supported direct references | 14,681 |
+| Other functions | 4,556 nonmatching or unresolved |
+| Selected tables | 9/10 match |
 
-The [comparison](../validation/qcacld3-baseline.json) and [name differences](../validation/qcacld3-function-name-differences.json) guide the next review of relocations, tables, initialization and error paths. Physical testing requires specific authorization and a recovery plan.
+The relocation comparator clears only supported relocation fields and compares direct targets. Indirect symbols, unresolved relocations, and transitive data are outside the proof. These results do not establish runtime, structure, firmware, or hardware equivalence. Selected matches include `init_module`, `cleanup_module`, `hdd_populate_random_mac_addr`, `ucfg_mgmt_rx_srng_init`, and `wlan_ipa_logging_sock_init`. `hdd_driver_load`, `hdd_driver_unload`, `hdd_update_mac_config`, `hdd_wlan_start_modules`, and `wlan_hdd_cfg80211_testmode` still differ.
+
+An earlier artifact, SHA-256 `84c3e0053a6a3b6b5d55795823782aaad90c64b3d4eab29b4c8de575463e3571`, showed 17,091 relocation-aware function matches. A clean reproducible build did not reproduce that score; it produced 14,681. The earlier artifact has the recorded source trees, but its effective Kbuild options are not fully attested. Its higher score is therefore not treated as reproduced. The two clean-build comparison has 16,225 raw-identical function entries; full files and relocations still differ.
+
+### Device findings
+
+The December 29, 2026 ADB collection was read-only. The NX809J userdebug device has root; `cnss2` and `qca_cld3_peach_v2` are loaded, `wlan0` is `up`, and the WLAN service reports `ok`. The module hash under `/vendor_dlkm` matches stock (`e3c69b59…207c2`). The loaded module’s Build ID also matches stock (`c2428b92…a9a3e6`). The local candidate is not running.
+
+The firmware path `/vendor/firmware/wlan/qca_cld/peach_v2/wifimac.dat` resolves to `/mnt/vendor/persist/wifimac.dat`. The file is readable and passes the six-hex-octet format check. The `wlan_mac.bin` link exists, but its target is not readable. The collection records paths, state, and format only; it contains no MAC address. No success or failure message for `hdd_update_mac_config` remained in the logs queried, so the probe confirms the input is available but does not prove the routine processed it in this session.
+
+### SMMU/IOMMU profile and instruction differences
+
+`/proc/config.gz` reports `# CONFIG_ARM_SMMU is not set`. The build without both SMMU/IOMMU defines failed in `cds_api.c:3015` because `qdf_iommu_domain_get_attr` was undeclared. The running kernel configuration alone does not determine the defines used by an out-of-tree module.
+
+Stock and candidate each directly reference `qcom_iommu_get_mappings_configuration` three times in `qdf_iommu_domain_get_attr`. In an isolated QDF compilation, that reference appeared with both `CONFIG_ARM_SMMU=1` and `CONFIG_QCOM_IOMMU_UTIL=1`. With SMMU alone, `iommu_iova_to_phys` appeared without the QCOM call. The inferred profile was retained for offline review. The exact ZTE flags remain unconfirmed.
+
+After masking supported relocations, the only observed instruction differences in `hdd_driver_load` and `hdd_driver_unload` are three immediates. Candidate values correspond to source lines passed to wake-lock helpers. Direct references match in these routines. In `hdd_wlan_start_modules`, a cleanup branch compares against 1 in stock and tests for nonzero in the candidate. The public `wmi_ready` accessor returns `bool`, so the tests agree for valid boolean values if the fields correspond. Field correspondence and other differences in the function remain unproven.
+
+### MAC routine
+
+Ghidra analysis of the stock module confirmed this order: request `wifimac.dat`, convert six octets, store one provisioned address, generate six additional addresses, and call `sme_set_custom_mac_addr`; if the ZTE file request fails or is empty, try `wlan_mac.bin`. The candidate implements the same paths and passes seven local parser cases. It uses `%2s` and checks that `sscanf` returned six fields; stock uses unbounded `%s`, does not check the count directly, and validates later with `hex2bin`. The candidate is stricter for malformed data. The current file has the expected format, but the candidate has not been tested with real Wi-Fi.
+
+### Next step
+
+Continue reviewing differences in `hdd_wlan_start_modules` and unresolved functions, including error paths and indirect data. Seek the original ZTE build command if it becomes available. A device test requires specific authorization to install/load the Wi-Fi module and a prepared rollback. This investigation did not sign, load, remove, or write anything on the phone.
+
+Additional evidence [SMMU/IOMMU profile](../validation/qcacld3-iommu-profile-comparison.json) · [unit probe](../validation/qcacld3-iommu-unit-profiles.json) · [direct references](../validation/qcacld3-iommu-references.json) · [selected instructions](../validation/qcacld3-137c-selected-instructions.json).
+
+Reports: [function comparison](../validation/qcacld3-137c-baseline.json) · [relocation comparison](../validation/qcacld3-137c-relocation-summary.json) · [reproducibility](../validation/qcacld3-137c-reproducibility.json) · [between-build relocations](../validation/qcacld3-137c-reproducibility-relocations.json) · [current device snapshot](../validation/qcacld3-device-readonly-current.json) · [OnePlus source](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [CodeLinaro source](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
 ## Reprodução local / Local reproduction
 
-Use a dedicated source directory without spaces, a prepared matching kernel build tree, the Android Clang toolchain, GNU Make, Git, kmod, a C compiler and Python 3.11 or newer with pyelftools. The symbol table and original provider modules must be supplied locally. The scripts do not access the phone except for the explicitly invoked read-only collector.
+Use a separate source directory and the prepared NX809J kernel output. The script checks that the compiler is Android Clang build `12833971 (r536225)` and does not access the phone.
 
 ```bash
 export SOURCE_DIR=/path/to/new/source
 export KERNEL_SOURCE=/path/to/kernel KERNEL_OUT=/path/to/kernel-output
-export ANDROID_CLANG_BIN=/path/to/android-clang/bin
+export ANDROID_CLANG_BIN=/path/to/android-clang-r536225-12833971/bin
 export BASE_SYMVERS=/path/to/diagnostic.symvers
 export PROVIDER_DIR=/path/to/original-provider-modules
 export STOCK=/path/to/qca_cld3_peach_v2.ko SYMVERS=/path/to/output.symvers
@@ -56,9 +124,6 @@ export PATH="$ANDROID_CLANG_BIN:$PATH"
 bash tools/fetch_qcacld3_sources.sh "$SOURCE_DIR"
 python3 tools/verify_qcacld3_sources.py "$SOURCE_DIR"
 python3 tools/test_qcacld3_mac_parser.py "$SOURCE_DIR"
-
-# BASE_SYMVERS is the diagnostic table. PROVIDER_DIR contains the original
-# provider .ko files named by prepare_qcacld3_symvers.sh.
 BASE_SYMVERS="$BASE_SYMVERS" STOCK="$STOCK" PROVIDER_DIR="$PROVIDER_DIR" \
   OUT="$SYMVERS" bash tools/prepare_qcacld3_symvers.sh
 export SOURCE_DIR KERNEL_SOURCE KERNEL_OUT SYMVERS
@@ -67,4 +132,22 @@ python3 tools/compare_qcacld3_baseline.py --stock "$STOCK" \
   --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko"
 ```
 
-The original module and its diagnostic providers are local inputs. No firmware or proprietary binary is included in this review.
+To refresh the read-only device snapshot, pass an existing ADB binary explicitly:
+
+```bash
+python3 tools/collect_qcacld3_evidence.py \
+  --adb /path/to/platform-tools/adb \
+  --output validation/qcacld3-device-readonly-current.json
+```
+
+The device collector records no MAC contents. The stock module and provider modules remain local inputs; no proprietary firmware or binary is included in this review.
+
+### SMMU/IOMMU unit probe
+
+Use the saved `.qdf_mem.o.cmd` from a local build, the kernel output directory, and the same Clang binary. The probe compiles only the QDF memory unit into a temporary directory.
+
+```bash
+python3 tools/probe_qcacld3_iommu_profiles.py \
+  --command-file /path/to/.qdf_mem.o.cmd \
+  --kernel-out "$KERNEL_OUT" --clang "$ANDROID_CLANG_BIN/clang"
+```

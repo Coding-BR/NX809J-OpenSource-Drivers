@@ -1,0 +1,228 @@
+{
+  "repository": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850",
+  "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+  "root_tree": "b698fc31c3e1a00ce827ee22ad9de69562729606",
+  "release": "AU_TECHPACK_WLAN.LA.2.0.R3.00.00.00.000.037 (QCACLD 5.2.1.137C)",
+  "local_checkout": "/tmp/nx-qcacld3-source-repro",
+  "trees": [
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0",
+      "git_tree": "8c39dcc195f4e69e76056456c903677d06153cfb"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn",
+      "git_tree": "36af3607555c016a5798ad48dbf5a2856bcb2ec7"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/fw-api",
+      "git_tree": "81cec09f642e1409efc255972abb12ef0703f10b"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/platform/inc",
+      "git_tree": "c5a84c7714b6f231efb860cf519edf23e181696f"
+    },
+    {
+      "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/include",
+      "git_tree": "676cad7382b331ff6c01c8dbb692c42fb95f16b4"
+    }
+  ],
+  "modified_files": [
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild",
+      "upstream_sha256": "9edd742f5e1c1c54036a16298aec952286b2ef7dde7be556d128821af57dfa35",
+      "local_sha256": "3d4b3a92b0f43ea7fbc580ff19bee8ba85937c0a5f3ea779d938e520ac9adddd",
+      "license": "No in-file notice; consult upstream repository terms"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h",
+      "upstream_sha256": "43560e27b601f1283e8be66d3a6de544b86f48c807e7b65897ef5e8a8f0e86b1",
+      "local_sha256": "6c63c6415d9f3a31c6fdf495e729382f008e93bf6278c9077df2818161d1f739",
+      "license": "ISC-style permission and disclaimer retained in upstream file header"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c",
+      "upstream_sha256": "ad92a10b88900e53f7cb34ec0f37dda9b270450ddec80e0738703e6eac94e933",
+      "local_sha256": "09714227989190794583ba120194aa2e2b3b9b7c19636a00df95b2a36f5ece30",
+      "license": "ISC-style permission and disclaimer retained in upstream file header"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c",
+      "upstream_sha256": "e3e848c1e2ccfead4255a2b0ab69f2e6ff2589d22d08bfe36bf38a19332b9f69",
+      "local_sha256": "4d91014ba07e31308ace1ff50b20f408352ff8018e8a762e17cd105db4065a62",
+      "license": "ISC-style permission and disclaimer retained in upstream file header"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c",
+      "upstream_sha256": "83468c1d4b7194df426dc6e15eb907e19b46e105127d657858f570d64a336dcb",
+      "local_sha256": "8d453bde4b6e85b42e30a38c388edae108915d81b2f8ed3df6d9ec304d3f89cd",
+      "license": "ISC-style permission and disclaimer retained in upstream file header"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c",
+      "upstream_sha256": "ec52046165ede1c1864eedfc9bdd3cce73177e399ca25fbe5eb273e92d1a524a",
+      "local_sha256": "455ae9a70530c36dc8245b3cc5de3e19e2554a060b2941c756a004edfdfb0ed0",
+      "license": "ISC-style permission and disclaimer retained in upstream file header"
+    }
+  ],
+  "patch_sha256": "c6b889d77b115c1db56cb6329699cb9988faeb6780e723d6b1f530b2ba3bfbfd",
+  "candidate_artifact": {
+    "path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko",
+    "sha256": "5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900",
+    "status": "Latest clean build; not installed or runtime-tested"
+  },
+  "configuration": {
+    "profile": "canoe_gki_peach-v2",
+    "module": "qca_cld3_peach_v2",
+    "kernel_flag": "CONFIG_IPA3=1",
+    "status": "Inferred baseline from NX809J module evidence and public canoe_gki_peach-v2 profile; not verified against the ZTE build command.",
+    "kernel_flags": [
+      "CONFIG_IPA3=1",
+      "CONFIG_ARM_SMMU=1",
+      "CONFIG_QCOM_IOMMU_UTIL=1",
+      "__ANDROID_COMMON_KERNEL__",
+      "CONFIG_QCOM_RPROC_COMMON=1",
+      "CONFIG_QCOM_MINIDUMP=1",
+      "CONFIG_QCOM_VA_MINIDUMP=1",
+      "CONFIG_SCHED_WALT=1",
+      "IPA_OPT_WIFI_DP_CTRL",
+      "IPA_WDI3_PENDING_BUFF_REPORT",
+      "TX_NSS_STATS_SUPPORT",
+      "WLAN_BCN_RATECODE_ENABLE",
+      "QCA_WIFI_PEACH_V2",
+      "CONFIG_NL80211_TESTMODE=1",
+      "WLAN_OPEN_SOURCE",
+      "ENABLE_CE4_COMP_DISABLE_HTT_HTC_MISC_LIST",
+      "WLAN_TRACE_HIDE_MAC_ADDRESS",
+      "WALT_GET_CPU_TAKEN_SUPPORT"
+    ],
+    "header_sources": [
+      {
+        "path": "drivers/cnss2/include/linux/qcom-iommu-util.h",
+        "sha256": "19934faece955d51bdf5c724b08f3160055827c8805ced35a329fa8012f5eb36",
+        "source_record": "references/oneplus-sm8850-cnss2/manifest.json"
+      },
+      {
+        "path": "drivers/cnss2/include/soc/qcom/secure_buffer.h",
+        "sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+        "source_record": "references/oneplus-sm8850-cnss2/manifest.json"
+      },
+      {
+        "path": "drivers/cnss2/include/soc/qcom/minidump.h",
+        "sha256": "cf4b98adea59a85ba37940a0e197e675b48f5b3f41742782cfaa5db881c081cf",
+        "source_record": "references/oneplus-sm8850-cnss2/manifest.json"
+      }
+    ],
+    "make_overrides": {
+      "CONFIG_DRIVER_PASSTHRU_MODE": "n",
+      "CONFIG_WLAN_DISABLE_EXPORT_SYMBOL": "y",
+      "CONFIG_CNSS_HW_SECURE_DISABLE": "y",
+      "CONFIG_WLAN_TX_POWERBOOST": "y",
+      "WLAN_CTRL_NAME": "wlan",
+      "CHIP_NAME": "peach_v2",
+      "CONFIG_FEATURE_MGMT_RX_OVER_SRNG": "y",
+      "CONFIG_IPA_OPT_WIFI_DP_LOGGING": "y",
+      "CONFIG_FEATURE_EPM": "y",
+      "CONFIG_QCA_WIFI_FTM": "y",
+      "QCA_WIFI_FTM_NL80211": "y",
+      "CONFIG_NL80211_TESTMODE": "y",
+      "CONFIG_LINUX_QCMBR": "y",
+      "CONFIG_WLAN_DUMP_IN_PROGRESS": "y"
+    },
+    "external_headers": [
+      {
+        "path": "references/oneplus-sm8850-qcacld3/headers/walt.h",
+        "upstream_path": "include/linux/sched/walt.h",
+        "url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/sched/walt.h",
+        "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+        "license": "GPL-2.0-only",
+        "sha256": "f6d537eec3e6f3f76b51fcacbd1a3d6524a0b3608b0ecb367d001c72801981fa"
+      }
+    ],
+    "device_config_observation": {
+      "evidence": "../../validation/qcacld3-device-readonly-current.json",
+      "observed": "/proc/config.gz reports # CONFIG_ARM_SMMU is not set; current candidate build injects CONFIG_ARM_SMMU=1 and CONFIG_QCOM_IOMMU_UTIL=1.",
+      "resolution": "The kernel-profile build without the two defines failed in cds_api.c. Stock directly references qcom_iommu_get_mappings_configuration, and a single-unit probe associates that reference with CONFIG_QCOM_IOMMU_UTIL=1. The inferred profile has supporting evidence, but the exact ZTE build command remains unknown.",
+      "additional_evidence": [
+        "../../validation/qcacld3-iommu-profile-comparison.json",
+        "../../validation/qcacld3-iommu-unit-profiles.json",
+        "../../validation/qcacld3-iommu-references.json"
+      ]
+    }
+  },
+  "previous_artifact": {
+    "path": "/tmp/qca-src-match.1cGVvf/old/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko",
+    "sha256": "84c3e0053a6a3b6b5d55795823782aaad90c64b3d4eab29b4c8de575463e3571",
+    "status": "Earlier artifact; higher relocation-aware score was not reproduced from the clean tracked-source build. Effective Kbuild options are not fully attested."
+  },
+  "clean_build_comparison": {
+    "raw_identical_function_entries": 16225,
+    "relocation_aware_matching_functions": 15654,
+    "relocation_aware_nonmatching_or_unresolved_functions": 3578,
+    "same_source_tree_ids": true,
+    "same_recorded_clang_build": "12833971 (r536225)",
+    "interpretation": "The earlier artifact and clean build differ; the effective earlier build inputs are not completely attested."
+  },
+  "current_stock_comparison": {
+    "import_crcs": "595/595",
+    "shared_function_names": 19204,
+    "stock_only_function_names": 11,
+    "candidate_only_function_names": 22,
+    "raw_identical_function_entries": 15217,
+    "relocation_aware_matching_functions": 14681,
+    "relocation_aware_nonmatching_or_unresolved_functions": 4556,
+    "selected_tables": "9/10"
+  },
+  "reviewed_files": [
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_mem.h",
+      "local_path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_mem.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_mem.h",
+      "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+      "sha256": "490f74316b1191c744315d279e3324f1dc4048cfd4f091e62f2836250cc2854e",
+      "license": "ISC-style permission and disclaimer retained in upstream file header",
+      "use": "Reviewed for conditional compilation or diagnostic arguments; unchanged upstream"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/i_qdf_mem.h",
+      "local_path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/i_qdf_mem.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/i_qdf_mem.h",
+      "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+      "sha256": "530fcb2d4522820d12e94ad0b31224d48e584c92c070c79130f458430aebed07",
+      "license": "ISC-style permission and disclaimer retained in upstream file header",
+      "use": "Reviewed for conditional compilation or diagnostic arguments; unchanged upstream"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/qdf_mem.c",
+      "local_path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/qdf_mem.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/linux/src/qdf_mem.c",
+      "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+      "sha256": "2e152d7206ba68daf4a1c7c36ea1d596bb125182b5ac0f5aa6cfd49f2defe855",
+      "license": "ISC-style permission and disclaimer retained in upstream file header",
+      "use": "Reviewed for conditional compilation or diagnostic arguments; unchanged upstream"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_lock.h",
+      "local_path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_lock.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/qdf/inc/qdf_lock.h",
+      "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+      "sha256": "406b4afd74ac2b683eec794c7372da58ee2b744a22d21c82e800247a688171f9",
+      "license": "ISC-style permission and disclaimer retained in upstream file header",
+      "use": "Reviewed for conditional compilation or diagnostic arguments; unchanged upstream"
+    },
+    {
+      "path": "vendor/qcom/opensource/wlan/qca-wifi-host-cmn/target_if/core/inc/target_if.h",
+      "local_path": "/tmp/nx-qcacld3-source-repro/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/target_if/core/inc/target_if.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/target_if/core/inc/target_if.h",
+      "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+      "sha256": "8e838449aef3b8aeb4cb4bdeea34f2cedca3c3caf3ea2eb6cea3bb3b8a4a35d3",
+      "license": "ISC-style permission and disclaimer retained in upstream file header",
+      "use": "Reviewed for conditional compilation or diagnostic arguments; unchanged upstream"
+    }
+  ]
+}

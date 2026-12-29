@@ -1,0 +1,228 @@
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild b/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
+index ce2c518..7272726 100755
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/Kbuild
+@@ -5305,12 +5305,27 @@ ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
+ ccflags-y += -gdwarf-4
+ endif
+ 
+-#ifdef OPLUS_FEATURE_WIFI_VENDOR_FT
++ifdef OPLUS_FEATURE_WIFI_VENDOR_FT
+ KBUILD_CPPFLAGS += -DOPLUS_FEATURE_WIFI_VENDOR_FT
+-#endif /* OPLUS_FEATURE_WIFI_VENDOR_FT */
++endif
+ 
+-#ifdef OPLUS_FEATURE_SOFTAP_DCS_SWITCH
++ifdef OPLUS_FEATURE_SOFTAP_DCS_SWITCH
+ KBUILD_CPPFLAGS += -DOPLUS_FEATURE_SOFTAP_DCS_SWITCH
++endif
++
++# Match the component selections in wlan_qcacld3_modules.bzl.
++ifeq ($(CONFIG_FEATURE_MGMT_RX_OVER_SRNG),y)
++ccflags-y += -DFEATURE_MGMT_RX_OVER_SRNG
++OBJS += components/mgmt_rx_srng/core/src/wlan_mgmt_rx_srng.o \
++	components/mgmt_rx_srng/dispatcher/src/wlan_mgmt_rx_srng_ucfg_api.o \
++	components/target_if/mgmt_rx_srng/src/target_if_mgmt_rx_srng.o \
++	components/mgmt_rx_srng/dispatcher/src/wlan_mgmt_rx_srng_tgt_api.o
++endif
++ifeq ($(CONFIG_IPA_OPT_WIFI_DP_LOGGING),y)
++ccflags-y += -DIPA_OPT_WIFI_DP_LOGGING
++OBJS += $(WLAN_COMMON_ROOT)/ipa/core/src/wlan_ipa_logging.o
++endif
++ccflags-$(CONFIG_FEATURE_EPM) += -DFEATURE_EPM
+ 
+ # Module information used by KBuild framework
+ obj-$(CONFIG_QCA_CLD_WLAN) += $(MODNAME).o
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h b/vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h
+index 8200796..2b55204 100644
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/components/mlme/dispatcher/inc/cfg_mlme_fe_wlm.h
+@@ -415,6 +415,14 @@
+ #define CFG_LATENCY_FLAGS_ULTLOW_EXT
+ #endif /* OPLUS_BUG_STABILITY */
+ 
++#ifdef OPLUS_BUG_STABILITY
++#define CFG_FE_WLM_EXT \
++	CFG(CFG_LATENCY_FLAGS_LOW_EXT) \
++	CFG(CFG_LATENCY_FLAGS_ULTLOW_EXT)
++#else
++#define CFG_FE_WLM_EXT
++#endif
++
+ #define CFG_FE_WLM_ALL \
+ 	CFG(CFG_LATENCY_ENABLE) \
+ 	CFG(CFG_LATENCY_RESET) \
+@@ -424,7 +432,6 @@
+ 	CFG(CFG_LATENCY_FLAGS_XR) \
+ 	CFG(CFG_LATENCY_FLAGS_LOW) \
+ 	CFG(CFG_LATENCY_FLAGS_ULTLOW) \
+-	CFG(CFG_LATENCY_FLAGS_LOW_EXT) \
+-	CFG(CFG_LATENCY_FLAGS_ULTLOW_EXT)
++	CFG_FE_WLM_EXT
+ 
+ #endif /* __CFG_MLME_FE_WLM_H */
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c b/vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c
+index 9c164a0..bca9c1f 100644
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/cds/src/cds_api.c
+@@ -36,6 +36,7 @@
+ #include "wlan_hdd_main.h"
+ #include "wlan_hdd_power.h"
+ #include "wlan_hdd_tsf.h"
++#include <qdf_mem.h>
+ #include <linux/vmalloc.h>
+ #if (defined(__ANDROID_COMMON_KERNEL__) && \
+ 	(LINUX_VERSION_CODE >= KERNEL_VERSION(5, 9, 0)) && \
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c
+index f2d8c6f..535bb47 100644
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg.c
+@@ -202,6 +202,28 @@ int hdd_firmware_request_nowarn(const struct firmware **fw,
+ }
+ #endif
+ 
++/*
++ * Parse the ZTE wifimac.dat format observed in the reference module.
++ * Limit each token to two hex digits and reject incomplete or zero addresses.
++ */
++static bool hdd_parse_zte_mac(const char *data, struct qdf_mac_addr *mac)
++{
++	char octets[QDF_MAC_ADDR_SIZE][3] = {0};
++	int i;
++
++	if (sscanf(data, "wifiaddr: 0x%2s 0x%2s 0x%2s 0x%2s 0x%2s 0x%2s",
++		   octets[0], octets[1], octets[2], octets[3],
++		   octets[4], octets[5]) != QDF_MAC_ADDR_SIZE)
++		return false;
++
++	for (i = 0; i < QDF_MAC_ADDR_SIZE; i++) {
++		if (hex2bin(&mac->bytes[i], octets[i], 1))
++			return false;
++	}
++
++	return !qdf_is_macaddr_zero(mac);
++}
++
+ /**
+  * hdd_update_mac_config() - update MAC address from cfg file
+  * @hdd_ctx: the pointer to hdd context
+@@ -229,6 +251,48 @@ QDF_STATUS hdd_update_mac_config(struct hdd_context *hdd_ctx)
+ 		return QDF_STATUS_E_FAILURE;
+ 	}
+ 
++	/*
++	 * The reference first requests the ZTE file. A missing or empty file
++	 * falls back to the standard wlan_mac.bin path below.
++	 */
++	{
++		const struct firmware *zte_fw = NULL;
++		struct qdf_mac_addr zte_mac = {0};
++		char *zte_data;
++
++		status = request_firmware(&zte_fw,
++				"wlan/qca_cld/" PREFIX "wifimac.dat",
++				hdd_ctx->parent_dev);
++		if (!status && zte_fw && zte_fw->data && zte_fw->size) {
++			if (zte_fw->size == (size_t)-1) {
++				release_firmware(zte_fw);
++				return QDF_STATUS_E_NOMEM;
++			}
++			zte_data = qdf_mem_malloc(zte_fw->size + 1);
++			if (!zte_data) {
++				release_firmware(zte_fw);
++				return QDF_STATUS_E_NOMEM;
++			}
++			qdf_mem_copy(zte_data, zte_fw->data, zte_fw->size);
++			zte_data[zte_fw->size] = '\0';
++			if (!hdd_parse_zte_mac(zte_data, &zte_mac)) {
++				qdf_mem_free(zte_data);
++				release_firmware(zte_fw);
++				return QDF_STATUS_E_FAILURE;
++			}
++			qdf_mem_copy(hdd_ctx->provisioned_mac_addr[0].bytes,
++				     zte_mac.bytes, QDF_MAC_ADDR_SIZE);
++			hdd_ctx->num_provisioned_addr = 1;
++			hdd_populate_random_mac_addr(hdd_ctx, max_mac_addr - 1);
++			qdf_status = sme_set_custom_mac_addr(zte_mac.bytes);
++			qdf_mem_free(zte_data);
++			release_firmware(zte_fw);
++			return qdf_status;
++		}
++		if (zte_fw)
++			release_firmware(zte_fw);
++	}
++
+ 	memset(mac_table, 0, sizeof(mac_table));
+ 	status = hdd_firmware_request_nowarn(&fw, WLAN_MAC_FILE,
+ 					     hdd_ctx->parent_dev);
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c
+index 700a4e7..6d68732 100755
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_cfg80211.c
+@@ -12659,7 +12659,7 @@ static int hdd_config_latency_level(struct wlan_hdd_link_info *link_info,
+ error:
+ 	ret = qdf_status_to_os_return(status);
+ 
+-//#ifdef OPLUS_FEATURE_WIFI_WSA
++#ifdef OPLUS_FEATURE_WIFI_WSA
+ //Add for STBC&MRC
+ 	if (!ret && (latency_level == QCA_WLAN_VENDOR_ATTR_CONFIG_LATENCY_LEVEL_LOW)) {
+ 		send_oplus_uevent("forcestbc=status:Success,enable=True");
+@@ -12671,7 +12671,7 @@ error:
+ 	} else {
+ 		send_oplus_uevent("forcestbc=status:Success,enable=False");
+ 	}
+-//#endif /* OPLUS_FEATURE_WIFI_WSA */
++#endif /* OPLUS_FEATURE_WIFI_WSA */
+ 
+ 	return ret;
+ }
+@@ -13095,7 +13095,7 @@ static int hdd_set_nss(struct wlan_hdd_link_info *link_info,
+ 		ret = wma_cli_set_command(link_info->vdev_id,
+ 					  wmi_vdev_param_nss, nss, VDEV_CMD);
+ 
+-//#ifdef OPLUS_FEATURE_WIFI_WSA
++#ifdef OPLUS_FEATURE_WIFI_WSA
+ //Add for STBC&MRC
+ 	if (link_info->adapter->device_mode != QDF_SAP_MODE) {
+ 		if (QDF_IS_STATUS_SUCCESS(ret) && (nss == 1)) {
+@@ -13106,7 +13106,7 @@ static int hdd_set_nss(struct wlan_hdd_link_info *link_info,
+ 			send_oplus_uevent("forcemrc=status:Fail,reason=SendActionFail");
+ 		}
+ 	}
+-//#endif /* OPLUS_FEATURE_WIFI_WSA */
++#endif /* OPLUS_FEATURE_WIFI_WSA */
+ 
+ 	return ret;
+ }
+@@ -14798,7 +14798,7 @@ static int hdd_set_t2lm_negotiation_support(struct wlan_hdd_link_info *link_info
+ 	wlan_mlme_set_t2lm_negotiation_supported(hdd_ctx->psoc,
+ 						 t2lm_support);
+ 	if (mac_ctx->usr_eht_testbed_cfg &&
+-	    t2lm_support != T2LM_NEGOTIATION_DISABLED) {
++	    t2lm_support != WLAN_T2LM_DISABLE) {
+ 		hdd_debug("clear user disabled roaming for eht testbed");
+ 		ucfg_clear_user_disabled_roaming(hdd_ctx->psoc,
+ 						 link_info->vdev_id);
+diff --git a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c
+index 4be84c3..cf19c7e 100755
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/hdd/src/wlan_hdd_main.c
+@@ -23784,7 +23784,7 @@ int hdd_we_set_ch_width(struct wlan_hdd_link_info *link_info, int ch_width)
+ 	return -EINVAL;
+ }
+ 
+-//#ifdef OPLUS_FEATURE_WIFI_WSA
++#ifdef OPLUS_FEATURE_WIFI_WSA
+ //Add for STBC&MRC
+ int send_oplus_uevent(const char *src) {
+ 	char *envp[3];
+@@ -23810,7 +23810,7 @@ int send_oplus_uevent(const char *src) {
+ 	}
+ 	return ret_val;
+ }
+-//#endif /* OPLUS_FEATURE_WIFI_WSA */
++#endif /* OPLUS_FEATURE_WIFI_WSA */
+ 
+ QDF_STATUS
+ hdd_update_sub20_chan_width(struct wlan_hdd_link_info *link_info,

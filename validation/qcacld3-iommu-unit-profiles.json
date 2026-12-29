@@ -1,0 +1,33 @@
+{
+  "scope": "Single QDF memory translation unit, no module link or device access",
+  "profiles": {
+    "none": {
+      "flags": [],
+      "exit_code": 0,
+      "iommu_undefined_symbols": [],
+      "stderr_excerpt": ""
+    },
+    "smmu_only": {
+      "flags": [
+        "-DCONFIG_ARM_SMMU=1"
+      ],
+      "exit_code": 0,
+      "iommu_undefined_symbols": [
+        "iommu_iova_to_phys"
+      ],
+      "stderr_excerpt": ""
+    },
+    "both": {
+      "flags": [
+        "-DCONFIG_ARM_SMMU=1",
+        "-DCONFIG_QCOM_IOMMU_UTIL=1"
+      ],
+      "exit_code": 0,
+      "iommu_undefined_symbols": [
+        "iommu_iova_to_phys",
+        "qcom_iommu_get_mappings_configuration"
+      ],
+      "stderr_excerpt": ""
+    }
+  }
+}

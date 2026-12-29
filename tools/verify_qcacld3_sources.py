@@ -8,7 +8,6 @@ from pathlib import Path
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT / "references/oneplus-sm8850-qcacld3"
 
 
 def sha(path):
@@ -18,12 +17,15 @@ def sha(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
+    p.add_argument("--reference", type=Path,
+                   default=ROOT / "references/oneplus-sm8850-qcacld3-137c")
     args = p.parse_args()
-    manifest = json.loads((REF / "manifest.json").read_text())
+    ref = args.reference.resolve()
+    manifest = json.loads((ref / "manifest.json").read_text())
     def git(*a):
         return subprocess.check_output(["git", "-C", str(args.source), *a], text=True).strip()
     assert git("rev-parse", "HEAD") == manifest["revision"]
-    assert sha(REF / "compatibility.patch") == manifest["patch_sha256"]
+    assert sha(ref / "compatibility.patch") == manifest["patch_sha256"]
     for tree in manifest["trees"]:
         assert git("rev-parse", "HEAD:" + tree["path"]) == tree["git_tree"], tree["path"]
     for header in manifest["configuration"]["header_sources"]:

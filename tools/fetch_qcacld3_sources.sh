@@ -5,8 +5,8 @@ set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DEST=${1:?Pass a new destination directory}
 [ ! -e "$DEST" ] || { echo "Destination already exists: $DEST" >&2; exit 1; }
-REV=4c03af1d6d462b9573a7a9f85b983c6bae49497a
-PATCH="$ROOT/references/oneplus-sm8850-qcacld3/compatibility.patch"
+REV=c36883418ca9ecd2c1e6e4a917ee319e3adaa6be
+PATCH="$ROOT/references/oneplus-sm8850-qcacld3-137c/compatibility.patch"
 mkdir -p "$DEST"
 git -C "$DEST" init -q
 git -C "$DEST" remote add origin https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850.git

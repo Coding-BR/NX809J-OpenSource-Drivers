@@ -1,0 +1,46 @@
+{
+  "scope": "Offline build-profile investigation, no device writes or module loading",
+  "source_revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be",
+  "compiler": "Android Clang 12833971 (r536225)",
+  "full_build_without_overrides": {
+    "profile": "kernel",
+    "omitted_defines": [
+      "CONFIG_ARM_SMMU=1",
+      "CONFIG_QCOM_IOMMU_UTIL=1"
+    ],
+    "exit_code": 2,
+    "first_error": "core/cds/src/cds_api.c:3015:15: call to undeclared function 'qdf_iommu_domain_get_attr'",
+    "log_sha256": "e696c28eff1a3785a558f8575b6ef23ec66a1cb3f6e0ef6f5b55f5085a94f4ae",
+    "log_location": "Local investigation cache; not included in repository",
+    "interpretation": "The public source declares the function only with CONFIG_ARM_SMMU enabled and ENABLE_SMMU_S1_TRANSLATION defined. No linked module was produced by this build."
+  },
+  "kernel_observation": "The running kernel config reports CONFIG_ARM_SMMU not set. Out-of-tree module flags can differ from the kernel config.",
+  "direct_references": {
+    "stock_qcom_iommu_get_mappings_configuration": 3,
+    "inferred_qcom_iommu_get_mappings_configuration": 3,
+    "stock_iommu_iova_to_phys": 17,
+    "inferred_iommu_iova_to_phys": 15,
+    "stock_cnss_smmu_get_domain": 1,
+    "inferred_cnss_smmu_get_domain": 1
+  },
+  "unit_probe": "qcacld3-iommu-unit-profiles.json",
+  "decision": "Retain inferred defines for offline review because the stock direct references support the QCOM path. Exact ZTE build flags and runtime equivalence remain unknown.",
+  "selected_functions": {
+    "hdd_driver_load": "After masking supported relocation fields, only two MOVZ immediates differ. Direct references match. Candidate immediates 22006 and 22087 correspond to source lines passed to wake-lock helpers.",
+    "hdd_driver_unload": "After masking supported relocation fields, only one MOVZ immediate differs. Direct references match. Candidate immediate 22228 corresponds to a wake-lock helper source line.",
+    "hdd_wlan_start_modules": {
+      "stock_size": 2432,
+      "candidate_size": 2428,
+      "cleanup_branch_offset": "0x6a4",
+      "stock": "ldrb then cmp #1 and b.ne",
+      "candidate": "ldrb then cbz",
+      "interpretation": "The public target_psoc_get_wmi_ready accessor returns bool. For valid boolean values these tests agree if the fields correspond. The stock field identity and other function differences remain unproven."
+    }
+  },
+  "instruction_details": "qcacld3-137c-selected-instructions.json",
+  "limitations": [
+    "Relocation masking does not prove transitive equivalence.",
+    "The branch interpretation is conditional on the source-to-stock field mapping.",
+    "No physical Wi-Fi test or device installation occurred."
+  ]
+}

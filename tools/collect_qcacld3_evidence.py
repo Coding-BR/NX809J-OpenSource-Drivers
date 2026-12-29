@@ -5,6 +5,8 @@ import argparse
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
+import struct
 import subprocess
 
 PROBE = r'''
@@ -13,6 +15,32 @@ printf 'kernel\t'; uname -r
 printf 'device\t'; getprop ro.product.device
 printf 'build_type\t'; getprop ro.build.type
 printf 'wlan_driver_status\t'; getprop wlan.driver.status
+printf 'firmware_class_path\t'; cat /sys/module/firmware_class/parameters/path 2>/dev/null; echo
+ko=/vendor_dlkm/lib/modules/qca_cld3_peach_v2.ko
+note=/sys/module/qca_cld3_peach_v2/notes/.note.gnu.build-id
+if [ -r "$ko" ]; then
+    printf 'on_disk_sha256\t'; sha256sum "$ko" | cut -d' ' -f1
+fi
+if [ -r "$note" ]; then
+    printf 'live_note\t'; od -An -v -tx1 "$note" | tr -d ' \n'; echo
+fi
+# Record standard paths and format checks only; never export MAC contents.
+dir=/vendor/firmware/wlan/qca_cld/peach_v2
+for file in WCNSS_qcom_cfg.ini wifimac.dat wlan_mac.bin; do
+    printf 'readable.%s\t' "$file"
+    if [ -r "$dir/$file" ]; then echo yes; else echo no; fi
+done
+if [ -e "$dir/wifimac.dat" ] || [ -L "$dir/wifimac.dat" ]; then
+    printf 'wifimac_target\t'; readlink -f "$dir/wifimac.dat"
+fi
+if [ -r "$dir/wifimac.dat" ]; then
+    printf 'wifimac_format\t'
+    if grep -Eq '^wifiaddr:([[:space:]]*0x[[:xdigit:]]{2}){6}[[:space:]]*$' "$dir/wifimac.dat"; then
+        echo six_hex_octets
+    else
+        echo other
+    fi
+fi
 for m in qca_cld3_peach_v2 cnss2; do
     d=/sys/module/$m
     if [ -d "$d" ]; then
@@ -27,7 +55,7 @@ for f in operstate carrier; do
     if [ -r "/sys/class/net/wlan0/$f" ]; then cat "/sys/class/net/wlan0/$f" 2>/dev/null; else echo; fi
 done
 if [ -r /proc/config.gz ]; then
-    zcat /proc/config.gz | grep -E '^(CONFIG_(ARM_SMMU|QCOM_IOMMU_UTIL|IPA3|IOMMU_API|MODVERSIONS)=|# CONFIG_(ARM_SMMU|QCOM_IOMMU_UTIL|IPA3) is not set)' | sed 's/^/config\t/'
+    zcat /proc/config.gz | grep -E '^(CONFIG_(ARM_SMMU|QCOM_IOMMU_UTIL|IPA3|IOMMU_API|MODVERSIONS|SCHED_WALT|QCOM_RPROC_COMMON|QCOM_MINIDUMP|QCOM_VA_MINIDUMP)=|# CONFIG_(ARM_SMMU|QCOM_IOMMU_UTIL|IPA3|SCHED_WALT|QCOM_RPROC_COMMON|QCOM_MINIDUMP|QCOM_VA_MINIDUMP) is not set)' | sed 's/^/config\t/'
 fi
 '''
 
@@ -47,7 +75,15 @@ def main():
             data["config"].append(value)
         else:
             data[key] = value
-    assert data.get("root_uid") == "0"
+    if data.get("root_uid") != "0" or data.get("device") != "NX809J":
+        raise ValueError("Expected NX809J and root access")
+    if "on_disk_sha256" in data and not re.fullmatch(r"[0-9a-f]{64}", data["on_disk_sha256"]):
+        raise ValueError("Invalid on-disk digest")
+    if "live_note" in data:
+        note = bytes.fromhex(data.pop("live_note"))
+        if len(note) < 16 or note[12:16] != b"GNU\0" or struct.unpack_from("<III", note) != (4, len(note)-16, 3):
+            raise ValueError("Unexpected GNU build ID note")
+        data["live_build_id"] = note[16:].hex()
     a.output.write_text(json.dumps(data, indent=2) + "\n")
 
 
