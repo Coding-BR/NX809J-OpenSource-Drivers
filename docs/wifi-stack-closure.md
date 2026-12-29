@@ -23,3 +23,5 @@ python3 tools/audit_wifi_stack_closure.py \
   --module "cnss2=$CNSS_KO" --module "qca_cld3_peach_v2=$QCA_KO" \
   --external-symvers "$EXTERNAL_SYMVERS"
 ~~~
+
+A [revisão posterior com 32 clientes](qcacld3-clients32-review.md) tem sua própria [auditoria da pilha](../validation/wifi-stack-clients32-closure.json). Os quatro módulos selecionados continuam sem falhas de CRC nos imports auditados. A candidata QCACLD3 permanece sem teste no aparelho.
