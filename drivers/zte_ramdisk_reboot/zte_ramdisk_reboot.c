@@ -49,14 +49,14 @@ char extract_buffer[128] = {0};
  * External API - called by watchdog
  * ====================================================================== */
 
-int zte_ramdisk_reboot_write(unsigned char *val, int len)
+int zte_ramdisk_reboot_write(u8 *ptr, int len)
 {
 	struct zte_ramdisk_reboot_data *data = ramdisk_rb;
 
-	if (len != 1 || !val || !data)
+	if (len != 1 || !ptr || !data)
 		return -1;
 
-	saved_ramdisk_buf = *val;
+	saved_ramdisk_buf = *ptr;
 	if (!IS_ERR(data->cell)) {
 		pr_info("ztedbg write vendor_ramdisk_zlog: %x\n",
 			saved_ramdisk_buf);

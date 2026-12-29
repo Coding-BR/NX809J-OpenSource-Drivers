@@ -11,12 +11,46 @@
       "CONFIG_QCOM_WATCHDOG_PET_TIME": 9360,
       "CONFIG_QCOM_WATCHDOG_IPI_PING": 1,
       "CONFIG_QCOM_WATCHDOG_WAKEUP_ENABLE": 1,
-      "CONFIG_QCOM_IRQ_STAT": 0
+      "CONFIG_QCOM_IRQ_STAT": 0,
+      "CONFIG_QCOM_MINIDUMP_PANIC_DUMP": 1,
+      "CONFIG_QCOM_FORCE_WDOG_BITE_ON_PANIC": 1,
+      "CONFIG_QCOM_MINIDUMP": 1
     },
     "adapted_source": {
       "local_path": "candidates/partial/qcom_wdt_core/qcom_wdt_core.c",
-      "sha256": "59dbec8901c2dee89e76f470a77d17acaf099a3dd6208f8701d19c94f7318d68"
-    }
+      "sha256": "43dfa14c18e19fd9c941d2594f1d210093c924864f837a8a134e7459a4d4f136"
+    },
+    "kernel_evidence": [
+      {
+        "path": "include/linux/irqdesc.h",
+        "sha256": "4912e11f0d77faec81635069c1cd6a1002b927efb4f60d57906844c34fd2d742",
+        "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/include/linux/irqdesc.h",
+        "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+        "license": "See source license header",
+        "use": "IRQ descriptor Android vendor data slot"
+      },
+      {
+        "path": "kernel/irq/irqdesc.c",
+        "sha256": "e16bab0676a1838e6d496f07f269f01b163fa14e053743b5477ce1eeb91538af",
+        "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/kernel/irq/irqdesc.c",
+        "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+        "license": "See source license header",
+        "use": "kstat_irqs_usr and per-CPU count implementation"
+      },
+      {
+        "path": "include/linux/android_vendor.h",
+        "sha256": "4e68258ea2b0e8cd598ce30583cfd6f453ccd722d710d13fdc610e67f36f4e22",
+        "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/include/linux/android_vendor.h",
+        "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+        "license": "GPL-2.0-only",
+        "use": "Android vendor data slot used for IRQ counter snapshots"
+      }
+    ],
+    "adaptation_notes": [
+      "The stock watchdog structure uses the no-IRQ-workqueue layout. The inferred top-five IRQ report is computed on the bite path.",
+      "ZTE trigger flag and ramdisk write hook inferred from stock ARM64 instructions.",
+      "Suspend and resume use pm_suspend_target_state as in the stock module."
+    ]
   },
   {
     "local_path": "references/nx809j-watchdog/reviewed/minidump.h",
@@ -24,6 +58,6 @@
     "revision": "603278d412c33acb62666bf8e09ccfc0b8732165",
     "license": "GPL-2.0-only",
     "sha256": "ffe250941f9bdb050ed886faa72a79ac684f90643bf66b665dd2fab74a1a906b",
-    "state": "reviewed_not_used_in_candidate"
+    "state": "used_in_diagnostic"
   }
 ]

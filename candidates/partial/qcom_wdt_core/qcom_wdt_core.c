@@ -39,8 +39,17 @@ extern int qcom_scm_sec_wdog_deactivate(void);
 #define MASK_SIZE        32
 #define COMPARE_RET      -1
 
-typedef int (*compare_t) (const void *lhs, const void *rhs);
 static struct msm_watchdog_data *wdog_data;
+static int zte_trigger_wdt;
+static unsigned char zte_wdt_bark_flag = 'W';
+
+extern int zte_ramdisk_reboot_write(u8 *ptr, int len);
+
+int zte_set_wdt_trigger_flag(void)
+{
+	return ++zte_trigger_wdt;
+}
+EXPORT_SYMBOL(zte_set_wdt_trigger_flag);
 
 static void qcom_wdt_dump_cpu_alive_mask(struct msm_watchdog_data *wdog_dd)
 {
@@ -52,225 +61,64 @@ static void qcom_wdt_dump_cpu_alive_mask(struct msm_watchdog_data *wdog_dd)
 				alive_mask_buf);
 }
 
-#ifdef CONFIG_QCOM_IRQ_STAT
-static int cmp_irq_info_fn(const void *a, const void *b)
+/*
+ * The NX809J bite path keeps its five highest interrupt deltas on the
+ * stack. The donor's workqueue and per-device arrays change the exported
+ * structure layout and are not used here.
+ */
+static __always_inline void qcom_wdt_print_top_irqs(void)
 {
-	struct qcom_irq_info *lhs = (struct qcom_irq_info *)a;
-	struct qcom_irq_info *rhs = (struct qcom_irq_info *)b;
+	struct {
+		unsigned int irq;
+		unsigned int count;
+		struct irq_desc *desc;
+	} top[5] = { };
+	unsigned int irq = nr_ipi_get() + 1;
+	unsigned long long now = sched_clock(), last = wdog_data->last_pet;
+	unsigned long long elapsed;
+	unsigned int i;
 
-	if (lhs->total_count < rhs->total_count)
-		return 1;
-
-	if (lhs->total_count > rhs->total_count)
-		return COMPARE_RET;
-
-	return 0;
-}
-
-static void swap_irq_info_fn(void *a, void *b, int size)
-{
-	struct qcom_irq_info temp;
-	struct qcom_irq_info *lhs = (struct qcom_irq_info *)a;
-	struct qcom_irq_info *rhs = (struct qcom_irq_info *)b;
-
-	temp = *lhs;
-	*lhs = *rhs;
-	*rhs = temp;
-}
-
-static struct qcom_irq_info *search(struct qcom_irq_info *key,
-				    struct qcom_irq_info *base,
-				    size_t num, compare_t cmp)
-{
-	struct qcom_irq_info *pivot = NULL;
-	int result;
-
-	while (num > 0) {
-		pivot = base + (num >> 1);
-		result = cmp(key, pivot);
-
-		if (result == 0)
-			goto out;
-
-		if (result > 0) {
-			base = pivot + 1;
-			num--;
-		}
-
-		if (num)
-			num >>= 1;
-	}
-
-out:
-	if (pivot)
-		pr_debug("*pivot:%u key:%u\n",
-			pivot->total_count, key->total_count);
-
-	return pivot;
-}
-
-static void print_irq_stat(struct msm_watchdog_data *wdog_dd)
-{
-	int index;
-	int cpu, ipi_nr;
-	struct qcom_irq_info *info;
-
-	pr_info("(virq:irq_count)- ");
-	for (index = 0; index < NR_TOP_HITTERS; index++) {
-		info = &wdog_dd->irq_counts[index];
-		if (info->name) {
-			if (info->chipname)
-				pr_cont("%s:%s(%u):%u ", info->chipname,
-					info->name, info->irq, info->total_count);
-			else
-				pr_cont("%s(%u):%u ", info->name,
-					info->irq, info->total_count);
-		} else {
-			pr_cont("%u:%u ", info->irq, info->total_count);
-		}
-	}
-	pr_cont("\n");
-
-	pr_info("(cpu:irq_count)- ");
-	for_each_possible_cpu(cpu)
-		pr_cont("%u:%u ", cpu, wdog_dd->tot_irq_count[cpu]);
-	pr_cont("\n");
-
-	pr_info("(ipi:irq_count)- ");
-	ipi_nr = nr_ipi_get();
-	for (index = 0; index < ipi_nr; index++) {
-		info = &wdog_dd->ipi_counts[index];
-		pr_cont("%u:%u ", info->irq, info->total_count);
-	}
-	pr_cont("\n");
-}
-
-static void compute_irq_stat(struct work_struct *work)
-{
-	unsigned int count;
-	int index = 0, cpu, irq, ipi_nr;
-	struct irq_desc *desc, **desc_ipi_arr;
-	struct qcom_irq_info *pos;
-	struct qcom_irq_info *start;
-	struct qcom_irq_info key = {0};
-	unsigned int running;
-	struct msm_watchdog_data *wdog_dd = container_of(work,
-					    struct msm_watchdog_data,
-					    irq_counts_work);
-
-	size_t arr_size = ARRAY_SIZE(wdog_dd->irq_counts);
-
-	/* avoid parallel execution from bark handler and queued
-	 * irq_counts_work.
-	 */
-	running = atomic_xchg(&wdog_dd->irq_counts_running, 1);
-	if (running)
-		return;
-
-	/* per irq counts */
 	rcu_read_lock();
-	for_each_irq_nr(irq) {
-		desc = irq_to_desc(irq);
+	for (; irq < nr_irqs; irq++) {
+		struct irq_desc *desc = irq_to_desc(irq);
+		unsigned int count;
+		unsigned int lowest = 0;
+
 		if (!desc)
 			continue;
-
-		count = kstat_irqs_usr(irq);
-		if (!count)
+		count = kstat_irqs_usr(irq) - (unsigned int)desc->android_vendor_data1;
+		for (i = 1; i < ARRAY_SIZE(top); i++)
+			if (top[i].count < top[lowest].count)
+				lowest = i;
+		if (count <= top[lowest].count)
 			continue;
-
-		if (index < arr_size) {
-			wdog_dd->irq_counts[index].irq = irq;
-			wdog_dd->irq_counts[index].total_count = count;
-			wdog_dd->irq_counts[index].name = (desc->action) ?
-					desc->action->name : NULL;
-			wdog_dd->irq_counts[index].chipname = (desc->irq_data.chip) ?
-					desc->irq_data.chip->name : NULL;
-			for_each_possible_cpu(cpu)
-				wdog_dd->irq_counts[index].irq_counter[cpu] =
-					*per_cpu_ptr(desc->kstat_irqs, cpu);
-
-			index++;
-			if (index == arr_size)
-				sort(wdog_dd->irq_counts, arr_size,
-				     sizeof(*pos), cmp_irq_info_fn,
-				     swap_irq_info_fn);
-
-			continue;
-		}
-
-		key.total_count = count;
-		start = wdog_dd->irq_counts + (arr_size - 1);
-		pos = search(&key, wdog_dd->irq_counts,
-			     arr_size, cmp_irq_info_fn);
-
-		if (pos && (pos->total_count >= key.total_count)) {
-			if (pos < start)
-				pos++;
-			else
-				pos = NULL;
-		}
-
-		pr_debug("count :%u irq:%u\n", count, irq);
-		if (pos && pos < start) {
-			start--;
-			for (; start >= pos ; start--)
-				*(start + 1) = *start;
-		}
-
-		if (pos) {
-			pos->irq = irq;
-			pos->total_count = count;
-			pos->name = (desc->action) ?
-				desc->action->name : NULL;
-			pos->chipname = (desc->irq_data.chip) ?
-				desc->irq_data.chip->name : NULL;
-			for_each_possible_cpu(cpu)
-				pos->irq_counter[cpu] =
-					*per_cpu_ptr(desc->kstat_irqs, cpu);
-		}
+		top[lowest].irq = irq;
+		top[lowest].count = count;
+		top[lowest].desc = desc;
 	}
 	rcu_read_unlock();
+	elapsed = now - last;
+	do_div(elapsed, 1000000);
+	pr_emerg("Top irqs in last %lu ms:\n", (unsigned long)elapsed);
+	for (i = 0; i < ARRAY_SIZE(top); i++) {
+		struct irq_desc *desc = top[i].desc;
+		const char *chip, *name;
 
-	/* per cpu total irq counts */
-	for_each_possible_cpu(cpu)
-		wdog_dd->tot_irq_count[cpu] = kstat_cpu_irqs_sum(cpu);
-
-	/* per IPI counts */
-	ipi_nr = nr_ipi_get();
-	desc_ipi_arr = ipi_desc_get();
-	for (index = 0; index < ipi_nr; index++) {
-		wdog_dd->ipi_counts[index].total_count = 0;
-		wdog_dd->ipi_counts[index].irq = index;
-		irq = irq_desc_get_irq(desc_ipi_arr[index]);
-		for_each_possible_cpu(cpu) {
-			wdog_dd->ipi_counts[index].irq_counter[cpu] =
-				kstat_irqs_cpu(irq, cpu);
-			wdog_dd->ipi_counts[index].total_count +=
-				wdog_dd->ipi_counts[index].irq_counter[cpu];
-		}
+		if (!top[i].count || !desc)
+			continue;
+		chip = desc->irq_data.chip ? desc->irq_data.chip->name : "UNKNOWN";
+		name = desc->action ? desc->action->name : "NONAME";
+		pr_emerg("IRQ %d [%s:%s] - %d times\n", top[i].irq,
+			chip, name, top[i].count);
 	}
-
-	print_irq_stat(wdog_dd);
-	atomic_xchg(&wdog_dd->irq_counts_running, 0);
 }
-
-static void queue_irq_counts_work(struct work_struct *irq_counts_work)
-{
-	queue_work(system_unbound_wq, irq_counts_work);
-}
-#else
-static __maybe_unused void queue_irq_counts_work(struct work_struct *irq_counts_work) { }
-static __maybe_unused void compute_irq_stat(struct work_struct *work) { }
-#endif
 
 static int qcom_wdt_hibernation_notifier(struct notifier_block *nb,
 				unsigned long event, void *dummy)
 {
-	if (event == PM_HIBERNATION_PREPARE || ((event == PM_SUSPEND_PREPARE)
-				&& pm_suspend_via_firmware()))
+	if (event == PM_HIBERNATION_PREPARE)
 		wdog_data->hibernate = true;
-	else if (event == PM_POST_HIBERNATION || ((event == PM_POST_SUSPEND)
-				&& pm_suspend_via_firmware()))
+	else if (event == PM_POST_HIBERNATION)
 		wdog_data->hibernate = false;
 	return NOTIFY_OK;
 }
@@ -306,17 +154,11 @@ int qcom_wdt_pet_suspend(struct device *dev)
 	spin_unlock(&wdog_data->freeze_lock);
 	wdog_data->ops->reset_wdt(wdog_data);
 	del_timer_sync(&wdog_data->pet_timer);
-	if (wdog_data->wakeup_irq_enable) {
-		if (wdog_data->hibernate) {
-			wdog_data->ops->disable_wdt(wdog_data);
-			wdog_data->enabled = false;
-		}
-		wdog_data->last_pet = sched_clock();
-		return 0;
+	if (!wdog_data->wakeup_irq_enable || wdog_data->hibernate ||
+	    pm_suspend_target_state == PM_SUSPEND_MEM) {
+		wdog_data->ops->disable_wdt(wdog_data);
+		wdog_data->enabled = false;
 	}
-
-	wdog_data->ops->disable_wdt(wdog_data);
-	wdog_data->enabled = false;
 	wdog_data->last_pet = sched_clock();
 	return 0;
 }
@@ -355,7 +197,8 @@ int qcom_wdt_pet_resume(struct device *dev)
 	wdog_data->freeze_in_progress = false;
 	spin_unlock(&wdog_data->freeze_lock);
 	if (wdog_data->wakeup_irq_enable) {
-		if (wdog_data->hibernate) {
+		if (wdog_data->hibernate ||
+		    pm_suspend_target_state == PM_SUSPEND_MEM) {
 			wdog_data->ops->set_bark_time(wdog_data->bark_time, wdog_data);
 			wdog_data->ops->set_bite_time(wdog_data->bark_time + 3 * 1000, wdog_data);
 			val |= BIT(UNMASKED_INT_EN);
@@ -687,6 +530,11 @@ static __ref int qcom_wdt_kthread(void *arg)
 		do {
 			ret = wait_event_interruptible(wdog_dd->pet_complete,
 						wdog_dd->timer_expired);
+			if (zte_trigger_wdt >= 1) {
+				wdog_dd->timer_expired = false;
+				dev_err(wdog_dd->dev, "ztedbg stop wdt pet\n");
+				ret = -1;
+			}
 		} while (ret != 0);
 
 		wdog_dd->thread_start = sched_clock();
@@ -719,10 +567,16 @@ static __ref int qcom_wdt_kthread(void *arg)
 					jiffies + delay_time);
 			spin_unlock(&wdog_dd->freeze_lock);
 		}
+		/* Save the IRQ counters used by the next bite report. */
+		ret = nr_ipi_get();
+		rcu_read_lock();
+		for (cpu = ret + 1; cpu < nr_irqs; cpu++) {
+			struct irq_desc *desc = irq_to_desc(cpu);
 
-#ifdef CONFIG_QCOM_IRQ_STAT
-		queue_irq_counts_work(&wdog_dd->irq_counts_work);
-#endif
+			if (desc)
+				desc->android_vendor_data1 = kstat_irqs_usr(cpu);
+		}
+		rcu_read_unlock();
 	}
 	return 0;
 }
@@ -781,9 +635,6 @@ void qcom_wdt_remove(struct platform_device *pdev)
 	wdog_dd->timer_expired = true;
 	wdog_dd->user_pet_complete = true;
 	kthread_stop(wdog_dd->watchdog_task);
-#ifdef CONFIG_QCOM_IRQ_STAT
-	flush_work(&wdog_dd->irq_counts_work);
-#endif
 }
 EXPORT_SYMBOL(qcom_wdt_remove);
 
@@ -796,9 +647,7 @@ void qcom_wdt_trigger_bite(void)
 {
 	if (!wdog_data)
 		return;
-#ifdef CONFIG_QCOM_IRQ_STAT
-	compute_irq_stat(&wdog_data->irq_counts_work);
-#endif
+	qcom_wdt_print_top_irqs();
 	dev_err(wdog_data->dev, "Causing a QCOM Apps Watchdog bite!\n");
 	wdog_data->ops->show_wdt_status(wdog_data);
 	wdog_data->ops->set_bite_time(1, wdog_data);
@@ -823,14 +672,19 @@ static irqreturn_t qcom_wdt_bark_handler(int irq, void *dev_id)
 	struct msm_watchdog_data *wdog_dd = dev_id;
 	unsigned long nanosec_rem;
 	unsigned long long t = sched_clock();
+	unsigned long long last_pet = wdog_dd->last_pet;
 
 	nanosec_rem = do_div(t, 1000000000);
 	dev_info(wdog_dd->dev, "QCOM Apps Watchdog bark! Now = %lu.%06lu\n",
 			(unsigned long) t, nanosec_rem / 1000);
 
-	nanosec_rem = do_div(wdog_dd->last_pet, 1000000000);
+	nanosec_rem = do_div(last_pet, 1000000000);
 	dev_info(wdog_dd->dev, "QCOM Apps Watchdog last pet at %lu.%06lu\n",
-			(unsigned long) wdog_dd->last_pet, nanosec_rem / 1000);
+			(unsigned long) last_pet, nanosec_rem / 1000);
+	if (!zte_ramdisk_reboot_write(&zte_wdt_bark_flag, 1))
+		dev_info(wdog_dd->dev, "ztedbg write wdt flag\n");
+	else
+		dev_err(wdog_dd->dev, "ztedbg write wdt failed\n");
 	if (wdog_dd->do_ipi_ping)
 		qcom_wdt_dump_cpu_alive_mask(wdog_dd);
 
@@ -908,10 +762,6 @@ static int qcom_wdt_init(struct msm_watchdog_data *wdog_dd,
 	if (ret)
 		return ret;
 
-#ifdef CONFIG_QCOM_IRQ_STAT
-	INIT_WORK(&wdog_dd->irq_counts_work, compute_irq_stat);
-	atomic_set(&wdog_dd->irq_counts_running, 0);
-#endif
 	delay_time = msecs_to_jiffies(wdog_dd->pet_time);
 	wdog_dd->ops->set_bark_time(wdog_dd->bark_time, wdog_dd);
 	wdog_dd->ops->set_bite_time(wdog_dd->bark_time + 3 * 1000, wdog_dd);
@@ -953,9 +803,6 @@ static int qcom_wdt_init(struct msm_watchdog_data *wdog_dd,
 		}
 
 		del_timer_sync(&wdog_dd->pet_timer);
-#ifdef CONFIG_QCOM_IRQ_STAT
-		flush_work(&wdog_dd->irq_counts_work);
-#endif
 		dev_err(wdog_dd->dev, "Failed Initializing QCOM Apps Watchdog\n");
 		return ret;
 	}

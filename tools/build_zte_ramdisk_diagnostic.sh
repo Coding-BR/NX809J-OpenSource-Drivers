@@ -13,6 +13,8 @@ if ((gate)) && ! grep -qE '^Version mismatch: --show-exports$|^Normalized runtim
   cat "$OUT/gate.log" >&2
   exit "$gate"
 fi
+"$TEST_PYTHON" "$ROOT/tools/report_zte_ramdisk_diagnostic.py" \
+  --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" --build "$OUT/build" --output "$OUT/diagnostic.json"
 "$EMULATION_PYTHON" "$ROOT/tools/test_zte_ramdisk_reboot_emulation.py" \
   --stock "$VENDOR_BOOT/zte_ramdisk_reboot.ko" \
   --candidate "$OUT/build/module/zte_ramdisk_reboot.ko" --output "$OUT/emulation.json" > "$OUT/emulation.log"

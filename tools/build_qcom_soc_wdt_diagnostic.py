@@ -27,6 +27,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--core-module", type=Path, help="Candidate core built separately for diagnosis")
     a = p.parse_args()
     a.output = a.output.resolve()
     manifest = json.loads(MANIFEST.read_text())
@@ -39,6 +40,15 @@ def main():
     core_imports = manifest["stock_provider"]["imports"]
     if any(imports.get(n) != c or core_exports.get(n) != c for n, c in core_imports.items()):
         raise SystemExit("Stock core CRC mismatch")
+    core_provider = "stock"
+    core_provider_sha256 = sha(core)
+    if a.core_module:
+        candidate_exports = versions(a.core_module, "--show-exports")
+        if any(candidate_exports.get(n) != c for n, c in core_imports.items()):
+            raise SystemExit("Candidate core CRC mismatch")
+        core_imports = {n: candidate_exports[n] for n in core_imports}
+        core_provider = "candidate_diagnostic"
+        core_provider_sha256 = sha(a.core_module)
     a.output.mkdir()
     kernel_out = a.output / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
@@ -105,9 +115,10 @@ def main():
     matching = sum(bool(x["stock"] and x["candidate"] and
                         x["stock"]["raw_sha256"] == x["candidate"]["raw_sha256"] and
                         x["direct_external_branches_match"]) for x in functions.values())
-    report = {"scope": "Offline diagnostic. Core CRCs come from stock, not a reconstructed provider.",
+    report = {"scope": "Offline diagnostic. Core provider may still be partial.",
               "stock_sha256": sha(stock), "candidate_sha256": sha(candidate),
-              "source_built_imports": len(crcs), "stock_core_imports": core_imports,
+              "source_built_imports": len(crcs), "core_imports": core_imports,
+              "core_provider": core_provider, "core_provider_sha256": core_provider_sha256,
               "import_versions_match": versions(candidate, "--show-modversions") == imports,
               "matching_raw_functions": matching, "function_count": len(functions),
               "layout_match": reports["layout"]["layout_match"],

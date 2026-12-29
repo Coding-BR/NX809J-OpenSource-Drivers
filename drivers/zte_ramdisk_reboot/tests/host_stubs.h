@@ -27,6 +27,7 @@
 #define IS_ERR(pointer) IS_ERR_VALUE((uintptr_t)(pointer))
 
 typedef uint64_t phys_addr_t;
+typedef uint8_t u8;
 typedef unsigned short umode_t;
 
 struct device_node { int marker; };

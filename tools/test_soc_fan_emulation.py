@@ -17,7 +17,7 @@ MASK = (1 << 64) - 1
 
 
 class Module:
-    def __init__(self, path, large_sections=False):
+    def __init__(self, path, large_sections=False, extra_sections=()):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.externals, self.names, self.symbols = {}, {}, {}
         for addr, size in ((STUB, 0x10000), (MEM, 0x10000),
@@ -62,7 +62,7 @@ class Module:
             for sec in elf.iter_sections():
                 if sec["sh_type"] != "SHT_RELA" or sec["sh_info"] not in bases:
                     continue
-                if elf.get_section(sec["sh_info"]).name not in (".text", ".init.text", ".exit.text", ".rodata", ".data", ".init.data", ".exit.data"):
+                if elf.get_section(sec["sh_info"]).name not in (".text", ".init.text", ".exit.text", ".rodata", ".data", ".init.data", ".exit.data", *extra_sections):
                     continue
                 for rel in sec.iter_relocations():
                     kind = rel["r_info_type"]
