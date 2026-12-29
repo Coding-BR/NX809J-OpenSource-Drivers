@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-sdei-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com firmware pendente.** O driver registra eventos SDEI e captura registros por CPU. As 7/7 funções, 14/14 CRCs de importação e seções e relocações normalizadas coincidem com o original. Nenhuma exportação foi encontrada. A assinatura Coding-BR PKCS#7 foi verificada na candidata anterior.
@@ -31,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_sdei.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-sdei-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE_RUNTIME_MATCH",
+  "reconstruction_stage": "OFFLINE_MATCH",
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/wlan/platform/cnss2",
+  "stock_sha256": "c5d0df2847437956770935f7d30c625d8c503d49e4c5c711ffb71b3a6f9542aa",
+  "candidate_sha256": "953399202da04e511a46018b0f9df3ebbbc3bfb771d98244baf85e27fc1e1b87",
+  "function_names": 511,
+  "raw_byte_identical_names": 488,
+  "matching_normalized_function_names": 511,
+  "matching_import_crcs": 372,
+  "matching_export_crcs": 78,
+  "normalized_runtime_match": true,
+  "metadata": {
+    "name": true,
+    "license": true,
+    "depends": true,
+    "alias": true,
+    "vermagic": true
+  },
+  "qmi_layout_offsets_checked": [
+    "qmi_txn.result=0x30",
+    "qmi_txn.ei=0x38",
+    "qmi_txn.dest=0x40",
+    "qmi_handle.txns=0xe0",
+    "qmi_handle.txn_lock=0xf8"
+  ],
+  "hardware_tested": false,
+  "device_access": true,
+  "device_access_scope": "read-only ADB snapshot",
+  "signed": false,
+  "loaded": false,
+  "clean_reproducible_builds": 2,
+  "normalization_notes": {
+    "bug_table_source_line_differences": 26,
+    "allocation_tag_source_line_differences": 87,
+    "other_diagnostics": "Recognized assertion, timer helper and qmi.c fortify source lines only",
+    "stock_only_modinfo": [
+      "built_with=DDK"
+    ],
+    "btf": "omitted without vmlinux"
+  }
+}

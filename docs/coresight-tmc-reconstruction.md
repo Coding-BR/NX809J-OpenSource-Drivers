@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](coresight-tmc-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada. O módulo não foi instalado.** O CoreSight TMC coleta e gerencia buffers de rastreamento de hardware, incluindo os modos ETF e ETR.
@@ -36,3 +38,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_coresight_tmc.sh
 ~~~
 
 Requer Clang Android 19 r536225, build ARM64 preparado, pyelftools, kmod e os módulos provedores extraídos. / Requires Android Clang 19 r536225, a prepared ARM64 build, pyelftools, kmod and extracted provider modules.
+
+## Candidato assinado / Signed candidate
+
+[Avaliação assinada / Signed assessment](../validation/coresight-tmc-candidate.json) · [Comparação normalizada / Normalized comparison](../validation/coresight-tmc-signed-runtime.json) · [Certificado / Certificate](../certificates/coding-br-coresight-tmc-trial.pem).

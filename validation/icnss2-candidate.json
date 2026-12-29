@@ -1,37 +1,32 @@
 {
   "status": "OFFLINE_RUNTIME_MATCH",
-  "reconstruction_stage": "OFFLINE_MATCH",
-  "source_url": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/wlan/platform/icnss2/main.c",
   "stock_sha256": "de9ac427d8057863e054b3c543c204cee9b3d7015e21e5b42510104b4bd8d124",
-  "candidate_sha256": "b3271c2859f21bd62f746c3cd67d2b9f967f67e8ecc201843931c3ad1518a818",
-  "function_names": 238,
-  "raw_byte_identical_names": 238,
-  "matching_import_crcs": 298,
-  "matching_export_crcs": 60,
-  "normalized_runtime_match": true,
-  "metadata": {
+  "candidate_signed_sha256": "46b891c94755c7100d125767d953613ae4e5401f1ec7b9bc764be029acfe18bd",
+  "candidate_payload_sha256": "dc19185c276de9e47bc85968c0b80ea8d1677a6f9acf8dd41b9b5a108876b2d7",
+  "certificate_sha256": "cd5a32a50b9943533fe6ed33609c57b2eb262f1324b4f0c5efd31c7cda93e440",
+  "certificate_pem_sha256": "cd5a32a50b9943533fe6ed33609c57b2eb262f1324b4f0c5efd31c7cda93e440",
+  "stock_build_id": "3cea514ece8e0667ae6ee59e0b41899ecdef9b4e",
+  "candidate_build_id": "08d40ca9324f4e517fc954d5327d25196082b6ff",
+  "candidate_version": "",
+  "cms_verified": true,
+  "versions_match": true,
+  "exports_match": true,
+  "depends_match": true,
+  "metadata_checks": {
     "name": true,
     "license": true,
     "depends": true,
     "alias": true,
     "vermagic": true
   },
-  "qmi_layout_offsets_checked": [
-    "qmi_txn.result=0x30",
-    "qmi_txn.ei=0x38",
-    "qmi_txn.dest=0x40",
-    "qmi_handle.txns=0xe0",
-    "qmi_handle.txn_lock=0xf8"
-  ],
+  "stock_functions": 238,
+  "candidate_functions": 238,
+  "normalized_runtime_match": true,
+  "runtime_comparison": "tools/compare_icnss2_runtime.py",
+  "host_passed": false,
   "hardware_tested": false,
-  "device_access": false,
-  "signed": false,
-  "loaded": false,
-  "normalization_notes": {
-    "bug_table_source_line_differences": 7,
-    "allocation_tag_source_line_differences": 14,
-    "stock_only_modinfo": [
-      "built_with=DDK"
-    ]
-  }
+  "kernel_acceptance_tested": false,
+  "device_writes": false,
+  "limitations": "Comparacao especifica normalizada. BTF e comportamento fisico permanecem sem verificacao.",
+  "source_url": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/blob/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/wlan/platform/icnss2/main.c"
 }

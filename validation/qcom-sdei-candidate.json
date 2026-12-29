@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "SDEI firmware callbacks and per-CPU register storage reconstructed from stock disassembly; firmware execution remains untested.",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
   "candidate_build_id": "a6325a0fd3f63db02d76bd4c01f676c2657f471e",
   "candidate_depends": "",
   "candidate_functions": 7,
-  "candidate_payload_sha256": "99efb42aa39be2b10b0dc9aa8cd4680f1446a8d834c87879e3f48a488f97044c",
-  "candidate_signed_sha256": "e9e42c881425813b36a665f8f76ca52040c789697b2025ae8b356af0814bda1f",
+  "candidate_payload_sha256": "836c1337a19793760c8b27f3949c1a75b5b10ef62eed11ec8a7f8b1152615aac",
+  "candidate_signed_sha256": "cd99fca84b7510ccf2d0abd994fa2b06afe87e47b2d82ea99ba80a4583202eee",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -23,16 +24,19 @@
     "sdei_event_unregister": "0xe6b3818f",
     "show_regs": "0x2f5740f5"
   },
-  "certificate_sha256": "eccd5fcf5bde113ded47d260a68c9adfd0d074314d220abe8b69986a60f59ebf",
+  "certificate_sha256": "a46c4868bc4b772f68d69176ecb7ffadac6c06ee9babdcaa0576fd056d5bde9d",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
+  "export_abi_review_note": null,
+  "export_differences": {},
   "export_entries": 0,
   "exports_match": true,
   "hardware_tested": false,
   "host_passed": true,
   "host_result": "PASS: 6 simulated SDEI callback checks",
   "kernel_acceptance_tested": false,
+  "layout_normalized_match": false,
   "matching_function_bytes": 7,
   "matching_functions": [
     "cleanup_module",
@@ -44,8 +48,16 @@
     "sdei_wdg_bite_cb"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "qcom-sdei-unstripped-candidate.json",
+    "original_signed_sha256": "8c9482bd01323308c8b5a451beee7e2dac5cfc16c3526501e24336125d8cf8ee",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "SDEI firmware callbacks and per-CPU register storage reconstructed from stock disassembly; firmware execution remains untested.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "cfdbba12869ecaae85b6f9047796f9c178e58ad4",
   "stock_depends": "",
   "stock_functions": 7,

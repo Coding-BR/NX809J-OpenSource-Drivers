@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](rmnet-ctl-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Candidata offline com revisão de ABI pendente.** O módulo liga a interface de controle RMNET ao transporte IPA. A fonte pública OnePlus SM8850 foi compilada localmente para ARM64 com o ambiente do kernel 6.12.23.
@@ -37,3 +39,7 @@ OUT=/tmp/rmnet-ctl-review TEST_PYTHON=python3 bash tools/build_rmnet_ctl.sh
 Use uma pasta de saída nova sem espaços ou parênteses. O script gera uma candidata sem assinatura e relatórios locais. Requer LLVM, Python, pyelftools e kmod. / Use a new output directory without spaces or parentheses. The script produces an unsigned candidate and local reports. LLVM, Python, pyelftools and kmod are required.
 
 [Sondagem IPC / IPC probe](../validation/ipc-logging-abi-probe.json) · [Fontes / Sources](../references/nx809j-ipc-logging-abi/SOURCE.md).
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-rmnet-ctl-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

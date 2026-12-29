@@ -163,6 +163,12 @@ def main():
                      "OFFLINE_SCOPED_MATCH": "scoped_review"}[audit_state]
         if key in live:
             state, evidence = "device_coding_br_live", "inventory/device-status.md"
+        if key == "ipclite_test" and (VAL / "ipclite-test-device-result.json").exists():
+            installed = read_json(VAL / "ipclite-test-device-result.json")
+            if (installed.get("status") == "PASS" and installed.get("loaded") is False
+                    and snapshot["vendor_module_sha256"].get(item["file"]) == installed.get("candidate_file_sha256")
+                    and key not in snapshot["loaded_modules"]):
+                state, evidence = "device_installed_inactive", "docs/ipclite-test-device-trial.md"
         source_lead = leads.get(key, legacy_names.get(key, tree_names.get(key, "")))
         trial = trials.get(key, legacy_trials.get(key, {}).get("status", ""))
         if item["sha256"] in trial_reports:
@@ -194,6 +200,12 @@ def main():
             state, evidence = review_state, (VAL / review_file).relative_to(ROOT).as_posix()
             trial = ("built_offline_match" if review_state == "offline_match" else
                      "built_partial" if review_state == "trial_partial" else "built_abi_review")
+        if key == "icnss2" and (VAL / "icnss2-device-result.json").exists():
+            installed = read_json(VAL / "icnss2-device-result.json")
+            if (installed.get("status") == "PASS" and installed.get("loaded") is False
+                    and snapshot["vendor_module_sha256"].get(item["file"]) == installed.get("candidate_file_sha256")
+                    and key not in snapshot["loaded_modules"]):
+                state, evidence = "device_installed_inactive", "docs/icnss2-device-trial.md"
         rows.append({"file": item["file"], "state": state, "evidence": evidence,
                      "source_lead": source_lead, "trial": trial})
     target = INV / "reconstruction-status.csv"
@@ -204,6 +216,7 @@ def main():
     counts = Counter(r["state"] for r in rows)
     labels = {
         "device_coding_br_live": ("🟢", "Coding-BR ativo no snapshot / live in snapshot"),
+        "device_installed_inactive": ("🟡", "Coding-BR instalado, não carregado / installed, not loaded"),
         "offline_match": ("🟡", "Comparação offline aprovada / offline match"),
         "abi_review": ("🟠", "ABI pendente / ABI review"),
         "scoped_review": ("🟠", "Comparação parcial / scoped comparison"),

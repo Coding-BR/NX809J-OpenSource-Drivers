@@ -8,6 +8,8 @@
 
 **Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Quatro candidatas com CRCs de fonte e duas comparações parciais. Sem instalação ou teste no aparelho nesta rodada. / Four source-CRC candidates and two partial comparisons. No device installation or testing in this round.
 
+**Instalação no NX809J / NX809J installation.** [Auditoria final de 29/12/2026 / Final audit](docs/installation-batch-20261229.md) · 252 ativos com identidade Coding-BR / 252 live with Coding-BR identity · 2 arquivos instalados sem carregamento / 2 files installed without loading.
+
 **Reconstrução offline / Offline reconstruction.** [Índice dos 416 módulos](inventory/offline-progress.csv) · [Gunyah e SCM](docs/gunyah-source-batch.md) · [Minidump e dependentes](docs/minidump-source-batch.md) · [Auditoria Kbuild](docs/kbuild-crc-audit.md). A reconstrução completa permanece pendente. Nesta rodada não houve instalação ou teste no aparelho. / Full reconstruction remains pending. No device installation or testing in this round.
 
 
@@ -662,6 +664,18 @@
 **debugcc-alor Coding-BR ativo.** [Boot e identidade conferidos](docs/debugcc-alor-device-trial.md). A equivalência funcional integral exige testes específicos.
 
 **ipanetm Coding-BR ativo.** [Boot e identidade conferidos](docs/ipanetm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qcom_sdei Coding-BR ativo.** [Boot e identidade conferidos](docs/qcom-sdei-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**qrtr-smd Coding-BR ativo.** [Boot e identidade conferidos](docs/qrtr-smd-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**spcom Coding-BR ativo.** [Boot e identidade conferidos](docs/spcom-qualcomm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**rmnet_ctl Coding-BR ativo.** [Boot e identidade conferidos](docs/rmnet-ctl-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**coresight-tmc Coding-BR ativo.** [Boot e identidade conferidos](docs/coresight-tmc-device-trial.md). A equivalência funcional integral exige testes específicos.
+
+**cnss2 Coding-BR ativo.** [Boot e identidade conferidos](docs/cnss2-device-trial.md). A validação cobre a portadora e o carregamento. Suspensão, recuperação e tráfego prolongado permanecem sem teste.
 
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
@@ -1380,6 +1394,18 @@ python3 lab-app/client.py sample both --seconds 8
 **debugcc-alor Coding-BR is live.** [Boot and identity verified](docs/debugcc-alor-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **ipanetm Coding-BR is live.** [Boot and identity verified](docs/ipanetm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qcom_sdei Coding-BR is live.** [Boot and identity verified](docs/qcom-sdei-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**qrtr-smd Coding-BR is live.** [Boot and identity verified](docs/qrtr-smd-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**spcom Coding-BR is live.** [Boot and identity verified](docs/spcom-qualcomm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**rmnet_ctl Coding-BR is live.** [Boot and identity verified](docs/rmnet-ctl-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**coresight-tmc Coding-BR is live.** [Boot and identity verified](docs/coresight-tmc-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**cnss2 Coding-BR is live.** [Boot and identity verified](docs/cnss2-device-trial.md#english). A validação cobre a portadora e o carregamento. Suspensão, recuperação e tráfego prolongado permanecem sem teste.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

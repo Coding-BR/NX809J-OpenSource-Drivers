@@ -1,14 +1,15 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T10:05:32+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 246 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 56 |
-| ⚪ Não listado em /proc/modules / not listed | 3 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 252 |
+| 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 50 |
+| ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
 | Total | 305 |
@@ -92,7 +93,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | [cdsprm](../docs/cdsprm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cdsprm-device-trial.md) |
 | `cfg80211` | 🔵 Original · ativo / live | — |
 | [charger-ulog-glink](../docs/charger-ulog-glink-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/charger-ulog-glink-device-trial.md) |
-| `cnss2` | 🔵 Original · ativo / live | — |
+| [cnss2](../docs/cnss2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss2-device-trial.md) |
 | [cnss_nl](../drivers/cnss_nl/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_nl-device-trial.md) |
 | [cnss_plat_ipc_qmi_svc](../docs/cnss-plat-ipc-qmi-svc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_plat_ipc_qmi_svc-device-trial.md) |
 | [cnss_prealloc](../drivers/cnss_prealloc/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/cnss_prealloc-device-trial.md) |
@@ -107,7 +108,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | [coresight-stm](../docs/coresight-stm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-stm-device-trial.md) |
 | [coresight-tgu](../docs/coresight-tgu-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tgu-device-trial.md) |
 | [coresight-tmc-sec](../docs/coresight-tmc-sec-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-sec-device-trial.md) |
-| `coresight-tmc` | 🔵 Original · ativo / live | — |
+| [coresight-tmc](../docs/coresight-tmc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-device-trial.md) |
 | [coresight-tpda](../docs/coresight-tpda-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpda-device-trial.md) |
 | [coresight-tpdm](../docs/coresight-tpdm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpdm-device-trial.md) |
 | [coresight-trace-noc](../docs/coresight-trace-noc-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-trace-noc-device-trial.md) |
@@ -150,11 +151,11 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | [hvc_gunyah](../docs/hvc-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hvc-gunyah-device-trial.md) |
 | [hwmon](../docs/hwmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hwmon-device-trial.md) |
 | `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
-| `icnss2` | ⚪ Não listado / not listed | — |
+| [icnss2](../docs/icnss2-reconstruction.md) | 🟡 Coding-BR · instalado, não carregado / installed, not loaded | [Arquivo instalado, módulo não carregado / File installed, module not loaded](../docs/icnss2-device-trial.md) |
 | `ipam` | 🔵 Original · ativo / live | — |
 | [ipanetm](../docs/ipanetm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipanetm-device-trial.md) |
 | [ipclite](../docs/ipclite-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipclite-device-trial.md) |
-| `ipclite_test` | ⚪ Não listado / not listed | — |
+| [ipclite_test](../docs/ipclite-test-reconstruction.md) | 🟡 Coding-BR · instalado, não carregado / installed, not loaded | [Arquivo instalado, módulo não carregado / File installed, module not loaded](../docs/ipclite-test-device-trial.md) |
 | [leds-qcom-flash](../docs/leds-qcom-flash-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qcom-flash-device-trial.md) |
 | [leds-qcom-lpg](../docs/leds-qcom-lpg-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qcom-lpg-device-trial.md) |
 | [leds-qpnp-vibrator-ldo](../docs/leds-qpnp-vibrator-ldo-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qpnp-vibrator-ldo-device-trial.md) |
@@ -249,7 +250,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | `qcom_q6v5` | 🔵 Original · ativo / live | — |
 | [qcom_q6v5_pas](../docs/q6v5-pas-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6v5-pas-device-trial.md) |
 | [qcom_ramdump](../docs/qcom-ramdump-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-ramdump-device-trial.md) |
-| `qcom_sdei` | 🔵 Original · ativo / live | — |
+| [qcom_sdei](../docs/qcom-sdei-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-sdei-device-trial.md) |
 | [qcom_smd](../docs/qcom-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-smd-device-trial.md) |
 | [qcom_spss](../docs/qcom-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-spss-device-trial.md) |
 | [qcom_stats](../docs/qcom-stats-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-stats-device-trial.md) |
@@ -264,7 +265,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | [qrng_dlkm](../docs/qrng-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md) |
 | [qrtr-gunyah](../docs/qrtr-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-gunyah-device-trial.md) |
 | [qrtr-mhi](../docs/qrtr-mhi-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-mhi-device-trial.md) |
-| `qrtr-smd` | 🔵 Original · ativo / live | — |
+| [qrtr-smd](../docs/qrtr-smd-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-smd-device-trial.md) |
 | [qsee_ipc_irq_bridge](../docs/qsee-ipc-irq-bridge-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qsee-ipc-irq-bridge-device-trial.md) |
 | [qti-fixed-regulator](../docs/qti-fixed-regulator-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-fixed-regulator-device-trial.md) |
 | [qti-glink-adc](../docs/qti-glink-adc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-glink-adc-device-trial.md) |
@@ -291,7 +292,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | [repeater](../docs/repeater-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/repeater-device-trial.md) |
 | [rmnet_aps](../docs/rmnet-aps-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_aps-device-trial.md) |
 | [rmnet_core](../docs/rmnet-core-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet-core-device-trial.md) |
-| `rmnet_ctl` | 🔵 Original · ativo / live | — |
+| [rmnet_ctl](../docs/rmnet-ctl-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet-ctl-device-trial.md) |
 | [rmnet_mem](../docs/rmnet-mem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_mem-device-trial.md) |
 | [rmnet_offload](../docs/rmnet-offload-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_offload-device-trial.md) |
 | [rmnet_perf](../docs/rmnet-perf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rmnet_perf-device-trial.md) |
@@ -315,7 +316,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android
 | `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
 | [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
 | `soc_fan` | 🔵 Original · ativo / live | — |
-| `spcom` | 🔵 Original · ativo / live | — |
+| [spcom](../docs/spcom-qualcomm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spcom-qualcomm-device-trial.md) |
 | [spf_core_dlkm](../docs/spf-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spf_core_dlkm-device-trial.md) |
 | [spi-msm-geni](../docs/spi-msm-geni-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spi-msm-geni-device-trial.md) |
 | [spmi-pmic-arb-debug](../docs/spmi-pmic-arb-debug-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spmi-pmic-arb-debug-device-trial.md) |

@@ -161,7 +161,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom_pil_info` | 🟢 Boot e identidade / Boot and identity | [Linux](../references/nx809j-qcom-pil-info/SOURCE.md) · [Código](../drivers/qcom_pil_info/) | [Ensaio](qcom-pil-info-device-trial.md) · [Auditoria](qcom-pil-info-reconstruction.md) |
 | `coresight-dummy` | 🟢 Boot e identidade / Boot and identity | [Qualcomm](../references/nx809j-coresight-dummy/SOURCE.md) · [Código](../drivers/coresight-dummy/) | [Ensaio](coresight-dummy-device-trial.md) · [Auditoria](coresight-dummy-legacy-reconstruction.md) |
 | `smp2p_sleepstate` | 🟢 Boot e identidade / Boot and identity | [Qualcomm](../references/nx809j-smp2p-sleepstate/SOURCE.md) · [Código](../drivers/smp2p_sleepstate/) | [Ensaio](smp2p-sleepstate-device-trial.md) · [Auditoria](smp2p-sleepstate-reconstruction.md) |
-| `qrtr-smd` | 🟠 Offline, 6/6 funções, 23/23 CRCs, ABI pendente / ABI review | [Qualcomm](../references/nx809j-qrtr-smd/SOURCE.md) · [Código](../drivers/qrtr_smd/) | [Auditoria](qrtr-smd-reconstruction.md) |
+| `qrtr-smd` | 🟢 Boot e identidade / Boot and identity | [Qualcomm](../references/nx809j-qrtr-smd/SOURCE.md) · [Código](../drivers/qrtr_smd/) | [Ensaio](qrtr-smd-device-trial.md) · [Auditoria](qrtr-smd-reconstruction.md) |
 | `qcom_edac` | 🟢 Boot e identidade / Boot and identity | [OnePlus SM8850](../references/linux-qcom-edac/SOURCE.md) · [Código](../drivers/qcom_edac/) | [Ensaio](qcom-edac-device-trial.md) · [Auditoria](qcom-edac-reconstruction.md) |
 | `phy-generic` | 🟢 Boot e identidade / Boot and identity | [Linux v6.12.23](../references/linux-phy-generic/SOURCE.md) · [Código](../drivers/phy_generic/) | [Ensaio](phy-generic-device-trial.md) · [Auditoria](phy-generic-legacy-reconstruction.md) |
 | `ledtrig-pattern` | 🟢 Boot, identidade e registro / Boot, identity and registration | [Linux v6.12.23](../references/linux-ledtrig-pattern/SOURCE.md) · [Código](../drivers/ledtrig_pattern/) | [Ensaio](ledtrig-pattern-device-trial.md) · [Testes e limites](ledtrig-pattern-reconstruction.md) |
@@ -183,7 +183,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qti_btl` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qti-btl/SOURCE.md) · [Código / Code](../drivers/qti_btl/) | [Ensaio](qti-btl-device-trial.md) · [Auditoria](qti-btl-reconstruction.md) |
 | `cpuss_telemetry` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-cpuss-telemetry/SOURCE.md) · [Código / Code](../drivers/cpuss_telemetry/) | [Ensaio](cpuss-telemetry-device-trial.md) · [Auditoria](cpuss-telemetry-reconstruction.md) |
 | `qcom_lpm_monitor` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-lpm-monitor/SOURCE.md) · [Código / Code](../drivers/qcom_lpm_monitor/) | [Ensaio](qcom-lpm-monitor-device-trial.md) · [Auditoria](qcom-lpm-monitor-reconstruction.md) |
-| `qcom_sdei` | 🟠 Offline, 7/7 funções, 14/14 CRCs, 6 cenários simulados / firmware review | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Auditoria / Audit](qcom-sdei-reconstruction.md) |
+| `qcom_sdei` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-sdei/SOURCE.md) · [Código / Code](../drivers/qcom_sdei/) | [Ensaio](qcom-sdei-device-trial.md) · [Auditoria](qcom-sdei-reconstruction.md) |
 | `qti_ptd_share` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qti-ptd-share/SOURCE.md) · [Código / Code](../drivers/qti_ptd_share/) | [Ensaio](qti-ptd-share-device-trial.md) · [Auditoria](qti-ptd-share-reconstruction.md) |
 | `qti_power_telemetry` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qti-power-telemetry/SOURCE.md) · [Código / Code](../drivers/qti_power_telemetry/) | [Ensaio](qti-power-telemetry-device-trial.md) · [Auditoria](qti-power-telemetry-reconstruction.md) |
 | `qptf` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qptf/SOURCE.md) · [Código / Code](../drivers/qptf/) | [Ensaio](qptf-device-trial.md) · [Auditoria](qptf-reconstruction.md) |
@@ -263,7 +263,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 | `msm_hw_fence` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) | [Ensaio](msm-hw-fence-device-trial.md) · [Auditoria](msm-hw-fence-reconstruction.md) |
 
-| `rmnet_ctl` | 🟠 Offline, revisão de ABI / ABI review, 16/16 funções / functions, 27/27 CRCs, 6/6 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Auditoria / Audit](rmnet-ctl-reconstruction.md) |
+| `rmnet_ctl` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Ensaio](rmnet-ctl-device-trial.md) · [Auditoria](rmnet-ctl-reconstruction.md) |
 
 | `ipclite_test` | 🟡 Offline, layout normalizado / normalized, 24/24 funções / functions, 45/45 CRCs | [Fontes / Sources](../references/nx809j-ipclite-test/SOURCE.md) · [Código / Code](../drivers/ipclite-test/) | [Auditoria / Audit](ipclite-test-reconstruction.md) |
 
@@ -285,7 +285,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **HFI core.** `msm_hfi_core` coincidiu em 113/113 funções, 94/94 CRCs de importação e 10/10 de exportação. A adaptação de estado foi conferida pela desmontagem. Nada foi instalado. / The state adaptation was checked against disassembly. Nothing was installed. [Fontes / Sources](../references/nx809j-msm-hfi-core/SOURCE.md) · [Auditoria / Audit](msm-hfi-core-reconstruction.md).
 
-| `spcom` | 🟠 Offline, 31/31 funções / functions, 73/73 CRCs, revisão IPC / IPC review | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Auditoria / Audit](spcom-reconstruction.md) |
+| `spcom` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-spcom-qualcomm/SOURCE.md) · [Código / Code](../drivers/spcom-qualcomm/) | [Ensaio](spcom-qualcomm-device-trial.md) · [Auditoria](spcom-qualcomm-reconstruction.md) |
 
 | `hvc_gunyah` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-hvc-gunyah/SOURCE.md) · [Código / Code](../drivers/hvc-gunyah/) | [Ensaio](hvc-gunyah-device-trial.md) · [Auditoria](hvc-gunyah-reconstruction.md) |
 
