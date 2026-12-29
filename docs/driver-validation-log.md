@@ -422,3 +422,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **proxy-consumer, debug-regulator e qcom_llcc_pmu.** Comparações offline aprovadas. Sem instalação. [Relatório](boot-regulator-llcc-reconstruction.md).
 
 **Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais, sem instalação. [Relatório](vendor-source-crc-batch.md).
+
+**Segundo lote vendor_dlkm.** Seis candidatas coincidiram offline. [Relatório](vendor-source-crc-batch-2.md).

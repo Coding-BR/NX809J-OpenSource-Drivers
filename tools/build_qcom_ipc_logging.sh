@@ -24,12 +24,21 @@ PY
 cp "$ROOT/drivers/qcom_ipc_logging/Makefile" "$OUT/module/Makefile"
 
 STOCK="$VENDOR_BOOT/qcom_ipc_logging.ko"
+cp -a --reflink=auto "$KERNEL_OUT" "$OUT/kernel-out"
+mkdir "$OUT/minidump-probe"
+cp "$ROOT/tools/probes/minidump_type_probe.c" "$OUT/minidump-probe/"
+printf 'obj-m += minidump_type_probe.o\nccflags-y += -I$(src)/../module/include -DCONFIG_QCOM_MINIDUMP=1\n' > "$OUT/minidump-probe/Makefile"
+make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
+ KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= \
+ M="$OUT/minidump-probe" minidump_type_probe.o > "$OUT/minidump-probe/build.log" 2>&1
+printf 'msm_minidump_add_region\nmsm_minidump_enabled\n' | \
+ "$OUT/kernel-out/scripts/gendwarfksyms/gendwarfksyms" -s "$OUT/minidump-probe/minidump_type_probe.o" > "$OUT/minidump-type-versions.txt"
 python3 "$ROOT/tools/prepare_ipc_logging_symvers.py" --vendor-boot "$VENDOR_BOOT" --boot-manifest "$BOOT_MANIFEST" \
+ --minidump-type-versions "$OUT/minidump-type-versions.txt" \
  --source-report "$ROOT/validation/kernel-provider-batch-abis.json" \
  --source-report "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
  --source-report "$ROOT/validation/ipc-kernel-provider-abis.json" \
  --symvers "$OUT/providers.symvers" --output "$OUT/providers.json"
-cp -a --reflink=auto "$KERNEL_OUT" "$OUT/kernel-out"
 make -C "$KERNEL_SOURCE" O="$OUT/kernel-out" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
  KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= M="$OUT/module" \
  KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo" KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" \

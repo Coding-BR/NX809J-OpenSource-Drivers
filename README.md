@@ -1658,3 +1658,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **2026-12-29 · proxy-consumer, debug-regulator, qcom_llcc_pmu.** 10/10, 31/31 e 15/15 funções coincidem offline. Sem instalação. [Relatório / Report](docs/boot-regulator-llcc-reconstruction.md). O [índice de progresso](docs/offline-progress-index.md) separa evidência offline e histórico do aparelho.
 
 **2026-12-29 · Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais de funções, seções e CRCs gerados de fontes do kernel. Nada foi instalado. / 14 offline matches, uninstalled. [Resultados e fontes / Results and sources](docs/vendor-source-crc-batch.md).
+
+**Segundo lote vendor_dlkm.** Mais seis candidatas coincidiram nas comparações offline. Nada foi instalado. / Six additional offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-2.md).

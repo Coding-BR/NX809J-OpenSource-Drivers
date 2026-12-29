@@ -6,7 +6,7 @@
 
 O código usa [ipc_logging.c da OnePlus SM8850](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2) e o objeto de depuração e cabeçalhos da [árvore LineageOS SM8850](https://github.com/LineageOS/android_kernel_qcom_sm8850/tree/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4). O código OnePlus preserva a conversão de endereço observada no original. A configuração de 16 buffers de minidump foi inferida da comparação de limite em `register_minidump` e do código público.
 
-Dos 49 CRCs importados, 47 foram reproduzidos de objetos compilados de fontes e dois foram conferidos no módulo original `minidump`. O [registro por símbolo](../validation/qcom-ipc-logging-import-providers.json) identifica a origem. O [relatório de funções](../validation/qcom-ipc-logging-functions.json) e as [seções](../validation/qcom-ipc-logging-runtime.json) preservam a comparação.
+Dos 49 CRCs importados, 47 foram reproduzidos de objetos compilados do kernel. Os outros dois coincidem tanto com os exports originais de `minidump` quanto com uma sondagem de tipos compilada a partir do cabeçalho LineageOS. A sondagem usa corpos vazios apenas para gerar informações de tipo e nunca é ligada como provedor. A implementação completa de minidump permanece sem validação. O [registro por símbolo](../validation/qcom-ipc-logging-import-providers.json) identifica a origem. O [relatório de funções](../validation/qcom-ipc-logging-functions.json) e as [seções](../validation/qcom-ipc-logging-runtime.json) preservam a comparação.
 
 A candidata está sem assinatura. O BTF foi omitido por falta de `vmlinux`. A aceitação pelo kernel, o comportamento em execução e a integração com o hardware permanecem sem teste. Nenhum módulo foi instalado ou carregado no aparelho.
 
@@ -16,7 +16,7 @@ A candidata está sem assinatura. O BTF foi omitido por falta de `vmlinux`. A ac
 
 The source combines [OnePlus SM8850 ipc_logging.c](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2) with the debug object and headers from the [LineageOS SM8850 tree](https://github.com/LineageOS/android_kernel_qcom_sm8850/tree/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4). The OnePlus code preserves the address conversion observed in stock. The 16-buffer minidump setting was inferred from the limit comparison in `register_minidump` and the public source.
 
-Of the 49 import CRCs, 47 were reproduced from source-built objects and two were checked in the original `minidump` module. The [per-symbol record](../validation/qcom-ipc-logging-import-providers.json) identifies their origins. The [function report](../validation/qcom-ipc-logging-functions.json) and [sections](../validation/qcom-ipc-logging-runtime.json) preserve the comparison.
+Of the 49 import CRCs, 47 were reproduced from source-built kernel objects. The other two match both the original `minidump` exports and a compiled type probe using the LineageOS header. The probe uses placeholder bodies solely to emit type information and is never linked as a provider. The full minidump implementation remains unverified. The [per-symbol record](../validation/qcom-ipc-logging-import-providers.json) identifies their origins. The [function report](../validation/qcom-ipc-logging-functions.json) and [sections](../validation/qcom-ipc-logging-runtime.json) preserve the comparison.
 
 The candidate is unsigned. BTF was omitted because `vmlinux` was unavailable. Kernel acceptance, runtime behavior and hardware integration remain untested. No module was installed or loaded on the device.
 
@@ -36,3 +36,5 @@ bash tools/build_qcom_ipc_logging.sh
 ~~~
 
 O script usa os relatórios de CRC versionados para preparar a ligação. / The script uses the versioned CRC reports for linking.
+
+[Sondagem de tipos / Type probe](../tools/probes/minidump_type_probe.c) · [CRCs gerados / Generated CRCs](../validation/qcom-ipc-logging-minidump-type-versions.txt).

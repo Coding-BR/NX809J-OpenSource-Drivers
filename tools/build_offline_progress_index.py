@@ -20,7 +20,7 @@ def classify(report):
         counts = report.get("provider_counts", {})
         if counts and set(counts) == {"source_built_kernel"}:
             return "offline_match_source_crc"
-        if counts and set(counts) <= {"source_built_kernel", "stock_provider", "source_probe_and_stock_provider"}:
+        if counts and set(counts) <= {"source_built_kernel", "stock_provider", "source_probe_and_stock_provider", "source_type_probe_and_stock_provider"}:
             return "offline_match_with_stock_provider"
         return "partial_report"
     if (report.get("object_normalized_match") is True

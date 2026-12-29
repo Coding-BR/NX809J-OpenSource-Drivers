@@ -12,6 +12,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--vendor-boot", type=Path, required=True)
     p.add_argument("--boot-manifest", type=Path, required=True)
+    p.add_argument("--minidump-type-versions", type=Path, required=True)
     p.add_argument("--source-report", type=Path, action="append", required=True)
     p.add_argument("--symvers", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
@@ -30,6 +31,17 @@ def main():
         raise SystemExit("Unexpected stock dependencies: " + deps)
     imports = read_versions(stock, "--show-modversions")
     minidump = read_versions(a.vendor_boot / "minidump.ko", "--show-exports")
+    probe = {}
+    for line in a.minidump_type_versions.read_text().splitlines():
+        tag, symbol, value = line.split()
+        if tag != "#SYMVER":
+            raise SystemExit("Unexpected type probe output: " + line)
+        probe[symbol] = f"0x{int(value, 16):08x}"
+    if set(probe) != {"msm_minidump_add_region", "msm_minidump_enabled"}:
+        raise SystemExit("Incomplete minidump type probe")
+    for symbol, crc in probe.items():
+        if minidump.get(symbol) != crc:
+            raise SystemExit("Minidump type probe mismatch: " + symbol)
     sources = {}
     for path in a.source_report:
         for symbol, item in json.loads(path.read_text())["symbols"].items():
@@ -41,7 +53,10 @@ def main():
         if symbol in minidump:
             if minidump[symbol] != crc:
                 raise SystemExit("Minidump CRC mismatch: " + symbol)
-            owner, source, state = "minidump", "minidump", "stock_provider"
+            if symbol not in probe:
+                raise SystemExit("Missing minidump type probe: " + symbol)
+            owner, source, state = ("minidump", "LineageOS minidump.h type probe",
+                                    "source_type_probe_and_stock_provider")
         elif symbol in sources:
             item = sources[symbol]
             if item["compiled_crc"] != crc:
@@ -56,7 +71,7 @@ def main():
               "stock_sha256": entries["qcom_ipc_logging.ko"]["sha256"],
               "minidump_sha256": entries["minidump.ko"]["sha256"],
               "counts": {state: sum(r["state"] == state for r in records.values())
-                         for state in ("source_built_kernel", "stock_provider")},
+                         for state in ("source_built_kernel", "source_type_probe_and_stock_provider")},
               "imports": records}
     a.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report["counts"], sort_keys=True))
