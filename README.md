@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**zlog_common · parcial / partial.** [31 CRCs do kernel e um do provedor gerados de fonte](docs/zlog-common-source-abi.md). As cinco exportações ainda divergem. Sem instalação. / All five export CRCs differ. No installation.
+
 **Sensor sensitivity · parcial / partial.** [19 CRCs originais gerados do kernel e 560 cenários de callbacks sem diferenças observadas](docs/zte-sensor-sensitivity-source-abi.md). O layout e o ciclo de vida ainda exigem revisão. Sem instalação. / Layout and lifecycle still need review. No installation.
 
 **Watchdog Qualcomm · parcial / partial.** [qcom_soc_wdt e núcleo candidato](docs/qcom-soc-wdt-reconstruction.md) coincidem em 9/9 funções do módulo SoC; o núcleo passou emulação de bite e pet, com layout ainda divergente. / SoC matches 9/9 using candidate core CRCs. Sem instalação.

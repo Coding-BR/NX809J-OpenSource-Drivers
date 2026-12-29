@@ -508,3 +508,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zlog_exception · parcial / partial.** [28 CRCs originais e um de limpeza gerados do kernel](zlog-exception-source-abi.md). A exportação coincide. 4/11 funções coincidem em bytes. Runtime divergente, testes locais sanitizados passaram. Sem instalação. / Runtime differs. Sanitized host tests passed. No installation.
 
 **zte_sensor_sensitivity · parcial / partial.** [19 CRCs originais e o CRC de limpeza foram gerados do kernel](zte-sensor-sensitivity-source-abi.md). 560 cenários emulados dos callbacks sem diferenças observadas. Apenas 1/21 funções coincide em bytes; runtime divergente. Sem instalação. / Runtime differs. No installation.
+
+**zlog_common · parcial / partial.** [31 CRCs do kernel e um do provedor gerados de fonte](zlog-common-source-abi.md). As cinco exportações geradas divergem. 31 cenários de ciclo de vida emulados, com oito diferenças intencionais documentadas. Sem instalação. / All five generated export CRCs differ. No installation.

@@ -28,6 +28,7 @@ def main():
     for name in ("kernel-source", "kernel-out", "stock", "test-python", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--module", required=True)
+    parser.add_argument("--provider-stock", type=Path)
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_]+", a.module):
         raise SystemExit("Invalid module name")
@@ -45,8 +46,23 @@ def main():
         if sha(ROOT / entry["path"]) != entry["sha256"]:
             raise SystemExit("Candidate source hash mismatch: " + entry["path"])
     out.mkdir()
-    build = out / "kernel-out"
-    shutil.copytree(a.kernel_out, build, symlinks=True)
+    provider_exports = {}
+    provider_name = config.get("source_provider")
+    if provider_name:
+        if provider_name != "zlog_exception" or a.provider_stock is None:
+            raise SystemExit("A supported source provider and its stock module are required")
+        provider = out / "provider-zlog-exception"
+        command = [str(a.test_python), str(ROOT / "tools/build_zlog_exception_source_abi.py"),
+                   "--kernel-source", str(kernel), "--kernel-out", str(a.kernel_out.resolve()),
+                   "--stock", str(a.provider_stock.resolve()), "--test-python", str(a.test_python),
+                   "--output", str(provider)]
+        with (out / "provider-build.log").open("w") as stream:
+            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        build = provider / "kernel-out"
+        provider_exports = versions(provider / "module/zlog_exception.ko", "--show-exports")
+    else:
+        build = out / "kernel-out"
+        shutil.copytree(a.kernel_out, build, symlinks=True)
     make = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
             "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
             "CONFIG_DEBUG_INFO_BTF=", "CONFIG_DEBUG_INFO_BTF_MODULES="]
@@ -69,11 +85,16 @@ def main():
             if name in imports and imports[name] != crc:
                 raise SystemExit("Stock CRC mismatch: " + name)
             found[name] = {"crc": crc, "source": entry["kernel_path"]}
-    if set(found) != set(imports) | set(config["extra_imports"]):
+    provider_imports = config.get("provider_imports", {})
+    for name, crc in provider_imports.items():
+        if provider_exports.get(name) != crc or imports.get(name) != crc:
+            raise SystemExit("Source provider CRC mismatch: " + name)
+    if set(found) != (set(imports) - set(provider_imports)) | set(config["extra_imports"]):
         raise SystemExit("Kernel import coverage mismatch")
     symvers = out / "providers.symvers"
-    symvers.write_text("".join(f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n"
-                               for n, v in sorted(found.items())))
+    lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
+    lines += [f"{c}\t{n}\t{provider_name}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
+    symvers.write_text("".join(lines))
     module = out / "module"
     module.mkdir()
     for entry in sources:
@@ -88,8 +109,10 @@ def main():
     actual = versions(candidate, "--show-modversions")
     if actual != {**imports, **{n: found[n]["crc"] for n in config["extra_imports"]}}:
         raise SystemExit("Unexpected candidate import set")
-    exports_match = versions(candidate, "--show-exports") == versions(a.stock, "--show-exports")
-    if not exports_match:
+    actual_exports = versions(candidate, "--show-exports")
+    stock_exports = versions(a.stock, "--show-exports")
+    exports_match = actual_exports == stock_exports
+    if not exports_match and not config.get("allow_export_mismatch"):
         raise SystemExit("Export CRC mismatch")
     for label, script, extra in (
         ("functions", "compare_ledtrig_functions.py", []),
@@ -103,11 +126,18 @@ def main():
     matches = sum(bool(v["stock"] and v["candidate"] and v["direct_external_branches_match"]
                        and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]) for v in functions.values())
     report = {"stock_sha256": sha(a.stock), "candidate_sha256": sha(candidate),
-              "kernel_source_imports": len(imports), "additional_imports": config["extra_imports"],
+              "kernel_source_imports": len(imports) - len(provider_imports), "additional_imports": config["extra_imports"],
               "export_versions_match": exports_match, "matching_raw_functions": matches,
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
+    if provider_name:
+        report["source_provider"] = provider_name
+        report["source_provider_imports"] = provider_imports
+    if config.get("allow_export_mismatch"):
+        report["stock_exports"] = stock_exports
+        report["generated_exports"] = actual_exports
+        report["matching_export_count"] = sum(actual_exports.get(n) == c for n, c in stock_exports.items())
     if config.get("emulation_tool"):
         subprocess.run([str(a.test_python), str(ROOT / "tools" / config["emulation_tool"]),
                         "--stock", str(a.stock), "--candidate", str(candidate),
@@ -116,6 +146,22 @@ def main():
         emulation = json.loads((out / "emulation.json").read_text())
         report["emulation_cases"] = emulation["cases"]
         report["emulation_differences"] = len(emulation["differences"])
+    if config.get("lifecycle_tool"):
+        with (out / "lifecycle.json").open("w") as stream:
+            subprocess.run([str(a.test_python), str(ROOT / "tools" / config["lifecycle_tool"]),
+                            "--stock", str(a.stock), "--candidate", str(candidate)],
+                           stdout=stream, check=True)
+        lifecycle = json.loads((out / "lifecycle.json").read_text())
+        report["lifecycle_cases"] = lifecycle["cases_checked"]
+        report["lifecycle_intentional_differences"] = sum(
+            "intentional_difference" in item for item in lifecycle["results"])
+    if config.get("zlog_consumer_audit"):
+        with (out / "audit.json").open("w") as stream:
+            subprocess.run([str(a.test_python), str(ROOT / "tools/audit_zlog_consumers.py"),
+                            "--directory", str(a.stock.resolve().parent), "--stock", str(a.stock),
+                            "--candidate", str(candidate), "--objdump", "llvm-objdump"],
+                           stdout=stream, check=True)
+        report["consumer_kcfi_audit_passed"] = True
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))
 

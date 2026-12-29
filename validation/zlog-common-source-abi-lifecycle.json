@@ -1,0 +1,168 @@
+{
+  "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+  "candidate_sha256": "f8909b9839e3915f98b92e1fbd474674b1acb155d6b5851e61b829065aa79d26",
+  "cases_checked": 31,
+  "results": [
+    {
+      "function": "zlog_client_notify",
+      "case": "active",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_notify",
+      "case": "not_initialized",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_notify",
+      "case": "null_client",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_notify",
+      "case": "released_client",
+      "intentional_difference": "candidate ignores released client"
+    },
+    {
+      "function": "zlog_reset_client",
+      "case": "active",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_reset_client",
+      "case": "not_initialized",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_reset_client",
+      "case": "null_client",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_reset_client",
+      "case": "released_client",
+      "intentional_difference": "candidate ignores released client"
+    },
+    {
+      "function": "zlog_reset_client",
+      "case": "missing_buffer",
+      "intentional_difference": "stock invalid pointer; candidate handles safely"
+    },
+    {
+      "function": "zlog_unregister_client",
+      "case": "active",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_unregister_client",
+      "case": "not_initialized",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_unregister_client",
+      "case": "null_client",
+      "intentional_difference": "stock null dereference; candidate returns"
+    },
+    {
+      "function": "zlog_unregister_client",
+      "case": "released_client",
+      "intentional_difference": "candidate ignores released client"
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "active",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "not_initialized",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "null_client",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "released_client",
+      "intentional_difference": "candidate ignores released client"
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "empty",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "near_capacity",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "at_capacity",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "long_format",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "format_error",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_client_record",
+      "case": "missing_buffer",
+      "intentional_difference": "stock invalid pointer; candidate handles safely"
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "new",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "duplicate",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "full",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "allocation_failure",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "optional_names",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "optional_duplicate",
+      "intentional_difference": "stock invalid pointer; candidate handles safely"
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "not_initialized",
+      "equal_after_documented_normalization": true
+    },
+    {
+      "function": "zlog_register_client",
+      "case": "null_descriptor",
+      "equal_after_documented_normalization": true
+    }
+  ],
+  "limitations": [
+    "Kernel helpers and memory are modeled",
+    "Only selected lifecycle paths; no real scheduling or hardware",
+    "Formatting models literal strings only; PAC is skipped and SP_EL0 is modeled",
+    "Unregister intentionally clears the freed pointer"
+  ]
+}
