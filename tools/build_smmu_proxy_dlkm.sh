@@ -21,8 +21,15 @@ for symbol in gh_msgq_send gh_msgq_recv gh_msgq_register gh_msgq_unregister; do
  inferred+=(--inferred "$symbol=gh_msgq")
 done
 inferred+=(--inferred qti_smmu_proxy_register_callbacks=qcom_dma_heaps)
+source_args=()
+if [[ -n "${SOURCE_VERIFIED:-}" ]]; then
+ source_args+=(--source-verified "$SOURCE_VERIFIED")
+fi
+if [[ -n "${GENERIC_SOURCE_VERIFIED:-}" ]]; then
+ source_args+=(--source-verified "$GENERIC_SOURCE_VERIFIED")
+fi
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" \
- --exclude "$STOCK" --provider "smcinvoke_dlkm=$SMCINVOKE_PROVIDER" "${inferred[@]}"
+ --exclude "$STOCK" --provider "smcinvoke_dlkm=$SMCINVOKE_PROVIDER" "${inferred[@]}" "${source_args[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
  KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/securemsm-kernel -DCONFIG_QTI_SMMU_PROXY=1 -DCONFIG_QCOM_MEM_BUF=1 -DCONFIG_GH_MSGQ=1" \

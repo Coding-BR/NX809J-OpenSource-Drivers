@@ -25,7 +25,7 @@ p.add_argument("--inferred", action="append", default=[], metavar="SYMBOL=NAME",
                help="Ownership inferred from original dependency metadata; review separately")
 p.add_argument("--observed-logging-evidence", type=Path,
                help="Read-only NX809J ownership evidence for logging symbols")
-p.add_argument("--source-verified", type=Path,
+p.add_argument("--source-verified", type=Path, action="append", default=[],
                help="Source-built kernel provider comparison report")
 a = p.parse_args()
 excluded = exports(a.exclude)
@@ -61,14 +61,18 @@ if a.observed_logging_evidence:
         owners[symbol] = (record["provider"], None)
 seen = set()
 source_versions = {}
-if a.source_verified:
-    report = json.loads(a.source_verified.read_text())
+for report_path in a.source_verified:
+    report = json.loads(report_path.read_text())
     target_imports = read_versions(a.exclude, "--show-modversions")
+    matched = 0
     for symbol, item in report["symbols"].items():
         if symbol in target_imports and item["compiled_crc"] == target_imports[symbol]:
+            if symbol in source_versions and source_versions[symbol] != item["compiled_crc"]:
+                raise ValueError("Conflicting source-built versions for " + symbol)
             source_versions[symbol] = item["compiled_crc"]
-    if not source_versions:
-        raise ValueError("No matching source-built versions for target")
+            matched += 1
+    if not matched:
+        raise ValueError("No matching source-built versions for target: " + str(report_path))
 source_seen = set()
 output = []
 for line in a.input.read_text().splitlines():

@@ -1469,7 +1469,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **TZ log offline / Log TZ.** `tz_log_dlkm`: 19/19 funções / functions, 51/51 CRCs. O provedor SCM segue em revisão / SCM provider review remains open. [Auditoria / Audit](docs/tz-log-dlkm-reconstruction.md).
 
-**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs. Provedores pendentes / Provider review pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
+**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs de importação coincidentes / matching import CRCs. Provedores / Providers: 28 do kernel compilado / compiled kernel, 1 original, 9 pendentes / pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
 
 **Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
 
