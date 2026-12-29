@@ -1,0 +1,48 @@
+{
+  "module": "iommu-logger",
+  "sources": [
+    {
+      "kernel_path": "drivers/iommu/iommu-logger.c",
+      "sha256": "c08f7c1b6a18b7720985582b5c683d29b691ba9941aae85c484a7daa3114d067",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/iommu/iommu-logger.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/iommu-logger/drivers/iommu/iommu-logger.c"
+    },
+    {
+      "kernel_path": "drivers/iommu/iommu-logger.h",
+      "sha256": "f4d39a4cf6418f4017688d3991f08915776584219dc3dfc4f26bf73f73ceb8fe",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/iommu/iommu-logger.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/iommu-logger/drivers/iommu/iommu-logger.h"
+    },
+    {
+      "kernel_path": "include/linux/qcom-io-pgtable.h",
+      "sha256": "6b357110a4c15f93169bb8ce805abe46ef9079ce5d96b9786ab71b17a7fbd044",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom-io-pgtable.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/iommu-logger/include/linux/qcom-io-pgtable.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/kasprintf.c",
+      "sha256": "6706bce50db2579ee692b1eb4e332636291febf983952b4251bbf26f2ba70b1d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/kasprintf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kasprintf"
+      ]
+    },
+    {
+      "kernel_path": "drivers/iommu/iommu.c",
+      "sha256": "5e8b27cd8c03b1bc1393c888bbe2e4f36a48269897fc443b73b765a99565d4ad",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/iommu/iommu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "iommu_group_get",
+        "iommu_group_put"
+      ]
+    }
+  ],
+  "makefile": "drivers/iommu-logger/Makefile"
+}

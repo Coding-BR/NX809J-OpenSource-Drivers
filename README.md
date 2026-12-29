@@ -1666,3 +1666,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Fontes alternativas SM8850.** Seis candidatas passaram na comparação offline. Nenhuma foi instalada. / Six offline matches, uninstalled. [Resultados / Results](docs/oneplus-source-crc-batch.md).
 
 **ifas_inner.** A comparação offline passou para as duas funções e seis exportações. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/ifas-inner-reconstruction.md).
+
+**iommu-logger e gh_dbl.** As opções de compilação foram identificadas e as comparações offline passaram. Sem instalação. / Build options identified and offline comparisons passed. [Relatório / Report](docs/iommu-gunyah-config-reconstruction.md).

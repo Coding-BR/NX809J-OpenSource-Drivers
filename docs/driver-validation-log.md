@@ -430,3 +430,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Fontes alternativas SM8850.** Seis candidatas passaram nas comparações offline com CRCs importados gerados do kernel. A seleção do provedor ARM64 de `ioremap_prot` foi verificada. Sem instalação. [Resultados e fontes / Results and sources](oneplus-source-crc-batch.md).
 
 **ifas_inner.** 2/2 funções, 1/1 CRC de importação e 6/6 de exportação coincidem offline. Sem instalação. [Relatório / Report](ifas-inner-reconstruction.md).
+
+**iommu-logger e gh_dbl.** Passaram 2/2 e 15/15 funções e os CRCs de importação e exportação. As opções de configuração estão registradas. Sem instalação. [Relatório / Report](iommu-gunyah-config-reconstruction.md).
