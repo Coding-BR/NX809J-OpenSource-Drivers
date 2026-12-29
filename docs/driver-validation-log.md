@@ -486,3 +486,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Depuração de clocks.** clk-dummy e debugcc-canoe coincidiram offline com dependência parcial de clk-qcom. A função map_debug_bases veio da fonte NX769J. [Resultados e fontes / Results and sources](clock-debug-source-recovery.md). Sem instalação.
 
 **Qualcomm DCVS.** 69/69 funções, 68/68 CRCs de importação e 27/27 de exportação coincidem offline. [Fontes e resultados / Sources and results](qcom-dcvs-source-recovery.md). Sem instalação.
+
+**Wi-Fi · investigação de código / Code investigation.** Um experimento isolado explicou 510 correspondências adicionais pela diferença de 32 bytes na estrutura de link. Outro identificou a mudança de posição do contexto de canal ligada a uma correção de corrupção de memória. As variantes diagnósticas não devem ser instaladas. [Análise e limites](mac80211-code-investigation.md) · [Resultados por nome](../validation/mac80211-layout-investigation.json). / No module was installed.
