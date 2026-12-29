@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "IPC logging type probe reproduces stock CRCs. Provider ownership remains inferred from stock dependencies. IPA provider was verified directly.",
-  "candidate_build_id": "cdb60b893dbea6b38d4f664fe25bce1bcf42ee40",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "113ddd2745873723bdf34a404937a7692c20de53",
   "candidate_depends": "qcom_ipc_logging,ipam",
   "candidate_functions": 16,
-  "candidate_payload_sha256": "5bb7432e1662b2457bfa6805167eb466637b03cc42daca41e6bfb54c1317f2b9",
-  "candidate_signed_sha256": "16c1b1096d2cb1cf7a091f22cbde306ec1b407586b083e10a0b12e3db9cf7829",
+  "candidate_payload_sha256": "806e54393863af988a5eea6af11e413e2ace9c6f6c6c92cc591c27aa0b3edbf5",
+  "candidate_signed_sha256": "8dfa880365be8e72598f1f2b5e9be85db13eef56b1d4340702b45c4c02e05d59",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -36,7 +37,7 @@
     "skb_put": "0x7624f2c2",
     "synchronize_rcu": "0xd272d446"
   },
-  "certificate_sha256": "75ca87a77932485a89e958f9288079f0cc08cc8952f36f979da2093ec2302e5f",
+  "certificate_sha256": "6eb8a53d853eb84f5c0933b9b8b5e20afc0dc68c1d5044af95f3c71109d03bcf",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -69,8 +70,16 @@
     "rmnet_ctl_unregister_client"
   ],
   "object_normalized_match": false,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "rmnet-ctl-unstripped-candidate.json",
+    "original_signed_sha256": "711a78323476a9d7952b8fca7af286edad96b257533ad5886126b2a2c54fb449",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "IPC logging type probe reproduces stock CRCs. Provider ownership remains inferred from stock dependencies. IPA provider was verified directly.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_LAYOUT_MATCH",
   "stock_build_id": "7469288272a045aef01c66549422522cbff7d9bf",
   "stock_depends": "ipam,qcom_ipc_logging",
   "stock_functions": 16,

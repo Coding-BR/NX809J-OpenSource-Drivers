@@ -263,7 +263,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 | `msm_hw_fence` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-msm-hw-fence/SOURCE.md) · [Código / Code](../drivers/msm-hw-fence/) | [Ensaio](msm-hw-fence-device-trial.md) · [Auditoria](msm-hw-fence-reconstruction.md) |
 
-| `rmnet_ctl` | 🟠 Offline, revisão de ABI / ABI review, 16/16 funções / functions, 27/27 CRCs, 6/6 exportações / exports | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Auditoria / Audit](rmnet-ctl-reconstruction.md) |
+| `rmnet_ctl` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-rmnet-ctl/SOURCE.md) · [Código / Code](../drivers/rmnet-ctl/) | [Ensaio](rmnet-ctl-device-trial.md) · [Auditoria](rmnet-ctl-reconstruction.md) |
 
 | `ipclite_test` | 🟡 Offline, layout normalizado / normalized, 24/24 funções / functions, 45/45 CRCs | [Fontes / Sources](../references/nx809j-ipclite-test/SOURCE.md) · [Código / Code](../drivers/ipclite-test/) | [Auditoria / Audit](ipclite-test-reconstruction.md) |
 
