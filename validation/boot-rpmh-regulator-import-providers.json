@@ -1,0 +1,229 @@
+{
+  "counts": {
+    "source_built_kernel": 27,
+    "source_built_module_export": 11
+  },
+  "imports": {
+    "__kmalloc_noprof": {
+      "crc": "0x27865ec7",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__mutex_init": {
+      "crc": "0x81d49dc6",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "cmd_db_read_addr": {
+      "crc": "0x4d64b501",
+      "provider": "cmd-db",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/cmd-db.json",
+      "state": "source_built_module_export"
+    },
+    "cmd_db_read_aux_data": {
+      "crc": "0x820cc539",
+      "provider": "cmd-db",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/cmd-db.json",
+      "state": "source_built_module_export"
+    },
+    "cmd_db_read_slave_id": {
+      "crc": "0x8c5083e1",
+      "provider": "cmd-db",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/cmd-db.json",
+      "state": "source_built_module_export"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "provider": "debug-regulator",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug-regulator.json",
+      "state": "source_built_module_export"
+    },
+    "devm_regulator_proxy_consumer_register": {
+      "crc": "0x01820f36",
+      "provider": "proxy-consumer",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/proxy-consumer.json",
+      "state": "source_built_module_export"
+    },
+    "devm_regulator_register": {
+      "crc": "0x3d34a210",
+      "source": "drivers/regulator/devres.c",
+      "state": "source_built_kernel"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "source": "arch/arm64/lib/memcpy.S",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_next_available_child": {
+      "crc": "0xf2308994",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_regulator_init_data": {
+      "crc": "0xe56d3b9b",
+      "source": "drivers/regulator/of_regulator.c",
+      "state": "source_built_kernel"
+    },
+    "of_match_node": {
+      "crc": "0xfafe4b12",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_platform_populate": {
+      "crc": "0xf44b6715",
+      "source": "drivers/of/platform.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_string": {
+      "crc": "0xfc9f25c0",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "rdev_get_drvdata": {
+      "crc": "0x337abd2f",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    },
+    "regulator_list_voltage_linear": {
+      "crc": "0xc48872ff",
+      "source": "drivers/regulator/helpers.c",
+      "state": "source_built_kernel"
+    },
+    "regulator_proxy_consumer_sync_state": {
+      "crc": "0x60a81c31",
+      "provider": "proxy-consumer",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/proxy-consumer.json",
+      "state": "source_built_module_export"
+    },
+    "rpmh_write": {
+      "crc": "0x226c0915",
+      "provider": "qcom_rpmh",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/qcom_rpmh.json",
+      "state": "source_built_module_export"
+    },
+    "rpmh_write_async": {
+      "crc": "0x226c0915",
+      "provider": "qcom_rpmh",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/qcom_rpmh.json",
+      "state": "source_built_module_export"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "strcmp": {
+      "crc": "0xf5df0401",
+      "source": "arch/arm64/lib/strcmp.S",
+      "state": "source_built_kernel"
+    },
+    "strlen": {
+      "crc": "0x90d19584",
+      "source": "arch/arm64/lib/strlen.S",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "cmd-db": "offline_candidate",
+    "debug-regulator": "offline_candidate",
+    "proxy-consumer": "offline_candidate",
+    "qcom_ipc_logging": "offline_candidate",
+    "qcom_rpmh": "offline_match_source_crc"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "f9ee14ed0c364e979bb9d66b588b6de2a0f024dc1e449b69380aaaff4ce21d87"
+}

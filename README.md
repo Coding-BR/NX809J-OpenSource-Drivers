@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**RPMh regulator.** [Candidato comparado offline](docs/rpmh-regulator-source-recovery.md), sem instalação. / Offline candidate, uninstalled.
+
 **DCVS fast path.** [Candidato comparado offline](docs/dcvs-fp-source-recovery.md), sem instalação. / Offline candidate, uninstalled.
 
 **Pinctrl Qualcomm / Qualcomm pinctrl.** [Quatro módulos comparados offline](docs/pinctrl-msm-source-recovery.md), sem instalação. / Four modules compared offline, uninstalled.
