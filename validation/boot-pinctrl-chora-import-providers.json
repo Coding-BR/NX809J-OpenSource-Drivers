@@ -1,0 +1,47 @@
+{
+  "counts": {
+    "source_built_kernel": 4,
+    "source_built_module_export": 2
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "msm_pinctrl_probe": {
+      "crc": "0xde6cd623",
+      "provider": "pinctrl-msm",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/pinctrl-msm.json",
+      "state": "source_built_module_export"
+    },
+    "msm_pinctrl_remove": {
+      "crc": "0xf6106ed5",
+      "provider": "pinctrl-msm",
+      "provider_implementation_state": "offline_match_source_crc",
+      "source": "references/nx809j-boot-candidates/pinctrl-msm.json",
+      "state": "source_built_module_export"
+    },
+    "of_device_get_match_data": {
+      "crc": "0xbe4e2011",
+      "source": "drivers/of/device.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "pinctrl-msm": "offline_match_source_crc"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "f6dd337138e656294841e42632b2d73be61c3be1757a75c9302027c47d00baab"
+}

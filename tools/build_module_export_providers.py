@@ -88,7 +88,16 @@ def main():
                "KBUILD_SYMTYPES=1", "CONFIG_DEBUG_INFO_BTF=",
                "CONFIG_DEBUG_INFO_BTF_MODULES=", "M=" + str(dest),
                "KCFLAGS=-fmacro-prefix-map=" + str(dest) + "=../soc-repo",
-               "KBUILD_MODPOST_WARN=1", "-j4", "modpost"]
+               "KBUILD_MODPOST_WARN=1", "-j4",
+               "modules" if m.get("layout_comparison") else "modpost"]
+        if m.get("layout_comparison"):
+            # This link is used for static layout comparison only. The provider's
+            # imports are verified independently by its boot-candidate build.
+            diagnostic = dest / "diagnostic-imports.symvers"
+            diagnostic.write_text("".join(
+                f"{crc}\t{symbol}\tvmlinux\tEXPORT_SYMBOL\t\n"
+                for symbol, crc in read_versions(stock, "--show-modversions").items()))
+            cmd.insert(-1, "KBUILD_EXTRA_SYMBOLS=" + str(diagnostic))
         with (dest / "build.log").open("w") as log:
             subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, check=True)
         expected = read_versions(stock, "--show-exports")
@@ -132,6 +141,15 @@ def main():
                         "exports": symvers}
         if function_hashes:
             result[name]["verified_function_sha256"] = function_hashes
+        if m.get("layout_comparison"):
+            comparison = json.loads(subprocess.check_output([
+                os.environ.get("TEST_PYTHON", "python3"),
+                str(root / "tools/compare_aarch64_module_layout.py"),
+                "--stock", str(stock), "--candidate", str(dest / (name + ".ko"))
+            ], text=True))
+            if not comparison["layout_match"]:
+                raise SystemExit("Provider static layout mismatch: " + name)
+            result[name]["layout_normalized_match"] = True
     a.report.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 

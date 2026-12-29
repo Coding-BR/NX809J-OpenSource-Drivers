@@ -35,6 +35,10 @@ for entry in config.get("included_kernel_sources", []):
     include = re.escape(str(source.relative_to(parent.parent)).encode())
     if not re.search(rb'^\s*#\s*include\s+"' + include + rb'"', parent.read_bytes(), re.MULTILINE):
         raise SystemExit("Kernel source inclusion not found: " + str(source))
+for entry in config.get("donor_sources", []):
+    source = root / entry["local_path"]
+    if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:
+        raise SystemExit("Donor source hash mismatch: " + str(source))
 for entry in config["sources"]:
     source = root / entry["local_path"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != entry["sha256"]:

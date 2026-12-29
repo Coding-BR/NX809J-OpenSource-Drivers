@@ -10,7 +10,7 @@ import hashlib
 import json
 import struct
 from elftools.elf.elffile import ELFFile
-from compare_module_runtime import compare_contents, inspect as inspect_relocations
+from compare_module_runtime import compare_contents, compare_codetag_lines, inspect as inspect_relocations
 
 
 def inspect_layout(path):
@@ -138,8 +138,10 @@ def main():
                        "string_pool_records", "unwind_records", "unwind_cies",
                        "alternative_instruction_relocations", "other_relocations"),
                       (x == y for x, y in zip(a, b))))
+    checks["allocation_tags_normalized"] = compare_codetag_lines(args.stock, args.candidate)["match"]
     checks["other_section_contents"] = all(v for k, v in contents.items()
-        if k not in (".text", ".init.text", ".exit.text", ".rodata.str1.1", ".init.eh_frame"))
+        if k not in (".text", ".init.text", ".exit.text", ".rodata.str1.1", ".init.eh_frame",
+                     ".codetag.alloc_tags"))
     print(json.dumps({"scope": "Selected static sections with layout normalization. No device test.",
                       "stock_sha256": hashlib.sha256(open(args.stock, "rb").read()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(open(args.candidate, "rb").read()).hexdigest(),
