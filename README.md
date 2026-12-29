@@ -1650,3 +1650,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **STM core offline.** Composição de dois objetos recuperada, 47/54 funções idênticas, 72/72 CRCs de importação e 9/9 de exportação. / Two-object build recovered, 714 ARM64 scenarios. [Revisão / Review](docs/stm-core-reconstruction.md).
 
 **coresight-tmc · comparação offline / offline comparison.** 112/112 funções, 141/141 CRCs de importação e 11/11 de exportação coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O módulo permanece sem assinatura e não foi instalado. O provedor IOMMU foi inferido. / Hardware remains untested and IOMMU ownership is inferred. [Revisão / Review](docs/coresight-tmc-reconstruction.md).
+
+**2026-12-29 · clk-scmi e icc-debug.** 16/16 e 8/8 funções, 12/12 e 21/21 CRCs de importação e 0 e 2/2 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-clk-scmi-icc-debug-reconstruction.md).

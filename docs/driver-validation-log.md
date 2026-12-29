@@ -414,3 +414,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 [Provedores compilados do kernel / Compiled kernel providers](kernel-provider-batch.md) · [Índice dos módulos / Module index](../validation/stock-provider-abi-index.json).
 
 **2026-12-29 · Provedores e Wi-Fi / Providers and Wi-Fi.** [52 objetos do kernel e a alternativa QMI](kernel-provider-batch.md) reproduziram 700 símbolos e 10.375 importações coincidentes, incluindo `module_layout`. O perfil QMI do [Wi-Fi](qcacld3-review.md) coincidiu em cinco nomes adicionais, sem perdas no controle. A [candidata qcom_spss](qcom-spss-reconstruction.md) usou 41 CRCs do lote e seis de provedores Qualcomm compilados. O [registro PMIC](qti-pmic-glink-reconstruction.md) continua com CRC divergente. Nenhum módulo foi instalado ou carregado. / No modules were installed or loaded.
+
+**clk-scmi e icc-debug.** Funções, seções e CRCs coincidem na comparação offline. Nada foi instalado. [Relatório](boot-clk-scmi-icc-debug-reconstruction.md).
