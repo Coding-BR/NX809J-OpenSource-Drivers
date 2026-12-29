@@ -1,10 +1,11 @@
 {
-  "abi_review_note": "31 provider imports checked against five stock binaries. Ownership for qcom-scm, mdt_loader and smem is inferred. Public declaration probes matched 6/9 CRCs; qcom_mdt_load_no_init, qcom_mdt_pas_init and qcom_scm_pas_metadata_release differ. Device acceptance and behavior untested.",
-  "candidate_build_id": "1811ff346200bf51cde72731f5ed214d4ec3e976",
+  "abi_ownership_evidence": "Live export ownership and matching stock import CRCs",
+  "abi_review_note": null,
+  "candidate_build_id": "36adaf6736d56e2463e8121a1d21dbf8fef1a1a1",
   "candidate_depends": "qcom-scm,qcom_q6v5,rproc_qcom_common,qcom_sysmon,qcom_ramdump,smem,mdt_loader,qcom_pil_info",
   "candidate_functions": 36,
-  "candidate_payload_sha256": "a950e159205daf53dd99eecacb293e1b70b57d25650780d2e2db6c5ace628876",
-  "candidate_signed_sha256": "7c539e43ff64d6fa38a1929ff3d54c133c9df5f5f5c21509176cbd532dee06ce",
+  "candidate_payload_sha256": "0c6f491c28ca9ecaa9c43694780f145f22d570e1fa323c4620330a3ec692128a",
+  "candidate_signed_sha256": "50b726bbc54f410be4b596939d9a479de8b7b26ae7bd988dd61f43ae72962ead",
   "candidate_vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
   "candidate_version": "",
   "candidate_versions": {
@@ -151,7 +152,7 @@
     "usleep_range_state": "0xfdbae8c6",
     "wait_for_completion": "0x7da92691"
   },
-  "certificate_sha256": "990125c90fafa9673ad9e1c838e1afaa2509ba766860b610959a30ef7746174b",
+  "certificate_sha256": "bfa82ec534db243cf810c60c1729290b0dbe4593ba244a60b1f133945d6459ea",
   "cms_verified": true,
   "depends_match": true,
   "device_writes": false,
@@ -204,8 +205,16 @@
     "txn_id_show"
   ],
   "object_normalized_match": true,
+  "packaging": {
+    "function_bytes_and_branches_unchanged": true,
+    "operation": "llvm-strip --strip-debug before signing",
+    "original_audit": "q6v5-pas-unstripped-candidate.json",
+    "original_signed_sha256": "5ea3f58a8682658822279c45ac828e21f69fa243f629cd3c158b684db6bd43d1",
+    "runtime_sections_and_relocations_unchanged": true
+  },
+  "previous_abi_review_note": "31 provider imports checked against five stock binaries. Ownership for qcom-scm, mdt_loader and smem is inferred. Public declaration probes matched 6/9 CRCs; qcom_mdt_load_no_init, qcom_mdt_pas_init and qcom_scm_pas_metadata_release differ. Device acceptance and behavior untested.",
   "release_string_equal": false,
-  "status": "OFFLINE_MATCH_ABI_REVIEW",
+  "status": "OFFLINE_RUNTIME_MATCH",
   "stock_build_id": "89fcaf4e98b3d6705313e41942e1504fd2f5a324",
   "stock_depends": "qcom-scm,qcom_q6v5,rproc_qcom_common,qcom_sysmon,qcom_ramdump,mdt_loader,qcom_pil_info,smem",
   "stock_functions": 36,
