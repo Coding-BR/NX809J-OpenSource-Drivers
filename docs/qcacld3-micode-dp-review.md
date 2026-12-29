@@ -41,7 +41,9 @@ O registro do kernel contém mensagens de interrupção de despertar HIF com ní
 
 Uma transferência TCP sintética local enviou 64 MiB em cada sentido pela interface Wi-Fi até um computador cabeado. As contagens coincidiram. O servidor mediu aproximadamente 202 Mbit/s no envio ao telefone e 314 Mbit/s no recebimento. O teste foi curto e o envio inclui o efeito dos buffers de rede. [Medições](../validation/qcacld3-v7-local-tcp.json) · [Procedimento reproduzível](../tools/measure_qcacld3_local_tcp.py)
 
-Ainda faltam testes de vazão prolongada, outras bandas e pontos de acesso, suspensão e retomada, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware. As diferenças de código e esses cenários impedem afirmar compatibilidade de 100%.
+Uma segunda execução transferiu 512 MiB em cada sentido em cerca de 32 segundos no total. O servidor mediu aproximadamente 243 Mbit/s no envio e 302 Mbit/s no recebimento. Os contadores de erros e descartes não aumentaram durante a transferência. [Resultado e contadores](../validation/qcacld3-v7-extended-tcp.json) O teste continua limitado a uma rede e a um período curto. Para repetir, use `python3 tools/measure_qcacld3_local_tcp.py --adb /caminho/para/adb --mib 512`.
+
+Ainda faltam testes de vazão por períodos maiores, outras bandas e pontos de acesso, suspensão e retomada, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware. As diferenças de código e esses cenários impedem afirmar compatibilidade de 100%.
 
 ## Reprodução
 
