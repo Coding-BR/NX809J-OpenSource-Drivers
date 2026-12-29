@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-spss-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada com ABI em revisão.** O módulo coincidiu em 23/23 símbolos de função, 74/74 CRCs de importação, 2/2 exportações e nas seções e relocações verificadas. As dependências coincidem e a assinatura PKCS#7 local Coding-BR foi verificada.
@@ -54,3 +56,7 @@ bash tools/build_qcom_spss.sh
 A tabela diagnóstica é usada para os símbolos ainda sem compilação independente. O script recusa CRCs diferentes para as entradas verificadas. / The diagnostic table supplies symbols without independent source builds. The script rejects differing CRCs for verified entries.
 
 A [sondagem estática de `get_spss_image_size`](../validation/qcom-spss-rea-function-review.json) no binário original registrou a chamada de mapeamento, leitura, desmontagem do mapeamento e a multiplicação por quatro. Os tipos exibidos pelo descompilador são inferidos. O pacote completo de evidências permanece no cache local. / The complete evidence bundle remains in the local cache. No hardware execution was performed.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-spss-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

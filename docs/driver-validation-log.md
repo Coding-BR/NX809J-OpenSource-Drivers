@@ -241,7 +241,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
 
-| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, 41 kernel + 6 Qualcomm source-built, `qmp_get` pendente / pending | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) · [Comparação](../validation/qcom-spss-compiled-provider-candidate.json) |
+| `qcom_spss` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Ensaio](qcom-spss-device-trial.md) · [Auditoria](qcom-spss-reconstruction.md) |
 
 | `bwmon` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Ensaio](bwmon-device-trial.md) · [Auditoria](bwmon-reconstruction.md) |
 
