@@ -31,6 +31,11 @@ case "${NX_QCACLD_CONFIG132:-0}" in
        patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/config-policy-132.patch" ;;
     *) echo "NX_QCACLD_CONFIG132 must be 0 or 1" >&2; exit 2 ;;
 esac
+case "${NX_QCACLD_STOCK_DEFAULTS:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/stock-config-defaults.patch" ;;
+    *) echo "NX_QCACLD_STOCK_DEFAULTS must be 0 or 1" >&2; exit 2 ;;
+esac
 case "${NX_QCACLD_SEPARATE_LIM:-0}" in
     0) ;;
     1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/separate-lim.patch" ;;

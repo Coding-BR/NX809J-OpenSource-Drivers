@@ -1,0 +1,1900 @@
+{
+  "scope": "Instruction-bit triage after relocation masking. A field label does not establish equivalent targets, layouts or behavior.",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "328fff8ed8349c907a4fa0d51f53303ed3a25d4d8a24bb42da9349a14806ea2e",
+  "functions": {
+    "ce_cancel_send_next_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "940004e1",
+          "candidate": "940004df"
+        }
+      ]
+    },
+    "ce_completed_recv_next_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "940003e9",
+          "candidate": "940003e7"
+        }
+      ]
+    },
+    "ce_completed_send_next_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 84,
+          "field": "branch_target",
+          "stock": "94000316",
+          "candidate": "94000314"
+        }
+      ]
+    },
+    "ce_recv_buf_enqueue_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 128,
+          "field": "branch_target",
+          "stock": "94000483",
+          "candidate": "94000481"
+        }
+      ]
+    },
+    "ce_ring_setup_srng": {
+      "fields": {
+        "branch_target": 3
+      },
+      "changes": [
+        {
+          "offset": 168,
+          "field": "branch_target",
+          "stock": "94000630",
+          "candidate": "9400062e"
+        },
+        {
+          "offset": 300,
+          "field": "branch_target",
+          "stock": "9400060f",
+          "candidate": "9400060d"
+        },
+        {
+          "offset": 444,
+          "field": "branch_target",
+          "stock": "940005eb",
+          "candidate": "940005e9"
+        }
+      ]
+    },
+    "ce_send_entries_done_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 28,
+          "field": "branch_target",
+          "stock": "940002b5",
+          "candidate": "940002b3"
+        }
+      ]
+    },
+    "ce_send_nolock_srng": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 140,
+          "field": "branch_target",
+          "stock": "940005dd",
+          "candidate": "940005db"
+        }
+      ]
+    },
+    "dp_direct_link_init": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 52,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437285",
+          "candidate": "39436685"
+        }
+      ]
+    },
+    "dp_fisa_calc_flow_stats_avg": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 0,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437c08",
+          "candidate": "39437008"
+        }
+      ]
+    },
+    "dp_fisa_cfg_init": {
+      "fields": {
+        "other": 7,
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 48,
+          "field": "other",
+          "stock": "b900ba88",
+          "candidate": "3902fa88"
+        },
+        {
+          "offset": 56,
+          "field": "other",
+          "stock": "38756808",
+          "candidate": "52821128"
+        },
+        {
+          "offset": 60,
+          "field": "other",
+          "stock": "aa1303e0",
+          "candidate": "38686808"
+        },
+        {
+          "offset": 64,
+          "field": "other",
+          "stock": "39030a88",
+          "candidate": "aa1303e0"
+        },
+        {
+          "offset": 68,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "39030288"
+        },
+        {
+          "offset": 72,
+          "field": "other",
+          "stock": "52821128",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 76,
+          "field": "other",
+          "stock": "38686808",
+          "candidate": "38756808"
+        },
+        {
+          "offset": 80,
+          "field": "unsigned_load_store_offset",
+          "stock": "39030e88",
+          "candidate": "3902fe88"
+        }
+      ]
+    },
+    "dp_fisa_rx_fst_inv_peer_id": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 28,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436808",
+          "candidate": "39435808"
+        }
+      ]
+    },
+    "dp_fisa_rx_fst_update_work": {
+      "fields": {
+        "branch_target": 4,
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 1184,
+          "field": "branch_target",
+          "stock": "940009af",
+          "candidate": "940009a0"
+        },
+        {
+          "offset": 2200,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436d08",
+          "candidate": "39436108"
+        },
+        {
+          "offset": 2288,
+          "field": "branch_target",
+          "stock": "9400089b",
+          "candidate": "9400088c"
+        },
+        {
+          "offset": 2532,
+          "field": "branch_target",
+          "stock": "940009b0",
+          "candidate": "940009a1"
+        },
+        {
+          "offset": 2544,
+          "field": "branch_target",
+          "stock": "940009e6",
+          "candidate": "940009d7"
+        }
+      ]
+    },
+    "dp_pld_request_bus_bandwidth": {
+      "fields": {
+        "unsigned_load_store_offset": 4
+      },
+      "changes": [
+        {
+          "offset": 868,
+          "field": "unsigned_load_store_offset",
+          "stock": "b940e6d6",
+          "candidate": "b940e2d6"
+        },
+        {
+          "offset": 1076,
+          "field": "unsigned_load_store_offset",
+          "stock": "b940eac8",
+          "candidate": "b940e6c8"
+        },
+        {
+          "offset": 1164,
+          "field": "unsigned_load_store_offset",
+          "stock": "b940eaca",
+          "candidate": "b940e6ca"
+        },
+        {
+          "offset": 1376,
+          "field": "unsigned_load_store_offset",
+          "stock": "b940eac8",
+          "candidate": "b940e6c8"
+        }
+      ]
+    },
+    "dp_print_fisa_rx_stats": {
+      "fields": {
+        "unsigned_load_store_offset": 2
+      },
+      "changes": [
+        {
+          "offset": 76,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436808",
+          "candidate": "39435808"
+        },
+        {
+          "offset": 244,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436808",
+          "candidate": "39435808"
+        }
+      ]
+    },
+    "dp_psoc_obj_create_notification": {
+      "fields": {
+        "unsigned_load_store_offset": 7
+      },
+      "changes": [
+        {
+          "offset": 488,
+          "field": "unsigned_load_store_offset",
+          "stock": "39037a88",
+          "candidate": "39036e88"
+        },
+        {
+          "offset": 508,
+          "field": "unsigned_load_store_offset",
+          "stock": "39037e88",
+          "candidate": "39037288"
+        },
+        {
+          "offset": 960,
+          "field": "unsigned_load_store_offset",
+          "stock": "b900d688",
+          "candidate": "b900d288"
+        },
+        {
+          "offset": 1164,
+          "field": "unsigned_load_store_offset",
+          "stock": "39037288",
+          "candidate": "39036688"
+        },
+        {
+          "offset": 1188,
+          "field": "unsigned_load_store_offset",
+          "stock": "3903b288",
+          "candidate": "3903a288"
+        },
+        {
+          "offset": 1204,
+          "field": "unsigned_load_store_offset",
+          "stock": "b900e688",
+          "candidate": "b900e288"
+        },
+        {
+          "offset": 1220,
+          "field": "unsigned_load_store_offset",
+          "stock": "b900ea88",
+          "candidate": "b900e688"
+        }
+      ]
+    },
+    "dp_rx_fisa_config": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 44,
+          "field": "unsigned_load_store_offset",
+          "stock": "39576c08",
+          "candidate": "39576808"
+        }
+      ]
+    },
+    "dp_rx_fisa_flush_by_vdev_id": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 64,
+          "field": "branch_target",
+          "stock": "97fff8b8",
+          "candidate": "97fff8c7"
+        }
+      ]
+    },
+    "dp_rx_fisa_flush_flow": {
+      "fields": {
+        "branch_target": 3
+      },
+      "changes": [
+        {
+          "offset": 692,
+          "field": "branch_target",
+          "stock": "97fff920",
+          "candidate": "97fff92f"
+        },
+        {
+          "offset": 736,
+          "field": "branch_target",
+          "stock": "97fff915",
+          "candidate": "97fff924"
+        },
+        {
+          "offset": 836,
+          "field": "branch_target",
+          "stock": "97fff8fc",
+          "candidate": "97fff90b"
+        }
+      ]
+    },
+    "dp_rx_flush_packet_cbk": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 76,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436ac8",
+          "candidate": "39435ac8"
+        }
+      ]
+    },
+    "dp_rx_ol_init": {
+      "fields": {
+        "unsigned_load_store_offset": 2
+      },
+      "changes": [
+        {
+          "offset": 892,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436668",
+          "candidate": "39435668"
+        },
+        {
+          "offset": 920,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436268",
+          "candidate": "39435268"
+        }
+      ]
+    },
+    "dp_set_fisa_dynamic_aggr_size_support": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 24,
+          "field": "unsigned_load_store_offset",
+          "stock": "39176c13",
+          "candidate": "39176813"
+        }
+      ]
+    },
+    "dp_start_xmit": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 432,
+          "field": "unsigned_load_store_offset",
+          "stock": "b940d6f5",
+          "candidate": "b940d2f5"
+        }
+      ]
+    },
+    "hdd_chan_change_notify_work_handler": {
+      "fields": {
+        "branch_target": 2
+      },
+      "changes": [
+        {
+          "offset": 696,
+          "field": "branch_target",
+          "stock": "940030cf",
+          "candidate": "940030db"
+        },
+        {
+          "offset": 812,
+          "field": "branch_target",
+          "stock": "940030b2",
+          "candidate": "940030be"
+        }
+      ]
+    },
+    "hdd_free_user_wowl_ptrns": {
+      "fields": {
+        "add_sub_immediate": 6,
+        "unsigned_load_store_offset": 10
+      },
+      "changes": [
+        {
+          "offset": 40,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 80,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 92,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94082a0",
+          "candidate": "f9405aa0"
+        },
+        {
+          "offset": 104,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90082bf",
+          "candidate": "f9005abf"
+        },
+        {
+          "offset": 124,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 136,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94102a0",
+          "candidate": "f940b2a0"
+        },
+        {
+          "offset": 148,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90102bf",
+          "candidate": "f900b2bf"
+        },
+        {
+          "offset": 168,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 180,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94182a0",
+          "candidate": "f9410aa0"
+        },
+        {
+          "offset": 192,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90182bf",
+          "candidate": "f9010abf"
+        },
+        {
+          "offset": 212,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 224,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94202a0",
+          "candidate": "f94162a0"
+        },
+        {
+          "offset": 236,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90202bf",
+          "candidate": "f90162bf"
+        },
+        {
+          "offset": 256,
+          "field": "add_sub_immediate",
+          "stock": "f104029f",
+          "candidate": "f102c29f"
+        },
+        {
+          "offset": 268,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94282a0",
+          "candidate": "f941baa0"
+        },
+        {
+          "offset": 280,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90282bf",
+          "candidate": "f901babf"
+        }
+      ]
+    },
+    "hdd_wmm_addts": {
+      "fields": {
+        "mov_immediate": 1,
+        "branch_target": 4
+      },
+      "changes": [
+        {
+          "offset": 260,
+          "field": "mov_immediate",
+          "stock": "52816462",
+          "candidate": "52816642"
+        },
+        {
+          "offset": 1188,
+          "field": "branch_target",
+          "stock": "97fffb84",
+          "candidate": "97fffb7e"
+        },
+        {
+          "offset": 1276,
+          "field": "branch_target",
+          "stock": "97fffb6e",
+          "candidate": "97fffb68"
+        },
+        {
+          "offset": 1332,
+          "field": "branch_target",
+          "stock": "97fffb60",
+          "candidate": "97fffb5a"
+        },
+        {
+          "offset": 1388,
+          "field": "branch_target",
+          "stock": "97fffb52",
+          "candidate": "97fffb4c"
+        }
+      ]
+    },
+    "hdd_wmm_delts": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 736,
+          "field": "branch_target",
+          "stock": "97fff82c",
+          "candidate": "97fff826"
+        }
+      ]
+    },
+    "hdd_wmm_sme_callback": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 2236,
+          "field": "branch_target",
+          "stock": "97fff91a",
+          "candidate": "97fff914"
+        }
+      ]
+    },
+    "target_if_dbr_set_event_handler_ctx": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 96,
+          "field": "unsigned_load_store_offset",
+          "stock": "b9001813",
+          "candidate": "b9004013"
+        }
+      ]
+    },
+    "target_if_direct_buf_rx_register_events": {
+      "fields": {
+        "unsigned_load_store_offset": 2
+      },
+      "changes": [
+        {
+          "offset": 64,
+          "field": "unsigned_load_store_offset",
+          "stock": "b9401803",
+          "candidate": "b9404003"
+        },
+        {
+          "offset": 92,
+          "field": "unsigned_load_store_offset",
+          "stock": "b9401a64",
+          "candidate": "b9404264"
+        }
+      ]
+    },
+    "target_if_direct_buf_rx_rsp_event_handler": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 1104,
+          "field": "branch_target",
+          "stock": "940001bd",
+          "candidate": "94000290"
+        }
+      ]
+    },
+    "ucfg_dp_fisa_route_to_latency_sensitive_reo": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 136,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436929",
+          "candidate": "39435929"
+        }
+      ]
+    },
+    "ucfg_dp_is_ndp_bw_flow_ctrl_enabled": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 24,
+          "field": "unsigned_load_store_offset",
+          "stock": "3943b008",
+          "candidate": "3943a008"
+        }
+      ]
+    },
+    "ucfg_dp_softap_register_txrx_ops": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 240,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436908",
+          "candidate": "39435908"
+        }
+      ]
+    },
+    "ucfg_dp_sta_register_txrx_ops": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 284,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436908",
+          "candidate": "39435908"
+        }
+      ]
+    },
+    "ucfg_dp_tdlsta_register_txrx_ops": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 284,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436908",
+          "candidate": "39435908"
+        }
+      ]
+    },
+    "ucfg_dp_update_config": {
+      "fields": {
+        "unsigned_load_store_offset": 4
+      },
+      "changes": [
+        {
+          "offset": 128,
+          "field": "unsigned_load_store_offset",
+          "stock": "390362c8",
+          "candidate": "390352c8"
+        },
+        {
+          "offset": 268,
+          "field": "unsigned_load_store_offset",
+          "stock": "390366c8",
+          "candidate": "390356c8"
+        },
+        {
+          "offset": 280,
+          "field": "unsigned_load_store_offset",
+          "stock": "394366c9",
+          "candidate": "394356c9"
+        },
+        {
+          "offset": 312,
+          "field": "unsigned_load_store_offset",
+          "stock": "390376ca",
+          "candidate": "39036aca"
+        }
+      ]
+    },
+    "wlan_dp_lb_compute_stats_average": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 60,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437b08",
+          "candidate": "39436f08"
+        }
+      ]
+    },
+    "wlan_dp_lb_handler": {
+      "fields": {
+        "unsigned_load_store_offset": 3
+      },
+      "changes": [
+        {
+          "offset": 736,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437e68",
+          "candidate": "39437268"
+        },
+        {
+          "offset": 768,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436a68",
+          "candidate": "39435a68"
+        },
+        {
+          "offset": 1304,
+          "field": "unsigned_load_store_offset",
+          "stock": "39436a68",
+          "candidate": "39435a68"
+        }
+      ]
+    },
+    "wlan_dp_load_balancer_deinit": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 20,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437808",
+          "candidate": "39436c08"
+        }
+      ]
+    },
+    "wlan_dp_load_balancer_init": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 36,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437808",
+          "candidate": "39436c08"
+        }
+      ]
+    },
+    "wlan_dp_rx_aggr_dis_req": {
+      "fields": {
+        "unsigned_load_store_offset": 1
+      },
+      "changes": [
+        {
+          "offset": 64,
+          "field": "unsigned_load_store_offset",
+          "stock": "39437508",
+          "candidate": "39436908"
+        }
+      ]
+    },
+    "wlan_dp_stc_attach": {
+      "fields": {
+        "unsigned_load_store_offset": 1,
+        "test_branch_target": 1,
+        "compare_branch_target": 5,
+        "other": 111,
+        "mov_immediate": 2,
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 28,
+          "field": "unsigned_load_store_offset",
+          "stock": "39438008",
+          "candidate": "39437408"
+        },
+        {
+          "offset": 36,
+          "field": "test_branch_target",
+          "stock": "36000b08",
+          "candidate": "36000c88"
+        },
+        {
+          "offset": 88,
+          "field": "compare_branch_target",
+          "stock": "b4000aa0",
+          "candidate": "b4000c20"
+        },
+        {
+          "offset": 116,
+          "field": "compare_branch_target",
+          "stock": "b4000ae0",
+          "candidate": "b4000c60"
+        },
+        {
+          "offset": 192,
+          "field": "compare_branch_target",
+          "stock": "b40009a0",
+          "candidate": "b4000b20"
+        },
+        {
+          "offset": 224,
+          "field": "compare_branch_target",
+          "stock": "b40009c0",
+          "candidate": "b4000b40"
+        },
+        {
+          "offset": 228,
+          "field": "other",
+          "stock": "aa0003f9",
+          "candidate": "aa0003f8"
+        },
+        {
+          "offset": 252,
+          "field": "compare_branch_target",
+          "stock": "b4000a00",
+          "candidate": "b4000b80"
+        },
+        {
+          "offset": 292,
+          "field": "other",
+          "stock": "aa1403e0",
+          "candidate": "91028280"
+        },
+        {
+          "offset": 304,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800021"
+        },
+        {
+          "offset": 308,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800022"
+        },
+        {
+          "offset": 312,
+          "field": "other",
+          "stock": "aa1403e2",
+          "candidate": "f905be74"
+        },
+        {
+          "offset": 316,
+          "field": "other",
+          "stock": "52815c24",
+          "candidate": "f9000293"
+        },
+        {
+          "offset": 320,
+          "field": "other",
+          "stock": "f905be74",
+          "candidate": "b900e29f"
+        },
+        {
+          "offset": 324,
+          "field": "other",
+          "stock": "f8010413",
+          "candidate": "a90ea280"
+        },
+        {
+          "offset": 332,
+          "field": "other",
+          "stock": "34000ba0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 336,
+          "field": "other",
+          "stock": "2a0003f8",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 356,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "91004280"
+        },
+        {
+          "offset": 360,
+          "field": "other",
+          "stock": "528000a1",
+          "candidate": "aa1403e2"
+        },
+        {
+          "offset": 364,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52815de4"
+        },
+        {
+          "offset": 368,
+          "field": "other",
+          "stock": "aa1503e0",
+          "candidate": "f9006688"
+        },
+        {
+          "offset": 372,
+          "field": "other",
+          "stock": "52800261",
+          "candidate": "b900fa9f"
+        },
+        {
+          "offset": 376,
+          "field": "other",
+          "stock": "aa1a03e2",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 380,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "34000ba0"
+        },
+        {
+          "offset": 384,
+          "field": "other",
+          "stock": "14000037",
+          "candidate": "2a0003f9"
+        },
+        {
+          "offset": 416,
+          "field": "other",
+          "stock": "f905be7f",
+          "candidate": "aa1503e0"
+        },
+        {
+          "offset": 420,
+          "field": "other",
+          "stock": "52800178",
+          "candidate": "52800261"
+        },
+        {
+          "offset": 424,
+          "field": "other",
+          "stock": "1400003e",
+          "candidate": "aa1a03e2"
+        },
+        {
+          "offset": 432,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "14000037"
+        },
+        {
+          "offset": 444,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 448,
+          "field": "other",
+          "stock": "52800041",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 452,
+          "field": "other",
+          "stock": "52800058",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 456,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528000a1"
+        },
+        {
+          "offset": 460,
+          "field": "other",
+          "stock": "14000035",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 464,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "f905be7f"
+        },
+        {
+          "offset": 468,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800179"
+        },
+        {
+          "offset": 472,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "1400003e"
+        },
+        {
+          "offset": 480,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 484,
+          "field": "other",
+          "stock": "52800041",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 488,
+          "field": "other",
+          "stock": "52800058",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 492,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 496,
+          "field": "other",
+          "stock": "14000027",
+          "candidate": "52800041"
+        },
+        {
+          "offset": 500,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800059"
+        },
+        {
+          "offset": 508,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "14000035"
+        },
+        {
+          "offset": 516,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 520,
+          "field": "other",
+          "stock": "52800041",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 524,
+          "field": "other",
+          "stock": "52800058",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 528,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 532,
+          "field": "other",
+          "stock": "1400001a",
+          "candidate": "52800041"
+        },
+        {
+          "offset": 536,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800059"
+        },
+        {
+          "offset": 544,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "14000027"
+        },
+        {
+          "offset": 552,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 556,
+          "field": "other",
+          "stock": "52800041",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 560,
+          "field": "other",
+          "stock": "52800058",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 564,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 568,
+          "field": "other",
+          "stock": "1400000d",
+          "candidate": "52800041"
+        },
+        {
+          "offset": 572,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800059"
+        },
+        {
+          "offset": 580,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "1400001a"
+        },
+        {
+          "offset": 588,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 592,
+          "field": "other",
+          "stock": "52800041",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 596,
+          "field": "other",
+          "stock": "52800058",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 600,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 604,
+          "field": "other",
+          "stock": "aa1503e0",
+          "candidate": "52800041"
+        },
+        {
+          "offset": 608,
+          "field": "other",
+          "stock": "52800241",
+          "candidate": "52800059"
+        },
+        {
+          "offset": 612,
+          "field": "other",
+          "stock": "aa1903e2",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 616,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "1400000d"
+        },
+        {
+          "offset": 620,
+          "field": "other",
+          "stock": "aa1503e0",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 624,
+          "field": "other",
+          "stock": "52800221",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 628,
+          "field": "other",
+          "stock": "aa1703e2",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 636,
+          "field": "other",
+          "stock": "aa1503e0",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 640,
+          "field": "mov_immediate",
+          "stock": "52800201",
+          "candidate": "52800041"
+        },
+        {
+          "offset": 644,
+          "field": "other",
+          "stock": "aa1603e2",
+          "candidate": "52800059"
+        },
+        {
+          "offset": 656,
+          "field": "mov_immediate",
+          "stock": "528001e1",
+          "candidate": "52800241"
+        },
+        {
+          "offset": 660,
+          "field": "other",
+          "stock": "aa1403e2",
+          "candidate": "aa1803e2"
+        },
+        {
+          "offset": 668,
+          "field": "other",
+          "stock": "f905be7f",
+          "candidate": "aa1503e0"
+        },
+        {
+          "offset": 672,
+          "field": "other",
+          "stock": "2a1803e0",
+          "candidate": "52800221"
+        },
+        {
+          "offset": 676,
+          "field": "other",
+          "stock": "a9444ff4",
+          "candidate": "aa1703e2"
+        },
+        {
+          "offset": 680,
+          "field": "other",
+          "stock": "a94357f6",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 684,
+          "field": "other",
+          "stock": "a9425ff8",
+          "candidate": "aa1503e0"
+        },
+        {
+          "offset": 688,
+          "field": "other",
+          "stock": "a94167fa",
+          "candidate": "52800201"
+        },
+        {
+          "offset": 692,
+          "field": "other",
+          "stock": "a8c57bfd",
+          "candidate": "aa1603e2"
+        },
+        {
+          "offset": 696,
+          "field": "other",
+          "stock": "d50323bf",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 700,
+          "field": "other",
+          "stock": "d65f03c0",
+          "candidate": "aa1503e0"
+        },
+        {
+          "offset": 704,
+          "field": "other",
+          "stock": "52800c88",
+          "candidate": "528001e1"
+        },
+        {
+          "offset": 708,
+          "field": "other",
+          "stock": "b9009a9f",
+          "candidate": "aa1403e2"
+        },
+        {
+          "offset": 712,
+          "field": "other",
+          "stock": "b9009288",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 716,
+          "field": "other",
+          "stock": "f9400260",
+          "candidate": "f905be7f"
+        },
+        {
+          "offset": 720,
+          "field": "other",
+          "stock": "94000606",
+          "candidate": "2a1903e0"
+        },
+        {
+          "offset": 724,
+          "field": "other",
+          "stock": "12000004",
+          "candidate": "a9444ff4"
+        },
+        {
+          "offset": 728,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "a94357f6"
+        },
+        {
+          "offset": 732,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "a9425ff8"
+        },
+        {
+          "offset": 736,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "a94167fa"
+        },
+        {
+          "offset": 740,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "a8c57bfd"
+        },
+        {
+          "offset": 744,
+          "field": "other",
+          "stock": "528008a0",
+          "candidate": "d50323bf"
+        },
+        {
+          "offset": 748,
+          "field": "other",
+          "stock": "528000a1",
+          "candidate": "d65f03c0"
+        },
+        {
+          "offset": 752,
+          "field": "other",
+          "stock": "3903fe84",
+          "candidate": "52800c88"
+        },
+        {
+          "offset": 756,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "b9009a9f"
+        },
+        {
+          "offset": 760,
+          "field": "other",
+          "stock": "39438668",
+          "candidate": "b9009288"
+        },
+        {
+          "offset": 764,
+          "field": "other",
+          "stock": "7100051f",
+          "candidate": "f9400260"
+        },
+        {
+          "offset": 768,
+          "field": "other",
+          "stock": "3903fa88",
+          "candidate": "94000823"
+        },
+        {
+          "offset": 772,
+          "field": "other",
+          "stock": "54000081",
+          "candidate": "12000004"
+        },
+        {
+          "offset": 776,
+          "field": "other",
+          "stock": "52800140",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 780,
+          "field": "other",
+          "stock": "aa1f03e1",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 788,
+          "field": "other",
+          "stock": "91028280",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 792,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528008a0"
+        },
+        {
+          "offset": 796,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "528000a1"
+        },
+        {
+          "offset": 800,
+          "field": "other",
+          "stock": "52800021",
+          "candidate": "3903fe84"
+        },
+        {
+          "offset": 804,
+          "field": "other",
+          "stock": "52800022",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 808,
+          "field": "other",
+          "stock": "b900e29f",
+          "candidate": "39437a68"
+        },
+        {
+          "offset": 812,
+          "field": "other",
+          "stock": "a90ea280",
+          "candidate": "7100051f"
+        },
+        {
+          "offset": 816,
+          "field": "other",
+          "stock": "52800035",
+          "candidate": "3903fa88"
+        },
+        {
+          "offset": 820,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "54000081"
+        },
+        {
+          "offset": 824,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "52800140"
+        },
+        {
+          "offset": 828,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "aa1f03e1"
+        },
+        {
+          "offset": 832,
+          "field": "other",
+          "stock": "b900fa9f",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 836,
+          "field": "other",
+          "stock": "f9006688",
+          "candidate": "f942e668"
+        },
+        {
+          "offset": 840,
+          "field": "other",
+          "stock": "f942e668",
+          "candidate": "b4000068"
+        },
+        {
+          "offset": 844,
+          "field": "other",
+          "stock": "b4000048",
+          "candidate": "52800029"
+        },
+        {
+          "offset": 848,
+          "field": "other",
+          "stock": "3909e915",
+          "candidate": "3909e909"
+        },
+        {
+          "offset": 852,
+          "field": "other",
+          "stock": "2a1f03f8",
+          "candidate": "2a1f03f9"
+        },
+        {
+          "offset": 864,
+          "field": "branch_target",
+          "stock": "17ffffd0",
+          "candidate": "17ffffdc"
+        }
+      ]
+    },
+    "wlan_dp_stc_detach": {
+      "fields": {
+        "add_sub_immediate": 1,
+        "other": 4
+      },
+      "changes": [
+        {
+          "offset": 68,
+          "field": "add_sub_immediate",
+          "stock": "91028280",
+          "candidate": "91004280"
+        },
+        {
+          "offset": 80,
+          "field": "other",
+          "stock": "00000000",
+          "candidate": "aa1603e1"
+        },
+        {
+          "offset": 84,
+          "field": "other",
+          "stock": "91004280",
+          "candidate": "52816462"
+        },
+        {
+          "offset": 88,
+          "field": "other",
+          "stock": "aa1603e1",
+          "candidate": "00000000"
+        },
+        {
+          "offset": 92,
+          "field": "other",
+          "stock": "52816382",
+          "candidate": "91028280"
+        }
+      ]
+    },
+    "wlan_dp_stc_flow_monitor_work_handler": {
+      "fields": {
+        "branch_target": 8
+      },
+      "changes": [
+        {
+          "offset": 2040,
+          "field": "branch_target",
+          "stock": "94000669",
+          "candidate": "940004fd"
+        },
+        {
+          "offset": 2364,
+          "field": "branch_target",
+          "stock": "94000618",
+          "candidate": "940004ac"
+        },
+        {
+          "offset": 2736,
+          "field": "branch_target",
+          "stock": "940005bb",
+          "candidate": "9400044f"
+        },
+        {
+          "offset": 3276,
+          "field": "branch_target",
+          "stock": "94000534",
+          "candidate": "940003c8"
+        },
+        {
+          "offset": 3320,
+          "field": "branch_target",
+          "stock": "940005bc",
+          "candidate": "94000450"
+        },
+        {
+          "offset": 3692,
+          "field": "branch_target",
+          "stock": "940005d8",
+          "candidate": "9400046c"
+        },
+        {
+          "offset": 4180,
+          "field": "branch_target",
+          "stock": "9400055e",
+          "candidate": "940003f2"
+        },
+        {
+          "offset": 4572,
+          "field": "branch_target",
+          "stock": "94000483",
+          "candidate": "94000317"
+        }
+      ]
+    },
+    "wlan_dp_stc_flow_sampling_timer": {
+      "fields": {
+        "branch_target": 4
+      },
+      "changes": [
+        {
+          "offset": 392,
+          "field": "branch_target",
+          "stock": "940003bf",
+          "candidate": "94000828"
+        },
+        {
+          "offset": 424,
+          "field": "branch_target",
+          "stock": "940003a3",
+          "candidate": "9400080c"
+        },
+        {
+          "offset": 1888,
+          "field": "branch_target",
+          "stock": "94000249",
+          "candidate": "940006b2"
+        },
+        {
+          "offset": 1924,
+          "field": "branch_target",
+          "stock": "9400022c",
+          "candidate": "94000695"
+        }
+      ]
+    },
+    "wlan_dp_stc_remove_sampling_table_entry": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 408,
+          "field": "branch_target",
+          "stock": "97fff383",
+          "candidate": "97fff2c3"
+        }
+      ]
+    },
+    "wlan_hdd_cfg80211_set_sap_suspend_resume": {
+      "fields": {
+        "add_sub_immediate": 8,
+        "unsigned_load_store_offset": 6,
+        "mov_immediate": 1,
+        "other": 1
+      },
+      "changes": [
+        {
+          "offset": 32,
+          "field": "add_sub_immediate",
+          "stock": "d11143ff",
+          "candidate": "d11203ff"
+        },
+        {
+          "offset": 76,
+          "field": "add_sub_immediate",
+          "stock": "910003e1",
+          "candidate": "910023e1"
+        },
+        {
+          "offset": 80,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90003ff",
+          "candidate": "f90007ff"
+        },
+        {
+          "offset": 100,
+          "field": "add_sub_immediate",
+          "stock": "910083e0",
+          "candidate": "9100a3e0"
+        },
+        {
+          "offset": 108,
+          "field": "mov_immediate",
+          "stock": "52808502",
+          "candidate": "52808a02"
+        },
+        {
+          "offset": 148,
+          "field": "unsigned_load_store_offset",
+          "stock": "f90007e9",
+          "candidate": "f9000be9"
+        },
+        {
+          "offset": 152,
+          "field": "other",
+          "stock": "a9017fe8",
+          "candidate": "a901ffe8"
+        },
+        {
+          "offset": 212,
+          "field": "add_sub_immediate",
+          "stock": "910083e0",
+          "candidate": "9100a3e0"
+        },
+        {
+          "offset": 288,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94003e0",
+          "candidate": "f94007e0"
+        },
+        {
+          "offset": 328,
+          "field": "add_sub_immediate",
+          "stock": "911143ff",
+          "candidate": "911203ff"
+        },
+        {
+          "offset": 364,
+          "field": "unsigned_load_store_offset",
+          "stock": "f94017e8",
+          "candidate": "f9401be8"
+        },
+        {
+          "offset": 584,
+          "field": "add_sub_immediate",
+          "stock": "910063e8",
+          "candidate": "910083e8"
+        },
+        {
+          "offset": 604,
+          "field": "unsigned_load_store_offset",
+          "stock": "390067fa",
+          "candidate": "390087fa"
+        },
+        {
+          "offset": 612,
+          "field": "unsigned_load_store_offset",
+          "stock": "390063e8",
+          "candidate": "390083e8"
+        },
+        {
+          "offset": 628,
+          "field": "add_sub_immediate",
+          "stock": "910023e1",
+          "candidate": "910043e1"
+        },
+        {
+          "offset": 660,
+          "field": "add_sub_immediate",
+          "stock": "910063e1",
+          "candidate": "910083e1"
+        }
+      ]
+    },
+    "wma_add_peer": {
+      "fields": {
+        "branch_target": 2
+      },
+      "changes": [
+        {
+          "offset": 572,
+          "field": "branch_target",
+          "stock": "94002295",
+          "candidate": "940022a7"
+        },
+        {
+          "offset": 852,
+          "field": "branch_target",
+          "stock": "9400226c",
+          "candidate": "9400227e"
+        }
+      ]
+    },
+    "wma_add_sta": {
+      "fields": {
+        "branch_target": 4
+      },
+      "changes": [
+        {
+          "offset": 1576,
+          "field": "branch_target",
+          "stock": "94000d11",
+          "candidate": "94000d23"
+        },
+        {
+          "offset": 4104,
+          "field": "branch_target",
+          "stock": "94000ad5",
+          "candidate": "94000ae7"
+        },
+        {
+          "offset": 5084,
+          "field": "branch_target",
+          "stock": "940009a4",
+          "candidate": "940009b6"
+        },
+        {
+          "offset": 5912,
+          "field": "branch_target",
+          "stock": "940008d5",
+          "candidate": "940008e7"
+        }
+      ]
+    },
+    "wma_update_iface_params": {
+      "fields": {
+        "branch_target": 1
+      },
+      "changes": [
+        {
+          "offset": 128,
+          "field": "branch_target",
+          "stock": "9400113c",
+          "candidate": "9400114e"
+        }
+      ]
+    }
+  }
+}
