@@ -1,0 +1,60 @@
+{
+  "counts": {
+    "source_built_kernel": 10
+  },
+  "imports": {
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "__warn_printk": {
+      "crc": "0x1127e91b",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "idr_alloc": {
+      "crc": "0x031ca02e",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "idr_find": {
+      "crc": "0x03512ca4",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "idr_remove": {
+      "crc": "0xd5070956",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "irq_create_fwspec_mapping": {
+      "crc": "0x36a8b27e",
+      "source": "kernel/irq/irqdomain.c",
+      "state": "source_built_kernel"
+    },
+    "irq_dispose_mapping": {
+      "crc": "0x3ef430b3",
+      "source": "kernel/irq/irqdomain.c",
+      "state": "source_built_kernel"
+    },
+    "irq_get_irq_data": {
+      "crc": "0xe95f7496",
+      "source": "kernel/irq/chip.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {},
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "6a6ac76a6cbfd4d817f4d0bbe72f6c7a28c5e419986dc4de92ddcd843bd229cc"
+}

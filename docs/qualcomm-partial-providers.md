@@ -6,6 +6,10 @@ O [qti-regmap-debugfs](../references/nx809j-boot-candidates/qti-regmap-debugfs.j
 
 The regmap candidate now matches 13/13 functions, 37/37 import CRCs, 4/4 export CRCs and normalized sections offline. The recorded source substitutions reproduce the observed write-control parameter and remove the upstream taint call. The two dependent candidates were rebuilt with its source-generated exports. No device testing occurred.
 
+## Atualização do SCM
+
+O [qcom-scm](../references/nx809j-boot-candidates/qcom-scm.json) agora coincide em 132/132 funções, 93/93 CRCs de importação e 98/98 de exportação, com seções normalizadas. A cadeia Gunyah foi compilada de fonte. As três dependentes diretas foram recompiladas com as exportações de SCM. [Resultados e fontes](gunyah-source-batch.md). Sem instalação.
+
 ## Resultados offline históricos
 
 | Módulo | Funções iguais | CRCs de importação | CRCs de exportação | Estado |
