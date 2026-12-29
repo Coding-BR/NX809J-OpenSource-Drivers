@@ -1,0 +1,99 @@
+{
+  "counts": {
+    "source_built_kernel": 18
+  },
+  "imports": {
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_create_file": {
+      "crc": "0xd0616c24",
+      "source": "fs/debugfs/inode.c",
+      "state": "source_built_kernel"
+    },
+    "memcpy_and_pad": {
+      "crc": "0x9fbeab29",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "memremap": {
+      "crc": "0x0521dd20",
+      "source": "kernel/iomem.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_reserved_mem_lookup": {
+      "crc": "0x1dec9274",
+      "source": "drivers/of/of_reserved_mem.c",
+      "state": "source_built_kernel"
+    },
+    "seq_lseek": {
+      "crc": "0xe22a5996",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_printf": {
+      "crc": "0x8b6a8169",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_putc": {
+      "crc": "0x59f5f5ad",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_read": {
+      "crc": "0x6a5ad82b",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_write": {
+      "crc": "0x97a43039",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "single_open": {
+      "crc": "0xd34d4b7a",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "single_release": {
+      "crc": "0x3486f0ff",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "strnlen": {
+      "crc": "0xb5bedffb",
+      "source": "arch/arm64/lib/strnlen.S",
+      "state": "source_built_kernel"
+    }
+  },
+  "scope": "Source-built kernel CRCs compared with stock imports",
+  "stock_sha256": "a3b40e59071dbfd19bd7c9a90f4309dc2f16ca1741f0d0546861f098cc787db5"
+}

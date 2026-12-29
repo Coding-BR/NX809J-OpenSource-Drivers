@@ -1,0 +1,18 @@
+obj-m += cnss2.o
+cnss2-y := main.o bus.o debug.o pci.o power.o genl.o pci_qcom.o qmi.o coexistence_service_v01.o
+ccflags-y += -I$(src)/include -I$(src)/include/net -I$(src)/inc -I$(src)/cnss_utils
+ccflags-y += -DCONFIG_CNSS_OUT_OF_TREE=1 -DCONFIG_CNSS2_QMI=1 -DCONFIG_PCI_MSM=1
+ccflags-y += -DCONFIG_CNSS2_SSR_DRIVER_DUMP=1 -DCONFIG_WCNSS_MEM_PRE_ALLOC=1
+ccflags-y += -DCONFIG_MSM_QMP=1 -DCONFIG_QCOM_RAMDUMP=1 -DCONFIG_IPC_LOGGING=1
+ccflags-y += -DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_QCOM_SOCINFO=1 -DCONFIG_QCOM_AOSS_QMP=1
+
+ccflags-y += -DCONFIG_MHI_BUF_LEN=32768
+
+ccflags-y += -DCONFIG_MHI_BUS_MISC=1 -DCONFIG_QCOM_COMMAND_DB=1
+ccflags-y += -DCONFIG_CNSS_PLAT_IPC_QMI_SVC=1 -DCONFIG_QCOM_MEMORY_DUMP_V2=1
+ccflags-y += -DCONFIG_QCOM_MINIDUMP=1 -DCONFIG_CNSS2_FMD_FEATURE_ENABLE=1
+ccflags-y += -DCONFIG_CNSS_HW_SECURE_DISABLE=1 -DCONFIG_CNSS_HW_SECURE_SMEM=1
+
+ccflags-y += -DCONFIG_CNSS2_DIRECT_CX=1
+
+ccflags-y += -DCONFIG_MHI_SATELLITE=1

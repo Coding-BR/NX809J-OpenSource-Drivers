@@ -1,0 +1,485 @@
+{
+  "counts": {
+    "source_built_kernel": 95
+  },
+  "imports": {
+    "___ratelimit": {
+      "crc": "0xa3384a5c",
+      "source": "lib/ratelimit.c",
+      "state": "source_built_kernel"
+    },
+    "__alloc_pages_noprof": {
+      "crc": "0x4a725814",
+      "source": "mm/page_alloc.c",
+      "state": "source_built_kernel"
+    },
+    "__arch_copy_from_user": {
+      "crc": "0x1f42c609",
+      "source": "arch/arm64/lib/copy_from_user.S",
+      "state": "source_built_kernel"
+    },
+    "__arch_copy_to_user": {
+      "crc": "0x1f42c609",
+      "source": "arch/arm64/lib/copy_to_user.S",
+      "state": "source_built_kernel"
+    },
+    "__check_object_size": {
+      "crc": "0x5c76e3f3",
+      "source": "mm/usercopy.c",
+      "state": "source_built_kernel"
+    },
+    "__copy_overflow": {
+      "crc": "0x259423b0",
+      "source": "mm/maccess.c",
+      "state": "source_built_kernel"
+    },
+    "__free_pages": {
+      "crc": "0xd6fc32c6",
+      "source": "mm/page_alloc.c",
+      "state": "source_built_kernel"
+    },
+    "__init_waitqueue_head": {
+      "crc": "0xde463212",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "__kmalloc_cache_noprof": {
+      "crc": "0x6cc46e45",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__kmalloc_noprof": {
+      "crc": "0x27865ec7",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__list_add_valid_or_report": {
+      "crc": "0x6fabd45b",
+      "source": "lib/list_debug.c",
+      "state": "source_built_kernel"
+    },
+    "__list_del_entry_valid_or_report": {
+      "crc": "0x802f8919",
+      "source": "lib/list_debug.c",
+      "state": "source_built_kernel"
+    },
+    "__module_get": {
+      "crc": "0x648e225c",
+      "source": "kernel/module/main.c",
+      "state": "source_built_kernel"
+    },
+    "__msecs_to_jiffies": {
+      "crc": "0x7162a662",
+      "source": "kernel/time/time.c",
+      "state": "source_built_kernel"
+    },
+    "__mutex_init": {
+      "crc": "0x81d49dc6",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "__scsi_print_sense": {
+      "crc": "0x17177de2",
+      "source": "drivers/scsi/scsi_logging.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "__task_pid_nr_ns": {
+      "crc": "0x41b47910",
+      "source": "kernel/pid.c",
+      "state": "source_built_kernel"
+    },
+    "__vma_start_write": {
+      "crc": "0xa10c86c6",
+      "source": "mm/memory.c",
+      "state": "source_built_kernel"
+    },
+    "__wake_up": {
+      "crc": "0xf7c60e8b",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_read_lock_irqsave": {
+      "crc": "0x3f8725d8",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_read_unlock_irqrestore": {
+      "crc": "0x1591c5c2",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_write_lock_irq": {
+      "crc": "0xe7251b3a",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_write_lock_irqsave": {
+      "crc": "0x3f8725d8",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_write_unlock_irq": {
+      "crc": "0xe7251b3a",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_write_unlock_irqrestore": {
+      "crc": "0x1591c5c2",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "alt_cb_patch_nops": {
+      "crc": "0xb8c8345a",
+      "source": "arch/arm64/kernel/alternative.c",
+      "state": "source_built_kernel"
+    },
+    "blk_execute_rq_nowait": {
+      "crc": "0x500258ef",
+      "source": "block/blk-mq.c",
+      "state": "source_built_kernel"
+    },
+    "blk_get_queue": {
+      "crc": "0xcb3b02b6",
+      "source": "block/blk-core.c",
+      "state": "source_built_kernel"
+    },
+    "blk_mq_free_request": {
+      "crc": "0xe993f98a",
+      "source": "block/blk-mq.c",
+      "state": "source_built_kernel"
+    },
+    "blk_put_queue": {
+      "crc": "0x6eb41a37",
+      "source": "block/blk-core.c",
+      "state": "source_built_kernel"
+    },
+    "blk_rq_map_user_io": {
+      "crc": "0xe706b648",
+      "source": "block/blk-map.c",
+      "state": "source_built_kernel"
+    },
+    "blk_rq_unmap_user": {
+      "crc": "0xbfdd041d",
+      "source": "block/blk-map.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_add": {
+      "crc": "0x67805d93",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_alloc": {
+      "crc": "0x861e8527",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_del": {
+      "crc": "0x0d26250f",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "class_interface_unregister": {
+      "crc": "0xec7f110c",
+      "source": "drivers/base/class.c",
+      "state": "source_built_kernel"
+    },
+    "class_register": {
+      "crc": "0x34c2451d",
+      "source": "drivers/base/class.c",
+      "state": "source_built_kernel"
+    },
+    "class_unregister": {
+      "crc": "0x0eaa09a8",
+      "source": "drivers/base/class.c",
+      "state": "source_built_kernel"
+    },
+    "compat_ptr_ioctl": {
+      "crc": "0xbb752c36",
+      "source": "fs/ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "device_create": {
+      "crc": "0xecc3b985",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "device_destroy": {
+      "crc": "0x1416903f",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "fasync_helper": {
+      "crc": "0x9eb4f73b",
+      "source": "fs/fcntl.c",
+      "state": "source_built_kernel"
+    },
+    "finish_wait": {
+      "crc": "0x3d03c2e0",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "get_sg_io_hdr": {
+      "crc": "0x380282b2",
+      "source": "drivers/scsi/scsi_ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "idr_alloc": {
+      "crc": "0x031ca02e",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "idr_destroy": {
+      "crc": "0xb5693d90",
+      "source": "lib/radix-tree.c",
+      "state": "source_built_kernel"
+    },
+    "idr_find": {
+      "crc": "0x03512ca4",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "idr_preload": {
+      "crc": "0x7b611b34",
+      "source": "lib/radix-tree.c",
+      "state": "source_built_kernel"
+    },
+    "idr_remove": {
+      "crc": "0xd5070956",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "init_wait_entry": {
+      "crc": "0x6668f05d",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "jiffies": {
+      "crc": "0xf2a4b08a",
+      "source": "kernel/time/jiffies.c",
+      "state": "source_built_kernel"
+    },
+    "jiffies_to_msecs": {
+      "crc": "0x693ab53d",
+      "source": "kernel/time/time.c",
+      "state": "source_built_kernel"
+    },
+    "kasan_flag_enabled": {
+      "crc": "0x8ee1928d",
+      "source": "mm/kasan/hw_tags.c",
+      "state": "source_built_kernel"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kill_fasync": {
+      "crc": "0x7fdb15c5",
+      "source": "fs/fcntl.c",
+      "state": "source_built_kernel"
+    },
+    "kmalloc_caches": {
+      "crc": "0xd6ce5659",
+      "source": "mm/slab_common.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "source": "arch/arm64/lib/memcpy.S",
+      "state": "source_built_kernel"
+    },
+    "memset": {
+      "crc": "0x110f4d3a",
+      "source": "arch/arm64/lib/memset.S",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "module_put": {
+      "crc": "0x648e225c",
+      "source": "kernel/module/main.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "nonseekable_open": {
+      "crc": "0x59a03148",
+      "source": "fs/open.c",
+      "state": "source_built_kernel"
+    },
+    "param_ops_int": {
+      "crc": "0xfc32a8b7",
+      "source": "kernel/params.c",
+      "state": "source_built_kernel"
+    },
+    "preempt_schedule": {
+      "crc": "0xd272d446",
+      "source": "kernel/sched/core.c",
+      "state": "source_built_kernel"
+    },
+    "prepare_to_wait_event": {
+      "crc": "0xa29be00c",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "proc_dointvec": {
+      "crc": "0x854828da",
+      "source": "kernel/sysctl.c",
+      "state": "source_built_kernel"
+    },
+    "put_sg_io_hdr": {
+      "crc": "0xd80b0ef3",
+      "source": "drivers/scsi/scsi_ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "queue_work_on": {
+      "crc": "0x8f4cd990",
+      "source": "kernel/workqueue.c",
+      "state": "source_built_kernel"
+    },
+    "refcount_warn_saturate": {
+      "crc": "0x2373037a",
+      "source": "lib/refcount.c",
+      "state": "source_built_kernel"
+    },
+    "register_chrdev_region": {
+      "crc": "0xe3a536c7",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "register_sysctl_sz": {
+      "crc": "0x695cd80d",
+      "source": "fs/proc/proc_sysctl.c",
+      "state": "source_built_kernel"
+    },
+    "schedule": {
+      "crc": "0xd272d446",
+      "source": "kernel/sched/core.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_alloc_request": {
+      "crc": "0xd95ac027",
+      "source": "drivers/scsi/scsi_lib.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_autopm_get_device": {
+      "crc": "0x3837e4fc",
+      "source": "drivers/scsi/scsi_pm.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_autopm_put_device": {
+      "crc": "0x5a2a37a8",
+      "source": "drivers/scsi/scsi_pm.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_block_when_processing_errors": {
+      "crc": "0xb1eb4706",
+      "source": "drivers/scsi/scsi_error.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_cmd_allowed": {
+      "crc": "0x2add157d",
+      "source": "drivers/scsi/scsi_ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_command_size_tbl": {
+      "crc": "0xf6a588a7",
+      "source": "drivers/scsi/scsi_common.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_device_get": {
+      "crc": "0x02a621e7",
+      "source": "drivers/scsi/scsi.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_device_put": {
+      "crc": "0xe8138d5e",
+      "source": "drivers/scsi/scsi.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_ioctl": {
+      "crc": "0xc8e4a2a1",
+      "source": "drivers/scsi/scsi_ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_ioctl_block_when_processing_errors": {
+      "crc": "0x2db964ec",
+      "source": "drivers/scsi/scsi_ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_normalize_sense": {
+      "crc": "0xde02f1a4",
+      "source": "drivers/scsi/scsi_common.c",
+      "state": "source_built_kernel"
+    },
+    "scsi_register_interface": {
+      "crc": "0x4f285ae5",
+      "source": "drivers/scsi/scsi_sysfs.c",
+      "state": "source_built_kernel"
+    },
+    "sdev_prefix_printk": {
+      "crc": "0x61e80ef6",
+      "source": "drivers/scsi/scsi_logging.c",
+      "state": "source_built_kernel"
+    },
+    "sprintf": {
+      "crc": "0x69b7acda",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "sysfs_create_link": {
+      "crc": "0xecdc1112",
+      "source": "fs/sysfs/symlink.c",
+      "state": "source_built_kernel"
+    },
+    "sysfs_remove_link": {
+      "crc": "0x17778c56",
+      "source": "fs/sysfs/symlink.c",
+      "state": "source_built_kernel"
+    },
+    "system_wq": {
+      "crc": "0x571c73d5",
+      "source": "kernel/workqueue.c",
+      "state": "source_built_kernel"
+    },
+    "unregister_chrdev_region": {
+      "crc": "0x0bc5fb0d",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "unregister_sysctl_table": {
+      "crc": "0x7a4f524e",
+      "source": "fs/proc/proc_sysctl.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {},
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "fa825a9bec3e58420b588ce5fc1ca3d6f38412f94455df97619b9e74f8e1ce6a"
+}

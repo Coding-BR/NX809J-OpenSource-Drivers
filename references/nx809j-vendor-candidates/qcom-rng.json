@@ -1,0 +1,52 @@
+{
+  "module": "qcom-rng",
+  "sources": [
+    {
+      "kernel_path": "drivers/crypto/qcom-rng.c",
+      "local_path": "candidates/vendor/qcom-rng/drivers/crypto/qcom-rng.c",
+      "sha256": "3cfdeee4b9cf585bcc8999b2c68fc7b770ed384a1e78e1db2e732240c411f111",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/crypto/qcom-rng.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/clk/clk-devres.c",
+      "sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_clk_get_optional"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/property.c",
+      "sha256": "50cedf4cfa801f99c11b87c834a9f5d67dd34ffc858a60d11e9de92e829cf9c7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "crypto/rng.c",
+      "sha256": "d2c965d0149b89494aed4944d970623a313b4496a34425b410273fc3e955d13f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/crypto/rng.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "crypto_register_rng",
+        "crypto_unregister_rng"
+      ]
+    },
+    {
+      "kernel_path": "drivers/char/hw_random/core.c",
+      "sha256": "e8294b06cde295b7f5f4a45cbda8cdb7ec0153cd39f25c58834b91b915441b8f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/char/hw_random/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_hwrng_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/qcom-rng/Makefile"
+}

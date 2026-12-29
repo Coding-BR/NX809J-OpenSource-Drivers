@@ -1,0 +1,34 @@
+{
+  "module": "icc-debug",
+  "sources": [
+    {
+      "kernel_path": "drivers/interconnect/qcom/icc-debug.c",
+      "local_path": "drivers/icc-debug/icc-debug.c",
+      "sha256": "0126a3101f1f15082788f5653f85d97a005d0415a83f25ed587cff598130cf56",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/interconnect/qcom/icc-debug.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/trace/power-traces.c",
+      "symbols": [
+        "__tracepoint_suspend_resume"
+      ],
+      "sha256": "415e0a72757582ee2022d78cdb65d4564262cd7fc2c20579606deea62cf2abd2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/power-traces.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "symbols": [
+        "tracepoint_probe_unregister",
+        "tracepoint_probe_register"
+      ],
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/icc-debug/Makefile"
+}

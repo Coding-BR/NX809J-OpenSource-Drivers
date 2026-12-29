@@ -1,0 +1,21 @@
+{
+  "module": "ifas_inner",
+  "sources": [
+    {
+      "kernel_path": "ifas_inner.c",
+      "sha256": "4cb09bec63c32f275e855c1eae369bef1f71ca29a8a9d3163c4d5f135deadb34",
+      "source_url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/display/ifas_inner.c",
+      "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+      "local_path": "drivers/ifas_inner/ifas_inner.c"
+    }
+  ],
+  "kernel_sources": [],
+  "makefile": "drivers/ifas_inner/Makefile",
+  "source_replacements": [
+    {
+      "kernel_path": "ifas_inner.c",
+      "before": "MODULE_DESCRIPTION(\"NX809J KGSL callback storage\");\nMODULE_LICENSE(\"GPL\");",
+      "after": "static int __init ifas_inner_init(void)\n{\n\treturn 0;\n}\n\nstatic void __exit ifas_inner_exit(void)\n{\n}\n\nmodule_init(ifas_inner_init);\nmodule_exit(ifas_inner_exit);\nMODULE_DESCRIPTION(\"zte ifas_inner\");\nMODULE_LICENSE(\"GPL\");"
+    }
+  ]
+}

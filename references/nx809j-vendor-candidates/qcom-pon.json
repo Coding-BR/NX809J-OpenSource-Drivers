@@ -1,0 +1,36 @@
+{
+  "module": "qcom-pon",
+  "module_providers": {
+    "reboot-mode": "references/nx809j-boot-candidates/reboot-mode.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/power/reset/qcom-pon.c",
+      "sha256": "2f8297c387dc12aa9eba0d55968f72b69775e3aad8930f5cacacf71f387b26a6",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/power/reset/qcom-pon.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qcom-pon/drivers/power/reset/qcom-pon.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/device.c",
+      "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/device.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/platform.c",
+      "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_of_platform_populate"
+      ]
+    }
+  ],
+  "makefile": "candidates/source-verified/vendor/qcom-pon/Makefile"
+}

@@ -1,0 +1,119 @@
+{
+  "module": "lmh_stats",
+  "sources": [
+    {
+      "kernel_path": "drivers/thermal/qcom/lmh_stats.c",
+      "local_path": "candidates/vendor/lmh_stats/drivers/thermal/qcom/lmh_stats.c",
+      "sha256": "9e349138cac5ca4ab69fd5e8c5cc9879f320e1475d506bb203ec65991bd2c405",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/thermal/qcom/lmh_stats.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "drivers/thermal/qcom/trace_lmh_stats.h",
+      "local_path": "candidates/vendor/lmh_stats/drivers/thermal/qcom/trace_lmh_stats.h",
+      "sha256": "58310321ffcd9dc51c4e0cff5f2d00eb5cc461c4c8ae5ec99d474a34c527612e",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/thermal/qcom/trace_lmh_stats.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/trace/trace.c",
+      "sha256": "cf647e5e94e25bb31c001eac0984499b457ef980dfb65a38cdb6b1139532ea34",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "trace_event_buffer_commit",
+        "trace_handle_return"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_events_trigger.c",
+      "sha256": "598e05cb633ba3fbdb1ade7737c7383ee2627893127b173c3ded5b7edc6efaf2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_events_trigger.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__trace_trigger_soft_disabled"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_event_perf.c",
+      "sha256": "ee835803aba2fde3d5d8835652246289ab31346c04edff2d5ca7eafb0d06db13",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_event_perf.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "perf_trace_buf_alloc"
+      ]
+    },
+    {
+      "kernel_path": "kernel/events/core.c",
+      "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/events/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "perf_trace_run_bpf_submit"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/bpf_trace.c",
+      "sha256": "7ccb0b8865f9ce2ba1e696115b79bf8616477e3f318bf2785fcd43f11273a95a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/bpf_trace.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "bpf_trace_run2"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/trace_output.c",
+      "sha256": "9c39eb4f57a79689b2f982e9e6c50904326787f538be0a09637b13a53b23a9d5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/trace_output.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "trace_raw_output_prep",
+        "trace_event_printf"
+      ]
+    },
+    {
+      "kernel_path": "drivers/cpufreq/cpufreq.c",
+      "sha256": "cfc16d00d2bbe9608a25caf188bdd5706c6923378249806c04a876afd3713134",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/cpufreq/cpufreq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "cpufreq_get_driver_data",
+        "cpufreq_cpu_get",
+        "cpufreq_cpu_put"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/cpu.c",
+      "sha256": "0147030f5679170b2498b2790590f3b9637563d64f9165985ae8d2f7503757c3",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/cpu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "get_cpu_device"
+      ]
+    },
+    {
+      "kernel_path": "lib/kobject.c",
+      "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/kobject.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kobject_init",
+        "kobject_add",
+        "kobject_put",
+        "kobj_sysfs_ops"
+      ]
+    },
+    {
+      "kernel_path": "kernel/ksysfs.c",
+      "sha256": "e2f6bbf9a76a9eeafa9cf202428c86c974c4dac07f7fa7553850691e68695f21",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/ksysfs.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kernel_kobj"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/lmh_stats/Makefile"
+}

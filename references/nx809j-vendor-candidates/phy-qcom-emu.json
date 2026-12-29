@@ -1,0 +1,35 @@
+{
+  "module": "phy-qcom-emu",
+  "sources": [
+    {
+      "kernel_path": "drivers/usb/phy/phy-qcom-emu.c",
+      "local_path": "candidates/vendor/phy-qcom-emu/drivers/usb/phy/phy-qcom-emu.c",
+      "sha256": "048138662c9b40b3a6b5936a84a4b2662cc839ea3f51e1e7103451690e571c5a",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/usb/phy/phy-qcom-emu.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap_resource",
+        "devm_ioremap"
+      ]
+    },
+    {
+      "kernel_path": "drivers/usb/phy/phy.c",
+      "sha256": "294936fe180d34919add113929a2b1a279d77e72fced262cc88f1e9c32a8d637",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/usb/phy/phy.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "usb_add_phy_dev",
+        "usb_remove_phy"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/phy-qcom-emu/Makefile"
+}

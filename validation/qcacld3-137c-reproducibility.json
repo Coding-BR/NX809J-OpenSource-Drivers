@@ -1,0 +1,30 @@
+{
+  "scope": "Raw function bytes and allocated section bytes. String multisets normalized for source path only. Relocations and runtime behavior not compared.",
+  "first_sha256": "84c3e0053a6a3b6b5d55795823782aaad90c64b3d4eab29b4c8de575463e3571",
+  "second_sha256": "5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900",
+  "file_bytes_identical": false,
+  "first_function_entries": 19383,
+  "second_function_entries": 19394,
+  "matching_raw_function_entries": 16225,
+  "allocated_section_names_first": 47,
+  "allocated_section_names_second": 47,
+  "different_allocated_sections": [
+    ".altinstructions",
+    ".data",
+    ".init.eh_frame",
+    ".note.gnu.build-id",
+    ".rodata",
+    ".rodata.cst16",
+    ".rodata.cst32",
+    ".rodata.str",
+    ".rodata.str1.1",
+    ".text",
+    "__version_ext_crcs",
+    "__version_ext_names",
+    "__versions"
+  ],
+  "normalized_string_multisets_match": {
+    ".rodata.str": true,
+    ".rodata.str1.1": false
+  }
+}

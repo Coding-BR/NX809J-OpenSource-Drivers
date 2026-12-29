@@ -1,0 +1,35 @@
+{
+  "module": "clk-scmi",
+  "sources": [
+    {
+      "kernel_path": "drivers/clk/clk-scmi.c",
+      "local_path": "drivers/clk-scmi/clk-scmi.c",
+      "sha256": "747bcbe9426cfdd90d39b0ded0d22b6c8dc6c0c47da054c79b259d4264b19f10",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/clk/clk-scmi.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/firmware/arm_scmi/bus.c",
+      "symbols": [
+        "scmi_driver_register",
+        "scmi_driver_unregister"
+      ],
+      "sha256": "80b2cf3700e5dcc548ce102a2bbe77a9a7d2ca85d6cde2ca277b25934e857a20",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/firmware/arm_scmi/bus.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "drivers/clk/clk.c",
+      "symbols": [
+        "clk_hw_set_rate_range",
+        "of_clk_hw_onecell_get"
+      ],
+      "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clk/clk.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/clk-scmi/Makefile"
+}

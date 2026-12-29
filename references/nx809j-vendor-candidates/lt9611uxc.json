@@ -1,0 +1,174 @@
+{
+  "module": "lt9611uxc",
+  "sources": [
+    {
+      "kernel_path": "drivers/gpu/drm/bridge/lt9611uxc.c",
+      "local_path": "candidates/vendor/lt9611uxc/drivers/gpu/drm/bridge/lt9611uxc.c",
+      "sha256": "04d6dbd4e50a77f402d784e595f5b9eec6bf84d90d2b476729498104f6cbf4db",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/gpu/drm/bridge/lt9611uxc.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/gpu/drm/drm_connector.c",
+      "sha256": "af29b75f2fae1fc3e5e4128b14cde5df88f5898e395e673caf4db17f256ef809",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_connector.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_get_connector_status_name",
+        "drm_connector_init",
+        "drm_connector_register",
+        "drm_connector_attach_encoder",
+        "drm_connector_cleanup"
+      ]
+    },
+    {
+      "kernel_path": "lib/kobject_uevent.c",
+      "sha256": "893ea712bf6fb04b4df5587abf9c3587c34568075b58ea49281a42b32f0b169e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/kobject_uevent.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "kobject_uevent_env"
+      ]
+    },
+    {
+      "kernel_path": "drivers/i2c/i2c-core-base.c",
+      "sha256": "d74e0b1b0ae799285a7a9928c2a9c1ca00aa71557a9cd48f897677cdc9e8e6d7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/i2c/i2c-core-base.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "i2c_transfer",
+        "i2c_register_driver",
+        "i2c_del_driver"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpio/gpiolib-of.c",
+      "sha256": "bd65c392fca1590ffd3e717ea25408ea88cf27b2af46aadf2f7688d7c6d54cb2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpio/gpiolib-of.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_modes.c",
+      "sha256": "689a014bf4bec99955ac619a391509f560026f766575b2ba75ff64e4d9d49216",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_modes.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_mode_set_name",
+        "drm_mode_vrefresh",
+        "drm_mode_copy",
+        "drm_mode_duplicate",
+        "drm_mode_probed_add"
+      ]
+    },
+    {
+      "kernel_path": "fs/sysfs/group.c",
+      "sha256": "ecbd38d79ea3513b7138d42a0ca7104f41ca28bac95c139529c131440925e64b",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/sysfs/group.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sysfs_create_group",
+        "sysfs_remove_group"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/firmware_loader/main.c",
+      "sha256": "271dab9b1aaea7f53b44b2b438b3466f988e0692c0529b7094bfbfa049e94a2f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/firmware_loader/main.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "request_firmware_nowait",
+        "release_firmware"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_bridge.c",
+      "sha256": "40ce006786ddb0cda02b31309534ad5e977c7e31bf4bdd6812fa50e70a6b37af",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_bridge.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_bridge_add",
+        "drm_bridge_remove"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_mipi_dsi.c",
+      "sha256": "bc7f54962e425ba491cae54224349625d0bd2454952f3b7552772fc4208c5f52",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_mipi_dsi.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mipi_dsi_detach",
+        "mipi_dsi_device_unregister",
+        "of_find_mipi_dsi_host_by_node",
+        "mipi_dsi_device_register_full",
+        "mipi_dsi_attach"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpio/gpiolib-legacy.c",
+      "sha256": "591296abdea7065d8846511fd50c8ea77931f72a0954bb299994db6b84a0ef89",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpio/gpiolib-legacy.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gpio_request",
+        "gpio_free"
+      ]
+    },
+    {
+      "kernel_path": "lib/hexdump.c",
+      "sha256": "140a2d3793e01a5a80f6b8e23b24256a5072ab4edf0e69796944d61cb65baa87",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/hexdump.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "print_hex_dump"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_print.c",
+      "sha256": "4f276252940216bf8baaa939f32ef296d3c561d9b4a44194f9280d9a8e7d699a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_print.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__drm_err"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_edid.c",
+      "sha256": "b16763f825cb8e03e174465e5f889e1a68549acebaad2c2c5bab7cccefa5ac76",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_edid.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_edid_read_custom",
+        "drm_edid_raw",
+        "drm_edid_free",
+        "drm_connector_update_edid_property",
+        "drm_add_edid_modes"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_atomic_state_helper.c",
+      "sha256": "f395fac869a7b840cc0672916a872e37a98833d952889a121ef5e99801edbce0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_atomic_state_helper.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_atomic_helper_connector_reset",
+        "drm_atomic_helper_connector_duplicate_state",
+        "drm_atomic_helper_connector_destroy_state"
+      ]
+    },
+    {
+      "kernel_path": "drivers/gpu/drm/drm_probe_helper.c",
+      "sha256": "26fbc6b89a7a07738b1f01dadd065d48c7c70f745999325fccde6b30153595e0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/drm_probe_helper.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "drm_helper_probe_single_connector_modes"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/lt9611uxc/Makefile"
+}

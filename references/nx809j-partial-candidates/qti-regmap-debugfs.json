@@ -1,0 +1,29 @@
+{
+  "module": "qti-regmap-debugfs",
+  "state": "partial_diagnostic",
+  "stock_sha256": "2b86abf48f98eb0d73f6eb8c856b30a8eeebfa8d37b97ab6191a5456c7d3394c",
+  "sources": [
+    {
+      "path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "local_path": "candidates/partial/qti-regmap-debugfs/drivers/base/regmap/qti-regmap-debugfs.c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/base/regmap/qti-regmap-debugfs.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "8afcf2e78d7dbf3bf903a99adc228593e48749616ef5363e71f7b17107d81c25"
+    },
+    {
+      "path": "include/linux/qti-regmap-debugfs.h",
+      "local_path": "candidates/partial/qti-regmap-debugfs/include/linux/qti-regmap-debugfs.h",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-regmap-debugfs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "92f541421966c25689ec454806e5b01164fd99481431fe5e3bd37de90e9f2a69"
+    }
+  ],
+  "makefile": "candidates/partial/qti-regmap-debugfs/Makefile",
+  "source_replacements": [
+    {
+      "kernel_path": "drivers/base/regmap/qti-regmap-debugfs.c",
+      "before": "MODULE_LICENSE(\"GPL\");",
+      "after": "MODULE_LICENSE(\"GPL v2\");"
+    }
+  ]
+}

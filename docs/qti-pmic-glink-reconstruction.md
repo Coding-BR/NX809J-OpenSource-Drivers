@@ -31,3 +31,17 @@ Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e co
 Uma segunda compilação usou uma configuração preparada a partir da coleta do aparelho. O CRC de registro continuou `0xe4412139` frente a `0xb0110b62` do original. Os 15 bytes de função e as seções normalizadas continuaram coincidentes. A preparação desabilitou Rust por falta da cadeia compatível e utilizou uma lista vazia de módulos protegidos somente no ambiente temporário de compilação. A configuração não é idêntica à do aparelho. Nenhum CRC foi sobrescrito. [Registro](../validation/qti-pmic-glink-config-review.json).
 
 A second build used a configuration prepared from the device capture. The registration CRC remained `0xe4412139` versus stock `0xb0110b62`. All 15 function byte sequences and normalized sections still matched. Preparation disabled Rust because the matching toolchain was unavailable and used an empty protected-module list only in the temporary build environment. The configuration is not identical to the device's. No CRC was overridden. [Record](../validation/qti-pmic-glink-config-review.json).
+
+## Sondagem de tipos / Type visibility probe
+
+A compilação de `drivers/base/core.c` reproduziu os CRCs originais de `get_device` e `put_device`. Os testes com diferentes conjuntos de cabeçalhos demonstram que a visibilidade dos tipos altera os CRCs. A sonda de registro PMIC no contexto do núcleo gerou `0x8db27e82`, ainda diferente de `0xb0110b62`. Essa sonda usa uma função de diagnóstico e não modifica a candidata. O CRC da candidata permanece `0xe4412139`. Cabeçalhos privados do núcleo não foram incorporados ao driver.
+
+Building `drivers/base/core.c` reproduced the stock `get_device` and `put_device` CRCs. Probes with different header sets show that type visibility changes CRCs. The PMIC registration probe in the core context generated `0x8db27e82`, still different from `0xb0110b62`. The probe uses a diagnostic function and leaves the candidate unchanged. Its CRC remains `0xe4412139`. Private kernel headers were not added to the driver.
+
+[Resultados / Results](../validation/qti-pmic-glink-type-visibility.json) · [Fontes examinadas / Reviewed sources](../references/nx809j-provider-research/sources.json) · [Sonda / Probe](../tools/probe_qti_pmic_glink_types.sh) · [Documentação Linux](https://docs.kernel.org/kbuild/gendwarfksyms.html)
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/prepared-build \
+STOCK_MODULES=/path/verified-original-modules OUT=/path/new-type-review \
+bash tools/probe_qti_pmic_glink_types.sh
+~~~

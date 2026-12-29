@@ -1,0 +1,130 @@
+{
+  "collected_at_utc": "2026-12-29T00:28:30.168374+00:00",
+  "access": "read-only ADB shell with root",
+  "modules": {
+    "cnss2": {
+      "initstate": "live",
+      "refcnt": "1",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": [
+        "qca_cld3_peach_v2"
+      ]
+    },
+    "qca_cld3_peach_v2": {
+      "initstate": "live",
+      "refcnt": "0",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": []
+    },
+    "cnss_utils": {
+      "initstate": "live",
+      "refcnt": "3",
+      "taint": "O",
+      "version": "coding-br-cnss_utils-review",
+      "srcversion": "E14FF268CDC00C0D1A21D41",
+      "holders": [
+        "btpower",
+        "cnss2",
+        "qca_cld3_peach_v2"
+      ]
+    },
+    "cnss_prealloc": {
+      "initstate": "live",
+      "refcnt": "2",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": [
+        "cnss2",
+        "qca_cld3_peach_v2"
+      ]
+    },
+    "cnss_plat_ipc_qmi_svc": {
+      "initstate": "live",
+      "refcnt": "1",
+      "taint": "O",
+      "version": "coding-br-cnss_plat_ipc_qmi_svc-review",
+      "srcversion": "34FF8BC9D69C7EEB6B83053",
+      "holders": [
+        "cnss2"
+      ]
+    },
+    "mhi": {
+      "initstate": "live",
+      "refcnt": "4",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": [
+        "cnss2",
+        "mhi_dev_satellite",
+        "mhi_dev_uci",
+        "qrtr_mhi"
+      ]
+    },
+    "pci_msm_drv": {
+      "initstate": "live",
+      "refcnt": "2",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": [
+        "cnss2",
+        "mhi"
+      ]
+    },
+    "wlan_firmware_service": {
+      "initstate": "live",
+      "refcnt": "1",
+      "taint": "O",
+      "version": "coding-br-wlan-firmware-review",
+      "srcversion": "1590A41E32C185C9F23B314",
+      "holders": [
+        "cnss2"
+      ]
+    },
+    "qmi_helpers": {
+      "initstate": "live",
+      "refcnt": "18",
+      "taint": "O",
+      "version": "",
+      "srcversion": "",
+      "holders": [
+        "cnss2",
+        "cnss_plat_ipc_qmi_svc",
+        "coresight_qmi",
+        "heap_mem_ext_v01",
+        "ipam",
+        "msm_memshare",
+        "pdr_interface",
+        "qca_cld3_peach_v2",
+        "qcom_lpm_monitor",
+        "qcom_pd_mapper",
+        "qcom_pdr_msg",
+        "qcom_sysmon",
+        "qti_qmi_cdev",
+        "qti_qmi_sensor_v2",
+        "rmnet_core",
+        "slim_qcom_ngd_ctrl",
+        "snd_usb_audio_qmi",
+        "wlan_firmware_service"
+      ]
+    }
+  },
+  "interfaces": {
+    "wlan0": {
+      "operstate": "up",
+      "carrier": "1"
+    }
+  },
+  "root_uid": "0",
+  "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+  "build_type": "userdebug",
+  "device": "NX809J",
+  "slot": "_a",
+  "wlan_driver_status": "ok"
+}

@@ -1,0 +1,32 @@
+{
+  "module": "qcom_scmi_vendor",
+  "sources": [
+    {
+      "kernel_path": "drivers/firmware/arm_scmi/qcom_scmi_vendor.c",
+      "local_path": "drivers/qcom_scmi_vendor/drivers/firmware/arm_scmi/qcom_scmi_vendor.c",
+      "sha256": "5c17f5d939c6ffef05ca717bd04dc80b20705c681e30150ac006027df632fb37",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/firmware/arm_scmi/qcom_scmi_vendor.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/qcom_scmi_vendor.h",
+      "local_path": "drivers/qcom_scmi_vendor/include/linux/qcom_scmi_vendor.h",
+      "sha256": "d4f38b98f96b8a82f11dafad55e5fdee81568c8c698473388cd41ad13324e08b",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/qcom_scmi_vendor.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/firmware/arm_scmi/driver.c",
+      "symbols": [
+        "scmi_protocol_register",
+        "scmi_protocol_unregister"
+      ],
+      "sha256": "80a18e3df347300806b9f8d52007bb36e2c82df45cebe394cb1749e1defae870",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/firmware/arm_scmi/driver.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/qcom_scmi_vendor/Makefile"
+}

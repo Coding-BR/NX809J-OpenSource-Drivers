@@ -1,0 +1,20 @@
+{
+  "artifact": "qcom_spss.ko",
+  "artifact_sha256": "9bf9c85a28fac0d1bab2c6ab29313121597e3fd9736a3ea9bea76a0c4cc4b280",
+  "function": "get_spss_image_size",
+  "ghidra_address": "0x100788",
+  "evidence_id": "ev_3255f3afa2bae7953625c1a9f232a84c4d2168c27dffb75c2da2eb232dc9ce7e",
+  "provider": "Ghidra 12.2 via REA 7.2.0",
+  "observations": [
+    "Decompiler reports a 32-bit input and address calculation with offset 0x1008.",
+    "The function calls ioremap_prot, readl_relaxed and iounmap, and shifts the read value left by two.",
+    "The function checks the low ten bits of the read value."
+  ],
+  "limitations": [
+    "Decompiler types are inferred.",
+    "Static observation only. No hardware execution.",
+    "Complete evidence bundle is retained locally and is not included in the public repository."
+  ],
+  "local_bundle": "~/.cache/nx809j-provider-index/qcom-spss-rea-evidence.json",
+  "bundle_sha256": "43ada1c77ba0a9e74ada6274dfde4d61bafca5cb055fa4d035687ffb08ee657f"
+}

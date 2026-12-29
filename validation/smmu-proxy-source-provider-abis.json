@@ -1,0 +1,213 @@
+{
+  "candidate_imports_match_stock": true,
+  "counts": {
+    "source_built_kernel": 28,
+    "source_built_vendor": 9,
+    "stock_smcinvoke": 1,
+    "unverified_provider": 0
+  },
+  "imports": {
+    "___ratelimit": {
+      "crc": "0xa3384a5c",
+      "source": "lib/ratelimit.c",
+      "state": "source_built_kernel"
+    },
+    "__arch_copy_from_user": {
+      "crc": "0x1f42c609",
+      "source": "arch/arm64/lib/copy_from_user.S",
+      "state": "source_built_kernel"
+    },
+    "__arch_copy_to_user": {
+      "crc": "0x1f42c609",
+      "source": "arch/arm64/lib/copy_to_user.S",
+      "state": "source_built_kernel"
+    },
+    "__check_object_size": {
+      "crc": "0x5c76e3f3",
+      "source": "mm/usercopy.c",
+      "state": "source_built_kernel"
+    },
+    "__const_udelay": {
+      "crc": "0xb7d17430",
+      "source": "arch/arm64/lib/delay.c",
+      "state": "source_built_kernel"
+    },
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "__kmalloc_cache_noprof": {
+      "crc": "0x6cc46e45",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "alloc_chrdev_region": {
+      "crc": "0xa5dac1ce",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_add": {
+      "crc": "0x67805d93",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_del": {
+      "crc": "0x0d26250f",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "cdev_init": {
+      "crc": "0xc6764f2d",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    },
+    "class_create": {
+      "crc": "0x934914c3",
+      "source": "drivers/base/class.c",
+      "state": "source_built_kernel"
+    },
+    "class_destroy": {
+      "crc": "0x0eaa09a8",
+      "source": "drivers/base/class.c",
+      "state": "source_built_kernel"
+    },
+    "compat_ptr_ioctl": {
+      "crc": "0xbb752c36",
+      "source": "fs/ioctl.c",
+      "state": "source_built_kernel"
+    },
+    "device_create": {
+      "crc": "0xecc3b985",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "get_client_env_object": {
+      "crc": "0x700f95f3",
+      "source": "smcinvoke_dlkm",
+      "state": "stock_smcinvoke"
+    },
+    "gh_msgq_recv": {
+      "crc": "0x15cc1466",
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
+    },
+    "gh_msgq_register": {
+      "crc": "0x7cf556c5",
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
+    },
+    "gh_msgq_send": {
+      "crc": "0x5e4deb10",
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
+    },
+    "gh_msgq_unregister": {
+      "crc": "0x7e9f6ebf",
+      "source": "drivers/virt/gunyah/gh_msgq.c",
+      "state": "source_built_vendor",
+      "stock_provider": "gh_msgq"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kmalloc_caches": {
+      "crc": "0xd6ce5659",
+      "source": "mm/slab_common.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "mem_buf_dma_buf_exclusive_owner": {
+      "crc": "0x4094732d",
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
+    },
+    "mem_buf_dma_buf_get_memparcel_hdl": {
+      "crc": "0xb45db298",
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
+    },
+    "mem_buf_dma_buf_set_destructor": {
+      "crc": "0x8f210a20",
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
+    },
+    "mem_buf_lend": {
+      "crc": "0xa0606a8f",
+      "source": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+      "state": "source_built_vendor",
+      "stock_provider": "mem_buf_dev"
+    },
+    "memset": {
+      "crc": "0x110f4d3a",
+      "source": "arch/arm64/lib/memset.S",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "qti_smmu_proxy_register_callbacks": {
+      "crc": "0xdb6380e9",
+      "source": "drivers/dma-buf/heaps/qcom_sg_ops.c",
+      "state": "source_built_vendor",
+      "stock_provider": "qcom_dma_heaps"
+    },
+    "unregister_chrdev_region": {
+      "crc": "0x0bc5fb0d",
+      "source": "fs/char_dev.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "scope": "Static import CRC comparison only; no device validation",
+  "smcinvoke_sha256": "3ed1117ec313430311bf0bfe6914fb0fbc3d999ef889bb1f78ed4a883919d7f5",
+  "stock_sha256": "62636f43dcbf6f744765097afcce9e5ddf0de1ef04824493863e6c79b28879b0"
+}

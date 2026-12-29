@@ -1,0 +1,34 @@
+{
+  "module": "reboot-mode",
+  "sources": [
+    {
+      "kernel_path": "drivers/power/reset/reboot-mode.c",
+      "local_path": "candidates/vendor/reboot-mode/drivers/power/reset/reboot-mode.c",
+      "sha256": "7a7fe42e7fd752315f60f12c8191ed187689d52d8aa63643fc65e5a2f2e2ba3c",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/power/reset/reboot-mode.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "arch/arm64/lib/strncmp.S",
+      "sha256": "153f869af6568c30738de35b41777ac3531a0e68489c218040d53e82f7f5f841",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strncmp.S",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "strncmp"
+      ]
+    },
+    {
+      "kernel_path": "kernel/reboot.c",
+      "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/reboot.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "register_reboot_notifier",
+        "unregister_reboot_notifier"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/reboot-mode/Makefile"
+}

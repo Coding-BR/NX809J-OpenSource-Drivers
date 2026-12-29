@@ -1,0 +1,55 @@
+{
+  "manifest_sha256": "2c742efddb49e18fd613130dce557f85663ce08e398d8242f6d332938cae9845",
+  "providers": {
+    "gh_msgq": {
+      "sha256": "798fb5b005dbaa4ce2efbade39d459601274a0e5b674796e7a8bc90e0bc93722"
+    },
+    "mem_buf_dev": {
+      "sha256": "de72367f6bdc39a63c456a2d37689c92e48a5b1c1cb5f4d8f667340d74bc09e8"
+    },
+    "qcom_dma_heaps": {
+      "sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841"
+    }
+  },
+  "scope": "Static NX809J vendor_boot export ownership and CRCs",
+  "snapshot_source": "NX809J-20260711T011653Z/02_normalized/boot_images/vendor_boot_a/ramdisk/lib/modules",
+  "stock_sha256": "62636f43dcbf6f744765097afcce9e5ddf0de1ef04824493863e6c79b28879b0",
+  "symbols": {
+    "gh_msgq_recv": {
+      "crc": "0x15cc1466",
+      "provider": "gh_msgq"
+    },
+    "gh_msgq_register": {
+      "crc": "0x7cf556c5",
+      "provider": "gh_msgq"
+    },
+    "gh_msgq_send": {
+      "crc": "0x5e4deb10",
+      "provider": "gh_msgq"
+    },
+    "gh_msgq_unregister": {
+      "crc": "0x7e9f6ebf",
+      "provider": "gh_msgq"
+    },
+    "mem_buf_dma_buf_exclusive_owner": {
+      "crc": "0x4094732d",
+      "provider": "mem_buf_dev"
+    },
+    "mem_buf_dma_buf_get_memparcel_hdl": {
+      "crc": "0xb45db298",
+      "provider": "mem_buf_dev"
+    },
+    "mem_buf_dma_buf_set_destructor": {
+      "crc": "0x8f210a20",
+      "provider": "mem_buf_dev"
+    },
+    "mem_buf_lend": {
+      "crc": "0xa0606a8f",
+      "provider": "mem_buf_dev"
+    },
+    "qti_smmu_proxy_register_callbacks": {
+      "crc": "0xdb6380e9",
+      "provider": "qcom_dma_heaps"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "module": "leds-qpnp-vibrator-ldo",
+  "sources": [
+    {
+      "kernel_path": "drivers/leds/leds-qpnp-vibrator-ldo.c",
+      "local_path": "candidates/vendor/leds-qpnp-vibrator-ldo/drivers/leds/leds-qpnp-vibrator-ldo.c",
+      "sha256": "e8f5df727f8529f6046463f11108ef22e72dd0ded5b2d7b47c90104abc42486a",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/leds/leds-qpnp-vibrator-ldo.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/time/hrtimer.c",
+      "sha256": "1c58df0d5c9931504450d7a74f0c641d0c394724adf8c55f9d7e17167f3443ed",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/time/hrtimer.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "hrtimer_init",
+        "hrtimer_cancel",
+        "hrtimer_start_range_ns"
+      ]
+    },
+    {
+      "kernel_path": "drivers/leds/led-class.c",
+      "sha256": "2b98602bc67c37f535a532c1c711641d1d684465ded10de75dda472815fb5340",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/leds/led-class.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_led_classdev_register_ext"
+      ]
+    },
+    {
+      "kernel_path": "fs/sysfs/file.c",
+      "sha256": "d4e03a65749e1c5691ab0a11408218834c91f2b3967fc9ffd4c32af83a9ab9f0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/sysfs/file.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sysfs_create_file_ns",
+        "sysfs_remove_file_ns"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/leds-qpnp-vibrator-ldo/Makefile"
+}

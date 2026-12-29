@@ -1,0 +1,65 @@
+{
+  "module": "qcom_llcc_pmu",
+  "sources": [
+    {
+      "kernel_path": "drivers/perf/qcom_llcc_pmu.c",
+      "local_path": "drivers/qcom_llcc_pmu/drivers/perf/qcom_llcc_pmu.c",
+      "sha256": "033b5cab15f625d4219e90d8170cea46d53bc0f0d46e20c0bf1674dc3a0e049b",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/perf/qcom_llcc_pmu.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/linux/cpu_phys_log_map.h",
+      "local_path": "drivers/qcom_llcc_pmu/include/linux/cpu_phys_log_map.h",
+      "sha256": "3e59a807926dff85099b7b4422028bc080fa9c09774509ecc5defb336c5bb653",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/cpu_phys_log_map.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    },
+    {
+      "kernel_path": "include/soc/qcom/qcom_llcc_pmu.h",
+      "local_path": "drivers/qcom_llcc_pmu/include/soc/qcom/qcom_llcc_pmu.h",
+      "sha256": "07eb7c8bb26f1ec250b5dde94f444f326d1fb8b126e34112956c2740ade0b769",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/soc/qcom/qcom_llcc_pmu.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/device.c",
+      "symbols": [
+        "of_device_get_match_data"
+      ],
+      "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/device.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "symbols": [
+        "devm_ioremap_resource"
+      ],
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "kernel/events/core.c",
+      "symbols": [
+        "perf_pmu_register"
+      ],
+      "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/events/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    },
+    {
+      "kernel_path": "mm/percpu.c",
+      "symbols": [
+        "__per_cpu_offset"
+      ],
+      "sha256": "19a8c19360d9218f706b18f423620847dd5d3d55a6869679bc815d778f49b651",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/percpu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036"
+    }
+  ],
+  "makefile": "drivers/qcom_llcc_pmu/Makefile"
+}

@@ -1,0 +1,57 @@
+{
+  "module": "qcom_tzmem",
+  "sources": [
+    {
+      "kernel_path": "drivers/firmware/qcom/qcom_tzmem.c",
+      "sha256": "05d5180cb9fe12ba11b1afd03dadfaae0ec16e801c1054cbeba5501cdcb20ebb",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/firmware/qcom/qcom_tzmem.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_tzmem/drivers/firmware/qcom/qcom_tzmem.c"
+    },
+    {
+      "kernel_path": "drivers/firmware/qcom/qcom_tzmem.h",
+      "sha256": "0e96050393ae5ea20833163fbdd8ce3d201a7ce3b5d86bfc74eb47b8de6ae110",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/firmware/qcom/qcom_tzmem.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_tzmem/drivers/firmware/qcom/qcom_tzmem.h"
+    },
+    {
+      "kernel_path": "include/linux/firmware/qcom/qcom_tzmem.h",
+      "sha256": "291dad0bf388ec5b28111c4e4a54c58d87ccffb8ffbcfa02d54a368408595f85",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/firmware/qcom/qcom_tzmem.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom_tzmem/include/linux/firmware/qcom/qcom_tzmem.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/genalloc.c",
+      "sha256": "2f1b409121ed1d66d1a6eee5350dbddef0a75ba7864239a30e1fa63d61cedc83",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/genalloc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gen_pool_create",
+        "gen_pool_best_fit",
+        "gen_pool_set_algo",
+        "gen_pool_destroy",
+        "gen_pool_add_owner",
+        "gen_pool_alloc_algo_owner",
+        "gen_pool_size",
+        "gen_pool_free_owner",
+        "gen_pool_virt_to_phys"
+      ]
+    },
+    {
+      "kernel_path": "lib/radix-tree.c",
+      "sha256": "71b4e536fcdc6bc52857bdb255f06d4b303e9e5e9c3d63f621ef1e91d103421e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/radix-tree.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "radix_tree_next_chunk",
+        "radix_tree_insert",
+        "radix_tree_delete_item"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom_tzmem/Makefile"
+}

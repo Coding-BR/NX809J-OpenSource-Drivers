@@ -1,0 +1,93 @@
+{
+  "module": "gunyah_trace",
+  "sources": [
+    {
+      "kernel_path": "drivers/virt/gunyah/gunyah_trace.c",
+      "sha256": "e539cc121e36e550cde4cfbbd7452b618b663b0eb10d4309c9c52420f9711cac",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gunyah_trace.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/gunyah_trace/drivers/virt/gunyah/gunyah_trace.c"
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/gunyah_trace.h",
+      "sha256": "411652b54b4b598ac8240c4ba4db9e59034ea585ff3173247d7f14856f0fe02f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/gunyah_trace.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/gunyah_trace/drivers/virt/gunyah/gunyah_trace.h"
+    },
+    {
+      "kernel_path": "drivers/virt/gunyah/hcall_trace.h",
+      "sha256": "86d02f52d7af3c985416499afcfe83a76cb0a9effcf38e66c66b8ac97ae7625d",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/virt/gunyah/hcall_trace.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/gunyah_trace/drivers/virt/gunyah/hcall_trace.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/virt/gunyah/gunyah.c",
+      "sha256": "6de8c505dbd1ea0ccea17ed65ec3142613bfa1701e1fe2e4782b5a849edc69b5",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/virt/gunyah/gunyah.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gunyah_get_info"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/init.c",
+      "sha256": "581d885294c4c806cec27cf39aa798b94accb54e67abf4bff18c6267411cf34c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/init.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pfn_is_map_memory"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/kernel/cpufeature.c",
+      "sha256": "8596cafff91fd70b51512655539854c2f47264129a04979498b0e15e2c08527d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/cpufeature.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "arm64_use_ng_mappings"
+      ]
+    },
+    {
+      "kernel_path": "mm/ioremap.c",
+      "sha256": "0fbda7e24749b383c432c86b2d011ff03f41f7eb90d5209a149739ae642df348",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "iounmap"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/irq.c",
+      "sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/irq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_irq_find_parent"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_create_fwspec_mapping",
+        "irq_dispose_mapping"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/mm/ioremap.c",
+      "sha256": "b16662203c8756436f717c8b68868e1a2018586865e7b553d89ca7f7d70efc44",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/mm/ioremap.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "ioremap_prot"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/gunyah_trace/Makefile"
+}

@@ -1,0 +1,57 @@
+{
+  "module": "qcom-ipcc",
+  "sources": [
+    {
+      "kernel_path": "drivers/mailbox/qcom-ipcc.c",
+      "sha256": "347b7e737fa820d7a837909c9217ba312ff10878abf096985667c3b31edc57f8",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/mailbox/qcom-ipcc.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom-ipcc/drivers/mailbox/qcom-ipcc.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_domain_instantiate",
+        "irq_domain_remove",
+        "__irq_resolve_mapping"
+      ]
+    },
+    {
+      "kernel_path": "drivers/mailbox/mailbox.c",
+      "sha256": "df931bd7b0774e2a92c24c9ec6f4e889d3a9ab5a5a90e0d82867b7278d6ea86a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/mailbox/mailbox.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_mbox_controller_register",
+        "mbox_controller_unregister"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdesc.c",
+      "sha256": "e16bab0676a1838e6d496f07f269f01b163fa14e053743b5477ce1eeb91538af",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdesc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "generic_handle_irq"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/chip.c",
+      "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/chip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "handle_level_irq",
+        "irq_set_chip_and_handler_name",
+        "irq_set_chip_data",
+        "irq_modify_status"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom-ipcc/Makefile"
+}

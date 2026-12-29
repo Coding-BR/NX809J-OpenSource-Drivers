@@ -1,0 +1,35 @@
+{
+  "module": "ddr_cdev",
+  "sources": [
+    {
+      "kernel_path": "drivers/thermal/qcom/ddr_cdev.c",
+      "sha256": "78176694ffe6f1b3e7788608d6c862694e08e79577f6019b3651331da30f0143",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/thermal/qcom/ddr_cdev.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/ddr_cdev/drivers/thermal/qcom/ddr_cdev.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/interconnect/core.c",
+      "sha256": "adcb29a97c7eb51c68c0b8c2ff5bd000c9fd00b281cde99dfd0005e96ace61e7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/interconnect/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_icc_get",
+        "icc_set_bw",
+        "icc_put"
+      ]
+    },
+    {
+      "kernel_path": "drivers/thermal/thermal_core.c",
+      "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_thermal_of_cooling_device_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/ddr_cdev/Makefile"
+}

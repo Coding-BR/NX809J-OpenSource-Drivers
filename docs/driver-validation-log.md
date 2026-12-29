@@ -4,6 +4,18 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
 |---|---|---|---|
+| `qseecom_proxy` | 🟠 Offline, 5/5 funções, 3/3 CRCs importados e 5/5 exportados | [Fontes](../references/nx809j-boot-candidates/qseecom_proxy.json) | [Auditoria](boot-qseecom-dma-reconstruction.md) |
+| `msm_dma_iommu_mapping` | 🟠 Offline, 6/6 funções, 28/28 CRCs importados e 4/4 exportados | [Fontes](../references/nx809j-boot-candidates/msm_dma_iommu_mapping.json) | [Auditoria](boot-qseecom-dma-reconstruction.md) |
+| `qnoc-qos` | 🟠 Offline, 1/1 função, 2/2 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/qnoc-qos.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
+| `debug_symbol` | 🟠 Offline, 3/3 funções, 10/10 CRCs de importação e 2/2 de exportação | [Fontes](../references/nx809j-boot-candidates/debug_symbol.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
+| `icc-clk` | 🟠 Offline, 6/6 funções, 19/19 CRCs de importação e 3/3 de exportação | [Fontes](../references/nx809j-boot-candidates/icc-clk.json) | [Auditoria](boot-qnoc-debug-icc-reconstruction.md) |
+| `nvmem_qcom-spmi-sdam` | 🟠 Offline, 5/5 funções e 12/12 CRCs / Offline match | [Código](../drivers/nvmem_qcom-spmi-sdam/) · [Fontes](../references/nx809j-nvmem-spmi-sdam/) | [Auditoria](nvmem-spmi-sdam-reconstruction.md) |
+| `qcom_hwspinlock` | 🟠 Offline, 6/6 funções e 17/17 CRCs / Offline match | [Código](../drivers/qcom_hwspinlock/) · [Fontes](../references/nx809j-qcom-hwspinlock/) | [Auditoria](qcom-hwspinlock-reconstruction.md) |
+| `qcom-reboot-reason` | 🟠 Offline, 5/5 funções e 9/9 CRCs / Offline match | [Código](../drivers/qcom-reboot-reason/) · [Fontes](../references/nx809j-qcom-reboot-reason/) | [Auditoria](qcom-reboot-reason-reconstruction.md) |
+| `gh_mem_notifier` | 🟠 Offline, 5/5 funções, 6/6 CRCs de importação e 2/2 de exportação / Offline match | [Código](../drivers/gh_mem_notifier/) · [Fontes](../references/nx809j-gh-mem-notifier/sources.json) | [Auditoria](gh-mem-notifier-reconstruction.md) |
+| `deferred-free-helper` | 🟠 Offline, 6/6 funções, 17 CRCs de fonte e 1 CRC original / One source CRC mismatch | [Código](../drivers/deferred-free-helper/) · [Fontes](../references/nx809j-deferred-free-helper/sources.json) | [Auditoria](deferred-free-helper-reconstruction.md) |
+| `gh_msgq` | 🟠 Offline, 13/13 funções, 24/24 CRCs importados, 7/7 exportados / Offline match | [Código](../drivers/gh_msgq/) · [Fontes](../references/nx809j-gh-msgq/sources.json) | [Auditoria](gh-msgq-reconstruction.md) |
+| `qcom_ipc_logging` | 🟠 Offline, 31/31 funções, 49/49 CRCs importados, 20/20 exportados / Offline match | [Código](../drivers/qcom_ipc_logging/) · [Fontes](../references/nx809j-sm8850-vendor-providers/sources.json) | [Auditoria](qcom-ipc-logging-reconstruction.md) · [Índice original](stock-boot-provider-index.md) |
 | `pm_debug` | 🟠 Candidato vinculado offline, 37/37 símbolos, 28/28 CRCs de importação, 2/2 de exportação, 18.382 cenários / Linked offline candidate | [Fontes](../references/nx809j-pm-debug/SOURCE.md) · [Código](../drivers/pm_debug/) | [Revisão](pm-debug-review.md) · [Registro](../validation/pm-debug-candidate.json) |
 | `pmic-glink-debug` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-pmic-glink-debug/SOURCE.md) · [Código](../drivers/pmic_glink_debug/) | [Ensaio](pmic-glink-debug-device-trial.md) · [Auditoria](pmic-glink-debug-reconstruction.md) |
 | `charger-ulog-glink` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-charger-ulog-glink/SOURCE.md) · [Código](../drivers/charger_ulog_glink/) | [Ensaio](charger-ulog-glink-device-trial.md) · [Auditoria](charger-ulog-glink-reconstruction.md) |
@@ -40,7 +52,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `mem-offline` | 🟢 Boot e identidade / Boot and identity | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Ensaio](mem-offline-device-trial.md) · [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟢 Boot e identidade / Boot and identity | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Ensaio](cnss_prealloc-device-trial.md) · [Auditoria](cnss-prealloc-reconstruction.md) |
-| `smmu_proxy_dlkm` | 🟠 ABI pendente, 11/11 funções, 38/38 CRCs, 2/2 exportações / ABI review | [Fontes](../references/nx809j-smmu-proxy/SOURCE.md) · [Código](../drivers/smmu_proxy_dlkm/) | [Auditoria](smmu-proxy-dlkm-reconstruction.md) · [Fila](../validation/smmu-proxy-dlkm-abi.json) |
+| `smmu_proxy_dlkm` | 🟠 11/11 funções, 28/38 CRCs de kernel, 9 de provedores SM8850 compilados, 1 original / source and stock CRCs | [Fontes](../references/nx809j-smmu-proxy/SOURCE.md) · [Código](../drivers/smmu_proxy_dlkm/) | [Auditoria](smmu-proxy-dlkm-reconstruction.md) · [Provedores](../validation/smmu-proxy-source-provider-abis.json) |
 | `tz_log_dlkm` | 🟠 ABI pendente, 19/19 funções, 51/51 CRCs, 7/7 tipos SCM / ABI review | [Fontes](../references/nx809j-tz-log/SOURCE.md) · [Código](../drivers/tz_log_dlkm/) | [Auditoria](tz-log-dlkm-reconstruction.md) · [SCM](../validation/tz-log-dlkm-scm-abi.json) |
 | `qcedev-mod_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qcedev-mod-dlkm/SOURCE.md) · [Código](../drivers/qcedev-mod_dlkm/) | [Ensaio](qcedev-mod-dlkm-device-trial.md) · [Auditoria](qcedev-mod-dlkm-reconstruction.md) |
 | `qce50_dlkm` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qce50-dlkm/SOURCE.md) · [Código](../drivers/qce50_dlkm/) | [Ensaio](qce50-dlkm-device-trial.md) · [Auditoria](qce50-dlkm-reconstruction.md) |
@@ -229,7 +241,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qti_pmic_glink` | 🟠 Parcial / Partial, export CRC, 15/15 funções / functions, 61/61 CRCs | [Fontes / Sources](../references/nx809j-qti-pmic-glink/SOURCE.md) · [Código / Code](../drivers/qti-pmic-glink/) | [Auditoria / Audit](qti-pmic-glink-reconstruction.md) |
 
-| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, ABI review | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) |
+| `qcom_spss` | 🟠 Offline, 23/23 funções / functions, 74/74 CRCs, 41 kernel + 6 Qualcomm source-built, `qmp_get` pendente / pending | [Fontes / Sources](../references/nx809j-qcom-spss/SOURCE.md) · [Código / Code](../drivers/qcom-spss/) | [Auditoria / Audit](qcom-spss-reconstruction.md) · [Comparação](../validation/qcom-spss-compiled-provider-candidate.json) |
 
 | `bwmon` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bwmon/SOURCE.md) · [Código / Code](../drivers/bwmon/) | [Ensaio](bwmon-device-trial.md) · [Auditoria](bwmon-reconstruction.md) |
 
@@ -384,3 +396,69 @@ When a new source is found, record its URL, version or commit, license, hash and
 **coresight-tmc, comparação offline / offline comparison.** A espera e o contador foram ajustados conforme o original. 112/112 funções, 141/141 CRCs de importação e 11/11 de exportação coincidem. Passaram as comparações normalizadas e 15 verificações de layout. Duas compilações limpas coincidiram. O provedor IOMMU permanece inferido. Sem assinatura ou instalação. / Hardware and concurrency remain unverified. [Revisão / Review](coresight-tmc-reconstruction.md).
 
 **icnss2, comparação normalizada / normalized comparison.** 238/238 funções, 298/298 CRCs de importação e 60/60 de exportação coincidem. Tabelas GPIO, referências, alternativas e dados foram comparados. Sete linhas de BUG e 14 linhas de etiquetas de alocação diferem e estão registradas. Os testes de rejeição do comparador passaram. Duas compilações limpas coincidiram. Quatro provedores continuam inferidos. Sem assinatura ou instalação. / Physical Wi-Fi and kernel acceptance remain untested. [Revisão / Review](icnss2-review.md).
+
+**cnss2, comparação offline / offline comparison.** 511/511 funções normalizadas, 488/511 em bytes brutos, 372/372 CRCs de importação e 78/78 de exportação coincidem. Duas compilações limpas coincidiram. As diferenças de linhas de diagnóstico estão registradas. A sondagem somente leitura encontrou CNSS2 carregado com Wi-Fi ativo, sem identificação da candidata. Sem assinatura ou instalação. Hardware e aceitação pelo kernel permanecem pendentes. / Physical operation and kernel acceptance remain unverified. [Revisão / Review](cnss2-review.md).
+
+**qca_cld3_peach_v2, revisão parcial / partial review.** Os 595/595 CRCs de importação e os metadados coincidem. Restam 63 nomes exclusivos do original e 26 da candidata. O parser ZTE passou em sete casos locais com suporte simulado. A sondagem ADB foi somente leitura. Sem assinatura ou instalação. Uma nova cópia compilou após retomada e as 19.347 entradas de função coincidiram em bytes brutos entre builds. Os arquivos completos diferem. / Runtime and hardware remain unverified. [Revisão / Review](qcacld3-review.md).
+
+**2026-12-29 · qca_cld3_peach_v2, source and device investigation / investigação de fonte e aparelho.** A compilação limpa com Android Clang `12833971 (r536225)` e `CHIP_NAME=peach_v2` tem SHA-256 `5d68781d8ae4d32722d789f06798b385af3d91ee5c16265492f223405d930900`. 595/595 CRCs de importação e metadados coincidem; 14.681 funções coincidem na comparação com relocações e 4.556 são não coincidentes ou não resolvidas. Uma build anterior teve pontuação maior, mas a reprodução limpa não confirmou esse resultado. A sondagem root ADB somente leitura confirma que o telefone mantém o módulo stock, `wlan0` está ativo e o `wifimac.dat` ligado a `/mnt/vendor/persist/wifimac.dat` passa o formato de seis octetos; nenhum MAC foi coletado. `/proc/config.gz` mostra `CONFIG_ARM_SMMU` desativado, enquanto a build candidata o define como ativo. Resolver essa configuração e as funções restantes antes de qualquer instalação. Nada foi assinado, instalado ou gravado. / The clean build and device snapshot are documented in [review](qcacld3-review.md), [source manifests](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md), and [read-only evidence](../validation/qcacld3-device-readonly-current.json).
+
+**2026-12-29 · qca_cld3_peach_v2, SMMU/IOMMU e instruções / SMMU and instruction review.** A build sem os dois defines falhou em `cds_api.c`. A sondagem isolada confirmou que a chamada QCOM aparece com ambos os defines, como nas referências diretas do stock. Três diferenças em entrada e saída correspondem a linhas de wake lock na candidata. A função de inicialização ainda difere. O comando ZTE e o comportamento real seguem sem confirmação. Nada foi instalado. / The inferred profile has supporting evidence. Exact ZTE flags and runtime remain unverified. [Revisão / Review](qcacld3-review.md).
+
+**2026-12-29 · qca_cld3_peach_v2, fluxo de inicialização / startup flow.** A comparação de `hdd_wlan_start_modules` encontrou 607/607 instruções após alinhar o teste de limpeza sob a hipótese de um booleano válido e campos correspondentes. Nenhuma referência direta ficou sem resolução. A identidade do campo, os flags e a execução real permanecem sem prova. Nada foi instalado. / [Control-flow report](../validation/qcacld3-137c-control-flow.json).
+
+**qca_cld3_peach_v2, testmode e MAC / test mode and MAC.** Em `wlan_hdd_cfg80211_testmode`, 207 instruções normalizadas diferem apenas no número de linha passado à alocação QDF. Em `hdd_update_mac_config`, 58 grupos de diferenças incluem layout de pilha e caminhos de erro. A candidata mantém a validação mais restrita de MAC. As referências de chamadas locais não entram na contagem de relocações. / [Test mode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json). Nenhum teste no aparelho ocorreu.
+
+**qca_cld3_peach_v2, emulação MAC / MAC emulation.** Nove cenários sintéticos em ARM64 tiveram os mesmos estados e contagens. Oito coincidiram nos eventos. Na falha de alocação, o stock chamou a liberação com ponteiro nulo e a candidata evitou a chamada. O firmware de fallback e os auxiliares foram simulados. A pilha foi zerada e entradas longas no parser stock ficaram fora do teste. Nenhum teste de hardware ou instalação. / [Relatório / Report](../validation/qcacld3-137c-mac-arm64.json).
+
+[Provedores compilados do kernel / Compiled kernel providers](kernel-provider-batch.md) · [Índice dos módulos / Module index](../validation/stock-provider-abi-index.json).
+
+**2026-12-29 · Provedores e Wi-Fi / Providers and Wi-Fi.** [52 objetos do kernel e a alternativa QMI](kernel-provider-batch.md) reproduziram 700 símbolos e 10.375 importações coincidentes, incluindo `module_layout`. O perfil QMI do [Wi-Fi](qcacld3-review.md) coincidiu em cinco nomes adicionais, sem perdas no controle. A [candidata qcom_spss](qcom-spss-reconstruction.md) usou 41 CRCs do lote e seis de provedores Qualcomm compilados. O [registro PMIC](qti-pmic-glink-reconstruction.md) continua com CRC divergente. Nenhum módulo foi instalado ou carregado. / No modules were installed or loaded.
+
+**clk-scmi e icc-debug.** Funções, seções e CRCs coincidem na comparação offline. Nada foi instalado. [Relatório](boot-clk-scmi-icc-debug-reconstruction.md).
+
+**qcom_scmi_vendor e cmd-db.** Funções, seções e CRCs coincidem offline. Nada foi instalado. [Relatório](boot-scmi-vendor-cmd-db-reconstruction.md).
+
+**proxy-consumer, debug-regulator e qcom_llcc_pmu.** Comparações offline aprovadas. Sem instalação. [Relatório](boot-regulator-llcc-reconstruction.md).
+
+**Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais, sem instalação. [Relatório](vendor-source-crc-batch.md).
+
+**Segundo lote vendor_dlkm.** Seis candidatas coincidiram offline. [Relatório](vendor-source-crc-batch-2.md).
+
+**Terceiro lote vendor_dlkm.** Três candidatas coincidiram offline. [Relatório](vendor-source-crc-batch-3.md).
+
+**Fontes alternativas SM8850.** Seis candidatas passaram nas comparações offline com CRCs importados gerados do kernel. A seleção do provedor ARM64 de `ioremap_prot` foi verificada. Sem instalação. [Resultados e fontes / Results and sources](oneplus-source-crc-batch.md).
+
+**ifas_inner.** 2/2 funções, 1/1 CRC de importação e 6/6 de exportação coincidem offline. Sem instalação. [Relatório / Report](ifas-inner-reconstruction.md).
+
+**iommu-logger e gh_dbl.** Passaram 2/2 e 15/15 funções e os CRCs de importação e exportação. As opções de configuração estão registradas. Sem instalação. [Relatório / Report](iommu-gunyah-config-reconstruction.md).
+
+**qcom-ipcc.** Fonte OnePlusOSS fixada, 14/14 funções e 29/29 CRCs gerados do kernel coincidem offline. Sem instalação. [Relatório / Report](qcom-ipcc-reconstruction.md).
+
+**SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram nas comparações offline. Sem instalação. [Relatório / Report](smem-cpucp-source-reconstruction.md).
+
+**PCIe PDC, USB e pinctrl.** Três candidatas coincidiram nas comparações offline. Sem instalação. [Relatório / Report](pcie-usb-pinctrl-source-reconstruction.md).
+
+**minidump · Parcial / Partial.** 74/77 funções coincidem em bytes brutos. A comparação normalizada falhou e os CRCs são provisórios. Sem instalação. [Investigação / Investigation](minidump-partial-reconstruction.md).
+
+**Logbuf · Provedor parcial / Partial provider.** Duas candidatas passaram nas comparações de código e CRCs de importação gerados de fontes. O `minidump` ainda está parcial. Sem instalação. [Relatório / Report](logbuf-source-reconstruction.md).
+
+**stub-regulator · Comparação offline / Offline comparison.** 13/13 funções, 12/12 CRCs de importação e seções normalizadas coincidem. Um CRC vem da exportação de `debug-regulator` compilado de fonte. Sem instalação. [Fonte e compilação](../references/nx809j-boot-candidates/stub-regulator.json).
+
+**SCSI e UFS · Auditoria Kbuild / Kbuild audit.** Quatro candidatas coincidiram nas comparações offline. A auditoria de 66 relatórios encontrou zero divergências nos CRCs de kernel registrados. Sem instalação. [Relatório / Report](kbuild-crc-audit.md).
+
+**SPMI PMIC Arbiter.** 87/87 funções, 56/56 CRCs de importação e 1/1 exportação coincidem offline. Sem instalação. [Fonte](../references/nx809j-boot-candidates/spmi-pmic-arb.json).
+
+**LLCC Qualcomm.** 17/17 funções, 27/27 CRCs de importação e 8/8 de exportação coincidem offline. Sem instalação. [Fonte](../references/nx809j-boot-candidates/llcc-qcom.json).
+
+**Socinfo.** 67/67 funções, 31/31 CRCs de importação e 13/13 de exportação coincidem offline. Depende de SMEM compilado de fonte. Sem instalação. [Fonte](../references/nx809j-boot-candidates/socinfo.json).
+
+**Qualcomm SCM e regmap debugfs · Parciais / Partial.** O SCM coincide em 95/132 funções e 98/98 CRCs de exportação. O regmap coincide em 11/13 funções e 4/4 CRCs de exportação. Ambos falham na comparação normalizada. [Investigação e fontes / Investigation and sources](qualcomm-partial-providers.md).
+
+**Dependências Qualcomm · Provedores parciais / Partial providers.** `arm_smmu_pmu`, `mem-prot`, `gic_intr_routing` e `qcom-spmi-pmic` coincidem em funções, seções normalizadas e CRCs de importação offline. Os provedores SCM e regmap continuam parciais. Nada foi instalado. [Relatório / Report](qualcomm-partial-providers.md).
+
+**IPC e AOSS.** `qcom_ipc_logging`, `qcom_aoss`, `mem-offline`, `qcom_fdcvs` e `sys_pm_vx` coincidem em funções, seções normalizadas e CRCs de importação offline. A cadeia inclui provedores parciais. `qcom_stats` tem 27/34 funções e 11/11 exportações coincidentes. [Fontes e limites / Sources and limits](qualcomm-partial-providers.md). Sem instalação.
+
+**Sistema e energia.** Oito candidatas coincidem nas comparações offline com CRCs gerados do kernel. [Resultados e fontes / Results and sources](boot-small-source-batch.md). Sem instalação.
+
+**Vendor e provedores mistos.** Sete candidatas coincidem offline. Três dependem de provedores parciais. [Resultados e fontes / Results and sources](vendor-mixed-provider-batch.md). Sem instalação.

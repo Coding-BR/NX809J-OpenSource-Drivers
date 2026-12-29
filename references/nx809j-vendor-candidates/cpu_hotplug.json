@@ -1,0 +1,34 @@
+{
+  "module": "cpu_hotplug",
+  "sources": [
+    {
+      "kernel_path": "drivers/thermal/qcom/cpu_hotplug.c",
+      "local_path": "candidates/vendor/cpu_hotplug/drivers/thermal/qcom/cpu_hotplug.c",
+      "sha256": "7875f7fb937c66f8d450fed2364e2c8359c896eaa6b2ecc71b1d726a3d021496",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/thermal/qcom/cpu_hotplug.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/cpu.c",
+      "sha256": "0147030f5679170b2498b2790590f3b9637563d64f9165985ae8d2f7503757c3",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/cpu.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "get_cpu_device"
+      ]
+    },
+    {
+      "kernel_path": "drivers/thermal/thermal_core.c",
+      "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "thermal_cooling_device_unregister",
+        "thermal_of_cooling_device_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/cpu_hotplug/Makefile"
+}

@@ -1,0 +1,63 @@
+{
+  "module": "qcom-spmi-temp-alarm",
+  "sources": [
+    {
+      "kernel_path": "drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "sha256": "53ee0a5e43b10efd4551c28aa7c1a43e739d6e0a212a1524862781bd51a37390",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/thermal/qcom/qcom-spmi-temp-alarm.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/vendor/qcom-spmi-temp-alarm/drivers/thermal/qcom/qcom-spmi-temp-alarm.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/iio/inkern.c",
+      "sha256": "0309e8f66baa16b4013443f845bfc5488673d0e9ada097e884c507bde864f8ca",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/iio/inkern.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_iio_channel_get",
+        "iio_read_channel_processed"
+      ]
+    },
+    {
+      "kernel_path": "drivers/thermal/thermal_of.c",
+      "sha256": "595a1f64a744237f78380cfc7e63226bb1890ef03de7202842aa4490c87879cf",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_of.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_thermal_of_zone_register"
+      ]
+    },
+    {
+      "kernel_path": "drivers/thermal/thermal_core.c",
+      "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "thermal_zone_device_update",
+        "thermal_zone_get_crit_temp",
+        "thermal_zone_device_priv"
+      ]
+    },
+    {
+      "kernel_path": "drivers/thermal/thermal_trip.c",
+      "sha256": "42164dab881ebc9914745f9841ead9fc5dc3d658b554474d5cc7101f0d4bf1eb",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_trip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "thermal_zone_for_each_trip"
+      ]
+    },
+    {
+      "kernel_path": "kernel/power/suspend.c",
+      "sha256": "f52421529ad1d23a0e534016c002797382c6afdf55e00d39cc116442c3111ac1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/power/suspend.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pm_suspend_target_state"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/qcom-spmi-temp-alarm/Makefile"
+}

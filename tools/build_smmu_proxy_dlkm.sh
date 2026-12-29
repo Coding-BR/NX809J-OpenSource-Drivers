@@ -13,6 +13,18 @@ mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 cp -a "$ROOT/drivers/smmu_proxy_dlkm" "$OUT/module"
 inferred=()
+providers=()
+if [[ -n "${STOCK_VENDOR_BOOT:-}" ]]; then
+ : "${STOCK_VENDOR_BOOT_MANIFEST:?Set the NX809J vendor_boot manifest}"
+ : "${SPECIFIC_SOURCE_VERIFIED:?Set the SM8850 vendor provider report}"
+ python3 "$ROOT/tools/verify_smmu_stock_providers.py" --stock "$STOCK" \
+  --vendor-boot "$STOCK_VENDOR_BOOT" --manifest "$STOCK_VENDOR_BOOT_MANIFEST" \
+  --source-report "$SPECIFIC_SOURCE_VERIFIED" --output "$OUT/stock-provider-ownership.json"
+ cmp "$ROOT/validation/smmu-stock-provider-ownership.json" "$OUT/stock-provider-ownership.json"
+ for name in gh_msgq mem_buf_dev qcom_dma_heaps; do
+  providers+=(--provider "$name=$STOCK_VENDOR_BOOT/$name.ko")
+ done
+else
 for symbol in mem_buf_dma_buf_get_memparcel_hdl mem_buf_dma_buf_exclusive_owner \
  mem_buf_lend mem_buf_dma_buf_set_destructor; do
  inferred+=(--inferred "$symbol=mem_buf_dev")
@@ -21,8 +33,19 @@ for symbol in gh_msgq_send gh_msgq_recv gh_msgq_register gh_msgq_unregister; do
  inferred+=(--inferred "$symbol=gh_msgq")
 done
 inferred+=(--inferred qti_smmu_proxy_register_callbacks=qcom_dma_heaps)
+fi
+source_args=()
+if [[ -n "${SOURCE_VERIFIED:-}" ]]; then
+ source_args+=(--source-verified "$SOURCE_VERIFIED")
+fi
+if [[ -n "${GENERIC_SOURCE_VERIFIED:-}" ]]; then
+ source_args+=(--source-verified "$GENERIC_SOURCE_VERIFIED")
+fi
+if [[ -n "${SPECIFIC_SOURCE_VERIFIED:-}" ]]; then
+ source_args+=(--source-verified "$SPECIFIC_SOURCE_VERIFIED")
+fi
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" \
- --exclude "$STOCK" --provider "smcinvoke_dlkm=$SMCINVOKE_PROVIDER" "${inferred[@]}"
+ --exclude "$STOCK" --provider "smcinvoke_dlkm=$SMCINVOKE_PROVIDER" "${providers[@]}" "${inferred[@]}" "${source_args[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
  KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/securemsm-kernel -DCONFIG_QTI_SMMU_PROXY=1 -DCONFIG_QCOM_MEM_BUF=1 -DCONFIG_GH_MSGQ=1" \
@@ -48,4 +71,4 @@ deps=lambda p:set(filter(None,subprocess.check_output(["modinfo","-F","depends",
 assert deps(sys.argv[2])==deps(sys.argv[3])
 PY
 python3 "$ROOT/tools/test_smmu_proxy_dlkm.py" | tee "$OUT/host-test.txt"
-echo "Offline comparisons passed. Some provider ownership remains inferred."
+echo "Offline comparisons passed. Device acceptance and behavior remain untested."

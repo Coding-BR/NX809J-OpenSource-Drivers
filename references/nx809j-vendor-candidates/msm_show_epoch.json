@@ -1,0 +1,34 @@
+{
+  "module": "msm_show_epoch",
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/msm_show_epoch.c",
+      "local_path": "candidates/vendor/msm_show_epoch/drivers/soc/qcom/msm_show_epoch.c",
+      "sha256": "83a4391fce423d0314e941163cf0e6ae744ee62c2e3765fc1fc4f668eda692ee",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/soc/qcom/msm_show_epoch.c",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/android/vendor_hooks.c",
+      "sha256": "3644da10d742a099c3abb7ed714cdd59721528d8448ea192c5b6532327bccb8c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/android/vendor_hooks.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__tracepoint_android_vh_show_suspend_epoch_val",
+        "__tracepoint_android_vh_show_resume_epoch_val"
+      ]
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "tracepoint_probe_register"
+      ]
+    }
+  ],
+  "makefile": "candidates/vendor/msm_show_epoch/Makefile"
+}

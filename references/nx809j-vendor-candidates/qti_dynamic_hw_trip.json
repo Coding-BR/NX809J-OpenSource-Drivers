@@ -1,0 +1,45 @@
+{
+  "module": "qti_dynamic_hw_trip",
+  "module_providers": {
+    "qcom_scmi_client": "references/nx809j-boot-candidates/qcom_scmi_client.json",
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/thermal/qcom/qti_dynamic_hw_trip.c",
+      "sha256": "25651921328f59e39d5f32497f3304b036aa77965b91fd72422cb17647257d6c",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/thermal/qcom/qti_dynamic_hw_trip.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti_dynamic_hw_trip/drivers/thermal/qcom/qti_dynamic_hw_trip.c"
+    },
+    {
+      "kernel_path": "include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti_dynamic_hw_trip/include/linux/ipc_logging.h"
+    },
+    {
+      "kernel_path": "include/linux/qcom_scmi_vendor.h",
+      "sha256": "d4f38b98f96b8a82f11dafad55e5fdee81568c8c698473388cd41ad13324e08b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qcom_scmi_vendor.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti_dynamic_hw_trip/include/linux/qcom_scmi_vendor.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/thermal/thermal_core.c",
+      "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/thermal/thermal_core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "thermal_zone_device_register_with_trips",
+        "thermal_zone_device_unregister",
+        "thermal_zone_device_priv"
+      ]
+    }
+  ],
+  "makefile": "candidates/source-verified/vendor/qti_dynamic_hw_trip/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

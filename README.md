@@ -6,6 +6,45 @@
 
 ## Painel do projeto
 
+**Sete candidatas de vendor_dlkm / Seven vendor candidates.** [Resultados, dependências e fontes](docs/vendor-mixed-provider-batch.md). Sem instalação / No installation.
+
+**Oito candidatas de sistema e energia / Eight system and power candidates.** [Comparações offline e fontes](docs/boot-small-source-batch.md). Sem instalação / No installation.
+
+**IPC, AOSS e energia / IPC, AOSS and power.** [Cinco candidatas com dependências parciais e diagnóstico de stats](docs/qualcomm-partial-providers.md). Sem instalação / No installation.
+
+**Qualcomm · Comparação offline com dependências parciais / Offline comparison with partial providers.** [Quatro candidatas e duas investigações de provedores](docs/qualcomm-partial-providers.md). SCM e regmap permanecem parciais. Nada foi instalado / No installation.
+
+**Socinfo.** [67/67 funções e 31/31 CRCs de importação](references/nx809j-boot-candidates/socinfo.json) coincidem offline. Sem instalação / No installation.
+
+**SCSI e UFS / SCSI and UFS.** [Quatro candidatas e auditoria de CRCs do Kbuild](docs/kbuild-crc-audit.md) concluídas offline. Sem instalação / No installation.
+
+**stub-regulator · Comparação offline / Offline comparison.** [13/13 funções e 12/12 CRCs de importação](validation/boot-stub-regulator-candidate.json) coincidem. Depende de `debug-regulator`. Sem instalação / No installation.
+
+**Logbuf · Provedor parcial / Partial provider.** [Duas candidatas coincidem offline](docs/logbuf-source-reconstruction.md) em funções e CRCs de importação. O provedor `minidump` permanece parcial. Sem instalação / No installation.
+
+**QSEECom e DMA offline.** [qseecom_proxy e msm_dma_iommu_mapping](docs/boot-qseecom-dma-reconstruction.md) coincidem em funções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.
+
+**Três candidatas adicionais / Three additional candidates.** [qnoc-qos, debug_symbol e icc-clk](docs/boot-qnoc-debug-icc-reconstruction.md) coincidem em funções, seções e CRCs. Sem assinatura ou instalação / Unsigned and uninstalled.
+
+**Três candidatas offline / Three offline candidates.** [NVMEM SDAM](docs/nvmem-spmi-sdam-reconstruction.md) coincide em 5/5 funções e 12/12 CRCs. [Hardware spinlock](docs/qcom-hwspinlock-reconstruction.md) coincide em 6/6 e 17/17. [Reboot reason](docs/qcom-reboot-reason-reconstruction.md) coincide em 5/5 e 9/9 após recuperar duas entradas da tabela original. Sem assinatura ou instalação / Unsigned and uninstalled.
+
+**gh_mem_notifier · comparação offline aprovada / offline match.** [5/5 funções, 6/6 CRCs de importação e 2/2 de exportação](docs/gh-mem-notifier-reconstruction.md). Provedor conferido por sondagem e módulo original. Sem instalação / Provider checked by source probe and stock module. No installation.
+
+**deferred-free-helper · comparação offline parcial / partial offline comparison.** [6/6 funções e 18/18 CRCs coincidem](docs/deferred-free-helper-reconstruction.md). Um CRC do escalonador usa o valor original por divergência na fonte local. Sem instalação / One scheduler CRC uses the stock value because the local source differs. No installation.
+
+**gh_msgq · comparação offline aprovada / offline match.** [13/13 funções, 24/24 CRCs de importação e 7/7 de exportação](docs/gh-msgq-reconstruction.md). Sem assinatura ou teste no aparelho / Unsigned and untested on the device.
+
+**qcom_ipc_logging · comparação offline aprovada / offline match.** [31/31 funções, 49/49 CRCs de importação e 20/20 de exportação](docs/qcom-ipc-logging-reconstruction.md). Candidata sem assinatura, sem teste no aparelho. / Unsigned and untested on the device.
+
+**Inventário ampliado / Expanded inventory.** [416 módulos distintos nas coletas originais / distinct modules in the stock snapshots](docs/stock-boot-provider-index.md), incluindo 111 exclusivos de vendor_boot / including 111 boot-only modules. A reconstrução de todos permanece pendente / Full reconstruction remains pending.
+
+**Provedores offline.** [Lote de objetos do kernel](docs/kernel-provider-batch.md) compara CRCs calculados de fontes com as importações dos módulos. Uma alternativa QMI reproduziu 10 CRCs divergentes da árvore local. A candidata [qcom_spss](docs/qcom-spss-reconstruction.md) usa 41 CRCs do lote e seis de provedores Qualcomm compilados. `qmp_get` permanece inferido. Nenhum módulo foi instalado. / No modules were installed.
+
+
+**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). A build limpa com Clang r536225 tem 595/595 CRCs iguais; No perfil QMI controlado, 17.096 nomes de função coincidem na comparação com relocações e 2.124 continuam diferentes ou sem resolução. O controle com o cabeçalho do kernel obteve 17.091. A sondagem SMMU/IOMMU apoia o perfil inferido. A comparação de inicialização coincide sob hipótese booleana e o teste de modo difere por um número de linha. O build ZTE segue sem confirmação. A emulação MAC cobriu nove casos e encontrou uma diferença na liberação após falha de alocação. O telefone ainda usa o módulo stock; o candidato não foi instalado. / The phone still runs stock; the candidate was not installed.
+
+**cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
+
 **pm_debug candidato offline / offline candidate.** [37/37 símbolos implementados](docs/pm-debug-review.md), 28/28 CRCs de importação, 2/2 de exportação e 18.382 cenários emulados. A integração e o hardware permanecem sem teste. / Kernel integration and hardware remain untested.
 
 **fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
@@ -1466,7 +1505,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **TZ log offline / Log TZ.** `tz_log_dlkm`: 19/19 funções / functions, 51/51 CRCs. O provedor SCM segue em revisão / SCM provider review remains open. [Auditoria / Audit](docs/tz-log-dlkm-reconstruction.md).
 
-**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs. Provedores pendentes / Provider review pending. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
+**SMMU proxy offline.** `smmu_proxy_dlkm`: 11/11 funções / functions, 38/38 CRCs de importação coincidentes / matching import CRCs. Provedores / Providers: 28 do kernel compilado / compiled kernel, 9 de provedores SM8850 compilados / compiled SM8850 providers, 1 original. [Auditoria / Audit](docs/smmu-proxy-dlkm-reconstruction.md).
 
 **Sysmon offline / Sysmon offline.** `qcom_sysmon`: 21/21 funções / functions, 50/50 CRCs, 4/4 exportações / exports. Sem teste físico / No hardware test. [Auditoria / Audit](docs/qcom-sysmon-reconstruction.md).
 
@@ -1631,3 +1670,29 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **STM core offline.** Composição de dois objetos recuperada, 47/54 funções idênticas, 72/72 CRCs de importação e 9/9 de exportação. / Two-object build recovered, 714 ARM64 scenarios. [Revisão / Review](docs/stm-core-reconstruction.md).
 
 **coresight-tmc · comparação offline / offline comparison.** 112/112 funções, 141/141 CRCs de importação e 11/11 de exportação coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O módulo permanece sem assinatura e não foi instalado. O provedor IOMMU foi inferido. / Hardware remains untested and IOMMU ownership is inferred. [Revisão / Review](docs/coresight-tmc-reconstruction.md).
+
+**2026-12-29 · clk-scmi e icc-debug.** 16/16 e 8/8 funções, 12/12 e 21/21 CRCs de importação e 0 e 2/2 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-clk-scmi-icc-debug-reconstruction.md).
+
+**2026-12-29 · qcom_scmi_vendor e cmd-db.** 7/7 e 11/11 funções, 7/7 e 18/18 CRCs de importação e 0 e 6/6 exportações. Sem instalação. / Offline matches, uninstalled. [Relatório / Report](docs/boot-scmi-vendor-cmd-db-reconstruction.md).
+
+**2026-12-29 · proxy-consumer, debug-regulator, qcom_llcc_pmu.** 10/10, 31/31 e 15/15 funções coincidem offline. Sem instalação. [Relatório / Report](docs/boot-regulator-llcc-reconstruction.md). O [índice de progresso](docs/offline-progress-index.md) separa evidência offline e histórico do aparelho.
+
+**2026-12-29 · Lote vendor_dlkm.** 14 candidatas passaram nas comparações locais de funções, seções e CRCs gerados de fontes do kernel. Nada foi instalado. / 14 offline matches, uninstalled. [Resultados e fontes / Results and sources](docs/vendor-source-crc-batch.md).
+
+**Segundo lote vendor_dlkm.** Mais seis candidatas coincidiram nas comparações offline. Nada foi instalado. / Six additional offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-2.md).
+
+**Terceiro lote vendor_dlkm.** Três candidatas coincidiram offline, incluindo a adaptação documentada de `qcom_dynamic_ramoops`. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-3.md).
+
+**Fontes alternativas SM8850.** Seis candidatas passaram na comparação offline. Nenhuma foi instalada. / Six offline matches, uninstalled. [Resultados / Results](docs/oneplus-source-crc-batch.md).
+
+**ifas_inner.** A comparação offline passou para as duas funções e seis exportações. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/ifas-inner-reconstruction.md).
+
+**iommu-logger e gh_dbl.** As opções de compilação foram identificadas e as comparações offline passaram. Sem instalação. / Build options identified and offline comparisons passed. [Relatório / Report](docs/iommu-gunyah-config-reconstruction.md).
+
+**qcom-ipcc.** 14/14 funções e 29/29 CRCs de importação coincidem offline. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/qcom-ipcc-reconstruction.md).
+
+**SMEM, CPUCP, RTC e TZMEM.** Quatro candidatas passaram na comparação offline com CRCs do kernel. Sem instalação. / Four offline matches, uninstalled. [Relatório / Report](docs/smem-cpucp-source-reconstruction.md).
+
+**PCIe PDC, USB e pinctrl.** Três candidatas coincidiram offline com CRCs do kernel. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/pcie-usb-pinctrl-source-reconstruction.md).
+
+**minidump · Parcial / Partial.** A candidata de diagnóstico reproduziu 74/77 funções. As diferenças de código e a validação dos provedores permanecem pendentes. Sem instalação. [Investigação / Investigation](docs/minidump-partial-reconstruction.md).

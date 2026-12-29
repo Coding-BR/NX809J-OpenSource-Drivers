@@ -1,0 +1,70 @@
+{
+  "counts": {
+    "source_built_kernel": 7,
+    "source_built_module_export": 3
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "debug_symbol_available": {
+      "crc": "0x5e505530",
+      "provider": "debug_symbol",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug_symbol.json",
+      "state": "source_built_module_export"
+    },
+    "debug_symbol_lookup_name": {
+      "crc": "0x3bb0d406",
+      "provider": "debug_symbol",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/debug_symbol.json",
+      "state": "source_built_module_export"
+    },
+    "kimage_voffset": {
+      "crc": "0x7f175992",
+      "source": "arch/arm64/mm/mmu.c",
+      "state": "source_built_kernel"
+    },
+    "memstart_addr": {
+      "crc": "0xc9a2f5d2",
+      "source": "arch/arm64/mm/init.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "provider": "minidump",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/minidump.json",
+      "state": "source_built_module_export"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "debug_symbol": "offline_candidate",
+    "minidump": "partial_diagnostic"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "a169a31abe045fc5221988f6fa98edca9565f4f8e046d9eceddd9a8e8e588795"
+}

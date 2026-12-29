@@ -1,0 +1,30 @@
+{
+  "candidate_depends": "qcom_aoss,qcom-scm,rproc_qcom_common,qcom_sysmon,mdt_loader,qcom_glink_spss,qcom_glink",
+  "candidate_imports": 74,
+  "candidate_sha256": "6ac5773f926c55438a0e9b753b4f4cc38b9c4f619a3e7aed5d5e3aa564c84859",
+  "candidate_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+  "device_actions": "None. No installation, loading or partition writes.",
+  "export_crcs_match": 2,
+  "functions": "qcom-spss-compiled-provider-functions.json",
+  "host_test": "qcom-spss-compiled-provider-host-test.txt",
+  "import_crcs_match": 74,
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "kernel_provider_comparison": "kernel-provider-batch-abis.json",
+  "limitations": [
+    "qmp_get source-built CRC differs from stock",
+    "Provider ownership inferred from dependency metadata",
+    "BTF unavailable without vmlinux",
+    "Kernel acceptance and hardware untested"
+  ],
+  "other_import_crcs": "Diagnostic table and stock module providers, not a complete source-built kernel ABI.",
+  "provider_comparison": "qcom-spss-compiled-provider-abis.json",
+  "remaining_inferred_provider_crc": "qmp_get",
+  "runtime_sections": "qcom-spss-compiled-provider-runtime.json",
+  "source_built_kernel_imports": 41,
+  "source_built_qcom_provider_imports": 6,
+  "stock_depends": "qcom_aoss,qcom-scm,rproc_qcom_common,qcom_sysmon,mdt_loader,qcom_glink_spss,qcom_glink",
+  "stock_exports": 2,
+  "stock_imports": 74,
+  "stock_sha256": "9bf9c85a28fac0d1bab2c6ab29313121597e3fd9736a3ea9bea76a0c4cc4b280",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

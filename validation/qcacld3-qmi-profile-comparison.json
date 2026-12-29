@@ -1,0 +1,66 @@
+{
+  "limitations": [
+    "Same source checkout, build path and symbol table were used.",
+    "No device load, hardware test or firmware equivalence was assessed."
+  ],
+  "matching_names_delta": 5,
+  "newly_differing_names": [],
+  "newly_matching_names": [
+    "os_if_qmi_wfds_ipcc_map_n_cfg_msg",
+    "os_if_qmi_wfds_send_config_msg",
+    "os_if_qmi_wfds_send_misc_req_msg",
+    "os_if_qmi_wfds_send_req_mem_msg",
+    "os_if_qmi_wfds_send_ut_cmd_req_msg"
+  ],
+  "profiles": {
+    "kernel": {
+      "candidate_build_id": "5d1c58d4b711d6c80b42bde84687a3a856c96fcb",
+      "candidate_coverage": {
+        "function_relocation_entries": 320249,
+        "unresolved_targets": 1310
+      },
+      "candidate_sha256": "91af5a6f3c94a48b522ca8f4bd84e2a23d8353df1aad35ea3fc485501c2c8852",
+      "import_crcs": {
+        "candidate_count": 595,
+        "candidate_only": 0,
+        "crc_differences": 0,
+        "matching": 595,
+        "stock_count": 595,
+        "stock_only": 0
+      },
+      "matching_function_names_with_references": 17091,
+      "nonmatching_or_unresolved_names": 2129,
+      "report_sha256": [
+        "32b29077b0409967cdc8040980a9914cb0f4c70ab02257cca77ceb3c1191ee58",
+        "33d01f3a37db0a35714750721de21f58b0f3ea319d0c748197ccf5ab5bccf91a"
+      ],
+      "stock_build_id": "c2428b9288cba7f23c8bc76096d140a064a9a3e6",
+      "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2"
+    },
+    "oneplus": {
+      "candidate_build_id": "606f0ab61d56e6436d637268200e277eb927e9c4",
+      "candidate_coverage": {
+        "function_relocation_entries": 320249,
+        "unresolved_targets": 1310
+      },
+      "candidate_sha256": "1cb7dd7bf608ad149e8018d3b9b6be39e9a6890d0ebfc0cb7f5406ccafa15622",
+      "import_crcs": {
+        "candidate_count": 595,
+        "candidate_only": 0,
+        "crc_differences": 0,
+        "matching": 595,
+        "stock_count": 595,
+        "stock_only": 0
+      },
+      "matching_function_names_with_references": 17096,
+      "nonmatching_or_unresolved_names": 2124,
+      "report_sha256": [
+        "66a2f423b9a8b1eae60c346d95673ae46726537d9ddc2f427b0d60c5e121bc53",
+        "04144eaa356259e7c627548138b77e6eac5b3ebb02823b4e41cf2d53b8c9603c"
+      ],
+      "stock_build_id": "c2428b9288cba7f23c8bc76096d140a064a9a3e6",
+      "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2"
+    }
+  },
+  "scope": "Static direct relocation comparison. Unknown targets and transitive behavior remain unresolved."
+}

@@ -1,0 +1,134 @@
+{
+  "counts": {
+    "source_built_kernel": 20,
+    "source_built_module_export": 3
+  },
+  "imports": {
+    "___ratelimit": {
+      "crc": "0xa3384a5c",
+      "source": "lib/ratelimit.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_nvmem_cell_get": {
+      "crc": "0x8ac07a09",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "devm_request_threaded_irq": {
+      "crc": "0x4683501f",
+      "source": "kernel/irq/devres.c",
+      "state": "source_built_kernel"
+    },
+    "idr_alloc": {
+      "crc": "0x031ca02e",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "idr_destroy": {
+      "crc": "0xb5693d90",
+      "source": "lib/radix-tree.c",
+      "state": "source_built_kernel"
+    },
+    "idr_find": {
+      "crc": "0x03512ca4",
+      "source": "lib/idr.c",
+      "state": "source_built_kernel"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_cell_read": {
+      "crc": "0x22690a37",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "platform_get_irq": {
+      "crc": "0xa39e1523",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "regulator_get_optional": {
+      "crc": "0x5c7a3bfa",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    },
+    "regulator_notifier_call_chain": {
+      "crc": "0x23b82423",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    },
+    "regulator_put": {
+      "crc": "0xee6e57ff",
+      "source": "drivers/regulator/core.c",
+      "state": "source_built_kernel"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_match_with_partial_provider"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "16eef5c5326f6ca780a9effa8c5f8b914e7322758a10afd60e27eff3038e0915"
+}

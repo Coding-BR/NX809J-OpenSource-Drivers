@@ -1,0 +1,95 @@
+{
+  "counts": {
+    "source_built_kernel": 17
+  },
+  "imports": {
+    "__memcpy_fromio": {
+      "crc": "0x7c5d831e",
+      "source": "arch/arm64/kernel/io.c",
+      "state": "source_built_kernel"
+    },
+    "__memcpy_toio": {
+      "crc": "0x45336082",
+      "source": "arch/arm64/kernel/io.c",
+      "state": "source_built_kernel"
+    },
+    "__memset_io": {
+      "crc": "0x35a367f6",
+      "source": "arch/arm64/kernel/io.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "arm64_use_ng_mappings": {
+      "crc": "0x3239fbdb",
+      "source": "arch/arm64/kernel/cpufeature.c",
+      "state": "source_built_kernel"
+    },
+    "ioremap_prot": {
+      "crc": "0xc948ac44",
+      "source": "arch/arm64/mm/ioremap.c",
+      "state": "source_built_kernel"
+    },
+    "iounmap": {
+      "crc": "0xfbb66790",
+      "source": "mm/ioremap.c",
+      "state": "source_built_kernel"
+    },
+    "log_post_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "of_address_to_resource": {
+      "crc": "0x192350c6",
+      "source": "drivers/of/address.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_compatible_node": {
+      "crc": "0x730d7351",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "strlen": {
+      "crc": "0x90d19584",
+      "source": "arch/arm64/lib/strlen.S",
+      "state": "source_built_kernel"
+    },
+    "strncmp": {
+      "crc": "0xd6761c95",
+      "source": "arch/arm64/lib/strncmp.S",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {},
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "f0faabd14200fcff04f186fe6f6ef51d729c39167ff485fca5c0d6633e717d07"
+}

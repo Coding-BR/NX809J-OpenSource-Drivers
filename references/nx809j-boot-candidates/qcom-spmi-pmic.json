@@ -1,0 +1,80 @@
+{
+  "module": "qcom-spmi-pmic",
+  "module_providers": {
+    "qti-regmap-debugfs": "references/nx809j-partial-candidates/qti-regmap-debugfs.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/mfd/qcom-spmi-pmic.c",
+      "sha256": "5539c4c0c99a3d9812c23649b86fc36755271303cc1598964f9068671c0d18ab",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/mfd/qcom-spmi-pmic.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom-spmi-pmic/drivers/mfd/qcom-spmi-pmic.c"
+    },
+    {
+      "kernel_path": "include/linux/qti-regmap-debugfs.h",
+      "sha256": "92f541421966c25689ec454806e5b01164fd99481431fe5e3bd37de90e9f2a69",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-regmap-debugfs.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/qcom-spmi-pmic/include/linux/qti-regmap-debugfs.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/device.c",
+      "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/device.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_match_device"
+      ]
+    },
+    {
+      "kernel_path": "drivers/spmi/spmi.c",
+      "sha256": "55774afeddb304aea47142c15f8404fd8d8cfe263792c7a827ad2af17d3cc65f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/spmi/spmi.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__spmi_driver_register",
+        "spmi_find_device_by_of_node"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/driver.c",
+      "sha256": "49b475f7566ce9d56a80066b4c8f00c5506dfe9055db0f1cddba38b5e33e048a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/driver.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "driver_unregister"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/regmap/regmap-spmi.c",
+      "sha256": "299fcc3e2cf48660b7906b953a236d1ce3c2d44d526b56451a13e858ad02b86a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/regmap/regmap-spmi.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__devm_regmap_init_spmi_ext"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/property.c",
+      "sha256": "50cedf4cfa801f99c11b87c834a9f5d67dd34ffc858a60d11e9de92e829cf9c7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/platform.c",
+      "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_of_platform_populate"
+      ]
+    }
+  ],
+  "makefile": "drivers/qcom-spmi-pmic/Makefile"
+}

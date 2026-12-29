@@ -1,0 +1,12 @@
+{
+  "scope": "Static analysis of the stock module. The buffer count is an inference, verified by the offline rebuild.",
+  "tool": "REA",
+  "stock_sha256": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add",
+  "analysis_evidence_id": "ev_8e20df3fbf32ee9f290778da5a72ed7da11a2b147733987499fba5ecbc246b80",
+  "parent_evidence_id": "ev_d64536390695e5295586ac29c1f809fbcae3bc72763340938212dd0da983f",
+  "local_evidence_bundle_sha256": "4d052af751ed6492a3a5b519c638b86de09f460e8e5d1a2fbdc46dcd87ff3ed1",
+  "function": "register_minidump",
+  "observed": "ARM64 compares the buffer count to 0xf and branches if greater. The public source increments the count and tests count < CONFIG_IPC_LOG_MINIDUMP_BUFFERS.",
+  "inferred_config": "CONFIG_IPC_LOG_MINIDUMP_BUFFERS=16",
+  "verification": "31 named function byte sequences and normalized runtime sections match the stock module."
+}

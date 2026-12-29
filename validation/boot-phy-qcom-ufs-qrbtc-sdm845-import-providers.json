@@ -1,0 +1,121 @@
+{
+  "counts": {
+    "source_built_kernel": 16,
+    "source_built_module_export": 4
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "arm64_use_ng_mappings": {
+      "crc": "0x3239fbdb",
+      "source": "arch/arm64/kernel/cpufeature.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "get_ufs_qcom_phy": {
+      "crc": "0x13c09ac5",
+      "provider": "phy-qcom-ufs",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/phy-qcom-ufs.json",
+      "state": "source_built_module_export"
+    },
+    "ioremap_prot": {
+      "crc": "0xc948ac44",
+      "source": "arch/arm64/mm/ioremap.c",
+      "state": "source_built_kernel"
+    },
+    "iounmap": {
+      "crc": "0xfbb66790",
+      "source": "mm/ioremap.c",
+      "state": "source_built_kernel"
+    },
+    "ktime_get": {
+      "crc": "0xff9a6e5c",
+      "source": "kernel/time/timekeeping.c",
+      "state": "source_built_kernel"
+    },
+    "log_post_read_mmio": {
+      "crc": "0xec62c96b",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_post_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_read_mmio": {
+      "crc": "0xf5e9ca2e",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "ufs_qcom_phy_calibrate": {
+      "crc": "0x834db2f7",
+      "provider": "phy-qcom-ufs",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/phy-qcom-ufs.json",
+      "state": "source_built_module_export"
+    },
+    "ufs_qcom_phy_generic_probe": {
+      "crc": "0x1fd022e6",
+      "provider": "phy-qcom-ufs",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/phy-qcom-ufs.json",
+      "state": "source_built_module_export"
+    },
+    "ufs_qcom_phy_get_reset": {
+      "crc": "0xc4f3e52a",
+      "provider": "phy-qcom-ufs",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/phy-qcom-ufs.json",
+      "state": "source_built_module_export"
+    },
+    "usleep_range_state": {
+      "crc": "0xfdbae8c6",
+      "source": "kernel/time/timer.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "phy-qcom-ufs": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "4f6f0837ce2e47c1dc9095f9130d2c59601d2097958df798a15569e344607d6a"
+}

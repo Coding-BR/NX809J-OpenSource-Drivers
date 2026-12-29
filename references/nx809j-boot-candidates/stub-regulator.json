@@ -1,0 +1,43 @@
+{
+  "module": "stub-regulator",
+  "module_providers": {
+    "debug-regulator": "references/nx809j-boot-candidates/debug-regulator.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/regulator/stub-regulator.c",
+      "sha256": "b5587649dc481fab04c189e7b4700ad12a042040e3d4a5fe3ca7c45def8fed8f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/regulator/stub-regulator.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/stub-regulator/drivers/regulator/stub-regulator.c"
+    },
+    {
+      "kernel_path": "include/linux/regulator/debug-regulator.h",
+      "sha256": "a9510e4a15452c34b0c16457a66fd428f095f37002c32c221b5790d6ab3ab1ad",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/regulator/debug-regulator.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/stub-regulator/include/linux/regulator/debug-regulator.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/regulator/of_regulator.c",
+      "sha256": "a45e4b86bcae6582431e3191e894c34496fda30d5c42885b8f1d60f587222f2f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/of_regulator.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_get_regulator_init_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/regulator/devres.c",
+      "sha256": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/regulator/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_regulator_register"
+      ]
+    }
+  ],
+  "makefile": "drivers/stub-regulator/Makefile"
+}

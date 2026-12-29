@@ -1,0 +1,154 @@
+{
+  "deferred_free": {
+    "candidate": {
+      "external_branches": {
+        "__list_add_valid_or_report": 1,
+        "__wake_up": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "8e086694267fa4071cdf7d1dc99f6d7b13eb0cd47dc6826bf387ae3d54b37f13",
+      "size": 212
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_add_valid_or_report": 1,
+        "__wake_up": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "8e086694267fa4071cdf7d1dc99f6d7b13eb0cd47dc6826bf387ae3d54b37f13",
+      "size": 212
+    }
+  },
+  "deferred_free_thread": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 2,
+        "finish_wait": 1,
+        "init_wait_entry": 1,
+        "prepare_to_wait_event": 1,
+        "schedule": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1f391e000e4f6491c10a7c98348db8a6cac2afafd7d4432894c20361bf10d19f",
+      "size": 184
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 2,
+        "_raw_spin_unlock_irqrestore": 2,
+        "finish_wait": 1,
+        "init_wait_entry": 1,
+        "prepare_to_wait_event": 1,
+        "schedule": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "1f391e000e4f6491c10a7c98348db8a6cac2afafd7d4432894c20361bf10d19f",
+      "size": 184
+    }
+  },
+  "free_one_item": {
+    "candidate": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "a41e0ac310da49b0cb986900ba8d4a8050ba271a4f65b5c866211bba406a72cd",
+      "size": 260
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 2
+      },
+      "indirect_calls": 1,
+      "raw_sha256": "a41e0ac310da49b0cb986900ba8d4a8050ba271a4f65b5c866211bba406a72cd",
+      "size": 260
+    }
+  },
+  "freelist_shrink_count": {
+    "candidate": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "31147e8294f60a13cf00854d958121eb8a622dc88287f65dc701691aad7e4fb3",
+      "size": 72
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_raw_spin_lock_irqsave": 1,
+        "_raw_spin_unlock_irqrestore": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "31147e8294f60a13cf00854d958121eb8a622dc88287f65dc701691aad7e4fb3",
+      "size": 72
+    }
+  },
+  "freelist_shrink_scan": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "a07063c002e5613f25d55d1eaced697e63995b1e8ef2657d3fd96c8fc68f4313",
+      "size": 88
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "raw_sha256": "a07063c002e5613f25d55d1eaced697e63995b1e8ef2657d3fd96c8fc68f4313",
+      "size": 88
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__init_waitqueue_head": 1,
+        "_printk": 2,
+        "kthread_create_on_node": 1,
+        "kthread_stop": 1,
+        "sched_set_normal": 1,
+        "shrinker_alloc": 1,
+        "shrinker_register": 1,
+        "wake_up_process": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bee5dc02ea0cfd0bf464b2b4d0d618f44b98094d99983019a74601c2ddef405d",
+      "size": 264
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__init_waitqueue_head": 1,
+        "_printk": 2,
+        "kthread_create_on_node": 1,
+        "kthread_stop": 1,
+        "sched_set_normal": 1,
+        "shrinker_alloc": 1,
+        "shrinker_register": 1,
+        "wake_up_process": 1
+      },
+      "indirect_calls": 0,
+      "raw_sha256": "bee5dc02ea0cfd0bf464b2b4d0d618f44b98094d99983019a74601c2ddef405d",
+      "size": 264
+    }
+  }
+}

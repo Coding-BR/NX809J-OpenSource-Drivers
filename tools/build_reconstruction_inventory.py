@@ -93,6 +93,12 @@ def main():
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
     offline_reviews = {
+        "qca_cld3_peach_v2": ("trial_partial", "qcacld3-qmi-oneplus-baseline.json",
+            "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0"),
+        "qcom_spss": ("abi_review", "qcom-spss-compiled-provider-candidate.json",
+            read_json(REF / "nx809j-qcom-spss/sources.json")[0]["source_url"]),
+        "cnss2": ("offline_match", "cnss2-candidate.json",
+            read_json(VAL / "cnss2-candidate.json")["source_url"]),
         "icnss2": ("offline_match", "icnss2-candidate.json",
             read_json(VAL / "icnss2-candidate.json")["source_url"]),
         "coresight_tmc": ("offline_match", "coresight-tmc-offline-review.json",
