@@ -1,0 +1,584 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "unregister_rpmsg_driver": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "unregister_rpmsg_driver": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__register_rpmsg_driver": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__register_rpmsg_driver": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    }
+  },
+  "qcom_add_sysmon_subdev": {
+    "candidate": {
+      "external_branches": {
+        "__init_swait_queue_head": 4,
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "__mutex_init": 2,
+        "_dev_err": 2,
+        "blocking_notifier_chain_register": 1,
+        "devm_request_threaded_irq": 1,
+        "init_timer_key": 1,
+        "kfree": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "of_irq_get_byname": 1,
+        "qmi_add_lookup": 1,
+        "qmi_handle_init": 1,
+        "rproc_add_subdev": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "4c374ad5c5e293a05d3f6d555b316763734cd29494d0d1f722b814eb67d9ced6",
+      "raw_sha256": "4c374ad5c5e293a05d3f6d555b316763734cd29494d0d1f722b814eb67d9ced6",
+      "size": 760
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__init_swait_queue_head": 4,
+        "__kmalloc_cache_noprof": 2,
+        "__list_add_valid_or_report": 1,
+        "__mutex_init": 2,
+        "_dev_err": 2,
+        "blocking_notifier_chain_register": 1,
+        "devm_request_threaded_irq": 1,
+        "init_timer_key": 1,
+        "kfree": 2,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "of_irq_get_byname": 1,
+        "qmi_add_lookup": 1,
+        "qmi_handle_init": 1,
+        "rproc_add_subdev": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "4c374ad5c5e293a05d3f6d555b316763734cd29494d0d1f722b814eb67d9ced6",
+      "raw_sha256": "4c374ad5c5e293a05d3f6d555b316763734cd29494d0d1f722b814eb67d9ced6",
+      "size": 760
+    }
+  },
+  "qcom_remove_sysmon_subdev": {
+    "candidate": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "blocking_notifier_chain_unregister": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "qmi_handle_release": 1,
+        "rproc_remove_subdev": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "449d4b08c9b6838031073a5a39fb1f034d1abb51247eb232bc1ab3d68e5ca6fe",
+      "raw_sha256": "449d4b08c9b6838031073a5a39fb1f034d1abb51247eb232bc1ab3d68e5ca6fe",
+      "size": 192
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__list_del_entry_valid_or_report": 1,
+        "blocking_notifier_chain_unregister": 1,
+        "kfree": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "qmi_handle_release": 1,
+        "rproc_remove_subdev": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "449d4b08c9b6838031073a5a39fb1f034d1abb51247eb232bc1ab3d68e5ca6fe",
+      "raw_sha256": "449d4b08c9b6838031073a5a39fb1f034d1abb51247eb232bc1ab3d68e5ca6fe",
+      "size": 192
+    }
+  },
+  "qcom_sysmon_get_txn_id": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "10e44abd6ce31ba8bb05ad53e6ba4d9e3e2f846652c310a2fec39ea947f25d26",
+      "raw_sha256": "10e44abd6ce31ba8bb05ad53e6ba4d9e3e2f846652c310a2fec39ea947f25d26",
+      "size": 8
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "10e44abd6ce31ba8bb05ad53e6ba4d9e3e2f846652c310a2fec39ea947f25d26",
+      "raw_sha256": "10e44abd6ce31ba8bb05ad53e6ba4d9e3e2f846652c310a2fec39ea947f25d26",
+      "size": 8
+    }
+  },
+  "qcom_sysmon_shutdown_acked": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "6f6d36c4f771bdbd6626d430b7f94084d5270403b021f7b7d009a72bc9c01c37",
+      "raw_sha256": "6f6d36c4f771bdbd6626d430b7f94084d5270403b021f7b7d009a72bc9c01c37",
+      "size": 24
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "6f6d36c4f771bdbd6626d430b7f94084d5270403b021f7b7d009a72bc9c01c37",
+      "raw_sha256": "6f6d36c4f771bdbd6626d430b7f94084d5270403b021f7b7d009a72bc9c01c37",
+      "size": 24
+    }
+  },
+  "send_event": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 4,
+        "__stack_chk_fail": 1,
+        "_dev_err": 5,
+        "_dev_info": 1,
+        "mod_timer": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "qmi_send_request": 1,
+        "qmi_txn_cancel": 1,
+        "qmi_txn_init": 1,
+        "qmi_txn_wait": 1,
+        "rpmsg_send": 1,
+        "scnprintf": 1,
+        "sized_strscpy": 1,
+        "strnlen": 2,
+        "timer_delete_sync": 1,
+        "wait_for_completion_timeout": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e254ef1655a189ebe4f78a67bdf82e906c19d756128c8e4804a229e4147f9675",
+      "raw_sha256": "e254ef1655a189ebe4f78a67bdf82e906c19d756128c8e4804a229e4147f9675",
+      "size": 796
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 4,
+        "__stack_chk_fail": 1,
+        "_dev_err": 5,
+        "_dev_info": 1,
+        "mod_timer": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "qmi_send_request": 1,
+        "qmi_txn_cancel": 1,
+        "qmi_txn_init": 1,
+        "qmi_txn_wait": 1,
+        "rpmsg_send": 1,
+        "scnprintf": 1,
+        "sized_strscpy": 1,
+        "strnlen": 2,
+        "timer_delete_sync": 1,
+        "wait_for_completion_timeout": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e254ef1655a189ebe4f78a67bdf82e906c19d756128c8e4804a229e4147f9675",
+      "raw_sha256": "e254ef1655a189ebe4f78a67bdf82e906c19d756128c8e4804a229e4147f9675",
+      "size": 796
+    }
+  },
+  "ssctl_del_server": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "d50a79287af122d087dd7a010570dcfe131c176e80be170a3c43ff42ced19759",
+      "raw_sha256": "d50a79287af122d087dd7a010570dcfe131c176e80be170a3c43ff42ced19759",
+      "size": 12
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "d50a79287af122d087dd7a010570dcfe131c176e80be170a3c43ff42ced19759",
+      "raw_sha256": "d50a79287af122d087dd7a010570dcfe131c176e80be170a3c43ff42ced19759",
+      "size": 12
+    }
+  },
+  "ssctl_new_server": {
+    "candidate": {
+      "external_branches": {
+        "complete": 1,
+        "strcmp": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "3a4eed34e1fa9a7e6fdf616c1a6f7cdb93e7a050d8db941c7470698d75817704",
+      "raw_sha256": "3a4eed34e1fa9a7e6fdf616c1a6f7cdb93e7a050d8db941c7470698d75817704",
+      "size": 200
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "complete": 1,
+        "strcmp": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "3a4eed34e1fa9a7e6fdf616c1a6f7cdb93e7a050d8db941c7470698d75817704",
+      "raw_sha256": "3a4eed34e1fa9a7e6fdf616c1a6f7cdb93e7a050d8db941c7470698d75817704",
+      "size": 200
+    }
+  },
+  "sysmon_callback": {
+    "candidate": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "09154336b62983c3a111c77eff5cd3019506bdb5f55c9e8d05f0e64eef7f353c",
+      "raw_sha256": "09154336b62983c3a111c77eff5cd3019506bdb5f55c9e8d05f0e64eef7f353c",
+      "size": 92
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "09154336b62983c3a111c77eff5cd3019506bdb5f55c9e8d05f0e64eef7f353c",
+      "raw_sha256": "09154336b62983c3a111c77eff5cd3019506bdb5f55c9e8d05f0e64eef7f353c",
+      "size": 92
+    }
+  },
+  "sysmon_ind_cb": {
+    "candidate": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "2ea8e0346b322d463e01006855af9d1db3af48858841a4fb4609a97ea173af06",
+      "raw_sha256": "2ea8e0346b322d463e01006855af9d1db3af48858841a4fb4609a97ea173af06",
+      "size": 32
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "2ea8e0346b322d463e01006855af9d1db3af48858841a4fb4609a97ea173af06",
+      "raw_sha256": "2ea8e0346b322d463e01006855af9d1db3af48858841a4fb4609a97ea173af06",
+      "size": 32
+    }
+  },
+  "sysmon_notif_timeout_handler": {
+    "candidate": {
+      "external_branches": {
+        "__warn_printk": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "01af791d95ec4097478a08d3366c97d564999b45cb6febeb3758b98b2dda66b5",
+      "raw_sha256": "01af791d95ec4097478a08d3366c97d564999b45cb6febeb3758b98b2dda66b5",
+      "size": 80
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__warn_printk": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "01af791d95ec4097478a08d3366c97d564999b45cb6febeb3758b98b2dda66b5",
+      "raw_sha256": "01af791d95ec4097478a08d3366c97d564999b45cb6febeb3758b98b2dda66b5",
+      "size": 80
+    }
+  },
+  "sysmon_notify": {
+    "candidate": {
+      "external_branches": {
+        "strcmp": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a29d873379380d51519016ef0c711353b4c73e93621c84749d2b6684780732f5",
+      "raw_sha256": "6ea2978360bae2ce4c44a86fdffefbe4ef4a271192784528223fd56b6912e020",
+      "size": 84
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "strcmp": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a29d873379380d51519016ef0c711353b4c73e93621c84749d2b6684780732f5",
+      "raw_sha256": "6ea2978360bae2ce4c44a86fdffefbe4ef4a271192784528223fd56b6912e020",
+      "size": 84
+    }
+  },
+  "sysmon_prepare": {
+    "candidate": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "c5cb961c1301bac7ab4c75ae0405e8fd6516e6c80b928574b011e644519c5fd5",
+      "raw_sha256": "c5cb961c1301bac7ab4c75ae0405e8fd6516e6c80b928574b011e644519c5fd5",
+      "size": 208
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "c5cb961c1301bac7ab4c75ae0405e8fd6516e6c80b928574b011e644519c5fd5",
+      "raw_sha256": "c5cb961c1301bac7ab4c75ae0405e8fd6516e6c80b928574b011e644519c5fd5",
+      "size": 208
+    }
+  },
+  "sysmon_probe": {
+    "candidate": {
+      "external_branches": {
+        "_dev_err": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 2,
+        "rproc_get_by_child": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a199c8c8760c6112336d94ac2124bd5c2c4de8d455ef69a7fab2b9d9010cbd47",
+      "raw_sha256": "a199c8c8760c6112336d94ac2124bd5c2c4de8d455ef69a7fab2b9d9010cbd47",
+      "size": 188
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_dev_err": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 2,
+        "rproc_get_by_child": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a199c8c8760c6112336d94ac2124bd5c2c4de8d455ef69a7fab2b9d9010cbd47",
+      "raw_sha256": "a199c8c8760c6112336d94ac2124bd5c2c4de8d455ef69a7fab2b9d9010cbd47",
+      "size": 188
+    }
+  },
+  "sysmon_remove": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "5585fd0613e1c3e44091f64a553ad79ddb3df29a372382dff17d5297652d8b7c",
+      "raw_sha256": "5585fd0613e1c3e44091f64a553ad79ddb3df29a372382dff17d5297652d8b7c",
+      "size": 16
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "5585fd0613e1c3e44091f64a553ad79ddb3df29a372382dff17d5297652d8b7c",
+      "raw_sha256": "5585fd0613e1c3e44091f64a553ad79ddb3df29a372382dff17d5297652d8b7c",
+      "size": 16
+    }
+  },
+  "sysmon_shutdown_interrupt": {
+    "candidate": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "1746b3004d111d7bf22b30d103c1e6f6cf3987c09624d6960bf15775f03aa087",
+      "raw_sha256": "1746b3004d111d7bf22b30d103c1e6f6cf3987c09624d6960bf15775f03aa087",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "complete": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "1746b3004d111d7bf22b30d103c1e6f6cf3987c09624d6960bf15775f03aa087",
+      "raw_sha256": "1746b3004d111d7bf22b30d103c1e6f6cf3987c09624d6960bf15775f03aa087",
+      "size": 36
+    }
+  },
+  "sysmon_shutdown_notif_timeout_handler": {
+    "candidate": {
+      "external_branches": {
+        "__warn_printk": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ee718178747b2f0ad8e14f065401d02fe551714fcbf8a8ab96276f566a46a572",
+      "raw_sha256": "ee718178747b2f0ad8e14f065401d02fe551714fcbf8a8ab96276f566a46a572",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__warn_printk": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ee718178747b2f0ad8e14f065401d02fe551714fcbf8a8ab96276f566a46a572",
+      "raw_sha256": "ee718178747b2f0ad8e14f065401d02fe551714fcbf8a8ab96276f566a46a572",
+      "size": 44
+    }
+  },
+  "sysmon_start": {
+    "candidate": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 3,
+        "mutex_unlock": 3,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "f97dd8bdff273691a8af68e65f84e971b3249d249a6ff3cc0ce1781fa3559bc7",
+      "raw_sha256": "2fdc34b94df067f0b04ad1cc58ec9771d39feb9f6a7318d8fe8cf6f7cc4c4410",
+      "size": 344
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 3,
+        "mutex_unlock": 3,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "f97dd8bdff273691a8af68e65f84e971b3249d249a6ff3cc0ce1781fa3559bc7",
+      "raw_sha256": "2fdc34b94df067f0b04ad1cc58ec9771d39feb9f6a7318d8fe8cf6f7cc4c4410",
+      "size": 344
+    }
+  },
+  "sysmon_stop": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "__traceiter_rproc_qcom_event": 1,
+        "_dev_err": 5,
+        "_dev_info": 1,
+        "blocking_notifier_call_chain": 1,
+        "mod_timer": 1,
+        "mutex_lock": 2,
+        "mutex_unlock": 2,
+        "preempt_schedule_notrace": 1,
+        "qmi_send_request": 1,
+        "qmi_txn_cancel": 1,
+        "qmi_txn_init": 1,
+        "qmi_txn_wait": 1,
+        "rpmsg_send": 1,
+        "timer_delete_sync": 1,
+        "try_wait_for_completion": 1,
+        "wait_for_completion_timeout": 3
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a73cc38a21eee088ab1db25e4a63a0d8a36a8d097060662806a4c59faa0d7459",
+      "raw_sha256": "a73cc38a21eee088ab1db25e4a63a0d8a36a8d097060662806a4c59faa0d7459",
+      "size": 848
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "__traceiter_rproc_qcom_event": 1,
+        "_dev_err": 5,
+        "_dev_info": 1,
+        "blocking_notifier_call_chain": 1,
+        "mod_timer": 1,
+        "mutex_lock": 2,
+        "mutex_unlock": 2,
+        "preempt_schedule_notrace": 1,
+        "qmi_send_request": 1,
+        "qmi_txn_cancel": 1,
+        "qmi_txn_init": 1,
+        "qmi_txn_wait": 1,
+        "rpmsg_send": 1,
+        "timer_delete_sync": 1,
+        "try_wait_for_completion": 1,
+        "wait_for_completion_timeout": 3
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a73cc38a21eee088ab1db25e4a63a0d8a36a8d097060662806a4c59faa0d7459",
+      "raw_sha256": "a73cc38a21eee088ab1db25e4a63a0d8a36a8d097060662806a4c59faa0d7459",
+      "size": 848
+    }
+  },
+  "sysmon_unprepare": {
+    "candidate": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "0296c5758feb1698763ab2423bd27a7801766a89b15a57f5e25a6c7154110d4d",
+      "raw_sha256": "0296c5758feb1698763ab2423bd27a7801766a89b15a57f5e25a6c7154110d4d",
+      "size": 208
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__traceiter_rproc_qcom_event": 1,
+        "blocking_notifier_call_chain": 1,
+        "mutex_lock": 1,
+        "mutex_unlock": 1,
+        "preempt_schedule_notrace": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "0296c5758feb1698763ab2423bd27a7801766a89b15a57f5e25a6c7154110d4d",
+      "raw_sha256": "0296c5758feb1698763ab2423bd27a7801766a89b15a57f5e25a6c7154110d4d",
+      "size": 208
+    }
+  }
+}

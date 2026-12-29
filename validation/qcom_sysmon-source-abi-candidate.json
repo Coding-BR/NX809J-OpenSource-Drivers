@@ -1,0 +1,78 @@
+{
+  "candidate_sha256": "473f6e5c473740c305ca5f4c0d6a34b9f32f4ca26ff2c0135db9229a26d1a2a5",
+  "dependencies_match": true,
+  "detail_report": "validation/source-abi/qcom-sysmon/report.json",
+  "device_test": false,
+  "diagnostic_provider_imports": {},
+  "export_count": 4,
+  "export_versions_match": true,
+  "function_count": 21,
+  "import_count": 50,
+  "import_versions_match": true,
+  "kcfi": {
+    "function_exports": 4,
+    "match": true,
+    "prefixes": {
+      "qcom_add_sysmon_subdev": "0xa1123387",
+      "qcom_remove_sysmon_subdev": "0x3492f0cb",
+      "qcom_sysmon_get_txn_id": "0x21860381",
+      "qcom_sysmon_shutdown_acked": "0x4551d45b"
+    }
+  },
+  "kernel_source_imports": 40,
+  "matching_normalized_functions": 21,
+  "matching_raw_functions": 21,
+  "module_provider_states": {
+    "qmi_helpers": "offline_match_source_crc",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 40,
+    "source_built_module_export": 10
+  },
+  "source_provider_imports": {
+    "__traceiter_rproc_qcom_event": {
+      "crc": "0x205ca9be",
+      "owner": "rproc_qcom_common"
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "crc": "0x7c5aa8a7",
+      "owner": "rproc_qcom_common"
+    },
+    "qmi_add_lookup": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_request": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_cancel": {
+      "crc": "0x01f951b1",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_init": {
+      "crc": "0xf0cd9030",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_wait": {
+      "crc": "0xdb001aa5",
+      "owner": "qmi_helpers"
+    }
+  },
+  "state": "offline_match",
+  "stock_sha256": "80ddd7cc4881c94b21025503b880de13c5ecad10a6fad5a3924092c9b5b68505"
+}

@@ -1,0 +1,803 @@
+{
+  "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686",
+  "candidate_sha256": "0180a0cfabb722cba1add6129d7e38c6be52d679f55ce97b6f6aa0411368d859",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 2,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 4,
+    "zero_padding_bytes": [
+      14,
+      14
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "pdm_notify_prepare._alloc_tag",
+        "stock": 846,
+        "candidate": 847
+      },
+      {
+        "symbol": "qcom_rproc_minidump._alloc_tag",
+        "stock": 261,
+        "candidate": 262
+      },
+      {
+        "symbol": "qcom_ssr_get_subsys._alloc_tag",
+        "stock": 601,
+        "candidate": 602
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".data": false,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 431,
+      "candidate_count": 431,
+      "stock_only": [
+        [
+          "ssr_notify_prepare+38",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_prepare+40",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_prepare+48",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_prepare+5c",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_prepare+64",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_prepare+94",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_prepare+a0",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_prepare+a4",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_prepare+c0",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_prepare+c4",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_prepare+c8",
+          275,
+          "string:70726570617265"
+        ],
+        [
+          "ssr_notify_prepare+cc",
+          277,
+          "string:70726570617265"
+        ],
+        [
+          "ssr_notify_prepare+dc",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_prepare+f8",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_start+40",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_start+44",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_start+4c",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_start+60",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_start+68",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_start+98",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_start+a4",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_start+a8",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_start+c4",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_start+c8",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_start+cc",
+          275,
+          "string:7374617274"
+        ],
+        [
+          "ssr_notify_start+d0",
+          277,
+          "string:7374617274"
+        ],
+        [
+          "ssr_notify_start+e0",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_start+fc",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_stop+118",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_stop+40",
+          275,
+          "string:63726173682073746f70"
+        ],
+        [
+          "ssr_notify_stop+44",
+          277,
+          "string:63726173682073746f70"
+        ],
+        [
+          "ssr_notify_stop+68",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_stop+6c",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_stop+74",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_stop+88",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_stop+90",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_stop+bc",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_stop+c8",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_stop+cc",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_stop+e8",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_stop+ec",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_stop+fc",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_unprepare+40",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_unprepare+44",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_unprepare+4c",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_unprepare+60",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_unprepare+68",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_unprepare+94",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_unprepare+a0",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_unprepare+a4",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_unprepare+c0",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_unprepare+c4",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_unprepare+c8",
+          275,
+          "string:756e70726570617265"
+        ],
+        [
+          "ssr_notify_unprepare+cc",
+          277,
+          "string:756e70726570617265"
+        ],
+        [
+          "ssr_notify_unprepare+dc",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_unprepare+f8",
+          283,
+          "preempt_schedule_notrace+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "ssr_notify_prepare+3c",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_prepare+44",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_prepare+4c",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_prepare+60",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_prepare+68",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_prepare+98",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_prepare+a4",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_prepare+a8",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_prepare+c4",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_prepare+c8",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_prepare+cc",
+          275,
+          "string:70726570617265"
+        ],
+        [
+          "ssr_notify_prepare+d0",
+          277,
+          "string:70726570617265"
+        ],
+        [
+          "ssr_notify_prepare+e0",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_prepare+fc",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_start+100",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_start+44",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_start+48",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_start+50",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_start+64",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_start+6c",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_start+9c",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_start+a8",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_start+ac",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_start+c8",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_start+cc",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_start+d0",
+          275,
+          "string:7374617274"
+        ],
+        [
+          "ssr_notify_start+d4",
+          277,
+          "string:7374617274"
+        ],
+        [
+          "ssr_notify_start+e4",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_stop+114",
+          283,
+          "preempt_schedule_notrace+0"
+        ],
+        [
+          "ssr_notify_stop+44",
+          275,
+          "string:63726173682073746f70"
+        ],
+        [
+          "ssr_notify_stop+48",
+          277,
+          "string:63726173682073746f70"
+        ],
+        [
+          "ssr_notify_stop+64",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_stop+68",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_stop+70",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_stop+84",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_stop+8c",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_stop+b8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_stop+c4",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_stop+c8",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_stop+e4",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_stop+e8",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_stop+f8",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_unprepare+44",
+          275,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_unprepare+48",
+          286,
+          "jiffies+0"
+        ],
+        [
+          "ssr_notify_unprepare+50",
+          283,
+          "mod_timer+0"
+        ],
+        [
+          "ssr_notify_unprepare+64",
+          283,
+          "srcu_notifier_call_chain+0"
+        ],
+        [
+          "ssr_notify_unprepare+6c",
+          283,
+          "timer_delete_sync+0"
+        ],
+        [
+          "ssr_notify_unprepare+98",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "ssr_notify_unprepare+a4",
+          275,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_unprepare+a8",
+          277,
+          "__cpu_online_mask+0"
+        ],
+        [
+          "ssr_notify_unprepare+c4",
+          275,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_unprepare+c8",
+          277,
+          "string:737372"
+        ],
+        [
+          "ssr_notify_unprepare+cc",
+          275,
+          "string:756e70726570617265"
+        ],
+        [
+          "ssr_notify_unprepare+d0",
+          277,
+          "string:756e70726570617265"
+        ],
+        [
+          "ssr_notify_unprepare+e0",
+          283,
+          "__traceiter_rproc_qcom_event+0"
+        ],
+        [
+          "ssr_notify_unprepare+fc",
+          283,
+          "preempt_schedule_notrace+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 21,
+      "candidate_count": 21,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 39,
+      "candidate_count": 39,
+      "stock_only": [
+        [
+          "__jump_table+70",
+          261,
+          "ssr_notify_prepare+30"
+        ],
+        [
+          "__jump_table+74",
+          261,
+          "ssr_notify_prepare+98"
+        ],
+        [
+          "__jump_table+80",
+          261,
+          "ssr_notify_start+30"
+        ],
+        [
+          "__jump_table+84",
+          261,
+          "ssr_notify_start+9c"
+        ],
+        [
+          "__jump_table+90",
+          261,
+          "ssr_notify_stop+58"
+        ],
+        [
+          "__jump_table+94",
+          261,
+          "ssr_notify_stop+c0"
+        ],
+        [
+          "__jump_table+a0",
+          261,
+          "ssr_notify_unprepare+30"
+        ],
+        [
+          "__jump_table+a4",
+          261,
+          "ssr_notify_unprepare+98"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+70",
+          261,
+          "ssr_notify_prepare+34"
+        ],
+        [
+          "__jump_table+74",
+          261,
+          "ssr_notify_prepare+9c"
+        ],
+        [
+          "__jump_table+80",
+          261,
+          "ssr_notify_start+34"
+        ],
+        [
+          "__jump_table+84",
+          261,
+          "ssr_notify_start+a0"
+        ],
+        [
+          "__jump_table+90",
+          261,
+          "ssr_notify_stop+54"
+        ],
+        [
+          "__jump_table+94",
+          261,
+          "ssr_notify_stop+bc"
+        ],
+        [
+          "__jump_table+a0",
+          261,
+          "ssr_notify_unprepare+34"
+        ],
+        [
+          "__jump_table+a4",
+          261,
+          "ssr_notify_unprepare+9c"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 12,
+      "candidate_count": 12,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 46,
+      "candidate_count": 46,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [
+        [
+          ".altinstructions+4",
+          261,
+          ".text+2340"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+4",
+          261,
+          ".text+2348"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}
