@@ -76,25 +76,25 @@ static __always_inline void qcom_wdt_print_top_irqs(void)
 	unsigned int irq = nr_ipi_get() + 1;
 	unsigned long long now = sched_clock(), last = wdog_data->last_pet;
 	unsigned long long elapsed;
-	unsigned int i;
+	unsigned int i, lowest = 0;
 
 	rcu_read_lock();
 	for (; irq < nr_irqs; irq++) {
 		struct irq_desc *desc = irq_to_desc(irq);
 		unsigned int count;
-		unsigned int lowest = 0;
 
 		if (!desc)
 			continue;
 		count = kstat_irqs_usr(irq) - (unsigned int)desc->android_vendor_data1;
-		for (i = 1; i < ARRAY_SIZE(top); i++)
-			if (top[i].count < top[lowest].count)
-				lowest = i;
 		if (count <= top[lowest].count)
 			continue;
 		top[lowest].irq = irq;
 		top[lowest].count = count;
 		top[lowest].desc = desc;
+		lowest = 0;
+		for (i = 1; i < ARRAY_SIZE(top); i++)
+			if (top[i].count < top[lowest].count)
+				lowest = i;
 	}
 	rcu_read_unlock();
 	elapsed = now - last;

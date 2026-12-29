@@ -3,6 +3,7 @@
 import csv
 import json
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 RANK = {
@@ -64,6 +65,26 @@ def main():
         sha = report.get("stock_sha256")
         if isinstance(sha, str) and sha in reports:
             reports[sha].append((classify(report), str(path.relative_to(ROOT))))
+    # Older trials use several naming conventions. Index a conservative
+    # partial record when no candidate-named report exists for the same stock.
+    fallback = {sha: [] for sha, entries in reports.items() if not entries}
+    suffixes = ("-trial.json", "-offline-review.json", "-partial.json", "-review.json",
+                "-clean-build.json", "-offline-runtime.json", "-partial-runtime.json",
+                "-offline-versions.json", "-current-versions.json")
+    for path in sorted((ROOT / "validation").glob("*.json")):
+        priority = next((i for i, suffix in enumerate(suffixes) if path.name.endswith(suffix)), None)
+        if priority is None:
+            continue
+        report = json.loads(path.read_text())
+        if not isinstance(report, dict):
+            continue
+        stock, candidate = report.get("stock_sha256"), report.get("candidate_sha256")
+        if (isinstance(stock, str) and stock in fallback and isinstance(candidate, str)
+                and re.fullmatch(r"[0-9a-f]{64}", candidate)):
+            fallback[stock].append((priority, str(path.relative_to(ROOT))))
+    for sha, entries in fallback.items():
+        if entries:
+            reports[sha].append(("partial_report", min(entries)[1]))
     output = []
     for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
         evidence = sorted(reports[sha], key=lambda item: (-RANK[item[0]], item[1]))

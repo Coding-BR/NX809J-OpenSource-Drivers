@@ -13,10 +13,10 @@ O campo `historical_device_state` preserva o registro anterior de vendor_dlkm. E
 - `partial_report` indica que o relatório selecionado não satisfaz os critérios acima.
 - `no_indexed_candidate` indica ausência de relatório candidato associado pelo hash. Pode haver pesquisas ou fontes em andamento.
 
-Os estados descrevem evidências locais. Nenhum deles comprova funcionamento físico, aceitação pelo kernel ou equivalência completa. `best_report` aponta para o relatório escolhido e `report_count` conta os relatórios candidatos encontrados para o hash.
+Os estados descrevem evidências locais. Nenhum deles comprova funcionamento físico, aceitação pelo kernel ou equivalência completa. `best_report` aponta para o relatório escolhido e `report_count` conta os relatórios indexados para o hash. Quando falta um relatório com nome de candidato, o índice procura ensaios e revisões anteriores com hashes do original e da candidata e registra uma evidência como parcial. Essa busca conservadora não promove ensaios antigos a aprovação.
 
 Execute `python3 tools/build_offline_progress_index.py` para regenerar o índice a partir dos inventários e relatórios versionados.
 
 ## English
 
-The index covers 305 vendor_dlkm modules and 111 modules exclusive to vendor_boot, deduplicating the 224 identical overlaps. It links candidate reports by original SHA-256. The historical device state is preserved separately and is not a current device observation. Legacy classifications reflect reported checks without establishing CRC provenance. No index state proves kernel acceptance or physical operation.
+The index covers 305 vendor_dlkm modules and 111 modules exclusive to vendor_boot, deduplicating the 224 identical overlaps. It links candidate reports by original SHA-256. When no candidate-named report exists, a matching earlier trial or review can be indexed as partial. The historical device state is preserved separately and is not a current device observation. Legacy classifications reflect reported checks without establishing CRC provenance. No index state proves kernel acceptance or physical operation.

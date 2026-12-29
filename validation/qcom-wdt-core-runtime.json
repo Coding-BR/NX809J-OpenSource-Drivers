@@ -1,6 +1,6 @@
 {
   "stock_sha256": "a57116071fd10f6653349c689ea65d386a6cd158178c3befabfedd1764aec16a",
-  "candidate_sha256": "1969826fe28838f7281ee58d773902771590f287ab89d38a2c1f1f0706a7d95b",
+  "candidate_sha256": "194023ce2ff4ff3aa87c76c6f33ab7d91e5eaa96a14fe56aed1114771c72f879",
   "match": false,
   "named_rodata": {
     "match": true,
@@ -44,7 +44,7 @@
     ".rela.text": {
       "match": false,
       "stock_count": 298,
-      "candidate_count": 297,
+      "candidate_count": 298,
       "stock_only": [
         [
           "qcom_wdt_register+2c4",
@@ -222,6 +222,16 @@
           "string:4e4f4e414d45"
         ],
         [
+          "qcom_wdt_trigger_bite+344",
+          275,
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
+        ],
+        [
+          "qcom_wdt_trigger_bite+348",
+          277,
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
+        ],
+        [
           "qcom_wdt_trigger_bite+350",
           283,
           "_printk+0"
@@ -297,11 +307,6 @@
           "wdog_data+0"
         ],
         [
-          "qcom_wdt_trigger_bite+43c",
-          283,
-          "__const_udelay+0"
-        ],
-        [
           "qcom_wdt_trigger_bite+44c",
           283,
           "__const_udelay+0"
@@ -329,237 +334,252 @@
           "qcom_wdt_init.__key.25+0"
         ],
         [
-          "qcom_wdt_trigger_bite+198",
+          "qcom_wdt_trigger_bite+100",
+          283,
+          "kstat_irqs_usr+0"
+        ],
+        [
+          "qcom_wdt_trigger_bite+1d0",
+          275,
+          "wdog_data+0"
+        ],
+        [
+          "qcom_wdt_trigger_bite+1d4",
           283,
           "__rcu_read_unlock+0"
         ],
         [
-          "qcom_wdt_trigger_bite+1a4",
+          "qcom_wdt_trigger_bite+1e0",
           275,
           "string:0130546f70206972717320696e206c61737420256c75206d733a0a"
         ],
         [
-          "qcom_wdt_trigger_bite+1a8",
+          "qcom_wdt_trigger_bite+1e4",
           277,
           "string:0130546f70206972717320696e206c61737420256c75206d733a0a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+1c0",
-          283,
-          "_printk+0"
-        ],
-        [
-          "qcom_wdt_trigger_bite+1d4",
-          275,
-          "string:554e4b4e4f574e"
-        ],
-        [
-          "qcom_wdt_trigger_bite+1d8",
-          277,
-          "string:554e4b4e4f574e"
-        ],
-        [
-          "qcom_wdt_trigger_bite+1ec",
-          275,
-          "string:4e4f4e414d45"
-        ],
-        [
-          "qcom_wdt_trigger_bite+1f0",
-          277,
-          "string:4e4f4e414d45"
         ],
         [
           "qcom_wdt_trigger_bite+200",
-          275,
-          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+204",
-          277,
-          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+20c",
           283,
           "_printk+0"
         ],
         [
-          "qcom_wdt_trigger_bite+228",
+          "qcom_wdt_trigger_bite+214",
           275,
+          "string:554e4b4e4f574e"
+        ],
+        [
+          "qcom_wdt_trigger_bite+218",
+          277,
           "string:554e4b4e4f574e"
         ],
         [
           "qcom_wdt_trigger_bite+22c",
+          275,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+230",
           277,
-          "string:554e4b4e4f574e"
+          "string:4e4f4e414d45"
         ],
         [
           "qcom_wdt_trigger_bite+240",
           275,
-          "string:4e4f4e414d45"
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
           "qcom_wdt_trigger_bite+244",
           277,
-          "string:4e4f4e414d45"
-        ],
-        [
-          "qcom_wdt_trigger_bite+254",
-          275,
           "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
-          "qcom_wdt_trigger_bite+258",
-          277,
-          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+25c",
+          "qcom_wdt_trigger_bite+24c",
           283,
           "_printk+0"
         ],
         [
-          "qcom_wdt_trigger_bite+278",
+          "qcom_wdt_trigger_bite+264",
           275,
+          "string:554e4b4e4f574e"
+        ],
+        [
+          "qcom_wdt_trigger_bite+268",
+          277,
           "string:554e4b4e4f574e"
         ],
         [
           "qcom_wdt_trigger_bite+27c",
+          275,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+280",
           277,
-          "string:554e4b4e4f574e"
+          "string:4e4f4e414d45"
         ],
         [
           "qcom_wdt_trigger_bite+290",
           275,
-          "string:4e4f4e414d45"
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
           "qcom_wdt_trigger_bite+294",
           277,
-          "string:4e4f4e414d45"
-        ],
-        [
-          "qcom_wdt_trigger_bite+2a4",
-          275,
           "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
-          "qcom_wdt_trigger_bite+2a8",
-          277,
-          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+2ac",
+          "qcom_wdt_trigger_bite+29c",
           283,
           "_printk+0"
         ],
         [
-          "qcom_wdt_trigger_bite+2c8",
+          "qcom_wdt_trigger_bite+2b4",
           275,
+          "string:554e4b4e4f574e"
+        ],
+        [
+          "qcom_wdt_trigger_bite+2b8",
+          277,
           "string:554e4b4e4f574e"
         ],
         [
           "qcom_wdt_trigger_bite+2cc",
+          275,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+2d0",
           277,
-          "string:554e4b4e4f574e"
+          "string:4e4f4e414d45"
         ],
         [
           "qcom_wdt_trigger_bite+2e0",
           275,
-          "string:4e4f4e414d45"
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
           "qcom_wdt_trigger_bite+2e4",
           277,
-          "string:4e4f4e414d45"
-        ],
-        [
-          "qcom_wdt_trigger_bite+2f4",
-          275,
           "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
-          "qcom_wdt_trigger_bite+2f8",
-          277,
-          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
-        ],
-        [
-          "qcom_wdt_trigger_bite+2fc",
+          "qcom_wdt_trigger_bite+2ec",
           283,
           "_printk+0"
         ],
         [
-          "qcom_wdt_trigger_bite+318",
+          "qcom_wdt_trigger_bite+304",
           275,
+          "string:554e4b4e4f574e"
+        ],
+        [
+          "qcom_wdt_trigger_bite+308",
+          277,
           "string:554e4b4e4f574e"
         ],
         [
           "qcom_wdt_trigger_bite+31c",
+          275,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+320",
           277,
-          "string:554e4b4e4f574e"
+          "string:4e4f4e414d45"
         ],
         [
           "qcom_wdt_trigger_bite+330",
           275,
-          "string:4e4f4e414d45"
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
           "qcom_wdt_trigger_bite+334",
           277,
-          "string:4e4f4e414d45"
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
         ],
         [
-          "qcom_wdt_trigger_bite+34c",
+          "qcom_wdt_trigger_bite+33c",
           283,
           "_printk+0"
         ],
         [
-          "qcom_wdt_trigger_bite+350",
-          286,
-          "wdog_data+0"
-        ],
-        [
           "qcom_wdt_trigger_bite+354",
           275,
-          "string:43617573696e6720612051434f4d2041707073205761746368646f672062697465210a"
+          "string:554e4b4e4f574e"
         ],
         [
           "qcom_wdt_trigger_bite+358",
           277,
+          "string:554e4b4e4f574e"
+        ],
+        [
+          "qcom_wdt_trigger_bite+36c",
+          275,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+370",
+          277,
+          "string:4e4f4e414d45"
+        ],
+        [
+          "qcom_wdt_trigger_bite+380",
+          275,
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
+        ],
+        [
+          "qcom_wdt_trigger_bite+384",
+          277,
+          "string:0130495251202564205b25733a25735d202d2025642074696d65730a"
+        ],
+        [
+          "qcom_wdt_trigger_bite+38c",
+          283,
+          "_printk+0"
+        ],
+        [
+          "qcom_wdt_trigger_bite+390",
+          286,
+          "wdog_data+0"
+        ],
+        [
+          "qcom_wdt_trigger_bite+394",
+          275,
           "string:43617573696e6720612051434f4d2041707073205761746368646f672062697465210a"
         ],
         [
-          "qcom_wdt_trigger_bite+360",
+          "qcom_wdt_trigger_bite+398",
+          277,
+          "string:43617573696e6720612051434f4d2041707073205761746368646f672062697465210a"
+        ],
+        [
+          "qcom_wdt_trigger_bite+3a0",
           283,
           "_dev_err+0"
         ],
         [
-          "qcom_wdt_trigger_bite+364",
+          "qcom_wdt_trigger_bite+3a4",
           286,
           "wdog_data+0"
         ],
         [
-          "qcom_wdt_trigger_bite+38c",
+          "qcom_wdt_trigger_bite+3cc",
           286,
           "wdog_data+0"
         ],
         [
-          "qcom_wdt_trigger_bite+3b8",
+          "qcom_wdt_trigger_bite+3f8",
           286,
           "wdog_data+0"
         ],
         [
-          "qcom_wdt_trigger_bite+3ec",
+          "qcom_wdt_trigger_bite+42c",
           283,
           "__const_udelay+0"
         ],
         [
-          "qcom_wdt_trigger_bite+3fc",
-          283,
-          "__const_udelay+0"
-        ],
-        [
-          "qcom_wdt_trigger_bite+404",
+          "qcom_wdt_trigger_bite+448",
           283,
           "__stack_chk_fail+0"
         ],
@@ -569,19 +589,14 @@
           "nr_irqs+0"
         ],
         [
-          "qcom_wdt_trigger_bite+d0",
+          "qcom_wdt_trigger_bite+dc",
           285,
           "nr_irqs+0"
         ],
         [
-          "qcom_wdt_trigger_bite+e4",
+          "qcom_wdt_trigger_bite+f0",
           283,
           "irq_to_desc+0"
-        ],
-        [
-          "qcom_wdt_trigger_bite+f4",
-          283,
-          "kstat_irqs_usr+0"
         ]
       ]
     },
@@ -700,12 +715,12 @@
         [
           ".altinstructions+1c",
           261,
-          ".text+15f0"
+          ".text+1634"
         ],
         [
           ".altinstructions+4",
           261,
-          ".text+15ec"
+          ".text+1630"
         ]
       ]
     },
