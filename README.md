@@ -96,6 +96,8 @@
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
+**kmparam parcial.** [12/13 funções](docs/kmparam-reconstruction.md) e 11/11 CRCs de exportação coincidem. A inicialização segue em revisão. / Initialization remains under review.
+
 **zte_reboot_ext parcial.** [8/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 4.453 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 
 **gpio_keys_nubia parcial.** [4.240 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs de importação. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
@@ -1568,6 +1570,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARTIAL | [Offline emulation passed](docs/zte-ramdisk-reboot-reconstruction.md), export CRC matches, layout differs |
+| [kmparam](drivers/kmparam/) | PARTIAL | [12/13 raw functions](docs/kmparam-reconstruction.md), 6 kernel imports, 11 exports, hardware untested |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | [31 kernel CRCs and one partial provider](docs/zte-reboot-ext-partial.md), 8/14 raw functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
@@ -1623,6 +1626,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARCIAL | [Emulação offline aprovada](docs/zte-ramdisk-reboot-reconstruction.md), CRC de exportação coincidente, layout divergente |
+| [kmparam](drivers/kmparam/) | PARCIAL | [12/13 funções em bytes](docs/kmparam-reconstruction.md), 6 importações do kernel e 11 exportações, sem ensaio físico |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | [31 CRCs do kernel e um provedor parcial](docs/zte-reboot-ext-partial.md), 8/14 funções em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
@@ -1808,7 +1812,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **msm_memshare · Correspondência offline / Offline match.** 16/16 funções / functions, 54/54 CRCs importados / imports. Revisão do provedor SCM pendente / SCM provider review pending. [Auditoria / Audit](docs/msm-memshare-reconstruction.md). Sem instalação / No installation.
 
-**qcom_q6v5 · Parcial / Partial.** 18/22 funções coincidem em bytes, 47/47 CRCs importados e 13/13 exportados. A emulação comparou 17.115 cenários sem divergências nos campos observados. / 18/22 functions match in raw bytes, with 47/47 import and 13/13 export CRCs. Emulation found no differences in 17,115 scenarios. [Auditoria / Audit](docs/qcom-q6v5-oneplus-trial.md). Sem instalação / No installation.
+**qcom_q6v5 · Parcial / Partial.** 18/22 funções coincidem em bytes, 47/47 CRCs importados e 13/13 exportados. A emulação comparou 17.115 cenários sem divergências nos campos observados. / 18/22 functions match in raw bytes, with 47/47 import and 13/13 export CRCs. Emulation found no differences in 17,115 scenarios. [Auditoria de provedores / Provider audit](docs/qcom-q6v5-source-abi.md). Sem instalação / No installation.
 
 **Q6V5 PAS · Correspondência offline / Offline match.** 36/36 funções / functions, 142/142 CRCs importados / imports, 1/1 exportado / export. Três tipos externos divergem / Three external types differ. [Auditoria / Audit](docs/q6v5-pas-reconstruction.md). Sem instalação / No installation.
 

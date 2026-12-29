@@ -498,3 +498,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 **qcom_soc_wdt e qcom_wdt_core · parcial / partial.** [9/9 funções do SoC e layout coincidem offline](qcom-soc-wdt-reconstruction.md). O núcleo candidato fornece quatro CRCs ao SoC, tem 6/6 exportações e 74/74 importações coincidentes e passou 234 cenários emulados. Layout do núcleo ainda divergente. Sem instalação. / Core layout remains different.
 
 **zte_reboot_ext · parcial / partial.** [32 CRCs coincidentes](zte-reboot-ext-partial.md), com 31 gerados do kernel e um do candidato Q6V5. 4.453 cenários emulados, 8/14 funções em bytes e runtime divergente. Sem instalação. / The Q6V5 provider remains partial.
+
+**qcom_q6v5 · provedores / providers.** [36 CRCs do kernel e 11 dos candidatos auxiliares](qcom-q6v5-source-abi.md). 18/22 funções em bytes, 17.115 cenários emulados sem divergências observadas. Runtime divergente. Sem instalação. / Runtime still differs. No installation.
+
+**kmparam · parcial / partial.** [6 CRCs de importação e 11 de exportação coincidem](kmparam-reconstruction.md). 12/13 funções em bytes, 1.303 cenários emulados sem divergências observadas. Inicialização e runtime ainda divergem. Sem instalação. / Initialization and runtime still differ. No installation.

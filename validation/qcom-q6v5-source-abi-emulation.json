@@ -1,0 +1,18 @@
+{
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "candidate_sha256": "9d2cf4035807042ad0c486f2e481cc8b8ef415aa562ed93f0758c1fad5c66a36",
+  "cases": {
+    "q6v5_fatal_interrupt": 7680,
+    "q6v5_wdog_interrupt": 7680,
+    "qcom_q6v5_wait_for_start": 135,
+    "qcom_q6v5_init": 1620
+  },
+  "differing_cases": 0,
+  "differences": [],
+  "limitations": [
+    "Kernel services and time counter are mocked",
+    "Logs compare format strings and hexadecimal ztedbg arguments only",
+    "Static trace keys retain their unpatched default state",
+    "No real interrupts, concurrency, hardware or kernel execution"
+  ]
+}

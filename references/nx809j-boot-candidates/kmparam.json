@@ -1,0 +1,62 @@
+{
+  "module": "kmparam",
+  "state": "partial_diagnostic",
+  "stock_sha256": "9813fc808fa7de6fd86494bb33fce596a7b131b1a6d6c0e4e8346335f3c814b0",
+  "makefile": "drivers/kmparam/Makefile",
+  "sources": [
+    {
+      "kernel_path": "kmparam.c",
+      "local_path": "drivers/kmparam/kmparam.c",
+      "sha256": "9b937a80a3fa74954cee00c55ab9471f212d5513d1e175ccbca40e20c802a3cb",
+      "source_url": "file:///home/adrianojr59/Documents/Codex/2026-12-25/new-chat-5/work/nx809j/upstream/reference_modules/full_vendor_boot/kmparam.ko",
+      "license": "GPL-2.0-only",
+      "revision": "9813fc808fa7de6fd86494bb33fce596a7b131b1a6d6c0e4e8346335f3c814b0",
+      "basis": "ARM64 disassembly of stock module; reconstructed source"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "kernel/printk/printk.c",
+      "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+      "symbols": [
+        "_printk"
+      ],
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/kernel/printk/printk.c",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "kernel_path": "arch/arm64/lib/strncmp.S",
+      "sha256": "153f869af6568c30738de35b41777ac3531a0e68489c218040d53e82f7f5f841",
+      "symbols": [
+        "strncmp"
+      ],
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/arch/arm64/lib/strncmp.S",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "kernel_path": "kernel/params.c",
+      "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+      "symbols": [
+        "param_ops_charp",
+        "param_ops_uint",
+        "param_ops_int"
+      ],
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/kernel/params.c",
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "kernel_path": "kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "symbols": [
+        "module_layout"
+      ],
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/kernel/module/version.c",
+      "license": "GPL-2.0-or-later"
+    }
+  ],
+  "diagnostic_report": true
+}
