@@ -9,7 +9,7 @@ As sete candidatas abaixo coincidiram em funções, seções normalizadas, CRCs 
 | [qti-ocp-notifier](../references/nx809j-vendor-candidates/qti-ocp-notifier.json) | 8/8 | 23/23 | IPC parcial |
 | [llcc_heuristics](../references/nx809j-vendor-candidates/llcc_heuristics.json) | 6/6 | 11/11 | SCMI |
 | [qti_dynamic_hw_trip](../references/nx809j-vendor-candidates/qti_dynamic_hw_trip.json) | 6/6 | 16/16 | SCMI e IPC parcial |
-| [qcom-i2c-pmic](../references/nx809j-vendor-candidates/qcom-i2c-pmic.json) | 16/16 | 39/39 | regmap parcial |
+| [qcom-i2c-pmic](../references/nx809j-vendor-candidates/qcom-i2c-pmic.json) | 16/16 | 39/39 | regmap compilado de fonte |
 | [qcom-amoled-regulator](../references/nx809j-vendor-candidates/qcom-amoled-regulator.json) | 22/22 | 23/23 | debug-regulator |
 
 A compilação habilita as opções de configuração necessárias para obter as chamadas observadas no original. Os CRCs de módulos são gerados a partir dos provedores declarados. Os provedores parciais continuam identificados nos relatórios. Nenhuma candidata foi instalada ou testada no aparelho.
@@ -37,3 +37,9 @@ Seven vendor candidates matched functions, normalized sections, CRCs and compare
 A [candidata qti_btl](../references/nx809j-vendor-candidates/qti_btl.json) coincidiu em 14/14 funções, 17/17 CRCs de importação e seções normalizadas. A exportação de hwmon foi gerada a partir da fonte registrada. [Relatório](../validation/vendor-qti_btl-candidate.json). Sem instalação ou teste no aparelho.
 
 The qti_btl candidate matched 14/14 functions, 17/17 import CRCs and normalized sections offline. Its hwmon export was built from the recorded source. No device testing occurred.
+
+## slc_perfmon
+
+A [candidata slc_perfmon](../references/nx809j-vendor-candidates/slc_perfmon.json) coincidiu em 16/16 funções, 43/43 CRCs de importação e seções normalizadas. A fonte OnePlusOSS apresentou correspondência após a comparação com LineageOS. A exportação de qcom_scmi_client foi compilada de fonte. [Relatório](../validation/vendor-slc_perfmon-candidate.json). Sem instalação ou teste no aparelho.
+
+The OnePlusOSS slc_perfmon candidate matched 16/16 functions, 43/43 import CRCs and normalized sections offline, using source-built qcom_scmi_client exports. No device testing occurred.

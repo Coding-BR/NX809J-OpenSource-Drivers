@@ -1,0 +1,140 @@
+{
+  "stock_sha256": "2b86abf48f98eb0d73f6eb8c856b30a8eeebfa8d37b97ab6191a5456c7d3394c",
+  "candidate_sha256": "ed73bdd392ce4125c347e3d868f1cc9d2bfa6b1c1567510ffb592c23b0a9bdc5",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 2,
+    "zero_padding_bytes": [
+      6,
+      6
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": false
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "regmap_debugfs_generate_cache._alloc_tag",
+        "stock": 214,
+        "candidate": 211
+      },
+      {
+        "symbol": "regmap_qti_debugfs_add._alloc_tag",
+        "stock": 497,
+        "candidate": 499
+      },
+      {
+        "symbol": "regmap_read_debugfs._alloc_tag",
+        "stock": 338,
+        "candidate": 335
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": true,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 166,
+      "candidate_count": 166,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 9,
+      "candidate_count": 9,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 12,
+      "candidate_count": 12,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 13,
+      "candidate_count": 13,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 8,
+      "candidate_count": 8,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

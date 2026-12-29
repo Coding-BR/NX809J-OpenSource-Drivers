@@ -462,3 +462,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Sistema e energia.** Oito candidatas coincidem nas comparações offline com CRCs gerados do kernel. [Resultados e fontes / Results and sources](boot-small-source-batch.md). Sem instalação.
 
 **Vendor e provedores mistos.** Sete candidatas coincidem offline. Três dependem de provedores parciais. [Resultados e fontes / Results and sources](vendor-mixed-provider-batch.md). Sem instalação.
+
+**Regmap e dependências.** `qti-regmap-debugfs` passou nas comparações offline com 37 CRCs de kernel gerados de fonte. `qcom-spmi-pmic` e `qcom-i2c-pmic` foram recompilados com suas exportações. [Detalhes](qualcomm-partial-providers.md). Sem instalação.
