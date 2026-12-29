@@ -208,3 +208,21 @@ QCACLD3_QMI_PROFILE=kernel bash tools/build_qcacld3_review.sh
 ~~~
 
 As variáveis de compilação da seção de reprodução continuam necessárias. Preserve o primeiro artefato antes da segunda compilação. / The build variables in the reproduction section remain required. Preserve the first artifact before the second build.
+
+## 2026-12-29 · Teste do desvio WMI / WMI branch test
+
+O teste executou a janela ARM64 de `hdd_wlan_start_modules` do stock e da candidata com 256 valores de byte e 16 combinações de flags de entrada. As decisões coincidiram para 0 e 1, e nos dois caminhos de ponteiro nulo. Para 2 a 255, os desvios diferiram como esperado entre a comparação com 1 e o teste de zero. A análise local não encontrou leitura dos flags após o desvio antes de uma chamada, retorno ou sobrescrita. As chamadas são limites da análise.
+
+O handler de inicialização contém uma gravação de 1 no deslocamento `0x1e5` em ambos os binários. A fonte OnePlus declara `wmi_ready` como booleano. A correspondência do deslocamento apoia a hipótese de campo equivalente, com identidade do objeto e todos os escritores stock ainda sem prova. O teste cobre somente essa janela, sem firmware ou hardware. O módulo permanece parcial.
+
+The ARM64 window matched for boolean values and null-pointer paths. Other byte values differ. The local flag scan found no intervening flag reads before an ABI boundary or overwrite. The matching store and source declaration support the boolean hypothesis. Object identity, all stock writers, callees and hardware remain unproven.
+
+[Resultado](../validation/qcacld3-wmi-ready-branch.json) · [Teste](../tools/test_qcacld3_wmi_ready_branch.py) · [Fontes do teste](../references/oneplus-sm8850-qcacld3-137c/wmi-ready-source.json) · [Revisão da fonte](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [Sondagem ADB somente leitura](../validation/qcacld3-device-readonly-wifi-20261229.json)
+
+~~~sh
+python3 tools/test_qcacld3_wmi_ready_branch.py --stock "$STOCK" \
+  --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko" \
+  --source-root "$SOURCE_DIR" --objdump llvm-objdump
+~~~
+
+O teste exige Python com pyelftools e Unicorn e os hashes de binários registrados. / The test requires pyelftools, Unicorn and the recorded binary hashes.

@@ -1,0 +1,963 @@
+{
+  "stock_sha256": "bd2a606cbed65c56f97d5bd2b935a772116f5ff791df33e0ce2e056e62c16939",
+  "candidate_sha256": "35f2eb702f73ee26400eee16ae49e3a079124235ab9dfc9f55513af8d9f5c0c2",
+  "imports": {
+    "stock_count": 318,
+    "candidate_count": 319,
+    "matching": [
+      "___pskb_trim",
+      "___ratelimit",
+      "__alloc_skb",
+      "__cpu_online_mask",
+      "__cpu_possible_mask",
+      "__crypto_memneq",
+      "__crypto_xor",
+      "__dev_queue_xmit",
+      "__flush_workqueue",
+      "__fortify_panic",
+      "__hw_addr_init",
+      "__hw_addr_sync",
+      "__hw_addr_unsync",
+      "__kmalloc_cache_noprof",
+      "__kmalloc_noprof",
+      "__kvmalloc_node_noprof",
+      "__list_add_valid_or_report",
+      "__list_del_entry_valid_or_report",
+      "__local_bh_enable_ip",
+      "__msecs_to_jiffies",
+      "__mutex_init",
+      "__netdev_alloc_skb",
+      "__per_cpu_offset",
+      "__pskb_pull_tail",
+      "__rcu_read_lock",
+      "__rcu_read_unlock",
+      "__rht_bucket_nested",
+      "__skb_get_hash_net",
+      "__skb_gso_segment",
+      "__stack_chk_fail",
+      "__sw_hweight16",
+      "__sw_hweight32",
+      "__sw_hweight64",
+      "__sw_hweight8",
+      "__tasklet_schedule",
+      "__trace_trigger_soft_disabled",
+      "__usecs_to_jiffies",
+      "__warn_printk",
+      "_dev_info",
+      "_dev_printk",
+      "_dev_warn",
+      "_find_first_bit",
+      "_find_next_bit",
+      "_printk",
+      "_raw_spin_lock",
+      "_raw_spin_lock_bh",
+      "_raw_spin_lock_irqsave",
+      "_raw_spin_unlock",
+      "_raw_spin_unlock_bh",
+      "_raw_spin_unlock_irqrestore",
+      "alloc_netdev_mqs",
+      "alloc_workqueue",
+      "alt_cb_patch_nops",
+      "arc4_crypt",
+      "arc4_setkey",
+      "bcmp",
+      "bitmap_free",
+      "bitmap_zalloc",
+      "bpf_trace_run1",
+      "bpf_trace_run2",
+      "bpf_trace_run3",
+      "bpf_trace_run4",
+      "bpf_trace_run5",
+      "bpf_trace_run6",
+      "bridge_tunnel_header",
+      "call_rcu",
+      "cancel_work_sync",
+      "cfg80211_calculate_bitrate",
+      "cfg80211_chandef_compatible",
+      "cfg80211_chandef_create",
+      "cfg80211_chandef_primary",
+      "cfg80211_chandef_valid",
+      "cfg80211_defragment_element",
+      "cfg80211_find_elem_match",
+      "cfg80211_free_nan_func",
+      "cfg80211_get_p2p_attr",
+      "cfg80211_is_element_inherited",
+      "cfg80211_iter_rnr",
+      "cfg80211_merge_profile",
+      "cfg80211_radio_chandef_valid",
+      "cfg80211_sinfo_alloc_tid_stats",
+      "consume_skb",
+      "crc32_be",
+      "crc32_le",
+      "crypto_aead_decrypt",
+      "crypto_aead_encrypt",
+      "crypto_aead_setauthsize",
+      "crypto_aead_setkey",
+      "crypto_alloc_aead",
+      "crypto_alloc_shash",
+      "crypto_alloc_skcipher",
+      "crypto_destroy_tfm",
+      "crypto_shash_digest",
+      "crypto_shash_finup",
+      "crypto_shash_setkey",
+      "crypto_shash_update",
+      "crypto_skcipher_decrypt",
+      "crypto_skcipher_encrypt",
+      "crypto_skcipher_setkey",
+      "csum_partial",
+      "destroy_workqueue",
+      "dev_addr_mod",
+      "dev_alloc_name",
+      "dev_close",
+      "dev_kfree_skb_any_reason",
+      "drop_reasons_register_subsys",
+      "drop_reasons_unregister_subsys",
+      "eth_mac_addr",
+      "eth_type_trans",
+      "ether_setup",
+      "ethtool_op_get_link",
+      "free_netdev",
+      "free_percpu",
+      "get_random_bytes",
+      "get_random_u16",
+      "idr_alloc",
+      "idr_destroy",
+      "idr_find",
+      "idr_for_each",
+      "idr_get_next",
+      "idr_remove",
+      "ieee80211_bss_get_elem",
+      "ieee80211_chandef_to_operating_class",
+      "ieee80211_channel_to_freq_khz",
+      "ieee80211_freq_khz_to_channel",
+      "ieee80211_hdrlen",
+      "ieee80211_ie_split_ric",
+      "ieee80211_mandatory_rates",
+      "ieee80211_operating_class_to_band",
+      "ieee80211_operating_class_to_chandef",
+      "ieee80211_radiotap_iterator_init",
+      "ieee80211_radiotap_iterator_next",
+      "ieee80211_s1g_channel_width",
+      "init_timer_key",
+      "jiffies",
+      "jiffies_to_msecs",
+      "kernel_param_lock",
+      "kernel_param_unlock",
+      "kfree",
+      "kfree_sensitive",
+      "kfree_skb_list_reason",
+      "kmalloc_caches",
+      "kmemdup_noprof",
+      "ktime_get",
+      "ktime_get_seconds",
+      "ktime_get_with_offset",
+      "kvfree",
+      "kvfree_call_rcu",
+      "mem_alloc_profiling_key",
+      "memcpy",
+      "memmove",
+      "memset",
+      "mod_timer",
+      "module_layout",
+      "mutex_lock",
+      "mutex_unlock",
+      "napi_gro_receive",
+      "net_ratelimit",
+      "netdev_info",
+      "netdev_set_default_ethtool_ops",
+      "netif_carrier_off",
+      "netif_carrier_on",
+      "netif_receive_skb",
+      "netif_receive_skb_list",
+      "netif_rx",
+      "nl80211_chan_width_to_mhz",
+      "param_ops_charp",
+      "param_ops_int",
+      "pcpu_alloc_noprof",
+      "perf_trace_buf_alloc",
+      "perf_trace_run_bpf_submit",
+      "preempt_schedule",
+      "preempt_schedule_notrace",
+      "pskb_expand_head",
+      "queue_delayed_work_on",
+      "queue_work_on",
+      "rcu_barrier",
+      "register_inet6addr_notifier",
+      "register_inetaddr_notifier",
+      "register_netdevice_notifier",
+      "rfc1042_header",
+      "rhashtable_free_and_destroy",
+      "rhashtable_insert_slow",
+      "rhltable_init_noprof",
+      "rht_bucket_nested",
+      "rht_bucket_nested_insert",
+      "round_jiffies",
+      "round_jiffies_relative",
+      "round_jiffies_up",
+      "rtnl_is_locked",
+      "rtnl_lock",
+      "rtnl_unlock",
+      "sg_init_one",
+      "sg_init_table",
+      "sized_strscpy",
+      "sk_skb_reason_drop",
+      "skb_clone",
+      "skb_clone_sk",
+      "skb_complete_wifi_ack",
+      "skb_copy",
+      "skb_copy_bits",
+      "skb_copy_expand",
+      "skb_csum_hwoffload_help",
+      "skb_dequeue",
+      "skb_ensure_writable",
+      "skb_pull",
+      "skb_push",
+      "skb_put",
+      "skb_queue_head",
+      "skb_queue_purge_reason",
+      "skb_queue_tail",
+      "skb_trim",
+      "snprintf",
+      "strcmp",
+      "strlen",
+      "strncpy",
+      "strnlen",
+      "synchronize_net",
+      "synchronize_rcu",
+      "system_freezable_wq",
+      "system_wq",
+      "tasklet_kill",
+      "tasklet_setup",
+      "tasklet_unlock_wait",
+      "timer_delete",
+      "timer_delete_sync",
+      "trace_event_buffer_commit",
+      "trace_event_buffer_reserve",
+      "trace_event_printf",
+      "trace_event_raw_init",
+      "trace_event_reg",
+      "trace_handle_return",
+      "trace_raw_output_prep",
+      "unregister_inet6addr_notifier",
+      "unregister_inetaddr_notifier",
+      "unregister_netdevice_notifier",
+      "wiphy_delayed_work_timer"
+    ],
+    "stock_only": [
+      "cancel_delayed_work_sync",
+      "delayed_work_timer_fn"
+    ],
+    "candidate_only": [
+      "__kmalloc_large_noprof",
+      "param_ops_bool",
+      "wiphy_delayed_work_pending"
+    ],
+    "crc_differences": {
+      "__cfg80211_get_bss": {
+        "stock": "0x559c4ac3",
+        "candidate": "0xcfbba0f8"
+      },
+      "__cfg80211_radar_event": {
+        "stock": "0x1cad86be",
+        "candidate": "0xf21d6ec8"
+      },
+      "cfg80211_any_usable_channels": {
+        "stock": "0xbe8c76c3",
+        "candidate": "0xf903fd81"
+      },
+      "cfg80211_assoc_comeback": {
+        "stock": "0x68ef3c2f",
+        "candidate": "0xa06cce5f"
+      },
+      "cfg80211_assoc_failure": {
+        "stock": "0x2a1a40a5",
+        "candidate": "0x1b2c04ec"
+      },
+      "cfg80211_auth_timeout": {
+        "stock": "0xfd9771ef",
+        "candidate": "0xd2e7aa83"
+      },
+      "cfg80211_bss_color_notify": {
+        "stock": "0x50eaf9aa",
+        "candidate": "0xac61108d"
+      },
+      "cfg80211_cac_event": {
+        "stock": "0xacc1b6f2",
+        "candidate": "0xb993580f"
+      },
+      "cfg80211_ch_switch_notify": {
+        "stock": "0x394176e9",
+        "candidate": "0xa9f77312"
+      },
+      "cfg80211_ch_switch_started_notify": {
+        "stock": "0x9cdcbbce",
+        "candidate": "0xf3b5b342"
+      },
+      "cfg80211_chandef_dfs_required": {
+        "stock": "0xcb542843",
+        "candidate": "0x5be4b206"
+      },
+      "cfg80211_chandef_usable": {
+        "stock": "0xe11e4460",
+        "candidate": "0xa691cf22"
+      },
+      "cfg80211_check_combinations": {
+        "stock": "0xfe5b0e60",
+        "candidate": "0x44227812"
+      },
+      "cfg80211_check_station_change": {
+        "stock": "0xbf3d9618",
+        "candidate": "0x69befb1f"
+      },
+      "cfg80211_classify8021d": {
+        "stock": "0xce3be673",
+        "candidate": "0xc19e6a96"
+      },
+      "cfg80211_control_port_tx_status": {
+        "stock": "0xb27ac4b7",
+        "candidate": "0x1d011d43"
+      },
+      "cfg80211_cqm_beacon_loss_notify": {
+        "stock": "0x3aff2ffe",
+        "candidate": "0xbe112a06"
+      },
+      "cfg80211_cqm_pktloss_notify": {
+        "stock": "0x29d1eb52",
+        "candidate": "0x78d6fa71"
+      },
+      "cfg80211_cqm_rssi_notify": {
+        "stock": "0x8de0589f",
+        "candidate": "0x7a5616c4"
+      },
+      "cfg80211_del_sta_sinfo": {
+        "stock": "0x9d355bfc",
+        "candidate": "0x2b2cce2f"
+      },
+      "cfg80211_get_drvinfo": {
+        "stock": "0x69224677",
+        "candidate": "0x070049a1"
+      },
+      "cfg80211_get_iftype_ext_capa": {
+        "stock": "0xb48bad5f",
+        "candidate": "0x80c667f0"
+      },
+      "cfg80211_gtk_rekey_notify": {
+        "stock": "0xb1b38571",
+        "candidate": "0x6c681d59"
+      },
+      "cfg80211_ibss_joined": {
+        "stock": "0x301384f8",
+        "candidate": "0x67920ae2"
+      },
+      "cfg80211_iftype_allowed": {
+        "stock": "0xd18e74db",
+        "candidate": "0x92058189"
+      },
+      "cfg80211_inform_bss_frame_data": {
+        "stock": "0x6fee3562",
+        "candidate": "0x02e70b80"
+      },
+      "cfg80211_iter_combinations": {
+        "stock": "0xf698bae1",
+        "candidate": "0xfbd6bbe8"
+      },
+      "cfg80211_links_removed": {
+        "stock": "0x396b4e72",
+        "candidate": "0x565a2b8a"
+      },
+      "cfg80211_mgmt_tx_status_ext": {
+        "stock": "0xcc9cb1ba",
+        "candidate": "0x4e213495"
+      },
+      "cfg80211_michael_mic_failure": {
+        "stock": "0x874b344c",
+        "candidate": "0xf289d6a7"
+      },
+      "cfg80211_nan_func_terminated": {
+        "stock": "0x1021f4d0",
+        "candidate": "0xab94b46c"
+      },
+      "cfg80211_nan_match": {
+        "stock": "0xee8dd5b5",
+        "candidate": "0x2e2f0f4d"
+      },
+      "cfg80211_new_sta": {
+        "stock": "0x9d355bfc",
+        "candidate": "0x2b2cce2f"
+      },
+      "cfg80211_probe_status": {
+        "stock": "0xbe5e82a1",
+        "candidate": "0x78e465ab"
+      },
+      "cfg80211_put_bss": {
+        "stock": "0xf8c7e162",
+        "candidate": "0x8c4d107f"
+      },
+      "cfg80211_ready_on_channel": {
+        "stock": "0xfcca714c",
+        "candidate": "0x631c0d49"
+      },
+      "cfg80211_ref_bss": {
+        "stock": "0xf8c7e162",
+        "candidate": "0x8c4d107f"
+      },
+      "cfg80211_reg_check_beaconing": {
+        "stock": "0x26c82701",
+        "candidate": "0x2cf98ec3"
+      },
+      "cfg80211_register_netdevice": {
+        "stock": "0xdae0e24d",
+        "candidate": "0x5f3f79e8"
+      },
+      "cfg80211_remain_on_channel_expired": {
+        "stock": "0x6e740279",
+        "candidate": "0x2876e8a3"
+      },
+      "cfg80211_report_obss_beacon_khz": {
+        "stock": "0x02570517",
+        "candidate": "0xa9faf5c5"
+      },
+      "cfg80211_report_wowlan_wakeup": {
+        "stock": "0x6e7b641e",
+        "candidate": "0x5794cbe2"
+      },
+      "cfg80211_rx_assoc_resp": {
+        "stock": "0xde02c4c5",
+        "candidate": "0x0981e671"
+      },
+      "cfg80211_rx_control_port": {
+        "stock": "0x1afcc673",
+        "candidate": "0x0e8f25f3"
+      },
+      "cfg80211_rx_mgmt_ext": {
+        "stock": "0xb102330a",
+        "candidate": "0xe31d68b7"
+      },
+      "cfg80211_rx_mlme_mgmt": {
+        "stock": "0x0d8be454",
+        "candidate": "0x75462f79"
+      },
+      "cfg80211_rx_spurious_frame": {
+        "stock": "0xcec2e808",
+        "candidate": "0x47b69c2a"
+      },
+      "cfg80211_rx_unexpected_4addr_frame": {
+        "stock": "0xcec2e808",
+        "candidate": "0x47b69c2a"
+      },
+      "cfg80211_rx_unprot_mlme_mgmt": {
+        "stock": "0xfac63342",
+        "candidate": "0x75f73f65"
+      },
+      "cfg80211_scan_done": {
+        "stock": "0x2db12b4a",
+        "candidate": "0xe1686914"
+      },
+      "cfg80211_sched_scan_results": {
+        "stock": "0xddd23172",
+        "candidate": "0xde04db45"
+      },
+      "cfg80211_sched_scan_stopped_locked": {
+        "stock": "0xddd23172",
+        "candidate": "0xde04db45"
+      },
+      "cfg80211_schedule_channels_check": {
+        "stock": "0xb118ec41",
+        "candidate": "0x03cdd07e"
+      },
+      "cfg80211_send_layer2_update": {
+        "stock": "0x71aef36e",
+        "candidate": "0xc4238b0e"
+      },
+      "cfg80211_shutdown_all_interfaces": {
+        "stock": "0x27c25465",
+        "candidate": "0xf11282f1"
+      },
+      "cfg80211_sta_opmode_change_notify": {
+        "stock": "0xafc87da1",
+        "candidate": "0x969703b7"
+      },
+      "cfg80211_stop_iface": {
+        "stock": "0x225af2d1",
+        "candidate": "0xbf46f1db"
+      },
+      "cfg80211_tdls_oper_request": {
+        "stock": "0xb48b6a1d",
+        "candidate": "0x04595d5f"
+      },
+      "cfg80211_tx_mgmt_expired": {
+        "stock": "0x6e740279",
+        "candidate": "0x2876e8a3"
+      },
+      "cfg80211_tx_mlme_mgmt": {
+        "stock": "0xfd172dc6",
+        "candidate": "0xabddc437"
+      },
+      "cfg80211_unlink_bss": {
+        "stock": "0xf8c7e162",
+        "candidate": "0x8c4d107f"
+      },
+      "cfg80211_unregister_wdev": {
+        "stock": "0x11058fab",
+        "candidate": "0x309f549d"
+      },
+      "freq_reg_info": {
+        "stock": "0x54449cec",
+        "candidate": "0x1dcaa14f"
+      },
+      "ieee80211_amsdu_to_8023s": {
+        "stock": "0xe59ffddf",
+        "candidate": "0x697f7e3e"
+      },
+      "ieee80211_data_to_8023_exthdr": {
+        "stock": "0x8cb40922",
+        "candidate": "0x9c0e0bed"
+      },
+      "ieee80211_fragment_element": {
+        "stock": "0x532b69a3",
+        "candidate": "0x84813eb2"
+      },
+      "ieee80211_get_channel_khz": {
+        "stock": "0xc5698fa3",
+        "candidate": "0xcf1ad8a8"
+      },
+      "ieee80211_is_valid_amsdu": {
+        "stock": "0x9b86f871",
+        "candidate": "0x63ca73cf"
+      },
+      "regulatory_pre_cac_allowed": {
+        "stock": "0x10ba5b10",
+        "candidate": "0x9e0956e0"
+      },
+      "wiphy_delayed_work_cancel": {
+        "stock": "0xd36f10a1",
+        "candidate": "0xee713bcd"
+      },
+      "wiphy_delayed_work_flush": {
+        "stock": "0xd36f10a1",
+        "candidate": "0xee713bcd"
+      },
+      "wiphy_delayed_work_queue": {
+        "stock": "0x080f9ccd",
+        "candidate": "0xe0a46a5b"
+      },
+      "wiphy_free": {
+        "stock": "0x27c25465",
+        "candidate": "0xf11282f1"
+      },
+      "wiphy_new_nm": {
+        "stock": "0x8f4cead3",
+        "candidate": "0x336dece2"
+      },
+      "wiphy_register": {
+        "stock": "0x2cd5222d",
+        "candidate": "0xc2380672"
+      },
+      "wiphy_unregister": {
+        "stock": "0x27c25465",
+        "candidate": "0xf11282f1"
+      },
+      "wiphy_work_cancel": {
+        "stock": "0x9796c5c5",
+        "candidate": "0x86356b55"
+      },
+      "wiphy_work_flush": {
+        "stock": "0x9796c5c5",
+        "candidate": "0x86356b55"
+      },
+      "wiphy_work_queue": {
+        "stock": "0x9796c5c5",
+        "candidate": "0x86356b55"
+      }
+    }
+  },
+  "exports": {
+    "stock_count": 142,
+    "candidate_count": 142,
+    "matching": [
+      "ieee80211_ave_rssi",
+      "ieee80211_beacon_cntdwn_is_complete",
+      "ieee80211_beacon_loss",
+      "ieee80211_beacon_set_cntdwn",
+      "ieee80211_beacon_update_cntdwn",
+      "ieee80211_channel_switch_disconnect",
+      "ieee80211_chswitch_done",
+      "ieee80211_color_change_finish",
+      "ieee80211_connection_loss",
+      "ieee80211_cqm_beacon_loss_notify",
+      "ieee80211_cqm_rssi_notify",
+      "ieee80211_csa_finish",
+      "ieee80211_disable_rssi_reports",
+      "ieee80211_disconnect",
+      "ieee80211_enable_rssi_reports",
+      "ieee80211_find_sta",
+      "ieee80211_get_bssid",
+      "ieee80211_get_key_rx_seq",
+      "ieee80211_get_tkip_p1k_iv",
+      "ieee80211_get_tkip_rx_p1k",
+      "ieee80211_gtk_rekey_add",
+      "ieee80211_gtk_rekey_notify",
+      "ieee80211_hw_restart_disconnect",
+      "ieee80211_key_mic_failure",
+      "ieee80211_key_replay",
+      "ieee80211_manage_rx_ba_offl",
+      "ieee80211_mark_rx_ba_filtered_frames",
+      "ieee80211_nan_func_match",
+      "ieee80211_nan_func_terminated",
+      "ieee80211_obss_color_collision_notify",
+      "ieee80211_parse_p2p_noa",
+      "ieee80211_refresh_tx_agg_session_timer",
+      "ieee80211_remove_key",
+      "ieee80211_report_low_ack",
+      "ieee80211_report_wowlan_wakeup",
+      "ieee80211_request_smps",
+      "ieee80211_reserve_tid",
+      "ieee80211_resume_disconnect",
+      "ieee80211_rx_ba_timer_expired",
+      "ieee80211_send_bar",
+      "ieee80211_send_eosp_nullfunc",
+      "ieee80211_send_teardown_neg_ttlm",
+      "ieee80211_set_active_links",
+      "ieee80211_set_active_links_async",
+      "ieee80211_set_key_rx_seq",
+      "ieee80211_sta_eosp",
+      "ieee80211_sta_ps_transition",
+      "ieee80211_sta_pspoll",
+      "ieee80211_sta_recalc_aggregates",
+      "ieee80211_sta_register_airtime",
+      "ieee80211_sta_set_buffered",
+      "ieee80211_sta_uapsd_trigger",
+      "ieee80211_start_tx_ba_cb_irqsafe",
+      "ieee80211_start_tx_ba_session",
+      "ieee80211_stop_rx_ba_session",
+      "ieee80211_stop_tx_ba_cb_irqsafe",
+      "ieee80211_stop_tx_ba_session",
+      "ieee80211_tdls_oper_request",
+      "ieee80211_tkip_add_iv",
+      "ieee80211_txq_get_depth",
+      "ieee80211_unreserve_tid",
+      "ieee80211_update_mu_groups",
+      "ieee80211_update_p2p_noa"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {
+      "__ieee80211_schedule_txq": {
+        "stock": "0x715f5566",
+        "candidate": "0x6663f661"
+      },
+      "ieee80211_alloc_hw_nm": {
+        "stock": "0x3b85bdae",
+        "candidate": "0x018e1027"
+      },
+      "ieee80211_ap_probereq_get": {
+        "stock": "0x29ed64ea",
+        "candidate": "0x6545465c"
+      },
+      "ieee80211_beacon_free_ema_list": {
+        "stock": "0xe804f12f",
+        "candidate": "0xc09c00eb"
+      },
+      "ieee80211_beacon_get_template": {
+        "stock": "0x3bc7bf3a",
+        "candidate": "0x80844c1d"
+      },
+      "ieee80211_beacon_get_template_ema_index": {
+        "stock": "0x43072915",
+        "candidate": "0x9b5332d9"
+      },
+      "ieee80211_beacon_get_template_ema_list": {
+        "stock": "0xcb6ab16a",
+        "candidate": "0x3c7d4821"
+      },
+      "ieee80211_beacon_get_tim": {
+        "stock": "0x22541b62",
+        "candidate": "0x9e58d7d1"
+      },
+      "ieee80211_calc_rx_airtime": {
+        "stock": "0xb4968d26",
+        "candidate": "0x315935d3"
+      },
+      "ieee80211_calc_tx_airtime": {
+        "stock": "0x96becb55",
+        "candidate": "0x04ed1989"
+      },
+      "ieee80211_ctstoself_duration": {
+        "stock": "0xca66d7a8",
+        "candidate": "0xbb5fd82e"
+      },
+      "ieee80211_ctstoself_get": {
+        "stock": "0x289cc99c",
+        "candidate": "0x5846f9fe"
+      },
+      "ieee80211_emulate_add_chanctx": {
+        "stock": "0x7d8e50a4",
+        "candidate": "0xdbebf555"
+      },
+      "ieee80211_emulate_change_chanctx": {
+        "stock": "0xe347df12",
+        "candidate": "0x96ac7092"
+      },
+      "ieee80211_emulate_remove_chanctx": {
+        "stock": "0x098792d9",
+        "candidate": "0x90cf6bba"
+      },
+      "ieee80211_emulate_switch_vif_chanctx": {
+        "stock": "0xb78a1803",
+        "candidate": "0x69f3208e"
+      },
+      "ieee80211_find_sta_by_ifaddr": {
+        "stock": "0xadd9a326",
+        "candidate": "0xc3b8b4ff"
+      },
+      "ieee80211_find_sta_by_link_addrs": {
+        "stock": "0xd4b15e0a",
+        "candidate": "0x0c7694c5"
+      },
+      "ieee80211_free_hw": {
+        "stock": "0x1b2d609c",
+        "candidate": "0xb5bd9f37"
+      },
+      "ieee80211_free_txskb": {
+        "stock": "0x53310572",
+        "candidate": "0x2d96da2f"
+      },
+      "ieee80211_generic_frame_duration": {
+        "stock": "0x35f4b3e9",
+        "candidate": "0x5fb8d642"
+      },
+      "ieee80211_get_buffered_bc": {
+        "stock": "0x67a2581e",
+        "candidate": "0x7f4beac5"
+      },
+      "ieee80211_get_fils_discovery_tmpl": {
+        "stock": "0x67a2581e",
+        "candidate": "0x7f4beac5"
+      },
+      "ieee80211_get_tkip_p2k": {
+        "stock": "0x232a1115",
+        "candidate": "0x3d2df194"
+      },
+      "ieee80211_get_tx_rates": {
+        "stock": "0x47c34afe",
+        "candidate": "0x0a6ba6d8"
+      },
+      "ieee80211_get_unsol_bcast_probe_resp_tmpl": {
+        "stock": "0x67a2581e",
+        "candidate": "0x7f4beac5"
+      },
+      "ieee80211_handle_wake_tx_queue": {
+        "stock": "0x2ebd38ee",
+        "candidate": "0x399ef1c2"
+      },
+      "ieee80211_iter_chan_contexts_atomic": {
+        "stock": "0xc0169c55",
+        "candidate": "0xb116366d"
+      },
+      "ieee80211_iter_keys": {
+        "stock": "0xbd06727a",
+        "candidate": "0xebe780bb"
+      },
+      "ieee80211_iter_keys_rcu": {
+        "stock": "0xbd06727a",
+        "candidate": "0xebe780bb"
+      },
+      "ieee80211_iterate_active_interfaces_atomic": {
+        "stock": "0xed2a87b1",
+        "candidate": "0x5262d360"
+      },
+      "ieee80211_iterate_active_interfaces_mtx": {
+        "stock": "0xed2a87b1",
+        "candidate": "0x5262d360"
+      },
+      "ieee80211_iterate_interfaces": {
+        "stock": "0xed2a87b1",
+        "candidate": "0x5262d360"
+      },
+      "ieee80211_iterate_stations_atomic": {
+        "stock": "0x78884d85",
+        "candidate": "0xce1713d5"
+      },
+      "ieee80211_iterate_stations_mtx": {
+        "stock": "0x78884d85",
+        "candidate": "0xce1713d5"
+      },
+      "ieee80211_next_txq": {
+        "stock": "0x5c60abfa",
+        "candidate": "0x48879e50"
+      },
+      "ieee80211_nullfunc_get": {
+        "stock": "0xc608073e",
+        "candidate": "0x83fe930e"
+      },
+      "ieee80211_probereq_get": {
+        "stock": "0xf3514ab9",
+        "candidate": "0x737cc536"
+      },
+      "ieee80211_proberesp_get": {
+        "stock": "0x67a2581e",
+        "candidate": "0x7f4beac5"
+      },
+      "ieee80211_pspoll_get": {
+        "stock": "0x67a2581e",
+        "candidate": "0x7f4beac5"
+      },
+      "ieee80211_purge_tx_queue": {
+        "stock": "0x0da90f5a",
+        "candidate": "0x38cf981d"
+      },
+      "ieee80211_queue_delayed_work": {
+        "stock": "0x0c25fc1c",
+        "candidate": "0x2bbeeb3e"
+      },
+      "ieee80211_queue_stopped": {
+        "stock": "0x35771774",
+        "candidate": "0x7eb99a49"
+      },
+      "ieee80211_queue_work": {
+        "stock": "0x81f6f498",
+        "candidate": "0x856366a2"
+      },
+      "ieee80211_radar_detected": {
+        "stock": "0x0c6b5a3d",
+        "candidate": "0x5694e1f4"
+      },
+      "ieee80211_rate_control_register": {
+        "stock": "0xcc0624ca",
+        "candidate": "0xf8a2ce2c"
+      },
+      "ieee80211_rate_control_unregister": {
+        "stock": "0xb5720c22",
+        "candidate": "0xa350ab8d"
+      },
+      "ieee80211_ready_on_channel": {
+        "stock": "0x64e2c2dc",
+        "candidate": "0xae12bca0"
+      },
+      "ieee80211_register_hw": {
+        "stock": "0xac6f0c19",
+        "candidate": "0x7e7457d6"
+      },
+      "ieee80211_remain_on_channel_expired": {
+        "stock": "0x64e2c2dc",
+        "candidate": "0xae12bca0"
+      },
+      "ieee80211_restart_hw": {
+        "stock": "0x1b2d609c",
+        "candidate": "0xb5bd9f37"
+      },
+      "ieee80211_rts_duration": {
+        "stock": "0xca66d7a8",
+        "candidate": "0xbb5fd82e"
+      },
+      "ieee80211_rts_get": {
+        "stock": "0x0d0f3fc4",
+        "candidate": "0xc2e7bad8"
+      },
+      "ieee80211_rx_irqsafe": {
+        "stock": "0x53310572",
+        "candidate": "0x2d96da2f"
+      },
+      "ieee80211_rx_list": {
+        "stock": "0x2727fb3f",
+        "candidate": "0x1157caca"
+      },
+      "ieee80211_rx_napi": {
+        "stock": "0xf9b015a7",
+        "candidate": "0xc1a53615"
+      },
+      "ieee80211_scan_completed": {
+        "stock": "0x1f6c01bf",
+        "candidate": "0xec6e9630"
+      },
+      "ieee80211_sched_scan_results": {
+        "stock": "0xf5ca4017",
+        "candidate": "0x0ce67b5f"
+      },
+      "ieee80211_sched_scan_stopped": {
+        "stock": "0xf5ca4017",
+        "candidate": "0x0ce67b5f"
+      },
+      "ieee80211_sta_block_awake": {
+        "stock": "0xdbd4d93d",
+        "candidate": "0xfe956440"
+      },
+      "ieee80211_stop_queue": {
+        "stock": "0x75c32bb2",
+        "candidate": "0x8518c9ff"
+      },
+      "ieee80211_stop_queues": {
+        "stock": "0xe9c6c152",
+        "candidate": "0x537f8a95"
+      },
+      "ieee80211_tx_dequeue": {
+        "stock": "0xfa2e499e",
+        "candidate": "0xe2c7fb45"
+      },
+      "ieee80211_tx_prepare_skb": {
+        "stock": "0xcfb5ad68",
+        "candidate": "0x03e5fe4d"
+      },
+      "ieee80211_tx_rate_update": {
+        "stock": "0x41937adc",
+        "candidate": "0x380a3df2"
+      },
+      "ieee80211_tx_status_ext": {
+        "stock": "0x0d8f111f",
+        "candidate": "0x00dccd10"
+      },
+      "ieee80211_tx_status_irqsafe": {
+        "stock": "0x53310572",
+        "candidate": "0x2d96da2f"
+      },
+      "ieee80211_tx_status_skb": {
+        "stock": "0x53310572",
+        "candidate": "0x2d96da2f"
+      },
+      "ieee80211_txq_airtime_check": {
+        "stock": "0x3154894a",
+        "candidate": "0x79e4e485"
+      },
+      "ieee80211_txq_may_transmit": {
+        "stock": "0x3154894a",
+        "candidate": "0x79e4e485"
+      },
+      "ieee80211_txq_schedule_start": {
+        "stock": "0x729aa7a4",
+        "candidate": "0xf388bb23"
+      },
+      "ieee80211_unregister_hw": {
+        "stock": "0x1b2d609c",
+        "candidate": "0xb5bd9f37"
+      },
+      "ieee80211_vif_to_wdev": {
+        "stock": "0x7a5fedb7",
+        "candidate": "0x9d32dbd3"
+      },
+      "ieee80211_wake_queue": {
+        "stock": "0x75c32bb2",
+        "candidate": "0x8518c9ff"
+      },
+      "ieee80211_wake_queues": {
+        "stock": "0xe9c6c152",
+        "candidate": "0x537f8a95"
+      },
+      "ieee802_11_parse_elems_full": {
+        "stock": "0x8be0daf5",
+        "candidate": "0x754397a3"
+      },
+      "rate_control_set_rates": {
+        "stock": "0x75905fe1",
+        "candidate": "0xa6b9ca11"
+      },
+      "wdev_to_ieee80211_vif": {
+        "stock": "0x9362c73b",
+        "candidate": "0xfe320871"
+      },
+      "wiphy_to_ieee80211_hw": {
+        "stock": "0xaf16bbb4",
+        "candidate": "0x1905e822"
+      }
+    }
+  }
+}

@@ -11,11 +11,11 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟢 Coding-BR ativo no snapshot / live in snapshot | 252 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
 | 🟡 Comparação offline aprovada / offline match | 0 |
-| 🟠 ABI pendente / ABI review | 4 |
+| 🟠 ABI pendente / ABI review | 7 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
-| 🔎 Pista de fonte / source lead | 16 |
+| 🔎 Pista de fonte / source lead | 13 |
 | ⚪ Sem pista neste índice / no lead in this index | 0 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -41,7 +41,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `bwmon.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `camera.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
 | `cdsprm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `cfg80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `cfg80211.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/cfg80211-wifi-review-candidate.json) |
 | `charger-ulog-glink.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cnss2.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `cnss_nl.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
@@ -120,13 +120,13 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `lpass_cdc_wsa2_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lpass_cdc_wsa_macro_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `lt9611uxc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `mac80211.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `mac80211.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/mac80211-wifi-review-candidate.json) |
 | `machine_dlkm.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-batch-review/results.json) |
 | `mbhc_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mem-hooks.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mem-offline.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `memlat.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `mhi.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `mhi.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/mhi-wifi-review-candidate.json) |
 | `mhi_dev_satellite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `mhi_dev_uci.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `microdump_collector.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

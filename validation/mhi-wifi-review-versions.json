@@ -1,0 +1,382 @@
+{
+  "stock_sha256": "af426b66792267ed7a53c4ab1a64be0cc8acde841ec34b80bb4225b9003160df",
+  "candidate_sha256": "dbf4de39acbe94d2199133bb481234ef2d996dae2afb3a520b96514fd72d2889",
+  "imports": {
+    "stock_count": 134,
+    "candidate_count": 102,
+    "matching": [
+      "__const_udelay",
+      "__fortify_panic",
+      "__init_swait_queue_head",
+      "__init_waitqueue_head",
+      "__kmalloc_cache_noprof",
+      "__kmalloc_noprof",
+      "__list_add_valid_or_report",
+      "__list_del_entry_valid_or_report",
+      "__memset_io",
+      "__msecs_to_jiffies",
+      "__mutex_init",
+      "__stack_chk_fail",
+      "__tasklet_hi_schedule",
+      "__tasklet_schedule",
+      "__udelay",
+      "__wake_up",
+      "__warn_printk",
+      "_dev_err",
+      "_raw_read_lock_bh",
+      "_raw_read_lock_irq",
+      "_raw_read_lock_irqsave",
+      "_raw_read_unlock_bh",
+      "_raw_read_unlock_irq",
+      "_raw_read_unlock_irqrestore",
+      "_raw_spin_lock",
+      "_raw_spin_lock_bh",
+      "_raw_spin_lock_irq",
+      "_raw_spin_lock_irqsave",
+      "_raw_spin_unlock",
+      "_raw_spin_unlock_bh",
+      "_raw_spin_unlock_irq",
+      "_raw_spin_unlock_irqrestore",
+      "_raw_write_lock_bh",
+      "_raw_write_lock_irq",
+      "_raw_write_lock_irqsave",
+      "_raw_write_unlock_bh",
+      "_raw_write_unlock_irq",
+      "_raw_write_unlock_irqrestore",
+      "add_uevent_var",
+      "alloc_workqueue",
+      "alt_cb_patch_nops",
+      "bus_register",
+      "bus_unregister",
+      "cancel_work_sync",
+      "complete",
+      "complete_all",
+      "destroy_workqueue",
+      "dev_driver_string",
+      "dev_set_name",
+      "device_add",
+      "device_del",
+      "device_for_each_child",
+      "device_initialize",
+      "device_set_wakeup_capable",
+      "device_wakeup_enable",
+      "dma_alloc_attrs",
+      "dma_free_attrs",
+      "dma_map_page_attrs",
+      "dma_unmap_page_attrs",
+      "driver_register",
+      "driver_unregister",
+      "finish_wait",
+      "flush_work",
+      "free_irq",
+      "get_device",
+      "get_random_u32",
+      "ida_alloc_range",
+      "ida_free",
+      "init_wait_entry",
+      "is_vmalloc_addr",
+      "kfree",
+      "kmalloc_caches",
+      "kstrtouint",
+      "mem_alloc_profiling_key",
+      "memcpy",
+      "memset",
+      "module_layout",
+      "msleep",
+      "mutex_lock",
+      "mutex_unlock",
+      "panic",
+      "pm_wakeup_dev_event",
+      "preempt_schedule",
+      "prepare_to_wait_event",
+      "put_device",
+      "queue_work_on",
+      "release_firmware",
+      "request_firmware",
+      "request_threaded_irq",
+      "schedule_timeout",
+      "scnprintf",
+      "snprintf",
+      "strcmp",
+      "sysfs_create_group",
+      "sysfs_remove_group",
+      "tasklet_init",
+      "tasklet_kill",
+      "tasklet_unlock_wait",
+      "usleep_range_state",
+      "vfree",
+      "vzalloc_noprof",
+      "wait_for_completion_timeout"
+    ],
+    "stock_only": [
+      "__cpu_online_mask",
+      "__trace_trigger_soft_disabled",
+      "bpf_trace_run2",
+      "bpf_trace_run3",
+      "bpf_trace_run4",
+      "disable_irq",
+      "enable_irq",
+      "ipc_log_context_create",
+      "ipc_log_context_destroy",
+      "ipc_log_string",
+      "kstrtoull",
+      "log_post_write_mmio",
+      "log_write_mmio",
+      "msm_pcie_allow_l1",
+      "msm_pcie_prevent_l1",
+      "perf_trace_buf_alloc",
+      "perf_trace_run_bpf_submit",
+      "preempt_schedule_notrace",
+      "strlen",
+      "sysfs_create_file_ns",
+      "sysfs_emit",
+      "sysfs_emit_at",
+      "sysfs_remove_file_ns",
+      "trace_event_buffer_commit",
+      "trace_event_buffer_reserve",
+      "trace_event_printf",
+      "trace_event_raw_init",
+      "trace_event_reg",
+      "trace_handle_return",
+      "trace_print_symbols_seq",
+      "trace_raw_output_prep",
+      "vcalloc_noprof"
+    ],
+    "candidate_only": [],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 63,
+    "candidate_count": 54,
+    "matching": [],
+    "stock_only": [
+      "mhi_controller_get_base",
+      "mhi_controller_get_numeric_id",
+      "mhi_controller_set_loglevel",
+      "mhi_get_channel_doorbell_offset",
+      "mhi_get_soc_info",
+      "mhi_host_notify_db_disable_trace",
+      "mhi_pm_resume_force",
+      "mhi_power_down_keep_dev",
+      "mhi_prepare_for_transfer_autoqueue",
+      "mhi_queue_is_full"
+    ],
+    "candidate_only": [
+      "mhi_poll"
+    ],
+    "crc_differences": {
+      "__mhi_driver_register": {
+        "stock": "0xcac096ee",
+        "candidate": "0x98cf36ab"
+      },
+      "mhi_alloc_controller": {
+        "stock": "0x067e6a11",
+        "candidate": "0xa35ed040"
+      },
+      "mhi_async_power_up": {
+        "stock": "0x4181c17d",
+        "candidate": "0x88e00b06"
+      },
+      "mhi_bdf_to_controller": {
+        "stock": "0x8da1afa2",
+        "candidate": "0x96f3cfcd"
+      },
+      "mhi_controller_get_privdata": {
+        "stock": "0x1011aa03",
+        "candidate": "0xac91c48e"
+      },
+      "mhi_controller_set_base": {
+        "stock": "0xf104c35d",
+        "candidate": "0x06fcc824"
+      },
+      "mhi_controller_set_bw_scale_cb": {
+        "stock": "0xdfe3b99f",
+        "candidate": "0x3fd3bde8"
+      },
+      "mhi_controller_set_privdata": {
+        "stock": "0x880884f7",
+        "candidate": "0x2fbbf8e7"
+      },
+      "mhi_controller_set_sfr_support": {
+        "stock": "0xc65ecd3b",
+        "candidate": "0x61edb12b"
+      },
+      "mhi_controller_setup_timesync": {
+        "stock": "0x3e805633",
+        "candidate": "0x03c9f102"
+      },
+      "mhi_debug_reg_dump": {
+        "stock": "0xd3fee3bf",
+        "candidate": "0x6ffb1dfb"
+      },
+      "mhi_device_configure": {
+        "stock": "0x3c4da1d7",
+        "candidate": "0x5421300e"
+      },
+      "mhi_device_get": {
+        "stock": "0x217da728",
+        "candidate": "0x97d27ed3"
+      },
+      "mhi_device_get_sync": {
+        "stock": "0x0f29032c",
+        "candidate": "0xf84e78d1"
+      },
+      "mhi_device_get_sync_atomic": {
+        "stock": "0xa19b6da7",
+        "candidate": "0xe69b3c2b"
+      },
+      "mhi_device_ioctl": {
+        "stock": "0xb32fcf53",
+        "candidate": "0x07760e0a"
+      },
+      "mhi_device_put": {
+        "stock": "0x217da728",
+        "candidate": "0x97d27ed3"
+      },
+      "mhi_download_rddm_image": {
+        "stock": "0xd6516edb",
+        "candidate": "0x197989a9"
+      },
+      "mhi_driver_unregister": {
+        "stock": "0x24bac2fc",
+        "candidate": "0x0916c110"
+      },
+      "mhi_dump_sfr": {
+        "stock": "0xd3fee3bf",
+        "candidate": "0x6ffb1dfb"
+      },
+      "mhi_force_rddm_mode": {
+        "stock": "0x4181c17d",
+        "candidate": "0x88e00b06"
+      },
+      "mhi_force_reset": {
+        "stock": "0x815a0c3b",
+        "candidate": "0xbc27a893"
+      },
+      "mhi_free_controller": {
+        "stock": "0x21d07813",
+        "candidate": "0xb208976b"
+      },
+      "mhi_get_channel_db_base": {
+        "stock": "0xe1c09d8b",
+        "candidate": "0x94ffb103"
+      },
+      "mhi_get_device_for_channel": {
+        "stock": "0xd97b4803",
+        "candidate": "0xdc257324"
+      },
+      "mhi_get_event_ring_db_base": {
+        "stock": "0xe1c09d8b",
+        "candidate": "0x94ffb103"
+      },
+      "mhi_get_exec_env": {
+        "stock": "0x825f41a1",
+        "candidate": "0x33801a4b"
+      },
+      "mhi_get_free_desc_count": {
+        "stock": "0x5214c37c",
+        "candidate": "0x435bbf24"
+      },
+      "mhi_get_mhi_state": {
+        "stock": "0x85c7b266",
+        "candidate": "0x8c396b05"
+      },
+      "mhi_get_remote_time": {
+        "stock": "0x7f05ee7d",
+        "candidate": "0x6efeaf5c"
+      },
+      "mhi_get_remote_time_sync": {
+        "stock": "0x27b47110",
+        "candidate": "0x3f93a205"
+      },
+      "mhi_notify": {
+        "stock": "0xbb0e03c1",
+        "candidate": "0x831a9f86"
+      },
+      "mhi_pm_fast_resume": {
+        "stock": "0x77ff65e6",
+        "candidate": "0x3544d723"
+      },
+      "mhi_pm_fast_suspend": {
+        "stock": "0x77ff65e6",
+        "candidate": "0x3544d723"
+      },
+      "mhi_pm_resume": {
+        "stock": "0x4181c17d",
+        "candidate": "0x88e00b06"
+      },
+      "mhi_pm_suspend": {
+        "stock": "0x4181c17d",
+        "candidate": "0x88e00b06"
+      },
+      "mhi_power_down": {
+        "stock": "0x7fa89b93",
+        "candidate": "0xe3c719b7"
+      },
+      "mhi_prepare_for_power_up": {
+        "stock": "0x481363a5",
+        "candidate": "0xd09adb4c"
+      },
+      "mhi_prepare_for_transfer": {
+        "stock": "0x0f29032c",
+        "candidate": "0xf84e78d1"
+      },
+      "mhi_queue_buf": {
+        "stock": "0x29662a6e",
+        "candidate": "0x902e6805"
+      },
+      "mhi_queue_dma": {
+        "stock": "0x117b637b",
+        "candidate": "0x3fed010d"
+      },
+      "mhi_queue_skb": {
+        "stock": "0x76feaa7b",
+        "candidate": "0x586d81e3"
+      },
+      "mhi_register_controller": {
+        "stock": "0x7781319e",
+        "candidate": "0xef9bb20c"
+      },
+      "mhi_report_error": {
+        "stock": "0x815a0c3b",
+        "candidate": "0xbc27a893"
+      },
+      "mhi_scan_rddm_cookie": {
+        "stock": "0x8e41d324",
+        "candidate": "0xb33c778c"
+      },
+      "mhi_set_m2_timeout_ms": {
+        "stock": "0x1d8d5655",
+        "candidate": "0x59ad3a4f"
+      },
+      "mhi_soc_reset": {
+        "stock": "0x5f4af4ed",
+        "candidate": "0x1f2420d0"
+      },
+      "mhi_start_transfer": {
+        "stock": "0x0f29032c",
+        "candidate": "0xf84e78d1"
+      },
+      "mhi_stop_transfer": {
+        "stock": "0x0f29032c",
+        "candidate": "0xf84e78d1"
+      },
+      "mhi_sync_power_up": {
+        "stock": "0x4181c17d",
+        "candidate": "0x88e00b06"
+      },
+      "mhi_unprepare_after_power_down": {
+        "stock": "0x21d07813",
+        "candidate": "0xb208976b"
+      },
+      "mhi_unprepare_from_transfer": {
+        "stock": "0x217da728",
+        "candidate": "0x97d27ed3"
+      },
+      "mhi_unregister_controller": {
+        "stock": "0x21d07813",
+        "candidate": "0xb208976b"
+      }
+    }
+  }
+}

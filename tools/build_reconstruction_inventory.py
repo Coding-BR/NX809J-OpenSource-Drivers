@@ -93,6 +93,12 @@ def main():
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
     offline_reviews = {
+        "cfg80211": ("abi_review", "cfg80211-wifi-review-candidate.json",
+            "references/nx809j-wireless-stack/sources.json"),
+        "mac80211": ("abi_review", "mac80211-wifi-review-candidate.json",
+            "references/nx809j-wireless-stack/sources.json"),
+        "mhi": ("abi_review", "mhi-wifi-review-candidate.json",
+            "https://android.googlesource.com/kernel/google-modules/wlan/qcom/wcn6740/cnss2/+/109f2e08965e042007386ca0492fb119acaf3790/mhi/"),
         "qca_cld3_peach_v2": ("trial_partial", "qcacld3-qmi-oneplus-baseline.json",
             "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/c36883418ca9ecd2c1e6e4a917ee319e3adaa6be/vendor/qcom/opensource/wlan/qcacld-3.0"),
         "qcom_spss": ("abi_review", "qcom-spss-compiled-provider-candidate.json",
