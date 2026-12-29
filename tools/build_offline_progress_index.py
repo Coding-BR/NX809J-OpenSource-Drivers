@@ -17,6 +17,13 @@ RANK = {
 
 
 def classify(report):
+    if (report.get("core_provider") == "candidate_diagnostic"
+            and report.get("runtime_match") is True
+            and report.get("layout_match") is True
+            and report.get("import_versions_match") is True
+            and report.get("matching_raw_functions") == report.get("function_count")
+            and report.get("function_count", 0) > 0):
+        return "offline_match_with_partial_provider"
     if report.get("normalized_runtime_match") is True:
         counts = report.get("provider_counts", {})
         states = report.get("module_provider_states", {})

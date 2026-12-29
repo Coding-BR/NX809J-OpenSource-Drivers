@@ -6,6 +6,10 @@
 
 ## Painel do projeto
 
+**Watchdog Qualcomm · parcial / partial.** [qcom_soc_wdt e núcleo candidato](docs/qcom-soc-wdt-reconstruction.md) coincidem em 9/9 funções do módulo SoC; o núcleo passou emulação de bite e pet, com layout ainda divergente. / SoC matches 9/9 using candidate core CRCs. Sem instalação.
+
+**Ramdisk reboot · parcial / partial.** [30 CRCs de importação, CRC de exportação e 1.464 casos emulados](docs/zte-ramdisk-reboot-reconstruction.md) coincidem. Layout divergente, sem instalação. / CRCs match; layout differs. No installation.
+
 **Fontes ZTE em investigação / ZTE source leads.** [Cinco ensaios diagnósticos](docs/zte-source-leads.md) continuam divergentes. / Five diagnostic probes remain divergent.
 
 **Qualcomm DCVS.** [69 funções e 95 CRCs coincidem offline](docs/qcom-dcvs-source-recovery.md). Sem instalação. / Offline comparison, uninstalled.
@@ -1563,7 +1567,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_led](drivers/zte_led/) | PASS | [v2 live, physical RGB pending](docs/zte-led-deployment-v2.md) · [review](docs/zte-led-review.md) |
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
-| [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Experimental build, candidate untested on hardware |
+| [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARTIAL | [Offline emulation passed](docs/zte-ramdisk-reboot-reconstruction.md), export CRC matches, layout differs |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 8/14 raw matching functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
@@ -1618,7 +1622,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_led](drivers/zte_led/) | PASS | [v2 ativo, RGB físico pendente](docs/zte-led-deployment-v2.md) · [revisão](docs/zte-led-review.md) |
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
-| [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PASS | Compilação experimental, sem ensaio físico do candidato |
+| [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARCIAL | [Emulação offline aprovada](docs/zte-ramdisk-reboot-reconstruction.md), CRC de exportação coincidente, layout divergente |
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 8/14 funções coincidem em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |

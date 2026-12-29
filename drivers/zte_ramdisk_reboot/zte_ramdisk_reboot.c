@@ -41,86 +41,37 @@ struct zte_ramdisk_reboot_data {
 };
 
 static struct zte_ramdisk_reboot_data *ramdisk_rb = NULL;
-static char saved_ramdisk_buf = 0;
-static char read_ramdisk_buf = 0;
-static char extract_buffer[128] = {0};
+char saved_ramdisk_buf __section(".data") = 0;
+char read_ramdisk_buf __section(".data") = 0;
+char extract_buffer[128] = {0};
 
 /* ======================================================================
- * Helper Functions
+ * External API - called by watchdog
  * ====================================================================== */
 
-static __used noinline int extract_ocp_info(struct zte_ramdisk_reboot_data *data,
-				    char *haystack, char *dest, size_t dest_len)
+int zte_ramdisk_reboot_write(u8 *ptr, int len)
 {
-	char *v8;
-	char *v9;
-	const char *v10;
-	size_t v12;
-	size_t v13;
+	struct zte_ramdisk_reboot_data *data = ramdisk_rb;
 
-	v8 = strstr(haystack, "OCP Occured: ");
-	v9 = strstr(haystack, "Status: ");
-	if (!haystack) {
-		dev_err(data->dev, "ztedbg null input ocp line\n");
+	if (len != 1 || !ptr || !data)
 		return -1;
-	}
-	if (v8 && v9) {
-		v10 = v8 + 13;
-		if (v9 >= v10) {
-			v12 = v9 - v10;
-			if (v12) {
-				v13 = strlen(haystack);
-				if (v12 < dest_len && v12 < v13) {
-					strncpy(dest, v10, v12);
-					dest[v12] = 0;
-					return 0;
-				}
-			}
-			dev_err(data->dev, "ztedbg invalid ocp extract with input: %s\n", haystack);
-		} else {
-			dev_err(data->dev, "ztedbg invalid ocp input %s\n", haystack);
-		}
+
+	saved_ramdisk_buf = *ptr;
+	if (!IS_ERR(data->cell)) {
+		pr_info("ztedbg write vendor_ramdisk_zlog: %x\n",
+			saved_ramdisk_buf);
+		/* The stock API returns zero even if the NVMEM write fails. */
+		nvmem_cell_write(data->cell, &saved_ramdisk_buf, 1);
 	} else {
-		dev_err(data->dev, "ztedbg invalid ocp input %s\n", haystack);
+		pr_err("ztedbg invalid vendor_ramdisk_zlog cell %d\n",
+			(int)PTR_ERR(data->cell));
 	}
-	return -1;
+	return 0;
 }
+EXPORT_SYMBOL(zte_ramdisk_reboot_write);
 
-static __used noinline int extract_sn_info(struct zte_ramdisk_reboot_data *data,
-				   char *haystack, char *dest, size_t dest_len)
-{
-	char *v8;
-	size_t line_len;
-	size_t value_offset;
-	size_t value_len;
-
-	v8 = strstr(haystack, " = ");
-	if (!haystack) {
-		dev_err(data->dev, "ztedbg null input sn line\n");
-		return -1;
-	}
-	line_len = strlen(haystack);
-	if (v8) {
-		value_offset = (v8 - haystack) + 3;
-		value_len = line_len - value_offset;
-		if (value_offset <= line_len) {
-			if (value_len < dest_len && line_len != value_offset &&
-			    value_len < line_len) {
-				strncpy(dest, v8 + 3, value_len);
-				dest[value_len] = 0;
-				return 0;
-			}
-			dev_err(data->dev,
-				"ztedbg invalid sn extract with input: %s\n",
-				haystack);
-			return -1;
-		}
-	}
-	dev_err(data->dev, "ztedbg invalid sn input %s\n", haystack);
-	return -1;
-}
-
-static __used noinline int zte_check_xbl_log_lines(struct zte_ramdisk_reboot_data *data,
+/* The original exposes these helper symbols with global ELF binding. */
+__used noinline int zte_check_xbl_log_lines(struct zte_ramdisk_reboot_data *data,
 				   const char **search_patterns,
 				   size_t num_patterns,
 				   int *search_limits,
@@ -175,7 +126,8 @@ LABEL_19:
 				if (v13 > 128) {
 					dev_info(data->dev, "ztedbg ignored matched long line for idx %zu / left %zu\n", v16, v11);
 				} else {
-					memcpy(v15, v5, v13 - 1);
+					/* Stock logs use CRLF and the last byte is discarded. */
+				memcpy(v15, v5, v13 - 1);
 					v15[v13 - 1] = 0;
 					search_limits[v16]--;
 				}
@@ -194,7 +146,6 @@ LABEL_19:
 			if (!--v18)
 				goto LABEL_19;
 		}
-
 		v7 = (char *)(data->vaddr + v21);
 		if (v5 >= v7)
 			return 0;
@@ -202,6 +153,77 @@ LABEL_19:
 
 	dev_err(data->dev, "ztedbg unexpected matched len %zu : now offset %zu \n",
 		(size_t)(v12 - v5), v11);
+	return -1;
+}
+
+__used noinline int extract_ocp_info(struct zte_ramdisk_reboot_data *data,
+				    char *haystack, char *dest, size_t dest_len)
+{
+	char *v8;
+	char *v9;
+	const char *v10;
+	size_t v12;
+	size_t v13;
+
+	v8 = strstr(haystack, "OCP Occured: ");
+	v9 = strstr(haystack, "Status: ");
+	if (!haystack) {
+		dev_err(data->dev, "ztedbg null input ocp line\n");
+		return -1;
+	}
+	if (v8 && v9) {
+		v10 = v8 + 13;
+		if (v9 >= v10) {
+			v12 = v9 - v10;
+			if (v12) {
+				v13 = strlen(haystack);
+				if (v12 < dest_len && v12 < v13) {
+					strncpy(dest, v10, v12);
+					dest[v12] = 0;
+					return 0;
+				}
+			}
+			dev_err(data->dev, "ztedbg invalid ocp extract with input: %s\n", haystack);
+		} else {
+			dev_err(data->dev, "ztedbg invalid ocp input %s\n", haystack);
+		}
+	} else {
+		dev_err(data->dev, "ztedbg invalid ocp input %s\n", haystack);
+	}
+	return -1;
+}
+
+__used noinline int extract_sn_info(struct zte_ramdisk_reboot_data *data,
+				   char *haystack, char *dest, size_t dest_len)
+{
+	char *v8;
+	size_t line_len;
+	size_t value_offset;
+	size_t value_len;
+
+	v8 = strstr(haystack, " = ");
+	if (!haystack) {
+		dev_err(data->dev, "ztedbg null input sn line\n");
+		return -1;
+	}
+	line_len = strlen(haystack);
+	if (v8) {
+		value_offset = (v8 - haystack) + 3;
+		value_len = line_len - value_offset;
+		if (value_offset <= line_len) {
+			if (value_len < dest_len && line_len != value_offset &&
+			    value_len < line_len) {
+				strncpy(dest, v8 + 3, value_len);
+				dest[value_len] = 0;
+				return 0;
+			}
+			dev_err(data->dev,
+				"ztedbg invalid sn extract with input: %s\n",
+				haystack);
+			return -1;
+		}
+	}
+	dev_err(data->dev, "ztedbg invalid sn input %s\n", haystack);
 	return -1;
 }
 
@@ -238,31 +260,6 @@ static int zte_get_xbl_log_memory_region(struct zte_ramdisk_reboot_data *data)
 
 	return 0;
 }
-
-/* ======================================================================
- * External API - called by watchdog
- * ====================================================================== */
-
-int zte_ramdisk_reboot_write(unsigned char *val, int len)
-{
-	struct zte_ramdisk_reboot_data *data = ramdisk_rb;
-
-	if (len == 1 && val && data) {
-		saved_ramdisk_buf = *val;
-		if (!IS_ERR(data->cell)) {
-			pr_info("ztedbg write vendor_ramdisk_zlog: %x\n",
-				saved_ramdisk_buf);
-			nvmem_cell_write(data->cell, &saved_ramdisk_buf, 1);
-		} else {
-			pr_err("ztedbg invalid vendor_ramdisk_zlog cell %d\n",
-				(int)PTR_ERR(data->cell));
-		}
-		return 0;
-	}
-
-	return -1;
-}
-EXPORT_SYMBOL_GPL(zte_ramdisk_reboot_write);
 
 /* ======================================================================
  * sysfs Interface

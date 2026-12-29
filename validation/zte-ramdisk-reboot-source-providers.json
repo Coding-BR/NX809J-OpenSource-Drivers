@@ -1,0 +1,160 @@
+{
+  "counts": {
+    "source_built_kernel": 30
+  },
+  "imports": {
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "__of_parse_phandle_with_args": {
+      "crc": "0xe99699d5",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_info": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "devm_ioremap_wc": {
+      "crc": "0x6d7dac4a",
+      "source": "lib/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_iounmap": {
+      "crc": "0x5fdac2f7",
+      "source": "lib/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "kernel_kobj": {
+      "crc": "0x45e1f39a",
+      "source": "kernel/ksysfs.c",
+      "state": "source_built_kernel"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kobject_del": {
+      "crc": "0x1291a453",
+      "source": "lib/kobject.c",
+      "state": "source_built_kernel"
+    },
+    "kobject_init_and_add": {
+      "crc": "0xdcf6bcc3",
+      "source": "lib/kobject.c",
+      "state": "source_built_kernel"
+    },
+    "kobject_put": {
+      "crc": "0x1291a453",
+      "source": "lib/kobject.c",
+      "state": "source_built_kernel"
+    },
+    "memchr": {
+      "crc": "0xf779b1f2",
+      "source": "arch/arm64/lib/memchr.S",
+      "state": "source_built_kernel"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "source": "arch/arm64/lib/memcpy.S",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_cell_get": {
+      "crc": "0x8ac07a09",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_cell_read": {
+      "crc": "0x22690a37",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_cell_write": {
+      "crc": "0x791ba436",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "of_reserved_mem_lookup": {
+      "crc": "0x1dec9274",
+      "source": "drivers/of/of_reserved_mem.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "strlen": {
+      "crc": "0x90d19584",
+      "source": "arch/arm64/lib/strlen.S",
+      "state": "source_built_kernel"
+    },
+    "strncpy": {
+      "crc": "0x11ce17c6",
+      "source": "lib/string.c",
+      "state": "source_built_kernel"
+    },
+    "strnlen": {
+      "crc": "0xb5bedffb",
+      "source": "arch/arm64/lib/strnlen.S",
+      "state": "source_built_kernel"
+    },
+    "strnstr": {
+      "crc": "0x7e514d40",
+      "source": "lib/string.c",
+      "state": "source_built_kernel"
+    },
+    "strstr": {
+      "crc": "0x719e716c",
+      "source": "lib/string.c",
+      "state": "source_built_kernel"
+    },
+    "sysfs_create_group": {
+      "crc": "0x3ee3b24e",
+      "source": "fs/sysfs/group.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {},
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740"
+}
