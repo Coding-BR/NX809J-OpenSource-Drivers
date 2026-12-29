@@ -1664,3 +1664,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Terceiro lote vendor_dlkm.** Três candidatas coincidiram offline, incluindo a adaptação documentada de `qcom_dynamic_ramoops`. Sem instalação. / Three offline matches, uninstalled. [Relatório / Report](docs/vendor-source-crc-batch-3.md).
 
 **Fontes alternativas SM8850.** Seis candidatas passaram na comparação offline. Nenhuma foi instalada. / Six offline matches, uninstalled. [Resultados / Results](docs/oneplus-source-crc-batch.md).
+
+**ifas_inner.** A comparação offline passou para as duas funções e seis exportações. Sem instalação. / Offline match, uninstalled. [Relatório / Report](docs/ifas-inner-reconstruction.md).
