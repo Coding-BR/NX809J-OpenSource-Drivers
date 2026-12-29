@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-lpm-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo governa a seleção de estados de baixa energia de CPUs e clusters. As 86 funções, 73 CRCs de importação, dependência, exportações e seções e relocações verificadas coincidem com o original. Seis verificações da decisão de bloqueio em ambiente simulado passaram. A assinatura PKCS#7 local Coding-BR foi verificada.
@@ -27,3 +29,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qcom_lpm.sh
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, Python com pyelftools e compilador C local. O script gera um candidato sem assinatura.
 
 Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools, and a host C compiler. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qcom-lpm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.

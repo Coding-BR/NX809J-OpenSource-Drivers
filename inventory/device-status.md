@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T00:01:34+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T00:03:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 221 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 81 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 222 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 80 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -241,7 +241,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T00:01:34+00:00` · Kernel `6.12.23-android
 | [qcom_glink](../docs/qcom-glink-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-glink-device-trial.md) |
 | [qcom_glink_smem](../docs/qcom-glink-smem-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-glink-smem-device-trial.md) |
 | [qcom_glink_spss](../docs/qcom-glink-spss-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom_glink_spss-device-trial.md) |
-| `qcom_lpm` | 🔵 Original · ativo / live | — |
+| [qcom_lpm](../docs/qcom-lpm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-lpm-device-trial.md) |
 | `qcom_lpm_monitor` | 🔵 Original · ativo / live | — |
 | [qcom_pd_mapper](../drivers/qcom_pd_mapper/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pd-mapper-device-trial.md) |
 | [qcom_pdr_msg](../drivers/qcom_pdr_msg/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-pdr-msg-device-trial.md) |

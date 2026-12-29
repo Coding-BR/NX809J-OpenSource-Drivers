@@ -187,7 +187,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `gh_panic_notifier` | 🟠 Offline, 15/15 funções, 58/58 CRCs / ABI review | [Fontes / Sources](../references/nx809j-gh-panic-notifier/SOURCE.md) · [Código / Code](../drivers/gh_panic_notifier/) | [Auditoria / Audit](gh-panic-notifier-reconstruction.md) |
 | `bcl_pmic5` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-bcl-pmic5/SOURCE.md) · [Código / Code](../drivers/bcl_pmic5/) | [Ensaio](bcl-pmic5-device-trial.md) · [Auditoria](bcl-pmic5-reconstruction.md) |
 
-| `qcom_lpm` | 🟠 Offline, 86/86 funções / functions, 73/73 CRCs, 0 exportações / exports, ABI review | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Auditoria / Audit](qcom-lpm-reconstruction.md) |
+| `qcom_lpm` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-lpm/SOURCE.md) · [Código / Code](../drivers/qcom_lpm/) | [Ensaio](qcom-lpm-device-trial.md) · [Auditoria](qcom-lpm-reconstruction.md) |
 
 | `pdr_interface` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-pdr-interface/SOURCE.md) · [Código / Code](../drivers/pdr_interface/) | [Ensaio](pdr-interface-device-trial.md) · [Auditoria](pdr-interface-reconstruction.md) |
 
