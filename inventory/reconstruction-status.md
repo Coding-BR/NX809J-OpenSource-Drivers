@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:55:08+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:57:02+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 250 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 251 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 1 |
-| 🟡 Comparação offline aprovada / offline match | 3 |
+| 🟡 Comparação offline aprovada / offline match | 2 |
 | 🟠 ABI pendente / ABI review | 4 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
@@ -58,7 +58,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `coresight-stm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tgu.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tmc-sec.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `coresight-tmc.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/coresight-tmc-offline-review.json) |
+| `coresight-tmc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tpda.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-tpdm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `coresight-trace-noc.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

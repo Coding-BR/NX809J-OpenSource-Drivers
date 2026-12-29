@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:55:08+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:57:02+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 250 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 251 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 1 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 52 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 51 |
 | ⚪ Não listado em /proc/modules / not listed | 2 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -108,7 +108,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:55:08+00:00` · Kernel `6.12.23-android
 | [coresight-stm](../docs/coresight-stm-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-stm-device-trial.md) |
 | [coresight-tgu](../docs/coresight-tgu-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tgu-device-trial.md) |
 | [coresight-tmc-sec](../docs/coresight-tmc-sec-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-sec-device-trial.md) |
-| `coresight-tmc` | 🔵 Original · ativo / live | — |
+| [coresight-tmc](../docs/coresight-tmc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tmc-device-trial.md) |
 | [coresight-tpda](../docs/coresight-tpda-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpda-device-trial.md) |
 | [coresight-tpdm](../docs/coresight-tpdm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-tpdm-device-trial.md) |
 | [coresight-trace-noc](../docs/coresight-trace-noc-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/coresight-trace-noc-device-trial.md) |

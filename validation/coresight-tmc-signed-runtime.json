@@ -1,0 +1,44 @@
+{
+  "match": true,
+  "checks": {
+    "function_bytes": true,
+    "prefixes": true,
+    "alternatives": true,
+    "unwind": true,
+    "strings": true,
+    "relocations": true,
+    "other_sections": true,
+    "named_objects": true,
+    "allocation_tags": true
+  },
+  "function_count": 112,
+  "relocation_sections": {
+    ".rela.text": true,
+    ".rela.init.text": true,
+    ".rela.exit.text": true,
+    ".rela.data": true,
+    ".rela__jump_table": true,
+    ".rela.init.data": true,
+    ".rela.exit.data": true,
+    ".rela.codetag.alloc_tags": true,
+    ".rela.rodata": true,
+    ".rela.gnu.linkonce.this_module": true
+  },
+  "other_sections": {
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".data..percpu": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "named_objects": {
+    ".rodata": true,
+    ".data": true,
+    ".bss": true
+  },
+  "stock_sha256": "8848750f0886eed29112d3858dec31ab7b51ec0efd79a4b8f22741e0002a3257",
+  "candidate_sha256": "2c86f184c24aee1ac365044d77ecea4f5ff4daa30420cdc1fefbefba336c6074"
+}
