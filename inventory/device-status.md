@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:06:24+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:08:16+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 225 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 77 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 226 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 76 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -272,7 +272,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:06:24+00:00` · Kernel `6.12.23-android
 | [qti_amoled_ecm](../docs/qti-amoled-ecm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_amoled_ecm-device-trial.md) |
 | `qti_battery_charger` | 🔵 Original · ativo / live | — |
 | [qti_battery_debug](../docs/qti-battery-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-battery-debug-device-trial.md) |
-| `qti_btl` | 🔵 Original · ativo / live | — |
+| [qti_btl](../docs/qti-btl-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-btl-device-trial.md) |
 | [qti_cpufreq_cdev](../docs/qti-cpufreq-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_cpufreq_cdev-device-trial.md) |
 | [qti_devfreq_cdev](../docs/qti-devfreq-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-devfreq-cdev-device-trial.md) |
 | [qti_dynamic_hw_trip](../docs/qti-dynamic-hw-trip-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-dynamic-hw-trip-device-trial.md) |
