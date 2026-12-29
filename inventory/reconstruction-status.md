@@ -12,9 +12,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | 🟡 Comparação offline aprovada / offline match | 4 |
 | 🟠 ABI pendente / ABI review | 32 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
-| 🟠 Build exploratório divergente / exploratory build differs | 20 |
+| 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
-| 🔎 Pista de fonte / source lead | 17 |
+| 🔎 Pista de fonte / source lead | 16 |
 | ⚪ Sem pista neste índice / no lead in this index | 0 |
 
 | Módulo / Module | Estado / State | Evidência / Evidence |
@@ -172,7 +172,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `q6_notifier_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `q6_pdr_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qbt_handler.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
-| `qca_cld3_peach_v2.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
+| `qca_cld3_peach_v2.ko` | 🟠 Build exploratório divergente / exploratory build differs | [Registro / Record](../validation/qcacld3-trial.json) |
 | `qce50_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcedev-mod_dlkm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `qcom-amoled-regulator.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

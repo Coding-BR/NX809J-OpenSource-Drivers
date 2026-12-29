@@ -75,3 +75,7 @@ references/nx809j-coresight-tmc/byte-counter.patch -whitespace
 
 # Preserve the pinned Qualcomm header EOF.
 drivers/cnss2/include/linux/pinctrl/qcom-pinctrl.h whitespace=-blank-at-eof
+
+# Preserve the upstream QCACLD3 compatibility patch and header.
+references/oneplus-sm8850-qcacld3/compatibility.patch -whitespace
+references/oneplus-sm8850-qcacld3/headers/walt.h -whitespace

@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**qca_cld3_peach_v2 · candidata parcial / partial candidate.** [Revisão Wi-Fi](docs/qcacld3-review.md). Os 595 CRCs de importação coincidem. Permanecem diferenças de funções e comportamento sem validação. Nada foi instalado. / Function differences and runtime behavior remain unverified. Nothing was installed.
+
 **cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
 
 **pm_debug candidato offline / offline candidate.** [37/37 símbolos implementados](docs/pm-debug-review.md), 28/28 CRCs de importação, 2/2 de exportação e 18.382 cenários emulados. A integração e o hardware permanecem sem teste. / Kernel integration and hardware remain untested.
