@@ -448,3 +448,11 @@ When a new source is found, record its URL, version or commit, license, hash and
 **SCSI e UFS · Auditoria Kbuild / Kbuild audit.** Quatro candidatas coincidiram nas comparações offline. A auditoria de 66 relatórios encontrou zero divergências nos CRCs de kernel registrados. Sem instalação. [Relatório / Report](kbuild-crc-audit.md).
 
 **SPMI PMIC Arbiter.** 87/87 funções, 56/56 CRCs de importação e 1/1 exportação coincidem offline. Sem instalação. [Fonte](../references/nx809j-boot-candidates/spmi-pmic-arb.json).
+
+**LLCC Qualcomm.** 17/17 funções, 27/27 CRCs de importação e 8/8 de exportação coincidem offline. Sem instalação. [Fonte](../references/nx809j-boot-candidates/llcc-qcom.json).
+
+**Socinfo.** 67/67 funções, 31/31 CRCs de importação e 13/13 de exportação coincidem offline. Depende de SMEM compilado de fonte. Sem instalação. [Fonte](../references/nx809j-boot-candidates/socinfo.json).
+
+**Qualcomm SCM e regmap debugfs · Parciais / Partial.** O SCM coincide em 95/132 funções e 98/98 CRCs de exportação. O regmap coincide em 11/13 funções e 4/4 CRCs de exportação. Ambos falham na comparação normalizada. [Investigação e fontes / Investigation and sources](qualcomm-partial-providers.md).
+
+**Dependências Qualcomm · Provedores parciais / Partial providers.** `arm_smmu_pmu`, `mem-prot`, `gic_intr_routing` e `qcom-spmi-pmic` coincidem em funções, seções normalizadas e CRCs de importação offline. Os provedores SCM e regmap continuam parciais. Nada foi instalado. [Relatório / Report](qualcomm-partial-providers.md).

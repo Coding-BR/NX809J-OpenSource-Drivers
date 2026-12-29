@@ -1,0 +1,82 @@
+{
+  "module": "mem-prot",
+  "module_providers": {
+    "qcom-scm": "references/nx809j-partial-candidates/qcom-scm.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/mem-prot.c",
+      "sha256": "acfe096e8346252475030cff6b0cecd00d5d927af5de545f904cab298aede687",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/mem-prot.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/mem-prot/drivers/soc/qcom/mem-prot.c"
+    },
+    {
+      "kernel_path": "include/linux/dma-mapping-fast.h",
+      "sha256": "aeacaeb2f2d0c41ad040c505c1830cb8ca44a47d2d3ca4cbc19989418c03015b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/dma-mapping-fast.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/mem-prot/include/linux/dma-mapping-fast.h"
+    },
+    {
+      "kernel_path": "include/linux/io-pgtable-fast.h",
+      "sha256": "bc9f02bcbe083e3aa86e39c7225f57df2e33f3672c7b8d0f932b62181b718eee",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/io-pgtable-fast.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/mem-prot/include/linux/io-pgtable-fast.h"
+    },
+    {
+      "kernel_path": "include/linux/mem-prot.h",
+      "sha256": "6c255b68b730e2cd4c9c0c97e331a52bf77ca8ab19e1b57b458e9856929ee4d0",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/mem-prot.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/mem-prot/include/linux/mem-prot.h"
+    },
+    {
+      "kernel_path": "include/linux/qti-lcp-ppddr.h",
+      "sha256": "94370f824ba1e596b25194ebb57fe33d4a94644fc9ee8b76a872aab9defdba1e",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/qti-lcp-ppddr.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/mem-prot/include/linux/qti-lcp-ppddr.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/genalloc.c",
+      "sha256": "2f1b409121ed1d66d1a6eee5350dbddef0a75ba7864239a30e1fa63d61cedc83",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/genalloc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "gen_pool_free_owner",
+        "gen_pool_avail",
+        "gen_pool_destroy",
+        "gen_pool_create",
+        "gen_pool_best_fit",
+        "gen_pool_set_algo",
+        "gen_pool_add_owner",
+        "gen_pool_alloc_algo_owner"
+      ]
+    },
+    {
+      "kernel_path": "fs/debugfs/inode.c",
+      "sha256": "9acab4098946bfe90a431ef4fd3a77c9ccd2d954fcd0cfa43cbb50f38e4d0268",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/debugfs/inode.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "debugfs_lookup_and_remove"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/of_reserved_mem.c",
+      "sha256": "abfec92e83f7d2376fe465039e05855e3e3f3c38b4d93ba38acc7ec26664d84f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/of_reserved_mem.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_reserved_mem_device_init_by_idx",
+        "of_reserved_mem_device_release",
+        "of_reserved_mem_lookup"
+      ]
+    }
+  ],
+  "makefile": "drivers/mem-prot/Makefile"
+}

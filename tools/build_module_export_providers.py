@@ -47,8 +47,17 @@ def main():
             target = dest / e.get("kernel_path", e.get("path"))
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
-        if m.get("source_replacements"):
-            raise SystemExit("Provider replacements need explicit implementation")
+        paths = {e.get("kernel_path", e.get("path")) for e in m["sources"]}
+        for replacement in m.get("source_replacements", []):
+            path = replacement["kernel_path"]
+            if path not in paths:
+                raise SystemExit("Unknown provider replacement: " + path)
+            target = dest / path
+            data = target.read_bytes()
+            before, after = replacement["before"].encode(), replacement["after"].encode()
+            if data.count(before) != 1:
+                raise SystemExit("Provider replacement must match once: " + path)
+            target.write_bytes(data.replace(before, after))
         shutil.copyfile(root / m["makefile"], dest / "Makefile")
         cmd = ["make", "-C", str(a.kernel_source), "O=" + str(a.kernel_out),
                "ARCH=arm64", "LLVM=1", "KBUILD_GENDWARFKSYMS_STABLE=1",

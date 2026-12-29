@@ -1,0 +1,110 @@
+{
+  "counts": {
+    "source_built_kernel": 18,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__devm_regmap_init_spmi_ext": {
+      "crc": "0xc3446429",
+      "source": "drivers/base/regmap/regmap-spmi.c",
+      "state": "source_built_kernel"
+    },
+    "__spmi_driver_register": {
+      "crc": "0xa6c44cec",
+      "source": "drivers/spmi/spmi.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "device_get_match_data": {
+      "crc": "0xbaf0ac54",
+      "source": "drivers/base/property.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_of_platform_populate": {
+      "crc": "0x0bab1c4d",
+      "source": "drivers/of/platform.c",
+      "state": "source_built_kernel"
+    },
+    "devm_regmap_qti_debugfs_register": {
+      "crc": "0xea7f7efb",
+      "provider": "qti-regmap-debugfs",
+      "provider_implementation_state": "partial_diagnostic",
+      "source": "references/nx809j-partial-candidates/qti-regmap-debugfs.json",
+      "state": "source_built_module_export"
+    },
+    "driver_unregister": {
+      "crc": "0x7ec07b0d",
+      "source": "drivers/base/driver.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "source": "kernel/locking/mutex.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_next_child": {
+      "crc": "0xf2308994",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_parent": {
+      "crc": "0xd6c5ea50",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_match_device": {
+      "crc": "0xdc0ce4b9",
+      "source": "drivers/of/device.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_u32_index": {
+      "crc": "0x81d71a58",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "put_device": {
+      "crc": "0x2aa807c4",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "regmap_read": {
+      "crc": "0x23aa8f00",
+      "source": "drivers/base/regmap/regmap.c",
+      "state": "source_built_kernel"
+    },
+    "spmi_find_device_by_of_node": {
+      "crc": "0xf3edad9f",
+      "source": "drivers/spmi/spmi.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "qti-regmap-debugfs": "partial_diagnostic"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "c70b6e88badd9abe98f85d61f4478a3e2c71506af1f8508bea6b04dfd5ddb504"
+}

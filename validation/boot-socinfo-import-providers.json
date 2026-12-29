@@ -1,0 +1,170 @@
+{
+  "counts": {
+    "source_built_kernel": 30,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "__kmalloc_cache_noprof": {
+      "crc": "0x6cc46e45",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "add_device_randomness": {
+      "crc": "0x3fa0ddf0",
+      "source": "drivers/char/random.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_create_dir": {
+      "crc": "0x85212c97",
+      "source": "fs/debugfs/inode.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_create_file": {
+      "crc": "0xd0616c24",
+      "source": "fs/debugfs/inode.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_create_u32": {
+      "crc": "0x57c32703",
+      "source": "fs/debugfs/file.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_create_x32": {
+      "crc": "0x57c32703",
+      "source": "fs/debugfs/file.c",
+      "state": "source_built_kernel"
+    },
+    "debugfs_remove": {
+      "crc": "0x608c0df3",
+      "source": "fs/debugfs/inode.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kasprintf": {
+      "crc": "0x581ab8cd",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "kmalloc_caches": {
+      "crc": "0xd6ce5659",
+      "source": "mm/slab_common.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "provider": "smem",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-boot-candidates/smem.json",
+      "state": "source_built_module_export"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "seq_lseek": {
+      "crc": "0xe22a5996",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_printf": {
+      "crc": "0x8b6a8169",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "seq_read": {
+      "crc": "0x6a5ad82b",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "single_open": {
+      "crc": "0xd34d4b7a",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "single_release": {
+      "crc": "0x3486f0ff",
+      "source": "fs/seq_file.c",
+      "state": "source_built_kernel"
+    },
+    "sized_strscpy": {
+      "crc": "0x8f8e273c",
+      "source": "lib/string.c",
+      "state": "source_built_kernel"
+    },
+    "soc_device_register": {
+      "crc": "0x73c58c88",
+      "source": "drivers/base/soc.c",
+      "state": "source_built_kernel"
+    },
+    "soc_device_unregister": {
+      "crc": "0x3bcbb816",
+      "source": "drivers/base/soc.c",
+      "state": "source_built_kernel"
+    },
+    "strnlen": {
+      "crc": "0xb5bedffb",
+      "source": "arch/arm64/lib/strnlen.S",
+      "state": "source_built_kernel"
+    },
+    "sysfs_emit": {
+      "crc": "0x69b7acda",
+      "source": "fs/sysfs/file.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "smem": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "87f14889ca360e48609b893e844a83c920a4d5178c9cd109eed3cc6697cbdb33"
+}

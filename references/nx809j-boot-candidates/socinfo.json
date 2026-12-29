@@ -1,0 +1,67 @@
+{
+  "module": "socinfo",
+  "module_providers": {
+    "smem": "references/nx809j-boot-candidates/smem.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/socinfo.c",
+      "sha256": "c26450567141814058ad60636b89423d4967b0f828a152f64c8f5e30dc8acc51",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/socinfo.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/socinfo/drivers/soc/qcom/socinfo.c"
+    },
+    {
+      "kernel_path": "include/dt-bindings/arm/qcom,ids.h",
+      "sha256": "83e5f063026303339137e2b5e54146a06f339f8ae309d663945577f43510c593",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/dt-bindings/arm/qcom,ids.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/socinfo/include/dt-bindings/arm/qcom,ids.h"
+    },
+    {
+      "kernel_path": "include/linux/soc/qcom/socinfo.h",
+      "sha256": "5f967bfc0461633383d1de0d488c828c8021de82690d6c928724408295d9dffc",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/socinfo.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/socinfo/include/linux/soc/qcom/socinfo.h"
+    },
+    {
+      "kernel_path": "include/soc/qcom/socinfo.h",
+      "sha256": "5798e49514841c8e692e82e5fee8617e614f09efc28049d389353c90452e4314",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/soc/qcom/socinfo.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/socinfo/include/soc/qcom/socinfo.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/soc.c",
+      "sha256": "76541487adb9a48c96cc034ab4c38648d30068ecf440758b2370d387a70930e9",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/soc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "soc_device_register",
+        "soc_device_unregister"
+      ]
+    },
+    {
+      "kernel_path": "drivers/char/random.c",
+      "sha256": "395bb854da12bb40d491dbc129063218b3f45f65bacaa8e21b17a4584bea4d3c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/char/random.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "add_device_randomness"
+      ]
+    },
+    {
+      "kernel_path": "fs/sysfs/file.c",
+      "sha256": "d4e03a65749e1c5691ab0a11408218834c91f2b3967fc9ffd4c32af83a9ab9f0",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/fs/sysfs/file.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "sysfs_emit"
+      ]
+    }
+  ],
+  "makefile": "drivers/socinfo/Makefile"
+}

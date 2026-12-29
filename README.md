@@ -6,6 +6,10 @@
 
 ## Painel do projeto
 
+**Qualcomm · Comparação offline com dependências parciais / Offline comparison with partial providers.** [Quatro candidatas e duas investigações de provedores](docs/qualcomm-partial-providers.md). SCM e regmap permanecem parciais. Nada foi instalado / No installation.
+
+**Socinfo.** [67/67 funções e 31/31 CRCs de importação](references/nx809j-boot-candidates/socinfo.json) coincidem offline. Sem instalação / No installation.
+
 **SCSI e UFS / SCSI and UFS.** [Quatro candidatas e auditoria de CRCs do Kbuild](docs/kbuild-crc-audit.md) concluídas offline. Sem instalação / No installation.
 
 **stub-regulator · Comparação offline / Offline comparison.** [13/13 funções e 12/12 CRCs de importação](validation/boot-stub-regulator-candidate.json) coincidem. Depende de `debug-regulator`. Sem instalação / No installation.
