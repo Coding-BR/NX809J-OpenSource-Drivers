@@ -1,0 +1,111 @@
+{
+  "module": "spmi-pmic-arb",
+  "sources": [
+    {
+      "kernel_path": "drivers/spmi/spmi-pmic-arb.c",
+      "sha256": "350382773d0fe0d9a72ce74ca3fd3929c5427c30f9b42caa68564ed065b8bc1f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/spmi/spmi-pmic-arb.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/spmi-pmic-arb/drivers/spmi/spmi-pmic-arb.c"
+    },
+    {
+      "kernel_path": "include/linux/soc/qcom/spmi-pmic-arb.h",
+      "sha256": "c21a198ab9aed32d1dd7ac48d7e0dbe1a33af0a55fe7eb642ac6335ecb724822",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/soc/qcom/spmi-pmic-arb.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "drivers/spmi-pmic-arb/include/linux/soc/qcom/spmi-pmic-arb.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/of/platform.c",
+      "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/platform.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_find_device_by_node"
+      ]
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap",
+        "devm_of_iomap"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/chip.c",
+      "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/chip.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_set_chained_handler_and_data",
+        "handle_edge_irq",
+        "handle_level_irq"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdomain.c",
+      "sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdomain.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_domain_remove",
+        "irq_domain_instantiate",
+        "irq_domain_set_info",
+        "__irq_resolve_mapping",
+        "irq_domain_free_irqs_common"
+      ]
+    },
+    {
+      "kernel_path": "drivers/spmi/spmi-devres.c",
+      "sha256": "e827642fb237f87fd2b427dd6ffc256802e7e06ee0b46b8a7e308fe0a84677ad",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/spmi/spmi-devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_spmi_controller_alloc",
+        "devm_spmi_controller_add"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/address.c",
+      "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/address.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_address_to_resource"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/irq.c",
+      "sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/irq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "of_irq_get_byname"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/handle.c",
+      "sha256": "0702b6b1e1777ab17990d982d899bbca5dafbbc636d6d525c420b4cfcb2d5140",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/handle.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "handle_bad_irq"
+      ]
+    },
+    {
+      "kernel_path": "kernel/irq/irqdesc.c",
+      "sha256": "e16bab0676a1838e6d496f07f269f01b163fa14e053743b5477ce1eeb91538af",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/irq/irqdesc.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "generic_handle_irq"
+      ]
+    }
+  ],
+  "makefile": "drivers/spmi-pmic-arb/Makefile"
+}
