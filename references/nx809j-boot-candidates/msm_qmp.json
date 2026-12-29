@@ -1,0 +1,86 @@
+{
+  "module": "msm_qmp",
+  "module_providers": {
+    "qcom_aoss": "references/nx809j-boot-candidates/qcom_aoss.json",
+    "smem": "references/nx809j-boot-candidates/smem.json",
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/mailbox/msm_qmp.c",
+      "sha256": "0172e692891d40df43e23805e87a37b7db2eeea6e63f5e6e8e665b970190dd75",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/mailbox/msm_qmp.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/msm_qmp/drivers/mailbox/msm_qmp.c"
+    },
+    {
+      "kernel_path": "include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/msm_qmp/include/linux/ipc_logging.h"
+    },
+    {
+      "kernel_path": "include/linux/mailbox/qmp.h",
+      "sha256": "e5930d839e715770a48aea7966f4cf4b2682b17b4d13852a72c57ff8503410cc",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/mailbox/qmp.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/boot/msm_qmp/include/linux/mailbox/qmp.h"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/lib/devres.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "devm_ioremap"
+      ]
+    },
+    {
+      "kernel_path": "drivers/mailbox/mailbox.c",
+      "sha256": "df931bd7b0774e2a92c24c9ec6f4e889d3a9ab5a5a90e0d82867b7278d6ea86a",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/mailbox/mailbox.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "mbox_request_channel",
+        "mbox_controller_register",
+        "mbox_controller_unregister",
+        "mbox_send_message",
+        "mbox_client_txdone",
+        "mbox_chan_txdone",
+        "mbox_chan_received_data"
+      ]
+    },
+    {
+      "kernel_path": "drivers/of/irq.c",
+      "sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/of/irq.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "irq_of_parse_and_map"
+      ]
+    },
+    {
+      "kernel_path": "arch/arm64/kernel/io.c",
+      "sha256": "336bfe54eaec46b04a7bad69ea6eb323b6acf5e63b671506c64a5560440a8926",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/io.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__memcpy_fromio"
+      ]
+    },
+    {
+      "kernel_path": "kernel/power/suspend.c",
+      "sha256": "f52421529ad1d23a0e534016c002797382c6afdf55e00d39cc116442c3111ac1",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/power/suspend.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "pm_suspend_target_state"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/msm_qmp/Makefile",
+  "state": "offline_match_with_partial_provider"
+}

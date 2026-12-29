@@ -1,0 +1,342 @@
+{
+  "counts": {
+    "source_built_kernel": 63,
+    "source_built_module_export": 2
+  },
+  "imports": {
+    "__const_udelay": {
+      "crc": "0xb7d17430",
+      "source": "arch/arm64/lib/delay.c",
+      "state": "source_built_kernel"
+    },
+    "__cpu_online_mask": {
+      "crc": "0x4e994f70",
+      "source": "kernel/cpu.c",
+      "state": "source_built_kernel"
+    },
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "source": "lib/string_helpers.c",
+      "state": "source_built_kernel"
+    },
+    "__init_swait_queue_head": {
+      "crc": "0xd4e429b7",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "__init_waitqueue_head": {
+      "crc": "0xde463212",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "__kmalloc_noprof": {
+      "crc": "0x27865ec7",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "__list_add_valid_or_report": {
+      "crc": "0x6fabd45b",
+      "source": "lib/list_debug.c",
+      "state": "source_built_kernel"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "__trace_trigger_soft_disabled": {
+      "crc": "0xcb5e01d7",
+      "source": "kernel/trace/trace_events_trigger.c",
+      "state": "source_built_kernel"
+    },
+    "__wake_up": {
+      "crc": "0xf7c60e8b",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "source": "kernel/printk/printk.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_lock": {
+      "crc": "0x7c62d7bb",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_lock_irq": {
+      "crc": "0x7c62d7bb",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_lock_irqsave": {
+      "crc": "0xaa615763",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_unlock": {
+      "crc": "0x7c62d7bb",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_unlock_irq": {
+      "crc": "0x7c62d7bb",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "crc": "0x582af1c8",
+      "source": "kernel/locking/spinlock.c",
+      "state": "source_built_kernel"
+    },
+    "bpf_trace_run3": {
+      "crc": "0x8c4e033a",
+      "source": "kernel/trace/bpf_trace.c",
+      "state": "source_built_kernel"
+    },
+    "bpf_trace_run4": {
+      "crc": "0x1c4f6ddb",
+      "source": "kernel/trace/bpf_trace.c",
+      "state": "source_built_kernel"
+    },
+    "bpf_trace_run5": {
+      "crc": "0xdf495bd0",
+      "source": "kernel/trace/bpf_trace.c",
+      "state": "source_built_kernel"
+    },
+    "complete": {
+      "crc": "0x7da92691",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_platform_get_and_ioremap_resource": {
+      "crc": "0xf98b552a",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "devm_request_threaded_irq": {
+      "crc": "0x4683501f",
+      "source": "kernel/irq/devres.c",
+      "state": "source_built_kernel"
+    },
+    "finish_wait": {
+      "crc": "0x3d03c2e0",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "init_wait_entry": {
+      "crc": "0x6668f05d",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "provider_implementation_state": "offline_match_with_partial_provider",
+      "source": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+      "state": "source_built_module_export"
+    },
+    "irq_get_irq_data": {
+      "crc": "0xe95f7496",
+      "source": "kernel/irq/chip.c",
+      "state": "source_built_kernel"
+    },
+    "irq_get_irqchip_state": {
+      "crc": "0xb7417e8a",
+      "source": "kernel/irq/manage.c",
+      "state": "source_built_kernel"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "source": "mm/slub.c",
+      "state": "source_built_kernel"
+    },
+    "log_post_read_mmio": {
+      "crc": "0xec62c96b",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_post_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_read_mmio": {
+      "crc": "0xf5e9ca2e",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "log_write_mmio": {
+      "crc": "0x295b83ed",
+      "source": "lib/trace_readwrite.c",
+      "state": "source_built_kernel"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "source": "lib/alloc_tag.c",
+      "state": "source_built_kernel"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "source": "arch/arm64/lib/memcpy.S",
+      "state": "source_built_kernel"
+    },
+    "memstart_addr": {
+      "crc": "0xc9a2f5d2",
+      "source": "arch/arm64/mm/init.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "of_device_get_match_data": {
+      "crc": "0xbe4e2011",
+      "source": "drivers/of/device.c",
+      "state": "source_built_kernel"
+    },
+    "of_get_property": {
+      "crc": "0x25eb83ce",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_count_elems_of_size": {
+      "crc": "0xa657ffb0",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "perf_trace_buf_alloc": {
+      "crc": "0x231ad1b8",
+      "source": "kernel/trace/trace_event_perf.c",
+      "state": "source_built_kernel"
+    },
+    "perf_trace_run_bpf_submit": {
+      "crc": "0x2a290ade",
+      "source": "kernel/events/core.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "platform_get_irq": {
+      "crc": "0xa39e1523",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "preempt_schedule_notrace": {
+      "crc": "0xd272d446",
+      "source": "kernel/sched/core.c",
+      "state": "source_built_kernel"
+    },
+    "prepare_to_wait_event": {
+      "crc": "0xa29be00c",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    },
+    "schedule": {
+      "crc": "0xd272d446",
+      "source": "kernel/sched/core.c",
+      "state": "source_built_kernel"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "sized_strscpy": {
+      "crc": "0x8f8e273c",
+      "source": "lib/string.c",
+      "state": "source_built_kernel"
+    },
+    "strcmp": {
+      "crc": "0xf5df0401",
+      "source": "arch/arm64/lib/strcmp.S",
+      "state": "source_built_kernel"
+    },
+    "strlen": {
+      "crc": "0x90d19584",
+      "source": "arch/arm64/lib/strlen.S",
+      "state": "source_built_kernel"
+    },
+    "strnlen": {
+      "crc": "0xb5bedffb",
+      "source": "arch/arm64/lib/strnlen.S",
+      "state": "source_built_kernel"
+    },
+    "trace_event_buffer_commit": {
+      "crc": "0xffe3783c",
+      "source": "kernel/trace/trace.c",
+      "state": "source_built_kernel"
+    },
+    "trace_event_buffer_reserve": {
+      "crc": "0x40964d00",
+      "source": "kernel/trace/trace_events.c",
+      "state": "source_built_kernel"
+    },
+    "trace_event_printf": {
+      "crc": "0xa84d2cea",
+      "source": "kernel/trace/trace_output.c",
+      "state": "source_built_kernel"
+    },
+    "trace_event_raw_init": {
+      "crc": "0x03bb0b0a",
+      "source": "kernel/trace/trace_events.c",
+      "state": "source_built_kernel"
+    },
+    "trace_event_reg": {
+      "crc": "0xa592c8d9",
+      "source": "kernel/trace/trace_events.c",
+      "state": "source_built_kernel"
+    },
+    "trace_handle_return": {
+      "crc": "0x214af8bf",
+      "source": "kernel/trace/trace.c",
+      "state": "source_built_kernel"
+    },
+    "trace_raw_output_prep": {
+      "crc": "0xa5de8526",
+      "source": "kernel/trace/trace_output.c",
+      "state": "source_built_kernel"
+    },
+    "vmalloc_to_page": {
+      "crc": "0xa8b58902",
+      "source": "mm/vmalloc.c",
+      "state": "source_built_kernel"
+    },
+    "wait_for_completion_timeout": {
+      "crc": "0x6dc35028",
+      "source": "kernel/sched/build_utility.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_match_with_partial_provider"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "e5dca0ca1363e6542633d53dc611accb61d2d7bd389af59e9ab8c9de0ca07a70"
+}

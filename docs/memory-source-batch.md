@@ -63,3 +63,20 @@ Both candidates match the compared functions and normalized sections offline. Th
 [`qcom_cpu_vendor_hooks`](../validation/boot-qcom_cpu_vendor_hooks-candidate.json) coincide em 8/8 funções e 21/21 CRCs de importação. A configuração `CONFIG_QCOM_DEBUG_SYMBOL` recupera as chamadas ao provedor `debug_symbol`. As seções normalizadas coincidem. Sem instalação ou teste no aparelho.
 
 `qcom_cpu_vendor_hooks` matches the compared functions, import CRCs and normalized sections offline.
+
+## Reguladores, memória e comunicação
+
+| Módulo | Funções nomeadas iguais | CRCs de importação | CRCs de exportação | Estado |
+|---|---:|---:|---:|---|
+| [gdsc-regulator](../validation/boot-gdsc-regulator-candidate.json) | 20/20 | 70/70 | 1/1 | Fonte |
+| [msm_qmp](../validation/boot-msm_qmp-candidate.json) | 28/28 | 58/58 | 0 | Provedor parcial |
+| [memory_dump_v2](../validation/boot-memory_dump_v2-candidate.json) | 22/22 | 43/43 | 3/3 | Provedor parcial |
+| [crm-v2](../validation/boot-crm-v2-candidate.json) | 45/45 | 65/65 | 8/8 | Provedor parcial |
+
+As seções normalizadas e os metadados comparados coincidem. `gdsc-regulator` usa os provedores de fonte `proxy-consumer` e `debug-regulator`. `msm_qmp` e `crm-v2` dependem de `qcom_ipc_logging`, que passa por `minidump` parcial. `memory_dump_v2` também depende de `minidump` e usa o cabeçalho Qualcomm da referência para a declaração de SCM.
+
+Em `crm-v2`, o valor de 5000 ms vem do padrão do Kconfig da [referência OnePlus](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/Kconfig). A comparação de instruções de `crm_send_cmd` levou à alteração registrada no [manifesto](../references/nx809j-boot-candidates/crm-v2.json). A condição seleciona `BW_VOTE_VCD` e exclui `BW_PT_VOTE_VCD`. Essa inferência segue sem teste no hardware. Todas as candidatas desta seção permanecem sem assinatura e sem instalação.
+
+### English
+
+Four additional candidates match the compared function bytes, normalized sections and CRCs offline. Three retain a partial dependency chain. The `crm-v2` manifest records an inferred change to the vote-type condition. No device testing or installation took place.

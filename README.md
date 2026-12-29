@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Oito candidatas com CRCs de fonte e quatro comparações parciais. Sem instalação ou teste no aparelho nesta rodada. / Eight source-CRC candidates and four partial comparisons. No device installation or testing in this round.
+**Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Nove candidatas com CRCs de fonte e sete comparações parciais. Sem instalação ou teste no aparelho nesta rodada. / Nine source-CRC candidates and seven partial comparisons. No device installation or testing in this round.
 
 **Instalação no NX809J / NX809J installation.** [Auditoria final de 29/12/2026 / Final audit](docs/installation-batch-20261229.md) · 252 ativos com identidade Coding-BR / 252 live with Coding-BR identity · 2 arquivos instalados sem carregamento / 2 files installed without loading.
 
