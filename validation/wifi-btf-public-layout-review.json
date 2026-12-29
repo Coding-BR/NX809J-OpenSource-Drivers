@@ -1,0 +1,1780 @@
+{
+  "reference": "Android 16 QPR1 virtual modules and matching production GKI BTF",
+  "limitations": "Sizes and named byte-aligned non-bitfield offsets only, no full type or behavior proof",
+  "modules": {
+    "cfg": {
+      "reference_module_sha256": "75adc61eeae30a39feaa74a49f8f9424404cb532884cb88890212f071b79c666",
+      "base_btf_sha256": "d24382c8546251632390f5b748f50dd1a08986d34f86bf4ef74692acd0678041",
+      "checked": 132,
+      "differences": 0,
+      "checks": [
+        {
+          "struct": "cfg80211_ops",
+          "field": "sizeof",
+          "device": 1048,
+          "candidate": 1048
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "suspend",
+          "device": 0,
+          "candidate": 0
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "resume",
+          "device": 8,
+          "candidate": 8
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_wakeup",
+          "device": 16,
+          "candidate": 16
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_virtual_intf",
+          "device": 24,
+          "candidate": 24
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_virtual_intf",
+          "device": 32,
+          "candidate": 32
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "change_virtual_intf",
+          "device": 40,
+          "candidate": 40
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_intf_link",
+          "device": 48,
+          "candidate": 48
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_intf_link",
+          "device": 56,
+          "candidate": 56
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_key",
+          "device": 64,
+          "candidate": 64
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_key",
+          "device": 72,
+          "candidate": 72
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_key",
+          "device": 80,
+          "candidate": 80
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_default_key",
+          "device": 88,
+          "candidate": 88
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_default_mgmt_key",
+          "device": 96,
+          "candidate": 96
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_default_beacon_key",
+          "device": 104,
+          "candidate": 104
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "start_ap",
+          "device": 112,
+          "candidate": 112
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "change_beacon",
+          "device": 120,
+          "candidate": 120
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "stop_ap",
+          "device": 128,
+          "candidate": 128
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_station",
+          "device": 136,
+          "candidate": 136
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_station",
+          "device": 144,
+          "candidate": 144
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "change_station",
+          "device": 152,
+          "candidate": 152
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_station",
+          "device": 160,
+          "candidate": 160
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "dump_station",
+          "device": 168,
+          "candidate": 168
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_mpath",
+          "device": 176,
+          "candidate": 176
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_mpath",
+          "device": 184,
+          "candidate": 184
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "change_mpath",
+          "device": 192,
+          "candidate": 192
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_mpath",
+          "device": 200,
+          "candidate": 200
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "dump_mpath",
+          "device": 208,
+          "candidate": 208
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_mpp",
+          "device": 216,
+          "candidate": 216
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "dump_mpp",
+          "device": 224,
+          "candidate": 224
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_mesh_config",
+          "device": 232,
+          "candidate": 232
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "update_mesh_config",
+          "device": 240,
+          "candidate": 240
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "join_mesh",
+          "device": 248,
+          "candidate": 248
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "leave_mesh",
+          "device": 256,
+          "candidate": 256
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "join_ocb",
+          "device": 264,
+          "candidate": 264
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "leave_ocb",
+          "device": 272,
+          "candidate": 272
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "change_bss",
+          "device": 280,
+          "candidate": 280
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "inform_bss",
+          "device": 288,
+          "candidate": 288
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_txq_params",
+          "device": 296,
+          "candidate": 296
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "libertas_set_mesh_channel",
+          "device": 304,
+          "candidate": 304
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_monitor_channel",
+          "device": 312,
+          "candidate": 312
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "scan",
+          "device": 320,
+          "candidate": 320
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "abort_scan",
+          "device": 328,
+          "candidate": 328
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "auth",
+          "device": 336,
+          "candidate": 336
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "assoc",
+          "device": 344,
+          "candidate": 344
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "deauth",
+          "device": 352,
+          "candidate": 352
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "disassoc",
+          "device": 360,
+          "candidate": 360
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "connect",
+          "device": 368,
+          "candidate": 368
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "update_connect_params",
+          "device": 376,
+          "candidate": 376
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "disconnect",
+          "device": 384,
+          "candidate": 384
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "join_ibss",
+          "device": 392,
+          "candidate": 392
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "leave_ibss",
+          "device": 400,
+          "candidate": 400
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_mcast_rate",
+          "device": 408,
+          "candidate": 408
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_wiphy_params",
+          "device": 416,
+          "candidate": 416
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_tx_power",
+          "device": 424,
+          "candidate": 424
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_tx_power",
+          "device": 432,
+          "candidate": 432
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "rfkill_poll",
+          "device": 440,
+          "candidate": 440
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "testmode_cmd",
+          "device": 448,
+          "candidate": 448
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "testmode_dump",
+          "device": 456,
+          "candidate": 456
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_bitrate_mask",
+          "device": 464,
+          "candidate": 464
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "dump_survey",
+          "device": 472,
+          "candidate": 472
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_pmksa",
+          "device": 480,
+          "candidate": 480
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_pmksa",
+          "device": 488,
+          "candidate": 488
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "flush_pmksa",
+          "device": 496,
+          "candidate": 496
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "remain_on_channel",
+          "device": 504,
+          "candidate": 504
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "cancel_remain_on_channel",
+          "device": 512,
+          "candidate": 512
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "mgmt_tx",
+          "device": 520,
+          "candidate": 520
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "mgmt_tx_cancel_wait",
+          "device": 528,
+          "candidate": 528
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_power_mgmt",
+          "device": 536,
+          "candidate": 536
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_cqm_rssi_config",
+          "device": 544,
+          "candidate": 544
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_cqm_rssi_range_config",
+          "device": 552,
+          "candidate": 552
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_cqm_txe_config",
+          "device": 560,
+          "candidate": 560
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "update_mgmt_frame_registrations",
+          "device": 568,
+          "candidate": 568
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_antenna",
+          "device": 576,
+          "candidate": 576
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_antenna",
+          "device": 584,
+          "candidate": 584
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "sched_scan_start",
+          "device": 592,
+          "candidate": 592
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "sched_scan_stop",
+          "device": 600,
+          "candidate": 600
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_rekey_data",
+          "device": 608,
+          "candidate": 608
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "tdls_mgmt",
+          "device": 616,
+          "candidate": 616
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "tdls_oper",
+          "device": 624,
+          "candidate": 624
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "probe_client",
+          "device": 632,
+          "candidate": 632
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_noack_map",
+          "device": 640,
+          "candidate": 640
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_channel",
+          "device": 648,
+          "candidate": 648
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "start_p2p_device",
+          "device": 656,
+          "candidate": 656
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "stop_p2p_device",
+          "device": 664,
+          "candidate": 664
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_mac_acl",
+          "device": 672,
+          "candidate": 672
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "start_radar_detection",
+          "device": 680,
+          "candidate": 680
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "end_cac",
+          "device": 688,
+          "candidate": 688
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "update_ft_ies",
+          "device": 696,
+          "candidate": 696
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "crit_proto_start",
+          "device": 704,
+          "candidate": 704
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "crit_proto_stop",
+          "device": 712,
+          "candidate": 712
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_coalesce",
+          "device": 720,
+          "candidate": 720
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "channel_switch",
+          "device": 728,
+          "candidate": 728
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_qos_map",
+          "device": 736,
+          "candidate": 736
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_ap_chanwidth",
+          "device": 744,
+          "candidate": 744
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_tx_ts",
+          "device": 752,
+          "candidate": 752
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_tx_ts",
+          "device": 760,
+          "candidate": 760
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "tdls_channel_switch",
+          "device": 768,
+          "candidate": 768
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "tdls_cancel_channel_switch",
+          "device": 776,
+          "candidate": 776
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "start_nan",
+          "device": 784,
+          "candidate": 784
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "stop_nan",
+          "device": 792,
+          "candidate": 792
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_nan_func",
+          "device": 800,
+          "candidate": 800
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_nan_func",
+          "device": 808,
+          "candidate": 808
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "nan_change_conf",
+          "device": 816,
+          "candidate": 816
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_multicast_to_unicast",
+          "device": 824,
+          "candidate": 824
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_txq_stats",
+          "device": 832,
+          "candidate": 832
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_pmk",
+          "device": 840,
+          "candidate": 840
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_pmk",
+          "device": 848,
+          "candidate": 848
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "external_auth",
+          "device": 856,
+          "candidate": 856
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "tx_control_port",
+          "device": 864,
+          "candidate": 864
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_ftm_responder_stats",
+          "device": 872,
+          "candidate": 872
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "start_pmsr",
+          "device": 880,
+          "candidate": 880
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "abort_pmsr",
+          "device": 888,
+          "candidate": 888
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "update_owe_info",
+          "device": 896,
+          "candidate": 896
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "probe_mesh_link",
+          "device": 904,
+          "candidate": 904
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_tid_config",
+          "device": 912,
+          "candidate": 912
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "reset_tid_config",
+          "device": 920,
+          "candidate": 920
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_sar_specs",
+          "device": 928,
+          "candidate": 928
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "color_change",
+          "device": 936,
+          "candidate": 936
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_fils_aad",
+          "device": 944,
+          "candidate": 944
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_radar_background",
+          "device": 952,
+          "candidate": 952
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "add_link_station",
+          "device": 960,
+          "candidate": 960
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "mod_link_station",
+          "device": 968,
+          "candidate": 968
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "del_link_station",
+          "device": 976,
+          "candidate": 976
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_hw_timestamp",
+          "device": 984,
+          "candidate": 984
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "set_ttlm",
+          "device": 992,
+          "candidate": 992
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "get_radio_mask",
+          "device": 1000,
+          "candidate": 1000
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "assoc_ml_reconf",
+          "device": 1008,
+          "candidate": 1008
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "__kabi_reserved1",
+          "device": 1016,
+          "candidate": 1016
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "__kabi_reserved2",
+          "device": 1024,
+          "candidate": 1024
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "__kabi_reserved3",
+          "device": 1032,
+          "candidate": 1032
+        },
+        {
+          "struct": "cfg80211_ops",
+          "field": "__kabi_reserved4",
+          "device": 1040,
+          "candidate": 1040
+        }
+      ]
+    },
+    "mac": {
+      "reference_module_sha256": "6729c4d2b9001bdd01ff710cc5c97f3f6f089b46e106501b8ea3408f987296da",
+      "base_btf_sha256": "d24382c8546251632390f5b748f50dd1a08986d34f86bf4ef74692acd0678041",
+      "checked": 161,
+      "differences": 0,
+      "checks": [
+        {
+          "struct": "ieee80211_ops",
+          "field": "sizeof",
+          "device": 1000,
+          "candidate": 1000
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tx",
+          "device": 0,
+          "candidate": 0
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "start",
+          "device": 8,
+          "candidate": 8
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "stop",
+          "device": 16,
+          "candidate": 16
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "suspend",
+          "device": 24,
+          "candidate": 24
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "resume",
+          "device": 32,
+          "candidate": 32
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_wakeup",
+          "device": 40,
+          "candidate": 40
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "add_interface",
+          "device": 48,
+          "candidate": 48
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "change_interface",
+          "device": 56,
+          "candidate": 56
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "remove_interface",
+          "device": 64,
+          "candidate": 64
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "config",
+          "device": 72,
+          "candidate": 72
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "bss_info_changed",
+          "device": 80,
+          "candidate": 80
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "vif_cfg_changed",
+          "device": 88,
+          "candidate": 88
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "link_info_changed",
+          "device": 96,
+          "candidate": 96
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "start_ap",
+          "device": 104,
+          "candidate": 104
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "stop_ap",
+          "device": 112,
+          "candidate": 112
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "prepare_multicast",
+          "device": 120,
+          "candidate": 120
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "configure_filter",
+          "device": 128,
+          "candidate": 128
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "config_iface_filter",
+          "device": 136,
+          "candidate": 136
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_tim",
+          "device": 144,
+          "candidate": 144
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_key",
+          "device": 152,
+          "candidate": 152
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "update_tkip_key",
+          "device": 160,
+          "candidate": 160
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_rekey_data",
+          "device": 168,
+          "candidate": 168
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_default_unicast_key",
+          "device": 176,
+          "candidate": 176
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "hw_scan",
+          "device": 184,
+          "candidate": 184
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "cancel_hw_scan",
+          "device": 192,
+          "candidate": 192
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sched_scan_start",
+          "device": 200,
+          "candidate": 200
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sched_scan_stop",
+          "device": 208,
+          "candidate": 208
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sw_scan_start",
+          "device": 216,
+          "candidate": 216
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sw_scan_complete",
+          "device": 224,
+          "candidate": 224
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_stats",
+          "device": 232,
+          "candidate": 232
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_key_seq",
+          "device": 240,
+          "candidate": 240
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_frag_threshold",
+          "device": 248,
+          "candidate": 248
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_rts_threshold",
+          "device": 256,
+          "candidate": 256
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_add",
+          "device": 264,
+          "candidate": 264
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_remove",
+          "device": 272,
+          "candidate": 272
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_notify",
+          "device": 280,
+          "candidate": 280
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_set_txpwr",
+          "device": 288,
+          "candidate": 288
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_state",
+          "device": 296,
+          "candidate": 296
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_pre_rcu_remove",
+          "device": 304,
+          "candidate": 304
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_rc_update",
+          "device": 312,
+          "candidate": 312
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_rate_tbl_update",
+          "device": 320,
+          "candidate": 320
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_statistics",
+          "device": 328,
+          "candidate": 328
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "conf_tx",
+          "device": 336,
+          "candidate": 336
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_tsf",
+          "device": 344,
+          "candidate": 344
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_tsf",
+          "device": 352,
+          "candidate": 352
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "offset_tsf",
+          "device": 360,
+          "candidate": 360
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "reset_tsf",
+          "device": 368,
+          "candidate": 368
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tx_last_beacon",
+          "device": 376,
+          "candidate": 376
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "ampdu_action",
+          "device": 384,
+          "candidate": 384
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_survey",
+          "device": 392,
+          "candidate": 392
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "rfkill_poll",
+          "device": 400,
+          "candidate": 400
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_coverage_class",
+          "device": 408,
+          "candidate": 408
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "testmode_cmd",
+          "device": 416,
+          "candidate": 416
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "testmode_dump",
+          "device": 424,
+          "candidate": 424
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "flush",
+          "device": 432,
+          "candidate": 432
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "flush_sta",
+          "device": 440,
+          "candidate": 440
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "channel_switch",
+          "device": 448,
+          "candidate": 448
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_antenna",
+          "device": 456,
+          "candidate": 456
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_antenna",
+          "device": 464,
+          "candidate": 464
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "remain_on_channel",
+          "device": 472,
+          "candidate": 472
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "cancel_remain_on_channel",
+          "device": 480,
+          "candidate": 480
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_ringparam",
+          "device": 488,
+          "candidate": 488
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_ringparam",
+          "device": 496,
+          "candidate": 496
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tx_frames_pending",
+          "device": 504,
+          "candidate": 504
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_bitrate_mask",
+          "device": 512,
+          "candidate": 512
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "event_callback",
+          "device": 520,
+          "candidate": 520
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "allow_buffered_frames",
+          "device": 528,
+          "candidate": 528
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "release_buffered_frames",
+          "device": 536,
+          "candidate": 536
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_et_sset_count",
+          "device": 544,
+          "candidate": 544
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_et_stats",
+          "device": 552,
+          "candidate": 552
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_et_strings",
+          "device": 560,
+          "candidate": 560
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "mgd_prepare_tx",
+          "device": 568,
+          "candidate": 568
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "mgd_complete_tx",
+          "device": 576,
+          "candidate": 576
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "mgd_protect_tdls_discover",
+          "device": 584,
+          "candidate": 584
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "add_chanctx",
+          "device": 592,
+          "candidate": 592
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "remove_chanctx",
+          "device": 600,
+          "candidate": 600
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "change_chanctx",
+          "device": 608,
+          "candidate": 608
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "assign_vif_chanctx",
+          "device": 616,
+          "candidate": 616
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "unassign_vif_chanctx",
+          "device": 624,
+          "candidate": 624
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "switch_vif_chanctx",
+          "device": 632,
+          "candidate": 632
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "reconfig_complete",
+          "device": 640,
+          "candidate": 640
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "ipv6_addr_change",
+          "device": 648,
+          "candidate": 648
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "channel_switch_beacon",
+          "device": 656,
+          "candidate": 656
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "pre_channel_switch",
+          "device": 664,
+          "candidate": 664
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "post_channel_switch",
+          "device": 672,
+          "candidate": 672
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "abort_channel_switch",
+          "device": 680,
+          "candidate": 680
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "channel_switch_rx_beacon",
+          "device": 688,
+          "candidate": 688
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "join_ibss",
+          "device": 696,
+          "candidate": 696
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "leave_ibss",
+          "device": 704,
+          "candidate": 704
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_expected_throughput",
+          "device": 712,
+          "candidate": 712
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_txpower",
+          "device": 720,
+          "candidate": 720
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tdls_channel_switch",
+          "device": 728,
+          "candidate": 728
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tdls_cancel_channel_switch",
+          "device": 736,
+          "candidate": 736
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "tdls_recv_channel_switch",
+          "device": 744,
+          "candidate": 744
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "wake_tx_queue",
+          "device": 752,
+          "candidate": 752
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sync_rx_queues",
+          "device": 760,
+          "candidate": 760
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "start_nan",
+          "device": 768,
+          "candidate": 768
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "stop_nan",
+          "device": 776,
+          "candidate": 776
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "nan_change_conf",
+          "device": 784,
+          "candidate": 784
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "add_nan_func",
+          "device": 792,
+          "candidate": 792
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "del_nan_func",
+          "device": 800,
+          "candidate": 800
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "can_aggregate_in_amsdu",
+          "device": 808,
+          "candidate": 808
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "get_ftm_responder_stats",
+          "device": 816,
+          "candidate": 816
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "start_pmsr",
+          "device": 824,
+          "candidate": 824
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "abort_pmsr",
+          "device": 832,
+          "candidate": 832
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_tid_config",
+          "device": 840,
+          "candidate": 840
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "reset_tid_config",
+          "device": 848,
+          "candidate": 848
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "update_vif_offload",
+          "device": 856,
+          "candidate": 856
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_set_4addr",
+          "device": 864,
+          "candidate": 864
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_sar_specs",
+          "device": 872,
+          "candidate": 872
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "sta_set_decap_offload",
+          "device": 880,
+          "candidate": 880
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "add_twt_setup",
+          "device": 888,
+          "candidate": 888
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "twt_teardown_request",
+          "device": 896,
+          "candidate": 896
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_radar_background",
+          "device": 904,
+          "candidate": 904
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "net_fill_forward_path",
+          "device": 912,
+          "candidate": 912
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "can_activate_links",
+          "device": 920,
+          "candidate": 920
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "change_vif_links",
+          "device": 928,
+          "candidate": 928
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "change_sta_links",
+          "device": 936,
+          "candidate": 936
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "set_hw_timestamp",
+          "device": 944,
+          "candidate": 944
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "net_setup_tc",
+          "device": 952,
+          "candidate": 952
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "can_neg_ttlm",
+          "device": 960,
+          "candidate": 960
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "__kabi_reserved1",
+          "device": 968,
+          "candidate": 968
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "__kabi_reserved2",
+          "device": 976,
+          "candidate": 976
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "__kabi_reserved3",
+          "device": 984,
+          "candidate": 984
+        },
+        {
+          "struct": "ieee80211_ops",
+          "field": "__kabi_reserved4",
+          "device": 992,
+          "candidate": 992
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "sizeof",
+          "device": 208,
+          "candidate": 208
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "conf",
+          "device": 0,
+          "candidate": 0
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "wiphy",
+          "device": 72,
+          "candidate": 72
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "rate_control_algorithm",
+          "device": 80,
+          "candidate": 80
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "priv",
+          "device": 88,
+          "candidate": 88
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "flags",
+          "device": 96,
+          "candidate": 96
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "extra_tx_headroom",
+          "device": 104,
+          "candidate": 104
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "extra_beacon_tailroom",
+          "device": 108,
+          "candidate": 108
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "vif_data_size",
+          "device": 112,
+          "candidate": 112
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "sta_data_size",
+          "device": 116,
+          "candidate": 116
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "chanctx_data_size",
+          "device": 120,
+          "candidate": 120
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "txq_data_size",
+          "device": 124,
+          "candidate": 124
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "queues",
+          "device": 128,
+          "candidate": 128
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_listen_interval",
+          "device": 130,
+          "candidate": 130
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_signal",
+          "device": 132,
+          "candidate": 132
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_rates",
+          "device": 133,
+          "candidate": 133
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_report_rates",
+          "device": 134,
+          "candidate": 134
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_rate_tries",
+          "device": 135,
+          "candidate": 135
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_rx_aggregation_subframes",
+          "device": 136,
+          "candidate": 136
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_tx_aggregation_subframes",
+          "device": 138,
+          "candidate": 138
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_tx_fragments",
+          "device": 140,
+          "candidate": 140
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "offchannel_tx_hw_queue",
+          "device": 141,
+          "candidate": 141
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "radiotap_mcs_details",
+          "device": 142,
+          "candidate": 142
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "radiotap_vht_details",
+          "device": 144,
+          "candidate": 144
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "radiotap_timestamp",
+          "device": 148,
+          "candidate": 148
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "netdev_features",
+          "device": 160,
+          "candidate": 160
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "uapsd_queues",
+          "device": 168,
+          "candidate": 168
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "uapsd_max_sp_len",
+          "device": 169,
+          "candidate": 169
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_nan_de_entries",
+          "device": 170,
+          "candidate": 170
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "tx_sk_pacing_shift",
+          "device": 171,
+          "candidate": 171
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "weight_multiplier",
+          "device": 172,
+          "candidate": 172
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_mtu",
+          "device": 176,
+          "candidate": 176
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "tx_power_levels",
+          "device": 184,
+          "candidate": 184
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "max_txpwr_levels_idx",
+          "device": 192,
+          "candidate": 192
+        },
+        {
+          "struct": "ieee80211_hw",
+          "field": "__kabi_reserved1",
+          "device": 200,
+          "candidate": 200
+        }
+      ]
+    }
+  }
+}

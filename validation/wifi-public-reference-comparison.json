@@ -1,0 +1,1107 @@
+{
+  "android16-release": {
+    "cfg80211": {
+      "sha256": "486a90deeaf18964c8fcbd03fa7a9b856d0198145fb86a920a66f137b236b019",
+      "exports_matching": 35,
+      "exports_total": 161,
+      "export_differences": {
+        "__cfg80211_alloc_event_skb": {
+          "stock": "0xff32918b",
+          "candidate": "0xbeff6284"
+        },
+        "__cfg80211_alloc_reply_skb": {
+          "stock": "0x5ec362c1",
+          "candidate": "0x3c854e29"
+        },
+        "__cfg80211_get_bss": {
+          "stock": "0x559c4ac3",
+          "candidate": "0xff0a590a"
+        },
+        "__cfg80211_radar_event": {
+          "stock": "0x1cad86be",
+          "candidate": "0x91fb3a78"
+        },
+        "__cfg80211_send_event_skb": {
+          "stock": "0xb566e976",
+          "candidate": "0x7f166f8a"
+        },
+        "cfg80211_any_usable_channels": {
+          "stock": "0xbe8c76c3",
+          "candidate": "0x34c83f66"
+        },
+        "cfg80211_assoc_comeback": {
+          "stock": "0x68ef3c2f",
+          "candidate": "0x72d1c583"
+        },
+        "cfg80211_assoc_failure": {
+          "stock": "0x2a1a40a5",
+          "candidate": "0x5f3dabd7"
+        },
+        "cfg80211_auth_timeout": {
+          "stock": "0xfd9771ef",
+          "candidate": "0x0eaf80c2"
+        },
+        "cfg80211_background_cac_abort": {
+          "stock": "0x27c25465",
+          "candidate": "0x2e9a0ed2"
+        },
+        "cfg80211_bss_color_notify": {
+          "stock": "0x50eaf9aa",
+          "candidate": "0xb0998498"
+        },
+        "cfg80211_bss_flush": {
+          "stock": "0x73b89e15",
+          "candidate": "0x3699da82"
+        },
+        "cfg80211_bss_iter": {
+          "stock": "0x12e649f7",
+          "candidate": "0xdc9ebb70"
+        },
+        "cfg80211_cac_event": {
+          "stock": "0xacc1b6f2",
+          "candidate": "0xb7fc39b6"
+        },
+        "cfg80211_ch_switch_notify": {
+          "stock": "0x394176e9",
+          "candidate": "0x67e03860"
+        },
+        "cfg80211_ch_switch_started_notify": {
+          "stock": "0x9cdcbbce",
+          "candidate": "0xb1e655a1"
+        },
+        "cfg80211_chandef_dfs_cac_time": {
+          "stock": "0xa9ca1d55",
+          "candidate": "0x884a544e"
+        },
+        "cfg80211_chandef_dfs_required": {
+          "stock": "0xcb542843",
+          "candidate": "0x147eddd3"
+        },
+        "cfg80211_chandef_dfs_usable": {
+          "stock": "0x66261384",
+          "candidate": "0xaa6a54fc"
+        },
+        "cfg80211_chandef_usable": {
+          "stock": "0xe11e4460",
+          "candidate": "0x6b5a0dc5"
+        },
+        "cfg80211_check_combinations": {
+          "stock": "0xfe5b0e60",
+          "candidate": "0xf23131a9"
+        },
+        "cfg80211_check_station_change": {
+          "stock": "0xbf3d9618",
+          "candidate": "0x8669e54f"
+        },
+        "cfg80211_classify8021d": {
+          "stock": "0xce3be673",
+          "candidate": "0xb29687f8"
+        },
+        "cfg80211_conn_failed": {
+          "stock": "0x397de2db",
+          "candidate": "0xcf14122a"
+        },
+        "cfg80211_connect_done": {
+          "stock": "0x5219fd99",
+          "candidate": "0xcd48da4f"
+        },
+        "cfg80211_control_port_tx_status": {
+          "stock": "0xb27ac4b7",
+          "candidate": "0x08551d84"
+        },
+        "cfg80211_cqm_beacon_loss_notify": {
+          "stock": "0x3aff2ffe",
+          "candidate": "0x63af5ff6"
+        },
+        "cfg80211_cqm_pktloss_notify": {
+          "stock": "0x29d1eb52",
+          "candidate": "0x0bedc898"
+        },
+        "cfg80211_cqm_rssi_notify": {
+          "stock": "0x8de0589f",
+          "candidate": "0x801e40cd"
+        },
+        "cfg80211_cqm_txe_notify": {
+          "stock": "0x66799ce9",
+          "candidate": "0xc9570705"
+        },
+        "cfg80211_crit_proto_stopped": {
+          "stock": "0x2cde2513",
+          "candidate": "0x5ba9bf10"
+        },
+        "cfg80211_del_sta_sinfo": {
+          "stock": "0x9d355bfc",
+          "candidate": "0xd8f4a81f"
+        },
+        "cfg80211_disconnected": {
+          "stock": "0x7bd0f5ea",
+          "candidate": "0x7befcabe"
+        },
+        "cfg80211_external_auth_request": {
+          "stock": "0x1acb2223",
+          "candidate": "0xbdb146ce"
+        },
+        "cfg80211_free_nan_func": {
+          "stock": "0xd6488dfc",
+          "candidate": "0x7627af5b"
+        },
+        "cfg80211_ft_event": {
+          "stock": "0xfe9e7518",
+          "candidate": "0xb1546988"
+        },
+        "cfg80211_get_drvinfo": {
+          "stock": "0x69224677",
+          "candidate": "0x478e3d52"
+        },
+        "cfg80211_get_iftype_ext_capa": {
+          "stock": "0xb48bad5f",
+          "candidate": "0x315714d0"
+        },
+        "cfg80211_get_station": {
+          "stock": "0xddde7dfe",
+          "candidate": "0x44f66e3c"
+        },
+        "cfg80211_gtk_rekey_notify": {
+          "stock": "0xb1b38571",
+          "candidate": "0xf35c69a6"
+        },
+        "cfg80211_ibss_joined": {
+          "stock": "0x301384f8",
+          "candidate": "0x938ca863"
+        },
+        "cfg80211_iftype_allowed": {
+          "stock": "0xd18e74db",
+          "candidate": "0xdf2c2e35"
+        },
+        "cfg80211_inform_bss_data": {
+          "stock": "0x4693a7df",
+          "candidate": "0x043b3069"
+        },
+        "cfg80211_inform_bss_frame_data": {
+          "stock": "0x6fee3562",
+          "candidate": "0x18ecda86"
+        },
+        "cfg80211_iter_combinations": {
+          "stock": "0xf698bae1",
+          "candidate": "0xa17dede1"
+        },
+        "cfg80211_links_removed": {
+          "stock": "0x396b4e72",
+          "candidate": "0x0022bac9"
+        },
+        "cfg80211_mgmt_tx_status_ext": {
+          "stock": "0xcc9cb1ba",
+          "candidate": "0x71f3f33d"
+        },
+        "cfg80211_michael_mic_failure": {
+          "stock": "0x874b344c",
+          "candidate": "0x5fa7377c"
+        },
+        "cfg80211_mlo_reconf_add_done": {
+          "stock": "0x92b7a69d",
+          "candidate": "0xf6ac7d92"
+        },
+        "cfg80211_nan_func_terminated": {
+          "stock": "0x1021f4d0",
+          "candidate": "0xa3c7d0cf"
+        },
+        "cfg80211_nan_match": {
+          "stock": "0xee8dd5b5",
+          "candidate": "0xb0e17b34"
+        },
+        "cfg80211_new_sta": {
+          "stock": "0x9d355bfc",
+          "candidate": "0xd8f4a81f"
+        },
+        "cfg80211_notify_new_peer_candidate": {
+          "stock": "0xcb658866",
+          "candidate": "0xa104a975"
+        },
+        "cfg80211_pmksa_candidate_notify": {
+          "stock": "0xdee7e12a",
+          "candidate": "0x77f461e2"
+        },
+        "cfg80211_pmsr_complete": {
+          "stock": "0xb7209efd",
+          "candidate": "0xb2062315"
+        },
+        "cfg80211_pmsr_report": {
+          "stock": "0x2d4471ae",
+          "candidate": "0x6835fb81"
+        },
+        "cfg80211_port_authorized": {
+          "stock": "0x784b56c4",
+          "candidate": "0x78746990"
+        },
+        "cfg80211_probe_status": {
+          "stock": "0xbe5e82a1",
+          "candidate": "0x690b6ca2"
+        },
+        "cfg80211_put_bss": {
+          "stock": "0xf8c7e162",
+          "candidate": "0x2d192456"
+        },
+        "cfg80211_ready_on_channel": {
+          "stock": "0xfcca714c",
+          "candidate": "0x21e94e9e"
+        },
+        "cfg80211_ref_bss": {
+          "stock": "0xf8c7e162",
+          "candidate": "0x2d192456"
+        },
+        "cfg80211_reg_check_beaconing": {
+          "stock": "0x26c82701",
+          "candidate": "0x86453db0"
+        },
+        "cfg80211_register_netdevice": {
+          "stock": "0xdae0e24d",
+          "candidate": "0xa156065c"
+        },
+        "cfg80211_remain_on_channel_expired": {
+          "stock": "0x6e740279",
+          "candidate": "0x3c963c27"
+        },
+        "cfg80211_report_obss_beacon_khz": {
+          "stock": "0x02570517",
+          "candidate": "0xd91e1121"
+        },
+        "cfg80211_report_wowlan_wakeup": {
+          "stock": "0x6e7b641e",
+          "candidate": "0x39f43eb8"
+        },
+        "cfg80211_roamed": {
+          "stock": "0xd696766f",
+          "candidate": "0x6efc53df"
+        },
+        "cfg80211_rx_assoc_resp": {
+          "stock": "0xde02c4c5",
+          "candidate": "0x5daf2b83"
+        },
+        "cfg80211_rx_control_port": {
+          "stock": "0x1afcc673",
+          "candidate": "0x54b5ccf9"
+        },
+        "cfg80211_rx_mgmt_ext": {
+          "stock": "0xb102330a",
+          "candidate": "0xa62e3feb"
+        },
+        "cfg80211_rx_mlme_mgmt": {
+          "stock": "0x0d8be454",
+          "candidate": "0xaa1da086"
+        },
+        "cfg80211_rx_spurious_frame": {
+          "stock": "0xcec2e808",
+          "candidate": "0xf3a4c6a8"
+        },
+        "cfg80211_rx_unexpected_4addr_frame": {
+          "stock": "0xcec2e808",
+          "candidate": "0xf3a4c6a8"
+        },
+        "cfg80211_rx_unprot_mlme_mgmt": {
+          "stock": "0xfac63342",
+          "candidate": "0x4815067f"
+        },
+        "cfg80211_scan_done": {
+          "stock": "0x2db12b4a",
+          "candidate": "0xcc4c8c00"
+        },
+        "cfg80211_sched_scan_results": {
+          "stock": "0xddd23172",
+          "candidate": "0x3393a6fe"
+        },
+        "cfg80211_sched_scan_stopped": {
+          "stock": "0xddd23172",
+          "candidate": "0x3393a6fe"
+        },
+        "cfg80211_sched_scan_stopped_locked": {
+          "stock": "0xddd23172",
+          "candidate": "0x3393a6fe"
+        },
+        "cfg80211_schedule_channels_check": {
+          "stock": "0xb118ec41",
+          "candidate": "0x7a8c3b80"
+        },
+        "cfg80211_send_layer2_update": {
+          "stock": "0x71aef36e",
+          "candidate": "0xac687d33"
+        },
+        "cfg80211_shutdown_all_interfaces": {
+          "stock": "0x27c25465",
+          "candidate": "0x2e9a0ed2"
+        },
+        "cfg80211_sinfo_alloc_tid_stats": {
+          "stock": "0xbb2e59fc",
+          "candidate": "0xb8c40203"
+        },
+        "cfg80211_sta_opmode_change_notify": {
+          "stock": "0xafc87da1",
+          "candidate": "0x39996f90"
+        },
+        "cfg80211_stop_iface": {
+          "stock": "0x225af2d1",
+          "candidate": "0x25310089"
+        },
+        "cfg80211_tdls_oper_request": {
+          "stock": "0xb48b6a1d",
+          "candidate": "0x699015b4"
+        },
+        "cfg80211_tx_mgmt_expired": {
+          "stock": "0x6e740279",
+          "candidate": "0x3c963c27"
+        },
+        "cfg80211_tx_mlme_mgmt": {
+          "stock": "0xfd172dc6",
+          "candidate": "0x4d41ef4f"
+        },
+        "cfg80211_unlink_bss": {
+          "stock": "0xf8c7e162",
+          "candidate": "0x2d192456"
+        },
+        "cfg80211_unregister_wdev": {
+          "stock": "0x11058fab",
+          "candidate": "0x0158e150"
+        },
+        "cfg80211_update_owe_info_event": {
+          "stock": "0x37a1dca7",
+          "candidate": "0x06b74ed5"
+        },
+        "cfg80211_vendor_cmd_get_sender": {
+          "stock": "0x3527275d",
+          "candidate": "0xc9f588db"
+        },
+        "cfg80211_vendor_cmd_reply": {
+          "stock": "0x30183edf",
+          "candidate": "0xf218af25"
+        },
+        "cfg80211_wdev_channel_allowed": {
+          "stock": "0x61081c95",
+          "candidate": "0x1c37c32e"
+        },
+        "freq_reg_info": {
+          "stock": "0x54449cec",
+          "candidate": "0x5b6d1d24"
+        },
+        "get_wiphy_regdom": {
+          "stock": "0xcfc0d7fb",
+          "candidate": "0xb3ff90d7"
+        },
+        "ieee80211_amsdu_to_8023s": {
+          "stock": "0xe59ffddf",
+          "candidate": "0x7cd7379f"
+        },
+        "ieee80211_bss_get_elem": {
+          "stock": "0xf0b8a3de",
+          "candidate": "0x3b26d823"
+        },
+        "ieee80211_data_to_8023_exthdr": {
+          "stock": "0x8cb40922",
+          "candidate": "0xf6d5b6fb"
+        },
+        "ieee80211_fragment_element": {
+          "stock": "0x532b69a3",
+          "candidate": "0x8b184a4e"
+        },
+        "ieee80211_get_channel_khz": {
+          "stock": "0xc5698fa3",
+          "candidate": "0xe7f495ca"
+        },
+        "ieee80211_get_hdrlen_from_skb": {
+          "stock": "0x1f241c0b",
+          "candidate": "0x7ec7988e"
+        },
+        "ieee80211_get_num_supported_channels": {
+          "stock": "0x00ca5e99",
+          "candidate": "0xa05a1f2c"
+        },
+        "ieee80211_is_valid_amsdu": {
+          "stock": "0x9b86f871",
+          "candidate": "0x8acb7914"
+        },
+        "ieee80211_strip_8023_mesh_hdr": {
+          "stock": "0x57d54e78",
+          "candidate": "0x1b5f77a3"
+        },
+        "nl80211_mlo_reconf_add_done": {
+          "stock": "0x84f337e8",
+          "candidate": "0x24f917d1"
+        },
+        "nl80211_send_chandef": {
+          "stock": "0xc11c1718",
+          "candidate": "0x498cff75"
+        },
+        "regulatory_hint": {
+          "stock": "0x941ec3c1",
+          "candidate": "0x81fda26b"
+        },
+        "regulatory_pre_cac_allowed": {
+          "stock": "0x10ba5b10",
+          "candidate": "0xbac2abaf"
+        },
+        "regulatory_set_wiphy_regd": {
+          "stock": "0xceaa8c43",
+          "candidate": "0xc49ddf8e"
+        },
+        "regulatory_set_wiphy_regd_sync": {
+          "stock": "0xceaa8c43",
+          "candidate": "0xc49ddf8e"
+        },
+        "wdev_chandef": {
+          "stock": "0x17d6544c",
+          "candidate": "0xe0fcc7eb"
+        },
+        "wiphy_apply_custom_regulatory": {
+          "stock": "0xb2f9f579",
+          "candidate": "0x4d6f03e8"
+        },
+        "wiphy_delayed_work_cancel": {
+          "stock": "0xd36f10a1",
+          "candidate": "0xed1c2acb"
+        },
+        "wiphy_delayed_work_flush": {
+          "stock": "0xd36f10a1",
+          "candidate": "0xed1c2acb"
+        },
+        "wiphy_delayed_work_pending": {
+          "stock": "0x13addbcd",
+          "candidate": "0xc5a3ea1a"
+        },
+        "wiphy_delayed_work_queue": {
+          "stock": "0x080f9ccd",
+          "candidate": "0xc62d3e9b"
+        },
+        "wiphy_free": {
+          "stock": "0x27c25465",
+          "candidate": "0x2e9a0ed2"
+        },
+        "wiphy_new_nm": {
+          "stock": "0x8f4cead3",
+          "candidate": "0x4cd284e2"
+        },
+        "wiphy_read_of_freq_limits": {
+          "stock": "0x3ba48431",
+          "candidate": "0x84975547"
+        },
+        "wiphy_register": {
+          "stock": "0x2cd5222d",
+          "candidate": "0x588cabaa"
+        },
+        "wiphy_rfkill_set_hw_state_reason": {
+          "stock": "0x3d73f2b9",
+          "candidate": "0xed0a52d3"
+        },
+        "wiphy_rfkill_start_polling": {
+          "stock": "0x27c25465",
+          "candidate": "0x2e9a0ed2"
+        },
+        "wiphy_unregister": {
+          "stock": "0x27c25465",
+          "candidate": "0x2e9a0ed2"
+        },
+        "wiphy_work_cancel": {
+          "stock": "0x9796c5c5",
+          "candidate": "0x68cb5f8d"
+        },
+        "wiphy_work_flush": {
+          "stock": "0x9796c5c5",
+          "candidate": "0x68cb5f8d"
+        },
+        "wiphy_work_queue": {
+          "stock": "0x9796c5c5",
+          "candidate": "0x68cb5f8d"
+        }
+      },
+      "exports_missing": []
+    },
+    "mac80211": {
+      "sha256": "150fb816ef3dd1ecd1d144ed864c652ddad973fe2b27cb0802bbed16b3694067",
+      "exports_matching": 11,
+      "exports_total": 142,
+      "export_differences": {
+        "__ieee80211_schedule_txq": {
+          "stock": "0x715f5566",
+          "candidate": "0x8db74f7c"
+        },
+        "ieee80211_alloc_hw_nm": {
+          "stock": "0x3b85bdae",
+          "candidate": "0xbaded701"
+        },
+        "ieee80211_ap_probereq_get": {
+          "stock": "0x29ed64ea",
+          "candidate": "0x7eb05e2a"
+        },
+        "ieee80211_ave_rssi": {
+          "stock": "0xddb2a616",
+          "candidate": "0x27c9de9b"
+        },
+        "ieee80211_beacon_cntdwn_is_complete": {
+          "stock": "0xd3f4b4c3",
+          "candidate": "0x2197eb1e"
+        },
+        "ieee80211_beacon_free_ema_list": {
+          "stock": "0xe804f12f",
+          "candidate": "0x704d9aef"
+        },
+        "ieee80211_beacon_get_template": {
+          "stock": "0x3bc7bf3a",
+          "candidate": "0x4c55dd12"
+        },
+        "ieee80211_beacon_get_template_ema_index": {
+          "stock": "0x43072915",
+          "candidate": "0x22ce901b"
+        },
+        "ieee80211_beacon_get_template_ema_list": {
+          "stock": "0xcb6ab16a",
+          "candidate": "0xaadc18b2"
+        },
+        "ieee80211_beacon_get_tim": {
+          "stock": "0x22541b62",
+          "candidate": "0x7fbf793e"
+        },
+        "ieee80211_beacon_loss": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_beacon_set_cntdwn": {
+          "stock": "0x1af52b15",
+          "candidate": "0x6e2d90ac"
+        },
+        "ieee80211_beacon_update_cntdwn": {
+          "stock": "0xd7419077",
+          "candidate": "0x53a3c536"
+        },
+        "ieee80211_calc_rx_airtime": {
+          "stock": "0xb4968d26",
+          "candidate": "0x4f157e04"
+        },
+        "ieee80211_calc_tx_airtime": {
+          "stock": "0x96becb55",
+          "candidate": "0x063df691"
+        },
+        "ieee80211_channel_switch_disconnect": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_chswitch_done": {
+          "stock": "0x6e44e212",
+          "candidate": "0xe7ace189"
+        },
+        "ieee80211_color_change_finish": {
+          "stock": "0xb02c4bf3",
+          "candidate": "0xc4f4f04a"
+        },
+        "ieee80211_connection_loss": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_cqm_beacon_loss_notify": {
+          "stock": "0xb2f30be7",
+          "candidate": "0xf332b662"
+        },
+        "ieee80211_cqm_rssi_notify": {
+          "stock": "0xe99a00c4",
+          "candidate": "0xc7739a35"
+        },
+        "ieee80211_csa_finish": {
+          "stock": "0x798f8f7b",
+          "candidate": "0x8d9e0b21"
+        },
+        "ieee80211_ctstoself_duration": {
+          "stock": "0xca66d7a8",
+          "candidate": "0xfd02cbc4"
+        },
+        "ieee80211_ctstoself_get": {
+          "stock": "0x289cc99c",
+          "candidate": "0x9cbf882b"
+        },
+        "ieee80211_disable_rssi_reports": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_disconnect": {
+          "stock": "0x6671b826",
+          "candidate": "0xd18952f5"
+        },
+        "ieee80211_emulate_add_chanctx": {
+          "stock": "0x7d8e50a4",
+          "candidate": "0x95d70a10"
+        },
+        "ieee80211_emulate_change_chanctx": {
+          "stock": "0xe347df12",
+          "candidate": "0x7e739406"
+        },
+        "ieee80211_emulate_remove_chanctx": {
+          "stock": "0x098792d9",
+          "candidate": "0x4fc5627f"
+        },
+        "ieee80211_emulate_switch_vif_chanctx": {
+          "stock": "0xb78a1803",
+          "candidate": "0x88e792f7"
+        },
+        "ieee80211_enable_rssi_reports": {
+          "stock": "0xc34d2680",
+          "candidate": "0x6a1e794c"
+        },
+        "ieee80211_find_sta": {
+          "stock": "0xa2148f2d",
+          "candidate": "0x0991c6a2"
+        },
+        "ieee80211_find_sta_by_ifaddr": {
+          "stock": "0xadd9a326",
+          "candidate": "0xae6b8152"
+        },
+        "ieee80211_find_sta_by_link_addrs": {
+          "stock": "0xd4b15e0a",
+          "candidate": "0x26c1f228"
+        },
+        "ieee80211_free_hw": {
+          "stock": "0x1b2d609c",
+          "candidate": "0xa6f163a3"
+        },
+        "ieee80211_free_txskb": {
+          "stock": "0x53310572",
+          "candidate": "0xd886c0cb"
+        },
+        "ieee80211_generic_frame_duration": {
+          "stock": "0x35f4b3e9",
+          "candidate": "0xa127c3be"
+        },
+        "ieee80211_get_buffered_bc": {
+          "stock": "0x67a2581e",
+          "candidate": "0xcd9e835a"
+        },
+        "ieee80211_get_fils_discovery_tmpl": {
+          "stock": "0x67a2581e",
+          "candidate": "0xcd9e835a"
+        },
+        "ieee80211_get_tkip_p2k": {
+          "stock": "0x232a1115",
+          "candidate": "0xf6222c32"
+        },
+        "ieee80211_get_tx_rates": {
+          "stock": "0x47c34afe",
+          "candidate": "0x99a5d4a3"
+        },
+        "ieee80211_get_unsol_bcast_probe_resp_tmpl": {
+          "stock": "0x67a2581e",
+          "candidate": "0xcd9e835a"
+        },
+        "ieee80211_gtk_rekey_add": {
+          "stock": "0x11d1ee14",
+          "candidate": "0xda74f395"
+        },
+        "ieee80211_gtk_rekey_notify": {
+          "stock": "0x9677c714",
+          "candidate": "0x9590c227"
+        },
+        "ieee80211_handle_wake_tx_queue": {
+          "stock": "0x2ebd38ee",
+          "candidate": "0xf75ab6ac"
+        },
+        "ieee80211_hw_restart_disconnect": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_iter_chan_contexts_atomic": {
+          "stock": "0xc0169c55",
+          "candidate": "0x61f471de"
+        },
+        "ieee80211_iter_keys": {
+          "stock": "0xbd06727a",
+          "candidate": "0x6c7652d0"
+        },
+        "ieee80211_iter_keys_rcu": {
+          "stock": "0xbd06727a",
+          "candidate": "0x6c7652d0"
+        },
+        "ieee80211_iterate_active_interfaces_atomic": {
+          "stock": "0xed2a87b1",
+          "candidate": "0x64d30cc6"
+        },
+        "ieee80211_iterate_active_interfaces_mtx": {
+          "stock": "0xed2a87b1",
+          "candidate": "0x64d30cc6"
+        },
+        "ieee80211_iterate_interfaces": {
+          "stock": "0xed2a87b1",
+          "candidate": "0x64d30cc6"
+        },
+        "ieee80211_iterate_stations_atomic": {
+          "stock": "0x78884d85",
+          "candidate": "0x3a357e9a"
+        },
+        "ieee80211_iterate_stations_mtx": {
+          "stock": "0x78884d85",
+          "candidate": "0x3a357e9a"
+        },
+        "ieee80211_manage_rx_ba_offl": {
+          "stock": "0x97d21aa9",
+          "candidate": "0x353528fa"
+        },
+        "ieee80211_mark_rx_ba_filtered_frames": {
+          "stock": "0x3cf5280b",
+          "candidate": "0xb64a23b2"
+        },
+        "ieee80211_nan_func_match": {
+          "stock": "0xc633bb61",
+          "candidate": "0x290d48bd"
+        },
+        "ieee80211_nan_func_terminated": {
+          "stock": "0x431e9743",
+          "candidate": "0x3d3c8e5a"
+        },
+        "ieee80211_next_txq": {
+          "stock": "0x5c60abfa",
+          "candidate": "0xb2edd711"
+        },
+        "ieee80211_nullfunc_get": {
+          "stock": "0xc608073e",
+          "candidate": "0x69e640bb"
+        },
+        "ieee80211_obss_color_collision_notify": {
+          "stock": "0x96ea47a9",
+          "candidate": "0xfa239041"
+        },
+        "ieee80211_probereq_get": {
+          "stock": "0xf3514ab9",
+          "candidate": "0x8137a948"
+        },
+        "ieee80211_proberesp_get": {
+          "stock": "0x67a2581e",
+          "candidate": "0xcd9e835a"
+        },
+        "ieee80211_pspoll_get": {
+          "stock": "0x67a2581e",
+          "candidate": "0xcd9e835a"
+        },
+        "ieee80211_purge_tx_queue": {
+          "stock": "0x0da90f5a",
+          "candidate": "0x7c5ca80e"
+        },
+        "ieee80211_queue_delayed_work": {
+          "stock": "0x0c25fc1c",
+          "candidate": "0xf3143f87"
+        },
+        "ieee80211_queue_stopped": {
+          "stock": "0x35771774",
+          "candidate": "0xa7c5c531"
+        },
+        "ieee80211_queue_work": {
+          "stock": "0x81f6f498",
+          "candidate": "0xfd1bb451"
+        },
+        "ieee80211_radar_detected": {
+          "stock": "0x0c6b5a3d",
+          "candidate": "0xed251264"
+        },
+        "ieee80211_rate_control_register": {
+          "stock": "0xcc0624ca",
+          "candidate": "0xff554711"
+        },
+        "ieee80211_rate_control_unregister": {
+          "stock": "0xb5720c22",
+          "candidate": "0x4fce007f"
+        },
+        "ieee80211_ready_on_channel": {
+          "stock": "0x64e2c2dc",
+          "candidate": "0xa6d5a8e4"
+        },
+        "ieee80211_refresh_tx_agg_session_timer": {
+          "stock": "0x1998e4b4",
+          "candidate": "0x385a1e3a"
+        },
+        "ieee80211_register_hw": {
+          "stock": "0xac6f0c19",
+          "candidate": "0x37da0627"
+        },
+        "ieee80211_remain_on_channel_expired": {
+          "stock": "0x64e2c2dc",
+          "candidate": "0xa6d5a8e4"
+        },
+        "ieee80211_report_low_ack": {
+          "stock": "0xbe024cdd",
+          "candidate": "0x983c07a9"
+        },
+        "ieee80211_report_wowlan_wakeup": {
+          "stock": "0x3bcbfd45",
+          "candidate": "0xea6de929"
+        },
+        "ieee80211_request_smps": {
+          "stock": "0x2e3100b7",
+          "candidate": "0xf1bb9bb7"
+        },
+        "ieee80211_reserve_tid": {
+          "stock": "0x24ff51c4",
+          "candidate": "0xaccdbd90"
+        },
+        "ieee80211_restart_hw": {
+          "stock": "0x1b2d609c",
+          "candidate": "0xa6f163a3"
+        },
+        "ieee80211_resume_disconnect": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_rts_duration": {
+          "stock": "0xca66d7a8",
+          "candidate": "0xfd02cbc4"
+        },
+        "ieee80211_rts_get": {
+          "stock": "0x0d0f3fc4",
+          "candidate": "0x421c831b"
+        },
+        "ieee80211_rx_ba_timer_expired": {
+          "stock": "0x97d21aa9",
+          "candidate": "0x353528fa"
+        },
+        "ieee80211_rx_irqsafe": {
+          "stock": "0x53310572",
+          "candidate": "0xd886c0cb"
+        },
+        "ieee80211_rx_list": {
+          "stock": "0x2727fb3f",
+          "candidate": "0x4e6e90a4"
+        },
+        "ieee80211_rx_napi": {
+          "stock": "0xf9b015a7",
+          "candidate": "0xb16597ef"
+        },
+        "ieee80211_scan_completed": {
+          "stock": "0x1f6c01bf",
+          "candidate": "0x573f65eb"
+        },
+        "ieee80211_sched_scan_results": {
+          "stock": "0xf5ca4017",
+          "candidate": "0xa9d67b89"
+        },
+        "ieee80211_sched_scan_stopped": {
+          "stock": "0xf5ca4017",
+          "candidate": "0xa9d67b89"
+        },
+        "ieee80211_send_bar": {
+          "stock": "0x774f7ec2",
+          "candidate": "0x921167f4"
+        },
+        "ieee80211_send_eosp_nullfunc": {
+          "stock": "0xe40f2442",
+          "candidate": "0xf4e3801a"
+        },
+        "ieee80211_send_teardown_neg_ttlm": {
+          "stock": "0x2dc2e343",
+          "candidate": "0x8b323b87"
+        },
+        "ieee80211_set_active_links": {
+          "stock": "0xa5ba3b00",
+          "candidate": "0x378be1e4"
+        },
+        "ieee80211_set_active_links_async": {
+          "stock": "0xcceb9305",
+          "candidate": "0x2621b947"
+        },
+        "ieee80211_sta_block_awake": {
+          "stock": "0xdbd4d93d",
+          "candidate": "0x7f276655"
+        },
+        "ieee80211_sta_eosp": {
+          "stock": "0x0139e9c0",
+          "candidate": "0x0bd6303d"
+        },
+        "ieee80211_sta_ps_transition": {
+          "stock": "0xc9a4d62d",
+          "candidate": "0x2320387f"
+        },
+        "ieee80211_sta_pspoll": {
+          "stock": "0x0139e9c0",
+          "candidate": "0x0bd6303d"
+        },
+        "ieee80211_sta_recalc_aggregates": {
+          "stock": "0x0139e9c0",
+          "candidate": "0x0bd6303d"
+        },
+        "ieee80211_sta_register_airtime": {
+          "stock": "0xc84d7e33",
+          "candidate": "0x363c570d"
+        },
+        "ieee80211_sta_set_buffered": {
+          "stock": "0xe4c66f30",
+          "candidate": "0x81665a52"
+        },
+        "ieee80211_sta_uapsd_trigger": {
+          "stock": "0xbf94fb59",
+          "candidate": "0xc99ac06d"
+        },
+        "ieee80211_start_tx_ba_cb_irqsafe": {
+          "stock": "0x7c5ced52",
+          "candidate": "0x5a97df72"
+        },
+        "ieee80211_start_tx_ba_session": {
+          "stock": "0xdb7ae24c",
+          "candidate": "0xfad79336"
+        },
+        "ieee80211_stop_queue": {
+          "stock": "0x75c32bb2",
+          "candidate": "0x56ad5621"
+        },
+        "ieee80211_stop_queues": {
+          "stock": "0xe9c6c152",
+          "candidate": "0x12ac884e"
+        },
+        "ieee80211_stop_rx_ba_session": {
+          "stock": "0x73102cd2",
+          "candidate": "0x9c010744"
+        },
+        "ieee80211_stop_tx_ba_cb_irqsafe": {
+          "stock": "0x7c5ced52",
+          "candidate": "0x5a97df72"
+        },
+        "ieee80211_stop_tx_ba_session": {
+          "stock": "0x4ab432de",
+          "candidate": "0x263a95df"
+        },
+        "ieee80211_tdls_oper_request": {
+          "stock": "0x950e7994",
+          "candidate": "0x3a2b19cd"
+        },
+        "ieee80211_tx_dequeue": {
+          "stock": "0xfa2e499e",
+          "candidate": "0xcdcfd03f"
+        },
+        "ieee80211_tx_prepare_skb": {
+          "stock": "0xcfb5ad68",
+          "candidate": "0x1eba42ce"
+        },
+        "ieee80211_tx_rate_update": {
+          "stock": "0x41937adc",
+          "candidate": "0x2d53896b"
+        },
+        "ieee80211_tx_status_ext": {
+          "stock": "0x0d8f111f",
+          "candidate": "0x66547d89"
+        },
+        "ieee80211_tx_status_irqsafe": {
+          "stock": "0x53310572",
+          "candidate": "0xd886c0cb"
+        },
+        "ieee80211_tx_status_skb": {
+          "stock": "0x53310572",
+          "candidate": "0xd886c0cb"
+        },
+        "ieee80211_txq_airtime_check": {
+          "stock": "0x3154894a",
+          "candidate": "0x845070b6"
+        },
+        "ieee80211_txq_get_depth": {
+          "stock": "0x7a18ebc3",
+          "candidate": "0x59843177"
+        },
+        "ieee80211_txq_may_transmit": {
+          "stock": "0x3154894a",
+          "candidate": "0x845070b6"
+        },
+        "ieee80211_txq_schedule_start": {
+          "stock": "0x729aa7a4",
+          "candidate": "0xeddb13f1"
+        },
+        "ieee80211_unregister_hw": {
+          "stock": "0x1b2d609c",
+          "candidate": "0xa6f163a3"
+        },
+        "ieee80211_unreserve_tid": {
+          "stock": "0xbf94fb59",
+          "candidate": "0xc99ac06d"
+        },
+        "ieee80211_update_mu_groups": {
+          "stock": "0x9fbbd098",
+          "candidate": "0xc7ba3c2b"
+        },
+        "ieee80211_vif_to_wdev": {
+          "stock": "0x7a5fedb7",
+          "candidate": "0x81ba8efb"
+        },
+        "ieee80211_wake_queue": {
+          "stock": "0x75c32bb2",
+          "candidate": "0x56ad5621"
+        },
+        "ieee80211_wake_queues": {
+          "stock": "0xe9c6c152",
+          "candidate": "0x12ac884e"
+        },
+        "ieee802_11_parse_elems_full": {
+          "stock": "0x8be0daf5",
+          "candidate": "0x01fb37c8"
+        },
+        "rate_control_set_rates": {
+          "stock": "0x75905fe1",
+          "candidate": "0xd3a9a320"
+        },
+        "wdev_to_ieee80211_vif": {
+          "stock": "0x9362c73b",
+          "candidate": "0xbcbfdaba"
+        },
+        "wiphy_to_ieee80211_hw": {
+          "stock": "0xaf16bbb4",
+          "candidate": "0xa0bba5ea"
+        }
+      },
+      "exports_missing": []
+    }
+  },
+  "android16-qpr1-release": {
+    "cfg80211": {
+      "sha256": "75adc61eeae30a39feaa74a49f8f9424404cb532884cb88890212f071b79c666",
+      "exports_matching": 161,
+      "exports_total": 161,
+      "export_differences": {},
+      "exports_missing": [],
+      "direct_relocation_function_matches": 1583,
+      "nonmatching_or_unresolved_names": 131
+    },
+    "mac80211": {
+      "sha256": "6729c4d2b9001bdd01ff710cc5c97f3f6f089b46e106501b8ea3408f987296da",
+      "exports_matching": 141,
+      "exports_total": 142,
+      "export_differences": {
+        "ieee802_11_parse_elems_full": {
+          "stock": "0x8be0daf5",
+          "candidate": "0x754397a3"
+        }
+      },
+      "exports_missing": [],
+      "direct_relocation_function_matches": 981,
+      "nonmatching_or_unresolved_names": 654
+    }
+  },
+  "android16-qpr2-release": {
+    "cfg80211": {
+      "sha256": "1583a0d78514f2cb599119f17b1838fc57ee439a42b22e255365485c7a22c8bd",
+      "exports_matching": 158,
+      "exports_total": 161,
+      "export_differences": {
+        "cfg80211_inform_bss_frame_data": {
+          "stock": "0x6fee3562",
+          "candidate": "0xa864d88e"
+        },
+        "cfg80211_mlo_reconf_add_done": {
+          "stock": "0x92b7a69d",
+          "candidate": "0xbd1aef21"
+        },
+        "nl80211_mlo_reconf_add_done": {
+          "stock": "0x84f337e8",
+          "candidate": "0xcd109369"
+        }
+      },
+      "exports_missing": []
+    },
+    "mac80211": {
+      "sha256": "5b5a449aebce50b9bf31336511f182133bb7c6ce1fd5bff001a60ddd6d99d484",
+      "exports_matching": 141,
+      "exports_total": 142,
+      "export_differences": {
+        "ieee802_11_parse_elems_full": {
+          "stock": "0x8be0daf5",
+          "candidate": "0x754397a3"
+        }
+      },
+      "exports_missing": []
+    }
+  }
+}

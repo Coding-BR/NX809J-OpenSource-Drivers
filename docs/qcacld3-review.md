@@ -1,5 +1,11 @@
 # QCACLD3 Wi-Fi · revisão offline / offline review
 
+## Atualização da pilha Wi-Fi
+
+O [perfil recompilado](../validation/qcacld3-wifi-btf-profile.json) usou as exportações geradas da candidata `cfg80211`. Os 595/595 CRCs de importação coincidem. A comparação encontrou 17.096 funções com referências diretas coincidentes e 2.124 nomes diferentes ou sem resolução. O resultado de código mantém a candidata parcial. Os demais provedores continuam diagnósticos e o módulo não foi instalado.
+
+The [rebuilt profile](../validation/qcacld3-wifi-btf-profile.json) uses the locally generated cfg80211 exports. All 595 import CRCs match. The module remains a partial candidate and was not installed.
+
 ## Português
 
 **Estado: candidata parcial; não foi instalada no aparelho.** A investigação encontrou evidência a favor do perfil SMMU/IOMMU inferido. O comando de build ZTE exato permanece desconhecido e o código ainda apresenta diferenças. O source ZTE exato continua ausente das fontes públicas localizadas.
