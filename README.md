@@ -6,7 +6,7 @@
 
 ## Painel do projeto
 
-**Controladores de clock / Clock controllers.** [Seis candidatas comparadas offline](docs/clock-controller-source-batch.md) com `clk-qcom` parcial, sem instalação. / Six offline candidates with a partial provider, uninstalled.
+**Controladores de clock / Clock controllers.** [Nove candidatas comparadas offline](docs/clock-controller-source-batch.md) com `clk-qcom` parcial, sem instalação. / Nine offline candidates with a partial provider, uninstalled.
 
 **TCSR Canoe.** [Comparação offline com provedor parcial](docs/tcsrcc-canoe-source-recovery.md), sem instalação. / Offline comparison with a partial provider, uninstalled.
 

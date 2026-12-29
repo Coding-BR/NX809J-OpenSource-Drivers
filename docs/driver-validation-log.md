@@ -480,3 +480,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Controladores de clock / Clock controllers.** Seis candidatas coincidiram offline em funções, CRCs de importação e layout. Todas usam `clk-qcom` parcial. [Resultados e fontes / Results and sources](clock-controller-source-batch.md). Sem instalação.
 
 **Wi-Fi · ABI de mac80211 corrigida / mac80211 ABI corrected.** A [nova candidata](wireless-stack-review.md) coincide em 142/142 CRCs de exportação e 316/318 importações originais. O símbolo adicional foi conferido no cfg80211 original. O BTF foi gerado com a base do aparelho e interpretado no computador. [Auditoria](../validation/mac80211-target-abi.json). O módulo permanece sem teste de funcionamento no aparelho. / Runtime behavior remains untested.
+
+**Câmera e display Qualcomm.** camcc-alor, camcc-canoe e dispcc-canoe coincidiram offline em funções, CRCs de importação e layout. O provedor de clocks permanece parcial. [Relatório / Report](clock-controller-source-batch.md). Sem instalação.
