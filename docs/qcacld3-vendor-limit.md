@@ -8,9 +8,13 @@ O ajuste também foi incorporado a uma compilação completa isolada. O módulo 
 
 Os handlers e seus limites de parsing continuam exigindo revisão. Os atributos adicionais podem ter outros consumidores. Não houve instalação ou teste do candidato no telefone.
 
+A [classificação das instruções](../validation/qcacld3-instruction-classes.json) separou 745 funções com diferenças apenas em imediatos MOV, 293 com outras diferenças de instrução e 551 com tamanho diferente. Há ainda nomes repetidos e exclusivos. O comparador zera campos de relocação e não verifica os destinos nessa classificação. Os imediatos exigem análise individual para determinar se representam números de linha ou valores funcionais.
+
 [Auditoria](../validation/qcacld3-vendor-limit-object.json) · [Comparador](../tools/audit_qcacld_vendor_limit.py) · [Recompilação isolada](../tools/build_qcacld_vendor_limit_object.py)
 
 [Comparação do módulo completo](../validation/qcacld3-vendor-limit-full.json) · [Compilação completa](../tools/build_qcacld_vendor_limit_full.sh)
+
+[Classificador de instruções](../tools/classify_qcacld_differences.py)
 
 O executor reproduz a compilação de um objeto usando o comando Kbuild da candidata anterior. Os caminhos do kernel e da saída Kbuild registrados nesse comando precisam estar disponíveis. Use uma pasta de saída nova. O comando Kbuild deve vir da compilação local confiável.
 
