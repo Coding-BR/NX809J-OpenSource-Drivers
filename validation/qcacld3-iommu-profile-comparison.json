@@ -34,7 +34,8 @@
       "cleanup_branch_offset": "0x6a4",
       "stock": "ldrb then cmp #1 and b.ne",
       "candidate": "ldrb then cbz",
-      "interpretation": "The public target_psoc_get_wmi_ready accessor returns bool. For valid boolean values these tests agree if the fields correspond. The stock field identity and other function differences remain unproven."
+      "interpretation": "The public target_psoc_get_wmi_ready accessor returns bool. For valid boolean values these tests agree if the fields correspond. The stock field identity and other function differences remain unproven.",
+      "normalized_comparison": "607/607 instructions match with zero unresolved direct references after explicit boolean branch normalization. This assumption does not prove field identity or condition-flag liveness."
     }
   },
   "instruction_details": "qcacld3-137c-selected-instructions.json",
@@ -42,5 +43,6 @@
     "Relocation masking does not prove transitive equivalence.",
     "The branch interpretation is conditional on the source-to-stock field mapping.",
     "No physical Wi-Fi test or device installation occurred."
-  ]
+  ],
+  "control_flow_report": "qcacld3-137c-control-flow.json"
 }

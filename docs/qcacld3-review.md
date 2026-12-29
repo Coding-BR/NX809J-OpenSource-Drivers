@@ -40,17 +40,21 @@ O caminho do firmware `/vendor/firmware/wlan/qca_cld/peach_v2/wifimac.dat` apont
 
 O stock e a candidata referenciam diretamente `qcom_iommu_get_mappings_configuration` três vezes em `qdf_iommu_domain_get_attr`. Em uma compilação isolada de QDF, essa referência apareceu com `CONFIG_ARM_SMMU=1` e `CONFIG_QCOM_IOMMU_UTIL=1` juntos. Com apenas SMMU, apareceu `iommu_iova_to_phys`, mas não a chamada QCOM. O perfil inferido foi mantido para análise offline. Os flags exatos da ZTE seguem sem confirmação.
 
-Em `hdd_driver_load` e `hdd_driver_unload`, após mascarar relocações suportadas, as únicas diferenças de instruções observadas são três imediatos. Os valores da candidata correspondem a linhas passadas aos auxiliares de wake lock. As referências diretas dessas rotinas coincidem. Em `hdd_wlan_start_modules`, a limpeza contém uma comparação com 1 no stock e um teste de valor não zero na candidata. O acessor público de `wmi_ready` retorna `bool`, portanto os testes concordam para valores booleanos válidos se os campos correspondem. Essa correspondência e as demais diferenças da função ainda precisam de análise.
+Em `hdd_driver_load` e `hdd_driver_unload`, após mascarar relocações suportadas, as únicas diferenças de instruções observadas são três imediatos. Os valores da candidata correspondem a linhas passadas aos auxiliares de wake lock. As referências diretas dessas rotinas coincidem. Em `hdd_wlan_start_modules`, a limpeza contém uma comparação com 1 no stock e um teste de valor não zero na candidata. O acessor público de `wmi_ready` retorna `bool`, portanto os testes concordam para valores booleanos válidos se os campos correspondem. A comparação de fluxo alinhou essa sequência sob a hipótese booleana e encontrou 607/607 instruções coincidentes após normalização, com zero referências diretas não resolvidas. A identidade do campo stock e o uso dos flags de condição ainda não foram provados.
 
 ### Rotina de MAC
 
 A análise Ghidra do stock confirmou a ordem: solicitar primeiro `wifimac.dat`, converter os seis octetos, gravar um endereço provisionado, gerar seis endereços adicionais e chamar `sme_set_custom_mac_addr`; se o arquivo ZTE falhar ou estiver vazio, tentar `wlan_mac.bin`. A candidata implementa os mesmos caminhos e passa sete casos locais de parser. Ela usa `%2s` e verifica que `sscanf` retornou seis campos; o stock usa `%s` sem limite nem verificação direta da contagem e valida depois com `hex2bin`. A candidata é mais restrita para dados malformados. O arquivo atual tem o formato esperado, mas ainda não houve teste do candidato com o Wi-Fi real.
 
+A comparação de instruções de `hdd_update_mac_config` tem 395 instruções no stock e 354 na candidata, com 58 grupos de diferenças após normalização. A pilha e os caminhos de erro também diferem. A contagem não mede defeitos. As relocações de chamadas mostram quatro referências extras a `qdf_trace_msg` no stock e referências extras a liberação de memória e firmware, `strncmp` e dois auxiliares de MAC na candidata. Chamadas resolvidas localmente ficam fora dessa contagem.
+
+Em `wlan_hdd_cfg80211_testmode`, as 207 instruções normalizadas diferem apenas em um imediato, de 32098 para 32682. Na candidata ele é passado a `__qdf_mem_malloc` como número de linha, conforme a macro `qdf_mem_malloc`. As referências diretas coincidem. O comportamento de teste no aparelho permanece sem validação.
+
 ### Próximo passo
 
-Continuar a análise das diferenças em `hdd_wlan_start_modules` e das funções ainda não resolvidas, incluindo caminhos de erro e dados indiretos. Buscar o comando original de compilação ZTE quando disponível. Um teste no telefone exige autorização específica para instalar/carregar o módulo Wi-Fi e rollback preparado. Nada foi assinado, carregado, removido ou gravado nesta investigação.
+Verificar a identidade do campo e a vida útil dos flags no trecho de limpeza. Aprofundar os caminhos de erro de `hdd_update_mac_config` e as funções ainda não resolvidas, incluindo dados indiretos. Buscar o comando original de compilação ZTE quando disponível. Um teste no telefone exige autorização específica para instalar/carregar o módulo Wi-Fi e rollback preparado. Nada foi assinado, carregado, removido ou gravado nesta investigação.
 
-Evidência adicional [perfil SMMU/IOMMU](../validation/qcacld3-iommu-profile-comparison.json) · [sondagem por unidade](../validation/qcacld3-iommu-unit-profiles.json) · [referências diretas](../validation/qcacld3-iommu-references.json) · [instruções selecionadas](../validation/qcacld3-137c-selected-instructions.json).
+Evidência adicional [perfil SMMU/IOMMU](../validation/qcacld3-iommu-profile-comparison.json) · [sondagem por unidade](../validation/qcacld3-iommu-unit-profiles.json) · [referências diretas](../validation/qcacld3-iommu-references.json) · [instruções selecionadas](../validation/qcacld3-137c-selected-instructions.json) · [fluxo de controle](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [testmode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
 
 Relatórios: [comparação de funções](../validation/qcacld3-137c-baseline.json) · [comparação com relocações](../validation/qcacld3-137c-relocation-summary.json) · [reprodutibilidade](../validation/qcacld3-137c-reproducibility.json) · [relocações entre builds](../validation/qcacld3-137c-reproducibility-relocations.json) · [coleta atual do aparelho](../validation/qcacld3-device-readonly-current.json) · [fontes OnePlus](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [fontes CodeLinaro](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
@@ -94,17 +98,21 @@ The firmware path `/vendor/firmware/wlan/qca_cld/peach_v2/wifimac.dat` resolves 
 
 Stock and candidate each directly reference `qcom_iommu_get_mappings_configuration` three times in `qdf_iommu_domain_get_attr`. In an isolated QDF compilation, that reference appeared with both `CONFIG_ARM_SMMU=1` and `CONFIG_QCOM_IOMMU_UTIL=1`. With SMMU alone, `iommu_iova_to_phys` appeared without the QCOM call. The inferred profile was retained for offline review. The exact ZTE flags remain unconfirmed.
 
-After masking supported relocations, the only observed instruction differences in `hdd_driver_load` and `hdd_driver_unload` are three immediates. Candidate values correspond to source lines passed to wake-lock helpers. Direct references match in these routines. In `hdd_wlan_start_modules`, a cleanup branch compares against 1 in stock and tests for nonzero in the candidate. The public `wmi_ready` accessor returns `bool`, so the tests agree for valid boolean values if the fields correspond. Field correspondence and other differences in the function remain unproven.
+After masking supported relocations, the only observed instruction differences in `hdd_driver_load` and `hdd_driver_unload` are three immediates. Candidate values correspond to source lines passed to wake-lock helpers. Direct references match in these routines. In `hdd_wlan_start_modules`, a cleanup branch compares against 1 in stock and tests for nonzero in the candidate. The public `wmi_ready` accessor returns `bool`, so the tests agree for valid boolean values if the fields correspond. Under the boolean assumption, the aligned comparison found 607/607 matching instructions after normalization and zero unresolved direct references. Stock field identity and condition-flag liveness remain unproven.
 
 ### MAC routine
 
 Ghidra analysis of the stock module confirmed this order: request `wifimac.dat`, convert six octets, store one provisioned address, generate six additional addresses, and call `sme_set_custom_mac_addr`; if the ZTE file request fails or is empty, try `wlan_mac.bin`. The candidate implements the same paths and passes seven local parser cases. It uses `%2s` and checks that `sscanf` returned six fields; stock uses unbounded `%s`, does not check the count directly, and validates later with `hex2bin`. The candidate is stricter for malformed data. The current file has the expected format, but the candidate has not been tested with real Wi-Fi.
 
+The normalized instruction comparison for `hdd_update_mac_config` has 395 stock instructions and 354 candidate instructions, with 58 change groups. Stack layout and error paths also differ. This count does not measure defects. Call relocations show four extra `qdf_trace_msg` references in stock and extra memory and firmware release, `strncmp`, and two MAC helper references in the candidate. Locally resolved calls are outside this count.
+
+For `wlan_hdd_cfg80211_testmode`, the 207 normalized instructions differ only in one immediate, from 32098 to 32682. In the candidate this is passed to `__qdf_mem_malloc` as a source line number through the `qdf_mem_malloc` macro. Direct references match. Device test-mode behavior remains unverified.
+
 ### Next step
 
-Continue reviewing differences in `hdd_wlan_start_modules` and unresolved functions, including error paths and indirect data. Seek the original ZTE build command if it becomes available. A device test requires specific authorization to install/load the Wi-Fi module and a prepared rollback. This investigation did not sign, load, remove, or write anything on the phone.
+Verify field identity and condition-flag liveness in the cleanup sequence. Review error paths in `hdd_update_mac_config` and unresolved functions, including indirect data. Seek the original ZTE build command if it becomes available. A device test requires specific authorization to install/load the Wi-Fi module and a prepared rollback. This investigation did not sign, load, remove, or write anything on the phone.
 
-Additional evidence [SMMU/IOMMU profile](../validation/qcacld3-iommu-profile-comparison.json) · [unit probe](../validation/qcacld3-iommu-unit-profiles.json) · [direct references](../validation/qcacld3-iommu-references.json) · [selected instructions](../validation/qcacld3-137c-selected-instructions.json).
+Additional evidence [SMMU/IOMMU profile](../validation/qcacld3-iommu-profile-comparison.json) · [unit probe](../validation/qcacld3-iommu-unit-profiles.json) · [direct references](../validation/qcacld3-iommu-references.json) · [selected instructions](../validation/qcacld3-137c-selected-instructions.json) · [control flow](../validation/qcacld3-137c-control-flow.json) · [MAC](../validation/qcacld3-137c-control-hdd_update_mac_config.json) · [test mode](../validation/qcacld3-137c-control-wlan_hdd_cfg80211_testmode.json).
 
 Reports: [function comparison](../validation/qcacld3-137c-baseline.json) · [relocation comparison](../validation/qcacld3-137c-relocation-summary.json) · [reproducibility](../validation/qcacld3-137c-reproducibility.json) · [between-build relocations](../validation/qcacld3-137c-reproducibility-relocations.json) · [current device snapshot](../validation/qcacld3-device-readonly-current.json) · [OnePlus source](../references/oneplus-sm8850-qcacld3-137c/SOURCE.md) · [CodeLinaro source](../references/codelinaro-qcacld3-137c/SOURCE.md).
 
@@ -150,4 +158,15 @@ Use the saved `.qdf_mem.o.cmd` from a local build, the kernel output directory, 
 python3 tools/probe_qcacld3_iommu_profiles.py \
   --command-file /path/to/.qdf_mem.o.cmd \
   --kernel-out "$KERNEL_OUT" --clang "$ANDROID_CLANG_BIN/clang"
+```
+
+### Control-flow comparison
+
+The optional boolean normalization aligns one stock `cmp #1` and `b.ne` pair with a candidate `cbz` at the supplied offset. It assumes a valid boolean and corresponding fields. It does not establish condition-flag liveness or hardware behavior. The tool requires LLVM objdump and Python with pyelftools.
+
+```bash
+python3 tools/compare_qcacld3_control_flow.py --stock "$STOCK" \
+  --candidate "$SOURCE_DIR/vendor/qcom/opensource/wlan/qcacld-3.0/qca_cld3_peach_v2.ko" \
+  --function hdd_wlan_start_modules --objdump llvm-objdump \
+  --bool-branch-offset 0x6a8
 ```

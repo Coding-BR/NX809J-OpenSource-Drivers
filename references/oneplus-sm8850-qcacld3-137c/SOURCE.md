@@ -21,3 +21,5 @@ The earlier artifact `84c3e005…e3571` scored higher in the relocation comparat
 C files retain the vendor's permissive ISC notice. Kbuild has no in-file license notice; consult the upstream repository terms.
 
 Os arquivos consultados sem alterações, seus caminhos locais, revisões, licenças e hashes constam em `reviewed_files` no manifesto. A [comparação de perfis](../../validation/qcacld3-iommu-profile-comparison.json) registra a falha sem overrides e a sondagem isolada. / Unmodified reviewed files and their provenance are listed in `reviewed_files`. The profile comparison records the failed build and isolated probe.
+
+A análise de `wmi_ready` e do fluxo de limpeza está em [comparação de fluxo](../../validation/qcacld3-137c-control-flow.json). / The boolean mapping remains an assumption.

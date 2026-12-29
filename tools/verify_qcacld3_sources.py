@@ -34,6 +34,8 @@ def main():
         assert sha(ROOT / header["path"]) == header["sha256"], header["path"]
     for row in manifest["modified_files"]:
         assert sha(args.source / row["path"]) == row["local_sha256"], row["path"]
+    for row in manifest.get("reviewed_files", []):
+        assert sha(args.source / row["path"]) == row["sha256"], row["path"]
     changed = set(git("diff", "--name-only").splitlines())
     assert changed == {r["path"] for r in manifest["modified_files"]}, changed
     print("Pinned source trees and compatibility edits verified.")
