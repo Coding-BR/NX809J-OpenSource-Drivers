@@ -1,0 +1,29 @@
+{
+  "module": "qti_btl",
+  "module_providers": {
+    "hwmon": "references/nx809j-vendor-candidates/hwmon.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/hwmon/qti_btl.c",
+      "sha256": "505c8af374c3d614e5e70ba71cf549426999164d046ae4791766dc0f6acac503",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwmon/qti_btl.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "local_path": "candidates/source-verified/vendor/qti_btl/drivers/hwmon/qti_btl.c"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/nvmem/core.c",
+      "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/nvmem/core.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "nvmem_device_read",
+        "nvmem_device_write",
+        "devm_nvmem_device_get"
+      ]
+    }
+  ],
+  "makefile": "candidates/source-verified/vendor/qti_btl/Makefile"
+}
