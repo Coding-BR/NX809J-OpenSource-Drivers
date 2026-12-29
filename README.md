@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Watchdog Qualcomm · parcial / partial.** [qcom_soc_wdt](docs/qcom-soc-wdt-reconstruction.md) coincide em 9/9 funções e layout offline com CRCs do núcleo original. / Matches offline using stock core CRCs. Sem instalação.
+
 **Ramdisk reboot · parcial / partial.** [30 CRCs de importação e 1.464 casos emulados](docs/zte-ramdisk-reboot-reconstruction.md). CRC de exportação e layout ainda divergem. Sem instalação. / Export CRC and layout still differ. No installation.
 
 **Fontes ZTE em investigação / ZTE source leads.** [Cinco ensaios diagnósticos](docs/zte-source-leads.md) continuam divergentes. / Five diagnostic probes remain divergent.

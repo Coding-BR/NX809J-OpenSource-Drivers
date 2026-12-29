@@ -1,0 +1,111 @@
+{
+  "module": "qcom_soc_wdt",
+  "state": "partial_diagnostic",
+  "stock_sha256": "bd25786ed1476af7442e1653204cf4a0cd54940c945e61c3337b17c4bf6f748c",
+  "sources": [
+    {
+      "path": "qcom_soc_wdt.c",
+      "local_path": "candidates/boot/qcom_soc_wdt/qcom_soc_wdt.c",
+      "sha256": "442142e8b62ee54a483543624e25c7fbb07ce4423a742bfc25583acf8c4530a1",
+      "source_url": "https://android.googlesource.com/kernel/msm/+/603278d412c33acb62666bf8e09ccfc0b8732165/drivers/soc/qcom/qcom_soc_wdt.c",
+      "revision": "603278d412c33acb62666bf8e09ccfc0b8732165",
+      "license": "GPL-2.0-only"
+    },
+    {
+      "path": "include/soc/qcom/watchdog.h",
+      "local_path": "candidates/boot/qcom_soc_wdt/include/soc/qcom/watchdog.h",
+      "sha256": "2b377cdd64a4aa1376a04d482fc7d38e99a9140f479820fbc754c85e41cb59f7",
+      "source_url": "https://android.googlesource.com/kernel/msm/+/603278d412c33acb62666bf8e09ccfc0b8732165/include/soc/qcom/watchdog.h",
+      "revision": "603278d412c33acb62666bf8e09ccfc0b8732165",
+      "license": "GPL-2.0-only"
+    }
+  ],
+  "makefile": "candidates/boot/qcom_soc_wdt/Makefile",
+  "patches": [
+    {
+      "path": "include/soc/qcom/watchdog.h",
+      "before": "int qcom_wdt_remove(struct platform_device *pdev);",
+      "after": "void qcom_wdt_remove(struct platform_device *pdev);"
+    },
+    {
+      "path": "include/soc/qcom/watchdog.h",
+      "before": "\tstruct work_struct irq_counts_work;",
+      "after": "#ifdef CONFIG_QCOM_IRQ_STAT\n\tstruct work_struct irq_counts_work;"
+    },
+    {
+      "path": "include/soc/qcom/watchdog.h",
+      "before": "\tatomic_t irq_counts_running;",
+      "after": "\tatomic_t irq_counts_running;\n#endif"
+    },
+    {
+      "path": "qcom_soc_wdt.c",
+      "before": "MODULE_LICENSE(\"GPL v2\");",
+      "after": "MODULE_LICENSE(\"GPL\");"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "drivers/base/core.c",
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "symbols": [
+        "_dev_err"
+      ],
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/drivers/base/core.c",
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "license": "See source license header"
+    },
+    {
+      "kernel_path": "drivers/base/devres.c",
+      "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+      "symbols": [
+        "devm_kmalloc"
+      ],
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/drivers/base/devres.c",
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "license": "See source license header"
+    },
+    {
+      "kernel_path": "drivers/base/platform.c",
+      "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+      "symbols": [
+        "__platform_driver_register",
+        "platform_driver_unregister",
+        "platform_get_resource_byname"
+      ],
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/drivers/base/platform.c",
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "license": "See source license header"
+    },
+    {
+      "kernel_path": "kernel/module/version.c",
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "symbols": [
+        "module_layout"
+      ],
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/kernel/module/version.c",
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "license": "See source license header"
+    },
+    {
+      "kernel_path": "lib/devres.c",
+      "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+      "symbols": [
+        "devm_ioremap_resource"
+      ],
+      "source_url": "file:///home/adrianojr59/Downloads/NX809J_Android16_kernel%286.12.23%29/kernel_platform/common/lib/devres.c",
+      "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+      "license": "See source license header"
+    }
+  ],
+  "stock_provider": {
+    "module": "qcom_wdt_core",
+    "sha256": "a57116071fd10f6653349c689ea65d386a6cd158178c3befabfedd1764aec16a",
+    "imports": {
+      "qcom_wdt_register": "0x520e388e",
+      "qcom_wdt_pet_suspend": "0x0bab1c4d",
+      "qcom_wdt_pet_resume": "0x0bab1c4d",
+      "qcom_wdt_remove": "0xf0265e8f"
+    },
+    "reason": "Core implementation and exported type CRCs remain unverified. Stock CRCs are diagnostic only."
+  }
+}

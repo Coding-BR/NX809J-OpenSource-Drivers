@@ -494,3 +494,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Qualcomm em investigação / Qualcomm review.** [ICE, IOMMU e clocks RPMh](qualcomm-source-review.md) permanecem divergentes nos ensaios offline. Sem instalação.
 
 **zte_ramdisk_reboot · parcial / partial.** [30 CRCs de importação gerados pelo Kbuild e 1.464 casos emulados](zte-ramdisk-reboot-reconstruction.md). Oito de 13 funções coincidem em bytes. CRC exportado e layout divergem. Sem instalação ou teste físico. / Export CRC and layout differ. No installation or hardware test.
+
+**qcom_soc_wdt · parcial / partial.** [9/9 funções e layout coincidem offline](qcom-soc-wdt-reconstruction.md). Sete CRCs vêm do kernel compilado e quatro do módulo original qcom_wdt_core. Sem instalação. / Core CRCs remain stock-derived.

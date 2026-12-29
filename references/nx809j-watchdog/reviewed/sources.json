@@ -1,0 +1,29 @@
+[
+  {
+    "local_path": "references/nx809j-watchdog/reviewed/qcom_wdt_core.c",
+    "source_url": "https://android.googlesource.com/kernel/msm/+/603278d412c33acb62666bf8e09ccfc0b8732165/drivers/soc/qcom/qcom_wdt_core.c",
+    "revision": "603278d412c33acb62666bf8e09ccfc0b8732165",
+    "license": "GPL-2.0-only",
+    "sha256": "956f90cdcb83b599f589ff831c1cfa8724926c3b2ebf397c6030b64cdf2911dc",
+    "state": "adapted_diagnostic",
+    "configuration": {
+      "CONFIG_QCOM_WATCHDOG_BARK_TIME": 11000,
+      "CONFIG_QCOM_WATCHDOG_PET_TIME": 9360,
+      "CONFIG_QCOM_WATCHDOG_IPI_PING": 1,
+      "CONFIG_QCOM_WATCHDOG_WAKEUP_ENABLE": 1,
+      "CONFIG_QCOM_IRQ_STAT": 0
+    },
+    "adapted_source": {
+      "local_path": "candidates/partial/qcom_wdt_core/qcom_wdt_core.c",
+      "sha256": "59dbec8901c2dee89e76f470a77d17acaf099a3dd6208f8701d19c94f7318d68"
+    }
+  },
+  {
+    "local_path": "references/nx809j-watchdog/reviewed/minidump.h",
+    "source_url": "https://android.googlesource.com/kernel/msm/+/603278d412c33acb62666bf8e09ccfc0b8732165/include/soc/qcom/minidump.h",
+    "revision": "603278d412c33acb62666bf8e09ccfc0b8732165",
+    "license": "GPL-2.0-only",
+    "sha256": "ffe250941f9bdb050ed886faa72a79ac684f90643bf66b665dd2fab74a1a906b",
+    "state": "reviewed_not_used_in_candidate"
+  }
+]
