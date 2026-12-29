@@ -1,0 +1,100 @@
+{
+  "counts": {
+    "source_built_kernel": 16,
+    "source_built_module_export": 1
+  },
+  "imports": {
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "source": "kernel/panic.c",
+      "state": "source_built_kernel"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "dev_err_probe": {
+      "crc": "0xde026a97",
+      "source": "drivers/base/core.c",
+      "state": "source_built_kernel"
+    },
+    "devm_hwmon_device_register_with_groups": {
+      "crc": "0xae545b10",
+      "provider": "hwmon",
+      "provider_implementation_state": "offline_candidate",
+      "source": "references/nx809j-vendor-candidates/hwmon.json",
+      "state": "source_built_module_export"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "source": "drivers/base/devres.c",
+      "state": "source_built_kernel"
+    },
+    "devm_nvmem_device_get": {
+      "crc": "0xb070a40c",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "kstrtou16": {
+      "crc": "0x0a2c0292",
+      "source": "lib/kstrtox.c",
+      "state": "source_built_kernel"
+    },
+    "module_layout": {
+      "crc": "0xe976b219",
+      "source": "kernel/module/version.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_device_read": {
+      "crc": "0x9cf885fe",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "nvmem_device_write": {
+      "crc": "0x9cf885fe",
+      "source": "drivers/nvmem/core.c",
+      "state": "source_built_kernel"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "source": "drivers/of/base.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_count_elems_of_size": {
+      "crc": "0xa657ffb0",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "source": "drivers/of/property.c",
+      "state": "source_built_kernel"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "source": "drivers/base/platform.c",
+      "state": "source_built_kernel"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    },
+    "sscanf": {
+      "crc": "0xf5197fd4",
+      "source": "lib/vsprintf.c",
+      "state": "source_built_kernel"
+    }
+  },
+  "module_provider_states": {
+    "hwmon": "offline_candidate"
+  },
+  "scope": "Source-built kernel and declared module export CRCs compared with stock imports",
+  "stock_sha256": "142528d5769c8f2d1b8367300e706a41802a46b2ad1ec1757c6dd0d43fa6d0e8"
+}

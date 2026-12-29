@@ -31,3 +31,9 @@ O suporte a provedores de `vendor_dlkm` foi conferido com as exportações de [p
 ## English
 
 Seven vendor candidates matched functions, normalized sections, CRCs and compared metadata offline. Module providers are compiled from pinned sources and partial dependencies remain marked. No candidate was installed or tested on hardware.
+
+## qti_btl
+
+A [candidata qti_btl](../references/nx809j-vendor-candidates/qti_btl.json) coincidiu em 14/14 funções, 17/17 CRCs de importação e seções normalizadas. A exportação de hwmon foi gerada a partir da fonte registrada. [Relatório](../validation/vendor-qti_btl-candidate.json). Sem instalação ou teste no aparelho.
+
+The qti_btl candidate matched 14/14 functions, 17/17 import CRCs and normalized sections offline. Its hwmon export was built from the recorded source. No device testing occurred.
