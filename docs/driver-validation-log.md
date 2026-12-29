@@ -464,3 +464,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Vendor e provedores mistos.** Sete candidatas coincidem offline. Três dependem de provedores parciais. [Resultados e fontes / Results and sources](vendor-mixed-provider-batch.md). Sem instalação.
 
 **Regmap e dependências.** `qti-regmap-debugfs` passou nas comparações offline com 37 CRCs de kernel gerados de fonte. `qcom-spmi-pmic` e `qcom-i2c-pmic` foram recompilados com suas exportações. [Detalhes](qualcomm-partial-providers.md). Sem instalação.
+
+**Gunyah e SCM.** `gh_arm_drv` passou nas comparações offline. A cadeia Gunyah e `qcom-scm` passaram nas comparações offline com CRCs gerados de fonte. [Detalhes](gunyah-source-batch.md). Sem instalação.
