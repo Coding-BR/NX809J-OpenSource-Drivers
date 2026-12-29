@@ -93,6 +93,8 @@ def main():
         if item["file"].endswith(".c"):
             leads[norm(Path(item["file"]).parent.name)] = item["url"]
     offline_reviews = {
+        "cnss2": ("offline_match", "cnss2-candidate.json",
+            read_json(VAL / "cnss2-candidate.json")["source_url"]),
         "icnss2": ("offline_match", "icnss2-candidate.json",
             read_json(VAL / "icnss2-candidate.json")["source_url"]),
         "coresight_tmc": ("offline_match", "coresight-tmc-offline-review.json",

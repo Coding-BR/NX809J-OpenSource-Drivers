@@ -72,3 +72,6 @@ drivers/offline_qcom_batch/*.c -whitespace
 drivers/offline_qcom_batch/**/*.h -whitespace
 
 references/nx809j-coresight-tmc/byte-counter.patch -whitespace
+
+# Preserve the pinned Qualcomm header EOF.
+drivers/cnss2/include/linux/pinctrl/qcom-pinctrl.h whitespace=-blank-at-eof
