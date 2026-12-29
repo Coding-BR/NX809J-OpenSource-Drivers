@@ -1,6 +1,6 @@
 # Reconstrução dos 305 módulos / Reconstruction status
 
-Snapshot do aparelho / Device snapshot `2026-12-29T09:41:54+00:00`.
+Snapshot do aparelho / Device snapshot `2026-12-29T09:43:48+00:00`.
 
 [CSV](reconstruction-status.csv) · [Estado físico](device-status.md) · [Registro de auditoria](../docs/driver-validation-log.md)
 
@@ -8,9 +8,9 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 
 | Estado / State | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo no snapshot / live in snapshot | 245 |
+| 🟢 Coding-BR ativo no snapshot / live in snapshot | 246 |
 | 🟡 Comparação offline aprovada / offline match | 4 |
-| 🟠 ABI pendente / ABI review | 9 |
+| 🟠 ABI pendente / ABI review | 8 |
 | 🟠 Comparação parcial / scoped comparison | 1 |
 | 🟠 Build exploratório divergente / exploratory build differs | 21 |
 | 🔴 Build exploratório falhou / exploratory build failed | 9 |
@@ -102,7 +102,7 @@ A comparação offline não comprova aceitação pelo kernel ou funcionamento f�
 | `i3c-master-msm-geni.ko` | 🔴 Build exploratório falhou / exploratory build failed | [Registro / Record](../references/nx809j-public-tree-review/trials.json) |
 | `icnss2.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/icnss2-candidate.json) |
 | `ipam.ko` | 🔎 Pista de fonte / source lead | [Registro / Record](../references/nx809j-function-index/index.json) |
-| `ipanetm.ko` | 🟠 ABI pendente / ABI review | [Registro / Record](../validation/ipanetm-offline-review.json) |
+| `ipanetm.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `ipclite.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |
 | `ipclite_test.ko` | 🟡 Comparação offline aprovada / offline match | [Registro / Record](../validation/ipclite-test-candidate.json) |
 | `leds-qcom-flash.ko` | 🟢 Coding-BR ativo no snapshot / live in snapshot | [Registro / Record](../inventory/device-status.md) |

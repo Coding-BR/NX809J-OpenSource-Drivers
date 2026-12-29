@@ -207,7 +207,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 
 | `qcom_glink` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-qcom-glink/SOURCE.md) · [Código / Code](../drivers/qcom_glink/) | [Ensaio](qcom-glink-device-trial.md) · [Auditoria](qcom-glink-reconstruction.md) |
 
-| `ipanetm` | 🟠 Offline, 2/2 funções / functions, 8/8 CRCs, ABI em revisão / ABI review | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Auditoria / Audit](ipanetm-reconstruction.md) |
+| `ipanetm` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-ipanetm/SOURCE.md) · [Código / Code](../drivers/ipanetm/) | [Ensaio](ipanetm-device-trial.md) · [Auditoria](ipanetm-reconstruction.md) |
 
 | `gh_tlmm_vm_mem_access` | 🟢 Boot e identidade / Boot and identity | [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access/SOURCE.md) · [Código / Code](../drivers/gh_tlmm_vm_mem_access/) | [Ensaio](gh-tlmm-vm-mem-access-device-trial.md) · [Auditoria](gh-tlmm-vm-mem-access-reconstruction.md) |
 

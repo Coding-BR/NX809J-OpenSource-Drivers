@@ -656,6 +656,8 @@
 
 **debugcc-alor Coding-BR ativo.** [Boot e identidade conferidos](docs/debugcc-alor-device-trial.md). A equivalência funcional integral exige testes específicos.
 
+**ipanetm Coding-BR ativo.** [Boot e identidade conferidos](docs/ipanetm-device-trial.md). A equivalência funcional integral exige testes específicos.
+
 **Q6 PDR Coding-BR ativo.** [Boot, identidade e dependente conferidos](docs/q6-pdr-dlkm-device-trial.md). A recuperação do domínio de áudio permanece sem teste.
 
 **SmartPA Coding-BR ativo.** [Boot, identidade e status conferidos](docs/smartpa-stat-dlkm-device-trial.md). A saída física de áudio permanece sem teste.
@@ -1371,6 +1373,8 @@ python3 lab-app/client.py sample both --seconds 8
 **altmode-glink Coding-BR is live.** [Boot and identity verified](docs/altmode-glink-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **debugcc-alor Coding-BR is live.** [Boot and identity verified](docs/debugcc-alor-device-trial.md#english). A equivalência funcional integral exige testes específicos.
+
+**ipanetm Coding-BR is live.** [Boot and identity verified](docs/ipanetm-device-trial.md#english). A equivalência funcional integral exige testes específicos.
 
 **Q6 PDR Coding-BR is live.** [Boot, identity and consumer verified](docs/q6-pdr-dlkm-device-trial.md#english). Audio domain recovery remains untested.
 

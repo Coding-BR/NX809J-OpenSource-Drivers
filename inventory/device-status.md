@@ -1,13 +1,13 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T09:41:54+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-29T09:43:48+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 245 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 57 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 246 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 56 |
 | ⚪ Não listado em /proc/modules / not listed | 3 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -152,7 +152,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T09:41:54+00:00` · Kernel `6.12.23-android
 | `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
 | `icnss2` | ⚪ Não listado / not listed | — |
 | `ipam` | 🔵 Original · ativo / live | — |
-| `ipanetm` | 🔵 Original · ativo / live | — |
+| [ipanetm](../docs/ipanetm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipanetm-device-trial.md) |
 | [ipclite](../docs/ipclite-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipclite-device-trial.md) |
 | `ipclite_test` | ⚪ Não listado / not listed | — |
 | [leds-qcom-flash](../docs/leds-qcom-flash-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/leds-qcom-flash-device-trial.md) |
