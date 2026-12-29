@@ -1568,7 +1568,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR live](docs/zte-misc-device-result.md), six callback reads verified |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, ARM64 QEMU passed, boot and identity verified](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARTIAL | [Offline emulation passed](docs/zte-ramdisk-reboot-reconstruction.md), export CRC matches, layout differs |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | 8/14 raw matching functions, hardware untested |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | [31 kernel CRCs and one partial provider](docs/zte-reboot-ext-partial.md), 8/14 raw functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
 | [zte_tpd](drivers/zte_tpd/) | [26,178 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
@@ -1623,7 +1623,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_misc](variants/protected/zte_misc/) | PASS | [Coding-BR ativo](docs/zte-misc-device-result.md), seis leituras de callbacks verificadas |
 | [zte_power_supply](variants/u30-reference/zte_power_supply/) | PASS | [28/28 CRCs, QEMU ARM64 aprovado, boot e identidade verificados](docs/zte-power-supply-crc-result.md) |
 | [zte_ramdisk_reboot](drivers/zte_ramdisk_reboot/) | PARCIAL | [Emulação offline aprovada](docs/zte-ramdisk-reboot-reconstruction.md), CRC de exportação coincidente, layout divergente |
-| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | 8/14 funções coincidem em bytes, sem ensaio físico |
+| [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | [31 CRCs do kernel e um provedor parcial](docs/zte-reboot-ext-partial.md), 8/14 funções em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
 | [zte_tpd](drivers/zte_tpd/) | [26.178 testes offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |

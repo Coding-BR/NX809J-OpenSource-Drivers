@@ -496,3 +496,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **zte_ramdisk_reboot · parcial / partial.** [30 CRCs de importação e CRC de exportação coincidem, 1.464 casos emulados](zte-ramdisk-reboot-reconstruction.md). Oito de 13 funções coincidem em bytes. Layout divergente. Sem instalação ou teste físico. / CRCs match, layout differs.
 
 **qcom_soc_wdt e qcom_wdt_core · parcial / partial.** [9/9 funções do SoC e layout coincidem offline](qcom-soc-wdt-reconstruction.md). O núcleo candidato fornece quatro CRCs ao SoC, tem 6/6 exportações e 74/74 importações coincidentes e passou 234 cenários emulados. Layout do núcleo ainda divergente. Sem instalação. / Core layout remains different.
+
+**zte_reboot_ext · parcial / partial.** [32 CRCs coincidentes](zte-reboot-ext-partial.md), com 31 gerados do kernel e um do candidato Q6V5. 4.453 cenários emulados, 8/14 funções em bytes e runtime divergente. Sem instalação. / The Q6V5 provider remains partial.
