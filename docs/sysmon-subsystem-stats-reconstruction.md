@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](sysmon-subsystem-stats-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo expõe estatísticas de subsistemas DSP por debugfs, procfs e ioctl. As 20/20 funções têm bytes idênticos ao original. Os 28/28 CRCs de importação, 7/7 exportações e as seções e relocações normalizadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. Treze verificações de formato passaram no computador.
@@ -31,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_sysmon_subsystem_stats.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Assinatura do ensaio / Trial signature
+
+[Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-sysmon-subsystem-stats-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
