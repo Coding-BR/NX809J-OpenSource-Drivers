@@ -4,6 +4,8 @@
 
 > **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qcom-stats-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
 
+Para a comparação atual com provedores reconstruídos, consulte [clocks e estatísticas](clk-qcom-stats-recovery.md). O ensaio histórico usou outra compilação. / The [current source-provider comparison](clk-qcom-stats-recovery.md) uses a separate build.
+
 ## Português
 
 **Comparação offline aprovada, com revisão de ABI pendente.** O módulo expõe estatísticas de sono e contadores Qualcomm. As 34/34 funções, 53/53 CRCs de importação, 11/11 exportações e as seções e relocações normalizadas coincidem. A assinatura local Coding-BR PKCS#7 foi verificada. Doze verificações de formato passaram no computador.

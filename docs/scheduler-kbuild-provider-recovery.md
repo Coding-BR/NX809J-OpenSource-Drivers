@@ -25,7 +25,7 @@ Os manifestos registram o objeto compilado e a fonte incluída com seus hashes. 
 | [qti_dynamic_hw_trip](../validation/vendor-qti_dynamic_hw_trip-candidate.json) | 6 | 16 | 0 |
 | [qti-ocp-notifier](../validation/vendor-qti-ocp-notifier-candidate.json) | 8 | 23 | 0 |
 
-A cadeia de `minidump` passa agora pela candidata completa de `qcom_dma_heaps`. O relatório de `sys_pm_vx` ainda aponta `qcom_stats` como provedor parcial. As comparações são locais e não demonstram equivalência funcional integral ou aceitação pelo kernel em execução. As candidatas desta rodada estão sem assinatura e não foram instaladas ou carregadas no smartphone.
+A cadeia de `minidump` passa agora pela candidata completa de `qcom_dma_heaps`. O relatório de `sys_pm_vx` aponta `qcom_stats` como provedor parcial através de `clk-qcom`. Veja a [recuperação dos provedores de clocks](clk-qcom-stats-recovery.md). As comparações são locais e não demonstram equivalência funcional integral ou aceitação pelo kernel em execução. As candidatas desta rodada estão sem assinatura e não foram instaladas ou carregadas no smartphone.
 
 A [auditoria Kbuild](../validation/kbuild-crc-audit.json) verifica os CRCs de kernel registrados nos objetos compilados. Para reproduzir, prepare o ambiente conforme [auditoria Kbuild](kbuild-crc-audit.md) e execute `tools/build_boot_candidate.sh NOME` com um novo `OUT`. Para as duas candidatas de vendor, use `CANDIDATE_SCOPE=vendor`.
 

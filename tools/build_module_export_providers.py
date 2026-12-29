@@ -60,6 +60,10 @@ def main():
             raise SystemExit("Provider stock hash mismatch: " + name)
         dest = (a.output_dir / name).resolve()
         dest.mkdir(parents=True)
+        for e in m.get("donor_sources", []):
+            source = root / e["local_path"]
+            if hashlib.sha256(source.read_bytes()).hexdigest() != e["sha256"]:
+                raise SystemExit("Provider donor source hash mismatch: " + str(source))
         for e in m["sources"]:
             source = root / e["local_path"]
             if hashlib.sha256(source.read_bytes()).hexdigest() != e["sha256"]:

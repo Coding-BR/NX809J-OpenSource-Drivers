@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Clocks e estatísticas Qualcomm / Qualcomm clocks and statistics.** [Recuperação offline de `qcom_stats` e diagnóstico de `clk-qcom`](docs/clk-qcom-stats-recovery.md). O provedor de clocks permanece parcial. / The clock provider remains partial. Nenhuma instalação nesta rodada. / No installation in this round.
+
 **Memória e Gunyah / Memory and Gunyah.** [Resultados e limites da comparação offline](docs/memory-source-batch.md). Resultados atualizados na [recuperação de CRCs do escalonador](docs/scheduler-kbuild-provider-recovery.md). Sem instalação ou teste no aparelho nesta rodada. / Scheduler CRC recovery and rebuilt dependency chain. No device installation or testing in this round.
 
 **Instalação no NX809J / NX809J installation.** [Auditoria final de 29/12/2026 / Final audit](docs/installation-batch-20261229.md) · 252 ativos com identidade Coding-BR / 252 live with Coding-BR identity · 2 arquivos instalados sem carregamento / 2 files installed without loading.

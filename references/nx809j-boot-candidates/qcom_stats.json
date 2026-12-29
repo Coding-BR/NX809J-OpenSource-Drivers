@@ -1,0 +1,87 @@
+{
+  "module": "qcom_stats",
+  "state": "offline_match_with_partial_provider",
+  "module_providers": {
+    "qcom_aoss": "references/nx809j-boot-candidates/qcom_aoss.json",
+    "smem": "references/nx809j-boot-candidates/smem.json",
+    "clk-qcom": "references/nx809j-partial-candidates/clk-qcom.json"
+  },
+  "sources": [
+    {
+      "kernel_path": "drivers/soc/qcom/qcom_stats.c",
+      "local_path": "drivers/qcom_stats/qcom_stats.c",
+      "sha256": "02f2a14ab7130c0a6524ae315546afc50d41b37ac534ab7c5847d816253a2ac5",
+      "source_reference": "references/nx809j-qcom-stats/sources.json"
+    },
+    {
+      "kernel_path": "include/soc/qcom/qcom_stats.h",
+      "local_path": "drivers/qcom_stats/include/soc/qcom/qcom_stats.h",
+      "sha256": "94ad92f3049c26649a5cdf181db9e4907a1f90e55fb6626727fd7fc146e4da15",
+      "source_reference": "references/nx809j-qcom-stats/sources.json"
+    },
+    {
+      "kernel_path": "include/linux/soc/qcom/qcom_aoss.h",
+      "local_path": "drivers/qcom_stats/include/linux/soc/qcom/qcom_aoss.h",
+      "sha256": "961064c9fc90153bc07a2fba580cf6a9c25513f8d48b1a0e17bf4f75e815ba28",
+      "source_reference": "references/nx809j-qcom-stats/sources.json"
+    }
+  ],
+  "kernel_sources": [
+    {
+      "kernel_path": "arch/arm64/kernel/io.c",
+      "sha256": "336bfe54eaec46b04a7bad69ea6eb323b6acf5e63b671506c64a5560440a8926",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/kernel/io.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__memcpy_fromio"
+      ]
+    },
+    {
+      "kernel_path": "drivers/clocksource/arm_arch_timer.c",
+      "sha256": "1afd6aff5cca9e0b2d7bb27ce0861e1cd52c66c137508082f1cfcf6dbd34b9e8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/clocksource/arm_arch_timer.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "arch_timer_read_counter"
+      ]
+    },
+    {
+      "kernel_path": "drivers/base/property.c",
+      "sha256": "50cedf4cfa801f99c11b87c834a9f5d67dd34ffc858a60d11e9de92e829cf9c7",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/base/property.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "device_get_match_data"
+      ]
+    },
+    {
+      "kernel_path": "kernel/trace/power-traces.c",
+      "sha256": "415e0a72757582ee2022d78cdb65d4564262cd7fc2c20579606deea62cf2abd2",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/trace/power-traces.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__tracepoint_suspend_resume"
+      ]
+    },
+    {
+      "kernel_path": "kernel/tracepoint.c",
+      "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/tracepoint.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "tracepoint_probe_register"
+      ]
+    },
+    {
+      "kernel_path": "mm/maccess.c",
+      "sha256": "d4315109d1ca8688c93d6a1cbbeaad9945339d8c1466ffb7ef31c30405741994",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/mm/maccess.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "symbols": [
+        "__copy_overflow"
+      ]
+    }
+  ],
+  "makefile": "candidates/boot/qcom_stats/Makefile",
+  "notes": "Reuses the historical NX769J/SM8850 reconstruction. clk-qcom is a partial provider for the two debug suspend exports."
+}

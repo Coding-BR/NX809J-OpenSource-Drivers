@@ -1,0 +1,92 @@
+{
+  "clk-qcom": {
+    "exports": {
+      "debug_suspend_disable": {
+        "compiled_crc": "0xd272d446",
+        "kind": "EXPORT_SYMBOL",
+        "namespace": ""
+      },
+      "debug_suspend_enabled": {
+        "compiled_crc": "0xd272d446",
+        "kind": "EXPORT_SYMBOL",
+        "namespace": ""
+      }
+    },
+    "implementation_state": "partial_diagnostic",
+    "manifest": "references/nx809j-partial-candidates/clk-qcom.json",
+    "stock_sha256": "f22b752f45bc0191f39980d086eb4cc221b773adca04473206293f6d6df48bea",
+    "verified_function_sha256": {
+      "debug_suspend_disable": "4321cdcf6911ed2d73e6eaabcd4a4205675aff97132f3febb3bc8898e7e8f2e0",
+      "debug_suspend_enabled": "e51335b56e74ba1339b1945b61645e2dc2e02b7b1028bd4a762652662a539f64"
+    }
+  },
+  "qcom_aoss": {
+    "exports": {
+      "qmp_get": {
+        "compiled_crc": "0x91c79421",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qmp_put": {
+        "compiled_crc": "0xb6f23ecd",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qmp_send": {
+        "compiled_crc": "0x887664c0",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      }
+    },
+    "implementation_state": "offline_candidate",
+    "manifest": "references/nx809j-boot-candidates/qcom_aoss.json",
+    "stock_sha256": "3fe157ef098b7c4a0f20f1ad176ff0b9ae7ffa8db1a4c682d8d8592f57c05d5f"
+  },
+  "smem": {
+    "exports": {
+      "qcom_smem_alloc": {
+        "compiled_crc": "0xabdd305c",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_bust_hwspin_lock_by_host": {
+        "compiled_crc": "0x689540ba",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_get": {
+        "compiled_crc": "0x869bde71",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_get_feature_code": {
+        "compiled_crc": "0xd42b61df",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_get_free_space": {
+        "compiled_crc": "0x689540ba",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_get_soc_id": {
+        "compiled_crc": "0x784d59f2",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_is_available": {
+        "compiled_crc": "0x5e505530",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      },
+      "qcom_smem_virt_to_phys": {
+        "compiled_crc": "0x22e6478c",
+        "kind": "EXPORT_SYMBOL_GPL",
+        "namespace": ""
+      }
+    },
+    "implementation_state": "offline_candidate",
+    "manifest": "references/nx809j-boot-candidates/smem.json",
+    "stock_sha256": "685ff70a66515a62986a78405cad77f32c84934166c9cc267e73d62077cd1738"
+  }
+}
