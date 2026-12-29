@@ -476,3 +476,5 @@ When a new source is found, record its URL, version or commit, license, hash and
 **Wi-Fi · diagnóstico de mac80211.** A reversão isolada do [ajuste upstream de bloqueio](../references/nx809j-wireless-stack/color-collision-upstream.patch) coincidiu em 318/318 CRCs de importação, com 141/142 de exportação. A reversão pode reintroduzir o problema de bloqueio e não deve ser instalada. [Resultado](../validation/mac80211-color-diagnostic.json) · [Qualcomm recompilado](../validation/qcacld3-wifi-btf-profile.json). / Offline diagnostic only.
 
 **TCSR Canoe.** 4/4 funções e 9/9 CRCs coincidem offline. O `clk-qcom` permanece parcial. [Fontes e limites / Sources and limits](tcsrcc-canoe-source-recovery.md). Sem instalação.
+
+**Controladores de clock / Clock controllers.** Seis candidatas coincidiram offline em funções, CRCs de importação e layout. Todas usam `clk-qcom` parcial. [Resultados e fontes / Results and sources](clock-controller-source-batch.md). Sem instalação.

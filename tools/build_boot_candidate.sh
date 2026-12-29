@@ -60,6 +60,10 @@ shutil.copyfile(root / config["makefile"], out / "module/Makefile")
 for entry in config["kernel_sources"]:
     if entry["symbols"]:
         print(pathlib.Path(entry["kernel_path"]).with_suffix(".o"))
+for manifest_path in config.get("module_providers", {}).values():
+    provider = json.loads((root / manifest_path).read_text())
+    for entry in provider.get("verified_kernel_targets", []):
+        print(pathlib.Path(entry["kernel_path"]).with_suffix(".o"))
 PY
 cp -a --reflink=auto "$KERNEL_OUT" "$OUT/kernel-out"
 mapfile -t targets < "$OUT/kernel-targets.txt"

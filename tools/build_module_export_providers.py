@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -123,6 +124,19 @@ def main():
         object_exports = m.get("verified_object_exports", [])
         function_hashes = {}
         object_proofs = {}
+        kernel_proofs = {}
+        for item in m.get("verified_kernel_targets", []):
+            symbol, path = item["symbol"], item["kernel_path"]
+            if hashlib.sha256((a.kernel_source / path).read_bytes()).hexdigest() != item["sha256"]:
+                raise SystemExit("Provider kernel source hash mismatch: " + path)
+            obj = a.kernel_out / Path(path).with_suffix(".o")
+            command = obj.with_name("." + obj.name + ".cmd")
+            versions = dict(re.findall(r"^#SYMVER (\S+) (0x[0-9a-fA-F]+)$",
+                                       command.read_text(), re.MULTILINE))
+            stock_imports = read_versions(stock, "--show-modversions")
+            if symbol not in versions or int(versions[symbol], 16) != int(stock_imports.get(symbol, "0"), 16):
+                raise SystemExit("Provider kernel target CRC mismatch: " + symbol)
+            kernel_proofs[symbol] = {"source": path, "crc": versions[symbol], "sha256": item["sha256"]}
         if function_exports or support_functions or object_exports:
             allowed_exports = set(subset) if subset is not None else set(symvers)
             if (not set(function_exports) <= allowed_exports
@@ -141,14 +155,15 @@ def main():
                 if not original or not compiled or original["raw_sha256"] != compiled["raw_sha256"] or not item["direct_external_branches_match"]:
                     raise SystemExit("Partial provider function mismatch: " + symbol)
                 function_hashes[symbol] = compiled["raw_sha256"]
-            for symbol in object_exports:
+            if object_exports:
                 proof = subprocess.check_output([
                     os.environ.get("TEST_PYTHON", "python3"),
                     str(root / "tools/compare_export_objects.py"),
                     "--stock", str(stock), "--candidate", str(dest / (name + ".o")),
-                    "--object", symbol, "--verified-functions", *sorted(function_hashes)
+                    "--object", *object_exports, "--verified-functions",
+                    *sorted(set(function_hashes) | set(kernel_proofs))
                 ], text=True)
-                object_proofs[symbol] = json.loads(proof)
+                object_proofs = json.loads(proof)
         result[name] = {"manifest": manifest_path, "stock_sha256": expected_hash,
                         "implementation_state": m.get("state", "offline_candidate"),
                         "exports": symvers}
@@ -156,6 +171,8 @@ def main():
             result[name]["verified_function_sha256"] = function_hashes
         if object_proofs:
             result[name]["verified_object_exports"] = object_proofs
+        if kernel_proofs:
+            result[name]["verified_kernel_targets"] = kernel_proofs
         if m.get("layout_comparison"):
             comparison = json.loads(subprocess.check_output([
                 os.environ.get("TEST_PYTHON", "python3"),

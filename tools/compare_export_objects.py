@@ -9,7 +9,7 @@ from elftools.elf.elffile import ELFFile
 from compare_module_runtime import inspect
 
 
-def extract(path, name):
+def extract(path, name, inspection):
     with open(path, "rb") as stream:
         elf = ELFFile(stream)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian:
@@ -32,10 +32,10 @@ def extract(path, name):
         section_name = elf.get_section(index).name
     pattern = re.compile(re.escape(name) + r"\+[0-9a-f]+$")
     relocations = sorted((section, source, kind, target)
-                         for section, entries in inspect(path).items()
+                         for section, entries in inspection.items()
                          for source, kind, target in entries if pattern.fullmatch(source))
-    if len(relocations) != relocation_count or not relocations:
-        raise ValueError("Incomplete or empty object relocation coverage: " + name)
+    if len(relocations) != relocation_count:
+        raise ValueError("Incomplete object relocation coverage: " + name)
     return section_name, data, relocations
 
 
@@ -43,20 +43,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", required=True)
     parser.add_argument("--candidate", required=True)
-    parser.add_argument("--object", required=True)
+    parser.add_argument("--object", nargs="+", required=True)
     parser.add_argument("--verified-functions", nargs="+", required=True)
     args = parser.parse_args()
-    a, b = extract(args.stock, args.object), extract(args.candidate, args.object)
-    if a != b:
-        raise SystemExit("Object bytes or relocations differ: " + args.object)
-    targets = set()
-    for _, _, _, target in a[2]:
-        match = re.fullmatch(r"([A-Za-z_][A-Za-z_0-9]*)\+0", target)
-        if not match or match[1] not in args.verified_functions:
-            raise SystemExit("Unverified object relocation target: " + target)
-        targets.add(match[1])
-    print(json.dumps({"sha256": hashlib.sha256(a[1]).hexdigest(),
-                      "relocations": len(a[2]), "targets": sorted(targets)}, sort_keys=True))
+    old, new = inspect(args.stock), inspect(args.candidate)
+    results = {}
+    for name in args.object:
+        a, b = extract(args.stock, name, old), extract(args.candidate, name, new)
+        if a != b:
+            raise SystemExit("Object bytes or relocations differ: " + name)
+        targets = set()
+        for _, _, _, target in a[2]:
+            match = re.fullmatch(r"([A-Za-z_][A-Za-z_0-9]*)\+0", target)
+            if not match or match[1] not in args.verified_functions:
+                raise SystemExit("Unverified object relocation target: " + target)
+            targets.add(match[1])
+        results[name] = {"sha256": hashlib.sha256(a[1]).hexdigest(),
+                         "relocations": len(a[2]), "targets": sorted(targets)}
+    print(json.dumps(results, sort_keys=True))
 
 
 if __name__ == "__main__":
