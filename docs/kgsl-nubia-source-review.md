@@ -27,3 +27,14 @@ The diagnostic used the profile's boolean options with SYNX omitted. It produced
 bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
   "$KERNEL_SOURCE" "$KERNEL_OUT" /path/new-output canoe-without-synx
 ~~~
+
+## SYNX e filas HFI v2 / SYNX and HFI v2 queues
+
+O perfil completo compilou após adaptar os tipos de fila para os tipos públicos HFI v2 de `msm_hw_fence.h`. O [patch](../references/nx809j-kgsl-nubia/hfi-v2.patch) usa cabeçalhos públicos SYNX e preserva as opções booleanas do perfil Canoe. O tamanho da tabela v2 é 64 bytes. Os campos usados ficam nos deslocamentos 0x4c, 0x50, 0x80 e 0xc0 a partir da base da tabela, iguais aos acessos observados nessa rotina do original. A associação é uma hipótese de layout ainda sujeita à validação dos demais consumidores.
+
+O [objeto recompilado](../validation/kgsl-hfi-v2-profile.json) tem 2.641 símbolos e 1.275 coincidências brutas. O módulo final, CRCs e runtime permanecem pendentes. / The full profile compiled with public SYNX headers and HFI v2 queue types. The observed offsets agree for this routine. Other consumers, module CRCs and runtime remain unverified.
+
+~~~sh
+bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
+  "$KERNEL_SOURCE" "$KERNEL_OUT" /path/new-output canoe-hfi-v2
+~~~

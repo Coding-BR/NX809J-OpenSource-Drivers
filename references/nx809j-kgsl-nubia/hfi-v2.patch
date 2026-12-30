@@ -1,0 +1,21 @@
+--- a/kgsl_sync.c
++++ b/kgsl_sync.c
+@@ -38,6 +38,7 @@
+ 
+ #include <synx_api.h>
+ #include <synx_interop.h>
++#include <msm_hw_fence.h>
+ 
+ static struct synx_hw_fence_descriptor {
+ 	/** @handle: Handle for hardware fences */
+@@ -137,8 +138,8 @@
+ bool kgsl_hw_fence_tx_slot_available(struct kgsl_device *device, u32 pending_hw_fence_count)
+ {
+ 	void *ptr = kgsl_synx.mem_descriptor.vaddr;
+-	struct synx_hw_fence_hfi_queue_header *hdr = (struct synx_hw_fence_hfi_queue_header *)
+-		(ptr + sizeof(struct synx_hw_fence_hfi_queue_table_header));
++	struct msm_hw_fence_hfi_queue_header_v2 *hdr = (struct msm_hw_fence_hfi_queue_header_v2 *)
++		(ptr + sizeof(struct msm_hw_fence_hfi_queue_table_header_v2));
+ 	u32 queue_size_dwords = hdr->queue_size / sizeof(u32);
+ 	u32 payload_size_dwords = hdr->pkt_size / sizeof(u32);
+ 	u32 free_entries, write_idx = hdr->write_index, read_idx = hdr->read_index;

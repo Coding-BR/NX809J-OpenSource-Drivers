@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 set -euo pipefail
 if [[ $# != 4 && $# != 5 ]]; then
-  echo "Usage: $0 public-checkout kernel-source prepared-kernel-out new-output [canoe-without-synx]" >&2
+  echo "Usage: $0 public-checkout kernel-source prepared-kernel-out new-output [canoe-without-synx|canoe-hfi-v2]" >&2
   exit 2
 fi
 checkout=$(realpath "$1")
@@ -28,12 +28,17 @@ flags="-I$checkout/kernel_platform/common/include -I$checkout/vendor/qcom/openso
 variables=()
 case "${5:-baseline}" in
   baseline) ;;
-  canoe-without-synx)
+  canoe-without-synx|canoe-hfi-v2)
     while read -r v; do
-      [[ "$v" == CONFIG_QCOM_KGSL_SYNX=y ]] && continue
+      [[ "${5:-baseline}" == canoe-without-synx && "$v" == CONFIG_QCOM_KGSL_SYNX=y ]] && continue
       variables+=("$v")
       flags+=" -D${v%=y}=1"
     done < <(grep -E '^CONFIG_[A-Z0-9_]+=y$' "$out/config/canoe_perf_gpuconf")
+    if [[ "${5:-baseline}" == canoe-hfi-v2 ]]; then
+      patch -d "$out" -p1 < "$root/references/nx809j-kgsl-nubia/hfi-v2.patch"
+      echo 'struct synx_import_indv_params;' >> "$out/scm-extra.h"
+      flags="-I$checkout/vendor/qcom/opensource/synx-kernel/msm/synx $flags"
+    fi
     ;;
   *) echo "Unknown profile" >&2; exit 2 ;;
 esac
