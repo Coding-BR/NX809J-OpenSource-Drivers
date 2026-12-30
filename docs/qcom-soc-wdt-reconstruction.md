@@ -36,3 +36,9 @@ Both modules remain **partial** and uninstalled. The SoC module matches in 9/9 r
 The core matches 19/22 raw functions and 20/22 after internal-call normalization. All six export CRCs and 74 import CRCs match. Seventy imports were generated from kernel source and four from separately compiled candidate providers. No stock CRC placeholders were needed for the core imports in this run. The provider modules remain experimental.
 
 ARM64 emulation passed 168 bite and 66 pet/trigger scenarios with modeled services. The string pool matches after aligning the build path. The core layout and runtime sections still differ. No device test or installation occurred. The source records, reports and commands above apply to both languages.
+
+## Fontes alternativas revisadas / Alternate sources reviewed
+
+Foram examinadas duas versões públicas mais recentes do núcleo Qualcomm, de [SM8850 e SM8750](../references/nx809j-watchdog/alternate-sources/sources.json). Os arquivos fixados e seus hashes estão no manifesto. As versões têm uma implementação de contagem de interrupções semelhante à adaptação local. A candidata existente mantém a estrutura e os ajustes específicos observados no NX809J. As fontes alternativas não foram incorporadas nem compiladas nesta revisão.
+
+Two newer public Qualcomm core versions from SM8850 and SM8750 were reviewed. The manifest pins the files and hashes. Their interrupt accounting is similar to the local adaptation. The existing candidate retains the NX809J-specific layout and adjustments. The alternate sources were not incorporated or built in this review.
