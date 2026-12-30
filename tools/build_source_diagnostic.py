@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -31,6 +32,7 @@ def main():
     parser.add_argument("--reference", help="Registered reference directory name")
     parser.add_argument("--provider-stock", type=Path)
     parser.add_argument("--provider-directory", type=Path)
+    parser.add_argument("--boot-manifest", type=Path)
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", a.module):
         raise SystemExit("Invalid module name")
@@ -60,6 +62,10 @@ def main():
     if type_provider and (provider_name or config.get("source_providers") or not a.provider_stock):
         raise SystemExit("A type probe requires its pinned original provider")
     source_providers = config.get("source_providers", [])
+    boot_providers = config.get("boot_source_providers", {})
+    if boot_providers and (source_providers or provider_name or type_provider
+                           or not a.provider_directory or not a.boot_manifest):
+        raise SystemExit("Boot source providers require a boot manifest and stock directory")
     provider_symbols = config.get("provider_symbols", {})
     provider_versions = {}
     provider_states = {}
@@ -123,6 +129,29 @@ def main():
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
     # Separate Kbuild goals can invoke overlapping sub-makes in the same directory.
     run(make + ["-j1", *targets], "kernel-build.log")
+    if boot_providers:
+        for name, path in boot_providers.items():
+            if (not re.fullmatch(r"[a-z0-9_]+", name)
+                    or path != f"references/nx809j-boot-candidates/{name}.json"):
+                raise SystemExit("Invalid boot source provider")
+        provider_config = out / "boot-provider-config.json"
+        provider_config.write_text(json.dumps({"module_providers": boot_providers}, indent=2) + "\n")
+        env = os.environ.copy()
+        env["TEST_PYTHON"] = str(a.test_python.resolve())
+        command = [str(a.test_python), str(ROOT / "tools/build_module_export_providers.py"),
+                   "--root", str(ROOT), "--manifest", str(provider_config),
+                   "--boot-manifest", str(a.boot_manifest.resolve()),
+                   "--stock-dir", str(a.provider_directory.resolve()),
+                   "--kernel-source", str(kernel), "--kernel-out", str(build),
+                   "--output-dir", str(out / "boot-providers"),
+                   "--report", str(out / "boot-providers.json")]
+        with (out / "boot-providers-build.log").open("w") as stream:
+            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
+        built = json.loads((out / "boot-providers.json").read_text())
+        for symbol, owner in provider_symbols.items():
+            if owner not in boot_providers or symbol not in built[owner]["exports"]:
+                raise SystemExit("Missing boot provider export: " + symbol)
+            provider_versions[symbol] = built[owner]["exports"][symbol]["compiled_crc"]
     if type_provider:
         if sha(a.provider_stock) != type_provider["stock_sha256"]:
             raise SystemExit("Type probe provider hash mismatch")
@@ -226,9 +255,15 @@ def main():
     exports_match = actual_exports == stock_exports
     if not exports_match and not config.get("allow_export_mismatch"):
         raise SystemExit("Export CRC mismatch")
+    runtime_options = ["--codetag-lines", "--named-bss"]
+    if config.get("symbol_map"):
+        symbol_map = (ROOT / config["symbol_map"]).resolve()
+        if not symbol_map.is_relative_to(ROOT) or not symbol_map.is_file():
+            raise SystemExit("Invalid runtime symbol map")
+        runtime_options += ["--symbol-map", str(symbol_map)]
     for label, script, extra in (
         ("functions", "compare_ledtrig_functions.py", []),
-        ("runtime", "compare_module_runtime.py", ["--codetag-lines", "--named-bss"]),
+        ("runtime", "compare_module_runtime.py", runtime_options),
     ):
         with (out / (label + ".json")).open("w") as stream:
             subprocess.run([str(a.test_python), str(ROOT / "tools" / script), "--stock", str(a.stock),
@@ -243,7 +278,7 @@ def main():
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
-    if not (provider_name or type_provider or source_providers):
+    if not (provider_name or type_provider or source_providers or boot_providers):
         report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"]}
     if provider_name:
         report["source_provider"] = provider_name
@@ -270,8 +305,11 @@ def main():
         if depends(a.stock) != depends(candidate):
             raise SystemExit("Module dependency mismatch")
         report["dependencies_match"] = True
-    if source_providers:
+    if source_providers or boot_providers:
         report["source_providers"] = source_providers
+        if boot_providers:
+            report["boot_source_providers"] = boot_providers
+            provider_states.update({name: "partial_diagnostic" for name in boot_providers})
         report["module_provider_states"] = provider_states
         report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"],
                                      "source_built_module_export": len(provider_versions)}
@@ -330,7 +368,7 @@ def main():
                            stdout=stream, check=True)
         report["consumer_kcfi_audit_passed"] = True
     if config.get("require_source_match"):
-        if (omitted or config["extra_imports"] or provider_name or type_provider or source_providers
+        if (omitted or config["extra_imports"] or provider_name or type_provider or source_providers or boot_providers
                 or matches != len(functions) or not functions or not runtime["object_normalized_match"]
                 or not exports_match or not report.get("dependencies_match")
                 or set(report.get("kcfi", {})) != set(stock_exports)
