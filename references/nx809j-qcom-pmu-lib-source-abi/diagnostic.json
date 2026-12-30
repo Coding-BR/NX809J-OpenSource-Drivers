@@ -1,0 +1,45 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_SCMI_VENDOR_PROTOCOL=1",
+    "CONFIG_QCOM_LLCC_PMU=1",
+    "CONFIG_QCOM_PMU_LIB=1",
+    "CONFIG_QTI_QCOM_SCMI_CLIENT=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "cpucp_pmu_init",
+    "qcom_get_cpucp_id",
+    "qcom_pmu_event_supported",
+    "qcom_pmu_idle_register",
+    "qcom_pmu_idle_unregister",
+    "qcom_pmu_read",
+    "qcom_pmu_read_all",
+    "qcom_pmu_read_all_local",
+    "qcom_pmu_read_local"
+  ],
+  "macro_prefix": "../soc-repo",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "get_qcom_scmi_device": "qcom_scmi_client",
+    "qcom_llcc_pmu_hw_type": "qcom_llcc_pmu"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned PMU library source and source-built providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_llcc_pmu",
+      "reference": "nx809j-qcom-llcc-pmu-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "stock_sha256": "eedbc9bae42413ca22cf3df86a09cfc0b7da0cce8cb346fe1b1a88431e4c9fe7",
+  "verify_dependencies": true
+}

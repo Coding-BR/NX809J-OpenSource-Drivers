@@ -1,0 +1,117 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c4482adc090e532ce5f9d52b3a1be441adbd2aa99a2372d23fbb80561a76a145",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 34,
+  "generated_exports": {
+    "cpucp_pmu_init": "0xcb1db573",
+    "qcom_get_cpucp_id": "0x4f0c2443",
+    "qcom_pmu_event_supported": "0x4f0c2443",
+    "qcom_pmu_idle_register": "0x6a876edd",
+    "qcom_pmu_idle_unregister": "0x6a876edd",
+    "qcom_pmu_read": "0xcd29a3c9",
+    "qcom_pmu_read_all": "0x4738ec3d",
+    "qcom_pmu_read_all_local": "0x1a9c95e3",
+    "qcom_pmu_read_local": "0x5e55a8a8"
+  },
+  "kcfi": {
+    "cpucp_pmu_init": {
+      "candidate": "0x1c10157f",
+      "match": true,
+      "stock": "0x1c10157f"
+    },
+    "qcom_get_cpucp_id": {
+      "candidate": "0xe9aa658f",
+      "match": true,
+      "stock": "0xe9aa658f"
+    },
+    "qcom_pmu_event_supported": {
+      "candidate": "0xe9aa658f",
+      "match": true,
+      "stock": "0xe9aa658f"
+    },
+    "qcom_pmu_idle_register": {
+      "candidate": "0xe3d49e4d",
+      "match": true,
+      "stock": "0xe3d49e4d"
+    },
+    "qcom_pmu_idle_unregister": {
+      "candidate": "0xe3d49e4d",
+      "match": true,
+      "stock": "0xe3d49e4d"
+    },
+    "qcom_pmu_read": {
+      "candidate": "0xf19bb6a6",
+      "match": true,
+      "stock": "0xf19bb6a6"
+    },
+    "qcom_pmu_read_all": {
+      "candidate": "0x921184f9",
+      "match": true,
+      "stock": "0x921184f9"
+    },
+    "qcom_pmu_read_all_local": {
+      "candidate": "0xfb273e10",
+      "match": true,
+      "stock": "0xfb273e10"
+    },
+    "qcom_pmu_read_local": {
+      "candidate": "0x3c2cea32",
+      "match": true,
+      "stock": "0x3c2cea32"
+    }
+  },
+  "kernel_source_imports": 54,
+  "matching_export_count": 9,
+  "matching_raw_functions": 34,
+  "module_provider_states": {
+    "qcom_llcc_pmu": "offline_source_match",
+    "qcom_scmi_client": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 54,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned PMU library source and source-built providers. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "get_qcom_scmi_device": {
+      "crc": "0x7fbe66c9",
+      "owner": "qcom_scmi_client"
+    },
+    "qcom_llcc_pmu_hw_type": {
+      "crc": "0x318a7aba",
+      "owner": "qcom_llcc_pmu"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_llcc_pmu",
+      "reference": "nx809j-qcom-llcc-pmu-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "cpucp_pmu_init": "0xcb1db573",
+    "qcom_get_cpucp_id": "0x4f0c2443",
+    "qcom_pmu_event_supported": "0x4f0c2443",
+    "qcom_pmu_idle_register": "0x6a876edd",
+    "qcom_pmu_idle_unregister": "0x6a876edd",
+    "qcom_pmu_read": "0xcd29a3c9",
+    "qcom_pmu_read_all": "0x4738ec3d",
+    "qcom_pmu_read_all_local": "0x1a9c95e3",
+    "qcom_pmu_read_local": "0x5e55a8a8"
+  },
+  "stock_sha256": "eedbc9bae42413ca22cf3df86a09cfc0b7da0cce8cb346fe1b1a88431e4c9fe7",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}
