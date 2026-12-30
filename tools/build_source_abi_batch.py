@@ -111,6 +111,8 @@ def main():
                     print("BUILD", name, flush=True)
             if not running:
                 if pending:
+                    if any(graph[name][1] & failed for name in pending):
+                        continue
                     raise RuntimeError("Unresolved dependency graph")
                 break
             done, _ = wait(running, return_when=FIRST_COMPLETED)

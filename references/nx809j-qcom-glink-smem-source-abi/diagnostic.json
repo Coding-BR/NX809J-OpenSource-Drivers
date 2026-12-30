@@ -1,0 +1,47 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_glink_smem_early_ssr_notify",
+    "qcom_glink_smem_register",
+    "qcom_glink_smem_start",
+    "qcom_glink_smem_unregister"
+  ],
+  "macro_prefix": "../soc-repo/drivers/rpmsg",
+  "module_forced_includes": [],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_glink_early_ssr_notify": "qcom_glink",
+    "qcom_glink_native_probe": "qcom_glink",
+    "qcom_glink_native_remove": "qcom_glink",
+    "qcom_glink_native_rx": "qcom_glink",
+    "qcom_glink_native_start": "qcom_glink",
+    "qcom_smem_alloc": "smem",
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned local sources and source-generated CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "1672e0bc1eb501270a2c485fadf704034ca56d24638ea33384aab4a2ec9250bd",
+  "verify_dependencies": true
+}

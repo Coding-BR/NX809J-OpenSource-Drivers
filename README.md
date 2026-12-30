@@ -18,6 +18,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 
+[Provedores reconstruídos de MSM GPI e UFS / Rebuilt MSM GPI and UFS providers](docs/strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.
+
 **Novas comparações offline / New offline comparisons.** [Provedores e módulos](docs/offline-provider-batch.md) · [Reconstrução offline de clk-qcom](docs/clk-qcom-lineage-probe.md). Sem instalação no aparelho / No device installation.
 
 **Lote offline / Offline batch.** [79 candidatas com comparação normalizada e CRCs gerados de fonte](docs/source-abi-existing-candidate-batch.md). Sem instalação ou teste físico / No installation or physical test.

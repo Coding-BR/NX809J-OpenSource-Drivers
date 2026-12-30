@@ -1,5 +1,7 @@
 # UFS Crypto e Qualcomm ICE / UFS Crypto and Qualcomm ICE
 
+**Atualização / Update** · [Comparação estrita com provedores reconstruídos](strict-provider-upgrades.md). As descrições anteriores abaixo registram o estado histórico. / The descriptions below record the earlier state.
+
 ## Português
 
 As candidatas `ufshcd-crypto-qti` e `qcom_ice` foram compiladas para ARM64 a partir das fontes públicas OnePlus SM8850, com ajustes locais de caminhos de inclusão e Kbuild. A origem e os hashes de cada arquivo estão nos registros de fontes de cada candidata. O código permanece experimental para o NX809J.

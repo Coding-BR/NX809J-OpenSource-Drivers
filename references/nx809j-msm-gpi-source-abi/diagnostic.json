@@ -1,8 +1,4 @@
 {
-  "boot_source_providers": {
-    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
-    "smem": "references/nx809j-boot-candidates/smem.json"
-  },
   "evidence": [
     {
       "path": "drivers/msm_gpi/msm_gpi.c",
@@ -51,7 +47,19 @@
     "qcom_smem_virt_to_phys": "smem"
   },
   "report_exports": true,
-  "scope": "Kernel CRCs and IPC/SMEM export CRCs generated from pinned sources. Provider implementations and hardware remain partially validated.",
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
   "stock_sha256": "6262c842fb0010fa6a606fcf0c878907c81f84419da30fe8e5d95be6bb177f2d",
   "symbol_map": "references/nx809j-msm-gpi-source-abi/symbol-map.json",
   "verify_dependencies": true

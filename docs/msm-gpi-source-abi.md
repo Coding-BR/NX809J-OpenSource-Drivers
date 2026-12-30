@@ -1,5 +1,7 @@
 # MSM GPI · Reconstrução offline / Offline reconstruction
 
+**Atualização / Update** · [Comparação estrita com provedores reconstruídos](strict-provider-upgrades.md). As descrições anteriores abaixo registram o estado histórico. / The descriptions below record the earlier state.
+
 ## Português
 
 O `msm_gpi` controla a interface de transferência GPI/GSI usada por periféricos Qualcomm. A candidata usa o código público OnePlus SM8850 na revisão fixada no [registro de origem](../references/nx809j-msm-gpi-source-abi/evidence.json).

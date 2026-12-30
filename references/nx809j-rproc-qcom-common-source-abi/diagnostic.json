@@ -1,0 +1,73 @@
+{
+  "data_exports": [
+    "__SCK__tp_func_rproc_qcom_event",
+    "__tracepoint_rproc_qcom_event",
+    "qcom_device_shutdown_in_progress",
+    "rproc_recovery_set_fn"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "__traceiter_rproc_qcom_event",
+    "qcom_add_glink_subdev",
+    "qcom_add_pdm_subdev",
+    "qcom_add_smd_subdev",
+    "qcom_add_ssr_subdev",
+    "qcom_minidump",
+    "qcom_notify_early_ssr_clients",
+    "qcom_notify_ssr_clients",
+    "qcom_register_dump_segments",
+    "qcom_register_early_ssr_notifier",
+    "qcom_register_ssr_notifier",
+    "qcom_remove_glink_subdev",
+    "qcom_remove_pdm_subdev",
+    "qcom_remove_smd_subdev",
+    "qcom_remove_ssr_subdev",
+    "qcom_ssr_get_subsys",
+    "qcom_unregister_early_ssr_notifier",
+    "qcom_unregister_ssr_notifier"
+  ],
+  "macro_prefix": "../soc-repo/drivers/remoteproc",
+  "module_forced_includes": [
+    "include/linux/remoteproc/qcom_rproc.h",
+    "include/linux/rpmsg/qcom_glink.h",
+    "include/linux/rpmsg/qcom_smd.h"
+  ],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_glink_smem_early_ssr_notify": "qcom_glink_smem",
+    "qcom_glink_smem_register": "qcom_glink_smem",
+    "qcom_glink_smem_start": "qcom_glink_smem",
+    "qcom_glink_smem_unregister": "qcom_glink_smem",
+    "qcom_glink_ssr_notify": "qcom_glink",
+    "qcom_smd_register_edge": "qcom_smd",
+    "qcom_smd_unregister_edge": "qcom_smd",
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned local sources and source-generated CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-abi"
+    },
+    {
+      "module": "qcom_glink_smem",
+      "reference": "nx809j-qcom-glink-smem-source-abi"
+    },
+    {
+      "module": "qcom_smd",
+      "reference": "nx809j-qcom-smd-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686",
+  "verify_dependencies": true
+}

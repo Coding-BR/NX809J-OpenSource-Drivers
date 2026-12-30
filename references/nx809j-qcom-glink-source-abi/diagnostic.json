@@ -1,0 +1,52 @@
+{
+  "data_exports": [
+    "glink_native_pm_ops"
+  ],
+  "extra_imports": [],
+  "included_kernel_sources": [
+    {
+      "included_by": "kernel/sched/build_policy.c",
+      "kernel_path": "kernel/sched/syscalls.c",
+      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136"
+    }
+  ],
+  "kcfi_symbols": [
+    "qcom_glink_early_ssr_notify",
+    "qcom_glink_get_signals",
+    "qcom_glink_is_wakeup",
+    "qcom_glink_mem_entry_free",
+    "qcom_glink_mem_entry_init",
+    "qcom_glink_native_probe",
+    "qcom_glink_native_remove",
+    "qcom_glink_native_rx",
+    "qcom_glink_native_start",
+    "qcom_glink_prepare_da_for_cpu",
+    "qcom_glink_register_signals_cb",
+    "qcom_glink_rx_done",
+    "qcom_glink_rx_done_supported",
+    "qcom_glink_set_signals",
+    "qcom_glink_ssr_notify"
+  ],
+  "macro_prefix": "../soc-repo/drivers/rpmsg",
+  "module_forced_includes": [],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned local sources and source-generated CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "4a2386caba54cced95195075eb1eef645a0d108d51d6ad8a0ea47af85ddee2ab",
+  "verify_dependencies": true
+}

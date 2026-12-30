@@ -1,0 +1,46 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_add_sysmon_subdev",
+    "qcom_remove_sysmon_subdev",
+    "qcom_sysmon_get_txn_id",
+    "qcom_sysmon_shutdown_acked"
+  ],
+  "macro_prefix": "../soc-repo/drivers/remoteproc",
+  "module_forced_includes": [
+    "qmi-target.h"
+  ],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "__traceiter_rproc_qcom_event": "rproc_qcom_common",
+    "__tracepoint_rproc_qcom_event": "rproc_qcom_common",
+    "qmi_add_lookup": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_response_type_v01_ei": "qmi_helpers",
+    "qmi_send_request": "qmi_helpers",
+    "qmi_txn_cancel": "qmi_helpers",
+    "qmi_txn_init": "qmi_helpers",
+    "qmi_txn_wait": "qmi_helpers"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned local sources and source-generated CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-abi"
+    }
+  ],
+  "stock_sha256": "80ddd7cc4881c94b21025503b880de13c5ecad10a6fad5a3924092c9b5b68505",
+  "verify_dependencies": true
+}

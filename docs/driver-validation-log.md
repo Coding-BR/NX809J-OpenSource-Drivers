@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**30/12/2026 ·** [MSM GPI e UFS com provedores reconstruídos](strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.
+
 **30/12/2026 ·** [Comparações estritas de provedores e módulos](offline-provider-batch.md) e [reconstrução offline de clk-qcom](clk-qcom-lineage-probe.md). Resultados locais, sem instalação ou teste físico nesta rodada. / Local results, without installation or physical testing in this batch.
 
 **30/12/2026 · Ensaio no aparelho.** [pm_debug](pm-debug-device-trial.md) carregou com identidade Coding-BR após boot. Os 15 parâmetros foram lidos. [Resultado](../validation/pm-debug-device-result.json). Suspensão, eventos de rede e concorrência permanecem pendentes.

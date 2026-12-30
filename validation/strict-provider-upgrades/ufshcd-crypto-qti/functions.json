@@ -1,0 +1,138 @@
+{
+  "readl": {
+    "candidate": {
+      "external_branches": {
+        "log_post_read_mmio": 1,
+        "log_read_mmio": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "02c214df08a649c9ea42d74cda8967963a7a57f4404c5f6254f080ecc99c8a09",
+      "raw_sha256": "02c214df08a649c9ea42d74cda8967963a7a57f4404c5f6254f080ecc99c8a09",
+      "size": 128
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "log_post_read_mmio": 1,
+        "log_read_mmio": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "02c214df08a649c9ea42d74cda8967963a7a57f4404c5f6254f080ecc99c8a09",
+      "raw_sha256": "02c214df08a649c9ea42d74cda8967963a7a57f4404c5f6254f080ecc99c8a09",
+      "size": 128
+    }
+  },
+  "ufshcd_qti_crypto_derive_sw_secret": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 1,
+        "qcom_ice_derive_sw_secret": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "cd9d3bfa9b83877fbe80d7a4c0f7a9121adec35d8bb4e1296a6a13d1dba49873",
+      "raw_sha256": "cd9d3bfa9b83877fbe80d7a4c0f7a9121adec35d8bb4e1296a6a13d1dba49873",
+      "size": 108
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 1,
+        "qcom_ice_derive_sw_secret": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "cd9d3bfa9b83877fbe80d7a4c0f7a9121adec35d8bb4e1296a6a13d1dba49873",
+      "raw_sha256": "cd9d3bfa9b83877fbe80d7a4c0f7a9121adec35d8bb4e1296a6a13d1dba49873",
+      "size": 108
+    }
+  },
+  "ufshcd_qti_crypto_keyslot_evict": {
+    "candidate": {
+      "external_branches": {
+        "_printk": 2,
+        "qcom_ice_evict_key": 1,
+        "ufshcd_hold": 1,
+        "ufshcd_release": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "0286684955e0986985b27350cadf867c35b1a59e737835ebfd81ea60a558697b",
+      "raw_sha256": "0286684955e0986985b27350cadf867c35b1a59e737835ebfd81ea60a558697b",
+      "size": 180
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_printk": 2,
+        "qcom_ice_evict_key": 1,
+        "ufshcd_hold": 1,
+        "ufshcd_release": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "0286684955e0986985b27350cadf867c35b1a59e737835ebfd81ea60a558697b",
+      "raw_sha256": "0286684955e0986985b27350cadf867c35b1a59e737835ebfd81ea60a558697b",
+      "size": 180
+    }
+  },
+  "ufshcd_qti_crypto_keyslot_program": {
+    "candidate": {
+      "external_branches": {
+        "__fortify_panic": 3,
+        "__stack_chk_fail": 1,
+        "__warn_printk": 3,
+        "_printk": 2,
+        "memcpy": 3,
+        "qcom_ice_program_key_hwkm": 1,
+        "ufshcd_hold": 1,
+        "ufshcd_release": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "7c24e97fedec54262c0aacaefc41c16bc27b72c2713ba51ff66f8034abca0322",
+      "raw_sha256": "7c24e97fedec54262c0aacaefc41c16bc27b72c2713ba51ff66f8034abca0322",
+      "size": 932
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__fortify_panic": 3,
+        "__stack_chk_fail": 1,
+        "__warn_printk": 3,
+        "_printk": 2,
+        "memcpy": 3,
+        "qcom_ice_program_key_hwkm": 1,
+        "ufshcd_hold": 1,
+        "ufshcd_release": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "7c24e97fedec54262c0aacaefc41c16bc27b72c2713ba51ff66f8034abca0322",
+      "raw_sha256": "7c24e97fedec54262c0aacaefc41c16bc27b72c2713ba51ff66f8034abca0322",
+      "size": 932
+    }
+  },
+  "ufshcd_qti_hba_init_crypto_capabilities": {
+    "candidate": {
+      "external_branches": {
+        "devm_blk_crypto_profile_init": 1,
+        "devm_kmalloc": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e293cf43d90b19d07d132aae7d1a38ed7bbfaae8c21f4b94147080a9ed6fcdc8",
+      "raw_sha256": "b6e12044d0d947a3a55d92c188b696f1a314b9f2737e4da27b419a2218b1c407",
+      "size": 336
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "devm_blk_crypto_profile_init": 1,
+        "devm_kmalloc": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e293cf43d90b19d07d132aae7d1a38ed7bbfaae8c21f4b94147080a9ed6fcdc8",
+      "raw_sha256": "b6e12044d0d947a3a55d92c188b696f1a314b9f2737e4da27b419a2218b1c407",
+      "size": 336
+    }
+  }
+}

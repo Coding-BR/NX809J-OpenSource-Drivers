@@ -32,12 +32,13 @@
     "qcom_ice_program_key_hwkm": "qcom_ice"
   },
   "report_exports": true,
-  "scope": "Kernel CRCs and ICE exports generated from source. ICE depends on SCM/QTEE type probes. No hardware test.",
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned source with source-generated kernel and module CRCs. Offline only.",
   "source_providers": [
     {
       "module": "qcom_ice",
-      "provider_stock": "qcom-scm",
-      "reference": "nx809j-qcom-ice-source-abi"
+      "reference": "nx809j-qcom-ice-full-source-abi"
     }
   ],
   "stock_sha256": "f3654b7249ecefa569f42f3f83bab816a88e59510edef13074b8dc001728eb2e",
