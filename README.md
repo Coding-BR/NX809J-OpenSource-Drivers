@@ -48,6 +48,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **qcom_q6v5 · parcial / partial.** [Sysmon e Remoteproc compilados de fonte, 47/47 CRCs de importação e 13/13 KCFI](docs/qcom-q6v5-source-remoteproc.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
 
+**QRTR · parcial / partial.** [Fonte do kernel compilada em objeto ARM64](docs/qrtr-source-review.md), com 27/54 funções brutas coincidentes. Módulo e CRCs pendentes, sem instalação. / Module and CRCs pending, no installation.
+
 **IMEM ZTE · parcial / partial.** [1.896 leituras simuladas coincidiram](docs/zte-imem-info-source-abi.md). Runtime e hardware permanecem pendentes. Sem instalação. / Runtime and hardware remain unverified. No installation.
 
 **ZRAM · parcial / partial.** [53/58 corpos brutos, 57/58 com chamadas internas normalizadas e 127 CRCs coincidentes](docs/zram-oneplus-source-probe.md). QPaCE permanece parcial. Sem instalação. / QPaCE remains partial. No installation. [48 casos de limites simulados](validation/zram-backing-boundaries.json) registram 42 coincidências e seis diferenças da proteção de páginas vazias. / 42 matches and six zero-page guard differences.
