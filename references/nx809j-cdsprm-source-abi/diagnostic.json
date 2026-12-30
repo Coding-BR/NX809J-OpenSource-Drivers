@@ -1,0 +1,32 @@
+{
+  "evidence": [
+    {
+      "path": "drivers/cdsprm/symbol-map.json",
+      "sha256": "888dfe6b4cdd76a38061d6ce92d446a31cca6a4f90b59460c653c6320d37d16e"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "cdsprm_compute_core_set_priority",
+    "cdsprm_compute_vtcm_set_partition_map",
+    "cdsprm_cxlimit_camera_activity_notify",
+    "cdsprm_cxlimit_npu_activity_notify",
+    "cdsprm_cxlimit_npu_corner_notify",
+    "cdsprm_cxlimit_npu_limit_deregister",
+    "cdsprm_cxlimit_npu_limit_register",
+    "cdsprm_register_cdspl3gov",
+    "cdsprm_sysmon_dcvs_clients_votes",
+    "cdsprm_unregister_cdspl3gov"
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    "include"
+  ],
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "7ea8aaa499163c2f4674ffbe5224d2882d434710c80c937ac8ad197ef859c544",
+  "symbol_map": "drivers/cdsprm/symbol-map.json",
+  "verify_dependencies": true
+}
