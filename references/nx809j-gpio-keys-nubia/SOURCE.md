@@ -4,7 +4,7 @@
 |---|---|---|---|
 | ELF local `../nx809j-imem-magisk/.build/zte-misc-protected-image/tree/lib/modules/gpio_keys_nubia.ko` | NX809J Android 16, 6.12.23 | GPL in module metadata | `8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3` |
 | [Linux gpio_keys.c](https://github.com/torvalds/linux/blob/2c85ebc57b3e1817b6ce1a6b703928e113a90442/drivers/input/keyboard/gpio_keys.c) · [cópia local / local copy](upstream/gpio_keys.c) | v5.10, commit `2c85ebc57b3e1817b6ce1a6b703928e113a90442` | GPL-2.0-only | `a7fb2c481dd8c1251312a6fb93d2ce6366d4f2aa49feba5d700d48a56aaa3f3a` |
-| [Candidata local / Local candidate](../../drivers/gpio_keys_nubia/gpio_keys_nubia.c) | Base Linux adaptada com lógica inferida do ELF / Linux base with logic inferred from ELF | GPL-2.0-only | `293fd760963e03e73401a8e72c972b0971c5bf02b41f5f0be2a6b3571e6497bd` |
+| [Candidata local / Local candidate](../../drivers/gpio_keys_nubia/gpio_keys_nubia.c) | Base Linux adaptada com lógica inferida do ELF / Linux base with logic inferred from ELF | GPL-2.0-only | `7f3c76f76ef6270175ef91770d6fd3fa29f83cf30c02f028c0d5c47051c7cc8f` |
 
 O Ghidra via REA examinou as 24 funções do ELF. A [revisão](../../validation/gpio-keys-nubia-ghidra-review.json) registra a identidade da análise e os endereços. A busca por uma árvore pública específica da Nubia não encontrou uma correspondência confirmada. A base Linux v5.10 foi escolhida pela estrutura de temporizadores e pelo fluxo de GPIO. A lógica de GPIO secundário, supressão de estados repetidos e `GamekeyStatus` foi inferida do ELF. O código privado e a inicialização precisam de revisão adicional.
 
@@ -28,3 +28,5 @@ O binding genérico orienta a API e não documenta a propriedade Nubia `gpion`. 
 A desmontagem do ELF original confirmou as mensagens de `GamekeyStatus` e dos auxiliares sysfs, incluindo a posição do log de escrita após validação do bitmap. A candidata tem SHA-256 `7f3c76f76ef6270175ef91770d6fd3fa29f83cf30c02f028c0d5c47051c7cc8f`. [Revisão atual](../../validation/gpio-keys-nubia-review-summary.json).
 
 Stock ELF disassembly confirmed the `GamekeyStatus` and sysfs helper messages, including the store log after bitmap validation. The current candidate hash is given above.
+
+A [nova revisão offline](../../validation/gpio-keys-nubia-next-summary.json) reutilizou essas fontes. Nenhuma fonte externa nova foi incorporada. / The new offline review reused these sources. No new external source was incorporated.

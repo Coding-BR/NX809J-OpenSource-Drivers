@@ -19,10 +19,7 @@ struct hw_pcb_gpio_map_str {
 	u32 gpio1, gpio2, id;
 	char name[12];
 };
-struct hw_rf_band_gpio_map_str {
-	u32 gpio1, gpio2;
-	char name[12];
-};
+#include "nubia_hw_version_abi.h"
 struct nubia_gpio_pins {
 	struct pinctrl *pinctrl;
 	struct pinctrl_state *up, *down;
@@ -113,15 +110,15 @@ EXPORT_SYMBOL(charger_100W);
 int charger_80W(void) { return nubia_pcb_gpio3_v == 2; }
 EXPORT_SYMBOL(charger_80W);
 
-const char *nubia_get_rf_band_by_gpio(const struct hw_rf_band_gpio_map_str *map,
-				     unsigned int count)
+const char *nubia_get_rf_band_by_gpio(const struct hw_rf_band_gpio_map_str *pts,
+				     uint32_t tablesize)
 {
-	if (map) {
-		while (count--) {
-			if (map->gpio1 == nubia_rf_gpio1_v &&
-			    map->gpio2 == nubia_rf_gpio2_v)
-				return map->name;
-			map++;
+	if (pts) {
+		while (tablesize--) {
+			if (pts->gpio_A == nubia_rf_gpio1_v &&
+			    pts->gpio_B == nubia_rf_gpio2_v)
+				return pts->rf_band;
+			pts++;
 		}
 	}
 	return "unknow";
@@ -290,11 +287,11 @@ static ssize_t nubia_hw_rf_band_show(struct kobject *k, struct kobj_attribute *a
 	if (!buf)
 		return 0;
 	if (nubia_rf_gpio1_v == 0 && nubia_rf_gpio2_v < 3)
-		name = hw_rf_band_gpio_map[rf_map0[nubia_rf_gpio2_v]].name;
+		name = hw_rf_band_gpio_map[rf_map0[nubia_rf_gpio2_v]].rf_band;
 	else if (nubia_rf_gpio1_v == 1 && nubia_rf_gpio2_v == 0)
-		name = hw_rf_band_gpio_map[6].name;
+		name = hw_rf_band_gpio_map[6].rf_band;
 	else if (nubia_rf_gpio1_v == 2 && nubia_rf_gpio2_v < 3)
-		name = hw_rf_band_gpio_map[rf_map2[nubia_rf_gpio2_v]].name;
+		name = hw_rf_band_gpio_map[rf_map2[nubia_rf_gpio2_v]].rf_band;
 	if (debug_value == 1)
 		pr_info("hw_rf_band=%s\n", name);
 	return snprintf(buf, 12, "%s", name);

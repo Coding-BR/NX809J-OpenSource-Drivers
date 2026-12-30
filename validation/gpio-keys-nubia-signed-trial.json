@@ -1,0 +1,32 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+  "candidate_signed_sha256": "98addd717497b3be0c0a9f412382a91b9799353241a0edcfe1d46135020617e5",
+  "candidate_payload_sha256": "7abd91c8ec8d7ee47142175fd814376cb6817736a6b0c4a733a79d75142ffda7",
+  "certificate_pem_sha256": "3916fc69f19c236c95c9e0b9ae25f7a17d26a1caca7f73e16df81012a5591142",
+  "certificate_subject": "CN=Coding-BR gpio_keys_nubia trial",
+  "unsigned_build_sha256": "12c387dc370bad046a8f2974cd941834b6dfe3de3f701dc916d1e38ce7ddc230",
+  "import_crc_matches": 64,
+  "kcfi_matches": 21,
+  "simulated_cases": {
+    "emulation": 2128,
+    "probe": 2112,
+    "pm": 18432,
+    "store": 16384,
+    "work": 15552,
+    "platform": 1600,
+    "sysfs_show": 384
+  },
+  "strip_runtime_preserved": true,
+  "cms_verified": true,
+  "device_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Local test certificate; kernel acceptance unverified",
+    "Normalized runtime differs from stock",
+    "Physical buttons, wakeup, concurrent IRQs and platform callbacks untested",
+    "Vermagic release prefix differs from stock"
+  ],
+  "candidate_build_id": "7977eb6b83342f251b8d207ac83b490a31922a30",
+  "device_result": "validation/gpio-keys-nubia-device-result.json"
+}

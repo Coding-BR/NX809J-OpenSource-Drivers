@@ -1,0 +1,49 @@
+{
+  "collected_at_utc": "2026-12-30T01:05:49+00:00",
+  "device": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot_completed": true,
+    "pm_debug_loaded": "Live",
+    "pm_debug_sha256": "2620130a995694eeeeab1cb91fe21e7f9c5c54ed38941346bcf6ee04676232a6"
+  },
+  "recommended_next_for_preparation": "pm_debug",
+  "stock_path": ".build/zte-misc-protected-image/tree/lib/modules/pm_debug.ko",
+  "stock_sha256": "2620130a995694eeeeab1cb91fe21e7f9c5c54ed38941346bcf6ee04676232a6",
+  "candidate_path": ".build/review-pm-debug/module/pm_debug.ko",
+  "candidate_sha256": "67dc097be1a0c79702ca29fe669a2776f283577e444e15b2256b535d72546fb5",
+  "prior_report_sha256": "6d2a71fb3fa6423bee433e5972c9618413503690a7e45c4143a493c33c808252",
+  "matches_prior_report": false,
+  "checks": {
+    "imports": {
+      "stock_count": 28,
+      "candidate_count": 28,
+      "matching": 28,
+      "candidate_only": []
+    },
+    "exports": {
+      "stock_count": 2,
+      "candidate_count": 2,
+      "matching": 2,
+      "candidate_only": []
+    }
+  },
+  "candidate_metadata": {
+    "name": "pm_debug",
+    "vermagic": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64",
+    "depends": "smem",
+    "signer": ""
+  },
+  "stock_metadata": {
+    "name": "pm_debug",
+    "vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+    "depends": "smem"
+  },
+  "source_copies_match": true,
+  "limitations": [
+    "Diagnostic CRC table; SMEM provider ownership and kernel acceptance remain unverified.",
+    "Existing binary differs from the prior report hash.",
+    "No verified signed installation package or physical validation for this candidate."
+  ],
+  "device_writes": false
+}

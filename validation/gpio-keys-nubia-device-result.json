@@ -1,0 +1,48 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_EVENTS",
+  "collected_at_utc": "2026-12-30T01:51:05.390351+00:00",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "state": "live",
+    "binding": "../../../../devices/platform/soc/soc:gpio_keys_nubia",
+    "module": "98addd717497b3be0c0a9f412382a91b9799353241a0edcfe1d46135020617e5",
+    "vendor": "b1c0e69df8cc092094f67168ac21c34e1f38f9598ef3047f117d49940370b30a",
+    "vbmeta": "84e4ceca9f76693c584d1489edbf05cca4d441137e656dc41ae5c96fef70a56e",
+    "gamekey_status": "0",
+    "input_name": "gpio-keys_nubia"
+  },
+  "checks": {
+    "model": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "live": true,
+    "binding": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": true
+  },
+  "build_id_note_hex": "040000001400000003000000474e55007977eb6b83342f251b8d207ac83b490a31922a30",
+  "physical_events_verified": true,
+  "wakeup_verified": false,
+  "user_confirmed_gamespace_switch": true,
+  "physical_event_evidence": {
+    "device": "/dev/input/event3",
+    "input_name": "gpio-keys_nubia",
+    "event": "EV_SW/SW_PEN_INSERTED",
+    "values": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "syn_reports": 5,
+    "note": "User confirmed the Game Space switch works. Only this switch was observed."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "28e40855dff54fe21629fcf415b9abc0ae0d6df54f204fec08c2d3b4ab285dd9",
+  "candidate_signed_sha256": "caf5e6276889678375ba40175536fbf85bc74ca6ddc37f41898385445a951627",
+  "candidate_payload_sha256": "dceaba4aaf7e7d4e0342be47ec3c921540993100624844a007cf3fca13b67c83",
+  "candidate_unstripped_sha256": "1efa28814ab55315dea05d32d155a0d3ab1534177efb30ebea29e837b946e3a6",
+  "certificate_pem_sha256": "69a552fe0cdc2a00e04587fe7396720eea252771bcc6674dfbcdef92063059be",
+  "certificate_subject": "CN=Coding-BR snd_usb_audio_qmi trial",
+  "candidate_build_id": "b09a3744eb2f254426d13ea759a8bc5c8a9167fe",
+  "compiler": "Android Clang r536225 build 12833971",
+  "reproducible_builds": 2,
+  "stock_imports": 67,
+  "candidate_imports": 64,
+  "matching_shared_import_crcs": 64,
+  "stock_only_imports": [
+    "_printk",
+    "ipc_log_string",
+    "ktime_get"
+  ],
+  "matching_callback_kcfi": 7,
+  "emulated_helper_cases": 12759,
+  "platform_cases": 20,
+  "request_cases": 62,
+  "usb_descriptor_cases": 19,
+  "resource_cases": 26,
+  "resource_exact_cases": 23,
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "device_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Normalized runtime differs from stock; raw function bytes are not equivalent.",
+    "Logging and timing imports are absent; IPC provider ownership is inferred.",
+    "Local vermagic differs from stock. USB, DSP, IOMMU, QMI transport and concurrency remain untested.",
+    "Three resource cleanup differences are intentional; the decoded request allocation is 48 bytes versus 46 in stock."
+  ],
+  "matching_raw_function_symbols": 3
+}

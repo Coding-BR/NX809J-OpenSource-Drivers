@@ -1,0 +1,30 @@
+{
+  "status": "LOCAL_PREFLIGHT_PASS",
+  "candidate_signed_sha256": "98addd717497b3be0c0a9f412382a91b9799353241a0edcfe1d46135020617e5",
+  "certificate_pem_sha256": "3916fc69f19c236c95c9e0b9ae25f7a17d26a1caca7f73e16df81012a5591142",
+  "test": {
+    "vendor_dlkm.img": "b1c0e69df8cc092094f67168ac21c34e1f38f9598ef3047f117d49940370b30a",
+    "vbmeta.img": "84e4ceca9f76693c584d1489edbf05cca4d441137e656dc41ae5c96fef70a56e"
+  },
+  "recovery": {
+    "vendor_dlkm.img": "709bd7a714369272a7b5162cc42ed96b6f0e5ea7c15c9ae5517424d5835289f0",
+    "vbmeta.img": "56e431b431de4fc1ef3fdf8914b46a79be1e1d3a0504df6628816c4992abbef8"
+  },
+  "checks": {
+    "verified_module_cms": true,
+    "only_target_file_content_changed": true,
+    "erofs_metadata_paths": 319,
+    "unchanged_avb_descriptors": 23,
+    "hashtree_verified": true,
+    "vbmeta_same_key_and_rollback": true,
+    "recovery_matches_read_only_device_hashes": true
+  },
+  "device_writes": false,
+  "boot_tested": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Prepared images have not been written or booted.",
+    "Physical key and wake behavior unverified.",
+    "Local signing certificate is not a manufacturer trust anchor."
+  ]
+}

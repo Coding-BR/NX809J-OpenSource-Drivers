@@ -1,0 +1,27 @@
+{
+  "status": "PARTIAL_OFFLINE",
+  "candidate_sha256": "ddbc07cfe2989a59b26a00902fe46c4fa5391322f1bb30299bf0c5f5e777afa9",
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "identical_clean_builds": 2,
+  "stock_import_crc_matches": 41,
+  "additional_imports": [
+    "destroy_workqueue",
+    "synchronize_rcu",
+    "synchronize_srcu",
+    "sysfs_emit",
+    "sysfs_remove_group",
+    "tracepoint_srcu"
+  ],
+  "shared_kcfi_matches": 12,
+  "stock_tag_count": 19,
+  "candidate_tag_count": 15,
+  "emulated_cases": 906,
+  "candidate_lifecycle_cases": 12,
+  "normalized_runtime_match": false,
+  "device_writes": false,
+  "limitations": [
+    "Only shared named KCFI prefixes were compared.",
+    "Real hook delivery, suspend/resume, MMIO and concurrency remain unverified.",
+    "Six additional imports are required."
+  ]
+}

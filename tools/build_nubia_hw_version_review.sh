@@ -10,7 +10,7 @@ echo "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c  $STOCK" 
 mkdir -p "$OUT/module"
 OUT=$(cd "$OUT" && pwd)
 M="$OUT/module"
-cp "$ROOT/drivers/nubia_hw_version/"{Makefile,nubia_hw_version.c} "$M/"
+cp "$ROOT/drivers/nubia_hw_version/"{Makefile,nubia_hw_version.c,nubia_hw_version_abi.h} "$M/"
 "$TEST_PYTHON" "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" \
   --output "$OUT/providers.symvers" --exclude "$STOCK"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
@@ -48,4 +48,17 @@ set -e
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$C" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$C" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_nubia_hw_version_emulation.py" --stock "$STOCK" --candidate "$C" > "$OUT/emulation.json"
+"$TEST_PYTHON" - "$OUT" <<'PY_CHECK'
+import json
+from pathlib import Path
+import sys
+out = Path(sys.argv[1])
+def read(name):
+    return json.loads((out / (name + ".json")).read_text())
+for kind in ("imports", "exports"):
+    row = read("versions")[kind]
+    assert not row["stock_only"] and not row["candidate_only"] and not row["crc_differences"], kind
+assert read("kcfi")["match"]
+assert read("emulation")["differing_cases"] == 0
+PY_CHECK
 echo "Offline reports in $OUT. Candidate remains unapproved for loading."

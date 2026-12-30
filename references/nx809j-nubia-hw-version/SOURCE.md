@@ -29,3 +29,11 @@ A documentação [oficial de gendwarfksyms](https://docs.kernel.org/kbuild/gendw
 | `/tmp/nx809j-full-build.4aQEXq/kernel/scripts/gendwarfksyms/dwarf.c` | Árvore local 6.12.23 / Local 6.12.23 tree | GPL-2.0 (SPDX) | `95f83ff9b2bcc0845f00705c472f4ab1ceb454e1e9b3d8c2b6d35002af42139b` |
 
 Esses arquivos foram consultados e não incorporados. / These files were reviewed and were not incorporated.
+
+## Modelo ABI RF · revisão posterior / Later RF ABI model
+
+Os identificadores dos membros e parâmetros foram consultados no artefato local histórico `.build/nubia-nubia_hw_version-retry/nubia_hw_version.h`, SHA-256 `157e59b2db4b482629c05dc54fe18ff10dc40360612762cafcec4740cef8ebb1`. A origem externa desse artefato não foi confirmada. A implementação funcional continua derivada da análise do ELF NX809J. O cabeçalho local foi criado para representar o tipo inferido. / The historical artifact's upstream origin is unconfirmed. Only its type declaration informed this model.
+
+O comportamento do gerador foi conferido em `scripts/gendwarfksyms/dwarf.c` da árvore local, SHA-256 `95f83ff9b2bcc0845f00705c472f4ab1ceb454e1e9b3d8c2b6d35002af42139b`, e na [documentação oficial Linux](https://docs.kernel.org/kbuild/gendwarfksyms.html). O código local gera o CRC RF original com o tipo em cabeçalho e a assinatura inferida. / The local generator produced the original RF CRC with the inferred header and signature.
+
+[Diagnóstico](../../validation/nubia-hw-version-rf-abi-diagnosis.json) · [Cabeçalho](../../drivers/nubia_hw_version/nubia_hw_version_abi.h)

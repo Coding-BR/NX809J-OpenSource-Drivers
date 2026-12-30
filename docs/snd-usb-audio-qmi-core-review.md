@@ -35,3 +35,13 @@ Execute [build_snd_usb_audio_qmi_core_review.sh](../tools/build_snd_usb_audio_qm
 ## Atualização contínua / Ongoing updates
 
 Ao encontrar uma nova fonte, registre o endereço, revisão, licença, hash e caminho local. Indique se foi usada ou apenas consultada. Atualize o relatório, o README e o registro de validação quando houver novos resultados. / Record source URL, revision, license, hash and local path, and distinguish used and reviewed sources. Update the report, README and validation log with new results.
+
+
+## 2026-12-30 · Compilação reproduzível e ensaio preparado / Reproducible build and prepared trial
+
+A revisão acima descreve a etapa offline anterior. Duas novas compilações idênticas usaram Android Clang r536225 build 12833971. O módulo foi assinado localmente e as imagens passaram na pré-verificação. O aparelho foi consultado somente para leitura e continua com o módulo original. O runtime e o `vermagic` diferem. Consulte o [ensaio preparado](snd-usb-audio-qmi-device-trial.md), os [resultados reproduzíveis](../validation/snd-usb-audio-qmi-repro-versions.json) e a [pré-verificação](../validation/snd-usb-audio-qmi-image-preflight.json).
+
+The review above describes the earlier offline stage. Two new identical builds used Android Clang r536225 build 12833971. The module was signed locally and the images passed preflight. The phone was read only and still runs the original module. Runtime and vermagic differ. See the [prepared trial](snd-usb-audio-qmi-device-trial.md), [reproducible results](../validation/snd-usb-audio-qmi-repro-versions.json) and [preflight](../validation/snd-usb-audio-qmi-image-preflight.json).
+
+
+O [ensaio autorizado](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade e vínculo no NX809J. O áudio USB real permanece sem validação. / The authorized trial confirmed boot, identity and binding. Real USB audio remains unverified.

@@ -69,7 +69,7 @@ def collect(adb):
                           capture_output=True).stdout
     led_id = note[16:].hex() if note[:16].hex() == "040000001400000003000000474e5500" else ""
     trial_ids = {}
-    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm", "panel_event_notifier", "q6_dlkm", "snd_event_dlkm", "sdca_registers_dlkm", "cnss_nl", "qcom_pd_mapper", "sync_fence", "governor_gpubw_mon", "cnss_prealloc", "qmi_helpers", "rmnet_sch", "rmnet_perf_tether", "cnss_utils", "rmnet_offload", "rmnet_perf", "rmnet_wlan", "rmnet_mem", "cnss_plat_ipc_qmi_svc", "qrtr-mhi", "mhi_dev_uci", "qbt_handler", "msm_ext_display", "leds-qcom-lpg", "qcom_dynamic_ramoops", "qti_userspace_cdev", "llcc_heuristics", "tmecom-intf_dlkm", "adsp_loader_dlkm", "audio_prm_dlkm", "audpkt_ion_dlkm", "cdsprm", "lpass_bt_swr_dlkm", "lpass_cdc_rx_macro_dlkm", "spf_core_dlkm", "swr_ctrl_dlkm", "wcd9378_slave_dlkm", "wcd938x_slave_dlkm", "wcd939x_slave_dlkm", "audio_pkt_dlkm", "cpu_hotplug", "ddr_cdev", "leds-qpnp-vibrator-ldo", "mbhc_dlkm", "nvmem_qfprom", "pcie-pdc", "phy-qcom-emu", "qcom-amoled-regulator", "qcom-i2c-pmic", "qcom-pon", "qcom-rng", "qcom_edac", "qcom_fdcvs", "qcom_glink_spss", "qcom_smd", "qcom_voltage_adj", "qti-fixed-regulator", "qti-glink-adc", "qti-ocp-notifier", "qti_devfreq_cdev", "qti_dynamic_hw_trip", "qti_thermal_vendor_hooks", "rdbg", "redriver", "repeater", "gpr_dlkm", "hdmi_dlkm", "hwmon", "lpass_cdc_dlkm", "lpass_cdc_tx_macro_dlkm", "lpass_cdc_va_macro_dlkm", "lpass_cdc_wsa2_macro_dlkm", "lpass_cdc_wsa_macro_dlkm", "mem-offline", "mhi_dev_satellite", "microdump_collector", "msm-mmrm", "msm_sharedmem", "phy-qcom-eusb2-repeater", "pinctrl-spmi-mpp", "pinctrl_lpi_dlkm", "q6_notifier_dlkm", "qcrypto-msm_dlkm", "qmp_dlkm", "qrng_dlkm", "qti_cpufreq_cdev", "qti_qmi_cdev", "qti_qmi_sensor_v2", "rmnet_aps", "rmnet_shs", "simple_amp_dlkm", "smem-mailbox", "swr_dlkm", "swr_dmic_dlkm", "swr_haptics_dlkm", "wcd9378_dlkm", "wcd938x_dlkm", "wcd939x_dlkm", "wcd9xxx_dlkm", "wsa883x_dlkm", "wsa884x_dlkm", "bcl_soc", "coresight-csr", "coresight-dummy", "coresight-funnel", "coresight-qmi", "coresight-remote-etm", "coresight-replicator", "coresight-stm", "coresight-tgu", "coresight-tpda", "coresight-trace-noc", "cpu_mpam", "gh_ctrl", "hung_task_enh", "leds-qcom-flash", "lt9611uxc", "mem-hooks", "mpam_msc", "nb7vpq904m", "phy-generic", "pinctrl-spmi-gpio", "platform_mpam", "qcom-spmi-temp-alarm", "qcom-vadc-common", "qcom_cpuss_sleep_stats_v4", "qcom_ramdump", "slc_mpam", "spmi-pmic-arb-debug", "thermal_config", "adsp_sleepmon", "coresight-tmc-sec", "coresight-uetm", "dcc_v2", "eud", "f_fs_ipc_log", "gh_irq_lend", "gh_rm_booster", "glink_pkt", "memlat", "mpam_msc_slc", "msm_performance", "qcom_glink_smem", "qcom_va_minidump", "qsee_ipc_irq_bridge", "smp2p", "spi-msm-geni", "thermal_pause", "qcom_pil_info", "wlan_firmware_service", "coresight-cti", "gunyah_trace", "lmh_stats", "pdr_interface", "phy-msm-ssusb-qmp", "phy-qcom-m31-eusb2", "phy-qcom-qmp-combo", "pmic-glink-debug", "qce50_dlkm", "qcom_cache_allocation", "qcom_sysmon", "qptf", "qti_amoled_ecm", "qti_battery_debug", "rmnet_core", "slimbus", "usb_f_ccid", "usb_f_cdev", "zsmalloc", "btfmcodec", "bt_fm_swr", "btfm_slim_codec", "aw882xx_dlkm", "ipclite", "msm_hfi_core", "spss_utils", "smp2p_sleepstate", "msm_hw_fence", "bam_dma", "bcl_pmic5", "btpower", "bwmon", "charger-ulog-glink", "coresight-tpdm", "cpucp_log", "cpuss_telemetry", "gh_tlmm_vm_mem_access", "glink_probe", "governor_msm_adreno_tz", "hvc_gunyah", "mpam", "msm_geni_serial", "msm_memshare", "msm_sysstats", "qcedev-mod_dlkm", "qcom-spmi-adc5-gen3", "qcom_glink", "qcom_lpm", "qcom_lpm_monitor", "qcom_spss", "qrtr-gunyah", "qti_btl", "qti_power_telemetry", "qti_ptd_share", "slc_perfmon", "smmu_proxy_dlkm", "sys_pm_vx", "sysmon_subsystem_stats", "tz_log_dlkm", "ucsi_qti_glink", "usb_f_gsi", "usb_f_qdss", "wcd_core_dlkm", "dmesg_dumper", "gh_panic_notifier", "phy-msm-m31-eusb2", "qcom_stats", "rproc_qcom_common", "qcom_q6v5_pas", "altmode-glink", "debugcc-alor", "ipanetm", "qcom_sdei", "qrtr-smd", "spcom", "rmnet_ctl", "coresight-tmc", "cnss2", "qca_cld3_peach_v2"):
+    for name in ("boot_stats", "zte_power_supply", "msm_show_epoch", "stm_console", "stm_ftrace", "stm_heartbeat", "stm_p_ost", "reboot_mode", "ledtrig_pattern", "heap_mem_ext_v01", "qcom_pmic_ecid", "stub_dlkm", "qcom_pdr_msg", "governor_msm_adreno_ro", "smartpa_stat_dlkm", "q6_pdr_dlkm", "panel_event_notifier", "q6_dlkm", "snd_event_dlkm", "sdca_registers_dlkm", "cnss_nl", "qcom_pd_mapper", "sync_fence", "governor_gpubw_mon", "cnss_prealloc", "qmi_helpers", "rmnet_sch", "rmnet_perf_tether", "cnss_utils", "rmnet_offload", "rmnet_perf", "rmnet_wlan", "rmnet_mem", "cnss_plat_ipc_qmi_svc", "qrtr-mhi", "mhi_dev_uci", "qbt_handler", "msm_ext_display", "leds-qcom-lpg", "qcom_dynamic_ramoops", "qti_userspace_cdev", "llcc_heuristics", "tmecom-intf_dlkm", "adsp_loader_dlkm", "audio_prm_dlkm", "audpkt_ion_dlkm", "cdsprm", "lpass_bt_swr_dlkm", "lpass_cdc_rx_macro_dlkm", "spf_core_dlkm", "swr_ctrl_dlkm", "wcd9378_slave_dlkm", "wcd938x_slave_dlkm", "wcd939x_slave_dlkm", "audio_pkt_dlkm", "cpu_hotplug", "ddr_cdev", "leds-qpnp-vibrator-ldo", "mbhc_dlkm", "nvmem_qfprom", "pcie-pdc", "phy-qcom-emu", "qcom-amoled-regulator", "qcom-i2c-pmic", "qcom-pon", "qcom-rng", "qcom_edac", "qcom_fdcvs", "qcom_glink_spss", "qcom_smd", "qcom_voltage_adj", "qti-fixed-regulator", "qti-glink-adc", "qti-ocp-notifier", "qti_devfreq_cdev", "qti_dynamic_hw_trip", "qti_thermal_vendor_hooks", "rdbg", "redriver", "repeater", "gpr_dlkm", "hdmi_dlkm", "hwmon", "lpass_cdc_dlkm", "lpass_cdc_tx_macro_dlkm", "lpass_cdc_va_macro_dlkm", "lpass_cdc_wsa2_macro_dlkm", "lpass_cdc_wsa_macro_dlkm", "mem-offline", "mhi_dev_satellite", "microdump_collector", "msm-mmrm", "msm_sharedmem", "phy-qcom-eusb2-repeater", "pinctrl-spmi-mpp", "pinctrl_lpi_dlkm", "q6_notifier_dlkm", "qcrypto-msm_dlkm", "qmp_dlkm", "qrng_dlkm", "qti_cpufreq_cdev", "qti_qmi_cdev", "qti_qmi_sensor_v2", "rmnet_aps", "rmnet_shs", "simple_amp_dlkm", "smem-mailbox", "swr_dlkm", "swr_dmic_dlkm", "swr_haptics_dlkm", "wcd9378_dlkm", "wcd938x_dlkm", "wcd939x_dlkm", "wcd9xxx_dlkm", "wsa883x_dlkm", "wsa884x_dlkm", "bcl_soc", "coresight-csr", "coresight-dummy", "coresight-funnel", "coresight-qmi", "coresight-remote-etm", "coresight-replicator", "coresight-stm", "coresight-tgu", "coresight-tpda", "coresight-trace-noc", "cpu_mpam", "gh_ctrl", "hung_task_enh", "leds-qcom-flash", "lt9611uxc", "mem-hooks", "mpam_msc", "nb7vpq904m", "phy-generic", "pinctrl-spmi-gpio", "platform_mpam", "qcom-spmi-temp-alarm", "qcom-vadc-common", "qcom_cpuss_sleep_stats_v4", "qcom_ramdump", "slc_mpam", "spmi-pmic-arb-debug", "thermal_config", "adsp_sleepmon", "coresight-tmc-sec", "coresight-uetm", "dcc_v2", "eud", "f_fs_ipc_log", "gh_irq_lend", "gh_rm_booster", "glink_pkt", "memlat", "mpam_msc_slc", "msm_performance", "qcom_glink_smem", "qcom_va_minidump", "qsee_ipc_irq_bridge", "smp2p", "spi-msm-geni", "thermal_pause", "qcom_pil_info", "wlan_firmware_service", "coresight-cti", "gunyah_trace", "lmh_stats", "pdr_interface", "phy-msm-ssusb-qmp", "phy-qcom-m31-eusb2", "phy-qcom-qmp-combo", "pmic-glink-debug", "qce50_dlkm", "qcom_cache_allocation", "qcom_sysmon", "qptf", "qti_amoled_ecm", "qti_battery_debug", "rmnet_core", "slimbus", "usb_f_ccid", "usb_f_cdev", "zsmalloc", "btfmcodec", "bt_fm_swr", "btfm_slim_codec", "aw882xx_dlkm", "ipclite", "msm_hfi_core", "spss_utils", "smp2p_sleepstate", "msm_hw_fence", "bam_dma", "bcl_pmic5", "btpower", "bwmon", "charger-ulog-glink", "coresight-tpdm", "cpucp_log", "cpuss_telemetry", "gh_tlmm_vm_mem_access", "glink_probe", "governor_msm_adreno_tz", "hvc_gunyah", "mpam", "msm_geni_serial", "msm_memshare", "msm_sysstats", "qcedev-mod_dlkm", "qcom-spmi-adc5-gen3", "qcom_glink", "qcom_lpm", "qcom_lpm_monitor", "qcom_spss", "qrtr-gunyah", "qti_btl", "qti_power_telemetry", "qti_ptd_share", "slc_perfmon", "smmu_proxy_dlkm", "sys_pm_vx", "sysmon_subsystem_stats", "tz_log_dlkm", "ucsi_qti_glink", "usb_f_gsi", "usb_f_qdss", "wcd_core_dlkm", "dmesg_dumper", "gh_panic_notifier", "phy-msm-m31-eusb2", "qcom_stats", "rproc_qcom_common", "qcom_q6v5_pas", "altmode-glink", "debugcc-alor", "ipanetm", "qcom_sdei", "qrtr-smd", "spcom", "rmnet_ctl", "coresight-tmc", "cnss2", "qca_cld3_peach_v2", "pm_debug", "gpio_keys_nubia", "qpace_drv", "nubia_hw_version", "msm_show_resume_irq", "snd_usb_audio_qmi"):
         note = subprocess.run([adb, "exec-out", "cat",
                                f"/sys/module/{norm(name)}/notes/.note.gnu.build-id"],
                               capture_output=True).stdout
@@ -1332,6 +1332,42 @@ def render(data):
         json.loads((ROOT / "validation/qcacld3-chain-v10-build.json").read_text())["candidate_build_id"],
         "candidate_signed_sha256",
     )
+    trials["pm_debug"] = (
+        json.loads((ROOT / "validation/pm-debug-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/pm-debug-device-result.json").read_text()),
+        json.loads((ROOT / "validation/pm-debug-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
+    trials["gpio_keys_nubia"] = (
+        json.loads((ROOT / "validation/gpio-keys-nubia-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/gpio-keys-nubia-device-result.json").read_text()),
+        json.loads((ROOT / "validation/gpio-keys-nubia-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
+    trials["qpace_drv"] = (
+        json.loads((ROOT / "validation/qpace-drv-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/qpace-drv-device-result.json").read_text()),
+        json.loads((ROOT / "validation/qpace-drv-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
+    trials["nubia_hw_version"] = (
+        json.loads((ROOT / "validation/nubia-hw-version-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/nubia-hw-version-device-result.json").read_text()),
+        json.loads((ROOT / "validation/nubia-hw-version-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
+    trials["snd-usb-audio-qmi"] = (
+        json.loads((ROOT / "validation/snd-usb-audio-qmi-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/snd-usb-audio-qmi-device-result.json").read_text()),
+        json.loads((ROOT / "validation/snd-usb-audio-qmi-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
+    trials["msm_show_resume_irq"] = (
+        json.loads((ROOT / "validation/msm-show-resume-signed-trial.json").read_text()),
+        json.loads((ROOT / "validation/msm-show-resume-device-result.json").read_text()),
+        json.loads((ROOT / "validation/msm-show-resume-signed-trial.json").read_text())["candidate_build_id"],
+        "candidate_signed_sha256",
+    )
     loaded = data["loaded_modules"]
     hashes = data["vendor_module_sha256"]
     statuses = Counter()
@@ -1373,7 +1409,7 @@ def render(data):
         trial_match = False
         if name in trials:
             audit, result, build_id, hash_key = trials[name]
-            trial_match = (result["status"] in ("PASS", "PASS_BOOT_AND_IDENTITY", "PASS_BOOT_IDENTITY_AND_REGISTRATION", "PASS_BOOT_IDENTITY_AND_ATTRIBUTES")
+            trial_match = (result["status"] in ("PASS", "PASS_BOOT_IDENTITY", "PASS_BOOT_IDENTITY_AND_EVENTS", "PASS_BOOT_AND_IDENTITY", "PASS_BOOT_IDENTITY_AND_REGISTRATION", "PASS_BOOT_IDENTITY_AND_ATTRIBUTES")
                            and hashes[file] == audit[hash_key]
                            and data.get("trial_build_ids", {}).get(norm(name)) == build_id
                            and audit.get("cms_verified", audit.get("cms_verified_locally", False)))
@@ -1416,6 +1452,24 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "snd-usb-audio-qmi":
+            link = "[snd-usb-audio-qmi](../drivers/snd-usb-audio-qmi-core/)"
+            candidate = "[Boot, identidade e vínculo / Boot, identity and binding](../docs/snd-usb-audio-qmi-device-trial.md)"
+        if name == "msm_show_resume_irq":
+            link = "[msm_show_resume_irq](../drivers/msm_show_resume_irq/)"
+            candidate = "[Boot, identidade e registro / Boot, identity and registration](../docs/msm-show-resume-device-trial.md)"
+        if name == "nubia_hw_version":
+            link = "[nubia_hw_version](../drivers/nubia_hw_version/)"
+            candidate = "[Boot, identidade e atributos / Boot, identity and attributes](../docs/nubia-hw-version-device-trial.md)"
+        if name == "qpace_drv":
+            link = "[qpace_drv](../drivers/qpace-drv/)"
+            candidate = "[Boot, identidade e vínculo / Boot, identity and binding](../docs/qpace-drv-device-trial.md)"
+        if name == "gpio_keys_nubia":
+            link = "[gpio_keys_nubia](../drivers/gpio_keys_nubia/)"
+            candidate = "[Boot, identidade e chave Game Space / Boot, identity and Game Space switch](../docs/gpio-keys-nubia-device-trial.md)"
+        if name == "pm_debug":
+            link = "[pm_debug](../drivers/pm_debug/)"
+            candidate = "[Boot, identidade e leitura / Boot, identity and reads](../docs/pm-debug-device-trial.md)"
         if name == "qca_cld3_peach_v2":
             link = "[qca_cld3_peach_v2](../docs/qcacld3-chain-mask-v10.md)"
             candidate = "[Boot, identidade e Wi-Fi / Boot, identity and Wi-Fi](../docs/qcacld3-chain-mask-v10.md)"

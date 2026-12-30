@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T02:43:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 253 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 259 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 49 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 43 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -139,7 +139,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android
 | [governor_gpubw_mon](../drivers/governor_gpubw_mon/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-gpubw-mon-device-trial.md) |
 | [governor_msm_adreno_ro](../drivers/governor_msm_adreno_ro/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/governor-msm-adreno-ro-device-trial.md) |
 | [governor_msm_adreno_tz](../docs/governor-msm-adreno-tz-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-msm-adreno-tz-device-trial.md) |
-| `gpio_keys_nubia` | 🔵 Original · ativo / live | — |
+| [gpio_keys_nubia](../drivers/gpio_keys_nubia/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e chave Game Space / Boot, identity and Game Space switch](../docs/gpio-keys-nubia-device-trial.md) |
 | [gpr_dlkm](../docs/gpr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gpr_dlkm-device-trial.md) |
 | `gsim` | 🔵 Original · ativo / live | — |
 | [gunyah_trace](../docs/gunyah-trace-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gunyah-trace-device-trial.md) |
@@ -195,11 +195,11 @@ Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android
 | [msm_performance](../docs/msm-performance-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-performance-device-trial.md) |
 | [msm_sharedmem](../docs/msm-sharedmem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm_sharedmem-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
-| `msm_show_resume_irq` | 🔵 Original · ativo / live | — |
+| [msm_show_resume_irq](../drivers/msm_show_resume_irq/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e registro / Boot, identity and registration](../docs/msm-show-resume-device-trial.md) |
 | [msm_sysstats](../docs/msm-sysstats-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-sysstats-device-trial.md) |
 | `msm_video` | 🔵 Original · ativo / live | — |
 | [nb7vpq904m](../docs/nb7vpq904m-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/nb7vpq904m-device-trial.md) |
-| `nubia_hw_version` | 🔵 Original · ativo / live | — |
+| [nubia_hw_version](../drivers/nubia_hw_version/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e atributos / Boot, identity and attributes](../docs/nubia-hw-version-device-trial.md) |
 | [nvmem_qfprom](../docs/nvmem-qfprom-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/nvmem_qfprom-device-trial.md) |
 | [panel_event_notifier](../drivers/panel_event_notifier/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/panel-event-notifier-device-trial.md) |
 | `pci-msm-drv` | 🔵 Original · ativo / live | — |
@@ -217,7 +217,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android
 | [pinctrl_lpi_dlkm](../docs/pinctrl-lpi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl_lpi_dlkm-device-trial.md) |
 | [platform_mpam](../docs/platform-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/platform-mpam-device-trial.md) |
 | `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
-| `pm_debug` | 🔵 Original · ativo / live | — |
+| [pm_debug](../drivers/pm_debug/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e leitura / Boot, identity and reads](../docs/pm-debug-device-trial.md) |
 | [pmic-glink-debug](../docs/pmic-glink-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pmic-glink-debug-device-trial.md) |
 | [q6_dlkm](../drivers/q6_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6-dlkm-device-trial.md) |
 | [q6_notifier_dlkm](../docs/q6-notifier-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6_notifier_dlkm-device-trial.md) |
@@ -260,7 +260,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android
 | [qcrypto-msm_dlkm](../docs/qcrypto-msm-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcrypto-msm-dlkm-device-trial.md) |
 | [qmi_helpers](../drivers/qmi-helpers/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmi-helpers-device-trial.md) |
 | [qmp_dlkm](../docs/qmp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qmp_dlkm-device-trial.md) |
-| `qpace_drv` | 🔵 Original · ativo / live | — |
+| [qpace_drv](../drivers/qpace-drv/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/qpace-drv-device-trial.md) |
 | [qptf](../docs/qptf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qptf-device-trial.md) |
 | [qrng_dlkm](../docs/qrng-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrng-dlkm-device-trial.md) |
 | [qrtr-gunyah](../docs/qrtr-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qrtr-gunyah-device-trial.md) |
@@ -313,7 +313,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android
 | [smmu_proxy_dlkm](../docs/smmu-proxy-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smmu-proxy-dlkm-device-trial.md) |
 | [smp2p](../docs/smp2p-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-device-trial.md) |
 | [smp2p_sleepstate](../docs/smp2p-sleepstate-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-sleepstate-device-trial.md) |
-| `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
+| [snd-usb-audio-qmi](../drivers/snd-usb-audio-qmi-core/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/snd-usb-audio-qmi-device-trial.md) |
 | [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
 | `soc_fan` | 🔵 Original · ativo / live | — |
 | [spcom](../docs/spcom-qualcomm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spcom-qualcomm-device-trial.md) |

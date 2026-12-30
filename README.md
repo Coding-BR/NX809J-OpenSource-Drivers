@@ -4,6 +4,14 @@
 
 [English](#english) · [Português](#portugues)
 
+## Integração do kernel / Kernel integration
+
+Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.
+
+Drivers and evidence are organized per module. A complete kernel configuration and build integrating all candidates remains pending. See the [kernel configuration audit](docs/kernel-config-audit-2026-12-30.md) for the Wi-Fi build differences.
+
+**pm_debug · ativo em teste / live in trial.** [Boot, identidade e leitura dos parâmetros passaram](docs/pm-debug-device-trial.md). A validação funcional completa permanece pendente. / Full functional validation remains pending.
+
 ## Painel do projeto
 
 **Lote offline / Offline batch.** [20 candidatas com comparação normalizada e CRCs gerados de fonte](docs/source-abi-existing-candidate-batch.md). Sem instalação ou teste físico / No installation or physical test.
@@ -106,7 +114,7 @@
 
 **cnss2 · comparação offline aprovada / offline comparison passed.** [511/511 funções normalizadas e 450/450 CRCs](docs/cnss2-review.md) coincidem. Duas compilações limpas coincidiram. O aparelho foi sondado apenas para leitura. A candidata não foi assinada nem instalada, e o Wi-Fi real permanece sem teste. / The candidate is unsigned and was not installed. Physical Wi-Fi remains untested.
 
-**pm_debug candidato offline / offline candidate.** [37/37 símbolos implementados](docs/pm-debug-review.md), 28/28 CRCs de importação, 2/2 de exportação e 18.382 cenários emulados. A integração e o hardware permanecem sem teste. / Kernel integration and hardware remain untested.
+**pm_debug · ensaio no aparelho / device trial.** [Boot e identidade confirmados](docs/pm-debug-device-trial.md). Os 18.382 cenários simulados passaram. Suspensão, eventos de rede e concorrência permanecem sem teste. / Suspend, network events and concurrency remain untested.
 
 **fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
 
@@ -116,9 +124,9 @@
 
 **wcd_usbss_i2c parcial / partial.** [32/42 funções iguais em bytes brutos](docs/wcd-usbss-i2c-review.md), 69/69 CRCs de importação e 12/12 de exportação. Passaram 16.320 casos simulados. Integração completa e hardware permanecem pendentes. / Full integration and hardware remain unverified.
 
-**qpace_drv candidato offline / offline candidate.** [22/22 funções nomeadas](docs/qpace-drv-review.md), 20/22 idênticas em bytes brutos, 44/44 CRCs de importação e 10/10 de exportação. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+**qpace_drv · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo de plataforma confirmados](docs/qpace-drv-device-trial.md). O uso real do acelerador permanece sem comprovação. / Hardware data-path use remains unverified.
 
-**snd-usb-audio-qmi candidato offline / offline candidate.** [22/22 funções nomeadas](docs/snd-usb-audio-qmi-core-review.md), 64/64 CRCs compartilhados e 7/7 etiquetas KCFI conferem. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+**snd-usb-audio-qmi · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo conferidos](docs/snd-usb-audio-qmi-device-trial.md). O áudio USB real permanece sem teste. / Real USB audio remains unverified.
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
@@ -128,9 +136,9 @@
 
 **zte_reboot_ext parcial.** [8/14 funções](docs/zte-reboot-ext-partial.md) coincidem em bytes e 4.453 cenários simulados passaram. A equivalência integral permanece pendente. / Partial, with full equivalence pending.
 
-**gpio_keys_nubia parcial.** [4.240 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs de importação. Hardware e equivalência integral permanecem sem validação. Nada foi instalado. / Partial, with hardware and full equivalence unverified.
+**gpio_keys_nubia · ativo em ensaio / live in trial.** [56.592 cenários simulados](docs/gpio-keys-nubia-review.md) coincidiram nos campos observados, com 64/64 CRCs e 21/21 etiquetas KCFI. [Boot, identidade e chave Game Space validados](docs/gpio-keys-nubia-device-trial.md). Despertar e equivalência integral permanecem sem validação. / Boot, identity and Game Space switch verified; wakeup and full equivalence remain unverified.
 
-**nubia_hw_version parcial / partial.** [19/19 etiquetas KCFI](docs/nubia-hw-version-review.md), 25/25 CRCs de importação e 4/5 de exportação coincidem. O CRC RF e o hardware permanecem pendentes. / RF export CRC and hardware remain unverified.
+**nubia_hw_version · ativo no aparelho / live on device.** [Boot, identidade e quatro atributos da placa confirmados](docs/nubia-hw-version-device-trial.md). A precisão independente dos GPIOs e a concorrência permanecem sem teste. / Independent GPIO accuracy and concurrency remain unverified.
 
 **AWP1921 parcial.** [1.064 cenários simulados e 85 de diagnósticos](docs/awp1921-review.md), 35/35 CRCs de importação e 14/14 etiquetas KCFI coincidem. Apenas 2/21 funções coincidem em bytes. Hardware pendente. Nada foi instalado. / Partial, with ten documented safety differences.
 
@@ -146,7 +154,7 @@
 
 **zlog_test parcial.** [960 sequências simuladas](docs/zlog-test-review.md) coincidiram. A integração com zte_misc e o ciclo de vida das filas permanecem pendentes. Nada foi instalado. / Partial, with integration and workqueue lifetime under review.
 
-**Nubia hardware version parcial.** [8.545 cenários simulados passaram](docs/nubia-hw-version-review.md). Quatro de cinco CRCs de exportação coincidem. O tipo RF permanece pendente. Nada foi instalado. / Partial, with the RF export type under review.
+**Nubia hardware version · ensaio no aparelho / device trial.** [Boot, identidade e atributos da placa confirmados](docs/nubia-hw-version-device-trial.md). Os 8.545 cenários simulados passaram e o CRC RF coincide. A equivalência integral permanece sem comprovação. / Full equivalence remains unproven.
 
 
 **ADSP sleep monitor offline.** [9.184 casos simulados](docs/adsp-sleepmon-review.md) coincidiram e a sondagem SMEM reproduziu o CRC original. A origem do provedor permanece inferida. Nada foi instalado. / The SMEM probe reproduced the stock CRC. Provider ownership remains inferred.
@@ -1884,6 +1892,8 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **CPUCP FAST · Comparação offline / Offline comparison.** 5/5 funções e 15/15 CRCs coincidem. O tipo WALT foi conferido por sonda, com implementação do provedor ainda pendente. Sem instalação. / WALT implementation remains unverified. [Relatório / Report](docs/cpucp-fast-source-abi.md).
 
+**qpace_drv · ensaio no NX809J / NX809J trial.** [Boot e identidade confirmados](docs/qpace-drv-device-trial.md). Os 44 CRCs de importação, 10 de exportação, 1.856 cenários de operações e 30 de plataforma coincidiram em simulação. O caminho de dados físico permanece sem teste. / The physical data path remains unverified.
+
 **UFS Crypto e Qualcomm ICE · Offline.** 5/5 e 17/17 funções coincidem. Os CRCs SCM/QTEE foram conferidos por sondas de tipos, com as implementações ainda pendentes de validação. Sem instalação. / SCM/QTEE implementations remain unverified. [Relatório / Report](docs/ufs-ice-source-abi.md).
 
 **MSM GPI · Offline.** 53/53 funções, 78 CRCs do kernel, seis CRCs de provedores e 13/13 exportações com KCFI coincidem. IPC e SMEM continuam parcialmente validados. Sem instalação. / IPC and SMEM implementations remain partially validated. [Relatório / Report](docs/msm-gpi-source-abi.md).
@@ -1897,3 +1907,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).
 
 **CQHCI · Offline.** 26/26 funções, 37/37 CRCs de importação e 6/6 exportações com KCFI coincidem. Sem instalação ou teste físico. / Offline match, uninstalled. [Relatório / Report](docs/cqhci-source-abi.md).
+
+**msm_show_resume_irq · ativo no aparelho / live on device.** [Boot, identidade, vínculo e ciclo de tela confirmados](docs/msm-show-resume-device-trial.md). Suspensão profunda e entrega dos hooks permanecem sem comprovação. / Deep suspend and hook delivery remain unverified.

@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**30/12/2026 · Ensaio no aparelho.** [pm_debug](pm-debug-device-trial.md) carregou com identidade Coding-BR após boot. Os 15 parâmetros foram lidos. [Resultado](../validation/pm-debug-device-result.json). Suspensão, eventos de rede e concorrência permanecem pendentes.
+
 Este registro vincula cada candidato às fontes e ao resultado observado. O painel mostra o estado atual do aparelho. / This log links each candidate to its sources and observed result. The dashboard shows the current device state.
 
 | Driver | Estado / Status | Fontes / Sources | Evidências / Evidence |
@@ -325,7 +327,7 @@ When a new source is found, record its URL, version or commit, license, hash and
 
 **AWP1921.** 35/35 CRCs importados e 14/14 etiquetas KCFI coincidem. A emulação executou 1.064 cenários, com dez diferenças deliberadas de segurança e nenhuma diferença inexplicada nos campos observados. Hardware e concorrência permanecem sem validação. Nada foi instalado. / Partial, with hardware and concurrency unverified. [Revisão / Review](awp1921-review.md).
 
-**gpio_keys_nubia.** 63 CRCs compartilhados e 21/21 etiquetas KCFI coincidem. A emulação comparou 4.224 cenários de eventos e inicialização sem diferenças nos campos observados. A equivalência integral e o hardware permanecem pendentes. Nada foi instalado. / Partial, with full equivalence and hardware pending. [Revisão / Review](gpio-keys-nubia-review.md) · [Fontes / Sources](../references/nx809j-gpio-keys-nubia/SOURCE.md).
+**gpio_keys_nubia · revisão offline atualizada.** 64/64 CRCs de importação e 21/21 etiquetas KCFI coincidem. Os 56.592 cenários simulados passaram nos campos observados. Cinco compilações idênticas. [Boot, identidade e chave Game Space validados](gpio-keys-nubia-device-trial.md). Despertar e equivalência integral permanecem pendentes. / Boot, identity and Game Space switch verified; wakeup and full equivalence remain unverified. [Revisão](gpio-keys-nubia-review.md) · [Resumo](../validation/gpio-keys-nubia-next-summary.json) · [Fontes](../references/nx809j-gpio-keys-nubia/SOURCE.md).
 
 **zte_reboot_ext, revisão adicional / additional review.** O retorno de `fill_nvmem_buf` recuperou 11/14 funções idênticas em bytes. Os 3.673 cenários ARM64 passaram, incluindo a comparação das chamadas de cópia e preenchimento. As seções normalizadas ainda diferem. Nada foi instalado. / Eleven of fourteen functions match, with runtime differences remaining. [Revisão / Review](zte-reboot-ext-partial.md).
 
@@ -560,3 +562,38 @@ A [v9](qcacld3-eht-security-v9.md) recebeu 60/60 pacotes em 5 GHz sem aumento de
 A [v10](qcacld3-chain-mask-v10.md) foi instalada com autorização e passou no boot, identidade, reconexão, estabilidade de 60/60 pacotes e transferência local de 512 MiB em cada sentido em 5 GHz. A equivalência integral permanece sem comprovação.
 
 **Teste adicional em 2,4 GHz.** A v10 conectou ao ponto de acesso temporário em 2437 MHz e recebeu 30/30 pacotes. O TCP não concluiu. Os perfis temporários foram removidos e as conexões anteriores restauradas. [Evidência](../validation/qcacld3-chain-v10-band24.json)
+
+**qpace_drv · nova revisão offline.** Duas compilações idênticas, 44/44 CRCs de importação e 10/10 de exportação, 1.856 cenários simulados. Runtime normalizado divergente. Sem instalação. / Two identical builds and 1,856 simulated cases; runtime differs, no installation. [Revisão](qpace-drv-review.md) · [Resumo](../validation/qpace-drv-next-summary.json).
+
+## 2026-12-30 · qpace_drv no NX809J / device trial
+
+O [ensaio QPaCE](qpace-drv-device-trial.md) confirmou boot, identidade Coding-BR e vínculo de plataforma. O zram está ativo. O backup e a leitura posterior das duas partições foram verificados. A execução física de DMA e compressão permanece sem comprovação. / Boot, identity and binding passed. Physical DMA and compression remain unverified.
+
+
+## 2026-12-30 · nubia_hw_version · candidata local preparada
+
+O [diagnóstico RF](../validation/nubia-hw-version-rf-abi-diagnosis.json) recuperou o CRC de exportação. Coincidem 25/25 CRCs de importação, 5/5 de exportação, 19/19 KCFI e 8.545 casos simulados. O runtime difere. [Assinatura](../validation/nubia-hw-version-signed-trial.json) e [imagens locais](../validation/nubia-hw-version-image-preflight.json) verificadas. Nenhuma gravação desta candidata no aparelho. / Local candidate prepared, with hardware validation pending.
+
+
+## 2026-12-30 · nubia_hw_version no NX809J / device trial
+
+O [ensaio](nubia-hw-version-device-trial.md) confirmou boot, identidade Coding-BR, vínculo e os valores PCB `MB_D`, RF `CHINA`, carga `V2A` e HML `0` iguais aos anteriores. Os hashes das duas partições foram verificados. A precisão independente dos GPIOs e a concorrência permanecem sem teste. / Boot, identity, binding and four board attributes passed. Independent GPIO accuracy and concurrency remain unverified.
+
+## 2026-12-30 · msm_show_resume_irq · preparação local
+
+Duas compilações idênticas, 41 CRCs originais, 12 prefixos KCFI compartilhados, 906 casos simulados e 12 casos de ciclo de vida conferidos. [Candidata e imagens](msm-show-resume-source-abi.md) assinadas e verificadas localmente. O runtime difere. Nenhuma gravação desta candidata foi feita. / Physical hook delivery, suspend/resume and concurrency remain unverified.
+
+
+## 2026-12-30 · msm_show_resume_irq no NX809J / device trial
+
+O [ensaio](msm-show-resume-device-trial.md) confirmou boot, identidade Coding-BR, vínculo e leitura do atributo de estado. O ciclo de tela via USB passou. Suspensão profunda, entrega dos hooks e concorrência permanecem sem validação. / Boot, identity, binding and a USB screen cycle passed. Deep suspend and hook delivery remain unverified.
+
+
+## 2026-12-30 · snd-usb-audio-qmi · ensaio preparado / trial prepared
+
+Duas compilações idênticas, 64 CRCs compartilhados e sete etiquetas KCFI conferidos. As imagens e a assinatura local passaram na pré-verificação. O módulo original permanece ativo no aparelho. O runtime difere e o áudio USB real permanece sem teste. [Ensaio](snd-usb-audio-qmi-device-trial.md) · [Resultados](../validation/snd-usb-audio-qmi-signed-trial.json). / The original remains active. The prepared candidate is uninstalled and real USB audio remains untested.
+
+
+## 2026-12-30 · snd-usb-audio-qmi no NX809J / device trial
+
+O [ensaio](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade Coding-BR e vínculo da plataforma. As duas partições foram conferidas. O áudio USB real, DSP, IOMMU e concorrência permanecem sem teste. / Boot, identity and binding passed. Real USB audio, DSP, IOMMU and concurrency remain unverified.

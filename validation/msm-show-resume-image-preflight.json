@@ -1,0 +1,25 @@
+{
+  "status": "LOCAL_PREFLIGHT_PASS",
+  "candidate_signed_sha256": "6a8a145a9f238486b52ec89ec68399ca8cf1f00541119d302c6b67aa791ba1d3",
+  "certificate_pem_sha256": "62bc3a64aa40973048f3143cef8b6d9196c8114bf20b55d92306ae11ab0256ac",
+  "test": {
+    "vendor_dlkm.img": "f416ec713c813ebb15f25a10849b375f6865fdeaa748126c841e08855f830c8e",
+    "vbmeta.img": "d7e29159faf5b1bb0335dd4899bbfea3c1d43f0559c884aed86b28ee84ca776b"
+  },
+  "recovery": {
+    "vendor_dlkm.img": "3f75ea467b657f6df32d658fea449fc1156b7a4f14b39efe222e020565365af9",
+    "vbmeta.img": "21f564710d9ab15950fa8cc89d0a17c8994e2203fa6e1094b6e6a6c608d77cc1"
+  },
+  "checks": {
+    "verified_module_cms": true,
+    "only_target_file_content_changed": true,
+    "erofs_metadata_paths": 319,
+    "unchanged_avb_descriptors": 23,
+    "hashtree_verified": true,
+    "vbmeta_same_key_and_rollback": true,
+    "recovery_matches_read_only_device_hashes": true
+  },
+  "device_writes": false,
+  "boot_tested": false,
+  "hardware_tested": false
+}

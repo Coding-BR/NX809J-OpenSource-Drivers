@@ -1,0 +1,107 @@
+{
+  "stock": {
+    "sha256": "28e40855dff54fe21629fcf415b9abc0ae0d6df54f204fec08c2d3b4ab285dd9",
+    "metadata": {
+      "name": [
+        "snd_usb_audio_qmi"
+      ],
+      "depends": [
+        "qmi_helpers,qcom_ipc_logging"
+      ],
+      "alias": [
+        "of:N*T*Cqcom,usb-audio-qmi-dev",
+        "of:N*T*Cqcom,usb-audio-qmi-devC*"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "vermagic": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    },
+    "functions": [
+      "cleanup_module",
+      "disable_audio_stream",
+      "enable_audio_stream",
+      "get_data_interval_from_si",
+      "handle_uaudio_stream_req",
+      "init_module",
+      "map_pcm_format",
+      "prepare_qmi_response",
+      "uaudio_connect",
+      "uaudio_dev_cleanup",
+      "uaudio_dev_intf_cleanup",
+      "uaudio_disconnect",
+      "uaudio_event_ring_cleanup_free",
+      "uaudio_get_iova",
+      "uaudio_iommu_map",
+      "uaudio_iommu_unmap",
+      "uaudio_put_iova",
+      "uaudio_qmi_bye_cb",
+      "uaudio_qmi_disconnect",
+      "uaudio_qmi_plat_probe",
+      "uaudio_qmi_plat_remove",
+      "uaudio_qmi_svc_disconnect_cb"
+    ]
+  },
+  "candidate": {
+    "sha256": "1efa28814ab55315dea05d32d155a0d3ab1534177efb30ebea29e837b946e3a6",
+    "metadata": {
+      "name": [
+        "snd_usb_audio_qmi"
+      ],
+      "depends": [
+        "qmi_helpers,qcom_ipc_logging"
+      ],
+      "alias": [
+        "of:N*T*Cqcom,usb-audio-qmi-dev",
+        "of:N*T*Cqcom,usb-audio-qmi-devC*"
+      ],
+      "license": [
+        "GPL"
+      ],
+      "vermagic": [
+        "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    },
+    "functions": [
+      "cleanup_module",
+      "disable_audio_stream",
+      "enable_audio_stream",
+      "get_data_interval_from_si",
+      "handle_uaudio_stream_req",
+      "init_module",
+      "map_pcm_format",
+      "prepare_qmi_response",
+      "uaudio_connect",
+      "uaudio_descriptor_stage_review",
+      "uaudio_dev_cleanup",
+      "uaudio_dev_intf_cleanup",
+      "uaudio_disconnect",
+      "uaudio_event_ring_cleanup_free",
+      "uaudio_get_iova",
+      "uaudio_iommu_map",
+      "uaudio_iommu_unmap",
+      "uaudio_platform_register_review",
+      "uaudio_platform_unregister_review",
+      "uaudio_put_iova",
+      "uaudio_qmi_bye_cb",
+      "uaudio_qmi_disconnect",
+      "uaudio_qmi_plat_probe",
+      "uaudio_qmi_plat_probe_device",
+      "uaudio_qmi_plat_probe_review",
+      "uaudio_qmi_plat_remove",
+      "uaudio_qmi_svc_disconnect_cb",
+      "uaudio_ring_acquire_review",
+      "uaudio_stream_request_review"
+    ]
+  },
+  "metadata_equal": {
+    "name": true,
+    "depends": true,
+    "alias": true,
+    "license": true,
+    "vermagic": false
+  },
+  "missing_named_functions": []
+}
