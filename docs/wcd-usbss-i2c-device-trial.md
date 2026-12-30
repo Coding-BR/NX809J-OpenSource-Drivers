@@ -1,8 +1,8 @@
-# wcd_usbss_i2c · Preparação do ensaio / Trial preparation
+# wcd_usbss_i2c · Ensaio no aparelho / Device trial
 
 ## Português
 
-**Candidata assinada localmente. Instalação ainda não autorizada.** O módulo original está ativo e vinculado ao dispositivo I²C `3-000e`. A leitura do aparelho confirmou o hash do arquivo, o Build ID, o slot `_a`, o boot e SELinux enforcing. [Estado original](../validation/wcd-usbss-i2c-device-baseline.json).
+**Candidata Coding-BR ativa no aparelho.** Após autorização, o TWRP confirmou os arquivos de recuperação por USB. Foram gravadas somente `vendor_dlkm_a` e `vbmeta_a`, com hashes conferidos. O Android iniciou com SELinux enforcing. O módulo, Build ID e vínculo I²C `3-000e` conferem. [Resultado](../validation/wcd-usbss-i2c-device-result.json) · [Execução](../validation/wcd-usbss-i2c-trial-execution.json) · [Estado anterior](../validation/wcd-usbss-i2c-device-baseline.json).
 
 A candidata passou em duas compilações idênticas. Os 69 CRCs de importação e os 12 de exportação do original coincidem. Os 31 prefixos KCFI compartilhados coincidem. A candidata acrescenta a importação `regulator_bulk_disable`. O runtime normalizado difere do original.
 
@@ -10,11 +10,11 @@ A comparação da inicialização foi ampliada para 132 casos simulados. Em 72 c
 
 As imagens locais passaram na verificação de assinatura, hashtree, 319 caminhos com metadados iguais e 23 descritores AVB inalterados. Somente o arquivo do módulo alvo teve seu conteúdo alterado. A recuperação corresponde ao par atualmente lido no aparelho.
 
-Antes de qualquer gravação, é necessária autorização específica. No TWRP, conferir slot, hashes e acesso aos arquivos de recuperação. O teste poderá afetar USB-C, áudio, carregamento e retomada. Gravar somente `vendor_dlkm_a` e `vbmeta_a`. Se o boot, o vínculo ou as funções falharem, restaurar o par anterior. Se a recuperação não estiver acessível no TWRP, interromper antes de gravar. Os testes físicos de USB, áudio, carregamento, suspensão e concorrência permanecem pendentes.
+A leitura após o boot mostrou ADB por USB conectado, papel Type-C de dispositivo e alimentação USB online. A placa ALSA foi listada. Áudio USB-C, troca de papéis, velocidade de carga, suspensão e concorrência permanecem sem validação física. O par anterior permanece disponível para restauração pelo TWRP se alguma função falhar. [Interfaces](../validation/wcd-usbss-i2c-interface-snapshot.json).
 
 ## English
 
-**Candidate signed locally. Installation requires specific authorization.** The stock module is live and bound to I²C device `3-000e`. Read-only collection confirmed its file hash, Build ID, slot `_a`, boot and enforcing SELinux. [Baseline](../validation/wcd-usbss-i2c-device-baseline.json).
+**Coding-BR candidate live on device.** After authorization, TWRP verified recovery files over USB. Only `vendor_dlkm_a` and `vbmeta_a` were written and their hashes checked. Android booted with enforcing SELinux. Module identity, Build ID and I²C binding `3-000e` matched. [Result](../validation/wcd-usbss-i2c-device-result.json) · [Execution](../validation/wcd-usbss-i2c-trial-execution.json) · [Baseline](../validation/wcd-usbss-i2c-device-baseline.json).
 
 Two clean builds were identical. All 69 stock import CRCs, 12 export CRCs and 31 shared KCFI prefixes match. The candidate adds `regulator_bulk_disable`. Normalized runtime differs.
 
@@ -22,7 +22,7 @@ The probe comparison covers 132 simulated cases. Observed outcomes matched in 72
 
 Local images passed signature and hashtree checks, with unchanged metadata for 319 paths and 23 unchanged AVB descriptors. Only the target module content changed. Recovery matches the pair currently read from the device.
 
-A specific authorization is required before writing. In TWRP, verify the slot, hashes and access to recovery files. USB-C, audio, charging and resume may be affected. Write only `vendor_dlkm_a` and `vbmeta_a`. Restore the previous pair if boot, binding or functionality fails. Stop before writing if recovery is inaccessible in TWRP. Physical behavior and concurrency remain unverified.
+After boot, USB ADB was connected, Type-C reported the device role and USB supply was online. The ALSA card was listed. USB-C audio, role changes, charging rate, suspend and concurrency remain physically unverified. The previous pair remains available for TWRP restoration if a function fails. [Interfaces](../validation/wcd-usbss-i2c-interface-snapshot.json).
 
 ## Evidências / Evidence
 

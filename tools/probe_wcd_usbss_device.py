@@ -49,7 +49,7 @@ printf 'vbmeta=%s\n' "$(sha256sum /dev/block/by-name/vbmeta_a | cut -d' ' -f1)"
         "vbmeta": v.get("vbmeta") == a.vbmeta_sha256,
         "build_id": bool(note) and note == expected_note,
     }
-    report = {"status": "PASS_READ_ONLY_IDENTITY_AND_BINDING" if all(checks.values()) else "INCOMPLETE",
+    report = {"status": "PASS_BOOT_IDENTITY_AND_REGISTRATION" if all(checks.values()) else "INCOMPLETE",
               "collected_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "values": v, "checks": checks, "build_id_note_hex": note.hex(),
               "limitations": ["No physical USB, audio, switching, charging or suspend test was performed."]}

@@ -37,3 +37,7 @@ Execute [build_wcd_usbss_i2c_review.sh](../tools/build_wcd_usbss_i2c_review.sh) 
 A [revisão do ciclo de vida](wcd-usbss-i2c-device-trial.md) acrescentou limpeza na falha de sondagem e 132 casos simulados. Duas compilações idênticas passaram nos 69 CRCs originais, 12 exportações e 31 prefixos KCFI compartilhados. A candidata acrescenta uma importação. Foram preparadas assinatura e imagens locais. O original continua ativo no aparelho, vinculado a `3-000e`. A instalação exige autorização específica. / The candidate is signed locally, with device installation pending. The simulated first-probe failure path differs intentionally. Physical USB and audio behavior remain unverified.
 
 [Resultados / Results](../validation/wcd-usbss-i2c-next-probe-lifecycle.json) · [Ensaio / Trial](wcd-usbss-i2c-device-trial.md)
+
+## Ensaio posterior / Subsequent device trial
+
+O [ensaio no aparelho](wcd-usbss-i2c-device-trial.md) confirmou boot, identidade e vínculo da candidata. A leitura registrou ADB USB e alimentação online. O áudio USB-C e a troca de papéis permanecem sem validação física. / The candidate booted and bound successfully. Physical USB-C audio and role changes remain unverified.
