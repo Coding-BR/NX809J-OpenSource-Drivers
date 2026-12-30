@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-30T03:08:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T03:20:18+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 260 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 261 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 42 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 41 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -216,7 +216,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:08:30+00:00` · Kernel `6.12.23-android
 | [pinctrl-spmi-mpp](../docs/pinctrl-spmi-mpp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-mpp-device-trial.md) |
 | [pinctrl_lpi_dlkm](../docs/pinctrl-lpi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl_lpi_dlkm-device-trial.md) |
 | [platform_mpam](../docs/platform-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/platform-mpam-device-trial.md) |
-| `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
+| [pm8941-pwrkey](../drivers/pm8941_pwrkey/) | 🟢 Coding-BR · ativo / live | [Boot, vínculos e tecla / Boot, bindings and key](../docs/pm8941-pwrkey-device-trial.md) |
 | [pm_debug](../drivers/pm_debug/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e leitura / Boot, identity and reads](../docs/pm-debug-device-trial.md) |
 | [pmic-glink-debug](../docs/pmic-glink-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pmic-glink-debug-device-trial.md) |
 | [q6_dlkm](../drivers/q6_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6-dlkm-device-trial.md) |

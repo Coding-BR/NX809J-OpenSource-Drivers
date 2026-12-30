@@ -803,7 +803,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **IRQ de retomada em reconstrução.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md) passou em 906 cenários emulados e 12 casos de ciclo de vida. Os 41 CRCs originais coincidem. A candidata permanece parcial e não foi instalada.
 
-**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais e 13/13 prefixos KCFI emitidos coincidem. A candidata permanece parcial e não foi instalada.
+**Chave de energia em reconstrução.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md) passou em 455 cenários comparativos emulados, quatro verificações de diferença do temporizador e um teste de limpeza da candidata. Os 48 CRCs originais e 13/13 prefixos KCFI emitidos coincidem. A candidata está ativa no aparelho após [ensaio de boot e tecla](docs/pm8941-pwrkey-device-trial.md), com diferenças ainda documentadas.
 
 **PHY USB/DP em reconstrução.** O [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md) reproduziu 61/61 CRCs de importação, 117 entradas USB e passou em 1.821 cenários emulados. DisplayPort, energia e outros caminhos seguem em revisão. Nada foi instalado.
 
@@ -1533,7 +1533,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **Resume IRQ reconstruction in progress.** [msm_show_resume_irq](docs/msm-show-resume-irq-reconstruction.md#english) passed 906 emulated scenarios and 12 lifecycle cases. All 41 stock CRCs match. The candidate remains partial and was not installed.
 
-**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs and 13/13 emitted KCFI prefixes match. The candidate remains partial and was not installed.
+**Power-key reconstruction in progress.** [pm8941-pwrkey](docs/pm8941-pwrkey-reconstruction.md#english) passed 455 comparative emulated scenarios, four timer-difference checks and one candidate cleanup test. All 48 stock CRCs and 13/13 emitted KCFI prefixes match. The candidate is live after the [boot and key trial](docs/pm8941-pwrkey-device-trial.md), with differences documented.
 
 **USB/DP PHY reconstruction in progress.** [phy-qcom-qmp-combo](docs/phy-qcom-qmp-combo-reconstruction.md#english) matches 61/61 import CRCs and 117 USB entries and passed 1,821 emulated scenarios. DisplayPort, power and other paths remain under review. Nothing was installed.
 
@@ -1915,3 +1915,9 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 
 **st54jnfc · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo I2C conferidos](docs/st54jnfc-device-trial.md). NFC físico permanece sem teste. / Physical NFC remains untested.
+
+
+**aw86320 · candidato local / local candidate.** [44 CRCs e 23 etiquetas KCFI conferem](docs/aw86320-core-review.md). A pré-verificação passou. O original está ativo sem dispositivo I2C vinculado visível. A candidata não foi instalada. / No bound I2C device was visible; physical haptics remain unverified.
+
+
+**pm8941-pwrkey · ativo no aparelho / live on device.** [Boot, identidade, vínculos e evento breve da tecla conferidos](docs/pm8941-pwrkey-device-trial.md). Pressão longa e suspensão permanecem sem teste. / Long press and suspend remain untested.

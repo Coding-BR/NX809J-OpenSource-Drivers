@@ -31,3 +31,14 @@ The candidate rejects malformed firmware or lengths exceeding the read buffer be
 ## Reprodução / Reproduction
 
 Use [build_aw86320_core_review.sh](../tools/build_aw86320_core_review.sh) with `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `OUT` and `TEST_PYTHON` set. The test Python requires pyelftools and Unicorn. Set the Android LLVM toolchain on `PATH`. The output directory must not exist. The script only builds and compares local files.
+
+
+## 2026-12-30 · Nome do módulo e preparação / Module name and preparation
+
+O Kbuild agora produz `aw86320.ko`, com nome e licença do original. Duas compilações idênticas passaram nos 2.084 casos simulados, 44/44 CRCs compartilhados e 23/23 etiquetas KCFI. O runtime e o `vermagic` diferem. A assinatura e as imagens foram verificadas localmente. Nenhuma partição foi gravada.
+
+A leitura do firmware instalado conferiu os limites e o checksum usados pela candidata. O [estado do aparelho](../validation/aw86320-device-baseline.json) mostrou o módulo original ativo e o driver registrado, sem dispositivo I2C vinculado visível. A identidade do dispositivo `haptic_hv` não foi atribuída ao AW86320. Não foi realizado teste de vibração.
+
+Kbuild now produces the stock module name and license. Two identical builds passed the simulated cases and shared CRC/KCFI checks. Runtime and vermagic differ. Signature and images passed local preflight. The installed firmware passed a read-only layout and checksum check. The original module is live and its driver registered, with no bound I2C device visible. Physical vibration remains untested.
+
+[Assinatura / Signature](../validation/aw86320-signed-trial.json) · [Imagens / Images](../validation/aw86320-image-preflight.json) · [Firmware](../validation/aw86320-device-firmware-layout.json) · [Estado / State](../validation/aw86320-device-baseline.json) · [Versões](../validation/aw86320-repro-versions.json) · [KCFI](../validation/aw86320-repro-kcfi.json)

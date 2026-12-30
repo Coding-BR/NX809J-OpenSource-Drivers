@@ -615,3 +615,9 @@ Duas compilações idênticas, 54 CRCs compartilhados e 14.808 casos simulados c
 ## 2026-12-30 · st54jnfc no NX809J / device trial
 
 O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vínculo I2C. As partições foram conferidas. NFC físico, interrupções e suspensão permanecem sem validação. / Boot, identity and binding passed. Physical NFC remains unverified.
+
+
+**aw86320 · preparação local.** [Duas compilações e imagens verificadas](aw86320-core-review.md). O firmware instalado passou na verificação de formato e checksum somente de leitura. O módulo original está ativo sem vínculo I2C visível. A candidata não foi instalada. / No physical haptic test was performed.
+
+
+**pm8941-pwrkey · ativo no aparelho / live on device.** O [ensaio](pm8941-pwrkey-device-trial.md) confirmou boot, identidade Coding-BR, vínculos e eventos breves da tecla. Pressão longa e suspensão permanecem sem teste. / Long press and suspend remain untested.
