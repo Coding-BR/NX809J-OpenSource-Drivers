@@ -1,0 +1,27 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_CPUSS_TELEMETRY=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    "include"
+  ],
+  "provider_symbols": {
+    "get_telemetry_counter_value": "cpuss_telemetry"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned source and source-generated kernel CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "cpuss_telemetry",
+      "reference": "nx809j-cpuss-telemetry-source-abi"
+    }
+  ],
+  "stock_sha256": "9274eb2448121e1d75120d687571296acfdbcc792052d3aef99b57fd2cf2b9aa",
+  "verify_dependencies": true
+}

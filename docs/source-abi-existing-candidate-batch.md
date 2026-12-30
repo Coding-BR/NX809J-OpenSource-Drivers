@@ -85,6 +85,11 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 
 | qti-fixed-regulator | 9/9 | 26 + 3 módulo/module | 0 | [Relatório](../validation/qti-fixed-regulator-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-fixed-regulator-source-abi/) · [Comparações](../validation/source-abi/qti-fixed-regulator/) |
 
+| cpuss-telemetry | 13/13 | 35 | 2 | [Relatório](../validation/cpuss-telemetry-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cpuss-telemetry-source-abi/) · [Comparações](../validation/source-abi/cpuss-telemetry/) |
+| qcom-cpuss-sleep-stats-v4 | 17/17 | 21 + 1 módulo/module | 0 | [Relatório](../validation/qcom-cpuss-sleep-stats-v4-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-cpuss-sleep-stats-v4-source-abi/) · [Comparações](../validation/source-abi/qcom-cpuss-sleep-stats-v4/) |
+
+| mpam-msc | 19/19 | 8 | 15 | [Relatório](../validation/mpam-msc-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-mpam-msc-source-abi/) · [Comparações](../validation/source-abi/mpam-msc/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.

@@ -114,3 +114,11 @@ A comparação usa a [documentação oficial de módulos do Linux 6.12](https://
 ## qti-fixed-regulator
 
 A candidata usa a base Linux local e adaptações QTI documentadas em [fontes e patches](../references/nx809j-qti-fixed-regulator/SOURCE.md). Os arquivos exatos e hashes constam no [manifesto ABI](../references/nx809j-qti-fixed-regulator-source-abi/). A comparação offline passou com os provedores debug-regulator e proxy-consumer reconstruídos. Não houve instalação nesta etapa. / The candidate uses the local Linux base and recorded QTI adaptations. Both source-built providers passed. No installation occurred in this stage.
+
+## Telemetria CPUSS / CPUSS telemetry
+
+As candidatas [cpuss_telemetry](../references/nx809j-cpuss-telemetry/SOURCE.md) e [qcom_cpuss_sleep_stats_v4](../references/nx809j-qcom-cpuss-sleep-stats-v4/SOURCE.md) usam as fontes OnePlus fixadas nesses registros. Os manifestos ABI incluem hashes locais e CRCs gerados de fonte. O segundo módulo foi comparado com o primeiro como provedor reconstruído. Sem instalação nesta etapa. / The pinned OnePlus sources passed offline comparisons with a rebuilt provider. No installation occurred in this stage.
+
+## MPAM MSC
+
+A fonte [OnePlus fixada](../references/nx809j-extended/SOURCE.md) foi compilada com o Makefile diagnóstico do [manifesto](../references/nx809j-mpam-msc-source-abi/). A comparação offline passou. / The pinned source passed offline comparison with the diagnostic Makefile.
