@@ -24,7 +24,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**DWC3 MSM · módulo parcial offline / partial offline module.** [210 CRCs de importação e 10 de exportação coincidem](docs/dwc3-msm-source-probe.md). Runtime divergente, provedor WCD USBSS parcial, sem instalação. / Runtime differs, WCD USBSS provider remains partial, no installation.
+**DWC3 MSM · módulo parcial offline / partial offline module.** [Variante 2 com 210 CRCs de importação e 10 de exportação coincidentes](docs/dwc3-msm-source-probe.md). 63/129 funções normalizadas, runtime divergente, sem instalação. / Runtime differs, no installation.
 
 **Haptic AW86938 · pesquisa / research.** [Objeto exploratório e diferenças](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
 

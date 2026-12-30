@@ -1,0 +1,49 @@
+--- a/dwc3-msm-core.c
++++ b/dwc3-msm-core.c
+@@ -659,7 +659,6 @@
+ 
+ 	struct class *online_class;
+ 	struct device *online_dev;
+-	bool usb_online;
+ };
+ 
+ #define USB_HSPHY_3P3_VOL_MIN		3050000 /* uV */
+@@ -5742,7 +5741,6 @@
+ 		mdwc->vbus_active = false;
+ 	}
+ 
+-	mdwc->usb_online = false;
+ 	dwc3_ext_event_notify(mdwc);
+ 
+ 	if (!start) {
+@@ -5780,7 +5778,6 @@
+ 		mdwc->vbus_active = false;
+ 	}
+ 
+-	mdwc->usb_online = start;
+ 	dwc3_ext_event_notify(mdwc);
+ 
+ 	if (!start) {
+@@ -6654,10 +6651,12 @@
+ 	struct dwc3_msm *mdwc = dev_get_drvdata(dev);
+ 	int value;
+ 
+-	if (kstrtoint(buf, 10, &value))
++	if (kstrtoint(buf, 10, &value) < 0)
+ 		return -EINVAL;
+ 
+-	mdwc->usb_online = !!value;
++	value = !!value;
++	pr_info("%s, online : %d\n", __func__, value);
++	mdwc->vbus_active = value;
+ 	dwc3_ext_event_notify(mdwc);
+ 	forge_usb_offline = !value;
+ 	return count;
+@@ -6813,7 +6812,6 @@
+ 		goto put_dwc3;
+ 
+ 	mdwc->dp_state = DP_NONE;
+-	mdwc->usb_online = !of_property_read_bool(node, "qcom,default-mode-none");
+ 	dwc3_ext_event_notify(mdwc);
+ 	dwc3_msm_online_init(mdwc);
+ 

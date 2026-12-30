@@ -1,0 +1,82 @@
+{
+  "allow_export_mismatch": true,
+  "config_defines": [
+    "CONFIG_USB_DWC3_MSM",
+    "CONFIG_USB_REDRIVER",
+    "CONFIG_USB_REPEATER",
+    "CONFIG_QCOM_WCD_USBSS_I2C",
+    "CONFIG_IPC_LOGGING"
+  ],
+  "data_exports": [],
+  "extra_imports": [
+    "class_destroy"
+  ],
+  "kcfi_symbols": [
+    "dwc3_msm_release_ss_lane",
+    "dwc3_msm_set_dp_mode",
+    "msm_data_fifo_config",
+    "msm_dwc3_reset_dbm_ep",
+    "msm_ep_clear_ops",
+    "msm_ep_config",
+    "msm_ep_set_mode",
+    "msm_ep_unconfig",
+    "msm_ep_update_ops",
+    "usb_gsi_ep_op"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/usb/dwc3",
+  "module_include_dirs": [
+    "include"
+  ],
+  "nonfatal_warnings": [
+    "macro-redefined",
+    "shift-count-overflow"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_clk_set_flags": "clk-qcom",
+    "usb_get_redriver_by_phandle": "redriver",
+    "usb_get_repeater_by_phandle": "repeater",
+    "usb_put_redriver": "redriver",
+    "usb_redriver_gadget_pullup_enter": "redriver",
+    "usb_redriver_gadget_pullup_exit": "redriver",
+    "usb_redriver_host_powercycle": "redriver",
+    "usb_redriver_notify_connect": "redriver",
+    "usb_redriver_notify_disconnect": "redriver",
+    "usb_redriver_release_lanes": "redriver",
+    "wcd_usbss_dpdm_switch_update": "wcd_usbss_i2c",
+    "wcd_usbss_switch_update": "wcd_usbss_i2c"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Offline partial DWC3 MSM candidate with revised online state handler. Runtime and hardware equivalence remain unverified.",
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "redriver",
+      "reference": "nx809j-redriver-source-abi"
+    },
+    {
+      "module": "repeater",
+      "reference": "nx809j-repeater-source-abi"
+    },
+    {
+      "module": "wcd_usbss_i2c",
+      "reference": "nx809j-wcd-usbss-i2c-source-diagnostic"
+    }
+  ],
+  "stock_sha256": "2ea4978cf1cd0d9bf5239c33d5314a60fd228026c33fbde2103271e3229b1913",
+  "verify_dependencies": true
+}

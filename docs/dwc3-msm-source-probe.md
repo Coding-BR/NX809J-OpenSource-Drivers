@@ -56,3 +56,19 @@ python3 tools/build_source_diagnostic.py --module dwc3_msm \
 ~~~
 
 A comparação estática e a repetição não estabelecem equivalência funcional. / Static comparison and repeatability do not establish functional equivalence.
+
+## Controle online revisado · variante 2 / Revised online control · variant 2
+
+A revisão do código ARM64 mostrou que o original grava um byte em `mdwc + 0x2ea`. O layout compilado da fonte candidata coloca `vbus_active` no deslocamento 746. A identificação do campo no original é uma inferência apoiada pelo deslocamento e pelo uso junto à notificação de eventos. A variante anterior usava um campo adicional no fim da estrutura.
+
+A [segunda variante](../variants/abi-rebuilt/dwc3_msm_online_v2/dwc3-msm-core.c) usa `vbus_active`, registra o valor normalizado e reproduz a ordem observada no original. A função `set_usb_online_fn` tem 204 bytes nas duas versões. A única diferença de instrução está na chamada relativa ao endereço de `dwc3_ext_event_notify`. A comparação normalizada dessa chamada coincide. Isso não valida as referências de dados nem o comportamento do restante do módulo.
+
+O resultado passou a 58/129 corpos brutos e 63/129 normalizados com destinos externos coincidentes. Os 210 CRCs de importação originais, os 10 CRCs de exportação e os 10 KCFI exportados coincidem. `class_destroy` continua como importação adicional. O runtime completo e o provedor WCD USBSS permanecem parciais. Não houve instalação ou carregamento.
+
+[Proveniência](../references/nx809j-dwc3-msm-online-v2/provenance.json) · [Patch da variante 1](../references/nx809j-dwc3-msm-online-v2/online-v2.patch) · [Relatório](../validation/dwc3-msm-online-v2-candidate.json) · [Layout e instruções](../validation/dwc3-msm-online-v2/handler-layout.json) · [Funções](../validation/dwc3-msm-online-v2/functions.json) · [Runtime](../validation/dwc3-msm-online-v2/runtime.json) · [Versões](../validation/dwc3-msm-online-v2/versions.json).
+
+The stock ARM64 handler stores a byte at offset 0x2ea. Candidate DWARF places `vbus_active` at byte 746. The stock field identity is inferred from the offset and event notification. Variant 2 uses this field and reproduces the observed logging and state update order. The 204-byte handler differs at one relative branch instruction, which matches after internal-call normalization. Overall results are 58/129 raw and 63/129 normalized function matches. Runtime and the WCD USBSS provider remain partial. No device changes occurred.
+
+To reproduce, use the preceding build command with `--reference nx809j-dwc3-msm-online-v2` and a new output directory. The [layout audit](../tools/audit_dwc3_online_layout.py) also requires `pahole` and the generated `dwc3-msm-core.o`.
+
+A recompilação da variante 2 produziu o mesmo SHA-256 com os provedores em cache validado. / The repeat build produced the same SHA-256 with the validated provider cache. [Repetição / Repeat](../validation/dwc3-msm-online-v2/reproducibility.json).
