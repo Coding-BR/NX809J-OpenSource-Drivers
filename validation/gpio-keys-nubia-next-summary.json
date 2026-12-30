@@ -1,0 +1,90 @@
+{
+  "status": "PARTIAL_OFFLINE",
+  "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+  "candidate_sha256": "12c387dc370bad046a8f2974cd941834b6dfe3de3f701dc916d1e38ce7ddc230",
+  "source_sha256": "7f3c76f76ef6270175ef91770d6fd3fa29f83cf30c02f028c0d5c47051c7cc8f",
+  "matching_import_crcs": 64,
+  "stock_import_crcs": 64,
+  "matching_kcfi_tags": 21,
+  "matching_raw_functions": 15,
+  "stock_functions": 24,
+  "normalized_runtime_match": false,
+  "metadata": {
+    "name": {
+      "stock": [
+        "gpio_keys_nubia"
+      ],
+      "candidate": [
+        "gpio_keys_nubia"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        ""
+      ],
+      "candidate": [
+        ""
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "platform:gpio-keys_nubia",
+        "of:N*T*Cgpio-keys_nubia",
+        "of:N*T*Cgpio-keys_nubiaC*"
+      ],
+      "candidate": [
+        "platform:gpio-keys_nubia",
+        "of:N*T*Cgpio-keys_nubia",
+        "of:N*T*Cgpio-keys_nubiaC*"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": false
+    }
+  },
+  "event_attribute_irq_cases": 2128,
+  "probe_cases": 2112,
+  "suspend_resume_cases": 18432,
+  "mismatch_count": 0,
+  "identical_clean_builds": 5,
+  "signed": false,
+  "device_read_only": {
+    "model": "NX809J",
+    "module_live": true,
+    "initstate": "live",
+    "file_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3",
+    "note": "On-device file hash matches stock reference; loaded code identity was not independently established."
+  },
+  "limitations": [
+    "Vermagic release differs from stock; candidate release matches kernel build, remaining flags match. Kernel acceptance untested.",
+    "Normalized runtime differs; remaining private behavior and log paths need review.",
+    "GPIO, IRQ and input services mocked. Platform callbacks, concurrent IRQs and physical keys and wakeup untested.",
+    "Diagnostic symbol versions used; BTF skipped without vmlinux."
+  ],
+  "sysfs_store_cases": 16384,
+  "sysfs_show_cases": 384,
+  "sysfs_irq_transition_cases": 384,
+  "total_simulated_cases": 56592,
+  "work_cases": 15552,
+  "platform_probe_cases": 1600,
+  "installed_at_offline_review": false,
+  "device_result": "validation/gpio-keys-nubia-device-result.json"
+}

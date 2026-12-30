@@ -1,0 +1,40 @@
+{
+  "status": "PASS_BOOT_IDENTITY",
+  "collected_at_utc": "2026-12-30T02:07:32.850798+00:00",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "state": "live",
+    "binding": "../../../../devices/platform/soc/soc:qcom,qpace@0x31400000",
+    "module": "bdcf7c8433092df58ca3f391d4179c7a1485afddae3406d89151e6df3052b566",
+    "vendor": "91b56f9c74566be08923eaf5e2ecfb36beb38329c943fb59f4aff313d8a76c08",
+    "vbmeta": "f28447770018213deb8b8787c534f338c62606f9b8c815cf3013f814e4e2506b",
+    "qpace_module": "qpace_drv 32768 1 zram, Live 0xffffffe2bf10c000 (O)",
+    "zram_module": "zram 57344 1 - Live 0xffffffe2bf26e000 (O)",
+    "zram_algorithm": "lzo lzo-rle [lz4] zstd ",
+    "zram_disksize": "12884901888",
+    "zram_mm_stat": "    4096       64    20480        0    20480        0        0        0        0"
+  },
+  "checks": {
+    "model": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "live": true,
+    "binding": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": true,
+    "zram_present": true
+  },
+  "build_id_note_hex": "040000001400000003000000474e55007b3e793337cb58ee2913eb87b8c5dc0db3d8f59e",
+  "hardware_data_path_verified": false,
+  "limitations": [
+    "Platform binding and zram presence do not establish QPaCE DMA or compression use.",
+    "Physical power, interrupt and concurrency behavior remain unverified."
+  ]
+}

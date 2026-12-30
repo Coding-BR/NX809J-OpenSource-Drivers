@@ -50,7 +50,9 @@ class KeysModule(Module):
             pass
         elif name == "__msecs_to_jiffies":
             result = a & 0xffffffff
-        elif name in ("pm_stay_awake", "pm_relax", "pm_wakeup_dev_event"):
+        elif name in ("pm_stay_awake", "pm_relax"):
+            self.events.append((name, a == MEM + 0x1000))
+        elif name == "pm_wakeup_dev_event":
             self.events.append((name, a == MEM + 0x1000, b & 0xffffffff))
         elif name == "mod_delayed_work_on":
             self.events.append((name, a & 0xffffffff, c == MEM + 0x2098, d))

@@ -1,0 +1,32 @@
+{
+  "status": "LOCAL_PREFLIGHT_PASS",
+  "baseline_device_result": "validation/qcacld3-chain-v10-device-result.json",
+  "candidate_record": "validation/pm-debug-signed-trial.json",
+  "target_module": "lib/modules/pm_debug.ko",
+  "test": {
+    "vendor_dlkm.img": "709bd7a714369272a7b5162cc42ed96b6f0e5ea7c15c9ae5517424d5835289f0",
+    "vbmeta.img": "56e431b431de4fc1ef3fdf8914b46a79be1e1d3a0504df6628816c4992abbef8"
+  },
+  "recovery": {
+    "vendor_dlkm.img": "45ecc132ae999ebe9950498b99e6715804f9c537c1227147449e8685ea64fdec",
+    "vbmeta.img": "8c08b31669789236b61600a93ec7d55a7f8cc5802ce03fb6e4a7d3e5898a644c"
+  },
+  "size_bytes": {
+    "vendor_dlkm.img": 27422720,
+    "vbmeta.img": 65536
+  },
+  "independent_rebuild_byte_identical": true,
+  "metadata_paths_preserved": 319,
+  "other_avb_descriptors_preserved": 23,
+  "cms_verified": true,
+  "avb_hashtree_verified": true,
+  "vbmeta_signature_verified": true,
+  "device_writes": false,
+  "device_write_scripts_tested_in_twrp": false,
+  "write_script": "tools/write_pm_debug_trial.sh",
+  "restore_script": "tools/restore_pm_debug_trial.sh",
+  "limitations": [
+    "Prepared images only. TWRP checks and partition writes have not been run for this trial.",
+    "Module loading, boot, SMEM integration and hardware behavior remain unverified."
+  ]
+}

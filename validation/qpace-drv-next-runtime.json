@@ -1,0 +1,520 @@
+{
+  "stock_sha256": "fc7cb7e75899d1a3d8c405b46c6b6eeda29042ccf2947a1b9209377bf2a6f2fe",
+  "candidate_sha256": "96103ef4fe24e8964b9883c46a2e907d7389abddd7d23c7085e3e1633ec39bba",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 1,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 17,
+    "zero_padding_bytes": [
+      17,
+      17
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "init_event_ring._alloc_tag",
+        "stock": 460,
+        "candidate": 443
+      },
+      {
+        "symbol": "init_event_rings._alloc_tag",
+        "stock": 525,
+        "candidate": 508
+      },
+      {
+        "symbol": "init_transfer_ring._alloc_tag",
+        "stock": 365,
+        "candidate": 348
+      },
+      {
+        "symbol": "init_transfer_rings._alloc_tag",
+        "stock": 427,
+        "candidate": 410
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 438,
+      "candidate_count": 438,
+      "stock_only": [
+        [
+          "qpace_urgent_compress+100",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+114",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+130",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+18c",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_compress+1a4",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_compress+1b4",
+          275,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_compress+1b8",
+          277,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_compress+1bc",
+          275,
+          "string:71706163655f757267656e745f636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_compress+1c0",
+          277,
+          "string:71706163655f757267656e745f636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_compress+1c8",
+          283,
+          "_printk+0"
+        ],
+        [
+          "qpace_urgent_compress+48",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+54",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+70",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+cc",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+d8",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+ec",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+108",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+11c",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+138",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+194",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_decompress+1ac",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_decompress+1bc",
+          275,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_decompress+1c0",
+          277,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_decompress+1c4",
+          275,
+          "string:71706163655f757267656e745f6465636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_decompress+1c8",
+          277,
+          "string:71706163655f757267656e745f6465636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_decompress+1d0",
+          283,
+          "_printk+0"
+        ],
+        [
+          "qpace_urgent_decompress+4c",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+58",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+74",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+d4",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+f4",
+          286,
+          "qpace_urg_regs+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "qpace_urgent_compress+110",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+124",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+140",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+1a0",
+          275,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_compress+1a4",
+          277,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_compress+1a8",
+          275,
+          "string:71706163655f757267656e745f636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_compress+1ac",
+          277,
+          "string:71706163655f757267656e745f636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_compress+1b4",
+          283,
+          "_printk+0"
+        ],
+        [
+          "qpace_urgent_compress+1c4",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_compress+1d4",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_compress+40",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+58",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+74",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+dc",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+e8",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_compress+fc",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+100",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+114",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+128",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+144",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+1a4",
+          275,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_decompress+1a8",
+          277,
+          "string:013325733a207265676973746572202564206661696c656420776974682025750a"
+        ],
+        [
+          "qpace_urgent_decompress+1ac",
+          275,
+          "string:71706163655f757267656e745f6465636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_decompress+1b0",
+          277,
+          "string:71706163655f757267656e745f6465636f6d7072657373"
+        ],
+        [
+          "qpace_urgent_decompress+1b8",
+          283,
+          "_printk+0"
+        ],
+        [
+          "qpace_urgent_decompress+1c8",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_decompress+1d8",
+          283,
+          "preempt_schedule+0"
+        ],
+        [
+          "qpace_urgent_decompress+3c",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+5c",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+78",
+          286,
+          "qpace_urg_regs+0"
+        ],
+        [
+          "qpace_urgent_decompress+ec",
+          286,
+          "qpace_urg_regs+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": false,
+      "stock_count": 16,
+      "candidate_count": 16,
+      "stock_only": [
+        [
+          "init_event_ring._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f71706163652f71706163652e63"
+        ],
+        [
+          "init_event_rings._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f71706163652f71706163652e63"
+        ],
+        [
+          "init_transfer_ring._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f71706163652f71706163652e63"
+        ],
+        [
+          "init_transfer_rings._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f71706163652f71706163652e63"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "init_event_ring._alloc_tag+18",
+          257,
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f71706163652f71706163652e63"
+        ],
+        [
+          "init_event_rings._alloc_tag+18",
+          257,
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f71706163652f71706163652e63"
+        ],
+        [
+          "init_transfer_ring._alloc_tag+18",
+          257,
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f71706163652f71706163652e63"
+        ],
+        [
+          "init_transfer_rings._alloc_tag+18",
+          257,
+          "string:2e2e2f76656e646f722f71636f6d2f6f70656e736f757263652f71706163652f71706163652e63"
+        ]
+      ]
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 22,
+      "candidate_count": 22,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [
+        [
+          ".altinstructions+4",
+          261,
+          ".text+1b84"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+4",
+          261,
+          ".text+1b98"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

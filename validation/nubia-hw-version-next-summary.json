@@ -1,0 +1,36 @@
+{
+  "status": "PARTIAL_OFFLINE_ABI_MATCH",
+  "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c",
+  "candidate_sha256": "595437b2eff6c1673a64b3edb97c5b3e74be0d34ac8861b4233738b44e5e7184",
+  "import_crc_matches": 25,
+  "export_crc_matches": 5,
+  "kcfi_matches": 19,
+  "emulated_cases": 8545,
+  "emulation_differences": 0,
+  "identical_clean_builds": 2,
+  "normalized_runtime_match": false,
+  "device_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Type model inferred from a historical local artifact and checked by generated CRC.",
+    "Runtime sections differ; physical GPIO, concurrency and kernel acceptance unverified.",
+    "Diagnostic symbol versions and no BTF."
+  ],
+  "emulated_case_breakdown": {
+    "nubia_get_hw_id": 648,
+    "charger_100W": 648,
+    "charger_80W": 648,
+    "nubia_hw_pcb_version_show": 648,
+    "nubia_charge_version_show": 648,
+    "hml_config_version_show": 648,
+    "debug_value_show": 648,
+    "nubia_get_hw_pcb_version": 1296,
+    "nubia_hw_rf_band_show": 108,
+    "nubia_get_rf_band_by_gpio": 972,
+    "nubia_get_pcb_table_item_by_gpio": 432,
+    "debug_value_store": 5,
+    "probe_remove": 168,
+    "gpio_input_patterns": 1024,
+    "init_exit": 4
+  }
+}

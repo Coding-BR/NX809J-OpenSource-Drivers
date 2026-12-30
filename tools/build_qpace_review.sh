@@ -19,3 +19,25 @@ CANDIDATE="$OUT/module/qpace_drv.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines --named-bss > "$OUT/runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_metadata.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/metadata.json"
 "$TEST_PYTHON" "$ROOT/tools/test_qpace_offline.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/emulation.json"
+"$TEST_PYTHON" "$ROOT/tools/test_qpace_platform.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/platform.json"
+"$TEST_PYTHON" - "$OUT" "$KERNEL_OUT/include/config/kernel.release" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+out = Path(sys.argv[1])
+release = Path(sys.argv[2]).read_text().strip()
+def read(name):
+    return json.loads((out / (name + ".json")).read_text())
+for kind in ("imports", "exports"):
+    row = read("versions")[kind]
+    assert not row["stock_only"] and not row["candidate_only"] and not row["crc_differences"], kind
+metadata = read("metadata")["metadata"]
+assert all(row["match"] for key, row in metadata.items() if key != "vermagic")
+magic = metadata["vermagic"]
+if not magic["match"]:
+    old_release, old_flags = magic["stock"][0].split(" ", 1)
+    new_release, new_flags = magic["candidate"][0].split(" ", 1)
+    assert old_release and new_release == release and old_flags == new_flags
+assert read("emulation")["match"] and read("platform")["mismatch_count"] == 0
+PY

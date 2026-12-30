@@ -1,5 +1,19 @@
 # pm_debug · Candidato offline / Offline candidate
 
+**Estado atual · [ativo em teste no NX809J](pm-debug-device-trial.md).** Boot, identidade e leitura de parâmetros confirmados. A equivalência funcional completa permanece sem comprovação.
+
+## Ensaio preparado localmente · 30/12/2026
+
+O telefone ainda carregava o original. Três compilações locais produziram o mesmo SHA-256. O provedor original `smem.ko`, conferido pelo hash do inventário, exporta `qcom_smem_get` com o CRC esperado. Os 28 CRCs de importação, dois de exportação, 15 parâmetros e 23 etiquetas KCFI coincidem. Os 18.382 cenários simulados passaram também no binário assinado.
+
+O módulo foi assinado com o certificado de teste [Coding-BR](../certificates/coding-br-pm-debug-trial.pem). A assinatura CMS foi verificada e a remoção de dados de depuração preservou as seções de execução. O prefixo de versão difere do original. Os demais campos de `vermagic` coincidem e a versão candidata corresponde ao kernel alvo. O build usa uma tabela diagnóstica, sem `Module.symvers` completo ou BTF. A aceitação pelo kernel permanece sem teste.
+
+As imagens locais foram reconstruídas duas vezes com bytes idênticos. A comparação preservou os metadados de 319 caminhos e 23 descritores AVB. Somente `pm_debug.ko` foi substituído na árvore extraída. O par anterior, com Wi-Fi v10, está preservado em `.build/pm-debug-prepared/recovery/`. As imagens de teste ficam em `.build/pm-debug-prepared/test/`. Não houve gravação no telefone.
+
+[Binário e testes](../validation/pm-debug-signed-trial.json) · [Pré-verificação das imagens](../validation/pm-debug-image-preflight.json) · [Conferência anterior](../validation/next-driver-readiness-20261230.json)
+
+Os scripts de gravação e restauração verificam slot, TWRP, tamanhos, montagens e hashes. Ainda não foram executados no aparelho. Qualquer gravação exige autorização específica. Em caso de falha de boot, a recuperação pode exigir acesso físico ao TWRP.
+
 ## Português
 
 O código local implementa os 37 símbolos de função identificados no módulo original. O Kbuild vinculou um `pm_debug.ko` candidato sem assinatura. O código inclui os filtros IPv4 e IPv6, a coleta SMEM, os cálculos de retomada, os parâmetros e o ciclo de vida do módulo.
