@@ -54,6 +54,8 @@ def cache_fingerprint(reference, stock, kernel, kernel_out, compiler, visiting=(
     for name in ("compare_ledtrig_functions.py", "compare_module_runtime.py",
                  "check_zte_misc_kcfi.py", "check_module_data_exports.py", "compare_export_objects.py"):
         digest.update(sha(ROOT / "tools" / name).encode())
+    if config.get("runtime_symbol_order"):
+        digest.update(sha(ROOT / "tools/compare_symbol_order_runtime.py").encode())
     for spec in config.get("source_providers", []):
         child = cache_fingerprint(spec["reference"], stock.parent / (spec["module"] + ".ko"),
                                   kernel, kernel_out, compiler, (*visiting, reference))
@@ -420,14 +422,24 @@ def main():
                             "--candidate", str(candidate), *extra], stdout=stream, check=True)
     functions = json.loads((out / "functions.json").read_text())
     runtime = json.loads((out / "runtime.json").read_text())
+    runtime_match = runtime["object_normalized_match"]
+    if config.get("runtime_symbol_order"):
+        with (out / "symbol-order-runtime.json").open("w") as stream:
+            subprocess.run([str(a.test_python), str(ROOT / "tools/compare_symbol_order_runtime.py"),
+                            "--stock", str(a.stock), "--candidate", str(candidate)],
+                           stdout=stream, check=True)
+        runtime_match = json.loads((out / "symbol-order-runtime.json").read_text())["match"]
     matches = sum(bool(v["stock"] and v["candidate"] and v["direct_external_branches_match"]
                        and v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]) for v in functions.values())
     report = {"stock_sha256": sha(a.stock), "candidate_sha256": sha(candidate),
               "kernel_source_imports": len(set(imports) - set(imports_from_sources) - omitted), "additional_imports": config["extra_imports"],
               "export_versions_match": exports_match, "matching_raw_functions": matches,
-              "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
+              "function_count": len(functions), "normalized_runtime_match": runtime_match,
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
+    if config.get("runtime_symbol_order"):
+        report["runtime_comparison_method"] = "symbol_order"
+        report["original_runtime_comparison_match"] = runtime["object_normalized_match"]
     if compiler:
         report["compiler"] = compiler
     if kernel_export_owners:
@@ -541,7 +553,7 @@ def main():
                 or any(state != "offline_source_match" for state in provider_states.values())
                 or len(provider_states) != len(source_providers)
                 or matches != len(functions) or (not functions and not data_exports)
-                or not runtime["object_normalized_match"]
+                or not runtime_match
                 or not exports_match or not report.get("dependencies_match")
                 or set(report.get("kcfi", {})) & set(data_exports)
                 or (set(report.get("kcfi", {})) | set(data_exports)) != set(stock_exports)

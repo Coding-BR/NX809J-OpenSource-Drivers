@@ -1,0 +1,641 @@
+{
+  "stock_sha256": "55cda63b0c8a3ef60b5042efa1b0d642760d8cdad750e258a01994a5cf075117",
+  "candidate_sha256": "b840bbc7345bc55f902d2745114b7461e1c7bfab52b77a4574591985943b3897",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 23,
+    "zero_padding_bytes": [
+      16,
+      12
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 0,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": false,
+    ".exit.text": true,
+    ".data": false,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": false,
+    ".rodata.str1.1": false,
+    ".init.eh_frame": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 368,
+      "candidate_count": 368,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 46,
+      "candidate_count": 46,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 46,
+      "candidate_count": 46,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 78,
+      "candidate_count": 78,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 51,
+      "candidate_count": 51,
+      "stock_only": [
+        [
+          ".init.eh_frame+12c",
+          261,
+          "init_8226+0"
+        ],
+        [
+          ".init.eh_frame+158",
+          261,
+          "init_8909+0"
+        ],
+        [
+          ".init.eh_frame+184",
+          261,
+          "calibrate_8916+0"
+        ],
+        [
+          ".init.eh_frame+1bc",
+          261,
+          "init_8939+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "calibrate_8960+0"
+        ],
+        [
+          ".init.eh_frame+1e8",
+          261,
+          "calibrate_8974+0"
+        ],
+        [
+          ".init.eh_frame+224",
+          261,
+          "fixup_8974_points+0"
+        ],
+        [
+          ".init.eh_frame+238",
+          261,
+          "init_9607+0"
+        ],
+        [
+          ".init.eh_frame+27c",
+          261,
+          "calibrate_v1+0"
+        ],
+        [
+          ".init.eh_frame+2b4",
+          261,
+          "init_8956+0"
+        ],
+        [
+          ".init.eh_frame+2f4",
+          261,
+          "qfprom_read+0"
+        ],
+        [
+          ".init.eh_frame+328",
+          261,
+          "tsens_read_calibration+0"
+        ],
+        [
+          ".init.eh_frame+378",
+          261,
+          "tsens_calibrate_nvmem+0"
+        ],
+        [
+          ".init.eh_frame+3ac",
+          261,
+          "compute_intercept_slope+0"
+        ],
+        [
+          ".init.eh_frame+3c0",
+          261,
+          "tsens_calibrate_common+0"
+        ],
+        [
+          ".init.eh_frame+3ec",
+          261,
+          "tsens_read_calibration_legacy+0"
+        ],
+        [
+          ".init.eh_frame+40c",
+          261,
+          "get_temp_tsens_valid+0"
+        ],
+        [
+          ".init.eh_frame+444",
+          261,
+          "tsens_hw_to_mC+0"
+        ],
+        [
+          ".init.eh_frame+488",
+          261,
+          "get_temp_common+0"
+        ],
+        [
+          ".init.eh_frame+4c8",
+          261,
+          "init_common+0"
+        ],
+        [
+          ".init.eh_frame+50",
+          261,
+          "enable_8960+0"
+        ],
+        [
+          ".init.eh_frame+514",
+          261,
+          "tsens_enable_irq+0"
+        ],
+        [
+          ".init.eh_frame+544",
+          261,
+          "tsens_check_persist_data_feature+0"
+        ],
+        [
+          ".init.eh_frame+578",
+          261,
+          "tsens_resume_common+0"
+        ],
+        [
+          ".init.eh_frame+5ac",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+5d8",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+604",
+          261,
+          "tsens_probe+0"
+        ],
+        [
+          ".init.eh_frame+654",
+          261,
+          "tsens_remove+0"
+        ],
+        [
+          ".init.eh_frame+684",
+          261,
+          "tsens_register_irq+0"
+        ],
+        [
+          ".init.eh_frame+6c0",
+          261,
+          "tsens_combined_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+6f4",
+          261,
+          "tsens_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+738",
+          261,
+          "tsens_critical_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+788",
+          261,
+          "tsens_get_temp+0"
+        ],
+        [
+          ".init.eh_frame+7b4",
+          261,
+          "tsens_set_trips+0"
+        ],
+        [
+          ".init.eh_frame+804",
+          261,
+          "qti_tz_change_mode+0"
+        ],
+        [
+          ".init.eh_frame+84",
+          261,
+          "disable_8960+0"
+        ],
+        [
+          ".init.eh_frame+848",
+          261,
+          "qti_tz_get_trend+0"
+        ],
+        [
+          ".init.eh_frame+85c",
+          261,
+          "tsens_read_irq_state+0"
+        ],
+        [
+          ".init.eh_frame+89c",
+          261,
+          "tsens_thermal_zone_trip_update+0"
+        ],
+        [
+          ".init.eh_frame+8d0",
+          261,
+          "tsens_threshold_violated+0"
+        ],
+        [
+          ".init.eh_frame+90c",
+          261,
+          "tsens_dump_persist_data+0"
+        ],
+        [
+          ".init.eh_frame+940",
+          261,
+          "dbg_version_open+0"
+        ],
+        [
+          ".init.eh_frame+96c",
+          261,
+          "dbg_version_show+0"
+        ],
+        [
+          ".init.eh_frame+9a0",
+          261,
+          "dbg_sensors_open+0"
+        ],
+        [
+          ".init.eh_frame+9cc",
+          261,
+          "dbg_sensors_show+0"
+        ],
+        [
+          ".init.eh_frame+a08",
+          261,
+          "dbg_persist_max_min_open+0"
+        ],
+        [
+          ".init.eh_frame+a34",
+          261,
+          "dbg_persist_max_min_show+0"
+        ],
+        [
+          ".init.eh_frame+a60",
+          261,
+          "tsens_suspend+0"
+        ],
+        [
+          ".init.eh_frame+a8c",
+          261,
+          "tsens_resume+0"
+        ],
+        [
+          ".init.eh_frame+b8",
+          261,
+          "suspend_8960+0"
+        ],
+        [
+          ".init.eh_frame+e8",
+          261,
+          "resume_8960+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+114",
+          261,
+          "tsens_read_calibration_legacy+0"
+        ],
+        [
+          ".init.eh_frame+134",
+          261,
+          "get_temp_tsens_valid+0"
+        ],
+        [
+          ".init.eh_frame+16c",
+          261,
+          "tsens_hw_to_mC+0"
+        ],
+        [
+          ".init.eh_frame+1b0",
+          261,
+          "get_temp_common+0"
+        ],
+        [
+          ".init.eh_frame+1c",
+          261,
+          "qfprom_read+0"
+        ],
+        [
+          ".init.eh_frame+1f0",
+          261,
+          "init_common+0"
+        ],
+        [
+          ".init.eh_frame+23c",
+          261,
+          "tsens_enable_irq+0"
+        ],
+        [
+          ".init.eh_frame+26c",
+          261,
+          "tsens_check_persist_data_feature+0"
+        ],
+        [
+          ".init.eh_frame+2a0",
+          261,
+          "tsens_resume_common+0"
+        ],
+        [
+          ".init.eh_frame+2d4",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+300",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+32c",
+          261,
+          "tsens_probe+0"
+        ],
+        [
+          ".init.eh_frame+37c",
+          261,
+          "tsens_remove+0"
+        ],
+        [
+          ".init.eh_frame+3ac",
+          261,
+          "tsens_register_irq+0"
+        ],
+        [
+          ".init.eh_frame+3e8",
+          261,
+          "tsens_combined_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+41c",
+          261,
+          "tsens_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+460",
+          261,
+          "tsens_critical_irq_thread+0"
+        ],
+        [
+          ".init.eh_frame+4b0",
+          261,
+          "tsens_get_temp+0"
+        ],
+        [
+          ".init.eh_frame+4dc",
+          261,
+          "tsens_set_trips+0"
+        ],
+        [
+          ".init.eh_frame+50",
+          261,
+          "tsens_read_calibration+0"
+        ],
+        [
+          ".init.eh_frame+52c",
+          261,
+          "qti_tz_change_mode+0"
+        ],
+        [
+          ".init.eh_frame+570",
+          261,
+          "qti_tz_get_trend+0"
+        ],
+        [
+          ".init.eh_frame+584",
+          261,
+          "tsens_read_irq_state+0"
+        ],
+        [
+          ".init.eh_frame+5c4",
+          261,
+          "tsens_thermal_zone_trip_update+0"
+        ],
+        [
+          ".init.eh_frame+5f8",
+          261,
+          "tsens_threshold_violated+0"
+        ],
+        [
+          ".init.eh_frame+634",
+          261,
+          "tsens_dump_persist_data+0"
+        ],
+        [
+          ".init.eh_frame+668",
+          261,
+          "dbg_version_open+0"
+        ],
+        [
+          ".init.eh_frame+694",
+          261,
+          "dbg_version_show+0"
+        ],
+        [
+          ".init.eh_frame+6c8",
+          261,
+          "dbg_sensors_open+0"
+        ],
+        [
+          ".init.eh_frame+6f4",
+          261,
+          "dbg_sensors_show+0"
+        ],
+        [
+          ".init.eh_frame+730",
+          261,
+          "dbg_persist_max_min_open+0"
+        ],
+        [
+          ".init.eh_frame+75c",
+          261,
+          "dbg_persist_max_min_show+0"
+        ],
+        [
+          ".init.eh_frame+788",
+          261,
+          "tsens_suspend+0"
+        ],
+        [
+          ".init.eh_frame+7b4",
+          261,
+          "tsens_resume+0"
+        ],
+        [
+          ".init.eh_frame+7f4",
+          261,
+          "calibrate_v1+0"
+        ],
+        [
+          ".init.eh_frame+82c",
+          261,
+          "init_8956+0"
+        ],
+        [
+          ".init.eh_frame+86c",
+          261,
+          "init_8226+0"
+        ],
+        [
+          ".init.eh_frame+898",
+          261,
+          "init_8909+0"
+        ],
+        [
+          ".init.eh_frame+8c4",
+          261,
+          "calibrate_8916+0"
+        ],
+        [
+          ".init.eh_frame+8fc",
+          261,
+          "init_8939+0"
+        ],
+        [
+          ".init.eh_frame+928",
+          261,
+          "calibrate_8974+0"
+        ],
+        [
+          ".init.eh_frame+964",
+          261,
+          "fixup_8974_points+0"
+        ],
+        [
+          ".init.eh_frame+978",
+          261,
+          "init_9607+0"
+        ],
+        [
+          ".init.eh_frame+9bc",
+          261,
+          "calibrate_8960+0"
+        ],
+        [
+          ".init.eh_frame+9f0",
+          261,
+          "enable_8960+0"
+        ],
+        [
+          ".init.eh_frame+a0",
+          261,
+          "tsens_calibrate_nvmem+0"
+        ],
+        [
+          ".init.eh_frame+a24",
+          261,
+          "disable_8960+0"
+        ],
+        [
+          ".init.eh_frame+a58",
+          261,
+          "suspend_8960+0"
+        ],
+        [
+          ".init.eh_frame+a88",
+          261,
+          "resume_8960+0"
+        ],
+        [
+          ".init.eh_frame+d4",
+          261,
+          "compute_intercept_slope+0"
+        ],
+        [
+          ".init.eh_frame+e8",
+          261,
+          "tsens_calibrate_common+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

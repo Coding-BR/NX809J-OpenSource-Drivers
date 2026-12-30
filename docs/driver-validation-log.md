@@ -669,3 +669,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **SDHCI · 227/416 offline.** [sdhci-msm](strict-provider-upgrades.md) coincidiu em 79/79 funções e 155 CRCs. Sem instalação ou teste físico. / No installation or physical test.
 
 **I3C e IOMMU · 229/416 offline.** [Resultados e tentativas parciais](strict-provider-upgrades.md). Sem instalação ou teste físico. / No installation or physical testing.
+
+**Gunyah e sensores térmicos · 231/416 offline.** [Evidências](strict-provider-upgrades.md) registram 15/15 e 51/51 funções. O resultado térmico usa comparação por símbolos. Sem instalação ou teste físico. / No installation or physical testing.

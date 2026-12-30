@@ -1,0 +1,163 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4f20726b0758bffcae9f51a1b0c17f4827364323da5c090de317a895bc64570b",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 15,
+  "generated_exports": {
+    "gh_irq_accept": "0x9dd464a9",
+    "gh_irq_accept_notify": "0x834e3c66",
+    "gh_irq_lend": "0x1a19e2a7",
+    "gh_irq_lend_notify": "0x834e3c66",
+    "gh_irq_lend_v2": "0x908d75e5",
+    "gh_irq_reclaim": "0x834e3c66",
+    "gh_irq_release": "0x834e3c66",
+    "gh_irq_release_notify": "0x834e3c66",
+    "gh_irq_wait_for_lend": "0x6d6009e6",
+    "gh_irq_wait_for_lend_v2": "0xf49f4958"
+  },
+  "kcfi": {
+    "gh_irq_accept": {
+      "candidate": "0x91e47902",
+      "match": true,
+      "stock": "0x91e47902"
+    },
+    "gh_irq_accept_notify": {
+      "candidate": "0x2010e1bc",
+      "match": true,
+      "stock": "0x2010e1bc"
+    },
+    "gh_irq_lend": {
+      "candidate": "0x08144575",
+      "match": true,
+      "stock": "0x08144575"
+    },
+    "gh_irq_lend_notify": {
+      "candidate": "0x2010e1bc",
+      "match": true,
+      "stock": "0x2010e1bc"
+    },
+    "gh_irq_lend_v2": {
+      "candidate": "0xd71483dc",
+      "match": true,
+      "stock": "0xd71483dc"
+    },
+    "gh_irq_reclaim": {
+      "candidate": "0x2010e1bc",
+      "match": true,
+      "stock": "0x2010e1bc"
+    },
+    "gh_irq_release": {
+      "candidate": "0x2010e1bc",
+      "match": true,
+      "stock": "0x2010e1bc"
+    },
+    "gh_irq_release_notify": {
+      "candidate": "0x2010e1bc",
+      "match": true,
+      "stock": "0x2010e1bc"
+    },
+    "gh_irq_wait_for_lend": {
+      "candidate": "0x5b7f7ea6",
+      "match": true,
+      "stock": "0x5b7f7ea6"
+    },
+    "gh_irq_wait_for_lend_v2": {
+      "candidate": "0x7029d3c5",
+      "match": true,
+      "stock": "0x7029d3c5"
+    }
+  },
+  "kernel_source_imports": 8,
+  "matching_export_count": 10,
+  "matching_raw_functions": 15,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 8,
+    "source_built_module_export": 13
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_rm_get_vm_name": {
+      "crc": "0xdabeed4a",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_irq_to_virq": {
+      "crc": "0x9b16af5a",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_register_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_unregister_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_virq_to_irq": {
+      "crc": "0x27b81479",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_accept": {
+      "crc": "0xa0985590",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_accept_notify": {
+      "crc": "0x1725233f",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_lend": {
+      "crc": "0x461c823d",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_lend_notify": {
+      "crc": "0x1725233f",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_reclaim": {
+      "crc": "0x9a197aae",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_release": {
+      "crc": "0x9a197aae",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_irq_release_notify": {
+      "crc": "0x1725233f",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_get_vmid": {
+      "crc": "0x7d5243e3",
+      "owner": "gh_rm_drv"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_irq_accept": "0x9dd464a9",
+    "gh_irq_accept_notify": "0x834e3c66",
+    "gh_irq_lend": "0x1a19e2a7",
+    "gh_irq_lend_notify": "0x834e3c66",
+    "gh_irq_lend_v2": "0x908d75e5",
+    "gh_irq_reclaim": "0x834e3c66",
+    "gh_irq_release": "0x834e3c66",
+    "gh_irq_release_notify": "0x834e3c66",
+    "gh_irq_wait_for_lend": "0x6d6009e6",
+    "gh_irq_wait_for_lend_v2": "0xf49f4958"
+  },
+  "stock_sha256": "fe93ff90523064c4c5f538b8f1427e4d79d5487eee26873650732be32620436d",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

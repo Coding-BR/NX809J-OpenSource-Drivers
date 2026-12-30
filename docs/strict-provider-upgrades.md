@@ -130,3 +130,24 @@ Both candidates passed offline comparisons of functions, versions, exports, depe
 As fontes alternativas revisadas estão no [registro de procedência](../references/nx809j-tsens-i2c-reviewed-sources.json).
 
 Essas tentativas permanecem parciais e não entram na contagem. Nenhuma foi instalada. / These attempts remain partial and are excluded from the count. None was installed.
+
+### Gunyah e sensores térmicos / Gunyah and thermal sensors
+
+| Módulo | Funções | CRCs kernel + módulos | Evidências |
+|---|---:|---:|---|
+| gh_irq_lend | 15/15 | 8 + 13 | [Relatório](../validation/gh-irq-lend-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-gh-irq-lend-source-abi/evidence.json) |
+| qcom_tsens | 51/51 | 56 + 2 | [Relatório](../validation/qcom-tsens-strict-upgrade-candidate.json) · [Adaptação](../references/nx809j-qcom-tsens-thermal-adaptation.md) · [Comparação por símbolos](../validation/strict-provider-upgrades/qcom-tsens/symbol-order-runtime.json) |
+
+O `qcom_tsens` usa a fonte SM8850 com uma adaptação documentada do auxiliar
+térmico. A função original e a referência SM8650 não fazem a chamada adicional
+a `set_trips` nessa rotina. A comparação por símbolos verifica funções,
+destinos de desvios, palavras de tipo, dados, strings, registros de desenrolamento
+e relocações. A comparação bruta da ordem das seções continua divergente.
+Os [testes negativos](../validation/symbol-order-comparator-negative-tests.json)
+confirmaram a rejeição de alterações em cinco seções. O relatório parcial
+anterior permanece como histórico. O inventário chegou a 231/416.
+
+The thermal candidate uses the pinned SM8850 source with the documented helper
+adaptation. The symbol-order comparison passed, while the original section-order
+comparison remains different. Five controlled mutations were rejected.
+Neither candidate was signed, installed or tested on hardware.

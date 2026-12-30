@@ -1,0 +1,60 @@
+{
+  "config_defines": [
+    "CONFIG_GH_RM_DRV=1",
+    "CONFIG_GH_IRQ_LEND_MODULE=1",
+    "CONFIG_GH_ARM64_DRV=1",
+    "CONFIG_GH_PANIC_NOTIFIER=1",
+    "CONFIG_ARCH_QTI_VM=1",
+    "CONFIG_QTVM_WITH_AVF=1",
+    "CONFIG_HVC_GUNYAH_CONSOLE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gh_irq_accept",
+    "gh_irq_accept_notify",
+    "gh_irq_lend",
+    "gh_irq_lend_notify",
+    "gh_irq_lend_v2",
+    "gh_irq_reclaim",
+    "gh_irq_release",
+    "gh_irq_release_notify",
+    "gh_irq_wait_for_lend",
+    "gh_irq_wait_for_lend_v2"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "gh_rm_get_vm_name": "gh_rm_drv",
+    "gh_rm_irq_to_virq": "gh_rm_drv",
+    "gh_rm_register_notifier": "gh_rm_drv",
+    "gh_rm_unregister_notifier": "gh_rm_drv",
+    "gh_rm_virq_to_irq": "gh_rm_drv",
+    "gh_rm_vm_irq_accept": "gh_rm_drv",
+    "gh_rm_vm_irq_accept_notify": "gh_rm_drv",
+    "gh_rm_vm_irq_lend": "gh_rm_drv",
+    "gh_rm_vm_irq_lend_notify": "gh_rm_drv",
+    "gh_rm_vm_irq_reclaim": "gh_rm_drv",
+    "gh_rm_vm_irq_release": "gh_rm_drv",
+    "gh_rm_vm_irq_release_notify": "gh_rm_drv",
+    "ghd_rm_get_vmid": "gh_rm_drv"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "stock_sha256": "fe93ff90523064c4c5f538b8f1427e4d79d5487eee26873650732be32620436d",
+  "verify_dependencies": true
+}

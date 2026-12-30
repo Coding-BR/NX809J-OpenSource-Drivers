@@ -45,7 +45,7 @@ def main():
         key = name.replace("_", "-")
         target = directory / key
         target.mkdir(exist_ok=True)
-        for artifact in ("functions.json", "runtime.json", "kcfi.json", "data-exports.json",
+        for artifact in ("functions.json", "runtime.json", "symbol-order-runtime.json", "kcfi.json", "data-exports.json",
                          "emulation-callbacks.json", "emulation-initialization.json"):
             if (folder / artifact).is_file():
                 shutil.copyfile(folder / artifact, target / artifact)

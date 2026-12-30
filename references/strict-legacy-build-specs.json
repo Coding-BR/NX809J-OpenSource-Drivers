@@ -489,9 +489,14 @@
     "source_manifest": "references/nx809j-qcom-tsens-strict/sources.json",
     "source_replacements": [
       {
-        "kernel_path": "tsens.c",
+        "after": "#include \"thermal_hwmon.h\"",
         "before": "#include \"drivers/thermal/thermal_hwmon.h\"",
-        "after": "#include \"thermal_hwmon.h\""
+        "kernel_path": "tsens.c"
+      },
+      {
+        "after": "",
+        "before": "\tif (mode == THERMAL_DEVICE_DISABLED && tz->ops.set_trips)\n\t\ttz->ops.set_trips(tz, -INT_MAX, INT_MAX);\n",
+        "kernel_path": "thermal_zone_internal.h"
       }
     ],
     "module_include_dirs": [
@@ -592,5 +597,26 @@
         "after": "#include \"include/linux/adreno-smmu-priv.h\""
       }
     ]
+  },
+  "gh_irq_lend": {
+    "defines": [
+      "CONFIG_GH_RM_DRV=1",
+      "CONFIG_GH_IRQ_LEND_MODULE=1",
+      "CONFIG_GH_ARM64_DRV=1",
+      "CONFIG_GH_PANIC_NOTIFIER=1",
+      "CONFIG_ARCH_QTI_VM=1",
+      "CONFIG_QTVM_WITH_AVF=1",
+      "CONFIG_HVC_GUNYAH_CONSOLE=1"
+    ],
+    "directory": "variants/oneplus-reference/gh_irq_lend",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-gh-irq-lend-strict/sources.json"
   }
 }
