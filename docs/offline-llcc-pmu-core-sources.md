@@ -122,3 +122,7 @@ As candidatas [cpuss_telemetry](../references/nx809j-cpuss-telemetry/SOURCE.md) 
 ## MPAM MSC
 
 A fonte [OnePlus fixada](../references/nx809j-extended/SOURCE.md) foi compilada com o Makefile diagnóstico do [manifesto](../references/nx809j-mpam-msc-source-abi/). A comparação offline passou. / The pinned source passed offline comparison with the diagnostic Makefile.
+
+## Alocação de cache / Cache allocation
+
+A candidata [qcom_cache_allocation](../references/nx809j-qcom-cache-allocation/SOURCE.md) passou na comparação offline com provedores MPAM reconstruídos. A fonte foi adaptada e inclui caminhos `BUG_ON` inferidos. Esses caminhos exigem revisão antes de qualquer teste no aparelho. / The adapted source includes inferred `BUG_ON` paths that require review before device testing.

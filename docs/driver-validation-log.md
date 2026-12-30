@@ -639,3 +639,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **CPUSS · comparação offline / offline comparison.** [Telemetria e estatísticas de suspensão](source-abi-existing-candidate-batch.md) coincidem em funções, CRCs e runtime normalizado com provedores de fonte. Os registros históricos do aparelho permanecem separados. Sem teste físico nesta etapa. / Historical device records remain separate. No physical test in this stage.
 
 **MPAM MSC · comparação offline / offline comparison.** [19/19 funções e 15/15 exportações](../validation/mpam-msc-source-abi-candidate.json) coincidem com CRCs do kernel gerados de fonte e runtime normalizado. Sem teste físico nesta etapa. / No physical test in this stage.
+
+**qcom_cache_allocation · comparação offline / offline comparison.** [Relatório](../validation/qcom-cache-allocation-source-abi-candidate.json) confirma funções, CRCs e runtime normalizado com provedores MPAM. As [alterações inferidas](../references/nx809j-qcom-cache-allocation/SOURCE.md) incluem `BUG_ON` e exigem revisão antes de teste físico. Sem instalação nesta etapa. / No installation in this stage.

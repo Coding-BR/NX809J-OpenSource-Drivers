@@ -1,0 +1,35 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_MPAM=1",
+    "CONFIG_QTI_MPAM_MSC=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "msc_system_get_partition": "mpam_msc",
+    "msc_system_set_partition": "mpam_msc",
+    "qcom_mpam_get_version": "mpam"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned source and source-generated kernel CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "mpam",
+      "reference": "nx809j-mpam-source-abi"
+    },
+    {
+      "module": "mpam_msc",
+      "reference": "nx809j-mpam-msc-source-abi"
+    }
+  ],
+  "stock_sha256": "6b5b5cfe818540d40c1cf7cbddcb95ead1cbfd3306d18459d3077a09f961b711",
+  "verify_dependencies": true
+}
