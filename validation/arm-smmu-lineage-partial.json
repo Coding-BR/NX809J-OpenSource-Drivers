@@ -1,0 +1,50 @@
+{
+  "additional_object_imports": [
+    "__list_del_entry_valid_or_report",
+    "__this_module",
+    "bus_find_device",
+    "gen_pool_add_owner",
+    "gen_pool_alloc_algo_owner",
+    "gen_pool_create",
+    "gen_pool_destroy",
+    "gen_pool_free_owner",
+    "kasan_flag_enabled",
+    "memset",
+    "of_address_to_resource"
+  ],
+  "candidate_kind": "linked_object_not_kernel_module",
+  "candidate_only_functions": [
+    "arm_smmu_master_install_s2crs",
+    "arm_smmu_pm_freeze_late",
+    "arm_smmu_pm_restore_early",
+    "qcom_alloc_pages",
+    "qcom_free_pages"
+  ],
+  "candidate_sha256": "c999193e867b2628805eae0f6ab32c8a7df4f1620a96f0fef812b2b34cfb5354",
+  "device_test": false,
+  "functions": 189,
+  "linked_object_sha256": "c999193e867b2628805eae0f6ab32c8a7df4f1620a96f0fef812b2b34cfb5354",
+  "matching_raw_functions": 135,
+  "missing_object_imports": [
+    "driver_find_device"
+  ],
+  "module_linked": false,
+  "reference": "references/nx809j-arm-smmu-lineage",
+  "scope": "Linked ARM64 object comparison only. Module modpost failed; no complete module or strict match.",
+  "signed": false,
+  "state": "partial_object_only",
+  "stock_only_functions": [],
+  "stock_sha256": "8aa68bf5a25e80f04ddc210f64bfa04ab78ce57cab61adeb49e8c0915c764ed3",
+  "unresolved_modpost_symbols": [
+    "__list_del_entry_valid_or_report",
+    "bus_find_device",
+    "gen_pool_add_owner",
+    "gen_pool_alloc_algo_owner",
+    "gen_pool_create",
+    "gen_pool_destroy",
+    "gen_pool_free_owner",
+    "kasan_flag_enabled",
+    "memset",
+    "of_address_to_resource"
+  ]
+}

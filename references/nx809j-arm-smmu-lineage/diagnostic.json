@@ -1,0 +1,82 @@
+{
+  "config_defines": [
+    "CONFIG_ARM_SMMU_MODULE=1",
+    "CONFIG_ARM_SMMU_QCOM=1",
+    "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
+    "CONFIG_QTI_IOMMU_SUPPORT=1",
+    "CONFIG_ARM_SMMU_NVIDIA=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/iommu/arm/arm-smmu",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "fast_smmu_init_mapping": "qcom_iommu_util",
+    "fast_smmu_put_dma_cookie": "qcom_iommu_util",
+    "iommu_logger_register": "iommu-logger",
+    "iommu_logger_unregister": "iommu-logger",
+    "qcom_alloc_io_pgtable_ops": "qcom_iommu_util",
+    "qcom_dma_iommu_is_ready": "qcom_iommu_util",
+    "qcom_free_io_pgtable_ops": "qcom_iommu_util",
+    "qcom_io_pgtable_free_page": "qcom_iommu_util",
+    "qcom_iommu_get_fast_iova_range": "qcom_iommu_util",
+    "qcom_scm_io_readl": "qcom-scm",
+    "qcom_scm_is_available": "qcom-scm",
+    "qcom_scm_qsmmu500_wait_safe_toggle": "qcom-scm",
+    "register_qcom_iommu_ops": "qcom_iommu_util"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Experimental LineageOS source with matching NVIDIA object configuration; offline strict validation required.",
+  "source_providers": [
+    {
+      "module": "iommu-logger",
+      "reference": "nx809j-iommu-logger-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "qcom_iommu_util",
+      "reference": "nx809j-qcom-iommu-util-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include \"iommu-logger.h\"",
+      "before": "#include \"../../iommu-logger.h\"",
+      "kernel_path": "arm-smmu.c"
+    },
+    {
+      "after": "#include \"qcom-dma-iommu-generic.h\"",
+      "before": "#include \"../../qcom-dma-iommu-generic.h\"",
+      "kernel_path": "arm-smmu.c"
+    },
+    {
+      "after": "#include \"qcom-io-pgtable-alloc.h\"",
+      "before": "#include \"../../qcom-io-pgtable-alloc.h\"",
+      "kernel_path": "arm-smmu.c"
+    },
+    {
+      "after": "#define TRACE_INCLUDE_PATH .",
+      "before": "#define TRACE_INCLUDE_PATH ../../drivers/iommu/arm/arm-smmu",
+      "kernel_path": "arm-smmu-trace.h"
+    },
+    {
+      "after": "#include \"include/linux/adreno-smmu-priv.h\"",
+      "before": "#include <linux/adreno-smmu-priv.h>",
+      "kernel_path": "arm-smmu-qcom.c"
+    }
+  ],
+  "stock_sha256": "8aa68bf5a25e80f04ddc210f64bfa04ab78ce57cab61adeb49e8c0915c764ed3",
+  "verify_dependencies": true
+}
