@@ -1,0 +1,122 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "fefa4c057d01f2b5a2c922713618bd90b5d1a57a6e3f7fea0714ff62298b788f",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 10,
+  "generated_exports": {
+    "coresight_qmi_assign_atid": "0x99b1a8fa",
+    "coresight_qmi_etr_assign": "0x1c0b82f1",
+    "coresight_qmi_remote_etm_disable": "0xba652a87",
+    "coresight_qmi_remote_etm_enable": "0xf85e516f"
+  },
+  "kcfi": {
+    "coresight_qmi_assign_atid": {
+      "candidate": "0x2785a12c",
+      "match": true,
+      "stock": "0x2785a12c"
+    },
+    "coresight_qmi_etr_assign": {
+      "candidate": "0xa1808fc6",
+      "match": true,
+      "stock": "0xa1808fc6"
+    },
+    "coresight_qmi_remote_etm_disable": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "coresight_qmi_remote_etm_enable": {
+      "candidate": "0x1401404b",
+      "match": true,
+      "stock": "0x1401404b"
+    }
+  },
+  "kernel_source_imports": 11,
+  "matching_export_count": 4,
+  "matching_raw_functions": 10,
+  "module_provider_states": {
+    "coresight": "offline_source_match",
+    "qmi_helpers": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 11,
+    "source_built_module_export": 12
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    },
+    "qmi_add_lookup": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_request": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_cancel": {
+      "crc": "0x01f951b1",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_init": {
+      "crc": "0xf0cd9030",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_wait": {
+      "crc": "0xdb001aa5",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "coresight_qmi_assign_atid": "0x99b1a8fa",
+    "coresight_qmi_etr_assign": "0x1c0b82f1",
+    "coresight_qmi_remote_etm_disable": "0xba652a87",
+    "coresight_qmi_remote_etm_enable": "0xf85e516f"
+  },
+  "stock_sha256": "ec1df9bb4b7b221151a0a5867d4e22c5b75eefccc00421507654bf7b49449643",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

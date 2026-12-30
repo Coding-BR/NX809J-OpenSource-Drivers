@@ -55,6 +55,13 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | phy-qcom-qmp-combo | 39/39 | 61 | 0 | [Relatório](../validation/phy-qcom-qmp-combo-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-qcom-qmp-combo-source-abi/) · [Comparações](../validation/source-abi/phy-qcom-qmp-combo/) |
 | cdsprm | 41/41 | 68 | 10 | [Relatório](../validation/cdsprm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cdsprm-source-abi/) · [Comparações](../validation/source-abi/cdsprm/) |
 
+| coresight-csr | 38/38 | 31 + 6 módulo/module | 11 | [Relatório](../validation/coresight-csr-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-csr-source-abi/) · [Comparações](../validation/source-abi/coresight-csr/) |
+| coresight-qmi | 10/10 | 11 + 12 módulo/module | 4 | [Relatório](../validation/coresight-qmi-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-qmi-source-abi/) · [Comparações](../validation/source-abi/coresight-qmi/) |
+| cpu-mpam | 19/19 | 42 + 4 módulo/module | 0 | [Relatório](../validation/cpu-mpam-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cpu-mpam-source-abi/) · [Comparações](../validation/source-abi/cpu-mpam/) |
+
+| msm-sharedmem | 5/5 | 18 + 0 módulo/module | 0 | [Relatório](../validation/msm-sharedmem-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-msm-sharedmem-source-abi/) · [Comparações](../validation/source-abi/msm-sharedmem/) |
+| phy-msm-m31-eusb2 | 16/16 | 45 + 1 módulo/module | 0 | [Relatório](../validation/phy-msm-m31-eusb2-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-msm-m31-eusb2-source-abi/) · [Comparações](../validation/source-abi/phy-msm-m31-eusb2/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
@@ -66,3 +73,11 @@ Mapas de símbolos e intervalos de dados anônimos documentam diferenças de nom
 Symbol maps and anonymous data ranges document compiler-generated naming or placement differences. Corresponding bytes and relocations remain subject to comparison. Allocation-tag line differences are recorded separately. Normalized matching is not binary identity.
 
 Os módulos de mensagens que exportam dados podem ter zero funções. Seus objetos exportados e relocações são comparados em `data-exports.json`. Os conjuntos indicados nos manifestos, incluindo SMEM e SLIMbus, requerem Clang 12833971 conforme o manifesto. / Data-only message modules may have zero functions. Their exported objects and relocations are compared in `data-exports.json`. The stacks marked in the manifests, including SMEM and SLIMbus, require Clang 12833971 as specified in the manifest.
+
+Quando um objeto do kernel é distribuído como módulo, o manifesto pode registrar o proprietário em `kernel_export_owners`. O compilador gera o CRC do objeto e o compara ao CRC da exportação do módulo original fixado por hash. Isso comprova a exportação usada, sem comprovar o módulo fornecedor inteiro. / When a kernel object ships as a module, the manifest may record its owner. The generated object CRC is checked against the hash-pinned stock module export. This verifies the imported export, not the entire provider module.
+
+## Pendências verificadas / Verified pending items
+
+- [QRTR MHI](../validation/qrtr-mhi-source-abi-attempt.json) continua pendente. O CRC do objeto do kernel diverge do módulo original. / The kernel object CRC differs from the stock module.
+- [CoreSight Dummy](../validation/coresight-dummy-source-abi-attempt.json) continua pendente. A candidata libera uma requisição QMI e introduz uma importação ausente no original. É necessário verificar a propriedade da memória antes de alterar essa liberação. / The candidate frees a QMI request and introduces an import absent from stock. Verify ownership before changing cleanup.
+- CoreSight TPDM requer `qcom_scm_get_sec_dump_state`, ausente na árvore de kernel usada para gerar CRCs. O fonte Qualcomm revisado está em [referências](../references/nx809j-qcom-ice-source-abi/upstream-qcom_scm.c), mas a exportação ainda precisa ser validada a partir de fonte compilada. / The Qualcomm source contains the export, which still needs source-build validation.

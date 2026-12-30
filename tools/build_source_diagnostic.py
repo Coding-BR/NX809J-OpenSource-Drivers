@@ -80,7 +80,7 @@ def main():
         build = a.kernel_out.resolve()
         for spec in source_providers:
             name = spec["module"]
-            if not re.fullmatch(r"[a-z0-9_]+", name):
+            if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", name):
                 raise SystemExit("Invalid provider name")
             provider = out / ("provider-" + name)
             command = [str(a.test_python), str(Path(__file__).resolve()),
@@ -215,8 +215,25 @@ def main():
             raise SystemExit("Source provider CRC mismatch: " + name)
     if set(found) != (set(imports) - set(imports_from_sources)) | set(config["extra_imports"]):
         raise SystemExit("Kernel import coverage mismatch")
+    # Some kernel source objects are shipped as vendor modules. Preserve their
+    # module ownership only after checking the generated and original CRCs.
+    kernel_export_owners = config.get("kernel_export_owners", {})
+    kernel_owner_modules = config.get("kernel_owner_modules", {})
+    if set(kernel_export_owners.values()) != set(kernel_owner_modules):
+        raise SystemExit("Invalid kernel object owner mapping")
+    for owner, spec in kernel_owner_modules.items():
+        if (not a.provider_directory or not re.fullmatch(r"[a-z0-9_-]+", owner)
+                or spec["file"] != owner + ".ko"):
+            raise SystemExit("Invalid kernel object owner")
+        stock_owner = a.provider_directory / spec["file"]
+        if sha(stock_owner) != spec["sha256"]:
+            raise SystemExit("Kernel object owner hash mismatch: " + owner)
+        owner_exports = versions(stock_owner, "--show-exports")
+        for symbol, mapped_owner in kernel_export_owners.items():
+            if mapped_owner == owner and (symbol not in found or owner_exports.get(symbol) != found[symbol]["crc"]):
+                raise SystemExit("Kernel object owner CRC mismatch: " + symbol)
     symvers = out / "providers.symvers"
-    lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
+    lines = [f"{v['crc']}\t{n}\t{kernel_export_owners.get(n, 'vmlinux')}\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
     provider_owner = type_provider["name"] if type_provider else provider_name
     kernel_type_symbols = set(type_provider.get("kernel_type_symbols", [])) if type_provider else set()
     lines += [f"{c}\t{n}\t{'vmlinux' if n in kernel_type_symbols else provider_owner}\tEXPORT_SYMBOL\t\n"
@@ -323,6 +340,8 @@ def main():
               "scope": config["scope"]}
     if compiler:
         report["compiler"] = compiler
+    if kernel_export_owners:
+        report["kernel_object_module_owners"] = kernel_export_owners
     if not (provider_name or type_provider or source_providers or boot_providers):
         report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"]}
     if provider_name:

@@ -1,0 +1,44 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "f53d20b0f108853687a1994f5ab72debf8bb6d38e79034fc04826f11c011c48e",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 16,
+  "generated_exports": {},
+  "kernel_object_module_owners": {
+    "qcom_scm_io_writel": "qcom-scm"
+  },
+  "kernel_source_imports": 45,
+  "matching_export_count": 0,
+  "matching_raw_functions": 16,
+  "module_provider_states": {
+    "repeater": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 45,
+    "source_built_module_export": 1
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "devm_usb_get_repeater_by_phandle": {
+      "crc": "0xa12b90e6",
+      "owner": "repeater"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "repeater",
+      "reference": "nx809j-repeater-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "c08383ef812b5d36faad24c31ba4a5f8d85c76a7468aec51d615b718ffbd533f",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

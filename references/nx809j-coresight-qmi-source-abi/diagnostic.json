@@ -1,0 +1,54 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT=1",
+    "CONFIG_CORESIGHT_QMI=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "coresight_qmi_assign_atid",
+    "coresight_qmi_etr_assign",
+    "coresight_qmi_remote_etm_disable",
+    "coresight_qmi_remote_etm_enable"
+  ],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "private/coresight-trace-id.h",
+    "include/linux/coresight.h",
+    "private/qmi-legacy.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "private",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_alloc_device_name": "coresight",
+    "coresight_get_platform_data": "coresight",
+    "coresight_register": "coresight",
+    "coresight_unregister": "coresight",
+    "qmi_add_lookup": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_response_type_v01_ei": "qmi_helpers",
+    "qmi_send_request": "qmi_helpers",
+    "qmi_txn_cancel": "qmi_helpers",
+    "qmi_txn_init": "qmi_helpers",
+    "qmi_txn_wait": "qmi_helpers"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "ec1df9bb4b7b221151a0a5867d4e22c5b75eefccc00421507654bf7b49449643",
+  "verify_dependencies": true
+}

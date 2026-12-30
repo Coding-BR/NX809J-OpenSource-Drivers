@@ -1,0 +1,50 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT=1",
+    "CONFIG_CORESIGHT_CSR=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "coresight_csr_get",
+    "coresight_csr_hwctrl_set",
+    "coresight_csr_set_byte_cntr",
+    "coresight_csr_set_etr_atid",
+    "msm_qdss_csr_disable_bam_to_usb",
+    "msm_qdss_csr_disable_eth",
+    "msm_qdss_csr_disable_flush",
+    "msm_qdss_csr_enable_bam_to_usb",
+    "msm_qdss_csr_enable_eth",
+    "msm_qdss_csr_enable_flush",
+    "of_get_coresight_csr_name"
+  ],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "private/coresight-trace-id.h",
+    "include/linux/coresight.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "private",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_alloc_device_name": "coresight",
+    "coresight_get_path": "coresight",
+    "coresight_get_platform_data": "coresight",
+    "coresight_get_sink": "coresight",
+    "coresight_register": "coresight",
+    "coresight_unregister": "coresight"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    }
+  ],
+  "stock_sha256": "5af83b113c11dc8ea50ad52a4138d9c5dc1bbc1fadb4c6eadaa90a90415d0f3d",
+  "verify_dependencies": true
+}

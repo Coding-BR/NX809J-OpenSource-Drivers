@@ -1,0 +1,33 @@
+{
+  "config_defines": [
+    "CONFIG_SCHED_WALT=1",
+    "CONFIG_QTI_MPAM=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom/mpam",
+  "module_forced_includes": [],
+  "module_include_dirs": [
+    "include",
+    "private",
+    "."
+  ],
+  "provider_symbols": {
+    "qcom_mpam_config_monitor": "mpam",
+    "qcom_mpam_get_cache_partition": "mpam",
+    "qcom_mpam_get_version": "mpam",
+    "qcom_mpam_set_cache_partition": "mpam"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "mpam",
+      "reference": "nx809j-mpam-source-abi"
+    }
+  ],
+  "stock_sha256": "853f6121383afd11a489962777c2548b1e2a7ed9961d360d0623779e479c8bcc",
+  "verify_dependencies": true
+}
