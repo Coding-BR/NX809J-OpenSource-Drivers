@@ -28,3 +28,24 @@ O script copia a saída do kernel para a pasta de trabalho e compila apenas o ob
 The pinned public AWINIC source supports the AW86938 chip. The probe adapted a pinctrl include and the I²C probe signature to kernel 6.12, then built an ARM64 object. Five raw function bodies matched among 160 stock functions and 153 candidate functions. Import names still differ. No module with verified CRCs was produced.
 
 The stock module contains additional features, including Richtap functions. A second SM8850 source was examined. Its unadapted build encountered vendor-specific references and type differences. Both sources remain research leads. No device installation or loading occurred. The linked report and command record the scope of the probe.
+
+## Segunda base Awinic OnePlus / Second Awinic OnePlus base
+
+A [fonte OnePlus fixada](../references/nx809j-haptic-86938-oneplus-probe/sources.json) inclui identificação explícita do AW86938S e código condicionado por AAC_RICHTAP. O objeto foi compilado com a configuração Oplus da fonte. Para comparar os símbolos, a grafia `aw8693xs` foi mapeada para `aw8693x`. A mudança de nome não estabelece equivalência dos circuitos.
+
+A comparação encontrou 71 nomes compartilhados, 15 corpos brutos coincidentes com destinos externos coincidentes e 15 após normalização. O original tem 160 funções e o objeto tem 310, pois inclui outras famílias de chips. Os 11 nomes `richtap_*` do original continuam sem correspondência direta. Há 19 importações exclusivas do original e 18 da candidata. As integrações Oplus e a organização do código ainda exigem adaptação. O resultado é uma pesquisa de objeto, sem módulo com CRCs validados ou teste físico.
+
+[Relatório](../validation/haptic-86938-oneplus-probe/report.json) · [Funções](../validation/haptic-86938-oneplus-probe/functions.json). Os arquivos são obtidos pelas URLs fixadas e verificados por SHA-256. Os cabeçalhos sem licença explícita são identificados como NOASSERTION e não foram redistribuídos no repositório.
+
+The pinned OnePlus source explicitly identifies AW86938S and includes code gated by AAC_RICHTAP. The object uses the source's Oplus configuration. For comparison, `aw8693xs` symbols were mapped to `aw8693x`. There are 71 shared names and 15 raw matches with matching external call targets. The object contains 310 functions across several chips, while stock has 160. The 11 stock `richtap_*` names remain unmatched. The object has 18 additional and 19 missing import names. Module CRCs and runtime behavior remain unverified.
+
+### Reproduzir / Reproduce
+
+Use o Clang Android 12833971 no PATH, uma saída nova e Python com pyelftools. `--download` busca somente arquivos ausentes nas URLs fixadas. Sem essa opção, o cache de fontes deve estar preenchido. / Use Android Clang 12833971 on PATH, a new output directory and Python with pyelftools. The optional download fetches missing pinned sources.
+
+~~~sh
+python3 tools/probe_haptic_86938_oneplus.py \
+  --kernel-source /path/kernel-source --kernel-out /path/prepared-kernel-out \
+  --stock /path/originals/haptic_86938.ko --test-python /path/venv/bin/python3 \
+  --source-cache /path/source-cache --download --output /path/new-output
+~~~

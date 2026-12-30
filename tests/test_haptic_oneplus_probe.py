@@ -1,0 +1,55 @@
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("haptic_probe", ROOT / "tools/probe_haptic_86938_oneplus.py")
+probe = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(probe)
+
+
+class HapticOneplusProbeTests(unittest.TestCase):
+    def test_manifest_is_pinned(self):
+        entries = json.loads(probe.MANIFEST.read_text())
+        self.assertEqual(len(entries), 8)
+        for entry in entries:
+            self.assertIn(entry["revision"], entry["url"])
+            self.assertEqual(len(entry["sha256"]), 64)
+
+    def test_source_mapping_and_hash_check(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = b"aw8693xs_func_list\r\n"
+            source = root / "cache/aw_haptic/example.c"
+            source.parent.mkdir(parents=True)
+            source.write_bytes(data)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps([{"path": "aw_haptic/example.c",
+                                             "sha256": hashlib.sha256(data).hexdigest()}]))
+            with patch.object(probe, "MANIFEST", manifest):
+                probe.prepare_sources(root / "cache", root / "output")
+                self.assertEqual((root / "output/aw_haptic/example.c").read_bytes(),
+                                 b"aw8693x_func_list\n")
+                source.write_bytes(b"changed")
+                with self.assertRaises(ValueError):
+                    probe.prepare_sources(root / "cache", root / "other")
+
+    def test_evidence_is_partial(self):
+        evidence = ROOT / "validation/haptic-86938-oneplus-probe"
+        report = json.loads((evidence / "report.json").read_text())
+        functions = json.loads((evidence / "functions.json").read_text())
+        shared = [v for v in functions.values() if v["stock"] and v["candidate"]]
+        self.assertEqual(len(shared), report["shared_function_names"])
+        self.assertEqual(sum(v["direct_external_branches_match"] and
+                             v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"]
+                             for v in shared), report["raw_matches"])
+        self.assertFalse(report["module_built"])
+        self.assertFalse(report["device_test"])
+
+
+if __name__ == "__main__":
+    unittest.main()
