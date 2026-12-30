@@ -40,4 +40,4 @@ A [revisão do ciclo de vida](wcd-usbss-i2c-device-trial.md) acrescentou limpeza
 
 ## Ensaio posterior / Subsequent device trial
 
-O [ensaio no aparelho](wcd-usbss-i2c-device-trial.md) confirmou boot, identidade e vínculo da candidata. A leitura registrou ADB USB e alimentação online. O áudio USB-C e a troca de papéis permanecem sem validação física. / The candidate booted and bound successfully. Physical USB-C audio and role changes remain unverified.
+O [ensaio no aparelho](wcd-usbss-i2c-device-trial.md) confirmou boot, identidade e vínculo da candidata. A leitura registrou ADB USB e alimentação online. O usuário confirmou áudio e carga. A troca de papéis permanece sem validação física. / The candidate booted and bound successfully. The user confirmed audio and charging.
