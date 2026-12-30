@@ -1886,6 +1886,8 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **MSM GPI · Offline.** 53/53 funções, 78 CRCs do kernel, seis CRCs de provedores e 13/13 exportações com KCFI coincidem. IPC e SMEM continuam parcialmente validados. Sem instalação. / IPC and SMEM implementations remain partially validated. [Relatório / Report](docs/msm-gpi-source-abi.md).
 
+**LED pattern trigger · Offline.** 17/17 funções e 28/28 CRCs gerados das fontes locais coincidem. Sem instalação. / No installation. [Relatório / Report](docs/ledtrig-pattern-source-abi.md).
+
 **SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).
 
 **Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).

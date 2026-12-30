@@ -372,7 +372,7 @@ def main():
                 or matches != len(functions) or not functions or not runtime["object_normalized_match"]
                 or not exports_match or not report.get("dependencies_match")
                 or set(report.get("kcfi", {})) != set(stock_exports)
-                or not all(v["match"] for v in report["kcfi"].values())):
+                or not all(v["match"] for v in report.get("kcfi", {}).values())):
             raise SystemExit("Strict source match requirements not met")
         report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
