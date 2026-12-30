@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-12-29T23:43:35.292407+00:00",
+  "method": "Synthetic TCP over local LAN, wlan0 to wired host, one stream per direction",
+  "caveat": "Short test. Server send timing includes socket buffering and is not a calibrated throughput benchmark.",
+  "results": {
+    "download": {
+      "bytes": 536870912,
+      "server_seconds": 19.235,
+      "approx_server_mbps": 223.3,
+      "end_to_end_seconds": 19.424
+    },
+    "upload": {
+      "bytes": 536870912,
+      "server_seconds": 16.251,
+      "approx_server_mbps": 264.3,
+      "end_to_end_seconds": 16.325
+    }
+  },
+  "wifi_counters_before": {
+    "rx_packets": 105,
+    "tx_packets": 124,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 0,
+    "tx_dropped": 0
+  },
+  "wifi_counters_after": {
+    "rx_packets": 415277,
+    "tx_packets": 390423,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 0,
+    "tx_dropped": 0
+  },
+  "wifi_counter_deltas": {
+    "rx_packets": 415172,
+    "tx_packets": 390299,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 0,
+    "tx_dropped": 0
+  }
+}

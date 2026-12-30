@@ -1,0 +1,40 @@
+--- a/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/umac/mlme/connection_mgr/core/src/wlan_cm_bss_scoring.c
++++ b/vendor/qcom/opensource/wlan/qca-wifi-host-cmn/umac/mlme/connection_mgr/core/src/wlan_cm_bss_scoring.c
+@@ -1461,6 +1461,10 @@
+ 		return true;
+ 	}
+ 
++	/* Match the observed ZTE path for an absent RSN IE. */
++	if (!entry->ie_list.rsn && entry->neg_sec_info.key_mgmt > 1)
++		return false;
++
+ 	/* Get the OEM EHT configuration. */
+ 	status = wlan_mlme_get_oem_eht_mlo_config(psoc, &oem_eht_cfg);
+ 	if (QDF_IS_STATUS_ERROR(status)) {
+@@ -1468,14 +1472,6 @@
+ 		return false;
+ 	}
+ 
+-	//#ifdef OPLUS_BUG_STABILITY
+-	if (!entry->ie_list.rsn) {
+-		mlme_debug(QDF_MAC_ADDR_FMT ": RSN IE not present, is allowed: %d",
+-			   QDF_MAC_ADDR_REF(entry->bssid.bytes), WLAN_CRYPTO_NONE_OEM_EHT_CFG_ALLOWED(oem_eht_cfg));
+-		return WLAN_CRYPTO_NONE_OEM_EHT_CFG_ALLOWED(oem_eht_cfg);
+-	}
+-	//#endif /* OPLUS_BUG_STABILITY */
+-
+ 	/* Check if the AP is ML capable or not */
+ 	mlie_present = entry->ie_list.multi_link_bv ? true : false;
+ 
+@@ -1490,6 +1486,11 @@
+ 			   QDF_MAC_ADDR_REF(entry->bssid.bytes));
+ 		return false;
+ 	}
++
++	/* The ZTE path permits an open, non-MLO AP without PMF here. */
++	if (!entry->ie_list.rsn &&
++	    !(neg_sec_info->rsn_caps & WLAN_CRYPTO_RSN_CAP_MFP_ENABLED))
++		return !is_mlo_connect;
+ 
+ 	if (neg_sec_info->rsn_caps & WLAN_CRYPTO_RSN_CAP_MFP_ENABLED) {
+ 		/* For entreprise APs, only check if PMF is enabled or not */

@@ -1,6 +1,6 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-29T22:44:51+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T00:22:16+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
@@ -223,7 +223,7 @@ Coleta UTC / Snapshot UTC `2026-12-29T22:44:51+00:00` · Kernel `6.12.23-android
 | [q6_notifier_dlkm](../docs/q6-notifier-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6_notifier_dlkm-device-trial.md) |
 | [q6_pdr_dlkm](../drivers/q6_pdr_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependente / Boot, identity and consumer](../docs/q6-pdr-dlkm-device-trial.md) |
 | [qbt_handler](../docs/qbt-handler-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qbt_handler-device-trial.md) |
-| [qca_cld3_peach_v2](../docs/qcacld3-micode-dp-review.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e Wi-Fi / Boot, identity and Wi-Fi](../docs/qcacld3-micode-dp-review.md) |
+| [qca_cld3_peach_v2](../docs/qcacld3-chain-mask-v10.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e Wi-Fi / Boot, identity and Wi-Fi](../docs/qcacld3-chain-mask-v10.md) |
 | [qce50_dlkm](../docs/qce50-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qce50-dlkm-device-trial.md) |
 | [qcedev-mod_dlkm](../docs/qcedev-mod-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcedev-mod-dlkm-device-trial.md) |
 | [qcom-amoled-regulator](../docs/qcom-amoled-regulator-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qcom-amoled-regulator-device-trial.md) |

@@ -38,12 +38,24 @@ def main():
     parser.add_argument("--expected-vbmeta-sha256", required=True)
     parser.add_argument("--candidate-record", type=Path,
                         default=ROOT / "validation/qcacld3-micode-dp-v7-build.json")
+    parser.add_argument("--baseline-device-result", type=Path,
+                        help="Verified live baseline for a subsequent trial")
     parser.add_argument("--certificate", type=Path,
                         default=ROOT / "certificates/coding-br-qcacld3-trial.pem")
     parser.add_argument("--pcluster-size", type=int, choices=(8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576), default=65536)
     args = parser.parse_args()
     record = json.loads(args.candidate_record.read_text())
     baseline = json.loads((ROOT / "validation/cnss2-trial-images.json").read_text())["test_sha256"]
+    expected_module = record["stock_sha256"]
+    if args.baseline_device_result:
+        live = json.loads(args.baseline_device_result.read_text())
+        if live.get("status") != "PASS":
+            raise SystemExit("Baseline device result did not pass")
+        baseline = {"vendor_dlkm.img": live["values"]["vendor"],
+                    "vbmeta.img": live["values"]["vbmeta"]}
+        expected_module = live["values"]["module"]
+        if expected_module != live["candidate_signed_sha256"]:
+            raise SystemExit("Baseline module identity mismatch")
     if args.expected_vendor_sha256 != baseline["vendor_dlkm.img"] or \
        args.expected_vbmeta_sha256 != baseline["vbmeta.img"]:
         raise SystemExit("Expected hashes must match the recorded active baseline")
@@ -109,9 +121,8 @@ def main():
     context_file = out / "file_contexts"
     context_file.write_text("\n".join(contexts) + "\n")
     target = source / "lib/modules/qca_cld3_peach_v2.ko"
-    stock_sha = (record["stock_sha256"])
-    if sha(target) != stock_sha:
-        raise SystemExit("Baseline does not contain the expected original module")
+    if sha(target) != expected_module:
+        raise SystemExit("Baseline does not contain the expected module")
     target_stat = target.stat()
     shutil.copyfile(args.candidate, target)
     os.utime(target, ns=(target_stat.st_atime_ns, target_stat.st_mtime_ns))

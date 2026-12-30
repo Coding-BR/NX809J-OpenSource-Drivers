@@ -62,6 +62,19 @@ case "${NX_QCACLD_COUNTRY_OPM:-0}" in
     1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/country-opm-experimental.patch" ;;
     *) echo "NX_QCACLD_COUNTRY_OPM must be 0 or 1" >&2; exit 2 ;;
 esac
+case "${NX_QCACLD_EHT_SECURITY_ZTE:-0}" in
+    0) ;;
+    1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/eht-security-zte-experimental.patch" ;;
+    *) echo "NX_QCACLD_EHT_SECURITY_ZTE must be 0 or 1" >&2; exit 2 ;;
+esac
+case "${NX_QCACLD_CHAIN_MASK_ZTE:-0}" in
+    0) ;;
+    1) [[ ${NX_QCACLD_EHT_SECURITY_ZTE:-0} == 1 ]] || {
+           echo "CHAIN_MASK_ZTE requires EHT_SECURITY_ZTE" >&2; exit 2;
+       }
+       patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/chain-mask-zte-experimental.patch" ;;
+    *) echo "NX_QCACLD_CHAIN_MASK_ZTE must be 0 or 1" >&2; exit 2 ;;
+esac
 case "${NX_QCACLD_SEPARATE_LIM:-0}" in
     0) ;;
     1) patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/separate-lim.patch" ;;

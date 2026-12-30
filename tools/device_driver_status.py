@@ -1327,9 +1327,9 @@ def render(data):
             "candidate_signed_sha256"),
     }
     trials["qca_cld3_peach_v2"] = (
-        json.loads((ROOT / "validation/qcacld3-micode-dp-v7-build.json").read_text()),
-        json.loads((ROOT / "validation/qcacld3-v7-device-result.json").read_text()),
-        json.loads((ROOT / "validation/qcacld3-micode-dp-v7-build.json").read_text())["candidate_build_id"],
+        json.loads((ROOT / "validation/qcacld3-chain-v10-build.json").read_text()),
+        json.loads((ROOT / "validation/qcacld3-chain-v10-device-result.json").read_text()),
+        json.loads((ROOT / "validation/qcacld3-chain-v10-build.json").read_text())["candidate_build_id"],
         "candidate_signed_sha256",
     )
     loaded = data["loaded_modules"]
@@ -1417,8 +1417,8 @@ def render(data):
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
         if name == "qca_cld3_peach_v2":
-            link = "[qca_cld3_peach_v2](../docs/qcacld3-micode-dp-review.md)"
-            candidate = "[Boot, identidade e Wi-Fi / Boot, identity and Wi-Fi](../docs/qcacld3-micode-dp-review.md)"
+            link = "[qca_cld3_peach_v2](../docs/qcacld3-chain-mask-v10.md)"
+            candidate = "[Boot, identidade e Wi-Fi / Boot, identity and Wi-Fi](../docs/qcacld3-chain-mask-v10.md)"
         if name == "msm_show_epoch":
             link = "[msm_show_epoch](../drivers/msm_show_epoch/)"
             candidate = "[Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md)"

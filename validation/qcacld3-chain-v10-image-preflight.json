@@ -1,0 +1,24 @@
+{
+  "scope": "Local image preparation before installation. No device writes were performed by the preparation tool.",
+  "baseline": "validation/qcacld3-eht-v9-device-result.json",
+  "candidate": "validation/qcacld3-chain-v10-build.json",
+  "test": {
+    "vendor_dlkm_sha256": "45ecc132ae999ebe9950498b99e6715804f9c537c1227147449e8685ea64fdec",
+    "vbmeta_sha256": "8c08b31669789236b61600a93ec7d55a7f8cc5802ce03fb6e4a7d3e5898a644c"
+  },
+  "recovery": {
+    "vendor_dlkm_sha256": "aead7af45211e5d430a785cfd0c4eec82bd2e46bfcddc256d6c2123ed2a025b1",
+    "vbmeta_sha256": "4b5105d5f3e7a1426e10a0cd5f761116d29235bd3b7816da1b85e6d3426d13ec"
+  },
+  "size_bytes": {
+    "vendor_dlkm": 27422720,
+    "vbmeta": 65536
+  },
+  "independent_rebuild_byte_identical": true,
+  "metadata_paths_preserved": 319,
+  "other_avb_descriptors_preserved": 23,
+  "cms_verified": true,
+  "avb_hashtree_verified": true,
+  "vbmeta_signature_verified": true,
+  "device_write_during_preflight": false
+}

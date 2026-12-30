@@ -1,5 +1,5 @@
 {
-  "scope": "Offline experimental build. Two builds at the same source and output paths matched. No device module was loaded.",
+  "scope": "Offline experimental build. Two builds at the same source and output paths matched. Physical results are recorded separately.",
   "source_base": "references/oneplus-sm8850-qcacld3-137c/manifest.json",
   "micode_reference": "references/micode-sm8850-qcacld3-137c/SOURCE.md",
   "patch_sha256": {
@@ -43,10 +43,12 @@
   "artifact_local": ".build/qca-micode-dp-v7-artifact/qca_cld3_peach_v2-coding-br-trial.ko",
   "kernel_module_symvers_missing": true,
   "btf_skipped": true,
-  "kernel_trust_or_loader_acceptance_verified": false,
-  "device_installed": false,
+  "device_installed": true,
   "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
   "candidate_payload_sha256": "939c1bebfcd33cfa176f1921a7e24957f2cdfae8083459910f3574b9fafd98e7",
   "candidate_signed_sha256": "79dafd0cf3cdcdd1a5f4344d231312edff11c3a9beeb47a877c3e984b88cb6e4",
-  "candidate_build_id": "ce9d66a57ccd879e5f935bd48a2f360efa82dafa"
+  "candidate_build_id": "ce9d66a57ccd879e5f935bd48a2f360efa82dafa",
+  "kernel_loader_acceptance_verified": true,
+  "signature_enforcement_policy_verified": false,
+  "device_result": "validation/qcacld3-v7-device-result.json"
 }

@@ -1,0 +1,80 @@
+{
+  "scope": "Temporary 2.4 GHz PC hotspot and NX809J station test",
+  "build_id": "731dfd2007507f89086ecdea6cdb37258f6e60f4",
+  "started_utc": "2026-12-30T00:44:17.057367+00:00",
+  "checks": {
+    "host_ap_frequency_mhz": 2437,
+    "phone_frequency_mhz": 2437,
+    "wifi_default_gateway_present": false,
+    "phone_ipv4_on_test_subnet": true,
+    "stability": {
+      "collected_at_utc": "2026-12-30T00:44:58.798025+00:00",
+      "scope": "Wi-Fi local ICMP with before and after interface counters",
+      "build_id_before": "731dfd2007507f89086ecdea6cdb37258f6e60f4",
+      "build_id_after": "731dfd2007507f89086ecdea6cdb37258f6e60f4",
+      "before": {
+        "frequency_mhz": 2437,
+        "counters": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 3
+        }
+      },
+      "after": {
+        "frequency_mhz": 2437,
+        "counters": {
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 3
+        }
+      },
+      "counter_deltas": {
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 0,
+        "tx_dropped": 0
+      },
+      "transmitted": 30,
+      "received": 30,
+      "packet_loss_percent": 0.0,
+      "rtt_min_avg_max_mdev_ms": [
+        10.5,
+        33.911,
+        47.054,
+        9.568
+      ],
+      "status": "PASS",
+      "limitations": "No continuous channel monitoring or other power states or traffic classes tested. Target address omitted."
+    }
+  },
+  "cleanup": {
+    "test_phone_profile_removed": true,
+    "test_host_profile_removed": true,
+    "host_original_restored": true,
+    "phone_original_restored": true
+  },
+  "error": "Local TCP failed: Incomplete transfer",
+  "finished_utc": "2026-12-30T00:45:12.128777+00:00",
+  "previous_attempts": [
+    {
+      "phone_joined_2437_mhz": true,
+      "gateway_test_completed": false,
+      "connections_restored": true
+    },
+    {
+      "phone_joined_2437_mhz": true,
+      "ipv4_not_ready": true,
+      "connections_restored": true
+    },
+    {
+      "phone_joined_2437_mhz": true,
+      "icmp_30_of_30": true,
+      "tcp_route_check_failed": true,
+      "connections_restored": true
+    }
+  ],
+  "status": "PASS_ICMP_TCP_INCOMPLETE",
+  "limitations": "The phone joined the temporary 2.4 GHz AP and passed ICMP. The TCP transfer did not complete; its cause was not established. All original connections were restored and test profiles removed."
+}

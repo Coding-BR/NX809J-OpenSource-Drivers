@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "Local image preflight and TWRP readback. Only target module changed.",
+  "candidate_signed_sha256": "985405c07c7951e55235562673a36c9c01517492e38c01d87d3b314e7dd0e92a",
+  "baseline_device_result": "validation/qcacld3-eht-v8-device-result.json",
+  "test_sha256": {
+    "vendor_dlkm.img": "aead7af45211e5d430a785cfd0c4eec82bd2e46bfcddc256d6c2123ed2a025b1",
+    "vbmeta.img": "4b5105d5f3e7a1426e10a0cd5f761116d29235bd3b7816da1b85e6d3426d13ec"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "a40eaf7783d5f903101de6ca3ad6f70c4b3ae502eb14cfcf1a6c43d5198e5e16",
+    "vbmeta.img": "1b3f694d2997aa15795b220a47f5414512dfb9576e158e1c9396105f66846e28"
+  },
+  "checks": {
+    "cms_verified": true,
+    "erofs_metadata_paths": 319,
+    "unchanged_other_avb_descriptors": 23,
+    "avb_hashtree_verified": true,
+    "twrp_staged_hashes_verified": true,
+    "partition_readback_verified": true
+  }
+}

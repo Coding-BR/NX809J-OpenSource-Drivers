@@ -1,0 +1,33 @@
+{
+  "scope": "Local ARM64 emulation with read-only files from the device",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "dbb08812615fdd8094c26d44d372c016be7e0e9c3aa28e09af28a98a33b80028",
+  "privacy": "Firmware contents, MAC addresses and their hashes are omitted.",
+  "limitations": "Firmware lookup, memory, hex conversion, population and SME are mocked. No candidate is loaded on the device.",
+  "cases": {
+    "zte": {
+      "status": [
+        0,
+        0
+      ],
+      "count": [
+        1,
+        1
+      ],
+      "addresses_match": true,
+      "events_match": true
+    },
+    "standard": {
+      "status": [
+        4,
+        4
+      ],
+      "count": [
+        0,
+        0
+      ],
+      "addresses_match": true,
+      "events_match": true
+    }
+  }
+}

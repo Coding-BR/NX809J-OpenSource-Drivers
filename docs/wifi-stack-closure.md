@@ -29,3 +29,5 @@ A [revisão posterior com 32 clientes](qcacld3-clients32-review.md) tem sua pró
 A [revisão de configuração 132](qcacld3-config132-review.md) tem uma [nova auditoria da pilha](../validation/wifi-stack-config132-closure.json). Os CRCs auditados coincidem. O módulo QCACLD3 continua sem teste no aparelho.
 
 A [revisão do caminho Wi-Fi](qcacld3-micode-dp-review.md) registra a candidata QCACLD3 atual e a [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json). O [ensaio físico](qcacld3-micode-dp-review.md#ensaio-no-aparelho) confirmou boot, identidade e conectividade selecionada.
+
+A [revisão EHT v9](qcacld3-eht-security-v9.md) registra o ensaio anterior. A [v10](qcacld3-chain-mask-v10.md) está ativa e tem uma [nova auditoria](../validation/wifi-stack-chain-v10-closure.json).

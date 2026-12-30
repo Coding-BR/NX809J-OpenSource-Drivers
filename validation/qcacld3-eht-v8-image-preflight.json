@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "scope": "Local image preflight and TWRP readback. Only qca_cld3_peach_v2.ko differs in vendor_dlkm.",
+  "candidate_signed_sha256": "09796f137341dd264ba397500a431d31bf55c07889f4b165bf7c1ac610db3e1c",
+  "baseline_device_result": "validation/qcacld3-v7-device-result.json",
+  "test_sha256": {
+    "vendor_dlkm.img": "a40eaf7783d5f903101de6ca3ad6f70c4b3ae502eb14cfcf1a6c43d5198e5e16",
+    "vbmeta.img": "1b3f694d2997aa15795b220a47f5414512dfb9576e158e1c9396105f66846e28"
+  },
+  "recovery_sha256": {
+    "vendor_dlkm.img": "57c0f684ac874dcec058fd034f8529f6697a0a4a1143488433c49627194605ce",
+    "vbmeta.img": "7c68ab23a7ae26341656fecabb96bc56ea924a49b94f48c2d83450560897bdc4"
+  },
+  "checks": {
+    "cms_verified": true,
+    "erofs_metadata_paths": 319,
+    "unchanged_other_avb_descriptors": 23,
+    "avb_hashtree_verified": true,
+    "twrp_staged_hashes_verified": true,
+    "partition_readback_verified": true
+  }
+}
