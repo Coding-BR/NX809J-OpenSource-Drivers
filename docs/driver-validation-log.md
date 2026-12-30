@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [QRTR](qrtr-source-review.md). Fonte compilada em objeto ARM64, 27/54 funções brutas coincidentes. Módulo e CRCs pendentes. / Object-only review, module and CRCs pending.
+
 **31/12/2026 ·** [IMEM ZTE](zte-imem-info-source-abi.md). Seis cenários de inicialização e limpeza simulados. A candidata sinaliza falhas e permite limpeza no descarregamento. / Six modeled lifecycle scenarios, with documented failure and unload differences.
 
 **31/12/2026 ·** [zte_imem_info](zte-imem-info-source-abi.md). 1.896 leituras ARM64 simuladas coincidiram, incluindo limites e falhas de mapeamento. Runtime completo e hardware pendentes, sem instalação. / Expanded read-path emulation, no installation.
