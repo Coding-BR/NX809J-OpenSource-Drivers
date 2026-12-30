@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -31,8 +32,9 @@ def main():
     parser.add_argument("--reference", help="Registered reference directory name")
     parser.add_argument("--provider-stock", type=Path)
     parser.add_argument("--provider-directory", type=Path)
+    parser.add_argument("--boot-manifest", type=Path)
     a = parser.parse_args()
-    if not re.fullmatch(r"[a-z0-9_]+", a.module):
+    if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", a.module):
         raise SystemExit("Invalid module name")
     reference_name = a.reference or ("nx809j-" + a.module.replace("_", "-"))
     if not re.fullmatch(r"nx809j-[a-z0-9-]+", reference_name):
@@ -42,6 +44,9 @@ def main():
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     if sha(a.stock) != config["stock_sha256"]:
         raise SystemExit("Unexpected stock module")
+    for entry in config.get("evidence", []):
+        if sha(ROOT / entry["path"]) != entry["sha256"]:
+            raise SystemExit("Evidence hash mismatch: " + entry["path"])
     manifest = json.loads((reference / "kernel-providers.json").read_text())
     sources = json.loads((reference / "sources.json").read_text())
     for entry in manifest:
@@ -57,8 +62,13 @@ def main():
     if type_provider and (provider_name or config.get("source_providers") or not a.provider_stock):
         raise SystemExit("A type probe requires its pinned original provider")
     source_providers = config.get("source_providers", [])
+    boot_providers = config.get("boot_source_providers", {})
+    if boot_providers and (source_providers or provider_name or type_provider
+                           or not a.provider_directory or not a.boot_manifest):
+        raise SystemExit("Boot source providers require a boot manifest and stock directory")
     provider_symbols = config.get("provider_symbols", {})
     provider_versions = {}
+    provider_states = {}
     if source_providers and (provider_name or not a.provider_directory):
         raise SystemExit("Source providers require a stock module directory")
     if source_providers:
@@ -75,13 +85,14 @@ def main():
                        "--test-python", str(a.test_python), "--output", str(provider)]
             if spec.get("provider_stock"):
                 nested = spec["provider_stock"]
-                if not re.fullmatch(r"[a-z0-9_]+", nested):
+                if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", nested):
                     raise SystemExit("Invalid nested provider")
                 command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
             with (out / ("provider-" + name + ".log")).open("w") as stream:
                 subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
             build = provider / "kernel-out"
             exports = versions(provider / "module" / (name + ".ko"), "--show-exports")
+            provider_states[name] = json.loads((provider / "report.json").read_text())["state"]
             for symbol, owner in provider_symbols.items():
                 if owner == name:
                     if symbol not in exports:
@@ -118,6 +129,29 @@ def main():
     targets = [str(Path(e["kernel_path"]).with_suffix(".o")) for e in manifest]
     # Separate Kbuild goals can invoke overlapping sub-makes in the same directory.
     run(make + ["-j1", *targets], "kernel-build.log")
+    if boot_providers:
+        for name, path in boot_providers.items():
+            if (not re.fullmatch(r"[a-z0-9_]+", name)
+                    or path != f"references/nx809j-boot-candidates/{name}.json"):
+                raise SystemExit("Invalid boot source provider")
+        provider_config = out / "boot-provider-config.json"
+        provider_config.write_text(json.dumps({"module_providers": boot_providers}, indent=2) + "\n")
+        env = os.environ.copy()
+        env["TEST_PYTHON"] = str(a.test_python.resolve())
+        command = [str(a.test_python), str(ROOT / "tools/build_module_export_providers.py"),
+                   "--root", str(ROOT), "--manifest", str(provider_config),
+                   "--boot-manifest", str(a.boot_manifest.resolve()),
+                   "--stock-dir", str(a.provider_directory.resolve()),
+                   "--kernel-source", str(kernel), "--kernel-out", str(build),
+                   "--output-dir", str(out / "boot-providers"),
+                   "--report", str(out / "boot-providers.json")]
+        with (out / "boot-providers-build.log").open("w") as stream:
+            subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
+        built = json.loads((out / "boot-providers.json").read_text())
+        for symbol, owner in provider_symbols.items():
+            if owner not in boot_providers or symbol not in built[owner]["exports"]:
+                raise SystemExit("Missing boot provider export: " + symbol)
+            provider_versions[symbol] = built[owner]["exports"][symbol]["compiled_crc"]
     if type_provider:
         if sha(a.provider_stock) != type_provider["stock_sha256"]:
             raise SystemExit("Type probe provider hash mismatch")
@@ -126,17 +160,32 @@ def main():
             raise SystemExit("Type probe signature evidence hash mismatch")
         probe = out / "type-probe"
         probe.mkdir()
-        for key, target in (("source", "probe.c"), ("header", "walt.h")):
-            entry = type_provider[key]
+        headers = type_provider.get("headers", [])
+        files = [(type_provider["source"], "probe.c")]
+        if headers:
+            files += [(entry, entry["name"]) for entry in headers]
+        else:
+            files.append((type_provider["header"], type_provider.get("header_name", "walt.h")))
+        for entry, target in files:
+            target = Path(target)
+            if target.is_absolute() or ".." in target.parts:
+                raise SystemExit("Invalid type probe file name")
             if sha(ROOT / entry["path"]) != entry["sha256"]:
                 raise SystemExit("Type probe source hash mismatch: " + entry["path"])
+            (probe / target).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / entry["path"], probe / target)
-        (probe / "Makefile").write_text("obj-m += probe.o\nccflags-y += -DCONFIG_SCHED_WALT=1\n")
+        probe_flags = type_provider.get("make_flags", "-DCONFIG_SCHED_WALT=1")
+        (probe / "Makefile").write_text("obj-m += probe.o\nccflags-y += " + probe_flags + "\n")
         run(make + ["M=" + str(probe), "probe.o"], "type-probe-build.log")
         command = (probe / ".probe.o.cmd").read_text()
         provider_exports = dict(re.findall(r"^#SYMVER (\S+) (0x[0-9a-f]+)$", command, re.M))
         original_exports = versions(a.provider_stock, "--show-exports")
-        if any(original_exports.get(n) != c for n, c in provider_exports.items()) or not provider_exports:
+        kernel_type_symbols = set(type_provider.get("kernel_type_symbols", []))
+        target_imports = versions(a.stock, "--show-modversions")
+        if not kernel_type_symbols <= set(provider_exports):
+            raise SystemExit("Missing kernel type probe symbols")
+        if any((target_imports if n in kernel_type_symbols else original_exports).get(n) != c
+               for n, c in provider_exports.items()) or not provider_exports:
             raise SystemExit("Type probe does not match the original provider")
     imports = versions(a.stock, "--show-modversions")
     found = {}
@@ -163,15 +212,23 @@ def main():
     symvers = out / "providers.symvers"
     lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
     provider_owner = type_provider["name"] if type_provider else provider_name
-    lines += [f"{c}\t{n}\t{provider_owner}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
+    kernel_type_symbols = set(type_provider.get("kernel_type_symbols", [])) if type_provider else set()
+    lines += [f"{c}\t{n}\t{'vmlinux' if n in kernel_type_symbols else provider_owner}\tEXPORT_SYMBOL\t\n"
+              for n, c in sorted(provider_imports.items())]
     lines += [f"{c}\t{n}\t{provider_symbols[n]}\tEXPORT_SYMBOL\t\n"
               for n, c in sorted(provider_versions.items())]
     symvers.write_text("".join(lines))
     module = out / "module"
     module.mkdir()
+    copied = set()
     for entry in sources:
         source = ROOT / entry["path"]
-        shutil.copyfile(source, module / source.name)
+        target = Path(entry.get("target", source.name))
+        if target.is_absolute() or ".." in target.parts or target in copied:
+            raise SystemExit("Invalid or duplicate source target: " + str(target))
+        copied.add(target)
+        (module / target).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, module / target)
     prefix = config.get("macro_prefix", "../soc-repo/drivers/zte")
     flags = (f"-fmacro-prefix-map={module}={prefix} "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
@@ -198,9 +255,15 @@ def main():
     exports_match = actual_exports == stock_exports
     if not exports_match and not config.get("allow_export_mismatch"):
         raise SystemExit("Export CRC mismatch")
+    runtime_options = ["--codetag-lines", "--named-bss"]
+    if config.get("symbol_map"):
+        symbol_map = (ROOT / config["symbol_map"]).resolve()
+        if not symbol_map.is_relative_to(ROOT) or not symbol_map.is_file():
+            raise SystemExit("Invalid runtime symbol map")
+        runtime_options += ["--symbol-map", str(symbol_map)]
     for label, script, extra in (
         ("functions", "compare_ledtrig_functions.py", []),
-        ("runtime", "compare_module_runtime.py", ["--codetag-lines", "--named-bss"]),
+        ("runtime", "compare_module_runtime.py", runtime_options),
     ):
         with (out / (label + ".json")).open("w") as stream:
             subprocess.run([str(a.test_python), str(ROOT / "tools" / script), "--stock", str(a.stock),
@@ -215,6 +278,8 @@ def main():
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
+    if not (provider_name or type_provider or source_providers or boot_providers):
+        report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"]}
     if provider_name:
         report["source_provider"] = provider_name
         report["source_provider_imports"] = provider_imports
@@ -240,8 +305,14 @@ def main():
         if depends(a.stock) != depends(candidate):
             raise SystemExit("Module dependency mismatch")
         report["dependencies_match"] = True
-    if source_providers:
+    if source_providers or boot_providers:
         report["source_providers"] = source_providers
+        if boot_providers:
+            report["boot_source_providers"] = boot_providers
+            provider_states.update({name: "partial_diagnostic" for name in boot_providers})
+        report["module_provider_states"] = provider_states
+        report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"],
+                                     "source_built_module_export": len(provider_versions)}
         report["source_provider_imports"] = {n: {"crc": c, "owner": provider_symbols[n]}
                                              for n, c in sorted(provider_versions.items()) if n not in omitted}
         report["unused_validated_provider_exports"] = sorted(set(provider_versions) & omitted)
@@ -268,6 +339,18 @@ def main():
         emulation = json.loads((out / "emulation.json").read_text())
         report["emulation_cases"] = emulation["cases"]
         report["emulation_differences"] = len(emulation["differences"])
+    if config.get("emulation_tools"):
+        results = {}
+        for label, tool in config["emulation_tools"].items():
+            if not re.fullmatch(r"[a-z0-9_-]+", label) or not re.fullmatch(r"[a-z0-9_]+\.py", tool):
+                raise SystemExit("Invalid emulation tool")
+            output = out / ("emulation-" + label + ".json")
+            subprocess.run([str(a.test_python), str(ROOT / "tools" / tool),
+                            "--stock", str(a.stock), "--candidate", str(candidate),
+                            "--output", str(output)], stdout=subprocess.DEVNULL, check=True)
+            result = json.loads(output.read_text())
+            results[label] = {"cases": result["cases"], "differences": len(result["differences"])}
+        report["emulation_results"] = results
     if config.get("lifecycle_tool"):
         with (out / "lifecycle.json").open("w") as stream:
             subprocess.run([str(a.test_python), str(ROOT / "tools" / config["lifecycle_tool"]),
@@ -284,6 +367,14 @@ def main():
                             "--candidate", str(candidate), "--objdump", "llvm-objdump"],
                            stdout=stream, check=True)
         report["consumer_kcfi_audit_passed"] = True
+    if config.get("require_source_match"):
+        if (omitted or config["extra_imports"] or provider_name or type_provider or source_providers or boot_providers
+                or matches != len(functions) or not functions or not runtime["object_normalized_match"]
+                or not exports_match or not report.get("dependencies_match")
+                or set(report.get("kcfi", {})) != set(stock_exports)
+                or not all(v["match"] for v in report.get("kcfi", {}).values())):
+            raise SystemExit("Strict source match requirements not met")
+        report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))
 

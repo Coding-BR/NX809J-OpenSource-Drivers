@@ -1,0 +1,67 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "128852d342b2223a19de3b57f114bd2bd16ab264ab53561fe210ea928342b02f",
+  "dependencies_match": true,
+  "device_test": false,
+  "emulation_results": {
+    "callbacks": {
+      "cases": 56,
+      "differences": 0
+    },
+    "initialization": {
+      "cases": 64,
+      "differences": 0
+    }
+  },
+  "export_versions_match": true,
+  "function_count": 5,
+  "generated_exports": {
+    "ufshcd_qti_hba_init_crypto_capabilities": "0x79e80ed7"
+  },
+  "kcfi": {
+    "ufshcd_qti_hba_init_crypto_capabilities": {
+      "candidate": "0x82d56868",
+      "match": true,
+      "stock": "0x82d56868"
+    }
+  },
+  "kernel_source_imports": 12,
+  "matching_export_count": 1,
+  "matching_raw_functions": 5,
+  "module_provider_states": {
+    "qcom_ice": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 12,
+    "source_built_module_export": 3
+  },
+  "scope": "Kernel CRCs and ICE exports generated from source. ICE depends on SCM/QTEE type probes. No hardware test.",
+  "source_provider_imports": {
+    "qcom_ice_derive_sw_secret": {
+      "crc": "0x81a13463",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_evict_key": {
+      "crc": "0x5ee074fd",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_program_key_hwkm": {
+      "crc": "0xb4c11670",
+      "owner": "qcom_ice"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ice",
+      "provider_stock": "qcom-scm",
+      "reference": "nx809j-qcom-ice-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "ufshcd_qti_hba_init_crypto_capabilities": "0x79e80ed7"
+  },
+  "stock_sha256": "f3654b7249ecefa569f42f3f83bab816a88e59510edef13074b8dc001728eb2e",
+  "unused_validated_provider_exports": []
+}

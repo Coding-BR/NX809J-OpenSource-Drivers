@@ -1891,3 +1891,17 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **CPUCP FAST · Comparação offline / Offline comparison.** 5/5 funções e 15/15 CRCs coincidem. O tipo WALT foi conferido por sonda, com implementação do provedor ainda pendente. Sem instalação. / WALT implementation remains unverified. [Relatório / Report](docs/cpucp-fast-source-abi.md).
 
 **qpace_drv · ensaio no NX809J / NX809J trial.** [Boot e identidade confirmados](docs/qpace-drv-device-trial.md). Os 44 CRCs de importação, 10 de exportação, 1.856 cenários de operações e 30 de plataforma coincidiram em simulação. O caminho de dados físico permanece sem teste. / The physical data path remains unverified.
+
+**UFS Crypto e Qualcomm ICE · Offline.** 5/5 e 17/17 funções coincidem. Os CRCs SCM/QTEE foram conferidos por sondas de tipos, com as implementações ainda pendentes de validação. Sem instalação. / SCM/QTEE implementations remain unverified. [Relatório / Report](docs/ufs-ice-source-abi.md).
+
+**MSM GPI · Offline.** 53/53 funções, 78 CRCs do kernel, seis CRCs de provedores e 13/13 exportações com KCFI coincidem. IPC e SMEM continuam parcialmente validados. Sem instalação. / IPC and SMEM implementations remain partially validated. [Relatório / Report](docs/msm-gpi-source-abi.md).
+
+**LED pattern trigger · Offline.** 17/17 funções e 28/28 CRCs gerados das fontes locais coincidem. Sem instalação. / No installation. [Relatório / Report](docs/ledtrig-pattern-source-abi.md).
+
+**STM console, ftrace e heartbeat · Offline.** Cada candidata coincide em 5/5 funções. Os CRCs do provedor `stm_core` coincidem, com implementação ainda parcial. Sem instalação. / Provider implementation remains partial. [Relatório / Report](docs/stm-sources-abi.md).
+
+**SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).
+
+**Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).
+
+**CQHCI · Offline.** 26/26 funções, 37/37 CRCs de importação e 6/6 exportações com KCFI coincidem. Sem instalação ou teste físico. / Offline match, uninstalled. [Relatório / Report](docs/cqhci-source-abi.md).

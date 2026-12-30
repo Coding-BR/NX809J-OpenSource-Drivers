@@ -1,0 +1,58 @@
+{
+  "boot_source_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+    "smem": "references/nx809j-boot-candidates/smem.json"
+  },
+  "evidence": [
+    {
+      "path": "drivers/msm_gpi/msm_gpi.c",
+      "sha256": "8ac5b121ef228df6860841baeade4af1c0fa92f148799041101d02dbd0cb755b"
+    },
+    {
+      "path": "drivers/msm_gpi/msm_gpi_mmio.h",
+      "sha256": "24c2f8b90821d26670e3be2af9258bdea4033f9db1632cf24cd4d1a7a5e9fc77"
+    },
+    {
+      "path": "drivers/msm_gpi/include/linux/ipc_logging.h",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72"
+    },
+    {
+      "path": "drivers/msm_gpi/include/linux/msm_gpi.h",
+      "sha256": "d28b7d90259d63f376b5b682aac6636971d131f0fd4b82d05cec30c4f9b1ceea"
+    },
+    {
+      "path": "references/nx809j-msm-gpi-source-abi/symbol-map.json",
+      "sha256": "24915c55938d565ad55a73a3449a715d1582f700e6dd406b669dc89b6d25b20f"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "geni_gsi_ch_start",
+    "geni_gsi_common_request_channel",
+    "geni_gsi_connect_doorbell",
+    "geni_gsi_disconnect_doorbell_stop_ch",
+    "get_gpii_chan_req_tres",
+    "gpi_dump_for_geni",
+    "gpi_q2spi_terminate_all",
+    "gpi_update_multi_desc_flag",
+    "gsi_common_clear_tre_indexes",
+    "gsi_common_fill_tre_buf",
+    "gsi_common_prep_desc_and_submit",
+    "gsi_common_tre_process",
+    "gsi_common_tx_tre_optimization"
+  ],
+  "macro_prefix": "../soc-repo/drivers/dma/qcom",
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_smem_alloc": "smem",
+    "qcom_smem_get": "smem",
+    "qcom_smem_virt_to_phys": "smem"
+  },
+  "report_exports": true,
+  "scope": "Kernel CRCs and IPC/SMEM export CRCs generated from pinned sources. Provider implementations and hardware remain partially validated.",
+  "stock_sha256": "6262c842fb0010fa6a606fcf0c878907c81f84419da30fe8e5d95be6bb177f2d",
+  "symbol_map": "references/nx809j-msm-gpi-source-abi/symbol-map.json",
+  "verify_dependencies": true
+}

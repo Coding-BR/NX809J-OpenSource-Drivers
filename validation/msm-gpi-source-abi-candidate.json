@@ -1,0 +1,152 @@
+{
+  "additional_imports": [],
+  "boot_source_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json",
+    "smem": "references/nx809j-boot-candidates/smem.json"
+  },
+  "candidate_sha256": "735436ea83c4aaf99f781d89575d69011c2c486076c0abbef77f5a05a77437c8",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 53,
+  "generated_exports": {
+    "geni_gsi_ch_start": "0x2f48eafc",
+    "geni_gsi_common_request_channel": "0xe31fc928",
+    "geni_gsi_connect_doorbell": "0x2f48eafc",
+    "geni_gsi_disconnect_doorbell_stop_ch": "0x40f3b56e",
+    "get_gpii_chan_req_tres": "0x40111dd2",
+    "gpi_dump_for_geni": "0x75c6d5d6",
+    "gpi_q2spi_terminate_all": "0x2f48eafc",
+    "gpi_update_multi_desc_flag": "0x6fb4add5",
+    "gsi_common_clear_tre_indexes": "0x8e98680f",
+    "gsi_common_fill_tre_buf": "0xcabc6838",
+    "gsi_common_prep_desc_and_submit": "0xdb52c2fe",
+    "gsi_common_tre_process": "0xbd18bc91",
+    "gsi_common_tx_tre_optimization": "0xc0c52b7d"
+  },
+  "kcfi": {
+    "geni_gsi_ch_start": {
+      "candidate": "0xe7f1e330",
+      "match": true,
+      "stock": "0xe7f1e330"
+    },
+    "geni_gsi_common_request_channel": {
+      "candidate": "0xc9acc4dd",
+      "match": true,
+      "stock": "0xc9acc4dd"
+    },
+    "geni_gsi_connect_doorbell": {
+      "candidate": "0xe7f1e330",
+      "match": true,
+      "stock": "0xe7f1e330"
+    },
+    "geni_gsi_disconnect_doorbell_stop_ch": {
+      "candidate": "0x4144c12b",
+      "match": true,
+      "stock": "0x4144c12b"
+    },
+    "get_gpii_chan_req_tres": {
+      "candidate": "0xd49cb028",
+      "match": true,
+      "stock": "0xd49cb028"
+    },
+    "gpi_dump_for_geni": {
+      "candidate": "0x35f69417",
+      "match": true,
+      "stock": "0x35f69417"
+    },
+    "gpi_q2spi_terminate_all": {
+      "candidate": "0xe7f1e330",
+      "match": true,
+      "stock": "0xe7f1e330"
+    },
+    "gpi_update_multi_desc_flag": {
+      "candidate": "0xabd2035b",
+      "match": true,
+      "stock": "0xabd2035b"
+    },
+    "gsi_common_clear_tre_indexes": {
+      "candidate": "0xab1a1320",
+      "match": true,
+      "stock": "0xab1a1320"
+    },
+    "gsi_common_fill_tre_buf": {
+      "candidate": "0xb278ff6f",
+      "match": true,
+      "stock": "0xb278ff6f"
+    },
+    "gsi_common_prep_desc_and_submit": {
+      "candidate": "0x1b1be836",
+      "match": true,
+      "stock": "0x1b1be836"
+    },
+    "gsi_common_tre_process": {
+      "candidate": "0x21aedf2d",
+      "match": true,
+      "stock": "0x21aedf2d"
+    },
+    "gsi_common_tx_tre_optimization": {
+      "candidate": "0x07ab67f4",
+      "match": true,
+      "stock": "0x07ab67f4"
+    }
+  },
+  "kernel_source_imports": 78,
+  "matching_export_count": 13,
+  "matching_raw_functions": 53,
+  "module_provider_states": {
+    "qcom_ipc_logging": "partial_diagnostic",
+    "smem": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 78,
+    "source_built_module_export": 6
+  },
+  "scope": "Kernel CRCs and IPC/SMEM export CRCs generated from pinned sources. Provider implementations and hardware remain partially validated.",
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_smem_alloc": {
+      "crc": "0xabdd305c",
+      "owner": "smem"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qcom_smem_virt_to_phys": {
+      "crc": "0x22e6478c",
+      "owner": "smem"
+    }
+  },
+  "source_providers": [],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "geni_gsi_ch_start": "0x2f48eafc",
+    "geni_gsi_common_request_channel": "0xe31fc928",
+    "geni_gsi_connect_doorbell": "0x2f48eafc",
+    "geni_gsi_disconnect_doorbell_stop_ch": "0x40f3b56e",
+    "get_gpii_chan_req_tres": "0x40111dd2",
+    "gpi_dump_for_geni": "0x75c6d5d6",
+    "gpi_q2spi_terminate_all": "0x2f48eafc",
+    "gpi_update_multi_desc_flag": "0x6fb4add5",
+    "gsi_common_clear_tre_indexes": "0x8e98680f",
+    "gsi_common_fill_tre_buf": "0xcabc6838",
+    "gsi_common_prep_desc_and_submit": "0xdb52c2fe",
+    "gsi_common_tre_process": "0xbd18bc91",
+    "gsi_common_tx_tre_optimization": "0xc0c52b7d"
+  },
+  "stock_sha256": "6262c842fb0010fa6a606fcf0c878907c81f84419da30fe8e5d95be6bb177f2d",
+  "unused_validated_provider_exports": []
+}

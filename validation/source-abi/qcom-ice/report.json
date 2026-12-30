@@ -1,0 +1,135 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d6b476889bd97dc31fb43563c6bd2ec35f5b726715bf356f00da0047f84de12a",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 17,
+  "generated_exports": {
+    "of_qcom_ice_get": "0xefc44703",
+    "qcom_ice_derive_sw_secret": "0x81a13463",
+    "qcom_ice_enable": "0xa124dddf",
+    "qcom_ice_evict_key": "0x5ee074fd",
+    "qcom_ice_hwkm_supported": "0xb1fe5c47",
+    "qcom_ice_program_key": "0x3ca81cab",
+    "qcom_ice_program_key_hwkm": "0xb4c11670",
+    "qcom_ice_resume": "0xa124dddf",
+    "qcom_ice_suspend": "0xa124dddf"
+  },
+  "kcfi": {
+    "of_qcom_ice_get": {
+      "candidate": "0xd997a2c5",
+      "match": true,
+      "stock": "0xd997a2c5"
+    },
+    "qcom_ice_derive_sw_secret": {
+      "candidate": "0x2b723d00",
+      "match": true,
+      "stock": "0x2b723d00"
+    },
+    "qcom_ice_enable": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    },
+    "qcom_ice_evict_key": {
+      "candidate": "0x89a26af2",
+      "match": true,
+      "stock": "0x89a26af2"
+    },
+    "qcom_ice_hwkm_supported": {
+      "candidate": "0xce93e49b",
+      "match": true,
+      "stock": "0xce93e49b"
+    },
+    "qcom_ice_program_key": {
+      "candidate": "0x2e4d0ff5",
+      "match": true,
+      "stock": "0x2e4d0ff5"
+    },
+    "qcom_ice_program_key_hwkm": {
+      "candidate": "0x4285e9c4",
+      "match": true,
+      "stock": "0x4285e9c4"
+    },
+    "qcom_ice_resume": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    },
+    "qcom_ice_suspend": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    }
+  },
+  "kernel_source_imports": 32,
+  "matching_export_count": 9,
+  "matching_raw_functions": 17,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 32,
+    "source_type_probe_and_stock_provider": 10
+  },
+  "scope": "Kernel CRCs and SCM/QTEE type probes generated from source declarations. SCM and QTEE implementations remain unverified. No hardware test.",
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "of_qcom_ice_get": "0xefc44703",
+    "qcom_ice_derive_sw_secret": "0x81a13463",
+    "qcom_ice_enable": "0xa124dddf",
+    "qcom_ice_evict_key": "0x5ee074fd",
+    "qcom_ice_hwkm_supported": "0xb1fe5c47",
+    "qcom_ice_program_key": "0x3ca81cab",
+    "qcom_ice_program_key_hwkm": "0xb4c11670",
+    "qcom_ice_resume": "0xa124dddf",
+    "qcom_ice_suspend": "0xa124dddf"
+  },
+  "stock_sha256": "6d39f5099c72f420b3be156681a173336f17ecb518725f3e853dd99ccadf2ac0",
+  "type_provider": {
+    "headers": [
+      {
+        "name": "qcom_scm.h",
+        "path": "drivers/qcom_ice/qcom_scm.h",
+        "sha256": "2d12008e58d3702020b6c2cc9b297eeb83cf7752bc3d670b1f1cd3d12d8a1d00"
+      },
+      {
+        "name": "qtee_shmbridge.h",
+        "path": "drivers/qcom_ice/qtee_shmbridge.h",
+        "sha256": "5ac8ac4ca31202368865857855274650f60dfa1ec53a287be8f5c163c02a7621"
+      },
+      {
+        "name": "include/soc/qcom/secure_buffer.h",
+        "path": "drivers/qcom_ice/include/soc/qcom/secure_buffer.h",
+        "sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6"
+      }
+    ],
+    "kernel_type_symbols": [
+      "qtee_shmbridge_allocate_shm",
+      "qtee_shmbridge_flush_shm_buf",
+      "qtee_shmbridge_free_shm",
+      "qtee_shmbridge_inv_shm_buf"
+    ],
+    "make_flags": "-DCONFIG_SCSI_UFS_CRYPTO_QTI=1",
+    "name": "qcom-scm",
+    "scope": "SCM and QTEE type probes only. No implementation is linked.",
+    "source": {
+      "path": "references/nx809j-qcom-ice-source-abi/type-probe.c",
+      "sha256": "0bca84182d1e4bcb04604010db470f01af0ca75f3d764972bb02581e7a19a009"
+    },
+    "stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94"
+  },
+  "type_provider_imports": {
+    "qcom_scm_clear_ice_key": "0xac9c121f",
+    "qcom_scm_config_set_ice_key": "0x7f161746",
+    "qcom_scm_derive_sw_secret": "0xc964b7cb",
+    "qcom_scm_ice_available": "0x5e505530",
+    "qcom_scm_ice_set_key": "0xc19ee7ed",
+    "qcom_scm_is_available": "0x5e505530",
+    "qtee_shmbridge_allocate_shm": "0x8c00d5f5",
+    "qtee_shmbridge_flush_shm_buf": "0x26761149",
+    "qtee_shmbridge_free_shm": "0x26761149",
+    "qtee_shmbridge_inv_shm_buf": "0x26761149"
+  },
+  "versions_match": true
+}
