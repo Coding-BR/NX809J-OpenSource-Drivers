@@ -3,7 +3,9 @@
 """Compare runtime sections while accounting for independently ordered functions."""
 import argparse
 from collections import Counter
+import hashlib
 import json
+from pathlib import Path
 import struct
 from elftools.elf.elffile import ELFFile
 from compare_module_runtime import (CONTENT_SECTIONS, compare_codetag_lines,
@@ -100,8 +102,8 @@ def frame_records(elf):
     return sorted(records)
 
 
-def compare(stock, candidate):
-    a_reloc, b_reloc = inspect(stock), inspect(candidate)
+def compare(stock, candidate, anonymous_rodata=None):
+    a_reloc, b_reloc = inspect(stock), inspect(candidate, anonymous_rodata=anonymous_rodata)
     reloc = {k: a_reloc[k] == b_reloc[k] for k in a_reloc if k != ".rela.init.eh_frame"}
     contents = {}
     with open(stock, "rb") as a, open(candidate, "rb") as b:
@@ -121,12 +123,16 @@ def compare(stock, candidate):
             elif name == ".rodata.str1.1":
                 contents[name] = Counter(s.data().split(b"\0")) == Counter(t.data().split(b"\0"))
             elif name in (".data", ".rodata", ".bss"):
-                contents[name] = compare_named_objects(stock, candidate, name, aliases={})["match"]
+                contents[name] = compare_named_objects(
+                    stock, candidate, name, aliases={}, anonymous_rodata=anonymous_rodata)["match"]
             elif name == ".codetag.alloc_tags":
                 contents[name] = compare_codetag_lines(stock, candidate)["match"]
             else:
                 contents[name] = s.data() == t.data()
     return {"match": all(contents.values()) and all(reloc.values()),
+            "stock_sha256": hashlib.sha256(Path(stock).read_bytes()).hexdigest(),
+            "candidate_sha256": hashlib.sha256(Path(candidate).read_bytes()).hexdigest(),
+            "anonymous_rodata_map": anonymous_rodata,
             "content_sections": contents, "relocation_sections": reloc,
             "scope": "Named function bytes and preceding type words, remaining bytes, named data, "
                      "string multisets, frame records with resolved targets, and runtime relocations."}
@@ -136,5 +142,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stock", required=True)
     parser.add_argument("--candidate", required=True)
+    parser.add_argument("--anonymous-rodata-map", type=Path)
+    parser.add_argument("--require-match", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(compare(args.stock, args.candidate), indent=2, sort_keys=True))
+    mapping = json.loads(args.anonymous_rodata_map.read_text()) if args.anonymous_rodata_map else None
+    result = compare(args.stock, args.candidate, mapping)
+    print(json.dumps(result, indent=2, sort_keys=True))
+    if args.require_match and not result["match"]:
+        raise SystemExit(1)

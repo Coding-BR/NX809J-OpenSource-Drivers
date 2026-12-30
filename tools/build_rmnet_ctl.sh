@@ -14,10 +14,12 @@ python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OU
   --inferred ipc_log_string=qcom_ipc_logging
 M="$OUT/module"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 M="$M" \
-  KCFLAGS="-fmacro-prefix-map=$M=../vendor/qcom/opensource/datarmnet/core -I$M/include -DCONFIG_RMNET_LA_PLATFORM=1 -DCONFIG_IPC_LOGGING=1" \
+  KCFLAGS="-fmacro-prefix-map=$M=../vendor/qcom/opensource/datarmnet/core -fdebug-prefix-map=$M=../vendor/qcom/opensource/datarmnet/core -I$M/include -DCONFIG_RMNET_LA_PLATFORM=1 -DCONFIG_IPC_LOGGING=1" \
   KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$M/rmnet_ctl.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines --named-bss > "$OUT/runtime.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_symbol_order_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" \
+  --anonymous-rodata-map "$ROOT/drivers/rmnet-ctl/anonymous-rodata-map.json" --require-match > "$OUT/mapped-runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_all_function_symbols.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_reordered_layout.py" --stock "$STOCK" --candidate "$CANDIDATE" \
   --anonymous-rodata-map "$ROOT/drivers/rmnet-ctl/anonymous-rodata-map.json" > "$OUT/layout.json"

@@ -1,0 +1,55 @@
+{
+  "stock_sha256": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
+  "candidate_sha256": "7cf278fc3726f62bbed1023a2774e946134046736a093a5c35d3797696c5b2be",
+  "imports": {
+    "stock_count": 27,
+    "candidate_count": 27,
+    "matching": [
+      "__alloc_skb",
+      "__kmalloc_cache_noprof",
+      "__rcu_read_lock",
+      "__rcu_read_unlock",
+      "_printk",
+      "_raw_spin_lock",
+      "_raw_spin_lock_bh",
+      "_raw_spin_unlock",
+      "_raw_spin_unlock_bh",
+      "debugfs_create_dir",
+      "debugfs_create_u8",
+      "debugfs_remove",
+      "ipa_register_ipa_ready_cb",
+      "ipa_register_rmnet_ctl_cb",
+      "ipa_rmnet_ctl_xmit",
+      "ipa_unregister_rmnet_ctl_cb",
+      "ipc_log_context_create",
+      "ipc_log_context_destroy",
+      "ipc_log_string",
+      "kfree",
+      "kmalloc_caches",
+      "mem_alloc_profiling_key",
+      "memcpy",
+      "module_layout",
+      "sk_skb_reason_drop",
+      "skb_put",
+      "synchronize_rcu"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 6,
+    "candidate_count": 6,
+    "matching": [
+      "rmnet_ctl_get_stats",
+      "rmnet_ctl_if",
+      "rmnet_ctl_log",
+      "rmnet_ctl_register_client",
+      "rmnet_ctl_send_client",
+      "rmnet_ctl_unregister_client"
+    ],
+    "stock_only": [],
+    "candidate_only": [],
+    "crc_differences": {}
+  }
+}

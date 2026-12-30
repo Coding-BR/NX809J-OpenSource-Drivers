@@ -22,6 +22,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **WALT · objeto parcial / partial object.** [666 corpos e 24 CRCs coincidentes / 666 matching bodies and 24 matching CRCs](docs/sched-walt-source-review.md). Sem instalação; o módulo completo segue pendente. / No installation; the full module remains pending.
 
+**Bluetooth codec e RMNET control · comparação offline adicional.** [btfmcodec](docs/btfmcodec-reconstruction.md) e [rmnet_ctl](docs/rmnet-ctl-reconstruction.md) passaram na comparação com ordem de símbolos normalizada. CRCs de diagnóstico seguem pendentes de validação independente. / Independent CRC validation remains pending.
+
 ## Painel do projeto
 
 **DWC3 MSM · módulo parcial offline / partial offline module.** [Variante 2 com 210 CRCs de importação e 10 de exportação coincidentes](docs/dwc3-msm-source-probe.md). 63/129 funções normalizadas, runtime divergente, sem instalação. / Runtime differs, no installation.

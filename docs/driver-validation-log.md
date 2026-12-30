@@ -743,3 +743,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **Haptic AW86938 · parcial offline / partial offline.** [Operações AW8693X adaptadas](haptic-86938-source-probe.md) produziram 17 corpos brutos coincidentes, 598/598 cenários simulados e 15/15 casos complementares. Módulo e CRCs pendentes. Sem instalação. / Module and CRCs remain pending. No installation.
 
 **PCIe MSM · runtime normalizado offline / normalized offline runtime.** [27 verificações passaram](pci-msm-drv-review.md), com 177/177 funções e duas compilações idênticas. CRCs de diagnóstico e provedores ainda exigem validação independente. Sem instalação. / Diagnostic CRCs and providers require independent verification. No installation.
+
+**Bluetooth codec e RMNET control · comparação adicional / additional comparison.** [btfmcodec](btfmcodec-reconstruction.md) e [rmnet_ctl](rmnet-ctl-reconstruction.md) passaram na comparação por ordem de símbolos e mapa de dados. CRCs de diagnóstico exigem validação independente. Sem acesso ao aparelho nesta rodada. / Both mapped comparisons passed. No device access.

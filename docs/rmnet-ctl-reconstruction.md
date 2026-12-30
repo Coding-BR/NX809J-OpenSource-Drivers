@@ -43,3 +43,22 @@ Use uma pasta de saída nova sem espaços ou parênteses. O script gera uma cand
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-rmnet-ctl-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+
+## Comparação adicional de ordem de funções / Additional function-order comparison
+
+A [comparação com referências normalizadas](../validation/rmnet-ctl-mapped-runtime.json)
+passou nas seções verificadas. O mapa de dados anônimos foi conferido com os
+bytes dos dois módulos. O [relatório de versões](../validation/rmnet-ctl-mapped-versions.json)
+registra os CRCs do novo candidato. A compilação usou CRCs do original como
+entrada de diagnóstico. A validação independente dos provedores permanece pendente.
+Nenhum acesso ao aparelho ocorreu nesta rodada.
+
+The [mapped comparison](../validation/rmnet-ctl-mapped-runtime.json) passed its
+checked sections. The anonymous data map was checked against bytes in both
+modules. The [version report](../validation/rmnet-ctl-mapped-versions.json) records
+the new candidate CRCs. The build used stock CRCs as diagnostic input.
+Independent provider validation remains pending. No device access occurred in
+this round.
+
+[Duas compilações idênticas / Two identical builds](../validation/rmnet-ctl-mapped-reproducibility.json) usaram mapeamento de caminhos de depuração. / Debug paths were mapped for both builds.

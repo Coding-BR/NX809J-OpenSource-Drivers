@@ -31,3 +31,22 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_btfmcodec.sh
 ~~~
 
 Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools e compilador C local. O script gera um candidato sem assinatura. / Requires Android Clang 19 r536225, ARM64 build files, pyelftools and a host C compiler. The script produces an unsigned candidate.
+
+
+## Comparação adicional de ordem de funções / Additional function-order comparison
+
+A [comparação com referências normalizadas](../validation/btfmcodec-mapped-runtime.json)
+passou nas seções verificadas. O mapa de dados anônimos foi conferido com os
+bytes dos dois módulos. O [relatório de versões](../validation/btfmcodec-mapped-versions.json)
+registra os CRCs do novo candidato. A compilação usou CRCs do original como
+entrada de diagnóstico. A validação independente dos provedores permanece pendente.
+Nenhum acesso ao aparelho ocorreu nesta rodada.
+
+The [mapped comparison](../validation/btfmcodec-mapped-runtime.json) passed its
+checked sections. The anonymous data map was checked against bytes in both
+modules. The [version report](../validation/btfmcodec-mapped-versions.json) records
+the new candidate CRCs. The build used stock CRCs as diagnostic input.
+Independent provider validation remains pending. No device access occurred in
+this round.
+
+[Duas compilações idênticas / Two identical builds](../validation/btfmcodec-mapped-reproducibility.json) usaram mapeamento de caminhos de depuração. / Debug paths were mapped for both builds.
