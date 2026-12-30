@@ -1,0 +1,86 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT=1"
+  ],
+  "data_exports": [
+    "coresight_barrier_pkt"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-coresight-source-abi/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "coresight_set_cti_ops",
+    "coresight_remove_cti_ops",
+    "coresight_set_percpu_sink",
+    "coresight_get_percpu_sink",
+    "coresight_claim_device_unlocked",
+    "coresight_claim_device",
+    "coresight_disclaim_device_unlocked",
+    "coresight_disclaim_device",
+    "coresight_add_helper",
+    "coresight_disable_source",
+    "coresight_disable_path",
+    "coresight_get_sink",
+    "coresight_get_path",
+    "coresight_timeout",
+    "coresight_register",
+    "coresight_unregister",
+    "coresight_find_input_type",
+    "coresight_find_output_type",
+    "coresight_loses_context_with_cpu",
+    "coresight_alloc_device_name",
+    "coresight_init_driver",
+    "coresight_remove_driver",
+    "etm_perf_symlink",
+    "etm_event_get_path",
+    "coresight_add_out_conn",
+    "coresight_add_in_conn",
+    "coresight_find_csdev_by_fwnode",
+    "coresight_get_cpu",
+    "coresight_get_device_name",
+    "coresight_get_platform_data",
+    "cscfg_load_config_sets",
+    "cscfg_unload_config_sets",
+    "cscfg_register_csdev",
+    "cscfg_unregister_csdev",
+    "cscfg_csdev_reset_feats",
+    "cscfg_config_sysfs_get_active_cfg",
+    "cscfg_activate_config",
+    "cscfg_deactivate_config",
+    "cscfg_csdev_enable_active_config",
+    "cscfg_csdev_disable_active_config",
+    "coresight_simple_show_pair",
+    "coresight_simple_show32",
+    "coresight_enable_sysfs",
+    "coresight_disable_sysfs",
+    "coresight_add_sysfs_link",
+    "coresight_remove_sysfs_link",
+    "coresight_trace_id_reserve_id",
+    "coresight_trace_id_free_reserved_id",
+    "coresight_trace_id_get_cpu_id",
+    "coresight_trace_id_put_cpu_id",
+    "coresight_trace_id_read_cpu_id",
+    "coresight_trace_id_get_system_id",
+    "coresight_trace_id_put_system_id",
+    "coresight_trace_id_perf_start",
+    "coresight_trace_id_perf_stop"
+  ],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "include/linux/coresight.h"
+  ],
+  "module_include_dirs": [
+    "include"
+  ],
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "cf84d331c792244f0a90775c65700726ac685650ee30120a2196b00634957f0d",
+  "symbol_map": "references/nx809j-coresight-source-abi/symbol-map.json",
+  "verify_dependencies": true
+}
