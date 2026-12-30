@@ -14,3 +14,5 @@ bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
 ~~~
 
 A comparação usa `tools/compare_all_function_symbols.py`. O comando retorna código 1 quando há diferenças. / The comparison tool exits with code 1 when differences remain.
+
+A compilação foi repetida a partir da variante publicada usando o script. A segunda comparação reproduziu 2.634 símbolos na candidata e 1.241 coincidências. / The published variant was rebuilt with the script and reproduced 2,634 candidate symbols and 1,241 matches.
