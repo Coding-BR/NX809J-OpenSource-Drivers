@@ -1,0 +1,2 @@
+obj-m += arm_smmu.o
+arm_smmu-y := arm-smmu.o arm-smmu-impl.o arm-smmu-nvidia.o arm-smmu-qcom.o arm-smmu-qcom-pm.o

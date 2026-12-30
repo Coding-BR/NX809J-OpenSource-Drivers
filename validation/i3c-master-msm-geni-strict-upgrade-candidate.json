@@ -1,0 +1,91 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e4ce242adba9880ddc3c6b6e5b5009031d499746f4774c5c2d836125b08e0b2b",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 74,
+  "generated_exports": {},
+  "kernel_source_imports": 123,
+  "matching_export_count": 0,
+  "matching_raw_functions": 74,
+  "module_provider_states": {
+    "msm_gpi": "offline_source_match",
+    "pinctrl-msm": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 123,
+    "source_built_module_export": 11
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "geni_gsi_common_request_channel": {
+      "crc": "0xe31fc928",
+      "owner": "msm_gpi"
+    },
+    "gpi_dump_for_geni": {
+      "crc": "0x75c6d5d6",
+      "owner": "msm_gpi"
+    },
+    "gpi_update_multi_desc_flag": {
+      "crc": "0x6fb4add5",
+      "owner": "msm_gpi"
+    },
+    "gsi_common_fill_tre_buf": {
+      "crc": "0xcabc6838",
+      "owner": "msm_gpi"
+    },
+    "gsi_common_prep_desc_and_submit": {
+      "crc": "0xdb52c2fe",
+      "owner": "msm_gpi"
+    },
+    "gsi_common_tre_process": {
+      "crc": "0xbd18bc91",
+      "owner": "msm_gpi"
+    },
+    "gsi_common_tx_tre_optimization": {
+      "crc": "0xc0c52b7d",
+      "owner": "msm_gpi"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "msm_qup_write": {
+      "crc": "0xe7059f23",
+      "owner": "pinctrl-msm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "msm_gpi",
+      "reference": "nx809j-msm-gpi-source-abi"
+    },
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "0d6450ff79f0cb43c060224ed6d619b0ce6107f674a5ad56cf44e32c37e245c9",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

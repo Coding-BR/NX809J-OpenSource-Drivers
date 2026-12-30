@@ -109,3 +109,24 @@ The pinned OnePlus SM8850 clock source and matching binding header were used. Fo
 O `sdhci-msm` coincidiu em 79/79 funções, 140 CRCs do kernel e 15 CRCs de módulos, com seções normalizadas e dependências iguais. A fonte OnePlus SM8850 foi compilada com os cabeçalhos SDHCI do kernel fixado e os dois caminhos de inclusão ajustados no [esquema](../references/strict-legacy-build-specs.json). A configuração usa `CONFIG_IPC_LOGGING=1`. [Relatório](../validation/sdhci-msm-strict-upgrade-candidate.json) · [Fontes utilizadas](../references/nx809j-sdhci-msm-strict/sources.json) · [Fontes revisadas](../references/nx809j-sdhci-msm-strict/reviewed-sources.json). Sem instalação ou teste físico.
 
 The `sdhci-msm` candidate matched 79/79 functions, 140 kernel CRCs and 15 module CRCs, normalized sections and dependencies. The build uses pinned SDHCI headers, two recorded include-path changes and `CONFIG_IPC_LOGGING=1`. No installation or physical testing occurred.
+
+### I3C e IOMMU / I3C and IOMMU
+
+| Módulo | Funções | CRCs kernel + módulos | Evidências |
+|---|---:|---:|---|
+| i3c-master-msm-geni | 74/74 | 123 + 11 | [Relatório](../validation/i3c-master-msm-geni-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-i3c-master-msm-geni-source-abi/evidence.json) |
+| qcom_iommu_util | 110/110 | 122 + 1 | [Relatório](../validation/qcom-iommu-util-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qcom-iommu-util-source-abi/evidence.json) |
+
+As duas candidatas passaram na comparação offline de funções, versões, exportações, dependências e seções normalizadas. O inventário chegou a 229/416. As fontes e configurações são registradas nos relatórios. Não houve instalação, assinatura ou teste físico nesta rodada.
+
+Both candidates passed offline comparisons of functions, versions, exports, dependencies and normalized sections. The inventory reached 229/416. No signing, installation or physical testing occurred.
+
+### Tentativas parciais / Partial attempts
+
+- [qcom_tsens](../validation/qcom-tsens-strict-attempt.json) · 46/51 funções brutas, 50/51 após normalização de chamadas internas. O modo térmico ainda difere.
+- [i2c-msm-geni](../validation/i2c-msm-geni-strict-attempt.json) · 43/48 funções brutas, 46/48 após normalização. As rotinas de retomada e parada ainda diferem.
+- [arm_smmu](../validation/arm-smmu-strict-attempt.json) · 161/184 funções brutas, 163/184 após normalização. Seções de execução também diferem.
+
+As fontes alternativas revisadas estão no [registro de procedência](../references/nx809j-tsens-i2c-reviewed-sources.json).
+
+Essas tentativas permanecem parciais e não entram na contagem. Nenhuma foi instalada. / These attempts remain partial and are excluded from the count. None was installed.

@@ -1,0 +1,39 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/thermal/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include \"thermal_hwmon.h\"",
+      "before": "#include \"drivers/thermal/thermal_hwmon.h\"",
+      "kernel_path": "tsens.c"
+    }
+  ],
+  "stock_sha256": "55cda63b0c8a3ef60b5042efa1b0d642760d8cdad750e258a01994a5cf075117",
+  "verify_dependencies": true
+}

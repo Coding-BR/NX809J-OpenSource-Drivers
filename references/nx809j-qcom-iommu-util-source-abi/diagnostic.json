@@ -1,0 +1,57 @@
+{
+  "config_defines": [
+    "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
+    "CONFIG_IOMMU_IO_PGTABLE_LPAE=1",
+    "CONFIG_QCOM_IOMMU_UTIL_MODULE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "fast_smmu_init_mapping",
+    "fast_smmu_put_dma_cookie",
+    "fast_smmu_setup_dma_ops",
+    "qcom_alloc_io_pgtable_ops",
+    "qcom_arm_lpae_map_pages",
+    "qcom_arm_lpae_map_sg",
+    "qcom_arm_lpae_unmap_pages",
+    "qcom_dma_iommu_is_ready",
+    "qcom_free_io_pgtable_ops",
+    "qcom_io_pgtable_free_page",
+    "qcom_iommu_enable_s1_translation",
+    "qcom_iommu_get_asid_nr",
+    "qcom_iommu_get_context_bank_nr",
+    "qcom_iommu_get_fast_iova_range",
+    "qcom_iommu_get_fault_ids",
+    "qcom_iommu_get_mappings_configuration",
+    "qcom_iommu_get_resv_regions",
+    "qcom_iommu_iova_to_phys_hard",
+    "qcom_iommu_set_fault_model",
+    "qcom_iommu_set_secure_vmid",
+    "qcom_iommu_sid_switch",
+    "qcom_skip_tlb_management",
+    "register_qcom_iommu_ops"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/iommu",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_scm_assign_mem": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "058521aaf9b5761a94d4882506c3b2dcde77fe0c1d5e9fb6f1527f9f3b292bbf",
+  "verify_dependencies": true
+}

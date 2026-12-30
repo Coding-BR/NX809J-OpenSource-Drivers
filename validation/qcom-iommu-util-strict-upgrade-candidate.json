@@ -1,0 +1,206 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "26a13ac1843350126e74352a20efea6e47fa600b771a68ab8b8175fbbfa135c5",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 110,
+  "generated_exports": {
+    "fast_smmu_init_mapping": "0xdd390566",
+    "fast_smmu_put_dma_cookie": "0x3db8f90e",
+    "fast_smmu_setup_dma_ops": "0x9fa87c36",
+    "qcom_alloc_io_pgtable_ops": "0xe5b6ebd3",
+    "qcom_arm_lpae_map_pages": "0x668f4d31",
+    "qcom_arm_lpae_map_sg": "0xa953f67d",
+    "qcom_arm_lpae_unmap_pages": "0x20674594",
+    "qcom_dma_iommu_is_ready": "0x5e505530",
+    "qcom_free_io_pgtable_ops": "0x22f97ef5",
+    "qcom_io_pgtable_free_page": "0x12f495be",
+    "qcom_iommu_enable_s1_translation": "0x93dc8e29",
+    "qcom_iommu_get_asid_nr": "0x93dc8e29",
+    "qcom_iommu_get_context_bank_nr": "0x93dc8e29",
+    "qcom_iommu_get_fast_iova_range": "0x34105670",
+    "qcom_iommu_get_fault_ids": "0xca2867e9",
+    "qcom_iommu_get_mappings_configuration": "0x93dc8e29",
+    "qcom_iommu_get_resv_regions": "0x293bb7f4",
+    "qcom_iommu_iova_to_phys_hard": "0xb88904ce",
+    "qcom_iommu_set_fault_model": "0x40792c1e",
+    "qcom_iommu_set_secure_vmid": "0xc712dbaf",
+    "qcom_iommu_sid_switch": "0x63555056",
+    "qcom_skip_tlb_management": "0xe8cab579",
+    "register_qcom_iommu_ops": "0xae1ee968"
+  },
+  "kcfi": {
+    "fast_smmu_init_mapping": {
+      "candidate": "0xc02a6600",
+      "match": true,
+      "stock": "0xc02a6600"
+    },
+    "fast_smmu_put_dma_cookie": {
+      "candidate": "0xc10d9428",
+      "match": true,
+      "stock": "0xc10d9428"
+    },
+    "fast_smmu_setup_dma_ops": {
+      "candidate": "0x6c81b8c8",
+      "match": true,
+      "stock": "0x6c81b8c8"
+    },
+    "qcom_alloc_io_pgtable_ops": {
+      "candidate": "0x02367dd8",
+      "match": true,
+      "stock": "0x02367dd8"
+    },
+    "qcom_arm_lpae_map_pages": {
+      "candidate": "0x7a7c0ab9",
+      "match": true,
+      "stock": "0x7a7c0ab9"
+    },
+    "qcom_arm_lpae_map_sg": {
+      "candidate": "0x03d2365b",
+      "match": true,
+      "stock": "0x03d2365b"
+    },
+    "qcom_arm_lpae_unmap_pages": {
+      "candidate": "0xeb663665",
+      "match": true,
+      "stock": "0xeb663665"
+    },
+    "qcom_dma_iommu_is_ready": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_free_io_pgtable_ops": {
+      "candidate": "0x2b927aac",
+      "match": true,
+      "stock": "0x2b927aac"
+    },
+    "qcom_io_pgtable_free_page": {
+      "candidate": "0x35183ccc",
+      "match": true,
+      "stock": "0x35183ccc"
+    },
+    "qcom_iommu_enable_s1_translation": {
+      "candidate": "0x89a287ac",
+      "match": true,
+      "stock": "0x89a287ac"
+    },
+    "qcom_iommu_get_asid_nr": {
+      "candidate": "0x89a287ac",
+      "match": true,
+      "stock": "0x89a287ac"
+    },
+    "qcom_iommu_get_context_bank_nr": {
+      "candidate": "0x89a287ac",
+      "match": true,
+      "stock": "0x89a287ac"
+    },
+    "qcom_iommu_get_fast_iova_range": {
+      "candidate": "0x849ff58d",
+      "match": true,
+      "stock": "0x849ff58d"
+    },
+    "qcom_iommu_get_fault_ids": {
+      "candidate": "0x5442d9a6",
+      "match": true,
+      "stock": "0x5442d9a6"
+    },
+    "qcom_iommu_get_mappings_configuration": {
+      "candidate": "0x89a287ac",
+      "match": true,
+      "stock": "0x89a287ac"
+    },
+    "qcom_iommu_get_resv_regions": {
+      "candidate": "0x847563d4",
+      "match": true,
+      "stock": "0x847563d4"
+    },
+    "qcom_iommu_iova_to_phys_hard": {
+      "candidate": "0x1bc8b0c5",
+      "match": true,
+      "stock": "0x1bc8b0c5"
+    },
+    "qcom_iommu_set_fault_model": {
+      "candidate": "0xd0a4a530",
+      "match": true,
+      "stock": "0xd0a4a530"
+    },
+    "qcom_iommu_set_secure_vmid": {
+      "candidate": "0x8f8f1356",
+      "match": true,
+      "stock": "0x8f8f1356"
+    },
+    "qcom_iommu_sid_switch": {
+      "candidate": "0x87a29aa3",
+      "match": true,
+      "stock": "0x87a29aa3"
+    },
+    "qcom_skip_tlb_management": {
+      "candidate": "0xe7476e43",
+      "match": true,
+      "stock": "0xe7476e43"
+    },
+    "register_qcom_iommu_ops": {
+      "candidate": "0x4e601e0d",
+      "match": true,
+      "stock": "0x4e601e0d"
+    }
+  },
+  "kernel_source_imports": 122,
+  "matching_export_count": 23,
+  "matching_raw_functions": 110,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 122,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_assign_mem": {
+      "crc": "0xad9b4ffa",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "fast_smmu_init_mapping": "0xdd390566",
+    "fast_smmu_put_dma_cookie": "0x3db8f90e",
+    "fast_smmu_setup_dma_ops": "0x9fa87c36",
+    "qcom_alloc_io_pgtable_ops": "0xe5b6ebd3",
+    "qcom_arm_lpae_map_pages": "0x668f4d31",
+    "qcom_arm_lpae_map_sg": "0xa953f67d",
+    "qcom_arm_lpae_unmap_pages": "0x20674594",
+    "qcom_dma_iommu_is_ready": "0x5e505530",
+    "qcom_free_io_pgtable_ops": "0x22f97ef5",
+    "qcom_io_pgtable_free_page": "0x12f495be",
+    "qcom_iommu_enable_s1_translation": "0x93dc8e29",
+    "qcom_iommu_get_asid_nr": "0x93dc8e29",
+    "qcom_iommu_get_context_bank_nr": "0x93dc8e29",
+    "qcom_iommu_get_fast_iova_range": "0x34105670",
+    "qcom_iommu_get_fault_ids": "0xca2867e9",
+    "qcom_iommu_get_mappings_configuration": "0x93dc8e29",
+    "qcom_iommu_get_resv_regions": "0x293bb7f4",
+    "qcom_iommu_iova_to_phys_hard": "0xb88904ce",
+    "qcom_iommu_set_fault_model": "0x40792c1e",
+    "qcom_iommu_set_secure_vmid": "0xc712dbaf",
+    "qcom_iommu_sid_switch": "0x63555056",
+    "qcom_skip_tlb_management": "0xe8cab579",
+    "register_qcom_iommu_ops": "0xae1ee968"
+  },
+  "stock_sha256": "058521aaf9b5761a94d4882506c3b2dcde77fe0c1d5e9fb6f1527f9f3b292bbf",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

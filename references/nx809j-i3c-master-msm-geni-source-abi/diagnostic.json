@@ -1,0 +1,50 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_MSM_GPI_DMA=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/i3c/master",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "geni_gsi_common_request_channel": "msm_gpi",
+    "gpi_dump_for_geni": "msm_gpi",
+    "gpi_update_multi_desc_flag": "msm_gpi",
+    "gsi_common_fill_tre_buf": "msm_gpi",
+    "gsi_common_prep_desc_and_submit": "msm_gpi",
+    "gsi_common_tre_process": "msm_gpi",
+    "gsi_common_tx_tre_optimization": "msm_gpi",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "msm_qup_write": "pinctrl-msm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "msm_gpi",
+      "reference": "nx809j-msm-gpi-source-abi"
+    },
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "0d6450ff79f0cb43c060224ed6d619b0ce6107f674a5ad56cf44e32c37e245c9",
+  "verify_dependencies": true
+}

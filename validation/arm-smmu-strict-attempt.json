@@ -1,0 +1,33 @@
+{
+  "state": "partial_diagnostic",
+  "function_count": 184,
+  "matching_raw_functions": 161,
+  "matching_normalized_internal_calls": 163,
+  "remaining_normalized_differences": [
+    "__arm_smmu_iova_to_phys_hard",
+    "__arm_smmu_sid_switch",
+    "__arm_smmu_tlb_sync",
+    "arm_smmu_attach_dev",
+    "arm_smmu_attach_dev_type",
+    "arm_smmu_context_fault",
+    "arm_smmu_device_reset",
+    "arm_smmu_enable_s1_translation",
+    "arm_smmu_get_fault_ids",
+    "arm_smmu_global_fault",
+    "arm_smmu_handoff_cbs",
+    "arm_smmu_probe_device",
+    "arm_smmu_release_device",
+    "arm_smmu_rmr_install_bypass_smr",
+    "arm_smmu_test_smr_masks",
+    "arm_smmu_tlb_add_page_s2",
+    "arm_smmu_tlb_add_page_s2_v1",
+    "arm_smmu_tlb_inv_context_s1",
+    "arm_smmu_tlb_inv_context_s2",
+    "arm_smmu_tlb_inv_range_s1",
+    "arm_smmu_tlb_inv_walk_s2"
+  ],
+  "normalized_runtime_match": false,
+  "device_test": false,
+  "source_manifest": "references/nx809j-arm-smmu-strict/sources.json",
+  "scope": "OnePlus SM8850 source compiled offline with CONFIG_QTI_IOMMU_SUPPORT. Function and runtime differences remain. No hardware validation."
+}
