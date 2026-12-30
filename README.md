@@ -34,6 +34,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **GSI.** [gsim](docs/gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação e 81 exportações offline. Sem instalação. / No installation.
 
+**QRTR.** [Seis fontes públicas revisadas](docs/qrtr-public-source-review-2026-12-31.md) ainda divergem nas importações. Sem instalação. / Six public sources still differ in imports. No installation.
+
 **Rádio FM / FM radio.** [RTC6226](docs/radio-rtc6226-source-abi.md) passou em 53/53 funções e 78 CRCs offline. Sem instalação. / No installation.
 
 **Revisão adicional / Additional review.** [stub_dlkm](validation/stub-dlkm-strict-upgrade-candidate.json) passou em 4/4 funções e 5 CRCs. O [vídeo](docs/drm-display-helper-source-review-2026-12-31.md) permanece parcial. Sem instalação. / Video remains partial. No installation.
