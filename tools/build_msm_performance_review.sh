@@ -18,6 +18,6 @@ for f in m['files']:
         raise SystemExit('Source hash mismatch: '+f['path'])
 PY
 cp -a "$root/drivers/msm_performance" "$out"
-flags="-I$out/include -DCONFIG_MSM_PERFORMANCE=1 -DCONFIG_SCHED_WALT=1 -DCONFIG_QCOM_PMU_LIB=1"
+flags="-fmacro-prefix-map=$out=../soc-repo/drivers/soc/qcom -fdebug-prefix-map=$out=../soc-repo/drivers/soc/qcom -I$out/include -DCONFIG_MSM_PERFORMANCE=1 -DCONFIG_SCHED_WALT=1 -DCONFIG_QCOM_PMU_LIB=1"
 make -C "$kernel" O="$build" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
   KBUILD_SYMTYPES=1 M="$out" KCFLAGS="$flags" -j4 msm_performance.o

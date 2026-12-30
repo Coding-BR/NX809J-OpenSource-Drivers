@@ -2006,6 +2006,6 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **SYNX · candidata parcial offline / partial offline candidate.** [105/105 CRCs de importação, 28/28 de exportação e 26/26 KCFI](docs/synx-source-linked-review.md). A equivalência funcional permanece pendente. Sem instalação. / Functional equivalence remains unverified. No installation.
 
-**KGSL · provedores offline / offline providers.** [441 CRCs do kernel, 30 de módulos e 1 de objeto de fonte](docs/kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem sem correspondência. Duas revisões CodeLinaro foram comparadas. Sem instalação. / Two expected versions remain unresolved. No installation.
+**KGSL · provedores offline / offline providers.** [441 CRCs do kernel e 31 de módulos de fonte](docs/kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem sem correspondência. Duas revisões CodeLinaro foram comparadas. Sem instalação. / Two expected versions remain unresolved. No installation.
 
-**msm_performance · parcial / partial.** [18/23 funções e CRC de exportação coincidentes](docs/msm-performance-source-review.md). O objeto acrescenta um provedor de fonte ao KGSL. Sem instalação. / The object adds a source provider for KGSL. No installation.
+**msm_performance · candidata offline / offline candidate.** [23/23 funções brutas, 53/53 CRCs de importação, 1/1 de exportação e 1/1 KCFI](docs/msm-performance-source-review.md). A comparação normalizada coincidiu com mapeamentos documentados. Sem instalação. / Normalized comparison matched with documented mappings. No installation.

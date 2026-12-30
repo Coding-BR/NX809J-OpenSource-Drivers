@@ -788,6 +788,8 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 
 **SYNX · ligação offline com fontes / source-backed offline link.** [105/105 CRCs de importação, 28/28 de exportação e 26/26 KCFI](synx-source-linked-review.md). 157/216 funções brutas coincidem. Runtime normalizado ainda diverge. Sem instalação. / Normalized runtime still differs. No installation.
 
-**KGSL · comparação e provedores offline / offline comparison and providers.** [441 CRCs do kernel, 30 de módulos e 1 de objeto de fonte](kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem pendentes. A base Nubia superou duas revisões CodeLinaro na comparação bruta. Sem instalação. / The Nubia base exceeded both CodeLinaro revisions in raw comparison. No installation.
+**KGSL · comparação e provedores offline / offline comparison and providers.** [441 CRCs do kernel e 31 de módulos de fonte](kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem pendentes. A base Nubia superou duas revisões CodeLinaro na comparação bruta. Sem instalação. / The Nubia base exceeded both CodeLinaro revisions in raw comparison. No installation.
 
 **msm_performance · fonte candidata / source candidate.** [18/23 funções e CRC da exportação](msm-performance-source-review.md) coincidem. Há 48/52 CRCs de importação conferidos em fontes do kernel. Ligação e runtime pendentes. Sem instalação. / Linking and runtime remain pending. No installation.
+
+**msm_performance · ligação offline / offline link.** [23/23 funções, 53/53 CRCs de importação, 1/1 de exportação e 1/1 KCFI](msm-performance-source-review.md) coincidem. A comparação normalizada passou com mapeamentos de caminho e etiquetas. Os provedores WALT e PMU foram conferidos como objetos. Sem instalação. / Normalized comparison passed with documented mappings. No installation.

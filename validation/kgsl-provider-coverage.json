@@ -2,9 +2,8 @@
   "candidate_sha256": "0741f61d12283ac8bec80ee1ee639fadaabf387cfa38a120787b5daa7a48b079",
   "counts": {
     "kernel_source_match": 441,
-    "module_export_match": 30,
+    "module_export_match": 31,
     "no_stock_version": 21,
-    "object_export_match": 1,
     "unresolved": 2
   },
   "providers": {
@@ -35,6 +34,13 @@
       "sha256": "0b7a45c9e59ad2ba7173825065c90bc1698cdf38f381b0a7ce31d2574ca7b509",
       "type": "module"
     },
+    "msm_performance": {
+      "matching_imports": [
+        "msm_perf_events_update"
+      ],
+      "sha256": "7cea1bf2aa58f7a1dfc8570e263004e0ec4275a1af93ff88fe2b0eacc1250b31",
+      "type": "module"
+    },
     "msm_sysstats": {
       "matching_imports": [
         "sysstats_register_kgsl_stats_cb",
@@ -42,13 +48,6 @@
       ],
       "sha256": "cfc85c6de4cd821504390f297834be737f796422771b87f335dfc669f152615a",
       "type": "module"
-    },
-    "object:msm_performance": {
-      "matching_imports": [
-        "msm_perf_events_update"
-      ],
-      "sha256": "4feb2052b5ab301ed743f955efa26854591af39b796aeaf5d081d61fad0c522f",
-      "type": "object"
     },
     "qcom_dcvs": {
       "matching_imports": [
@@ -1327,8 +1326,8 @@
     },
     "msm_perf_events_update": {
       "crc": "0xbeb2e3f3",
-      "provider": "object:msm_performance",
-      "status": "object_export_match"
+      "provider": "msm_performance",
+      "status": "module_export_match"
     },
     "mutex_is_locked": {
       "crc": "0xdfba3032",
