@@ -57,3 +57,19 @@ A comparação de instruções ARM64 identificou duas funções de mesmo tamanho
 [Auditoria de layout](../validation/haptic-86938-oneplus-probe/layout.json) · [Ferramenta](../tools/audit_haptic_86938_layout.py). A ferramenta requer `pahole`, pyelftools e o objeto `aw8693xs.o` da compilação.
 
 Two equal-size functions differ only in first-argument-based memory offsets under this narrow instruction comparison. External call counts match. The candidate DWARF identifies `auto_boost` at 0x0c and `ram.base_addr` at 0x478. The stock accesses use 0x18 and 0x458 respectively. Stock field identities remain hypotheses pending register and data-reference review.
+
+### Simulação I²C / I²C simulation
+
+A simulação ARM64 isolou três funções e substituiu as escritas I²C por registros de teste. Com cinco entradas por função, `aw8693x_auto_bst_enable` e `aw8693x_set_ram_addr` produziram as mesmas operações nas cinco entradas, usando os deslocamentos de campo inferidos. `aw8693x_vbat_mode_config` divergiu nas cinco. A diferença inclui o endereço de registrador 0x4c no original e 0x4d na candidata. A base OnePlus exige revisão dos registradores antes de ser aplicada ao AW86938 do aparelho.
+
+[Resultados](../validation/haptic-86938-oneplus-probe/i2c-emulation.json) · [Simulador](../tools/test_haptic_86938_i2c_emulation.py). O teste usa operações simuladas, sem comunicação com o smartphone. Os deslocamentos são hipóteses e o teste não cobre o driver completo.
+
+The isolated ARM64 simulation recorded mocked I²C writes. Auto boost and RAM address setup matched for five inputs each under the inferred layouts. Battery mode differed in all five cases, including register 0x4c in stock and 0x4d in the candidate. Register definitions need review for the device's chip. This simulation does not validate physical hardware or the full driver.
+
+~~~sh
+python3 tools/test_haptic_86938_i2c_emulation.py \
+  --stock /path/originals/haptic_86938.ko --candidate /path/output/src/aw_haptic/haptic_86938.o \
+  --layout /path/layout.json --output /path/i2c-emulation.json
+~~~
+
+O simulador requer Unicorn e pyelftools. Gere `layout.json` com a auditoria anterior para o mesmo objeto candidato. / Generate the layout evidence for the same candidate object.

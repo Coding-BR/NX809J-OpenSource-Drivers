@@ -1,6 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
-**31/12/2026 ·** [AW86938 OnePlus](haptic-86938-source-probe.md). Nova base compilada como objeto, 15 funções brutas coincidentes e duas diferenças de layout investigadas. Módulo e runtime pendentes, sem instalação. / Object probe only, no installation.
+**31/12/2026 ·** [AW86938 OnePlus](haptic-86938-source-probe.md). Nova base compilada como objeto, 15 funções brutas coincidentes, duas rotinas com I²C simulado coincidente e uma divergente. Módulo e runtime pendentes, sem instalação. / Object probe only, no installation.
 
 **31/12/2026 ·** [DWC3 MSM online v2](dwc3-msm-source-probe.md). Controle de VBUS revisado, 63/129 funções normalizadas e CRCs coincidentes. Runtime parcial, sem instalação. / Revised VBUS control, partial runtime, no installation.
 

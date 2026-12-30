@@ -45,6 +45,17 @@ class HapticOneplusProbeTests(unittest.TestCase):
         self.assertEqual(rows["aw8693x_set_ram_addr"]["candidate_field_hypotheses"], ["ram.base_addr"])
         self.assertEqual(rows["aw8693x_set_ram_addr"]["stock_offset"], 0x458)
 
+    def test_i2c_simulation_scope(self):
+        evidence = ROOT / "validation/haptic-86938-oneplus-probe"
+        result = json.loads((evidence / "i2c-emulation.json").read_text())
+        layout = json.loads((evidence / "layout.json").read_text())
+        self.assertEqual(result["candidate_sha256"], layout["candidate_sha256"])
+        for name in ("aw8693x_auto_bst_enable", "aw8693x_set_ram_addr", "aw8693x_vbat_mode_config"):
+            cases = [x for x in result["cases"] if x["function"] == name]
+            self.assertEqual(len(cases), 5)
+            self.assertEqual(sum(x["events_match"] for x in cases),
+                             0 if name == "aw8693x_vbat_mode_config" else 5)
+
     def test_evidence_is_partial(self):
         evidence = ROOT / "validation/haptic-86938-oneplus-probe"
         report = json.loads((evidence / "report.json").read_text())
