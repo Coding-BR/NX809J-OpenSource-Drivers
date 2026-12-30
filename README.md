@@ -10,6 +10,8 @@
 
 **Sensor de sensibilidade · correspondência offline / offline match.** [21/21 funções, 19/19 CRCs e 560 cenários simulados](docs/zte-sensor-sensitivity-stock-review.md). O tratamento de falhas original exige revisão antes de ensaio. Sem instalação. / Stock failure handling needs review before a trial. No installation.
 
+**Remoteproc Qualcomm · comparação offline / offline comparison.** [48/48 funções e runtime normalizado coincidem](docs/rproc-qcom-common-ssr-order.md). Cinco CRCs GLINK ainda usam provedores originais. Sem instalação. / Five GLINK CRCs still use stock providers. No installation.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

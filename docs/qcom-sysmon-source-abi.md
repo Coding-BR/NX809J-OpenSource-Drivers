@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english)
 
+> A [nova variante remoteproc](rproc-qcom-common-ssr-order.md) alcançou 48/48 funções e runtime coincidente. Cinco CRCs GLINK ainda dependem dos módulos originais. / The new remoteproc variant matched 48/48 functions and runtime. Five GLINK CRCs still use stock modules.
+
 ## Português
 
 A compilação offline de `qcom_sysmon` usa 40 CRCs gerados do kernel e 10 exportações geradas dos candidatos QMI e remoteproc. Os 50/50 imports, 4/4 exports e 4/4 prefixos KCFI coincidem com o original. As 21/21 funções coincidem em bytes e a comparação de seções normalizadas passou. Doze verificações do esquema SSCTL passaram no computador.

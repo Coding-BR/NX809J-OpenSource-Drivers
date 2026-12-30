@@ -1,0 +1,51 @@
+{
+  "candidate_sha256": "ce843a7c090a02ce26bc9b7d3fb7a3264c5948ee3e6f08b3e60dee39be2ea3f3",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 48,
+  "import_versions_match": true,
+  "installed": false,
+  "kcfi": {
+    "function_exports": 18,
+    "match": true,
+    "prefixes": {
+      "__traceiter_rproc_qcom_event": "0xc2bccd00",
+      "qcom_add_glink_subdev": "0x6fea21f7",
+      "qcom_add_pdm_subdev": "0x1edea1f1",
+      "qcom_add_smd_subdev": "0xf1e6ffb2",
+      "qcom_add_ssr_subdev": "0x7b487e58",
+      "qcom_minidump": "0x555b54c7",
+      "qcom_notify_early_ssr_clients": "0x12d14ad7",
+      "qcom_notify_ssr_clients": "0xd96b1bfe",
+      "qcom_register_dump_segments": "0xcb437ee3",
+      "qcom_register_early_ssr_notifier": "0xc8ec5fb0",
+      "qcom_register_ssr_notifier": "0xc8ec5fb0",
+      "qcom_remove_glink_subdev": "0x5a1bcd9f",
+      "qcom_remove_pdm_subdev": "0x1edea1f1",
+      "qcom_remove_smd_subdev": "0xf1e6ffb2",
+      "qcom_remove_ssr_subdev": "0x962770d7",
+      "qcom_ssr_get_subsys": "0xb3ba6074",
+      "qcom_unregister_early_ssr_notifier": "0x64c69fc8",
+      "qcom_unregister_ssr_notifier": "0x64c69fc8"
+    }
+  },
+  "matching_export_count": 22,
+  "matching_import_count": 82,
+  "matching_raw_functions": 48,
+  "module_provider_states": {
+    "qcom_glink": "partial_diagnostic",
+    "qcom_glink_smem": "partial_diagnostic",
+    "qcom_smd": "offline_source_match",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 74,
+    "source_built_module_export": 3,
+    "stock_provider": 5
+  },
+  "scope": "Offline runtime match. Five GLINK imports still use original provider CRCs.",
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686"
+}
