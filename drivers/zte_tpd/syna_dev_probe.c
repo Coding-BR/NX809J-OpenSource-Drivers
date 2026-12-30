@@ -13,13 +13,6 @@ int syna_dev_probe(struct platform_device *pdev)
   __int64 v12; // x19
   __int64 v13; // x2
   unsigned int device; // w8
-  int v15; // w9
-  int v16; // w10
-  int v17; // w9
-  int v18; // w8
-  int v19; // w10
-  int v20; // w9
-  int v21; // w8
   unsigned int v22; // w0
   __int64 v23; // x2
   unsigned int v24; // w21
@@ -39,19 +32,11 @@ int syna_dev_probe(struct platform_device *pdev)
   unsigned int boot_mode; // w0
   __int64 v39; // x8
   char v40; // w8
-  _QWORD v41[2]; // [xsp+8h] [xbp-38h] BYREF
-  int v42; // [xsp+18h] [xbp-28h]
-  int v43; // [xsp+1Ch] [xbp-24h]
-  int v44; // [xsp+20h] [xbp-20h]
-  int v45; // [xsp+24h] [xbp-1Ch]
-  int v46; // [xsp+28h] [xbp-18h]
-  int v47; // [xsp+2Ch] [xbp-14h]
-  int v48; // [xsp+30h] [xbp-10h]
-  int v49; // [xsp+34h] [xbp-Ch]
+  _QWORD v41[1] = { 0 };
+  struct tcm_timings timings = { 0 };
   __int64 v50; // [xsp+38h] [xbp-8h]
 
   v50 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v41[0] = 0;
   v4 = printk(unk_365DA, "syna_dev_probe", a3);
   v6 = *(_QWORD *)(a1 + 160);
   if ( !v6 )
@@ -88,24 +73,16 @@ LABEL_13:
   *(_QWORD *)v12 = v41[0];
   *(_QWORD *)(v12 + 8) = a1;
   *(_QWORD *)(v12 + 624) = v6;
-  v15 = *(_DWORD *)(v6 + 352);
-  v16 = *(_DWORD *)(v6 + 368);
-  v41[1] = *(_QWORD *)(v6 + 344);
-  v42 = v15;
-  v17 = *(_DWORD *)(v6 + 360);
-  v18 = *(_DWORD *)(v6 + 356);
-  v45 = v16;
-  v19 = *(_DWORD *)(v6 + 248);
-  v43 = v18;
-  v44 = v17;
-  v20 = *(_DWORD *)(v6 + 364);
-  v46 = *(_DWORD *)(v6 + 372);
-  v21 = *(_DWORD *)(v6 + 376);
-  v49 = v19;
-  v47 = v21;
-  v48 = v20;
+  /* Keep the timing values in one object for the controller callback. */
+  memcpy(&timings, (void *)(v6 + 344), 8);
+  timings.value_08 = *(_DWORD *)(v6 + 352);
+  timings.value_0c = *(_DWORD *)(v6 + 356);
+  timings.value_10 = *(_DWORD *)(v6 + 360);
+  memcpy(timings.reserved_14, (void *)(v6 + 368), 12);
+  timings.value_20 = *(_DWORD *)(v6 + 364);
+  timings.value_24 = *(_DWORD *)(v6 + 248);
   v22 = syna_tcm_config_timings(
-      (struct tcm_dev *)v41[0], (struct tcm_timings *)&v41[1],
+      (struct tcm_dev *)v41[0], &timings,
       0, 0xffff);
   if ( (v22 & 0x80000000) != 0 )
   {

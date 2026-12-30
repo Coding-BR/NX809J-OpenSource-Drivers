@@ -28,6 +28,10 @@
 
 8. **Controle e reinício.** Os caminhos selecionados de ioctl agora chamam os callbacks tipados de interrupção, reinicialização e limites. A rotina de reinício do controlador usa as assinaturas originais para envio do comando, verificação dos limites e notificação após o reinício. O envio de comandos usa o tipo declarado do callback de transporte para preservar a verificação KCFI. A fila de relatórios agora desativa a interrupção pelo callback tipado da plataforma. A desconexão usa os tipos de energia e IRQ da interface.
 
+### Inicialização do dispositivo
+
+A passagem de temporizações em `syna_dev_probe` usava variáveis locais separadas como se fossem uma estrutura contígua. A compilação não preservava essa disposição. Agora os valores são copiados para uma estrutura `tcm_timings` real. Em 11 cenários com serviços simulados, a comparação com o original passou de [5/11](../validation/zte-tpd-dev-probe-before.json) para [11/11](../validation/zte-tpd-dev-probe.json). O teste compara os argumentos de temporização, a sequência de chamadas e o retorno. Ainda não verifica o hardware.
+
 ### Testes e limitações
 
 | Ensaio ARM64 | Resultado | O que foi observado |
@@ -50,6 +54,7 @@
 | [Reinício TouchComm](../validation/zte-tpd-tcm-reset.json) | 768/768 | Compara espera, comando e callbacks de verificação e notificação. |
 | [Comandos TouchComm](../validation/zte-tpd-tcm-command.json) | 2.304/2.304 | Compara espera, retorno, código e seleção de buffer com transporte e cópia simulados. |
 | [Fila de relatórios](../validation/zte-tpd-reports.json) | 17.712/17.712 | Compara enquadramento, fila, falhas de alocação e IRQ. [Antes](../validation/zte-tpd-reports-before.json), o callback interrompia a emulação na verificação de tipo. |
+| [Inicialização do dispositivo](../validation/zte-tpd-dev-probe.json) | 11/11 | Compara temporizações, chamadas e retornos com serviços simulados. |
 | [Desconexão](../validation/zte-tpd-disconnect.json) | 1.920/1.920 | Compara energia, IRQ e liberação. Verifica também a limpeza adicional da fila e do observador de carga. [Antes](../validation/zte-tpd-disconnect-before.json), os callbacks falhavam na verificação de tipo. |
 
 As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. Os 36 ensaios de potência e 48 de transferência também comparam os dois módulos em ARM64. Os 182 testes da bateria, 3 de filas e 10 de inicialização usam apenas o candidato. Os 911 ensaios adicionais do TouchComm v1 e as 1.728 combinações de limites comparam os dois módulos com transporte simulado. Outros 812 ensaios comparam os caminhos selecionados de ioctl e reinício. Os 2.304 casos de comando verificam a seleção de buffer com a cópia simulada. Os 17.712 casos da fila usam serviços de memória e interrupção simulados. Outros 1.920 casos verificam a desconexão, com serviços de limpeza simulados. Os 13 critérios de layout são verificações estáticas dos ELF. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos identificam versões anteriores por hash, incluindo a correção dos limites de transferência.
@@ -59,7 +64,7 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 - A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **464 diagnósticos em 75 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
 - Entre 353 nomes únicos compartilhados, 121 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
 - As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
-- A prioridade seguinte é conferir a inicialização em `syna_dev_probe`, os caminhos de interrupção e os tipos de ponteiros ainda pendentes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
+- A prioridade seguinte é conferir os demais campos e a limpeza de `syna_dev_probe`, os caminhos de interrupção e os tipos de ponteiros ainda pendentes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
 
 ### Fila de revisão / Review queue
 
@@ -77,6 +82,8 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 | [syna_tcm_v1_detect.c](../drivers/zte_tpd/syna_tcm_v1_detect.c) | 14 |
 
 ## English
+
+The device probe previously treated separate local variables as a contiguous timing structure. The compiler did not preserve that layout. A real `tcm_timings` object now carries the values. The mocked ARM64 comparison improved from [5/11](../validation/zte-tpd-dev-probe-before.json) to [11/11](../validation/zte-tpd-dev-probe.json). It covers timing arguments, call sequences and return values. Hardware remains untested.
 
 **Partial reconstruction. The original touchscreen module remains live.** Its running Build ID and installed file hash match the test reference. The candidate is unsigned and has not been installed. There were no partition writes or reboots.
 
