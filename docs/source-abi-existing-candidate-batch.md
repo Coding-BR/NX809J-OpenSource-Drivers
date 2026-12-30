@@ -40,6 +40,11 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | qcom-smd | 26/26 | 63 + 3 módulo/module | 2 | [Relatório](../validation/qcom-smd-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-smd-source-abi/) · [Comparações](../validation/source-abi/qcom-smd/) |
 | rdbg | 8/8 | 35 + 1 módulo/module | 0 | [Relatório](../validation/rdbg-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-rdbg-source-abi/) · [Comparações](../validation/source-abi/rdbg/) |
 
+| smp2p-sleepstate | 4/4 | 14 + 2 módulo/module | 0 | [Relatório](../validation/smp2p-sleepstate-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-smp2p-sleepstate-source-abi/) · [Comparações](../validation/source-abi/smp2p-sleepstate/) |
+| qti-qmi-cdev | 13/13 | 29 + 8 módulo/module | 0 | [Relatório](../validation/qti-qmi-cdev-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-qmi-cdev-source-abi/) · [Comparações](../validation/source-abi/qti-qmi-cdev/) |
+| qti-qmi-sensor-v2 | 18/18 | 33 + 8 módulo/module | 0 | [Relatório](../validation/qti-qmi-sensor-v2-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-qmi-sensor-v2-source-abi/) · [Comparações](../validation/source-abi/qti-qmi-sensor-v2/) |
+| slimbus | 38/38 | 51 | 27 (1 dados/data) | [Relatório](../validation/slimbus-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-slimbus-source-abi/) · [Comparações](../validation/source-abi/slimbus/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
@@ -50,4 +55,4 @@ Mapas de símbolos e intervalos de dados anônimos documentam diferenças de nom
 
 Symbol maps and anonymous data ranges document compiler-generated naming or placement differences. Corresponding bytes and relocations remain subject to comparison. Allocation-tag line differences are recorded separately. Normalized matching is not binary identity.
 
-Os módulos de mensagens que exportam dados podem ter zero funções. Seus objetos exportados e relocações são comparados em `data-exports.json`. O conjunto SMEM requer Clang 12833971 conforme o manifesto. / Data-only message modules may have zero functions. Their exported objects and relocations are compared in `data-exports.json`. The SMEM stack requires Clang 12833971 as specified in the manifest.
+Os módulos de mensagens que exportam dados podem ter zero funções. Seus objetos exportados e relocações são comparados em `data-exports.json`. Os conjuntos indicados nos manifestos, incluindo SMEM e SLIMbus, requerem Clang 12833971 conforme o manifesto. / Data-only message modules may have zero functions. Their exported objects and relocations are compared in `data-exports.json`. The stacks marked in the manifests, including SMEM and SLIMbus, require Clang 12833971 as specified in the manifest.

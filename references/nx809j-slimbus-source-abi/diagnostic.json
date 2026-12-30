@@ -1,0 +1,51 @@
+{
+  "config_defines": [
+    "CONFIG_SLIMBUS=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [
+    "slimbus_bus"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "__slim_driver_register",
+    "of_slim_get_device",
+    "slim_alloc_txn_tid",
+    "slim_ctrl_clk_pause",
+    "slim_device_report_present",
+    "slim_do_transfer",
+    "slim_driver_unregister",
+    "slim_free_txn_tid",
+    "slim_get_device",
+    "slim_get_logical_addr",
+    "slim_msg_response",
+    "slim_read",
+    "slim_readb",
+    "slim_register_controller",
+    "slim_report_absent",
+    "slim_stream_allocate",
+    "slim_stream_disable",
+    "slim_stream_enable",
+    "slim_stream_free",
+    "slim_stream_prepare",
+    "slim_stream_unprepare",
+    "slim_stream_unprepare_disconnect_port",
+    "slim_unregister_controller",
+    "slim_write",
+    "slim_writeb",
+    "slim_xfer_msg"
+  ],
+  "macro_prefix": "../soc-repo/drivers/slimbus",
+  "module_forced_includes": [
+    "include/linux/slimbus.h"
+  ],
+  "module_include_dirs": [
+    "include"
+  ],
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "8c38f135c6ee865e40baa7065b2af755fd01a7d75d580f3a4dd8fcd9b6df3226",
+  "verify_dependencies": true
+}
