@@ -1,0 +1,59 @@
+{
+  "config_defines": [
+    "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+    "CONFIG_MSM_CDC_PINCTRL=1",
+    "CONFIG_SND_SOC_WCD_IRQ=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "msm_cdc_check_supply_vote",
+    "msm_cdc_disable_ondemand_supply",
+    "msm_cdc_disable_static_supplies",
+    "msm_cdc_enable_ondemand_supply",
+    "msm_cdc_enable_static_supplies",
+    "msm_cdc_enable_wcd_supply",
+    "msm_cdc_get_gpio_state",
+    "msm_cdc_get_power_supplies",
+    "msm_cdc_init_supplies",
+    "msm_cdc_init_supplies_v2",
+    "msm_cdc_init_wcd_supply",
+    "msm_cdc_is_ondemand_supply",
+    "msm_cdc_pinctrl_get_state",
+    "msm_cdc_pinctrl_select_active_state",
+    "msm_cdc_pinctrl_select_alt_active_state",
+    "msm_cdc_pinctrl_select_sleep_state",
+    "msm_cdc_pinctrl_set_wakeup_capable",
+    "msm_cdc_release_supplies",
+    "msm_cdc_set_supplies_lpm_mode",
+    "msm_cdc_set_supply_min_voltage",
+    "msm_cdc_supply_supports_retention_mode",
+    "wcd_disable_irq",
+    "wcd_enable_irq",
+    "wcd_free_irq",
+    "wcd_irq_exit",
+    "wcd_irq_init",
+    "wcd_request_irq"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "msm_gpio_mpm_wake_set": "pinctrl-msm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    }
+  ],
+  "stock_sha256": "9304289ccccc5f13fd587073ae17ea0c7c2c70084c78b8faa02c0749b048981a",
+  "verify_dependencies": true
+}

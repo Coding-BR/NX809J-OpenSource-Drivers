@@ -675,3 +675,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **I²C GENI · 232/416 offline.** [Evidências](strict-provider-upgrades.md) registram 48/48 funções e 104 CRCs de importação. Sem instalação ou teste físico. / No installation or physical testing.
 
 **sched-walt · objeto parcial / partial object.** [Fonte, resultados e limites](sched-walt-source-review.md) registram 666 corpos e 24 CRCs coincidentes. Ainda faltam 91 nomes de funções. Sem instalação ou teste físico. / 91 stock function names remain missing. No installation or physical test.
+
+**stub_dlkm · 233/416 offline.** [Revisão de fonte e CRCs](stub-dlkm-source-abi.md) confirmou 4/4 funções e 5/5 CRCs gerados do kernel. Sem instalação nesta rodada. / No installation in this round.
+
+**WCD Core · 234/416 offline.** [Revisão de fonte](wcd-core-dlkm-source-abi.md) confirmou 53/53 funções, 57 CRCs de importação e 27 exportações. Sem instalação nesta rodada. / No installation in this round.
+
+**SPCOM · 235/416 offline.** [Revisão de fonte](spcom-source-abi.md) confirmou 31/31 funções e 73 CRCs de importação. Sem instalação nesta rodada. / No installation in this round.

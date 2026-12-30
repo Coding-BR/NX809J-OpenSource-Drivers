@@ -618,5 +618,31 @@
       "include"
     ],
     "source_manifest": "references/nx809j-gh-irq-lend-strict/sources.json"
+  },
+  "stub_dlkm": {
+    "directory": "drivers/stub_dlkm",
+    "macro_prefix": "../soc-repo/sound/soc/qcom",
+    "source_manifest": "references/nx809j-stub-dlkm-source-manifest.json"
+  },
+  "wcd_core_dlkm": {
+    "directory": "drivers/wcd_core_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
+    "source_manifest": "references/nx809j-wcd-core-source-manifest.json",
+    "defines": [
+      "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+      "CONFIG_MSM_CDC_PINCTRL=1",
+      "CONFIG_SND_SOC_WCD_IRQ=1"
+    ]
+  },
+  "spcom": {
+    "directory": "drivers/spcom-qualcomm",
+    "macro_prefix": "../vendor/qcom/opensource/spu-kernel/drivers",
+    "source_manifest": "references/nx809j-spcom-qualcomm/sources.json",
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "kernel_includes": [
+      "."
+    ]
   }
 }

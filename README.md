@@ -14,11 +14,17 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **pm_debug · ativo em teste / live in trial.** [Boot, identidade e leitura dos parâmetros passaram](docs/pm-debug-device-trial.md). A validação funcional completa permanece pendente. / Full functional validation remains pending.
 
+**SPCOM · revisão offline / offline review.** [31/31 funções e 73 CRCs de importação](docs/spcom-source-abi.md). Sem instalação nesta rodada. / No installation in this round.
+
+**WCD Core · revisão offline / offline review.** [53/53 funções, 57 CRCs de importação e 27 exportações](docs/wcd-core-dlkm-source-abi.md). Sem instalação nesta rodada. / No installation in this round.
+
+**stub_dlkm · revisão offline / offline review.** [4/4 funções e 5/5 CRCs de kernel gerados de fonte](docs/stub-dlkm-source-abi.md). Sem instalação nesta rodada. / No installation in this round.
+
 **WALT · objeto parcial / partial object.** [666 corpos e 24 CRCs coincidentes / 666 matching bodies and 24 matching CRCs](docs/sched-walt-source-review.md). Sem instalação; o módulo completo segue pendente. / No installation; the full module remains pending.
 
 ## Painel do projeto
 
-**Progresso offline / Offline progress.** 232 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 235 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 
