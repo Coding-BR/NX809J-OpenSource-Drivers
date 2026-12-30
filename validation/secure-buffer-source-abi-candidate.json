@@ -1,0 +1,75 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "36331f59f0cdb98d70ffea53e77216727a5cac05f0dee059a6727889e90fce1c",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 37,
+  "generated_exports": {
+    "hyp_assign_table": "0xfe9d0369",
+    "msm_secure_get_vmid_perms": "0xdaeb0e4c",
+    "msm_secure_vmid_to_string": "0xfd64503a"
+  },
+  "kcfi": {
+    "hyp_assign_table": {
+      "candidate": "0xed9e22f0",
+      "match": true,
+      "stock": "0xed9e22f0"
+    },
+    "msm_secure_get_vmid_perms": {
+      "candidate": "0x77d77d34",
+      "match": true,
+      "stock": "0x77d77d34"
+    },
+    "msm_secure_vmid_to_string": {
+      "candidate": "0x698db92a",
+      "match": true,
+      "stock": "0x698db92a"
+    }
+  },
+  "kernel_source_imports": 37,
+  "matching_export_count": 3,
+  "matching_raw_functions": 37,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 37,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_rm_needs_hyp_assign": {
+      "crc": "0x3c26e86d",
+      "owner": "gh_rm_drv"
+    },
+    "qcom_scm_assign_mem_regions": {
+      "crc": "0x222f66b0",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "hyp_assign_table": "0xfe9d0369",
+    "msm_secure_get_vmid_perms": "0xdaeb0e4c",
+    "msm_secure_vmid_to_string": "0xfd64503a"
+  },
+  "stock_sha256": "a03427d3448543a8793494db34325b24d279d64be8704d562cb0790904d09a83",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

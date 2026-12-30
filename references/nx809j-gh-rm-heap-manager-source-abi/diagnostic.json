@@ -1,0 +1,37 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gh_rm_heap_get_hyp_heap_free",
+    "gh_rm_heap_get_total_heap_added",
+    "gh_rm_heap_memlend_prealloc",
+    "gh_rm_heap_shrink"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "gh_rm_add_heap_memory": "gh_rm_drv",
+    "gh_rm_heap_query": "gh_rm_drv",
+    "gh_rm_remove_heap_memory": "gh_rm_drv",
+    "gh_rm_vm_get_hyp_res": "gh_rm_drv",
+    "ghd_rm_mem_lend": "gh_rm_drv",
+    "ghd_rm_mem_reclaim": "gh_rm_drv",
+    "mem_prot_pool_alloc": "mem-prot",
+    "mem_prot_pool_free": "mem-prot"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "mem-prot",
+      "reference": "nx809j-mem-prot-source-abi"
+    }
+  ],
+  "stock_sha256": "c23e890439dbc8349565f95e5e88d88158d9fab11612a007469189d1bc7d9289",
+  "verify_dependencies": true
+}

@@ -1,0 +1,32 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "of_bcm_voter_get",
+    "qcom_icc_bcm_voter_add",
+    "qcom_icc_bcm_voter_commit"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "crm_get_device": "crm-v2",
+    "crm_write_bw_pt_vote": "crm-v2",
+    "rpmh_invalidate": "qcom_rpmh",
+    "rpmh_write_batch": "qcom_rpmh"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "crm-v2",
+      "reference": "nx809j-crm-v2-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "stock_sha256": "38af81cc6c1c16b419b9641d3ab55450c8db07e094e22cc7b20ffd09ef9e84be",
+  "verify_dependencies": true
+}

@@ -1,0 +1,51 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_icc_aggregate",
+    "qcom_icc_aggregate_stub",
+    "qcom_icc_bcm_init",
+    "qcom_icc_get_bw_stub",
+    "qcom_icc_pre_aggregate",
+    "qcom_icc_rpmh_configure_qos",
+    "qcom_icc_rpmh_probe",
+    "qcom_icc_rpmh_remove",
+    "qcom_icc_set",
+    "qcom_icc_set_stub"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "cmd_db_read_addr": "cmd-db",
+    "cmd_db_read_aux_data": "cmd-db",
+    "of_bcm_voter_get": "icc-bcm-voter",
+    "qcom_icc_bcm_voter_add": "icc-bcm-voter",
+    "qcom_icc_bcm_voter_commit": "icc-bcm-voter",
+    "qcom_icc_debug_register": "icc-debug",
+    "qcom_icc_debug_unregister": "icc-debug",
+    "socinfo_get_part_info": "socinfo"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "icc-bcm-voter",
+      "reference": "nx809j-icc-bcm-voter-source-abi"
+    },
+    {
+      "module": "icc-debug",
+      "reference": "nx809j-icc-debug-source-abi"
+    },
+    {
+      "module": "socinfo",
+      "reference": "nx809j-socinfo-source-abi"
+    }
+  ],
+  "stock_sha256": "efb43edee88df42478a89852f04be9d84ac56d04190bd794fa79dd1fd75fe80f",
+  "verify_dependencies": true
+}

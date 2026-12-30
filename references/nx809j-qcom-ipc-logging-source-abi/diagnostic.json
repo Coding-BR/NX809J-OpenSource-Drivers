@@ -1,0 +1,43 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "add_deserialization_func",
+    "check_and_create_debugfs",
+    "create_ctx_debugfs",
+    "ipc_log_context_create",
+    "ipc_log_context_destroy",
+    "ipc_log_extract",
+    "ipc_log_string",
+    "ipc_log_write",
+    "msg_encode_end",
+    "msg_encode_start",
+    "tsv_byte_array_read",
+    "tsv_byte_array_write",
+    "tsv_int32_read",
+    "tsv_int32_write",
+    "tsv_pointer_read",
+    "tsv_pointer_write",
+    "tsv_qtimer_read",
+    "tsv_qtimer_write",
+    "tsv_timestamp_read",
+    "tsv_timestamp_write"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "msm_minidump_add_region": "minidump",
+    "msm_minidump_enabled": "minidump"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    }
+  ],
+  "stock_sha256": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add",
+  "verify_dependencies": true
+}

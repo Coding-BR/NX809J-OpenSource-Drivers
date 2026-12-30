@@ -1,0 +1,88 @@
+[
+  {
+    "build_target": "arch/arm64/mm/init.o",
+    "kernel_path": "arch/arm64/mm/init.c",
+    "sha256": "581d885294c4c806cec27cf39aa798b94accb54e67abf4bff18c6267411cf34c",
+    "symbols": {
+      "memstart_addr": "0xc9a2f5d2"
+    }
+  },
+  {
+    "build_target": "arch/arm64/mm/mmu.o",
+    "kernel_path": "arch/arm64/mm/mmu.c",
+    "sha256": "b6f85b071468c43ae537c84e0d1b678e35ccae1dac0ef918d1c9d86de3260484",
+    "symbols": {
+      "kimage_voffset": "0x7f175992"
+    }
+  },
+  {
+    "build_target": "kernel/kthread.o",
+    "kernel_path": "kernel/kthread.c",
+    "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+    "symbols": {
+      "kthread_create_on_node": "0x7672ba8d",
+      "kthread_should_stop": "0x5e505530",
+      "kthread_stop": "0x50760532"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d",
+      "kmsg_dump_get_buffer": "0xdbea05be",
+      "kmsg_dump_get_line": "0xfc941761",
+      "kmsg_dump_rewind": "0x347133ff"
+    }
+  },
+  {
+    "build_target": "kernel/sched/core.o",
+    "kernel_path": "kernel/sched/core.c",
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": {
+      "wake_up_process": "0xb40d9875"
+    }
+  },
+  {
+    "build_target": "kernel/time/timer.o",
+    "kernel_path": "kernel/time/timer.c",
+    "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+    "symbols": {
+      "schedule_timeout_interruptible": "0x0bac81a1"
+    }
+  },
+  {
+    "build_target": "lib/alloc_tag.o",
+    "kernel_path": "lib/alloc_tag.c",
+    "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+    "symbols": {
+      "mem_alloc_profiling_key": "0x8ee1928d"
+    }
+  },
+  {
+    "build_target": "mm/slub.o",
+    "kernel_path": "mm/slub.c",
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": {
+      "__kmalloc_large_noprof": "0x27865ec7",
+      "kfree": "0x31359e90"
+    }
+  }
+]

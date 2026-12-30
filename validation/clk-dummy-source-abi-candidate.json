@@ -1,0 +1,58 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "5ecb72dcb3282e064392799dbee921d5088d23f834938e9f58539ca258fddd70",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 9,
+  "generated_exports": {
+    "clk_dummy_ops": "0xeffa3a35"
+  },
+  "kernel_source_imports": 15,
+  "matching_export_count": 1,
+  "matching_raw_functions": 9,
+  "module_provider_states": {
+    "clk-qcom": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 15,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "clk_debug_measure_add": {
+      "crc": "0x6c116257",
+      "owner": "clk-qcom"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "clk_dummy_ops": "0xeffa3a35"
+  },
+  "stock_sha256": "a9dd1741461af40e6cb04996c5bf36ee29d9e64244a2f0b86b1511b413159b25",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "clk_dummy_ops": {
+      "relocations": 4,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_debug_measure_add+0",
+        "dummy_clk_recalc_rate+0",
+        "dummy_clk_round_rate+0",
+        "dummy_clk_set_rate+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

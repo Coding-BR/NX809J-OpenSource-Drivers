@@ -1,0 +1,1813 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "7786df6b615a09c5cb6b79deb9835653eb5ff1f81231e2cce579f36f1d95e4ef",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 417,
+  "generated_exports": {
+    "clk_agera_pll_configure": "0x0d118103",
+    "clk_alpha_pll_agera_ops": "0x885fbfd6",
+    "clk_alpha_pll_configure": "0x0d118103",
+    "clk_alpha_pll_crm_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_crm_postdiv_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_huayra_ops": "0x885fbfd6",
+    "clk_alpha_pll_hwfsm_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_ops": "0x885fbfd6",
+    "clk_alpha_pll_ops": "0x885fbfd6",
+    "clk_alpha_pll_pongo_elu_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_ro_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_regs": "0xa7b18498",
+    "clk_alpha_pll_reset_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_rivian_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_stromer_ops": "0x885fbfd6",
+    "clk_alpha_pll_stromer_plus_ops": "0x885fbfd6",
+    "clk_alpha_pll_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_zonda_ops": "0x885fbfd6",
+    "clk_branch2_aon_ops": "0x885fbfd6",
+    "clk_branch2_crm_ops": "0x885fbfd6",
+    "clk_branch2_force_off_ops": "0x885fbfd6",
+    "clk_branch2_hw_ctl_ops": "0x885fbfd6",
+    "clk_branch2_mem_ops": "0x885fbfd6",
+    "clk_branch2_ops": "0x885fbfd6",
+    "clk_branch2_prepare_ops": "0x885fbfd6",
+    "clk_branch_ops": "0x885fbfd6",
+    "clk_branch_simple_ops": "0x885fbfd6",
+    "clk_byte2_ops": "0x885fbfd6",
+    "clk_byte_ops": "0x885fbfd6",
+    "clk_debug_measure_add": "0x6c116257",
+    "clk_debug_measure_register": "0x1a957651",
+    "clk_debug_mux_ops": "0x8de8b78b",
+    "clk_debug_register_minidump": "0xd61f13dd",
+    "clk_disable_regmap": "0x93e126f0",
+    "clk_dp_ops": "0x885fbfd6",
+    "clk_dyn_rcg_ops": "0x885fbfd6",
+    "clk_edp_pixel_ops": "0x885fbfd6",
+    "clk_enable_regmap": "0x506e82a0",
+    "clk_fabia_pll_configure": "0x0d118103",
+    "clk_find_vdd_level": "0x571ab71c",
+    "clk_get_vdd_voltage": "0x21d21a59",
+    "clk_gfx3d_ops": "0x885fbfd6",
+    "clk_huayra_2290_pll_configure": "0x0d118103",
+    "clk_hw_debug_register": "0xb50da65e",
+    "clk_hw_populate_clock_opp_table": "0xdff263b2",
+    "clk_is_enabled_regmap": "0x506e82a0",
+    "clk_is_regmap_clk": "0xe461ed9f",
+    "clk_lucid_evo_pll_configure": "0x0d118103",
+    "clk_ops_hfpll": "0x885fbfd6",
+    "clk_pixel_ops": "0x885fbfd6",
+    "clk_pll_configure_sr": "0x37de83da",
+    "clk_pll_configure_sr_hpm_lp": "0x37de83da",
+    "clk_pll_ops": "0x885fbfd6",
+    "clk_pll_sr2_ops": "0x885fbfd6",
+    "clk_pll_vote_ops": "0x885fbfd6",
+    "clk_pongo_elu_pll_configure": "0x0d118103",
+    "clk_post_change_regmap": "0x601f32bb",
+    "clk_pre_change_regmap": "0x5b299cd8",
+    "clk_prepare_regmap": "0x506e82a0",
+    "clk_rcg2_crmb_ops": "0x885fbfd6",
+    "clk_rcg2_crmc_ops": "0x885fbfd6",
+    "clk_rcg2_floor_ops": "0x885fbfd6",
+    "clk_rcg2_fm_ops": "0x885fbfd6",
+    "clk_rcg2_mux_closest_ops": "0x885fbfd6",
+    "clk_rcg2_ops": "0x885fbfd6",
+    "clk_rcg2_shared_no_init_park_ops": "0x885fbfd6",
+    "clk_rcg2_shared_ops": "0x885fbfd6",
+    "clk_rcg_bypass2_ops": "0x885fbfd6",
+    "clk_rcg_bypass_ops": "0x885fbfd6",
+    "clk_rcg_esc_ops": "0x885fbfd6",
+    "clk_rcg_floor_ops": "0x885fbfd6",
+    "clk_rcg_lcc_ops": "0x885fbfd6",
+    "clk_rcg_ops": "0x885fbfd6",
+    "clk_rcg_pixel_ops": "0x885fbfd6",
+    "clk_regera_pll_configure": "0x93333a33",
+    "clk_regera_pll_ops": "0x885fbfd6",
+    "clk_regmap_div_ops": "0x885fbfd6",
+    "clk_regmap_div_ro_ops": "0x885fbfd6",
+    "clk_regmap_mux_closest_ops": "0x885fbfd6",
+    "clk_regmap_mux_div_ops": "0x885fbfd6",
+    "clk_regmap_phy_mux_ops": "0x885fbfd6",
+    "clk_restore_critical_clocks": "0x60a81c31",
+    "clk_rivian_evo_pll_configure": "0x0d118103",
+    "clk_runtime_get_regmap": "0xbbff8025",
+    "clk_runtime_put_regmap": "0x58077982",
+    "clk_stromer_pll_configure": "0x0d118103",
+    "clk_trion_pll_configure": "0x0d118103",
+    "clk_unprepare_regmap": "0x93e126f0",
+    "clk_unvote_vdd_level": "0x72663683",
+    "clk_vote_vdd_level": "0x72663683",
+    "clk_zonda_pll_configure": "0x0d118103",
+    "debug_suspend_disable": "0xd272d446",
+    "debug_suspend_enabled": "0xd272d446",
+    "devm_clk_register_debug_mux": "0xfce71402",
+    "devm_clk_register_regmap": "0x51d55dc3",
+    "gdsc_genpd_debug_register": "0x81e52501",
+    "gdsc_genpd_debug_unregister": "0x3ebaf97a",
+    "gdsc_gx_do_nothing_enable": "0x32bab4d1",
+    "map_debug_bases": "0x53edd1ac",
+    "mux_div_set_src_div": "0xaf650a20",
+    "qcom_cc_map": "0x60e78d81",
+    "qcom_cc_probe": "0x5ee1973e",
+    "qcom_cc_probe_by_index": "0x7c7962d7",
+    "qcom_cc_really_probe": "0x91741fe0",
+    "qcom_cc_register_board_clk": "0x805ac89e",
+    "qcom_cc_register_rcg_dfs": "0x180238fd",
+    "qcom_cc_register_sleep_clk": "0x1e135a6f",
+    "qcom_cc_runtime_init": "0x40df0093",
+    "qcom_cc_runtime_resume": "0x1e135a6f",
+    "qcom_cc_runtime_suspend": "0x1e135a6f",
+    "qcom_cc_sync_state": "0xcb661904",
+    "qcom_clk_bulk_dump": "0xdc141745",
+    "qcom_clk_crm_init": "0x1f9465e2",
+    "qcom_clk_crm_set_rate": "0xa9d4a3a4",
+    "qcom_clk_crmb_set_rate": "0x7d4320be",
+    "qcom_clk_dump": "0x0314d35c",
+    "qcom_clk_get_voltage": "0x8a847c1d",
+    "qcom_clk_set_flags": "0xf03fc34d",
+    "qcom_find_cfg_index": "0x4c25372e",
+    "qcom_find_crm_freq_index": "0xd1b88b4f",
+    "qcom_find_freq": "0x2efc9afe",
+    "qcom_find_freq_floor": "0x2efc9afe",
+    "qcom_find_freq_multi": "0x9fcd1c81",
+    "qcom_find_src_index": "0x3bc1fdf1",
+    "qcom_pll_set_fsm_mode": "0xb971d8b9",
+    "qcom_reset_ops": "0x240ff40a",
+    "register_qcom_clks_pm": "0xde6a501a"
+  },
+  "kcfi": {
+    "clk_agera_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_alpha_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_debug_measure_add": {
+      "candidate": "0x330b03d5",
+      "match": true,
+      "stock": "0x330b03d5"
+    },
+    "clk_debug_measure_register": {
+      "candidate": "0x44d2bf27",
+      "match": true,
+      "stock": "0x44d2bf27"
+    },
+    "clk_debug_register_minidump": {
+      "candidate": "0x1f3d72a3",
+      "match": true,
+      "stock": "0x1f3d72a3"
+    },
+    "clk_disable_regmap": {
+      "candidate": "0x1f3d72a3",
+      "match": true,
+      "stock": "0x1f3d72a3"
+    },
+    "clk_enable_regmap": {
+      "candidate": "0x44d2bf27",
+      "match": true,
+      "stock": "0x44d2bf27"
+    },
+    "clk_fabia_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_find_vdd_level": {
+      "candidate": "0x23edf150",
+      "match": true,
+      "stock": "0x23edf150"
+    },
+    "clk_get_vdd_voltage": {
+      "candidate": "0x25c41cff",
+      "match": true,
+      "stock": "0x25c41cff"
+    },
+    "clk_huayra_2290_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_hw_debug_register": {
+      "candidate": "0x5d5b8299",
+      "match": true,
+      "stock": "0x5d5b8299"
+    },
+    "clk_hw_populate_clock_opp_table": {
+      "candidate": "0x077bd3b2",
+      "match": true,
+      "stock": "0x077bd3b2"
+    },
+    "clk_is_enabled_regmap": {
+      "candidate": "0x44d2bf27",
+      "match": true,
+      "stock": "0x44d2bf27"
+    },
+    "clk_is_regmap_clk": {
+      "candidate": "0xd3ca33a2",
+      "match": true,
+      "stock": "0xd3ca33a2"
+    },
+    "clk_lucid_evo_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_pll_configure_sr": {
+      "candidate": "0x062d8b6b",
+      "match": true,
+      "stock": "0x062d8b6b"
+    },
+    "clk_pll_configure_sr_hpm_lp": {
+      "candidate": "0x062d8b6b",
+      "match": true,
+      "stock": "0x062d8b6b"
+    },
+    "clk_pongo_elu_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_post_change_regmap": {
+      "candidate": "0x221fe687",
+      "match": true,
+      "stock": "0x221fe687"
+    },
+    "clk_pre_change_regmap": {
+      "candidate": "0x221fe687",
+      "match": true,
+      "stock": "0x221fe687"
+    },
+    "clk_prepare_regmap": {
+      "candidate": "0x44d2bf27",
+      "match": true,
+      "stock": "0x44d2bf27"
+    },
+    "clk_regera_pll_configure": {
+      "candidate": "0xb55a73dd",
+      "match": true,
+      "stock": "0xb55a73dd"
+    },
+    "clk_restore_critical_clocks": {
+      "candidate": "0x6c81b8c8",
+      "match": true,
+      "stock": "0x6c81b8c8"
+    },
+    "clk_rivian_evo_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_runtime_get_regmap": {
+      "candidate": "0x63dec2db",
+      "match": true,
+      "stock": "0x63dec2db"
+    },
+    "clk_runtime_put_regmap": {
+      "candidate": "0x403abb37",
+      "match": true,
+      "stock": "0x403abb37"
+    },
+    "clk_stromer_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_trion_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "clk_unprepare_regmap": {
+      "candidate": "0x1f3d72a3",
+      "match": true,
+      "stock": "0x1f3d72a3"
+    },
+    "clk_unvote_vdd_level": {
+      "candidate": "0x25c41cff",
+      "match": true,
+      "stock": "0x25c41cff"
+    },
+    "clk_vote_vdd_level": {
+      "candidate": "0x25c41cff",
+      "match": true,
+      "stock": "0x25c41cff"
+    },
+    "clk_zonda_pll_configure": {
+      "candidate": "0x3132f86d",
+      "match": true,
+      "stock": "0x3132f86d"
+    },
+    "debug_suspend_disable": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "debug_suspend_enabled": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "devm_clk_register_debug_mux": {
+      "candidate": "0x3d3932ac",
+      "match": true,
+      "stock": "0x3d3932ac"
+    },
+    "devm_clk_register_regmap": {
+      "candidate": "0x9006a059",
+      "match": true,
+      "stock": "0x9006a059"
+    },
+    "gdsc_genpd_debug_register": {
+      "candidate": "0xf16907ca",
+      "match": true,
+      "stock": "0xf16907ca"
+    },
+    "gdsc_genpd_debug_unregister": {
+      "candidate": "0x05faaacb",
+      "match": true,
+      "stock": "0x05faaacb"
+    },
+    "gdsc_gx_do_nothing_enable": {
+      "candidate": "0xcb6889f8",
+      "match": true,
+      "stock": "0xcb6889f8"
+    },
+    "map_debug_bases": {
+      "candidate": "0xd7952fbb",
+      "match": true,
+      "stock": "0xd7952fbb"
+    },
+    "mux_div_set_src_div": {
+      "candidate": "0x85e5a38b",
+      "match": true,
+      "stock": "0x85e5a38b"
+    },
+    "qcom_cc_map": {
+      "candidate": "0x2d1675e9",
+      "match": true,
+      "stock": "0x2d1675e9"
+    },
+    "qcom_cc_probe": {
+      "candidate": "0x5cf3b63c",
+      "match": true,
+      "stock": "0x5cf3b63c"
+    },
+    "qcom_cc_probe_by_index": {
+      "candidate": "0x92dac92d",
+      "match": true,
+      "stock": "0x92dac92d"
+    },
+    "qcom_cc_really_probe": {
+      "candidate": "0x80fb9064",
+      "match": true,
+      "stock": "0x80fb9064"
+    },
+    "qcom_cc_register_board_clk": {
+      "candidate": "0xb6b7bfc4",
+      "match": true,
+      "stock": "0xb6b7bfc4"
+    },
+    "qcom_cc_register_rcg_dfs": {
+      "candidate": "0x6375582e",
+      "match": true,
+      "stock": "0x6375582e"
+    },
+    "qcom_cc_register_sleep_clk": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "qcom_cc_runtime_init": {
+      "candidate": "0x92c47ef3",
+      "match": true,
+      "stock": "0x92c47ef3"
+    },
+    "qcom_cc_runtime_resume": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "qcom_cc_runtime_suspend": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "qcom_cc_sync_state": {
+      "candidate": "0x6dfa0db2",
+      "match": true,
+      "stock": "0x6dfa0db2"
+    },
+    "qcom_clk_bulk_dump": {
+      "candidate": "0xd8daf69f",
+      "match": true,
+      "stock": "0xd8daf69f"
+    },
+    "qcom_clk_crm_init": {
+      "candidate": "0x86430338",
+      "match": true,
+      "stock": "0x86430338"
+    },
+    "qcom_clk_crm_set_rate": {
+      "candidate": "0x3d178446",
+      "match": true,
+      "stock": "0x3d178446"
+    },
+    "qcom_clk_crmb_set_rate": {
+      "candidate": "0x5317d853",
+      "match": true,
+      "stock": "0x5317d853"
+    },
+    "qcom_clk_dump": {
+      "candidate": "0xed5210a7",
+      "match": true,
+      "stock": "0xed5210a7"
+    },
+    "qcom_clk_get_voltage": {
+      "candidate": "0xc4a49ad1",
+      "match": true,
+      "stock": "0xc4a49ad1"
+    },
+    "qcom_clk_set_flags": {
+      "candidate": "0xc4a49ad1",
+      "match": true,
+      "stock": "0xc4a49ad1"
+    },
+    "qcom_find_cfg_index": {
+      "candidate": "0x1e8b5747",
+      "match": true,
+      "stock": "0x1e8b5747"
+    },
+    "qcom_find_crm_freq_index": {
+      "candidate": "0x4aa7c736",
+      "match": true,
+      "stock": "0x4aa7c736"
+    },
+    "qcom_find_freq": {
+      "candidate": "0x8dea0edf",
+      "match": true,
+      "stock": "0x8dea0edf"
+    },
+    "qcom_find_freq_floor": {
+      "candidate": "0x8dea0edf",
+      "match": true,
+      "stock": "0x8dea0edf"
+    },
+    "qcom_find_freq_multi": {
+      "candidate": "0xf42bc390",
+      "match": true,
+      "stock": "0xf42bc390"
+    },
+    "qcom_find_src_index": {
+      "candidate": "0x1e8b5747",
+      "match": true,
+      "stock": "0x1e8b5747"
+    },
+    "qcom_pll_set_fsm_mode": {
+      "candidate": "0x1fc3a7db",
+      "match": true,
+      "stock": "0x1fc3a7db"
+    },
+    "register_qcom_clks_pm": {
+      "candidate": "0x8a6457ff",
+      "match": true,
+      "stock": "0x8a6457ff"
+    }
+  },
+  "kernel_source_imports": 163,
+  "matching_export_count": 141,
+  "matching_raw_functions": 417,
+  "module_provider_states": {
+    "crm-v2": "offline_source_match",
+    "gdsc-regulator": "offline_source_match",
+    "icc-clk": "offline_source_match",
+    "minidump": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 163,
+    "source_built_module_export": 8
+  },
+  "scope": "Pinned source adaptations and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "crm_dump_regs": {
+      "crc": "0x591cb0f8",
+      "owner": "crm-v2"
+    },
+    "crm_get_device": {
+      "crc": "0x161d4845",
+      "owner": "crm-v2"
+    },
+    "crm_write_bw_vote": {
+      "crc": "0xfa602d8a",
+      "owner": "crm-v2"
+    },
+    "crm_write_perf_ol": {
+      "crc": "0xfa602d8a",
+      "owner": "crm-v2"
+    },
+    "devm_icc_clk_register": {
+      "crc": "0xf57aa719",
+      "owner": "icc-clk"
+    },
+    "gdsc_debug_print_regs": {
+      "crc": "0x2ec6d88c",
+      "owner": "gdsc-regulator"
+    },
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "msm_minidump_enabled": {
+      "crc": "0x5e505530",
+      "owner": "minidump"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "crm-v2",
+      "reference": "nx809j-crm-v2-source-abi"
+    },
+    {
+      "module": "gdsc-regulator",
+      "reference": "nx809j-gdsc-regulator-source-abi"
+    },
+    {
+      "module": "icc-clk",
+      "reference": "nx809j-icc-clk-source-abi"
+    },
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "clk_agera_pll_configure": "0x0d118103",
+    "clk_alpha_pll_agera_ops": "0x885fbfd6",
+    "clk_alpha_pll_configure": "0x0d118103",
+    "clk_alpha_pll_crm_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_crm_postdiv_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_ops": "0x885fbfd6",
+    "clk_alpha_pll_fixed_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_huayra_ops": "0x885fbfd6",
+    "clk_alpha_pll_hwfsm_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_lucid_ops": "0x885fbfd6",
+    "clk_alpha_pll_ops": "0x885fbfd6",
+    "clk_alpha_pll_pongo_elu_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_fabia_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_5lpe_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_lucid_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_ro_ops": "0x885fbfd6",
+    "clk_alpha_pll_postdiv_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_regs": "0xa7b18498",
+    "clk_alpha_pll_reset_lucid_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_rivian_evo_ops": "0x885fbfd6",
+    "clk_alpha_pll_stromer_ops": "0x885fbfd6",
+    "clk_alpha_pll_stromer_plus_ops": "0x885fbfd6",
+    "clk_alpha_pll_trion_ops": "0x885fbfd6",
+    "clk_alpha_pll_zonda_ops": "0x885fbfd6",
+    "clk_branch2_aon_ops": "0x885fbfd6",
+    "clk_branch2_crm_ops": "0x885fbfd6",
+    "clk_branch2_force_off_ops": "0x885fbfd6",
+    "clk_branch2_hw_ctl_ops": "0x885fbfd6",
+    "clk_branch2_mem_ops": "0x885fbfd6",
+    "clk_branch2_ops": "0x885fbfd6",
+    "clk_branch2_prepare_ops": "0x885fbfd6",
+    "clk_branch_ops": "0x885fbfd6",
+    "clk_branch_simple_ops": "0x885fbfd6",
+    "clk_byte2_ops": "0x885fbfd6",
+    "clk_byte_ops": "0x885fbfd6",
+    "clk_debug_measure_add": "0x6c116257",
+    "clk_debug_measure_register": "0x1a957651",
+    "clk_debug_mux_ops": "0x8de8b78b",
+    "clk_debug_register_minidump": "0xd61f13dd",
+    "clk_disable_regmap": "0x93e126f0",
+    "clk_dp_ops": "0x885fbfd6",
+    "clk_dyn_rcg_ops": "0x885fbfd6",
+    "clk_edp_pixel_ops": "0x885fbfd6",
+    "clk_enable_regmap": "0x506e82a0",
+    "clk_fabia_pll_configure": "0x0d118103",
+    "clk_find_vdd_level": "0x571ab71c",
+    "clk_get_vdd_voltage": "0x21d21a59",
+    "clk_gfx3d_ops": "0x885fbfd6",
+    "clk_huayra_2290_pll_configure": "0x0d118103",
+    "clk_hw_debug_register": "0xb50da65e",
+    "clk_hw_populate_clock_opp_table": "0xdff263b2",
+    "clk_is_enabled_regmap": "0x506e82a0",
+    "clk_is_regmap_clk": "0xe461ed9f",
+    "clk_lucid_evo_pll_configure": "0x0d118103",
+    "clk_ops_hfpll": "0x885fbfd6",
+    "clk_pixel_ops": "0x885fbfd6",
+    "clk_pll_configure_sr": "0x37de83da",
+    "clk_pll_configure_sr_hpm_lp": "0x37de83da",
+    "clk_pll_ops": "0x885fbfd6",
+    "clk_pll_sr2_ops": "0x885fbfd6",
+    "clk_pll_vote_ops": "0x885fbfd6",
+    "clk_pongo_elu_pll_configure": "0x0d118103",
+    "clk_post_change_regmap": "0x601f32bb",
+    "clk_pre_change_regmap": "0x5b299cd8",
+    "clk_prepare_regmap": "0x506e82a0",
+    "clk_rcg2_crmb_ops": "0x885fbfd6",
+    "clk_rcg2_crmc_ops": "0x885fbfd6",
+    "clk_rcg2_floor_ops": "0x885fbfd6",
+    "clk_rcg2_fm_ops": "0x885fbfd6",
+    "clk_rcg2_mux_closest_ops": "0x885fbfd6",
+    "clk_rcg2_ops": "0x885fbfd6",
+    "clk_rcg2_shared_no_init_park_ops": "0x885fbfd6",
+    "clk_rcg2_shared_ops": "0x885fbfd6",
+    "clk_rcg_bypass2_ops": "0x885fbfd6",
+    "clk_rcg_bypass_ops": "0x885fbfd6",
+    "clk_rcg_esc_ops": "0x885fbfd6",
+    "clk_rcg_floor_ops": "0x885fbfd6",
+    "clk_rcg_lcc_ops": "0x885fbfd6",
+    "clk_rcg_ops": "0x885fbfd6",
+    "clk_rcg_pixel_ops": "0x885fbfd6",
+    "clk_regera_pll_configure": "0x93333a33",
+    "clk_regera_pll_ops": "0x885fbfd6",
+    "clk_regmap_div_ops": "0x885fbfd6",
+    "clk_regmap_div_ro_ops": "0x885fbfd6",
+    "clk_regmap_mux_closest_ops": "0x885fbfd6",
+    "clk_regmap_mux_div_ops": "0x885fbfd6",
+    "clk_regmap_phy_mux_ops": "0x885fbfd6",
+    "clk_restore_critical_clocks": "0x60a81c31",
+    "clk_rivian_evo_pll_configure": "0x0d118103",
+    "clk_runtime_get_regmap": "0xbbff8025",
+    "clk_runtime_put_regmap": "0x58077982",
+    "clk_stromer_pll_configure": "0x0d118103",
+    "clk_trion_pll_configure": "0x0d118103",
+    "clk_unprepare_regmap": "0x93e126f0",
+    "clk_unvote_vdd_level": "0x72663683",
+    "clk_vote_vdd_level": "0x72663683",
+    "clk_zonda_pll_configure": "0x0d118103",
+    "debug_suspend_disable": "0xd272d446",
+    "debug_suspend_enabled": "0xd272d446",
+    "devm_clk_register_debug_mux": "0xfce71402",
+    "devm_clk_register_regmap": "0x51d55dc3",
+    "gdsc_genpd_debug_register": "0x81e52501",
+    "gdsc_genpd_debug_unregister": "0x3ebaf97a",
+    "gdsc_gx_do_nothing_enable": "0x32bab4d1",
+    "map_debug_bases": "0x53edd1ac",
+    "mux_div_set_src_div": "0xaf650a20",
+    "qcom_cc_map": "0x60e78d81",
+    "qcom_cc_probe": "0x5ee1973e",
+    "qcom_cc_probe_by_index": "0x7c7962d7",
+    "qcom_cc_really_probe": "0x91741fe0",
+    "qcom_cc_register_board_clk": "0x805ac89e",
+    "qcom_cc_register_rcg_dfs": "0x180238fd",
+    "qcom_cc_register_sleep_clk": "0x1e135a6f",
+    "qcom_cc_runtime_init": "0x40df0093",
+    "qcom_cc_runtime_resume": "0x1e135a6f",
+    "qcom_cc_runtime_suspend": "0x1e135a6f",
+    "qcom_cc_sync_state": "0xcb661904",
+    "qcom_clk_bulk_dump": "0xdc141745",
+    "qcom_clk_crm_init": "0x1f9465e2",
+    "qcom_clk_crm_set_rate": "0xa9d4a3a4",
+    "qcom_clk_crmb_set_rate": "0x7d4320be",
+    "qcom_clk_dump": "0x0314d35c",
+    "qcom_clk_get_voltage": "0x8a847c1d",
+    "qcom_clk_set_flags": "0xf03fc34d",
+    "qcom_find_cfg_index": "0x4c25372e",
+    "qcom_find_crm_freq_index": "0xd1b88b4f",
+    "qcom_find_freq": "0x2efc9afe",
+    "qcom_find_freq_floor": "0x2efc9afe",
+    "qcom_find_freq_multi": "0x9fcd1c81",
+    "qcom_find_src_index": "0x3bc1fdf1",
+    "qcom_pll_set_fsm_mode": "0xb971d8b9",
+    "qcom_reset_ops": "0x240ff40a",
+    "register_qcom_clks_pm": "0xde6a501a"
+  },
+  "stock_sha256": "f22b752f45bc0191f39980d086eb4cc221b773adca04473206293f6d6df48bea",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "clk_alpha_pll_agera_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_fabia_recalc_rate+0",
+        "clk_agera_pll_init+0",
+        "clk_alpha_pll_agera_set_rate+0",
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_crm_lucid_evo_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_evo_recalc_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_evo_pll_crm_init+0",
+        "clk_pll_restore_context+0"
+      ]
+    },
+    "clk_alpha_pll_crm_postdiv_lucid_evo_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_fabia_recalc_rate+0",
+        "clk_alpha_pll_postdiv_fabia_round_rate+0",
+        "clk_lucid_evo_pll_crm_postdiv_init+0"
+      ]
+    },
+    "clk_alpha_pll_fabia_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_fabia_disable+0",
+        "alpha_pll_fabia_enable+0",
+        "alpha_pll_fabia_prepare+0",
+        "alpha_pll_fabia_recalc_rate+0",
+        "alpha_pll_fabia_set_rate+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_fabia_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_fixed_fabia_ops": {
+      "relocations": 12,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_fabia_disable+0",
+        "alpha_pll_fabia_enable+0",
+        "alpha_pll_fabia_recalc_rate+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_fabia_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_fixed_lucid_5lpe_ops": {
+      "relocations": 12,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_5lpe_disable+0",
+        "alpha_pll_lucid_5lpe_enable+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_fixed_lucid_evo_ops": {
+      "relocations": 12,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_evo_disable+0",
+        "alpha_pll_lucid_evo_enable+0",
+        "alpha_pll_lucid_evo_recalc_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_fixed_lucid_evo_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_fixed_ops": {
+      "relocations": 11,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_init+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_recalc_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_fixed_trion_ops": {
+      "relocations": 12,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_trion_pll_disable+0",
+        "clk_trion_pll_enable+0",
+        "clk_trion_pll_init+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_huayra_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_huayra_recalc_rate+0",
+        "alpha_pll_huayra_round_rate+0",
+        "alpha_pll_huayra_set_rate+0",
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_huayra_init+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_hwfsm_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_hwfsm_disable+0",
+        "clk_alpha_pll_hwfsm_enable+0",
+        "clk_alpha_pll_hwfsm_is_enabled+0",
+        "clk_alpha_pll_hwfsm_set_rate+0",
+        "clk_alpha_pll_init+0",
+        "clk_alpha_pll_recalc_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_lucid_5lpe_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_5lpe_disable+0",
+        "alpha_pll_lucid_5lpe_enable+0",
+        "alpha_pll_lucid_5lpe_prepare+0",
+        "alpha_pll_lucid_5lpe_set_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_lucid_evo_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_5lpe_set_rate+0",
+        "alpha_pll_lucid_evo_disable+0",
+        "alpha_pll_lucid_evo_enable+0",
+        "alpha_pll_lucid_evo_prepare+0",
+        "alpha_pll_lucid_evo_recalc_rate+0",
+        "alpha_pll_lucid_evo_unprepare+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_evo_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_trion_pll_is_enabled+0"
+      ]
+    },
+    "clk_alpha_pll_lucid_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_prepare+0",
+        "alpha_pll_trion_set_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_trion_pll_disable+0",
+        "clk_trion_pll_enable+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_init+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_recalc_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_alpha_pll_set_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_pongo_elu_ops": {
+      "relocations": 4,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_pongo_elu_disable+0",
+        "alpha_pll_pongo_elu_enable+0",
+        "alpha_pll_pongo_elu_recalc_rate+0",
+        "clk_pongo_elu_pll_init+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_fabia_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_fabia_recalc_rate+0",
+        "clk_alpha_pll_postdiv_fabia_round_rate+0",
+        "clk_alpha_pll_postdiv_fabia_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_lucid_5lpe_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_fabia_recalc_rate+0",
+        "clk_alpha_pll_postdiv_fabia_round_rate+0",
+        "clk_lucid_5lpe_pll_postdiv_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_lucid_evo_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_fabia_recalc_rate+0",
+        "clk_alpha_pll_postdiv_fabia_round_rate+0",
+        "clk_lucid_evo_pll_postdiv_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_lucid_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_fabia_recalc_rate+0",
+        "clk_alpha_pll_postdiv_fabia_round_rate+0",
+        "clk_alpha_pll_postdiv_fabia_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_recalc_rate+0",
+        "clk_alpha_pll_postdiv_round_rate+0",
+        "clk_alpha_pll_postdiv_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_ro_ops": {
+      "relocations": 2,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_postdiv_recalc_rate+0",
+        "clk_alpha_pll_postdiv_round_ro_rate+0"
+      ]
+    },
+    "clk_alpha_pll_postdiv_trion_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_trion_pll_postdiv_recalc_rate+0",
+        "clk_trion_pll_postdiv_round_rate+0",
+        "clk_trion_pll_postdiv_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_regs": {
+      "relocations": 0,
+      "sha256": "c3b35a814714fac2050196f8e3e83d5b94e09241cc6bae77b641ba60861c10d2",
+      "size": 525,
+      "targets": []
+    },
+    "clk_alpha_pll_reset_lucid_evo_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_5lpe_set_rate+0",
+        "alpha_pll_lucid_evo_enable+0",
+        "alpha_pll_lucid_evo_recalc_rate+0",
+        "alpha_pll_reset_lucid_evo_disable+0",
+        "alpha_pll_reset_lucid_evo_prepare+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_lucid_evo_pll_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_rivian_evo_ops": {
+      "relocations": 10,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_lucid_5lpe_disable+0",
+        "alpha_pll_lucid_5lpe_enable+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rivian_evo_pll_recalc_rate+0",
+        "clk_rivian_evo_pll_round_rate+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_stromer_ops": {
+      "relocations": 6,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_recalc_rate+0",
+        "clk_alpha_pll_stromer_determine_rate+0",
+        "clk_alpha_pll_stromer_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_stromer_plus_ops": {
+      "relocations": 6,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_disable+0",
+        "clk_alpha_pll_enable+0",
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_recalc_rate+0",
+        "clk_alpha_pll_stromer_determine_rate+0",
+        "clk_alpha_pll_stromer_plus_set_rate+0"
+      ]
+    },
+    "clk_alpha_pll_trion_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "alpha_pll_trion_prepare+0",
+        "alpha_pll_trion_set_rate+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_trion_pll_disable+0",
+        "clk_trion_pll_enable+0",
+        "clk_trion_pll_init+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_alpha_pll_zonda_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_round_rate+0",
+        "clk_alpha_pll_zonda_init+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_trion_pll_is_enabled+0",
+        "clk_trion_pll_recalc_rate+0",
+        "clk_unprepare_regmap+0",
+        "clk_zonda_pll_disable+0",
+        "clk_zonda_pll_enable+0",
+        "clk_zonda_pll_set_rate+0"
+      ]
+    },
+    "clk_branch2_aon_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_enable+0",
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_branch_restore_context_aon+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch2_crm_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch2_force_off_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_force_off_disable+0",
+        "clk_branch2_force_off_enable+0",
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch2_hw_ctl_ops": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_hw_ctl_determine_rate+0",
+        "clk_branch2_hw_ctl_disable+0",
+        "clk_branch2_hw_ctl_enable+0",
+        "clk_branch2_hw_ctl_recalc_rate+0",
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch2_mem_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_mem_disable+0",
+        "clk_branch2_mem_enable+0",
+        "clk_branch2_mem_init+0",
+        "clk_branch_debug_init+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch2_ops": {
+      "relocations": 10,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_disable+0",
+        "clk_branch2_enable+0",
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_branch_restore_context+0",
+        "clk_is_enabled_regmap+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_branch2_prepare_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_disable+0",
+        "clk_branch2_enable+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch_ops": {
+      "relocations": 4,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch_debug_init+0",
+        "clk_branch_disable+0",
+        "clk_branch_enable+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_branch_simple_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_branch2_init+0",
+        "clk_branch_debug_init+0",
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_byte2_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_byte2_determine_rate+0",
+        "clk_byte2_recalc_rate+0",
+        "clk_byte2_set_rate+0",
+        "clk_byte2_set_rate_and_parent+0",
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_byte_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_byte_determine_rate+0",
+        "clk_byte_set_rate+0",
+        "clk_byte_set_rate_and_parent+0",
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_debug_mux_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_debug_measure_add+0",
+        "clk_debug_mux_get_parent+0",
+        "clk_debug_mux_init+0",
+        "clk_debug_mux_set_parent+0",
+        "clk_hw_determine_rate_no_reparent+0"
+      ]
+    },
+    "clk_dp_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_dp_determine_rate+0",
+        "clk_rcg2_dp_set_rate+0",
+        "clk_rcg2_dp_set_rate_and_parent+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_dyn_rcg_ops": {
+      "relocations": 9,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_dyn_rcg_determine_rate+0",
+        "clk_dyn_rcg_get_parent+0",
+        "clk_dyn_rcg_recalc_rate+0",
+        "clk_dyn_rcg_set_parent+0",
+        "clk_dyn_rcg_set_rate+0",
+        "clk_dyn_rcg_set_rate_and_parent+0",
+        "clk_enable_regmap+0",
+        "clk_is_enabled_regmap+0"
+      ]
+    },
+    "clk_edp_pixel_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_edp_pixel_determine_rate+0",
+        "clk_edp_pixel_set_rate+0",
+        "clk_edp_pixel_set_rate_and_parent+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_gfx3d_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_gfx3d_determine_rate+0",
+        "clk_gfx3d_set_rate+0",
+        "clk_gfx3d_set_rate_and_parent+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_ops_hfpll": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_hfpll_determine_rate+0",
+        "clk_hfpll_disable+0",
+        "clk_hfpll_enable+0",
+        "clk_hfpll_init+0",
+        "clk_hfpll_recalc_rate+0",
+        "clk_hfpll_set_rate+0",
+        "hfpll_is_enabled+0"
+      ]
+    },
+    "clk_pixel_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_pixel_determine_rate+0",
+        "clk_pixel_set_rate+0",
+        "clk_pixel_set_rate_and_parent+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_pll_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_pll_determine_rate+0",
+        "clk_pll_disable+0",
+        "clk_pll_enable+0",
+        "clk_pll_recalc_rate+0",
+        "clk_pll_set_rate+0"
+      ]
+    },
+    "clk_pll_sr2_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_pll_determine_rate+0",
+        "clk_pll_disable+0",
+        "clk_pll_recalc_rate+0",
+        "clk_pll_sr2_enable+0",
+        "clk_pll_sr2_set_rate+0"
+      ]
+    },
+    "clk_pll_vote_ops": {
+      "relocations": 2,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_pll_vote_enable+0"
+      ]
+    },
+    "clk_rcg2_crmb_ops": {
+      "relocations": 9,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_rcg2_crmb_init+0",
+        "clk_rcg2_crmb_prepare+0",
+        "clk_rcg2_crmb_set_rate+0",
+        "clk_rcg2_crmb_unprepare+0",
+        "clk_rcg2_crmc_determine_rate+0",
+        "clk_rcg2_crmc_recalc_rate+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_is_enabled+0"
+      ]
+    },
+    "clk_rcg2_crmc_ops": {
+      "relocations": 9,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_rcg2_crmc_determine_rate+0",
+        "clk_rcg2_crmc_init+0",
+        "clk_rcg2_crmc_prepare+0",
+        "clk_rcg2_crmc_recalc_rate+0",
+        "clk_rcg2_crmc_set_rate+0",
+        "clk_rcg2_crmc_unprepare+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_is_enabled+0"
+      ]
+    },
+    "clk_rcg2_floor_ops": {
+      "relocations": 17,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_determine_floor_rate+0",
+        "clk_rcg2_disable+0",
+        "clk_rcg2_enable+0",
+        "clk_rcg2_get_duty_cycle+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_duty_cycle+0",
+        "clk_rcg2_set_floor_rate+0",
+        "clk_rcg2_set_floor_rate_and_parent+0",
+        "clk_rcg2_set_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_rcg2_fm_ops": {
+      "relocations": 9,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_rcg2_fm_determine_rate+0",
+        "clk_rcg2_fm_set_rate+0",
+        "clk_rcg2_fm_set_rate_and_parent+0",
+        "clk_rcg2_get_duty_cycle+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_duty_cycle+0",
+        "clk_rcg2_set_parent+0"
+      ]
+    },
+    "clk_rcg2_mux_closest_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "__clk_mux_determine_rate_closest+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_set_parent+0"
+      ]
+    },
+    "clk_rcg2_ops": {
+      "relocations": 17,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_determine_rate+0",
+        "clk_rcg2_disable+0",
+        "clk_rcg2_enable+0",
+        "clk_rcg2_get_duty_cycle+0",
+        "clk_rcg2_get_parent+0",
+        "clk_rcg2_init+0",
+        "clk_rcg2_is_enabled+0",
+        "clk_rcg2_recalc_rate+0",
+        "clk_rcg2_set_duty_cycle+0",
+        "clk_rcg2_set_parent+0",
+        "clk_rcg2_set_rate+0",
+        "clk_rcg2_set_rate_and_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_rcg2_shared_no_init_park_ops": {
+      "relocations": 9,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_rcg2_determine_rate+0",
+        "clk_rcg2_shared_disable+0",
+        "clk_rcg2_shared_enable+0",
+        "clk_rcg2_shared_get_parent+0",
+        "clk_rcg2_shared_no_init_park+0",
+        "clk_rcg2_shared_recalc_rate+0",
+        "clk_rcg2_shared_set_parent+0",
+        "clk_rcg2_shared_set_rate+0",
+        "clk_rcg2_shared_set_rate_and_parent+0"
+      ]
+    },
+    "clk_rcg2_shared_ops": {
+      "relocations": 14,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_rcg2_determine_rate+0",
+        "clk_rcg2_shared_disable+0",
+        "clk_rcg2_shared_enable+0",
+        "clk_rcg2_shared_get_parent+0",
+        "clk_rcg2_shared_init+0",
+        "clk_rcg2_shared_recalc_rate+0",
+        "clk_rcg2_shared_set_parent+0",
+        "clk_rcg2_shared_set_rate+0",
+        "clk_rcg2_shared_set_rate_and_parent+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_rcg_bypass2_ops": {
+      "relocations": 8,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_bypass2_determine_rate+0",
+        "clk_rcg_bypass2_set_rate+0",
+        "clk_rcg_bypass2_set_rate_and_parent+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_rcg_bypass_ops": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_bypass_determine_rate+0",
+        "clk_rcg_bypass_set_rate+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_rcg_esc_ops": {
+      "relocations": 8,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_esc_determine_rate+0",
+        "clk_rcg_esc_set_rate+0",
+        "clk_rcg_esc_set_rate_and_parent+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_rcg_floor_ops": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_determine_rate+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_floor_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_rcg_lcc_ops": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_rcg_determine_rate+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_lcc_disable+0",
+        "clk_rcg_lcc_enable+0",
+        "clk_rcg_lcc_set_rate+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_rcg_ops": {
+      "relocations": 7,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_determine_rate+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0",
+        "clk_rcg_set_rate+0"
+      ]
+    },
+    "clk_rcg_pixel_ops": {
+      "relocations": 8,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_disable_regmap+0",
+        "clk_enable_regmap+0",
+        "clk_rcg_get_parent+0",
+        "clk_rcg_pixel_determine_rate+0",
+        "clk_rcg_pixel_set_rate+0",
+        "clk_rcg_pixel_set_rate_and_parent+0",
+        "clk_rcg_recalc_rate+0",
+        "clk_rcg_set_parent+0"
+      ]
+    },
+    "clk_regera_pll_ops": {
+      "relocations": 13,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_alpha_pll_is_enabled+0",
+        "clk_alpha_pll_round_rate+0",
+        "clk_common_debug_init+0",
+        "clk_pll_restore_context+0",
+        "clk_post_change_regmap+0",
+        "clk_pre_change_regmap+0",
+        "clk_prepare_regmap+0",
+        "clk_regera_pll_disable+0",
+        "clk_regera_pll_enable+0",
+        "clk_regera_pll_init+0",
+        "clk_regera_pll_recalc_rate+0",
+        "clk_regera_pll_set_rate+0",
+        "clk_unprepare_regmap+0"
+      ]
+    },
+    "clk_regmap_div_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "div_recalc_rate+0",
+        "div_round_rate+0",
+        "div_set_rate+0"
+      ]
+    },
+    "clk_regmap_div_ro_ops": {
+      "relocations": 4,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "clk_common_debug_init+0",
+        "clk_regmap_div_init+0",
+        "div_recalc_rate+0",
+        "div_round_ro_rate+0"
+      ]
+    },
+    "clk_regmap_mux_closest_ops": {
+      "relocations": 5,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "__clk_mux_determine_rate_closest+0",
+        "clk_common_debug_init+0",
+        "clk_regmap_mux_init+0",
+        "mux_get_parent+0",
+        "mux_set_parent+0"
+      ]
+    },
+    "clk_regmap_mux_div_ops": {
+      "relocations": 6,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "mux_div_determine_rate+0",
+        "mux_div_get_parent+0",
+        "mux_div_recalc_rate+0",
+        "mux_div_set_parent+0",
+        "mux_div_set_rate+0",
+        "mux_div_set_rate_and_parent+0"
+      ]
+    },
+    "clk_regmap_phy_mux_ops": {
+      "relocations": 3,
+      "sha256": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "size": 216,
+      "targets": [
+        "phy_mux_disable+0",
+        "phy_mux_enable+0",
+        "phy_mux_is_enabled+0"
+      ]
+    },
+    "qcom_reset_ops": {
+      "relocations": 4,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "size": 32,
+      "targets": [
+        "qcom_reset+0",
+        "qcom_reset_assert+0",
+        "qcom_reset_deassert+0",
+        "qcom_reset_status+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

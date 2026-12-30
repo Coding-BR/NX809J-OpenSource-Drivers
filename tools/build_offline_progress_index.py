@@ -59,6 +59,7 @@ def main():
         snapshot = {row["file"]: row["state"] for row in csv.DictReader(stream)}
     reports = {sha: [] for sha in inventory}
     export_matches = {}
+    strict_reports = set()
     for path in sorted((ROOT / "validation").glob("*candidate.json")):
         report = json.loads(path.read_text())
         if not isinstance(report, dict):
@@ -66,6 +67,8 @@ def main():
         sha = report.get("stock_sha256")
         if isinstance(sha, str) and sha in reports:
             relative = str(path.relative_to(ROOT))
+            if report.get("state") == "offline_source_match":
+                strict_reports.add(relative)
             count = report.get("matching_export_count", 0)
             export_matches[relative] = count if isinstance(count, int) else 0
             reports[sha].append((classify(report), relative))
@@ -92,7 +95,7 @@ def main():
     output = []
     for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
         evidence = sorted(reports[sha], key=lambda item: (
-            -RANK[item[0]], -export_matches.get(item[1], 0), item[1]))
+            -RANK[item[0]], item[1] not in strict_reports, -export_matches.get(item[1], 0), item[1]))
         state, path = evidence[0] if evidence else ("no_indexed_candidate", "")
         output.append((name, sha, origin, snapshot.get(name, ""), state, path, len(evidence)))
     target = ROOT / "inventory/offline-progress.csv"

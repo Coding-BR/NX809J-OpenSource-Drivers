@@ -1,0 +1,45 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "cx_stats_get_ss_vote_info",
+    "ddr_stats_get_change_his",
+    "ddr_stats_get_freq_count",
+    "ddr_stats_get_residency",
+    "ddr_stats_get_ss_count",
+    "ddr_stats_get_ss_vote_info",
+    "has_subsystem_slept",
+    "has_system_slept",
+    "llc_stats_get_active_scids",
+    "qcom_stats_ddr_freqsync_msg",
+    "subsystem_sleep_debug_enable"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "debug_suspend_disable": "clk-qcom",
+    "debug_suspend_enabled": "clk-qcom",
+    "qcom_smem_get": "smem",
+    "qmp_get": "qcom_aoss",
+    "qmp_send": "qcom_aoss"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "qcom_aoss",
+      "reference": "nx809j-qcom-aoss-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "abd4d12f06ffa281f8d3192d10f0e00bf8c53a12733b48980c7805665ef89ed2",
+  "verify_dependencies": true
+}

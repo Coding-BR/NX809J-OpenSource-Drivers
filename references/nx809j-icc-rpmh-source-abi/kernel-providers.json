@@ -1,0 +1,171 @@
+[
+  {
+    "build_target": "arch/arm64/lib/strlen.o",
+    "kernel_path": "arch/arm64/lib/strlen.S",
+    "sha256": "8cfd3c168d0d984be42c2855b0f027d8cbba3059937cb1b83cb76ce3c8e2cfbd",
+    "symbols": {
+      "strlen": "0x90d19584"
+    }
+  },
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "_dev_warn": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "platform_get_resource": "0x1b038a1f"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap-mmio.o",
+    "kernel_path": "drivers/base/regmap/regmap-mmio.c",
+    "sha256": "cd2000f230dbf64b53c68e67961f54561d5c7272be025ea84e218682d70d0efb",
+    "symbols": {
+      "__devm_regmap_init_mmio_clk": "0xa71728db"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap.o",
+    "kernel_path": "drivers/base/regmap/regmap.c",
+    "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+    "symbols": {
+      "dev_get_regmap": "0x38acd0f5"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk-bulk.o",
+    "kernel_path": "drivers/clk/clk-bulk.c",
+    "sha256": "cd3b87fed5bba0fc18938d9b7ed8ff85fffe89e4de4e7bb44aa750fd7ec369c7",
+    "symbols": {
+      "clk_bulk_disable": "0x48b13177",
+      "clk_bulk_enable": "0xebe77ef2",
+      "clk_bulk_prepare": "0xebe77ef2",
+      "clk_bulk_put_all": "0x167bc1e5",
+      "clk_bulk_unprepare": "0x48b13177"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk-devres.o",
+    "kernel_path": "drivers/clk/clk-devres.c",
+    "sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f",
+    "symbols": {
+      "devm_clk_bulk_get_all": "0x238f6ac5",
+      "devm_clk_get": "0xf92eae1a"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk.o",
+    "kernel_path": "drivers/clk/clk.c",
+    "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680",
+    "symbols": {
+      "clk_disable": "0x97ab43c4",
+      "clk_enable": "0x6b710bab",
+      "clk_prepare": "0x6b710bab",
+      "clk_set_rate": "0x8a847c1d",
+      "clk_unprepare": "0x97ab43c4"
+    }
+  },
+  {
+    "build_target": "drivers/interconnect/core.o",
+    "kernel_path": "drivers/interconnect/core.c",
+    "sha256": "adcb29a97c7eb51c68c0b8c2ff5bd000c9fd00b281cde99dfd0005e96ace61e7",
+    "symbols": {
+      "icc_link_create": "0x9ac767e1",
+      "icc_node_add": "0xde453f17",
+      "icc_node_create": "0xf5c6368a",
+      "icc_nodes_remove": "0x93e58c4d",
+      "icc_provider_deregister": "0x39d1072a",
+      "icc_provider_init": "0x39d1072a",
+      "icc_provider_register": "0x93e58c4d"
+    }
+  },
+  {
+    "build_target": "drivers/interconnect/qcom/icc-common.o",
+    "kernel_path": "drivers/interconnect/qcom/icc-common.c",
+    "sha256": "add4fef744e9b49eca20048539d4ceaef0836a492483309eb8273e18035f2edb",
+    "symbols": {
+      "qcom_icc_xlate_extended": "0x973c566d"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_property": "0x9a0c7532",
+      "of_get_next_child": "0xf2308994"
+    }
+  },
+  {
+    "build_target": "drivers/of/device.o",
+    "kernel_path": "drivers/of/device.c",
+    "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+    "symbols": {
+      "of_device_get_match_data": "0xbe4e2011"
+    }
+  },
+  {
+    "build_target": "drivers/of/platform.o",
+    "kernel_path": "drivers/of/platform.c",
+    "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+    "symbols": {
+      "of_platform_populate": "0xf44b6715"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_match_string": "0x8249f9a8"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "lib/devres.o",
+    "kernel_path": "lib/devres.c",
+    "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+    "symbols": {
+      "devm_ioremap": "0x6d7dac4a"
+    }
+  },
+  {
+    "build_target": "lib/string.o",
+    "kernel_path": "lib/string.c",
+    "sha256": "edcf49d4e8fbffdcf735dd2330b24d23803e99c7938b4dd2a17045c5b2a6dd0a",
+    "symbols": {
+      "strnstr": "0x7e514d40"
+    }
+  }
+]

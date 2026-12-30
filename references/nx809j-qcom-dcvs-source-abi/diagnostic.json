@@ -1,0 +1,50 @@
+{
+  "data_exports": [
+    "__SCK__tp_func_bw_hwmon_debug",
+    "__SCK__tp_func_bw_hwmon_meas",
+    "__SCK__tp_func_bw_hwmon_update",
+    "__SCK__tp_func_memlat_dev_meas",
+    "__SCK__tp_func_memlat_dev_update",
+    "__SCK__tp_func_qcom_dcvs_boost",
+    "__SCK__tp_func_qcom_dcvs_update",
+    "__tracepoint_bw_hwmon_debug",
+    "__tracepoint_bw_hwmon_meas",
+    "__tracepoint_bw_hwmon_update",
+    "__tracepoint_memlat_dev_meas",
+    "__tracepoint_memlat_dev_update",
+    "__tracepoint_qcom_dcvs_boost",
+    "__tracepoint_qcom_dcvs_update"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "__traceiter_bw_hwmon_debug",
+    "__traceiter_bw_hwmon_meas",
+    "__traceiter_bw_hwmon_update",
+    "__traceiter_memlat_dev_meas",
+    "__traceiter_memlat_dev_update",
+    "__traceiter_qcom_dcvs_boost",
+    "__traceiter_qcom_dcvs_update",
+    "qcom_dcvs_get_ddr_child_node",
+    "qcom_dcvs_hw_minmax_get",
+    "qcom_dcvs_kobject_get",
+    "qcom_dcvs_register_voter",
+    "qcom_dcvs_unregister_voter",
+    "qcom_dcvs_update_votes"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "setup_ddrllcc_fp_device": "dcvs_fp"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "dcvs_fp",
+      "reference": "nx809j-dcvs-fp-source-abi"
+    }
+  ],
+  "stock_sha256": "189ec030e7486d1fe0d7dc4b43b798836f3cd68ef45a0549124777887029bb86",
+  "verify_dependencies": true
+}

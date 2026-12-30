@@ -1,0 +1,38 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "crm_dump_drv_regs",
+    "crm_dump_regs",
+    "crm_get_device",
+    "crm_read_curr_perf_ol",
+    "crm_write_bw_pt_vote",
+    "crm_write_bw_vote",
+    "crm_write_perf_ol",
+    "crm_write_pwr_states"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "if ((vcd_type == BW_VOTE_VCD) && wait)",
+      "before": "if ((vcd_type != PERF_OL_VCD) && wait)",
+      "kernel_path": "drivers/soc/qcom/crm-v2.c"
+    }
+  ],
+  "stock_sha256": "e5dca0ca1363e6542633d53dc611accb61d2d7bd389af59e9ab8c9de0ca07a70",
+  "verify_dependencies": true
+}

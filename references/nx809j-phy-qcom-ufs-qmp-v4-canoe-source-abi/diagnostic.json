@@ -1,0 +1,31 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "get_ufs_qcom_phy": "phy-qcom-ufs",
+    "ufs_qcom_phy_disable_vreg": "phy-qcom-ufs",
+    "ufs_qcom_phy_dump_regs": "phy-qcom-ufs",
+    "ufs_qcom_phy_generic_probe": "phy-qcom-ufs",
+    "ufs_qcom_phy_get_reset": "phy-qcom-ufs",
+    "ufs_qcom_phy_init_clks": "phy-qcom-ufs",
+    "ufs_qcom_phy_init_vregulators": "phy-qcom-ufs",
+    "ufs_qcom_phy_power_off": "phy-qcom-ufs",
+    "ufs_qcom_phy_power_on": "phy-qcom-ufs",
+    "ufs_qcom_phy_save_regs": "phy-qcom-ufs",
+    "ufs_qcom_phy_write_tbl": "phy-qcom-ufs"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "phy-qcom-ufs",
+      "reference": "nx809j-phy-qcom-ufs-source-abi"
+    }
+  ],
+  "stock_sha256": "39f21ea8c7f9574c6fd2163bb9232a102421f9ad6155372ce621a1c35e991572",
+  "verify_dependencies": true
+}

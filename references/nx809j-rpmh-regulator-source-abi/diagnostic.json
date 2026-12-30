@@ -1,0 +1,59 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "cmd_db_read_addr": "cmd-db",
+    "cmd_db_read_aux_data": "cmd-db",
+    "cmd_db_read_slave_id": "cmd-db",
+    "devm_regulator_debug_register": "debug-regulator",
+    "devm_regulator_proxy_consumer_register": "proxy-consumer",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "regulator_proxy_consumer_sync_state": "proxy-consumer",
+    "rpmh_write": "qcom_rpmh",
+    "rpmh_write_async": "qcom_rpmh"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include \"../../include/soc/qcom/rpmh.h\"",
+      "before": "#include <soc/qcom/rpmh.h>",
+      "kernel_path": "drivers/regulator/rpmh-regulator.c"
+    },
+    {
+      "after": "#include \"../../include/soc/qcom/cmd-db.h\"",
+      "before": "#include <soc/qcom/cmd-db.h>",
+      "kernel_path": "drivers/regulator/rpmh-regulator.c"
+    }
+  ],
+  "stock_sha256": "f9ee14ed0c364e979bb9d66b588b6de2a0f024dc1e449b69380aaaff4ce21d87",
+  "verify_dependencies": true
+}

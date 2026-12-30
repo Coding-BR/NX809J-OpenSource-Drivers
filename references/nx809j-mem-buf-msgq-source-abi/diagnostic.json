@@ -1,0 +1,44 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "mem_buf_construct_alloc_req",
+    "mem_buf_construct_alloc_resp",
+    "mem_buf_construct_relinquish_msg",
+    "mem_buf_construct_relinquish_resp",
+    "mem_buf_destroy_txn",
+    "mem_buf_init_txn",
+    "mem_buf_msgq_register",
+    "mem_buf_msgq_send",
+    "mem_buf_msgq_unregister",
+    "mem_buf_retrieve_txn_id",
+    "mem_buf_txn_wait"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "__traceiter_receive_relinquish_resp_msg": "mem_buf_dev",
+    "__traceiter_send_alloc_req": "mem_buf_dev",
+    "__tracepoint_receive_relinquish_resp_msg": "mem_buf_dev",
+    "__tracepoint_send_alloc_req": "mem_buf_dev",
+    "gh_msgq_recv": "gh_msgq",
+    "gh_msgq_register": "gh_msgq",
+    "gh_msgq_send": "gh_msgq",
+    "gh_msgq_unregister": "gh_msgq"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_msgq",
+      "reference": "nx809j-gh-msgq-source-abi"
+    },
+    {
+      "module": "mem_buf_dev",
+      "reference": "nx809j-mem-buf-dev-source-abi"
+    }
+  ],
+  "stock_sha256": "426a9f453694d83bdd72e574cd2c7c7ad09eac52e9b252f34bb228b220be7b5a",
+  "verify_dependencies": true
+}

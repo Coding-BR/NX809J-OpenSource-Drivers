@@ -1,0 +1,28 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_scm_io_readl": "qcom-scm",
+    "qcom_scm_io_writel": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "08e22c8696930fcdd7cfb7cfea9b0b2e5d1b016d8fe3cc0e0ca82c385262d4d6",
+  "verify_dependencies": true
+}

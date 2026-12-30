@@ -1,0 +1,135 @@
+[
+  {
+    "build_target": "arch/arm64/kernel/alternative.o",
+    "kernel_path": "arch/arm64/kernel/alternative.c",
+    "sha256": "cf944f4d2c87d3e095ac1d16b76f228f90474c565d4a95018c0cc66de7405e7e",
+    "symbols": {
+      "alt_cb_patch_nops": "0xb8c8345a"
+    }
+  },
+  {
+    "build_target": "arch/arm64/mm/init.o",
+    "kernel_path": "arch/arm64/mm/init.c",
+    "sha256": "581d885294c4c806cec27cf39aa798b94accb54e67abf4bff18c6267411cf34c",
+    "symbols": {
+      "memstart_addr": "0xc9a2f5d2"
+    }
+  },
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "kernel/dma/mapping.o",
+    "kernel_path": "kernel/dma/mapping.c",
+    "sha256": "13d48f4099de8962234164f25b76478aa31eb034a1405e95dcd5827509b38193",
+    "symbols": {
+      "__dma_sync_sg_for_cpu": "0x1243705a",
+      "__dma_sync_sg_for_device": "0x1243705a",
+      "dma_map_sg_attrs": "0x57021588",
+      "dma_unmap_sg_attrs": "0x3727ff83"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "__mutex_init": "0x81d49dc6",
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446",
+      "__warn_printk": "0x1127e91b"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "lib/alloc_tag.o",
+    "kernel_path": "lib/alloc_tag.c",
+    "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+    "symbols": {
+      "mem_alloc_profiling_key": "0x8ee1928d"
+    }
+  },
+  {
+    "build_target": "lib/list_debug.o",
+    "kernel_path": "lib/list_debug.c",
+    "sha256": "5b3bba2beed4629aee9fa0f3fcab346713d5e9b057c8911dde6b3e0e6f202ee2",
+    "symbols": {
+      "__list_add_valid_or_report": "0x6fabd45b",
+      "__list_del_entry_valid_or_report": "0x802f8919"
+    }
+  },
+  {
+    "build_target": "lib/rbtree.o",
+    "kernel_path": "lib/rbtree.c",
+    "sha256": "af9e0683db2dc9ce457a3262d9aaa8c73ce46cb5019e1a968502bb30d69f5dd5",
+    "symbols": {
+      "rb_erase": "0x27710d8c",
+      "rb_first": "0xb446c50a",
+      "rb_insert_color": "0x27710d8c",
+      "rb_next": "0xc97fce5f"
+    }
+  },
+  {
+    "build_target": "lib/refcount.o",
+    "kernel_path": "lib/refcount.c",
+    "sha256": "d35f23e0b0e7b5c1348009c7bb0dddfdd5826cb26d0fdb35ddef2ba19e34b1e8",
+    "symbols": {
+      "refcount_warn_saturate": "0x2373037a"
+    }
+  },
+  {
+    "build_target": "lib/scatterlist.o",
+    "kernel_path": "lib/scatterlist.c",
+    "sha256": "c95406351e0759def30e8d938fbbe486716719fde66e81bdb63c96e320bc9aa5",
+    "symbols": {
+      "sg_alloc_table": "0xfee64932",
+      "sg_free_table": "0xb1ccae18",
+      "sg_next": "0xc57ccfca"
+    }
+  },
+  {
+    "build_target": "mm/slab_common.o",
+    "kernel_path": "mm/slab_common.c",
+    "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+    "symbols": {
+      "kmalloc_caches": "0xd6ce5659"
+    }
+  },
+  {
+    "build_target": "mm/slub.o",
+    "kernel_path": "mm/slub.c",
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": {
+      "__kmalloc_cache_noprof": "0x6cc46e45",
+      "kfree": "0x31359e90"
+    }
+  }
+]

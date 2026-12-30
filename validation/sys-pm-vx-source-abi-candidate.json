@@ -1,0 +1,84 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "59b9aecf04a43d99166cfe75d31408fa49b37921e07d18cca66e804865f2ad33",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 22,
+  "generated_exports": {
+    "trigger_dump_disable": "0xd272d446",
+    "trigger_dump_enable": "0xd272d446"
+  },
+  "kcfi": {
+    "trigger_dump_disable": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "trigger_dump_enable": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    }
+  },
+  "kernel_source_imports": 36,
+  "matching_export_count": 2,
+  "matching_raw_functions": 22,
+  "module_provider_states": {
+    "qcom_aoss": "offline_source_match",
+    "qcom_stats": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 36,
+    "source_built_module_export": 6
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "has_subsystem_slept": {
+      "crc": "0x5e505530",
+      "owner": "qcom_stats"
+    },
+    "has_system_slept": {
+      "crc": "0x8e2080bf",
+      "owner": "qcom_stats"
+    },
+    "qmp_get": {
+      "crc": "0x91c79421",
+      "owner": "qcom_aoss"
+    },
+    "qmp_put": {
+      "crc": "0xb6f23ecd",
+      "owner": "qcom_aoss"
+    },
+    "qmp_send": {
+      "crc": "0x887664c0",
+      "owner": "qcom_aoss"
+    },
+    "subsystem_sleep_debug_enable": {
+      "crc": "0xffb06328",
+      "owner": "qcom_stats"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_aoss",
+      "reference": "nx809j-qcom-aoss-source-abi"
+    },
+    {
+      "module": "qcom_stats",
+      "reference": "nx809j-qcom-stats-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "trigger_dump_disable": "0xd272d446",
+    "trigger_dump_enable": "0xd272d446"
+  },
+  "stock_sha256": "bbf5d4f3de34dd8ef32cbd00e3d6d01dc0e274bbf12253d0530e9def0dde508e",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,28 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "icc_qnoc_qos_regs": "qnoc-qos",
+    "qcom_icc_rpmh_probe": "icc-rpmh",
+    "qcom_icc_rpmh_remove": "icc-rpmh",
+    "qcom_qnoc4_ops": "qnoc-qos"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "icc-rpmh",
+      "reference": "nx809j-icc-rpmh-source-abi"
+    },
+    {
+      "module": "qnoc-qos",
+      "reference": "nx809j-qnoc-qos-source-abi"
+    }
+  ],
+  "stock_sha256": "9583ee47f3ac4dfd0266b9fc64c457f10b2c3041aed6cacaa66bc8891cd15f09",
+  "verify_dependencies": true
+}

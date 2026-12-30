@@ -17,7 +17,9 @@ def main():
     parser.add_argument("--verified-function", nargs="*", default=[])
     parser.add_argument("--verified-import", nargs="*", default=[])
     args = parser.parse_args()
-    old, new = inspect(args.stock), inspect(args.candidate)
+    # Tracepoint objects carry relocations in their own ELF section.
+    extra = (".rela__tracepoints",)
+    old, new = inspect(args.stock, extra_sections=extra), inspect(args.candidate, extra_sections=extra)
     verified = set(args.verified_function)
     def undefined(path):
         with open(path, "rb") as stream:
@@ -31,7 +33,7 @@ def main():
         if name in results:
             continue
         a, b = extract(args.stock, name, old), extract(args.candidate, name, new)
-        if a != b or a[0] not in (".rodata", ".data", ".bss", ".rodata.str1.1"):
+        if a != b or a[0] not in (".rodata", ".data", ".bss", ".rodata.str1.1", "__tracepoints"):
             raise SystemExit("Data object differs or has an unsupported section: " + name)
         targets = set()
         for _, _, _, target in a[2]:

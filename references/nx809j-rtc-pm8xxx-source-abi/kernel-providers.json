@@ -1,0 +1,129 @@
+[
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346",
+      "platform_get_irq": "0xa39e1523"
+    }
+  },
+  {
+    "build_target": "drivers/base/power/wakeirq.o",
+    "kernel_path": "drivers/base/power/wakeirq.c",
+    "sha256": "a9323b166cc0024346cf979d66da9a04b316a8b2fd4fd17881c75ae7ec232888",
+    "symbols": {
+      "dev_pm_clear_wake_irq": "0x1307906d",
+      "dev_pm_set_wake_irq": "0xa6a0ff10"
+    }
+  },
+  {
+    "build_target": "drivers/base/power/wakeup.o",
+    "kernel_path": "drivers/base/power/wakeup.c",
+    "sha256": "18da7f3c29a4159bf0823d3914534ff86e051402cf1d8bf7ecf398d5a025e02d",
+    "symbols": {
+      "device_set_wakeup_capable": "0x07ce4252",
+      "device_wakeup_enable": "0x036fbc53"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap.o",
+    "kernel_path": "drivers/base/regmap/regmap.c",
+    "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+    "symbols": {
+      "dev_get_regmap": "0x38acd0f5",
+      "regmap_bulk_read": "0x230bd3d9",
+      "regmap_bulk_write": "0xce3989f1",
+      "regmap_read": "0x23aa8f00",
+      "regmap_update_bits_base": "0x807ee877",
+      "regmap_write": "0x8b1835dc"
+    }
+  },
+  {
+    "build_target": "drivers/nvmem/core.o",
+    "kernel_path": "drivers/nvmem/core.c",
+    "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+    "symbols": {
+      "devm_nvmem_cell_get": "0x8ac07a09",
+      "nvmem_cell_read": "0x22690a37",
+      "nvmem_cell_write": "0x791ba436"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_property": "0x9a0c7532",
+      "of_match_node": "0xfafe4b12"
+    }
+  },
+  {
+    "build_target": "drivers/rtc/class.o",
+    "kernel_path": "drivers/rtc/class.c",
+    "sha256": "0b84945b63b948fb904fa7ded2f41828b3031c89da64f5630fdda0cf768f5d65",
+    "symbols": {
+      "__devm_rtc_register_device": "0x791bf1fb",
+      "devm_rtc_allocate_device": "0xb17ac8e0"
+    }
+  },
+  {
+    "build_target": "drivers/rtc/interface.o",
+    "kernel_path": "drivers/rtc/interface.c",
+    "sha256": "a480220a8d55f080bdd66e1c3e05ed704d9056e72f6b33874c12e2cd55854b3d",
+    "symbols": {
+      "rtc_update_irq": "0xbd24833d"
+    }
+  },
+  {
+    "build_target": "drivers/rtc/lib.o",
+    "kernel_path": "drivers/rtc/lib.c",
+    "sha256": "3563fbb9478a4243715740c257089c7bcf35476d96b78a1c6a8aee11e301b3d0",
+    "symbols": {
+      "rtc_time64_to_tm": "0x9bddc418",
+      "rtc_tm_to_time64": "0x9e464d13"
+    }
+  },
+  {
+    "build_target": "kernel/irq/devres.o",
+    "kernel_path": "kernel/irq/devres.c",
+    "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "symbols": {
+      "devm_free_irq": "0xa792bbd4",
+      "devm_request_any_context_irq": "0xdb04e5eb"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "mm/slub.o",
+    "kernel_path": "mm/slub.c",
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": {
+      "kfree": "0x31359e90"
+    }
+  }
+]

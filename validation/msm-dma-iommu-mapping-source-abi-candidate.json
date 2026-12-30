@@ -1,0 +1,56 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "0af4bcf6d3cdf5dbaf5a290e67cedf8ffe80e5a061d9b18e9bfda46fdcbe7ed3",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 6,
+  "generated_exports": {
+    "msm_dma_buf_freed": "0xd003998e",
+    "msm_dma_map_sg_attrs": "0xd2c0f5ac",
+    "msm_dma_unmap_all_for_dev": "0xdc41fde8",
+    "msm_dma_unmap_sg_attrs": "0x0890c237"
+  },
+  "kcfi": {
+    "msm_dma_buf_freed": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "msm_dma_map_sg_attrs": {
+      "candidate": "0xf6c33efc",
+      "match": true,
+      "stock": "0xf6c33efc"
+    },
+    "msm_dma_unmap_all_for_dev": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "msm_dma_unmap_sg_attrs": {
+      "candidate": "0xe8d527a7",
+      "match": true,
+      "stock": "0xe8d527a7"
+    }
+  },
+  "kernel_source_imports": 28,
+  "matching_export_count": 4,
+  "matching_raw_functions": 6,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 28
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "msm_dma_buf_freed": "0xd003998e",
+    "msm_dma_map_sg_attrs": "0xd2c0f5ac",
+    "msm_dma_unmap_all_for_dev": "0xdc41fde8",
+    "msm_dma_unmap_sg_attrs": "0x0890c237"
+  },
+  "stock_sha256": "3030387edd80245706f80b19e4ec631f66e01f78698a9ccc92c4b92a5d162ef4",
+  "versions_match": true
+}

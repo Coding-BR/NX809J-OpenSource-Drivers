@@ -1,0 +1,656 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "0b7a45c9e59ad2ba7173825065c90bc1698cdf38f381b0a7ce31d2574ca7b509",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 116,
+  "generated_exports": {
+    "__SCK__tp_func_mem_buf_alloc_info": "0xcd11e499",
+    "__SCK__tp_func_receive_alloc_req": "0xcd11e499",
+    "__SCK__tp_func_receive_alloc_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_receive_relinquish_msg": "0xcd11e499",
+    "__SCK__tp_func_receive_relinquish_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_send_alloc_req": "0xcd11e499",
+    "__SCK__tp_func_send_alloc_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_send_relinquish_msg": "0xcd11e499",
+    "__SCK__tp_func_send_relinquish_resp_msg": "0xcd11e499",
+    "__traceiter_mem_buf_alloc_info": "0x6b8c78c8",
+    "__traceiter_receive_alloc_req": "0x70f31871",
+    "__traceiter_receive_alloc_resp_msg": "0x6d945db1",
+    "__traceiter_receive_relinquish_msg": "0x5c9d2151",
+    "__traceiter_receive_relinquish_resp_msg": "0x83ee498b",
+    "__traceiter_send_alloc_req": "0x70f31871",
+    "__traceiter_send_alloc_resp_msg": "0x6d945db1",
+    "__traceiter_send_relinquish_msg": "0x5c9d2151",
+    "__traceiter_send_relinquish_resp_msg": "0x83ee498b",
+    "__tracepoint_mem_buf_alloc_info": "0x7c5aa8a7",
+    "__tracepoint_receive_alloc_req": "0x7c5aa8a7",
+    "__tracepoint_receive_alloc_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_receive_relinquish_msg": "0x7c5aa8a7",
+    "__tracepoint_receive_relinquish_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_send_alloc_req": "0x7c5aa8a7",
+    "__tracepoint_send_alloc_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_send_relinquish_msg": "0x7c5aa8a7",
+    "__tracepoint_send_relinquish_resp_msg": "0x7c5aa8a7",
+    "dmabuf_mem_pool": "0x8495d1a8",
+    "dup_gh_sgl_desc": "0xe21ba4fb",
+    "dup_gh_sgl_desc_to_sgt": "0xe5277538",
+    "is_mem_buf_dma_buf": "0x4094732d",
+    "mem_buf_assign_mem": "0xe67ac0bb",
+    "mem_buf_capability": "0xeedd6510",
+    "mem_buf_current_vmid": "0x7851be11",
+    "mem_buf_debugfs_root": "0xd7bfa672",
+    "mem_buf_dev": "0x87ace45b",
+    "mem_buf_dma_buf_attach": "0x1255f2b6",
+    "mem_buf_dma_buf_copy_vmperm": "0xc40ffc15",
+    "mem_buf_dma_buf_exclusive_owner": "0x4094732d",
+    "mem_buf_dma_buf_export": "0x93890ed8",
+    "mem_buf_dma_buf_get_memparcel_hdl": "0xb45db298",
+    "mem_buf_dma_buf_get_vmperm": "0x4be63d67",
+    "mem_buf_dma_buf_set_destructor": "0x8f210a20",
+    "mem_buf_fd_to_vmid": "0xd9c3f95c",
+    "mem_buf_get_sgl_buf_size": "0x649bda8b",
+    "mem_buf_gh_acl_desc_to_vmid_perm_list": "0x7fd9259c",
+    "mem_buf_lend": "0xa0606a8f",
+    "mem_buf_map_mem_s2": "0xe5480c2c",
+    "mem_buf_reclaim": "0x1dd3b1fd",
+    "mem_buf_sgt_to_gh_sgl_desc": "0x49ecbb43",
+    "mem_buf_share": "0xa0606a8f",
+    "mem_buf_unassign_mem": "0x5c962dbe",
+    "mem_buf_unmap_mem_s2": "0x48fb104f",
+    "mem_buf_vm_uses_gunyah": "0x94eeb464",
+    "mem_buf_vm_uses_hyp_assign": "0x5e505530",
+    "mem_buf_vmid_perm_list_to_gh_acl": "0x10be81ab",
+    "mem_buf_vmperm_alloc": "0xb7e4876a",
+    "mem_buf_vmperm_alloc_accept": "0x439b6eae",
+    "mem_buf_vmperm_alloc_staticvm": "0xdb10441a",
+    "mem_buf_vmperm_can_cmo": "0x7c99359a",
+    "mem_buf_vmperm_can_mmap": "0xd7252000",
+    "mem_buf_vmperm_can_vmap": "0x7c99359a",
+    "mem_buf_vmperm_free": "0x9176d1e3",
+    "mem_buf_vmperm_pin": "0x9176d1e3",
+    "mem_buf_vmperm_try_reclaim": "0x69762b6e",
+    "mem_buf_vmperm_unpin": "0x9176d1e3",
+    "to_mem_buf_vmperm": "0xac8e45e9"
+  },
+  "kcfi": {
+    "__traceiter_mem_buf_alloc_info": {
+      "candidate": "0xaf611b82",
+      "match": true,
+      "stock": "0xaf611b82"
+    },
+    "__traceiter_receive_alloc_req": {
+      "candidate": "0x05a9e596",
+      "match": true,
+      "stock": "0x05a9e596"
+    },
+    "__traceiter_receive_alloc_resp_msg": {
+      "candidate": "0xf6acba81",
+      "match": true,
+      "stock": "0xf6acba81"
+    },
+    "__traceiter_receive_relinquish_msg": {
+      "candidate": "0xdf5991d8",
+      "match": true,
+      "stock": "0xdf5991d8"
+    },
+    "__traceiter_receive_relinquish_resp_msg": {
+      "candidate": "0xdf5991d8",
+      "match": true,
+      "stock": "0xdf5991d8"
+    },
+    "__traceiter_send_alloc_req": {
+      "candidate": "0x05a9e596",
+      "match": true,
+      "stock": "0x05a9e596"
+    },
+    "__traceiter_send_alloc_resp_msg": {
+      "candidate": "0xf6acba81",
+      "match": true,
+      "stock": "0xf6acba81"
+    },
+    "__traceiter_send_relinquish_msg": {
+      "candidate": "0xdf5991d8",
+      "match": true,
+      "stock": "0xdf5991d8"
+    },
+    "__traceiter_send_relinquish_resp_msg": {
+      "candidate": "0xdf5991d8",
+      "match": true,
+      "stock": "0xdf5991d8"
+    },
+    "dup_gh_sgl_desc": {
+      "candidate": "0x2deede78",
+      "match": true,
+      "stock": "0x2deede78"
+    },
+    "dup_gh_sgl_desc_to_sgt": {
+      "candidate": "0x1843d662",
+      "match": true,
+      "stock": "0x1843d662"
+    },
+    "is_mem_buf_dma_buf": {
+      "candidate": "0xba1de475",
+      "match": true,
+      "stock": "0xba1de475"
+    },
+    "mem_buf_assign_mem": {
+      "candidate": "0x29161be7",
+      "match": true,
+      "stock": "0x29161be7"
+    },
+    "mem_buf_current_vmid": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "mem_buf_dma_buf_attach": {
+      "candidate": "0xd2509b5d",
+      "match": true,
+      "stock": "0xd2509b5d"
+    },
+    "mem_buf_dma_buf_copy_vmperm": {
+      "candidate": "0x74c562d0",
+      "match": true,
+      "stock": "0x74c562d0"
+    },
+    "mem_buf_dma_buf_exclusive_owner": {
+      "candidate": "0xba1de475",
+      "match": true,
+      "stock": "0xba1de475"
+    },
+    "mem_buf_dma_buf_export": {
+      "candidate": "0xf29c5d63",
+      "match": true,
+      "stock": "0xf29c5d63"
+    },
+    "mem_buf_dma_buf_get_memparcel_hdl": {
+      "candidate": "0x1370ddd2",
+      "match": true,
+      "stock": "0x1370ddd2"
+    },
+    "mem_buf_dma_buf_get_vmperm": {
+      "candidate": "0x2a88c828",
+      "match": true,
+      "stock": "0x2a88c828"
+    },
+    "mem_buf_dma_buf_set_destructor": {
+      "candidate": "0xfd405657",
+      "match": true,
+      "stock": "0xfd405657"
+    },
+    "mem_buf_fd_to_vmid": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "mem_buf_get_sgl_buf_size": {
+      "candidate": "0x5d4d1164",
+      "match": true,
+      "stock": "0x5d4d1164"
+    },
+    "mem_buf_gh_acl_desc_to_vmid_perm_list": {
+      "candidate": "0x4c1cbb74",
+      "match": true,
+      "stock": "0x4c1cbb74"
+    },
+    "mem_buf_lend": {
+      "candidate": "0xd6094fcb",
+      "match": true,
+      "stock": "0xd6094fcb"
+    },
+    "mem_buf_map_mem_s2": {
+      "candidate": "0xfc9e8303",
+      "match": true,
+      "stock": "0xfc9e8303"
+    },
+    "mem_buf_reclaim": {
+      "candidate": "0x5cfed0da",
+      "match": true,
+      "stock": "0x5cfed0da"
+    },
+    "mem_buf_sgt_to_gh_sgl_desc": {
+      "candidate": "0x65cfe2cb",
+      "match": true,
+      "stock": "0x65cfe2cb"
+    },
+    "mem_buf_share": {
+      "candidate": "0xd6094fcb",
+      "match": true,
+      "stock": "0xd6094fcb"
+    },
+    "mem_buf_unassign_mem": {
+      "candidate": "0xa70c48e3",
+      "match": true,
+      "stock": "0xa70c48e3"
+    },
+    "mem_buf_unmap_mem_s2": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "mem_buf_vm_uses_gunyah": {
+      "candidate": "0x26c7407e",
+      "match": true,
+      "stock": "0x26c7407e"
+    },
+    "mem_buf_vm_uses_hyp_assign": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "mem_buf_vmid_perm_list_to_gh_acl": {
+      "candidate": "0x22c01c88",
+      "match": true,
+      "stock": "0x22c01c88"
+    },
+    "mem_buf_vmperm_alloc": {
+      "candidate": "0x46a3fcbc",
+      "match": true,
+      "stock": "0x46a3fcbc"
+    },
+    "mem_buf_vmperm_alloc_accept": {
+      "candidate": "0x19873496",
+      "match": true,
+      "stock": "0x19873496"
+    },
+    "mem_buf_vmperm_alloc_staticvm": {
+      "candidate": "0x882334de",
+      "match": true,
+      "stock": "0x882334de"
+    },
+    "mem_buf_vmperm_can_cmo": {
+      "candidate": "0xb3d3893f",
+      "match": true,
+      "stock": "0xb3d3893f"
+    },
+    "mem_buf_vmperm_can_mmap": {
+      "candidate": "0x18a95e29",
+      "match": true,
+      "stock": "0x18a95e29"
+    },
+    "mem_buf_vmperm_can_vmap": {
+      "candidate": "0xb3d3893f",
+      "match": true,
+      "stock": "0xb3d3893f"
+    },
+    "mem_buf_vmperm_free": {
+      "candidate": "0xb2bdab96",
+      "match": true,
+      "stock": "0xb2bdab96"
+    },
+    "mem_buf_vmperm_pin": {
+      "candidate": "0xb2bdab96",
+      "match": true,
+      "stock": "0xb2bdab96"
+    },
+    "mem_buf_vmperm_try_reclaim": {
+      "candidate": "0xf36f5cf3",
+      "match": true,
+      "stock": "0xf36f5cf3"
+    },
+    "mem_buf_vmperm_unpin": {
+      "candidate": "0xb2bdab96",
+      "match": true,
+      "stock": "0xb2bdab96"
+    },
+    "to_mem_buf_vmperm": {
+      "candidate": "0xa42b4265",
+      "match": true,
+      "stock": "0xa42b4265"
+    }
+  },
+  "kernel_source_imports": 93,
+  "matching_export_count": 67,
+  "matching_raw_functions": 116,
+  "module_provider_states": {
+    "gh_mem_notifier": "offline_source_match",
+    "gh_rm_drv": "offline_source_match",
+    "gh_rm_heap_manager": "offline_source_match",
+    "secure_buffer": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 93,
+    "source_built_module_export": 11
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_mem_notifier_register": {
+      "crc": "0x74971fe4",
+      "owner": "gh_mem_notifier"
+    },
+    "gh_rm_heap_memlend_prealloc": {
+      "crc": "0x4967e70b",
+      "owner": "gh_rm_heap_manager"
+    },
+    "gh_rm_heap_shrink": {
+      "crc": "0xd272d446",
+      "owner": "gh_rm_heap_manager"
+    },
+    "gh_rm_mem_accept": {
+      "crc": "0x41e9da1b",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_mem_donate": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_mem_notify": {
+      "crc": "0xdae934fc",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_mem_release": {
+      "crc": "0xf745ea32",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_lend": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_reclaim": {
+      "crc": "0xf745ea32",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_share": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "hyp_assign_table": {
+      "crc": "0xfe9d0369",
+      "owner": "secure_buffer"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_mem_notifier",
+      "reference": "nx809j-gh-mem-notifier-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "gh_rm_heap_manager",
+      "reference": "nx809j-gh-rm-heap-manager-source-abi"
+    },
+    {
+      "module": "secure_buffer",
+      "reference": "nx809j-secure-buffer-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "__SCK__tp_func_mem_buf_alloc_info": "0xcd11e499",
+    "__SCK__tp_func_receive_alloc_req": "0xcd11e499",
+    "__SCK__tp_func_receive_alloc_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_receive_relinquish_msg": "0xcd11e499",
+    "__SCK__tp_func_receive_relinquish_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_send_alloc_req": "0xcd11e499",
+    "__SCK__tp_func_send_alloc_resp_msg": "0xcd11e499",
+    "__SCK__tp_func_send_relinquish_msg": "0xcd11e499",
+    "__SCK__tp_func_send_relinquish_resp_msg": "0xcd11e499",
+    "__traceiter_mem_buf_alloc_info": "0x6b8c78c8",
+    "__traceiter_receive_alloc_req": "0x70f31871",
+    "__traceiter_receive_alloc_resp_msg": "0x6d945db1",
+    "__traceiter_receive_relinquish_msg": "0x5c9d2151",
+    "__traceiter_receive_relinquish_resp_msg": "0x83ee498b",
+    "__traceiter_send_alloc_req": "0x70f31871",
+    "__traceiter_send_alloc_resp_msg": "0x6d945db1",
+    "__traceiter_send_relinquish_msg": "0x5c9d2151",
+    "__traceiter_send_relinquish_resp_msg": "0x83ee498b",
+    "__tracepoint_mem_buf_alloc_info": "0x7c5aa8a7",
+    "__tracepoint_receive_alloc_req": "0x7c5aa8a7",
+    "__tracepoint_receive_alloc_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_receive_relinquish_msg": "0x7c5aa8a7",
+    "__tracepoint_receive_relinquish_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_send_alloc_req": "0x7c5aa8a7",
+    "__tracepoint_send_alloc_resp_msg": "0x7c5aa8a7",
+    "__tracepoint_send_relinquish_msg": "0x7c5aa8a7",
+    "__tracepoint_send_relinquish_resp_msg": "0x7c5aa8a7",
+    "dmabuf_mem_pool": "0x8495d1a8",
+    "dup_gh_sgl_desc": "0xe21ba4fb",
+    "dup_gh_sgl_desc_to_sgt": "0xe5277538",
+    "is_mem_buf_dma_buf": "0x4094732d",
+    "mem_buf_assign_mem": "0xe67ac0bb",
+    "mem_buf_capability": "0xeedd6510",
+    "mem_buf_current_vmid": "0x7851be11",
+    "mem_buf_debugfs_root": "0xd7bfa672",
+    "mem_buf_dev": "0x87ace45b",
+    "mem_buf_dma_buf_attach": "0x1255f2b6",
+    "mem_buf_dma_buf_copy_vmperm": "0xc40ffc15",
+    "mem_buf_dma_buf_exclusive_owner": "0x4094732d",
+    "mem_buf_dma_buf_export": "0x93890ed8",
+    "mem_buf_dma_buf_get_memparcel_hdl": "0xb45db298",
+    "mem_buf_dma_buf_get_vmperm": "0x4be63d67",
+    "mem_buf_dma_buf_set_destructor": "0x8f210a20",
+    "mem_buf_fd_to_vmid": "0xd9c3f95c",
+    "mem_buf_get_sgl_buf_size": "0x649bda8b",
+    "mem_buf_gh_acl_desc_to_vmid_perm_list": "0x7fd9259c",
+    "mem_buf_lend": "0xa0606a8f",
+    "mem_buf_map_mem_s2": "0xe5480c2c",
+    "mem_buf_reclaim": "0x1dd3b1fd",
+    "mem_buf_sgt_to_gh_sgl_desc": "0x49ecbb43",
+    "mem_buf_share": "0xa0606a8f",
+    "mem_buf_unassign_mem": "0x5c962dbe",
+    "mem_buf_unmap_mem_s2": "0x48fb104f",
+    "mem_buf_vm_uses_gunyah": "0x94eeb464",
+    "mem_buf_vm_uses_hyp_assign": "0x5e505530",
+    "mem_buf_vmid_perm_list_to_gh_acl": "0x10be81ab",
+    "mem_buf_vmperm_alloc": "0xb7e4876a",
+    "mem_buf_vmperm_alloc_accept": "0x439b6eae",
+    "mem_buf_vmperm_alloc_staticvm": "0xdb10441a",
+    "mem_buf_vmperm_can_cmo": "0x7c99359a",
+    "mem_buf_vmperm_can_mmap": "0xd7252000",
+    "mem_buf_vmperm_can_vmap": "0x7c99359a",
+    "mem_buf_vmperm_free": "0x9176d1e3",
+    "mem_buf_vmperm_pin": "0x9176d1e3",
+    "mem_buf_vmperm_try_reclaim": "0x69762b6e",
+    "mem_buf_vmperm_unpin": "0x9176d1e3",
+    "to_mem_buf_vmperm": "0xac8e45e9"
+  },
+  "stock_sha256": "de72367f6bdc39a63c456a2d37689c92e48a5b1c1cb5f4d8f667340d74bc09e8",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "__SCK__tp_func_mem_buf_alloc_info": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_mem_buf_alloc_info+0"
+      ]
+    },
+    "__SCK__tp_func_receive_alloc_req": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_receive_alloc_req+0"
+      ]
+    },
+    "__SCK__tp_func_receive_alloc_resp_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_receive_alloc_resp_msg+0"
+      ]
+    },
+    "__SCK__tp_func_receive_relinquish_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_receive_relinquish_msg+0"
+      ]
+    },
+    "__SCK__tp_func_receive_relinquish_resp_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_receive_relinquish_resp_msg+0"
+      ]
+    },
+    "__SCK__tp_func_send_alloc_req": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_send_alloc_req+0"
+      ]
+    },
+    "__SCK__tp_func_send_alloc_resp_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_send_alloc_resp_msg+0"
+      ]
+    },
+    "__SCK__tp_func_send_relinquish_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_send_relinquish_msg+0"
+      ]
+    },
+    "__SCK__tp_func_send_relinquish_resp_msg": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_send_relinquish_resp_msg+0"
+      ]
+    },
+    "__tracepoint_mem_buf_alloc_info": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_mem_buf_alloc_info+0",
+        "__probestub_mem_buf_alloc_info+0",
+        "__traceiter_mem_buf_alloc_info+0",
+        "string:6d656d5f6275665f616c6c6f635f696e666f"
+      ]
+    },
+    "__tracepoint_receive_alloc_req": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_receive_alloc_req+0",
+        "__probestub_receive_alloc_req+0",
+        "__traceiter_receive_alloc_req+0",
+        "string:726563656976655f616c6c6f635f726571"
+      ]
+    },
+    "__tracepoint_receive_alloc_resp_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_receive_alloc_resp_msg+0",
+        "__probestub_receive_alloc_resp_msg+0",
+        "__traceiter_receive_alloc_resp_msg+0",
+        "string:726563656976655f616c6c6f635f726573705f6d7367"
+      ]
+    },
+    "__tracepoint_receive_relinquish_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_receive_relinquish_msg+0",
+        "__probestub_receive_relinquish_msg+0",
+        "__traceiter_receive_relinquish_msg+0",
+        "string:726563656976655f72656c696e71756973685f6d7367"
+      ]
+    },
+    "__tracepoint_receive_relinquish_resp_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_receive_relinquish_resp_msg+0",
+        "__probestub_receive_relinquish_resp_msg+0",
+        "__traceiter_receive_relinquish_resp_msg+0",
+        "string:726563656976655f72656c696e71756973685f726573705f6d7367"
+      ]
+    },
+    "__tracepoint_send_alloc_req": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_send_alloc_req+0",
+        "__probestub_send_alloc_req+0",
+        "__traceiter_send_alloc_req+0",
+        "string:73656e645f616c6c6f635f726571"
+      ]
+    },
+    "__tracepoint_send_alloc_resp_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_send_alloc_resp_msg+0",
+        "__probestub_send_alloc_resp_msg+0",
+        "__traceiter_send_alloc_resp_msg+0",
+        "string:73656e645f616c6c6f635f726573705f6d7367"
+      ]
+    },
+    "__tracepoint_send_relinquish_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_send_relinquish_msg+0",
+        "__probestub_send_relinquish_msg+0",
+        "__traceiter_send_relinquish_msg+0",
+        "string:73656e645f72656c696e71756973685f6d7367"
+      ]
+    },
+    "__tracepoint_send_relinquish_resp_msg": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_send_relinquish_resp_msg+0",
+        "__probestub_send_relinquish_resp_msg+0",
+        "__traceiter_send_relinquish_resp_msg+0",
+        "string:73656e645f72656c696e71756973685f726573705f6d7367"
+      ]
+    },
+    "dmabuf_mem_pool": {
+      "relocations": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": []
+    },
+    "mem_buf_capability": {
+      "relocations": 0,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "size": 1,
+      "targets": []
+    },
+    "mem_buf_debugfs_root": {
+      "relocations": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": []
+    },
+    "mem_buf_dev": {
+      "relocations": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": []
+    }
+  },
+  "versions_match": true
+}

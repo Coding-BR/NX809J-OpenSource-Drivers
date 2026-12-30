@@ -1,0 +1,155 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "8f73b55aa54c99771aefb62d601cb6c4c8d3536d0572e6d00970402ffe281f10",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 12,
+  "generated_exports": {
+    "mem_buf_construct_alloc_req": "0xad5da777",
+    "mem_buf_construct_alloc_resp": "0xd9acbf6d",
+    "mem_buf_construct_relinquish_msg": "0x23fd7892",
+    "mem_buf_construct_relinquish_resp": "0x9a4dd101",
+    "mem_buf_destroy_txn": "0x4b19bf84",
+    "mem_buf_init_txn": "0x519c6627",
+    "mem_buf_msgq_register": "0x681622a4",
+    "mem_buf_msgq_send": "0xda38c014",
+    "mem_buf_msgq_unregister": "0xd33ed7a3",
+    "mem_buf_retrieve_txn_id": "0x69af9fc3",
+    "mem_buf_txn_wait": "0xbae92d91"
+  },
+  "kcfi": {
+    "mem_buf_construct_alloc_req": {
+      "candidate": "0xba6e42df",
+      "match": true,
+      "stock": "0xba6e42df"
+    },
+    "mem_buf_construct_alloc_resp": {
+      "candidate": "0xefb22b7c",
+      "match": true,
+      "stock": "0xefb22b7c"
+    },
+    "mem_buf_construct_relinquish_msg": {
+      "candidate": "0x0c96200f",
+      "match": true,
+      "stock": "0x0c96200f"
+    },
+    "mem_buf_construct_relinquish_resp": {
+      "candidate": "0xaa4cfaae",
+      "match": true,
+      "stock": "0xaa4cfaae"
+    },
+    "mem_buf_destroy_txn": {
+      "candidate": "0xfffee5e4",
+      "match": true,
+      "stock": "0xfffee5e4"
+    },
+    "mem_buf_init_txn": {
+      "candidate": "0x6018c0aa",
+      "match": true,
+      "stock": "0x6018c0aa"
+    },
+    "mem_buf_msgq_register": {
+      "candidate": "0xc7c736bd",
+      "match": true,
+      "stock": "0xc7c736bd"
+    },
+    "mem_buf_msgq_send": {
+      "candidate": "0x6f19f500",
+      "match": true,
+      "stock": "0x6f19f500"
+    },
+    "mem_buf_msgq_unregister": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "mem_buf_retrieve_txn_id": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "mem_buf_txn_wait": {
+      "candidate": "0x6f19f500",
+      "match": true,
+      "stock": "0x6f19f500"
+    }
+  },
+  "kernel_source_imports": 34,
+  "matching_export_count": 11,
+  "matching_raw_functions": 12,
+  "module_provider_states": {
+    "gh_msgq": "offline_source_match",
+    "mem_buf_dev": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 34,
+    "source_built_module_export": 8
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "__traceiter_receive_relinquish_resp_msg": {
+      "crc": "0x83ee498b",
+      "owner": "mem_buf_dev"
+    },
+    "__traceiter_send_alloc_req": {
+      "crc": "0x70f31871",
+      "owner": "mem_buf_dev"
+    },
+    "__tracepoint_receive_relinquish_resp_msg": {
+      "crc": "0x7c5aa8a7",
+      "owner": "mem_buf_dev"
+    },
+    "__tracepoint_send_alloc_req": {
+      "crc": "0x7c5aa8a7",
+      "owner": "mem_buf_dev"
+    },
+    "gh_msgq_recv": {
+      "crc": "0x15cc1466",
+      "owner": "gh_msgq"
+    },
+    "gh_msgq_register": {
+      "crc": "0x7cf556c5",
+      "owner": "gh_msgq"
+    },
+    "gh_msgq_send": {
+      "crc": "0x5e4deb10",
+      "owner": "gh_msgq"
+    },
+    "gh_msgq_unregister": {
+      "crc": "0x7e9f6ebf",
+      "owner": "gh_msgq"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_msgq",
+      "reference": "nx809j-gh-msgq-source-abi"
+    },
+    {
+      "module": "mem_buf_dev",
+      "reference": "nx809j-mem-buf-dev-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "mem_buf_construct_alloc_req": "0xad5da777",
+    "mem_buf_construct_alloc_resp": "0xd9acbf6d",
+    "mem_buf_construct_relinquish_msg": "0x23fd7892",
+    "mem_buf_construct_relinquish_resp": "0x9a4dd101",
+    "mem_buf_destroy_txn": "0x4b19bf84",
+    "mem_buf_init_txn": "0x519c6627",
+    "mem_buf_msgq_register": "0x681622a4",
+    "mem_buf_msgq_send": "0xda38c014",
+    "mem_buf_msgq_unregister": "0xd33ed7a3",
+    "mem_buf_retrieve_txn_id": "0x69af9fc3",
+    "mem_buf_txn_wait": "0xbae92d91"
+  },
+  "stock_sha256": "426a9f453694d83bdd72e574cd2c7c7ad09eac52e9b252f34bb228b220be7b5a",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

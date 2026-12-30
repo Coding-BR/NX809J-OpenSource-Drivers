@@ -1,0 +1,70 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "133d815a249b1508927fd2c27aa8f02696f62d0388cd9fa5a4f14baa025226f9",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 34,
+  "generated_exports": {
+    "qmp_get": "0x91c79421",
+    "qmp_put": "0xb6f23ecd",
+    "qmp_send": "0x887664c0"
+  },
+  "kcfi": {
+    "qmp_get": {
+      "candidate": "0xc9386be6",
+      "match": true,
+      "stock": "0xc9386be6"
+    },
+    "qmp_put": {
+      "candidate": "0xb4fb2f01",
+      "match": true,
+      "stock": "0xb4fb2f01"
+    },
+    "qmp_send": {
+      "candidate": "0x3f3e9674",
+      "match": true,
+      "stock": "0x3f3e9674"
+    }
+  },
+  "kernel_source_imports": 72,
+  "matching_export_count": 3,
+  "matching_raw_functions": 34,
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 72,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qmp_get": "0x91c79421",
+    "qmp_put": "0xb6f23ecd",
+    "qmp_send": "0x887664c0"
+  },
+  "stock_sha256": "3fe157ef098b7c4a0f20f1ad176ff0b9ae7ffa8db1a4c682d8d8592f57c05d5f",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

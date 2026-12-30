@@ -1,0 +1,36 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "msm_gpio_mpm_wake_set": "pinctrl-msm",
+    "msm_pinctrl_probe": "pinctrl-msm",
+    "msm_pinctrl_remove": "pinctrl-msm",
+    "noirq_msm_pinctrl_dev_pm_ops": "pinctrl-msm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "extern int msm_gpio_mpm_wake_set(unsigned int gpio, bool enable);\n\nstatic int canoe_tlmm_probe(struct platform_device *pdev)",
+      "before": "static int canoe_tlmm_probe(struct platform_device *pdev)",
+      "kernel_path": "drivers/pinctrl/qcom/pinctrl-canoe.c"
+    },
+    {
+      "after": "\tint ret = msm_pinctrl_probe(pdev, pinctrl_data);\n\n\tmsm_gpio_mpm_wake_set(35, true);\n\treturn ret;",
+      "before": "\treturn msm_pinctrl_probe(pdev, pinctrl_data);",
+      "kernel_path": "drivers/pinctrl/qcom/pinctrl-canoe.c"
+    }
+  ],
+  "stock_sha256": "8b8409bd1812fd8d71cd264f2795e887db714795ba776e943289b83b109d8b3f",
+  "verify_dependencies": true
+}

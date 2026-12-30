@@ -1,0 +1,25 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gh_mem_notifier_register",
+    "gh_mem_notifier_unregister"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "gh_rm_register_notifier": "gh_rm_drv",
+    "gh_rm_unregister_notifier": "gh_rm_drv"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "stock_sha256": "d21b2b9ad981fe260f28d6aabf667275f37aaa955d326589ed66b1ba72e18c20",
+  "verify_dependencies": true
+}

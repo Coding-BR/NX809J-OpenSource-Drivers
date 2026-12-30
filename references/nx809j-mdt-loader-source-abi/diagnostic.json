@@ -1,0 +1,37 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_mdt_get_size",
+    "qcom_mdt_load",
+    "qcom_mdt_load_no_init",
+    "qcom_mdt_pas_init",
+    "qcom_mdt_read_metadata"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "qcom_scm_pas_init_image": "qcom-scm",
+    "qcom_scm_pas_mem_setup": "qcom-scm",
+    "qcom_scm_pas_metadata_release": "qcom-scm",
+    "qcom_scm_pas_shutdown": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\tif (ret && strstr(fw_name, \"adsp\")) {\n\t\tdev_err(dev, \"error %d initializing firmware %s, try again\\n\", ret, fw_name);\n\t\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\t}\n\tkfree(metadata);\n\tif (ret) {\n\t\tdev_err(dev, \"error %d initializing firmware %s\\n\", ret, fw_name);\n\t\tif (strstr(fw_name, \"adsp\"))\n\t\t\tpanic(\"initializing firmware %s failed\\n\", fw_name);\n\t\tgoto out;\n\t}\n",
+      "before": "\tret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx,\n\t\t\t\t      (dma_phys_below_32b) ? dev : NULL);\n\tkfree(metadata);\n\tif (ret) {\n\t\t/* Invalid firmware metadata */\n\t\tdev_err(dev, \"error %d initializing firmware %s\\n\", ret, fw_name);\n\t\tgoto out;\n\t}\n",
+      "kernel_path": "drivers/soc/qcom/mdt_loader.c"
+    }
+  ],
+  "stock_sha256": "cb57afdddb990f4557c1924cf8651e187b958ad74b3c64a51638f806077210fa",
+  "verify_dependencies": true
+}

@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**30/12/2026 ·** [Comparações estritas de provedores e módulos](offline-provider-batch.md) e [reconstrução offline de clk-qcom](clk-qcom-lineage-probe.md). Resultados locais, sem instalação ou teste físico nesta rodada. / Local results, without installation or physical testing in this batch.
+
 **30/12/2026 · Ensaio no aparelho.** [pm_debug](pm-debug-device-trial.md) carregou com identidade Coding-BR após boot. Os 15 parâmetros foram lidos. [Resultado](../validation/pm-debug-device-result.json). Suspensão, eventos de rede e concorrência permanecem pendentes.
 
 Este registro vincula cada candidato às fontes e ao resultado observado. O painel mostra o estado atual do aparelho. / This log links each candidate to its sources and observed result. The dashboard shows the current device state.

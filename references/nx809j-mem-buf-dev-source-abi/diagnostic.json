@@ -1,0 +1,129 @@
+{
+  "data_exports": [
+    "__SCK__tp_func_mem_buf_alloc_info",
+    "__SCK__tp_func_receive_alloc_req",
+    "__SCK__tp_func_receive_alloc_resp_msg",
+    "__SCK__tp_func_receive_relinquish_msg",
+    "__SCK__tp_func_receive_relinquish_resp_msg",
+    "__SCK__tp_func_send_alloc_req",
+    "__SCK__tp_func_send_alloc_resp_msg",
+    "__SCK__tp_func_send_relinquish_msg",
+    "__SCK__tp_func_send_relinquish_resp_msg",
+    "__tracepoint_mem_buf_alloc_info",
+    "__tracepoint_receive_alloc_req",
+    "__tracepoint_receive_alloc_resp_msg",
+    "__tracepoint_receive_relinquish_msg",
+    "__tracepoint_receive_relinquish_resp_msg",
+    "__tracepoint_send_alloc_req",
+    "__tracepoint_send_alloc_resp_msg",
+    "__tracepoint_send_relinquish_msg",
+    "__tracepoint_send_relinquish_resp_msg",
+    "dmabuf_mem_pool",
+    "mem_buf_capability",
+    "mem_buf_debugfs_root",
+    "mem_buf_dev"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "__traceiter_mem_buf_alloc_info",
+    "__traceiter_receive_alloc_req",
+    "__traceiter_receive_alloc_resp_msg",
+    "__traceiter_receive_relinquish_msg",
+    "__traceiter_receive_relinquish_resp_msg",
+    "__traceiter_send_alloc_req",
+    "__traceiter_send_alloc_resp_msg",
+    "__traceiter_send_relinquish_msg",
+    "__traceiter_send_relinquish_resp_msg",
+    "dup_gh_sgl_desc",
+    "dup_gh_sgl_desc_to_sgt",
+    "is_mem_buf_dma_buf",
+    "mem_buf_assign_mem",
+    "mem_buf_current_vmid",
+    "mem_buf_dma_buf_attach",
+    "mem_buf_dma_buf_copy_vmperm",
+    "mem_buf_dma_buf_exclusive_owner",
+    "mem_buf_dma_buf_export",
+    "mem_buf_dma_buf_get_memparcel_hdl",
+    "mem_buf_dma_buf_get_vmperm",
+    "mem_buf_dma_buf_set_destructor",
+    "mem_buf_fd_to_vmid",
+    "mem_buf_get_sgl_buf_size",
+    "mem_buf_gh_acl_desc_to_vmid_perm_list",
+    "mem_buf_lend",
+    "mem_buf_map_mem_s2",
+    "mem_buf_reclaim",
+    "mem_buf_sgt_to_gh_sgl_desc",
+    "mem_buf_share",
+    "mem_buf_unassign_mem",
+    "mem_buf_unmap_mem_s2",
+    "mem_buf_vm_uses_gunyah",
+    "mem_buf_vm_uses_hyp_assign",
+    "mem_buf_vmid_perm_list_to_gh_acl",
+    "mem_buf_vmperm_alloc",
+    "mem_buf_vmperm_alloc_accept",
+    "mem_buf_vmperm_alloc_staticvm",
+    "mem_buf_vmperm_can_cmo",
+    "mem_buf_vmperm_can_mmap",
+    "mem_buf_vmperm_can_vmap",
+    "mem_buf_vmperm_free",
+    "mem_buf_vmperm_pin",
+    "mem_buf_vmperm_try_reclaim",
+    "mem_buf_vmperm_unpin",
+    "to_mem_buf_vmperm"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "gh_mem_notifier_register": "gh_mem_notifier",
+    "gh_rm_heap_memlend_prealloc": "gh_rm_heap_manager",
+    "gh_rm_heap_shrink": "gh_rm_heap_manager",
+    "gh_rm_mem_accept": "gh_rm_drv",
+    "gh_rm_mem_donate": "gh_rm_drv",
+    "gh_rm_mem_notify": "gh_rm_drv",
+    "gh_rm_mem_release": "gh_rm_drv",
+    "ghd_rm_mem_lend": "gh_rm_drv",
+    "ghd_rm_mem_reclaim": "gh_rm_drv",
+    "ghd_rm_mem_share": "gh_rm_drv",
+    "hyp_assign_table": "secure_buffer"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_mem_notifier",
+      "reference": "nx809j-gh-mem-notifier-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "gh_rm_heap_manager",
+      "reference": "nx809j-gh-rm-heap-manager-source-abi"
+    },
+    {
+      "module": "secure_buffer",
+      "reference": "nx809j-secure-buffer-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include <linux/android_kabi.h>\n\nstruct mem_buf_vmperm {",
+      "before": "struct mem_buf_vmperm {",
+      "kernel_path": "drivers/soc/qcom/mem_buf/mem-buf-dev.h"
+    },
+    {
+      "after": "\nANDROID_KABI_DECLONLY(mem_buf_vmperm);\n\nint mem_buf_dma_buf_init(void);",
+      "before": "\nint mem_buf_dma_buf_init(void);",
+      "kernel_path": "drivers/soc/qcom/mem_buf/mem-buf-dev.h"
+    },
+    {
+      "after": "#define TRACE_INCLUDE_PATH .",
+      "before": "#define TRACE_INCLUDE_PATH ../../../drivers/soc/qcom/mem_buf/",
+      "kernel_path": "drivers/soc/qcom/mem_buf/trace-mem-buf.h"
+    }
+  ],
+  "stock_sha256": "de72367f6bdc39a63c456a2d37689c92e48a5b1c1cb5f4d8f667340d74bc09e8",
+  "verify_dependencies": true
+}

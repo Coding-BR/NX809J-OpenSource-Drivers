@@ -1,0 +1,26 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qmp_get",
+    "qmp_put",
+    "qmp_send"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "3fe157ef098b7c4a0f20f1ad176ff0b9ae7ffa8db1a4c682d8d8592f57c05d5f",
+  "verify_dependencies": true
+}

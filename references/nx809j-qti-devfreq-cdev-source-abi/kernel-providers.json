@@ -1,0 +1,90 @@
+[
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "device_link_add": "0x20f5ce6b",
+      "put_device": "0x2aa807c4"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346"
+    }
+  },
+  {
+    "build_target": "drivers/base/power/qos.o",
+    "kernel_path": "drivers/base/power/qos.c",
+    "sha256": "33accbd96c780141b5f994b42e2cc49f6b67d164e4429ac7cb1fbf9315aee106",
+    "symbols": {
+      "dev_pm_qos_add_request": "0x3e48478d",
+      "dev_pm_qos_remove_request": "0x06075451",
+      "dev_pm_qos_update_request": "0xf12d3774"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "__of_parse_phandle_with_args": "0xe99699d5"
+    }
+  },
+  {
+    "build_target": "drivers/of/platform.o",
+    "kernel_path": "drivers/of/platform.c",
+    "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+    "symbols": {
+      "of_find_device_by_node": "0x65e45ac5"
+    }
+  },
+  {
+    "build_target": "drivers/opp/core.o",
+    "kernel_path": "drivers/opp/core.c",
+    "sha256": "d0eb5a499d38a2a5b3aca1b87be25f340e6a05ab87a2dee7e61faeadc9d8fe3b",
+    "symbols": {
+      "dev_pm_opp_find_freq_floor": "0x0b3cdc8b",
+      "dev_pm_opp_get_opp_count": "0x1e135a6f",
+      "dev_pm_opp_put": "0xd4159692"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_core.o",
+    "kernel_path": "drivers/thermal/thermal_core.c",
+    "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+    "symbols": {
+      "thermal_cooling_device_register": "0x5cc0e674",
+      "thermal_cooling_device_unregister": "0xd0ed0eab"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  }
+]

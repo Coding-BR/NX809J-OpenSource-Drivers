@@ -1,0 +1,37 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "hyp_assign_table",
+    "msm_secure_get_vmid_perms",
+    "msm_secure_vmid_to_string"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "gh_rm_needs_hyp_assign": "gh_rm_drv",
+    "qcom_scm_assign_mem_regions": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#define TRACE_INCLUDE_PATH .",
+      "before": "#define TRACE_INCLUDE_PATH ../../drivers/soc/qcom/",
+      "kernel_path": "drivers/soc/qcom/trace_secure_buffer.h"
+    }
+  ],
+  "stock_sha256": "a03427d3448543a8793494db34325b24d279d64be8704d562cb0790904d09a83",
+  "verify_dependencies": true
+}

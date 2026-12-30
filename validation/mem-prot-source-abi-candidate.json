@@ -1,0 +1,59 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "623bfbf6dc36543c0ac5ac3cb8e477efdf12053e72ae147f8c4f1f96c711bc18",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 8,
+  "generated_exports": {
+    "mem_prot_pool_alloc": "0x9975bbef",
+    "mem_prot_pool_free": "0xb5ddfb2e"
+  },
+  "kcfi": {
+    "mem_prot_pool_alloc": {
+      "candidate": "0x390bd2ee",
+      "match": true,
+      "stock": "0x390bd2ee"
+    },
+    "mem_prot_pool_free": {
+      "candidate": "0x9cac439a",
+      "match": true,
+      "stock": "0x9cac439a"
+    }
+  },
+  "kernel_source_imports": 37,
+  "matching_export_count": 2,
+  "matching_raw_functions": 8,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 37,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_cfg_pddr_protected_region": {
+      "crc": "0x05e8bfe7",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "mem_prot_pool_alloc": "0x9975bbef",
+    "mem_prot_pool_free": "0xb5ddfb2e"
+  },
+  "stock_sha256": "1cc3adf49946fa2b561d6a632560387baa25807c67f02343b8e8a7d4c53ec88a",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

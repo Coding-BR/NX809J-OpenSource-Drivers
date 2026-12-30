@@ -1,0 +1,83 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "a40de66c6bf08408a2c83a1e203d3b13b5e3743b4577d839c9481201a7dc05f2",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 22,
+  "generated_exports": {
+    "msm_dump_data_register": "0xdcce5e7a",
+    "msm_dump_data_register_nominidump": "0xdcce5e7a",
+    "msm_dump_table_version": "0x0f600de8"
+  },
+  "kcfi": {
+    "msm_dump_data_register": {
+      "candidate": "0x445d5f36",
+      "match": true,
+      "stock": "0x445d5f36"
+    },
+    "msm_dump_data_register_nominidump": {
+      "candidate": "0x445d5f36",
+      "match": true,
+      "stock": "0x445d5f36"
+    },
+    "msm_dump_table_version": {
+      "candidate": "0xdbe45beb",
+      "match": true,
+      "stock": "0xdbe45beb"
+    }
+  },
+  "kernel_source_imports": 39,
+  "matching_export_count": 3,
+  "matching_raw_functions": 22,
+  "module_provider_states": {
+    "minidump": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 39,
+    "source_built_module_export": 4
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "qcom_scm_assign_dump_table_region": {
+      "crc": "0xe982ff11",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_deregister": {
+      "crc": "0x8f675fb7",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_register": {
+      "crc": "0xbc615406",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "msm_dump_data_register": "0xdcce5e7a",
+    "msm_dump_data_register_nominidump": "0xdcce5e7a",
+    "msm_dump_table_version": "0x0f600de8"
+  },
+  "stock_sha256": "fe97e80ea338ea19657c2afbc5efe39c5388098bf2d0919228031f099b148187",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

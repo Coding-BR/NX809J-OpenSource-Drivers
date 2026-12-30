@@ -1,0 +1,43 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "setup_ddrllcc_fp_device"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "cmd_db_read_addr": "cmd-db",
+    "cmd_db_read_aux_data": "cmd-db",
+    "rpmh_init_fast_path": "qcom_rpmh",
+    "rpmh_update_fast_path": "qcom_rpmh",
+    "rpmh_write_async": "qcom_rpmh"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include \"../../../../include/soc/qcom/rpmh.h\"",
+      "before": "#include <soc/qcom/rpmh.h>",
+      "kernel_path": "drivers/soc/qcom/dcvs/dcvs_fp.c"
+    },
+    {
+      "after": "#include \"../../../../include/soc/qcom/cmd-db.h\"",
+      "before": "#include <soc/qcom/cmd-db.h>",
+      "kernel_path": "drivers/soc/qcom/dcvs/dcvs_fp.c"
+    }
+  ],
+  "stock_sha256": "6573f9e7a75e175ac6ff416cf0f399004926ec1c78e970fe43530f45a749eb0e",
+  "verify_dependencies": true
+}

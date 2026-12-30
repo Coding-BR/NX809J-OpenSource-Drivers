@@ -1,0 +1,29 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "clk_debug_measure_register": "clk-qcom",
+    "clk_debug_mux_ops": "clk-qcom",
+    "clk_dummy_ops": "clk-dummy",
+    "devm_clk_register_debug_mux": "clk-qcom",
+    "map_debug_bases": "clk-qcom"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-dummy",
+      "reference": "nx809j-clk-dummy-source-abi"
+    },
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    }
+  ],
+  "stock_sha256": "7cdfd14880f8d90539833e75098c3c0597fe1530f5426fce3cbde7a3dbe240da",
+  "verify_dependencies": true
+}

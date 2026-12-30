@@ -1,0 +1,55 @@
+{
+  "data_exports": [
+    "md_init_done",
+    "md_num_regions",
+    "minidump_elfheader"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "elf_lookup_string",
+    "md_add_elf_header",
+    "md_dump_process",
+    "msm_minidump_add_region",
+    "msm_minidump_clear_headers",
+    "msm_minidump_driver_probe",
+    "msm_minidump_enabled",
+    "msm_minidump_get_available_region",
+    "msm_minidump_remove_region",
+    "msm_minidump_update_region",
+    "set_section_name"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "debug_symbol_available": "debug_symbol",
+    "debug_symbol_lookup_name": "debug_symbol",
+    "qcom_is_dma_buf_file": "qcom_dma_heaps",
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "debug_symbol",
+      "reference": "nx809j-debug-symbol-source-abi"
+    },
+    {
+      "module": "qcom_dma_heaps",
+      "reference": "nx809j-qcom-dma-heaps-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "\tnode = of_find_compatible_node(NULL, NULL, \"qcom,ramoops\");\n\tif (IS_ERR_OR_NULL(node)) {\n\t\tpr_err(\"Failed to get ramoops node\\n\");\n\t\treturn;\n\t}\n\ttmp_node = of_parse_phandle(node, \"memory-region\", 0);\n\tif (!tmp_node) {\n\t\tpr_err(\"Failed to parse ramoops memory-region\\n\");\n\t\treturn;\n",
+      "before": "\tnode = tmp_node = of_find_compatible_node(NULL, NULL, \"ramoops\");\n\tif (IS_ERR_OR_NULL(tmp_node)) {\n\t\tnode = of_find_compatible_node(NULL, NULL, \"qcom,ramoops\");\n\t\tif (IS_ERR_OR_NULL(node)) {\n\t\t\tpr_err(\"Failed to get ramoops node\\n\");\n\t\t\treturn;\n\t\t}\n\n\t\ttmp_node = of_parse_phandle(node, \"memory-region\", 0);\n\t\tif (!tmp_node) {\n\t\t\tpr_err(\"Failed to parse ramoops memory-region\\n\");\n\t\t\treturn;\n\t\t}\n",
+      "kernel_path": "drivers/soc/qcom/minidump_log.c"
+    }
+  ],
+  "stock_sha256": "55e445a7ddf99754665c98731946d2230ec258885babc2e0365a25f86429843b",
+  "verify_dependencies": true
+}

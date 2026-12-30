@@ -1,0 +1,26 @@
+{
+  "data_exports": [
+    "kgsl_gpu_num_freqs_fp",
+    "kgsl_pwrctrl_get_loading_fp",
+    "kgsl_pwrctrl_get_max_level_fp",
+    "kgsl_pwrctrl_get_min_level_fp",
+    "kgsl_pwrctrl_set_max_level_fp",
+    "kgsl_pwrctrl_set_min_level_fp"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_replacements": [
+    {
+      "after": "static int __init ifas_inner_init(void)\n{\n\treturn 0;\n}\n\nstatic void __exit ifas_inner_exit(void)\n{\n}\n\nmodule_init(ifas_inner_init);\nmodule_exit(ifas_inner_exit);\nMODULE_DESCRIPTION(\"zte ifas_inner\");\nMODULE_LICENSE(\"GPL\");",
+      "before": "MODULE_DESCRIPTION(\"NX809J KGSL callback storage\");\nMODULE_LICENSE(\"GPL\");",
+      "kernel_path": "ifas_inner.c"
+    }
+  ],
+  "stock_sha256": "45cec87a38a6e9f890128250706c7d68d577a28fd0784ca5dde6b3c2018c4a82",
+  "verify_dependencies": true
+}

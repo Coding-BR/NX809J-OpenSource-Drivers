@@ -1,0 +1,29 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gdsc_debug_print_regs"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "devm_regulator_debug_register": "debug-regulator",
+    "devm_regulator_proxy_consumer_register": "proxy-consumer",
+    "regulator_proxy_consumer_sync_state": "proxy-consumer"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    }
+  ],
+  "stock_sha256": "d25355b11632902e22cb0583ad754e29363b48db8a8377ade09249a6b6da24de",
+  "verify_dependencies": true
+}

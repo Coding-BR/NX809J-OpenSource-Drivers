@@ -1,0 +1,168 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "scmi_protocol_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "scmi_protocol_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "scmi_protocol_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "scmi_protocol_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "qcom_scmi_get_param": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "_printk": 1,
+        "memcpy": 2
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "eddf3e48866b7b0a594a38a675681c08ce4ae8e429cee768221224a85c8b72e1",
+      "raw_sha256": "eddf3e48866b7b0a594a38a675681c08ce4ae8e429cee768221224a85c8b72e1",
+      "size": 408
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "_printk": 1,
+        "memcpy": 2
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "eddf3e48866b7b0a594a38a675681c08ce4ae8e429cee768221224a85c8b72e1",
+      "raw_sha256": "eddf3e48866b7b0a594a38a675681c08ce4ae8e429cee768221224a85c8b72e1",
+      "size": 408
+    }
+  },
+  "qcom_scmi_set_param": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "9b880984ea409dea41490a547a7cd82cb3ef14c8b44a5c4730f55ae8353ddc2e",
+      "raw_sha256": "9b880984ea409dea41490a547a7cd82cb3ef14c8b44a5c4730f55ae8353ddc2e",
+      "size": 320
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "9b880984ea409dea41490a547a7cd82cb3ef14c8b44a5c4730f55ae8353ddc2e",
+      "raw_sha256": "9b880984ea409dea41490a547a7cd82cb3ef14c8b44a5c4730f55ae8353ddc2e",
+      "size": 320
+    }
+  },
+  "qcom_scmi_start_activity": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "0143d12f945578b33248389459d0ea82958d00eb0b4016ae06586091d4d9e61d",
+      "raw_sha256": "0143d12f945578b33248389459d0ea82958d00eb0b4016ae06586091d4d9e61d",
+      "size": 320
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "0143d12f945578b33248389459d0ea82958d00eb0b4016ae06586091d4d9e61d",
+      "raw_sha256": "0143d12f945578b33248389459d0ea82958d00eb0b4016ae06586091d4d9e61d",
+      "size": 320
+    }
+  },
+  "qcom_scmi_stop_activity": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "c1e5231b7c83fa1158d551b752c19dc062880aebf2be9ee4d848dcd3f486db56",
+      "raw_sha256": "c1e5231b7c83fa1158d551b752c19dc062880aebf2be9ee4d848dcd3f486db56",
+      "size": 320
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "memcpy": 1
+      },
+      "indirect_calls": 3,
+      "normalized_internal_calls_sha256": "c1e5231b7c83fa1158d551b752c19dc062880aebf2be9ee4d848dcd3f486db56",
+      "raw_sha256": "c1e5231b7c83fa1158d551b752c19dc062880aebf2be9ee4d848dcd3f486db56",
+      "size": 320
+    }
+  },
+  "qcom_scmi_vendor_protocol_init": {
+    "candidate": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_err_probe": 1
+      },
+      "indirect_calls": 1,
+      "normalized_internal_calls_sha256": "14349d8a8d7870afa3a9274e7081d480a29a7b9de8bc76037198a69d471f19cc",
+      "raw_sha256": "14349d8a8d7870afa3a9274e7081d480a29a7b9de8bc76037198a69d471f19cc",
+      "size": 164
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__stack_chk_fail": 1,
+        "dev_err_probe": 1
+      },
+      "indirect_calls": 1,
+      "normalized_internal_calls_sha256": "14349d8a8d7870afa3a9274e7081d480a29a7b9de8bc76037198a69d471f19cc",
+      "raw_sha256": "14349d8a8d7870afa3a9274e7081d480a29a7b9de8bc76037198a69d471f19cc",
+      "size": 164
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "data_exports": [
+    "qcom_sg_buf_ops"
+  ],
+  "extra_imports": [],
+  "included_kernel_sources": [
+    {
+      "included_by": "kernel/sched/build_policy.c",
+      "kernel_path": "kernel/sched/syscalls.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/sched/syscalls.c"
+    }
+  ],
+  "kcfi_symbols": [
+    "qcom_is_dma_buf_file",
+    "qcom_secure_system_heap_drain",
+    "qcom_secure_system_heap_prefetch",
+    "qcom_sg_attach",
+    "qcom_sg_buffer_init",
+    "qcom_sg_detach",
+    "qcom_sg_dma_buf_begin_cpu_access",
+    "qcom_sg_dma_buf_begin_cpu_access_partial",
+    "qcom_sg_dma_buf_end_cpu_access",
+    "qcom_sg_dma_buf_end_cpu_access_partial",
+    "qcom_sg_dmabuf_release",
+    "qcom_sg_lookup_vmperm",
+    "qcom_sg_map_dma_buf",
+    "qcom_sg_mmap",
+    "qcom_sg_release",
+    "qcom_sg_unmap_dma_buf",
+    "qcom_sg_vmap",
+    "qcom_sg_vunmap",
+    "qcom_store_dma_buf_fops",
+    "qti_smmu_proxy_register_callbacks"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "deferred_free": "deferred-free-helper",
+    "hyp_assign_table": "secure_buffer",
+    "mem_buf_dma_buf_export": "mem_buf_dev",
+    "mem_buf_vmperm_alloc": "mem_buf_dev",
+    "mem_buf_vmperm_alloc_staticvm": "mem_buf_dev",
+    "mem_buf_vmperm_can_cmo": "mem_buf_dev",
+    "mem_buf_vmperm_can_mmap": "mem_buf_dev",
+    "mem_buf_vmperm_can_vmap": "mem_buf_dev",
+    "mem_buf_vmperm_free": "mem_buf_dev",
+    "mem_buf_vmperm_pin": "mem_buf_dev",
+    "mem_buf_vmperm_try_reclaim": "mem_buf_dev",
+    "mem_buf_vmperm_unpin": "mem_buf_dev",
+    "msm_dma_buf_freed": "msm_dma_iommu_mapping",
+    "msm_dma_map_sg_attrs": "msm_dma_iommu_mapping",
+    "msm_dma_unmap_sg_attrs": "msm_dma_iommu_mapping",
+    "msm_secure_get_vmid_perms": "secure_buffer",
+    "qcom_scm_assign_mem": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "deferred-free-helper",
+      "reference": "nx809j-deferred-free-helper-source-abi"
+    },
+    {
+      "module": "mem_buf_dev",
+      "reference": "nx809j-mem-buf-dev-source-abi"
+    },
+    {
+      "module": "msm_dma_iommu_mapping",
+      "reference": "nx809j-msm-dma-iommu-mapping-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "secure_buffer",
+      "reference": "nx809j-secure-buffer-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n#include \"aizerofs/aizerofs_shrink.h\"\n#endif\n\n#include \"qcom_sg_ops.h\"\n\n\n",
+      "before": "#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n#include \"aizerofs/aizerofs_shrink.h\"\n#include \"../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h\"\n#endif\n\n#include \"qcom_sg_ops.h\"\n#include \"qcom_dma_trace.h\"\n#include \"../../../drivers/soc/qcom/mem_buf/mem-buf-dev.h\"\n\n\n",
+      "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.c"
+    },
+    {
+      "after": "\tstruct qcom_sg_buffer *buffer = dmabuf->priv;\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n\tif (handle_dbuf_cache_release(dmabuf))\n",
+      "before": "\tstruct qcom_sg_buffer *buffer = dmabuf->priv;\n\n\ttrace_qcom_dma_free(buffer->len, dmabuf->__kabi_reserved2,\n\t\t\t    dmabuf->exp_name ? : \"NULL\");\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_AIZEROCOPY)\n\tif (handle_dbuf_cache_release(dmabuf))\n",
+      "kernel_path": "drivers/dma-buf/heaps/qcom_sg_ops.c"
+    },
+    {
+      "after": "//add  for dma debug\n#define CREATE_TRACE_POINTS\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n",
+      "before": "//add  for dma debug\n#define CREATE_TRACE_POINTS\n#include \"qcom_dma_trace.h\"\n\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n",
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c"
+    },
+    {
+      "after": "\t\tspin_unlock_irqrestore(&pools[i]->lock, flags);\n\n\t\tif (!page && movable)\n\t\t\tpage = qcom_movable_heap_alloc_pages(pools[i]);\n\t\tif (!page)\n\t\t\tpage = alloc_pages(pools[i]->gfp_mask, pools[i]->order);\n\t\tif (!page)\n\t\t\tcontinue;\n",
+      "before": "\t\tspin_unlock_irqrestore(&pools[i]->lock, flags);\n\n\t\tmemalloc_boost_save();\n\t\tif (!page && movable)\n\t\t\tpage = qcom_movable_heap_alloc_pages(pools[i]);\n\t\tif (!page)\n\t\t\tpage = alloc_pages(pools[i]->gfp_mask, pools[i]->order);\n\t\tmemalloc_boost_restore();\n\t\tif (!page)\n\t\t\tcontinue;\n",
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c"
+    },
+    {
+      "after": "\tdbuf_cache_init_dbuf(dbuf_cache, dmabuf);\n#endif\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n\tatomic64_add(dmabuf->size, &qcom_system_heap_total);\n",
+      "before": "\tdbuf_cache_init_dbuf(dbuf_cache, dmabuf);\n#endif\n\t//add  for dma debug\n\t/*\n\t* use android_kabi_reserved2 as inode no. but it has potential risk if\n\t* google uses it.\n\t*/\n\tdmabuf->__kabi_reserved2 = file_inode(dmabuf->file)->i_ino;\n\ttrace_qcom_dma_alloc(len, dmabuf->__kabi_reserved2,\n\t\t\t\t\texp_info.exp_name ?: \"NULL\");\n#if IS_ENABLED(CONFIG_OPLUS_FEATURE_MM_OSVELTE)\n\tatomic64_add(dmabuf->size, &qcom_system_heap_total);\n",
+      "kernel_path": "drivers/dma-buf/heaps/qcom_system_heap.c"
+    }
+  ],
+  "stock_sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841",
+  "verify_dependencies": true
+}

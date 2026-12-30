@@ -1,0 +1,163 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "69ecc776ec3e7a763c4e95659e459f9c7fe9567168ec38d8b9fe07360766c3a8",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 78,
+  "generated_exports": {
+    "rpmh_drv_start": "0xa36a1de4",
+    "rpmh_drv_stop": "0xa36a1de4",
+    "rpmh_get_device": "0x9c6855ec",
+    "rpmh_init_fast_path": "0x8d39c67f",
+    "rpmh_invalidate": "0x6498e081",
+    "rpmh_mode_solver_set": "0x7ebd21b8",
+    "rpmh_update_fast_path": "0x733d0e2c",
+    "rpmh_write": "0x226c0915",
+    "rpmh_write_async": "0x226c0915",
+    "rpmh_write_batch": "0x480b1c54",
+    "rpmh_write_sleep_and_wake": "0xa36a1de4",
+    "rpmh_write_sleep_and_wake_no_child": "0xa36a1de4"
+  },
+  "kcfi": {
+    "rpmh_drv_start": {
+      "candidate": "0x5d4d2e01",
+      "match": true,
+      "stock": "0x5d4d2e01"
+    },
+    "rpmh_drv_stop": {
+      "candidate": "0x5d4d2e01",
+      "match": true,
+      "stock": "0x5d4d2e01"
+    },
+    "rpmh_get_device": {
+      "candidate": "0xc98cc751",
+      "match": true,
+      "stock": "0xc98cc751"
+    },
+    "rpmh_init_fast_path": {
+      "candidate": "0x39a85a71",
+      "match": true,
+      "stock": "0x39a85a71"
+    },
+    "rpmh_invalidate": {
+      "candidate": "0x7a819878",
+      "match": true,
+      "stock": "0x7a819878"
+    },
+    "rpmh_mode_solver_set": {
+      "candidate": "0xdad3bd4f",
+      "match": true,
+      "stock": "0xdad3bd4f"
+    },
+    "rpmh_update_fast_path": {
+      "candidate": "0x88a2c9a7",
+      "match": true,
+      "stock": "0x88a2c9a7"
+    },
+    "rpmh_write": {
+      "candidate": "0x438aeddd",
+      "match": true,
+      "stock": "0x438aeddd"
+    },
+    "rpmh_write_async": {
+      "candidate": "0x438aeddd",
+      "match": true,
+      "stock": "0x438aeddd"
+    },
+    "rpmh_write_batch": {
+      "candidate": "0xe4a7cd60",
+      "match": true,
+      "stock": "0xe4a7cd60"
+    },
+    "rpmh_write_sleep_and_wake": {
+      "candidate": "0x5d4d2e01",
+      "match": true,
+      "stock": "0x5d4d2e01"
+    },
+    "rpmh_write_sleep_and_wake_no_child": {
+      "candidate": "0x5d4d2e01",
+      "match": true,
+      "stock": "0x5d4d2e01"
+    }
+  },
+  "kernel_source_imports": 86,
+  "matching_export_count": 12,
+  "matching_raw_functions": 78,
+  "module_provider_states": {
+    "cmd-db": "offline_source_match",
+    "crm-v2": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 86,
+    "source_built_module_export": 7
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "cmd_db_is_standalone": {
+      "crc": "0x5e505530",
+      "owner": "cmd-db"
+    },
+    "cmd_db_match_resource_addr": {
+      "crc": "0x8532d208",
+      "owner": "cmd-db"
+    },
+    "cmd_db_ready": {
+      "crc": "0x7851be11",
+      "owner": "cmd-db"
+    },
+    "crm_dump_drv_regs": {
+      "crc": "0x0bb7cca4",
+      "owner": "crm-v2"
+    },
+    "crm_dump_regs": {
+      "crc": "0x591cb0f8",
+      "owner": "crm-v2"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "crm-v2",
+      "reference": "nx809j-crm-v2-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "rpmh_drv_start": "0xa36a1de4",
+    "rpmh_drv_stop": "0xa36a1de4",
+    "rpmh_get_device": "0x9c6855ec",
+    "rpmh_init_fast_path": "0x8d39c67f",
+    "rpmh_invalidate": "0x6498e081",
+    "rpmh_mode_solver_set": "0x7ebd21b8",
+    "rpmh_update_fast_path": "0x733d0e2c",
+    "rpmh_write": "0x226c0915",
+    "rpmh_write_async": "0x226c0915",
+    "rpmh_write_batch": "0x480b1c54",
+    "rpmh_write_sleep_and_wake": "0xa36a1de4",
+    "rpmh_write_sleep_and_wake_no_child": "0xa36a1de4"
+  },
+  "stock_sha256": "3b11dbc9e3cdbf9387a01440c80c25c6626f5faf50e2cbaa82e21ae2cff8e383",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

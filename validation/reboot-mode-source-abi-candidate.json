@@ -1,0 +1,56 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "302b62144e1ceaa6dc9f9101a8a579910be23bfaf067be6d64856a4e695528d9",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 7,
+  "generated_exports": {
+    "devm_reboot_mode_register": "0x17956f05",
+    "devm_reboot_mode_unregister": "0xe5818917",
+    "reboot_mode_register": "0xce955f4b",
+    "reboot_mode_unregister": "0xce955f4b"
+  },
+  "kcfi": {
+    "devm_reboot_mode_register": {
+      "candidate": "0x71c45665",
+      "match": true,
+      "stock": "0x71c45665"
+    },
+    "devm_reboot_mode_unregister": {
+      "candidate": "0xce25ce69",
+      "match": true,
+      "stock": "0xce25ce69"
+    },
+    "reboot_mode_register": {
+      "candidate": "0x482c58a9",
+      "match": true,
+      "stock": "0x482c58a9"
+    },
+    "reboot_mode_unregister": {
+      "candidate": "0x482c58a9",
+      "match": true,
+      "stock": "0x482c58a9"
+    }
+  },
+  "kernel_source_imports": 16,
+  "matching_export_count": 4,
+  "matching_raw_functions": 7,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 16
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "devm_reboot_mode_register": "0x17956f05",
+    "devm_reboot_mode_unregister": "0xe5818917",
+    "reboot_mode_register": "0xce955f4b",
+    "reboot_mode_unregister": "0xce955f4b"
+  },
+  "stock_sha256": "4f4b3464be91ad2ed560f1ef96589080f1cb941f137112f2bfca38aff662dc5d",
+  "versions_match": true
+}

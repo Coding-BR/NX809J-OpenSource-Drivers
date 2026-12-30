@@ -1,0 +1,35 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "socinfo_get_cluster_info",
+    "socinfo_get_feature_code",
+    "socinfo_get_id",
+    "socinfo_get_id_string",
+    "socinfo_get_package_type",
+    "socinfo_get_part_count",
+    "socinfo_get_part_info",
+    "socinfo_get_partinfo_chip_id",
+    "socinfo_get_partinfo_part_name",
+    "socinfo_get_partinfo_vulkan_id",
+    "socinfo_get_pcode",
+    "socinfo_get_serial_number",
+    "socinfo_get_subpart_info"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "87f14889ca360e48609b893e844a83c920a4d5178c9cd109eed3cc6697cbdb33",
+  "verify_dependencies": true
+}

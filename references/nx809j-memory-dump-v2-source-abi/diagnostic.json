@@ -1,0 +1,32 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "msm_dump_data_register",
+    "msm_dump_data_register_nominidump",
+    "msm_dump_table_version"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "msm_minidump_add_region": "minidump",
+    "qcom_scm_assign_dump_table_region": "qcom-scm",
+    "qtee_shmbridge_deregister": "qcom-scm",
+    "qtee_shmbridge_register": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "fe97e80ea338ea19657c2afbc5efe39c5388098bf2d0919228031f099b148187",
+  "verify_dependencies": true
+}

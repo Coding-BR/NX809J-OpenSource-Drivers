@@ -1,0 +1,63 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "5a2c19de56c1dd59f8002bf94d8cccf7123514fdb0b49c819f722625b3bebd2e",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 5,
+  "generated_exports": {
+    "gh_mem_notifier_register": "0x74971fe4",
+    "gh_mem_notifier_unregister": "0xdc3bddd1"
+  },
+  "kcfi": {
+    "gh_mem_notifier_register": {
+      "candidate": "0xaeebf364",
+      "match": true,
+      "stock": "0xaeebf364"
+    },
+    "gh_mem_notifier_unregister": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    }
+  },
+  "kernel_source_imports": 4,
+  "matching_export_count": 2,
+  "matching_raw_functions": 5,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 4,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_rm_register_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_unregister_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_mem_notifier_register": "0x74971fe4",
+    "gh_mem_notifier_unregister": "0xdc3bddd1"
+  },
+  "stock_sha256": "d21b2b9ad981fe260f28d6aabf667275f37aaa955d326589ed66b1ba72e18c20",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "_dev_warn": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kfree": "0x963fe25e",
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk.o",
+    "kernel_path": "drivers/clk/clk.c",
+    "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680",
+    "symbols": {
+      "clk_hw_set_rate_range": "0xda8aac63",
+      "devm_clk_hw_register": "0x93b85846",
+      "devm_of_clk_add_hw_provider": "0x6a00061e",
+      "of_clk_hw_onecell_get": "0xd80b2e10"
+    }
+  },
+  {
+    "build_target": "drivers/firmware/arm_scmi/bus.o",
+    "kernel_path": "drivers/firmware/arm_scmi/bus.c",
+    "sha256": "80b2cf3700e5dcc548ce102a2bbe77a9a7d2ca85d6cde2ca277b25934e857a20",
+    "symbols": {
+      "scmi_driver_register": "0xfe9b3693",
+      "scmi_driver_unregister": "0x02bfc607"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  }
+]

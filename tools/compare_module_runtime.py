@@ -19,7 +19,7 @@ SECTIONS = (".rela.text", ".rela.init.text", ".rela.exit.text", ".rela.data",
             ".rela.altinstructions", ".rela.gnu.linkonce.this_module")
 
 
-def inspect(path, aliases=None, anonymous_rodata=None):
+def inspect(path, aliases=None, anonymous_rodata=None, extra_sections=()):
     aliases = aliases or {}
     with open(path, "rb") as f:
         elf = ELFFile(f)
@@ -40,7 +40,7 @@ def inspect(path, aliases=None, anonymous_rodata=None):
                     start = entry["candidate_offset"]
                     if start <= offset < start + entry["size"]:
                         return f".rodata+{entry['stock_offset'] + offset - start:x}"
-            if section.name == ".rodata.str1.1":
+            if section.name in (".rodata.str1.1", "__tracepoints_strings"):
                 data = section.data()
                 end = data.find(b"\0", offset)
                 if 0 <= offset < len(data) and end >= offset:
@@ -54,7 +54,7 @@ def inspect(path, aliases=None, anonymous_rodata=None):
             return f"{section.name}+{offset:x}"
 
         result = {}
-        for name in SECTIONS:
+        for name in (*SECTIONS, *extra_sections):
             section = elf.get_section_by_name(name)
             entries = []
             if section:

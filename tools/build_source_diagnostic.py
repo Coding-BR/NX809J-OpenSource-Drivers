@@ -24,6 +24,43 @@ def versions(path, option):
     return {name: crc for crc, name in (line.split() for line in result.stdout.splitlines())}
 
 
+def cache_fingerprint(reference, stock, kernel, kernel_out, compiler, visiting=()):
+    """Identify pinned inputs for reuse within one offline build session."""
+    if reference in visiting:
+        raise SystemExit("Cyclic source provider: " + reference)
+    directory = ROOT / "references" / reference
+    config = json.loads((directory / "diagnostic.json").read_text())
+    if any(config.get(k) for k in ("source_provider", "type_provider", "boot_source_providers")):
+        raise SystemExit("Provider cache does not support legacy provider modes")
+    digest = hashlib.sha256()
+    for path in (directory / "diagnostic.json", directory / "sources.json",
+                 directory / "kernel-providers.json", stock, kernel_out / ".config"):
+        digest.update(bytes.fromhex(sha(path)))
+    for entry in json.loads((directory / "sources.json").read_text()):
+        if sha(ROOT / entry["path"]) != entry["sha256"]:
+            raise SystemExit("Candidate source hash mismatch: " + entry["path"])
+    for entry in (json.loads((directory / "kernel-providers.json").read_text())
+                  + config.get("included_kernel_sources", [])):
+        if sha(kernel / entry["kernel_path"]) != entry["sha256"]:
+            raise SystemExit("Kernel source hash mismatch: " + entry["kernel_path"])
+    for entry in config.get("evidence", []):
+        if sha(ROOT / entry["path"]) != entry["sha256"]:
+            raise SystemExit("Evidence hash mismatch: " + entry["path"])
+    for key in ("anonymous_rodata_map", "symbol_map"):
+        if config.get(key):
+            digest.update(sha(ROOT / config[key]).encode())
+    digest.update((compiler or "").encode())
+    digest.update(sha(Path(__file__).resolve()).encode())
+    for name in ("compare_ledtrig_functions.py", "compare_module_runtime.py",
+                 "check_zte_misc_kcfi.py", "check_module_data_exports.py", "compare_export_objects.py"):
+        digest.update(sha(ROOT / "tools" / name).encode())
+    for spec in config.get("source_providers", []):
+        child = cache_fingerprint(spec["reference"], stock.parent / (spec["module"] + ".ko"),
+                                  kernel, kernel_out, compiler, (*visiting, reference))
+        digest.update(child.encode())
+    return digest.hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock", "test-python", "output"):
@@ -33,6 +70,8 @@ def main():
     parser.add_argument("--provider-stock", type=Path)
     parser.add_argument("--provider-directory", type=Path)
     parser.add_argument("--boot-manifest", type=Path)
+    parser.add_argument("--provider-cache", type=Path,
+                        help="Reuse verified source providers within a single build session")
     a = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", a.module):
         raise SystemExit("Invalid module name")
@@ -42,11 +81,21 @@ def main():
     reference = ROOT / "references" / reference_name
     config = json.loads((reference / "diagnostic.json").read_text())
     compiler = None
-    if config.get("required_clang_build"):
+    if config.get("required_clang_build") or a.provider_cache:
         compiler = subprocess.check_output(["clang", "--version"], text=True).splitlines()[0]
-        if not re.search(r"\b" + re.escape(str(config["required_clang_build"])) + r"\b", compiler):
+        if (config.get("required_clang_build")
+                and not re.search(r"\b" + re.escape(str(config["required_clang_build"])) + r"\b", compiler)):
             raise SystemExit("Required Clang build is unavailable: " + str(config["required_clang_build"]))
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
+    cache_session = os.environ.get("NX809J_PROVIDER_CACHE_SESSION")
+    if a.provider_cache and not cache_session:
+        raise SystemExit("Provider cache requires a unique session identifier")
+    if a.provider_cache and (config.get("source_provider") or config.get("type_provider")
+                             or config.get("boot_source_providers")):
+        raise SystemExit("Provider cache does not support legacy provider modes")
+    fingerprint = None
+    if a.provider_cache:
+        fingerprint = cache_fingerprint(reference_name, a.stock, kernel, a.kernel_out.resolve(), compiler)
     if sha(a.stock) != config["stock_sha256"]:
         raise SystemExit("Unexpected stock module")
     for entry in config.get("evidence", []):
@@ -60,6 +109,18 @@ def main():
     for entry in sources:
         if sha(ROOT / entry["path"]) != entry["sha256"]:
             raise SystemExit("Candidate source hash mismatch: " + entry["path"])
+    for entry in config.get("included_kernel_sources", []):
+        relative = Path(entry["kernel_path"])
+        parent = Path(entry["included_by"])
+        if (relative.is_absolute() or parent.is_absolute()
+                or ".." in relative.parts or ".." in parent.parts):
+            raise SystemExit("Invalid included kernel source")
+        source, includer = kernel / relative, kernel / parent
+        if sha(source) != entry["sha256"]:
+            raise SystemExit("Included kernel source hash mismatch: " + str(relative))
+        include = re.escape(str(source.relative_to(includer.parent)).encode())
+        if not re.search(rb'^\s*#\s*include\s+"' + include + rb'"', includer.read_bytes(), re.M):
+            raise SystemExit("Kernel source inclusion not found: " + str(relative))
     out.mkdir()
     provider_exports = {}
     provider_name = config.get("source_provider")
@@ -82,7 +143,8 @@ def main():
             name = spec["module"]
             if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", name):
                 raise SystemExit("Invalid provider name")
-            provider = out / ("provider-" + name)
+            provider = (a.provider_cache.resolve() / name if a.provider_cache
+                        else out / ("provider-" + name))
             command = [str(a.test_python), str(Path(__file__).resolve()),
                        "--module", name, "--reference", spec["reference"],
                        "--kernel-source", str(kernel), "--kernel-out", str(build),
@@ -94,9 +156,22 @@ def main():
                 if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", nested):
                     raise SystemExit("Invalid nested provider")
                 command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
-            with (out / ("provider-" + name + ".log")).open("w") as stream:
-                subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
-            build = provider / "kernel-out"
+            if a.provider_cache:
+                command += ["--provider-cache", str(a.provider_cache.resolve())]
+            if a.provider_cache and provider.exists():
+                certificate = json.loads((provider / "cache-certificate.json").read_text())
+                expected = cache_fingerprint(spec["reference"], a.provider_directory / (name + ".ko"),
+                                             kernel, a.kernel_out.resolve(), compiler)
+                if (certificate["session"] != cache_session or certificate["fingerprint"] != expected
+                        or certificate["report_sha256"] != sha(provider / "report.json")
+                        or certificate["candidate_sha256"] != sha(provider / "module" / (name + ".ko"))
+                        or json.loads((provider / "report.json").read_text())["state"] != "offline_source_match"):
+                    raise SystemExit("Invalid provider cache: " + name)
+            else:
+                with (out / ("provider-" + name + ".log")).open("w") as stream:
+                    subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            if not a.provider_cache:
+                build = provider / "kernel-out"
             exports = versions(provider / "module" / (name + ".ko"), "--show-exports")
             provider_states[name] = json.loads((provider / "report.json").read_text())["state"]
             for symbol, owner in provider_symbols.items():
@@ -119,6 +194,11 @@ def main():
         build = provider / "kernel-out"
         provider_exports = versions(provider / "module/zlog_exception.ko", "--show-exports")
     else:
+        build = out / "kernel-out"
+        shutil.copytree(a.kernel_out, build, symlinks=True)
+    if a.provider_cache and source_providers:
+        # Provider objects are immutable in the cache. The current module gets
+        # its own Kbuild output and the checked provider exports in symvers.
         build = out / "kernel-out"
         shutil.copytree(a.kernel_out, build, symlinks=True)
     # Nested providers own the build tree. Expose a stable path to callers.
@@ -252,6 +332,16 @@ def main():
         copied.add(target)
         (module / target).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, module / target)
+    for entry in config.get("source_replacements", []):
+        target = Path(entry["kernel_path"])
+        if target not in copied:
+            raise SystemExit("Replacement target is not a verified source: " + str(target))
+        path = module / target
+        data = path.read_bytes()
+        before, after = entry["before"].encode(), entry["after"].encode()
+        if not before or data.count(before) != 1:
+            raise SystemExit("Replacement does not match exactly once: " + str(target))
+        path.write_bytes(data.replace(before, after))
     prefix = config.get("macro_prefix", "../soc-repo/drivers/zte")
     flags = (f"-fmacro-prefix-map={module}={prefix} "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
@@ -459,6 +549,11 @@ def main():
             raise SystemExit("Strict source match requirements not met")
         report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    if a.provider_cache and report["state"] == "offline_source_match":
+        certificate = {"session": cache_session, "fingerprint": fingerprint,
+                       "report_sha256": sha(out / "report.json"),
+                       "candidate_sha256": sha(candidate)}
+        (out / "cache-certificate.json").write_text(json.dumps(certificate, indent=2) + "\n")
     print(json.dumps(report, sort_keys=True))
 
 

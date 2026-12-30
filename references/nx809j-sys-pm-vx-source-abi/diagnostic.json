@@ -1,0 +1,33 @@
+{
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "trigger_dump_disable",
+    "trigger_dump_enable"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "has_subsystem_slept": "qcom_stats",
+    "has_system_slept": "qcom_stats",
+    "qmp_get": "qcom_aoss",
+    "qmp_put": "qcom_aoss",
+    "qmp_send": "qcom_aoss",
+    "subsystem_sleep_debug_enable": "qcom_stats"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_aoss",
+      "reference": "nx809j-qcom-aoss-source-abi"
+    },
+    {
+      "module": "qcom_stats",
+      "reference": "nx809j-qcom-stats-source-abi"
+    }
+  ],
+  "stock_sha256": "bbf5d4f3de34dd8ef32cbd00e3d6d01dc0e274bbf12253d0530e9def0dde508e",
+  "verify_dependencies": true
+}
