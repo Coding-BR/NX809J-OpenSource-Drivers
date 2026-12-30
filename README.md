@@ -26,7 +26,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **DWC3 MSM · módulo parcial offline / partial offline module.** [Variante 2 com 210 CRCs de importação e 10 de exportação coincidentes](docs/dwc3-msm-source-probe.md). 63/129 funções normalizadas, runtime divergente, sem instalação. / Runtime differs, no installation.
 
-**Haptic AW86938 · pesquisa / research.** [Nova base OnePlus com 15 funções brutas coincidentes](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
+**Haptic AW86938 · pesquisa / research.** [Nova base OnePlus com 15 funções brutas coincidentes e duas diferenças de layout identificadas](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
 
 **SLIMbus NGD · correspondência offline / offline match.** [44/44 funções, 118/118 CRCs e runtime normalizado coincidem](docs/slim-qcom-ngd-qmi-source.md). A cadeia Remoteproc permanece parcial. Sem instalação. / Remoteproc remains partial. No installation.
 

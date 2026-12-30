@@ -38,6 +38,13 @@ class HapticOneplusProbeTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     probe.prepare_sources(root / "cache", root / "other")
 
+    def test_layout_hypotheses_are_scoped(self):
+        layout = json.loads((ROOT / "validation/haptic-86938-oneplus-probe/layout.json").read_text())
+        rows = {row["function"]: row["differences"][0] for row in layout["matches"]}
+        self.assertEqual(rows["aw8693x_auto_bst_enable"]["candidate_field_hypotheses"], ["auto_boost"])
+        self.assertEqual(rows["aw8693x_set_ram_addr"]["candidate_field_hypotheses"], ["ram.base_addr"])
+        self.assertEqual(rows["aw8693x_set_ram_addr"]["stock_offset"], 0x458)
+
     def test_evidence_is_partial(self):
         evidence = ROOT / "validation/haptic-86938-oneplus-probe"
         report = json.loads((evidence / "report.json").read_text())

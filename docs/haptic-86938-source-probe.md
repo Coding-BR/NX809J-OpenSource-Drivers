@@ -49,3 +49,11 @@ python3 tools/probe_haptic_86938_oneplus.py \
   --stock /path/originals/haptic_86938.ko --test-python /path/venv/bin/python3 \
   --source-cache /path/source-cache --download --output /path/new-output
 ~~~
+
+### Diferenças de layout / Layout differences
+
+A comparação de instruções ARM64 identificou duas funções de mesmo tamanho em que as instruções coincidem, exceto pelo deslocamento de acesso a memória a partir do primeiro argumento. As contagens de chamadas externas também coincidem. Em `aw8693x_auto_bst_enable`, o original usa 0x18 e a candidata usa 0x0c, correspondente a `auto_boost` no layout compilado. Em `aw8693x_set_ram_addr`, o original usa 0x458 e a candidata 0x478, dentro de `ram.base_addr`. A identificação dos campos no original permanece uma hipótese. É necessário conferir a origem dos registradores, referências de dados e outras funções antes de alterar o layout.
+
+[Auditoria de layout](../validation/haptic-86938-oneplus-probe/layout.json) · [Ferramenta](../tools/audit_haptic_86938_layout.py). A ferramenta requer `pahole`, pyelftools e o objeto `aw8693xs.o` da compilação.
+
+Two equal-size functions differ only in first-argument-based memory offsets under this narrow instruction comparison. External call counts match. The candidate DWARF identifies `auto_boost` at 0x0c and `ram.base_addr` at 0x478. The stock accesses use 0x18 and 0x458 respectively. Stock field identities remain hypotheses pending register and data-reference review.
