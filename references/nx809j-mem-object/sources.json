@@ -1,0 +1,87 @@
+{
+  "files": [
+    {
+      "path": "drivers/mem_object/mem-object.c",
+      "upstream_path": "drivers/firmware/qcom/si_core/xts/mem-object.c",
+      "repository": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/firmware/qcom/si_core/xts/mem-object.c",
+      "license": "GPL-2.0-only",
+      "sha256": "f9818375f934e0169cca270f0c39413ffc46650706985751dcb96de0d02f54aa",
+      "upstream_sha256": "2fb2f6c762d1dc20abb53828ed32a62645a6f77b3a6297157c134b1cf8e829ef",
+      "changes": [
+        "Add explicit Qualcomm SCM headers.",
+        "Use ~0ULL for the 64-bit DMA mask to avoid a compiler shift warning."
+      ]
+    },
+    {
+      "path": "drivers/mem_object/include/linux/firmware/qcom/si_core_xts.h",
+      "upstream_path": "include/linux/firmware/qcom/si_core_xts.h",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/include/linux/firmware/qcom/si_core_xts.h",
+      "license": "GPL-2.0-only",
+      "sha256": "0e4210687ad02eb3ad32c5b22aa22feed1bbf133cdcb74944c1bc2ca3dccef0a",
+      "upstream_sha256": "0e4210687ad02eb3ad32c5b22aa22feed1bbf133cdcb74944c1bc2ca3dccef0a",
+      "changes": []
+    },
+    {
+      "path": "drivers/mem_object/include/linux/firmware/qcom/si_object.h",
+      "upstream_path": "include/linux/firmware/qcom/si_object.h",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/include/linux/firmware/qcom/si_object.h",
+      "license": "GPL-2.0-only",
+      "sha256": "79152348808f5e737b7500fb17160998f9ed03fcc3f372c92ebc88e6e04d1736",
+      "upstream_sha256": "79152348808f5e737b7500fb17160998f9ed03fcc3f372c92ebc88e6e04d1736",
+      "changes": []
+    },
+    {
+      "path": "drivers/si_core_object_review/si_core.c",
+      "upstream_path": "drivers/firmware/qcom/si_core/si_core.c",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/drivers/firmware/qcom/si_core/si_core.c",
+      "license": "GPL-2.0-only",
+      "sha256": "678af179a3efa42949f8576b18bf1d6f83f1436429f2baa654f129a7411bb947",
+      "upstream_sha256": "0a745b3aa80564e24062b138fcdd8c7cad37a23baa9bd7de2a73ea7887763ef7",
+      "changes": [
+        "Add explicit linux/mm.h for PAGE_ALIGN."
+      ]
+    },
+    {
+      "path": "drivers/si_core_object_review/si_core_async.c",
+      "upstream_path": "drivers/firmware/qcom/si_core/si_core_async.c",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/drivers/firmware/qcom/si_core/si_core_async.c",
+      "license": "GPL-2.0-only",
+      "sha256": "24a58694d18bb4e38850982b3da6e5a4204adfacf2ced503ffdca70cdcbfbfab",
+      "upstream_sha256": "24a58694d18bb4e38850982b3da6e5a4204adfacf2ced503ffdca70cdcbfbfab",
+      "changes": []
+    },
+    {
+      "path": "drivers/si_core_object_review/si_core.h",
+      "upstream_path": "drivers/firmware/qcom/si_core/si_core.h",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/drivers/firmware/qcom/si_core/si_core.h",
+      "license": "GPL-2.0-only",
+      "sha256": "ff966d99a2742f021768d656029eb3e50b4d106380c95a707e1ae34547612fa9",
+      "upstream_sha256": "ff966d99a2742f021768d656029eb3e50b4d106380c95a707e1ae34547612fa9",
+      "changes": []
+    },
+    {
+      "path": "drivers/si_core_object_review/si_core_adci.h",
+      "upstream_path": "drivers/firmware/qcom/si_core/si_core_adci.h",
+      "repository": "https://github.com/sonyxperiadev/kernel",
+      "revision": "8126017fb48771d916ea009a9411d9893f2d0a7e",
+      "source_url": "https://github.com/sonyxperiadev/kernel/blob/8126017fb48771d916ea009a9411d9893f2d0a7e/drivers/firmware/qcom/si_core/si_core_adci.h",
+      "license": "GPL-2.0-only",
+      "sha256": "6683efc778f426bcaae66d9924a799b515cb736f5c7daa77b7e8882c8015fac8",
+      "upstream_sha256": "6683efc778f426bcaae66d9924a799b515cb736f5c7daa77b7e8882c8015fac8",
+      "changes": []
+    }
+  ],
+  "scope": "Offline mem_object candidate and two source objects for export CRCs. The si_core_module is not reconstructed by this build."
+}

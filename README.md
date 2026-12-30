@@ -2009,3 +2009,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **KGSL · provedores offline / offline providers.** [441 CRCs do kernel e 31 de módulos de fonte](docs/kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem sem correspondência. Duas revisões CodeLinaro foram comparadas. Sem instalação. / Two expected versions remain unresolved. No installation.
 
 **msm_performance · candidata offline / offline candidate.** [23/23 funções brutas, 53/53 CRCs de importação, 1/1 de exportação e 1/1 KCFI](docs/msm-performance-source-review.md). A comparação normalizada coincidiu com mapeamentos documentados. Sem instalação. / Normalized comparison matched with documented mappings. No installation.
+
+**mem_object · candidata offline / offline candidate.** [15/15 funções, 32/32 CRCs de importação, 4/4 de exportação e 4/4 KCFI](docs/mem-object-source-review.md). Comparação normalizada e reprodução passaram com as limitações documentadas. Sem instalação. / Normalized comparison and reproducibility passed with documented limitations. No installation.
