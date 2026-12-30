@@ -1,0 +1,696 @@
+{
+  "differences": [],
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "objects": [
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "d4f1f1eb7ddce80ffa41cd6487f8a7ed0f730339d046fc7e3be2c9ca062150dc",
+      "source": "arch/arm64/kernel/cpufeature.c",
+      "source_sha256": "8596cafff91fd70b51512655539854c2f47264129a04979498b0e15e2c08527d"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "ebc40141a39c3a8c65a3306ba183d3d801830cc8ee19da41aa9e577c06cbace8",
+      "source": "arch/arm64/kernel/io.c",
+      "source_sha256": "336bfe54eaec46b04a7bad69ea6eb323b6acf5e63b671506c64a5560440a8926"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "e35e0f577b403f7a217bc3ec763ec2faeda693083cee33d6f936e12969a398f1",
+      "source": "arch/arm64/mm/ioremap.c",
+      "source_sha256": "b16662203c8756436f717c8b68868e1a2018586865e7b553d89ca7f7d70efc44"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "184e0628848668f39b2290903cf2a39c93142e09521819ee71e064e4a1691287",
+      "source": "drivers/base/power/common.c",
+      "source_sha256": "752b7301d5873ffa70b951245f0a31782e968ba617cabef4fea39f125d3f0f7b"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "f07c0c5f65631018ed7da772de669a86c334f28c500a79560a0300ffaf906429",
+      "source": "drivers/char/random.c",
+      "source_sha256": "395bb854da12bb40d491dbc129063218b3f45f65bacaa8e21b17a4584bea4d3c"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "26749172413930543801848e150e956fc27334f111d8af550752a1d5991927f3",
+      "source": "drivers/clk/clk-devres.c",
+      "source_sha256": "a5fe33a925daec5defad8285ef7944b3710d2145ff39bc2957f813907e1fb17f"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "f98bb3edd77ddd52b27ae55b0a62388006876280b350c62f9192d0c9f72dd875",
+      "source": "drivers/clk/clkdev.c",
+      "source_sha256": "150b26d87057f683a29175218f93a0a37187cdb8854f754d6a754d6823dad224"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "193f156079f405236c01bd7d5d70054dcbee155bd256843d004d99c488a221a4",
+      "source": "drivers/gpio/gpiolib-legacy.c",
+      "source_sha256": "591296abdea7065d8846511fd50c8ea77931f72a0954bb299994db6b84a0ef89"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "16c6f918a1a246dae5b6619bc7549fa2097d8aef206ac7266b305071e367889a",
+      "source": "drivers/gpio/gpiolib-of.c",
+      "source_sha256": "bd65c392fca1590ffd3e717ea25408ea88cf27b2af46aadf2f7688d7c6d54cb2"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "7b9b1c87f3c000fdd2526d88c970e2b0083d4ed25949272ed07c9be87624b4be",
+      "source": "drivers/interconnect/core.c",
+      "source_sha256": "adcb29a97c7eb51c68c0b8c2ff5bd000c9fd00b281cde99dfd0005e96ace61e7"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "99073c439f0ebd9fffc3dec762ec275ad536b41b62a8009c565fc21f2b260cbf",
+      "source": "drivers/of/address.c",
+      "source_sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "aaec1d7cc02b8203dc8079fa8b3ce6c11afbf4ab55c13d4264c1f6ba461235bc",
+      "source": "drivers/of/irq.c",
+      "source_sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 7,
+      "object_sha256": "6ca9f1abe76b9ca573d174ccbcf15483cd939db0a6a16937ca19d4245170645d",
+      "source": "drivers/pci/access.c",
+      "source_sha256": "12b42257f7cdc7cfbec4c60eed0014f3f7d5fe41a1e5ac05810a416a20b6db86"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "3787380c13bfa6b92057a6cea2e729721b956eda36064b254034558906431109",
+      "source": "drivers/pci/bus.c",
+      "source_sha256": "7c110db09443504a39fd7c2e9aa2460d3f76f1ef1d7e348cffb587d2a4356194"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "46c5e109ad88ab27a81acc6568f0b7fe3a08811f41323795f05fd4834568c880",
+      "source": "drivers/pci/ecam.c",
+      "source_sha256": "4ae41c8b936311010a867f6c23a51d7ac1f763eaee204a49434443d74f9f0e87"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "1f6b3acbd6ebba94a301c719770198b95478ba057a1177e17f7bc3c917bb8f2c",
+      "source": "drivers/pci/msi/irqdomain.c",
+      "source_sha256": "722e989bfd43d02e7b744aa94c63907e402ca85175635e0781405aa0d40ab1e8"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "b744610f3645a1bc218aa2a7dd36009739a30e8b42fde0c38e5db4262f786ca8",
+      "source": "drivers/pci/msi/msi.c",
+      "source_sha256": "a1292125b4f878245cef1d9f58bb87f06f85432b0edb8d882c0439b0ee95ca9e"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "89f103d1011812b5c3bca710fb88d6d468855a4fb2a77690e014b6773e9d25e1",
+      "source": "drivers/pci/of.c",
+      "source_sha256": "ac503140504a95fbce0a9ed0abfccb95da4aa0c47786c0e54218c56756dde490"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "575e8fa32db5e44f07ed4f622b42bdd20db5a34d0f5d51c018cd5d96eba5e3fd",
+      "source": "drivers/pci/pci-driver.c",
+      "source_sha256": "6f5aa2179f48a2f5ffa4cdedb401a241bc25eb36a592fc2f680f97055284948b"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 10,
+      "object_sha256": "c4227f7e6629f58dafa2bd97e4cec9bdb8247a0f5b4efc5db3e3098350077e85",
+      "source": "drivers/pci/pci.c",
+      "source_sha256": "d45be4bbc840d919cd80677bf050ebf973c2962ce60e4142ed97b6d972b88b77"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "4c1c63942b8579940ce6aaf6a932f60fa4e5d78af81e3024b03d1f5f79c75463",
+      "source": "drivers/pci/probe.c",
+      "source_sha256": "b819ac1598a74a8a50ea8495442b174f2b120d8716fb957c29b4b8160f54bdc7"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "02a4c2696afe539aa18ffa63b5a4eca772f4b3ef08bafd62acbda4d8fc8b88d4",
+      "source": "drivers/pci/search.c",
+      "source_sha256": "b8810d5293b134e21708a8b5a8d20f3c49709825cd841a0ef6f11fecaa42fb40"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "a132a805415f34a46df4320f7204aecee1736f32e25d208902769c70d9437037",
+      "source": "drivers/regulator/devres.c",
+      "source_sha256": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb"
+    },
+    {
+      "extra_cflags": [
+        "-DCONFIG_QCOM_RPROC_COMMON=1"
+      ],
+      "generated_exports": 1,
+      "object_sha256": "60152d57f2bca441b5ca5b2b32413d81c108080be77194b0e7a271f4af610d7e",
+      "source": "drivers/remoteproc/qcom_common.c",
+      "source_sha256": "476eca693cfa80cd1f5acd09e27db67dea001851f136911ff2fa0f9a406a09f9"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "8ca90b0ce2017e5cd519e1b228b1f7fc919b6913b1f8bef9a21d30c2a79925aa",
+      "source": "drivers/reset/core.c",
+      "source_sha256": "9f8c95d56aa7638785209b784a55cc47a271d9d0fdc40b7c5c5455c4a48b3cd9"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "20916f0fb452470ae8609cc10339ded2b7cd13c53c69a03ed9252870d99269fb",
+      "source": "drivers/rpmsg/rpmsg_core.c",
+      "source_sha256": "466e99497e0d38f8f8a06234952f3792ecc9d3dfcea313f4331eaf107a1d205a"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "9c4e25a45e25ede89e63e6f45db30f0137a745807d55d0ca7b0825bfea96ee66",
+      "source": "fs/sysfs/file.c",
+      "source_sha256": "d4e03a65749e1c5691ab0a11408218834c91f2b3967fc9ffd4c32af83a9ab9f0"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "7f333d48c08fca1df67c5331ec71289f6d97142327853c11587ebbaa60efec00",
+      "source": "fs/sysfs/group.c",
+      "source_sha256": "ecbd38d79ea3513b7138d42a0ca7104f41ca28bac95c139529c131440925e64b"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "18e3fbd7a1e3f6a19797c1628b74ad5802298ec8bb00c21b21e10969e782fe4d",
+      "source": "kernel/irq/chip.c",
+      "source_sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "95eb7d435d9142154c171382a1b663934f20a08a18467eef59ac4703f1a85f01",
+      "source": "kernel/irq/irqdesc.c",
+      "source_sha256": "e16bab0676a1838e6d496f07f269f01b163fa14e053743b5477ce1eeb91538af"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 7,
+      "object_sha256": "fb68fdde3a31fa1e2d4f79cf6d25546f702e5419a84892c742f64e2340b5b4a6",
+      "source": "kernel/irq/irqdomain.c",
+      "source_sha256": "0715731e7132f88d8d7b9969ce2aa6d5c0a44deba9114f7cd2d5ef7a543ae066"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "c168f9622b5ca425da6205730692ff396fcf89fba3f625fcc0c76c6a25a4330a",
+      "source": "kernel/params.c",
+      "source_sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "c168f9622b5ca425da6205730692ff396fcf89fba3f625fcc0c76c6a25a4330a",
+      "source": "kernel/params.c",
+      "source_sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "3d484d4294bce4461657e3f98a8946268725978e2d37c33eafca9852e44ac9a3",
+      "source": "lib/bitmap.c",
+      "source_sha256": "c616e82207126892621e6285f1d29690b1da0c8f167cab3b9ec898b559942806"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "e19067db1770f27e7574d482362f76a3335ca247f2053c675d60529d4f0a6b38",
+      "source": "lib/cmdline.c",
+      "source_sha256": "18d94acd858d0cfbdbe4b4a6b06d14402c8ef12065fa9eda8a69aef581d58c8a"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 2,
+      "object_sha256": "9a9e5869792fc210a2b8417f23699e8a6b43fb385490a36713167447b4f51253",
+      "source": "lib/crc8.c",
+      "source_sha256": "af736395d981866539b4b004d03944155b776baea968714b66e91d903a657e9d"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "208839cedc99fdadee2e0bf4ceb91f18734723b0ab7d2db62fb37517889de329",
+      "source": "lib/devres.c",
+      "source_sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "2fea55b96a30bcdbc5d75dca2639cd091d0a3110c46e07354f7a3b237b2639b3",
+      "source": "lib/find_bit.c",
+      "source_sha256": "a5484f9e5401c7576e11bc5e16498fdaf15ede985823e760d5f855b1eec7bdab"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 1,
+      "object_sha256": "17d184e53336e97ee2eee28c4105e6b1c1ebfecc932dc6eda97b1409a5820621",
+      "source": "mm/ioremap.c",
+      "source_sha256": "0fbda7e24749b383c432c86b2d011ff03f41f7eb90d5209a149739ae642df348"
+    }
+  ],
+  "scope": "Local source-built kernel objects. Matching CRCs do not prove runtime behavior.",
+  "source_manifest_sha256": "51f37d4d82a70f5f4cf81ca9e6fb7b536584f50573e1901e1668beb66e0b5fd6",
+  "stock_sha256": "de56bb5b8b1cca09f07a0d45fc44b03d7d39498fc50d9e3bd2d72f813ce6ca67",
+  "symbols": {
+    "__bitmap_clear": {
+      "compiled_crc": "0x73417577",
+      "kind": "source_built_kernel",
+      "source": "lib/bitmap.c"
+    },
+    "__bitmap_set": {
+      "compiled_crc": "0x73417577",
+      "kind": "source_built_kernel",
+      "source": "lib/bitmap.c"
+    },
+    "__devm_reset_control_get": {
+      "compiled_crc": "0x626736d3",
+      "kind": "source_built_kernel",
+      "source": "drivers/reset/core.c"
+    },
+    "__irq_resolve_mapping": {
+      "compiled_crc": "0xae3967d3",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "__memset_io": {
+      "compiled_crc": "0x35a367f6",
+      "kind": "source_built_kernel",
+      "source": "arch/arm64/kernel/io.c"
+    },
+    "__pci_register_driver": {
+      "compiled_crc": "0xeedfd0ae",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci-driver.c"
+    },
+    "__register_rpmsg_driver": {
+      "compiled_crc": "0x0219a521",
+      "kind": "source_built_kernel",
+      "source": "drivers/rpmsg/rpmsg_core.c"
+    },
+    "_find_next_bit": {
+      "compiled_crc": "0x1400a461",
+      "kind": "source_built_kernel",
+      "source": "lib/find_bit.c"
+    },
+    "arm64_use_ng_mappings": {
+      "compiled_crc": "0x3239fbdb",
+      "kind": "source_built_kernel",
+      "source": "arch/arm64/kernel/cpufeature.c"
+    },
+    "bitmap_find_next_zero_area_off": {
+      "compiled_crc": "0x237d86c3",
+      "kind": "source_built_kernel",
+      "source": "lib/bitmap.c"
+    },
+    "clk_get": {
+      "compiled_crc": "0x499cdebe",
+      "kind": "source_built_kernel",
+      "source": "drivers/clk/clkdev.c"
+    },
+    "crc8": {
+      "compiled_crc": "0x80ecca9f",
+      "kind": "source_built_kernel",
+      "source": "lib/crc8.c"
+    },
+    "crc8_populate_msb": {
+      "compiled_crc": "0xfa29f41b",
+      "kind": "source_built_kernel",
+      "source": "lib/crc8.c"
+    },
+    "dev_pm_domain_attach_by_name": {
+      "compiled_crc": "0x4e72943b",
+      "kind": "source_built_kernel",
+      "source": "drivers/base/power/common.c"
+    },
+    "dev_pm_domain_detach": {
+      "compiled_crc": "0x4f959a49",
+      "kind": "source_built_kernel",
+      "source": "drivers/base/power/common.c"
+    },
+    "devm_clk_bulk_get_all": {
+      "compiled_crc": "0x238f6ac5",
+      "kind": "source_built_kernel",
+      "source": "drivers/clk/clk-devres.c"
+    },
+    "devm_ioremap": {
+      "compiled_crc": "0x6d7dac4a",
+      "kind": "source_built_kernel",
+      "source": "lib/devres.c"
+    },
+    "devm_pci_alloc_host_bridge": {
+      "compiled_crc": "0x2b2f7eca",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/probe.c"
+    },
+    "devm_regulator_get": {
+      "compiled_crc": "0x98863b61",
+      "kind": "source_built_kernel",
+      "source": "drivers/regulator/devres.c"
+    },
+    "devm_regulator_get_optional": {
+      "compiled_crc": "0x98863b61",
+      "kind": "source_built_kernel",
+      "source": "drivers/regulator/devres.c"
+    },
+    "generic_handle_irq": {
+      "compiled_crc": "0x74d54026",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdesc.c"
+    },
+    "get_option": {
+      "compiled_crc": "0xc7869047",
+      "kind": "source_built_kernel",
+      "source": "lib/cmdline.c"
+    },
+    "get_random_bytes": {
+      "compiled_crc": "0xb594fc29",
+      "kind": "source_built_kernel",
+      "source": "drivers/char/random.c"
+    },
+    "gpio_free": {
+      "compiled_crc": "0xebe5da4a",
+      "kind": "source_built_kernel",
+      "source": "drivers/gpio/gpiolib-legacy.c"
+    },
+    "gpio_request": {
+      "compiled_crc": "0x69656318",
+      "kind": "source_built_kernel",
+      "source": "drivers/gpio/gpiolib-legacy.c"
+    },
+    "handle_simple_irq": {
+      "compiled_crc": "0x539a6488",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/chip.c"
+    },
+    "icc_set_bw": {
+      "compiled_crc": "0x14a7a969",
+      "kind": "source_built_kernel",
+      "source": "drivers/interconnect/core.c"
+    },
+    "icc_set_tag": {
+      "compiled_crc": "0x768dcd48",
+      "kind": "source_built_kernel",
+      "source": "drivers/interconnect/core.c"
+    },
+    "ioremap_prot": {
+      "compiled_crc": "0xc948ac44",
+      "kind": "source_built_kernel",
+      "source": "arch/arm64/mm/ioremap.c"
+    },
+    "iounmap": {
+      "compiled_crc": "0xfbb66790",
+      "kind": "source_built_kernel",
+      "source": "mm/ioremap.c"
+    },
+    "irq_dispose_mapping": {
+      "compiled_crc": "0x3ef430b3",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_domain_free_irqs_parent": {
+      "compiled_crc": "0x0af6b063",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_domain_get_irq_data": {
+      "compiled_crc": "0x1b8ac2e8",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_domain_instantiate": {
+      "compiled_crc": "0x57b09dd6",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_domain_remove": {
+      "compiled_crc": "0x372b9af9",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_domain_set_info": {
+      "compiled_crc": "0x204312b5",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/irqdomain.c"
+    },
+    "irq_get_irq_data": {
+      "compiled_crc": "0xe95f7496",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/chip.c"
+    },
+    "irq_of_parse_and_map": {
+      "compiled_crc": "0xc38cd7f7",
+      "kind": "source_built_kernel",
+      "source": "drivers/of/irq.c"
+    },
+    "irq_set_chained_handler_and_data": {
+      "compiled_crc": "0x6288f73a",
+      "kind": "source_built_kernel",
+      "source": "kernel/irq/chip.c"
+    },
+    "of_address_to_resource": {
+      "compiled_crc": "0x192350c6",
+      "kind": "source_built_kernel",
+      "source": "drivers/of/address.c"
+    },
+    "of_get_named_gpio": {
+      "compiled_crc": "0x08f8b82c",
+      "kind": "source_built_kernel",
+      "source": "drivers/gpio/gpiolib-of.c"
+    },
+    "of_get_pci_domain_nr": {
+      "compiled_crc": "0xe600cb78",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/of.c"
+    },
+    "of_icc_get": {
+      "compiled_crc": "0x74b94212",
+      "kind": "source_built_kernel",
+      "source": "drivers/interconnect/core.c"
+    },
+    "of_irq_parse_one": {
+      "compiled_crc": "0xc78b1fdc",
+      "kind": "source_built_kernel",
+      "source": "drivers/of/irq.c"
+    },
+    "of_pci_parse_bus_range": {
+      "compiled_crc": "0x2acad272",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/of.c"
+    },
+    "param_array_ops": {
+      "compiled_crc": "0xfc32a8b7",
+      "kind": "source_built_kernel",
+      "source": "kernel/params.c"
+    },
+    "param_ops_int": {
+      "compiled_crc": "0xfc32a8b7",
+      "kind": "source_built_kernel",
+      "source": "kernel/params.c"
+    },
+    "pci_dev_get": {
+      "compiled_crc": "0xc7552e38",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci-driver.c"
+    },
+    "pci_dev_put": {
+      "compiled_crc": "0x21a3736a",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci-driver.c"
+    },
+    "pci_device_is_present": {
+      "compiled_crc": "0x51a10ece",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_ecam_create": {
+      "compiled_crc": "0xb04dfcbe",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/ecam.c"
+    },
+    "pci_ecam_map_bus": {
+      "compiled_crc": "0x83eb16ee",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/ecam.c"
+    },
+    "pci_enable_device": {
+      "compiled_crc": "0x5aa758e0",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_find_ext_capability": {
+      "compiled_crc": "0xe7785feb",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_generic_config_read": {
+      "compiled_crc": "0x5009484c",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pci_generic_config_write": {
+      "compiled_crc": "0x871c4f71",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pci_get_domain_bus_and_slot": {
+      "compiled_crc": "0x8c558ee3",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/search.c"
+    },
+    "pci_host_probe": {
+      "compiled_crc": "0xae3623a9",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/probe.c"
+    },
+    "pci_load_and_free_saved_state": {
+      "compiled_crc": "0xb6c9af13",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_load_saved_state": {
+      "compiled_crc": "0x6ecdb8cd",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_msi_create_irq_domain": {
+      "compiled_crc": "0xa8113bba",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/msi/irqdomain.c"
+    },
+    "pci_msi_mask_irq": {
+      "compiled_crc": "0xe88b2f84",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/msi/msi.c"
+    },
+    "pci_msi_unmask_irq": {
+      "compiled_crc": "0xe88b2f84",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/msi/msi.c"
+    },
+    "pci_read_config_dword": {
+      "compiled_crc": "0xa924cbd1",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pci_read_config_word": {
+      "compiled_crc": "0xe4a4f105",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pci_restore_state": {
+      "compiled_crc": "0xc87e854e",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_save_state": {
+      "compiled_crc": "0x5aa758e0",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_set_master": {
+      "compiled_crc": "0xc87e854e",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_set_power_state": {
+      "compiled_crc": "0x9a6ebbc8",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_store_saved_state": {
+      "compiled_crc": "0xc68baff3",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/pci.c"
+    },
+    "pci_walk_bus": {
+      "compiled_crc": "0x6ffa8baf",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/bus.c"
+    },
+    "pci_write_config_dword": {
+      "compiled_crc": "0xa7805ad5",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pcie_capability_clear_and_set_word_unlocked": {
+      "compiled_crc": "0x880f6a0f",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "pcie_capability_read_word": {
+      "compiled_crc": "0x93076e1b",
+      "kind": "source_built_kernel",
+      "source": "drivers/pci/access.c"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "compiled_crc": "0x52d99790",
+      "kind": "source_built_provider_object",
+      "source": "drivers/remoteproc/qcom_common.c"
+    },
+    "reset_control_assert": {
+      "compiled_crc": "0xe9d03f05",
+      "kind": "source_built_kernel",
+      "source": "drivers/reset/core.c"
+    },
+    "reset_control_deassert": {
+      "compiled_crc": "0xe9d03f05",
+      "kind": "source_built_kernel",
+      "source": "drivers/reset/core.c"
+    },
+    "rpmsg_trysend": {
+      "compiled_crc": "0x9023b26d",
+      "kind": "source_built_kernel",
+      "source": "drivers/rpmsg/rpmsg_core.c"
+    },
+    "sysfs_create_group": {
+      "compiled_crc": "0x3ee3b24e",
+      "kind": "source_built_kernel",
+      "source": "fs/sysfs/group.c"
+    },
+    "sysfs_emit": {
+      "compiled_crc": "0x69b7acda",
+      "kind": "source_built_kernel",
+      "source": "fs/sysfs/file.c"
+    },
+    "sysfs_emit_at": {
+      "compiled_crc": "0x4e5bf4c2",
+      "kind": "source_built_kernel",
+      "source": "fs/sysfs/file.c"
+    },
+    "sysfs_remove_group": {
+      "compiled_crc": "0xe6c16e7a",
+      "kind": "source_built_kernel",
+      "source": "fs/sysfs/group.c"
+    }
+  }
+}

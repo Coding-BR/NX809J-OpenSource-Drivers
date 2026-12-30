@@ -24,13 +24,18 @@ class PciMsmRuntimeEvidenceTests(unittest.TestCase):
         self.assertEqual(len(versions["imports"]["matching"]), 201)
         self.assertEqual(len(versions["exports"]["matching"]), 16)
         self.assertEqual(sum(summary["provider_counts"].values()), 201)
-        self.assertEqual(summary["provider_counts"]["source_built_kernel"], 107)
+        self.assertEqual(summary["provider_counts"]["source_built_kernel"], 188)
+        self.assertEqual(summary["provider_counts"]["source_built_provider_object"], 1)
         audit_path = ROOT / summary["source_crc_audit"]
         self.assertEqual(hashlib.sha256(audit_path.read_bytes()).hexdigest(),
                          summary["source_crc_audit_sha256"])
         audit = json.loads(audit_path.read_text())
-        self.assertEqual(audit["source_crc_matches"], 110)
-        self.assertEqual(len(audit["without_source_crc"]), 91)
+        self.assertEqual(audit["source_crc_matches"], 192)
+        self.assertEqual(len(audit["without_source_crc"]), 9)
+        kernel = json.loads((ROOT / "validation/pci-msm-kernel-source-abis.json").read_text())
+        self.assertEqual(len(kernel["objects"]), 39)
+        self.assertEqual(len(kernel["symbols"]), 82)
+        self.assertEqual(kernel["differences"], [])
         for path, digest in audit["report_sha256"].items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         for entry in audit["matched"].values():

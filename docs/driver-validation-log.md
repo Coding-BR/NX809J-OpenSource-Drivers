@@ -745,3 +745,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **PCIe MSM · runtime normalizado offline / normalized offline runtime.** [27 verificações passaram](pci-msm-drv-review.md), com 177/177 funções e duas compilações idênticas. CRCs de diagnóstico e provedores ainda exigem validação independente. Sem instalação. / Diagnostic CRCs and providers require independent verification. No installation.
 
 **Bluetooth codec e RMNET control · comparação adicional / additional comparison.** [btfmcodec](btfmcodec-reconstruction.md) e [rmnet_ctl](rmnet-ctl-reconstruction.md) passaram na comparação por ordem de símbolos e mapa de dados. CRCs de diagnóstico exigem validação independente. Sem acesso ao aparelho nesta rodada. / Both mapped comparisons passed. No device access.
+
+**PCIe MSM · auditoria de fontes ampliada / expanded source audit.** [192/201 CRCs](../validation/pci-msm-drv-source-crc-audit.json) coincidem com objetos compilados de fontes documentadas. Nove não têm correspondência de fonte nesta auditoria. O runtime normalizado permanece coincidente. Sem instalação. / Nine lack source CRC evidence in this audit. No installation.

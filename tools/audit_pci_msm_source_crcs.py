@@ -14,6 +14,7 @@ REPORTS = (
     "validation/smmu-generic-kernel-provider-abis.json",
     "validation/ipc-kernel-provider-abis.json",
     "validation/sm8850-vendor-provider-batch-abis.json",
+    "validation/pci-msm-kernel-source-abis.json",
 )
 
 
@@ -30,6 +31,8 @@ def audit(stock):
     kernel_paths = {}
     for entry in provenance["kernel_files"].values():
         kernel_paths.setdefault(entry["kernel_path"], []).append(entry)
+    pinned = {entry["kernel_path"]: entry for entry in json.loads(
+        (ROOT / "references/nx809j-pci-msm-kernel-probe/sources.json").read_text())}
     ipc_source = json.loads((ROOT / "references/nx809j-ipc-logging-abi/sources.json").read_text())[0]
     matched, reports = {}, {}
     for path in REPORTS:
@@ -39,12 +42,17 @@ def audit(stock):
             if name not in versions or entry.get("compiled_crc") != versions[name]:
                 continue
             source = entry["source"]
-            vendor = path == REPORTS[-1]
+            vendor = path == "validation/sm8850-vendor-provider-batch-abis.json"
             if vendor:
                 if source != "kernel/trace/ipc_logging.c":
                     raise ValueError("Untracked vendor source: " + source)
                 source_record = "references/nx809j-ipc-logging-abi/sources.json"
                 source_hash, source_url = ipc_source["sha256"], ipc_source["source_url"]
+            elif path == "validation/pci-msm-kernel-source-abis.json":
+                if source not in pinned:
+                    raise ValueError("Untracked PCIe kernel source: " + source)
+                source_record = "references/nx809j-pci-msm-kernel-probe/sources.json"
+                source_hash, source_url = pinned[source]["sha256"], pinned[source]["source_url"]
             else:
                 records = kernel_paths.get(source, [])
                 if len(records) != 1:
@@ -56,7 +64,8 @@ def audit(stock):
             matched[name] = {"crc": versions[name], "source": source, "report": path,
                              "source_record": source_record,
                              "source_sha256": source_hash, "upstream_url": source_url,
-                             "kind": "source_built_vendor" if vendor else "source_built_kernel"}
+                             "kind": "source_built_vendor" if vendor else
+                                     entry.get("kind", "source_built_kernel")}
     return {"stock_sha256": STOCK_SHA, "import_count": len(versions),
             "source_crc_matches": len(matched), "report_sha256": reports,
             "matched": matched, "without_source_crc": sorted(versions.keys() - matched.keys()),
