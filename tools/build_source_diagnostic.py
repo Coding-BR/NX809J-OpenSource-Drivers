@@ -41,6 +41,11 @@ def main():
         raise SystemExit("Invalid reference name")
     reference = ROOT / "references" / reference_name
     config = json.loads((reference / "diagnostic.json").read_text())
+    compiler = None
+    if config.get("required_clang_build"):
+        compiler = subprocess.check_output(["clang", "--version"], text=True).splitlines()[0]
+        if not re.search(r"\b" + re.escape(str(config["required_clang_build"])) + r"\b", compiler):
+            raise SystemExit("Required Clang build is unavailable: " + str(config["required_clang_build"]))
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     if sha(a.stock) != config["stock_sha256"]:
         raise SystemExit("Unexpected stock module")
@@ -82,7 +87,8 @@ def main():
                        "--module", name, "--reference", spec["reference"],
                        "--kernel-source", str(kernel), "--kernel-out", str(build),
                        "--stock", str(a.provider_directory.resolve() / (name + ".ko")),
-                       "--test-python", str(a.test_python), "--output", str(provider)]
+                       "--test-python", str(a.test_python), "--output", str(provider),
+                       "--provider-directory", str(a.provider_directory.resolve())]
             if spec.get("provider_stock"):
                 nested = spec["provider_stock"]
                 if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", nested):
@@ -315,6 +321,8 @@ def main():
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
+    if compiler:
+        report["compiler"] = compiler
     if not (provider_name or type_provider or source_providers or boot_providers):
         report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"]}
     if provider_name:
@@ -335,6 +343,21 @@ def main():
         with (out / "kcfi.json").open("w") as stream:
             subprocess.run(command, stdout=stream, check=True)
         report["kcfi"] = json.loads((out / "kcfi.json").read_text())
+    data_exports = config.get("data_exports", [])
+    if data_exports:
+        if not set(data_exports) <= set(stock_exports):
+            raise SystemExit("Unknown data export")
+        verified = [name for name, value in functions.items()
+                    if value["stock"] and value["candidate"]
+                    and value["direct_external_branches_match"]
+                    and value["stock"]["raw_sha256"] == value["candidate"]["raw_sha256"]]
+        command = [str(a.test_python), str(ROOT / "tools/check_module_data_exports.py"),
+                   "--stock", str(a.stock), "--candidate", str(candidate),
+                   "--object", *data_exports, "--verified-function", *verified,
+                   "--verified-import", *sorted(actual)]
+        with (out / "data-exports.json").open("w") as stream:
+            subprocess.run(command, stdout=stream, check=True)
+        report["verified_data_exports"] = json.loads((out / "data-exports.json").read_text())
     if config.get("verify_dependencies"):
         def depends(path):
             value = subprocess.check_output(["modinfo", "-F", "depends", str(path)], text=True).strip()
@@ -408,9 +431,11 @@ def main():
         if (omitted or config["extra_imports"] or provider_name or type_provider or boot_providers
                 or any(state != "offline_source_match" for state in provider_states.values())
                 or len(provider_states) != len(source_providers)
-                or matches != len(functions) or not functions or not runtime["object_normalized_match"]
+                or matches != len(functions) or (not functions and not data_exports)
+                or not runtime["object_normalized_match"]
                 or not exports_match or not report.get("dependencies_match")
-                or set(report.get("kcfi", {})) != set(stock_exports)
+                or set(report.get("kcfi", {})) & set(data_exports)
+                or (set(report.get("kcfi", {})) | set(data_exports)) != set(stock_exports)
                 or not all(v["match"] for v in report.get("kcfi", {}).values())):
             raise SystemExit("Strict source match requirements not met")
         report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)

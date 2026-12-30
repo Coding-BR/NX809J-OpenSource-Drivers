@@ -1,0 +1,33 @@
+{
+  "data_exports": [
+    "qmi_response_type_v01_ei"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-qmi-helpers/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qmi_encode_message",
+    "qmi_decode_message",
+    "qmi_add_lookup",
+    "qmi_add_server",
+    "qmi_txn_init",
+    "qmi_txn_wait",
+    "qmi_txn_cancel",
+    "qmi_handle_init",
+    "qmi_handle_release",
+    "qmi_send_request",
+    "qmi_send_response",
+    "qmi_send_indication"
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "05cfee16fadf0335645b5fc3346782f6c8924eeffb9350301aa45e4834946bff",
+  "symbol_map": "references/nx809j-qmi-helpers/symbol-map.json",
+  "verify_dependencies": true
+}

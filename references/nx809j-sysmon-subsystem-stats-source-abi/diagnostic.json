@@ -1,0 +1,30 @@
+{
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "sysmon_stats_query_ddr_residency",
+    "sysmon_stats_query_hmx_utlization",
+    "sysmon_stats_query_hvx_utlization",
+    "sysmon_stats_query_power_residency",
+    "sysmon_stats_query_q6_load",
+    "sysmon_stats_query_q6_votes",
+    "sysmon_stats_query_sleep"
+  ],
+  "macro_prefix": "../soc-repo",
+  "module_include_dirs": [
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "52967b553494539fb1948f341fb36ce0f6f810d5d6bf39e5afff35954d8714b2",
+  "verify_dependencies": true
+}

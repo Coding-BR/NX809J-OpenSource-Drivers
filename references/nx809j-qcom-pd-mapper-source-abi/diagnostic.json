@@ -1,0 +1,30 @@
+{
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "provider_symbols": {
+    "qmi_add_server": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_send_response": "qmi_helpers",
+    "servreg_get_domain_list_req_ei": "qcom_pdr_msg",
+    "servreg_get_domain_list_resp_ei": "qcom_pdr_msg",
+    "servreg_loc_pfr_req_ei": "qcom_pdr_msg",
+    "servreg_loc_pfr_resp_ei": "qcom_pdr_msg"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "qcom_pdr_msg",
+      "reference": "nx809j-qcom-pdr-msg-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "397cb92b0388853ed4d274117af5361968e6e79e7a3bfa6bf038bafbd34cc669",
+  "verify_dependencies": true
+}

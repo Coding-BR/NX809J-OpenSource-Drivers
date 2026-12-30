@@ -1,0 +1,34 @@
+{
+  "anonymous_rodata_map": "drivers/hwmon/anonymous-rodata.json",
+  "evidence": [
+    {
+      "path": "drivers/hwmon/symbol-map.json",
+      "sha256": "09f279d844f22c5b95f413a4ba1db9170b5db9b2ba07a417d86a9843d3808eaf"
+    },
+    {
+      "path": "drivers/hwmon/anonymous-rodata.json",
+      "sha256": "9fe9334831bcb337efcac21022228b05f1b38efe6fd6f3fed1fc9c236dea2f85"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "devm_hwmon_device_register_with_groups",
+    "devm_hwmon_device_register_with_info",
+    "devm_hwmon_device_unregister",
+    "devm_hwmon_sanitize_name",
+    "hwmon_device_register",
+    "hwmon_device_register_for_thermal",
+    "hwmon_device_register_with_groups",
+    "hwmon_device_register_with_info",
+    "hwmon_device_unregister",
+    "hwmon_notify_event",
+    "hwmon_sanitize_name"
+  ],
+  "macro_prefix": "../soc-repo/drivers/hwmon",
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "0dac679357e329af440bd2210bd82d17aa06e441b9a282f1c8d517ed56a9fd83",
+  "symbol_map": "drivers/hwmon/symbol-map.json",
+  "verify_dependencies": true
+}

@@ -1,0 +1,30 @@
+{
+  "config_defines": [
+    "CONFIG_RPMSG_QCOM_SMD=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_smd_register_edge",
+    "qcom_smd_unregister_edge"
+  ],
+  "kernel_include_dirs": [
+    "drivers/rpmsg"
+  ],
+  "macro_prefix": "../soc-repo/drivers/rpmsg",
+  "provider_symbols": {
+    "qcom_smem_get": "smem",
+    "qcom_smem_get_free_space": "smem",
+    "qcom_smem_is_available": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "23f976b469eb24847ca4bb7bdaedb006725025fbb5027f70b96d710299593afc",
+  "verify_dependencies": true
+}

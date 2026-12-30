@@ -1,0 +1,27 @@
+{
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "platform_mpam_get_root_group"
+  ],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "qcom_mpam_get_bw_limit": "mpam",
+    "qcom_mpam_get_bw_limit_rpmsg": "mpam",
+    "qcom_mpam_get_platform_bw_ctrl": "mpam",
+    "qcom_mpam_get_version": "mpam",
+    "qcom_mpam_set_bw_limit_rpmsg": "mpam",
+    "qcom_mpam_set_platform_bw_ctrl": "mpam",
+    "qcom_mpam_set_platform_bw_monitor": "mpam"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "mpam",
+      "reference": "nx809j-mpam-source-abi"
+    }
+  ],
+  "stock_sha256": "f38bc2cabb8c996bf9e467a71c9503d11c9aa53ba095c1a274ea630728fb1372",
+  "verify_dependencies": true
+}
