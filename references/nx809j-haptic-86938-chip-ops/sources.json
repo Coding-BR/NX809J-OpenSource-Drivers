@@ -1,0 +1,65 @@
+{
+  "additional_changes": [
+    "Use the AW_PWM_8K register mode in set_pwm",
+    "Remove extra boost-voltage log from the OnePlus base",
+    "Retain OnePlus framework and other chip implementations",
+    "Retain OnePlus ram_init"
+  ],
+  "awinic_manifest": "references/nx809j-haptic-86938-source-probe/sources.json",
+  "build_manifest": "references/nx809j-haptic-86938-oneplus-probe/sources.json",
+  "generated_files": {
+    "drivers/haptic_86938_review/aw8693xs.c": {
+      "license": "GPL-2.0",
+      "sha256": "496caf0230835c2121ff417531fb90595ff13551013be9204318c8a75876fb38"
+    },
+    "drivers/haptic_86938_review/nx809j_aw8693x_regs.h": {
+      "license": "GPL-2.0",
+      "sha256": "4c41ba9c5f8bf92edd6cb373837de7a6c9e88419d6c9af8c549015031c478f71"
+    }
+  },
+  "generator": "tools/probe_haptic_86938_oneplus.py --nx809j-chip-ops",
+  "operations_from_awinic": [
+    "set_pwm",
+    "set_wav_seq",
+    "set_wav_loop",
+    "set_rtp_data",
+    "play_go",
+    "get_glb_state",
+    "get_prctmode",
+    "get_first_wave_addr",
+    "get_osc_status",
+    "rtp_get_fifo_afs",
+    "rtp_get_fifo_aes",
+    "get_trim_lra",
+    "vbat_mode_config"
+  ],
+  "scope": "Partial source review. The full build also uses all inputs in the OnePlus manifest. No device validation.",
+  "selected_inputs": [
+    {
+      "license": "GPL-2.0",
+      "path": "aw_haptic/aw8693xs.c",
+      "revision": "4c03af1d6d462b9573a7a9f85b983c6bae49497a",
+      "role": "build_source",
+      "sha256": "8bccccce93b5989e986dee755abf66509c9f4b3cf490d4302c6a0431c31174f1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/oplus/kernel/vibrator/oplus_haptic/aw_haptic/aw8693xs.c"
+    },
+    {
+      "change": "CRLF to LF",
+      "license": "GPL-2.0",
+      "local_path": "references/nx809j-haptic-86938-source-probe/upstream/aw8693x.c",
+      "local_sha256": "0a8e50e0dc61aff579502182c12ead67edca84f928c2a7e9e3c1ca86ec3bd7ad",
+      "path": "upstream/aw8693x.c",
+      "source_sha256": "47de912c6003479ef111fab41f091ebde28f0f3418644dc0d85db1842a4dd7f6",
+      "url": "https://raw.githubusercontent.com/atomx-sm8350/android_driver_awinic_vibrator/1ed2f4e518aa38809c95918ab9223505177729ee/hv_haptics/aw8693x.c"
+    },
+    {
+      "change": "CRLF to LF",
+      "license": "GPL-2.0",
+      "local_path": "references/nx809j-haptic-86938-source-probe/upstream/haptic_hv_reg.h",
+      "local_sha256": "3f1bf5cbb059602629a1b807fdb1fd3081763be9f49aaf7bc931bea6599fdc45",
+      "path": "upstream/haptic_hv_reg.h",
+      "source_sha256": "1ca022aefeeb094d85f5891f7ea27d3fc25500c814063cc81c958e2f84b80c2e",
+      "url": "https://raw.githubusercontent.com/atomx-sm8350/android_driver_awinic_vibrator/1ed2f4e518aa38809c95918ab9223505177729ee/hv_haptics/haptic_hv_reg.h"
+    }
+  ]
+}

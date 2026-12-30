@@ -3,6 +3,7 @@
 """Compare three isolated haptic functions with mocked I2C writes."""
 import argparse
 import hashlib
+from functools import lru_cache
 import json
 from pathlib import Path
 import struct
@@ -15,7 +16,8 @@ CODE, STUB, DATA, STACK, STOP = 0x100000, 0x200000, 0x300000, 0x400000, 0x500000
 FUNCTIONS = ("aw8693x_auto_bst_enable", "aw8693x_vbat_mode_config", "aw8693x_set_ram_addr")
 
 
-def extract(path, name):
+@lru_cache(maxsize=512)
+def extract(path, name, allow_log=False):
     with path.open("rb") as f:
         elf = ELFFile(f)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian:
@@ -33,17 +35,36 @@ def extract(path, name):
                 pos = rel["r_offset"] - start
                 if not 0 <= pos < size:
                     continue
-                if rel["r_info_type"] != 283 or rel["r_addend"]:
+                symbol = table.get_symbol(rel["r_info_sym"])
+                kind = rel["r_info_type"]
+                if allow_log and kind in (275, 277) and isinstance(symbol["st_shndx"], int):
+                    if elf.get_section(symbol["st_shndx"]).name != ".rodata.str1.1":
+                        raise ValueError("Unexpected data reference in isolated function")
+                    # Log strings are not evaluated by the simulated printk.
+                    target_addr = DATA + 0x800
+                    word, = struct.unpack_from("<I", code, pos)
+                    if kind == 275:
+                        delta = (target_addr >> 12) - ((CODE + pos) >> 12)
+                        word = (word & ~0x60ffffe0) | ((delta & 3) << 29) | (((delta >> 2) & 0x7ffff) << 5)
+                    else:
+                        word = (word & ~0x003ffc00) | ((target_addr & 4095) << 10)
+                    struct.pack_into("<I", code, pos, word)
+                    continue
+                if kind != 283 or rel["r_addend"]:
                     raise ValueError("Unexpected relocation in isolated function")
-                target = table.get_symbol(rel["r_info_sym"]).name
-                if target not in ("i2c_w_bits", "i2c_w_bytes", "__stack_chk_fail"):
+                target = symbol.name
+                allowed = ("i2c_w_bits", "i2c_w_bytes", "i2c_r_bytes", "__stack_chk_fail")
+                if allow_log:
+                    allowed += ("_printk", "usleep_range_state")
+                if target not in allowed:
                     raise ValueError("Unexpected call: " + target)
                 calls.append((pos, target))
-        return code, calls
+        return bytes(code), tuple(calls)
 
 
 def run(path, name, value, auto_offset, ram_offset):
     code, calls = extract(path, name)
+    code = bytearray(code)
     uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     for address, size in ((CODE, 0x1000), (STUB, 0x1000), (DATA, 0x2000),
                           (STACK, 0x4000), (STOP, 0x1000)):

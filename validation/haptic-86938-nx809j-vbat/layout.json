@@ -1,0 +1,47 @@
+{
+  "candidate_fields": {
+    "auto_boost": {
+      "offset": 12,
+      "size": 1
+    },
+    "ram.base_addr": {
+      "offset": 1144,
+      "size": 4
+    }
+  },
+  "candidate_sha256": "007b76e16d7f54eba95d108a90fb4336b25cab633ab9d77b1cb5ed23195441ec",
+  "matches": [
+    {
+      "differences": [
+        {
+          "access_bytes": 1,
+          "candidate_field_hypotheses": [
+            "auto_boost"
+          ],
+          "candidate_offset": 12,
+          "instruction_offset": 16,
+          "stock_offset": 24
+        }
+      ],
+      "function": "aw8693x_auto_bst_enable",
+      "size": 52
+    },
+    {
+      "differences": [
+        {
+          "access_bytes": 2,
+          "candidate_field_hypotheses": [
+            "ram.base_addr"
+          ],
+          "candidate_offset": 1144,
+          "instruction_offset": 40,
+          "stock_offset": 1112
+        }
+      ],
+      "function": "aw8693x_set_ram_addr",
+      "size": 100
+    }
+  ],
+  "scope": "Only equal-size functions with identical instructions except x0-based unsigned memory offsets and matching external call counts. Field identities in stock are hypotheses. Register provenance and data relocations need further review.",
+  "stock_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e"
+}

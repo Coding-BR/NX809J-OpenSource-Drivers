@@ -73,3 +73,45 @@ python3 tools/test_haptic_86938_i2c_emulation.py \
 ~~~
 
 O simulador requer Unicorn e pyelftools. Gere `layout.json` com a auditoria anterior para o mesmo objeto candidato. / Generate the layout evidence for the same candidate object.
+
+
+## Operações AW8693X adaptadas · revisão offline
+
+A [etapa intermediária VBAT](../validation/haptic-86938-nx809j-vbat/report.json)
+corrigiu o endereço e a máscara do registrador de bateria. O objeto passou de
+15 para 16 corpos brutos coincidentes e os [15 casos I²C](../validation/haptic-86938-nx809j-vbat/i2c-emulation.json)
+passaram. A variante seguinte incorpora essa correção.
+
+A variante `--nx809j-chip-ops` adapta 13 operações da fonte Awinic fixada para a base OnePlus. O código revisado está em [aw8693xs.c](../drivers/haptic_86938_review/aw8693xs.c) e [registros](../drivers/haptic_86938_review/nx809j_aw8693x_regs.h). A [proveniência](../references/nx809j-haptic-86938-chip-ops/sources.json) identifica entradas, licenças e hashes. A compilação usa os demais arquivos do [manifesto OnePlus](../references/nx809j-haptic-86938-oneplus-probe/sources.json).
+
+A adaptação usa os registros AW8693X com nomes próprios, inclui o modo PWM de 8 kHz observado no original e remove um registro de log adicional da configuração de boost. O código de integração OnePlus e outras famílias de chips permanecem na base. O objeto ARM64 apresentou 17 corpos brutos coincidentes com chamadas externas correspondentes, entre 160 funções do original e 310 da candidata. Restam 19 nomes de importação exclusivos do original e 18 da candidata.
+
+A [simulação de operações](../validation/haptic-86938-nx809j-chip-ops/chip-ops-emulation.json) passou em 598/598 cenários de 14 funções isoladas. PWM e tensão de boost receberam todos os 256 valores de um byte. As demais funções receberam entradas selecionadas, com leituras I²C sintéticas e serviços de tempo simulados. A [simulação complementar](../validation/haptic-86938-nx809j-chip-ops/i2c-emulation.json) passou em 15/15 casos de boost automático, VBAT e endereço de RAM. O layout dos campos do original continua inferido. Os testes não cobrem erros de barramento, concorrência, inicialização completa ou hardware.
+
+[Relatório](../validation/haptic-86938-nx809j-chip-ops/report.json) · [Funções](../validation/haptic-86938-nx809j-chip-ops/functions.json) · [Layout](../validation/haptic-86938-nx809j-chip-ops/layout.json) · [Simulador](../tools/test_haptic_86938_chip_ops.py).
+
+A [tentativa estrita de montagem](../validation/haptic-86938-nx809j-chip-ops/modpost.json) falhou no modpost. O ambiente usado não contém o `Module.symvers` do kernel. Dos 84 símbolos indefinidos do objeto, 77 não constavam no arquivo de provedores fornecido. Esse número inclui símbolos comuns do kernel e não representa 77 dependências específicas do aparelho.
+
+O [mapa de importações](../validation/haptic-86938-nx809j-chip-ops/import-map.json) associa os 18 nomes exclusivos da candidata às referências diretas no ELF. Por exemplo, a integração de registro usa `common_haptic_data_alloc`, `register_common_haptic_device` e `rst_mutex` em `awinic_i2c_probe`. A análise não rastreia chamadas indiretas. Desligar globalmente a opção OnePlus [falhou na compilação](../validation/haptic-86938-nx809j-chip-ops/framework-neutral-attempt.json), com diferenças de tipos, nomes e funções.
+
+O módulo completo permanece sem validação de CRCs ou comportamento no aparelho. A próxima etapa é separar a integração específica do fornecedor, revisar ciclo de vida e funções Richtap, obter provedores verificáveis e comparar o módulo resultante. Nenhuma alteração foi feita no smartphone.
+
+### Reproduzir a variante
+
+Use o ambiente descrito na seção OnePlus e uma pasta de saída nova.
+
+~~~sh
+python3 tools/probe_haptic_86938_oneplus.py \
+  --kernel-source /path/kernel-source --kernel-out /path/prepared-kernel-out \
+  --stock /path/originals/haptic_86938.ko --test-python /path/venv/bin/python3 \
+  --source-cache /path/source-cache --download --nx809j-chip-ops \
+  --output /path/new-output
+/path/venv/bin/python3 tools/test_haptic_86938_chip_ops.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --output /path/chip-ops-emulation.json
+~~~
+
+## Selected AW8693X operations · offline review
+
+The chip-operations variant ports 13 operations from the pinned Awinic source into the OnePlus base. The ARM64 object has 17 matching raw bodies with matching external call targets. Fourteen isolated operations passed 598 simulated cases, including every byte value for PWM and boost voltage. The separate three-function simulation passed 15 cases. The original field layout remains inferred, and bus errors, concurrency, full initialization and hardware remain untested. The strict module build failed at modpost with the available symbol inputs. The kernel Module.symvers was absent. A direct relocation map identifies the candidate-only imports, and disabling the OnePlus option globally caused compilation errors. The complete module and its CRCs remain unverified. No device changes were made.

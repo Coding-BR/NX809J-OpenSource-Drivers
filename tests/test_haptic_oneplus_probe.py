@@ -68,6 +68,49 @@ class HapticOneplusProbeTests(unittest.TestCase):
         self.assertFalse(report["module_built"])
         self.assertFalse(report["device_test"])
 
+    def test_modpost_attempt_is_not_a_validated_module(self):
+        evidence = ROOT / "validation/haptic-86938-nx809j-chip-ops"
+        report = json.loads((evidence / "report.json").read_text())
+        attempt = json.loads((evidence / "modpost.json").read_text())
+        self.assertEqual(attempt["candidate_object_sha256_before"], report["candidate_object_sha256"])
+        self.assertEqual(attempt["candidate_object_sha256_after"], report["candidate_object_sha256"])
+        self.assertNotEqual(attempt["build_exit_code"], 0)
+        self.assertFalse(attempt["kernel_module_symvers_present"])
+        self.assertFalse(attempt["module_built"])
+        self.assertFalse(attempt["device_test"])
+
+    def test_chip_operations_evidence(self):
+        evidence = ROOT / "validation/haptic-86938-nx809j-chip-ops"
+        report = json.loads((evidence / "report.json").read_text())
+        functions = json.loads((evidence / "functions.json").read_text())
+        simulation = json.loads((evidence / "chip-ops-emulation.json").read_text())
+        shared = [v for v in functions.values() if v["stock"] and v["candidate"]]
+        self.assertEqual(report["variant"], "nx809j_chip_ops")
+        self.assertEqual(report["raw_matches"], sum(
+            v["direct_external_branches_match"] and
+            v["stock"]["raw_sha256"] == v["candidate"]["raw_sha256"] for v in shared))
+        self.assertEqual(simulation["candidate_sha256"], report["candidate_object_sha256"])
+        self.assertEqual(simulation["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(len(simulation["cases"]), 598)
+        self.assertTrue(all(c["match"] for c in simulation["cases"]))
+        for operation in ("set_pwm", "set_bst_vol"):
+            inputs = {c["input"] for c in simulation["cases"] if c["operation"] == operation}
+            self.assertEqual(inputs, set(range(256)))
+        self.assertFalse(report["module_built"])
+        self.assertFalse(report["device_test"])
+
+    def test_reviewed_source_hashes(self):
+        manifest = json.loads((ROOT / "references/nx809j-haptic-86938-chip-ops/sources.json").read_text())
+        for path, entry in manifest["generated_files"].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), entry["sha256"])
+
+    def test_function_span_rejects_ambiguous_definitions(self):
+        source = "static void example(void) { if (1) { run(); } }\n"
+        start, end = probe.function_span(source, "example")
+        self.assertEqual(source[start:end], source.rstrip())
+        with self.assertRaises(ValueError):
+            probe.function_span(source + source, "example")
+
 
 if __name__ == "__main__":
     unittest.main()

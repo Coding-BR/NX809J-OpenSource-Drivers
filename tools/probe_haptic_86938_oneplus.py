@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import re
 import subprocess
 import urllib.request
 
@@ -49,6 +50,160 @@ def prepare_sources(cache, target, download=False):
     return module
 
 
+
+def apply_nx809j_vbat(module):
+    """Port the VBAT register definitions from the pinned GPL Awinic source."""
+    reference = ROOT / "references/nx809j-haptic-86938-source-probe"
+    entries = json.loads((reference / "sources.json").read_text())
+    entry = next(e for e in entries if e["path"] == "upstream/haptic_hv_reg.h")
+    data = (reference / entry["path"]).read_bytes()
+    if sha(data) != entry["local_sha256"]:
+        raise ValueError("AW8693X register source hash mismatch")
+    names = ("AW8693X_REG_VBATCTRL", "AW8693X_BIT_VBATCTRL_VBAT_MODE_MASK",
+             "AW8693X_BIT_VBATCTRL_VBAT_MODE_HW", "AW8693X_BIT_VBATCTRL_VBAT_MODE_SW")
+    definitions = []
+    for name in names:
+        match = re.search(r"^#define\s+" + name + r"\s+(.+)$", data.decode(), re.M)
+        if not match:
+            raise ValueError("Missing register definition: " + name)
+        definitions.append("#define NX809J_" + name + " " + match.group(1))
+    (module / "nx809j_aw86938_vbat_regs.h").write_text(
+        "// SPDX-License-Identifier: GPL-2.0\n"
+        "/* From the pinned Awinic AW8693X register header. */\n" +
+        "\n".join(definitions) + "\n")
+    source = module / "aw8693xs.c"
+    text = source.read_text()
+    include = '#include "haptic_hv_reg.h"'
+    if text.count(include) != 1:
+        raise ValueError("Unexpected register include")
+    text = text.replace(include, include + '\n#include "nx809j_aw86938_vbat_regs.h"')
+    replacement = """static void aw8693x_vbat_mode_config(struct aw_haptic *aw_haptic, uint8_t flag)
+{
+    if (flag == AW_CONT_VBAT_HW_COMP_MODE)
+        i2c_w_bits(aw_haptic, NX809J_AW8693X_REG_VBATCTRL,
+                   NX809J_AW8693X_BIT_VBATCTRL_VBAT_MODE_MASK,
+                   NX809J_AW8693X_BIT_VBATCTRL_VBAT_MODE_HW);
+    else
+        i2c_w_bits(aw_haptic, NX809J_AW8693X_REG_VBATCTRL,
+                   NX809J_AW8693X_BIT_VBATCTRL_VBAT_MODE_MASK,
+                   NX809J_AW8693X_BIT_VBATCTRL_VBAT_MODE_SW);
+}"""
+    pattern = r"static void aw8693x_vbat_mode_config\(struct aw_haptic \*aw_haptic, uint8_t flag\)\n\{.*?\n\}"
+    text, count = re.subn(pattern, replacement, text, flags=re.S)
+    if count != 1:
+        raise ValueError("Unexpected VBAT function definition")
+    source.write_text(text)
+
+
+
+CHIP_OPERATIONS = (
+    "set_pwm", "set_wav_seq", "set_wav_loop", "set_rtp_data",
+    "play_go", "get_glb_state", "get_prctmode", "get_first_wave_addr",
+    "get_osc_status", "rtp_get_fifo_afs", "rtp_get_fifo_aes", "get_trim_lra",
+    "vbat_mode_config",
+)
+
+
+def function_span(text, name):
+    pattern = r"(?m)^static [^\n]+\b" + re.escape(name) + r"\([^;]*?\)\s*\{"
+    matches = list(re.finditer(pattern, text))
+    if len(matches) != 1:
+        raise ValueError("Expected one definition of " + name)
+    start, pos = matches[0].start(), matches[0].end()
+    depth = 1
+    while depth and pos < len(text):
+        depth += (text[pos] == "{") - (text[pos] == "}")
+        pos += 1
+    if depth:
+        raise ValueError("Unterminated function " + name)
+    return start, pos
+
+
+def apply_nx809j_chip_ops(module):
+    """Port selected chip operations from the pinned GPL Awinic source."""
+    reference = ROOT / "references/nx809j-haptic-86938-source-probe"
+    manifest = json.loads((reference / "sources.json").read_text())
+    def pinned(name):
+        entry = next(e for e in manifest if e["path"] == "upstream/" + name)
+        data = (reference / entry["path"]).read_bytes()
+        if sha(data) != entry["local_sha256"]:
+            raise ValueError("Pinned source hash mismatch: " + name)
+        return data.decode()
+
+    old, header = pinned("aw8693x.c"), pinned("haptic_hv_reg.h")
+    source = module / "aw8693xs.c"
+    text = source.read_text()
+    # The active Oplus branch already uses the stock clamp and register values.
+    # The stock function has no printk call, so remove the extra upstream log.
+    log = '\taw_dev_info("%s: bst_vol 0x%02X", __func__, bst_vol);\n'
+    if text.count(log) != 1:
+        raise ValueError("Unexpected boost-voltage logging statement")
+    text = text.replace(log, "")
+    bodies = []
+    for suffix in CHIP_OPERATIONS:
+        name = "aw8693x_" + suffix
+        start, end = function_span(old, name)
+        body = old[start:end]
+        for before, after in (
+            ("haptic_hv_i2c_write_bits", "i2c_w_bits"),
+            ("haptic_hv_i2c_writes", "i2c_w_bytes"),
+            ("haptic_hv_i2c_reads", "i2c_r_bytes"),
+            ("aw_info(", "aw_dev_info("), ("aw_err(", "aw_dev_err("),
+            ("aw_dbg(", "aw_dev_dbg("),
+        ):
+            body = body.replace(before, after)
+        if suffix == "set_pwm":
+            # The NX809J supports the fourth 8 kHz mode. The older Awinic
+            # implementation omits it, while the OnePlus source includes it.
+            marker = "\tdefault:"
+            if body.count(marker) != 1:
+                raise ValueError("Unexpected PWM switch")
+            body = body.replace(marker, """\tcase AW_PWM_8K:
+\t\thaptic_hv_i2c_write_bits(aw_haptic, AW8693X_REG_SYSCTRL4,
+\t\t\t\t AW8693X_BIT_SYSCTRL4_WAVDAT_MODE_MASK,
+\t\t\t\t AW8693X_BIT_SYSCTRL4_WAVDAT_8K);
+\t\tbreak;
+""" + marker)
+            body = body.replace("haptic_hv_i2c_write_bits", "i2c_w_bits")
+        body = re.sub(r"\b(AW8693X_|AW869X_)", r"NX809J_\1", body)
+        bodies.append(body)
+        start, end = function_span(text, name)
+        text = text[:start] + body + text[end:]
+    # Retain only the referenced definitions and their dependencies.
+    lines = header.splitlines(keepends=True)
+    definitions = {}
+    i = 0
+    while i < len(lines):
+        match = re.match(r"#define\s+((?:AW8693X_|AW869X_)\w+)", lines[i])
+        if match:
+            line = lines[i]
+            while line.rstrip().endswith("\\"):
+                i += 1
+                line += lines[i]
+            definitions[match.group(1)] = line
+        i += 1
+    needed = set(re.findall(r"NX809J_((?:AW8693X_|AW869X_)\w+)", "\n".join(bodies)))
+    pending = list(needed)
+    while pending:
+        name = pending.pop()
+        if name not in definitions:
+            raise ValueError("Missing register definition: " + name)
+        for dep in re.findall(r"\b((?:AW8693X_|AW869X_)\w+)", definitions[name]):
+            if dep not in needed:
+                needed.add(dep)
+                pending.append(dep)
+    selected = []
+    for name in sorted(needed):
+        selected.append(re.sub(r"\b(AW8693X_|AW869X_)", r"NX809J_\1", definitions[name]))
+    (module / "nx809j_aw8693x_regs.h").write_text(
+        "// SPDX-License-Identifier: GPL-2.0\n"
+        "/* Definitions from the pinned Awinic AW8693X header. */\n" + "".join(selected))
+    include = '#include "haptic_hv_reg.h"'
+    if text.count(include) != 1:
+        raise ValueError("Unexpected register include")
+    source.write_text(text.replace(include, include + '\n#include "nx809j_aw8693x_regs.h"'))
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -59,12 +214,19 @@ def main():
     for name in ("kernel-source", "kernel-out", "stock", "test-python", "source-cache", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--download", action="store_true", help="Fetch missing pinned source files")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--nx809j-vbat", action="store_true", help="Use pinned AW8693X VBAT register definitions")
+    variant.add_argument("--nx809j-chip-ops", action="store_true", help="Port selected pinned AW8693X operations")
     a = parser.parse_args()
     if sha(a.stock.read_bytes()) != STOCK_SHA:
         raise SystemExit("Unexpected stock module")
     out = a.output.resolve()
     out.mkdir()
     module = prepare_sources(a.source_cache.resolve(), out / "src", a.download)
+    if a.nx809j_vbat:
+        apply_nx809j_vbat(module)
+    if a.nx809j_chip_ops:
+        apply_nx809j_chip_ops(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -94,6 +256,12 @@ def main():
         "stock_only_import_names": sorted(old - new), "candidate_only_import_names": sorted(new - old),
         "scope": "Object probe includes other Awinic chips and Oplus integration. Chip-family symbols are renamed for comparison. No module CRC or runtime validation.",
     }
+    if a.nx809j_vbat:
+        report["variant"] = "nx809j_vbat"
+        report["scope"] += " VBAT uses the pinned AW8693X register definitions."
+    if a.nx809j_chip_ops:
+        report["variant"] = "nx809j_chip_ops"
+        report["scope"] += " Selected operations use the pinned AW8693X source."
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

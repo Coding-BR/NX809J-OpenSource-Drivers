@@ -739,3 +739,5 @@ A [rodada de comparação](strict-revalidation-2026-12-31.md) registra provedore
 O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.json) inclui ZTE, GPIO, QPaCE, ARM SMMU e Display Helper. Os resultados de compilação e as divergências foram preservados. [Fonte NX769J consultada](../references/nx809j-source-review-2026-12-30.json) para versão de hardware permanece sem integração. / The batch contains partial attempts and failed builds. The reviewed NX769J source was not adopted.
 
 **ARM SMMU · tentativa LineageOS.** A [comparação do objeto](arm-smmu-lineage-review.md) encontrou 135/189 funções brutas coincidentes. O modpost falhou por importações adicionais. A base OnePlus anterior permanece com 161/184. Sem instalação. / The LineageOS object remains partial and was not installed.
+
+**Haptic AW86938 · parcial offline / partial offline.** [Operações AW8693X adaptadas](haptic-86938-source-probe.md) produziram 17 corpos brutos coincidentes, 598/598 cenários simulados e 15/15 casos complementares. Módulo e CRCs pendentes. Sem instalação. / Module and CRCs remain pending. No installation.
