@@ -9,6 +9,10 @@ mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 cp -a "$ROOT/drivers/rmnet-ctl" "$OUT/module"
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" --exclude "$STOCK" \
+  --source-verified "$ROOT/validation/kernel-provider-batch-abis.json" \
+  --source-verified "$ROOT/validation/ipc-kernel-provider-abis.json" \
+  --source-verified "$ROOT/validation/sm8850-vendor-provider-batch-abis.json" \
+  --source-verified "$ROOT/validation/rmnet_ctl-kernel-abis.json" \
   --provider "ipam=$PROVIDER_DIR/ipam.ko" \
   --inferred ipc_log_context_create=qcom_ipc_logging --inferred ipc_log_context_destroy=qcom_ipc_logging \
   --inferred ipc_log_string=qcom_ipc_logging

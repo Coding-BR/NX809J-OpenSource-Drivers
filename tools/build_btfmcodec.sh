@@ -8,6 +8,10 @@ mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 cp -a "$ROOT/drivers/btfmcodec" "$OUT/module"
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" --exclude "$STOCK" \
+ --source-verified "$ROOT/validation/kernel-provider-batch-abis.json" \
+ --source-verified "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
+ --source-verified "$ROOT/validation/ipc-kernel-provider-abis.json" \
+ --source-verified "$ROOT/validation/btfmcodec-kernel-abis.json" \
  --provider "rproc_qcom_common=$PROVIDER_DIR/rproc_qcom_common.ko"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
  M="$OUT/module" KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/bt-kernel/btfmcodec -fdebug-prefix-map=$OUT/module=../vendor/qcom/opensource/bt-kernel/btfmcodec -I$OUT/module/include -DCONFIG_QCOM_RPROC_COMMON_MODULE=1" \

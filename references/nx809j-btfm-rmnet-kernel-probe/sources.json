@@ -1,0 +1,78 @@
+[
+  {
+    "kernel_path": "arch/arm64/lib/strncmp.S",
+    "license": "NOASSERTION",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "sha256": "153f869af6568c30738de35b41777ac3531a0e68489c218040d53e82f7f5f841",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/arch/arm64/lib/strncmp.S",
+    "symbols_requested": [
+      "strncmp"
+    ]
+  },
+  {
+    "kernel_path": "sound/core/pcm_misc.c",
+    "license": "NOASSERTION",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "sha256": "46a480663f70983a8af08c0554807749b2718590b7b08a19d4902a02bd44d89a",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/sound/core/pcm_misc.c",
+    "symbols_requested": [
+      "snd_pcm_format_width"
+    ]
+  },
+  {
+    "kernel_path": "sound/soc/soc-core.c",
+    "license": "GPL-2.0-or-later",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "sha256": "89b1281dbe224456c84c009cc7277c3725049a3d1e417da407788e454a32bc20",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/sound/soc/soc-core.c",
+    "symbols_requested": [
+      "snd_soc_add_component_controls",
+      "snd_soc_register_component",
+      "snd_soc_unregister_component"
+    ]
+  },
+  {
+    "included_sources": [
+      {
+        "kernel_path": "kernel/rcu/tree_plugin.h",
+        "license": "GPL-2.0-or-later",
+        "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+        "sha256": "67151e4174f89ed086000cae56535e01e246c9198a98407ec9d3ce982f6b9345",
+        "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/rcu/tree_plugin.h"
+      }
+    ],
+    "kernel_path": "kernel/rcu/tree.c",
+    "license": "GPL-2.0-or-later",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "sha256": "9286ae757ea9881f05ba3c99c24b9ae267b57ef8d844cfd67a62b676773b58d4",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/kernel/rcu/tree.c",
+    "symbols_requested": [
+      "__rcu_read_lock",
+      "__rcu_read_unlock",
+      "synchronize_rcu"
+    ]
+  },
+  {
+    "extra_cflags": [
+      "-DCONFIG_QCOM_RPROC_COMMON=1"
+    ],
+    "included_sources": [
+      {
+        "kernel_path": "include/linux/remoteproc/qcom_rproc.h",
+        "license": "NOASSERTION",
+        "revision": "v6.12",
+        "sha256": "87140d70087baf1e00db9ff691a107d60c222eabe19c541ac04f9c11dd9cf1ff",
+        "source_url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/include/linux/remoteproc/qcom_rproc.h"
+      }
+    ],
+    "kernel_path": "drivers/remoteproc/qcom_common.c",
+    "kind": "source_built_provider_object",
+    "license": "GPL-2.0-only",
+    "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+    "sha256": "476eca693cfa80cd1f5acd09e27db67dea001851f136911ff2fa0f9a406a09f9",
+    "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/remoteproc/qcom_common.c",
+    "symbols_requested": [
+      "qcom_register_ssr_notifier"
+    ]
+  }
+]

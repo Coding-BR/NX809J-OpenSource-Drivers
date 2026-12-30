@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "ipa_register_ipa_ready_cb": {
+      "probe_crc": "0xe9966102",
+      "probe_match": true,
+      "stock_import_crc": "0xe9966102",
+      "stock_provider_crc": "0xe9966102",
+      "stock_provider_match": true
+    },
+    "ipa_register_rmnet_ctl_cb": {
+      "probe_crc": "0xe8fbdb7e",
+      "probe_match": true,
+      "stock_import_crc": "0xe8fbdb7e",
+      "stock_provider_crc": "0xe8fbdb7e",
+      "stock_provider_match": true
+    },
+    "ipa_rmnet_ctl_xmit": {
+      "probe_crc": "0x51425f13",
+      "probe_match": false,
+      "stock_import_crc": "0xde742c08",
+      "stock_provider_crc": "0xde742c08",
+      "stock_provider_match": true
+    },
+    "ipa_unregister_rmnet_ctl_cb": {
+      "probe_crc": "0x7851be11",
+      "probe_match": true,
+      "stock_import_crc": "0x7851be11",
+      "stock_provider_crc": "0x7851be11",
+      "stock_provider_match": true
+    }
+  },
+  "consumer_sha256": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
+  "device_loaded": false,
+  "probe_source_sha256": "9171744ce102988e10ff3aa5122bd1c61f06b07e99fc9ce0b0aa495339157463",
+  "provider_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+  "scope": "Type-only stubs. A probe mismatch does not establish provider incompatibility.",
+  "source_manifest_sha256": "fbafcd6fa5ce87bf4c102be756aaf67b4c1100e1e4af5910c5f403e550d2e432"
+}

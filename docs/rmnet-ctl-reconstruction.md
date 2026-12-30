@@ -62,3 +62,33 @@ Independent provider validation remains pending. No device access occurred in
 this round.
 
 [Duas compilações idênticas / Two identical builds](../validation/rmnet-ctl-mapped-reproducibility.json) usaram mapeamento de caminhos de depuração. / Debug paths were mapped for both builds.
+
+## Auditoria adicional de fontes / Additional source audit
+
+A [auditoria](../validation/rmnet_ctl-source-crc-audit.json) encontrou 23/27
+CRCs em objetos de fontes compiladas. Três CRCs adicionais coincidiram em uma
+[sondagem de tipos IPA](../validation/rmnet-ipa-type-probe.json). O CRC de
+`ipa_rmnet_ctl_xmit` na sondagem foi `0x51425f13` e o original foi
+`0xde742c08`. O export do módulo original `ipam` coincide com o consumidor.
+A causa da diferença na sondagem permanece sem confirmação. A sondagem contém
+funções vazias e nunca deve ser carregada. As [fontes IPA](../references/nx809j-rmnet-ipa-abi/sources.json)
+foram conferidas por hash. A compilação da candidata reproduziu
+`7cf278fc3726f62bbed1023a2774e946134046736a093a5c35d3797696c5b2be`.
+Nenhum acesso ao aparelho ocorreu nesta rodada.
+
+The [audit](../validation/rmnet_ctl-source-crc-audit.json) found 23 source-object
+CRC matches and three additional type-probe matches. The `ipa_rmnet_ctl_xmit`
+probe produced `0x51425f13` versus stock `0xde742c08`. The stock `ipam`
+export matches the consumer. The cause of the probe difference remains
+unconfirmed. The probe contains stubs and must never be loaded. The candidate
+build reproduced the recorded hash. No device access occurred in this round.
+
+## Reproduzir a auditoria / Reproduce the audit
+
+Use [build_btfm_rmnet_kernel_crcs.sh](../tools/build_btfm_rmnet_kernel_crcs.sh)
+com `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK_DIR` e `OUT` definidos.
+Para a [sondagem IPA](../tools/build_rmnet_ipa_abi_probe.sh), defina também
+`SYMVERS` e `VENDOR_SOURCE` e escolha uma saída nova. Execute
+`python3 tools/audit_btfm_rmnet_source_crcs.py --stock-dir /path/stock --output-dir /path/output`
+para reunir as evidências. / The scripts build and compare locally. They do
+not load modules.

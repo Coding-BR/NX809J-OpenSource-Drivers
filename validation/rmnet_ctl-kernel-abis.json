@@ -1,0 +1,64 @@
+{
+  "differences": [],
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "objects": [
+    {
+      "extra_cflags": [],
+      "generated_exports": 0,
+      "object_sha256": "0c03d49e4f1ef397f88c3a0544ffa5ef0c4103c27531b28640ff542ae6fb8b39",
+      "source": "arch/arm64/lib/strncmp.S",
+      "source_sha256": "153f869af6568c30738de35b41777ac3531a0e68489c218040d53e82f7f5f841",
+      "type_object_sha256": "8fc060fd658870b01723dc154a0a5f3f3098749e4d482423305e5ca18912b86a"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 0,
+      "object_sha256": "d72935f6344ebcfe5b907e60eb00e5f9451e92207af79ab9b22cd95d3142d3e4",
+      "source": "sound/core/pcm_misc.c",
+      "source_sha256": "46a480663f70983a8af08c0554807749b2718590b7b08a19d4902a02bd44d89a"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 0,
+      "object_sha256": "26407d4dacc377c855acb20cc2ffdd6adfe5fbc72482a5def0d65538b022a3ed",
+      "source": "sound/soc/soc-core.c",
+      "source_sha256": "89b1281dbe224456c84c009cc7277c3725049a3d1e417da407788e454a32bc20"
+    },
+    {
+      "extra_cflags": [],
+      "generated_exports": 3,
+      "object_sha256": "3b476f81dfe4f5c2b8087853c8fdaf42d5a04c82eecacf126a651e4ec7f37f61",
+      "source": "kernel/rcu/tree.c",
+      "source_sha256": "9286ae757ea9881f05ba3c99c24b9ae267b57ef8d844cfd67a62b676773b58d4"
+    },
+    {
+      "extra_cflags": [
+        "-DCONFIG_QCOM_RPROC_COMMON=1"
+      ],
+      "generated_exports": 0,
+      "object_sha256": "95afa9473df2839ca9a9ef9b78cead611cddcaa97e24d7836e27589f6b6b1257",
+      "source": "drivers/remoteproc/qcom_common.c",
+      "source_sha256": "476eca693cfa80cd1f5acd09e27db67dea001851f136911ff2fa0f9a406a09f9"
+    }
+  ],
+  "scope": "Local source-built kernel objects. Matching CRCs do not prove runtime behavior.",
+  "source_manifest_sha256": "b7cef957e7022637caa96116070cb74f92cb1627ad619244a4b7fd0c863a62eb",
+  "stock_sha256": "a8a9abf6dfea23aa5c94705ea9e8cb14aef1a1e3b9c915f99fc4ba0e7632167c",
+  "symbols": {
+    "__rcu_read_lock": {
+      "compiled_crc": "0xd272d446",
+      "kind": "source_built_kernel",
+      "source": "kernel/rcu/tree.c"
+    },
+    "__rcu_read_unlock": {
+      "compiled_crc": "0xd272d446",
+      "kind": "source_built_kernel",
+      "source": "kernel/rcu/tree.c"
+    },
+    "synchronize_rcu": {
+      "compiled_crc": "0xd272d446",
+      "kind": "source_built_kernel",
+      "source": "kernel/rcu/tree.c"
+    }
+  }
+}

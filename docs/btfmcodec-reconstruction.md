@@ -50,3 +50,18 @@ Independent provider validation remains pending. No device access occurred in
 this round.
 
 [Duas compilações idênticas / Two identical builds](../validation/btfmcodec-mapped-reproducibility.json) usaram mapeamento de caminhos de depuração. / Debug paths were mapped for both builds.
+
+## Auditoria adicional de fontes / Additional source audit
+
+A [auditoria](../validation/btfmcodec-source-crc-audit.json) encontrou 64/64
+CRCs de importação em objetos de fontes documentadas. A [sonda do kernel](../tools/build_btfm_rmnet_kernel_crcs.sh)
+compilou os objetos adicionais de áudio, string e remoteproc. O objeto remoteproc
+usa uma opção explícita de configuração. A nova compilação reproduziu o hash
+`048cf110aef0b93e9189341a790071e10a26e053a75024ba5355e56277a675fc`.
+O resultado é offline. A configuração e o comportamento físico não foram
+revalidados nesta rodada.
+
+The [audit](../validation/btfmcodec-source-crc-audit.json) found source-object
+CRC matches for all 64 imports. The remoteproc object uses an explicit
+configuration flag. The new build reproduced the same candidate hash. Device
+configuration and physical behavior were not revalidated in this round.
