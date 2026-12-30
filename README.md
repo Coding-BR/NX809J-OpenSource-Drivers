@@ -16,7 +16,9 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**Lote offline / Offline batch.** [66 candidatas com comparação normalizada e CRCs gerados de fonte](docs/source-abi-existing-candidate-batch.md). Sem instalação ou teste físico / No installation or physical test.
+[Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
+
+**Lote offline / Offline batch.** [73 candidatas com comparação normalizada e CRCs gerados de fonte](docs/source-abi-existing-candidate-batch.md). Sem instalação ou teste físico / No installation or physical test.
 
 **zte_reboot_ext · parcial / partial.** [32/32 CRCs coincidem com Q6V5 reconstruído](docs/zte-reboot-ext-q6-rebuilt.md). 4.453 cenários emulados passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
 

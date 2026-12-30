@@ -629,3 +629,7 @@ O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vín
 **soc_fan · revisão de regulador / regulator review.** A [candidata assinada](soc-fan-owned-trial.md) controla sua própria referência de alimentação. A emulação passou em 768 comparações delimitadas, 228 casos de ciclo de vida e 32 casos de referências. O gancho PWM anterior foi corrigido. O original permanece ativo no aparelho. Nenhuma partição foi gravada. / Physical cooling remains unverified.
 
 **soc_fan · reinstalado e ativo / reinstalled and live.** O [ensaio](soc-fan-owned-trial.md) confirmou boot, identidade e vínculo. Após uma restauração no primeiro ensaio, o usuário confirmou rotação no nível 2 na reinstalação. RPM e desempenho térmico permanecem sem medição. / Rotation was user-confirmed after reinstall.
+
+## 2026-12-30 · LLCC, PMU e componentes de sistema / LLCC, PMU and system components
+
+As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reguladores e EUD](source-abi-existing-candidate-batch.md) passaram nas comparações offline de funções, CRCs e runtime normalizado. [Fontes e hashes](offline-llcc-pmu-core-sources.md). Nenhum módulo foi assinado ou instalado nesta etapa. A operação física permanece sem teste. / The candidates passed offline function, CRC and normalized runtime comparisons. No module was signed or installed in this stage. Physical operation remains untested.

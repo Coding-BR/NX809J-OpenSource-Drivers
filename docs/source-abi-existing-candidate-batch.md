@@ -73,6 +73,16 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | llcc-qcom | 17/17 | 27 | 8 | [Relatório](../validation/llcc-qcom-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-llcc-qcom-source-abi/) · [Comparações](../validation/source-abi/llcc-qcom/) |
 | qcom-pmu-lib | 34/34 | 54 + 2 módulo/module | 9 | [Relatório](../validation/qcom-pmu-lib-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-pmu-lib-source-abi/) · [Comparações](../validation/source-abi/qcom-pmu-lib/) |
 
+| hung-task-enh | 6/6 | 22 | 0 | [Relatório](../validation/hung-task-enh-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-hung-task-enh-source-abi/) · [Comparações](../validation/source-abi/hung-task-enh/) |
+| usb-f-cdev | 45/45 | 75 | 0 | [Relatório](../validation/usb-f-cdev-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-usb-f-cdev-source-abi/) · [Comparações](../validation/source-abi/usb-f-cdev/) |
+
+| gh-ctrl | 18/18 | 18 | 1 | [Relatório](../validation/gh-ctrl-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-gh-ctrl-source-abi/) · [Comparações](../validation/source-abi/gh-ctrl/) |
+| mem-hooks | 28/28 | 32 | 0 | [Relatório](../validation/mem-hooks-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-mem-hooks-source-abi/) · [Comparações](../validation/source-abi/mem-hooks/) |
+| debug-regulator | 31/31 | 56 | 4 | [Relatório](../validation/debug-regulator-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-debug-regulator-source-abi/) · [Comparações](../validation/source-abi/debug-regulator/) |
+| proxy-consumer | 10/10 | 24 | 5 | [Relatório](../validation/proxy-consumer-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-proxy-consumer-source-abi/) · [Comparações](../validation/source-abi/proxy-consumer/) |
+
+| eud | 27/27 | 58 + 2 módulo/module | 0 | [Relatório](../validation/eud-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-eud-source-abi/) · [Comparações](../validation/source-abi/eud/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
