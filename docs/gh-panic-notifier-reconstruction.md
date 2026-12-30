@@ -33,3 +33,9 @@ Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelfto
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-gh-panic-notifier-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Revisão estrita offline / Strict offline review
+
+Coincidiram 15/15 funções, 44 CRCs do kernel, 14 CRCs de módulos e 2 exportações. Dependências e seções normalizadas também coincidiram. Sem assinatura ou instalação nesta revisão. / No signing or installation in this revision.
+
+[Relatório](../validation/gh-panic-notifier-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-gh-panic-notifier-source-abi/evidence.json) · [Comparações](../validation/strict-provider-upgrades/gh-panic-notifier/)

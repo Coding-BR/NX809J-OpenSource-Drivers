@@ -1,0 +1,72 @@
+{
+  "config_defines": [
+    "CONFIG_GH_PANIC_NOTIFIER=1",
+    "CONFIG_QCOM_MINIDUMP=1",
+    "CONFIG_QCOM_VA_MINIDUMP=1",
+    "CONFIG_QTVM_WITH_AVF=1",
+    "CONFIG_GH_RM_DRV=1",
+    "CONFIG_GH_DBL=1",
+    "CONFIG_GH_ARM64_DRV=1",
+    "CONFIG_QCOM_VM_ALIVE_LOG_DUMPER=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "gh_dbl_read_and_clean": "gh_dbl",
+    "gh_dbl_rx_register": "gh_dbl",
+    "gh_dbl_rx_unregister": "gh_dbl",
+    "gh_dbl_send": "gh_dbl",
+    "gh_dbl_tx_register": "gh_dbl",
+    "gh_dbl_tx_unregister": "gh_dbl",
+    "gh_get_virt_time_offset": "gh_ctrl",
+    "gh_panic_notifier_register": "gh_panic_notifier",
+    "gh_panic_notifier_unregister": "gh_panic_notifier",
+    "ghd_rm_get_vmid": "gh_rm_drv",
+    "ghd_rm_mem_reclaim": "gh_rm_drv",
+    "ghd_rm_mem_share": "gh_rm_drv",
+    "msm_minidump_add_region": "minidump",
+    "msm_minidump_remove_region": "minidump",
+    "qcom_scm_assign_mem": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_ctrl",
+      "reference": "nx809j-gh-ctrl-source-abi"
+    },
+    {
+      "module": "gh_dbl",
+      "reference": "nx809j-gh-dbl-source-abi"
+    },
+    {
+      "module": "gh_panic_notifier",
+      "reference": "nx809j-gh-panic-notifier-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "4e1ad060b43eaa9a2b2778be143e3b877ee850372eeab79cec0c1d5e99331f0e",
+  "verify_dependencies": true
+}

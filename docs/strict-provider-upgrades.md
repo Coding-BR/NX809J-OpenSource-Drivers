@@ -44,3 +44,9 @@ All seven candidates matched the checked offline criteria. Physical operation re
 CoreSight dummy remains partial. The local cleanup adds an import absent from stock, and modpost failed. Ownership needs review before changing cleanup.
 
 **qti_ptd_share.** 8/8 funções, 10 CRCs do kernel e 14 CRCs de módulos coincidem, com dependências e seções normalizadas. Sem instalação. / No installation. [Relatório](../validation/qti-ptd-share-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qti-ptd-share-source-abi/evidence.json).
+
+**gh_panic_notifier.** 15/15 funções, 44 CRCs do kernel, 14 CRCs de módulos e 2 exportações. Sem instalação. / No installation. [Relatório](../validation/gh-panic-notifier-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-gh-panic-notifier-source-abi/evidence.json).
+
+**dmesg_dumper.** 18/18 funções, 48 CRCs do kernel, 15 CRCs de módulos e 0 exportações. Sem instalação. / No installation. [Relatório](../validation/dmesg-dumper-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-dmesg-dumper-source-abi/evidence.json).
+
+**BAM DMA permanece parcial.** [Tentativa](../validation/bam-dma-strict-attempt.json) compilou com CRCs de importação iguais, mas só 15/33 funções brutas coincidiram. A adaptação de gerenciamento de energia foi preservada. / The runtime power adaptation remains in place.

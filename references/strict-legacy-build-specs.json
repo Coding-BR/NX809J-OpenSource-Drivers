@@ -1,4 +1,15 @@
 {
+  "bam_dma": {
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "drivers/bam_dma",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/dma/qcom",
+    "source_manifest": "references/nx809j-bam-dma/sources.json"
+  },
   "bcl_pmic5": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
@@ -31,6 +42,40 @@
     ],
     "macro_prefix": "../soc-repo/drivers/clk/qcom",
     "source_manifest": "references/nx809j-debugcc-alor/sources.json"
+  },
+  "dmesg_dumper": {
+    "defines": [
+      "CONFIG_GH_PANIC_NOTIFIER=1",
+      "CONFIG_QCOM_MINIDUMP=1",
+      "CONFIG_QCOM_VA_MINIDUMP=1",
+      "CONFIG_QTVM_WITH_AVF=1",
+      "CONFIG_GH_RM_DRV=1",
+      "CONFIG_GH_DBL=1",
+      "CONFIG_GH_ARM64_DRV=1",
+      "CONFIG_QCOM_VM_ALIVE_LOG_DUMPER=1"
+    ],
+    "directory": "drivers/dmesg_dumper",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "source_manifest": "references/nx809j-dmesg-dumper/sources.json"
+  },
+  "gh_panic_notifier": {
+    "defines": [
+      "CONFIG_GH_PANIC_NOTIFIER=1",
+      "CONFIG_QTVM_WITH_AVF=1",
+      "CONFIG_GH_RM_DRV=1",
+      "CONFIG_GH_VCPU_MGR=1",
+      "CONFIG_GH_DBL=1",
+      "CONFIG_GH_ARM64_DRV=1"
+    ],
+    "directory": "drivers/gh_panic_notifier",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+    "source_manifest": "references/nx809j-gh-panic-notifier/sources.json"
   },
   "gh_tlmm_vm_mem_access": {
     "defines": [

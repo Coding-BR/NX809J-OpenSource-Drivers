@@ -1,0 +1,64 @@
+{
+  "config_defines": [
+    "CONFIG_GH_PANIC_NOTIFIER=1",
+    "CONFIG_QTVM_WITH_AVF=1",
+    "CONFIG_GH_RM_DRV=1",
+    "CONFIG_GH_VCPU_MGR=1",
+    "CONFIG_GH_DBL=1",
+    "CONFIG_GH_ARM64_DRV=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "gh_panic_notifier_register",
+    "gh_panic_notifier_unregister"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "gh_dbl_read_and_clean": "gh_dbl",
+    "gh_dbl_rx_register": "gh_dbl",
+    "gh_dbl_rx_unregister": "gh_dbl",
+    "gh_dbl_send": "gh_dbl",
+    "gh_dbl_tx_register": "gh_dbl",
+    "gh_dbl_tx_unregister": "gh_dbl",
+    "gh_poll_vcpu_run": "gh_vcpu_mgr",
+    "gh_rm_get_vm_name": "gh_rm_drv",
+    "gh_rm_register_notifier": "gh_rm_drv",
+    "gh_rm_unregister_notifier": "gh_rm_drv",
+    "ghd_rm_get_vmid": "gh_rm_drv",
+    "ghd_rm_mem_reclaim": "gh_rm_drv",
+    "ghd_rm_mem_share": "gh_rm_drv",
+    "qcom_scm_assign_mem": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_dbl",
+      "reference": "nx809j-gh-dbl-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "gh_vcpu_mgr",
+      "reference": "nx809j-gh-vcpu-mgr-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "50f60af0da3545342aa16a3034f42be487a77a6fee60b19c68cc4907d0804667",
+  "verify_dependencies": true
+}

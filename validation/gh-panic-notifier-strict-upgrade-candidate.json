@@ -1,0 +1,126 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "a809e8fac22587012860c3434c67dd5ef369bbc6be3bd5952b8b48e25175b9dd",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 15,
+  "generated_exports": {
+    "gh_panic_notifier_register": "0x0a227d4d",
+    "gh_panic_notifier_unregister": "0x0a227d4d"
+  },
+  "kcfi": {
+    "gh_panic_notifier_register": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    },
+    "gh_panic_notifier_unregister": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    }
+  },
+  "kernel_source_imports": 44,
+  "matching_export_count": 2,
+  "matching_raw_functions": 15,
+  "module_provider_states": {
+    "gh_dbl": "offline_source_match",
+    "gh_rm_drv": "offline_source_match",
+    "gh_vcpu_mgr": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 44,
+    "source_built_module_export": 14
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_dbl_read_and_clean": {
+      "crc": "0x5413fd80",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_rx_register": {
+      "crc": "0x3642c53b",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_rx_unregister": {
+      "crc": "0x63821090",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_send": {
+      "crc": "0x052b3656",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_tx_register": {
+      "crc": "0xe69d4fab",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_tx_unregister": {
+      "crc": "0x63821090",
+      "owner": "gh_dbl"
+    },
+    "gh_poll_vcpu_run": {
+      "crc": "0xcfe49a00",
+      "owner": "gh_vcpu_mgr"
+    },
+    "gh_rm_get_vm_name": {
+      "crc": "0xdabeed4a",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_register_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_unregister_notifier": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_get_vmid": {
+      "crc": "0x7d5243e3",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_reclaim": {
+      "crc": "0xf745ea32",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_share": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "qcom_scm_assign_mem": {
+      "crc": "0xad9b4ffa",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_dbl",
+      "reference": "nx809j-gh-dbl-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "gh_vcpu_mgr",
+      "reference": "nx809j-gh-vcpu-mgr-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_panic_notifier_register": "0x0a227d4d",
+    "gh_panic_notifier_unregister": "0x0a227d4d"
+  },
+  "stock_sha256": "50f60af0da3545342aa16a3034f42be487a77a6fee60b19c68cc4907d0804667",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

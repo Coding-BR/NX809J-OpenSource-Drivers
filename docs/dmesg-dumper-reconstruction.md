@@ -33,3 +33,9 @@ Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelfto
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-dmesg-dumper-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Revisão estrita offline / Strict offline review
+
+Coincidiram 18/18 funções, 48 CRCs do kernel, 15 CRCs de módulos e 0 exportações. Dependências e seções normalizadas também coincidiram. Sem assinatura ou instalação nesta revisão. / No signing or installation in this revision.
+
+[Relatório](../validation/dmesg-dumper-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-dmesg-dumper-source-abi/evidence.json) · [Comparações](../validation/strict-provider-upgrades/dmesg-dumper/)

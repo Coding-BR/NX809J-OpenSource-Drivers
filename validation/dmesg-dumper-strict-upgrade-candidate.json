@@ -1,0 +1,122 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "7831e339d72c18712316ee4f4b23c17d68caed30e7dec6ad39de95c908212819",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 18,
+  "generated_exports": {},
+  "kernel_source_imports": 48,
+  "matching_export_count": 0,
+  "matching_raw_functions": 18,
+  "module_provider_states": {
+    "gh_ctrl": "offline_source_match",
+    "gh_dbl": "offline_source_match",
+    "gh_panic_notifier": "offline_source_match",
+    "gh_rm_drv": "offline_source_match",
+    "minidump": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 48,
+    "source_built_module_export": 15
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_dbl_read_and_clean": {
+      "crc": "0x5413fd80",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_rx_register": {
+      "crc": "0x3642c53b",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_rx_unregister": {
+      "crc": "0x63821090",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_send": {
+      "crc": "0x052b3656",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_tx_register": {
+      "crc": "0xe69d4fab",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_tx_unregister": {
+      "crc": "0x63821090",
+      "owner": "gh_dbl"
+    },
+    "gh_get_virt_time_offset": {
+      "crc": "0xa129ac3d",
+      "owner": "gh_ctrl"
+    },
+    "gh_panic_notifier_register": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_panic_notifier"
+    },
+    "gh_panic_notifier_unregister": {
+      "crc": "0x0a227d4d",
+      "owner": "gh_panic_notifier"
+    },
+    "ghd_rm_get_vmid": {
+      "crc": "0x7d5243e3",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_reclaim": {
+      "crc": "0xf745ea32",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_share": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "msm_minidump_remove_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "qcom_scm_assign_mem": {
+      "crc": "0xad9b4ffa",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_ctrl",
+      "reference": "nx809j-gh-ctrl-source-abi"
+    },
+    {
+      "module": "gh_dbl",
+      "reference": "nx809j-gh-dbl-source-abi"
+    },
+    {
+      "module": "gh_panic_notifier",
+      "reference": "nx809j-gh-panic-notifier-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "4e1ad060b43eaa9a2b2778be143e3b877ee850372eeab79cec0c1d5e99331f0e",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

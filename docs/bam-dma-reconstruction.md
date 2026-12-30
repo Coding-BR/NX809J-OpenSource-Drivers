@@ -35,3 +35,9 @@ Requer Clang Android 19 r536225, arquivos de compilação ARM64, pyelftools, Uni
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-bam_dma-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Tentativa estrita adicional / Additional strict attempt
+
+A compilação passou e os CRCs de importação coincidiram. Apenas 15/33 funções coincidiram em bytes brutos e as seções normalizadas divergiram. A adaptação existente de gerenciamento de energia foi preservada. Sem instalação. / The build passed, with 15/33 raw function matches. Normalized sections differ. The existing runtime power adaptation remains. No installation.
+
+[Diagnóstico](../validation/bam-dma-strict-attempt.json) · [Comparações](../validation/bam-dma-strict-attempt/) · [Fontes](../references/nx809j-bam-dma-source-abi/evidence.json)
