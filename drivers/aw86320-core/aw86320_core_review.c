@@ -698,5 +698,5 @@ static void __exit aw_driver_exit(void)
 module_init(aw_driver_init);
 module_exit(aw_driver_exit);
 
-MODULE_LICENSE("GPL");
-MODULE_DESCRIPTION("Offline AW86320 I2C reconstruction review");
+MODULE_LICENSE("GPL v2");
+MODULE_DESCRIPTION("AW86320 haptic driver (Coding-BR reconstruction)");
