@@ -1,0 +1,114 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "aca8fb5cae154d77bd56159d9ac2ded55e6b0c9f0a50718b549671bf2dbde062",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 58,
+  "generated_exports": {},
+  "kernel_source_imports": 109,
+  "matching_export_count": 0,
+  "matching_import_crcs": 127,
+  "matching_normalized_internal_functions": 56,
+  "matching_raw_functions": 50,
+  "module_provider_states": {
+    "qpace_drv": "partial_diagnostic",
+    "zsmalloc": "offline_source_match"
+  },
+  "normalized_runtime_match": false,
+  "provider_counts": {
+    "source_built_kernel": 109,
+    "source_built_module_export": 18
+  },
+  "scope": "Partial offline ZRAM source port. QPaCE exports are source-built from a partial provider; zsmalloc is source-built. No device test.",
+  "signed": false,
+  "source_provider_imports": {
+    "get_qpace": {
+      "crc": "0xd272d446",
+      "owner": "qpace_drv"
+    },
+    "is_qpace_dev_available": {
+      "crc": "0x5e505530",
+      "owner": "qpace_drv"
+    },
+    "put_qpace": {
+      "crc": "0xd272d446",
+      "owner": "qpace_drv"
+    },
+    "qpace_consume_er": {
+      "crc": "0xcaeeea86",
+      "owner": "qpace_drv"
+    },
+    "qpace_queue_compress": {
+      "crc": "0xe1f95c76",
+      "owner": "qpace_drv"
+    },
+    "qpace_trigger_tr": {
+      "crc": "0x796b1a6a",
+      "owner": "qpace_drv"
+    },
+    "qpace_urgent_decompress": {
+      "crc": "0xb836272d",
+      "owner": "qpace_drv"
+    },
+    "qpace_wait_for_tr_consumption": {
+      "crc": "0x819414f1",
+      "owner": "qpace_drv"
+    },
+    "zs_compact": {
+      "crc": "0x1adb0f8b",
+      "owner": "zsmalloc"
+    },
+    "zs_create_pool": {
+      "crc": "0x47767183",
+      "owner": "zsmalloc"
+    },
+    "zs_destroy_pool": {
+      "crc": "0x9ec155af",
+      "owner": "zsmalloc"
+    },
+    "zs_free": {
+      "crc": "0x67f232bf",
+      "owner": "zsmalloc"
+    },
+    "zs_get_total_pages": {
+      "crc": "0x1adb0f8b",
+      "owner": "zsmalloc"
+    },
+    "zs_huge_class_size": {
+      "crc": "0xa8db768c",
+      "owner": "zsmalloc"
+    },
+    "zs_malloc": {
+      "crc": "0x36f39fe1",
+      "owner": "zsmalloc"
+    },
+    "zs_map_object": {
+      "crc": "0xe372115a",
+      "owner": "zsmalloc"
+    },
+    "zs_pool_stats": {
+      "crc": "0xcb0c1dfc",
+      "owner": "zsmalloc"
+    },
+    "zs_unmap_object": {
+      "crc": "0x67f232bf",
+      "owner": "zsmalloc"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qpace_drv",
+      "reference": "nx809j-qpace-drv-partial-provider"
+    },
+    {
+      "module": "zsmalloc",
+      "reference": "nx809j-zsmalloc-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "unused_validated_provider_exports": []
+}

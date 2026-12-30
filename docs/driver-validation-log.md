@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [ZRAM](zram-oneplus-source-probe.md) compilou com 127 CRCs coincidentes e 56/58 funções na comparação normalizada de chamadas. Runtime divergente, QPaCE parcial, sem instalação. / Built with 127 matching CRCs and 56/58 normalized call comparisons. Runtime differs, QPaCE partial, no installation.
+
 **31/12/2026 ·** [AW9620x](aw9620x-nx769j-source-review.md) compilou com 63 CRCs coincidentes e 10/80 funções coincidentes. Runtime divergente, sem instalação. / Compiled with 63 matching CRCs and 10/80 matching functions. Runtime differs, no installation.
 
 **30/12/2026 ·** [MSM GPI e UFS com provedores reconstruídos](strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.

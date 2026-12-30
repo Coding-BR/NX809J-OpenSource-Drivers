@@ -130,3 +130,8 @@ references/nx809j-aw9620x-source-abi/port.patch -whitespace
 
 # The port retains upstream formatting outside the API changes.
 variants/nx809j-aw9620x-port/** -whitespace
+
+# Preserve upstream formatting for the ZRAM source comparison.
+variants/oneplus-reference/zram-94d8/** -whitespace
+variants/nx809j-zram-port/zram_drv.c -whitespace
+references/nx809j-zram-source-probe/port.patch -whitespace

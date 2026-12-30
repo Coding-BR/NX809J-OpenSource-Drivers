@@ -1,0 +1,50 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_PAGE_COMPRESSION_ENGINE=1",
+    "CONFIG_ZRAM_WRITEBACK=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "drivers/block/zram",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "get_qpace": "qpace_drv",
+    "is_qpace_dev_available": "qpace_drv",
+    "put_qpace": "qpace_drv",
+    "qpace_consume_er": "qpace_drv",
+    "qpace_queue_compress": "qpace_drv",
+    "qpace_trigger_tr": "qpace_drv",
+    "qpace_urgent_decompress": "qpace_drv",
+    "qpace_wait_for_tr_consumption": "qpace_drv",
+    "zs_compact": "zsmalloc",
+    "zs_create_pool": "zsmalloc",
+    "zs_destroy_pool": "zsmalloc",
+    "zs_free": "zsmalloc",
+    "zs_get_total_pages": "zsmalloc",
+    "zs_huge_class_size": "zsmalloc",
+    "zs_malloc": "zsmalloc",
+    "zs_map_object": "zsmalloc",
+    "zs_pool_stats": "zsmalloc",
+    "zs_unmap_object": "zsmalloc"
+  },
+  "source_providers": [
+    {
+      "module": "qpace_drv",
+      "reference": "nx809j-qpace-drv-partial-provider"
+    },
+    {
+      "module": "zsmalloc",
+      "reference": "nx809j-zsmalloc-source-abi"
+    }
+  ],
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Partial offline ZRAM source port. QPaCE exports are source-built from a partial provider; zsmalloc is source-built. No device test.",
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "verify_dependencies": true
+}

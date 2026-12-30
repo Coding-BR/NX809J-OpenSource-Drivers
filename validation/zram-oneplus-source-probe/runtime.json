@@ -1,0 +1,1016 @@
+{
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "aca8fb5cae154d77bd56159d9ac2ded55e6b0c9f0a50718b549671bf2dbde062",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": false,
+    "objects": 6,
+    "zero_padding_bytes": [
+      4,
+      4
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "_zram_req_queue_overflow_list_insert._alloc_tag",
+        "stock": 1768,
+        "candidate": 1772
+      },
+      {
+        "symbol": "backing_dev_store._alloc_tag.72",
+        "stock": 520,
+        "candidate": 524
+      },
+      {
+        "symbol": "qpace_zram_submit_bio._alloc_tag",
+        "stock": 2036,
+        "candidate": 2040
+      },
+      {
+        "symbol": "writeback_store._alloc_tag",
+        "stock": 639,
+        "candidate": 643
+      },
+      {
+        "symbol": "zram_add._alloc_tag",
+        "stock": 2795,
+        "candidate": 2799
+      },
+      {
+        "symbol": "zram_bvec_read_partial._alloc_tag",
+        "stock": 1398,
+        "candidate": 1402
+      },
+      {
+        "symbol": "zram_bvec_write_partial._alloc_tag",
+        "stock": 2097,
+        "candidate": 2101
+      },
+      {
+        "symbol": "zram_init_compress_queue._alloc_tag",
+        "stock": 3010,
+        "candidate": 3014
+      },
+      {
+        "symbol": "zram_meta_alloc._alloc_tag",
+        "stock": 1223,
+        "candidate": 1227
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".bss": false,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 617,
+      "candidate_count": 620,
+      "stock_only": [
+        [
+          "backing_dev_store+138",
+          283,
+          "__kvmalloc_node_noprof+0"
+        ],
+        [
+          "backing_dev_store+150",
+          283,
+          "kvfree+0"
+        ],
+        [
+          "backing_dev_store+160",
+          283,
+          "filp_close+0"
+        ],
+        [
+          "backing_dev_store+168",
+          283,
+          "up_write+0"
+        ],
+        [
+          "backing_dev_store+170",
+          283,
+          "kfree+0"
+        ],
+        [
+          "backing_dev_store+178",
+          275,
+          "string:01367a72616d3a2043616e2774207365747570206261636b696e672064657669636520666f7220696e697469616c697a6564206465766963650a"
+        ],
+        [
+          "backing_dev_store+17c",
+          277,
+          "string:01367a72616d3a2043616e2774207365747570206261636b696e672064657669636520666f7220696e697469616c697a6564206465766963650a"
+        ],
+        [
+          "backing_dev_store+180",
+          283,
+          "_printk+0"
+        ],
+        [
+          "backing_dev_store+198",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "backing_dev_store+1a4",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "backing_dev_store+1cc",
+          275,
+          "backing_dev_store._alloc_tag+0"
+        ],
+        [
+          "backing_dev_store+1d0",
+          277,
+          "backing_dev_store._alloc_tag+0"
+        ],
+        [
+          "backing_dev_store+1e0",
+          275,
+          "kmalloc_caches+60"
+        ],
+        [
+          "backing_dev_store+1e4",
+          286,
+          "kmalloc_caches+60"
+        ],
+        [
+          "backing_dev_store+1f0",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "backing_dev_store+22c",
+          275,
+          "backing_dev_store._alloc_tag.72+0"
+        ],
+        [
+          "backing_dev_store+230",
+          277,
+          "backing_dev_store._alloc_tag.72+0"
+        ],
+        [
+          "backing_dev_store+248",
+          283,
+          "__kvmalloc_node_noprof+0"
+        ],
+        [
+          "backing_dev_store+264",
+          283,
+          "I_BDEV+0"
+        ],
+        [
+          "backing_dev_store+278",
+          283,
+          "up_write+0"
+        ],
+        [
+          "backing_dev_store+27c",
+          275,
+          "string:01367a72616d3a207365747570206261636b696e67206465766963652025730a"
+        ],
+        [
+          "backing_dev_store+280",
+          277,
+          "string:01367a72616d3a207365747570206261636b696e67206465766963652025730a"
+        ],
+        [
+          "backing_dev_store+288",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+100",
+          277,
+          "zram_devops+0"
+        ],
+        [
+          "zram_add+11c",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "zram_add+128",
+          283,
+          "set_capacity+0"
+        ],
+        [
+          "zram_add+130",
+          275,
+          "zram_disk_groups+0"
+        ],
+        [
+          "zram_add+134",
+          277,
+          "zram_disk_groups+0"
+        ],
+        [
+          "zram_add+13c",
+          283,
+          "device_add_disk+0"
+        ],
+        [
+          "zram_add+14c",
+          283,
+          "put_disk+0"
+        ],
+        [
+          "zram_add+154",
+          275,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+158",
+          277,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+15c",
+          283,
+          "idr_remove+0"
+        ],
+        [
+          "zram_add+168",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zram_add+170",
+          275,
+          "string:01337a72616d3a204572726f7220616c6c6f636174696e67206469736b2073747275637475726520666f72206465766963652025640a"
+        ],
+        [
+          "zram_add+174",
+          277,
+          "string:01337a72616d3a204572726f7220616c6c6f636174696e67206469736b2073747275637475726520666f72206465766963652025640a"
+        ],
+        [
+          "zram_add+17c",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+18c",
+          275,
+          "string:6c7a6f2d726c65"
+        ],
+        [
+          "zram_add+190",
+          277,
+          "string:6c7a6f2d726c65"
+        ],
+        [
+          "zram_add+19c",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zram_add+1a4",
+          275,
+          "string:01367a72616d3a204164646564206465766963653a2025730a"
+        ],
+        [
+          "zram_add+1a8",
+          277,
+          "string:01367a72616d3a204164646564206465766963653a2025730a"
+        ],
+        [
+          "zram_add+1b4",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+1bc",
+          275,
+          "kmalloc_caches+48"
+        ],
+        [
+          "zram_add+1c8",
+          286,
+          "kmalloc_caches+48"
+        ],
+        [
+          "zram_add+1cc",
+          275,
+          "zram_add._alloc_tag+0"
+        ],
+        [
+          "zram_add+1d0",
+          277,
+          "zram_add._alloc_tag+0"
+        ],
+        [
+          "zram_add+1e0",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "zram_add+224",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "zram_add+5c",
+          275,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+60",
+          277,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+74",
+          283,
+          "idr_alloc+0"
+        ],
+        [
+          "zram_add+80",
+          275,
+          "string:267a72616d2d3e696e69745f6c6f636b"
+        ],
+        [
+          "zram_add+84",
+          277,
+          "string:267a72616d2d3e696e69745f6c6f636b"
+        ],
+        [
+          "zram_add+88",
+          275,
+          "zram_add.__key+0"
+        ],
+        [
+          "zram_add+8c",
+          277,
+          "zram_add.__key+0"
+        ],
+        [
+          "zram_add+94",
+          283,
+          "__init_rwsem+0"
+        ],
+        [
+          "zram_add+98",
+          275,
+          "zram_add.__key.33+0"
+        ],
+        [
+          "zram_add+9c",
+          277,
+          "zram_add.__key.33+0"
+        ],
+        [
+          "zram_add+ac",
+          283,
+          "__blk_alloc_disk+0"
+        ],
+        [
+          "zram_add+bc",
+          275,
+          "zram_major+0"
+        ],
+        [
+          "zram_add+c4",
+          275,
+          "string:7a72616d2564"
+        ],
+        [
+          "zram_add+c8",
+          277,
+          "string:7a72616d2564"
+        ],
+        [
+          "zram_add+cc",
+          285,
+          "zram_major+0"
+        ],
+        [
+          "zram_add+fc",
+          275,
+          "zram_devops+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "backing_dev_store+150",
+          283,
+          "__kvmalloc_node_noprof+0"
+        ],
+        [
+          "backing_dev_store+160",
+          283,
+          "kvfree+0"
+        ],
+        [
+          "backing_dev_store+170",
+          283,
+          "filp_close+0"
+        ],
+        [
+          "backing_dev_store+178",
+          283,
+          "up_write+0"
+        ],
+        [
+          "backing_dev_store+180",
+          283,
+          "kfree+0"
+        ],
+        [
+          "backing_dev_store+188",
+          275,
+          "string:01367a72616d3a2043616e2774207365747570206261636b696e672064657669636520666f7220696e697469616c697a6564206465766963650a"
+        ],
+        [
+          "backing_dev_store+18c",
+          277,
+          "string:01367a72616d3a2043616e2774207365747570206261636b696e672064657669636520666f7220696e697469616c697a6564206465766963650a"
+        ],
+        [
+          "backing_dev_store+190",
+          283,
+          "_printk+0"
+        ],
+        [
+          "backing_dev_store+1a8",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "backing_dev_store+1d4",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "backing_dev_store+1dc",
+          275,
+          "backing_dev_store._alloc_tag+0"
+        ],
+        [
+          "backing_dev_store+1e0",
+          277,
+          "backing_dev_store._alloc_tag+0"
+        ],
+        [
+          "backing_dev_store+1f0",
+          275,
+          "kmalloc_caches+60"
+        ],
+        [
+          "backing_dev_store+1f4",
+          286,
+          "kmalloc_caches+60"
+        ],
+        [
+          "backing_dev_store+200",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "backing_dev_store+23c",
+          275,
+          "backing_dev_store._alloc_tag.72+0"
+        ],
+        [
+          "backing_dev_store+240",
+          277,
+          "backing_dev_store._alloc_tag.72+0"
+        ],
+        [
+          "backing_dev_store+258",
+          283,
+          "__kvmalloc_node_noprof+0"
+        ],
+        [
+          "backing_dev_store+274",
+          283,
+          "I_BDEV+0"
+        ],
+        [
+          "backing_dev_store+288",
+          283,
+          "up_write+0"
+        ],
+        [
+          "backing_dev_store+28c",
+          275,
+          "string:01367a72616d3a207365747570206261636b696e67206465766963652025730a"
+        ],
+        [
+          "backing_dev_store+290",
+          277,
+          "string:01367a72616d3a207365747570206261636b696e67206465766963652025730a"
+        ],
+        [
+          "backing_dev_store+298",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+124",
+          275,
+          "zram_devops+0"
+        ],
+        [
+          "zram_add+128",
+          277,
+          "zram_devops+0"
+        ],
+        [
+          "zram_add+144",
+          283,
+          "snprintf+0"
+        ],
+        [
+          "zram_add+150",
+          283,
+          "set_capacity+0"
+        ],
+        [
+          "zram_add+158",
+          275,
+          "zram_disk_groups+0"
+        ],
+        [
+          "zram_add+15c",
+          277,
+          "zram_disk_groups+0"
+        ],
+        [
+          "zram_add+164",
+          283,
+          "device_add_disk+0"
+        ],
+        [
+          "zram_add+174",
+          283,
+          "put_disk+0"
+        ],
+        [
+          "zram_add+17c",
+          275,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+180",
+          277,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+184",
+          283,
+          "idr_remove+0"
+        ],
+        [
+          "zram_add+190",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zram_add+198",
+          275,
+          "string:01337a72616d3a204572726f7220616c6c6f636174696e67206469736b2073747275637475726520666f72206465766963652025640a"
+        ],
+        [
+          "zram_add+19c",
+          277,
+          "string:01337a72616d3a204572726f7220616c6c6f636174696e67206469736b2073747275637475726520666f72206465766963652025640a"
+        ],
+        [
+          "zram_add+1a4",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+1b4",
+          275,
+          "string:6c7a6f2d726c65"
+        ],
+        [
+          "zram_add+1b8",
+          277,
+          "string:6c7a6f2d726c65"
+        ],
+        [
+          "zram_add+1c4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zram_add+1cc",
+          275,
+          "string:01367a72616d3a204164646564206465766963653a2025730a"
+        ],
+        [
+          "zram_add+1d0",
+          277,
+          "string:01367a72616d3a204164646564206465766963653a2025730a"
+        ],
+        [
+          "zram_add+1dc",
+          283,
+          "_printk+0"
+        ],
+        [
+          "zram_add+1e4",
+          275,
+          "kmalloc_caches+48"
+        ],
+        [
+          "zram_add+1f0",
+          286,
+          "kmalloc_caches+48"
+        ],
+        [
+          "zram_add+1f4",
+          275,
+          "zram_add._alloc_tag+0"
+        ],
+        [
+          "zram_add+1f8",
+          277,
+          "zram_add._alloc_tag+0"
+        ],
+        [
+          "zram_add+208",
+          283,
+          "__kmalloc_cache_noprof+0"
+        ],
+        [
+          "zram_add+24c",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "zram_add+5c",
+          275,
+          "zram_add.use_qpace+0"
+        ],
+        [
+          "zram_add+64",
+          278,
+          "zram_add.use_qpace+0"
+        ],
+        [
+          "zram_add+80",
+          278,
+          "zram_add.use_qpace+0"
+        ],
+        [
+          "zram_add+84",
+          275,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+88",
+          277,
+          "zram_index_idr+0"
+        ],
+        [
+          "zram_add+9c",
+          283,
+          "idr_alloc+0"
+        ],
+        [
+          "zram_add+a8",
+          275,
+          "string:267a72616d2d3e696e69745f6c6f636b"
+        ],
+        [
+          "zram_add+ac",
+          277,
+          "string:267a72616d2d3e696e69745f6c6f636b"
+        ],
+        [
+          "zram_add+b0",
+          275,
+          "zram_add.__key+0"
+        ],
+        [
+          "zram_add+b4",
+          277,
+          "zram_add.__key+0"
+        ],
+        [
+          "zram_add+bc",
+          283,
+          "__init_rwsem+0"
+        ],
+        [
+          "zram_add+c0",
+          275,
+          "zram_add.__key.33+0"
+        ],
+        [
+          "zram_add+c4",
+          277,
+          "zram_add.__key.33+0"
+        ],
+        [
+          "zram_add+d4",
+          283,
+          "__blk_alloc_disk+0"
+        ],
+        [
+          "zram_add+e4",
+          275,
+          "zram_major+0"
+        ],
+        [
+          "zram_add+ec",
+          275,
+          "string:7a72616d2564"
+        ],
+        [
+          "zram_add+f0",
+          277,
+          "string:7a72616d2564"
+        ],
+        [
+          "zram_add+f4",
+          285,
+          "zram_major+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 59,
+      "candidate_count": 59,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 82,
+      "candidate_count": 82,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 51,
+      "candidate_count": 51,
+      "stock_only": [
+        [
+          "__jump_table+54",
+          261,
+          "zram_add+1bc"
+        ],
+        [
+          "__jump_table+e4",
+          261,
+          "backing_dev_store+1cc"
+        ],
+        [
+          "__jump_table+f0",
+          261,
+          "backing_dev_store+124"
+        ],
+        [
+          "__jump_table+f4",
+          261,
+          "backing_dev_store+224"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+54",
+          261,
+          "zram_add+1e4"
+        ],
+        [
+          "__jump_table+e4",
+          261,
+          "backing_dev_store+1dc"
+        ],
+        [
+          "__jump_table+f0",
+          261,
+          "backing_dev_store+13c"
+        ],
+        [
+          "__jump_table+f4",
+          261,
+          "backing_dev_store+234"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": false,
+      "stock_count": 52,
+      "candidate_count": 52,
+      "stock_only": [
+        [
+          "_zram_req_queue_overflow_list_insert._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "backing_dev_store._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "backing_dev_store._alloc_tag.72+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "qpace_zram_submit_bio._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "writeback_store._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zcomp_create._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zcomp_init._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zcomp_strm_init._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zram_add._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_bvec_read_partial._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_bvec_write_partial._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_init_compress_queue._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_meta_alloc._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "_zram_req_queue_overflow_list_insert._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "backing_dev_store._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "backing_dev_store._alloc_tag.72+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "qpace_zram_submit_bio._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "writeback_store._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zcomp_create._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zcomp_init._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zcomp_strm_init._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a636f6d702e63"
+        ],
+        [
+          "zram_add._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_bvec_read_partial._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_bvec_write_partial._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_init_compress_queue._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ],
+        [
+          "zram_meta_alloc._alloc_tag+18",
+          257,
+          "string:647269766572732f626c6f636b2f7a72616d2f7a72616d5f6472762e63"
+        ]
+      ]
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 58,
+      "candidate_count": 58,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 98,
+      "candidate_count": 98,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

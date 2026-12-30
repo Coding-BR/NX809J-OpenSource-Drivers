@@ -1,0 +1,31 @@
+--- a/zram_drv.c
++++ b/zram_drv.c
+@@ -40,7 +40,7 @@
+ #include <linux/list.h>
+ 
+ #include "zram_drv.h"
+-#include "../../soc/qcom/qpace/qpace.h"
++#include "qpace.h"
+ 
+ static DEFINE_IDR(zram_index_idr);
+ /* idr index must be protected */
+@@ -500,7 +500,7 @@
+ 	if (sz > 0 && file_name[sz - 1] == '\n')
+ 		file_name[sz - 1] = 0x00;
+ 
+-	backing_dev = filp_open(file_name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
++	backing_dev = filp_open_block(file_name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
+ 	if (IS_ERR(backing_dev)) {
+ 		err = PTR_ERR(backing_dev);
+ 		backing_dev = NULL;
+@@ -516,6 +516,10 @@
+ 	}
+ 
+ 	nr_pages = i_size_read(inode) >> PAGE_SHIFT;
++	if (!nr_pages) {
++		err = -EINVAL;
++		goto out;
++	}
+ 	bitmap_sz = BITS_TO_LONGS(nr_pages) * sizeof(long);
+ 	bitmap = kvzalloc(bitmap_sz, GFP_KERNEL);
+ 	if (!bitmap) {

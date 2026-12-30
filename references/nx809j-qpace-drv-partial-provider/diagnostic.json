@@ -1,0 +1,33 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_PAGE_COMPRESSION_ENGINE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "get_qpace",
+    "is_qpace_dev_available",
+    "put_qpace",
+    "qpace_consume_er",
+    "qpace_queue_compress",
+    "qpace_queue_copy",
+    "qpace_trigger_tr",
+    "qpace_urgent_compress",
+    "qpace_urgent_decompress",
+    "qpace_wait_for_tr_consumption"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom/qpace",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {},
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Partial QPaCE source provider. Export CRCs are generated from source; runtime equivalence remains unverified.",
+  "source_providers": [],
+  "stock_sha256": "fc7cb7e75899d1a3d8c405b46c6b6eeda29042ccf2947a1b9209377bf2a6f2fe",
+  "verify_dependencies": true,
+  "expected_export_matches": 10
+}
