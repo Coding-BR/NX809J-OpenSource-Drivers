@@ -38,3 +38,6 @@ Use o Clang Android do projeto e um ambiente Python com pyelftools e Unicorn. `O
 ## 2026-12-30 · Ensaio preparado / Trial prepared
 
 Duas compilações idênticas passaram nos 14.808 casos simulados. A candidata assinada e as imagens passaram na pré-verificação local. O original permanece ativo no aparelho. Os CRCs do provedor de log na imagem atual conferem. [Ensaio](st54jnfc-device-trial.md). / The signed candidate passed local preflight. The original remains active and physical NFC is untested.
+
+
+O [ensaio autorizado](st54jnfc-device-trial.md) confirmou boot, identidade e vínculo I2C. Transações NFC e suspensão permanecem sem teste. / The authorized trial confirmed boot, identity and I2C binding. Physical transactions and suspend remain unverified.

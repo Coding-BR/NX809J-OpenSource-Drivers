@@ -1914,4 +1914,4 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **repeater-qti-pmic-eusb2 · ensaio preparado / trial prepared.** [44/44 CRCs de importação, 3/3 de exportação e 5/5 KCFI](docs/repeater-eusb2-review.md) conferem. [Ensaio interrompido antes da gravação](docs/repeater-eusb2-device-trial.md) porque o TWRP não montou os dados. O original continua ativo. USB e carga da candidata permanecem sem teste. / Trial aborted before writing, with the original still active.
 
 
-**st54jnfc · ensaio preparado / trial prepared.** [Assinatura e imagens locais verificadas](docs/st54jnfc-device-trial.md). O original permanece ativo. NFC físico permanece sem teste. / Original remains live; physical NFC is untested.
+**st54jnfc · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo I2C conferidos](docs/st54jnfc-device-trial.md). NFC físico permanece sem teste. / Physical NFC remains untested.

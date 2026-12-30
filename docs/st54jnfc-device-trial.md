@@ -1,8 +1,8 @@
-# st54jnfc · Ensaio preparado / Prepared trial
+# st54jnfc · Ensaio no aparelho / Device trial
 
 ## Português
 
-A candidata foi compilada duas vezes com resultado idêntico usando Android Clang r536225 build 12833971. A assinatura local Coding-BR e as imagens passaram na pré-verificação. **O módulo original continua ativo no telefone.** A coleta somente de leitura confirmou vínculo I2C `21-0008` e os hashes das partições de recuperação.
+A candidata foi compilada duas vezes com resultado idêntico usando Android Clang r536225 build 12833971. A assinatura local Coding-BR e as imagens passaram na pré-verificação. **O módulo Coding-BR está ativo e vinculado.** A coleta anterior somente de leitura confirmou o original e os hashes de recuperação. O ensaio autorizado conferiu as duas partições após o boot.
 
 Os 54 CRCs de importação compartilhados coincidem. O original tem 58 importações e a candidata 55. As diferenças incluem registro, operações de GPIO, remoção de atributo e cópia de dados de usuário. A limpeza da candidata usa recursos gerenciados pelo dispositivo. O runtime e o `vermagic` diferem. Os 14.808 casos ARM64 simulados passaram. Os CRCs dos três símbolos de log usados conferem no provedor da imagem atual.
 
@@ -12,7 +12,7 @@ O ensaio exige autorização específica para gravar `vendor_dlkm_a` e `vbmeta_a
 
 ## English
 
-Two clean builds with Android Clang r536225 build 12833971 were identical. The local Coding-BR signature and images passed preflight. **The original module remains active on the phone.** Read-only checks confirmed I2C binding `21-0008` and recovery partition hashes.
+Two clean builds with Android Clang r536225 build 12833971 were identical. The local Coding-BR signature and images passed preflight. **The Coding-BR module is active and bound.** Prior read-only checks confirmed the original and recovery hashes. The authorized trial verified both partitions after boot.
 
 All 54 shared import CRCs match. Stock has 58 imports and the candidate has 55. Differences include logging, GPIO operations, attribute removal and user copying. Candidate cleanup uses device-managed resources. Runtime and vermagic differ. All 14,808 simulated ARM64 cases passed. Three logging symbols match the provider in the current image.
 
@@ -23,3 +23,10 @@ The trial requires specific authorization to write `vendor_dlkm_a` and `vbmeta_a
 ## Evidências / Evidence
 
 [Revisão / Review](st54jnfc-review.md) · [Assinatura / Signature](../validation/st54jnfc-signed-trial.json) · [Pré-verificação / Preflight](../validation/st54jnfc-image-preflight.json) · [Preparação / Preparation](../tools/prepare_st54jnfc_trial_image.py) · [Gravação / Write](../tools/write_st54jnfc_trial.sh) · [Restauração / Recovery](../tools/restore_st54jnfc_trial.sh) · [Leitura / Read-only probe](../tools/probe_st54jnfc_device.py)
+
+
+## Resultado / Result
+
+O boot terminou com SELinux Enforcing. O Build ID, o hash do módulo e os hashes das partições conferem. O vínculo I2C é `21-0008`. Nenhuma restauração foi necessária. [Resultado](../validation/st54jnfc-device-result.json).
+
+Boot completed with SELinux Enforcing. The Build ID, module hash and partition hashes match. I2C binding is `21-0008`. No restoration was needed. Physical NFC transactions remain unverified.

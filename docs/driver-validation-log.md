@@ -610,3 +610,8 @@ O [ensaio](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade Coding-
 ## 2026-12-30 · st54jnfc · ensaio preparado / trial prepared
 
 Duas compilações idênticas, 54 CRCs compartilhados e 14.808 casos simulados conferidos. A assinatura e as imagens locais passaram na pré-verificação. O original permanece ativo. [Ensaio](st54jnfc-device-trial.md). / Physical NFC remains unverified.
+
+
+## 2026-12-30 · st54jnfc no NX809J / device trial
+
+O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vínculo I2C. As partições foram conferidas. NFC físico, interrupções e suspensão permanecem sem validação. / Boot, identity and binding passed. Physical NFC remains unverified.
