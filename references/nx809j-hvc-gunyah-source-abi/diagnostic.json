@@ -1,0 +1,38 @@
+{
+  "config_defines": [
+    "CONFIG_GH_RM_DRV_MODULE=1",
+    "CONFIG_GUNYAH_QCOM_TRUSTED_VM_MODULE=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "drivers/tty/hvc"
+  ],
+  "macro_prefix": "../hvc-repo/drivers/tty/hvc",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "gh_rm_console_close": "gh_rm_drv",
+    "gh_rm_console_flush": "gh_rm_drv",
+    "gh_rm_console_open": "gh_rm_drv",
+    "gh_rm_console_write": "gh_rm_drv",
+    "gh_rm_get_vm_name": "gh_rm_drv",
+    "gh_rm_register_notifier": "gh_rm_drv",
+    "gh_rm_unregister_notifier": "gh_rm_drv",
+    "ghd_rm_get_vmid": "gh_rm_drv"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "stock_sha256": "9d58d7ddd51d3e81a38e2a1a2d383be5a49c32312dd29012c7f5a54490f3ebf9",
+  "verify_dependencies": true
+}

@@ -1,0 +1,29 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QTI_SCMI_VENDOR_PROTOCOL=1",
+    "CONFIG_QTI_QCOM_SCMI_CLIENT=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "get_qcom_scmi_device": "qcom_scmi_client"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "stock_sha256": "4547d2a15f513c42828688a3fd3a11e67d66ad0a9249aebbf4bf0abb7982dc7e",
+  "verify_dependencies": true
+}

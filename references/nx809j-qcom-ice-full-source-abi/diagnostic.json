@@ -1,0 +1,46 @@
+{
+  "config_defines": [
+    "CONFIG_SCSI_UFS_CRYPTO_QTI=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "of_qcom_ice_get",
+    "qcom_ice_derive_sw_secret",
+    "qcom_ice_enable",
+    "qcom_ice_evict_key",
+    "qcom_ice_hwkm_supported",
+    "qcom_ice_program_key",
+    "qcom_ice_program_key_hwkm",
+    "qcom_ice_resume",
+    "qcom_ice_suspend"
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_scm_clear_ice_key": "qcom-scm",
+    "qcom_scm_config_set_ice_key": "qcom-scm",
+    "qcom_scm_derive_sw_secret": "qcom-scm",
+    "qcom_scm_ice_available": "qcom-scm",
+    "qcom_scm_ice_set_key": "qcom-scm",
+    "qcom_scm_is_available": "qcom-scm",
+    "qtee_shmbridge_allocate_shm": "qcom-scm",
+    "qtee_shmbridge_flush_shm_buf": "qcom-scm",
+    "qtee_shmbridge_free_shm": "qcom-scm",
+    "qtee_shmbridge_inv_shm_buf": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "6d39f5099c72f420b3be156681a173336f17ecb518725f3e853dd99ccadf2ac0",
+  "verify_dependencies": true
+}

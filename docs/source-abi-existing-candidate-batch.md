@@ -62,6 +62,19 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | msm-sharedmem | 5/5 | 18 + 0 módulo/module | 0 | [Relatório](../validation/msm-sharedmem-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-msm-sharedmem-source-abi/) · [Comparações](../validation/source-abi/msm-sharedmem/) |
 | phy-msm-m31-eusb2 | 16/16 | 45 + 1 módulo/module | 0 | [Relatório](../validation/phy-msm-m31-eusb2-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-msm-m31-eusb2-source-abi/) · [Comparações](../validation/source-abi/phy-msm-m31-eusb2/) |
 
+| gh-arm-drv | 7/7 | 10 + 0 módulo/module | 5 | [Relatório](../validation/gh-arm-drv-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-gh-arm-drv-source-abi/) · [Comparações](../validation/source-abi/gh-arm-drv/) |
+| gh-dbl | 15/15 | 19 + 0 módulo/module | 10 | [Relatório](../validation/gh-dbl-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-gh-dbl-source-abi/) · [Comparações](../validation/source-abi/gh-dbl/) |
+| gh-msgq | 13/13 | 24 + 0 módulo/module | 7 | [Relatório](../validation/gh-msgq-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-gh-msgq-source-abi/) · [Comparações](../validation/source-abi/gh-msgq/) |
+| gh-rm-drv | 129/129 | 79 + 6 módulo/module | 67 | [Relatório](../validation/gh-rm-drv-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-gh-rm-drv-source-abi/) · [Comparações](../validation/source-abi/gh-rm-drv/) |
+| qcom-tzmem | 9/9 | 26 + 0 módulo/module | 7 | [Relatório](../validation/qcom-tzmem-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-tzmem-source-abi/) · [Comparações](../validation/source-abi/qcom-tzmem/) |
+| qcom-scm | 132/132 | 86 + 7 módulo/module | 98 | [Relatório](../validation/qcom-scm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-scm-source-abi/) · [Comparações](../validation/source-abi/qcom-scm/) |
+
+| coresight-tpdm | 50/50 | 34 + 7 módulo/module | 0 | [Relatório](../validation/coresight-tpdm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tpdm-source-abi/) · [Comparações](../validation/source-abi/coresight-tpdm/) |
+| hvc-gunyah | 11/11 | 18 + 8 módulo/module | 0 | [Relatório](../validation/hvc-gunyah-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-hvc-gunyah-source-abi/) · [Comparações](../validation/source-abi/hvc-gunyah/) |
+| governor-msm-adreno-tz | 14/14 | 22 + 12 módulo/module | 1 | [Relatório](../validation/governor-msm-adreno-tz-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-governor-msm-adreno-tz-source-abi/) · [Comparações](../validation/source-abi/governor-msm-adreno-tz/) |
+| cpucp-log | 34/34 | 59 + 1 módulo/module | 0 | [Relatório](../validation/cpucp-log-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cpucp-log-source-abi/) · [Comparações](../validation/source-abi/cpucp-log/) |
+| qcom-ice-full | 17/17 | 32 + 10 módulo/module | 9 | [Relatório](../validation/qcom-ice-full-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-ice-full-source-abi/) · [Comparações](../validation/source-abi/qcom-ice-full/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
@@ -80,4 +93,4 @@ Quando um objeto do kernel é distribuído como módulo, o manifesto pode regist
 
 - [QRTR MHI](../validation/qrtr-mhi-source-abi-attempt.json) continua pendente. O CRC do objeto do kernel diverge do módulo original. / The kernel object CRC differs from the stock module.
 - [CoreSight Dummy](../validation/coresight-dummy-source-abi-attempt.json) continua pendente. A candidata libera uma requisição QMI e introduz uma importação ausente no original. É necessário verificar a propriedade da memória antes de alterar essa liberação. / The candidate frees a QMI request and introduces an import absent from stock. Verify ownership before changing cleanup.
-- CoreSight TPDM requer `qcom_scm_get_sec_dump_state`, ausente na árvore de kernel usada para gerar CRCs. O fonte Qualcomm revisado está em [referências](../references/nx809j-qcom-ice-source-abi/upstream-qcom_scm.c), mas a exportação ainda precisa ser validada a partir de fonte compilada. / The Qualcomm source contains the export, which still needs source-build validation.
+- CoreSight TPDM passou após a recompilação do fornecedor SCM e de suas dependências. / CoreSight TPDM passed after rebuilding SCM and its dependencies.

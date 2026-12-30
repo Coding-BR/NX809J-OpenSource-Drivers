@@ -1,0 +1,144 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "48487c0b8597755b8cba623236f7f68e82cba995076e7c6720750f2d54723065",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 17,
+  "generated_exports": {
+    "of_qcom_ice_get": "0xefc44703",
+    "qcom_ice_derive_sw_secret": "0x81a13463",
+    "qcom_ice_enable": "0xa124dddf",
+    "qcom_ice_evict_key": "0x5ee074fd",
+    "qcom_ice_hwkm_supported": "0xb1fe5c47",
+    "qcom_ice_program_key": "0x3ca81cab",
+    "qcom_ice_program_key_hwkm": "0xb4c11670",
+    "qcom_ice_resume": "0xa124dddf",
+    "qcom_ice_suspend": "0xa124dddf"
+  },
+  "kcfi": {
+    "of_qcom_ice_get": {
+      "candidate": "0xd997a2c5",
+      "match": true,
+      "stock": "0xd997a2c5"
+    },
+    "qcom_ice_derive_sw_secret": {
+      "candidate": "0x2b723d00",
+      "match": true,
+      "stock": "0x2b723d00"
+    },
+    "qcom_ice_enable": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    },
+    "qcom_ice_evict_key": {
+      "candidate": "0x89a26af2",
+      "match": true,
+      "stock": "0x89a26af2"
+    },
+    "qcom_ice_hwkm_supported": {
+      "candidate": "0xce93e49b",
+      "match": true,
+      "stock": "0xce93e49b"
+    },
+    "qcom_ice_program_key": {
+      "candidate": "0x2e4d0ff5",
+      "match": true,
+      "stock": "0x2e4d0ff5"
+    },
+    "qcom_ice_program_key_hwkm": {
+      "candidate": "0x4285e9c4",
+      "match": true,
+      "stock": "0x4285e9c4"
+    },
+    "qcom_ice_resume": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    },
+    "qcom_ice_suspend": {
+      "candidate": "0xb27d9cd2",
+      "match": true,
+      "stock": "0xb27d9cd2"
+    }
+  },
+  "kernel_source_imports": 32,
+  "matching_export_count": 9,
+  "matching_raw_functions": 17,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 32,
+    "source_built_module_export": 10
+  },
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_clear_ice_key": {
+      "crc": "0xac9c121f",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_config_set_ice_key": {
+      "crc": "0x7f161746",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_derive_sw_secret": {
+      "crc": "0xc964b7cb",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_ice_available": {
+      "crc": "0x5e505530",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_ice_set_key": {
+      "crc": "0xc19ee7ed",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_is_available": {
+      "crc": "0x5e505530",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_allocate_shm": {
+      "crc": "0x8c00d5f5",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_flush_shm_buf": {
+      "crc": "0x26761149",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_free_shm": {
+      "crc": "0x26761149",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_inv_shm_buf": {
+      "crc": "0x26761149",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "of_qcom_ice_get": "0xefc44703",
+    "qcom_ice_derive_sw_secret": "0x81a13463",
+    "qcom_ice_enable": "0xa124dddf",
+    "qcom_ice_evict_key": "0x5ee074fd",
+    "qcom_ice_hwkm_supported": "0xb1fe5c47",
+    "qcom_ice_program_key": "0x3ca81cab",
+    "qcom_ice_program_key_hwkm": "0xb4c11670",
+    "qcom_ice_resume": "0xa124dddf",
+    "qcom_ice_suspend": "0xa124dddf"
+  },
+  "stock_sha256": "6d39f5099c72f420b3be156681a173336f17ecb518725f3e853dd99ccadf2ac0",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}
