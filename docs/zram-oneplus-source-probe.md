@@ -56,3 +56,17 @@ python3 tools/read_zram_layout_probe.py --object /path/probe.o \
 ~~~
 
 O layout depende da configuração do kernel. Os resultados simulados cobrem apenas os serviços e casos descritos. / Layout depends on the kernel configuration. Simulation covers only the listed services and cases.
+
+## Limites do dispositivo de apoio · Backing-device boundaries
+
+A [comparação ampliada](../validation/zram-backing-boundaries.json) executou 48 cenários ARM64 com serviços simulados e páginas de 4 KiB. Os tamanhos incluem limites abaixo, iguais e acima de uma página, dispositivos anteriores e falhas de abertura e alocação.
+
+Em 42 cenários, retorno, estado e chamadas simuladas coincidiram. Nos seis cenários com menos de uma página, o modelo do original aceitou o dispositivo e a candidata retornou `-EINVAL`, fechou a nova referência e preservou o estado anterior. A proteção consta na fonte local do kernel 6.12 e evita dispositivos de tamanho zero, inclusive autorreferência. A diferença permanece registrada. O resultado não valida o restante do ZRAM nem o hardware.
+
+The expanded comparison ran 48 ARM64 cases with mocked services and 4 KiB pages. Return values, state and calls matched in 42 cases. In six sub-page cases, the stock model accepted the device and the candidate returned `-EINVAL`, closed the new reference and preserved prior state. The local Linux 6.12 source contains this guard to prevent zero-sized devices, including self-reference. Full ZRAM and hardware equivalence remain unverified.
+
+~~~sh
+"$TEST_PYTHON" tools/test_zram_backing_boundaries.py \
+  --stock /path/originals/zram.ko --candidate /path/build/module/zram.ko \
+  --output /path/boundaries.json
+~~~

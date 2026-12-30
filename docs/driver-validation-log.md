@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [ZRAM](zram-oneplus-source-probe.md). Comparação ampliada de 48 casos simulados. 42 coincidiram e seis exibiram a proteção de tamanho inferior a uma página do kernel 6.12. Sem instalação. / 42 matches and six documented zero-page guard differences, no installation.
+
 **31/12/2026 ·** [UFS Qualcomm](ufs-qcom-source-review.md). Objeto ARM64 com 174 nomes compartilhados, 104 funções brutas e 112 normalizadas coincidentes. Fonte OnePlus para afinidade e cinco rotinas. Módulo e CRCs pendentes, sem instalação. / Object-only review, module and CRCs pending, no installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu a passagem de temporizações na inicialização. Comparação offline de 5/11 para 11/11. Sem instalação. / Timing argument correction, 11/11 mocked comparisons. No installation.
