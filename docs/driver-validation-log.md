@@ -578,3 +578,7 @@ O [diagnóstico RF](../validation/nubia-hw-version-rf-abi-diagnosis.json) recupe
 ## 2026-12-30 · nubia_hw_version no NX809J / device trial
 
 O [ensaio](nubia-hw-version-device-trial.md) confirmou boot, identidade Coding-BR, vínculo e os valores PCB `MB_D`, RF `CHINA`, carga `V2A` e HML `0` iguais aos anteriores. Os hashes das duas partições foram verificados. A precisão independente dos GPIOs e a concorrência permanecem sem teste. / Boot, identity, binding and four board attributes passed. Independent GPIO accuracy and concurrency remain unverified.
+
+## 2026-12-30 · msm_show_resume_irq · preparação local
+
+Duas compilações idênticas, 41 CRCs originais, 12 prefixos KCFI compartilhados, 906 casos simulados e 12 casos de ciclo de vida conferidos. [Candidata e imagens](msm-show-resume-source-abi.md) assinadas e verificadas localmente. O runtime difere. Nenhuma gravação desta candidata foi feita. / Physical hook delivery, suspend/resume and concurrency remain unverified.

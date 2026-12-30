@@ -195,7 +195,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T02:23:00+00:00` · Kernel `6.12.23-android
 | [msm_performance](../docs/msm-performance-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-performance-device-trial.md) |
 | [msm_sharedmem](../docs/msm-sharedmem-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm_sharedmem-device-trial.md) |
 | [msm_show_epoch](../drivers/msm_show_epoch/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/msm-show-epoch-device-trial.md) |
-| `msm_show_resume_irq` | 🔵 Original · ativo / live | — |
+| [msm_show_resume_irq](../drivers/msm_show_resume_irq/) | 🔵 Original · ativo / live | [Candidata local, sem instalação / Local candidate, uninstalled](../docs/msm-show-resume-source-abi.md) |
 | [msm_sysstats](../docs/msm-sysstats-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/msm-sysstats-device-trial.md) |
 | `msm_video` | 🔵 Original · ativo / live | — |
 | [nb7vpq904m](../docs/nb7vpq904m-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/nb7vpq904m-device-trial.md) |

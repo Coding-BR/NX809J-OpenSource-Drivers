@@ -32,3 +32,13 @@ KO=/tmp/msm-show-resume-source-review/module/msm_show_resume_irq.ko
 ~~~
 
 Use uma pasta de saída nova. / Use a new output directory.
+
+## Candidata assinada e pré-verificada / Signed and preflighted candidate
+
+Duas compilações limpas com o Clang Android 12833971 produziram o mesmo módulo. Os 41 CRCs originais e os seis imports adicionais foram obtidos das fontes locais do kernel. Os 12 prefixos KCFI identificáveis em funções nomeadas compartilhadas coincidem. O original tem 19 prefixos identificados e a candidata 15, portanto a comparação cobre apenas a interseção. Os 906 cenários simulados e 12 casos de ciclo de vida da candidata passaram.
+
+A assinatura CMS local e as imagens de teste foram verificadas. O backup local corresponde às partições em uso no aparelho. **Nenhuma gravação desta candidata foi feita.** O runtime normalizado difere. Hooks reais, suspensão, retomada, MMIO e concorrência permanecem sem validação. A candidata registra hooks de sinais, Binder, temperatura e estados de energia. Uma falha pode afetar a retomada ou o boot.
+
+Two clean builds matched. The 41 original CRCs and six additional imports came from local kernel sources. Twelve identifiable shared KCFI prefixes matched, covering only the intersection. The 906 simulated cases and 12 candidate lifecycle cases passed. The local CMS signature and images were verified. The backup matches the current device partitions. **This candidate has not been installed.** Normalized runtime differs. Real hooks, suspend/resume, MMIO and concurrency remain unverified.
+
+[Resumo](../validation/msm-show-resume-next-summary.json) · [KCFI](../validation/msm-show-resume-next-kcfi.json) · [Assinatura](../validation/msm-show-resume-signed-trial.json) · [Pré-verificação](../validation/msm-show-resume-image-preflight.json) · [Certificado público](../certificates/coding-br-msm-show-resume-trial.pem) · [Preparação](../tools/prepare_msm_show_resume_trial_image.py)

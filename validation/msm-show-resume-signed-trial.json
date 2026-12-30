@@ -1,0 +1,30 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "candidate_signed_sha256": "6a8a145a9f238486b52ec89ec68399ca8cf1f00541119d302c6b67aa791ba1d3",
+  "candidate_payload_sha256": "e00da3beb00dfdb3d8aeffa8e07ad4fcde55255c716209456228a84942ae8d50",
+  "certificate_pem_sha256": "62bc3a64aa40973048f3143cef8b6d9196c8114bf20b55d92306ae11ab0256ac",
+  "certificate_subject": "CN=Coding-BR msm_show_resume_irq trial",
+  "import_crc_matches": 41,
+  "additional_imports": [
+    "destroy_workqueue",
+    "synchronize_rcu",
+    "synchronize_srcu",
+    "sysfs_emit",
+    "sysfs_remove_group",
+    "tracepoint_srcu"
+  ],
+  "shared_kcfi_matches": 12,
+  "emulated_cases": 906,
+  "candidate_lifecycle_cases": 12,
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "device_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Normalized runtime differs from stock.",
+    "Tracepoint delivery, suspend/resume, MMIO and concurrency remain unverified.",
+    "Six additional imports and changed failure cleanup.",
+    "Local test certificate."
+  ]
+}

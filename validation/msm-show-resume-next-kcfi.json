@@ -1,0 +1,37 @@
+{
+  "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058",
+  "candidate_sha256": "ddbc07cfe2989a59b26a00902fe46c4fa5391322f1bb30299bf0c5f5e777afa9",
+  "stock_tag_count": 19,
+  "candidate_tag_count": 15,
+  "shared_tag_count": 12,
+  "shared_tags": {
+    "binder_catch_for_freeze_notify": "0x917427e3",
+    "binder_trans_for_freeze_notify": "0x99565f6d",
+    "cleanup_module": "0xe5c47d60",
+    "gic_s2idle_enter": "0x4d7298c4",
+    "gic_s2idle_exit": "0x4d7298c4",
+    "init_module": "0x6fbb3035",
+    "msm_show_resume_irqs": "0xe5c47d60",
+    "msm_show_resume_probe": "0xc7f8c87c",
+    "msm_show_resume_remove": "0x24a11bb9",
+    "sendevent_handler": "0xa607748c",
+    "signal_catch_for_freeze": "0x8574e6d7",
+    "zte_thermal_pm_notify_suspend": "0x15802b95"
+  },
+  "differences": {},
+  "stock_only": [
+    "cgroup_freezing",
+    "cgroup_is_cgroup2_freezing",
+    "send",
+    "send_unfreeze_event",
+    "send_unfreeze_event_withpid",
+    "unfreeze_set_state",
+    "unfreeze_show_state"
+  ],
+  "candidate_only": [
+    "state_show",
+    "state_store",
+    "test_store"
+  ],
+  "scope": "Only named functions with identifiable prefixes in both ELF files are compared."
+}

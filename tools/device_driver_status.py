@@ -1440,6 +1440,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "msm_show_resume_irq":
+            link = "[msm_show_resume_irq](../drivers/msm_show_resume_irq/)"
+            candidate = "[Candidata local, sem instalação / Local candidate, uninstalled](../docs/msm-show-resume-source-abi.md)"
         if name == "nubia_hw_version":
             link = "[nubia_hw_version](../drivers/nubia_hw_version/)"
             candidate = "[Boot, identidade e atributos / Boot, identity and attributes](../docs/nubia-hw-version-device-trial.md)"

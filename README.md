@@ -1905,3 +1905,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).
 
 **CQHCI · Offline.** 26/26 funções, 37/37 CRCs de importação e 6/6 exportações com KCFI coincidem. Sem instalação ou teste físico. / Offline match, uninstalled. [Relatório / Report](docs/cqhci-source-abi.md).
+
+**msm_show_resume_irq · preparada localmente / locally prepared.** [Duas compilações, 41 CRCs originais e 906 cenários simulados](docs/msm-show-resume-source-abi.md). A imagem assinada foi verificada localmente. O runtime difere e os hooks físicos permanecem sem teste. / The signed image passed local preflight. Physical hooks remain unverified.
