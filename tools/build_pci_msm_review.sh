@@ -27,10 +27,11 @@ inferred=(
     --provider "pcie-pdc=$PROVIDER_DIR/pcie-pdc.ko" \
     --provider "rproc_qcom_common=$PROVIDER_DIR/rproc_qcom_common.ko" "${inferred[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
-    M="$OUT/module" KCFLAGS="-fmacro-prefix-map=$OUT/module=../drivers/pci/controller -fdebug-prefix-map=$OUT/module=../drivers/pci/controller" \
+    M="$OUT/module" KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo/drivers/pci/controller -fdebug-prefix-map=$OUT/module=../soc-repo/drivers/pci/controller" \
     KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 candidate="$OUT/module/pci-msm-drv.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_versions.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/versions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_icnss2_review.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/functions.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/runtime.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_pci_msm_runtime.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/normalized-runtime.json"
 "$TEST_PYTHON" "$ROOT/tools/test_pci_msm_offline.py" --stock "$STOCK" --candidate "$candidate" > "$OUT/emulation.json"
