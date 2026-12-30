@@ -22,6 +22,9 @@ class UfsQcomSourceReviewTests(unittest.TestCase):
         spec = json.loads((REF / "adaptations.json").read_text())
         self.assertEqual(hashlib.sha256((ROOT / spec["excerpt_path"]).read_bytes()).hexdigest(),
                          spec["excerpt_sha256"])
+        for entry in spec["functions"]:
+            self.assertEqual(hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest(),
+                             entry["sha256"])
 
     def test_report_matches_function_evidence(self):
         report = json.loads((ROOT / "validation/ufs-qcom-source-review-candidate.json").read_text())

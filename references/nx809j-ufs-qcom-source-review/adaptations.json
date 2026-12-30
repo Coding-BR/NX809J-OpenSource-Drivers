@@ -5,6 +5,33 @@
   "upstream_sha256": "c54ab333891e0c21580a9158b195a0f78f84e0e11f632e69cc357cfeb8b176cd",
   "excerpt_path": "references/nx809j-ufs-qcom-source-review/oneplus-toggle-pri-affinity.c",
   "excerpt_sha256": "f681baeca3c32b131991e691a78483f20a1ca6611c8eb4f5165e5206deec8703",
-  "replacement": "Replace the LineageOS ufs_qcom_set_sched_boost function with the OnePlus ufs_qcom_toggle_pri_affinity function and rename its three call sites.",
-  "scope": "Diagnostic variant only. Source is retained unchanged in files/."
+  "replacement": "Replace the LineageOS scheduling boost routine and its call sites with the OnePlus affinity routine, then replace the five listed functions with OnePlus source.",
+  "scope": "Diagnostic variant only. Source is retained unchanged in files/.",
+  "functions": [
+    {
+      "name": "ufs_qcom_freq_to_gear_speed",
+      "path": "references/nx809j-ufs-qcom-source-review/oneplus-functions/ufs_qcom_freq_to_gear_speed.c",
+      "sha256": "50a87e92e31b1a08dbb3e696cab477c97a1c1cbdb48cc8dac09fa7118c7ff042"
+    },
+    {
+      "name": "ufs_qcom_is_genpd_supported",
+      "path": "references/nx809j-ufs-qcom-source-review/oneplus-functions/ufs_qcom_is_genpd_supported.c",
+      "sha256": "2e0422ce761f6928ee73a6a40855b85d41ec1b9b072a65d34a7283e68970695a"
+    },
+    {
+      "name": "ufs_qcom_parse_pm_levels",
+      "path": "references/nx809j-ufs-qcom-source-review/oneplus-functions/ufs_qcom_parse_pm_levels.c",
+      "sha256": "b9482352fab9e3ee105f902c593a9f8742fdac1986da35984d6e4354710db426"
+    },
+    {
+      "name": "ufs_qcom_resume_complete",
+      "path": "references/nx809j-ufs-qcom-source-review/oneplus-functions/ufs_qcom_resume_complete.c",
+      "sha256": "002522c3810a34af634a02c52d00917e3f73229df256f9a01d7048cad5ade240"
+    },
+    {
+      "name": "ufs_qcom_suspend_prepare",
+      "path": "references/nx809j-ufs-qcom-source-review/oneplus-functions/ufs_qcom_suspend_prepare.c",
+      "sha256": "c662e784168d040e729c1d7bedb185c027076df33c82dcbc9ea486ee20e5e3aa"
+    }
+  ]
 }

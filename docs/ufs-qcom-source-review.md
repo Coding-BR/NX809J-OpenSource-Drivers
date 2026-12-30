@@ -2,9 +2,9 @@
 
 ## Português
 
-O módulo original `ufs-qcom` controla o host UFS Qualcomm. A fonte pública LineageOS SM8850 foi compilada para ARM64 como objeto, com a rotina de afinidade da OnePlus SM8850. Os arquivos originais das fontes permanecem intactos em [referências](../references/nx809j-ufs-qcom-source-review/sources.json). O [registro da adaptação](../references/nx809j-ufs-qcom-source-review/adaptations.json) identifica a função copiada e a revisão de origem.
+O módulo original `ufs-qcom` controla o host UFS Qualcomm. A fonte pública LineageOS SM8850 foi compilada para ARM64 como objeto, com a rotina de afinidade e cinco funções da OnePlus SM8850. Os arquivos originais das fontes permanecem intactos em [referências](../references/nx809j-ufs-qcom-source-review/sources.json). O [registro da adaptação](../references/nx809j-ufs-qcom-source-review/adaptations.json) identifica as funções copiadas e a revisão de origem.
 
-A comparação encontrou os 174 nomes de função do original no objeto. São 99 funções com bytes e chamadas externas diretas coincidentes, e 107 com chamadas internas normalizadas e chamadas externas diretas coincidentes. A rotina `ufs_qcom_toggle_pri_affinity` coincidiu em bytes e chamadas externas diretas. As contagens incluem funções geradas pelo compilador.
+A comparação encontrou os 174 nomes de função do original no objeto. São 104 funções com bytes e chamadas externas diretas coincidentes, e 112 com chamadas internas normalizadas e chamadas externas diretas coincidentes. A rotina `ufs_qcom_toggle_pri_affinity` coincidiu em bytes e chamadas externas diretas. As contagens incluem funções geradas pelo compilador.
 
 As opções de IPC logging, minidump, WALT e crypto QTI foram habilitadas para reproduzir interfaces observadas no original. São hipóteses de compilação. Ainda há funções divergentes e importações diferentes. O objeto não foi ligado como módulo, os CRCs não foram validados e o hardware não foi testado. O índice permanece parcial.
 
@@ -12,9 +12,9 @@ O próximo passo é revisar as funções divergentes e as importações, confirm
 
 ## English
 
-The Qualcomm UFS host source was compiled as an ARM64 object using the public LineageOS SM8850 tree and the OnePlus SM8850 affinity routine. The [source manifest](../references/nx809j-ufs-qcom-source-review/sources.json) pins URLs, revisions, licenses and hashes. The [adaptation record](../references/nx809j-ufs-qcom-source-review/adaptations.json) identifies the extracted function.
+The Qualcomm UFS host source was compiled as an ARM64 object using the public LineageOS SM8850 tree and the OnePlus SM8850 affinity routine. The [source manifest](../references/nx809j-ufs-qcom-source-review/sources.json) pins URLs, revisions, licenses and hashes. The [adaptation record](../references/nx809j-ufs-qcom-source-review/adaptations.json) identifies the extracted functions.
 
-All 174 stock function names appear in the object. Bytes and direct external branches match for 99 functions. With internal function branches normalized by name, 107 functions match. The affinity routine matches in bytes and direct external branches. Counts include compiler-generated functions.
+All 174 stock function names appear in the object. Bytes and direct external branches match for 104 functions. With internal function branches normalized by name, 112 functions match. The affinity routine matches in bytes and direct external branches. Counts include compiler-generated functions.
 
 IPC logging, minidump, WALT and QTI crypto were enabled as build assumptions based on stock interfaces. Functions and imports still differ. No module was linked, no CRCs were validated and no hardware test was performed. The index remains partial.
 

@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import re
 import subprocess
 
 from elftools.elf.elffile import ELFFile
@@ -27,6 +28,26 @@ def undefined(path):
                 if s["st_shndx"] == "SHN_UNDEF" and s.name}
 
 
+def extract_function(text, name):
+    """Locate a single static C function while ignoring comments and literals."""
+    token = r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\''
+    masked = re.sub(token, lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.S)
+    pattern = r"^static\b[^{};]*?\b" + re.escape(name) + r"\s*\([^{};]*\)\s*\{"
+    matches = list(re.finditer(pattern, masked, re.M))
+    if len(matches) != 1:
+        raise SystemExit("Expected one function definition: " + name)
+    start, pos, depth = matches[0].start(), matches[0].end(), 1
+    while depth and pos < len(masked):
+        if masked[pos] == "{":
+            depth += 1
+        elif masked[pos] == "}":
+            depth -= 1
+        pos += 1
+    if depth:
+        raise SystemExit("Unterminated function: " + name)
+    return start, pos
+
+
 def apply_adaptation(out):
     spec = json.loads(MANIFEST.with_name("adaptations.json").read_text())
     excerpt = ROOT / spec["excerpt_path"]
@@ -43,6 +64,13 @@ def apply_adaptation(out):
     replacement = excerpt.read_text().split("\n", 1)[1].rstrip()
     text = text[:start] + replacement + "\n" + text[end:]
     text = text.replace("ufs_qcom_set_sched_boost(", "ufs_qcom_toggle_pri_affinity(")
+    for entry in spec.get("functions", []):
+        fragment = ROOT / entry["path"]
+        if sha(fragment) != entry["sha256"]:
+            raise SystemExit("Function excerpt hash mismatch: " + entry["name"])
+        start, end = extract_function(text, entry["name"])
+        replacement = fragment.read_text().split("\n", 1)[1].rstrip()
+        text = text[:start] + replacement + text[end:]
     source.write_text(text)
 
 

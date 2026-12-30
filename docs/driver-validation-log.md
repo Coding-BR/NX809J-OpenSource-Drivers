@@ -1,6 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
-**31/12/2026 ·** [UFS Qualcomm](ufs-qcom-source-review.md). Objeto ARM64 com 174 nomes compartilhados, 99 funções brutas e 107 normalizadas coincidentes. Fonte OnePlus para afinidade. Módulo e CRCs pendentes, sem instalação. / Object-only review, module and CRCs pending, no installation.
+**31/12/2026 ·** [UFS Qualcomm](ufs-qcom-source-review.md). Objeto ARM64 com 174 nomes compartilhados, 104 funções brutas e 112 normalizadas coincidentes. Fonte OnePlus para afinidade e cinco rotinas. Módulo e CRCs pendentes, sem instalação. / Object-only review, module and CRCs pending, no installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu a passagem de temporizações na inicialização. Comparação offline de 5/11 para 11/11. Sem instalação. / Timing argument correction, 11/11 mocked comparisons. No installation.
 

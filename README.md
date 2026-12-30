@@ -66,7 +66,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Índice estrito / Strict index.** [261 módulos com evidências de comparação](docs/strict-provider-upgrades.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
 
-**UFS Qualcomm · parcial / partial.** [Objeto ARM64 revisado](docs/ufs-qcom-source-review.md) com 174 nomes compartilhados, 99 funções brutas e 107 normalizadas coincidentes. Ligação, CRCs e hardware pendentes. Sem instalação. / Linking, CRCs and hardware remain unverified. No installation.
+**UFS Qualcomm · parcial / partial.** [Objeto ARM64 revisado](docs/ufs-qcom-source-review.md) com 174 nomes compartilhados, 104 funções brutas e 112 normalizadas coincidentes. Ligação, CRCs e hardware pendentes. Sem instalação. / Linking, CRCs and hardware remain unverified. No installation.
 
 **Progresso offline / Offline progress.** 267 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
