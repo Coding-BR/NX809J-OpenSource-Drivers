@@ -1,0 +1,36 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "include/linux/coresight.h",
+    "coresight-trace-id.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_alloc_device_name": "coresight",
+    "coresight_get_platform_data": "coresight",
+    "coresight_register": "coresight",
+    "coresight_trace_id_get_system_id": "coresight",
+    "coresight_trace_id_put_system_id": "coresight",
+    "coresight_unregister": "coresight"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    }
+  ],
+  "stock_sha256": "152b1692ec4b1dab3baeed03b4fa334627522a34c033a42c20400614dd05c7b8",
+  "verify_dependencies": true
+}

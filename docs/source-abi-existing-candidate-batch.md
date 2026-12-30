@@ -45,6 +45,12 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | qti-qmi-sensor-v2 | 18/18 | 33 + 8 módulo/module | 0 | [Relatório](../validation/qti-qmi-sensor-v2-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-qmi-sensor-v2-source-abi/) · [Comparações](../validation/source-abi/qti-qmi-sensor-v2/) |
 | slimbus | 38/38 | 51 | 27 (1 dados/data) | [Relatório](../validation/slimbus-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-slimbus-source-abi/) · [Comparações](../validation/source-abi/slimbus/) |
 
+| coresight | 172/172 | 113 | 56 (1 dados/data) | [Relatório](../validation/coresight-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-source-abi/) · [Comparações](../validation/source-abi/coresight/) |
+
+| coresight-cti | 88/88 | 71 + 13 módulo/module | 0 | [Relatório](../validation/coresight-cti-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-cti-source-abi/) · [Comparações](../validation/source-abi/coresight-cti/) |
+| coresight-tgu | 9/9 | 14 + 3 módulo/module | 0 | [Relatório](../validation/coresight-tgu-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tgu-source-abi/) · [Comparações](../validation/source-abi/coresight-tgu/) |
+| coresight-tpda | 29/29 | 28 + 6 módulo/module | 0 | [Relatório](../validation/coresight-tpda-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tpda-source-abi/) · [Comparações](../validation/source-abi/coresight-tpda/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.

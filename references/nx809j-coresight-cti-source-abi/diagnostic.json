@@ -1,0 +1,43 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT=1",
+    "CONFIG_CORESIGHT_CTI=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "include/linux/coresight.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_add_helper": "coresight",
+    "coresight_add_sysfs_link": "coresight",
+    "coresight_alloc_device_name": "coresight",
+    "coresight_claim_device": "coresight",
+    "coresight_disclaim_device": "coresight",
+    "coresight_disclaim_device_unlocked": "coresight",
+    "coresight_find_csdev_by_fwnode": "coresight",
+    "coresight_find_output_type": "coresight",
+    "coresight_register": "coresight",
+    "coresight_remove_cti_ops": "coresight",
+    "coresight_remove_sysfs_link": "coresight",
+    "coresight_set_cti_ops": "coresight",
+    "coresight_unregister": "coresight"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    }
+  ],
+  "stock_sha256": "6e6efc306e35f27a56fe1855b5232652376a5589605d02eb0fa6f9f5702f84ca",
+  "verify_dependencies": true
+}
