@@ -122,7 +122,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **icnss2 · comparação offline aprovada / offline comparison passed.** [238/238 funções e 358 CRCs](docs/icnss2-review.md) coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O Wi-Fi real permanece sem teste. / Physical Wi-Fi remains untested.
 
-**wcd_usbss_i2c · candidata assinada / signed candidate.** [Ensaio local](docs/wcd-usbss-i2c-device-trial.md) verificou 69 CRCs originais, 12 exportações, 31 prefixos KCFI e 132 casos de inicialização. O original continua ativo. Instalação e hardware permanecem pendentes. / Physical testing remains pending.
+**wcd_usbss_i2c · ativo no aparelho / live on device.** [Ensaio](docs/wcd-usbss-i2c-device-trial.md) confirmou boot, identidade Coding-BR, vínculo I²C e USB de dados conectado. A alimentação USB aparece online. O usuário confirmou áudio e carga. Troca de papéis e suspensão permanecem sem teste. / Audio and charging were user-confirmed.
 
 **qpace_drv · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo de plataforma confirmados](docs/qpace-drv-device-trial.md). O uso real do acelerador permanece sem comprovação. / Hardware data-path use remains unverified.
 

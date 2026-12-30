@@ -623,3 +623,5 @@ O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vín
 **pm8941-pwrkey · ativo no aparelho / live on device.** O [ensaio](pm8941-pwrkey-device-trial.md) confirmou boot, identidade Coding-BR, vínculos e eventos breves da tecla. Pressão longa e suspensão permanecem sem teste. / Long press and suspend remain untested.
 
 **wcd_usbss_i2c · candidata assinada / signed candidate.** O [ensaio local](wcd-usbss-i2c-device-trial.md) verificou duas compilações idênticas, 69 CRCs originais, 12 exportações e 31 prefixos KCFI. A limpeza de erros foi ajustada e comparada em 132 casos simulados. O original está ativo e vinculado no NX809J. As imagens locais passaram na pré-verificação. Nenhuma partição foi gravada nesta etapa. / Physical testing remains pending.
+
+**wcd_usbss_i2c · ativo no aparelho / live on device.** O [ensaio autorizado](wcd-usbss-i2c-device-trial.md) confirmou boot, identidade Coding-BR e vínculo I²C. USB de dados conectado, alimentação USB online e placa ALSA listada. O usuário confirmou áudio e carga. Troca de papéis, velocidade de carga e suspensão permanecem sem teste físico. / Audio and charging were user-confirmed.

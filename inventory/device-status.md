@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-30T03:20:18+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T03:33:47+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 261 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 262 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 41 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 40 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -355,7 +355,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:20:18+00:00` · Kernel `6.12.23-android
 | [wcd939x_slave_dlkm](../docs/wcd939x-slave-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd939x-slave-dlkm-device-trial.md) |
 | [wcd9xxx_dlkm](../docs/wcd9xxx-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd9xxx_dlkm-device-trial.md) |
 | [wcd_core_dlkm](../docs/wcd-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd-core-dlkm-device-trial.md) |
-| [wcd_usbss_i2c](../drivers/wcd-usbss-i2c/) | 🔵 Original · ativo / live | [Candidata assinada, sem instalação / Signed, uninstalled](../docs/wcd-usbss-i2c-device-trial.md) |
+| [wcd_usbss_i2c](../drivers/wcd-usbss-i2c/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/wcd-usbss-i2c-device-trial.md) |
 | [wlan_firmware_service](../docs/wlan-firmware-service-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wlan_firmware_service-device-trial.md) |
 | [wsa883x_dlkm](../docs/wsa883x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa883x_dlkm-device-trial.md) |
 | [wsa884x_dlkm](../docs/wsa884x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa884x_dlkm-device-trial.md) |
