@@ -24,6 +24,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
+**DWC3 MSM · objeto parcial / partial object.** [129 nomes de funções e 90 KCFI compartilhados; 57 corpos brutos com chamadas coincidentes](docs/dwc3-msm-source-probe.md). CRCs e teste físico pendentes. / CRCs and hardware testing remain pending.
+
 **Haptic AW86938 · pesquisa / research.** [Objeto exploratório e diferenças](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
 
 **SLIMbus NGD · correspondência offline / offline match.** [44/44 funções, 118/118 CRCs e runtime normalizado coincidem](docs/slim-qcom-ngd-qmi-source.md). A cadeia Remoteproc permanece parcial. Sem instalação. / Remoteproc remains partial. No installation.
