@@ -6,6 +6,8 @@
 
 [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
+**BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs e 5.088 cenários simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.
@@ -56,7 +58,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Índice estrito / Strict index.** [261 módulos com evidências de comparação](docs/strict-provider-upgrades.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
 
-**Progresso offline / Offline progress.** 265 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 266 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 **Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
 
@@ -1834,7 +1836,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **SLIMbus offline.** 38/38 funções / functions, 51/51 CRCs, 27/27 exportações / exports. [Auditoria / Audit](docs/slimbus-reconstruction.md).
 
-**BAM DMA offline.** 82/82 CRCs; correção de energia em revisão, 15/33 funções idênticas e 5.088 casos simulados. / PM fix under review, 15/33 identical functions and 5,088 simulated cases. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
+**BAM DMA offline.** 33/33 funções idênticas, 82/82 CRCs e 5.088 casos simulados. A variante opcional de energia altera o comportamento em falhas. / 33/33 identical functions, 82/82 CRCs and 5,088 simulated cases. The optional PM variant changes failure behavior. [Auditoria / Audit](docs/bam-dma-reconstruction.md).
 
 **QMP combo offline.** phy-qcom-qmp-combo: 39/39 funções / functions, 61/61 CRCs. [Auditoria / Audit](docs/phy-qcom-qmp-combo-reconstruction.md).
 

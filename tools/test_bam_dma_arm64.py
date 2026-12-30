@@ -122,6 +122,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--balanced-pm", action="store_true",
+                   help="Compare the optional runtime-PM correction with stock")
     args = p.parse_args()
     stock, candidate = BamModule(args.stock), BamModule(args.candidate)
     cases = corrected = 0
@@ -135,7 +137,7 @@ def main():
         case = dict(operation=operation, pm_result=pm, channel=channel, ee=ee, layout=layout,
                     paused=paused, logging=logging, usage=usage, pending=pending)
         left, right = stock.scenario(case), candidate.scenario(case)
-        if operation != "config" and pm < 0 and (operation != "start" or pending):
+        if args.balanced_pm and operation != "config" and pm < 0 and (operation != "start" or pending):
             assert left[:4] == right[:4] and left[5:] == right[5:], (case, left[:6], right[:6])
             assert left[4] == usage + 1 and right[4] == usage, (case, left[4], right[4])
             corrected += 1
@@ -149,7 +151,7 @@ def main():
         case = dict(operation="irq", pm_result=pm, channel=0, ee=ee, layout=layout,
                     paused=0, logging=logging, usage=usage, pending=False, irq_status=irq_status)
         left, right = stock.scenario(case), candidate.scenario(case)
-        if pm < 0:
+        if args.balanced_pm and pm < 0:
             assert left[:4] == right[:4] and left[5:] == right[5:], (case, left, right)
             assert left[4] == usage + 1 and right[4] == usage
             corrected += 1

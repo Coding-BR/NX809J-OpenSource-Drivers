@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Exercise original BAM DMA configuration and PM callbacks with host mocks."""
 from pathlib import Path
+import argparse
 import re
 import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parents[1]
-source = (root / "drivers/bam_dma/bam_dma.c").read_text()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source", type=Path, default=root / "drivers/bam_dma/bam_dma.c")
+source = parser.parse_args().source.read_text()
 names = ["bam_slave_config", "bam_pause", "bam_resume", "bam_apply_new_config"]
 
 def extract(name):
@@ -45,7 +48,8 @@ struct dma_chan { struct bam_chan *owner; };
 #define spin_unlock_irqrestore(l, f) (assert(*(l)), *(l) = 0, (void)(f))
 static char events[32]; static int count, pm_error;
 static void event(char c) { assert(count < 30); events[count++] = c; events[count] = 0; }
-static int pm_runtime_resume_and_get(struct device *d) { assert(d); event('G'); return pm_error; }
+static __attribute__((unused)) int pm_runtime_resume_and_get(struct device *d) { assert(d); event('G'); return pm_error; }
+static __attribute__((unused)) int pm_runtime_get_sync(struct device *d) { assert(d); event('G'); return pm_error; }
 static void pm_runtime_mark_last_busy(struct device *d) { assert(d); event('B'); }
 static void pm_runtime_put_autosuspend(struct device *d) { assert(d); event('P'); }
 static u32 *bam_addr(struct bam_device *b, int id, int reg) { assert(id < 4 && reg < 3); return &b->regs[id][reg]; }
