@@ -587,3 +587,8 @@ Duas compilações idênticas, 41 CRCs originais, 12 prefixos KCFI compartilhado
 ## 2026-12-30 · msm_show_resume_irq no NX809J / device trial
 
 O [ensaio](msm-show-resume-device-trial.md) confirmou boot, identidade Coding-BR, vínculo e leitura do atributo de estado. O ciclo de tela via USB passou. Suspensão profunda, entrega dos hooks e concorrência permanecem sem validação. / Boot, identity, binding and a USB screen cycle passed. Deep suspend and hook delivery remain unverified.
+
+
+## 2026-12-30 · snd-usb-audio-qmi · ensaio preparado / trial prepared
+
+Duas compilações idênticas, 64 CRCs compartilhados e sete etiquetas KCFI conferidos. As imagens e a assinatura local passaram na pré-verificação. O módulo original permanece ativo no aparelho. O runtime difere e o áudio USB real permanece sem teste. [Ensaio](snd-usb-audio-qmi-device-trial.md) · [Resultados](../validation/snd-usb-audio-qmi-signed-trial.json). / The original remains active. The prepared candidate is uninstalled and real USB audio remains untested.

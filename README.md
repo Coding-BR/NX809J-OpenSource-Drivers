@@ -124,7 +124,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **qpace_drv · ativo no aparelho / live on device.** [Boot, identidade Coding-BR e vínculo de plataforma confirmados](docs/qpace-drv-device-trial.md). O uso real do acelerador permanece sem comprovação. / Hardware data-path use remains unverified.
 
-**snd-usb-audio-qmi candidato offline / offline candidate.** [22/22 funções nomeadas](docs/snd-usb-audio-qmi-core-review.md), 64/64 CRCs compartilhados e 7/7 etiquetas KCFI conferem. Hardware e carregamento permanecem sem validação. / Hardware and loading remain unverified.
+**snd-usb-audio-qmi · ensaio preparado / trial prepared.** [22/22 funções nomeadas com correspondentes](docs/snd-usb-audio-qmi-core-review.md), 64/67 importações e 7/7 etiquetas KCFI conferem. [Assinatura e imagens locais verificadas](docs/snd-usb-audio-qmi-device-trial.md). Ainda não instalado. / Not installed; hardware remains unverified.
 
 **aw86320 parcial / partial.** [2.084 cenários simulados e 23/23 etiquetas KCFI](docs/aw86320-core-review.md) coincidem. A equivalência integral e o hardware permanecem pendentes. / Full equivalence and hardware remain unverified.
 
