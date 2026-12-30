@@ -109,5 +109,5 @@ if source_seen != set(source_versions):
     raise ValueError("Source-built versions missing from diagnostic table: " +
                      ", ".join(sorted(set(source_versions) - source_seen)))
 if a.source_verified:
-    print(f"Source-built kernel versions matched: {len(source_seen)}")
+    print(f"Source-built versions matched: {len(source_seen)}")
 a.output.write_text("\n".join(output) + "\n")

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -23,7 +24,18 @@ class PciMsmRuntimeEvidenceTests(unittest.TestCase):
         self.assertEqual(len(versions["imports"]["matching"]), 201)
         self.assertEqual(len(versions["exports"]["matching"]), 16)
         self.assertEqual(sum(summary["provider_counts"].values()), 201)
-        self.assertEqual(summary["provider_counts"]["diagnostic_stock_kernel_crc"], 188)
+        self.assertEqual(summary["provider_counts"]["source_built_kernel"], 107)
+        audit_path = ROOT / summary["source_crc_audit"]
+        self.assertEqual(hashlib.sha256(audit_path.read_bytes()).hexdigest(),
+                         summary["source_crc_audit_sha256"])
+        audit = json.loads(audit_path.read_text())
+        self.assertEqual(audit["source_crc_matches"], 110)
+        self.assertEqual(len(audit["without_source_crc"]), 91)
+        for path, digest in audit["report_sha256"].items():
+            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
+        for entry in audit["matched"].values():
+            self.assertEqual(len(entry["source_sha256"]), 64)
+            self.assertTrue(entry["upstream_url"])
         self.assertTrue(repro["identical"])
         self.assertEqual(repro["sha256"], runtime["candidate_sha256"])
         self.assertFalse(summary["hardware_tested"])

@@ -11,6 +11,8 @@ mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
 "$TEST_PYTHON" "$ROOT/tools/verify_pci_msm_providers.py" --stock "$STOCK" \
     --provider-dir "$PROVIDER_DIR" --symvers "$SYMVERS" > "$OUT/providers.json"
+"$TEST_PYTHON" "$ROOT/tools/audit_pci_msm_source_crcs.py" --stock "$STOCK" \
+    --output "$OUT/source-crc-audit.json"
 cp -r "$ROOT/drivers/pci-msm-drv" "$OUT/module"
 inferred=(
     --inferred qcom_clk_dump=clk-qcom
@@ -24,6 +26,10 @@ inferred=(
 )
 "$TEST_PYTHON" "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" \
     --output "$OUT/providers.symvers" --exclude "$STOCK" \
+    --source-verified "$ROOT/validation/kernel-provider-batch-abis.json" \
+    --source-verified "$ROOT/validation/smmu-generic-kernel-provider-abis.json" \
+    --source-verified "$ROOT/validation/ipc-kernel-provider-abis.json" \
+    --source-verified "$ROOT/validation/sm8850-vendor-provider-batch-abis.json" \
     --provider "pcie-pdc=$PROVIDER_DIR/pcie-pdc.ko" \
     --provider "rproc_qcom_common=$PROVIDER_DIR/rproc_qcom_common.ko" "${inferred[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \
