@@ -1,0 +1,37 @@
+{
+  "repository": "https://github.com/CodeLinaro-mirror/la_platform_vendor_qcom_opensource_graphics-kernel.git",
+  "license": "GPL-2.0-only (per-file SPDX; verify other files individually)",
+  "files": [
+    {
+      "path": "kgsl.c",
+      "upstream_sha256": "7a8082413bc86fa19aef842a613dabd6c605a5b2178a425632a7a713839c19d1",
+      "adapted_sha256": "00b5dbaa803f79bd7f720493092c17dc04cf169f75e681413568dbe5a3915a6a",
+      "sha256_r4_upstream": "7a8082413bc86fa19aef842a613dabd6c605a5b2178a425632a7a713839c19d1",
+      "sha256_r4_adapted": "00b5dbaa803f79bd7f720493092c17dc04cf169f75e681413568dbe5a3915a6a"
+    },
+    {
+      "path": "kgsl_iommu.h",
+      "upstream_sha256": "dcc11aa2a60882b6bccac9e71b1bed0ab6d152946b2c356866b6acc9469ee1b0",
+      "adapted_sha256": "6d17fb05e109f69806e2c47aa8e081b162fd19e80759306ddafa399a8bb50437",
+      "sha256_r4_upstream": "dcc11aa2a60882b6bccac9e71b1bed0ab6d152946b2c356866b6acc9469ee1b0",
+      "sha256_r4_adapted": "6d17fb05e109f69806e2c47aa8e081b162fd19e80759306ddafa399a8bb50437"
+    },
+    {
+      "path": "governor_msm_adreno_tz.c",
+      "upstream_sha256": "45808939cbf72d535bd29c5c6d7f77348c4c9dee3ce51709c0af6fda41905597",
+      "adapted_sha256": "9e8e82502fccedeea0cc5781837b059424696e80acbcf0ccf45b6ec0fe25cf9a",
+      "sha256_r4_upstream": "45808939cbf72d535bd29c5c6d7f77348c4c9dee3ce51709c0af6fda41905597",
+      "sha256_r4_adapted": "9e8e82502fccedeea0cc5781837b059424696e80acbcf0ccf45b6ec0fe25cf9a"
+    }
+  ],
+  "patch_sha256": "4cfebbd2add0b53116e79e318501286c3a00c9f0d145bce0bc5479c86e393b4a",
+  "additional_patch": "references/nx809j-kgsl-nubia/hfi-v2.patch",
+  "notes": [
+    "Diagnostic profile uses public QCOM_IOMMU_UTIL declarations and Kconfig defaults for governor and idle timeout.",
+    "No module linking or device validation."
+  ],
+  "revisions": {
+    "16.0.r4": "a23258feef6894925c1cc3323674f21f16189ef6",
+    "16.0.r15": "7f4e7b2763c099d927ae41f8209fa054a7f6891c"
+  }
+}

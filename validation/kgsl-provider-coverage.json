@@ -1,0 +1,2158 @@
+{
+  "candidate_sha256": "0741f61d12283ac8bec80ee1ee639fadaabf387cfa38a120787b5daa7a48b079",
+  "counts": {
+    "kernel_source_match": 441,
+    "module_export_match": 30,
+    "no_stock_version": 21,
+    "object_export_match": 1,
+    "unresolved": 2
+  },
+  "providers": {
+    "clk_qcom": {
+      "matching_imports": [
+        "qcom_clk_dump"
+      ],
+      "sha256": "7786df6b615a09c5cb6b79deb9835653eb5ff1f81231e2cce579f36f1d95e4ef",
+      "type": "module"
+    },
+    "ifas_inner": {
+      "matching_imports": [
+        "kgsl_gpu_num_freqs_fp",
+        "kgsl_pwrctrl_get_loading_fp",
+        "kgsl_pwrctrl_get_max_level_fp",
+        "kgsl_pwrctrl_get_min_level_fp",
+        "kgsl_pwrctrl_set_max_level_fp",
+        "kgsl_pwrctrl_set_min_level_fp"
+      ],
+      "sha256": "e657d9985edf45397f3c385b3e509ceb526d845ddea19cb963f04d988167526a",
+      "type": "module"
+    },
+    "mem_buf_dev": {
+      "matching_imports": [
+        "mem_buf_dma_buf_copy_vmperm",
+        "mem_buf_dma_buf_exclusive_owner"
+      ],
+      "sha256": "0b7a45c9e59ad2ba7173825065c90bc1698cdf38f381b0a7ce31d2574ca7b509",
+      "type": "module"
+    },
+    "msm_sysstats": {
+      "matching_imports": [
+        "sysstats_register_kgsl_stats_cb",
+        "sysstats_unregister_kgsl_stats_cb"
+      ],
+      "sha256": "cfc85c6de4cd821504390f297834be737f796422771b87f335dfc669f152615a",
+      "type": "module"
+    },
+    "object:msm_performance": {
+      "matching_imports": [
+        "msm_perf_events_update"
+      ],
+      "sha256": "4feb2052b5ab301ed743f955efa26854591af39b796aeaf5d081d61fad0c522f",
+      "type": "object"
+    },
+    "qcom_dcvs": {
+      "matching_imports": [
+        "qcom_dcvs_hw_minmax_get",
+        "qcom_dcvs_register_voter",
+        "qcom_dcvs_unregister_voter",
+        "qcom_dcvs_update_votes"
+      ],
+      "sha256": "484622934d9dd96e9b6f56c461a078d2affb7a009e477d0580925323a08e3e68",
+      "type": "module"
+    },
+    "qcom_scm": {
+      "matching_imports": [
+        "qcom_scm_kgsl_dcvs_tuning",
+        "qcom_scm_kgsl_init_regs",
+        "qcom_scm_pas_shutdown_retry"
+      ],
+      "sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e",
+      "type": "module"
+    },
+    "socinfo": {
+      "matching_imports": [
+        "socinfo_get_feature_code",
+        "socinfo_get_partinfo_chip_id",
+        "socinfo_get_partinfo_part_name",
+        "socinfo_get_partinfo_vulkan_id",
+        "socinfo_get_pcode"
+      ],
+      "sha256": "d21e19002f6bbfd5c33dee7de3abf7e7c1d239d9f2c826f2c066842173a197fd",
+      "type": "module"
+    },
+    "synx_driver": {
+      "matching_imports": [
+        "synx_create",
+        "synx_enable_resources",
+        "synx_import",
+        "synx_initialize",
+        "synx_release",
+        "synx_signal",
+        "synx_uninitialize"
+      ],
+      "sha256": "86e1535a9ed440f948d6ddf1a4e2bb76395c44ce446e7a6051e61f032782d551",
+      "type": "module"
+    }
+  },
+  "scope": "Offline CRC coverage only. Supplied module provenance and runtime require separate review.",
+  "stock_sha256": "35c4413aa5eaf923880a27bcf9321f4777ea5a3d13d0892706e547e9d406e208",
+  "symbols": {
+    "___ratelimit": {
+      "crc": "0xa3384a5c",
+      "status": "kernel_source_match"
+    },
+    "__alloc_pages_noprof": {
+      "crc": "0x4a725814",
+      "status": "kernel_source_match"
+    },
+    "__arch_copy_from_user": {
+      "crc": "0x1f42c609",
+      "status": "kernel_source_match"
+    },
+    "__arch_copy_to_user": {
+      "crc": "0x1f42c609",
+      "status": "kernel_source_match"
+    },
+    "__check_object_size": {
+      "crc": "0x5c76e3f3",
+      "status": "kernel_source_match"
+    },
+    "__clk_is_enabled": {
+      "crc": "0xb22b2093",
+      "status": "kernel_source_match"
+    },
+    "__const_udelay": {
+      "crc": "0xb7d17430",
+      "status": "kernel_source_match"
+    },
+    "__cpu_online_mask": {
+      "crc": "0x4e994f70",
+      "status": "kernel_source_match"
+    },
+    "__devm_reset_control_get": {
+      "crc": "0x626736d3",
+      "status": "kernel_source_match"
+    },
+    "__dma_sync_sg_for_cpu": {
+      "crc": "0x1243705a",
+      "status": "kernel_source_match"
+    },
+    "__dma_sync_sg_for_device": {
+      "crc": "0x1243705a",
+      "status": "kernel_source_match"
+    },
+    "__dma_sync_single_for_device": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "__flush_workqueue": {
+      "crc": "0xc3325950",
+      "status": "kernel_source_match"
+    },
+    "__folio_batch_release": {
+      "crc": "0x01c2a95d",
+      "status": "kernel_source_match"
+    },
+    "__folio_put": {
+      "crc": "0x55afecc9",
+      "status": "kernel_source_match"
+    },
+    "__fortify_panic": {
+      "crc": "0x31b67631",
+      "status": "kernel_source_match"
+    },
+    "__free_pages": {
+      "crc": "0xd6fc32c6",
+      "status": "kernel_source_match"
+    },
+    "__get_task_comm": {
+      "crc": "0x18ad0c07",
+      "status": "kernel_source_match"
+    },
+    "__init_swait_queue_head": {
+      "crc": "0xd4e429b7",
+      "status": "kernel_source_match"
+    },
+    "__init_waitqueue_head": {
+      "crc": "0xde463212",
+      "status": "kernel_source_match"
+    },
+    "__kmalloc_cache_noprof": {
+      "crc": "0x6cc46e45",
+      "status": "kernel_source_match"
+    },
+    "__kmalloc_large_noprof": {
+      "crc": "0x27865ec7",
+      "status": "kernel_source_match"
+    },
+    "__kmalloc_noprof": {
+      "crc": "0x27865ec7",
+      "status": "kernel_source_match"
+    },
+    "__kmem_cache_create_args": {
+      "crc": "0x41f900f7",
+      "status": "kernel_source_match"
+    },
+    "__kvmalloc_node_noprof": {
+      "crc": "0x08eff872",
+      "status": "kernel_source_match"
+    },
+    "__list_add_valid_or_report": {
+      "crc": "0x6fabd45b",
+      "status": "kernel_source_match"
+    },
+    "__list_del_entry_valid_or_report": {
+      "crc": "0x802f8919",
+      "status": "kernel_source_match"
+    },
+    "__memcpy_fromio": {
+      "crc": "0x7c5d831e",
+      "status": "kernel_source_match"
+    },
+    "__memcpy_toio": {
+      "crc": "0x45336082",
+      "status": "kernel_source_match"
+    },
+    "__mmap_lock_do_trace_acquire_returned": {
+      "crc": "0x3aba7e59",
+      "status": "kernel_source_match"
+    },
+    "__mmap_lock_do_trace_released": {
+      "crc": "0x2d324ffe",
+      "status": "kernel_source_match"
+    },
+    "__mmap_lock_do_trace_start_locking": {
+      "crc": "0x2d324ffe",
+      "status": "kernel_source_match"
+    },
+    "__msecs_to_jiffies": {
+      "crc": "0x7162a662",
+      "status": "kernel_source_match"
+    },
+    "__mutex_init": {
+      "crc": "0x81d49dc6",
+      "status": "kernel_source_match"
+    },
+    "__of_parse_phandle_with_args": {
+      "crc": "0xe99699d5",
+      "status": "kernel_source_match"
+    },
+    "__page_pinner_put_page": {
+      "crc": "0x1b9d7c7d",
+      "status": "kernel_source_match"
+    },
+    "__platform_driver_register": {
+      "crc": "0x26d0cf2d",
+      "status": "kernel_source_match"
+    },
+    "__pm_runtime_disable": {
+      "crc": "0x18a6f2bd",
+      "status": "kernel_source_match"
+    },
+    "__pm_runtime_idle": {
+      "crc": "0xcc47d0a5",
+      "status": "kernel_source_match"
+    },
+    "__pm_runtime_resume": {
+      "crc": "0xcc47d0a5",
+      "status": "kernel_source_match"
+    },
+    "__rt_mutex_init": {
+      "crc": "0xbbd8e932",
+      "status": "kernel_source_match"
+    },
+    "__sg_page_iter_next": {
+      "crc": "0xfe5245dc",
+      "status": "kernel_source_match"
+    },
+    "__sg_page_iter_start": {
+      "crc": "0x14a82f38",
+      "status": "kernel_source_match"
+    },
+    "__stack_chk_fail": {
+      "crc": "0xd272d446",
+      "status": "kernel_source_match"
+    },
+    "__sw_hweight32": {
+      "crc": "0xe6b91231",
+      "status": "kernel_source_match"
+    },
+    "__this_module": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "__trace_trigger_soft_disabled": {
+      "crc": "0xcb5e01d7",
+      "status": "kernel_source_match"
+    },
+    "__traceiter_gpu_mem_total": {
+      "crc": "0x3033de20",
+      "status": "kernel_source_match"
+    },
+    "__tracepoint_android_rvh_shmem_get_folio": {
+      "crc": "0x7c5aa8a7",
+      "status": "kernel_source_match"
+    },
+    "__tracepoint_gpu_mem_total": {
+      "crc": "0x7c5aa8a7",
+      "status": "kernel_source_match"
+    },
+    "__tracepoint_mmap_lock_acquire_returned": {
+      "crc": "0x7c5aa8a7",
+      "status": "kernel_source_match"
+    },
+    "__tracepoint_mmap_lock_released": {
+      "crc": "0x7c5aa8a7",
+      "status": "kernel_source_match"
+    },
+    "__tracepoint_mmap_lock_start_locking": {
+      "crc": "0x7c5aa8a7",
+      "status": "kernel_source_match"
+    },
+    "__udelay": {
+      "crc": "0x0aa2a774",
+      "status": "kernel_source_match"
+    },
+    "__vma_start_write": {
+      "crc": "0xa10c86c6",
+      "status": "kernel_source_match"
+    },
+    "__wake_up": {
+      "crc": "0xf7c60e8b",
+      "status": "kernel_source_match"
+    },
+    "__warn_printk": {
+      "crc": "0x1127e91b",
+      "status": "kernel_source_match"
+    },
+    "_ctype": {
+      "crc": "0x729d105b",
+      "status": "kernel_source_match"
+    },
+    "_dev_crit": {
+      "crc": "0x6b10178d",
+      "status": "kernel_source_match"
+    },
+    "_dev_err": {
+      "crc": "0x6b10178d",
+      "status": "kernel_source_match"
+    },
+    "_dev_info": {
+      "crc": "0x6b10178d",
+      "status": "kernel_source_match"
+    },
+    "_dev_warn": {
+      "crc": "0x6b10178d",
+      "status": "kernel_source_match"
+    },
+    "_printk": {
+      "crc": "0x16b5b21d",
+      "status": "kernel_source_match"
+    },
+    "_raw_read_lock": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "_raw_read_unlock": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_lock": {
+      "crc": "0x7c62d7bb",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_lock_irq": {
+      "crc": "0x7c62d7bb",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_lock_irqsave": {
+      "crc": "0xaa615763",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_trylock_bh": {
+      "crc": "0x010130f8",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_unlock": {
+      "crc": "0x7c62d7bb",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_unlock_bh": {
+      "crc": "0x7c62d7bb",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_unlock_irq": {
+      "crc": "0x7c62d7bb",
+      "status": "kernel_source_match"
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "crc": "0x582af1c8",
+      "status": "kernel_source_match"
+    },
+    "_raw_write_lock": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "_raw_write_lock_irq": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "_raw_write_unlock": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "_raw_write_unlock_irq": {
+      "crc": "0xe7251b3a",
+      "status": "kernel_source_match"
+    },
+    "alloc_chrdev_region": {
+      "crc": "0xa5dac1ce",
+      "status": "kernel_source_match"
+    },
+    "alloc_workqueue": {
+      "crc": "0xc531e61f",
+      "status": "kernel_source_match"
+    },
+    "alt_cb_patch_nops": {
+      "crc": "0xb8c8345a",
+      "status": "kernel_source_match"
+    },
+    "android_rvh_probe_register": {
+      "crc": "0x15cb871d",
+      "status": "kernel_source_match"
+    },
+    "arch_timer_read_counter": {
+      "crc": "0x36e9bb71",
+      "status": "kernel_source_match"
+    },
+    "arm64_use_ng_mappings": {
+      "crc": "0x3239fbdb",
+      "status": "kernel_source_match"
+    },
+    "atomic_notifier_chain_register": {
+      "crc": "0xd4b63632",
+      "status": "kernel_source_match"
+    },
+    "atomic_notifier_chain_unregister": {
+      "crc": "0xd4b63632",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run1": {
+      "crc": "0xbcae9d73",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run10": {
+      "crc": "0x1499c9a0",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run11": {
+      "crc": "0x907e12dc",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run2": {
+      "crc": "0xd3e815e9",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run3": {
+      "crc": "0x8c4e033a",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run4": {
+      "crc": "0x1c4f6ddb",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run5": {
+      "crc": "0xdf495bd0",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run6": {
+      "crc": "0x77b07a73",
+      "status": "kernel_source_match"
+    },
+    "bpf_trace_run7": {
+      "crc": "0x5b95f27f",
+      "status": "kernel_source_match"
+    },
+    "cancel_work_sync": {
+      "crc": "0x35480a5b",
+      "status": "kernel_source_match"
+    },
+    "cdev_add": {
+      "crc": "0x67805d93",
+      "status": "kernel_source_match"
+    },
+    "cdev_init": {
+      "crc": "0xc6764f2d",
+      "status": "kernel_source_match"
+    },
+    "check_move_unevictable_folios": {
+      "crc": "0xe67a2f55",
+      "status": "kernel_source_match"
+    },
+    "check_zeroed_user": {
+      "crc": "0x3804f280",
+      "status": "kernel_source_match"
+    },
+    "class_create": {
+      "crc": "0x934914c3",
+      "status": "kernel_source_match"
+    },
+    "class_destroy": {
+      "crc": "0x0eaa09a8",
+      "status": "kernel_source_match"
+    },
+    "cleanup_srcu_struct": {
+      "crc": "0xd6eb2fc9",
+      "status": "kernel_source_match"
+    },
+    "clear_page": {
+      "crc": "0x5ce70f36",
+      "status": "kernel_source_match"
+    },
+    "clk_bulk_disable": {
+      "crc": "0x48b13177",
+      "status": "kernel_source_match"
+    },
+    "clk_bulk_enable": {
+      "crc": "0xebe77ef2",
+      "status": "kernel_source_match"
+    },
+    "clk_bulk_prepare": {
+      "crc": "0xebe77ef2",
+      "status": "kernel_source_match"
+    },
+    "clk_bulk_unprepare": {
+      "crc": "0x48b13177",
+      "status": "kernel_source_match"
+    },
+    "clk_disable": {
+      "crc": "0x97ab43c4",
+      "status": "kernel_source_match"
+    },
+    "clk_enable": {
+      "crc": "0x6b710bab",
+      "status": "kernel_source_match"
+    },
+    "clk_get": {
+      "crc": "0x499cdebe",
+      "status": "kernel_source_match"
+    },
+    "clk_get_rate": {
+      "crc": "0xd7b0b61c",
+      "status": "kernel_source_match"
+    },
+    "clk_prepare": {
+      "crc": "0x6b710bab",
+      "status": "kernel_source_match"
+    },
+    "clk_put": {
+      "crc": "0x97ab43c4",
+      "status": "kernel_source_match"
+    },
+    "clk_round_rate": {
+      "crc": "0x10eac6d8",
+      "status": "kernel_source_match"
+    },
+    "clk_set_rate": {
+      "crc": "0x8a847c1d",
+      "status": "kernel_source_match"
+    },
+    "clk_unprepare": {
+      "crc": "0x97ab43c4",
+      "status": "kernel_source_match"
+    },
+    "complete": {
+      "crc": "0x7da92691",
+      "status": "kernel_source_match"
+    },
+    "complete_all": {
+      "crc": "0x7da92691",
+      "status": "kernel_source_match"
+    },
+    "completion_done": {
+      "crc": "0x57858c37",
+      "status": "kernel_source_match"
+    },
+    "component_add": {
+      "crc": "0x82073af5",
+      "status": "kernel_source_match"
+    },
+    "component_bind_all": {
+      "crc": "0xbc8360dd",
+      "status": "kernel_source_match"
+    },
+    "component_del": {
+      "crc": "0x8a276d80",
+      "status": "kernel_source_match"
+    },
+    "component_master_add_with_match": {
+      "crc": "0xcc2da6fa",
+      "status": "kernel_source_match"
+    },
+    "component_master_del": {
+      "crc": "0xfa22742f",
+      "status": "kernel_source_match"
+    },
+    "component_match_add_release": {
+      "crc": "0x9e7f7f9e",
+      "status": "kernel_source_match"
+    },
+    "component_unbind_all": {
+      "crc": "0xeb1cea38",
+      "status": "kernel_source_match"
+    },
+    "debugfs_attr_read": {
+      "crc": "0xf5950ebe",
+      "status": "kernel_source_match"
+    },
+    "debugfs_attr_write": {
+      "crc": "0xb3e926af",
+      "status": "kernel_source_match"
+    },
+    "debugfs_create_bool": {
+      "crc": "0x4dc74bab",
+      "status": "kernel_source_match"
+    },
+    "debugfs_create_dir": {
+      "crc": "0x85212c97",
+      "status": "kernel_source_match"
+    },
+    "debugfs_create_file": {
+      "crc": "0xd0616c24",
+      "status": "kernel_source_match"
+    },
+    "debugfs_lookup": {
+      "crc": "0x85212c97",
+      "status": "kernel_source_match"
+    },
+    "debugfs_remove": {
+      "crc": "0x608c0df3",
+      "status": "kernel_source_match"
+    },
+    "destroy_workqueue": {
+      "crc": "0xc3325950",
+      "status": "kernel_source_match"
+    },
+    "dev_driver_string": {
+      "crc": "0xb24ae2ee",
+      "status": "kernel_source_match"
+    },
+    "dev_err_probe": {
+      "crc": "0xde026a97",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_domain_attach_by_name": {
+      "crc": "0x4e72943b",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_domain_detach": {
+      "crc": "0x4f959a49",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_genpd_add_notifier": {
+      "crc": "0xfdb3ae15",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_genpd_remove_notifier": {
+      "crc": "0x11699bf9",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_add_dynamic": {
+      "crc": "0x2124608c",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_find_freq_exact": {
+      "crc": "0xeda8914b",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_get_opp_count": {
+      "crc": "0x1e135a6f",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_get_voltage": {
+      "crc": "0x5948193c",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_put": {
+      "crc": "0xd4159692",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_opp_remove_all_dynamic": {
+      "crc": "0xaa118f48",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_qos_add_notifier": {
+      "crc": "0x390543b2",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_qos_add_request": {
+      "crc": "0x3e48478d",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_qos_remove_notifier": {
+      "crc": "0x390543b2",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_qos_remove_request": {
+      "crc": "0x06075451",
+      "status": "kernel_source_match"
+    },
+    "dev_pm_qos_update_request": {
+      "crc": "0xf12d3774",
+      "status": "kernel_source_match"
+    },
+    "dev_set_name": {
+      "crc": "0xd18d4c79",
+      "status": "kernel_source_match"
+    },
+    "devfreq_add_device": {
+      "crc": "0x3fd563ed",
+      "status": "kernel_source_match"
+    },
+    "devfreq_add_governor": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "devfreq_remove_device": {
+      "crc": "0x3da9f206",
+      "status": "kernel_source_match"
+    },
+    "devfreq_remove_governor": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "devfreq_resume_device": {
+      "crc": "0x3da9f206",
+      "status": "kernel_source_match"
+    },
+    "devfreq_suspend_device": {
+      "crc": "0x3da9f206",
+      "status": "kernel_source_match"
+    },
+    "device_create": {
+      "crc": "0xecc3b985",
+      "status": "kernel_source_match"
+    },
+    "device_create_file": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "device_destroy": {
+      "crc": "0x1416903f",
+      "status": "kernel_source_match"
+    },
+    "device_register": {
+      "crc": "0x11d13a8c",
+      "status": "kernel_source_match"
+    },
+    "device_remove_file": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "device_show_int": {
+      "crc": "0xf2381c23",
+      "status": "kernel_source_match"
+    },
+    "device_store_int": {
+      "crc": "0xbabeba16",
+      "status": "kernel_source_match"
+    },
+    "device_unregister": {
+      "crc": "0x2aa807c4",
+      "status": "kernel_source_match"
+    },
+    "devm_clk_bulk_get_all": {
+      "crc": "0x238f6ac5",
+      "status": "kernel_source_match"
+    },
+    "devm_clk_get": {
+      "crc": "0xf92eae1a",
+      "status": "kernel_source_match"
+    },
+    "devm_free_irq": {
+      "crc": "0xa792bbd4",
+      "status": "kernel_source_match"
+    },
+    "devm_ioremap": {
+      "crc": "0x6d7dac4a",
+      "status": "kernel_source_match"
+    },
+    "devm_ioremap_resource": {
+      "crc": "0xfc3a1f89",
+      "status": "kernel_source_match"
+    },
+    "devm_iounmap": {
+      "crc": "0x5fdac2f7",
+      "status": "kernel_source_match"
+    },
+    "devm_kmalloc": {
+      "crc": "0xd1263f9d",
+      "status": "kernel_source_match"
+    },
+    "devm_kmemdup": {
+      "crc": "0x22959de6",
+      "status": "kernel_source_match"
+    },
+    "devm_regulator_get": {
+      "crc": "0x98863b61",
+      "status": "kernel_source_match"
+    },
+    "devm_regulator_register_notifier": {
+      "crc": "0x7c44205e",
+      "status": "kernel_source_match"
+    },
+    "devm_request_threaded_irq": {
+      "crc": "0x4683501f",
+      "status": "kernel_source_match"
+    },
+    "disable_irq": {
+      "crc": "0x8e3336dd",
+      "status": "kernel_source_match"
+    },
+    "disable_irq_nosync": {
+      "crc": "0x8e3336dd",
+      "status": "kernel_source_match"
+    },
+    "dma_alloc_attrs": {
+      "crc": "0xcf96de2a",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_attach": {
+      "crc": "0x155300d5",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_detach": {
+      "crc": "0x2017a08b",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_get": {
+      "crc": "0xe1497866",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_map_attachment_unlocked": {
+      "crc": "0x8075d065",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_put": {
+      "crc": "0xfe62e2c9",
+      "status": "kernel_source_match"
+    },
+    "dma_buf_unmap_attachment_unlocked": {
+      "crc": "0x17a61341",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_add_callback": {
+      "crc": "0xc08d3163",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_array_create": {
+      "crc": "0xe67209b2",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_array_ops": {
+      "crc": "0x2f6bf308",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_context_alloc": {
+      "crc": "0xe5f062f6",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_default_wait": {
+      "crc": "0x970e3465",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_free": {
+      "crc": "0xa6ee9c3c",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_init": {
+      "crc": "0x191814b8",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_release": {
+      "crc": "0xcdb1c41f",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_remove_callback": {
+      "crc": "0x24823257",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_signal": {
+      "crc": "0xe8b9afb4",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_signal_locked": {
+      "crc": "0xe8b9afb4",
+      "status": "kernel_source_match"
+    },
+    "dma_fence_wait_timeout": {
+      "crc": "0x970e3465",
+      "status": "kernel_source_match"
+    },
+    "dma_free_attrs": {
+      "crc": "0x111d26af",
+      "status": "kernel_source_match"
+    },
+    "dma_set_coherent_mask": {
+      "crc": "0xb49a38f6",
+      "status": "kernel_source_match"
+    },
+    "dma_set_mask": {
+      "crc": "0xb49a38f6",
+      "status": "kernel_source_match"
+    },
+    "down_read": {
+      "crc": "0x512802b6",
+      "status": "kernel_source_match"
+    },
+    "enable_irq": {
+      "crc": "0x8e3336dd",
+      "status": "kernel_source_match"
+    },
+    "fd_install": {
+      "crc": "0x6df15191",
+      "status": "kernel_source_match"
+    },
+    "find_vma": {
+      "crc": "0x7a178ad1",
+      "status": "kernel_source_match"
+    },
+    "find_vma_intersection": {
+      "crc": "0xe4c2d3b6",
+      "status": "kernel_source_match"
+    },
+    "finish_wait": {
+      "crc": "0x3d03c2e0",
+      "status": "kernel_source_match"
+    },
+    "fput": {
+      "crc": "0x48c11826",
+      "status": "kernel_source_match"
+    },
+    "get_task_pid": {
+      "crc": "0xdbe7338b",
+      "status": "kernel_source_match"
+    },
+    "get_unused_fd_flags": {
+      "crc": "0xd4260a8a",
+      "status": "kernel_source_match"
+    },
+    "get_user_pages": {
+      "crc": "0xfe4d40bd",
+      "status": "kernel_source_match"
+    },
+    "getboottime64": {
+      "crc": "0x90ee81b3",
+      "status": "kernel_source_match"
+    },
+    "icc_put": {
+      "crc": "0x09240565",
+      "status": "kernel_source_match"
+    },
+    "icc_set_bw": {
+      "crc": "0x14a7a969",
+      "status": "kernel_source_match"
+    },
+    "icc_set_tag": {
+      "crc": "0x768dcd48",
+      "status": "kernel_source_match"
+    },
+    "idr_alloc": {
+      "crc": "0x031ca02e",
+      "status": "kernel_source_match"
+    },
+    "idr_destroy": {
+      "crc": "0xb5693d90",
+      "status": "kernel_source_match"
+    },
+    "idr_find": {
+      "crc": "0x03512ca4",
+      "status": "kernel_source_match"
+    },
+    "idr_for_each": {
+      "crc": "0x80eae795",
+      "status": "kernel_source_match"
+    },
+    "idr_get_next": {
+      "crc": "0x498ee76f",
+      "status": "kernel_source_match"
+    },
+    "idr_preload": {
+      "crc": "0x7b611b34",
+      "status": "kernel_source_match"
+    },
+    "idr_remove": {
+      "crc": "0xd5070956",
+      "status": "kernel_source_match"
+    },
+    "idr_replace": {
+      "crc": "0xce828615",
+      "status": "kernel_source_match"
+    },
+    "init_timer_key": {
+      "crc": "0x534026f3",
+      "status": "kernel_source_match"
+    },
+    "init_uts_ns": {
+      "crc": "0x16cbd34a",
+      "status": "kernel_source_match"
+    },
+    "init_wait_entry": {
+      "crc": "0x6668f05d",
+      "status": "kernel_source_match"
+    },
+    "input_close_device": {
+      "crc": "0xdb9e4ebc",
+      "status": "kernel_source_match"
+    },
+    "input_open_device": {
+      "crc": "0x2c802bf8",
+      "status": "kernel_source_match"
+    },
+    "input_register_handle": {
+      "crc": "0x2c802bf8",
+      "status": "kernel_source_match"
+    },
+    "input_register_handler": {
+      "crc": "0xdb6bf94a",
+      "status": "kernel_source_match"
+    },
+    "input_unregister_handle": {
+      "crc": "0xdb9e4ebc",
+      "status": "kernel_source_match"
+    },
+    "input_unregister_handler": {
+      "crc": "0x0185897d",
+      "status": "kernel_source_match"
+    },
+    "interval_tree_insert": {
+      "crc": "0x372d8ccb",
+      "status": "kernel_source_match"
+    },
+    "interval_tree_iter_first": {
+      "crc": "0xdd437943",
+      "status": "kernel_source_match"
+    },
+    "interval_tree_iter_next": {
+      "crc": "0xef38bc4b",
+      "status": "kernel_source_match"
+    },
+    "interval_tree_remove": {
+      "crc": "0x372d8ccb",
+      "status": "kernel_source_match"
+    },
+    "iommu_attach_device": {
+      "crc": "0x0541f44a",
+      "status": "kernel_source_match"
+    },
+    "iommu_detach_device": {
+      "crc": "0xa46427d1",
+      "status": "kernel_source_match"
+    },
+    "iommu_domain_free": {
+      "crc": "0x72e07d13",
+      "status": "kernel_source_match"
+    },
+    "iommu_map_sg": {
+      "crc": "0xeef0a64b",
+      "status": "kernel_source_match"
+    },
+    "iommu_paging_domain_alloc": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "iommu_set_fault_handler": {
+      "crc": "0x0a98f07a",
+      "status": "kernel_source_match"
+    },
+    "iommu_unmap": {
+      "crc": "0x5c2b58a7",
+      "status": "kernel_source_match"
+    },
+    "ioremap_prot": {
+      "crc": "0xc948ac44",
+      "status": "kernel_source_match"
+    },
+    "iounmap": {
+      "crc": "0xfbb66790",
+      "status": "kernel_source_match"
+    },
+    "jiffies": {
+      "crc": "0xf2a4b08a",
+      "status": "kernel_source_match"
+    },
+    "jiffies_to_usecs": {
+      "crc": "0x693ab53d",
+      "status": "kernel_source_match"
+    },
+    "kasan_flag_enabled": {
+      "crc": "0x8ee1928d",
+      "status": "kernel_source_match"
+    },
+    "kernel_kobj": {
+      "crc": "0x45e1f39a",
+      "status": "kernel_source_match"
+    },
+    "kfree": {
+      "crc": "0x31359e90",
+      "status": "kernel_source_match"
+    },
+    "kfree_sensitive": {
+      "crc": null,
+      "kernel_status": "not_in_stock_versions",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "kgsl_gpu_num_freqs_fp": {
+      "crc": "0xe8b259ab",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kgsl_pwrctrl_get_loading_fp": {
+      "crc": "0xe8b259ab",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kgsl_pwrctrl_get_max_level_fp": {
+      "crc": "0x4eaee45e",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kgsl_pwrctrl_get_min_level_fp": {
+      "crc": "0x4eaee45e",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kgsl_pwrctrl_set_max_level_fp": {
+      "crc": "0x178cbba9",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kgsl_pwrctrl_set_min_level_fp": {
+      "crc": "0x178cbba9",
+      "provider": "ifas_inner",
+      "status": "module_export_match"
+    },
+    "kimage_voffset": {
+      "crc": "0x7f175992",
+      "status": "kernel_source_match"
+    },
+    "kmalloc_caches": {
+      "crc": "0xd6ce5659",
+      "status": "kernel_source_match"
+    },
+    "kmem_cache_alloc_noprof": {
+      "crc": "0x400e1873",
+      "status": "kernel_source_match"
+    },
+    "kmem_cache_destroy": {
+      "crc": "0x743a59c5",
+      "status": "kernel_source_match"
+    },
+    "kmem_cache_free": {
+      "crc": "0xa538a198",
+      "status": "kernel_source_match"
+    },
+    "kobj_sysfs_ops": {
+      "crc": "0xe77605f4",
+      "status": "kernel_source_match"
+    },
+    "kobject_create_and_add": {
+      "crc": "0x3e531720",
+      "status": "kernel_source_match"
+    },
+    "kobject_init_and_add": {
+      "crc": "0xdcf6bcc3",
+      "status": "kernel_source_match"
+    },
+    "kobject_put": {
+      "crc": "0x1291a453",
+      "status": "kernel_source_match"
+    },
+    "kobject_uevent": {
+      "crc": "0x4c68a99a",
+      "status": "kernel_source_match"
+    },
+    "kstrdup_quotable_cmdline": {
+      "crc": "0x255a7108",
+      "status": "kernel_source_match"
+    },
+    "kstrtobool": {
+      "crc": "0xb9f815fe",
+      "status": "kernel_source_match"
+    },
+    "kstrtoll": {
+      "crc": "0x43dff603",
+      "status": "kernel_source_match"
+    },
+    "kstrtouint": {
+      "crc": "0xafb18b07",
+      "status": "kernel_source_match"
+    },
+    "kthread_create_on_node": {
+      "crc": "0x7672ba8d",
+      "status": "kernel_source_match"
+    },
+    "kthread_create_worker": {
+      "crc": "0xd7a697c4",
+      "status": "kernel_source_match"
+    },
+    "kthread_destroy_worker": {
+      "crc": "0x33f08b33",
+      "status": "kernel_source_match"
+    },
+    "kthread_flush_worker": {
+      "crc": "0x33f08b33",
+      "status": "kernel_source_match"
+    },
+    "kthread_queue_work": {
+      "crc": "0xb656d4ed",
+      "status": "kernel_source_match"
+    },
+    "kthread_should_stop": {
+      "crc": "0x5e505530",
+      "status": "kernel_source_match"
+    },
+    "kthread_stop": {
+      "crc": "0x50760532",
+      "status": "kernel_source_match"
+    },
+    "ktime_get": {
+      "crc": "0xff9a6e5c",
+      "status": "kernel_source_match"
+    },
+    "ktime_get_raw": {
+      "crc": "0xff9a6e5c",
+      "status": "kernel_source_match"
+    },
+    "ktime_get_real_seconds": {
+      "crc": "0x146fb171",
+      "status": "kernel_source_match"
+    },
+    "ktime_get_real_ts64": {
+      "crc": "0x90ee81b3",
+      "status": "kernel_source_match"
+    },
+    "kvfree": {
+      "crc": "0x3702a4be",
+      "status": "kernel_source_match"
+    },
+    "llist_add_batch": {
+      "crc": "0xe7ae9035",
+      "status": "kernel_source_match"
+    },
+    "llist_reverse_order": {
+      "crc": "0x4ee5b2b2",
+      "status": "kernel_source_match"
+    },
+    "log_post_read_mmio": {
+      "crc": "0xec62c96b",
+      "status": "kernel_source_match"
+    },
+    "log_post_write_mmio": {
+      "crc": "0x295b83ed",
+      "status": "kernel_source_match"
+    },
+    "log_read_mmio": {
+      "crc": "0xf5e9ca2e",
+      "status": "kernel_source_match"
+    },
+    "log_write_mmio": {
+      "crc": "0x295b83ed",
+      "status": "kernel_source_match"
+    },
+    "mbox_free_channel": {
+      "crc": "0x087b6e13",
+      "status": "kernel_source_match"
+    },
+    "mbox_request_channel": {
+      "crc": "0x85106c3a",
+      "status": "kernel_source_match"
+    },
+    "mbox_send_message": {
+      "crc": "0xdf009b30",
+      "status": "kernel_source_match"
+    },
+    "mem_alloc_profiling_key": {
+      "crc": "0x8ee1928d",
+      "status": "kernel_source_match"
+    },
+    "mem_buf_dma_buf_copy_vmperm": {
+      "crc": "0xc40ffc15",
+      "provider": "mem_buf_dev",
+      "status": "module_export_match"
+    },
+    "mem_buf_dma_buf_exclusive_owner": {
+      "crc": "0x4094732d",
+      "provider": "mem_buf_dev",
+      "status": "module_export_match"
+    },
+    "memcpy": {
+      "crc": "0x8a7493b2",
+      "status": "kernel_source_match"
+    },
+    "memset": {
+      "crc": "0x110f4d3a",
+      "status": "kernel_source_match"
+    },
+    "memstart_addr": {
+      "crc": "0xc9a2f5d2",
+      "status": "kernel_source_match"
+    },
+    "mm_get_unmapped_area": {
+      "crc": "0x02b91cae",
+      "status": "kernel_source_match"
+    },
+    "mod_timer": {
+      "crc": "0x03dbf6a5",
+      "status": "kernel_source_match"
+    },
+    "msleep": {
+      "crc": "0x67628f51",
+      "status": "kernel_source_match"
+    },
+    "msm_perf_events_update": {
+      "crc": "0xbeb2e3f3",
+      "provider": "object:msm_performance",
+      "status": "object_export_match"
+    },
+    "mutex_is_locked": {
+      "crc": "0xdfba3032",
+      "status": "kernel_source_match"
+    },
+    "mutex_lock": {
+      "crc": "0x995658e3",
+      "status": "kernel_source_match"
+    },
+    "mutex_trylock": {
+      "crc": "0x565f590b",
+      "status": "kernel_source_match"
+    },
+    "mutex_unlock": {
+      "crc": "0x995658e3",
+      "status": "kernel_source_match"
+    },
+    "noop_llseek": {
+      "crc": "0x242f0945",
+      "status": "kernel_source_match"
+    },
+    "nvmem_cell_get": {
+      "crc": "0x8ac07a09",
+      "status": "kernel_source_match"
+    },
+    "nvmem_cell_put": {
+      "crc": "0x14c13a02",
+      "status": "kernel_source_match"
+    },
+    "nvmem_cell_read": {
+      "crc": "0x22690a37",
+      "status": "kernel_source_match"
+    },
+    "nvmem_cell_read_u32": {
+      "crc": "0x8e9dfc9f",
+      "status": "kernel_source_match"
+    },
+    "of_address_to_resource": {
+      "crc": "0x192350c6",
+      "status": "kernel_source_match"
+    },
+    "of_device_get_match_data": {
+      "crc": "0xbe4e2011",
+      "status": "kernel_source_match"
+    },
+    "of_device_is_available": {
+      "crc": "0x7a32b0be",
+      "status": "kernel_source_match"
+    },
+    "of_device_is_compatible": {
+      "crc": "0xc993f0e5",
+      "status": "kernel_source_match"
+    },
+    "of_fdt_get_ddrtype": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "of_find_matching_node_and_match": {
+      "crc": "0x02b96e10",
+      "status": "kernel_source_match"
+    },
+    "of_find_node_by_name": {
+      "crc": "0x99e6e1dc",
+      "status": "kernel_source_match"
+    },
+    "of_find_property": {
+      "crc": "0x9a0c7532",
+      "status": "kernel_source_match"
+    },
+    "of_get_child_by_name": {
+      "crc": "0x1ac0b5ac",
+      "status": "kernel_source_match"
+    },
+    "of_get_next_child": {
+      "crc": "0xf2308994",
+      "status": "kernel_source_match"
+    },
+    "of_get_property": {
+      "crc": "0x25eb83ce",
+      "status": "kernel_source_match"
+    },
+    "of_icc_get": {
+      "crc": "0x74b94212",
+      "status": "kernel_source_match"
+    },
+    "of_n_addr_cells": {
+      "crc": "0xc071ca08",
+      "status": "kernel_source_match"
+    },
+    "of_n_size_cells": {
+      "crc": "0xc071ca08",
+      "status": "kernel_source_match"
+    },
+    "of_platform_depopulate": {
+      "crc": "0x40c78540",
+      "status": "kernel_source_match"
+    },
+    "of_platform_populate": {
+      "crc": "0xf44b6715",
+      "status": "kernel_source_match"
+    },
+    "of_prop_next_string": {
+      "crc": "0xdec05c62",
+      "status": "kernel_source_match"
+    },
+    "of_property_count_elems_of_size": {
+      "crc": "0xa657ffb0",
+      "status": "kernel_source_match"
+    },
+    "of_property_match_string": {
+      "crc": "0x8249f9a8",
+      "status": "kernel_source_match"
+    },
+    "of_property_read_string": {
+      "crc": "0xfc9f25c0",
+      "status": "kernel_source_match"
+    },
+    "of_property_read_u32_index": {
+      "crc": "0x81d71a58",
+      "status": "kernel_source_match"
+    },
+    "of_property_read_u64": {
+      "crc": "0x4fb0c63f",
+      "status": "kernel_source_match"
+    },
+    "of_property_read_variable_u32_array": {
+      "crc": "0x5de0294f",
+      "status": "kernel_source_match"
+    },
+    "page_pinner_inited": {
+      "crc": "0x8ee1928d",
+      "status": "kernel_source_match"
+    },
+    "panic_notifier_list": {
+      "crc": "0x3cf68c21",
+      "status": "kernel_source_match"
+    },
+    "param_ops_bool": {
+      "crc": "0xfc32a8b7",
+      "status": "kernel_source_match"
+    },
+    "param_ops_uint": {
+      "crc": "0xfc32a8b7",
+      "status": "kernel_source_match"
+    },
+    "perf_trace_buf_alloc": {
+      "crc": "0x231ad1b8",
+      "status": "kernel_source_match"
+    },
+    "perf_trace_run_bpf_submit": {
+      "crc": "0x2a290ade",
+      "status": "kernel_source_match"
+    },
+    "platform_driver_unregister": {
+      "crc": "0x8af50346",
+      "status": "kernel_source_match"
+    },
+    "platform_get_irq_byname": {
+      "crc": "0x95367eeb",
+      "status": "kernel_source_match"
+    },
+    "platform_get_irq_byname_optional": {
+      "crc": "0x95367eeb",
+      "status": "kernel_source_match"
+    },
+    "platform_get_resource_byname": {
+      "crc": "0xcc1c0f0f",
+      "status": "kernel_source_match"
+    },
+    "pm_runtime_enable": {
+      "crc": "0x5255a8ce",
+      "status": "kernel_source_match"
+    },
+    "preempt_schedule": {
+      "crc": "0xd272d446",
+      "status": "kernel_source_match"
+    },
+    "preempt_schedule_notrace": {
+      "crc": "0xd272d446",
+      "status": "kernel_source_match"
+    },
+    "prepare_to_wait_event": {
+      "crc": "0xa29be00c",
+      "status": "kernel_source_match"
+    },
+    "put_device": {
+      "crc": "0x2aa807c4",
+      "status": "kernel_source_match"
+    },
+    "put_pid": {
+      "crc": "0x5ee3163b",
+      "status": "kernel_source_match"
+    },
+    "put_unused_fd": {
+      "crc": "0xdd4e6beb",
+      "status": "kernel_source_match"
+    },
+    "qcom_clk_dump": {
+      "crc": "0x0314d35c",
+      "provider": "clk_qcom",
+      "status": "module_export_match"
+    },
+    "qcom_dcvs_hw_minmax_get": {
+      "crc": "0x083abcc1",
+      "provider": "qcom_dcvs",
+      "status": "module_export_match"
+    },
+    "qcom_dcvs_register_voter": {
+      "crc": "0xb69fbc44",
+      "provider": "qcom_dcvs",
+      "status": "module_export_match"
+    },
+    "qcom_dcvs_unregister_voter": {
+      "crc": "0xb69fbc44",
+      "provider": "qcom_dcvs",
+      "status": "module_export_match"
+    },
+    "qcom_dcvs_update_votes": {
+      "crc": "0x4af764b2",
+      "provider": "qcom_dcvs",
+      "status": "module_export_match"
+    },
+    "qcom_scm_dcvs_ca_available": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_core_available": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_init_ca_v2": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_init_v2": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_reset": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_update": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_update_ca_v2": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_dcvs_update_v2": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_io_reset": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qcom_scm_kgsl_dcvs_tuning": {
+      "crc": "0x1b72686b",
+      "provider": "qcom_scm",
+      "status": "module_export_match"
+    },
+    "qcom_scm_kgsl_init_regs": {
+      "crc": "0x77750399",
+      "provider": "qcom_scm",
+      "status": "module_export_match"
+    },
+    "qcom_scm_pas_shutdown_retry": {
+      "crc": "0xcea87bad",
+      "provider": "qcom_scm",
+      "status": "module_export_match"
+    },
+    "qtee_shmbridge_allocate_shm": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qtee_shmbridge_free_shm": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "qtee_shmbridge_is_enabled": {
+      "crc": null,
+      "kernel_status": "no_pinned_source",
+      "matching_modules": [],
+      "status": "no_stock_version"
+    },
+    "queue_work_on": {
+      "crc": "0x8f4cd990",
+      "status": "kernel_source_match"
+    },
+    "rb_erase": {
+      "crc": "0x27710d8c",
+      "status": "kernel_source_match"
+    },
+    "rb_first": {
+      "crc": "0xb446c50a",
+      "status": "kernel_source_match"
+    },
+    "rb_insert_color": {
+      "crc": "0x27710d8c",
+      "status": "kernel_source_match"
+    },
+    "rb_next": {
+      "crc": "0xc97fce5f",
+      "status": "kernel_source_match"
+    },
+    "reclaim_shmem_address_space": {
+      "crc": "0xebb4bfca",
+      "status": "kernel_source_match"
+    },
+    "refcount_warn_saturate": {
+      "crc": "0x2373037a",
+      "status": "kernel_source_match"
+    },
+    "register_pm_notifier": {
+      "crc": "0x0a227d4d",
+      "status": "kernel_source_match"
+    },
+    "regulator_disable": {
+      "crc": "0x3d3e5d40",
+      "status": "kernel_source_match"
+    },
+    "regulator_enable": {
+      "crc": "0x3d3e5d40",
+      "status": "kernel_source_match"
+    },
+    "regulator_is_enabled": {
+      "crc": "0x3d3e5d40",
+      "status": "kernel_source_match"
+    },
+    "regulator_set_mode": {
+      "crc": "0xd912b03e",
+      "status": "kernel_source_match"
+    },
+    "regulator_set_voltage": {
+      "crc": "0x0eecf958",
+      "status": "kernel_source_match"
+    },
+    "release_firmware": {
+      "crc": "0xb770888b",
+      "status": "kernel_source_match"
+    },
+    "request_firmware": {
+      "crc": "0x69d48229",
+      "status": "kernel_source_match"
+    },
+    "reset_control_reset": {
+      "crc": "0xe9d03f05",
+      "status": "kernel_source_match"
+    },
+    "rt_mutex_lock": {
+      "crc": "0x274b4134",
+      "status": "kernel_source_match"
+    },
+    "rt_mutex_trylock": {
+      "crc": "0x8f9c0c86",
+      "status": "kernel_source_match"
+    },
+    "rt_mutex_unlock": {
+      "crc": "0x274b4134",
+      "status": "kernel_source_match"
+    },
+    "sched_clock": {
+      "crc": "0xf018baf9",
+      "status": "kernel_source_match"
+    },
+    "sched_set_fifo": {
+      "crc": "0x54b3040e",
+      "kernel_status": "mismatch",
+      "matching_modules": [],
+      "status": "unresolved"
+    },
+    "sched_set_normal": {
+      "crc": "0x22433bac",
+      "status": "kernel_source_match"
+    },
+    "sched_setscheduler": {
+      "crc": "0xa1316a25",
+      "status": "kernel_source_match"
+    },
+    "schedule": {
+      "crc": "0xd272d446",
+      "status": "kernel_source_match"
+    },
+    "schedule_timeout": {
+      "crc": "0x0bac81a1",
+      "status": "kernel_source_match"
+    },
+    "scnprintf": {
+      "crc": "0xf4386284",
+      "status": "kernel_source_match"
+    },
+    "seq_lseek": {
+      "crc": "0xe22a5996",
+      "status": "kernel_source_match"
+    },
+    "seq_open": {
+      "crc": "0x06c3b77f",
+      "status": "kernel_source_match"
+    },
+    "seq_printf": {
+      "crc": "0x8b6a8169",
+      "status": "kernel_source_match"
+    },
+    "seq_putc": {
+      "crc": "0x59f5f5ad",
+      "status": "kernel_source_match"
+    },
+    "seq_read": {
+      "crc": "0x6a5ad82b",
+      "status": "kernel_source_match"
+    },
+    "seq_release": {
+      "crc": "0x3486f0ff",
+      "status": "kernel_source_match"
+    },
+    "seq_write": {
+      "crc": "0x97a43039",
+      "status": "kernel_source_match"
+    },
+    "set_page_dirty_lock": {
+      "crc": "0x22a186f8",
+      "status": "kernel_source_match"
+    },
+    "set_user_nice": {
+      "crc": "0x8cd6b136",
+      "kernel_status": "mismatch",
+      "matching_modules": [],
+      "status": "unresolved"
+    },
+    "sg_alloc_table": {
+      "crc": "0xfee64932",
+      "status": "kernel_source_match"
+    },
+    "sg_alloc_table_from_pages_segment": {
+      "crc": "0xcd8b5808",
+      "status": "kernel_source_match"
+    },
+    "sg_free_table": {
+      "crc": "0xb1ccae18",
+      "status": "kernel_source_match"
+    },
+    "sg_init_table": {
+      "crc": "0xe9e714fc",
+      "status": "kernel_source_match"
+    },
+    "sg_next": {
+      "crc": "0xc57ccfca",
+      "status": "kernel_source_match"
+    },
+    "shmem_file_setup": {
+      "crc": "0x348f2af6",
+      "status": "kernel_source_match"
+    },
+    "shmem_read_folio_gfp": {
+      "crc": "0x06c0e207",
+      "status": "kernel_source_match"
+    },
+    "shmem_read_mapping_page_gfp": {
+      "crc": "0xafa2371f",
+      "status": "kernel_source_match"
+    },
+    "shrinker_alloc": {
+      "crc": "0x5c07ff38",
+      "status": "kernel_source_match"
+    },
+    "shrinker_free": {
+      "crc": "0x21cbee6b",
+      "status": "kernel_source_match"
+    },
+    "shrinker_register": {
+      "crc": "0x21cbee6b",
+      "status": "kernel_source_match"
+    },
+    "simple_attr_open": {
+      "crc": "0xe7d3826f",
+      "status": "kernel_source_match"
+    },
+    "simple_attr_release": {
+      "crc": "0xc5d3f695",
+      "status": "kernel_source_match"
+    },
+    "simple_open": {
+      "crc": "0xc5d3f695",
+      "status": "kernel_source_match"
+    },
+    "simple_read_from_buffer": {
+      "crc": "0xf7ec7b9a",
+      "status": "kernel_source_match"
+    },
+    "single_open": {
+      "crc": "0xd34d4b7a",
+      "status": "kernel_source_match"
+    },
+    "single_release": {
+      "crc": "0x3486f0ff",
+      "status": "kernel_source_match"
+    },
+    "sized_strscpy": {
+      "crc": "0x8f8e273c",
+      "status": "kernel_source_match"
+    },
+    "snprintf": {
+      "crc": "0xf4386284",
+      "status": "kernel_source_match"
+    },
+    "socinfo_get_feature_code": {
+      "crc": "0x7851be11",
+      "provider": "socinfo",
+      "status": "module_export_match"
+    },
+    "socinfo_get_partinfo_chip_id": {
+      "crc": "0xb0611bb4",
+      "provider": "socinfo",
+      "status": "module_export_match"
+    },
+    "socinfo_get_partinfo_part_name": {
+      "crc": "0x88a3e55c",
+      "provider": "socinfo",
+      "status": "module_export_match"
+    },
+    "socinfo_get_partinfo_vulkan_id": {
+      "crc": "0xb0611bb4",
+      "provider": "socinfo",
+      "status": "module_export_match"
+    },
+    "socinfo_get_pcode": {
+      "crc": "0x7851be11",
+      "provider": "socinfo",
+      "status": "module_export_match"
+    },
+    "sort": {
+      "crc": "0x7c48cc86",
+      "status": "kernel_source_match"
+    },
+    "split_page": {
+      "crc": "0xd6fc32c6",
+      "status": "kernel_source_match"
+    },
+    "srcu_init_notifier_head": {
+      "crc": "0x1cdd8565",
+      "status": "kernel_source_match"
+    },
+    "srcu_notifier_call_chain": {
+      "crc": "0x4afb90b2",
+      "status": "kernel_source_match"
+    },
+    "srcu_notifier_chain_register": {
+      "crc": "0x032feba8",
+      "status": "kernel_source_match"
+    },
+    "srcu_notifier_chain_unregister": {
+      "crc": "0x032feba8",
+      "status": "kernel_source_match"
+    },
+    "sscanf": {
+      "crc": "0xf5197fd4",
+      "status": "kernel_source_match"
+    },
+    "strcmp": {
+      "crc": "0xf5df0401",
+      "status": "kernel_source_match"
+    },
+    "strlen": {
+      "crc": "0x90d19584",
+      "status": "kernel_source_match"
+    },
+    "strnlen": {
+      "crc": "0xb5bedffb",
+      "status": "kernel_source_match"
+    },
+    "sync_file_create": {
+      "crc": "0x5ebde5bf",
+      "status": "kernel_source_match"
+    },
+    "sync_file_get_fence": {
+      "crc": "0x107f981a",
+      "status": "kernel_source_match"
+    },
+    "synx_create": {
+      "crc": "0x185b8fe2",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_enable_resources": {
+      "crc": "0x5e9b97cd",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_import": {
+      "crc": "0x7c670d90",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_initialize": {
+      "crc": "0x3f5ed08e",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_release": {
+      "crc": "0xc88ea397",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_signal": {
+      "crc": "0x9e8a6859",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "synx_uninitialize": {
+      "crc": "0x72216f83",
+      "provider": "synx_driver",
+      "status": "module_export_match"
+    },
+    "sysfs_create_bin_file": {
+      "crc": "0xb23e52fc",
+      "status": "kernel_source_match"
+    },
+    "sysfs_create_file_ns": {
+      "crc": "0x73909de4",
+      "status": "kernel_source_match"
+    },
+    "sysfs_create_files": {
+      "crc": "0x9c774e62",
+      "status": "kernel_source_match"
+    },
+    "sysfs_create_group": {
+      "crc": "0x3ee3b24e",
+      "status": "kernel_source_match"
+    },
+    "sysfs_create_link": {
+      "crc": "0xecdc1112",
+      "status": "kernel_source_match"
+    },
+    "sysfs_notify": {
+      "crc": "0x475824e6",
+      "status": "kernel_source_match"
+    },
+    "sysfs_remove_bin_file": {
+      "crc": "0x77350175",
+      "status": "kernel_source_match"
+    },
+    "sysfs_remove_files": {
+      "crc": "0xcc77088f",
+      "status": "kernel_source_match"
+    },
+    "sysfs_remove_group": {
+      "crc": "0xe6c16e7a",
+      "status": "kernel_source_match"
+    },
+    "sysfs_streq": {
+      "crc": "0x630f4ceb",
+      "status": "kernel_source_match"
+    },
+    "sysstats_register_kgsl_stats_cb": {
+      "crc": "0xee132fcc",
+      "provider": "msm_sysstats",
+      "status": "module_export_match"
+    },
+    "sysstats_unregister_kgsl_stats_cb": {
+      "crc": "0xd272d446",
+      "provider": "msm_sysstats",
+      "status": "module_export_match"
+    },
+    "system_unbound_wq": {
+      "crc": "0x571c73d5",
+      "status": "kernel_source_match"
+    },
+    "system_wq": {
+      "crc": "0x571c73d5",
+      "status": "kernel_source_match"
+    },
+    "thermal_cooling_device_unregister": {
+      "crc": "0xd0ed0eab",
+      "status": "kernel_source_match"
+    },
+    "thermal_of_cooling_device_register": {
+      "crc": "0x20f6ea5e",
+      "status": "kernel_source_match"
+    },
+    "thermal_zone_get_temp": {
+      "crc": "0xe29be9fc",
+      "status": "kernel_source_match"
+    },
+    "thermal_zone_get_zone_by_name": {
+      "crc": "0xdcba0806",
+      "status": "kernel_source_match"
+    },
+    "timer_delete": {
+      "crc": "0x5f54576f",
+      "status": "kernel_source_match"
+    },
+    "timer_delete_sync": {
+      "crc": "0x5f54576f",
+      "status": "kernel_source_match"
+    },
+    "trace_array_put": {
+      "crc": "0xb82d3f24",
+      "status": "kernel_source_match"
+    },
+    "trace_event_buffer_commit": {
+      "crc": "0xffe3783c",
+      "status": "kernel_source_match"
+    },
+    "trace_event_buffer_reserve": {
+      "crc": "0x40964d00",
+      "status": "kernel_source_match"
+    },
+    "trace_event_printf": {
+      "crc": "0xa84d2cea",
+      "status": "kernel_source_match"
+    },
+    "trace_event_raw_init": {
+      "crc": "0x03bb0b0a",
+      "status": "kernel_source_match"
+    },
+    "trace_event_reg": {
+      "crc": "0xa592c8d9",
+      "status": "kernel_source_match"
+    },
+    "trace_handle_return": {
+      "crc": "0x214af8bf",
+      "status": "kernel_source_match"
+    },
+    "trace_print_flags_seq": {
+      "crc": "0x68997aac",
+      "status": "kernel_source_match"
+    },
+    "trace_print_symbols_seq": {
+      "crc": "0x459aaae0",
+      "status": "kernel_source_match"
+    },
+    "trace_raw_output_prep": {
+      "crc": "0xa5de8526",
+      "status": "kernel_source_match"
+    },
+    "unregister_chrdev_region": {
+      "crc": "0x0bc5fb0d",
+      "status": "kernel_source_match"
+    },
+    "up_read": {
+      "crc": "0x512802b6",
+      "status": "kernel_source_match"
+    },
+    "update_devfreq": {
+      "crc": "0x3da9f206",
+      "status": "kernel_source_match"
+    },
+    "usleep_range_state": {
+      "crc": "0xfdbae8c6",
+      "status": "kernel_source_match"
+    },
+    "vfree": {
+      "crc": "0x3702a4be",
+      "status": "kernel_source_match"
+    },
+    "vm_insert_page": {
+      "crc": "0xe5b83e90",
+      "status": "kernel_source_match"
+    },
+    "vmalloc_noprof": {
+      "crc": "0x38faebe9",
+      "status": "kernel_source_match"
+    },
+    "vmap": {
+      "crc": "0x100c7d62",
+      "status": "kernel_source_match"
+    },
+    "vmf_insert_pfn": {
+      "crc": "0x996c2ac5",
+      "status": "kernel_source_match"
+    },
+    "vsnprintf": {
+      "crc": "0x78dfe782",
+      "status": "kernel_source_match"
+    },
+    "vunmap": {
+      "crc": "0x3702a4be",
+      "status": "kernel_source_match"
+    },
+    "vzalloc_noprof": {
+      "crc": "0x38faebe9",
+      "status": "kernel_source_match"
+    },
+    "wait_for_completion": {
+      "crc": "0x7da92691",
+      "status": "kernel_source_match"
+    },
+    "wait_for_completion_interruptible": {
+      "crc": "0xf8191fb5",
+      "status": "kernel_source_match"
+    },
+    "wait_for_completion_timeout": {
+      "crc": "0x6dc35028",
+      "status": "kernel_source_match"
+    },
+    "wake_up_process": {
+      "crc": "0xb40d9875",
+      "status": "kernel_source_match"
+    }
+  }
+}

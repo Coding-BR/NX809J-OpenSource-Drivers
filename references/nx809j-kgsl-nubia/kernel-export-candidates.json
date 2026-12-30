@@ -1,6 +1,7 @@
 {
   "description": "Source locations found by scanning exported symbol declarations in the prepared kernel tree. Presence does not establish configuration or ABI compatibility.",
   "files": {
+    "drivers/android/vendor_hooks.c": "3644da10d742a099c3abb7ed714cdd59721528d8448ea192c5b6532327bccb8c",
     "drivers/base/component.c": "2b5a1ab6c19cb05295e7ebd2cda8bdbe808650d89e035fbdc143acb055a90b19",
     "drivers/base/core.c": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
     "drivers/base/devres.c": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
@@ -10,19 +11,24 @@
     "drivers/devfreq/devfreq.c": "8bfd01cb92ac27774d092c849cd20d13eeb190696c2ffff149bf89d9a6dfa57d",
     "drivers/dma-buf/dma-fence-array.c": "79183d578f403362aba1b242aa3a269eb17166d509691822f84a7a217db976c5",
     "drivers/dma-buf/dma-fence.c": "2145c984d6b5f1bdaf0f08bf5cd5a925b16c231984b04c7b5a9851055d800a68",
+    "drivers/gpu/trace/trace_gpu_mem.c": "18cc7ead7d7cfff814335af3ec3790d86b7eccb58758a809886729598b2894c0",
     "drivers/iommu/iommu.c": "5e8b27cd8c03b1bc1393c888bbe2e4f36a48269897fc443b73b765a99565d4ad",
     "drivers/nvmem/core.c": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+    "drivers/of/base.c": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
     "drivers/opp/core.c": "d0eb5a499d38a2a5b3aca1b87be25f340e6a05ab87a2dee7e61faeadc9d8fe3b",
     "drivers/regulator/devres.c": "bdcec035dcb73a822f7e9c98e8c548a181c4ae77d1635df5b324ca5339a8f8eb",
+    "drivers/reset/core.c": "9f8c95d56aa7638785209b784a55cc47a271d9d0fdc40b7c5c5455c4a48b3cd9",
     "drivers/thermal/thermal_helpers.c": "b09d7154b67c6d124c566ab4fec764a66b2581e6aea5132f7d474128b634959b",
     "fs/seq_file.c": "64d93a79268e0f9c7c85310262c89bac2b69bb5c14806ee4e70b576dd9e9fd9d",
     "fs/sysfs/file.c": "d4e03a65749e1c5691ab0a11408218834c91f2b3967fc9ffd4c32af83a9ab9f0",
+    "init/version.c": "94f91b9045f23a8824ae55cd117063521b9a0cf270409654c39ba181f4d2bc52",
     "kernel/kthread.c": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
     "kernel/locking/rtmutex_api.c": "f5f15ed9ccc2461372fc36fe65ab9f82ed7db762b0ef34ac390d897866d0991f",
     "kernel/locking/spinlock.c": "ad0959a4499a6d63778884b78d264050360f4c74bc3b9396dacedec8944b02c6",
     "kernel/pid.c": "bf9ae737deecd1b3249cec5e2e31fbbff9ed9b3cd07bc88bb549d979685fd9b9",
     "kernel/sched/syscalls.c": "86159fa0c7295f442d6b9f232b68078f564e3609c5d75650bb14c658308f5136",
     "kernel/time/timekeeping.c": "3a7df98afc92addca0cf30f6d95d0d6da60babb78fdadd6d74753746ec3e2734",
+    "kernel/trace/bpf_trace.c": "7ccb0b8865f9ce2ba1e696115b79bf8616477e3f318bf2785fcd43f11273a95a",
     "kernel/trace/trace.c": "cf647e5e94e25bb31c001eac0984499b457ef980dfb65a38cdb6b1139532ea34",
     "kernel/trace/trace_output.c": "9c39eb4f57a79689b2f982e9e6c50904326787f538be0a09637b13a53b23a9d5",
     "lib/idr.c": "522c9722892c943bc68bba7716255d7a0d58a4dbc97b347cee011fdfb6746946",
@@ -58,8 +64,35 @@
     "__rt_mutex_init": [
       "kernel/locking/rtmutex_api.c"
     ],
+    "__traceiter_gpu_mem_total": [
+      "drivers/gpu/trace/trace_gpu_mem.c"
+    ],
+    "__tracepoint_android_rvh_shmem_get_folio": [
+      "drivers/android/vendor_hooks.c"
+    ],
+    "__tracepoint_gpu_mem_total": [
+      "drivers/gpu/trace/trace_gpu_mem.c"
+    ],
+    "__tracepoint_mmap_lock_acquire_returned": [
+      "mm/mmap_lock.c"
+    ],
+    "__tracepoint_mmap_lock_released": [
+      "mm/mmap_lock.c"
+    ],
+    "__tracepoint_mmap_lock_start_locking": [
+      "mm/mmap_lock.c"
+    ],
+    "_dev_crit": [
+      "drivers/base/core.c"
+    ],
     "_raw_spin_trylock_bh": [
       "kernel/locking/spinlock.c"
+    ],
+    "bpf_trace_run10": [
+      "kernel/trace/bpf_trace.c"
+    ],
+    "bpf_trace_run11": [
+      "kernel/trace/bpf_trace.c"
     ],
     "check_move_unevictable_folios": [
       "mm/vmscan.c"
@@ -165,6 +198,9 @@
     "idr_replace": [
       "lib/idr.c"
     ],
+    "init_uts_ns": [
+      "init/version.c"
+    ],
     "interval_tree_insert": [
       "lib/interval_tree.c"
     ],
@@ -219,6 +255,9 @@
     "nvmem_cell_read_u32": [
       "drivers/nvmem/core.c"
     ],
+    "of_find_matching_node_and_match": [
+      "drivers/of/base.c"
+    ],
     "platform_get_irq_byname_optional": [
       "drivers/base/platform.c"
     ],
@@ -227,6 +266,9 @@
     ],
     "reclaim_shmem_address_space": [
       "mm/shmem.c"
+    ],
+    "reset_control_reset": [
+      "drivers/reset/core.c"
     ],
     "rt_mutex_lock": [
       "kernel/locking/rtmutex_api.c"

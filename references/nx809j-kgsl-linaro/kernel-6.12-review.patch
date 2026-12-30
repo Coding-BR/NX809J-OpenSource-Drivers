@@ -1,0 +1,20 @@
+--- a/kgsl.c
++++ b/kgsl.c
+@@ -61 +61 @@
+-#define KGSL_DMA_BIT_MASK	DMA_BIT_MASK(64)
++#define KGSL_DMA_BIT_MASK	~0ULL
+@@ -5162 +5162 @@
+-	static u64 dma_mask = (u64)DMA_BIT_MASK(64);
++	static u64 dma_mask = (u64)~0ULL;
+@@ -5425 +5425 @@
+-	static u64 dma_mask = (u64)DMA_BIT_MASK(64);
++	static u64 dma_mask = (u64)~0ULL;
+--- a/kgsl_iommu.h
++++ b/kgsl_iommu.h
+@@ -11,0 +12 @@
++#include <linux/qcom-io-pgtable.h>
+--- a/governor_msm_adreno_tz.c
++++ b/governor_msm_adreno_tz.c
+@@ -0,0 +1,2 @@
++#include <linux/of.h>
++#include <linux/of_device.h>

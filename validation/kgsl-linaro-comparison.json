@@ -1,0 +1,30 @@
+{
+  "scope": "Offline ARM64 composite object comparison. Raw bytes include relocations. Direct branch normalization does not establish behavior.",
+  "baseline": {
+    "source": "Nubia pinned revision, Canoe HFI v2",
+    "candidate_function_symbols": 2641,
+    "raw_symbol_matches": 1275
+  },
+  "alternatives": {
+    "16.0.r4": {
+      "stock_function_symbols": 2715,
+      "candidate_function_symbols": 2738,
+      "raw_symbol_matches": 1129,
+      "unique_stock_function_names": 2610,
+      "unique_candidate_function_names": 2634,
+      "unique_raw_matches": 1080,
+      "unique_direct_branch_normalized_matches": 1120
+    },
+    "16.0.r15": {
+      "stock_function_symbols": 2715,
+      "candidate_function_symbols": 2736,
+      "raw_symbol_matches": 1129,
+      "unique_stock_function_names": 2610,
+      "unique_candidate_function_names": 2632,
+      "unique_raw_matches": 1080,
+      "unique_direct_branch_normalized_matches": 1120
+    }
+  },
+  "reproduction": "tools/build_kgsl_linaro_review.sh",
+  "decision": "Keep Nubia as the current base. Neither CodeLinaro release improved raw matches."
+}

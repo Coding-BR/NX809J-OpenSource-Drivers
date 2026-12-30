@@ -787,3 +787,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](qcom-sysmon-source-chain.md). Dois builds idênticos. A cadeia GLINK permanece parcial. Sem instalação. / Two identical builds. GLINK remains partial. No installation.
 
 **SYNX · ligação offline com fontes / source-backed offline link.** [105/105 CRCs de importação, 28/28 de exportação e 26/26 KCFI](synx-source-linked-review.md). 157/216 funções brutas coincidem. Runtime normalizado ainda diverge. Sem instalação. / Normalized runtime still differs. No installation.
+
+**KGSL · comparação e provedores offline / offline comparison and providers.** [441 CRCs do kernel, 30 de módulos e 1 de objeto de fonte](kgsl-provider-coverage.md) coincidem. Duas versões esperadas permanecem pendentes. A base Nubia superou duas revisões CodeLinaro na comparação bruta. Sem instalação. / The Nubia base exceeded both CodeLinaro revisions in raw comparison. No installation.
+
+**msm_performance · fonte candidata / source candidate.** [18/23 funções e CRC da exportação](msm-performance-source-review.md) coincidem. Há 48/52 CRCs de importação conferidos em fontes do kernel. Ligação e runtime pendentes. Sem instalação. / Linking and runtime remain pending. No installation.
