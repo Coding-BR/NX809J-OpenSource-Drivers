@@ -26,7 +26,7 @@ O Build ID carregado é `731dfd2007507f89086ecdea6cdb37258f6e60f4`. O hash do m�
 
 Em 5745 MHz, o Wi-Fi reconectou após desligar e ligar e respondeu a [20/20 pacotes](../validation/qcacld3-chain-v10-reconnect.json). A [medição de um minuto](../validation/qcacld3-chain-v10-link-stability.json) recebeu 60/60 sem aumento dos contadores de erro ou descarte. A [transferência local](../validation/qcacld3-chain-v10-extended-tcp.json) concluiu 512 MiB em cada sentido, com cerca de 251 e 311 Mbit/s medidos no servidor. O envio inclui efeitos dos buffers de socket.
 
-A [consulta de capacidades](../validation/qcacld3-chain-v10-radio-capabilities.json) registra bandas anunciadas de 2,4, 5 e 6 GHz e modos AP e P2P. A operação nas demais bandas e nos modos anunciados ainda precisa de testes reais. Suspensão e retomada, consumo prolongado, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware continuam pendentes.
+A [consulta de capacidades](../validation/qcacld3-chain-v10-radio-capabilities.json) registra bandas anunciadas de 2,4, 5 e 6 GHz e modos AP e P2P. Em um ponto de acesso temporário de 2,4 GHz, o telefone conectou em 2437 MHz e respondeu a [30/30 pacotes](../validation/qcacld3-chain-v10-band24.json), sem aumento dos contadores de erro ou descarte. A transferência TCP nesse ponto de acesso não foi concluída. A causa permanece sem confirmação. As conexões anteriores foram restauradas e os perfis temporários removidos. A operação em 6 GHz e nos modos anunciados ainda precisa de testes reais. Suspensão e retomada, consumo prolongado, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware continuam pendentes.
 
 ## Reprodução local
 
@@ -34,4 +34,4 @@ O [preparo isolado](../tools/build_qcacld_vendor_limit_full.sh) aceita `NX_QCACL
 
 ## English summary
 
-Signed v10 is live and passed boot, identity, 5 GHz reconnection, stability and local TCP checks. Its chain-mask decision matched stock in 792 synthetic cases. Other bands and operating modes remain unverified.
+Signed v10 is live and passed boot, identity, 5 GHz reconnection, stability and local TCP checks. A temporary 2.4 GHz AP passed 30/30 ICMP packets. TCP on that AP remains unverified. Its chain-mask decision matched stock in 792 synthetic cases. Other bands and operating modes remain unverified.

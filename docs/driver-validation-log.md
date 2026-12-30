@@ -558,3 +558,5 @@ A [v9](qcacld3-eht-security-v9.md) recebeu 60/60 pacotes em 5 GHz sem aumento de
 ## 2026-12-30 · QCACLD3 v10 no aparelho
 
 A [v10](qcacld3-chain-mask-v10.md) foi instalada com autorização e passou no boot, identidade, reconexão, estabilidade de 60/60 pacotes e transferência local de 512 MiB em cada sentido em 5 GHz. A equivalência integral permanece sem comprovação.
+
+**Teste adicional em 2,4 GHz.** A v10 conectou ao ponto de acesso temporário em 2437 MHz e recebeu 30/30 pacotes. O TCP não concluiu. Os perfis temporários foram removidos e as conexões anteriores restauradas. [Evidência](../validation/qcacld3-chain-v10-band24.json)

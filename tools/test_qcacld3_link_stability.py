@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--expected-build-id", required=True)
     parser.add_argument("--count", type=int, default=60)
+    parser.add_argument("--target", help="Optional IPv4 address on the wlan0 subnet")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if not 2 <= args.count <= 300:
@@ -50,12 +51,20 @@ def main():
     before_id = identity()
     if before_id != args.expected_build_id:
         raise SystemExit("Loaded module differs from expected build ID")
-    routes = shell("ip", "-4", "route", "show", "table", "all", "dev", "wlan0")
-    gateways = [line.split()[2] for line in routes.splitlines()
-                if line.split()[:2] == ["default", "via"]]
-    if len(gateways) != 1:
-        raise SystemExit("Expected exactly one Wi-Fi IPv4 gateway")
-    gateway = str(ipaddress.IPv4Address(gateways[0]))
+    if args.target:
+        target = ipaddress.IPv4Address(args.target)
+        addresses = re.findall(r"\binet (\d+\.\d+\.\d+\.\d+/\d+)",
+                               shell("ip", "-o", "-4", "addr", "show", "wlan0"))
+        if not any(target in ipaddress.IPv4Interface(a).network for a in addresses):
+            raise SystemExit("Target is outside the wlan0 subnet")
+    else:
+        routes = shell("ip", "-4", "route", "show", "table", "all", "dev", "wlan0")
+        gateways = [line.split()[2] for line in routes.splitlines()
+                    if line.split()[:2] == ["default", "via"]]
+        if len(gateways) != 1:
+            raise SystemExit("Expected exactly one Wi-Fi IPv4 gateway")
+        target = ipaddress.IPv4Address(gateways[0])
+    gateway = str(target)
     before = snapshot()
     if before["frequency_mhz"] is None:
         raise SystemExit("Wi-Fi is not connected")
@@ -74,13 +83,13 @@ def main():
               and before["frequency_mhz"] == after["frequency_mhz"])
     report = {
         "collected_at_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "Wi-Fi gateway ICMP only, with before and after interface counters",
+        "scope": "Wi-Fi local ICMP with before and after interface counters",
         "build_id_before": before_id, "build_id_after": after_id,
         "before": before, "after": after, "counter_deltas": deltas,
         "transmitted": transmitted, "received": received, "packet_loss_percent": loss,
         "rtt_min_avg_max_mdev_ms": list(map(float, rtt[1].split("/"))) if rtt else None,
         "status": "PASS" if passed else "CHECK",
-        "limitations": "No continuous channel monitoring or other bands, power states or traffic classes tested. Gateway address omitted.",
+        "limitations": "No continuous channel monitoring or other power states or traffic classes tested. Target address omitted.",
     }
     data = json.dumps(report, indent=2) + "\n"
     if args.output:
