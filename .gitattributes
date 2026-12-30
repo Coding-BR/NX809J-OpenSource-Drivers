@@ -120,3 +120,13 @@ references/nx809j-i2c-msm-geni-source-abi/sm8750-adaptation.patch -whitespace
 
 references/nx809j-sched-walt-source-review/core-ctl-config.patch -whitespace
 variants/oneplus-reference/sched-walt/** -whitespace
+
+# Preserve AWINIC upstream CRLF bytes.
+variants/nx769j-aw9620x/*.c -text -whitespace
+variants/nx769j-aw9620x/*.h -text -whitespace
+
+# Preserve upstream context in the generated AW9620x patch.
+references/nx809j-aw9620x-source-abi/port.patch -whitespace
+
+# The port retains upstream formatting outside the API changes.
+variants/nx809j-aw9620x-port/** -whitespace

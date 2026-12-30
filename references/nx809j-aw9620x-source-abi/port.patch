@@ -1,0 +1,150 @@
+--- a/aw9620x.c
++++ b/aw9620x.c
+@@ -12,6 +12,7 @@
+ */
+ 
+ #include <linux/module.h>
++#include <linux/pinctrl/consumer.h>
+ #include <linux/kernel.h>
+ #include <linux/i2c.h>
+ #include <linux/of_gpio.h>
+@@ -1578,11 +1579,15 @@
+ 					uint8_t module, uint8_t command)
+ {
+ 	int32_t ret = -1;
+-	uint32_t pack_len = AW_PACK_FIXED_SIZE + length;
++	uint32_t pack_len;
+ 	uint8_t ack_addr[2] = { 0 };
+ 	uint32_t cmd_status = 0;
+-
+-	struct aw_soc_protocol *prot_pack_r = (struct aw_soc_protocol *)kzalloc(pack_len, GFP_KERNEL);
++	struct aw_soc_protocol *prot_pack_r;
++
++	if (length < sizeof(cmd_status) || length > U32_MAX - AW_PACK_FIXED_SIZE)
++		return -EINVAL;
++	pack_len = AW_PACK_FIXED_SIZE + length;
++	prot_pack_r = kzalloc(pack_len, GFP_KERNEL);
+ 	if (prot_pack_r == NULL) {
+ 		AWLOGE(aw9620x->dev, "kzalloc_ err!");
+ 		return -1;
+@@ -2567,7 +2572,7 @@
+ 		AWLOGD(aw9620x->dev, "gpio_to_irq-sar%d",aw9620x->sar_num);
+ 		ret = devm_gpio_request_one(aw9620x->dev,
+ 					aw9620x->irq_gpio,
+-					GPIOF_DIR_IN | GPIOF_INIT_HIGH,
++					GPIOF_IN,
+ 					irq_gpio_name);
+ 		AWLOGD(aw9620x->dev, "devm_gpio_request_one-sar%d",aw9620x->sar_num);
+ 		if (ret) {
+@@ -3320,8 +3325,8 @@
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3343,8 +3348,8 @@
+ 	uint32_t curr_status = 0;
+ 	uint32_t irq_status = 0;
+ 
+-	if (sscanf(buf, "%d", &mode) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &mode)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3459,8 +3464,8 @@
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3497,8 +3502,8 @@
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3532,8 +3537,8 @@
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3562,13 +3567,13 @@
+ 						struct device_attribute *attr,
+ 						const char *buf, size_t count)
+ {
+-	uint32_t flag = 0;
++	int32_t flag = 0;
+ 	//struct aw9620x *aw9620x = dev_get_drvdata(dev);
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtoint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+ 
+@@ -3816,7 +3821,7 @@
+ 		struct led_classdev *cdev = dev_get_drvdata(dev);
+          struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &cali_flag) != 1)
++	if (kstrtouint(buf, 0, &cali_flag))
+ 		return count;
+ 
+ 	if (cali_flag == AW_TURE) {
+@@ -3924,8 +3929,8 @@
+ 	struct led_classdev *cdev = dev_get_drvdata(dev);
+ 	struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
+ 
+-	if (sscanf(buf, "%d", &flag) != 1) {
+-		AWLOGE(aw9620x->dev, "sscanf parse err");
++	if (kstrtouint(buf, 0, &flag)) {
++		AWLOGE(aw9620x->dev, "integer parse err");
+ 		return count;
+ 	}
+    AWLOGD(aw9620x->dev, "flag = %d", flag);
+@@ -4136,7 +4141,7 @@
+ 
+ 
+ 
+-static int aw9620x_i2c_probe(struct i2c_client *i2c, const struct i2c_device_id *id)
++static int aw9620x_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct aw9620x *aw9620x = NULL;
+ 	int32_t ret = -1;
+--- a/aw9620x.h
++++ b/aw9620x.h
+@@ -1056,7 +1056,7 @@
+ 	uint8_t module;
+ 	uint8_t command;
+ 	uint16_t length;
+-	uint8_t value[0];
++	uint8_t value[];
+ };
+ /************************************************/
+ 

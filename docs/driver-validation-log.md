@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [AW9620x](aw9620x-nx769j-source-review.md) compilou com 63 CRCs coincidentes e 10/80 funções coincidentes. Runtime divergente, sem instalação. / Compiled with 63 matching CRCs and 10/80 matching functions. Runtime differs, no installation.
+
 **30/12/2026 ·** [MSM GPI e UFS com provedores reconstruídos](strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.
 
 **30/12/2026 ·** [Comparações estritas de provedores e módulos](offline-provider-batch.md) e [reconstrução offline de clk-qcom](clk-qcom-lineage-probe.md). Resultados locais, sem instalação ou teste físico nesta rodada. / Local results, without installation or physical testing in this batch.
