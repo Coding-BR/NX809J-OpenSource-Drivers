@@ -1,0 +1,95 @@
+{
+  "source_manifest": "references/nx809j-drm-display-helper-mixed/sources.json",
+  "sources": [
+    {
+      "basis": "Local out-of-tree Kbuild based on pinned display/Makefile and stock component evidence.",
+      "generated_kbuild": true,
+      "license": "Project build file",
+      "path": "drivers/drm_display_helper/Makefile",
+      "revision": null,
+      "sha256": "9cd245cd9e1bf2de213e2e995f32e11ea6f370706f1110fbf2784a95e5e8a552",
+      "source_sha256": null,
+      "source_url": null,
+      "target": "Makefile"
+    },
+    {
+      "basis": "Unmodified kernel source; component selection inferred from stock object paths and exports.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "drivers/drm_display_helper/drm_display_helper_mod.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "3b0935abf7d6d92312c54bb4e7f29bf3544666b4d80befec432eb256f275e42c",
+      "source_sha256": "3b0935abf7d6d92312c54bb4e7f29bf3544666b4d80befec432eb256f275e42c",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_display_helper_mod.c",
+      "target": "drm_display_helper_mod.c"
+    },
+    {
+      "basis": "Unmodified kernel source; component selection inferred from stock object paths and exports.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "drivers/drm_display_helper/drm_dp_dual_mode_helper.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "2c96f59cf5a0d7d4830eb22116ce1683de69ec23c7e555766f145c0c2245c8d8",
+      "source_sha256": "2c96f59cf5a0d7d4830eb22116ce1683de69ec23c7e555766f145c0c2245c8d8",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_dp_dual_mode_helper.c",
+      "target": "drm_dp_dual_mode_helper.c"
+    },
+    {
+      "basis": "Unmodified Linux v6.11 source.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "variants/nx809j-drm-display-helper-mixed/drm_dp_helper.c",
+      "revision": "98f7e32f20d28ec452afb208f9cffc08448a2652",
+      "sha256": "8a0fa4c9b7e928ccb19e63074d7cb939532e4494e0c66859dbc231b1ec5208e7",
+      "source_sha256": "8a0fa4c9b7e928ccb19e63074d7cb939532e4494e0c66859dbc231b1ec5208e7",
+      "source_url": "https://github.com/torvalds/linux/blob/98f7e32f20d28ec452afb208f9cffc08448a2652/drivers/gpu/drm/display/drm_dp_helper.c",
+      "target": "drm_dp_helper.c"
+    },
+    {
+      "basis": "Unmodified kernel source; component selection inferred from stock object paths and exports.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "drivers/drm_display_helper/drm_dp_helper_internal.h",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "caf04f4863f2688450bd613b8f0526e4d498f80ef39904ae99e34a654bd28fa3",
+      "source_sha256": "caf04f4863f2688450bd613b8f0526e4d498f80ef39904ae99e34a654bd28fa3",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_dp_helper_internal.h",
+      "target": "drm_dp_helper_internal.h"
+    },
+    {
+      "basis": "Historical Linux GUID-type revision, with current secure guid_gen retained and earlier seq_printf output. See adaptation.md.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "variants/nx809j-drm-display-helper-mixed/drm_dp_mst_topology.c",
+      "revision": "33929707b808ba7839c40c15d3e68cbc51070b31",
+      "sha256": "aefc3e17764cdcb8578d5c11d26747bda420e62ce304ffb69f28163f52debba6",
+      "source_sha256": "f322a727a2c354658a1ee5a502d0e291f3510575142bc38a633bf188d66e03a5",
+      "source_url": "https://github.com/torvalds/linux/blob/33929707b808ba7839c40c15d3e68cbc51070b31/drivers/gpu/drm/display/drm_dp_mst_topology.c",
+      "target": "drm_dp_mst_topology.c"
+    },
+    {
+      "basis": "Unmodified kernel source; component selection inferred from stock object paths and exports.",
+      "generated_kbuild": false,
+      "license": "GPL-2.0-only",
+      "path": "drivers/drm_display_helper/drm_dp_mst_topology_internal.h",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "607246ab06325565f3d063fc8f70f184726560471509d013cdcc29dc32aad331",
+      "source_sha256": "607246ab06325565f3d063fc8f70f184726560471509d013cdcc29dc32aad331",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_dp_mst_topology_internal.h",
+      "target": "drm_dp_mst_topology_internal.h"
+    },
+    {
+      "basis": "Unmodified kernel source; component selection inferred from stock object paths and exports.",
+      "generated_kbuild": false,
+      "license": "MIT",
+      "path": "drivers/drm_display_helper/drm_dsc_helper.c",
+      "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+      "sha256": "66a2b562e94231a22a48bdfd3ceef75092f50976618939eb05aab2272a2ff088",
+      "source_sha256": "66a2b562e94231a22a48bdfd3ceef75092f50976618939eb05aab2272a2ff088",
+      "source_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/kernel_platform/common/drivers/gpu/drm/display/drm_dsc_helper.c",
+      "target": "drm_dsc_helper.c"
+    }
+  ],
+  "stock_module": "drm_display_helper.ko",
+  "stock_sha256": "757fda285300fcb61ffc04b134dce00319727ab18964ef9bd76ffc9bc72ab817"
+}

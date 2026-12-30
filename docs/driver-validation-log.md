@@ -713,3 +713,7 @@ A [rodada de comparação](strict-revalidation-2026-12-31.md) registra provedore
 **coresight-stm · parcial / partial.** [29/29 funções, KCFI e CRCs coincidentes](coresight-stm-provider-review.md). O provedor `stm_core` continua parcial. Sem instalação. / The STM provider remains partial. No installation.
 
 **stm_core · 54 cenários adicionais / 54 additional scenarios.** [Vínculo e remoção emulados](stm-core-reconstruction.md). A implementação permanece parcial. Sem instalação. / Link and detach emulation passed. Implementation remains partial. No installation.
+
+**Rodada offline · CoreSight, CPUSS, VADC e EUD.** [Cinco comparações estritas](strict-provider-upgrades.md) passaram com provedores recompilados. O total geral permanece 265/416. [Compilador AOSP verificado](android-clang-r536225.md). O [Display Helper](drm-display-helper-mixed-review.md) compilou com 198/219 funções brutas e 160/160 CRCs de exportação, mantendo estado parcial. Nenhum módulo foi instalado. / Five strict comparisons passed. Display Helper remains partial. No modules were installed.
+
+O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.json) inclui ZTE, GPIO, QPaCE, ARM SMMU e Display Helper. Os resultados de compilação e as divergências foram preservados. [Fonte NX769J consultada](../references/nx809j-source-review-2026-12-30.json) para versão de hardware permanece sem integração. / The batch contains partial attempts and failed builds. The reviewed NX769J source was not adopted.

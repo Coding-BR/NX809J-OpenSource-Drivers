@@ -198,3 +198,15 @@ Para repetir a simulação, use Python com Unicorn e pyelftools.
 ```bash
 python3 tools/test_i2c_msm_geni_emulation.py   --stock /caminho/original/i2c-msm-geni.ko   --candidate /caminho/candidata/i2c-msm-geni.ko
 ```
+
+## Cinco comparações adicionais / Five additional comparisons
+
+| Módulo | Funções brutas | CRCs do kernel + módulos | Evidências |
+|---|---:|---:|---|
+| coresight-tgu | 9/9 | 14 + 3 | [Relatório](../validation/coresight-tgu-strict-upgrade-candidate.json) |
+| coresight-tpda | 29/29 | 28 + 6 | [Relatório](../validation/coresight-tpda-strict-upgrade-candidate.json) |
+| qcom_cpuss_sleep_stats_v4 | 17/17 | 21 + 1 | [Relatório](../validation/qcom-cpuss-sleep-stats-v4-strict-upgrade-candidate.json) |
+| qcom-vadc-common | 33/33 | 2 + 0 | [Relatório](../validation/qcom-vadc-common-strict-upgrade-candidate.json) |
+| eud | 27/27 | 58 + 2 | [Relatório](../validation/eud-strict-upgrade-candidate.json) |
+
+Os cinco já estavam no total offline. A comparação estrita reforça a evidência com provedores recompilados. Nenhum módulo foi instalado. / All five were already counted offline. Strict comparisons used rebuilt providers. No modules were installed.

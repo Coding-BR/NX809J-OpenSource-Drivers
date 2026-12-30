@@ -32,9 +32,11 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **CoreSight STM · parcial / partial.** [29/29 funções e 26/26 KCFI coincidem](docs/coresight-stm-provider-review.md). O provedor STM permanece parcial. Sem instalação. / STM provider remains partial. No installation.
 
+**Display Helper · parcial / partial.** [198/219 funções e 160/160 CRCs de exportação](docs/drm-display-helper-mixed-review.md). Sem instalação. / No installation.
+
 **CoreSight dummy · offline.** [9/9 funções, KCFI e 29 CRCs coincidem](docs/coresight-dummy-prefix-source-abi.md). Sem instalação. / No installation.
 
-**Índice estrito / Strict index.** [256 módulos com evidências de comparação](docs/strict-revalidation-2026-12-31.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
+**Índice estrito / Strict index.** [261 módulos com evidências de comparação](docs/strict-provider-upgrades.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
 
 **Progresso offline / Offline progress.** 265 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
