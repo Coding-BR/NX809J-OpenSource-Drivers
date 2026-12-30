@@ -48,7 +48,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **qcom_q6v5 · parcial / partial.** [Sysmon e Remoteproc compilados de fonte, 47/47 CRCs de importação e 13/13 KCFI](docs/qcom-q6v5-source-remoteproc.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
 
-**KGSL · parcial / partial.** [Objeto ARM64 da fonte NX809J](docs/kgsl-nubia-source-review.md), 1.241 símbolos coincidentes. CRCs e runtime pendentes. Sem instalação. / No installation.
+**KGSL · parcial / partial.** [Objeto ARM64 da fonte NX809J](docs/kgsl-nubia-source-review.md), 1.275 símbolos coincidentes com HFI v2. CRCs e runtime pendentes. Sem instalação. / No installation.
 
 **QRTR · parcial / partial.** [Variante OnePlus ajustada](docs/qrtr-source-review.md) compilada com 141/145 CRCs de importação e 5/8 de exportação. Sem instalação. / No installation. [Fonte do kernel compilada em objeto ARM64](docs/qrtr-source-review.md), com 27/54 funções brutas coincidentes. Módulo e CRCs pendentes, sem instalação. / Module and CRCs pending, no installation.
 

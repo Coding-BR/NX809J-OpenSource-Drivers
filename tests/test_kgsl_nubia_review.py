@@ -18,3 +18,9 @@ class KgslNubiaReviewTests(unittest.TestCase):
         self.assertLessEqual(report["raw_matching_symbols"], report["candidate_symbols"])
         self.assertFalse(report["module_linked"])
         self.assertFalse(report["device_test"])
+
+    def test_hfi_profile_remains_partial(self):
+        report = json.loads((ROOT / "validation/kgsl-hfi-v2-profile.json").read_text())
+        self.assertGreater(report["raw_matching_symbols"], report["baseline_raw_matching_symbols"])
+        self.assertFalse(report["module_linked"])
+        self.assertFalse(report["device_test"])
