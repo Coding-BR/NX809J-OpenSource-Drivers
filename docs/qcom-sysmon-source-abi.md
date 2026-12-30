@@ -1,3 +1,5 @@
+> [Nova comparação com a cadeia Remoteproc atualizada / New comparison with the updated Remoteproc chain](qcom-sysmon-source-chain.md)
+
 # Sysmon e provedores · ABI por fontes / Sysmon and providers · Source ABI
 
 [Português](#português) · [English](#english)

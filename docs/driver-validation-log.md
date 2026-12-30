@@ -765,3 +765,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **Remoteproc Qualcomm · ordem SSR / SSR order.** [48/48 funções e runtime normalizado coincidem](rproc-qcom-common-ssr-order.md). Dois builds idênticos e dez cenários SSR emulados passaram. Cinco CRCs GLINK ainda usam módulos originais. Sem instalação. / Five GLINK CRCs still use stock modules. No installation.
 
 **Cadeia GLINK · fontes offline / offline sources.** [GLINK SMEM](qcom-glink-smem-source-review.md) passou em 13/13 funções e runtime normalizado. Os 82 CRCs do [Remoteproc](rproc-qcom-common-ssr-order.md) agora vêm de fontes compiladas. O GLINK principal permanece parcial pela correção de limites. Sem instalação. / Main GLINK remains partial with its bounds correction. No installation.
+
+**Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](qcom-sysmon-source-chain.md). Dois builds idênticos. A cadeia GLINK permanece parcial. Sem instalação. / Two identical builds. GLINK remains partial. No installation.

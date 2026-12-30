@@ -1,0 +1,34 @@
+{
+  "candidate_sha256": "867294a8fd8084b9db79331fa08cc0071eac6a0319c4dc5da12f62b52d881b0a",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 21,
+  "import_versions_match": true,
+  "installed": false,
+  "kcfi": {
+    "function_exports": 4,
+    "match": true,
+    "prefixes": {
+      "qcom_add_sysmon_subdev": "0xa1123387",
+      "qcom_remove_sysmon_subdev": "0x3492f0cb",
+      "qcom_sysmon_get_txn_id": "0x21860381",
+      "qcom_sysmon_shutdown_acked": "0x4551d45b"
+    }
+  },
+  "matching_export_count": 4,
+  "matching_import_count": 50,
+  "matching_raw_functions": 21,
+  "module_provider_states": {
+    "qmi_helpers": "offline_source_match",
+    "rproc_qcom_common": "offline_match_with_partial_provider"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 40,
+    "source_built_module_export": 10
+  },
+  "scope": "Remoteproc uses source-built GLINK providers. Main GLINK remains partial.",
+  "state": "offline_match_with_partial_provider",
+  "stock_sha256": "80ddd7cc4881c94b21025503b880de13c5ecad10a6fad5a3924092c9b5b68505"
+}

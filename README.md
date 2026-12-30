@@ -14,6 +14,8 @@
 
 **GLINK SMEM · revisão offline / offline review.** [13/13 funções e runtime normalizado coincidem](docs/qcom-glink-smem-source-review.md). O provedor GLINK principal conserva a correção de limites. Sem instalação. / Main GLINK retains its bounds correction. No installation.
 
+**Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](docs/qcom-sysmon-source-chain.md). A cadeia ainda inclui GLINK parcial. Sem instalação. / The chain still includes partial GLINK. No installation.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.
