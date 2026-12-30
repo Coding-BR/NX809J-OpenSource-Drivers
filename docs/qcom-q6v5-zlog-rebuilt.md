@@ -1,5 +1,7 @@
 # qcom_q6v5 com ZLOG reconstruído / Rebuilt ZLOG
 
+**Revisão posterior / Later review.** [Cadeia Sysmon e Remoteproc compilada de fonte / Source-built Sysmon and Remoteproc chain](qcom-q6v5-source-remoteproc.md).
+
 ## Português
 
 A [variante Q6V5](../variants/abi-rebuilt/qcom_q6v5/) usa a [interface ZLOG reconstruída](zlog-common-abi-rebuilt.md). O provedor gera os CRCs originais sem ponte de metadados. O cliente Q6V5 usa o campo `name` do cabeçalho público NX769J.

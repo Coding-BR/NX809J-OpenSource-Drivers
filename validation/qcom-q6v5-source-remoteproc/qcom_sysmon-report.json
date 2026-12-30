@@ -1,0 +1,111 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "7ff05c5c797153d2f92cf40cd89c1dc4cdf7530e6b3e3a90e905ac06a7f104a7",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 21,
+  "generated_exports": {
+    "qcom_add_sysmon_subdev": "0x3b4db170",
+    "qcom_remove_sysmon_subdev": "0x6c3c691a",
+    "qcom_sysmon_get_txn_id": "0x29d5c6d4",
+    "qcom_sysmon_shutdown_acked": "0x435dd66a"
+  },
+  "kcfi": {
+    "qcom_add_sysmon_subdev": {
+      "candidate": "0xa1123387",
+      "match": true,
+      "stock": "0xa1123387"
+    },
+    "qcom_remove_sysmon_subdev": {
+      "candidate": "0x3492f0cb",
+      "match": true,
+      "stock": "0x3492f0cb"
+    },
+    "qcom_sysmon_get_txn_id": {
+      "candidate": "0x21860381",
+      "match": true,
+      "stock": "0x21860381"
+    },
+    "qcom_sysmon_shutdown_acked": {
+      "candidate": "0x4551d45b",
+      "match": true,
+      "stock": "0x4551d45b"
+    }
+  },
+  "kernel_source_imports": 40,
+  "matching_export_count": 4,
+  "matching_raw_functions": 21,
+  "module_provider_states": {
+    "qmi_helpers": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 40,
+    "source_built_module_export": 10
+  },
+  "scope": "Source-built remoteproc provider chain. Runtime comparison remains diagnostic; no device installation.",
+  "source_provider_imports": {
+    "__traceiter_rproc_qcom_event": {
+      "crc": "0x205ca9be",
+      "owner": "rproc_qcom_common"
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "crc": "0x7c5aa8a7",
+      "owner": "rproc_qcom_common"
+    },
+    "qmi_add_lookup": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_request": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_cancel": {
+      "crc": "0x01f951b1",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_init": {
+      "crc": "0xf0cd9030",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_wait": {
+      "crc": "0xdb001aa5",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "qcom_add_sysmon_subdev": "0x3b4db170",
+    "qcom_remove_sysmon_subdev": "0x6c3c691a",
+    "qcom_sysmon_get_txn_id": "0x29d5c6d4",
+    "qcom_sysmon_shutdown_acked": "0x435dd66a"
+  },
+  "stock_sha256": "80ddd7cc4881c94b21025503b880de13c5ecad10a6fad5a3924092c9b5b68505",
+  "unused_validated_provider_exports": []
+}

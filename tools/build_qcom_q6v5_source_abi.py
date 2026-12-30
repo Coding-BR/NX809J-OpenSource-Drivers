@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 STOCK_SHA = "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65"
@@ -37,12 +38,36 @@ def run_logged(cmd, log, env=None):
         subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env, check=True)
 
 
+def verify_source_build(directory, reference, name, stock):
+    """Check the pinned source files and artifact identities of a diagnostic build."""
+    manifest = ROOT / "references" / reference
+    for entry in json.loads((manifest / "sources.json").read_text()):
+        source = ROOT / entry["path"]
+        built_source = directory / "module" / entry.get("target", source.name)
+        if sha(source) != entry["sha256"] or sha(built_source) != entry["sha256"]:
+            raise SystemExit("Remoteproc source mismatch: " + str(built_source))
+    candidate = directory / "module" / (name + ".ko")
+    report = json.loads((directory / "report.json").read_text())
+    if (report["stock_sha256"] != sha(stock / (name + ".ko"))
+            or report["candidate_sha256"] != sha(candidate)):
+        raise SystemExit("Remoteproc artifact identity mismatch: " + name)
+    return candidate, report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "boot-manifest", "test-python", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--rebuilt-zlog", action="store_true", help="Use source-matched ZLOG and its matching Q6V5 client")
+    parser.add_argument("--source-remoteproc", action="store_true",
+                        help="Build the Sysmon and Remoteproc provider chain from pinned sources")
+    parser.add_argument("--remoteproc-build", type=Path,
+                        help="Reuse a verified qcom_sysmon source diagnostic output directory")
     a = parser.parse_args()
+    if a.source_remoteproc and not a.rebuilt_zlog:
+        parser.error("--source-remoteproc requires --rebuilt-zlog")
+    if a.remoteproc_build and not a.source_remoteproc:
+        parser.error("--remoteproc-build requires --source-remoteproc")
     kernel, stock, out = a.kernel_source.resolve(), a.stock_dir.resolve(), a.output.resolve()
     target = stock / "qcom_q6v5.ko"
     if sha(target) != STOCK_SHA:
@@ -117,6 +142,42 @@ def main():
         proofs[provider] = {"manifest": boot[provider]["manifest"], "exports_used": used,
                             "implementation_state": boot[provider]["implementation_state"]}
 
+    if a.source_remoteproc:
+        remote = a.remoteproc_build.resolve() if a.remoteproc_build else out / "remoteproc-source"
+        remote_cache = remote.parent / "remoteproc-providers"
+        if not a.remoteproc_build:
+            remote_cache.mkdir()
+            remote_env = {**env, "NX809J_PROVIDER_CACHE_SESSION": str(uuid.uuid4())}
+            run_logged([str(a.test_python), str(ROOT / "tools/build_source_diagnostic.py"),
+                        "--module", "qcom_sysmon", "--reference", "nx809j-qcom-sysmon-source-partial",
+                        "--kernel-source", str(kernel), "--kernel-out", str(build),
+                        "--stock", str(stock / "qcom_sysmon.ko"), "--provider-directory", str(stock),
+                        "--test-python", str(a.test_python), "--output", str(remote),
+                        "--provider-cache", str(remote_cache)],
+                       out / "remoteproc-source-build.log", remote_env)
+        rproc = remote / "provider-rproc_qcom_common"
+        if not rproc.exists():
+            rproc = remote_cache / "rproc_qcom_common"
+        for name, directory, reference in (
+                ("qcom_sysmon", remote, "nx809j-qcom-sysmon-source-partial"),
+                ("rproc_qcom_common", rproc, "nx809j-rproc-qcom-common-source-partial")):
+            candidate, report = verify_source_build(directory, reference, name, stock)
+            actual = versions(candidate, "--show-exports")
+            if (actual != versions(stock / (name + ".ko"), "--show-exports")
+                    or versions(candidate, "--show-modversions") != versions(stock / (name + ".ko"), "--show-modversions")
+                    or not report.get("dependencies_match")
+                    or not report.get("kcfi") or not all(v["match"] for v in report["kcfi"].values())):
+                raise SystemExit("Source remoteproc provider verification failed: " + name)
+            used = {n: c for n, c in actual.items() if n in imports and n not in found}
+            if not used or any(imports[n] != c for n, c in used.items()):
+                raise SystemExit("Source remoteproc provider CRC mismatch: " + name)
+            for n, c in used.items():
+                found[n] = (c, name)
+            proofs[name] = {"sha256": sha(candidate), "exports_used": used,
+                            "state": report["state"], "export_metadata_bridge": False,
+                            "source_reference": ("nx809j-qcom-sysmon-source-partial" if name == "qcom_sysmon"
+                                                 else "nx809j-rproc-qcom-common-source-partial"),
+                            "own_imports": "source-generated CRCs"}
     if not a.rebuilt_zlog:
         # Build the ZLOG exception provider from source as well. Its own cleanup
         # import differs from stock, but its exported write CRC is generated.
@@ -135,6 +196,8 @@ def main():
     if not a.rebuilt_zlog:
         module_names += ("zlog_common",)
     for name in module_names:
+        if a.source_remoteproc and name in ("qcom_sysmon", "rproc_qcom_common"):
+            continue
         dest = out / name
         shutil.copytree(ROOT / "drivers" / name, dest)
         if name == "qcom_sysmon":
@@ -253,6 +316,17 @@ def main():
         return set(filter(None, value.split(",")))
     if dependencies(candidate) != dependencies(target):
         raise SystemExit("Candidate dependencies differ")
+    kcfi = None
+    if a.source_remoteproc:
+        command = [str(a.test_python), str(ROOT / "tools/check_zte_misc_kcfi.py"),
+                   "--stock", str(target), "--candidate", str(candidate)]
+        for symbol in sorted(versions(target, "--show-exports")):
+            command += ["--symbol", symbol]
+        with (out / "kcfi.json").open("w") as stream:
+            subprocess.run(command, stdout=stream, check=True)
+        kcfi = json.loads((out / "kcfi.json").read_text())
+        if not kcfi or not all(item["match"] for item in kcfi.values()):
+            raise SystemExit("Q6V5 exported KCFI prefixes differ")
     for label, script, extra in (
         ("functions", "compare_ledtrig_functions.py", []),
         ("runtime", "compare_module_runtime.py", ["--codetag-lines", "--named-bss"]),
@@ -280,6 +354,12 @@ def main():
                         if a.rebuilt_zlog else
                         "Kernel CRCs are source-built. Module providers remain partial; ZLOG uses an experimental "
                         "export metadata bridge. Three providers still use stock diagnostic metadata for some imports.")}
+    if a.source_remoteproc:
+        report["matching_import_crcs"] = len(imports)
+        report["kcfi"] = kcfi
+        report["source_remoteproc_chain"] = True
+        report["scope"] = ("Kernel, ZLOG, Sysmon and Remoteproc CRCs are source-built without export overrides. "
+                           "Provider runtime equivalence remains partial; other dependencies require separate validation.")
     if not a.rebuilt_zlog:
         report["zlog_executable_sections_unchanged"] = True
     else:

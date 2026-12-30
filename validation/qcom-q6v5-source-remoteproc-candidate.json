@@ -1,0 +1,138 @@
+{
+  "candidate_sha256": "b4a92ddf0ab9db82ce2e55dce84131d2ed743d5d47b66e851269375d57eea598",
+  "dependencies_match": true,
+  "device_test": false,
+  "emulation_cases": 17115,
+  "emulation_differences": 0,
+  "export_versions_match": true,
+  "function_count": 22,
+  "import_versions_match": true,
+  "kcfi": {
+    "get_ss_panic_buf_byte": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "ping_subsystem": {
+      "candidate": "0x2419fa4d",
+      "match": true,
+      "stock": "0x2419fa4d"
+    },
+    "ping_subsystem_init": {
+      "candidate": "0xd2db3e8f",
+      "match": true,
+      "stock": "0xd2db3e8f"
+    },
+    "qcom_q6v5_deinit": {
+      "candidate": "0x28e970f0",
+      "match": true,
+      "stock": "0x28e970f0"
+    },
+    "qcom_q6v5_init": {
+      "candidate": "0x742eb5bf",
+      "match": true,
+      "stock": "0x742eb5bf"
+    },
+    "qcom_q6v5_panic": {
+      "candidate": "0x50bd445e",
+      "match": true,
+      "stock": "0x50bd445e"
+    },
+    "qcom_q6v5_prepare": {
+      "candidate": "0x2419fa4d",
+      "match": true,
+      "stock": "0x2419fa4d"
+    },
+    "qcom_q6v5_register_glink_subdev": {
+      "candidate": "0x7686f677",
+      "match": true,
+      "stock": "0x7686f677"
+    },
+    "qcom_q6v5_register_ssr_subdev": {
+      "candidate": "0x7686f677",
+      "match": true,
+      "stock": "0x7686f677"
+    },
+    "qcom_q6v5_request_stop": {
+      "candidate": "0x42fa844f",
+      "match": true,
+      "stock": "0x42fa844f"
+    },
+    "qcom_q6v5_unprepare": {
+      "candidate": "0x2419fa4d",
+      "match": true,
+      "stock": "0x2419fa4d"
+    },
+    "qcom_q6v5_wait_for_start": {
+      "candidate": "0x30ae6585",
+      "match": true,
+      "stock": "0x30ae6585"
+    },
+    "set_ss_panic_buf_byte": {
+      "candidate": "0xa2fce979",
+      "match": true,
+      "stock": "0xa2fce979"
+    }
+  },
+  "kernel_source_imports": 36,
+  "matching_export_count": 13,
+  "matching_import_crcs": 47,
+  "matching_raw_functions": 18,
+  "normalized_runtime_match": false,
+  "provider_proofs": {
+    "qcom_aoss": {
+      "exports_used": {
+        "qmp_get": "0x91c79421",
+        "qmp_put": "0xb6f23ecd",
+        "qmp_send": "0x887664c0"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/qcom_aoss.json"
+    },
+    "qcom_sysmon": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "qcom_sysmon_shutdown_acked": "0x435dd66a"
+      },
+      "own_imports": "source-generated CRCs",
+      "sha256": "7ff05c5c797153d2f92cf40cd89c1dc4cdf7530e6b3e3a90e905ac06a7f104a7",
+      "source_reference": "nx809j-qcom-sysmon-source-partial",
+      "state": "partial_diagnostic"
+    },
+    "rproc_qcom_common": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "__traceiter_rproc_qcom_event": "0x205ca9be",
+        "__tracepoint_rproc_qcom_event": "0x7c5aa8a7",
+        "qcom_notify_early_ssr_clients": "0xd4ddcdda"
+      },
+      "own_imports": "source-generated CRCs",
+      "sha256": "d309f916595c243a14e4edec49379b4b55f5ca645d6bb8d3341a965644f7250a",
+      "source_reference": "nx809j-rproc-qcom-common-source-partial",
+      "state": "partial_diagnostic"
+    },
+    "smem": {
+      "exports_used": {
+        "qcom_smem_get": "0x869bde71"
+      },
+      "implementation_state": "offline_candidate",
+      "manifest": "references/nx809j-boot-candidates/smem.json"
+    },
+    "zlog_common": {
+      "export_metadata_bridge": false,
+      "exports_used": {
+        "zlog_client_notify": "0xd8fcc09c",
+        "zlog_client_record": "0x6935e881",
+        "zlog_register_client": "0x4da5b954"
+      },
+      "sha256": "eb49824eaa1b2bc4132a00d0cb4b44a7199e3b75b1b501f764783e7880dc70d0",
+      "source_reference": "nx809j-zlog-common-abi-rebuilt",
+      "state": "partial_diagnostic"
+    }
+  },
+  "scope": "Kernel, ZLOG, Sysmon and Remoteproc CRCs are source-built without export overrides. Provider runtime equivalence remains partial; other dependencies require separate validation.",
+  "source_remoteproc_chain": true,
+  "state": "partial_diagnostic",
+  "stock_sha256": "b97747c2b497eff96d1f1accdc61e095a3d706ee56adc745c004c3930d121c65",
+  "zlog_export_metadata_bridge": false
+}

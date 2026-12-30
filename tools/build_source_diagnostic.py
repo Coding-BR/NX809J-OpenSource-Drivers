@@ -164,10 +164,15 @@ def main():
                 certificate = json.loads((provider / "cache-certificate.json").read_text())
                 expected = cache_fingerprint(spec["reference"], a.provider_directory / (name + ".ko"),
                                              kernel, a.kernel_out.resolve(), compiler)
+                provider_config = json.loads(
+                    (ROOT / "references" / spec["reference"] / "diagnostic.json").read_text())
+                allowed_states = {"offline_source_match"}
+                if provider_config.get("allow_partial_cache") and not provider_config.get("require_source_match"):
+                    allowed_states.add("partial_diagnostic")
                 if (certificate["session"] != cache_session or certificate["fingerprint"] != expected
                         or certificate["report_sha256"] != sha(provider / "report.json")
                         or certificate["candidate_sha256"] != sha(provider / "module" / (name + ".ko"))
-                        or json.loads((provider / "report.json").read_text())["state"] != "offline_source_match"):
+                        or json.loads((provider / "report.json").read_text())["state"] not in allowed_states):
                     raise SystemExit("Invalid provider cache: " + name)
             else:
                 with (out / ("provider-" + name + ".log")).open("w") as stream:
@@ -561,7 +566,9 @@ def main():
             raise SystemExit("Strict source match requirements not met")
         report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
-    if a.provider_cache and report["state"] == "offline_source_match":
+    if a.provider_cache and (report["state"] == "offline_source_match"
+                             or (config.get("allow_partial_cache") and not config.get("require_source_match")
+                                 and report["state"] == "partial_diagnostic")):
         certificate = {"session": cache_session, "fingerprint": fingerprint,
                        "report_sha256": sha(out / "report.json"),
                        "candidate_sha256": sha(candidate)}
