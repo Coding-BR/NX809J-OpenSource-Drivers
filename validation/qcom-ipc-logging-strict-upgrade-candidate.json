@@ -1,0 +1,189 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c41662ab9a8e3f14cc6d48a842b44afa409f2ce1f280b633b4b8ceb6660139c9",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 31,
+  "generated_exports": {
+    "add_deserialization_func": "0x763341b0",
+    "check_and_create_debugfs": "0xd272d446",
+    "create_ctx_debugfs": "0xbeaebeba",
+    "ipc_log_context_create": "0x946a038b",
+    "ipc_log_context_destroy": "0x059e503c",
+    "ipc_log_extract": "0x3e42e04d",
+    "ipc_log_string": "0x5feed93c",
+    "ipc_log_write": "0xaa11add7",
+    "msg_encode_end": "0xa91a0e70",
+    "msg_encode_start": "0x16221056",
+    "tsv_byte_array_read": "0xbff20bdf",
+    "tsv_byte_array_write": "0x32cdba5b",
+    "tsv_int32_read": "0x0bd3b3e2",
+    "tsv_int32_write": "0x1dbc8e36",
+    "tsv_pointer_read": "0xbff20bdf",
+    "tsv_pointer_write": "0x1ae07681",
+    "tsv_qtimer_read": "0xbff20bdf",
+    "tsv_qtimer_write": "0x26613681",
+    "tsv_timestamp_read": "0xbff20bdf",
+    "tsv_timestamp_write": "0x26613681"
+  },
+  "kcfi": {
+    "add_deserialization_func": {
+      "candidate": "0xf350f92a",
+      "match": true,
+      "stock": "0xf350f92a"
+    },
+    "check_and_create_debugfs": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "create_ctx_debugfs": {
+      "candidate": "0x20d092b8",
+      "match": true,
+      "stock": "0x20d092b8"
+    },
+    "ipc_log_context_create": {
+      "candidate": "0xe9f7e672",
+      "match": true,
+      "stock": "0xe9f7e672"
+    },
+    "ipc_log_context_destroy": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "ipc_log_extract": {
+      "candidate": "0x21fefd66",
+      "match": true,
+      "stock": "0x21fefd66"
+    },
+    "ipc_log_string": {
+      "candidate": "0x6fa31bff",
+      "match": true,
+      "stock": "0x6fa31bff"
+    },
+    "ipc_log_write": {
+      "candidate": "0xbf14818a",
+      "match": true,
+      "stock": "0xbf14818a"
+    },
+    "msg_encode_end": {
+      "candidate": "0xc0d70721",
+      "match": true,
+      "stock": "0xc0d70721"
+    },
+    "msg_encode_start": {
+      "candidate": "0x99b5e15d",
+      "match": true,
+      "stock": "0x99b5e15d"
+    },
+    "tsv_byte_array_read": {
+      "candidate": "0xcea4cb55",
+      "match": true,
+      "stock": "0xcea4cb55"
+    },
+    "tsv_byte_array_write": {
+      "candidate": "0x457e59b7",
+      "match": true,
+      "stock": "0x457e59b7"
+    },
+    "tsv_int32_read": {
+      "candidate": "0x04127c37",
+      "match": true,
+      "stock": "0x04127c37"
+    },
+    "tsv_int32_write": {
+      "candidate": "0xeb90ae98",
+      "match": true,
+      "stock": "0xeb90ae98"
+    },
+    "tsv_pointer_read": {
+      "candidate": "0xcea4cb55",
+      "match": true,
+      "stock": "0xcea4cb55"
+    },
+    "tsv_pointer_write": {
+      "candidate": "0x906a8358",
+      "match": true,
+      "stock": "0x906a8358"
+    },
+    "tsv_qtimer_read": {
+      "candidate": "0xcea4cb55",
+      "match": true,
+      "stock": "0xcea4cb55"
+    },
+    "tsv_qtimer_write": {
+      "candidate": "0xcc5884c3",
+      "match": true,
+      "stock": "0xcc5884c3"
+    },
+    "tsv_timestamp_read": {
+      "candidate": "0xcea4cb55",
+      "match": true,
+      "stock": "0xcea4cb55"
+    },
+    "tsv_timestamp_write": {
+      "candidate": "0xcc5884c3",
+      "match": true,
+      "stock": "0xcc5884c3"
+    }
+  },
+  "kernel_source_imports": 47,
+  "matching_export_count": 20,
+  "matching_raw_functions": 31,
+  "module_provider_states": {
+    "minidump": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 47,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "msm_minidump_enabled": {
+      "crc": "0x5e505530",
+      "owner": "minidump"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "add_deserialization_func": "0x763341b0",
+    "check_and_create_debugfs": "0xd272d446",
+    "create_ctx_debugfs": "0xbeaebeba",
+    "ipc_log_context_create": "0x946a038b",
+    "ipc_log_context_destroy": "0x059e503c",
+    "ipc_log_extract": "0x3e42e04d",
+    "ipc_log_string": "0x5feed93c",
+    "ipc_log_write": "0xaa11add7",
+    "msg_encode_end": "0xa91a0e70",
+    "msg_encode_start": "0x16221056",
+    "tsv_byte_array_read": "0xbff20bdf",
+    "tsv_byte_array_write": "0x32cdba5b",
+    "tsv_int32_read": "0x0bd3b3e2",
+    "tsv_int32_write": "0x1dbc8e36",
+    "tsv_pointer_read": "0xbff20bdf",
+    "tsv_pointer_write": "0x1ae07681",
+    "tsv_qtimer_read": "0xbff20bdf",
+    "tsv_qtimer_write": "0x26613681",
+    "tsv_timestamp_read": "0xbff20bdf",
+    "tsv_timestamp_write": "0x26613681"
+  },
+  "stock_sha256": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

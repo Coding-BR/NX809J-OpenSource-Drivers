@@ -257,6 +257,14 @@
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-dmesg-dumper/sources.json"
   },
+  "drm_display_helper": {
+    "defines": [
+      "CONFIG_DRM_DISPLAY_DP_HELPER=1"
+    ],
+    "directory": "drivers/drm_display_helper",
+    "macro_prefix": "../soc-repo/drivers/gpu/drm/display",
+    "source_manifest": "references/nx809j-drm-display-helper-strict-sources/sources.json"
+  },
   "f_fs_ipc_log": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
@@ -344,6 +352,16 @@
     "directory": "drivers/gpio_keys_nubia",
     "macro_prefix": "../soc-repo/drivers/vendor/common/nubia_gpio_keys",
     "source_manifest": "references/nx809j-gpio-keys-nubia-local-strict-sources/sources.json"
+  },
+  "gsim": {
+    "directory": "drivers/gsim",
+    "macro_prefix": "../vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi",
+    "module_include_dirs": [
+      ".",
+      "include",
+      "gsihal"
+    ],
+    "source_manifest": "references/nx809j-gsim-strict-sources/sources.json"
   },
   "hdmi_dlkm": {
     "defines": [
@@ -689,6 +707,11 @@
     ],
     "macro_prefix": "../soc-repo/drivers/powercap/qcom",
     "source_manifest": "references/nx809j-qti-ptd-share/sources.json"
+  },
+  "radio-i2c-rtc6226-qca": {
+    "directory": "drivers/radio-i2c-rtc6226-qca",
+    "macro_prefix": "../vendor/qcom/opensource/bt-kernel/rtc6226",
+    "source_manifest": "references/nx809j-radio-i2c-rtc6226-qca-strict-sources/sources.json"
   },
   "redriver": {
     "defines": [

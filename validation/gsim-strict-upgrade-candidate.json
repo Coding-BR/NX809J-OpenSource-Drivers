@@ -1,0 +1,598 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "95eea7bea67ed7005bc216f9ef19f0c64ce11802cfc455ad227b1fd53b60171a",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 214,
+  "generated_exports": {
+    "gsi_alloc_channel": "0x74ab60e4",
+    "gsi_alloc_channel_ee": "0x26cbe27e",
+    "gsi_alloc_evt_ring": "0xfe97045e",
+    "gsi_complete_clk_grant": "0xfac98639",
+    "gsi_config_channel_mode": "0xcf4f1efa",
+    "gsi_configure_regs": "0xb9c7b1d2",
+    "gsi_ctx": "0x7895d110",
+    "gsi_dealloc_channel": "0x883b311d",
+    "gsi_dealloc_evt_ring": "0x04c2eb35",
+    "gsi_deregister_device": "0x7df9dffa",
+    "gsi_dump_ch_info": "0xdd008c92",
+    "gsi_enable_flow_control_ee": "0x26cbe27e",
+    "gsi_enable_fw": "0xa9e82c20",
+    "gsi_flow_control_ee": "0x71dbea21",
+    "gsi_get_chan_poll_mode": "0xa32868b1",
+    "gsi_get_chan_props_db_in_bytes": "0xbe0a5c8d",
+    "gsi_get_chan_prot_type": "0x6ac5cd7a",
+    "gsi_get_chan_state": "0x73306aea",
+    "gsi_get_chan_stop_stm": "0x2aec56ad",
+    "gsi_get_channel_cfg": "0x1f2c85af",
+    "gsi_get_drop_stats": "0x1d48854f",
+    "gsi_get_evt_ring_cfg": "0xa1dc0685",
+    "gsi_get_evt_ring_len": "0xb325b042",
+    "gsi_get_evt_ring_re_size": "0xf53572a2",
+    "gsi_get_evt_ring_rp": "0xcb1f40ac",
+    "gsi_get_inst_ram_offset_and_size": "0xc5a9aa32",
+    "gsi_get_outstanding_buffers": "0x64ad5bcb",
+    "gsi_get_peripheral_ee": "0x7851be11",
+    "gsi_get_refetch_reg": "0xf41a38c8",
+    "gsi_get_ring_len": "0x754bbac4",
+    "gsi_get_wp": "0x883b311d",
+    "gsi_halt_channel_ee": "0x26cbe27e",
+    "gsi_is_channel_empty": "0x4a8e4442",
+    "gsi_is_event_pending": "0x5773a7db",
+    "gsi_is_teth_channel_empty": "0x4a8e4442",
+    "gsi_map_base": "0xa9e82c20",
+    "gsi_map_virtual_ch_to_per_ep": "0x5b729a09",
+    "gsi_ntn3_client_stats_get": "0x27656e32",
+    "gsi_pending_irq_type": "0x7851be11",
+    "gsi_poll_channel": "0xa701dd9b",
+    "gsi_poll_n_channel": "0x8615a96b",
+    "gsi_query_channel_db_addr": "0x5079e854",
+    "gsi_query_channel_info": "0x461c50c3",
+    "gsi_query_device_msi_addr": "0xc93ba77f",
+    "gsi_query_evt_ring_db_addr": "0xe1c2ddc8",
+    "gsi_query_flow_control_state_ee": "0x3f3791ca",
+    "gsi_query_msi_addr": "0xfeb4255e",
+    "gsi_queue_xfer": "0x6b6c09de",
+    "gsi_read_chan_ring_bp": "0x079dc50a",
+    "gsi_read_chan_ring_re_fetch_wp": "0x721ef977",
+    "gsi_read_chan_ring_rp": "0x721ef977",
+    "gsi_read_chan_ring_wp": "0x721ef977",
+    "gsi_read_channel_scratch": "0xec81eb50",
+    "gsi_read_event_ring_bp": "0xcb1f40ac",
+    "gsi_read_event_ring_wp": "0x3d33c012",
+    "gsi_read_wdi3_channel_scratch2_reg": "0x61efde63",
+    "gsi_register_device": "0x6d7ef6f1",
+    "gsi_reset_channel": "0x883b311d",
+    "gsi_reset_evt_ring": "0x04c2eb35",
+    "gsi_ring_ch_ring_db": "0x0db219d2",
+    "gsi_ring_evt_doorbell_polling_mode": "0xdd008c92",
+    "gsi_ring_evt_ring_db": "0xb438e110",
+    "gsi_set_channel_cfg": "0x1f2c85af",
+    "gsi_set_evt_ring_cfg": "0xa1dc0685",
+    "gsi_start_channel": "0x883b311d",
+    "gsi_start_xfer": "0x883b311d",
+    "gsi_stop_channel": "0x883b311d",
+    "gsi_stop_db_channel": "0x883b311d",
+    "gsi_unmap_base": "0x7851be11",
+    "gsi_update_almst_empty_thrshold": "0xca8507e9",
+    "gsi_update_mhi_channel_scratch": "0xd92bdb00",
+    "gsi_wdi3_dump_register": "0xdd008c92",
+    "gsi_wdi3_write_evt_ring_db": "0x5eda73ca",
+    "gsi_write_channel_scratch": "0xd9689241",
+    "gsi_write_channel_scratch2_reg": "0xf7455589",
+    "gsi_write_channel_scratch3_reg": "0xa915ba52",
+    "gsi_write_device_scratch": "0xcd6de7ff",
+    "gsi_write_evt_ring_scratch": "0x34417275",
+    "gsi_write_wdi3_channel_scratch2_reg": "0x8613d63b",
+    "gsihal_get_reg_nk_ofst": "0xb66d6871",
+    "gsihal_write_reg_nk": "0x90115b41"
+  },
+  "kcfi": {
+    "gsi_alloc_channel": {
+      "candidate": "0x56f06576",
+      "match": true,
+      "stock": "0x56f06576"
+    },
+    "gsi_alloc_channel_ee": {
+      "candidate": "0x4b732426",
+      "match": true,
+      "stock": "0x4b732426"
+    },
+    "gsi_alloc_evt_ring": {
+      "candidate": "0xc1d36b09",
+      "match": true,
+      "stock": "0xc1d36b09"
+    },
+    "gsi_complete_clk_grant": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_config_channel_mode": {
+      "candidate": "0x927ff9bf",
+      "match": true,
+      "stock": "0x927ff9bf"
+    },
+    "gsi_configure_regs": {
+      "candidate": "0x26a5f5b6",
+      "match": true,
+      "stock": "0x26a5f5b6"
+    },
+    "gsi_dealloc_channel": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_dealloc_evt_ring": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_deregister_device": {
+      "candidate": "0x804bf7f9",
+      "match": true,
+      "stock": "0x804bf7f9"
+    },
+    "gsi_dump_ch_info": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "gsi_enable_flow_control_ee": {
+      "candidate": "0x4b732426",
+      "match": true,
+      "stock": "0x4b732426"
+    },
+    "gsi_enable_fw": {
+      "candidate": "0x1cdac142",
+      "match": true,
+      "stock": "0x1cdac142"
+    },
+    "gsi_flow_control_ee": {
+      "candidate": "0xa89d0434",
+      "match": true,
+      "stock": "0xa89d0434"
+    },
+    "gsi_get_chan_poll_mode": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "gsi_get_chan_props_db_in_bytes": {
+      "candidate": "0x37c0ebed",
+      "match": true,
+      "stock": "0x37c0ebed"
+    },
+    "gsi_get_chan_prot_type": {
+      "candidate": "0x2cc648db",
+      "match": true,
+      "stock": "0x2cc648db"
+    },
+    "gsi_get_chan_state": {
+      "candidate": "0xcbb83b6a",
+      "match": true,
+      "stock": "0xcbb83b6a"
+    },
+    "gsi_get_chan_stop_stm": {
+      "candidate": "0xd4ff8cf9",
+      "match": true,
+      "stock": "0xd4ff8cf9"
+    },
+    "gsi_get_channel_cfg": {
+      "candidate": "0x776b58f1",
+      "match": true,
+      "stock": "0x776b58f1"
+    },
+    "gsi_get_drop_stats": {
+      "candidate": "0xcf6f99b0",
+      "match": true,
+      "stock": "0xcf6f99b0"
+    },
+    "gsi_get_evt_ring_cfg": {
+      "candidate": "0xf7713f9c",
+      "match": true,
+      "stock": "0xf7713f9c"
+    },
+    "gsi_get_evt_ring_len": {
+      "candidate": "0x723098e8",
+      "match": true,
+      "stock": "0x723098e8"
+    },
+    "gsi_get_evt_ring_re_size": {
+      "candidate": "0x2f4b5a45",
+      "match": true,
+      "stock": "0x2f4b5a45"
+    },
+    "gsi_get_evt_ring_rp": {
+      "candidate": "0xa0fe4f69",
+      "match": true,
+      "stock": "0xa0fe4f69"
+    },
+    "gsi_get_inst_ram_offset_and_size": {
+      "candidate": "0x6ee39f49",
+      "match": true,
+      "stock": "0x6ee39f49"
+    },
+    "gsi_get_outstanding_buffers": {
+      "candidate": "0x723098e8",
+      "match": true,
+      "stock": "0x723098e8"
+    },
+    "gsi_get_peripheral_ee": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "gsi_get_refetch_reg": {
+      "candidate": "0x804bf7f9",
+      "match": true,
+      "stock": "0x804bf7f9"
+    },
+    "gsi_get_ring_len": {
+      "candidate": "0x723098e8",
+      "match": true,
+      "stock": "0x723098e8"
+    },
+    "gsi_get_wp": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_halt_channel_ee": {
+      "candidate": "0x4b732426",
+      "match": true,
+      "stock": "0x4b732426"
+    },
+    "gsi_is_channel_empty": {
+      "candidate": "0xba375dd0",
+      "match": true,
+      "stock": "0xba375dd0"
+    },
+    "gsi_is_event_pending": {
+      "candidate": "0xef5429d8",
+      "match": true,
+      "stock": "0xef5429d8"
+    },
+    "gsi_is_teth_channel_empty": {
+      "candidate": "0xba375dd0",
+      "match": true,
+      "stock": "0xba375dd0"
+    },
+    "gsi_map_base": {
+      "candidate": "0x1cdac142",
+      "match": true,
+      "stock": "0x1cdac142"
+    },
+    "gsi_map_virtual_ch_to_per_ep": {
+      "candidate": "0xc18962eb",
+      "match": true,
+      "stock": "0xc18962eb"
+    },
+    "gsi_ntn3_client_stats_get": {
+      "candidate": "0x04365189",
+      "match": true,
+      "stock": "0x04365189"
+    },
+    "gsi_pending_irq_type": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "gsi_poll_channel": {
+      "candidate": "0xb288c9ac",
+      "match": true,
+      "stock": "0xb288c9ac"
+    },
+    "gsi_poll_n_channel": {
+      "candidate": "0x97dbcdf4",
+      "match": true,
+      "stock": "0x97dbcdf4"
+    },
+    "gsi_query_channel_db_addr": {
+      "candidate": "0xb70869fd",
+      "match": true,
+      "stock": "0xb70869fd"
+    },
+    "gsi_query_channel_info": {
+      "candidate": "0xde307f51",
+      "match": true,
+      "stock": "0xde307f51"
+    },
+    "gsi_query_device_msi_addr": {
+      "candidate": "0x052efbfa",
+      "match": true,
+      "stock": "0x052efbfa"
+    },
+    "gsi_query_evt_ring_db_addr": {
+      "candidate": "0xb70869fd",
+      "match": true,
+      "stock": "0xb70869fd"
+    },
+    "gsi_query_flow_control_state_ee": {
+      "candidate": "0x6c4cd1ba",
+      "match": true,
+      "stock": "0x6c4cd1ba"
+    },
+    "gsi_query_msi_addr": {
+      "candidate": "0x7044b0a1",
+      "match": true,
+      "stock": "0x7044b0a1"
+    },
+    "gsi_queue_xfer": {
+      "candidate": "0xecfeb86c",
+      "match": true,
+      "stock": "0xecfeb86c"
+    },
+    "gsi_read_chan_ring_bp": {
+      "candidate": "0xa0fe4f69",
+      "match": true,
+      "stock": "0xa0fe4f69"
+    },
+    "gsi_read_chan_ring_re_fetch_wp": {
+      "candidate": "0x9b6fe68f",
+      "match": true,
+      "stock": "0x9b6fe68f"
+    },
+    "gsi_read_chan_ring_rp": {
+      "candidate": "0x9b6fe68f",
+      "match": true,
+      "stock": "0x9b6fe68f"
+    },
+    "gsi_read_chan_ring_wp": {
+      "candidate": "0x9b6fe68f",
+      "match": true,
+      "stock": "0x9b6fe68f"
+    },
+    "gsi_read_channel_scratch": {
+      "candidate": "0xaeab0a69",
+      "match": true,
+      "stock": "0xaeab0a69"
+    },
+    "gsi_read_event_ring_bp": {
+      "candidate": "0xa0fe4f69",
+      "match": true,
+      "stock": "0xa0fe4f69"
+    },
+    "gsi_read_event_ring_wp": {
+      "candidate": "0x9b6fe68f",
+      "match": true,
+      "stock": "0x9b6fe68f"
+    },
+    "gsi_read_wdi3_channel_scratch2_reg": {
+      "candidate": "0x901a90f0",
+      "match": true,
+      "stock": "0x901a90f0"
+    },
+    "gsi_register_device": {
+      "candidate": "0x429c141c",
+      "match": true,
+      "stock": "0x429c141c"
+    },
+    "gsi_reset_channel": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_reset_evt_ring": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_ring_ch_ring_db": {
+      "candidate": "0x047bed87",
+      "match": true,
+      "stock": "0x047bed87"
+    },
+    "gsi_ring_evt_doorbell_polling_mode": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "gsi_ring_evt_ring_db": {
+      "candidate": "0x047bed87",
+      "match": true,
+      "stock": "0x047bed87"
+    },
+    "gsi_set_channel_cfg": {
+      "candidate": "0x776b58f1",
+      "match": true,
+      "stock": "0x776b58f1"
+    },
+    "gsi_set_evt_ring_cfg": {
+      "candidate": "0xf7713f9c",
+      "match": true,
+      "stock": "0xf7713f9c"
+    },
+    "gsi_start_channel": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_start_xfer": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_stop_channel": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_stop_db_channel": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "gsi_unmap_base": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "gsi_update_almst_empty_thrshold": {
+      "candidate": "0x5ba4fa9f",
+      "match": true,
+      "stock": "0x5ba4fa9f"
+    },
+    "gsi_update_mhi_channel_scratch": {
+      "candidate": "0xe5addb27",
+      "match": true,
+      "stock": "0xe5addb27"
+    },
+    "gsi_wdi3_dump_register": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "gsi_wdi3_write_evt_ring_db": {
+      "candidate": "0x979d4792",
+      "match": true,
+      "stock": "0x979d4792"
+    },
+    "gsi_write_channel_scratch": {
+      "candidate": "0x04fe0f5f",
+      "match": true,
+      "stock": "0x04fe0f5f"
+    },
+    "gsi_write_channel_scratch2_reg": {
+      "candidate": "0x662e9bcb",
+      "match": true,
+      "stock": "0x662e9bcb"
+    },
+    "gsi_write_channel_scratch3_reg": {
+      "candidate": "0x6a2d096a",
+      "match": true,
+      "stock": "0x6a2d096a"
+    },
+    "gsi_write_device_scratch": {
+      "candidate": "0x3af0f350",
+      "match": true,
+      "stock": "0x3af0f350"
+    },
+    "gsi_write_evt_ring_scratch": {
+      "candidate": "0x1a3e76c3",
+      "match": true,
+      "stock": "0x1a3e76c3"
+    },
+    "gsi_write_wdi3_channel_scratch2_reg": {
+      "candidate": "0x553485a6",
+      "match": true,
+      "stock": "0x553485a6"
+    },
+    "gsihal_get_reg_nk_ofst": {
+      "candidate": "0x29e35661",
+      "match": true,
+      "stock": "0x29e35661"
+    },
+    "gsihal_write_reg_nk": {
+      "candidate": "0x054c2167",
+      "match": true,
+      "stock": "0x054c2167"
+    }
+  },
+  "kernel_source_imports": 77,
+  "matching_export_count": 81,
+  "matching_raw_functions": 214,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 77
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gsi_alloc_channel": "0x74ab60e4",
+    "gsi_alloc_channel_ee": "0x26cbe27e",
+    "gsi_alloc_evt_ring": "0xfe97045e",
+    "gsi_complete_clk_grant": "0xfac98639",
+    "gsi_config_channel_mode": "0xcf4f1efa",
+    "gsi_configure_regs": "0xb9c7b1d2",
+    "gsi_ctx": "0x7895d110",
+    "gsi_dealloc_channel": "0x883b311d",
+    "gsi_dealloc_evt_ring": "0x04c2eb35",
+    "gsi_deregister_device": "0x7df9dffa",
+    "gsi_dump_ch_info": "0xdd008c92",
+    "gsi_enable_flow_control_ee": "0x26cbe27e",
+    "gsi_enable_fw": "0xa9e82c20",
+    "gsi_flow_control_ee": "0x71dbea21",
+    "gsi_get_chan_poll_mode": "0xa32868b1",
+    "gsi_get_chan_props_db_in_bytes": "0xbe0a5c8d",
+    "gsi_get_chan_prot_type": "0x6ac5cd7a",
+    "gsi_get_chan_state": "0x73306aea",
+    "gsi_get_chan_stop_stm": "0x2aec56ad",
+    "gsi_get_channel_cfg": "0x1f2c85af",
+    "gsi_get_drop_stats": "0x1d48854f",
+    "gsi_get_evt_ring_cfg": "0xa1dc0685",
+    "gsi_get_evt_ring_len": "0xb325b042",
+    "gsi_get_evt_ring_re_size": "0xf53572a2",
+    "gsi_get_evt_ring_rp": "0xcb1f40ac",
+    "gsi_get_inst_ram_offset_and_size": "0xc5a9aa32",
+    "gsi_get_outstanding_buffers": "0x64ad5bcb",
+    "gsi_get_peripheral_ee": "0x7851be11",
+    "gsi_get_refetch_reg": "0xf41a38c8",
+    "gsi_get_ring_len": "0x754bbac4",
+    "gsi_get_wp": "0x883b311d",
+    "gsi_halt_channel_ee": "0x26cbe27e",
+    "gsi_is_channel_empty": "0x4a8e4442",
+    "gsi_is_event_pending": "0x5773a7db",
+    "gsi_is_teth_channel_empty": "0x4a8e4442",
+    "gsi_map_base": "0xa9e82c20",
+    "gsi_map_virtual_ch_to_per_ep": "0x5b729a09",
+    "gsi_ntn3_client_stats_get": "0x27656e32",
+    "gsi_pending_irq_type": "0x7851be11",
+    "gsi_poll_channel": "0xa701dd9b",
+    "gsi_poll_n_channel": "0x8615a96b",
+    "gsi_query_channel_db_addr": "0x5079e854",
+    "gsi_query_channel_info": "0x461c50c3",
+    "gsi_query_device_msi_addr": "0xc93ba77f",
+    "gsi_query_evt_ring_db_addr": "0xe1c2ddc8",
+    "gsi_query_flow_control_state_ee": "0x3f3791ca",
+    "gsi_query_msi_addr": "0xfeb4255e",
+    "gsi_queue_xfer": "0x6b6c09de",
+    "gsi_read_chan_ring_bp": "0x079dc50a",
+    "gsi_read_chan_ring_re_fetch_wp": "0x721ef977",
+    "gsi_read_chan_ring_rp": "0x721ef977",
+    "gsi_read_chan_ring_wp": "0x721ef977",
+    "gsi_read_channel_scratch": "0xec81eb50",
+    "gsi_read_event_ring_bp": "0xcb1f40ac",
+    "gsi_read_event_ring_wp": "0x3d33c012",
+    "gsi_read_wdi3_channel_scratch2_reg": "0x61efde63",
+    "gsi_register_device": "0x6d7ef6f1",
+    "gsi_reset_channel": "0x883b311d",
+    "gsi_reset_evt_ring": "0x04c2eb35",
+    "gsi_ring_ch_ring_db": "0x0db219d2",
+    "gsi_ring_evt_doorbell_polling_mode": "0xdd008c92",
+    "gsi_ring_evt_ring_db": "0xb438e110",
+    "gsi_set_channel_cfg": "0x1f2c85af",
+    "gsi_set_evt_ring_cfg": "0xa1dc0685",
+    "gsi_start_channel": "0x883b311d",
+    "gsi_start_xfer": "0x883b311d",
+    "gsi_stop_channel": "0x883b311d",
+    "gsi_stop_db_channel": "0x883b311d",
+    "gsi_unmap_base": "0x7851be11",
+    "gsi_update_almst_empty_thrshold": "0xca8507e9",
+    "gsi_update_mhi_channel_scratch": "0xd92bdb00",
+    "gsi_wdi3_dump_register": "0xdd008c92",
+    "gsi_wdi3_write_evt_ring_db": "0x5eda73ca",
+    "gsi_write_channel_scratch": "0xd9689241",
+    "gsi_write_channel_scratch2_reg": "0xf7455589",
+    "gsi_write_channel_scratch3_reg": "0xa915ba52",
+    "gsi_write_device_scratch": "0xcd6de7ff",
+    "gsi_write_evt_ring_scratch": "0x34417275",
+    "gsi_write_wdi3_channel_scratch2_reg": "0x8613d63b",
+    "gsihal_get_reg_nk_ofst": "0xb66d6871",
+    "gsihal_write_reg_nk": "0x90115b41"
+  },
+  "stock_sha256": "78497870da99565a681758622000f9bc40d0aad5f79540d307a24cc268708d3b",
+  "verified_data_exports": {
+    "gsi_ctx": {
+      "relocations": 0,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": []
+    }
+  },
+  "versions_match": true
+}

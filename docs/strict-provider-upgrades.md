@@ -1,5 +1,19 @@
 # Provedores reconstruídos · comparação offline / Rebuilt providers · offline comparison
 
+## Revisão de 31/12 / December 31 review
+
+O [gsim](gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação, 81 exportações e seções normalizadas. O inventário chegou a 263/416. [minidump](../validation/minidump-strict-upgrade-candidate.json) e [qcom_ipc_logging](../validation/qcom-ipc-logging-strict-upgrade-candidate.json) também receberam registros de provedores estritos já aprovados. Sem instalação.
+
+The GSI candidate passed offline checks. The minidump and IPC logging records add evidence for previously matched providers. No device installation occurred.
+
+O [radio-i2c-rtc6226-qca](radio-rtc6226-source-abi.md) passou em 53/53 funções e 78 CRCs de kernel, com seções normalizadas e dependências coincidentes. O inventário chegou a 262/416. Sem instalação ou teste físico.
+
+The FM radio candidate passed 53/53 functions and 78 kernel CRCs with matching normalized sections and dependencies. The inventory reached 262/416. No device installation or physical test took place.
+
+O [stub_dlkm](../validation/stub-dlkm-strict-upgrade-candidate.json) passou em 4/4 funções, seções normalizadas, dependências e 5 CRCs de kernel. A revisão reforça uma correspondência já contada no inventário de 261/416. O [drm_display_helper](drm-display-helper-source-review-2026-12-31.md) continua parcial após a compilação dos objetos. Sem instalação ou teste físico.
+
+The stub module passed the strict offline checks. It was already counted in the 261/416 inventory. The display helper remains partial. No device installation or physical test took place.
+
 Os resultados desta rodada usam CRCs de kernel e de módulos gerados das fontes fixadas. Os relatórios anteriores permanecem disponíveis como histórico. Nenhum módulo desta rodada foi instalado, assinado ou testado no aparelho.
 
 These comparisons use kernel and module CRCs generated from pinned sources. Earlier reports remain available as history. No module in this round was signed, installed or tested on the phone.

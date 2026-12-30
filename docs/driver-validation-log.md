@@ -689,3 +689,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **Módulos independentes · 249/416 offline.** [cnss_nl e qbt_handler](independent-strict-2026-12-30.md) passaram com 7/7 e 28/28 funções e CRCs gerados de fonte. Sem instalação ou teste físico. / No installation or physical test.
 
 **Rodada offline · 261/416.** [Comparações de áudio e rede](offline-source-wave-2026-12-31.md) incluem QRNG, WSA, QMP, CNSS, HDMI, áudio ION e IPCLite. [Tentativas parciais](../validation/strict-attempts-20261231/index.json) preservam as divergências. Nenhum módulo foi instalado ou testado fisicamente nesta rodada. / No device installation or physical test.
+
+**Revisão adicional · 261/416.** [stub_dlkm](../validation/stub-dlkm-strict-upgrade-candidate.json) passou em 4/4 funções e 5 CRCs de kernel, já incluído na contagem. A [candidata de vídeo](drm-display-helper-source-review-2026-12-31.md) compilou os objetos e ainda diverge nas importações e exportações. Sem instalação ou teste físico. / The display candidate remains partial. No installation or physical test.
+
+**Rádio FM · 262/416.** [RTC6226](radio-rtc6226-source-abi.md) passou em 53/53 funções, 78 CRCs, dependências e seções normalizadas. A ordem dos componentes foi corrigida para reproduzir o ELF original. Sem instalação ou teste físico. / The FM radio candidate passed offline checks. No installation or physical test.
+
+**GSI · 263/416.** [gsim](gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação e 81 exportações. A ordem dos componentes foi ajustada. Os provedores [minidump](../validation/minidump-strict-upgrade-candidate.json) e [qcom_ipc_logging](../validation/qcom-ipc-logging-strict-upgrade-candidate.json) receberam evidências estritas adicionais. Sem instalação ou teste físico. / No device installation or physical test.
