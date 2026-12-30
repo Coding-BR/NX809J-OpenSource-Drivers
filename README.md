@@ -1907,3 +1907,6 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **CQHCI · Offline.** 26/26 funções, 37/37 CRCs de importação e 6/6 exportações com KCFI coincidem. Sem instalação ou teste físico. / Offline match, uninstalled. [Relatório / Report](docs/cqhci-source-abi.md).
 
 **msm_show_resume_irq · ativo no aparelho / live on device.** [Boot, identidade, vínculo e ciclo de tela confirmados](docs/msm-show-resume-device-trial.md). Suspensão profunda e entrega dos hooks permanecem sem comprovação. / Deep suspend and hook delivery remain unverified.
+
+
+**repeater-qti-pmic-eusb2 · ensaio preparado / trial prepared.** [44/44 CRCs de importação, 3/3 de exportação e 5/5 KCFI](docs/repeater-eusb2-review.md) conferem. [A candidata local está assinada](docs/repeater-eusb2-device-trial.md) e ainda não foi instalada. O USB e a carga permanecem sem teste físico. / Signed locally, uninstalled, with physical USB and charging unverified.
