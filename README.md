@@ -8,6 +8,8 @@
 
 **BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs e 5.088 cenários simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
 
+**Sensor de sensibilidade · correspondência offline / offline match.** [21/21 funções, 19/19 CRCs e 560 cenários simulados](docs/zte-sensor-sensitivity-stock-review.md). O tratamento de falhas original exige revisão antes de ensaio. Sem instalação. / Stock failure handling needs review before a trial. No installation.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.
@@ -58,7 +60,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Índice estrito / Strict index.** [261 módulos com evidências de comparação](docs/strict-provider-upgrades.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
 
-**Progresso offline / Offline progress.** 266 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 267 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 **Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
 

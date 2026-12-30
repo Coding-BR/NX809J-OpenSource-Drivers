@@ -1,5 +1,7 @@
 # zte_sensor_sensitivity · Revisão offline / Offline review
 
+> A [nova comparação com a fonte NX769J](zte-sensor-sensitivity-stock-review.md) alcançou 21/21 funções e runtime normalizado coincidente. A revisão abaixo registra a candidata anterior. / The new NX769J source comparison matched 21/21 functions and normalized runtime. The review below records the earlier candidate.
+
 ## Português
 
 A candidata compila para ARM64. Os 19 CRCs de importação do módulo original foram gerados a partir das fontes do kernel local. A candidata adiciona `unregister_chrdev_region` para liberar os números de dispositivo durante a limpeza, com CRC também gerado da fonte. O original não tem símbolos exportados.
