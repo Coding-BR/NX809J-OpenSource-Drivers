@@ -14,6 +14,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **pm_debug · ativo em teste / live in trial.** [Boot, identidade e leitura dos parâmetros passaram](docs/pm-debug-device-trial.md). A validação funcional completa permanece pendente. / Full functional validation remains pending.
 
+**WALT · objeto parcial / partial object.** [666 corpos e 24 CRCs coincidentes / 666 matching bodies and 24 matching CRCs](docs/sched-walt-source-review.md). Sem instalação; o módulo completo segue pendente. / No installation; the full module remains pending.
+
 ## Painel do projeto
 
 **Progresso offline / Offline progress.** 232 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.

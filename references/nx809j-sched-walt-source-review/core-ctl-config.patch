@@ -1,0 +1,12 @@
+--- a/core_ctl.c
++++ b/core_ctl.c
+@@ -1105,8 +1105,8 @@
+ 	if (!cluster->enable)
+ #else
+ 	if (!cluster->enable || scx_enabled())
++#endif
+ 		return cluster->num_cpus;
+-#endif
+ 
+ #if IS_ENABLED(CONFIG_OPLUS_FEATURE_PIPELINE)
+ 	if (cluster->boost && oplus_is_pipeline_scene())

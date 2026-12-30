@@ -6,7 +6,7 @@
 
 O candidato `cpucp_fast` recebe mensagens de mailbox e encaminha alterações de CPU ao WALT. As 5/5 funções coincidem em bytes. A comparação de seções estritas passou, assim como os 15/15 CRCs de importação, os três prefixos KCFI dos callbacks e as dependências e aliases do módulo.
 
-Quatorze CRCs vêm de objetos do kernel NX809J. O CRC de `sched_walt_oscillate` foi gerado por uma sonda do tipo publicada na fonte OnePlus e conferido no módulo original. A implementação de `sched-walt` permanece sem validação nesta compilação. A sonda nunca é ligada como módulo.
+Quatorze CRCs vêm de objetos do kernel NX809J. O CRC de `sched_walt_oscillate` foi gerado por uma sonda do tipo publicada na fonte OnePlus e conferido no módulo original. A [revisão posterior de WALT](sched-walt-source-review.md) encontrou o corpo de `sched_walt_oscillate` e seu CRC coincidentes em um objeto parcial. O provedor completo segue sem validação. A sonda nunca é ligada como módulo.
 
 Nenhuma instalação foi feita. A aceitação pelo kernel e a troca real de mensagens com o hardware seguem sem teste.
 
@@ -16,7 +16,7 @@ Nenhuma instalação foi feita. A aceitação pelo kernel e a troca real de mens
 
 The `cpucp_fast` candidate receives mailbox messages and forwards CPU changes to WALT. All 5 functions match in bytes. Strict section comparison passed, along with all 15 import CRCs, three callback KCFI prefixes, module dependencies and aliases.
 
-Fourteen CRCs come from NX809J kernel objects. A type probe based on the public OnePlus source generated the `sched_walt_oscillate` CRC, which was checked against the original module. The `sched-walt` implementation remains unverified in this build. The probe is never linked as a module.
+Fourteen CRCs come from NX809J kernel objects. A type probe based on the public OnePlus source generated the `sched_walt_oscillate` CRC, which was checked against the original module. A [later WALT review](sched-walt-source-review.md) found a matching `sched_walt_oscillate` body and CRC in a partial object. The complete provider remains unverified. The probe is never linked as a module.
 
 Nothing was installed. Kernel acceptance and actual hardware messaging remain untested.
 

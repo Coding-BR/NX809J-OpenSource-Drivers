@@ -673,3 +673,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **Gunyah e sensores térmicos · 231/416 offline.** [Evidências](strict-provider-upgrades.md) registram 15/15 e 51/51 funções. O resultado térmico usa comparação por símbolos. Sem instalação ou teste físico. / No installation or physical testing.
 
 **I²C GENI · 232/416 offline.** [Evidências](strict-provider-upgrades.md) registram 48/48 funções e 104 CRCs de importação. Sem instalação ou teste físico. / No installation or physical testing.
+
+**sched-walt · objeto parcial / partial object.** [Fonte, resultados e limites](sched-walt-source-review.md) registram 666 corpos e 24 CRCs coincidentes. Ainda faltam 91 nomes de funções. Sem instalação ou teste físico. / 91 stock function names remain missing. No installation or physical test.
