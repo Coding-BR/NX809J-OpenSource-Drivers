@@ -43,3 +43,33 @@ Without the optional stock snapshot, the build falls back to inferred dependency
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-smmu-proxy-dlkm-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Sondagem adicional SMInvoke / Additional SMInvoke probe
+
+A [sondagem de tipo](../validation/smcinvoke-type-probe.json) reproduziu o CRC
+`0x700f95f3` de `get_client_env_object` usando a declaração e os cabeçalhos
+fixados. O consumidor e o provedor original têm o mesmo CRC. Os 37 outros
+CRCs têm evidência de objetos compilados no [relatório anterior](../validation/smmu-proxy-source-provider-abis.json).
+A implementação completa de SMInvoke continua sem validação. A sondagem
+contém uma função vazia e nunca deve ser carregada.
+
+Duas compilações locais idênticas do proxy passaram na
+[comparação de execução](../validation/smmu-proxy-source-runtime.json) e nos
+[38 CRCs de importação e dois de exportação](../validation/smmu-proxy-source-versions.json).
+A nova candidata está sem assinatura e não foi instalada nesta rodada.
+
+The [type probe](../validation/smcinvoke-type-probe.json) reproduced the
+stock CRC for `get_client_env_object`. All 38 import CRCs have evidence from
+source-built objects or the type probe. The full SMInvoke implementation
+remains unverified. The stub must never be loaded. Two clean proxy builds
+were identical and passed the recorded runtime and version comparisons.
+The new candidate was unsigned and was not installed.
+
+[Fontes da sondagem / Probe sources](../references/nx809j-smcinvoke-type-probe/sources.json) ·
+[Resumo / Summary](../validation/smmu-proxy-source-audit-candidate.json)
+
+Para repetir a sondagem, execute [build_smcinvoke_type_probe.sh](../tools/build_smcinvoke_type_probe.sh)
+com `KERNEL_SOURCE`, `KERNEL_OUT`, `SECURE_SOURCE`, `STOCK_DIR` e `OUT`
+definidos. `SECURE_SOURCE` aponta para `vendor/qcom/opensource/securemsm-kernel`.
+Use uma saída nova. / Use a new output directory and the prepared Android
+compiler. The script never loads the probe.
