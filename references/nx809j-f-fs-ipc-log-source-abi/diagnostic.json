@@ -1,0 +1,33 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/usb/gadget/function",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "32973db5ed207469e0c4684c8b45e85da074f270ceeb03f839de439ff1b7877c",
+  "verify_dependencies": true
+}

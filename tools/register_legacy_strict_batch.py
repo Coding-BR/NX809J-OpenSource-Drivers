@@ -87,7 +87,8 @@ def main():
             groups[path, digest][symbol] = crc
         source_dir = ROOT / spec["directory"]
         sources = [{"path": str(p.relative_to(ROOT)), "target": str(p.relative_to(source_dir)), "sha256": sha(p)}
-                   for p in sorted(source_dir.rglob("*")) if p.is_file()]
+                   for p in sorted(source_dir.rglob("*"))
+                   if p.is_file() and "tests" not in p.relative_to(source_dir).parts]
         manifest = read(spec["source_manifest"])
         by_path = {x["path"]: x for x in manifest}
         evidence = []
@@ -99,7 +100,8 @@ def main():
                 raise SystemExit("Source hash mismatch: " + item["path"])
             evidence.append({**item, "source_url": origin.get("source_url"),
                              "revision": origin.get("revision"),
-                             "source_sha256": origin.get("source_sha256"),
+                             "source_sha256": origin.get("source_sha256", origin.get("sha256")),
+                             "basis": origin.get("basis"),
                              "license": origin.get("license"),
                              "generated_kbuild": item["target"] == "Makefile"})
         functions, data = [], []
@@ -112,7 +114,7 @@ def main():
                 (data if found[0]["st_info"]["type"] == "STT_OBJECT" else functions).append(symbol)
         config = {"stock_sha256": sha(stock), "macro_prefix": spec["macro_prefix"],
                   "config_defines": spec.get("defines", []), "kernel_include_dirs": spec.get("kernel_includes", []),
-                  "module_include_dirs": ["."] + (["include"] if (source_dir / "include").is_dir() else []),
+                  "module_include_dirs": spec.get("module_include_dirs", ["."] + (["include"] if (source_dir / "include").is_dir() else [])),
                   "extra_imports": [], "kcfi_symbols": sorted(functions), "data_exports": sorted(data),
                   "report_exports": True, "verify_dependencies": True, "require_source_match": True,
                   "required_clang_build": "12833971", "provider_symbols": owners,

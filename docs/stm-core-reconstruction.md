@@ -33,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_stm_core.sh
 ~~~
 
 Requer Clang Android 19 r536225, compilação ARM64 preparada, pyelftools e Unicorn. / Requires Android Clang 19 r536225, prepared ARM64 build files, pyelftools and Unicorn.
+
+## Revisão estrita adicional / Additional strict review
+
+47/54 funções brutas coincidiram com CRCs de kernel gerados de fonte. O runtime normalizado continua divergente. As verificações KCFI foram mantidas. [Diagnóstico](../validation/stm-core-local-strict-attempt.json). Sem instalação. / No installation.

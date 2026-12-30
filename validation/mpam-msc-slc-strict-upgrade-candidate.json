@@ -1,0 +1,62 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d62a8ea562ced2deed0e4758e2a3e9a41702db485ad71743a637eaa42e0fa488",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 16,
+  "generated_exports": {},
+  "kernel_source_imports": 26,
+  "matching_export_count": 0,
+  "matching_raw_functions": 16,
+  "module_provider_states": {
+    "mpam_msc": "offline_source_match",
+    "qcom_scmi_client": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 26,
+    "source_built_module_export": 5
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "attach_mpam_msc": {
+      "crc": "0xe52ba935",
+      "owner": "mpam_msc"
+    },
+    "detach_mpam_msc": {
+      "crc": "0xd1396ca1",
+      "owner": "mpam_msc"
+    },
+    "get_qcom_scmi_device": {
+      "crc": "0x7fbe66c9",
+      "owner": "qcom_scmi_client"
+    },
+    "msc_system_get_device_capability": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_get_mpam_version": {
+      "crc": "0xd2fc5b24",
+      "owner": "mpam_msc"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "mpam_msc",
+      "reference": "nx809j-mpam-msc-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "e88de8f070758d79a946a8cdaaedefc39fbd0640b1e4a2c7b9509a7c7afb25b7",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

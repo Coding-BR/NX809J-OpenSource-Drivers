@@ -655,3 +655,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **qti_ptd_share · revisão estrita offline.** 8/8 funções e 24 CRCs coincidiram com provedores recompilados. O inventário passou a 208/416. Sem instalação ou teste físico. / No installation or physical test. [Evidências](strict-provider-upgrades.md).
 
 **Gunyah panic notifier e dmesg dumper · offline.** [Duas comparações estritas](strict-provider-upgrades.md) passaram com provedores recompilados. O inventário chegou a 210/416. [BAM DMA](../validation/bam-dma-strict-attempt.json) permanece parcial em 15/33 funções brutas. Sem instalação ou teste físico. / Two strict comparisons passed. No installation or physical test.
+
+**zte_ir · fonte pública NX769J.** [A variante](zte-ir-reconstruction.md) passou em 8/8 funções, 28 CRCs e runtime normalizado. O inventário chegou a 211/416. [STM](../validation/stm-core-local-strict-attempt.json) permanece parcial, com KCFI preservado. Sem instalação. / No installation.
+
+### Revisão adicional de fontes públicas / Additional public-source review
+
+[zte_sensor_sensitivity](zte-sensor-sensitivity-nx769j-review.md) · NX769J source port, 17/22 raw function bodies matching, 560 modeled cases passing. Lifecycle and normalized runtime still differ. Partial, uninstalled. [Outras fontes examinadas / Other sources reviewed](../references/nx769j-public-source-review.json) remain reference-only.

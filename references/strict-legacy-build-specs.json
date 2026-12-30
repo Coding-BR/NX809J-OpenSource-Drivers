@@ -61,6 +61,17 @@
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-dmesg-dumper/sources.json"
   },
+  "f_fs_ipc_log": {
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "variants/oneplus-reference/f_fs_ipc_log",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/usb/gadget/function",
+    "source_manifest": "references/nx809j-f-fs-ipc-log/strict-sources.json"
+  },
   "gh_panic_notifier": {
     "defines": [
       "CONFIG_GH_PANIC_NOTIFIER=1",
@@ -77,6 +88,22 @@
     "macro_prefix": "../soc-repo/drivers/virt/gunyah",
     "source_manifest": "references/nx809j-gh-panic-notifier/sources.json"
   },
+  "gh_rm_booster": {
+    "defines": [
+      "CONFIG_GH_RM_DRV=1",
+      "CONFIG_GH_ARM64_DRV=1",
+      "CONFIG_GH_PANIC_NOTIFIER=1",
+      "CONFIG_ARCH_QTI_VM=1",
+      "CONFIG_QTVM_WITH_AVF=1",
+      "CONFIG_HVC_GUNYAH_CONSOLE=1"
+    ],
+    "directory": "variants/oneplus-reference/gh_rm_booster",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+    "source_manifest": "references/nx809j-gh-rm-booster/strict-sources.json"
+  },
   "gh_tlmm_vm_mem_access": {
     "defines": [
       "CONFIG_QTVM_WITH_AVF=1",
@@ -90,6 +117,20 @@
     ],
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-gh-tlmm-vm-mem-access/sources.json"
+  },
+  "mpam_msc_slc": {
+    "defines": [
+      "CONFIG_QTI_MPAM_MSC=1",
+      "CONFIG_QTI_MPAM_SLC=1",
+      "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+      "CONFIG_CORESIGHT_CSR=1"
+    ],
+    "directory": "variants/oneplus-reference/mpam_msc_slc",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom/mpam",
+    "source_manifest": "references/nx809j-mpam-msc-slc/strict-sources.json"
   },
   "msm_geni_serial": {
     "defines": [
@@ -126,6 +167,18 @@
     "macro_prefix": "../soc-repo/drivers/powercap/qcom",
     "source_manifest": "references/nx809j-qptf/sources.json"
   },
+  "qsee_ipc_irq_bridge": {
+    "defines": [
+      "CONFIG_QCOM_RPROC_COMMON=1",
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "variants/oneplus-reference/qsee_ipc_irq_bridge",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "source_manifest": "references/nx809j-qsee-ipc-irq-bridge/strict-sources.json"
+  },
   "qti_power_telemetry": {
     "defines": [
       "CONFIG_QCOM_POWER_TELEMETRY_FRAMEWORK=1",
@@ -149,5 +202,40 @@
     ],
     "macro_prefix": "../soc-repo/drivers/powercap/qcom",
     "source_manifest": "references/nx809j-qti-ptd-share/sources.json"
+  },
+  "spi-msm-geni": {
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "variants/oneplus-reference/spi-msm-geni",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/spi",
+    "module_include_dirs": [
+      ".",
+      "include",
+      "private"
+    ],
+    "source_manifest": "references/nx809j-spi-msm-geni/strict-sources.json"
+  },
+  "stm_core": {
+    "defines": [
+      "CONFIG_STM=1"
+    ],
+    "directory": "drivers/stm_core",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/stm",
+    "source_manifest": "references/nx809j-stm-core/sources.json"
+  },
+  "zte_ir": {
+    "directory": "variants/nx769j-reference/zte_ir",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/media/rc",
+    "source_manifest": "references/nx809j-zte-ir-nx769j/sources.json"
   }
 }

@@ -1,0 +1,40 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_RPROC_COMMON=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_register_ssr_notifier": "rproc_qcom_common",
+    "qcom_unregister_ssr_notifier": "rproc_qcom_common"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-abi"
+    }
+  ],
+  "stock_sha256": "16c09dd288c005909e3ca0187fe3bd7533f0635689e4dd43dd316be7c18e2244",
+  "verify_dependencies": true
+}

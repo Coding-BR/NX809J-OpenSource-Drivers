@@ -88,3 +88,12 @@ references/nx809j-wireless-stack/color-collision-upstream.patch -whitespace
 
 # Preserve patch context for the mac80211 ABI adaptation.
 references/nx809j-wireless-stack/pre-epcs-abi.patch -whitespace
+
+# Preserve upstream formatting in the pinned source ports and their patches.
+references/nx809j-zte-ir-nx769j/linux-6.12.patch -whitespace
+references/nx809j-zte-sensor-sensitivity-nx769j/linux-6.12.patch -whitespace
+variants/nx769j-reference/zte_ir/zte_ir.c -whitespace
+variants/oneplus-reference/gh_rm_booster/gh_rm_booster.h -whitespace
+variants/oneplus-reference/spi-msm-geni/include/linux/qcom-geni-se-common.h -whitespace
+variants/oneplus-reference/spi-msm-geni/private/spi-qup-trace.h -whitespace
+variants/oneplus-reference/spi-msm-geni/spi-msm-geni.c -whitespace

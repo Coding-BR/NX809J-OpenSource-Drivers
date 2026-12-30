@@ -1,0 +1,42 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_MPAM_MSC=1",
+    "CONFIG_QTI_MPAM_SLC=1",
+    "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+    "CONFIG_CORESIGHT_CSR=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom/mpam",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "attach_mpam_msc": "mpam_msc",
+    "detach_mpam_msc": "mpam_msc",
+    "get_qcom_scmi_device": "qcom_scmi_client",
+    "msc_system_get_device_capability": "mpam_msc",
+    "msc_system_get_mpam_version": "mpam_msc"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "mpam_msc",
+      "reference": "nx809j-mpam-msc-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "stock_sha256": "e88de8f070758d79a946a8cdaaedefc39fbd0640b1e4a2c7b9509a7c7afb25b7",
+  "verify_dependencies": true
+}

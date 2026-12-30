@@ -1,0 +1,29 @@
+--- a/zte_ir.c
++++ b/zte_ir.c
+@@ -162,7 +162,7 @@
+ 	unsigned int *buffer;
+ 
+ 	/* convert the pulse/space signal to raw binary signal */
+-	pr_info("%s: count=%d\n", __func__, count);
++	pr_info("%s: count=%zu\n", __func__, count);
+ 
+ 	zte_ir = filp->private_data;
+ 
+@@ -286,7 +286,7 @@
+ #endif
+ 	.open = zte_ir_open,
+ 	.release = zte_ir_release,
+-	.llseek = no_llseek,
++	.llseek = noop_llseek,
+ };
+ 
+ /* Change CS_TIME for ST54 */
+@@ -396,7 +396,7 @@
+ 		__register_chrdev(0, 0, N_SPI_MINORS, "spi", &zte_ir_fops);
+ 	pr_info("Loading zte_ir driver, major: %d\n", spidev_major);
+ 
+-	zte_ir_class = class_create(THIS_MODULE, "zte_ir_class");
++	zte_ir_class = class_create("zte_ir_class");
+ 	if (IS_ERR(zte_ir_class)) {
+ 		unregister_chrdev(spidev_major, zte_ir_spi_driver.driver.name);
+ 		return PTR_ERR(zte_ir_class);

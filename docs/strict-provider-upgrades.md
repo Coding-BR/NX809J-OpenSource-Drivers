@@ -50,3 +50,21 @@ CoreSight dummy remains partial. The local cleanup adds an import absent from st
 **dmesg_dumper.** 18/18 funções, 48 CRCs do kernel, 15 CRCs de módulos e 0 exportações. Sem instalação. / No installation. [Relatório](../validation/dmesg-dumper-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-dmesg-dumper-source-abi/evidence.json).
 
 **BAM DMA permanece parcial.** [Tentativa](../validation/bam-dma-strict-attempt.json) compilou com CRCs de importação iguais, mas só 15/33 funções brutas coincidiram. A adaptação de gerenciamento de energia foi preservada. / The runtime power adaptation remains in place.
+
+**zte_ir.** A [variante NX769J](../references/nx809j-zte-ir-nx769j/origin.json) coincidiu em 8/8 funções e 28 CRCs. A reconstrução anterior foi preservada. [Relatório](../validation/zte-ir-strict-upgrade-candidate.json). Sem instalação. / No installation.
+
+**STM core permanece parcial.** [Tentativa](../validation/stm-core-local-strict-attempt.json) com 47/54 funções brutas. A proteção KCFI permanece habilitada. / KCFI remains enabled.
+
+## Novas correspondências offline / New offline matches
+
+| Módulo | Funções | CRCs kernel + módulos | Evidências |
+|---|---:|---:|---|
+| zte_ir | 8/8 | 28 + 0 | [Fonte e revisão](zte-ir-reconstruction.md) · [Relatório](../validation/zte-ir-strict-upgrade-candidate.json) |
+| f_fs_ipc_log | 46/46 | 18 + 3 | [Relatório](../validation/f-fs-ipc-log-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-f-fs-ipc-log-source-abi/evidence.json) |
+| gh_rm_booster | 9/9 | 27 + 3 | [Relatório](../validation/gh-rm-booster-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-gh-rm-booster-source-abi/evidence.json) |
+| mpam_msc_slc | 16/16 | 26 + 5 | [Relatório](../validation/mpam-msc-slc-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-mpam-msc-slc-source-abi/evidence.json) |
+| spi-msm-geni | 49/49 | 104 + 3 | [Relatório](../validation/spi-msm-geni-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-spi-msm-geni-source-abi/evidence.json) |
+
+As seções normalizadas, dependências e exportações coincidiram. Os provedores de módulos foram recompilados a partir das fontes. Nenhum destes resultados comprova operação física. Nenhuma candidata desta rodada foi assinada ou instalada. / Normalized sections, dependencies and exports matched. Module providers were rebuilt from source. Hardware operation remains unverified.
+
+**qsee_ipc_irq_bridge permanece pendente / remains pending.** A preparação da candidata depende de `rproc_qcom_common`, cuja cadeia ainda inclui o GLINK parcial. O lote não executou a compilação dessa candidata. / The batch did not build this candidate because the provider chain remains partial. [Fontes preparadas / Prepared sources](../references/nx809j-qsee-ipc-irq-bridge-source-abi/evidence.json) · [Cadeia GLINK / GLINK chain](../validation/qcom-glink-strict-attempt.json).

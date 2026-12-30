@@ -16,7 +16,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**Progresso offline / Offline progress.** 210 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 215 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 
@@ -42,7 +42,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **zte_power_supply · parcial / partial.** [Variante U30 reconstruída com 66 CRCs de importação e 28/28 exportações coincidentes](docs/zte-power-supply-u30-source-abi.md). Runtime divergente. Sem instalação nesta revisão. / Runtime differs. No installation in this review.
 
-**zte_ir · parcial / partial.** [28 CRCs de importação gerados das fontes](docs/zte-ir-source-abi.md). Código e runtime ainda divergem. Sem instalação nesta revisão. / Code and runtime still differ. No installation in this review.
+**zte_ir · correspondência offline / offline match.** [A variante NX769J coincide em 8/8 funções e 28 CRCs](docs/zte-ir-reconstruction.md), com runtime normalizado igual. Sem instalação nesta revisão. / No installation in this review.
 
 **zte_imem_info · parcial / partial.** [12 CRCs de importação e a exportação coincidem](docs/zte-imem-info-source-abi.md). 33 cenários emulados sem diferenças observadas nas leituras. Runtime divergente. Sem instalação. / Runtime differs. No installation.
 

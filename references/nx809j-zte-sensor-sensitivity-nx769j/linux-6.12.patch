@@ -1,0 +1,357 @@
+--- a/sensors_sensitivity.c
++++ b/sensors_sensitivity.c
+@@ -50,7 +50,7 @@
+ 			goto exit;
+ 	return 0;
+ exit:
+-	for (; i >= 0 ; i--)
++	for (i--; i >= 0; i--)
+ 		device_remove_file(dev, attr + i);
+ 	SENSOR_LOG_ERROR("failed to create sysfs interface\n");
+ 	return -ENODEV;
+@@ -74,7 +74,9 @@
+ 	ret = kstrtoint(buf, 0, &enable);
+ 	if (ret)
+ 		return -EINVAL;
++#line 81
+ 	SENSOR_LOG_INFO("accel sensitivity adjust enable is %d \n", enable);
++#line 78
+ 	switch(enable) {
+ 	case 0:
+ 		NUBIA_MUTEX_LOCK(&data->sensors_sens_lock);
+@@ -96,7 +98,9 @@
+                                  struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 105
+ 	SENSOR_LOG_INFO("accel sensitivity adjust enable is %d\n",data->accel_sens_enable);
++#line 100
+ 	return sprintf(buf, "%d\n", data->accel_sens_enable);
+ }
+ 
+@@ -110,9 +114,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 120
+ 	SENSOR_LOG_INFO("accel x sensitivity is %d \n", value);
++#line 114
+ 	if(value > 200 || value < 0) {
++#line 122
+ 		SENSOR_LOG_ERROR("accel x sensitivity value illegal\n");
++#line 116
+ 		return -EINVAL;
+ 	}
+ 	data->accel_x = value;
+@@ -122,7 +130,9 @@
+                                   struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 134
+ 	SENSOR_LOG_INFO("accel x sensitivity is %d\n",data->accel_x);
++#line 126
+ 	return sprintf(buf, "%d\n", data->accel_x);
+ }
+ 
+@@ -136,9 +146,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 149
+ 	SENSOR_LOG_INFO("accel y sensitivity is %d \n", value);
++#line 140
+ 	if(value > 200 || value < 0) {
++#line 151
+ 		SENSOR_LOG_ERROR("accel y sensitivity value illegal\n");
++#line 142
+ 		return -EINVAL;
+ 	}
+ 	data->accel_y = value;
+@@ -148,7 +162,9 @@
+                                   struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 163
+ 	SENSOR_LOG_INFO("accel y sensitivity is %d\n",data->accel_y);
++#line 152
+ 	return sprintf(buf, "%d\n", data->accel_y);
+ }
+ 
+@@ -162,9 +178,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 178
+ 	SENSOR_LOG_INFO("accel z sensitivity is %d \n", value);
++#line 166
+ 	if(value > 200 || value < 0) {
++#line 180
+ 		SENSOR_LOG_ERROR("accel z sensitivity value illegal\n");
++#line 168
+ 		return -EINVAL;
+ 	}
+ 	data->accel_z = value;
+@@ -174,7 +194,9 @@
+                                   struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 192
+ 	SENSOR_LOG_INFO("accel z sensitivity is %d\n",data->accel_z);
++#line 178
+ 	return sprintf(buf, "%d\n", data->accel_z);
+ }
+ 
+@@ -195,7 +217,9 @@
+ 	ret = kstrtoint(buf, 0, &enable);
+ 	if (ret)
+ 		return -EINVAL;
++#line 215
+ 	SENSOR_LOG_INFO("accel sensitivity adjust enable is %d \n", enable);
++#line 199
+ 	switch(enable) {
+ 	case 0:
+ 		NUBIA_MUTEX_LOCK(&data->sensors_sens_lock);
+@@ -217,7 +241,9 @@
+                                 struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 239
+ 	SENSOR_LOG_INFO("accel sensitivity adjust enable is %d\n",data->gyro_sens_enable);
++#line 221
+ 	return sprintf(buf, "%d\n", data->gyro_sens_enable);
+ }
+ 
+@@ -231,9 +257,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 254
+ 	SENSOR_LOG_INFO("gyro x sensitivity is %d \n", value);
++#line 235
+ 	if(value > 200 || value < 0) {
++#line 256
+ 		SENSOR_LOG_ERROR("gyro x sensitivity value illegal\n");
++#line 237
+ 		return -EINVAL;
+ 	}
+ 	data->gyro_x = value;
+@@ -243,7 +273,9 @@
+                                  struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 268
+ 	SENSOR_LOG_INFO("gyro x sensitivity is %d\n",data->gyro_x);
++#line 247
+ 	return sprintf(buf, "%d\n", data->gyro_x);
+ }
+ 
+@@ -257,9 +289,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 283
+ 	SENSOR_LOG_INFO("gyro y sensitivity is %d \n", value);
++#line 261
+ 	if(value > 200 || value < 0) {
++#line 285
+ 		SENSOR_LOG_ERROR("gyro y sensitivity value illegal\n");
++#line 263
+ 		return -EINVAL;
+ 	}
+ 	data->gyro_y = value;
+@@ -269,7 +305,9 @@
+                                  struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 297
+ 	SENSOR_LOG_INFO("gyro y sensitivity is %d\n",data->gyro_y);
++#line 273
+ 	return sprintf(buf, "%d\n", data->gyro_y);
+ }
+ 
+@@ -283,9 +321,13 @@
+ 	ret = kstrtoint(buf, 0, &value);
+ 	if (ret)
+ 		return -EINVAL;
++#line 312
+ 	SENSOR_LOG_INFO("gyro z sensitivity is %d \n", value);
++#line 287
+ 	if(value > 200 || value < 0) {
++#line 314
+ 		SENSOR_LOG_ERROR("gyro z sensitivity value illegal\n");
++#line 289
+ 		return -EINVAL;
+ 	}
+ 	data->gyro_z = value;
+@@ -295,7 +337,9 @@
+                                  struct device_attribute *attr, char *buf)
+ {
+ 	struct sensors_sens *data = dev_get_drvdata(dev);
++#line 326
+ 	SENSOR_LOG_INFO("gyro z sensitivity is %d\n",data->gyro_z);
++#line 299
+ 	return sprintf(buf, "%d\n", data->gyro_z);
+ }
+ 
+@@ -308,90 +352,92 @@
+ 
+ int sensors_sensitivity_register(void)
+ {
+-	int err = 0;
+-
+-	SENSOR_LOG_INFO("sensors_sensitivity_register start\n");
++	struct sensors_sens *data;
++	int ret;
+ 
+-	sensors_sens_data = kzalloc(sizeof(struct sensors_sens), GFP_KERNEL);
+-	if (!sensors_sens_data) {
+-		SENSOR_LOG_ERROR("kzalloc sensors_sens_data failed\n");
+-		err = -ENOMEM;
+-		goto exit;
+-	}
+-	mutex_init(&sensors_sens_data->sensors_sens_lock);
+-	sensors_sens_data->accel_sens_enable = false;
+-	sensors_sens_data->accel_x = 100;
+-	sensors_sens_data->accel_y = 100;
+-	sensors_sens_data->accel_z = 100;
+-
+-	sensors_sens_data->gyro_sens_enable = false;
+-	sensors_sens_data->gyro_x = 100;
+-	sensors_sens_data->gyro_y = 100;
+-	sensors_sens_data->gyro_z = 100;
+-
+-	sensors_sens_class = class_create(THIS_MODULE, SNENSORS_SENS_CLASS_NAME);
+-
+-	alloc_chrdev_region(&sensors_accel_dev_t, 0, 1, SENSOR_ACCEL_DEV_NAME);
+-	sensors_sens_data->sensors_accel_dev = device_create(sensors_sens_class, 0,
+-	                                       sensors_accel_dev_t, 0, SENSOR_ACCEL_DEV_NAME);
+-	if (IS_ERR(sensors_sens_data->sensors_accel_dev)) {
+-		SENSOR_LOG_ERROR("device_create failed\n");
+-		goto accel_create_dev_failed;
+-	}
+-	dev_set_drvdata(sensors_sens_data->sensors_accel_dev, sensors_sens_data);
+-
+-	alloc_chrdev_region(&sensors_gyro_dev_t, 0, 1, SENSOR_GYRO_DEV_NAME);
+-	sensors_sens_data->sensors_gyro_dev = device_create(sensors_sens_class, 0,
+-	                                      sensors_gyro_dev_t, 0, SENSOR_GYRO_DEV_NAME);
+-	if (IS_ERR(sensors_sens_data->sensors_gyro_dev)) {
+-		SENSOR_LOG_ERROR("device_create failed\n");
+-		goto gyro_create_dev_failed;
+-	}
+-	dev_set_drvdata(sensors_sens_data->sensors_gyro_dev, sensors_sens_data);
+-
+-	err = sensor_create_sysfs_interfaces(sensors_sens_data->sensors_accel_dev, attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
+-	if (err < 0) {
+-		SENSOR_LOG_ERROR("create sysfs interfaces failed\n");
+-		goto create_accel_sysfs_interface_failed;
+-	}
+-	err = sensor_create_sysfs_interfaces(sensors_sens_data->sensors_gyro_dev, attrs_sensors_sens_gyro_device, ARRAY_SIZE(attrs_sensors_sens_gyro_device));
+-	if (err < 0) {
+-		SENSOR_LOG_ERROR("create sysfs interfaces failed\n");
+-		goto create_gyro_sysfs_interface_failed;
++	data = kzalloc(sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++	mutex_init(&data->sensors_sens_lock);
++	data->accel_x = data->accel_y = data->accel_z = 100;
++	data->gyro_x = data->gyro_y = data->gyro_z = 100;
++	sensors_sens_class = class_create(SNENSORS_SENS_CLASS_NAME);
++	if (IS_ERR(sensors_sens_class)) {
++		ret = PTR_ERR(sensors_sens_class);
++		goto free_data;
+ 	}
+-
+-	SENSOR_LOG_INFO("sensors_sensitivity_register ok.\n");
+-
++	ret = alloc_chrdev_region(&sensors_accel_dev_t, 0, 1, SENSOR_ACCEL_DEV_NAME);
++	if (ret)
++		goto destroy_class;
++	data->sensors_accel_dev = device_create(sensors_sens_class, NULL,
++			sensors_accel_dev_t, data, SENSOR_ACCEL_DEV_NAME);
++	if (IS_ERR(data->sensors_accel_dev)) {
++		ret = PTR_ERR(data->sensors_accel_dev);
++		goto free_accel_region;
++	}
++	ret = alloc_chrdev_region(&sensors_gyro_dev_t, 0, 1, SENSOR_GYRO_DEV_NAME);
++	if (ret)
++		goto destroy_accel;
++	data->sensors_gyro_dev = device_create(sensors_sens_class, NULL,
++			sensors_gyro_dev_t, data, SENSOR_GYRO_DEV_NAME);
++	if (IS_ERR(data->sensors_gyro_dev)) {
++		ret = PTR_ERR(data->sensors_gyro_dev);
++		goto free_gyro_region;
++	}
++	ret = sensor_create_sysfs_interfaces(data->sensors_accel_dev,
++			attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
++	if (ret)
++		goto destroy_gyro;
++	ret = sensor_create_sysfs_interfaces(data->sensors_gyro_dev,
++			attrs_sensors_sens_gyro_device, ARRAY_SIZE(attrs_sensors_sens_gyro_device));
++	if (ret)
++		goto remove_accel;
++	sensors_sens_data = data;
+ 	return 0;
+-create_gyro_sysfs_interface_failed:
+-	sensor_remove_sysfs_interfaces(sensors_sens_data->sensors_gyro_dev, attrs_sensors_sens_gyro_device, ARRAY_SIZE(attrs_sensors_sens_gyro_device));
+-create_accel_sysfs_interface_failed:
+-	sensor_remove_sysfs_interfaces(sensors_sens_data->sensors_accel_dev, attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
+-gyro_create_dev_failed:
+-	sensors_sens_data->sensors_gyro_dev = NULL;
++
++remove_accel:
++	sensor_remove_sysfs_interfaces(data->sensors_accel_dev,
++			attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
++destroy_gyro:
+ 	device_destroy(sensors_sens_class, sensors_gyro_dev_t);
+-	class_destroy(sensors_sens_class);
+-accel_create_dev_failed:
+-	sensors_sens_data->sensors_accel_dev = NULL;
++free_gyro_region:
++	unregister_chrdev_region(sensors_gyro_dev_t, 1);
++destroy_accel:
+ 	device_destroy(sensors_sens_class, sensors_accel_dev_t);
++free_accel_region:
++	unregister_chrdev_region(sensors_accel_dev_t, 1);
++destroy_class:
+ 	class_destroy(sensors_sens_class);
+-exit:
+-	return err;
++	sensors_sens_class = NULL;
++free_data:
++	kfree(data);
++	return ret;
+ }
+ 
+ void sensors_sensitivity_unregister(void)
+ {
+-	sensor_remove_sysfs_interfaces(sensors_sens_data->sensors_accel_dev, attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
+-	sensor_remove_sysfs_interfaces(sensors_sens_data->sensors_gyro_dev, attrs_sensors_sens_gyro_device, ARRAY_SIZE(attrs_sensors_sens_gyro_device));
+-	mutex_destroy(&sensors_sens_data->sensors_sens_lock);
+-	kfree(sensors_sens_data);
++	struct sensors_sens *data = sensors_sens_data;
++
++	if (!data)
++		return;
++	sensor_remove_sysfs_interfaces(data->sensors_gyro_dev,
++			attrs_sensors_sens_gyro_device, ARRAY_SIZE(attrs_sensors_sens_gyro_device));
++	sensor_remove_sysfs_interfaces(data->sensors_accel_dev,
++			attrs_sensors_sens_accel_device, ARRAY_SIZE(attrs_sensors_sens_accel_device));
++	device_destroy(sensors_sens_class, sensors_gyro_dev_t);
++	unregister_chrdev_region(sensors_gyro_dev_t, 1);
++	device_destroy(sensors_sens_class, sensors_accel_dev_t);
++	unregister_chrdev_region(sensors_accel_dev_t, 1);
++	class_destroy(sensors_sens_class);
++	sensors_sens_data = NULL;
++	sensors_sens_class = NULL;
++	kfree(data);
+ }
+ 
+ static int __init sensors_sensitivity_init(void)
+ {
+ 	SENSOR_LOG_INFO("init\n");
+-	sensors_sensitivity_register();
+-	return 0;
++	return sensors_sensitivity_register();
+ }
+ 
+ static void __exit sensors_sensitivity_exit(void)
