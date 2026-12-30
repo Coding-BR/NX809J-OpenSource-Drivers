@@ -797,3 +797,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **mem_object · ligação offline / offline link.** [15/15 funções, 32/32 CRCs de importação, 4/4 de exportação e 4/4 KCFI](mem-object-source-review.md). Comparação normalizada passou com diferenças documentadas nas etiquetas. Dois builds idênticos. Sem instalação. / Two identical builds. No installation.
 
 **si_core_module · ligação offline / offline link.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](si-core-source-review.md). Comparação normalizada passou após selecionar o layout de cabeçalho e a ordem de objetos correspondentes. Dois builds idênticos. Sem instalação. / Two identical builds. No installation.
+
+**smcinvoke_dlkm · ligação offline / offline link.** [103/103 funções, 82/82 CRCs de importação, 2/2 de exportação e 2/2 KCFI](smcinvoke-source-review.md). Comparação normalizada passou com diferenças nas linhas das etiquetas. Sem instalação. / Normalized comparison passed. No installation.

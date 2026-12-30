@@ -2013,3 +2013,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **mem_object · candidata offline / offline candidate.** [15/15 funções, 32/32 CRCs de importação, 4/4 de exportação e 4/4 KCFI](docs/mem-object-source-review.md). Comparação normalizada e reprodução passaram com as limitações documentadas. Sem instalação. / Normalized comparison and reproducibility passed with documented limitations. No installation.
 
 **si_core_module · candidata offline / offline candidate.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](docs/si-core-source-review.md). Comparação normalizada e reprodução passaram com as diferenças documentadas. Sem instalação. / Normalized comparison and reproducibility passed with documented differences. No installation.
+
+**smcinvoke_dlkm · candidata offline / offline candidate.** [103/103 funções, 82/82 CRCs de importação, 2/2 de exportação e 2/2 KCFI](docs/smcinvoke-source-review.md). Comparação normalizada passou com diferenças documentadas. Sem instalação. / Normalized comparison passed with documented differences. No installation.

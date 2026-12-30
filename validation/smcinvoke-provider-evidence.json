@@ -1,0 +1,112 @@
+{
+  "providers": {
+    "mem_object": {
+      "imports": [
+        "init_si_mem_object_user",
+        "mem_object_to_dma_buf",
+        "is_mem_object"
+      ],
+      "sha256": "828321625155b895adeca3d5dc16a89e57d4656aae2955f72212028c4934f443"
+    },
+    "qcom-scm": {
+      "imports": [
+        "qtee_shmbridge_allocate_shm",
+        "qtee_shmbridge_free_shm"
+      ],
+      "sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e"
+    },
+    "qseecom_proxy": {
+      "imports": [
+        "provide_qseecom_kernel_fun_ops"
+      ],
+      "sha256": "79fdd071eba20ed5d103bdb5c29bb3750a87d3e487f57e26312bd48711621b97"
+    },
+    "si_core_module": {
+      "imports": [
+        "get_si_object",
+        "put_si_object",
+        "init_si_object_user",
+        "si_object_do_invoke"
+      ],
+      "sha256": "e93a294ceb37f35d6e57f42aad65e3bdaad819cb8393c43c1893e9575a79c097"
+    },
+    "vmlinux": {
+      "imports": [
+        "__arch_copy_from_user",
+        "__arch_copy_to_user",
+        "__check_object_size",
+        "__cpu_online_mask",
+        "__fortify_panic",
+        "__get_task_comm",
+        "__init_swait_queue_head",
+        "__init_waitqueue_head",
+        "__kmalloc_cache_noprof",
+        "__kmalloc_noprof",
+        "__list_add_valid_or_report",
+        "__list_del_entry_valid_or_report",
+        "__platform_driver_register",
+        "__stack_chk_fail",
+        "__trace_trigger_soft_disabled",
+        "__wake_up",
+        "__warn_printk",
+        "_printk",
+        "add_wait_queue",
+        "alloc_chrdev_region",
+        "alt_cb_patch_nops",
+        "anon_inode_getfile",
+        "bpf_trace_run2",
+        "bpf_trace_run3",
+        "bpf_trace_run4",
+        "bpf_trace_run6",
+        "cdev_add",
+        "cdev_del",
+        "cdev_init",
+        "class_create",
+        "class_destroy",
+        "complete",
+        "device_create",
+        "dma_buf_fd",
+        "dma_buf_get",
+        "dma_buf_put",
+        "fd_install",
+        "fget",
+        "firmware_request_nowarn",
+        "fput",
+        "get_unused_fd_flags",
+        "kfree",
+        "kmalloc_caches",
+        "mem_alloc_profiling_key",
+        "memcpy",
+        "memset",
+        "module_layout",
+        "mutex_lock",
+        "mutex_unlock",
+        "perf_trace_buf_alloc",
+        "perf_trace_run_bpf_submit",
+        "platform_driver_unregister",
+        "preempt_schedule_notrace",
+        "put_unused_fd",
+        "refcount_warn_saturate",
+        "release_firmware",
+        "remove_wait_queue",
+        "sized_strscpy",
+        "snprintf",
+        "strlen",
+        "strnlen",
+        "trace_event_buffer_commit",
+        "trace_event_buffer_reserve",
+        "trace_event_printf",
+        "trace_event_raw_init",
+        "trace_event_reg",
+        "trace_handle_return",
+        "trace_raw_output_prep",
+        "unregister_chrdev_region",
+        "wait_for_completion_state",
+        "wait_woken",
+        "woken_wake_function"
+      ],
+      "sha256": "382e6bf1bca343515296f94ab7cda479328bc119a66d9a4979d50fc85feb0e40"
+    }
+  },
+  "scope": "Source-derived exports. Provider functionality remains unverified."
+}
