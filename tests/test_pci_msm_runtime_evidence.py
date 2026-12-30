@@ -30,8 +30,17 @@ class PciMsmRuntimeEvidenceTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(audit_path.read_bytes()).hexdigest(),
                          summary["source_crc_audit_sha256"])
         audit = json.loads(audit_path.read_text())
-        self.assertEqual(audit["source_crc_matches"], 192)
-        self.assertEqual(len(audit["without_source_crc"]), 9)
+        self.assertEqual(audit["source_crc_matches"], 201)
+        self.assertEqual(audit["without_source_crc"], [])
+        self.assertEqual(summary["provider_counts"]["source_built_module"], 8)
+        self.assertEqual(summary["provider_counts"]["source_built_partial_provider"], 1)
+        providers = read("pci-msm-provider-source-abis.json")
+        self.assertEqual(len(providers["symbols"]), 9)
+        for provider in providers["providers"].values():
+            self.assertEqual(hashlib.sha256((ROOT / provider["source"]).read_bytes()).hexdigest(),
+                             provider["source_sha256"])
+            self.assertEqual(hashlib.sha256((ROOT / provider["report"]).read_bytes()).hexdigest(),
+                             provider["report_sha256"])
         kernel = json.loads((ROOT / "validation/pci-msm-kernel-source-abis.json").read_text())
         self.assertEqual(len(kernel["objects"]), 39)
         self.assertEqual(len(kernel["symbols"]), 82)

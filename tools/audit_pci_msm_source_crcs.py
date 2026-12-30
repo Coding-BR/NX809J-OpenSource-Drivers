@@ -15,6 +15,7 @@ REPORTS = (
     "validation/ipc-kernel-provider-abis.json",
     "validation/sm8850-vendor-provider-batch-abis.json",
     "validation/pci-msm-kernel-source-abis.json",
+    "validation/pci-msm-provider-source-abis.json",
 )
 
 
@@ -43,7 +44,12 @@ def audit(stock):
                 continue
             source = entry["source"]
             vendor = path == "validation/sm8850-vendor-provider-batch-abis.json"
-            if vendor:
+            if path == "validation/pci-msm-provider-source-abis.json":
+                source_record = entry["source_record"]
+                source_hash, source_url = entry["source_sha256"], entry["upstream_url"]
+                if sha((ROOT / source).read_bytes()) != source_hash:
+                    raise ValueError("Provider source hash mismatch: " + source)
+            elif vendor:
                 if source != "kernel/trace/ipc_logging.c":
                     raise ValueError("Untracked vendor source: " + source)
                 source_record = "references/nx809j-ipc-logging-abi/sources.json"

@@ -9,6 +9,9 @@ echo "de56bb5b8b1cca09f07a0d45fc44b03d7d39498fc50d9e3bd2d72f813ce6ca67  $STOCK" 
 "$TEST_PYTHON" "$ROOT/tools/verify_pci_msm_sources.py"
 mkdir "$OUT"
 OUT=$(cd "$OUT" && pwd)
+"$TEST_PYTHON" "$ROOT/tools/collect_pci_msm_provider_crcs.py" --stock "$STOCK" \
+    --output "$OUT/provider-source-abis.json"
+cmp "$OUT/provider-source-abis.json" "$ROOT/validation/pci-msm-provider-source-abis.json"
 "$TEST_PYTHON" "$ROOT/tools/verify_pci_msm_providers.py" --stock "$STOCK" \
     --provider-dir "$PROVIDER_DIR" --symvers "$SYMVERS" > "$OUT/providers.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_pci_msm_source_crcs.py" --stock "$STOCK" \
@@ -31,6 +34,7 @@ inferred=(
     --source-verified "$ROOT/validation/ipc-kernel-provider-abis.json" \
     --source-verified "$ROOT/validation/sm8850-vendor-provider-batch-abis.json" \
     --source-verified "$ROOT/validation/pci-msm-kernel-source-abis.json" \
+    --source-verified "$ROOT/validation/pci-msm-provider-source-abis.json" \
     --provider "pcie-pdc=$PROVIDER_DIR/pcie-pdc.ko" \
     --provider "rproc_qcom_common=$PROVIDER_DIR/rproc_qcom_common.ko" "${inferred[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 \

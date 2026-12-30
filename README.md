@@ -176,7 +176,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **fp_goodix candidato offline / offline candidate.** [30/30 funções presentes, 25/30 idênticas em bytes brutos](docs/fp-goodix-review.md), 74/74 CRCs de importação e 23/23 etiquetas KCFI. O sensor real permanece sem teste. / The physical sensor remains untested.
 
-**pci-msm-drv · runtime normalizado offline / normalized offline runtime.** [27 verificações passaram](docs/pci-msm-drv-review.md), com 177/177 funções brutas coincidentes. 192/201 CRCs coincidem com objetos de fonte documentados. Provedores restantes e PCIe real seguem pendentes. / 192/201 CRCs match documented source objects. Remaining providers and physical PCIe remain unverified.
+**pci-msm-drv · runtime normalizado offline / normalized offline runtime.** [27 verificações passaram](docs/pci-msm-drv-review.md), com 177/177 funções brutas coincidentes. 201/201 CRCs coincidem com fontes compiladas documentadas. Um provedor permanece parcial e o PCIe real segue sem teste. / 201/201 CRCs match documented source builds. One provider remains partial and physical PCIe is untested.
 
 **icnss2 · comparação offline aprovada / offline comparison passed.** [238/238 funções e 358 CRCs](docs/icnss2-review.md) coincidem. A comparação normalizada passou em duas compilações reproduzíveis. O Wi-Fi real permanece sem teste. / Physical Wi-Fi remains untested.
 
