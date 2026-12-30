@@ -1,0 +1,72 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "170a1cb86ab131ba099179e75d28ae634a3d87839d6ec56ada9db7e894f2db84",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 10,
+  "generated_exports": {
+    "qlpmm_get_subsystem_lpm_data": "0xe0e8de3f"
+  },
+  "kcfi": {
+    "qlpmm_get_subsystem_lpm_data": {
+      "candidate": "0xfda15b09",
+      "match": true,
+      "stock": "0xfda15b09"
+    }
+  },
+  "kernel_source_imports": 28,
+  "matching_export_count": 1,
+  "matching_raw_functions": 10,
+  "module_provider_states": {
+    "qmi_helpers": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 28,
+    "source_built_module_export": 6
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qmi_add_server": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_indication": {
+      "crc": "0x1419ad0a",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_response": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qlpmm_get_subsystem_lpm_data": "0xe0e8de3f"
+  },
+  "stock_sha256": "145ae1ade36655236e4dd748d37f91cd700571585463568801bca7d16077de16",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,66 @@
+{
+  "repository": "austineyoung2000/android_kernel_nubia_NX809J_reconstruction",
+  "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+  "scope": "Source review only. The selected files are adapted implementations, not a verified match to stock binaries.",
+  "files": [
+    {
+      "path": "nx809j/ir/zte_ir.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/ir/zte_ir.c",
+      "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+      "license": "GPL-2.0-only",
+      "sha256": "0beed574bd7435eb362ecec4714b718c0f0ff7e9e616af0a46133ed02d897170",
+      "local_path": "drivers/zte_ir/zte_ir.c",
+      "local_sha256": "e13860d5a4716591d5af00f1d2485f924527240e51b826f14eb27a385521404b",
+      "used_in_driver": false,
+      "object_trial": {
+        "compiled": true,
+        "matching_raw_functions": 0,
+        "compared_functions": 12,
+        "module_linked": false,
+        "source_crc_validation": false,
+        "device_test": false,
+        "comparison": "validation/zte-ir-external-object-review-functions.json"
+      }
+    },
+    {
+      "path": "nx809j/qcom/display/ifas_inner.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/display/ifas_inner.c",
+      "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+      "license": "GPL-2.0-only",
+      "sha256": "4cb09bec63c32f275e855c1eae369bef1f71ca29a8a9d3163c4d5f135deadb34",
+      "local_path": "drivers/ifas_inner/ifas_inner.c",
+      "local_sha256": "4cb09bec63c32f275e855c1eae369bef1f71ca29a8a9d3163c4d5f135deadb34",
+      "used_in_driver": false
+    },
+    {
+      "path": "nx809j/qcom/fan/soc_fan.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/fan/soc_fan.c",
+      "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+      "license": "GPL-2.0-only",
+      "sha256": "842be689940afb9f4a577dd1a78cb5aa9cae34a688cd826c1b8000a739edb9e4",
+      "local_path": "drivers/soc_fan/soc_fan.c",
+      "local_sha256": "cf352b076cabe9c8735cd97a6711cf1c28920ccad84c058cb1e18ba0ca842054",
+      "used_in_driver": false
+    },
+    {
+      "path": "nx809j/qcom/last-eight/pump/awp1921.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/nx809j/qcom/last-eight/pump/awp1921.c",
+      "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+      "license": "GPL-2.0-only",
+      "sha256": "bd5458ae42629d11aa3e078f40fe87883204455b5f41092118ebf43eafba6595",
+      "local_path": "drivers/awp1921/awp1921.c",
+      "local_sha256": "b537d791bb3d719e6177478d5eca3414b101933893b96844424fc94117bacf79",
+      "used_in_driver": false,
+      "notes": "Experimental reconstruction explicitly inferred from stock ELF, not vendor source.",
+      "object_trial": {
+        "compiled": true,
+        "matching_raw_functions": 1,
+        "compared_functions": 33,
+        "module_linked": false,
+        "source_crc_validation": false,
+        "device_test": false,
+        "comparison": "validation/awp1921-external-object-review-functions.json"
+      }
+    }
+  ]
+}

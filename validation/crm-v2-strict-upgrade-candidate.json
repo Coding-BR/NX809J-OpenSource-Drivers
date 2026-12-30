@@ -1,0 +1,105 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c42fd079b6129b248b28e1950fc6a4a61b184742402a651c06bbc4dcb1b7c621",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 45,
+  "generated_exports": {
+    "crm_dump_drv_regs": "0x0bb7cca4",
+    "crm_dump_regs": "0x591cb0f8",
+    "crm_get_device": "0x161d4845",
+    "crm_read_curr_perf_ol": "0x3593258e",
+    "crm_write_bw_pt_vote": "0xfa602d8a",
+    "crm_write_bw_vote": "0xfa602d8a",
+    "crm_write_perf_ol": "0xfa602d8a",
+    "crm_write_pwr_states": "0x69ccc88e"
+  },
+  "kcfi": {
+    "crm_dump_drv_regs": {
+      "candidate": "0x6f3f8192",
+      "match": true,
+      "stock": "0x6f3f8192"
+    },
+    "crm_dump_regs": {
+      "candidate": "0x7d0afc77",
+      "match": true,
+      "stock": "0x7d0afc77"
+    },
+    "crm_get_device": {
+      "candidate": "0x5163e214",
+      "match": true,
+      "stock": "0x5163e214"
+    },
+    "crm_read_curr_perf_ol": {
+      "candidate": "0x4c3729b7",
+      "match": true,
+      "stock": "0x4c3729b7"
+    },
+    "crm_write_bw_pt_vote": {
+      "candidate": "0xe5b30210",
+      "match": true,
+      "stock": "0xe5b30210"
+    },
+    "crm_write_bw_vote": {
+      "candidate": "0xe5b30210",
+      "match": true,
+      "stock": "0xe5b30210"
+    },
+    "crm_write_perf_ol": {
+      "candidate": "0xe5b30210",
+      "match": true,
+      "stock": "0xe5b30210"
+    },
+    "crm_write_pwr_states": {
+      "candidate": "0x513b5cc1",
+      "match": true,
+      "stock": "0x513b5cc1"
+    }
+  },
+  "kernel_source_imports": 63,
+  "matching_export_count": 8,
+  "matching_raw_functions": 45,
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 63,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "crm_dump_drv_regs": "0x0bb7cca4",
+    "crm_dump_regs": "0x591cb0f8",
+    "crm_get_device": "0x161d4845",
+    "crm_read_curr_perf_ol": "0x3593258e",
+    "crm_write_bw_pt_vote": "0xfa602d8a",
+    "crm_write_bw_vote": "0xfa602d8a",
+    "crm_write_perf_ol": "0xfa602d8a",
+    "crm_write_pwr_states": "0x69ccc88e"
+  },
+  "stock_sha256": "e5dca0ca1363e6542633d53dc611accb61d2d7bd389af59e9ab8c9de0ca07a70",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

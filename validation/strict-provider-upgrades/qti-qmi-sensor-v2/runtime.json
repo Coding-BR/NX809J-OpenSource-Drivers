@@ -1,0 +1,139 @@
+{
+  "stock_sha256": "0b29d631ce4c9f4d8446406cf4401e1009235507f95b603c024a3f60721ed9ad",
+  "candidate_sha256": "48647134724a8866ef346f3a0ec3154ad28ce24aeaacabe4afde50306d4b8e54",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": true,
+    "objects": 13,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 5,
+    "zero_padding_bytes": [
+      7,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "verify_sensor_and_register._alloc_tag",
+        "stock": 314,
+        "candidate": 317
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": false,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": false,
+    ".init.eh_frame": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 218,
+      "candidate_count": 218,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 20,
+      "candidate_count": 20,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

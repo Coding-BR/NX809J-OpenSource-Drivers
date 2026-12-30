@@ -697,3 +697,13 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **GSI · 263/416.** [gsim](gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação e 81 exportações. A ordem dos componentes foi ajustada. Os provedores [minidump](../validation/minidump-strict-upgrade-candidate.json) e [qcom_ipc_logging](../validation/qcom-ipc-logging-strict-upgrade-candidate.json) receberam evidências estritas adicionais. Sem instalação ou teste físico. / No device installation or physical test.
 
 **QRTR · revisão parcial.** [Seis fontes públicas](qrtr-public-source-review-2026-12-31.md) foram compiladas para comparação. As exportações coincidiram, mas as importações ainda divergem. Sem instalação. / Six public versions matched exports and differed in imports. No installation.
+
+**SPS · 264/416.** [sps_drv](sps-drv-source-abi.md) passou em 131/131 funções, 72 CRCs de importação e 35 exportações. Sem instalação ou teste físico. / No device installation or physical test.
+
+**Provedores · 264/416.** [Nove revisões estritas](provider-revalidation-2026-12-31.md) reforçam a evidência de módulos já contados. Sem instalação ou teste físico. / Nine provider reviews passed offline. No device test.
+
+## Revalidação estrita offline · 31/12/2026 / Strict offline revalidation
+
+A [rodada de comparação](strict-revalidation-2026-12-31.md) registra provedores recompilados, diferenças e fontes revisadas. O [sps_drv](sps-drv-source-abi.md) passou sem instalação. / The comparison records rebuilt providers, differences and reviewed sources. No device installation occurred.
+
+**Índice estrito · 255 módulos / Strict index · 255 modules.** [Revalidação offline](strict-revalidation-2026-12-31.md) com fontes fixadas, CRCs e comparações por módulo. O inventário permanece em 264/416 correspondências de fontes e CRCs. Sem instalação ou teste físico. / Offline revalidation with pinned sources and per-module comparisons. No installation or physical test.

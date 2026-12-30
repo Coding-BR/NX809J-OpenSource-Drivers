@@ -1,5 +1,9 @@
 # Provedores reconstruídos · comparação offline / Rebuilt providers · offline comparison
 
+[Nove provedores adicionais](provider-revalidation-2026-12-31.md) passaram na revisão estrita. Já estavam contados no inventário de 264/416. / Nine additional provider reviews passed offline. No installation.
+
+**SPS · 264/416.** [sps_drv](sps-drv-source-abi.md) passou em 131/131 funções, 69 CRCs de kernel, três CRCs IPC e 35 exportações. Sem instalação. / No installation.
+
 ## Revisão de 31/12 / December 31 review
 
 O [gsim](gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação, 81 exportações e seções normalizadas. O inventário chegou a 263/416. [minidump](../validation/minidump-strict-upgrade-candidate.json) e [qcom_ipc_logging](../validation/qcom-ipc-logging-strict-upgrade-candidate.json) também receberam registros de provedores estritos já aprovados. Sem instalação.

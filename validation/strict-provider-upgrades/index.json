@@ -1,4 +1,16 @@
 {
+  "arm-smmu-pmu": {
+    "comparisons": "validation/strict-provider-upgrades/arm-smmu-pmu",
+    "exports": 0,
+    "functions": 28,
+    "kernel_imports": 34,
+    "module": "arm_smmu_pmu",
+    "module_imports": 1,
+    "reference": "references/nx809j-arm-smmu-pmu-source-abi",
+    "report": "validation/arm-smmu-pmu-strict-upgrade-candidate.json",
+    "report_sha256": "e08f7e858e1f7e19a449fd64c39d6fff3f8f3c81f54ef549e4c7d275f8621805",
+    "source_evidence": "references/nx809j-arm-smmu-pmu-source-abi/evidence.json"
+  },
   "audpkt-ion-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/audpkt-ion-dlkm",
     "exports": 3,
@@ -35,6 +47,102 @@
     "report_sha256": "046154b3c6264d8faece6a7f833cee980b57f130b105e3be823e12669225318a",
     "source_evidence": "references/nx809j-bcl-pmic5-source-abi/evidence.json"
   },
+  "bcl-soc": {
+    "comparisons": "validation/strict-provider-upgrades/bcl-soc",
+    "exports": 0,
+    "functions": 10,
+    "kernel_imports": 20,
+    "module": "bcl_soc",
+    "module_imports": 0,
+    "reference": "references/nx809j-bcl-soc-source-abi",
+    "report": "validation/bcl-soc-strict-upgrade-candidate.json",
+    "report_sha256": "e68a32fcb2462619ab7c7c566d5451bab8d28ffe92ecbb06ac334e4558ea5cf9",
+    "source_evidence": "references/nx809j-bcl-soc-source-abi/evidence.json"
+  },
+  "boot-stats": {
+    "comparisons": "validation/strict-provider-upgrades/boot-stats",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 9,
+    "module": "boot_stats",
+    "module_imports": 0,
+    "reference": "references/nx809j-boot-stats-source-abi",
+    "report": "validation/boot-stats-strict-upgrade-candidate.json",
+    "report_sha256": "df40c854b670370b4e5a2510e8cd34f1a611fc21efe20fb651aa119693f064a7",
+    "source_evidence": "references/nx809j-boot-stats-source-abi/evidence.json"
+  },
+  "cambistmclkcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/cambistmclkcc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 14,
+    "module": "cambistmclkcc-canoe",
+    "module_imports": 11,
+    "reference": "references/nx809j-cambistmclkcc-canoe-source-abi",
+    "report": "validation/cambistmclkcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "7393a7abe883bfc3bf4fd1ddf9260d7f5563f9e6dd555d7d295f85f85c4575e3",
+    "source_evidence": "references/nx809j-cambistmclkcc-canoe-source-abi/evidence.json"
+  },
+  "camcc-alor": {
+    "comparisons": "validation/strict-provider-upgrades/camcc-alor",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 12,
+    "module": "camcc-alor",
+    "module_imports": 17,
+    "reference": "references/nx809j-camcc-alor-source-abi",
+    "report": "validation/camcc-alor-strict-upgrade-candidate.json",
+    "report_sha256": "09d95e25f6836de2dca2f8218603d407e7cdeecaa92b1cced7b6c9cba2414352",
+    "source_evidence": "references/nx809j-camcc-alor-source-abi/evidence.json"
+  },
+  "camcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/camcc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 12,
+    "module": "camcc-canoe",
+    "module_imports": 17,
+    "reference": "references/nx809j-camcc-canoe-source-abi",
+    "report": "validation/camcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "de9f85d09f97fa42d9ad989d73bf47f85d4e67b3086f4f34b3764fac58832c1a",
+    "source_evidence": "references/nx809j-camcc-canoe-source-abi/evidence.json"
+  },
+  "cdsprm": {
+    "comparisons": "validation/strict-provider-upgrades/cdsprm",
+    "exports": 10,
+    "functions": 41,
+    "kernel_imports": 68,
+    "module": "cdsprm",
+    "module_imports": 0,
+    "reference": "references/nx809j-cdsprm-source-abi",
+    "report": "validation/cdsprm-strict-upgrade-candidate.json",
+    "report_sha256": "fbf069de941896b50de7f6c49c9afb84ee35378d9ba2dbc9c9194152daa33df7",
+    "source_evidence": "references/nx809j-cdsprm-source-abi/evidence.json"
+  },
+  "clk-dummy": {
+    "comparisons": "validation/strict-provider-upgrades/clk-dummy",
+    "exports": 1,
+    "functions": 9,
+    "kernel_imports": 15,
+    "module": "clk-dummy",
+    "module_imports": 1,
+    "reference": "references/nx809j-clk-dummy-source-abi",
+    "report": "validation/clk-dummy-strict-upgrade-candidate.json",
+    "report_sha256": "780fbb09368709c7e4591cdc403519c6b73d7a6c2f80071cd69840804882898f",
+    "source_evidence": "references/nx809j-clk-dummy-source-abi/evidence.json"
+  },
+  "clk-qcom": {
+    "comparisons": "validation/strict-provider-upgrades/clk-qcom",
+    "exports": 141,
+    "functions": 417,
+    "kernel_imports": 163,
+    "module": "clk-qcom",
+    "module_imports": 8,
+    "reference": "references/nx809j-clk-qcom-source-abi",
+    "report": "validation/clk-qcom-strict-upgrade-candidate.json",
+    "report_sha256": "f23f9db0f0c0b440a93408976a3179e8d88951bab2491df8e279ed356eab847d",
+    "source_evidence": "references/nx809j-clk-qcom-source-abi/evidence.json"
+  },
   "clk-rpmh": {
     "comparisons": "validation/strict-provider-upgrades/clk-rpmh",
     "exports": 0,
@@ -46,6 +154,30 @@
     "report": "validation/clk-rpmh-strict-upgrade-candidate.json",
     "report_sha256": "791b5d64ff0bc2fdb32fc3381ac9a96e502cd51ea1dc4e2aa53eda4993143885",
     "source_evidence": "references/nx809j-clk-rpmh-source-abi/evidence.json"
+  },
+  "clk-scmi": {
+    "comparisons": "validation/strict-provider-upgrades/clk-scmi",
+    "exports": 0,
+    "functions": 16,
+    "kernel_imports": 12,
+    "module": "clk-scmi",
+    "module_imports": 0,
+    "reference": "references/nx809j-clk-scmi-source-abi",
+    "report": "validation/clk-scmi-strict-upgrade-candidate.json",
+    "report_sha256": "6f2e0e24cad83f2f790d084522849b3ef798645a0879b0267b071c07cb99d852",
+    "source_evidence": "references/nx809j-clk-scmi-source-abi/evidence.json"
+  },
+  "cmd-db": {
+    "comparisons": "validation/strict-provider-upgrades/cmd-db",
+    "exports": 6,
+    "functions": 11,
+    "kernel_imports": 18,
+    "module": "cmd-db",
+    "module_imports": 0,
+    "reference": "references/nx809j-cmd-db-source-abi",
+    "report": "validation/cmd-db-strict-upgrade-candidate.json",
+    "report_sha256": "cd9a1263d5e4a9d60ce3ffd0e48e7d00e678acbc983da49bf34e0a07e2aefb77",
+    "source_evidence": "references/nx809j-cmd-db-source-abi/evidence.json"
   },
   "cnss-nl": {
     "comparisons": "validation/strict-provider-upgrades/cnss-nl",
@@ -95,6 +227,42 @@
     "report_sha256": "8808edf006b62fed4e8a3d73c521e7e48eefe45570e2003467e201204765071f",
     "source_evidence": "references/nx809j-cnss-utils-source-abi/evidence.json"
   },
+  "coresight": {
+    "comparisons": "validation/strict-provider-upgrades/coresight",
+    "exports": 56,
+    "functions": 172,
+    "kernel_imports": 113,
+    "module": "coresight",
+    "module_imports": 0,
+    "reference": "references/nx809j-coresight-source-abi",
+    "report": "validation/coresight-strict-upgrade-candidate.json",
+    "report_sha256": "b2600110be043796ad6e889e7b475e6401f11dd58ef2dc8cd31400ced8aba023",
+    "source_evidence": "references/nx809j-coresight-source-abi/evidence.json"
+  },
+  "coresight-csr": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-csr",
+    "exports": 11,
+    "functions": 38,
+    "kernel_imports": 31,
+    "module": "coresight-csr",
+    "module_imports": 6,
+    "reference": "references/nx809j-coresight-csr-source-abi",
+    "report": "validation/coresight-csr-strict-upgrade-candidate.json",
+    "report_sha256": "49d0e90f8d56b971864dfda1c53ea098dba679857f24c2b3a8e1d4d275ee570b",
+    "source_evidence": "references/nx809j-coresight-csr-source-abi/evidence.json"
+  },
+  "coresight-cti": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-cti",
+    "exports": 0,
+    "functions": 88,
+    "kernel_imports": 71,
+    "module": "coresight-cti",
+    "module_imports": 13,
+    "reference": "references/nx809j-coresight-cti-source-abi",
+    "report": "validation/coresight-cti-strict-upgrade-candidate.json",
+    "report_sha256": "ea4ab1f7325e4faa9b0a9b24e654698d52c343047327559ebd2e2b3c318d455c",
+    "source_evidence": "references/nx809j-coresight-cti-source-abi/evidence.json"
+  },
   "coresight-funnel": {
     "comparisons": "validation/strict-provider-upgrades/coresight-funnel",
     "exports": 0,
@@ -106,6 +274,30 @@
     "report": "validation/coresight-funnel-strict-upgrade-candidate.json",
     "report_sha256": "858e3d77c6b11d17019a65071cb55c2023b4b0e0bda68b2d754eb23119fb3dce",
     "source_evidence": "references/nx809j-coresight-funnel-source-abi/evidence.json"
+  },
+  "coresight-qmi": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-qmi",
+    "exports": 4,
+    "functions": 10,
+    "kernel_imports": 11,
+    "module": "coresight-qmi",
+    "module_imports": 12,
+    "reference": "references/nx809j-coresight-qmi-source-abi",
+    "report": "validation/coresight-qmi-strict-upgrade-candidate.json",
+    "report_sha256": "26a829ddec685dc01503009e8b77b2bcf8a1bf9833438c6be635fb4ac3400855",
+    "source_evidence": "references/nx809j-coresight-qmi-source-abi/evidence.json"
+  },
+  "coresight-remote-etm": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-remote-etm",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 21,
+    "module": "coresight-remote-etm",
+    "module_imports": 13,
+    "reference": "references/nx809j-coresight-remote-etm-source-abi",
+    "report": "validation/coresight-remote-etm-strict-upgrade-candidate.json",
+    "report_sha256": "d658e8e53dab6bff999b7905505d3e2cd54d493f06a078289559dcc99eb43221",
+    "source_evidence": "references/nx809j-coresight-remote-etm-source-abi/evidence.json"
   },
   "coresight-replicator": {
     "comparisons": "validation/strict-provider-upgrades/coresight-replicator",
@@ -119,6 +311,30 @@
     "report_sha256": "42c29e4dc93ddbe5aff27a38b7774c6dad5d7c6d38756a2179caeb663a3dcb5d",
     "source_evidence": "references/nx809j-coresight-replicator-source-abi/evidence.json"
   },
+  "coresight-tmc-sec": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-tmc-sec",
+    "exports": 0,
+    "functions": 14,
+    "kernel_imports": 48,
+    "module": "coresight-tmc-sec",
+    "module_imports": 9,
+    "reference": "references/nx809j-coresight-tmc-sec-source-abi",
+    "report": "validation/coresight-tmc-sec-strict-upgrade-candidate.json",
+    "report_sha256": "88f20c1b7850d2e7eec884957e89a53f5a4572b9d8a44ed4a650e49a5a3efd12",
+    "source_evidence": "references/nx809j-coresight-tmc-sec-source-abi/evidence.json"
+  },
+  "coresight-tpdm": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-tpdm",
+    "exports": 0,
+    "functions": 50,
+    "kernel_imports": 34,
+    "module": "coresight-tpdm",
+    "module_imports": 7,
+    "reference": "references/nx809j-coresight-tpdm-source-abi",
+    "report": "validation/coresight-tpdm-strict-upgrade-candidate.json",
+    "report_sha256": "ed983b5a9135daaea66a6f957fb6963926e3960bf4a893df82d0ab6aa185031e",
+    "source_evidence": "references/nx809j-coresight-tpdm-source-abi/evidence.json"
+  },
   "coresight-trace-noc": {
     "comparisons": "validation/strict-provider-upgrades/coresight-trace-noc",
     "exports": 0,
@@ -130,6 +346,90 @@
     "report": "validation/coresight-trace-noc-strict-upgrade-candidate.json",
     "report_sha256": "700a13c8dd40a55e43149d20e45f7c1a74c33f1744c21a72702b8c0ebbee854e",
     "source_evidence": "references/nx809j-coresight-trace-noc-source-abi/evidence.json"
+  },
+  "coresight-uetm": {
+    "comparisons": "validation/strict-provider-upgrades/coresight-uetm",
+    "exports": 0,
+    "functions": 42,
+    "kernel_imports": 16,
+    "module": "coresight-uetm",
+    "module_imports": 8,
+    "reference": "references/nx809j-coresight-uetm-source-abi",
+    "report": "validation/coresight-uetm-strict-upgrade-candidate.json",
+    "report_sha256": "fd45bbb1f29a142d0c636c907134548d4824f100ce1101c51a93da6d726bc08f",
+    "source_evidence": "references/nx809j-coresight-uetm-source-abi/evidence.json"
+  },
+  "cpu-hotplug": {
+    "comparisons": "validation/strict-provider-upgrades/cpu-hotplug",
+    "exports": 0,
+    "functions": 10,
+    "kernel_imports": 28,
+    "module": "cpu_hotplug",
+    "module_imports": 0,
+    "reference": "references/nx809j-cpu-hotplug-source-abi",
+    "report": "validation/cpu-hotplug-strict-upgrade-candidate.json",
+    "report_sha256": "e48e24b50bcaf16f107144b4ee7be816e7b9611a7c7c813503d2024acce25c62",
+    "source_evidence": "references/nx809j-cpu-hotplug-source-abi/evidence.json"
+  },
+  "cpu-mpam": {
+    "comparisons": "validation/strict-provider-upgrades/cpu-mpam",
+    "exports": 0,
+    "functions": 19,
+    "kernel_imports": 42,
+    "module": "cpu_mpam",
+    "module_imports": 4,
+    "reference": "references/nx809j-cpu-mpam-source-abi",
+    "report": "validation/cpu-mpam-strict-upgrade-candidate.json",
+    "report_sha256": "55e8a9893bc75f53dd1bbb7563f6e8cb3843851711321648505dc80b1ab0f24e",
+    "source_evidence": "references/nx809j-cpu-mpam-source-abi/evidence.json"
+  },
+  "cpucp-log": {
+    "comparisons": "validation/strict-provider-upgrades/cpucp-log",
+    "exports": 0,
+    "functions": 34,
+    "kernel_imports": 59,
+    "module": "cpucp_log",
+    "module_imports": 1,
+    "reference": "references/nx809j-cpucp-log-source-abi",
+    "report": "validation/cpucp-log-strict-upgrade-candidate.json",
+    "report_sha256": "29afc7f9a8e56f9147d0d7847fef19ef0d69174478245de0b88ab02ff979782f",
+    "source_evidence": "references/nx809j-cpucp-log-source-abi/evidence.json"
+  },
+  "cpuss-telemetry": {
+    "comparisons": "validation/strict-provider-upgrades/cpuss-telemetry",
+    "exports": 2,
+    "functions": 13,
+    "kernel_imports": 35,
+    "module": "cpuss_telemetry",
+    "module_imports": 0,
+    "reference": "references/nx809j-cpuss-telemetry-source-abi",
+    "report": "validation/cpuss-telemetry-strict-upgrade-candidate.json",
+    "report_sha256": "b7085f628544c46ce0b1545e3184060814192611d0afd1bcc35ca614272f3cb2",
+    "source_evidence": "references/nx809j-cpuss-telemetry-source-abi/evidence.json"
+  },
+  "cqhci": {
+    "comparisons": "validation/strict-provider-upgrades/cqhci",
+    "exports": 6,
+    "functions": 26,
+    "kernel_imports": 37,
+    "module": "cqhci",
+    "module_imports": 0,
+    "reference": "references/nx809j-cqhci-source-abi",
+    "report": "validation/cqhci-strict-upgrade-candidate.json",
+    "report_sha256": "d4b4176e211cf85a4d2c7025a71eec5cad176a8c04a5556f094e894994e10b6e",
+    "source_evidence": "references/nx809j-cqhci-source-abi/evidence.json"
+  },
+  "crm-v2": {
+    "comparisons": "validation/strict-provider-upgrades/crm-v2",
+    "exports": 8,
+    "functions": 45,
+    "kernel_imports": 63,
+    "module": "crm-v2",
+    "module_imports": 2,
+    "reference": "references/nx809j-crm-v2-source-abi",
+    "report": "validation/crm-v2-strict-upgrade-candidate.json",
+    "report_sha256": "2a0726b4443effe8ed41080705b5d44e1a35cebb0b801bf6e05f494872bb5b27",
+    "source_evidence": "references/nx809j-crm-v2-source-abi/evidence.json"
   },
   "dcc-v2": {
     "comparisons": "validation/strict-provider-upgrades/dcc-v2",
@@ -143,6 +443,54 @@
     "report_sha256": "8bdab65981ebfd596f3c7bd1002915c7f1103735e754b3a8bbe9decd6834f74e",
     "source_evidence": "references/nx809j-dcc-v2-source-abi/evidence.json"
   },
+  "dcvs-fp": {
+    "comparisons": "validation/strict-provider-upgrades/dcvs-fp",
+    "exports": 1,
+    "functions": 6,
+    "kernel_imports": 9,
+    "module": "dcvs_fp",
+    "module_imports": 5,
+    "reference": "references/nx809j-dcvs-fp-source-abi",
+    "report": "validation/dcvs-fp-strict-upgrade-candidate.json",
+    "report_sha256": "7882b4d3548e84d98e9a6d16921c9eaecb40cf07670841f632324e025b713786",
+    "source_evidence": "references/nx809j-dcvs-fp-source-abi/evidence.json"
+  },
+  "ddr-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/ddr-cdev",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 12,
+    "module": "ddr_cdev",
+    "module_imports": 0,
+    "reference": "references/nx809j-ddr-cdev-source-abi",
+    "report": "validation/ddr-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "466a937815c1b6f13bd04f1caafa853addc5e590fdebb46f4b9e658f1f4293de",
+    "source_evidence": "references/nx809j-ddr-cdev-source-abi/evidence.json"
+  },
+  "debug-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/debug-regulator",
+    "exports": 4,
+    "functions": 31,
+    "kernel_imports": 56,
+    "module": "debug-regulator",
+    "module_imports": 0,
+    "reference": "references/nx809j-debug-regulator-source-abi",
+    "report": "validation/debug-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "f679faadddaeff8a1267aa476eedfcd288cb67eb902078cdcfabf3426411b9a4",
+    "source_evidence": "references/nx809j-debug-regulator-source-abi/evidence.json"
+  },
+  "debug-symbol": {
+    "comparisons": "validation/strict-provider-upgrades/debug-symbol",
+    "exports": 2,
+    "functions": 3,
+    "kernel_imports": 10,
+    "module": "debug_symbol",
+    "module_imports": 0,
+    "reference": "references/nx809j-debug-symbol-source-abi",
+    "report": "validation/debug-symbol-strict-upgrade-candidate.json",
+    "report_sha256": "42095449132c56bb290288a75e0693f2b619c3fa04892fdb8926d98ea13bb04f",
+    "source_evidence": "references/nx809j-debug-symbol-source-abi/evidence.json"
+  },
   "debugcc-alor": {
     "comparisons": "validation/strict-provider-upgrades/debugcc-alor",
     "exports": 0,
@@ -154,6 +502,42 @@
     "report": "validation/debugcc-alor-strict-upgrade-candidate.json",
     "report_sha256": "76780d08841b5ddd09d6968b1aa36ec700780c2a80afd02d41b69f56dff8348b",
     "source_evidence": "references/nx809j-debugcc-alor-source-abi/evidence.json"
+  },
+  "debugcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/debugcc-canoe",
+    "exports": 0,
+    "functions": 2,
+    "kernel_imports": 7,
+    "module": "debugcc-canoe",
+    "module_imports": 5,
+    "reference": "references/nx809j-debugcc-canoe-source-abi",
+    "report": "validation/debugcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "f4257abc206a1bb96229ceb63fad72a9f54b33c318d07e15e5194d8d4075eaa5",
+    "source_evidence": "references/nx809j-debugcc-canoe-source-abi/evidence.json"
+  },
+  "deferred-free-helper": {
+    "comparisons": "validation/strict-provider-upgrades/deferred-free-helper",
+    "exports": 1,
+    "functions": 6,
+    "kernel_imports": 18,
+    "module": "deferred-free-helper",
+    "module_imports": 0,
+    "reference": "references/nx809j-deferred-free-helper-source-abi",
+    "report": "validation/deferred-free-helper-strict-upgrade-candidate.json",
+    "report_sha256": "df692aeded63c812aa9f20155b8e56178225a2129de03dc807d9599c614d294e",
+    "source_evidence": "references/nx809j-deferred-free-helper-source-abi/evidence.json"
+  },
+  "dispcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/dispcc-canoe",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 17,
+    "module": "dispcc-canoe",
+    "module_imports": 21,
+    "reference": "references/nx809j-dispcc-canoe-source-abi",
+    "report": "validation/dispcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "3dfb96023886d7d9e55cd583dd13d25b8d5abc8cc3d9423b9ae3de1a63c33358",
+    "source_evidence": "references/nx809j-dispcc-canoe-source-abi/evidence.json"
   },
   "dmesg-dumper": {
     "comparisons": "validation/strict-provider-upgrades/dmesg-dumper",
@@ -167,6 +551,18 @@
     "report_sha256": "caecdf7c46ea3f54f90b87224b093ea9f45419ac8b60a17a6e9d2658667e26ff",
     "source_evidence": "references/nx809j-dmesg-dumper-source-abi/evidence.json"
   },
+  "evacc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/evacc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 14,
+    "module": "evacc-canoe",
+    "module_imports": 13,
+    "reference": "references/nx809j-evacc-canoe-source-abi",
+    "report": "validation/evacc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "1888f20624d8f609210f9da14c2167555f78f7b22788d3fbe37fa1051bd0a07e",
+    "source_evidence": "references/nx809j-evacc-canoe-source-abi/evidence.json"
+  },
   "f-fs-ipc-log": {
     "comparisons": "validation/strict-provider-upgrades/f-fs-ipc-log",
     "exports": 0,
@@ -179,6 +575,78 @@
     "report_sha256": "d58490db915b8c5660f23f97a3b6c4b39c771cb2da27490fe408218806fe2575",
     "source_evidence": "references/nx809j-f-fs-ipc-log-source-abi/evidence.json"
   },
+  "gcc-alor": {
+    "comparisons": "validation/strict-provider-upgrades/gcc-alor",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 6,
+    "module": "gcc-alor",
+    "module_imports": 14,
+    "reference": "references/nx809j-gcc-alor-source-abi",
+    "report": "validation/gcc-alor-strict-upgrade-candidate.json",
+    "report_sha256": "2ea7f02f450cb5e5eddbf923aae9b389e91b573e71b24dd2bbc88a01672ac06a",
+    "source_evidence": "references/nx809j-gcc-alor-source-abi/evidence.json"
+  },
+  "gcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/gcc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 6,
+    "module": "gcc-canoe",
+    "module_imports": 13,
+    "reference": "references/nx809j-gcc-canoe-source-abi",
+    "report": "validation/gcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "0cac78a45d770a78959cd3068ba8ab15fd6954cc6bcef82b964bcc7cfb6c52c3",
+    "source_evidence": "references/nx809j-gcc-canoe-source-abi/evidence.json"
+  },
+  "gdsc-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/gdsc-regulator",
+    "exports": 1,
+    "functions": 20,
+    "kernel_imports": 67,
+    "module": "gdsc-regulator",
+    "module_imports": 3,
+    "reference": "references/nx809j-gdsc-regulator-source-abi",
+    "report": "validation/gdsc-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "1cb2a1233f14a41ae68cba3a41d305411643ab94326f3b05a0cad6c199b58d32",
+    "source_evidence": "references/nx809j-gdsc-regulator-source-abi/evidence.json"
+  },
+  "gh-arm-drv": {
+    "comparisons": "validation/strict-provider-upgrades/gh-arm-drv",
+    "exports": 5,
+    "functions": 7,
+    "kernel_imports": 10,
+    "module": "gh_arm_drv",
+    "module_imports": 0,
+    "reference": "references/nx809j-gh-arm-drv-source-abi",
+    "report": "validation/gh-arm-drv-strict-upgrade-candidate.json",
+    "report_sha256": "9bd1dcbd72d583c8e7478f1c08ba355811388de883c2f00dfdf1edf6f5e1ee59",
+    "source_evidence": "references/nx809j-gh-arm-drv-source-abi/evidence.json"
+  },
+  "gh-ctrl": {
+    "comparisons": "validation/strict-provider-upgrades/gh-ctrl",
+    "exports": 1,
+    "functions": 18,
+    "kernel_imports": 18,
+    "module": "gh_ctrl",
+    "module_imports": 0,
+    "reference": "references/nx809j-gh-ctrl-source-abi",
+    "report": "validation/gh-ctrl-strict-upgrade-candidate.json",
+    "report_sha256": "1fc121d8399fc2ba112755b8ab8600d26abf8e11ac8c1cd22326cb30cac62978",
+    "source_evidence": "references/nx809j-gh-ctrl-source-abi/evidence.json"
+  },
+  "gh-dbl": {
+    "comparisons": "validation/strict-provider-upgrades/gh-dbl",
+    "exports": 10,
+    "functions": 15,
+    "kernel_imports": 19,
+    "module": "gh_dbl",
+    "module_imports": 0,
+    "reference": "references/nx809j-gh-dbl-source-abi",
+    "report": "validation/gh-dbl-strict-upgrade-candidate.json",
+    "report_sha256": "9e8ac2a6509832e7d685e17894c9f90e81729da7e13cdac8de9e8e75f385c716",
+    "source_evidence": "references/nx809j-gh-dbl-source-abi/evidence.json"
+  },
   "gh-irq-lend": {
     "comparisons": "validation/strict-provider-upgrades/gh-irq-lend",
     "exports": 10,
@@ -190,6 +658,30 @@
     "report": "validation/gh-irq-lend-strict-upgrade-candidate.json",
     "report_sha256": "55859b79bd981f11b36764c5d20effa64f509d28b350e3c85c10ff20f730e1bd",
     "source_evidence": "references/nx809j-gh-irq-lend-source-abi/evidence.json"
+  },
+  "gh-mem-notifier": {
+    "comparisons": "validation/strict-provider-upgrades/gh-mem-notifier",
+    "exports": 2,
+    "functions": 5,
+    "kernel_imports": 4,
+    "module": "gh_mem_notifier",
+    "module_imports": 2,
+    "reference": "references/nx809j-gh-mem-notifier-source-abi",
+    "report": "validation/gh-mem-notifier-strict-upgrade-candidate.json",
+    "report_sha256": "19f3e55e58a819809265580e55c0195c7f6920dc3d72d2cea17ef355be2133e0",
+    "source_evidence": "references/nx809j-gh-mem-notifier-source-abi/evidence.json"
+  },
+  "gh-msgq": {
+    "comparisons": "validation/strict-provider-upgrades/gh-msgq",
+    "exports": 7,
+    "functions": 13,
+    "kernel_imports": 24,
+    "module": "gh_msgq",
+    "module_imports": 0,
+    "reference": "references/nx809j-gh-msgq-source-abi",
+    "report": "validation/gh-msgq-strict-upgrade-candidate.json",
+    "report_sha256": "5b346ea1a2d5da95e14424f7e58001a0d28f69c912750a365fdbea625b47d950",
+    "source_evidence": "references/nx809j-gh-msgq-source-abi/evidence.json"
   },
   "gh-panic-notifier": {
     "comparisons": "validation/strict-provider-upgrades/gh-panic-notifier",
@@ -215,6 +707,30 @@
     "report_sha256": "533d9cb4d71ae455348da7f4424d4fcd2a49866fbd32ad84f92f2b791fb08d6e",
     "source_evidence": "references/nx809j-gh-rm-booster-source-abi/evidence.json"
   },
+  "gh-rm-drv": {
+    "comparisons": "validation/strict-provider-upgrades/gh-rm-drv",
+    "exports": 67,
+    "functions": 129,
+    "kernel_imports": 79,
+    "module": "gh_rm_drv",
+    "module_imports": 6,
+    "reference": "references/nx809j-gh-rm-drv-source-abi",
+    "report": "validation/gh-rm-drv-strict-upgrade-candidate.json",
+    "report_sha256": "e5621357d04ba377812c805c85ec63c88cfe58413f9c678d336090205b2d8d18",
+    "source_evidence": "references/nx809j-gh-rm-drv-source-abi/evidence.json"
+  },
+  "gh-rm-heap-manager": {
+    "comparisons": "validation/strict-provider-upgrades/gh-rm-heap-manager",
+    "exports": 4,
+    "functions": 8,
+    "kernel_imports": 11,
+    "module": "gh_rm_heap_manager",
+    "module_imports": 8,
+    "reference": "references/nx809j-gh-rm-heap-manager-source-abi",
+    "report": "validation/gh-rm-heap-manager-strict-upgrade-candidate.json",
+    "report_sha256": "73432ad6808bd297881851443aea2b295145940dbbd7d23eb62e4796b28fb8c3",
+    "source_evidence": "references/nx809j-gh-rm-heap-manager-source-abi/evidence.json"
+  },
   "gh-tlmm-vm-mem-access": {
     "comparisons": "validation/strict-provider-upgrades/gh-tlmm-vm-mem-access",
     "exports": 0,
@@ -226,6 +742,78 @@
     "report": "validation/gh-tlmm-vm-mem-access-strict-upgrade-candidate.json",
     "report_sha256": "d0dffec304d675e9c3a923f8f3a8a949eab8ef27dcfab42158bcb55c7497aa26",
     "source_evidence": "references/nx809j-gh-tlmm-vm-mem-access-source-abi/evidence.json"
+  },
+  "gh-vcpu-mgr": {
+    "comparisons": "validation/strict-provider-upgrades/gh-vcpu-mgr",
+    "exports": 1,
+    "functions": 20,
+    "kernel_imports": 56,
+    "module": "gh_vcpu_mgr",
+    "module_imports": 7,
+    "reference": "references/nx809j-gh-vcpu-mgr-source-abi",
+    "report": "validation/gh-vcpu-mgr-strict-upgrade-candidate.json",
+    "report_sha256": "db362fefde8c88a459e9159478d27d4da0e1786b9b0f4db7f89328745d82feec",
+    "source_evidence": "references/nx809j-gh-vcpu-mgr-source-abi/evidence.json"
+  },
+  "gic-intr-routing": {
+    "comparisons": "validation/strict-provider-upgrades/gic-intr-routing",
+    "exports": 0,
+    "functions": 17,
+    "kernel_imports": 62,
+    "module": "gic_intr_routing",
+    "module_imports": 1,
+    "reference": "references/nx809j-gic-intr-routing-source-abi",
+    "report": "validation/gic-intr-routing-strict-upgrade-candidate.json",
+    "report_sha256": "74cc0a90237d8b260c0b43f2442ca773e33394c59075abd86015e32c13b5ec52",
+    "source_evidence": "references/nx809j-gic-intr-routing-source-abi/evidence.json"
+  },
+  "governor-gpubw-mon": {
+    "comparisons": "validation/strict-provider-upgrades/governor-gpubw-mon",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 15,
+    "module": "governor_gpubw_mon",
+    "module_imports": 0,
+    "reference": "references/nx809j-governor-gpubw-mon-source-abi",
+    "report": "validation/governor-gpubw-mon-strict-upgrade-candidate.json",
+    "report_sha256": "0150cc5dc5b39b93258205888b90a0cd7d5cfb9f02a46f10fa06ba625170dbd7",
+    "source_evidence": "references/nx809j-governor-gpubw-mon-source-abi/evidence.json"
+  },
+  "governor-msm-adreno-ro": {
+    "comparisons": "validation/strict-provider-upgrades/governor-msm-adreno-ro",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 4,
+    "module": "governor_msm_adreno_ro",
+    "module_imports": 0,
+    "reference": "references/nx809j-governor-msm-adreno-ro-source-abi",
+    "report": "validation/governor-msm-adreno-ro-strict-upgrade-candidate.json",
+    "report_sha256": "f5ff81696c298c91de3aa4c94149c079199732fea22f07c0bae951ce63ca2db0",
+    "source_evidence": "references/nx809j-governor-msm-adreno-ro-source-abi/evidence.json"
+  },
+  "governor-msm-adreno-tz": {
+    "comparisons": "validation/strict-provider-upgrades/governor-msm-adreno-tz",
+    "exports": 1,
+    "functions": 14,
+    "kernel_imports": 22,
+    "module": "governor_msm_adreno_tz",
+    "module_imports": 12,
+    "reference": "references/nx809j-governor-msm-adreno-tz-source-abi",
+    "report": "validation/governor-msm-adreno-tz-strict-upgrade-candidate.json",
+    "report_sha256": "67c386613777b756ac11e3a751a3b65f94d1afe84d36dd5f3149f09ce299f168",
+    "source_evidence": "references/nx809j-governor-msm-adreno-tz-source-abi/evidence.json"
+  },
+  "gpucc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/gpucc-canoe",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 13,
+    "module": "gpucc-canoe",
+    "module_imports": 12,
+    "reference": "references/nx809j-gpucc-canoe-source-abi",
+    "report": "validation/gpucc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "658420268533f7e61b6b010b6f9b020d50f10b5ff1509d22cec3466ef76212f9",
+    "source_evidence": "references/nx809j-gpucc-canoe-source-abi/evidence.json"
   },
   "gsim": {
     "comparisons": "validation/strict-provider-upgrades/gsim",
@@ -239,6 +827,18 @@
     "report_sha256": "285f0b854fe44459becfbe14e68376a95ca339dd3d392e010d884c096c333eca",
     "source_evidence": "references/nx809j-gsim-source-abi/evidence.json"
   },
+  "gunyah-trace": {
+    "comparisons": "validation/strict-provider-upgrades/gunyah-trace",
+    "exports": 0,
+    "functions": 12,
+    "kernel_imports": 42,
+    "module": "gunyah_trace",
+    "module_imports": 0,
+    "reference": "references/nx809j-gunyah-trace-source-abi",
+    "report": "validation/gunyah-trace-strict-upgrade-candidate.json",
+    "report_sha256": "1a4bf3494ef0bca979630dc813635d5b588121df2f19ba8765a20c1aaac31fb1",
+    "source_evidence": "references/nx809j-gunyah-trace-source-abi/evidence.json"
+  },
   "hdmi-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/hdmi-dlkm",
     "exports": 0,
@@ -250,6 +850,54 @@
     "report": "validation/hdmi-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "84c763d3b9d8dbab4cf4ae21adce66bb68e039156bbac08621976749ec165809",
     "source_evidence": "references/nx809j-hdmi-dlkm-source-abi/evidence.json"
+  },
+  "heap-mem-ext-v01": {
+    "comparisons": "validation/strict-provider-upgrades/heap-mem-ext-v01",
+    "exports": 7,
+    "functions": 0,
+    "kernel_imports": 1,
+    "module": "heap_mem_ext_v01",
+    "module_imports": 1,
+    "reference": "references/nx809j-heap-mem-ext-v01-source-abi",
+    "report": "validation/heap-mem-ext-v01-strict-upgrade-candidate.json",
+    "report_sha256": "56ba9bd9bdee4ba64de1eae880ddcaa581c42a297d73eb43f3dd27fb36f10c34",
+    "source_evidence": "references/nx809j-heap-mem-ext-v01-source-abi/evidence.json"
+  },
+  "hung-task-enh": {
+    "comparisons": "validation/strict-provider-upgrades/hung-task-enh",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 22,
+    "module": "hung_task_enh",
+    "module_imports": 0,
+    "reference": "references/nx809j-hung-task-enh-source-abi",
+    "report": "validation/hung-task-enh-strict-upgrade-candidate.json",
+    "report_sha256": "ebbf8c2343ec4531c3dc4f3f72375a2b01d7c982a4af2db6affd73b3790732a2",
+    "source_evidence": "references/nx809j-hung-task-enh-source-abi/evidence.json"
+  },
+  "hvc-gunyah": {
+    "comparisons": "validation/strict-provider-upgrades/hvc-gunyah",
+    "exports": 0,
+    "functions": 11,
+    "kernel_imports": 18,
+    "module": "hvc_gunyah",
+    "module_imports": 8,
+    "reference": "references/nx809j-hvc-gunyah-source-abi",
+    "report": "validation/hvc-gunyah-strict-upgrade-candidate.json",
+    "report_sha256": "b2e31eb75053486efd19130a70b6c692b58fbd678661aea0a7ff22c249abad60",
+    "source_evidence": "references/nx809j-hvc-gunyah-source-abi/evidence.json"
+  },
+  "hwmon": {
+    "comparisons": "validation/strict-provider-upgrades/hwmon",
+    "exports": 11,
+    "functions": 47,
+    "kernel_imports": 65,
+    "module": "hwmon",
+    "module_imports": 0,
+    "reference": "references/nx809j-hwmon-source-abi",
+    "report": "validation/hwmon-strict-upgrade-candidate.json",
+    "report_sha256": "0228856fc6f596bf18779a0ab46bd9c9e7f9455e1a5ae15d21cc2327941d8166",
+    "source_evidence": "references/nx809j-hwmon-source-abi/evidence.json"
   },
   "i2c-msm-geni": {
     "comparisons": "validation/strict-provider-upgrades/i2c-msm-geni",
@@ -275,6 +923,90 @@
     "report_sha256": "9d392ce125981b2ef672c21cd425d015bf477b344236e3fcf375c4443025e012",
     "source_evidence": "references/nx809j-i3c-master-msm-geni-source-abi/evidence.json"
   },
+  "icc-bcm-voter": {
+    "comparisons": "validation/strict-provider-upgrades/icc-bcm-voter",
+    "exports": 3,
+    "functions": 14,
+    "kernel_imports": 33,
+    "module": "icc-bcm-voter",
+    "module_imports": 4,
+    "reference": "references/nx809j-icc-bcm-voter-source-abi",
+    "report": "validation/icc-bcm-voter-strict-upgrade-candidate.json",
+    "report_sha256": "f12bd3b5470ca32252dd52dfad2670f2c97b5742f7f27ca9b9ba4d082660fefe",
+    "source_evidence": "references/nx809j-icc-bcm-voter-source-abi/evidence.json"
+  },
+  "icc-clk": {
+    "comparisons": "validation/strict-provider-upgrades/icc-clk",
+    "exports": 3,
+    "functions": 6,
+    "kernel_imports": 19,
+    "module": "icc-clk",
+    "module_imports": 0,
+    "reference": "references/nx809j-icc-clk-source-abi",
+    "report": "validation/icc-clk-strict-upgrade-candidate.json",
+    "report_sha256": "b038f1357e7d75254106616601688ef8046f879e3f190cb57efef84b57107130",
+    "source_evidence": "references/nx809j-icc-clk-source-abi/evidence.json"
+  },
+  "icc-debug": {
+    "comparisons": "validation/strict-provider-upgrades/icc-debug",
+    "exports": 2,
+    "functions": 8,
+    "kernel_imports": 21,
+    "module": "icc-debug",
+    "module_imports": 0,
+    "reference": "references/nx809j-icc-debug-source-abi",
+    "report": "validation/icc-debug-strict-upgrade-candidate.json",
+    "report_sha256": "594d6894c9b6baacf81793ce71a649643ff32af413ad56a39e4e87fd3e24a628",
+    "source_evidence": "references/nx809j-icc-debug-source-abi/evidence.json"
+  },
+  "icc-rpmh": {
+    "comparisons": "validation/strict-provider-upgrades/icc-rpmh",
+    "exports": 10,
+    "functions": 14,
+    "kernel_imports": 36,
+    "module": "icc-rpmh",
+    "module_imports": 8,
+    "reference": "references/nx809j-icc-rpmh-source-abi",
+    "report": "validation/icc-rpmh-strict-upgrade-candidate.json",
+    "report_sha256": "524cf6a18324fe5a87a400bb44636e1dec9753193f106ec96c60857ae2cc88e6",
+    "source_evidence": "references/nx809j-icc-rpmh-source-abi/evidence.json"
+  },
+  "ifas-inner": {
+    "comparisons": "validation/strict-provider-upgrades/ifas-inner",
+    "exports": 6,
+    "functions": 2,
+    "kernel_imports": 1,
+    "module": "ifas_inner",
+    "module_imports": 0,
+    "reference": "references/nx809j-ifas-inner-source-abi",
+    "report": "validation/ifas-inner-strict-upgrade-candidate.json",
+    "report_sha256": "ffefd2e6b8e766d37424aba4ae203981c6b98c334ccd5381888f5c8234210f85",
+    "source_evidence": "references/nx809j-ifas-inner-source-abi/evidence.json"
+  },
+  "iommu-logger": {
+    "comparisons": "validation/strict-provider-upgrades/iommu-logger",
+    "exports": 2,
+    "functions": 2,
+    "kernel_imports": 13,
+    "module": "iommu-logger",
+    "module_imports": 0,
+    "reference": "references/nx809j-iommu-logger-source-abi",
+    "report": "validation/iommu-logger-strict-upgrade-candidate.json",
+    "report_sha256": "6663f966fb0502155fdd5e42daa3f6a0022bf933482518655f2a64b1970c3b78",
+    "source_evidence": "references/nx809j-iommu-logger-source-abi/evidence.json"
+  },
+  "ipclite": {
+    "comparisons": "validation/strict-provider-upgrades/ipclite",
+    "exports": 22,
+    "functions": 56,
+    "kernel_imports": 50,
+    "module": "ipclite",
+    "module_imports": 0,
+    "reference": "references/nx809j-ipclite-source-abi",
+    "report": "validation/ipclite-strict-upgrade-candidate.json",
+    "report_sha256": "e1fdc7c6042c6f0dc305e304d52fb088b353480a732a8c358ccd3319105aeb25",
+    "source_evidence": "references/nx809j-ipclite-source-abi/evidence.json"
+  },
   "ipclite-test": {
     "comparisons": "validation/strict-provider-upgrades/ipclite-test",
     "exports": 0,
@@ -299,6 +1031,162 @@
     "report_sha256": "ddf185cb6cbdbb8bb5ebb5769ca2d30fe390d010b69201ee7cc6c95c924d4297",
     "source_evidence": "references/nx809j-kmparam-source-abi/evidence.json"
   },
+  "leds-qcom-lpg": {
+    "comparisons": "validation/strict-provider-upgrades/leds-qcom-lpg",
+    "exports": 0,
+    "functions": 24,
+    "kernel_imports": 38,
+    "module": "leds-qcom-lpg",
+    "module_imports": 0,
+    "reference": "references/nx809j-leds-qcom-lpg-source-abi",
+    "report": "validation/leds-qcom-lpg-strict-upgrade-candidate.json",
+    "report_sha256": "99f3b783e2ab58ec25664df9662c550e73fff73054f9e4ea27e79fd824087aac",
+    "source_evidence": "references/nx809j-leds-qcom-lpg-source-abi/evidence.json"
+  },
+  "leds-qpnp-vibrator-ldo": {
+    "comparisons": "validation/strict-provider-upgrades/leds-qpnp-vibrator-ldo",
+    "exports": 0,
+    "functions": 13,
+    "kernel_imports": 29,
+    "module": "leds-qpnp-vibrator-ldo",
+    "module_imports": 0,
+    "reference": "references/nx809j-leds-qpnp-vibrator-ldo-source-abi",
+    "report": "validation/leds-qpnp-vibrator-ldo-strict-upgrade-candidate.json",
+    "report_sha256": "5079b903320ffde33562fe18cb22fc705b3bd75744148cae2fd9838ef49b12a1",
+    "source_evidence": "references/nx809j-leds-qpnp-vibrator-ldo-source-abi/evidence.json"
+  },
+  "ledtrig-pattern": {
+    "comparisons": "validation/strict-provider-upgrades/ledtrig-pattern",
+    "exports": 0,
+    "functions": 17,
+    "kernel_imports": 28,
+    "module": "ledtrig-pattern",
+    "module_imports": 0,
+    "reference": "references/nx809j-ledtrig-pattern-source-abi",
+    "report": "validation/ledtrig-pattern-strict-upgrade-candidate.json",
+    "report_sha256": "9eaea35271230f8112f720b71eac10a481d7ebf2ef7976d5788006cff538b4cc",
+    "source_evidence": "references/nx809j-ledtrig-pattern-source-abi/evidence.json"
+  },
+  "llcc-heuristics": {
+    "comparisons": "validation/strict-provider-upgrades/llcc-heuristics",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 10,
+    "module": "llcc_heuristics",
+    "module_imports": 1,
+    "reference": "references/nx809j-llcc-heuristics-source-abi",
+    "report": "validation/llcc-heuristics-strict-upgrade-candidate.json",
+    "report_sha256": "3bc433c7c6ddfce2ef20c353ec94b1156d5aadb2fea7639724df1206849c6fe9",
+    "source_evidence": "references/nx809j-llcc-heuristics-source-abi/evidence.json"
+  },
+  "llcc-qcom": {
+    "comparisons": "validation/strict-provider-upgrades/llcc-qcom",
+    "exports": 8,
+    "functions": 17,
+    "kernel_imports": 27,
+    "module": "llcc-qcom",
+    "module_imports": 0,
+    "reference": "references/nx809j-llcc-qcom-source-abi",
+    "report": "validation/llcc-qcom-strict-upgrade-candidate.json",
+    "report_sha256": "705804637cb743d93b567c266467dffdbbda40739a1a4001c2e9ea08a9af6ab5",
+    "source_evidence": "references/nx809j-llcc-qcom-source-abi/evidence.json"
+  },
+  "lmh-stats": {
+    "comparisons": "validation/strict-provider-upgrades/lmh-stats",
+    "exports": 0,
+    "functions": 13,
+    "kernel_imports": 34,
+    "module": "lmh_stats",
+    "module_imports": 0,
+    "reference": "references/nx809j-lmh-stats-source-abi",
+    "report": "validation/lmh-stats-strict-upgrade-candidate.json",
+    "report_sha256": "7eb506ae1a0b0d3085bc53788bfc241026b458d08fdd6f9e371c38e768ec8fe5",
+    "source_evidence": "references/nx809j-lmh-stats-source-abi/evidence.json"
+  },
+  "lt9611uxc": {
+    "comparisons": "validation/strict-provider-upgrades/lt9611uxc",
+    "exports": 0,
+    "functions": 39,
+    "kernel_imports": 97,
+    "module": "lt9611uxc",
+    "module_imports": 0,
+    "reference": "references/nx809j-lt9611uxc-source-abi",
+    "report": "validation/lt9611uxc-strict-upgrade-candidate.json",
+    "report_sha256": "7901d0ad3cd2dde4d546ab77b5604713826d6b8473e339b6bce0c1760566ed3b",
+    "source_evidence": "references/nx809j-lt9611uxc-source-abi/evidence.json"
+  },
+  "mdt-loader": {
+    "comparisons": "validation/strict-provider-upgrades/mdt-loader",
+    "exports": 5,
+    "functions": 7,
+    "kernel_imports": 16,
+    "module": "mdt_loader",
+    "module_imports": 4,
+    "reference": "references/nx809j-mdt-loader-source-abi",
+    "report": "validation/mdt-loader-strict-upgrade-candidate.json",
+    "report_sha256": "c6f0eeb2f823e9592dfd4b87f61d1ac4ad69d56b7dfcd0991c7c09efb08bb0aa",
+    "source_evidence": "references/nx809j-mdt-loader-source-abi/evidence.json"
+  },
+  "mem-buf-dev": {
+    "comparisons": "validation/strict-provider-upgrades/mem-buf-dev",
+    "exports": 67,
+    "functions": 116,
+    "kernel_imports": 93,
+    "module": "mem_buf_dev",
+    "module_imports": 11,
+    "reference": "references/nx809j-mem-buf-dev-source-abi",
+    "report": "validation/mem-buf-dev-strict-upgrade-candidate.json",
+    "report_sha256": "07defdfbedb54aac0989b4ab4d1e930a9d320a0f02539d81a98b730c266741be",
+    "source_evidence": "references/nx809j-mem-buf-dev-source-abi/evidence.json"
+  },
+  "mem-buf-msgq": {
+    "comparisons": "validation/strict-provider-upgrades/mem-buf-msgq",
+    "exports": 11,
+    "functions": 12,
+    "kernel_imports": 34,
+    "module": "mem_buf_msgq",
+    "module_imports": 8,
+    "reference": "references/nx809j-mem-buf-msgq-source-abi",
+    "report": "validation/mem-buf-msgq-strict-upgrade-candidate.json",
+    "report_sha256": "032d4238c393bc7aab73e38020ffb8ab6e5f38e8609f0e9379595c30bcf0f353",
+    "source_evidence": "references/nx809j-mem-buf-msgq-source-abi/evidence.json"
+  },
+  "mem-hooks": {
+    "comparisons": "validation/strict-provider-upgrades/mem-hooks",
+    "exports": 0,
+    "functions": 28,
+    "kernel_imports": 32,
+    "module": "mem_hooks",
+    "module_imports": 0,
+    "reference": "references/nx809j-mem-hooks-source-abi",
+    "report": "validation/mem-hooks-strict-upgrade-candidate.json",
+    "report_sha256": "f7498844becaf9430f56cacf5fbc45649b7d0bc8b7d295a939f737d0822db4db",
+    "source_evidence": "references/nx809j-mem-hooks-source-abi/evidence.json"
+  },
+  "mem-offline": {
+    "comparisons": "validation/strict-provider-upgrades/mem-offline",
+    "exports": 0,
+    "functions": 21,
+    "kernel_imports": 44,
+    "module": "mem-offline",
+    "module_imports": 2,
+    "reference": "references/nx809j-mem-offline-source-abi",
+    "report": "validation/mem-offline-strict-upgrade-candidate.json",
+    "report_sha256": "ef31d3dbde1c608ef6fbc721a9e5a2593d3b35a13f32a5f3d026b3ddb10656ad",
+    "source_evidence": "references/nx809j-mem-offline-source-abi/evidence.json"
+  },
+  "mem-prot": {
+    "comparisons": "validation/strict-provider-upgrades/mem-prot",
+    "exports": 2,
+    "functions": 8,
+    "kernel_imports": 37,
+    "module": "mem-prot",
+    "module_imports": 1,
+    "reference": "references/nx809j-mem-prot-source-abi",
+    "report": "validation/mem-prot-strict-upgrade-candidate.json",
+    "report_sha256": "993724d071e36e4f88127399bd33254adc72d37e8e288dd74a301e841794e8e8",
+    "source_evidence": "references/nx809j-mem-prot-source-abi/evidence.json"
+  },
   "memlat": {
     "comparisons": "validation/strict-provider-upgrades/memlat",
     "exports": 0,
@@ -310,6 +1198,18 @@
     "report": "validation/memlat-strict-upgrade-candidate.json",
     "report_sha256": "1b55c5ac82f5f2da0efd452e60d1ff5bec21f9f983ef402547410e670a7678c8",
     "source_evidence": "references/nx809j-memlat-source-abi/evidence.json"
+  },
+  "memory-dump-v2": {
+    "comparisons": "validation/strict-provider-upgrades/memory-dump-v2",
+    "exports": 3,
+    "functions": 22,
+    "kernel_imports": 39,
+    "module": "memory_dump_v2",
+    "module_imports": 4,
+    "reference": "references/nx809j-memory-dump-v2-source-abi",
+    "report": "validation/memory-dump-v2-strict-upgrade-candidate.json",
+    "report_sha256": "21b2a4884008177f8d8c20abc473921cb686d2dcd4e575fc7d8d4d0f10c68738",
+    "source_evidence": "references/nx809j-memory-dump-v2-source-abi/evidence.json"
   },
   "minidump": {
     "comparisons": "validation/strict-provider-upgrades/minidump",
@@ -323,6 +1223,30 @@
     "report_sha256": "b6801cd3542ed1452d09ed965c8f477ec3a30b217e07abd8f02ffe7173d01d6a",
     "source_evidence": "references/nx809j-minidump-source-abi/evidence.json"
   },
+  "mpam": {
+    "comparisons": "validation/strict-provider-upgrades/mpam",
+    "exports": 10,
+    "functions": 19,
+    "kernel_imports": 13,
+    "module": "mpam",
+    "module_imports": 1,
+    "reference": "references/nx809j-mpam-source-abi",
+    "report": "validation/mpam-strict-upgrade-candidate.json",
+    "report_sha256": "5b0c8c6a39ee5794115595cd2fe55cbad0f4daddd1391a60115e985fa114444e",
+    "source_evidence": "references/nx809j-mpam-source-abi/evidence.json"
+  },
+  "mpam-msc": {
+    "comparisons": "validation/strict-provider-upgrades/mpam-msc",
+    "exports": 15,
+    "functions": 19,
+    "kernel_imports": 8,
+    "module": "mpam_msc",
+    "module_imports": 0,
+    "reference": "references/nx809j-mpam-msc-source-abi",
+    "report": "validation/mpam-msc-strict-upgrade-candidate.json",
+    "report_sha256": "5299e42d993b46f3d1811e98749ea0314cf51708d6822b49089d8b88103a32a6",
+    "source_evidence": "references/nx809j-mpam-msc-source-abi/evidence.json"
+  },
   "mpam-msc-slc": {
     "comparisons": "validation/strict-provider-upgrades/mpam-msc-slc",
     "exports": 0,
@@ -334,6 +1258,18 @@
     "report": "validation/mpam-msc-slc-strict-upgrade-candidate.json",
     "report_sha256": "318f57c2fcd5543de88d7235ad9d66452385460ae6178d805bdbeafada4ab749",
     "source_evidence": "references/nx809j-mpam-msc-slc-source-abi/evidence.json"
+  },
+  "msm-dma-iommu-mapping": {
+    "comparisons": "validation/strict-provider-upgrades/msm-dma-iommu-mapping",
+    "exports": 4,
+    "functions": 6,
+    "kernel_imports": 28,
+    "module": "msm_dma_iommu_mapping",
+    "module_imports": 0,
+    "reference": "references/nx809j-msm-dma-iommu-mapping-source-abi",
+    "report": "validation/msm-dma-iommu-mapping-strict-upgrade-candidate.json",
+    "report_sha256": "7ac5cf6ac65ada6eea1376c8b33e6726d0c995d45970f4a2d41839b86f076827",
+    "source_evidence": "references/nx809j-msm-dma-iommu-mapping-source-abi/evidence.json"
   },
   "msm-ext-display": {
     "comparisons": "validation/strict-provider-upgrades/msm-ext-display",
@@ -371,6 +1307,18 @@
     "report_sha256": "ff6f1f240a093af4753fe036075587bbbb36e6aa96e944eadde2ce81c780a84e",
     "source_evidence": "references/nx809j-msm-gpi-source-abi/evidence.json"
   },
+  "msm-hfi-core": {
+    "comparisons": "validation/strict-provider-upgrades/msm-hfi-core",
+    "exports": 10,
+    "functions": 113,
+    "kernel_imports": 94,
+    "module": "msm_hfi_core",
+    "module_imports": 0,
+    "reference": "references/nx809j-msm-hfi-core-source-abi",
+    "report": "validation/msm-hfi-core-strict-upgrade-candidate.json",
+    "report_sha256": "d073c39150a967938f078756b89322f11e33dae7144330ffd10d4f2c6bcd217b",
+    "source_evidence": "references/nx809j-msm-hfi-core-source-abi/evidence.json"
+  },
   "msm-mmrm": {
     "comparisons": "validation/strict-provider-upgrades/msm-mmrm",
     "exports": 7,
@@ -382,6 +1330,42 @@
     "report": "validation/msm-mmrm-strict-upgrade-candidate.json",
     "report_sha256": "460987735de90e3d958417f6f302bf11666b9adafe8cf8daabcf53818a53c19e",
     "source_evidence": "references/nx809j-msm-mmrm-source-abi/evidence.json"
+  },
+  "msm-qmp": {
+    "comparisons": "validation/strict-provider-upgrades/msm-qmp",
+    "exports": 0,
+    "functions": 28,
+    "kernel_imports": 53,
+    "module": "msm_qmp",
+    "module_imports": 5,
+    "reference": "references/nx809j-msm-qmp-source-abi",
+    "report": "validation/msm-qmp-strict-upgrade-candidate.json",
+    "report_sha256": "57eaa02530dac89303581e1849b6b99ab681a606fd5bcd06d0931b4a8c8957c5",
+    "source_evidence": "references/nx809j-msm-qmp-source-abi/evidence.json"
+  },
+  "msm-sharedmem": {
+    "comparisons": "validation/strict-provider-upgrades/msm-sharedmem",
+    "exports": 0,
+    "functions": 5,
+    "kernel_imports": 18,
+    "module": "msm_sharedmem",
+    "module_imports": 0,
+    "reference": "references/nx809j-msm-sharedmem-source-abi",
+    "report": "validation/msm-sharedmem-strict-upgrade-candidate.json",
+    "report_sha256": "930194b168420f9850796980c176f9abd27e9ea8c8e6e06e512d0c49c165a416",
+    "source_evidence": "references/nx809j-msm-sharedmem-source-abi/evidence.json"
+  },
+  "msm-show-epoch": {
+    "comparisons": "validation/strict-provider-upgrades/msm-show-epoch",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 5,
+    "module": "msm_show_epoch",
+    "module_imports": 0,
+    "reference": "references/nx809j-msm-show-epoch-source-abi",
+    "report": "validation/msm-show-epoch-strict-upgrade-candidate.json",
+    "report_sha256": "05543cce94f2ce01d9d926491b2c9db74223f2384e1f849dee84812878d63d32",
+    "source_evidence": "references/nx809j-msm-show-epoch-source-abi/evidence.json"
   },
   "msm-sysstats": {
     "comparisons": "validation/strict-provider-upgrades/msm-sysstats",
@@ -407,6 +1391,198 @@
     "report_sha256": "095ba1ace99c0c1c4d0b553fd82cf0d5d03d7c0de82c3bafacfe7fb70d22c66a",
     "source_evidence": "references/nx809j-nb7vpq904m-source-abi/evidence.json"
   },
+  "nvmem-qfprom": {
+    "comparisons": "validation/strict-provider-upgrades/nvmem-qfprom",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 45,
+    "module": "nvmem_qfprom",
+    "module_imports": 0,
+    "reference": "references/nx809j-nvmem-qfprom-source-abi",
+    "report": "validation/nvmem-qfprom-strict-upgrade-candidate.json",
+    "report_sha256": "d7ad88461d765f49d513167d95000f81680dd0fd59a5bbde8afd0e11868694ec",
+    "source_evidence": "references/nx809j-nvmem-qfprom-source-abi/evidence.json"
+  },
+  "panel-event-notifier": {
+    "comparisons": "validation/strict-provider-upgrades/panel-event-notifier",
+    "exports": 3,
+    "functions": 5,
+    "kernel_imports": 4,
+    "module": "panel_event_notifier",
+    "module_imports": 0,
+    "reference": "references/nx809j-panel-event-notifier-source-abi",
+    "report": "validation/panel-event-notifier-strict-upgrade-candidate.json",
+    "report_sha256": "b2e59bdc260139f745980f28a80825fa7bab2c9e86e751f6e5c7e50fd16adbd6",
+    "source_evidence": "references/nx809j-panel-event-notifier-source-abi/evidence.json"
+  },
+  "pcie-pdc": {
+    "comparisons": "validation/strict-provider-upgrades/pcie-pdc",
+    "exports": 1,
+    "functions": 5,
+    "kernel_imports": 9,
+    "module": "pcie-pdc",
+    "module_imports": 0,
+    "reference": "references/nx809j-pcie-pdc-source-abi",
+    "report": "validation/pcie-pdc-strict-upgrade-candidate.json",
+    "report_sha256": "34f69f879f3307404efffbf35e031c1bfb33874421e073c743652fc13b8079bc",
+    "source_evidence": "references/nx809j-pcie-pdc-source-abi/evidence.json"
+  },
+  "phy-generic": {
+    "comparisons": "validation/strict-provider-upgrades/phy-generic",
+    "exports": 5,
+    "functions": 14,
+    "kernel_imports": 32,
+    "module": "phy-generic",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-generic-source-abi",
+    "report": "validation/phy-generic-strict-upgrade-candidate.json",
+    "report_sha256": "69c692f46a241bd3a2def02a341c11216147e3ceab17d13cdacc9a394a1fd32e",
+    "source_evidence": "references/nx809j-phy-generic-source-abi/evidence.json"
+  },
+  "phy-msm-m31-eusb2": {
+    "comparisons": "validation/strict-provider-upgrades/phy-msm-m31-eusb2",
+    "exports": 0,
+    "functions": 16,
+    "kernel_imports": 45,
+    "module": "phy-msm-m31-eusb2",
+    "module_imports": 1,
+    "reference": "references/nx809j-phy-msm-m31-eusb2-source-abi",
+    "report": "validation/phy-msm-m31-eusb2-strict-upgrade-candidate.json",
+    "report_sha256": "3492da69ba0e45008514777ff82cec326124f84591d359df1a4c4e2e8843a66d",
+    "source_evidence": "references/nx809j-phy-msm-m31-eusb2-source-abi/evidence.json"
+  },
+  "phy-msm-ssusb-qmp": {
+    "comparisons": "validation/strict-provider-upgrades/phy-msm-ssusb-qmp",
+    "exports": 0,
+    "functions": 14,
+    "kernel_imports": 42,
+    "module": "phy-msm-ssusb-qmp",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-msm-ssusb-qmp-source-abi",
+    "report": "validation/phy-msm-ssusb-qmp-strict-upgrade-candidate.json",
+    "report_sha256": "b37493725af371a1aec1e4568edac4bff5fd98e10781100ad992df4b76030101",
+    "source_evidence": "references/nx809j-phy-msm-ssusb-qmp-source-abi/evidence.json"
+  },
+  "phy-qcom-emu": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-emu",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 20,
+    "module": "phy-qcom-emu",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-qcom-emu-source-abi",
+    "report": "validation/phy-qcom-emu-strict-upgrade-candidate.json",
+    "report_sha256": "203ba880b3c96062ddeb189a4cb92fbdd08be4607d3c7de092c6fb176d4997e7",
+    "source_evidence": "references/nx809j-phy-qcom-emu-source-abi/evidence.json"
+  },
+  "phy-qcom-eusb2-repeater": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-eusb2-repeater",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 21,
+    "module": "phy-qcom-eusb2-repeater",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-qcom-eusb2-repeater-source-abi",
+    "report": "validation/phy-qcom-eusb2-repeater-strict-upgrade-candidate.json",
+    "report_sha256": "c19953a27da9aabac05fc481380f16452aabc14a906e19295d4362655b5cdb78",
+    "source_evidence": "references/nx809j-phy-qcom-eusb2-repeater-source-abi/evidence.json"
+  },
+  "phy-qcom-m31-eusb2": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-m31-eusb2",
+    "exports": 0,
+    "functions": 12,
+    "kernel_imports": 37,
+    "module": "phy-qcom-m31-eusb2",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-qcom-m31-eusb2-source-abi",
+    "report": "validation/phy-qcom-m31-eusb2-strict-upgrade-candidate.json",
+    "report_sha256": "06368e4c0d8f6adc58f7d740053e24c90f704b4cd299c864be8df984f568dc15",
+    "source_evidence": "references/nx809j-phy-qcom-m31-eusb2-source-abi/evidence.json"
+  },
+  "phy-qcom-qmp-combo": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-qmp-combo",
+    "exports": 0,
+    "functions": 39,
+    "kernel_imports": 61,
+    "module": "phy-qcom-qmp-combo",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-qcom-qmp-combo-source-abi",
+    "report": "validation/phy-qcom-qmp-combo-strict-upgrade-candidate.json",
+    "report_sha256": "8306397e7af9d592b27d1faa5bb5839dcbbec161c49b87cfb9a85eb5abd8192e",
+    "source_evidence": "references/nx809j-phy-qcom-qmp-combo-source-abi/evidence.json"
+  },
+  "phy-qcom-ufs": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-ufs",
+    "exports": 22,
+    "functions": 26,
+    "kernel_imports": 41,
+    "module": "phy-qcom-ufs",
+    "module_imports": 0,
+    "reference": "references/nx809j-phy-qcom-ufs-source-abi",
+    "report": "validation/phy-qcom-ufs-strict-upgrade-candidate.json",
+    "report_sha256": "a52d8e006862799c9fccefb4952f3899f7a8e3c6afd345ec0dad9e0cd676694c",
+    "source_evidence": "references/nx809j-phy-qcom-ufs-source-abi/evidence.json"
+  },
+  "phy-qcom-ufs-qmp-v4-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-ufs-qmp-v4-canoe",
+    "exports": 0,
+    "functions": 18,
+    "kernel_imports": 16,
+    "module": "phy-qcom-ufs-qmp-v4-canoe",
+    "module_imports": 11,
+    "reference": "references/nx809j-phy-qcom-ufs-qmp-v4-canoe-source-abi",
+    "report": "validation/phy-qcom-ufs-qmp-v4-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "4e9384ed574b86de6d9fcda0e6a0969f704acadfe10ebccfd44a626b6a417bb2",
+    "source_evidence": "references/nx809j-phy-qcom-ufs-qmp-v4-canoe-source-abi/evidence.json"
+  },
+  "phy-qcom-ufs-qrbtc-sdm845": {
+    "comparisons": "validation/strict-provider-upgrades/phy-qcom-ufs-qrbtc-sdm845",
+    "exports": 0,
+    "functions": 12,
+    "kernel_imports": 16,
+    "module": "phy-qcom-ufs-qrbtc-sdm845",
+    "module_imports": 4,
+    "reference": "references/nx809j-phy-qcom-ufs-qrbtc-sdm845-source-abi",
+    "report": "validation/phy-qcom-ufs-qrbtc-sdm845-strict-upgrade-candidate.json",
+    "report_sha256": "92821465b56ff97126cfca3dd90422dfc91056d4d4c9658e721c34b05c285c41",
+    "source_evidence": "references/nx809j-phy-qcom-ufs-qrbtc-sdm845-source-abi/evidence.json"
+  },
+  "pinctrl-alor": {
+    "comparisons": "validation/strict-provider-upgrades/pinctrl-alor",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 4,
+    "module": "pinctrl-alor",
+    "module_imports": 2,
+    "reference": "references/nx809j-pinctrl-alor-source-abi",
+    "report": "validation/pinctrl-alor-strict-upgrade-candidate.json",
+    "report_sha256": "c863f877e55c264ec987f459a993742db6dcd7bc39d49af0c75da4041e9e8d2b",
+    "source_evidence": "references/nx809j-pinctrl-alor-source-abi/evidence.json"
+  },
+  "pinctrl-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/pinctrl-canoe",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 4,
+    "module": "pinctrl-canoe",
+    "module_imports": 4,
+    "reference": "references/nx809j-pinctrl-canoe-source-abi",
+    "report": "validation/pinctrl-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "e9910022dabe4fb14a9586b1e1f01d7ad35e36570fc576373b9508e90fcc1272",
+    "source_evidence": "references/nx809j-pinctrl-canoe-source-abi/evidence.json"
+  },
+  "pinctrl-chora": {
+    "comparisons": "validation/strict-provider-upgrades/pinctrl-chora",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 4,
+    "module": "pinctrl-chora",
+    "module_imports": 2,
+    "reference": "references/nx809j-pinctrl-chora-source-abi",
+    "report": "validation/pinctrl-chora-strict-upgrade-candidate.json",
+    "report_sha256": "6eeedd715a6a0f5ae16a769063947b0a9e6f2a0b6e88e71ca479275de2fd7824",
+    "source_evidence": "references/nx809j-pinctrl-chora-source-abi/evidence.json"
+  },
   "pinctrl-msm": {
     "comparisons": "validation/strict-provider-upgrades/pinctrl-msm",
     "exports": 15,
@@ -418,6 +1594,66 @@
     "report": "validation/pinctrl-msm-strict-upgrade-candidate.json",
     "report_sha256": "a82ca3faa3c62b3a81075e9414c1cd7bf24428a81779fbc58ee227b2a8f471c6",
     "source_evidence": "references/nx809j-pinctrl-msm-source-abi/evidence.json"
+  },
+  "pinctrl-spmi-gpio": {
+    "comparisons": "validation/strict-provider-upgrades/pinctrl-spmi-gpio",
+    "exports": 0,
+    "functions": 31,
+    "kernel_imports": 41,
+    "module": "pinctrl-spmi-gpio",
+    "module_imports": 0,
+    "reference": "references/nx809j-pinctrl-spmi-gpio-source-abi",
+    "report": "validation/pinctrl-spmi-gpio-strict-upgrade-candidate.json",
+    "report_sha256": "a506bc1543e05b181235b8932c026820d7493ff02ac356588623f2fe719d0c15",
+    "source_evidence": "references/nx809j-pinctrl-spmi-gpio-source-abi/evidence.json"
+  },
+  "pinctrl-spmi-mpp": {
+    "comparisons": "validation/strict-provider-upgrades/pinctrl-spmi-mpp",
+    "exports": 0,
+    "functions": 26,
+    "kernel_imports": 39,
+    "module": "pinctrl-spmi-mpp",
+    "module_imports": 0,
+    "reference": "references/nx809j-pinctrl-spmi-mpp-source-abi",
+    "report": "validation/pinctrl-spmi-mpp-strict-upgrade-candidate.json",
+    "report_sha256": "c7272cc27462c21256471efb0a1dc94756dc3a83312e28159af083665b1f1a5e",
+    "source_evidence": "references/nx809j-pinctrl-spmi-mpp-source-abi/evidence.json"
+  },
+  "platform-mpam": {
+    "comparisons": "validation/strict-provider-upgrades/platform-mpam",
+    "exports": 1,
+    "functions": 11,
+    "kernel_imports": 27,
+    "module": "platform_mpam",
+    "module_imports": 7,
+    "reference": "references/nx809j-platform-mpam-source-abi",
+    "report": "validation/platform-mpam-strict-upgrade-candidate.json",
+    "report_sha256": "2a1f3dc23e4bfa881445ab3ec1dd69878ec4efab69481c548154de862075bd20",
+    "source_evidence": "references/nx809j-platform-mpam-source-abi/evidence.json"
+  },
+  "pmic-pon-log": {
+    "comparisons": "validation/strict-provider-upgrades/pmic-pon-log",
+    "exports": 0,
+    "functions": 5,
+    "kernel_imports": 13,
+    "module": "pmic-pon-log",
+    "module_imports": 3,
+    "reference": "references/nx809j-pmic-pon-log-source-abi",
+    "report": "validation/pmic-pon-log-strict-upgrade-candidate.json",
+    "report_sha256": "2047aef726f7a838681c60e6a856eaf1ca1a7d81159227518cf686d3074e2d43",
+    "source_evidence": "references/nx809j-pmic-pon-log-source-abi/evidence.json"
+  },
+  "proxy-consumer": {
+    "comparisons": "validation/strict-provider-upgrades/proxy-consumer",
+    "exports": 5,
+    "functions": 10,
+    "kernel_imports": 24,
+    "module": "proxy-consumer",
+    "module_imports": 0,
+    "reference": "references/nx809j-proxy-consumer-source-abi",
+    "report": "validation/proxy-consumer-strict-upgrade-candidate.json",
+    "report_sha256": "6a2ff5d0bf7c26cfcd0b1636d00553eda7f7975b40ca5b5388503aa8bbecc2e6",
+    "source_evidence": "references/nx809j-proxy-consumer-source-abi/evidence.json"
   },
   "q6-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/q6-dlkm",
@@ -443,6 +1679,138 @@
     "report_sha256": "d21474bdcc0125f0cd39e47094a237e0a50441b56061c1edd47dbbc1bf3f5a2c",
     "source_evidence": "references/nx809j-qbt-handler-source-abi/evidence.json"
   },
+  "qcom-amoled-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-amoled-regulator",
+    "exports": 0,
+    "functions": 22,
+    "kernel_imports": 22,
+    "module": "qcom-amoled-regulator",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-amoled-regulator-source-abi",
+    "report": "validation/qcom-amoled-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "f48ea297ea74d8d57242e852da4b91b17b1db016a317303c1fb0e52a5151be8b",
+    "source_evidence": "references/nx809j-qcom-amoled-regulator-source-abi/evidence.json"
+  },
+  "qcom-aoss": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-aoss",
+    "exports": 3,
+    "functions": 34,
+    "kernel_imports": 72,
+    "module": "qcom_aoss",
+    "module_imports": 2,
+    "reference": "references/nx809j-qcom-aoss-source-abi",
+    "report": "validation/qcom-aoss-strict-upgrade-candidate.json",
+    "report_sha256": "d1e9bc8275ef20301d9fb866638f27403e95dc0b0bfb2af8b8dd3ae05df2a8c8",
+    "source_evidence": "references/nx809j-qcom-aoss-source-abi/evidence.json"
+  },
+  "qcom-cache-allocation": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-cache-allocation",
+    "exports": 0,
+    "functions": 62,
+    "kernel_imports": 45,
+    "module": "qcom_cache_allocation",
+    "module_imports": 3,
+    "reference": "references/nx809j-qcom-cache-allocation-source-abi",
+    "report": "validation/qcom-cache-allocation-strict-upgrade-candidate.json",
+    "report_sha256": "815d7291bd5b37a46e610e819d7b6c1cfed7f0b2055bf5415038b6339a001487",
+    "source_evidence": "references/nx809j-qcom-cache-allocation-source-abi/evidence.json"
+  },
+  "qcom-cpu-vendor-hooks": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-cpu-vendor-hooks",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 19,
+    "module": "qcom_cpu_vendor_hooks",
+    "module_imports": 2,
+    "reference": "references/nx809j-qcom-cpu-vendor-hooks-source-abi",
+    "report": "validation/qcom-cpu-vendor-hooks-strict-upgrade-candidate.json",
+    "report_sha256": "ad233a8bd8c0949287ad9c8b2e5e52ad97f5d1b6ee6fb14b650ce5df7e0ff377",
+    "source_evidence": "references/nx809j-qcom-cpu-vendor-hooks-source-abi/evidence.json"
+  },
+  "qcom-cpucp": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-cpucp",
+    "exports": 0,
+    "functions": 14,
+    "kernel_imports": 22,
+    "module": "qcom_cpucp",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-cpucp-source-abi",
+    "report": "validation/qcom-cpucp-strict-upgrade-candidate.json",
+    "report_sha256": "3fa68c9776089ddfa8bbff83218375751d751014d8d85880ee1801a8086e8d79",
+    "source_evidence": "references/nx809j-qcom-cpucp-source-abi/evidence.json"
+  },
+  "qcom-dcvs": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-dcvs",
+    "exports": 27,
+    "functions": 69,
+    "kernel_imports": 67,
+    "module": "qcom-dcvs",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-dcvs-source-abi",
+    "report": "validation/qcom-dcvs-strict-upgrade-candidate.json",
+    "report_sha256": "336752a9e344b822cdc1b5181f4499db8b8c81b77932a5f3bd860f6765e5ef65",
+    "source_evidence": "references/nx809j-qcom-dcvs-source-abi/evidence.json"
+  },
+  "qcom-dma-heaps": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-dma-heaps",
+    "exports": 21,
+    "functions": 81,
+    "kernel_imports": 97,
+    "module": "qcom_dma_heaps",
+    "module_imports": 17,
+    "reference": "references/nx809j-qcom-dma-heaps-source-abi",
+    "report": "validation/qcom-dma-heaps-strict-upgrade-candidate.json",
+    "report_sha256": "9e717b5f3e40894b0f21d7adc424ff702b78f1b3ba6fed03f21caed1d8a2d379",
+    "source_evidence": "references/nx809j-qcom-dma-heaps-source-abi/evidence.json"
+  },
+  "qcom-edac": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-edac",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 17,
+    "module": "qcom_edac",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-edac-source-abi",
+    "report": "validation/qcom-edac-strict-upgrade-candidate.json",
+    "report_sha256": "ad608cf82c2abf35798453fcf5dda05c98b0da71e9567666534b9f2be6d012c0",
+    "source_evidence": "references/nx809j-qcom-edac-source-abi/evidence.json"
+  },
+  "qcom-fdcvs": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-fdcvs",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 15,
+    "module": "qcom_fdcvs",
+    "module_imports": 3,
+    "reference": "references/nx809j-qcom-fdcvs-source-abi",
+    "report": "validation/qcom-fdcvs-strict-upgrade-candidate.json",
+    "report_sha256": "4c8c481787ebbd362d42d2834a0860b683506ad03c82c6d5b45b9b0abf522bc7",
+    "source_evidence": "references/nx809j-qcom-fdcvs-source-abi/evidence.json"
+  },
+  "qcom-hwspinlock": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-hwspinlock",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 17,
+    "module": "qcom_hwspinlock",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-hwspinlock-source-abi",
+    "report": "validation/qcom-hwspinlock-strict-upgrade-candidate.json",
+    "report_sha256": "81ca1c329e5b66482cb3161754c97c13e37f15e8910d02e85a96bd44dfba9478",
+    "source_evidence": "references/nx809j-qcom-hwspinlock-source-abi/evidence.json"
+  },
+  "qcom-i2c-pmic": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-i2c-pmic",
+    "exports": 0,
+    "functions": 16,
+    "kernel_imports": 38,
+    "module": "qcom-i2c-pmic",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-i2c-pmic-source-abi",
+    "report": "validation/qcom-i2c-pmic-strict-upgrade-candidate.json",
+    "report_sha256": "dd5a3cdf1c7f7dc88cbb7eef34bd4a778dbc7a45b9011ddd9a114556c0f32f0e",
+    "source_evidence": "references/nx809j-qcom-i2c-pmic-source-abi/evidence.json"
+  },
   "qcom-iommu-util": {
     "comparisons": "validation/strict-provider-upgrades/qcom-iommu-util",
     "exports": 23,
@@ -467,6 +1835,246 @@
     "report_sha256": "eff7d2713e4e59547fda9b4b8ace00ff0265bac7769437cb8d18dd9875aa56e6",
     "source_evidence": "references/nx809j-qcom-ipc-logging-source-abi/evidence.json"
   },
+  "qcom-ipcc": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-ipcc",
+    "exports": 0,
+    "functions": 14,
+    "kernel_imports": 29,
+    "module": "qcom-ipcc",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-ipcc-source-abi",
+    "report": "validation/qcom-ipcc-strict-upgrade-candidate.json",
+    "report_sha256": "5e87203b309d9de469540f50c262a400fd0640809f905e43943c0bb710bd053d",
+    "source_evidence": "references/nx809j-qcom-ipcc-source-abi/evidence.json"
+  },
+  "qcom-llcc-pmu": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-llcc-pmu",
+    "exports": 1,
+    "functions": 15,
+    "kernel_imports": 28,
+    "module": "qcom_llcc_pmu",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-llcc-pmu-source-abi",
+    "report": "validation/qcom-llcc-pmu-strict-upgrade-candidate.json",
+    "report_sha256": "e6ee3227e9f4bd010e1e5533d3d92126580781e4e883f53ee57d689471105eb7",
+    "source_evidence": "references/nx809j-qcom-llcc-pmu-source-abi/evidence.json"
+  },
+  "qcom-logbuf-boot-log": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-logbuf-boot-log",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 16,
+    "module": "qcom_logbuf_boot_log",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-logbuf-boot-log-source-abi",
+    "report": "validation/qcom-logbuf-boot-log-strict-upgrade-candidate.json",
+    "report_sha256": "4c63bc1c96e7a20a7e91891e8e43a9456ddb03a845199b7ab7451c18500dcfcd",
+    "source_evidence": "references/nx809j-qcom-logbuf-boot-log-source-abi/evidence.json"
+  },
+  "qcom-logbuf-vendor-hooks": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-logbuf-vendor-hooks",
+    "exports": 0,
+    "functions": 5,
+    "kernel_imports": 7,
+    "module": "qcom_logbuf_vendor_hooks",
+    "module_imports": 3,
+    "reference": "references/nx809j-qcom-logbuf-vendor-hooks-source-abi",
+    "report": "validation/qcom-logbuf-vendor-hooks-strict-upgrade-candidate.json",
+    "report_sha256": "91c442716d36e17d8334cc5b154fe880e0c235f1547df9003c20121953bdbc73",
+    "source_evidence": "references/nx809j-qcom-logbuf-vendor-hooks-source-abi/evidence.json"
+  },
+  "qcom-lpm-monitor": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-lpm-monitor",
+    "exports": 1,
+    "functions": 10,
+    "kernel_imports": 28,
+    "module": "qcom_lpm_monitor",
+    "module_imports": 6,
+    "reference": "references/nx809j-qcom-lpm-monitor-source-abi",
+    "report": "validation/qcom-lpm-monitor-strict-upgrade-candidate.json",
+    "report_sha256": "e0c07d36681ae9971499710a221e335e01b38eb794f7ffae7f2af16e84146161",
+    "source_evidence": "references/nx809j-qcom-lpm-monitor-source-abi/evidence.json"
+  },
+  "qcom-pd-mapper": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pd-mapper",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 23,
+    "module": "qcom_pd_mapper",
+    "module_imports": 8,
+    "reference": "references/nx809j-qcom-pd-mapper-source-abi",
+    "report": "validation/qcom-pd-mapper-strict-upgrade-candidate.json",
+    "report_sha256": "6137bcc5b13904e067b17c2d1f07e53e33bb42c21a0c4afa0833c15ae57930bc",
+    "source_evidence": "references/nx809j-qcom-pd-mapper-source-abi/evidence.json"
+  },
+  "qcom-pdc": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pdc",
+    "exports": 0,
+    "functions": 11,
+    "kernel_imports": 42,
+    "module": "qcom-pdc",
+    "module_imports": 4,
+    "reference": "references/nx809j-qcom-pdc-source-abi",
+    "report": "validation/qcom-pdc-strict-upgrade-candidate.json",
+    "report_sha256": "21f3dbf8d76c812ae2e589e059f38caa3440c63b7d2ed879a039ef7951031f9c",
+    "source_evidence": "references/nx809j-qcom-pdc-source-abi/evidence.json"
+  },
+  "qcom-pdr-msg": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pdr-msg",
+    "exports": 12,
+    "functions": 0,
+    "kernel_imports": 1,
+    "module": "qcom_pdr_msg",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-pdr-msg-source-abi",
+    "report": "validation/qcom-pdr-msg-strict-upgrade-candidate.json",
+    "report_sha256": "365bd4eabc7864e9432868c05f786a29dfb81e361f255d5077f3f957fba82957",
+    "source_evidence": "references/nx809j-qcom-pdr-msg-source-abi/evidence.json"
+  },
+  "qcom-pil-info": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pil-info",
+    "exports": 2,
+    "functions": 5,
+    "kernel_imports": 17,
+    "module": "qcom_pil_info",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-pil-info-source-abi",
+    "report": "validation/qcom-pil-info-strict-upgrade-candidate.json",
+    "report_sha256": "366c79bc96d6248b98ff356562b15a6a2a823ecac6448340164341f671caf020",
+    "source_evidence": "references/nx809j-qcom-pil-info-source-abi/evidence.json"
+  },
+  "qcom-pmic-ecid": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pmic-ecid",
+    "exports": 0,
+    "functions": 5,
+    "kernel_imports": 22,
+    "module": "qcom-pmic-ecid",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-pmic-ecid-source-abi",
+    "report": "validation/qcom-pmic-ecid-strict-upgrade-candidate.json",
+    "report_sha256": "c05b68f3f84e6bba5867853955fe34993a4355d71c7da0f3af2176b749851373",
+    "source_evidence": "references/nx809j-qcom-pmic-ecid-source-abi/evidence.json"
+  },
+  "qcom-pmu-lib": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pmu-lib",
+    "exports": 9,
+    "functions": 34,
+    "kernel_imports": 54,
+    "module": "qcom-pmu-lib",
+    "module_imports": 2,
+    "reference": "references/nx809j-qcom-pmu-lib-source-abi",
+    "report": "validation/qcom-pmu-lib-strict-upgrade-candidate.json",
+    "report_sha256": "841e840adb8c362258b04221558714734081c6752d76ef5f1f4fdff1524e0b37",
+    "source_evidence": "references/nx809j-qcom-pmu-lib-source-abi/evidence.json"
+  },
+  "qcom-pon": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-pon",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 10,
+    "module": "qcom-pon",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-pon-source-abi",
+    "report": "validation/qcom-pon-strict-upgrade-candidate.json",
+    "report_sha256": "5fc2a4f3838dd87518458c24684d6d7066c5c412f2b255ef4c1911b807772970",
+    "source_evidence": "references/nx809j-qcom-pon-source-abi/evidence.json"
+  },
+  "qcom-ramdump": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-ramdump",
+    "exports": 6,
+    "functions": 8,
+    "kernel_imports": 35,
+    "module": "qcom_ramdump",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-ramdump-source-abi",
+    "report": "validation/qcom-ramdump-strict-upgrade-candidate.json",
+    "report_sha256": "c1535845ee37557937bd6e97d3490eece6288f225b1136527a62e6437a61eb0e",
+    "source_evidence": "references/nx809j-qcom-ramdump-source-abi/evidence.json"
+  },
+  "qcom-rng": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-rng",
+    "exports": 0,
+    "functions": 12,
+    "kernel_imports": 26,
+    "module": "qcom-rng",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-rng-source-abi",
+    "report": "validation/qcom-rng-strict-upgrade-candidate.json",
+    "report_sha256": "6df64b8de6069f95d01fd28630132a7a2afad0a77dde1531c6a4335ea28efecc",
+    "source_evidence": "references/nx809j-qcom-rng-source-abi/evidence.json"
+  },
+  "qcom-rpmh": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-rpmh",
+    "exports": 12,
+    "functions": 78,
+    "kernel_imports": 86,
+    "module": "qcom_rpmh",
+    "module_imports": 7,
+    "reference": "references/nx809j-qcom-rpmh-source-abi",
+    "report": "validation/qcom-rpmh-strict-upgrade-candidate.json",
+    "report_sha256": "4a4d061d320cae26b719839fea87e3aa04b7467afa6d1a4f4ab7267d6f4c6862",
+    "source_evidence": "references/nx809j-qcom-rpmh-source-abi/evidence.json"
+  },
+  "qcom-scm": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-scm",
+    "exports": 98,
+    "functions": 132,
+    "kernel_imports": 86,
+    "module": "qcom-scm",
+    "module_imports": 7,
+    "reference": "references/nx809j-qcom-scm-source-abi",
+    "report": "validation/qcom-scm-strict-upgrade-candidate.json",
+    "report_sha256": "123e162f16c092b4ecfae0f895d17640485a52fb80e65f7b446c44c7ac7dc5c2",
+    "source_evidence": "references/nx809j-qcom-scm-source-abi/evidence.json"
+  },
+  "qcom-scmi-client": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-scmi-client",
+    "exports": 2,
+    "functions": 5,
+    "kernel_imports": 6,
+    "module": "qcom_scmi_client",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-scmi-client-source-abi",
+    "report": "validation/qcom-scmi-client-strict-upgrade-candidate.json",
+    "report_sha256": "4d7828fcb7e6ae20fe21930f171dbeb8945b8bf8fdb59a7b2585cd3961c00e02",
+    "source_evidence": "references/nx809j-qcom-scmi-client-source-abi/evidence.json"
+  },
+  "qcom-scmi-vendor": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-scmi-vendor",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 7,
+    "module": "qcom_scmi_vendor",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-scmi-vendor-source-abi",
+    "report": "validation/qcom-scmi-vendor-strict-upgrade-candidate.json",
+    "report_sha256": "c3a82ec88e454733d8f256540323a4bfddc6434c8e3bbb8d0075e342f25c142c",
+    "source_evidence": "references/nx809j-qcom-scmi-vendor-source-abi/evidence.json"
+  },
+  "qcom-sdei": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-sdei",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 14,
+    "module": "qcom_sdei",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-sdei-source-abi",
+    "report": "validation/qcom-sdei-strict-upgrade-candidate.json",
+    "report_sha256": "e1a0cb009dca40f1a5103dd0dcd9c3d642f9a47f064b37bdbd2d2fc100ae058a",
+    "source_evidence": "references/nx809j-qcom-sdei-source-abi/evidence.json"
+  },
+  "qcom-smd": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-smd",
+    "exports": 2,
+    "functions": 26,
+    "kernel_imports": 63,
+    "module": "qcom_smd",
+    "module_imports": 3,
+    "reference": "references/nx809j-qcom-smd-source-abi",
+    "report": "validation/qcom-smd-strict-upgrade-candidate.json",
+    "report_sha256": "17a5f7b00da6f3c1e81fb697ab2e43d3390e091080c133f1a9c358269173bfe0",
+    "source_evidence": "references/nx809j-qcom-smd-source-abi/evidence.json"
+  },
   "qcom-spmi-adc5-gen3": {
     "comparisons": "validation/strict-provider-upgrades/qcom-spmi-adc5-gen3",
     "exports": 3,
@@ -478,6 +2086,42 @@
     "report": "validation/qcom-spmi-adc5-gen3-strict-upgrade-candidate.json",
     "report_sha256": "0f819223df4f6c4c17317b4eb3cd66576d54cc01572d1a15a7417133950a90f3",
     "source_evidence": "references/nx809j-qcom-spmi-adc5-gen3-source-abi/evidence.json"
+  },
+  "qcom-spmi-pmic": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-spmi-pmic",
+    "exports": 1,
+    "functions": 5,
+    "kernel_imports": 18,
+    "module": "qcom-spmi-pmic",
+    "module_imports": 1,
+    "reference": "references/nx809j-qcom-spmi-pmic-source-abi",
+    "report": "validation/qcom-spmi-pmic-strict-upgrade-candidate.json",
+    "report_sha256": "64b58c36bbcb443670f916c6d042e7eb181241d36cd4b6fe0261a3fc90779bd6",
+    "source_evidence": "references/nx809j-qcom-spmi-pmic-source-abi/evidence.json"
+  },
+  "qcom-spmi-temp-alarm": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-spmi-temp-alarm",
+    "exports": 0,
+    "functions": 20,
+    "kernel_imports": 27,
+    "module": "qcom-spmi-temp-alarm",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-spmi-temp-alarm-source-abi",
+    "report": "validation/qcom-spmi-temp-alarm-strict-upgrade-candidate.json",
+    "report_sha256": "4340ef1ae7689b9e6efe98652dce87fba8bc6e99b06a24f9ef2f76a01326c645",
+    "source_evidence": "references/nx809j-qcom-spmi-temp-alarm-source-abi/evidence.json"
+  },
+  "qcom-stats": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-stats",
+    "exports": 11,
+    "functions": 34,
+    "kernel_imports": 48,
+    "module": "qcom_stats",
+    "module_imports": 5,
+    "reference": "references/nx809j-qcom-stats-source-abi",
+    "report": "validation/qcom-stats-strict-upgrade-candidate.json",
+    "report_sha256": "8a01781f73d1f6497f1c1ac10bea1feeaac45514ef3f44f28e7b9382b68b0582",
+    "source_evidence": "references/nx809j-qcom-stats-source-abi/evidence.json"
   },
   "qcom-tsens": {
     "comparisons": "validation/strict-provider-upgrades/qcom-tsens",
@@ -491,6 +2135,18 @@
     "report_sha256": "ab54aba9c8fc00ccf805a9895c14188de728b6b9b1cc70454c0d93317e164b05",
     "source_evidence": "references/nx809j-qcom-tsens-source-abi/evidence.json"
   },
+  "qcom-tzmem": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-tzmem",
+    "exports": 7,
+    "functions": 9,
+    "kernel_imports": 26,
+    "module": "qcom_tzmem",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-tzmem-source-abi",
+    "report": "validation/qcom-tzmem-strict-upgrade-candidate.json",
+    "report_sha256": "b55e307ebd9247360814858e5590c7d7817bc511fa7cc91de06c9c1ae09db0a4",
+    "source_evidence": "references/nx809j-qcom-tzmem-source-abi/evidence.json"
+  },
   "qcom-va-minidump": {
     "comparisons": "validation/strict-provider-upgrades/qcom-va-minidump",
     "exports": 4,
@@ -503,6 +2159,30 @@
     "report_sha256": "e7fe31a2c4616bb8391a24a799d4c4b1bdd3188951d20c6b6d0c95b310498dd2",
     "source_evidence": "references/nx809j-qcom-va-minidump-source-abi/evidence.json"
   },
+  "qcom-voltage-adj": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-voltage-adj",
+    "exports": 2,
+    "functions": 10,
+    "kernel_imports": 24,
+    "module": "qcom_voltage_adj",
+    "module_imports": 0,
+    "reference": "references/nx809j-qcom-voltage-adj-source-abi",
+    "report": "validation/qcom-voltage-adj-strict-upgrade-candidate.json",
+    "report_sha256": "769709cfd9c221fffb88dd1209e41ede6279bee258d937ace058390d54972f8c",
+    "source_evidence": "references/nx809j-qcom-voltage-adj-source-abi/evidence.json"
+  },
+  "qmi-helpers": {
+    "comparisons": "validation/strict-provider-upgrades/qmi-helpers",
+    "exports": 13,
+    "functions": 21,
+    "kernel_imports": 38,
+    "module": "qmi_helpers",
+    "module_imports": 0,
+    "reference": "references/nx809j-qmi-helpers-source-abi",
+    "report": "validation/qmi-helpers-strict-upgrade-candidate.json",
+    "report_sha256": "9544cac8f88a326c57a213ff113b4ee22bb3dc4a540c989d1fe821287b95e2e6",
+    "source_evidence": "references/nx809j-qmi-helpers-source-abi/evidence.json"
+  },
   "qmp-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/qmp-dlkm",
     "exports": 4,
@@ -514,6 +2194,42 @@
     "report": "validation/qmp-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "21cc880fd132bae0b0e249f46e82008d34bd22253e1f859f12a88527515bdba5",
     "source_evidence": "references/nx809j-qmp-dlkm-source-abi/evidence.json"
+  },
+  "qnoc-alor": {
+    "comparisons": "validation/strict-provider-upgrades/qnoc-alor",
+    "exports": 0,
+    "functions": 2,
+    "kernel_imports": 5,
+    "module": "qnoc-alor",
+    "module_imports": 4,
+    "reference": "references/nx809j-qnoc-alor-source-abi",
+    "report": "validation/qnoc-alor-strict-upgrade-candidate.json",
+    "report_sha256": "bb71f1afc04c68ccd26298126b885d85d4e5696810e23723f4a0f60ed9fff1be",
+    "source_evidence": "references/nx809j-qnoc-alor-source-abi/evidence.json"
+  },
+  "qnoc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/qnoc-canoe",
+    "exports": 0,
+    "functions": 2,
+    "kernel_imports": 5,
+    "module": "qnoc-canoe",
+    "module_imports": 4,
+    "reference": "references/nx809j-qnoc-canoe-source-abi",
+    "report": "validation/qnoc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "9b7d3dfeba8ad7d2aa319fe7654bf081f13139c14a4725fdf5494fb101fbbeb3",
+    "source_evidence": "references/nx809j-qnoc-canoe-source-abi/evidence.json"
+  },
+  "qnoc-qos": {
+    "comparisons": "validation/strict-provider-upgrades/qnoc-qos",
+    "exports": 2,
+    "functions": 1,
+    "kernel_imports": 2,
+    "module": "qnoc-qos",
+    "module_imports": 0,
+    "reference": "references/nx809j-qnoc-qos-source-abi",
+    "report": "validation/qnoc-qos-strict-upgrade-candidate.json",
+    "report_sha256": "66d8afb1247fa0129404d12d0f11fe29e4cbb20343211c599e67880d8f206b81",
+    "source_evidence": "references/nx809j-qnoc-qos-source-abi/evidence.json"
   },
   "qptf": {
     "comparisons": "validation/strict-provider-upgrades/qptf",
@@ -539,6 +2255,102 @@
     "report_sha256": "9bb205646e58edca73ec6d6d8b60ba0b83cea792936f2d5da20ef202aa506803",
     "source_evidence": "references/nx809j-qrng-dlkm-source-abi/evidence.json"
   },
+  "qseecom-proxy": {
+    "comparisons": "validation/strict-provider-upgrades/qseecom-proxy",
+    "exports": 5,
+    "functions": 5,
+    "kernel_imports": 3,
+    "module": "qseecom_proxy",
+    "module_imports": 0,
+    "reference": "references/nx809j-qseecom-proxy-source-abi",
+    "report": "validation/qseecom-proxy-strict-upgrade-candidate.json",
+    "report_sha256": "30da83743fdc4adabc83e21d8c00bf820f1eb31301d910ceac85887505cd24cb",
+    "source_evidence": "references/nx809j-qseecom-proxy-source-abi/evidence.json"
+  },
+  "qti-amoled-ecm": {
+    "comparisons": "validation/strict-provider-upgrades/qti-amoled-ecm",
+    "exports": 0,
+    "functions": 16,
+    "kernel_imports": 36,
+    "module": "qti_amoled_ecm",
+    "module_imports": 3,
+    "reference": "references/nx809j-qti-amoled-ecm-source-abi",
+    "report": "validation/qti-amoled-ecm-strict-upgrade-candidate.json",
+    "report_sha256": "6f0160f13f3bb05b07bab961461f865961983999fbc06aed3d421fa305c64543",
+    "source_evidence": "references/nx809j-qti-amoled-ecm-source-abi/evidence.json"
+  },
+  "qti-btl": {
+    "comparisons": "validation/strict-provider-upgrades/qti-btl",
+    "exports": 0,
+    "functions": 14,
+    "kernel_imports": 16,
+    "module": "qti_btl",
+    "module_imports": 1,
+    "reference": "references/nx809j-qti-btl-source-abi",
+    "report": "validation/qti-btl-strict-upgrade-candidate.json",
+    "report_sha256": "8db1c18c3e468d4a3f300d44cceed9bda6d73bf5a95992f953bf3a1219b70c3f",
+    "source_evidence": "references/nx809j-qti-btl-source-abi/evidence.json"
+  },
+  "qti-cpufreq-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/qti-cpufreq-cdev",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 29,
+    "module": "qti_cpufreq_cdev",
+    "module_imports": 0,
+    "reference": "references/nx809j-qti-cpufreq-cdev-source-abi",
+    "report": "validation/qti-cpufreq-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "b7490bb6f04b0f7b5ec56ae3ab14953af5dc77849105356358d9878ae6bbfcab",
+    "source_evidence": "references/nx809j-qti-cpufreq-cdev-source-abi/evidence.json"
+  },
+  "qti-devfreq-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/qti-devfreq-cdev",
+    "exports": 0,
+    "functions": 7,
+    "kernel_imports": 18,
+    "module": "qti_devfreq_cdev",
+    "module_imports": 0,
+    "reference": "references/nx809j-qti-devfreq-cdev-source-abi",
+    "report": "validation/qti-devfreq-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "7e49bdf5c501cfbd81f54417ae6ad00d92eb143235f8602377ca7edaf7f7ea67",
+    "source_evidence": "references/nx809j-qti-devfreq-cdev-source-abi/evidence.json"
+  },
+  "qti-dynamic-hw-trip": {
+    "comparisons": "validation/strict-provider-upgrades/qti-dynamic-hw-trip",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 12,
+    "module": "qti_dynamic_hw_trip",
+    "module_imports": 4,
+    "reference": "references/nx809j-qti-dynamic-hw-trip-source-abi",
+    "report": "validation/qti-dynamic-hw-trip-strict-upgrade-candidate.json",
+    "report_sha256": "b4541cb68c06c00e0710f3a91b54a93865c089cb4be23b66ae99bb1cd74bb7ef",
+    "source_evidence": "references/nx809j-qti-dynamic-hw-trip-source-abi/evidence.json"
+  },
+  "qti-fixed-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/qti-fixed-regulator",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 26,
+    "module": "qti-fixed-regulator",
+    "module_imports": 3,
+    "reference": "references/nx809j-qti-fixed-regulator-source-abi",
+    "report": "validation/qti-fixed-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "61f8a788447a8f425ecfff35b55731fae73fa974618e476ae54db361c947a743",
+    "source_evidence": "references/nx809j-qti-fixed-regulator-source-abi/evidence.json"
+  },
+  "qti-ocp-notifier": {
+    "comparisons": "validation/strict-provider-upgrades/qti-ocp-notifier",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 20,
+    "module": "qti-ocp-notifier",
+    "module_imports": 3,
+    "reference": "references/nx809j-qti-ocp-notifier-source-abi",
+    "report": "validation/qti-ocp-notifier-strict-upgrade-candidate.json",
+    "report_sha256": "e5738d81f36c2dee728edbe567c9923942c023ff85d47f9b9b5188035c79f872",
+    "source_evidence": "references/nx809j-qti-ocp-notifier-source-abi/evidence.json"
+  },
   "qti-power-telemetry": {
     "comparisons": "validation/strict-provider-upgrades/qti-power-telemetry",
     "exports": 0,
@@ -563,6 +2375,30 @@
     "report_sha256": "92ebc27ea17fb596078e9236b7c777cacf3aa50afe5e4ac63b0acd226730eb6d",
     "source_evidence": "references/nx809j-qti-ptd-share-source-abi/evidence.json"
   },
+  "qti-qmi-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/qti-qmi-cdev",
+    "exports": 0,
+    "functions": 13,
+    "kernel_imports": 29,
+    "module": "qti_qmi_cdev",
+    "module_imports": 8,
+    "reference": "references/nx809j-qti-qmi-cdev-source-abi",
+    "report": "validation/qti-qmi-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "f211f03f608155fbe9120ec63c558af3bf9f0e8d2a36887692aca900c9e19e1a",
+    "source_evidence": "references/nx809j-qti-qmi-cdev-source-abi/evidence.json"
+  },
+  "qti-qmi-sensor-v2": {
+    "comparisons": "validation/strict-provider-upgrades/qti-qmi-sensor-v2",
+    "exports": 0,
+    "functions": 18,
+    "kernel_imports": 33,
+    "module": "qti_qmi_sensor_v2",
+    "module_imports": 8,
+    "reference": "references/nx809j-qti-qmi-sensor-v2-source-abi",
+    "report": "validation/qti-qmi-sensor-v2-strict-upgrade-candidate.json",
+    "report_sha256": "4f347f26bab0dd7f9dbeb9272680cb306b924007fbd395c18a4127129ea013e0",
+    "source_evidence": "references/nx809j-qti-qmi-sensor-v2-source-abi/evidence.json"
+  },
   "qti-regmap-debugfs": {
     "comparisons": "validation/strict-provider-upgrades/qti-regmap-debugfs",
     "exports": 4,
@@ -575,6 +2411,30 @@
     "report_sha256": "810ec4bf8253611cbfffa56e4edcd2ef3dc13b92e0af5a704b61d5cdf2aae826",
     "source_evidence": "references/nx809j-qti-regmap-debugfs-source-abi/evidence.json"
   },
+  "qti-thermal-vendor-hooks": {
+    "comparisons": "validation/strict-provider-upgrades/qti-thermal-vendor-hooks",
+    "exports": 0,
+    "functions": 3,
+    "kernel_imports": 5,
+    "module": "qti_thermal_vendor_hooks",
+    "module_imports": 0,
+    "reference": "references/nx809j-qti-thermal-vendor-hooks-source-abi",
+    "report": "validation/qti-thermal-vendor-hooks-strict-upgrade-candidate.json",
+    "report_sha256": "136a140f3cb783722ce54a6b09d87d95b1587367e94525afd596ddbc3b5bc8b5",
+    "source_evidence": "references/nx809j-qti-thermal-vendor-hooks-source-abi/evidence.json"
+  },
+  "qti-userspace-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/qti-userspace-cdev",
+    "exports": 0,
+    "functions": 6,
+    "kernel_imports": 12,
+    "module": "qti_userspace_cdev",
+    "module_imports": 0,
+    "reference": "references/nx809j-qti-userspace-cdev-source-abi",
+    "report": "validation/qti-userspace-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "0dda23d08bb9a3063c8d82195e79e8c70efb2f44447c5d99cf0d8f24105991c1",
+    "source_evidence": "references/nx809j-qti-userspace-cdev-source-abi/evidence.json"
+  },
   "radio-i2c-rtc6226-qca": {
     "comparisons": "validation/strict-provider-upgrades/radio-i2c-rtc6226-qca",
     "exports": 0,
@@ -586,6 +2446,30 @@
     "report": "validation/radio-i2c-rtc6226-qca-strict-upgrade-candidate.json",
     "report_sha256": "a4496618dd3a05f9d2adc6d3050c9a2a644edd58c4aa6cb223aa32646ca24e84",
     "source_evidence": "references/nx809j-radio-i2c-rtc6226-qca-source-abi/evidence.json"
+  },
+  "rdbg": {
+    "comparisons": "validation/strict-provider-upgrades/rdbg",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 35,
+    "module": "rdbg",
+    "module_imports": 1,
+    "reference": "references/nx809j-rdbg-source-abi",
+    "report": "validation/rdbg-strict-upgrade-candidate.json",
+    "report_sha256": "fa22c1d66080ef00f147680ab92de09811931189c8b95f9a3316fb91e24870d6",
+    "source_evidence": "references/nx809j-rdbg-source-abi/evidence.json"
+  },
+  "reboot-mode": {
+    "comparisons": "validation/strict-provider-upgrades/reboot-mode",
+    "exports": 4,
+    "functions": 7,
+    "kernel_imports": 16,
+    "module": "reboot-mode",
+    "module_imports": 0,
+    "reference": "references/nx809j-reboot-mode-source-abi",
+    "report": "validation/reboot-mode-strict-upgrade-candidate.json",
+    "report_sha256": "ffdc247f517994b8755d583c0a881289c166ff3ff6ac38058cfc8274d756677c",
+    "source_evidence": "references/nx809j-reboot-mode-source-abi/evidence.json"
   },
   "redriver": {
     "comparisons": "validation/strict-provider-upgrades/redriver",
@@ -635,6 +2519,30 @@
     "report_sha256": "827e440cf9d16c2f0d07a65a47cb759cd1ce0ff488712d010c5dc2afe94c1542",
     "source_evidence": "references/nx809j-rmnet-sch-source-abi/evidence.json"
   },
+  "rpmh-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/rpmh-regulator",
+    "exports": 0,
+    "functions": 19,
+    "kernel_imports": 27,
+    "module": "rpmh-regulator",
+    "module_imports": 11,
+    "reference": "references/nx809j-rpmh-regulator-source-abi",
+    "report": "validation/rpmh-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "b926ae8def2d97947dff7c0971ef17de8f783f6a191973e8805036e922220a76",
+    "source_evidence": "references/nx809j-rpmh-regulator-source-abi/evidence.json"
+  },
+  "rtc-pm8xxx": {
+    "comparisons": "validation/strict-provider-upgrades/rtc-pm8xxx",
+    "exports": 0,
+    "functions": 11,
+    "kernel_imports": 29,
+    "module": "rtc-pm8xxx",
+    "module_imports": 0,
+    "reference": "references/nx809j-rtc-pm8xxx-source-abi",
+    "report": "validation/rtc-pm8xxx-strict-upgrade-candidate.json",
+    "report_sha256": "fd26a7bb96fb2034a81a35619491abfd5d3386af98f8f78f487f684141f0d3f1",
+    "source_evidence": "references/nx809j-rtc-pm8xxx-source-abi/evidence.json"
+  },
   "sdca-registers-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/sdca-registers-dlkm",
     "exports": 2,
@@ -659,6 +2567,30 @@
     "report_sha256": "b9b76e9f7a5a6a3759b7a1158559b1689c1e2373d5a9310957319ac4fbdd3461",
     "source_evidence": "references/nx809j-sdhci-msm-source-abi/evidence.json"
   },
+  "secure-buffer": {
+    "comparisons": "validation/strict-provider-upgrades/secure-buffer",
+    "exports": 3,
+    "functions": 37,
+    "kernel_imports": 37,
+    "module": "secure_buffer",
+    "module_imports": 2,
+    "reference": "references/nx809j-secure-buffer-source-abi",
+    "report": "validation/secure-buffer-strict-upgrade-candidate.json",
+    "report_sha256": "e16dda3efb20838bed14352c08268335d5a5f61db1c6df6076857cf24b9fb50f",
+    "source_evidence": "references/nx809j-secure-buffer-source-abi/evidence.json"
+  },
+  "sg": {
+    "comparisons": "validation/strict-provider-upgrades/sg",
+    "exports": 0,
+    "functions": 37,
+    "kernel_imports": 95,
+    "module": "sg",
+    "module_imports": 0,
+    "reference": "references/nx809j-sg-source-abi",
+    "report": "validation/sg-strict-upgrade-candidate.json",
+    "report_sha256": "95a04579b404ed4e2be81922bfa173d113a8ba3d45def26ee7d0a0e7e4c88ff5",
+    "source_evidence": "references/nx809j-sg-source-abi/evidence.json"
+  },
   "simple-amp-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/simple-amp-dlkm",
     "exports": 0,
@@ -671,6 +2603,42 @@
     "report_sha256": "bf525e29838a81404faaed390e620c4253236c233c94b0d40b4170b7248a9dd6",
     "source_evidence": "references/nx809j-simple-amp-dlkm-source-abi/evidence.json"
   },
+  "slc-mpam": {
+    "comparisons": "validation/strict-provider-upgrades/slc-mpam",
+    "exports": 0,
+    "functions": 13,
+    "kernel_imports": 26,
+    "module": "slc_mpam",
+    "module_imports": 9,
+    "reference": "references/nx809j-slc-mpam-source-abi",
+    "report": "validation/slc-mpam-strict-upgrade-candidate.json",
+    "report_sha256": "ae11f50a1d7ed6b6e21bc99c895ffd056c4addb85c468b20b417ad73146cb066",
+    "source_evidence": "references/nx809j-slc-mpam-source-abi/evidence.json"
+  },
+  "slc-perfmon": {
+    "comparisons": "validation/strict-provider-upgrades/slc-perfmon",
+    "exports": 0,
+    "functions": 16,
+    "kernel_imports": 42,
+    "module": "slc_perfmon",
+    "module_imports": 1,
+    "reference": "references/nx809j-slc-perfmon-source-abi",
+    "report": "validation/slc-perfmon-strict-upgrade-candidate.json",
+    "report_sha256": "2441491eaaa81119e45da23e9c16a820e61e525284f28cf139aa614ddb67bbef",
+    "source_evidence": "references/nx809j-slc-perfmon-source-abi/evidence.json"
+  },
+  "slimbus": {
+    "comparisons": "validation/strict-provider-upgrades/slimbus",
+    "exports": 27,
+    "functions": 38,
+    "kernel_imports": 51,
+    "module": "slimbus",
+    "module_imports": 0,
+    "reference": "references/nx809j-slimbus-source-abi",
+    "report": "validation/slimbus-strict-upgrade-candidate.json",
+    "report_sha256": "5a97ff1ad38cc728bf286d7c3340511d98c9250ba5bd62ccc01826d517183ca5",
+    "source_evidence": "references/nx809j-slimbus-source-abi/evidence.json"
+  },
   "smartpa-stat-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/smartpa-stat-dlkm",
     "exports": 2,
@@ -682,6 +2650,18 @@
     "report": "validation/smartpa-stat-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "462a79f0374c1726ce288b0a014b84b16cdfc606b88d3a5467d056537eae8475",
     "source_evidence": "references/nx809j-smartpa-stat-dlkm-source-abi/evidence.json"
+  },
+  "smem": {
+    "comparisons": "validation/strict-provider-upgrades/smem",
+    "exports": 8,
+    "functions": 21,
+    "kernel_imports": 24,
+    "module": "smem",
+    "module_imports": 0,
+    "reference": "references/nx809j-smem-source-abi",
+    "report": "validation/smem-strict-upgrade-candidate.json",
+    "report_sha256": "397cd74bcf7964b291691e4d8608a31b7f5334e54448a5ccdd49597fe1927d6e",
+    "source_evidence": "references/nx809j-smem-source-abi/evidence.json"
   },
   "smem-mailbox": {
     "comparisons": "validation/strict-provider-upgrades/smem-mailbox",
@@ -707,6 +2687,18 @@
     "report_sha256": "98dd479cb2bca3becb27859036b2e884907c86ae1b22fa9d4e0cee036e3ed3b7",
     "source_evidence": "references/nx809j-smp2p-source-abi/evidence.json"
   },
+  "smp2p-sleepstate": {
+    "comparisons": "validation/strict-provider-upgrades/smp2p-sleepstate",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 14,
+    "module": "smp2p_sleepstate",
+    "module_imports": 2,
+    "reference": "references/nx809j-smp2p-sleepstate-source-abi",
+    "report": "validation/smp2p-sleepstate-strict-upgrade-candidate.json",
+    "report_sha256": "b70c3403e8f6f242dcd2c3ba39b7ea3409f3fe2c2853fe12833c4e6e46f12910",
+    "source_evidence": "references/nx809j-smp2p-sleepstate-source-abi/evidence.json"
+  },
   "snd-event-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/snd-event-dlkm",
     "exports": 6,
@@ -718,6 +2710,30 @@
     "report": "validation/snd-event-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "44bdd1b64e53a613f4f0fc188995ac251298baf00f522c144570db74f82bbd57",
     "source_evidence": "references/nx809j-snd-event-dlkm-source-abi/evidence.json"
+  },
+  "socinfo": {
+    "comparisons": "validation/strict-provider-upgrades/socinfo",
+    "exports": 13,
+    "functions": 67,
+    "kernel_imports": 30,
+    "module": "socinfo",
+    "module_imports": 1,
+    "reference": "references/nx809j-socinfo-source-abi",
+    "report": "validation/socinfo-strict-upgrade-candidate.json",
+    "report_sha256": "d2d39c3587cafdeeb4cc24597787748bd90d6ad072dee88b8e6bb64eede71503",
+    "source_evidence": "references/nx809j-socinfo-source-abi/evidence.json"
+  },
+  "spcom": {
+    "comparisons": "validation/strict-provider-upgrades/spcom",
+    "exports": 0,
+    "functions": 31,
+    "kernel_imports": 70,
+    "module": "spcom",
+    "module_imports": 3,
+    "reference": "references/nx809j-spcom-source-abi",
+    "report": "validation/spcom-strict-upgrade-candidate.json",
+    "report_sha256": "3c9b0a93f2b3341865033b5335e64491a79b5b42c3cdfc57352cfef2614fd736",
+    "source_evidence": "references/nx809j-spcom-source-abi/evidence.json"
   },
   "spi-msm-geni": {
     "comparisons": "validation/strict-provider-upgrades/spi-msm-geni",
@@ -731,6 +2747,42 @@
     "report_sha256": "b9b547268f3b62609be372b74943fb7efb33633f4b0086baede8cdf6c278ab1e",
     "source_evidence": "references/nx809j-spi-msm-geni-source-abi/evidence.json"
   },
+  "spmi-pmic-arb": {
+    "comparisons": "validation/strict-provider-upgrades/spmi-pmic-arb",
+    "exports": 1,
+    "functions": 87,
+    "kernel_imports": 56,
+    "module": "spmi-pmic-arb",
+    "module_imports": 0,
+    "reference": "references/nx809j-spmi-pmic-arb-source-abi",
+    "report": "validation/spmi-pmic-arb-strict-upgrade-candidate.json",
+    "report_sha256": "7e59b389f0555fc27826091f018f09c753bac36c75642518819f3732afeae28d",
+    "source_evidence": "references/nx809j-spmi-pmic-arb-source-abi/evidence.json"
+  },
+  "spmi-pmic-arb-debug": {
+    "comparisons": "validation/strict-provider-upgrades/spmi-pmic-arb-debug",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 33,
+    "module": "spmi-pmic-arb-debug",
+    "module_imports": 0,
+    "reference": "references/nx809j-spmi-pmic-arb-debug-source-abi",
+    "report": "validation/spmi-pmic-arb-debug-strict-upgrade-candidate.json",
+    "report_sha256": "6c29c5eff5161d93aa7a257fa34954b5ee60d23f79cdccc083b9f73a183120ee",
+    "source_evidence": "references/nx809j-spmi-pmic-arb-debug-source-abi/evidence.json"
+  },
+  "sps-drv": {
+    "comparisons": "validation/strict-provider-upgrades/sps-drv",
+    "exports": 35,
+    "functions": 131,
+    "kernel_imports": 69,
+    "module": "sps_drv",
+    "module_imports": 3,
+    "reference": "references/nx809j-sps-drv-source-abi",
+    "report": "validation/sps-drv-strict-upgrade-candidate.json",
+    "report_sha256": "d291abb35c6b2533c0d97dd1b26f47685c816a919a08b27f4adb47f36024a237",
+    "source_evidence": "references/nx809j-sps-drv-source-abi/evidence.json"
+  },
   "stub-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/stub-dlkm",
     "exports": 0,
@@ -742,6 +2794,18 @@
     "report": "validation/stub-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "89206d12cc5d9e853bd74e7a43160442c453dfbab14899e66f097c936017cdac",
     "source_evidence": "references/nx809j-stub-dlkm-source-abi/evidence.json"
+  },
+  "stub-regulator": {
+    "comparisons": "validation/strict-provider-upgrades/stub-regulator",
+    "exports": 0,
+    "functions": 13,
+    "kernel_imports": 11,
+    "module": "stub-regulator",
+    "module_imports": 1,
+    "reference": "references/nx809j-stub-regulator-source-abi",
+    "report": "validation/stub-regulator-strict-upgrade-candidate.json",
+    "report_sha256": "e607b419ad2b6edffbaa598e2c34fbf1006c0e8e4bfac4892c7657610b86877e",
+    "source_evidence": "references/nx809j-stub-regulator-source-abi/evidence.json"
   },
   "swr-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/swr-dlkm",
@@ -755,6 +2819,90 @@
     "report_sha256": "a341fc8b5d87467ba92f2cd535ef3a12eab7087624cbb4965d9dfacad145baa8",
     "source_evidence": "references/nx809j-swr-dlkm-source-abi/evidence.json"
   },
+  "sync-fence": {
+    "comparisons": "validation/strict-provider-upgrades/sync-fence",
+    "exports": 1,
+    "functions": 8,
+    "kernel_imports": 55,
+    "module": "sync_fence",
+    "module_imports": 0,
+    "reference": "references/nx809j-sync-fence-source-abi",
+    "report": "validation/sync-fence-strict-upgrade-candidate.json",
+    "report_sha256": "66fb2b4e43240a6b421610cb04a2796b3cc08a68e55a69dd4b6b6890d4043d1f",
+    "source_evidence": "references/nx809j-sync-fence-source-abi/evidence.json"
+  },
+  "sys-pm-vx": {
+    "comparisons": "validation/strict-provider-upgrades/sys-pm-vx",
+    "exports": 2,
+    "functions": 22,
+    "kernel_imports": 36,
+    "module": "sys_pm_vx",
+    "module_imports": 6,
+    "reference": "references/nx809j-sys-pm-vx-source-abi",
+    "report": "validation/sys-pm-vx-strict-upgrade-candidate.json",
+    "report_sha256": "83bb49db4a5a7ef9a3becc188f099c6ee305b99bd5667d42eb90138269e8f594",
+    "source_evidence": "references/nx809j-sys-pm-vx-source-abi/evidence.json"
+  },
+  "sysmon-subsystem-stats": {
+    "comparisons": "validation/strict-provider-upgrades/sysmon-subsystem-stats",
+    "exports": 7,
+    "functions": 20,
+    "kernel_imports": 27,
+    "module": "sysmon_subsystem_stats",
+    "module_imports": 1,
+    "reference": "references/nx809j-sysmon-subsystem-stats-source-abi",
+    "report": "validation/sysmon-subsystem-stats-strict-upgrade-candidate.json",
+    "report_sha256": "41ddb36fb5521b0f5c8bdda2938055e6f480de30cabdc4f6e9e78048776aede6",
+    "source_evidence": "references/nx809j-sysmon-subsystem-stats-source-abi/evidence.json"
+  },
+  "tcsrcc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/tcsrcc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 5,
+    "module": "tcsrcc-canoe",
+    "module_imports": 4,
+    "reference": "references/nx809j-tcsrcc-canoe-source-abi",
+    "report": "validation/tcsrcc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "9c2bf3bdc8058092e3f86f51df1e876bffada3bc1a138880f8ffe6f10eae5301",
+    "source_evidence": "references/nx809j-tcsrcc-canoe-source-abi/evidence.json"
+  },
+  "thermal-config": {
+    "comparisons": "validation/strict-provider-upgrades/thermal-config",
+    "exports": 0,
+    "functions": 5,
+    "kernel_imports": 23,
+    "module": "thermal_config",
+    "module_imports": 0,
+    "reference": "references/nx809j-thermal-config-source-abi",
+    "report": "validation/thermal-config-strict-upgrade-candidate.json",
+    "report_sha256": "475bc876a7b0d08a9736bdcbdba95a6943b58e6bd457d4603cd68eb0c7ba5ecb",
+    "source_evidence": "references/nx809j-thermal-config-source-abi/evidence.json"
+  },
+  "tmecom-intf-dlkm": {
+    "comparisons": "validation/strict-provider-upgrades/tmecom-intf-dlkm",
+    "exports": 2,
+    "functions": 8,
+    "kernel_imports": 27,
+    "module": "tmecom-intf_dlkm",
+    "module_imports": 0,
+    "reference": "references/nx809j-tmecom-intf-dlkm-source-abi",
+    "report": "validation/tmecom-intf-dlkm-strict-upgrade-candidate.json",
+    "report_sha256": "7d96efba6dfc87d2eba96762579bef6f6f0849931b6912a8bd67a7eb6f44e407",
+    "source_evidence": "references/nx809j-tmecom-intf-dlkm-source-abi/evidence.json"
+  },
+  "tz-log-dlkm": {
+    "comparisons": "validation/strict-provider-upgrades/tz-log-dlkm",
+    "exports": 0,
+    "functions": 19,
+    "kernel_imports": 41,
+    "module": "tz_log_dlkm",
+    "module_imports": 10,
+    "reference": "references/nx809j-tz-log-dlkm-source-abi",
+    "report": "validation/tz-log-dlkm-strict-upgrade-candidate.json",
+    "report_sha256": "e075f7271b044448f1022ecb64ceba4b83035dd6b1e9282b88a8d3d272aee3a9",
+    "source_evidence": "references/nx809j-tz-log-dlkm-source-abi/evidence.json"
+  },
   "ufshcd-crypto-qti": {
     "comparisons": "validation/strict-provider-upgrades/ufshcd-crypto-qti",
     "exports": 1,
@@ -766,6 +2914,42 @@
     "report": "validation/ufshcd-crypto-qti-strict-upgrade-candidate.json",
     "report_sha256": "0f97a9f52d5081e1eaec0c430614db301583f3f2dbbcb5e8a8e5f423d226f6fb",
     "source_evidence": "references/nx809j-ufshcd-crypto-qti-source-abi/evidence.json"
+  },
+  "usb-f-ccid": {
+    "comparisons": "validation/strict-provider-upgrades/usb-f-ccid",
+    "exports": 0,
+    "functions": 28,
+    "kernel_imports": 50,
+    "module": "usb_f_ccid",
+    "module_imports": 0,
+    "reference": "references/nx809j-usb-f-ccid-source-abi",
+    "report": "validation/usb-f-ccid-strict-upgrade-candidate.json",
+    "report_sha256": "2f70a06ab59475fffd1c17e4d380bc823ab162c94054a5d1a4c2988f5d1aa7db",
+    "source_evidence": "references/nx809j-usb-f-ccid-source-abi/evidence.json"
+  },
+  "usb-f-cdev": {
+    "comparisons": "validation/strict-provider-upgrades/usb-f-cdev",
+    "exports": 0,
+    "functions": 45,
+    "kernel_imports": 75,
+    "module": "usb_f_cdev",
+    "module_imports": 0,
+    "reference": "references/nx809j-usb-f-cdev-source-abi",
+    "report": "validation/usb-f-cdev-strict-upgrade-candidate.json",
+    "report_sha256": "01ca23fb2a6efbfeaae44b71ab8f519814e730a9958b260ed697046469eedbe5",
+    "source_evidence": "references/nx809j-usb-f-cdev-source-abi/evidence.json"
+  },
+  "videocc-canoe": {
+    "comparisons": "validation/strict-provider-upgrades/videocc-canoe",
+    "exports": 0,
+    "functions": 4,
+    "kernel_imports": 14,
+    "module": "videocc-canoe",
+    "module_imports": 12,
+    "reference": "references/nx809j-videocc-canoe-source-abi",
+    "report": "validation/videocc-canoe-strict-upgrade-candidate.json",
+    "report_sha256": "931227a78fafe273e81c6c0fb163980affb18a75fbb7e4b07171d69961358ff6",
+    "source_evidence": "references/nx809j-videocc-canoe-source-abi/evidence.json"
   },
   "wcd-core-dlkm": {
     "comparisons": "validation/strict-provider-upgrades/wcd-core-dlkm",
@@ -850,6 +3034,18 @@
     "report": "validation/wsa884x-dlkm-strict-upgrade-candidate.json",
     "report_sha256": "1b7e6c07fa72593e2038b7bae9d708cb46294bcb0bd991defdec4c874214a05e",
     "source_evidence": "references/nx809j-wsa884x-dlkm-source-abi/evidence.json"
+  },
+  "zsmalloc": {
+    "comparisons": "validation/strict-provider-upgrades/zsmalloc",
+    "exports": 12,
+    "functions": 30,
+    "kernel_imports": 46,
+    "module": "zsmalloc",
+    "module_imports": 0,
+    "reference": "references/nx809j-zsmalloc-source-abi",
+    "report": "validation/zsmalloc-strict-upgrade-candidate.json",
+    "report_sha256": "0f3e36f741665ee95bcb11e26953e523a1cfdfc8091444145eff03926b50f3ff",
+    "source_evidence": "references/nx809j-zsmalloc-source-abi/evidence.json"
   },
   "zte-ir": {
     "comparisons": "validation/strict-provider-upgrades/zte-ir",

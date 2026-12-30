@@ -1,0 +1,108 @@
+[
+  {
+    "build_target": "drivers/base/class.o",
+    "kernel_path": "drivers/base/class.c",
+    "sha256": "c4310e103581a80448af230623fbdae3ed2a33e20ab4f0f3625f5742c330f169",
+    "symbols": {
+      "class_register": "0x34c2451d",
+      "class_unregister": "0x0eaa09a8"
+    }
+  },
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "dev_err_probe": "0xde026a97",
+      "device_create": "0xecc3b985",
+      "device_destroy": "0x1416903f",
+      "device_remove_file": "0x7d5c30f5"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap.o",
+    "kernel_path": "drivers/base/regmap/regmap.c",
+    "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+    "symbols": {
+      "dev_get_regmap": "0x38acd0f5",
+      "regmap_bulk_read": "0x230bd3d9"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_property": "0x9a0c7532"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_read_string": "0xfc9f25c0",
+      "of_property_read_variable_u32_array": "0x5de0294f"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "lib/idr.o",
+    "kernel_path": "lib/idr.c",
+    "sha256": "522c9722892c943bc68bba7716255d7a0d58a4dbc97b347cee011fdfb6746946",
+    "symbols": {
+      "ida_alloc_range": "0x9d6ab308",
+      "ida_destroy": "0x1fc406ed",
+      "ida_free": "0x4f3c2cfa"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "scnprintf": "0xf4386284"
+    }
+  }
+]

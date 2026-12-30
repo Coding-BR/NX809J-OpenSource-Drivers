@@ -1,0 +1,197 @@
+[
+  {
+    "build_target": "drivers/base/cpu.o",
+    "kernel_path": "drivers/base/cpu.c",
+    "sha256": "0147030f5679170b2498b2790590f3b9637563d64f9165985ae8d2f7503757c3",
+    "symbols": {
+      "get_cpu_device": "0xb4584f16"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346"
+    }
+  },
+  {
+    "build_target": "drivers/cpufreq/cpufreq.o",
+    "kernel_path": "drivers/cpufreq/cpufreq.c",
+    "sha256": "cfc16d00d2bbe9608a25caf188bdd5706c6923378249806c04a876afd3713134",
+    "symbols": {
+      "cpufreq_cpu_get": "0x742e40ff",
+      "cpufreq_cpu_put": "0x5226b805",
+      "cpufreq_get_driver_data": "0x35032efa"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "__of_parse_phandle_with_args": "0xe99699d5"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_match_string": "0x8249f9a8"
+    }
+  },
+  {
+    "build_target": "kernel/cpu.o",
+    "kernel_path": "kernel/cpu.c",
+    "sha256": "d96e0dfa725d293425af62629157366d0de8ba1e603a05d068e207354115293a",
+    "symbols": {
+      "__cpu_online_mask": "0x4e994f70",
+      "__cpu_possible_mask": "0x4e994f70"
+    }
+  },
+  {
+    "build_target": "kernel/events/core.o",
+    "kernel_path": "kernel/events/core.c",
+    "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+    "symbols": {
+      "perf_trace_run_bpf_submit": "0x2a290ade"
+    }
+  },
+  {
+    "build_target": "kernel/ksysfs.o",
+    "kernel_path": "kernel/ksysfs.c",
+    "sha256": "e2f6bbf9a76a9eeafa9cf202428c86c974c4dac07f7fa7553850691e68695f21",
+    "symbols": {
+      "kernel_kobj": "0x45e1f39a"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "kernel/sched/build_utility.o",
+    "kernel_path": "kernel/sched/build_utility.c",
+    "sha256": "9291d5887b521d3636e12ad4cff09feda4a8ff8f30980109478ef2edc16451e4",
+    "symbols": {
+      "sched_clock": "0xf018baf9"
+    }
+  },
+  {
+    "build_target": "kernel/sched/core.o",
+    "kernel_path": "kernel/sched/core.c",
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": {
+      "preempt_schedule_notrace": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/time/time.o",
+    "kernel_path": "kernel/time/time.c",
+    "sha256": "846ac23c3d1c8cf009c3d4670aa27ccdae6f004c8b4dcd001ea43df6d296df8b",
+    "symbols": {
+      "nsec_to_clock_t": "0x251aa651"
+    }
+  },
+  {
+    "build_target": "kernel/trace/bpf_trace.o",
+    "kernel_path": "kernel/trace/bpf_trace.c",
+    "sha256": "7ccb0b8865f9ce2ba1e696115b79bf8616477e3f318bf2785fcd43f11273a95a",
+    "symbols": {
+      "bpf_trace_run2": "0xd3e815e9"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace.o",
+    "kernel_path": "kernel/trace/trace.c",
+    "sha256": "cf647e5e94e25bb31c001eac0984499b457ef980dfb65a38cdb6b1139532ea34",
+    "symbols": {
+      "trace_event_buffer_commit": "0xffe3783c",
+      "trace_handle_return": "0x214af8bf"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_event_perf.o",
+    "kernel_path": "kernel/trace/trace_event_perf.c",
+    "sha256": "ee835803aba2fde3d5d8835652246289ab31346c04edff2d5ca7eafb0d06db13",
+    "symbols": {
+      "perf_trace_buf_alloc": "0x231ad1b8"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_events.o",
+    "kernel_path": "kernel/trace/trace_events.c",
+    "sha256": "7b60fff86e262b8da3f73ac530c0ae00f7dfdf97fb3f6ec7cb7220f710f894f1",
+    "symbols": {
+      "trace_event_buffer_reserve": "0x40964d00",
+      "trace_event_raw_init": "0x03bb0b0a",
+      "trace_event_reg": "0xa592c8d9"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_events_trigger.o",
+    "kernel_path": "kernel/trace/trace_events_trigger.c",
+    "sha256": "598e05cb633ba3fbdb1ade7737c7383ee2627893127b173c3ded5b7edc6efaf2",
+    "symbols": {
+      "__trace_trigger_soft_disabled": "0xcb5e01d7"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_output.o",
+    "kernel_path": "kernel/trace/trace_output.c",
+    "sha256": "9c39eb4f57a79689b2f982e9e6c50904326787f538be0a09637b13a53b23a9d5",
+    "symbols": {
+      "trace_event_printf": "0xa84d2cea",
+      "trace_raw_output_prep": "0xa5de8526"
+    }
+  },
+  {
+    "build_target": "lib/kobject.o",
+    "kernel_path": "lib/kobject.c",
+    "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+    "symbols": {
+      "kobj_sysfs_ops": "0xe77605f4",
+      "kobject_add": "0xf8c1034a",
+      "kobject_init": "0xb9ecde76",
+      "kobject_put": "0x1291a453"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "scnprintf": "0xf4386284"
+    }
+  }
+]

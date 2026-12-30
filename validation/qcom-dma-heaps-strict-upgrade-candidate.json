@@ -1,0 +1,293 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "f864548c7881b3016dc80eb8190cce6bd28b0b4f408dfade6e308a2e57379ae3",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 81,
+  "generated_exports": {
+    "qcom_is_dma_buf_file": "0xaa8d9d73",
+    "qcom_secure_system_heap_drain": "0xfdd3aebc",
+    "qcom_secure_system_heap_prefetch": "0xfdd3aebc",
+    "qcom_sg_attach": "0x03d6052f",
+    "qcom_sg_buf_ops": "0x6b24e9c4",
+    "qcom_sg_buffer_init": "0xfc932632",
+    "qcom_sg_detach": "0x7b758643",
+    "qcom_sg_dma_buf_begin_cpu_access": "0x860cd483",
+    "qcom_sg_dma_buf_begin_cpu_access_partial": "0x0aa980c1",
+    "qcom_sg_dma_buf_end_cpu_access": "0x860cd483",
+    "qcom_sg_dma_buf_end_cpu_access_partial": "0xc7f8743a",
+    "qcom_sg_dmabuf_release": "0xc66431b5",
+    "qcom_sg_lookup_vmperm": "0x9c04fbbf",
+    "qcom_sg_map_dma_buf": "0xaf4287a4",
+    "qcom_sg_mmap": "0xb3c290d0",
+    "qcom_sg_release": "0xcdb1c41f",
+    "qcom_sg_unmap_dma_buf": "0x0da2c234",
+    "qcom_sg_vmap": "0xcc06f3c6",
+    "qcom_sg_vunmap": "0xfac6eed3",
+    "qcom_store_dma_buf_fops": "0x2db3fb24",
+    "qti_smmu_proxy_register_callbacks": "0xdb6380e9"
+  },
+  "kcfi": {
+    "qcom_is_dma_buf_file": {
+      "candidate": "0x3280adf9",
+      "match": true,
+      "stock": "0x3280adf9"
+    },
+    "qcom_secure_system_heap_drain": {
+      "candidate": "0xdbdae73f",
+      "match": true,
+      "stock": "0xdbdae73f"
+    },
+    "qcom_secure_system_heap_prefetch": {
+      "candidate": "0xdbdae73f",
+      "match": true,
+      "stock": "0xdbdae73f"
+    },
+    "qcom_sg_attach": {
+      "candidate": "0xd2509b5d",
+      "match": true,
+      "stock": "0xd2509b5d"
+    },
+    "qcom_sg_buffer_init": {
+      "candidate": "0x3ed9df16",
+      "match": true,
+      "stock": "0x3ed9df16"
+    },
+    "qcom_sg_detach": {
+      "candidate": "0xc16bffff",
+      "match": true,
+      "stock": "0xc16bffff"
+    },
+    "qcom_sg_dma_buf_begin_cpu_access": {
+      "candidate": "0xc08e3757",
+      "match": true,
+      "stock": "0xc08e3757"
+    },
+    "qcom_sg_dma_buf_begin_cpu_access_partial": {
+      "candidate": "0x96459014",
+      "match": true,
+      "stock": "0x96459014"
+    },
+    "qcom_sg_dma_buf_end_cpu_access": {
+      "candidate": "0xc08e3757",
+      "match": true,
+      "stock": "0xc08e3757"
+    },
+    "qcom_sg_dma_buf_end_cpu_access_partial": {
+      "candidate": "0x96459014",
+      "match": true,
+      "stock": "0x96459014"
+    },
+    "qcom_sg_dmabuf_release": {
+      "candidate": "0x5e3d944f",
+      "match": true,
+      "stock": "0x5e3d944f"
+    },
+    "qcom_sg_lookup_vmperm": {
+      "candidate": "0xa42b4265",
+      "match": true,
+      "stock": "0xa42b4265"
+    },
+    "qcom_sg_map_dma_buf": {
+      "candidate": "0x2364a53a",
+      "match": true,
+      "stock": "0x2364a53a"
+    },
+    "qcom_sg_mmap": {
+      "candidate": "0x21d12b60",
+      "match": true,
+      "stock": "0x21d12b60"
+    },
+    "qcom_sg_release": {
+      "candidate": "0x88675bf2",
+      "match": true,
+      "stock": "0x88675bf2"
+    },
+    "qcom_sg_unmap_dma_buf": {
+      "candidate": "0x413b58bd",
+      "match": true,
+      "stock": "0x413b58bd"
+    },
+    "qcom_sg_vmap": {
+      "candidate": "0x4cc2f872",
+      "match": true,
+      "stock": "0x4cc2f872"
+    },
+    "qcom_sg_vunmap": {
+      "candidate": "0x746bbe82",
+      "match": true,
+      "stock": "0x746bbe82"
+    },
+    "qcom_store_dma_buf_fops": {
+      "candidate": "0xa932dbdb",
+      "match": true,
+      "stock": "0xa932dbdb"
+    },
+    "qti_smmu_proxy_register_callbacks": {
+      "candidate": "0x164dac8f",
+      "match": true,
+      "stock": "0x164dac8f"
+    }
+  },
+  "kernel_source_imports": 97,
+  "matching_export_count": 21,
+  "matching_raw_functions": 81,
+  "module_provider_states": {
+    "deferred-free-helper": "offline_source_match",
+    "mem_buf_dev": "offline_source_match",
+    "msm_dma_iommu_mapping": "offline_source_match",
+    "qcom-scm": "offline_source_match",
+    "secure_buffer": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 97,
+    "source_built_module_export": 17
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "deferred_free": {
+      "crc": "0xa7b76e07",
+      "owner": "deferred-free-helper"
+    },
+    "hyp_assign_table": {
+      "crc": "0xfe9d0369",
+      "owner": "secure_buffer"
+    },
+    "mem_buf_dma_buf_export": {
+      "crc": "0x93890ed8",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_alloc": {
+      "crc": "0xb7e4876a",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_alloc_staticvm": {
+      "crc": "0xdb10441a",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_can_cmo": {
+      "crc": "0x7c99359a",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_can_mmap": {
+      "crc": "0xd7252000",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_can_vmap": {
+      "crc": "0x7c99359a",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_free": {
+      "crc": "0x9176d1e3",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_pin": {
+      "crc": "0x9176d1e3",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_try_reclaim": {
+      "crc": "0x69762b6e",
+      "owner": "mem_buf_dev"
+    },
+    "mem_buf_vmperm_unpin": {
+      "crc": "0x9176d1e3",
+      "owner": "mem_buf_dev"
+    },
+    "msm_dma_buf_freed": {
+      "crc": "0xd003998e",
+      "owner": "msm_dma_iommu_mapping"
+    },
+    "msm_dma_map_sg_attrs": {
+      "crc": "0xd2c0f5ac",
+      "owner": "msm_dma_iommu_mapping"
+    },
+    "msm_dma_unmap_sg_attrs": {
+      "crc": "0x0890c237",
+      "owner": "msm_dma_iommu_mapping"
+    },
+    "msm_secure_get_vmid_perms": {
+      "crc": "0xdaeb0e4c",
+      "owner": "secure_buffer"
+    },
+    "qcom_scm_assign_mem": {
+      "crc": "0xad9b4ffa",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "deferred-free-helper",
+      "reference": "nx809j-deferred-free-helper-source-abi"
+    },
+    {
+      "module": "mem_buf_dev",
+      "reference": "nx809j-mem-buf-dev-source-abi"
+    },
+    {
+      "module": "msm_dma_iommu_mapping",
+      "reference": "nx809j-msm-dma-iommu-mapping-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "secure_buffer",
+      "reference": "nx809j-secure-buffer-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcom_is_dma_buf_file": "0xaa8d9d73",
+    "qcom_secure_system_heap_drain": "0xfdd3aebc",
+    "qcom_secure_system_heap_prefetch": "0xfdd3aebc",
+    "qcom_sg_attach": "0x03d6052f",
+    "qcom_sg_buf_ops": "0x6b24e9c4",
+    "qcom_sg_buffer_init": "0xfc932632",
+    "qcom_sg_detach": "0x7b758643",
+    "qcom_sg_dma_buf_begin_cpu_access": "0x860cd483",
+    "qcom_sg_dma_buf_begin_cpu_access_partial": "0x0aa980c1",
+    "qcom_sg_dma_buf_end_cpu_access": "0x860cd483",
+    "qcom_sg_dma_buf_end_cpu_access_partial": "0xc7f8743a",
+    "qcom_sg_dmabuf_release": "0xc66431b5",
+    "qcom_sg_lookup_vmperm": "0x9c04fbbf",
+    "qcom_sg_map_dma_buf": "0xaf4287a4",
+    "qcom_sg_mmap": "0xb3c290d0",
+    "qcom_sg_release": "0xcdb1c41f",
+    "qcom_sg_unmap_dma_buf": "0x0da2c234",
+    "qcom_sg_vmap": "0xcc06f3c6",
+    "qcom_sg_vunmap": "0xfac6eed3",
+    "qcom_store_dma_buf_fops": "0x2db3fb24",
+    "qti_smmu_proxy_register_callbacks": "0xdb6380e9"
+  },
+  "stock_sha256": "420bccc25402dbacdef89fbe39b6aac947f75c8b8dd1155ddb27f241531b9841",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "qcom_sg_buf_ops": {
+      "relocations": 13,
+      "sha256": "b393978842a0fa3d3e1470196f098f473f9678e72463cb65ec4ab5581856c2e4",
+      "size": 160,
+      "targets": [
+        "qcom_sg_attach+0",
+        "qcom_sg_detach+0",
+        "qcom_sg_dma_buf_begin_cpu_access+0",
+        "qcom_sg_dma_buf_begin_cpu_access_partial+0",
+        "qcom_sg_dma_buf_end_cpu_access+0",
+        "qcom_sg_dma_buf_end_cpu_access_partial+0",
+        "qcom_sg_dmabuf_release+0",
+        "qcom_sg_lookup_vmperm+0",
+        "qcom_sg_map_dma_buf+0",
+        "qcom_sg_mmap+0",
+        "qcom_sg_unmap_dma_buf+0",
+        "qcom_sg_vmap+0",
+        "qcom_sg_vunmap+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

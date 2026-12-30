@@ -1,0 +1,152 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "24eef150e50106eccf633657330142dd35b1154646250818cd66a94c4ce27d17",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 0,
+  "generated_exports": {
+    "servreg_get_domain_list_req_ei": "0x48c59b5c",
+    "servreg_get_domain_list_resp_ei": "0xa735d3d5",
+    "servreg_loc_pfr_req_ei": "0x77b5c22d",
+    "servreg_loc_pfr_resp_ei": "0xb19569cb",
+    "servreg_location_entry_ei": "0x8ee530ba",
+    "servreg_register_listener_req_ei": "0x77b5c22d",
+    "servreg_register_listener_resp_ei": "0x48c59b5c",
+    "servreg_restart_pd_req_ei": "0xb19569cb",
+    "servreg_restart_pd_resp_ei": "0xb19569cb",
+    "servreg_set_ack_req_ei": "0x77b5c22d",
+    "servreg_set_ack_resp_ei": "0xb19569cb",
+    "servreg_state_updated_ind_ei": "0x48c59b5c"
+  },
+  "kernel_source_imports": 1,
+  "matching_export_count": 12,
+  "matching_raw_functions": 0,
+  "module_provider_states": {
+    "qmi_helpers": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 1,
+    "source_built_module_export": 1
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "servreg_get_domain_list_req_ei": "0x48c59b5c",
+    "servreg_get_domain_list_resp_ei": "0xa735d3d5",
+    "servreg_loc_pfr_req_ei": "0x77b5c22d",
+    "servreg_loc_pfr_resp_ei": "0xb19569cb",
+    "servreg_location_entry_ei": "0x8ee530ba",
+    "servreg_register_listener_req_ei": "0x77b5c22d",
+    "servreg_register_listener_resp_ei": "0x48c59b5c",
+    "servreg_restart_pd_req_ei": "0xb19569cb",
+    "servreg_restart_pd_resp_ei": "0xb19569cb",
+    "servreg_set_ack_req_ei": "0x77b5c22d",
+    "servreg_set_ack_resp_ei": "0xb19569cb",
+    "servreg_state_updated_ind_ei": "0x48c59b5c"
+  },
+  "stock_sha256": "63ebbf9adc35cbb33166d71e93c21dd1fca251c052793996d773d67d53b9b2ee",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "servreg_get_domain_list_req_ei": {
+      "relocations": 0,
+      "sha256": "a4360358de2e8ed8ce15cdd1a9b375ed91ed18971d4fbe91fe8aa2b3ed41a3ee",
+      "size": 128,
+      "targets": []
+    },
+    "servreg_get_domain_list_resp_ei": {
+      "relocations": 2,
+      "sha256": "1ab67aaa8e05f440febfc2674d96ddade4ed501992e80a62eb89a3822bc84483",
+      "size": 288,
+      "targets": [
+        "qmi_response_type_v01_ei+0",
+        "servreg_location_entry_ei+0"
+      ]
+    },
+    "servreg_loc_pfr_req_ei": {
+      "relocations": 0,
+      "sha256": "010fef747175f1f9ac2be3bd5e36d9990f9ee3ff4aaf6e82654a81f7569aa536",
+      "size": 96,
+      "targets": []
+    },
+    "servreg_loc_pfr_resp_ei": {
+      "relocations": 1,
+      "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+      "size": 64,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "servreg_location_entry_ei": {
+      "relocations": 0,
+      "sha256": "5d80d46af40a3bb9375d06e39cd8df2c18494cf21c345898ef8d6d4fd38e0ae5",
+      "size": 160,
+      "targets": []
+    },
+    "servreg_register_listener_req_ei": {
+      "relocations": 0,
+      "sha256": "a21e7dffbb79742b44b18a988efb57effc2e272ae922ebd4439d5d0a49b0cb34",
+      "size": 96,
+      "targets": []
+    },
+    "servreg_register_listener_resp_ei": {
+      "relocations": 1,
+      "sha256": "5343e24f5ee8c89971ebd3b2c137e8989f1ad98e5cf8c28ab6654668ffdd95b6",
+      "size": 128,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "servreg_restart_pd_req_ei": {
+      "relocations": 0,
+      "sha256": "448841f9c828a1886a58b81f58274117056a312abc7548fc49cfedbdc3932c93",
+      "size": 64,
+      "targets": []
+    },
+    "servreg_restart_pd_resp_ei": {
+      "relocations": 1,
+      "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+      "size": 64,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "servreg_set_ack_req_ei": {
+      "relocations": 0,
+      "sha256": "922e7fafc2bd093b875f101f298c4958134cfb83f1c88e4094213a01c615c7d3",
+      "size": 96,
+      "targets": []
+    },
+    "servreg_set_ack_resp_ei": {
+      "relocations": 1,
+      "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+      "size": 64,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "servreg_state_updated_ind_ei": {
+      "relocations": 0,
+      "sha256": "bbbe68d0cc4fcbb8ec21be646e58e44b4836e700755f0ee22e62d1a788f0c03c",
+      "size": 128,
+      "targets": []
+    }
+  },
+  "versions_match": true
+}

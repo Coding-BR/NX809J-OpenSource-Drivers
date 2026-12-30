@@ -1,0 +1,110 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "8fe8e2e5266c18c83de097bb7e2780673f16e13a18d2b22c1376b5b4d7e53177",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 0,
+  "generated_exports": {
+    "dhms_mem_alloc_addr_info_type_v01_ei": "0x46395360",
+    "mem_alloc_generic_req_msg_data_v01_ei": "0xf6ebbee7",
+    "mem_alloc_generic_resp_msg_data_v01_ei": "0xd7873d1c",
+    "mem_free_generic_req_msg_data_v01_ei": "0xd7873d1c",
+    "mem_free_generic_resp_msg_data_v01_ei": "0x6256c8ff",
+    "mem_query_size_req_msg_data_v01_ei": "0xbb3791bd",
+    "mem_query_size_resp_msg_data_v01_ei": "0xbb3791bd"
+  },
+  "kernel_source_imports": 1,
+  "matching_export_count": 7,
+  "matching_raw_functions": 0,
+  "module_provider_states": {
+    "qmi_helpers": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 1,
+    "source_built_module_export": 1
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "dhms_mem_alloc_addr_info_type_v01_ei": "0x46395360",
+    "mem_alloc_generic_req_msg_data_v01_ei": "0xf6ebbee7",
+    "mem_alloc_generic_resp_msg_data_v01_ei": "0xd7873d1c",
+    "mem_free_generic_req_msg_data_v01_ei": "0xd7873d1c",
+    "mem_free_generic_resp_msg_data_v01_ei": "0x6256c8ff",
+    "mem_query_size_req_msg_data_v01_ei": "0xbb3791bd",
+    "mem_query_size_resp_msg_data_v01_ei": "0xbb3791bd"
+  },
+  "stock_sha256": "b4f23934310b693f389fdd16b0a152bee44eaf699e4acc42416ff2defc10f837",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "dhms_mem_alloc_addr_info_type_v01_ei": {
+      "relocations": 0,
+      "sha256": "b31c54579b30add474d96ebdcba1d032726ec5153b2f6f8ebeb7b0cac7765226",
+      "size": 96,
+      "targets": []
+    },
+    "mem_alloc_generic_req_msg_data_v01_ei": {
+      "relocations": 0,
+      "sha256": "c9d72e2f9e96661eeaea790d7db484cbc69d7cdc85651c82d983548c3789a72d",
+      "size": 288,
+      "targets": []
+    },
+    "mem_alloc_generic_resp_msg_data_v01_ei": {
+      "relocations": 2,
+      "sha256": "b44244112c7933b310922f2f86df8fda50d8daeab4437cb2acb6a4e207aaad08",
+      "size": 224,
+      "targets": [
+        "dhms_mem_alloc_addr_info_type_v01_ei+0",
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "mem_free_generic_req_msg_data_v01_ei": {
+      "relocations": 1,
+      "sha256": "2c49286b0ca6d0ecb78802dc650074b2d8271c28769bfec916e7a816cc5e1b25",
+      "size": 224,
+      "targets": [
+        "dhms_mem_alloc_addr_info_type_v01_ei+0"
+      ]
+    },
+    "mem_free_generic_resp_msg_data_v01_ei": {
+      "relocations": 1,
+      "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+      "size": 64,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "mem_query_size_req_msg_data_v01_ei": {
+      "relocations": 0,
+      "sha256": "b01058adf4666e3089dc5666b5150cf1fde5c375fbf1d96b2c4a608c09bc1186",
+      "size": 128,
+      "targets": []
+    },
+    "mem_query_size_resp_msg_data_v01_ei": {
+      "relocations": 1,
+      "sha256": "cf00ebf9366d26e4cab644e34b1b9aa8743a24d46100360221f8a638699508cc",
+      "size": 128,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

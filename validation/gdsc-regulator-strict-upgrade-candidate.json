@@ -1,0 +1,65 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "2f93b053477fd03dd20603c13f565a2654057c361a3415206290e5341fafdf5d",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 20,
+  "generated_exports": {
+    "gdsc_debug_print_regs": "0x2ec6d88c"
+  },
+  "kcfi": {
+    "gdsc_debug_print_regs": {
+      "candidate": "0xa5668291",
+      "match": true,
+      "stock": "0xa5668291"
+    }
+  },
+  "kernel_source_imports": 67,
+  "matching_export_count": 1,
+  "matching_raw_functions": 20,
+  "module_provider_states": {
+    "debug-regulator": "offline_source_match",
+    "proxy-consumer": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 67,
+    "source_built_module_export": 3
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "owner": "debug-regulator"
+    },
+    "devm_regulator_proxy_consumer_register": {
+      "crc": "0x01820f36",
+      "owner": "proxy-consumer"
+    },
+    "regulator_proxy_consumer_sync_state": {
+      "crc": "0x60a81c31",
+      "owner": "proxy-consumer"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gdsc_debug_print_regs": "0x2ec6d88c"
+  },
+  "stock_sha256": "d25355b11632902e22cb0583ad754e29363b48db8a8377ade09249a6b6da24de",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

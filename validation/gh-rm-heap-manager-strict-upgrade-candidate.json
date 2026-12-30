@@ -1,0 +1,106 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "53ea6177e5e34fa096a541475f4ea1e9bcb31147dc9b5b1dac07dfff88d2b94e",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 8,
+  "generated_exports": {
+    "gh_rm_heap_get_hyp_heap_free": "0xfb4111fa",
+    "gh_rm_heap_get_total_heap_added": "0xfb4111fa",
+    "gh_rm_heap_memlend_prealloc": "0x4967e70b",
+    "gh_rm_heap_shrink": "0xd272d446"
+  },
+  "kcfi": {
+    "gh_rm_heap_get_hyp_heap_free": {
+      "candidate": "0xc006287d",
+      "match": true,
+      "stock": "0xc006287d"
+    },
+    "gh_rm_heap_get_total_heap_added": {
+      "candidate": "0xc006287d",
+      "match": true,
+      "stock": "0xc006287d"
+    },
+    "gh_rm_heap_memlend_prealloc": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "gh_rm_heap_shrink": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    }
+  },
+  "kernel_source_imports": 11,
+  "matching_export_count": 4,
+  "matching_raw_functions": 8,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match",
+    "mem-prot": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 11,
+    "source_built_module_export": 8
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_rm_add_heap_memory": {
+      "crc": "0x83aa1bd5",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_heap_query": {
+      "crc": "0x172e1a0b",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_remove_heap_memory": {
+      "crc": "0x83aa1bd5",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_vm_get_hyp_res": {
+      "crc": "0xb0b72cf1",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_lend": {
+      "crc": "0xa94c6b48",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_mem_reclaim": {
+      "crc": "0xf745ea32",
+      "owner": "gh_rm_drv"
+    },
+    "mem_prot_pool_alloc": {
+      "crc": "0x9975bbef",
+      "owner": "mem-prot"
+    },
+    "mem_prot_pool_free": {
+      "crc": "0xb5ddfb2e",
+      "owner": "mem-prot"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "mem-prot",
+      "reference": "nx809j-mem-prot-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_rm_heap_get_hyp_heap_free": "0xfb4111fa",
+    "gh_rm_heap_get_total_heap_added": "0xfb4111fa",
+    "gh_rm_heap_memlend_prealloc": "0x4967e70b",
+    "gh_rm_heap_shrink": "0xd272d446"
+  },
+  "stock_sha256": "c23e890439dbc8349565f95e5e88d88158d9fab11612a007469189d1bc7d9289",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

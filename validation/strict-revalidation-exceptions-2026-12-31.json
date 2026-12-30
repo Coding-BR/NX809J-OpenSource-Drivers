@@ -1,0 +1,46 @@
+{
+  "exceptions": [
+    {
+      "candidate_sha256": "896831fbf37ed3b2b8c8e3ba26947daa337bace24a536b8d4ef2b1bd0f2553ba",
+      "device_test": false,
+      "different_content": [
+        ".text",
+        ".codetag.alloc_tags",
+        ".rodata",
+        ".init.eh_frame"
+      ],
+      "different_sections": [
+        ".rela.text"
+      ],
+      "functions": 9,
+      "matching_functions": 8,
+      "module": "coresight-dummy",
+      "normalized_runtime_match": false,
+      "reference": "references/nx809j-coresight-dummy-source-abi",
+      "state": "strict_revalidation_failed",
+      "stock_sha256": "fa1180942b07c60ab039d50ed0d74cd77a26816294d16e30734593d2d5e0db12"
+    },
+    {
+      "candidate_sha256": "8a1880d2f08c0855f2c82739dd099ee75e7eb16c196c69eb42354ab9378b3293",
+      "device_test": false,
+      "different_content": [
+        ".text",
+        ".init.eh_frame",
+        ".altinstructions"
+      ],
+      "different_sections": [
+        ".rela.text",
+        ".rela.init.eh_frame",
+        ".rela.altinstructions"
+      ],
+      "functions": 33,
+      "matching_functions": 15,
+      "module": "bam_dma",
+      "normalized_runtime_match": false,
+      "reference": "references/nx809j-bam-dma-source-abi",
+      "state": "strict_revalidation_failed",
+      "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2"
+    }
+  ],
+  "scope": "Offline revalidation with source-generated CRCs. Existing historical reports remain separately indexed. Neither candidate is promoted by this review."
+}

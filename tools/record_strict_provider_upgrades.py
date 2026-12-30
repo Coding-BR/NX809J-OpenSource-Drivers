@@ -44,6 +44,8 @@ def main():
                 or not all(report.get(k) for k in ("versions_match", "exports_match",
                                                     "normalized_runtime_match", "dependencies_match"))):
             raise SystemExit("Not a strict source match: " + name)
+        if not all((folder / artifact).is_file() for artifact in ("functions.json", "runtime.json")):
+            raise SystemExit("Missing comparison evidence: " + name)
         key = name.replace("_", "-")
         target = directory / key
         target.mkdir(exist_ok=True)

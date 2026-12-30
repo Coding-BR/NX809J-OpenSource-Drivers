@@ -1,0 +1,54 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "eab1a4a2d9a46195831f6249f0156a3165eb1fe0f7d136cfffe60590af9deddb",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 9,
+  "generated_exports": {},
+  "kernel_source_imports": 26,
+  "matching_export_count": 0,
+  "matching_raw_functions": 9,
+  "module_provider_states": {
+    "debug-regulator": "offline_source_match",
+    "proxy-consumer": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 26,
+    "source_built_module_export": 3
+  },
+  "scope": "Pinned source and source-generated kernel CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "owner": "debug-regulator"
+    },
+    "devm_regulator_proxy_consumer_register": {
+      "crc": "0x01820f36",
+      "owner": "proxy-consumer"
+    },
+    "regulator_proxy_consumer_sync_state": {
+      "crc": "0x60a81c31",
+      "owner": "proxy-consumer"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "78e5c77c7ac03d0b9894134f51ff29bd2903b25ca271335b001bccc1d281654b",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

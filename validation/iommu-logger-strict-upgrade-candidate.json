@@ -1,0 +1,42 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4c318d03bd1aa41e2ef72e81fbdc632b43f3d624dbb88472d79ef106954950c7",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 2,
+  "generated_exports": {
+    "iommu_logger_register": "0x88857485",
+    "iommu_logger_unregister": "0xa5b37ce6"
+  },
+  "kcfi": {
+    "iommu_logger_register": {
+      "candidate": "0x541df70e",
+      "match": true,
+      "stock": "0x541df70e"
+    },
+    "iommu_logger_unregister": {
+      "candidate": "0x72fea20f",
+      "match": true,
+      "stock": "0x72fea20f"
+    }
+  },
+  "kernel_source_imports": 13,
+  "matching_export_count": 2,
+  "matching_raw_functions": 2,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 13
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "iommu_logger_register": "0x88857485",
+    "iommu_logger_unregister": "0xa5b37ce6"
+  },
+  "stock_sha256": "6ff6f817aa461e73b6886e2829bffa8c3540967897623ae5a2b40fa80ee234c8",
+  "versions_match": true
+}

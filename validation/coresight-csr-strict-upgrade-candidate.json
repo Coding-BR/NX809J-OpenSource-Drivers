@@ -1,0 +1,142 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "3e1eb0cbdc14ff1290eacf0643c6813b304304b044d35269ac8d6212af2cfa25",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 38,
+  "generated_exports": {
+    "coresight_csr_get": "0x691b8a93",
+    "coresight_csr_hwctrl_set": "0x606c5144",
+    "coresight_csr_set_byte_cntr": "0xfe1f5719",
+    "coresight_csr_set_etr_atid": "0xdbea7ff0",
+    "msm_qdss_csr_disable_bam_to_usb": "0x9cb72b21",
+    "msm_qdss_csr_disable_eth": "0x9cb72b21",
+    "msm_qdss_csr_disable_flush": "0x9cb72b21",
+    "msm_qdss_csr_enable_bam_to_usb": "0x9cb72b21",
+    "msm_qdss_csr_enable_eth": "0x9cb72b21",
+    "msm_qdss_csr_enable_flush": "0x9cb72b21",
+    "of_get_coresight_csr_name": "0x99f56839"
+  },
+  "kcfi": {
+    "coresight_csr_get": {
+      "candidate": "0x9a4ea313",
+      "match": true,
+      "stock": "0x9a4ea313"
+    },
+    "coresight_csr_hwctrl_set": {
+      "candidate": "0xdaeaaa1b",
+      "match": true,
+      "stock": "0xdaeaaa1b"
+    },
+    "coresight_csr_set_byte_cntr": {
+      "candidate": "0x321c7139",
+      "match": true,
+      "stock": "0x321c7139"
+    },
+    "coresight_csr_set_etr_atid": {
+      "candidate": "0xfc8b324b",
+      "match": true,
+      "stock": "0xfc8b324b"
+    },
+    "msm_qdss_csr_disable_bam_to_usb": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "msm_qdss_csr_disable_eth": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "msm_qdss_csr_disable_flush": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "msm_qdss_csr_enable_bam_to_usb": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "msm_qdss_csr_enable_eth": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "msm_qdss_csr_enable_flush": {
+      "candidate": "0xb8a31e6a",
+      "match": true,
+      "stock": "0xb8a31e6a"
+    },
+    "of_get_coresight_csr_name": {
+      "candidate": "0x59e7e4b4",
+      "match": true,
+      "stock": "0x59e7e4b4"
+    }
+  },
+  "kernel_source_imports": 31,
+  "matching_export_count": 11,
+  "matching_raw_functions": 38,
+  "module_provider_states": {
+    "coresight": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 31,
+    "source_built_module_export": 6
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_get_path": {
+      "crc": "0x9d6da4a6",
+      "owner": "coresight"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_get_sink": {
+      "crc": "0xbd1299bc",
+      "owner": "coresight"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "coresight_csr_get": "0x691b8a93",
+    "coresight_csr_hwctrl_set": "0x606c5144",
+    "coresight_csr_set_byte_cntr": "0xfe1f5719",
+    "coresight_csr_set_etr_atid": "0xdbea7ff0",
+    "msm_qdss_csr_disable_bam_to_usb": "0x9cb72b21",
+    "msm_qdss_csr_disable_eth": "0x9cb72b21",
+    "msm_qdss_csr_disable_flush": "0x9cb72b21",
+    "msm_qdss_csr_enable_bam_to_usb": "0x9cb72b21",
+    "msm_qdss_csr_enable_eth": "0x9cb72b21",
+    "msm_qdss_csr_enable_flush": "0x9cb72b21",
+    "of_get_coresight_csr_name": "0x99f56839"
+  },
+  "stock_sha256": "5af83b113c11dc8ea50ad52a4138d9c5dc1bbc1fadb4c6eadaa90a90415d0f3d",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

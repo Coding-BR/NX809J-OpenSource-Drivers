@@ -1,0 +1,127 @@
+[
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "_dev_warn": "0x6b10178d",
+      "dev_err_probe": "0xde026a97"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346",
+      "platform_get_irq": "0xa39e1523"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap.o",
+    "kernel_path": "drivers/base/regmap/regmap.c",
+    "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+    "symbols": {
+      "dev_get_regmap": "0x38acd0f5",
+      "regmap_read": "0x23aa8f00",
+      "regmap_write": "0x8b1835dc"
+    }
+  },
+  {
+    "build_target": "drivers/iio/inkern.o",
+    "kernel_path": "drivers/iio/inkern.c",
+    "sha256": "0309e8f66baa16b4013443f845bfc5488673d0e9ada097e884c507bde864f8ca",
+    "symbols": {
+      "devm_iio_channel_get": "0x461a83e7",
+      "iio_read_channel_processed": "0xaaca5c24"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_read_variable_u32_array": "0x5de0294f"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_core.o",
+    "kernel_path": "drivers/thermal/thermal_core.c",
+    "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+    "symbols": {
+      "thermal_zone_device_priv": "0x414a80a5",
+      "thermal_zone_device_update": "0xdefb5df8",
+      "thermal_zone_get_crit_temp": "0xeab1ebbe"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_of.o",
+    "kernel_path": "drivers/thermal/thermal_of.c",
+    "sha256": "595a1f64a744237f78380cfc7e63226bb1890ef03de7202842aa4490c87879cf",
+    "symbols": {
+      "devm_thermal_of_zone_register": "0x0a45cfe3"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_trip.o",
+    "kernel_path": "drivers/thermal/thermal_trip.c",
+    "sha256": "42164dab881ebc9914745f9841ead9fc5dc3d658b554474d5cc7101f0d4bf1eb",
+    "symbols": {
+      "thermal_zone_for_each_trip": "0x897492d0"
+    }
+  },
+  {
+    "build_target": "kernel/irq/devres.o",
+    "kernel_path": "kernel/irq/devres.c",
+    "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "symbols": {
+      "devm_free_irq": "0xa792bbd4",
+      "devm_request_threaded_irq": "0x4683501f"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "__mutex_init": "0x81d49dc6",
+      "mutex_is_locked": "0xdfba3032",
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/power/suspend.o",
+    "kernel_path": "kernel/power/suspend.c",
+    "sha256": "f52421529ad1d23a0e534016c002797382c6afdf55e00d39cc116442c3111ac1",
+    "symbols": {
+      "pm_suspend_target_state": "0xba9dde65"
+    }
+  }
+]

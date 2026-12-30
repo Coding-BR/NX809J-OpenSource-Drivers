@@ -1,0 +1,60 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_PDR_HELPERS=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "pdr_add_lookup",
+    "pdr_handle_alloc",
+    "pdr_handle_release",
+    "pdr_restart_pd"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_device_shutdown_in_progress": "rproc_qcom_common",
+    "qmi_add_lookup": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_send_request": "qmi_helpers",
+    "qmi_txn_cancel": "qmi_helpers",
+    "qmi_txn_init": "qmi_helpers",
+    "qmi_txn_wait": "qmi_helpers",
+    "servreg_get_domain_list_req_ei": "qcom_pdr_msg",
+    "servreg_get_domain_list_resp_ei": "qcom_pdr_msg",
+    "servreg_register_listener_req_ei": "qcom_pdr_msg",
+    "servreg_register_listener_resp_ei": "qcom_pdr_msg",
+    "servreg_restart_pd_req_ei": "qcom_pdr_msg",
+    "servreg_restart_pd_resp_ei": "qcom_pdr_msg",
+    "servreg_set_ack_req_ei": "qcom_pdr_msg",
+    "servreg_set_ack_resp_ei": "qcom_pdr_msg",
+    "servreg_state_updated_ind_ei": "qcom_pdr_msg"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_pdr_msg",
+      "reference": "nx809j-qcom-pdr-msg-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-abi"
+    }
+  ],
+  "stock_sha256": "5f99634ce7e61613a87de622ead65ccc10bbcf705b0314b02e61a77015828af7",
+  "verify_dependencies": true
+}

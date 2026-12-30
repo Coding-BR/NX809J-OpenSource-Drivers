@@ -1,0 +1,73 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e78ae356c6fd92fab7869aeea2b2049664e0ada7022151d2875117357e6e871a",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 6,
+  "generated_exports": {
+    "setup_ddrllcc_fp_device": "0xad4440f4"
+  },
+  "kcfi": {
+    "setup_ddrllcc_fp_device": {
+      "candidate": "0x403a844b",
+      "match": true,
+      "stock": "0x403a844b"
+    }
+  },
+  "kernel_source_imports": 9,
+  "matching_export_count": 1,
+  "matching_raw_functions": 6,
+  "module_provider_states": {
+    "cmd-db": "offline_source_match",
+    "qcom_rpmh": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 9,
+    "source_built_module_export": 5
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "cmd_db_read_addr": {
+      "crc": "0x4d64b501",
+      "owner": "cmd-db"
+    },
+    "cmd_db_read_aux_data": {
+      "crc": "0x820cc539",
+      "owner": "cmd-db"
+    },
+    "rpmh_init_fast_path": {
+      "crc": "0x8d39c67f",
+      "owner": "qcom_rpmh"
+    },
+    "rpmh_update_fast_path": {
+      "crc": "0x733d0e2c",
+      "owner": "qcom_rpmh"
+    },
+    "rpmh_write_async": {
+      "crc": "0x226c0915",
+      "owner": "qcom_rpmh"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "setup_ddrllcc_fp_device": "0xad4440f4"
+  },
+  "stock_sha256": "6573f9e7a75e175ac6ff416cf0f399004926ec1c78e970fe43530f45a749eb0e",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,75 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c9e40a77bd3a7d692f09333b1788c9be908dcd984dcb85b094898e8dc08cb7c7",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 50,
+  "generated_exports": {},
+  "kernel_source_imports": 34,
+  "matching_export_count": 0,
+  "matching_raw_functions": 50,
+  "module_provider_states": {
+    "coresight": "offline_source_match",
+    "coresight-csr": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 34,
+    "source_built_module_export": 7
+  },
+  "scope": "Pinned CoreSight candidate. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_csr_set_etr_atid": {
+      "crc": "0xdbea7ff0",
+      "owner": "coresight-csr"
+    },
+    "coresight_disable_sysfs": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    },
+    "qcom_scm_get_sec_dump_state": {
+      "crc": "0x95407245",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "bf19b07d6aa8f6dddc3878806894d89e6b320ef1712cdc3798b6517f280a36fd",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

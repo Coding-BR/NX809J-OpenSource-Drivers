@@ -1,0 +1,76 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "10e95bd9c0765de392c1eca4cd0aeb4cd76ef6ff94366b6bf73d5d0fa458cbd8",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 20,
+  "generated_exports": {
+    "gh_poll_vcpu_run": "0xcfe49a00"
+  },
+  "kcfi": {
+    "gh_poll_vcpu_run": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    }
+  },
+  "kernel_source_imports": 56,
+  "matching_export_count": 1,
+  "matching_raw_functions": 20,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 56,
+    "source_built_module_export": 7
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_rm_all_res_populated_cb": {
+      "crc": "0x506c213a",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_get_vm_name": {
+      "crc": "0xdabeed4a",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_reset_vcpu_affinity_cb": {
+      "crc": "0xcf13ea7e",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_set_vcpu_affinity_cb": {
+      "crc": "0x6d0d5e94",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_set_wdog_manage_cb": {
+      "crc": "0x62d1170a",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_get_vmid": {
+      "crc": "0x7d5243e3",
+      "owner": "gh_rm_drv"
+    },
+    "ghd_rm_vm_stop": {
+      "crc": "0x9e040108",
+      "owner": "gh_rm_drv"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_poll_vcpu_run": "0xcfe49a00"
+  },
+  "stock_sha256": "4c9ce68237f902cd2d55d65fcae88de1abf4300cd8b685b983f670b95e51bcea",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

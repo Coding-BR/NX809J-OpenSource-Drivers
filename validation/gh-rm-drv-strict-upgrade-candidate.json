@@ -1,0 +1,544 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "60e14a7643b88e1d9e458dcf05b24be21d886edb0fffb3c98e83da0f51e69cb6",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 129,
+  "generated_exports": {
+    "gh_get_image_name": "0xbf82fc2f",
+    "gh_get_vm_name": "0xbf82fc2f",
+    "gh_rm_add_heap_memory": "0x83aa1bd5",
+    "gh_rm_all_res_populated_cb": "0x506c213a",
+    "gh_rm_console_close": "0xcfe49a00",
+    "gh_rm_console_flush": "0xcfe49a00",
+    "gh_rm_console_open": "0xcfe49a00",
+    "gh_rm_console_write": "0xfc9f0191",
+    "gh_rm_get_this_vmid": "0xb0d16a30",
+    "gh_rm_get_vm_id_info": "0xcfe49a00",
+    "gh_rm_get_vm_name": "0xdabeed4a",
+    "gh_rm_get_vminfo": "0xe79e3923",
+    "gh_rm_heap_query": "0x172e1a0b",
+    "gh_rm_ipa_reserve": "0xbe44244b",
+    "gh_rm_irq_to_virq": "0x9b16af5a",
+    "gh_rm_mem_accept": "0x41e9da1b",
+    "gh_rm_mem_append": "0xe592ffaa",
+    "gh_rm_mem_donate": "0xa94c6b48",
+    "gh_rm_mem_notify": "0xdae934fc",
+    "gh_rm_mem_qcom_lookup_sgl": "0x90cab269",
+    "gh_rm_mem_release": "0xf745ea32",
+    "gh_rm_minidump_deregister_slot": "0x21895cb2",
+    "gh_rm_minidump_get_info": "0x7851be11",
+    "gh_rm_minidump_get_slot_from_name": "0xbad07e2c",
+    "gh_rm_minidump_register_range": "0x5e981db4",
+    "gh_rm_needs_hyp_assign": "0x3c26e86d",
+    "gh_rm_needs_scm_assign": "0xc4089fb5",
+    "gh_rm_populate_hyp_res": "0xabb6832d",
+    "gh_rm_register_notifier": "0x0a227d4d",
+    "gh_rm_remove_heap_memory": "0x83aa1bd5",
+    "gh_rm_reset_vcpu_affinity_cb": "0xcf13ea7e",
+    "gh_rm_reset_vpm_grp_cb": "0x81346e73",
+    "gh_rm_set_vcpu_affinity_cb": "0x6d0d5e94",
+    "gh_rm_set_virtio_mmio_cb": "0x22d22696",
+    "gh_rm_set_vpm_grp_cb": "0xbd21ea0f",
+    "gh_rm_set_wdog_manage_cb": "0x62d1170a",
+    "gh_rm_unpopulate_hyp_res": "0xabb6832d",
+    "gh_rm_unregister_notifier": "0x0a227d4d",
+    "gh_rm_unset_virtio_mmio_cb": "0xd272d446",
+    "gh_rm_virq_to_irq": "0x27b81479",
+    "gh_rm_vm_alloc_vmid": "0x201e2747",
+    "gh_rm_vm_auth_image": "0xcce8e6f7",
+    "gh_rm_vm_config_image": "0xb71e269d",
+    "gh_rm_vm_dealloc_vmid": "0xcfe49a00",
+    "gh_rm_vm_get_hyp_res": "0xb0b72cf1",
+    "gh_rm_vm_get_status": "0xede6dc76",
+    "gh_rm_vm_irq_accept": "0xa0985590",
+    "gh_rm_vm_irq_accept_notify": "0x1725233f",
+    "gh_rm_vm_irq_lend": "0x461c823d",
+    "gh_rm_vm_irq_lend_notify": "0x1725233f",
+    "gh_rm_vm_irq_reclaim": "0x9a197aae",
+    "gh_rm_vm_irq_release": "0x9a197aae",
+    "gh_rm_vm_irq_release_notify": "0x1725233f",
+    "gh_rm_vm_set_app_status": "0x822a1cce",
+    "gh_rm_vm_set_debug": "0xcfe49a00",
+    "gh_rm_vm_set_os_status": "0xacd38bfe",
+    "gh_rm_vm_set_status": "0xd3ea49d1",
+    "gh_rm_vm_set_time_base": "0xcfe49a00",
+    "gh_rm_vm_set_vm_status": "0x6f479531",
+    "ghd_rm_get_vmid": "0x7d5243e3",
+    "ghd_rm_mem_lend": "0xa94c6b48",
+    "ghd_rm_mem_reclaim": "0xf745ea32",
+    "ghd_rm_mem_share": "0xa94c6b48",
+    "ghd_rm_vm_init": "0xcfe49a00",
+    "ghd_rm_vm_reset": "0xcfe49a00",
+    "ghd_rm_vm_start": "0x704c9787",
+    "ghd_rm_vm_stop": "0x9e040108"
+  },
+  "kcfi": {
+    "gh_get_image_name": {
+      "candidate": "0x52800bef",
+      "match": true,
+      "stock": "0x52800bef"
+    },
+    "gh_get_vm_name": {
+      "candidate": "0x52800bef",
+      "match": true,
+      "stock": "0x52800bef"
+    },
+    "gh_rm_add_heap_memory": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "gh_rm_all_res_populated_cb": {
+      "candidate": "0x5116f852",
+      "match": true,
+      "stock": "0x5116f852"
+    },
+    "gh_rm_console_close": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_console_flush": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_console_open": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_console_write": {
+      "candidate": "0x4a30a92e",
+      "match": true,
+      "stock": "0x4a30a92e"
+    },
+    "gh_rm_get_this_vmid": {
+      "candidate": "0x077381dd",
+      "match": true,
+      "stock": "0x077381dd"
+    },
+    "gh_rm_get_vm_id_info": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_get_vm_name": {
+      "candidate": "0xc0099fa7",
+      "match": true,
+      "stock": "0xc0099fa7"
+    },
+    "gh_rm_get_vminfo": {
+      "candidate": "0x384360ea",
+      "match": true,
+      "stock": "0x384360ea"
+    },
+    "gh_rm_heap_query": {
+      "candidate": "0x2e9949d9",
+      "match": true,
+      "stock": "0x2e9949d9"
+    },
+    "gh_rm_ipa_reserve": {
+      "candidate": "0x1f805bf3",
+      "match": true,
+      "stock": "0x1f805bf3"
+    },
+    "gh_rm_irq_to_virq": {
+      "candidate": "0x63b98917",
+      "match": true,
+      "stock": "0x63b98917"
+    },
+    "gh_rm_mem_accept": {
+      "candidate": "0x61270db7",
+      "match": true,
+      "stock": "0x61270db7"
+    },
+    "gh_rm_mem_append": {
+      "candidate": "0xfd050955",
+      "match": true,
+      "stock": "0xfd050955"
+    },
+    "gh_rm_mem_donate": {
+      "candidate": "0xa6e2a5a6",
+      "match": true,
+      "stock": "0xa6e2a5a6"
+    },
+    "gh_rm_mem_notify": {
+      "candidate": "0x07e6fab7",
+      "match": true,
+      "stock": "0x07e6fab7"
+    },
+    "gh_rm_mem_qcom_lookup_sgl": {
+      "candidate": "0x358040f7",
+      "match": true,
+      "stock": "0x358040f7"
+    },
+    "gh_rm_mem_release": {
+      "candidate": "0xefa4f50c",
+      "match": true,
+      "stock": "0xefa4f50c"
+    },
+    "gh_rm_minidump_deregister_slot": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_minidump_get_info": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "gh_rm_minidump_get_slot_from_name": {
+      "candidate": "0x4a30a92e",
+      "match": true,
+      "stock": "0x4a30a92e"
+    },
+    "gh_rm_minidump_register_range": {
+      "candidate": "0xc73e4110",
+      "match": true,
+      "stock": "0xc73e4110"
+    },
+    "gh_rm_needs_hyp_assign": {
+      "candidate": "0x6c152982",
+      "match": true,
+      "stock": "0x6c152982"
+    },
+    "gh_rm_needs_scm_assign": {
+      "candidate": "0x72c1ab35",
+      "match": true,
+      "stock": "0x72c1ab35"
+    },
+    "gh_rm_populate_hyp_res": {
+      "candidate": "0x522d313a",
+      "match": true,
+      "stock": "0x522d313a"
+    },
+    "gh_rm_register_notifier": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    },
+    "gh_rm_remove_heap_memory": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "gh_rm_reset_vcpu_affinity_cb": {
+      "candidate": "0x0dcb9f90",
+      "match": true,
+      "stock": "0x0dcb9f90"
+    },
+    "gh_rm_reset_vpm_grp_cb": {
+      "candidate": "0x4d24f963",
+      "match": true,
+      "stock": "0x4d24f963"
+    },
+    "gh_rm_set_vcpu_affinity_cb": {
+      "candidate": "0x1534a93f",
+      "match": true,
+      "stock": "0x1534a93f"
+    },
+    "gh_rm_set_virtio_mmio_cb": {
+      "candidate": "0x36c4adb7",
+      "match": true,
+      "stock": "0x36c4adb7"
+    },
+    "gh_rm_set_vpm_grp_cb": {
+      "candidate": "0x49b349e8",
+      "match": true,
+      "stock": "0x49b349e8"
+    },
+    "gh_rm_set_wdog_manage_cb": {
+      "candidate": "0xfe81ba9f",
+      "match": true,
+      "stock": "0xfe81ba9f"
+    },
+    "gh_rm_unpopulate_hyp_res": {
+      "candidate": "0x522d313a",
+      "match": true,
+      "stock": "0x522d313a"
+    },
+    "gh_rm_unregister_notifier": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    },
+    "gh_rm_unset_virtio_mmio_cb": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "gh_rm_virq_to_irq": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "gh_rm_vm_alloc_vmid": {
+      "candidate": "0x7974c9f6",
+      "match": true,
+      "stock": "0x7974c9f6"
+    },
+    "gh_rm_vm_auth_image": {
+      "candidate": "0x176197af",
+      "match": true,
+      "stock": "0x176197af"
+    },
+    "gh_rm_vm_config_image": {
+      "candidate": "0xc8451c84",
+      "match": true,
+      "stock": "0xc8451c84"
+    },
+    "gh_rm_vm_dealloc_vmid": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_vm_get_hyp_res": {
+      "candidate": "0x9bd41ed4",
+      "match": true,
+      "stock": "0x9bd41ed4"
+    },
+    "gh_rm_vm_get_status": {
+      "candidate": "0x0bcdb052",
+      "match": true,
+      "stock": "0x0bcdb052"
+    },
+    "gh_rm_vm_irq_accept": {
+      "candidate": "0xe9aa658f",
+      "match": true,
+      "stock": "0xe9aa658f"
+    },
+    "gh_rm_vm_irq_accept_notify": {
+      "candidate": "0x882e54b9",
+      "match": true,
+      "stock": "0x882e54b9"
+    },
+    "gh_rm_vm_irq_lend": {
+      "candidate": "0xb181138f",
+      "match": true,
+      "stock": "0xb181138f"
+    },
+    "gh_rm_vm_irq_lend_notify": {
+      "candidate": "0x882e54b9",
+      "match": true,
+      "stock": "0x882e54b9"
+    },
+    "gh_rm_vm_irq_reclaim": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "gh_rm_vm_irq_release": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "gh_rm_vm_irq_release_notify": {
+      "candidate": "0x882e54b9",
+      "match": true,
+      "stock": "0x882e54b9"
+    },
+    "gh_rm_vm_set_app_status": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_vm_set_debug": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_vm_set_os_status": {
+      "candidate": "0x81e1eabd",
+      "match": true,
+      "stock": "0x81e1eabd"
+    },
+    "gh_rm_vm_set_status": {
+      "candidate": "0x4610c63f",
+      "match": true,
+      "stock": "0x4610c63f"
+    },
+    "gh_rm_vm_set_time_base": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "gh_rm_vm_set_vm_status": {
+      "candidate": "0x81e1eabd",
+      "match": true,
+      "stock": "0x81e1eabd"
+    },
+    "ghd_rm_get_vmid": {
+      "candidate": "0xc4ee7123",
+      "match": true,
+      "stock": "0xc4ee7123"
+    },
+    "ghd_rm_mem_lend": {
+      "candidate": "0xa6e2a5a6",
+      "match": true,
+      "stock": "0xa6e2a5a6"
+    },
+    "ghd_rm_mem_reclaim": {
+      "candidate": "0xefa4f50c",
+      "match": true,
+      "stock": "0xefa4f50c"
+    },
+    "ghd_rm_mem_share": {
+      "candidate": "0xa6e2a5a6",
+      "match": true,
+      "stock": "0xa6e2a5a6"
+    },
+    "ghd_rm_vm_init": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "ghd_rm_vm_reset": {
+      "candidate": "0x0a32b804",
+      "match": true,
+      "stock": "0x0a32b804"
+    },
+    "ghd_rm_vm_start": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "ghd_rm_vm_stop": {
+      "candidate": "0x00ba16c4",
+      "match": true,
+      "stock": "0x00ba16c4"
+    }
+  },
+  "kernel_source_imports": 79,
+  "matching_export_count": 67,
+  "matching_raw_functions": 129,
+  "module_provider_states": {
+    "gh_arm_drv": "offline_source_match",
+    "gh_dbl": "offline_source_match",
+    "gh_msgq": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 79,
+    "source_built_module_export": 6
+  },
+  "scope": "Pinned boot candidate promoted to strict source ABI comparison. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "gh_dbl_populate_cap_info": {
+      "crc": "0x99ad90d5",
+      "owner": "gh_dbl"
+    },
+    "gh_dbl_reset_cap_info": {
+      "crc": "0xd7f10d78",
+      "owner": "gh_dbl"
+    },
+    "gh_get_irq": {
+      "crc": "0x27b867d0",
+      "owner": "gh_arm_drv"
+    },
+    "gh_msgq_populate_cap_info": {
+      "crc": "0x0f80f83d",
+      "owner": "gh_msgq"
+    },
+    "gh_msgq_reset_cap_info": {
+      "crc": "0xc8a50f85",
+      "owner": "gh_msgq"
+    },
+    "gh_put_irq": {
+      "crc": "0xe3d9d6a4",
+      "owner": "gh_arm_drv"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_arm_drv",
+      "reference": "nx809j-gh-arm-drv-source-abi"
+    },
+    {
+      "module": "gh_dbl",
+      "reference": "nx809j-gh-dbl-source-abi"
+    },
+    {
+      "module": "gh_msgq",
+      "reference": "nx809j-gh-msgq-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "gh_get_image_name": "0xbf82fc2f",
+    "gh_get_vm_name": "0xbf82fc2f",
+    "gh_rm_add_heap_memory": "0x83aa1bd5",
+    "gh_rm_all_res_populated_cb": "0x506c213a",
+    "gh_rm_console_close": "0xcfe49a00",
+    "gh_rm_console_flush": "0xcfe49a00",
+    "gh_rm_console_open": "0xcfe49a00",
+    "gh_rm_console_write": "0xfc9f0191",
+    "gh_rm_get_this_vmid": "0xb0d16a30",
+    "gh_rm_get_vm_id_info": "0xcfe49a00",
+    "gh_rm_get_vm_name": "0xdabeed4a",
+    "gh_rm_get_vminfo": "0xe79e3923",
+    "gh_rm_heap_query": "0x172e1a0b",
+    "gh_rm_ipa_reserve": "0xbe44244b",
+    "gh_rm_irq_to_virq": "0x9b16af5a",
+    "gh_rm_mem_accept": "0x41e9da1b",
+    "gh_rm_mem_append": "0xe592ffaa",
+    "gh_rm_mem_donate": "0xa94c6b48",
+    "gh_rm_mem_notify": "0xdae934fc",
+    "gh_rm_mem_qcom_lookup_sgl": "0x90cab269",
+    "gh_rm_mem_release": "0xf745ea32",
+    "gh_rm_minidump_deregister_slot": "0x21895cb2",
+    "gh_rm_minidump_get_info": "0x7851be11",
+    "gh_rm_minidump_get_slot_from_name": "0xbad07e2c",
+    "gh_rm_minidump_register_range": "0x5e981db4",
+    "gh_rm_needs_hyp_assign": "0x3c26e86d",
+    "gh_rm_needs_scm_assign": "0xc4089fb5",
+    "gh_rm_populate_hyp_res": "0xabb6832d",
+    "gh_rm_register_notifier": "0x0a227d4d",
+    "gh_rm_remove_heap_memory": "0x83aa1bd5",
+    "gh_rm_reset_vcpu_affinity_cb": "0xcf13ea7e",
+    "gh_rm_reset_vpm_grp_cb": "0x81346e73",
+    "gh_rm_set_vcpu_affinity_cb": "0x6d0d5e94",
+    "gh_rm_set_virtio_mmio_cb": "0x22d22696",
+    "gh_rm_set_vpm_grp_cb": "0xbd21ea0f",
+    "gh_rm_set_wdog_manage_cb": "0x62d1170a",
+    "gh_rm_unpopulate_hyp_res": "0xabb6832d",
+    "gh_rm_unregister_notifier": "0x0a227d4d",
+    "gh_rm_unset_virtio_mmio_cb": "0xd272d446",
+    "gh_rm_virq_to_irq": "0x27b81479",
+    "gh_rm_vm_alloc_vmid": "0x201e2747",
+    "gh_rm_vm_auth_image": "0xcce8e6f7",
+    "gh_rm_vm_config_image": "0xb71e269d",
+    "gh_rm_vm_dealloc_vmid": "0xcfe49a00",
+    "gh_rm_vm_get_hyp_res": "0xb0b72cf1",
+    "gh_rm_vm_get_status": "0xede6dc76",
+    "gh_rm_vm_irq_accept": "0xa0985590",
+    "gh_rm_vm_irq_accept_notify": "0x1725233f",
+    "gh_rm_vm_irq_lend": "0x461c823d",
+    "gh_rm_vm_irq_lend_notify": "0x1725233f",
+    "gh_rm_vm_irq_reclaim": "0x9a197aae",
+    "gh_rm_vm_irq_release": "0x9a197aae",
+    "gh_rm_vm_irq_release_notify": "0x1725233f",
+    "gh_rm_vm_set_app_status": "0x822a1cce",
+    "gh_rm_vm_set_debug": "0xcfe49a00",
+    "gh_rm_vm_set_os_status": "0xacd38bfe",
+    "gh_rm_vm_set_status": "0xd3ea49d1",
+    "gh_rm_vm_set_time_base": "0xcfe49a00",
+    "gh_rm_vm_set_vm_status": "0x6f479531",
+    "ghd_rm_get_vmid": "0x7d5243e3",
+    "ghd_rm_mem_lend": "0xa94c6b48",
+    "ghd_rm_mem_reclaim": "0xf745ea32",
+    "ghd_rm_mem_share": "0xa94c6b48",
+    "ghd_rm_vm_init": "0xcfe49a00",
+    "ghd_rm_vm_reset": "0xcfe49a00",
+    "ghd_rm_vm_start": "0x704c9787",
+    "ghd_rm_vm_stop": "0x9e040108"
+  },
+  "stock_sha256": "41bfd45b7f1f33dad56d6f81b82bd212c86738b1ece1933a150cabb4bee5c343",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

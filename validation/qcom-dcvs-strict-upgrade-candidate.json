@@ -1,0 +1,299 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "484622934d9dd96e9b6f56c461a078d2affb7a009e477d0580925323a08e3e68",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 69,
+  "generated_exports": {
+    "__SCK__tp_func_bw_hwmon_debug": "0xcd11e499",
+    "__SCK__tp_func_bw_hwmon_meas": "0xcd11e499",
+    "__SCK__tp_func_bw_hwmon_update": "0xcd11e499",
+    "__SCK__tp_func_memlat_dev_meas": "0xcd11e499",
+    "__SCK__tp_func_memlat_dev_update": "0xcd11e499",
+    "__SCK__tp_func_qcom_dcvs_boost": "0xcd11e499",
+    "__SCK__tp_func_qcom_dcvs_update": "0xcd11e499",
+    "__traceiter_bw_hwmon_debug": "0x762004be",
+    "__traceiter_bw_hwmon_meas": "0x8201dbb5",
+    "__traceiter_bw_hwmon_update": "0xe85b5966",
+    "__traceiter_memlat_dev_meas": "0xd8a7038d",
+    "__traceiter_memlat_dev_update": "0x037a8d4c",
+    "__traceiter_qcom_dcvs_boost": "0x2a936d8e",
+    "__traceiter_qcom_dcvs_update": "0x382d0e7f",
+    "__tracepoint_bw_hwmon_debug": "0x7c5aa8a7",
+    "__tracepoint_bw_hwmon_meas": "0x7c5aa8a7",
+    "__tracepoint_bw_hwmon_update": "0x7c5aa8a7",
+    "__tracepoint_memlat_dev_meas": "0x7c5aa8a7",
+    "__tracepoint_memlat_dev_update": "0x7c5aa8a7",
+    "__tracepoint_qcom_dcvs_boost": "0x7c5aa8a7",
+    "__tracepoint_qcom_dcvs_update": "0x7c5aa8a7",
+    "qcom_dcvs_get_ddr_child_node": "0xee510dab",
+    "qcom_dcvs_hw_minmax_get": "0x083abcc1",
+    "qcom_dcvs_kobject_get": "0xb8c5a0a8",
+    "qcom_dcvs_register_voter": "0xb69fbc44",
+    "qcom_dcvs_unregister_voter": "0xb69fbc44",
+    "qcom_dcvs_update_votes": "0x4af764b2"
+  },
+  "kcfi": {
+    "__traceiter_bw_hwmon_debug": {
+      "candidate": "0x10f3e528",
+      "match": true,
+      "stock": "0x10f3e528"
+    },
+    "__traceiter_bw_hwmon_meas": {
+      "candidate": "0x65fbf7aa",
+      "match": true,
+      "stock": "0x65fbf7aa"
+    },
+    "__traceiter_bw_hwmon_update": {
+      "candidate": "0xde23a3ce",
+      "match": true,
+      "stock": "0xde23a3ce"
+    },
+    "__traceiter_memlat_dev_meas": {
+      "candidate": "0x77f47886",
+      "match": true,
+      "stock": "0x77f47886"
+    },
+    "__traceiter_memlat_dev_update": {
+      "candidate": "0xfdac9354",
+      "match": true,
+      "stock": "0xfdac9354"
+    },
+    "__traceiter_qcom_dcvs_boost": {
+      "candidate": "0x72acb144",
+      "match": true,
+      "stock": "0x72acb144"
+    },
+    "__traceiter_qcom_dcvs_update": {
+      "candidate": "0x96bbdfe3",
+      "match": true,
+      "stock": "0x96bbdfe3"
+    },
+    "qcom_dcvs_get_ddr_child_node": {
+      "candidate": "0x684cd8b4",
+      "match": true,
+      "stock": "0x684cd8b4"
+    },
+    "qcom_dcvs_hw_minmax_get": {
+      "candidate": "0xe2977149",
+      "match": true,
+      "stock": "0xe2977149"
+    },
+    "qcom_dcvs_kobject_get": {
+      "candidate": "0x1e277756",
+      "match": true,
+      "stock": "0x1e277756"
+    },
+    "qcom_dcvs_register_voter": {
+      "candidate": "0xa56a1a55",
+      "match": true,
+      "stock": "0xa56a1a55"
+    },
+    "qcom_dcvs_unregister_voter": {
+      "candidate": "0xa56a1a55",
+      "match": true,
+      "stock": "0xa56a1a55"
+    },
+    "qcom_dcvs_update_votes": {
+      "candidate": "0xa574cd57",
+      "match": true,
+      "stock": "0xa574cd57"
+    }
+  },
+  "kernel_source_imports": 67,
+  "matching_export_count": 27,
+  "matching_raw_functions": 69,
+  "module_provider_states": {
+    "dcvs_fp": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 67,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "setup_ddrllcc_fp_device": {
+      "crc": "0xad4440f4",
+      "owner": "dcvs_fp"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "dcvs_fp",
+      "reference": "nx809j-dcvs-fp-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "__SCK__tp_func_bw_hwmon_debug": "0xcd11e499",
+    "__SCK__tp_func_bw_hwmon_meas": "0xcd11e499",
+    "__SCK__tp_func_bw_hwmon_update": "0xcd11e499",
+    "__SCK__tp_func_memlat_dev_meas": "0xcd11e499",
+    "__SCK__tp_func_memlat_dev_update": "0xcd11e499",
+    "__SCK__tp_func_qcom_dcvs_boost": "0xcd11e499",
+    "__SCK__tp_func_qcom_dcvs_update": "0xcd11e499",
+    "__traceiter_bw_hwmon_debug": "0x762004be",
+    "__traceiter_bw_hwmon_meas": "0x8201dbb5",
+    "__traceiter_bw_hwmon_update": "0xe85b5966",
+    "__traceiter_memlat_dev_meas": "0xd8a7038d",
+    "__traceiter_memlat_dev_update": "0x037a8d4c",
+    "__traceiter_qcom_dcvs_boost": "0x2a936d8e",
+    "__traceiter_qcom_dcvs_update": "0x382d0e7f",
+    "__tracepoint_bw_hwmon_debug": "0x7c5aa8a7",
+    "__tracepoint_bw_hwmon_meas": "0x7c5aa8a7",
+    "__tracepoint_bw_hwmon_update": "0x7c5aa8a7",
+    "__tracepoint_memlat_dev_meas": "0x7c5aa8a7",
+    "__tracepoint_memlat_dev_update": "0x7c5aa8a7",
+    "__tracepoint_qcom_dcvs_boost": "0x7c5aa8a7",
+    "__tracepoint_qcom_dcvs_update": "0x7c5aa8a7",
+    "qcom_dcvs_get_ddr_child_node": "0xee510dab",
+    "qcom_dcvs_hw_minmax_get": "0x083abcc1",
+    "qcom_dcvs_kobject_get": "0xb8c5a0a8",
+    "qcom_dcvs_register_voter": "0xb69fbc44",
+    "qcom_dcvs_unregister_voter": "0xb69fbc44",
+    "qcom_dcvs_update_votes": "0x4af764b2"
+  },
+  "stock_sha256": "189ec030e7486d1fe0d7dc4b43b798836f3cd68ef45a0549124777887029bb86",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "__SCK__tp_func_bw_hwmon_debug": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_bw_hwmon_debug+0"
+      ]
+    },
+    "__SCK__tp_func_bw_hwmon_meas": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_bw_hwmon_meas+0"
+      ]
+    },
+    "__SCK__tp_func_bw_hwmon_update": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_bw_hwmon_update+0"
+      ]
+    },
+    "__SCK__tp_func_memlat_dev_meas": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_memlat_dev_meas+0"
+      ]
+    },
+    "__SCK__tp_func_memlat_dev_update": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_memlat_dev_update+0"
+      ]
+    },
+    "__SCK__tp_func_qcom_dcvs_boost": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_qcom_dcvs_boost+0"
+      ]
+    },
+    "__SCK__tp_func_qcom_dcvs_update": {
+      "relocations": 1,
+      "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "size": 8,
+      "targets": [
+        "__traceiter_qcom_dcvs_update+0"
+      ]
+    },
+    "__tracepoint_bw_hwmon_debug": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_bw_hwmon_debug+0",
+        "__probestub_bw_hwmon_debug+0",
+        "__traceiter_bw_hwmon_debug+0",
+        "string:62775f68776d6f6e5f6465627567"
+      ]
+    },
+    "__tracepoint_bw_hwmon_meas": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_bw_hwmon_meas+0",
+        "__probestub_bw_hwmon_meas+0",
+        "__traceiter_bw_hwmon_meas+0",
+        "string:62775f68776d6f6e5f6d656173"
+      ]
+    },
+    "__tracepoint_bw_hwmon_update": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_bw_hwmon_update+0",
+        "__probestub_bw_hwmon_update+0",
+        "__traceiter_bw_hwmon_update+0",
+        "string:62775f68776d6f6e5f757064617465"
+      ]
+    },
+    "__tracepoint_memlat_dev_meas": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_memlat_dev_meas+0",
+        "__probestub_memlat_dev_meas+0",
+        "__traceiter_memlat_dev_meas+0",
+        "string:6d656d6c61745f6465765f6d656173"
+      ]
+    },
+    "__tracepoint_memlat_dev_update": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_memlat_dev_update+0",
+        "__probestub_memlat_dev_update+0",
+        "__traceiter_memlat_dev_update+0",
+        "string:6d656d6c61745f6465765f757064617465"
+      ]
+    },
+    "__tracepoint_qcom_dcvs_boost": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_qcom_dcvs_boost+0",
+        "__probestub_qcom_dcvs_boost+0",
+        "__traceiter_qcom_dcvs_boost+0",
+        "string:71636f6d5f646376735f626f6f7374"
+      ]
+    },
+    "__tracepoint_qcom_dcvs_update": {
+      "relocations": 4,
+      "sha256": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+      "size": 80,
+      "targets": [
+        "__SCK__tp_func_qcom_dcvs_update+0",
+        "__probestub_qcom_dcvs_update+0",
+        "__traceiter_qcom_dcvs_update+0",
+        "string:71636f6d5f646376735f757064617465"
+      ]
+    }
+  },
+  "versions_match": true
+}

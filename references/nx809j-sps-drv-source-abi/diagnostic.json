@@ -1,0 +1,70 @@
+{
+  "config_defines": [
+    "CONFIG_SPS=1",
+    "CONFIG_SPS_SUPPORT_NDP_BAM=1",
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QCE_OPTIMIZED_BAM=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "sps_alloc_endpoint",
+    "sps_alloc_mem",
+    "sps_bam_disable_irqs",
+    "sps_bam_enable_irqs",
+    "sps_bam_process_irq",
+    "sps_connect",
+    "sps_ctrl_bam_dma_clk",
+    "sps_deregister_bam_device",
+    "sps_device_reset",
+    "sps_disconnect",
+    "sps_flow_off",
+    "sps_flow_on",
+    "sps_free_endpoint",
+    "sps_free_mem",
+    "sps_get_bam_addr",
+    "sps_get_bam_debug_info",
+    "sps_get_config",
+    "sps_get_event",
+    "sps_get_free_count",
+    "sps_get_iovec",
+    "sps_get_unused_desc_num",
+    "sps_is_pipe_empty",
+    "sps_phy2h",
+    "sps_pipe_disable",
+    "sps_pipe_inject_zlt",
+    "sps_pipe_pending_desc",
+    "sps_pipe_reset",
+    "sps_register_bam_device",
+    "sps_register_event",
+    "sps_set_config",
+    "sps_set_owner",
+    "sps_setup_bam2bam_fifo",
+    "sps_timer_ctrl",
+    "sps_transfer",
+    "sps_transfer_one"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom/sps",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "76adc216512ed7bee30b1bbae91d5014f7aa821fff53963ef82344ae0da15dbb",
+  "verify_dependencies": true
+}

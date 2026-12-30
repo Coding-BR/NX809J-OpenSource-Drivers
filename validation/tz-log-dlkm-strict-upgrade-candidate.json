@@ -1,0 +1,82 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "b464b5c787313a0291b8a93d0667d2c29b59181822b6465b6301b25bddc5e1e6",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 19,
+  "generated_exports": {},
+  "kernel_source_imports": 41,
+  "matching_export_count": 0,
+  "matching_raw_functions": 19,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match",
+    "tmecom-intf_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 41,
+    "source_built_module_export": 10
+  },
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_get_tz_feat_id_version": {
+      "crc": "0xd6eae5d3",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_get_tz_log_feat_id": {
+      "crc": "0x3575235d",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_query_encrypted_log_feature": {
+      "crc": "0xaa3e806b",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_query_log_status": {
+      "crc": "0xa160465b",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_query_tz_time": {
+      "crc": "0xca1d2ac5",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_register_qsee_log_buf": {
+      "crc": "0x86734da0",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_request_encrypted_log": {
+      "crc": "0x53359123",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_deregister": {
+      "crc": "0x8f675fb7",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_register": {
+      "crc": "0xbc615406",
+      "owner": "qcom-scm"
+    },
+    "tmelog_process_request": {
+      "crc": "0xf9211380",
+      "owner": "tmecom-intf_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "tmecom-intf_dlkm",
+      "reference": "nx809j-tmecom-intf-dlkm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "aba8028751d5f479927fd08de2bca05921926f6fa6d8046b7e7e833b35daa95d",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

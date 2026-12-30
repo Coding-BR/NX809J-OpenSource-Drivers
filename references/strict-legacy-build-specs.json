@@ -212,6 +212,18 @@
     ],
     "source_manifest": "references/nx809j-coresight-trace-noc-strict/sources.json"
   },
+  "cpu_hotplug": {
+    "defines": [],
+    "directory": "candidates/vendor/cpu_hotplug",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-vendor-cpu-hotplug-strict-sources.json"
+  },
   "dcc_v2": {
     "defines": [
       "CONFIG_QCOM_MINIDUMP=1",
@@ -348,6 +360,14 @@
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-gh-tlmm-vm-mem-access/sources.json"
   },
+  "governor_gpubw_mon": {
+    "defines": [],
+    "directory": "candidates/vendor/governor_gpubw_mon",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-governor-gpubw-mon-strict-sources.json"
+  },
   "gpio_keys_nubia": {
     "directory": "drivers/gpio_keys_nubia",
     "macro_prefix": "../soc-repo/drivers/vendor/common/nubia_gpio_keys",
@@ -362,6 +382,14 @@
       "gsihal"
     ],
     "source_manifest": "references/nx809j-gsim-strict-sources/sources.json"
+  },
+  "gunyah_trace": {
+    "defines": [],
+    "directory": "candidates/vendor/gunyah_trace",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-gunyah-trace-strict-sources.json"
   },
   "hdmi_dlkm": {
     "defines": [
@@ -429,6 +457,47 @@
     ],
     "macro_prefix": "../soc-repo/drivers/zte",
     "source_manifest": "references/nx809j-kmparam-strict/sources.json"
+  },
+  "leds-qpnp-vibrator-ldo": {
+    "defines": [],
+    "directory": "candidates/vendor/leds-qpnp-vibrator-ldo",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-vendor-leds-qpnp-vibrator-ldo-strict-sources.json"
+  },
+  "llcc_heuristics": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/llcc_heuristics",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-vendor-llcc-heuristics-strict-sources.json"
+  },
+  "lmh_stats": {
+    "defines": [],
+    "directory": "candidates/vendor/lmh_stats",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-lmh-stats-strict-sources.json"
+  },
+  "lt9611uxc": {
+    "defines": [],
+    "directory": "candidates/vendor/lt9611uxc",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-lt9611uxc-strict-sources.json"
   },
   "memlat": {
     "defines": [
@@ -520,6 +589,14 @@
     "macro_prefix": "../soc-repo/drivers/vendor/common/nubia_hw_version",
     "source_manifest": "references/nx809j-nubia-hw-version-local-strict-sources/sources.json"
   },
+  "pcie-pdc": {
+    "defines": [],
+    "directory": "candidates/vendor/pcie-pdc",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-pcie-pdc-strict-sources.json"
+  },
   "pdr_interface": {
     "defines": [
       "CONFIG_QCOM_PDR_HELPERS=1"
@@ -530,6 +607,42 @@
     ],
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-pdr-interface/sources.json"
+  },
+  "phy-generic": {
+    "defines": [],
+    "directory": "candidates/vendor/phy-generic",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-phy-generic-strict-sources.json"
+  },
+  "phy-qcom-emu": {
+    "defines": [],
+    "directory": "candidates/vendor/phy-qcom-emu",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-vendor-phy-qcom-emu-strict-sources.json"
+  },
+  "phy-qcom-eusb2-repeater": {
+    "defines": [],
+    "directory": "candidates/vendor/phy-qcom-eusb2-repeater",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-phy-qcom-eusb2-repeater-strict-sources.json"
+  },
+  "pinctrl-spmi-gpio": {
+    "defines": [],
+    "directory": "candidates/vendor/pinctrl-spmi-gpio",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-pinctrl-spmi-gpio-strict-sources.json"
   },
   "pm8941-pwrkey": {
     "defines": [],
@@ -552,6 +665,60 @@
     "source_manifest": "references/nx809j-qbt-handler-strict-sources/sources.json",
     "symbol_map": "drivers/qbt_handler/symbol-map.json"
   },
+  "qcom-amoled-regulator": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qcom-amoled-regulator",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-vendor-qcom-amoled-regulator-strict-sources.json"
+  },
+  "qcom-i2c-pmic": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qcom-i2c-pmic",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-vendor-qcom-i2c-pmic-strict-sources.json"
+  },
+  "qcom-pmic-ecid": {
+    "defines": [],
+    "directory": "candidates/vendor/qcom-pmic-ecid",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-vendor-qcom-pmic-ecid-strict-sources.json"
+  },
+  "qcom-pon": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qcom-pon",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qcom-pon-strict-sources.json"
+  },
+  "qcom-rng": {
+    "defines": [],
+    "directory": "candidates/vendor/qcom-rng",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qcom-rng-strict-sources.json"
+  },
   "qcom-spmi-adc5-gen3": {
     "defines": [
       "CONFIG_IPC_LOGGING=1",
@@ -566,11 +733,31 @@
     ],
     "source_manifest": "references/nx809j-qcom-spmi-adc5-gen3/sources.json"
   },
+  "qcom-spmi-temp-alarm": {
+    "defines": [],
+    "directory": "candidates/vendor/qcom-spmi-temp-alarm",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qcom-spmi-temp-alarm-strict-sources.json"
+  },
   "qcom_glink_spss": {
     "directory": "drivers/qcom_glink_spss",
     "macro_prefix": "../soc-repo/drivers/rpmsg",
     "source_manifest": "references/nx809j-qcom-glink-spss-local-strict-sources/sources.json",
     "symbol_map": "drivers/qcom_glink_spss/symbol-map.json"
+  },
+  "qcom_hwspinlock": {
+    "defines": [],
+    "directory": "variants/strict/qcom_hwspinlock",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-qcom-hwspinlock-strict-sources/sources.json"
   },
   "qcom_iommu_util": {
     "defines": [
@@ -588,6 +775,14 @@
       "include"
     ],
     "source_manifest": "references/nx809j-qcom-iommu-util-strict/sources.json"
+  },
+  "qcom_ramdump": {
+    "defines": [],
+    "directory": "candidates/vendor/qcom_ramdump",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qcom-ramdump-strict-sources.json"
   },
   "qcom_tsens": {
     "defines": [
@@ -683,6 +878,42 @@
     ],
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-qsee-ipc-irq-bridge/strict-sources.json"
+  },
+  "qti-ocp-notifier": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qti-ocp-notifier",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qti-ocp-notifier-strict-sources.json"
+  },
+  "qti_btl": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qti_btl",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qti-btl-strict-sources.json"
+  },
+  "qti_cpufreq_cdev": {
+    "defines": [],
+    "directory": "candidates/vendor/qti_cpufreq_cdev",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [
+      "."
+    ],
+    "source_manifest": "references/nx809j-vendor-qti-cpufreq-cdev-strict-sources.json"
+  },
+  "qti_dynamic_hw_trip": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/qti_dynamic_hw_trip",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-qti-dynamic-hw-trip-strict-sources.json"
   },
   "qti_power_telemetry": {
     "defines": [
@@ -785,6 +1016,14 @@
     "source_manifest": "references/nx809j-simple-amp-dlkm-local-strict-sources/sources.json",
     "symbol_map": "drivers/simple_amp_dlkm/symbol-map.json"
   },
+  "slc_perfmon": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/slc_perfmon",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-slc-perfmon-strict-sources.json"
+  },
   "smartpa_stat_dlkm": {
     "defines": [
       "CONFIG_SMARTPA_STAT_MODULE=1"
@@ -848,6 +1087,25 @@
     ],
     "source_manifest": "references/nx809j-spi-msm-geni/strict-sources.json"
   },
+  "spmi-pmic-arb-debug": {
+    "defines": [],
+    "directory": "candidates/source-verified/vendor/spmi-pmic-arb-debug",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-spmi-pmic-arb-debug-strict-sources.json"
+  },
+  "sps_drv": {
+    "defines": [
+      "CONFIG_SPS=1",
+      "CONFIG_SPS_SUPPORT_NDP_BAM=1",
+      "CONFIG_IPC_LOGGING=1",
+      "CONFIG_QCE_OPTIMIZED_BAM=1"
+    ],
+    "directory": "drivers/sps_drv",
+    "macro_prefix": "../soc-repo/drivers/soc/qcom/sps",
+    "source_manifest": "references/nx809j-sps-drv-strict-sources/sources.json"
+  },
   "stm_core": {
     "defines": [
       "CONFIG_STM=1"
@@ -871,6 +1129,14 @@
     "directory": "drivers/swr_dlkm",
     "macro_prefix": "../vendor/qcom/opensource/audio-kernel/soc",
     "source_manifest": "references/nx809j-swr-source-manifest.json"
+  },
+  "thermal_config": {
+    "defines": [],
+    "directory": "candidates/vendor/thermal_config",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-thermal-config-strict-sources.json"
   },
   "wcd9378_slave_dlkm": {
     "defines": [
@@ -944,6 +1210,14 @@
     "directory": "drivers/zlog_exception",
     "macro_prefix": "../soc-repo/drivers/vendor/common/zlog/zlog_exception",
     "source_manifest": "references/nx809j-zlog-exception-local-strict-sources/sources.json"
+  },
+  "zsmalloc": {
+    "defines": [],
+    "directory": "candidates/vendor/zsmalloc",
+    "kernel_includes": [],
+    "macro_prefix": "../soc-repo",
+    "module_include_dirs": [],
+    "source_manifest": "references/nx809j-vendor-zsmalloc-strict-sources.json"
   },
   "zte_imem_info": {
     "directory": "drivers/zte_imem_info",

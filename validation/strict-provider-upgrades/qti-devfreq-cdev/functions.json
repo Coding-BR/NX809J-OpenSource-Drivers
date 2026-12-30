@@ -1,0 +1,176 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "platform_driver_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "raw_sha256": "022d1f8a88b2242b9938288dcd07f975c12b83337276f60e60d743f109a21c2c",
+      "size": 36
+    }
+  },
+  "devfreq_cdev_get_max_state": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "4c018fbcd4b048738e2fdd8c71cb31900cd67fa700ea82eb7d58f4821b6bfdd2",
+      "raw_sha256": "4c018fbcd4b048738e2fdd8c71cb31900cd67fa700ea82eb7d58f4821b6bfdd2",
+      "size": 20
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "4c018fbcd4b048738e2fdd8c71cb31900cd67fa700ea82eb7d58f4821b6bfdd2",
+      "raw_sha256": "4c018fbcd4b048738e2fdd8c71cb31900cd67fa700ea82eb7d58f4821b6bfdd2",
+      "size": 20
+    }
+  },
+  "devfreq_cdev_get_state": {
+    "candidate": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "174a5438f586712a5e810ec514420d7bf1bdcfda3d8db5396e498ec899584143",
+      "raw_sha256": "174a5438f586712a5e810ec514420d7bf1bdcfda3d8db5396e498ec899584143",
+      "size": 20
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {},
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "174a5438f586712a5e810ec514420d7bf1bdcfda3d8db5396e498ec899584143",
+      "raw_sha256": "174a5438f586712a5e810ec514420d7bf1bdcfda3d8db5396e498ec899584143",
+      "size": 20
+    }
+  },
+  "devfreq_cdev_probe": {
+    "candidate": {
+      "external_branches": {
+        "__of_parse_phandle_with_args": 1,
+        "__stack_chk_fail": 1,
+        "_dev_err": 2,
+        "dev_pm_opp_find_freq_floor": 1,
+        "dev_pm_opp_get_opp_count": 1,
+        "dev_pm_opp_put": 1,
+        "dev_pm_qos_add_request": 1,
+        "dev_pm_qos_remove_request": 1,
+        "device_link_add": 1,
+        "devm_kmalloc": 2,
+        "of_find_device_by_node": 1,
+        "put_device": 1,
+        "thermal_cooling_device_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "542e83159a2b4cb0066bfc3c6f0af509ad9159fa8341a4762214bd9112d66a05",
+      "raw_sha256": "542e83159a2b4cb0066bfc3c6f0af509ad9159fa8341a4762214bd9112d66a05",
+      "size": 604
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__of_parse_phandle_with_args": 1,
+        "__stack_chk_fail": 1,
+        "_dev_err": 2,
+        "dev_pm_opp_find_freq_floor": 1,
+        "dev_pm_opp_get_opp_count": 1,
+        "dev_pm_opp_put": 1,
+        "dev_pm_qos_add_request": 1,
+        "dev_pm_qos_remove_request": 1,
+        "device_link_add": 1,
+        "devm_kmalloc": 2,
+        "of_find_device_by_node": 1,
+        "put_device": 1,
+        "thermal_cooling_device_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "542e83159a2b4cb0066bfc3c6f0af509ad9159fa8341a4762214bd9112d66a05",
+      "raw_sha256": "542e83159a2b4cb0066bfc3c6f0af509ad9159fa8341a4762214bd9112d66a05",
+      "size": 604
+    }
+  },
+  "devfreq_cdev_remove": {
+    "candidate": {
+      "external_branches": {
+        "dev_pm_qos_remove_request": 1,
+        "thermal_cooling_device_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ef0abed199a7b0e8ef0f41ddeb5777a6ec0b004ae0292e342742878bd2069f61",
+      "raw_sha256": "ef0abed199a7b0e8ef0f41ddeb5777a6ec0b004ae0292e342742878bd2069f61",
+      "size": 56
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "dev_pm_qos_remove_request": 1,
+        "thermal_cooling_device_unregister": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ef0abed199a7b0e8ef0f41ddeb5777a6ec0b004ae0292e342742878bd2069f61",
+      "raw_sha256": "ef0abed199a7b0e8ef0f41ddeb5777a6ec0b004ae0292e342742878bd2069f61",
+      "size": 56
+    }
+  },
+  "devfreq_cdev_set_state": {
+    "candidate": {
+      "external_branches": {
+        "_dev_err": 1,
+        "dev_pm_qos_update_request": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "093ef9ca801994f910cb1b09cd0d4903e47e77e67a8c39cc79885957d3cc4053",
+      "raw_sha256": "093ef9ca801994f910cb1b09cd0d4903e47e77e67a8c39cc79885957d3cc4053",
+      "size": 168
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "_dev_err": 1,
+        "dev_pm_qos_update_request": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "093ef9ca801994f910cb1b09cd0d4903e47e77e67a8c39cc79885957d3cc4053",
+      "raw_sha256": "093ef9ca801994f910cb1b09cd0d4903e47e77e67a8c39cc79885957d3cc4053",
+      "size": 168
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "__platform_driver_register": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "raw_sha256": "ff9303db890b8fae1b9f25d240117ffd0ea07d1648399b990fcb6cb6e881a69d",
+      "size": 44
+    }
+  }
+}

@@ -41,3 +41,13 @@ A [revisão do ciclo de vida](wcd-usbss-i2c-device-trial.md) acrescentou limpeza
 ## Ensaio posterior / Subsequent device trial
 
 O [ensaio no aparelho](wcd-usbss-i2c-device-trial.md) confirmou boot, identidade e vínculo da candidata. A leitura registrou ADB USB e alimentação online. O usuário confirmou áudio e carga. A troca de papéis permanece sem validação física. / The candidate booted and bound successfully. The user confirmed audio and charging.
+
+## Fontes alternativas revisadas / Alternative sources reviewed
+
+Duas versões públicas adicionais foram compiladas em ARM64. A OnePlus SM8850 apresentou nove importações adicionais e a LineageOS SM8750 não incluiu 16 importações do original. Ambas apresentaram 12 exportações. Nenhuma foi incorporada. [URLs, revisões, hashes e diferenças](../references/wcd-usbss-public-source-review-2026-12-31.json).
+
+Two additional public versions were compiled for ARM64. Both matched the 12 exports, but their imports differed. Neither was incorporated. No device test occurred.
+
+Mais seis revisões públicas foram examinadas. Uma compilou em ARM64 e apresentou 52 das 68 importações do original. As outras cinco ficaram incompletas por cabeçalhos ausentes no ambiente de comparação. Nenhuma foi incorporada. Os arquivos e as revisões constam no [registro de pesquisa](../references/wcd-usbss-public-source-review-2026-12-31.json).
+
+Six further public revisions were examined. One built for ARM64 with 52 of the stock module's 68 imports. Five builds were incomplete because headers were unavailable in the comparison environment. None was incorporated.

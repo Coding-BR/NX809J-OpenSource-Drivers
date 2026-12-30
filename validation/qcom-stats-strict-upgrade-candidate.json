@@ -1,0 +1,148 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "fc368b97a484d28a9aa2a6f4de7e6fdc976ee194986bebb16e9e8e85904e7981",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 34,
+  "generated_exports": {
+    "cx_stats_get_ss_vote_info": "0x722fde72",
+    "ddr_stats_get_change_his": "0xb09dfb4a",
+    "ddr_stats_get_freq_count": "0x7851be11",
+    "ddr_stats_get_residency": "0xe998f483",
+    "ddr_stats_get_ss_count": "0x7851be11",
+    "ddr_stats_get_ss_vote_info": "0x40cdb4be",
+    "has_subsystem_slept": "0x5e505530",
+    "has_system_slept": "0x8e2080bf",
+    "llc_stats_get_active_scids": "0x8b86780b",
+    "qcom_stats_ddr_freqsync_msg": "0x7851be11",
+    "subsystem_sleep_debug_enable": "0xffb06328"
+  },
+  "kcfi": {
+    "cx_stats_get_ss_vote_info": {
+      "candidate": "0xc44535ac",
+      "match": true,
+      "stock": "0xc44535ac"
+    },
+    "ddr_stats_get_change_his": {
+      "candidate": "0x87bf074c",
+      "match": true,
+      "stock": "0x87bf074c"
+    },
+    "ddr_stats_get_freq_count": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "ddr_stats_get_residency": {
+      "candidate": "0x43af7cc0",
+      "match": true,
+      "stock": "0x43af7cc0"
+    },
+    "ddr_stats_get_ss_count": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "ddr_stats_get_ss_vote_info": {
+      "candidate": "0x53ec0e5b",
+      "match": true,
+      "stock": "0x53ec0e5b"
+    },
+    "has_subsystem_slept": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "has_system_slept": {
+      "candidate": "0xbb9c6bd1",
+      "match": true,
+      "stock": "0xbb9c6bd1"
+    },
+    "llc_stats_get_active_scids": {
+      "candidate": "0xbde3ca75",
+      "match": true,
+      "stock": "0xbde3ca75"
+    },
+    "qcom_stats_ddr_freqsync_msg": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "subsystem_sleep_debug_enable": {
+      "candidate": "0xa2fce979",
+      "match": true,
+      "stock": "0xa2fce979"
+    }
+  },
+  "kernel_source_imports": 48,
+  "matching_export_count": 11,
+  "matching_raw_functions": 34,
+  "module_provider_states": {
+    "clk-qcom": "offline_source_match",
+    "qcom_aoss": "offline_source_match",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 48,
+    "source_built_module_export": 5
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "debug_suspend_disable": {
+      "crc": "0xd272d446",
+      "owner": "clk-qcom"
+    },
+    "debug_suspend_enabled": {
+      "crc": "0xd272d446",
+      "owner": "clk-qcom"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qmp_get": {
+      "crc": "0x91c79421",
+      "owner": "qcom_aoss"
+    },
+    "qmp_send": {
+      "crc": "0x887664c0",
+      "owner": "qcom_aoss"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "qcom_aoss",
+      "reference": "nx809j-qcom-aoss-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "cx_stats_get_ss_vote_info": "0x722fde72",
+    "ddr_stats_get_change_his": "0xb09dfb4a",
+    "ddr_stats_get_freq_count": "0x7851be11",
+    "ddr_stats_get_residency": "0xe998f483",
+    "ddr_stats_get_ss_count": "0x7851be11",
+    "ddr_stats_get_ss_vote_info": "0x40cdb4be",
+    "has_subsystem_slept": "0x5e505530",
+    "has_system_slept": "0x8e2080bf",
+    "llc_stats_get_active_scids": "0x8b86780b",
+    "qcom_stats_ddr_freqsync_msg": "0x7851be11",
+    "subsystem_sleep_debug_enable": "0xffb06328"
+  },
+  "stock_sha256": "abd4d12f06ffa281f8d3192d10f0e00bf8c53a12733b48980c7805665ef89ed2",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

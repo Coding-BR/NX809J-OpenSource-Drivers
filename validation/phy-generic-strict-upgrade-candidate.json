@@ -1,0 +1,63 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "832283307283b807001ea3a453b4aad16048a6377b9b16707bcd141cf9baae85",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 14,
+  "generated_exports": {
+    "usb_gen_phy_init": "0xa80eda77",
+    "usb_gen_phy_shutdown": "0x369bf0d6",
+    "usb_phy_gen_create_phy": "0xde795e68",
+    "usb_phy_generic_register": "0x7aac2a67",
+    "usb_phy_generic_unregister": "0x68abdc62"
+  },
+  "kcfi": {
+    "usb_gen_phy_init": {
+      "candidate": "0xca81c978",
+      "match": true,
+      "stock": "0xca81c978"
+    },
+    "usb_gen_phy_shutdown": {
+      "candidate": "0x4274887e",
+      "match": true,
+      "stock": "0x4274887e"
+    },
+    "usb_phy_gen_create_phy": {
+      "candidate": "0xfd29fbd4",
+      "match": true,
+      "stock": "0xfd29fbd4"
+    },
+    "usb_phy_generic_register": {
+      "candidate": "0xfa5799a0",
+      "match": true,
+      "stock": "0xfa5799a0"
+    },
+    "usb_phy_generic_unregister": {
+      "candidate": "0x24a11bb9",
+      "match": true,
+      "stock": "0x24a11bb9"
+    }
+  },
+  "kernel_source_imports": 32,
+  "matching_export_count": 5,
+  "matching_raw_functions": 14,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 32
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "usb_gen_phy_init": "0xa80eda77",
+    "usb_gen_phy_shutdown": "0x369bf0d6",
+    "usb_phy_gen_create_phy": "0xde795e68",
+    "usb_phy_generic_register": "0x7aac2a67",
+    "usb_phy_generic_unregister": "0x68abdc62"
+  },
+  "stock_sha256": "6ee46503bff63dba7d8cfd212cd2142e3e9655517635ec80e15e1d57e6444efd",
+  "versions_match": true
+}

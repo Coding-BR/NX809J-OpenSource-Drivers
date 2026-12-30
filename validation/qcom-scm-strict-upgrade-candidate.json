@@ -1,0 +1,760 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 132,
+  "generated_exports": {
+    "qcom_scm_assign_dump_table_region": "0xe982ff11",
+    "qcom_scm_assign_mem": "0xad9b4ffa",
+    "qcom_scm_assign_mem_regions": "0x222f66b0",
+    "qcom_scm_camera_protect_all": "0xf9dfc00b",
+    "qcom_scm_camera_protect_phy_lanes": "0x69bb1a86",
+    "qcom_scm_camera_update_camnoc_qos": "0xbcfb68ec",
+    "qcom_scm_cfg_pddr_protected_region": "0x05e8bfe7",
+    "qcom_scm_clear_ice_key": "0xac9c121f",
+    "qcom_scm_config_cpu_errata": "0x7851be11",
+    "qcom_scm_config_set_ice_key": "0x7f161746",
+    "qcom_scm_cpu_power_down": "0x10fe7377",
+    "qcom_scm_create_shm_bridge": "0xee22461a",
+    "qcom_scm_dcvs_ca_available": "0x5e505530",
+    "qcom_scm_dcvs_core_available": "0x5e505530",
+    "qcom_scm_dcvs_init_ca_v2": "0xedd09942",
+    "qcom_scm_dcvs_init_v2": "0x02f388e3",
+    "qcom_scm_dcvs_reset": "0x7851be11",
+    "qcom_scm_dcvs_update": "0xab762328",
+    "qcom_scm_dcvs_update_ca_v2": "0x5248090d",
+    "qcom_scm_dcvs_update_v2": "0xab762328",
+    "qcom_scm_delete_shm_bridge": "0x14d7a9f2",
+    "qcom_scm_derive_sw_secret": "0xc964b7cb",
+    "qcom_scm_disable_sdi": "0x7851be11",
+    "qcom_scm_enable_shm_bridge": "0x7851be11",
+    "qcom_scm_get_download_mode": "0xdadfafb2",
+    "qcom_scm_get_sec_dump_state": "0x95407245",
+    "qcom_scm_get_tz_feat_id_version": "0xd6eae5d3",
+    "qcom_scm_get_tz_log_feat_id": "0x3575235d",
+    "qcom_scm_gpu_init_regs": "0x77750399",
+    "qcom_scm_hdcp_available": "0x5e505530",
+    "qcom_scm_hdcp_req": "0x9b41c3b2",
+    "qcom_scm_ice_available": "0x5e505530",
+    "qcom_scm_ice_invalidate_key": "0x8424943e",
+    "qcom_scm_ice_set_key": "0xc19ee7ed",
+    "qcom_scm_invoke_callback_response": "0xa3ea39cb",
+    "qcom_scm_invoke_smc": "0xfc03a89b",
+    "qcom_scm_invoke_smc_legacy": "0xfc03a89b",
+    "qcom_scm_io_readl": "0xe75bf3fe",
+    "qcom_scm_io_reset": "0x7851be11",
+    "qcom_scm_io_writel": "0x985baf44",
+    "qcom_scm_iommu_secure_ptbl_init": "0xfca15f74",
+    "qcom_scm_iommu_secure_ptbl_size": "0x14ec4cc9",
+    "qcom_scm_iommu_set_cp_pool_size": "0xdf51a112",
+    "qcom_scm_iommu_set_pt_format": "0xc6f85120",
+    "qcom_scm_is_available": "0x5e505530",
+    "qcom_scm_is_mode_switch_available": "0x5e505530",
+    "qcom_scm_is_secure_wdog_trigger_available": "0x5e505530",
+    "qcom_scm_kgsl_dcvs_tuning": "0x1b72686b",
+    "qcom_scm_kgsl_init_regs": "0x77750399",
+    "qcom_scm_kgsl_set_smmu_aperture": "0xb7161817",
+    "qcom_scm_kgsl_set_smmu_lpac_aperture": "0xb7161817",
+    "qcom_scm_lmh_dcvsh": "0xbfe2375f",
+    "qcom_scm_lmh_dcvsh_available": "0x5e505530",
+    "qcom_scm_lmh_fetch_data": "0x3175863e",
+    "qcom_scm_lmh_profile_change": "0x2a00787f",
+    "qcom_scm_mem_protect_region_id": "0xb89d612f",
+    "qcom_scm_mem_protect_sd_ctrl": "0x811a8c15",
+    "qcom_scm_mem_protect_video_var": "0xb465df47",
+    "qcom_scm_ocmem_lock": "0x0b9b4622",
+    "qcom_scm_ocmem_lock_available": "0x5e505530",
+    "qcom_scm_ocmem_unlock": "0xb8ca3765",
+    "qcom_scm_pas_auth_and_reset": "0xcea87bad",
+    "qcom_scm_pas_init_image": "0x77cd0459",
+    "qcom_scm_pas_mem_setup": "0xbd052650",
+    "qcom_scm_pas_metadata_release": "0x94144f74",
+    "qcom_scm_pas_shutdown": "0xcea87bad",
+    "qcom_scm_pas_shutdown_retry": "0xcea87bad",
+    "qcom_scm_pas_supported": "0xae2cb4f0",
+    "qcom_scm_phy_update_scm_level_shifter": "0x7dac669f",
+    "qcom_scm_qseecom_call": "0xbf1bc3c1",
+    "qcom_scm_qsmmu500_wait_safe_toggle": "0x1e9fa4be",
+    "qcom_scm_query_encrypted_log_feature": "0xaa3e806b",
+    "qcom_scm_query_log_status": "0xa160465b",
+    "qcom_scm_query_tz_time": "0xca1d2ac5",
+    "qcom_scm_register_qsee_log_buf": "0x86734da0",
+    "qcom_scm_request_encrypted_log": "0x53359123",
+    "qcom_scm_restore_sec_cfg": "0x9f936788",
+    "qcom_scm_restore_sec_cfg_available": "0x5e505530",
+    "qcom_scm_sec_wdog_deactivate": "0x7851be11",
+    "qcom_scm_sec_wdog_trigger": "0x7851be11",
+    "qcom_scm_set_cold_boot_addr": "0x2dd490da",
+    "qcom_scm_set_download_mode": "0x7b11da95",
+    "qcom_scm_set_gic_cpuclass": "0x1f59d2c0",
+    "qcom_scm_set_remote_state": "0x8b83ee91",
+    "qcom_scm_set_warm_boot_addr": "0x2dd490da",
+    "qcom_scm_shm_bridge_create": "0x27b000fd",
+    "qcom_scm_shm_bridge_delete": "0x1c77396f",
+    "qcom_scm_shm_bridge_enable": "0x7851be11",
+    "qcom_scm_smmu_notify_secure_lut": "0xdf6c9556",
+    "qcom_scm_spin_cpu": "0x7851be11",
+    "qtee_shmbridge_allocate_shm": "0x8c00d5f5",
+    "qtee_shmbridge_deregister": "0x8f675fb7",
+    "qtee_shmbridge_flush_shm_buf": "0x26761149",
+    "qtee_shmbridge_free_shm": "0x26761149",
+    "qtee_shmbridge_inv_shm_buf": "0x26761149",
+    "qtee_shmbridge_is_enabled": "0x5e505530",
+    "qtee_shmbridge_query": "0x4c342100",
+    "qtee_shmbridge_register": "0xbc615406"
+  },
+  "kcfi": {
+    "qcom_scm_assign_dump_table_region": {
+      "candidate": "0x2e0cb6f3",
+      "match": true,
+      "stock": "0x2e0cb6f3"
+    },
+    "qcom_scm_assign_mem": {
+      "candidate": "0x5d223185",
+      "match": true,
+      "stock": "0x5d223185"
+    },
+    "qcom_scm_assign_mem_regions": {
+      "candidate": "0xf064d817",
+      "match": true,
+      "stock": "0xf064d817"
+    },
+    "qcom_scm_camera_protect_all": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_camera_protect_phy_lanes": {
+      "candidate": "0xd01d5d3f",
+      "match": true,
+      "stock": "0xd01d5d3f"
+    },
+    "qcom_scm_camera_update_camnoc_qos": {
+      "candidate": "0x4dd5f747",
+      "match": true,
+      "stock": "0x4dd5f747"
+    },
+    "qcom_scm_cfg_pddr_protected_region": {
+      "candidate": "0xddd0e98d",
+      "match": true,
+      "stock": "0xddd0e98d"
+    },
+    "qcom_scm_clear_ice_key": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_config_cpu_errata": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_config_set_ice_key": {
+      "candidate": "0x98b7c526",
+      "match": true,
+      "stock": "0x98b7c526"
+    },
+    "qcom_scm_cpu_power_down": {
+      "candidate": "0x105d2ee9",
+      "match": true,
+      "stock": "0x105d2ee9"
+    },
+    "qcom_scm_create_shm_bridge": {
+      "candidate": "0x556ff052",
+      "match": true,
+      "stock": "0x556ff052"
+    },
+    "qcom_scm_dcvs_ca_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_dcvs_core_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_dcvs_init_ca_v2": {
+      "candidate": "0x047bed87",
+      "match": true,
+      "stock": "0x047bed87"
+    },
+    "qcom_scm_dcvs_init_v2": {
+      "candidate": "0x80e03bad",
+      "match": true,
+      "stock": "0x80e03bad"
+    },
+    "qcom_scm_dcvs_reset": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_dcvs_update": {
+      "candidate": "0x0bcfcec5",
+      "match": true,
+      "stock": "0x0bcfcec5"
+    },
+    "qcom_scm_dcvs_update_ca_v2": {
+      "candidate": "0x40a41664",
+      "match": true,
+      "stock": "0x40a41664"
+    },
+    "qcom_scm_dcvs_update_v2": {
+      "candidate": "0x0bcfcec5",
+      "match": true,
+      "stock": "0x0bcfcec5"
+    },
+    "qcom_scm_delete_shm_bridge": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "qcom_scm_derive_sw_secret": {
+      "candidate": "0x8cecc111",
+      "match": true,
+      "stock": "0x8cecc111"
+    },
+    "qcom_scm_disable_sdi": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_enable_shm_bridge": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_get_download_mode": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "qcom_scm_get_sec_dump_state": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "qcom_scm_get_tz_feat_id_version": {
+      "candidate": "0x7044b0a1",
+      "match": true,
+      "stock": "0x7044b0a1"
+    },
+    "qcom_scm_get_tz_log_feat_id": {
+      "candidate": "0x052efbfa",
+      "match": true,
+      "stock": "0x052efbfa"
+    },
+    "qcom_scm_gpu_init_regs": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_hdcp_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_hdcp_req": {
+      "candidate": "0xb0d54070",
+      "match": true,
+      "stock": "0xb0d54070"
+    },
+    "qcom_scm_ice_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_ice_invalidate_key": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_ice_set_key": {
+      "candidate": "0xaa584596",
+      "match": true,
+      "stock": "0xaa584596"
+    },
+    "qcom_scm_invoke_callback_response": {
+      "candidate": "0xd25015c4",
+      "match": true,
+      "stock": "0xd25015c4"
+    },
+    "qcom_scm_invoke_smc": {
+      "candidate": "0x50a621fb",
+      "match": true,
+      "stock": "0x50a621fb"
+    },
+    "qcom_scm_invoke_smc_legacy": {
+      "candidate": "0x50a621fb",
+      "match": true,
+      "stock": "0x50a621fb"
+    },
+    "qcom_scm_io_readl": {
+      "candidate": "0xa4dd1531",
+      "match": true,
+      "stock": "0xa4dd1531"
+    },
+    "qcom_scm_io_reset": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_io_writel": {
+      "candidate": "0xd78c25fb",
+      "match": true,
+      "stock": "0xd78c25fb"
+    },
+    "qcom_scm_iommu_secure_ptbl_init": {
+      "candidate": "0x3481eca1",
+      "match": true,
+      "stock": "0x3481eca1"
+    },
+    "qcom_scm_iommu_secure_ptbl_size": {
+      "candidate": "0x3c2cea32",
+      "match": true,
+      "stock": "0x3c2cea32"
+    },
+    "qcom_scm_iommu_set_cp_pool_size": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_iommu_set_pt_format": {
+      "candidate": "0xc18962eb",
+      "match": true,
+      "stock": "0xc18962eb"
+    },
+    "qcom_scm_is_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_is_mode_switch_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_is_secure_wdog_trigger_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_kgsl_dcvs_tuning": {
+      "candidate": "0xc18962eb",
+      "match": true,
+      "stock": "0xc18962eb"
+    },
+    "qcom_scm_kgsl_init_regs": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_kgsl_set_smmu_aperture": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_kgsl_set_smmu_lpac_aperture": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_lmh_dcvsh": {
+      "candidate": "0x05b2a2b0",
+      "match": true,
+      "stock": "0x05b2a2b0"
+    },
+    "qcom_scm_lmh_dcvsh_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_lmh_fetch_data": {
+      "candidate": "0x2f6083ac",
+      "match": true,
+      "stock": "0x2f6083ac"
+    },
+    "qcom_scm_lmh_profile_change": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_mem_protect_region_id": {
+      "candidate": "0x047bed87",
+      "match": true,
+      "stock": "0x047bed87"
+    },
+    "qcom_scm_mem_protect_sd_ctrl": {
+      "candidate": "0xd8f023b9",
+      "match": true,
+      "stock": "0xd8f023b9"
+    },
+    "qcom_scm_mem_protect_video_var": {
+      "candidate": "0xc221ba6a",
+      "match": true,
+      "stock": "0xc221ba6a"
+    },
+    "qcom_scm_ocmem_lock": {
+      "candidate": "0x82cf98da",
+      "match": true,
+      "stock": "0x82cf98da"
+    },
+    "qcom_scm_ocmem_lock_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_ocmem_unlock": {
+      "candidate": "0x98c08bdd",
+      "match": true,
+      "stock": "0x98c08bdd"
+    },
+    "qcom_scm_pas_auth_and_reset": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_pas_init_image": {
+      "candidate": "0x189f23b4",
+      "match": true,
+      "stock": "0x189f23b4"
+    },
+    "qcom_scm_pas_mem_setup": {
+      "candidate": "0x45039a45",
+      "match": true,
+      "stock": "0x45039a45"
+    },
+    "qcom_scm_pas_metadata_release": {
+      "candidate": "0x7fb8f038",
+      "match": true,
+      "stock": "0x7fb8f038"
+    },
+    "qcom_scm_pas_shutdown": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_pas_shutdown_retry": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_scm_pas_supported": {
+      "candidate": "0x8ef160c5",
+      "match": true,
+      "stock": "0x8ef160c5"
+    },
+    "qcom_scm_phy_update_scm_level_shifter": {
+      "candidate": "0x105d2ee9",
+      "match": true,
+      "stock": "0x105d2ee9"
+    },
+    "qcom_scm_qseecom_call": {
+      "candidate": "0x6ccbd40f",
+      "match": true,
+      "stock": "0x6ccbd40f"
+    },
+    "qcom_scm_qsmmu500_wait_safe_toggle": {
+      "candidate": "0x81e1eabd",
+      "match": true,
+      "stock": "0x81e1eabd"
+    },
+    "qcom_scm_query_encrypted_log_feature": {
+      "candidate": "0x052efbfa",
+      "match": true,
+      "stock": "0x052efbfa"
+    },
+    "qcom_scm_query_log_status": {
+      "candidate": "0x052efbfa",
+      "match": true,
+      "stock": "0x052efbfa"
+    },
+    "qcom_scm_query_tz_time": {
+      "candidate": "0xb8c3167a",
+      "match": true,
+      "stock": "0xb8c3167a"
+    },
+    "qcom_scm_register_qsee_log_buf": {
+      "candidate": "0x047bed87",
+      "match": true,
+      "stock": "0x047bed87"
+    },
+    "qcom_scm_request_encrypted_log": {
+      "candidate": "0xcb6c8489",
+      "match": true,
+      "stock": "0xcb6c8489"
+    },
+    "qcom_scm_restore_sec_cfg": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_restore_sec_cfg_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_scm_sec_wdog_deactivate": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_sec_wdog_trigger": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_set_cold_boot_addr": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "qcom_scm_set_download_mode": {
+      "candidate": "0x96f1913e",
+      "match": true,
+      "stock": "0x96f1913e"
+    },
+    "qcom_scm_set_gic_cpuclass": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_set_remote_state": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "qcom_scm_set_warm_boot_addr": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    },
+    "qcom_scm_shm_bridge_create": {
+      "candidate": "0xf0f8d54e",
+      "match": true,
+      "stock": "0xf0f8d54e"
+    },
+    "qcom_scm_shm_bridge_delete": {
+      "candidate": "0x0c10e3f6",
+      "match": true,
+      "stock": "0x0c10e3f6"
+    },
+    "qcom_scm_shm_bridge_enable": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_scm_smmu_notify_secure_lut": {
+      "candidate": "0x804bf7f9",
+      "match": true,
+      "stock": "0x804bf7f9"
+    },
+    "qcom_scm_spin_cpu": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qtee_shmbridge_allocate_shm": {
+      "candidate": "0x019ffc09",
+      "match": true,
+      "stock": "0x019ffc09"
+    },
+    "qtee_shmbridge_deregister": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "qtee_shmbridge_flush_shm_buf": {
+      "candidate": "0x72036699",
+      "match": true,
+      "stock": "0x72036699"
+    },
+    "qtee_shmbridge_free_shm": {
+      "candidate": "0x72036699",
+      "match": true,
+      "stock": "0x72036699"
+    },
+    "qtee_shmbridge_inv_shm_buf": {
+      "candidate": "0x72036699",
+      "match": true,
+      "stock": "0x72036699"
+    },
+    "qtee_shmbridge_is_enabled": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qtee_shmbridge_query": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "qtee_shmbridge_register": {
+      "candidate": "0x705465f3",
+      "match": true,
+      "stock": "0x705465f3"
+    }
+  },
+  "kernel_source_imports": 86,
+  "matching_export_count": 98,
+  "matching_raw_functions": 132,
+  "module_provider_states": {
+    "gh_rm_drv": "offline_source_match",
+    "qcom_tzmem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 86,
+    "source_built_module_export": 7
+  },
+  "scope": "Pinned boot candidate promoted to strict source ABI comparison. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "devm_qcom_tzmem_pool_new": {
+      "crc": "0xe8cf2bb2",
+      "owner": "qcom_tzmem"
+    },
+    "gh_rm_get_this_vmid": {
+      "crc": "0xb0d16a30",
+      "owner": "gh_rm_drv"
+    },
+    "gh_rm_needs_scm_assign": {
+      "crc": "0xc4089fb5",
+      "owner": "gh_rm_drv"
+    },
+    "qcom_tzmem_alloc": {
+      "crc": "0x56c0c832",
+      "owner": "qcom_tzmem"
+    },
+    "qcom_tzmem_enable": {
+      "crc": "0x49734d60",
+      "owner": "qcom_tzmem"
+    },
+    "qcom_tzmem_free": {
+      "crc": "0xa9f07619",
+      "owner": "qcom_tzmem"
+    },
+    "qcom_tzmem_to_phys": {
+      "crc": "0x2209a62d",
+      "owner": "qcom_tzmem"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "qcom_tzmem",
+      "reference": "nx809j-qcom-tzmem-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcom_scm_assign_dump_table_region": "0xe982ff11",
+    "qcom_scm_assign_mem": "0xad9b4ffa",
+    "qcom_scm_assign_mem_regions": "0x222f66b0",
+    "qcom_scm_camera_protect_all": "0xf9dfc00b",
+    "qcom_scm_camera_protect_phy_lanes": "0x69bb1a86",
+    "qcom_scm_camera_update_camnoc_qos": "0xbcfb68ec",
+    "qcom_scm_cfg_pddr_protected_region": "0x05e8bfe7",
+    "qcom_scm_clear_ice_key": "0xac9c121f",
+    "qcom_scm_config_cpu_errata": "0x7851be11",
+    "qcom_scm_config_set_ice_key": "0x7f161746",
+    "qcom_scm_cpu_power_down": "0x10fe7377",
+    "qcom_scm_create_shm_bridge": "0xee22461a",
+    "qcom_scm_dcvs_ca_available": "0x5e505530",
+    "qcom_scm_dcvs_core_available": "0x5e505530",
+    "qcom_scm_dcvs_init_ca_v2": "0xedd09942",
+    "qcom_scm_dcvs_init_v2": "0x02f388e3",
+    "qcom_scm_dcvs_reset": "0x7851be11",
+    "qcom_scm_dcvs_update": "0xab762328",
+    "qcom_scm_dcvs_update_ca_v2": "0x5248090d",
+    "qcom_scm_dcvs_update_v2": "0xab762328",
+    "qcom_scm_delete_shm_bridge": "0x14d7a9f2",
+    "qcom_scm_derive_sw_secret": "0xc964b7cb",
+    "qcom_scm_disable_sdi": "0x7851be11",
+    "qcom_scm_enable_shm_bridge": "0x7851be11",
+    "qcom_scm_get_download_mode": "0xdadfafb2",
+    "qcom_scm_get_sec_dump_state": "0x95407245",
+    "qcom_scm_get_tz_feat_id_version": "0xd6eae5d3",
+    "qcom_scm_get_tz_log_feat_id": "0x3575235d",
+    "qcom_scm_gpu_init_regs": "0x77750399",
+    "qcom_scm_hdcp_available": "0x5e505530",
+    "qcom_scm_hdcp_req": "0x9b41c3b2",
+    "qcom_scm_ice_available": "0x5e505530",
+    "qcom_scm_ice_invalidate_key": "0x8424943e",
+    "qcom_scm_ice_set_key": "0xc19ee7ed",
+    "qcom_scm_invoke_callback_response": "0xa3ea39cb",
+    "qcom_scm_invoke_smc": "0xfc03a89b",
+    "qcom_scm_invoke_smc_legacy": "0xfc03a89b",
+    "qcom_scm_io_readl": "0xe75bf3fe",
+    "qcom_scm_io_reset": "0x7851be11",
+    "qcom_scm_io_writel": "0x985baf44",
+    "qcom_scm_iommu_secure_ptbl_init": "0xfca15f74",
+    "qcom_scm_iommu_secure_ptbl_size": "0x14ec4cc9",
+    "qcom_scm_iommu_set_cp_pool_size": "0xdf51a112",
+    "qcom_scm_iommu_set_pt_format": "0xc6f85120",
+    "qcom_scm_is_available": "0x5e505530",
+    "qcom_scm_is_mode_switch_available": "0x5e505530",
+    "qcom_scm_is_secure_wdog_trigger_available": "0x5e505530",
+    "qcom_scm_kgsl_dcvs_tuning": "0x1b72686b",
+    "qcom_scm_kgsl_init_regs": "0x77750399",
+    "qcom_scm_kgsl_set_smmu_aperture": "0xb7161817",
+    "qcom_scm_kgsl_set_smmu_lpac_aperture": "0xb7161817",
+    "qcom_scm_lmh_dcvsh": "0xbfe2375f",
+    "qcom_scm_lmh_dcvsh_available": "0x5e505530",
+    "qcom_scm_lmh_fetch_data": "0x3175863e",
+    "qcom_scm_lmh_profile_change": "0x2a00787f",
+    "qcom_scm_mem_protect_region_id": "0xb89d612f",
+    "qcom_scm_mem_protect_sd_ctrl": "0x811a8c15",
+    "qcom_scm_mem_protect_video_var": "0xb465df47",
+    "qcom_scm_ocmem_lock": "0x0b9b4622",
+    "qcom_scm_ocmem_lock_available": "0x5e505530",
+    "qcom_scm_ocmem_unlock": "0xb8ca3765",
+    "qcom_scm_pas_auth_and_reset": "0xcea87bad",
+    "qcom_scm_pas_init_image": "0x77cd0459",
+    "qcom_scm_pas_mem_setup": "0xbd052650",
+    "qcom_scm_pas_metadata_release": "0x94144f74",
+    "qcom_scm_pas_shutdown": "0xcea87bad",
+    "qcom_scm_pas_shutdown_retry": "0xcea87bad",
+    "qcom_scm_pas_supported": "0xae2cb4f0",
+    "qcom_scm_phy_update_scm_level_shifter": "0x7dac669f",
+    "qcom_scm_qseecom_call": "0xbf1bc3c1",
+    "qcom_scm_qsmmu500_wait_safe_toggle": "0x1e9fa4be",
+    "qcom_scm_query_encrypted_log_feature": "0xaa3e806b",
+    "qcom_scm_query_log_status": "0xa160465b",
+    "qcom_scm_query_tz_time": "0xca1d2ac5",
+    "qcom_scm_register_qsee_log_buf": "0x86734da0",
+    "qcom_scm_request_encrypted_log": "0x53359123",
+    "qcom_scm_restore_sec_cfg": "0x9f936788",
+    "qcom_scm_restore_sec_cfg_available": "0x5e505530",
+    "qcom_scm_sec_wdog_deactivate": "0x7851be11",
+    "qcom_scm_sec_wdog_trigger": "0x7851be11",
+    "qcom_scm_set_cold_boot_addr": "0x2dd490da",
+    "qcom_scm_set_download_mode": "0x7b11da95",
+    "qcom_scm_set_gic_cpuclass": "0x1f59d2c0",
+    "qcom_scm_set_remote_state": "0x8b83ee91",
+    "qcom_scm_set_warm_boot_addr": "0x2dd490da",
+    "qcom_scm_shm_bridge_create": "0x27b000fd",
+    "qcom_scm_shm_bridge_delete": "0x1c77396f",
+    "qcom_scm_shm_bridge_enable": "0x7851be11",
+    "qcom_scm_smmu_notify_secure_lut": "0xdf6c9556",
+    "qcom_scm_spin_cpu": "0x7851be11",
+    "qtee_shmbridge_allocate_shm": "0x8c00d5f5",
+    "qtee_shmbridge_deregister": "0x8f675fb7",
+    "qtee_shmbridge_flush_shm_buf": "0x26761149",
+    "qtee_shmbridge_free_shm": "0x26761149",
+    "qtee_shmbridge_inv_shm_buf": "0x26761149",
+    "qtee_shmbridge_is_enabled": "0x5e505530",
+    "qtee_shmbridge_query": "0x4c342100",
+    "qtee_shmbridge_register": "0xbc615406"
+  },
+  "stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

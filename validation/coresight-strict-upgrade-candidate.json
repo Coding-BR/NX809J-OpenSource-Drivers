@@ -1,0 +1,423 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "6683a3aca12f3002480b3b60585b520485a22e2bae0b9074a3542d0c4bbdc707",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 172,
+  "generated_exports": {
+    "coresight_add_helper": "0x97f29479",
+    "coresight_add_in_conn": "0xd27098d3",
+    "coresight_add_out_conn": "0x239948ad",
+    "coresight_add_sysfs_link": "0x697e987e",
+    "coresight_alloc_device_name": "0x33049551",
+    "coresight_barrier_pkt": "0x689f2095",
+    "coresight_claim_device": "0xea1e2dfb",
+    "coresight_claim_device_unlocked": "0xea1e2dfb",
+    "coresight_disable_path": "0x80a45bb6",
+    "coresight_disable_source": "0x44ce1bb6",
+    "coresight_disable_sysfs": "0x19925e8d",
+    "coresight_disclaim_device": "0x19925e8d",
+    "coresight_disclaim_device_unlocked": "0x19925e8d",
+    "coresight_enable_sysfs": "0xea1e2dfb",
+    "coresight_find_csdev_by_fwnode": "0x340693cd",
+    "coresight_find_input_type": "0x43f443f3",
+    "coresight_find_output_type": "0x43f443f3",
+    "coresight_get_cpu": "0x791f548a",
+    "coresight_get_device_name": "0x4cdf87ca",
+    "coresight_get_path": "0x9d6da4a6",
+    "coresight_get_percpu_sink": "0x0f31d7cc",
+    "coresight_get_platform_data": "0x92ac5fc1",
+    "coresight_get_sink": "0xbd1299bc",
+    "coresight_init_driver": "0xdee70440",
+    "coresight_loses_context_with_cpu": "0xea96fa9b",
+    "coresight_register": "0x6e922ca6",
+    "coresight_remove_cti_ops": "0xd272d446",
+    "coresight_remove_driver": "0x4525eb6e",
+    "coresight_remove_sysfs_link": "0xd735707a",
+    "coresight_set_cti_ops": "0xbe6f04bd",
+    "coresight_set_percpu_sink": "0xe133e673",
+    "coresight_simple_show32": "0xb2c8e940",
+    "coresight_simple_show_pair": "0xb2c8e940",
+    "coresight_timeout": "0xdb8aeae9",
+    "coresight_trace_id_free_reserved_id": "0x87697d5a",
+    "coresight_trace_id_get_cpu_id": "0xd0590b11",
+    "coresight_trace_id_get_system_id": "0x7851be11",
+    "coresight_trace_id_perf_start": "0xd272d446",
+    "coresight_trace_id_perf_stop": "0xd272d446",
+    "coresight_trace_id_put_cpu_id": "0x958914ad",
+    "coresight_trace_id_put_system_id": "0x87697d5a",
+    "coresight_trace_id_read_cpu_id": "0xd0590b11",
+    "coresight_trace_id_reserve_id": "0x3560edfe",
+    "coresight_unregister": "0x19925e8d",
+    "cscfg_activate_config": "0xa919d27a",
+    "cscfg_config_sysfs_get_active_cfg": "0x44c37a92",
+    "cscfg_csdev_disable_active_config": "0x19925e8d",
+    "cscfg_csdev_enable_active_config": "0x0a5862f7",
+    "cscfg_csdev_reset_feats": "0x19925e8d",
+    "cscfg_deactivate_config": "0x240f4caa",
+    "cscfg_load_config_sets": "0xe7d2764e",
+    "cscfg_register_csdev": "0xe8c181e3",
+    "cscfg_unload_config_sets": "0xfbd6507c",
+    "cscfg_unregister_csdev": "0x19925e8d",
+    "etm_event_get_path": "0x6861d62f",
+    "etm_perf_symlink": "0xce81ce73"
+  },
+  "kcfi": {
+    "coresight_add_helper": {
+      "candidate": "0x23dae867",
+      "match": true,
+      "stock": "0x23dae867"
+    },
+    "coresight_add_in_conn": {
+      "candidate": "0xccc456c3",
+      "match": true,
+      "stock": "0xccc456c3"
+    },
+    "coresight_add_out_conn": {
+      "candidate": "0x978dae44",
+      "match": true,
+      "stock": "0x978dae44"
+    },
+    "coresight_add_sysfs_link": {
+      "candidate": "0x2bcbad4b",
+      "match": true,
+      "stock": "0x2bcbad4b"
+    },
+    "coresight_alloc_device_name": {
+      "candidate": "0x7ec072cb",
+      "match": true,
+      "stock": "0x7ec072cb"
+    },
+    "coresight_claim_device": {
+      "candidate": "0x1401404b",
+      "match": true,
+      "stock": "0x1401404b"
+    },
+    "coresight_claim_device_unlocked": {
+      "candidate": "0x1401404b",
+      "match": true,
+      "stock": "0x1401404b"
+    },
+    "coresight_disable_path": {
+      "candidate": "0x116ecd2e",
+      "match": true,
+      "stock": "0x116ecd2e"
+    },
+    "coresight_disable_source": {
+      "candidate": "0x28f5b39f",
+      "match": true,
+      "stock": "0x28f5b39f"
+    },
+    "coresight_disable_sysfs": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "coresight_disclaim_device": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "coresight_disclaim_device_unlocked": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "coresight_enable_sysfs": {
+      "candidate": "0x1401404b",
+      "match": true,
+      "stock": "0x1401404b"
+    },
+    "coresight_find_csdev_by_fwnode": {
+      "candidate": "0x87c2af7f",
+      "match": true,
+      "stock": "0x87c2af7f"
+    },
+    "coresight_find_input_type": {
+      "candidate": "0xf13e7aca",
+      "match": true,
+      "stock": "0xf13e7aca"
+    },
+    "coresight_find_output_type": {
+      "candidate": "0xf13e7aca",
+      "match": true,
+      "stock": "0xf13e7aca"
+    },
+    "coresight_get_cpu": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "coresight_get_device_name": {
+      "candidate": "0xbcaaadc6",
+      "match": true,
+      "stock": "0xbcaaadc6"
+    },
+    "coresight_get_path": {
+      "candidate": "0xf2120ecc",
+      "match": true,
+      "stock": "0xf2120ecc"
+    },
+    "coresight_get_percpu_sink": {
+      "candidate": "0x7f9d1110",
+      "match": true,
+      "stock": "0x7f9d1110"
+    },
+    "coresight_get_platform_data": {
+      "candidate": "0xcf5bcdab",
+      "match": true,
+      "stock": "0xcf5bcdab"
+    },
+    "coresight_get_sink": {
+      "candidate": "0x27b5b17e",
+      "match": true,
+      "stock": "0x27b5b17e"
+    },
+    "coresight_init_driver": {
+      "candidate": "0x6e0a5647",
+      "match": true,
+      "stock": "0x6e0a5647"
+    },
+    "coresight_loses_context_with_cpu": {
+      "candidate": "0x953c5c8a",
+      "match": true,
+      "stock": "0x953c5c8a"
+    },
+    "coresight_register": {
+      "candidate": "0x38401760",
+      "match": true,
+      "stock": "0x38401760"
+    },
+    "coresight_remove_cti_ops": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "coresight_remove_driver": {
+      "candidate": "0x6e99a58f",
+      "match": true,
+      "stock": "0x6e99a58f"
+    },
+    "coresight_remove_sysfs_link": {
+      "candidate": "0x8c9bbc72",
+      "match": true,
+      "stock": "0x8c9bbc72"
+    },
+    "coresight_set_cti_ops": {
+      "candidate": "0xf9824b2b",
+      "match": true,
+      "stock": "0xf9824b2b"
+    },
+    "coresight_set_percpu_sink": {
+      "candidate": "0xf63fba1b",
+      "match": true,
+      "stock": "0xf63fba1b"
+    },
+    "coresight_simple_show32": {
+      "candidate": "0xae84bcd4",
+      "match": true,
+      "stock": "0xae84bcd4"
+    },
+    "coresight_simple_show_pair": {
+      "candidate": "0xae84bcd4",
+      "match": true,
+      "stock": "0xae84bcd4"
+    },
+    "coresight_timeout": {
+      "candidate": "0x47a3cb39",
+      "match": true,
+      "stock": "0x47a3cb39"
+    },
+    "coresight_trace_id_free_reserved_id": {
+      "candidate": "0x454a91cb",
+      "match": true,
+      "stock": "0x454a91cb"
+    },
+    "coresight_trace_id_get_cpu_id": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "coresight_trace_id_get_system_id": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "coresight_trace_id_perf_start": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "coresight_trace_id_perf_stop": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "coresight_trace_id_put_cpu_id": {
+      "candidate": "0x454a91cb",
+      "match": true,
+      "stock": "0x454a91cb"
+    },
+    "coresight_trace_id_put_system_id": {
+      "candidate": "0x454a91cb",
+      "match": true,
+      "stock": "0x454a91cb"
+    },
+    "coresight_trace_id_read_cpu_id": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "coresight_trace_id_reserve_id": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "coresight_unregister": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "cscfg_activate_config": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "cscfg_config_sysfs_get_active_cfg": {
+      "candidate": "0xff6642fb",
+      "match": true,
+      "stock": "0xff6642fb"
+    },
+    "cscfg_csdev_disable_active_config": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "cscfg_csdev_enable_active_config": {
+      "candidate": "0x7ae49679",
+      "match": true,
+      "stock": "0x7ae49679"
+    },
+    "cscfg_csdev_reset_feats": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "cscfg_deactivate_config": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "cscfg_load_config_sets": {
+      "candidate": "0xfeef7576",
+      "match": true,
+      "stock": "0xfeef7576"
+    },
+    "cscfg_register_csdev": {
+      "candidate": "0xa7ba011c",
+      "match": true,
+      "stock": "0xa7ba011c"
+    },
+    "cscfg_unload_config_sets": {
+      "candidate": "0xb544d3a7",
+      "match": true,
+      "stock": "0xb544d3a7"
+    },
+    "cscfg_unregister_csdev": {
+      "candidate": "0x201f414c",
+      "match": true,
+      "stock": "0x201f414c"
+    },
+    "etm_event_get_path": {
+      "candidate": "0xf71fbb7a",
+      "match": true,
+      "stock": "0xf71fbb7a"
+    },
+    "etm_perf_symlink": {
+      "candidate": "0x842939cb",
+      "match": true,
+      "stock": "0x842939cb"
+    }
+  },
+  "kernel_source_imports": 113,
+  "matching_export_count": 56,
+  "matching_raw_functions": 172,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 113
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "coresight_add_helper": "0x97f29479",
+    "coresight_add_in_conn": "0xd27098d3",
+    "coresight_add_out_conn": "0x239948ad",
+    "coresight_add_sysfs_link": "0x697e987e",
+    "coresight_alloc_device_name": "0x33049551",
+    "coresight_barrier_pkt": "0x689f2095",
+    "coresight_claim_device": "0xea1e2dfb",
+    "coresight_claim_device_unlocked": "0xea1e2dfb",
+    "coresight_disable_path": "0x80a45bb6",
+    "coresight_disable_source": "0x44ce1bb6",
+    "coresight_disable_sysfs": "0x19925e8d",
+    "coresight_disclaim_device": "0x19925e8d",
+    "coresight_disclaim_device_unlocked": "0x19925e8d",
+    "coresight_enable_sysfs": "0xea1e2dfb",
+    "coresight_find_csdev_by_fwnode": "0x340693cd",
+    "coresight_find_input_type": "0x43f443f3",
+    "coresight_find_output_type": "0x43f443f3",
+    "coresight_get_cpu": "0x791f548a",
+    "coresight_get_device_name": "0x4cdf87ca",
+    "coresight_get_path": "0x9d6da4a6",
+    "coresight_get_percpu_sink": "0x0f31d7cc",
+    "coresight_get_platform_data": "0x92ac5fc1",
+    "coresight_get_sink": "0xbd1299bc",
+    "coresight_init_driver": "0xdee70440",
+    "coresight_loses_context_with_cpu": "0xea96fa9b",
+    "coresight_register": "0x6e922ca6",
+    "coresight_remove_cti_ops": "0xd272d446",
+    "coresight_remove_driver": "0x4525eb6e",
+    "coresight_remove_sysfs_link": "0xd735707a",
+    "coresight_set_cti_ops": "0xbe6f04bd",
+    "coresight_set_percpu_sink": "0xe133e673",
+    "coresight_simple_show32": "0xb2c8e940",
+    "coresight_simple_show_pair": "0xb2c8e940",
+    "coresight_timeout": "0xdb8aeae9",
+    "coresight_trace_id_free_reserved_id": "0x87697d5a",
+    "coresight_trace_id_get_cpu_id": "0xd0590b11",
+    "coresight_trace_id_get_system_id": "0x7851be11",
+    "coresight_trace_id_perf_start": "0xd272d446",
+    "coresight_trace_id_perf_stop": "0xd272d446",
+    "coresight_trace_id_put_cpu_id": "0x958914ad",
+    "coresight_trace_id_put_system_id": "0x87697d5a",
+    "coresight_trace_id_read_cpu_id": "0xd0590b11",
+    "coresight_trace_id_reserve_id": "0x3560edfe",
+    "coresight_unregister": "0x19925e8d",
+    "cscfg_activate_config": "0xa919d27a",
+    "cscfg_config_sysfs_get_active_cfg": "0x44c37a92",
+    "cscfg_csdev_disable_active_config": "0x19925e8d",
+    "cscfg_csdev_enable_active_config": "0x0a5862f7",
+    "cscfg_csdev_reset_feats": "0x19925e8d",
+    "cscfg_deactivate_config": "0x240f4caa",
+    "cscfg_load_config_sets": "0xe7d2764e",
+    "cscfg_register_csdev": "0xe8c181e3",
+    "cscfg_unload_config_sets": "0xfbd6507c",
+    "cscfg_unregister_csdev": "0x19925e8d",
+    "etm_event_get_path": "0x6861d62f",
+    "etm_perf_symlink": "0xce81ce73"
+  },
+  "stock_sha256": "cf84d331c792244f0a90775c65700726ac685650ee30120a2196b00634957f0d",
+  "verified_data_exports": {
+    "coresight_barrier_pkt": {
+      "relocations": 0,
+      "sha256": "c66856d3622ef1af1acca8762554ca873b9ea946fc38967d2d42caba297dc8d7",
+      "size": 16,
+      "targets": []
+    }
+  },
+  "versions_match": true
+}

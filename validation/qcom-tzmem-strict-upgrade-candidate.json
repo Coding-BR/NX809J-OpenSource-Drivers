@@ -1,0 +1,77 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c5a8d068b381fa7382fa76671bc4d6d8900e74413bb4fdccd32bcaeb60f49f48",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 9,
+  "generated_exports": {
+    "devm_qcom_tzmem_pool_new": "0xe8cf2bb2",
+    "qcom_tzmem_alloc": "0x56c0c832",
+    "qcom_tzmem_enable": "0x49734d60",
+    "qcom_tzmem_free": "0xa9f07619",
+    "qcom_tzmem_pool_free": "0xb033a173",
+    "qcom_tzmem_pool_new": "0x309d000c",
+    "qcom_tzmem_to_phys": "0x2209a62d"
+  },
+  "kcfi": {
+    "devm_qcom_tzmem_pool_new": {
+      "candidate": "0xda0cbbbb",
+      "match": true,
+      "stock": "0xda0cbbbb"
+    },
+    "qcom_tzmem_alloc": {
+      "candidate": "0x82141adc",
+      "match": true,
+      "stock": "0x82141adc"
+    },
+    "qcom_tzmem_enable": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "qcom_tzmem_free": {
+      "candidate": "0x0ef81b7d",
+      "match": true,
+      "stock": "0x0ef81b7d"
+    },
+    "qcom_tzmem_pool_free": {
+      "candidate": "0x2e139276",
+      "match": true,
+      "stock": "0x2e139276"
+    },
+    "qcom_tzmem_pool_new": {
+      "candidate": "0x4fb027bd",
+      "match": true,
+      "stock": "0x4fb027bd"
+    },
+    "qcom_tzmem_to_phys": {
+      "candidate": "0x41b78b02",
+      "match": true,
+      "stock": "0x41b78b02"
+    }
+  },
+  "kernel_source_imports": 26,
+  "matching_export_count": 7,
+  "matching_raw_functions": 9,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 26
+  },
+  "scope": "Pinned boot candidate promoted to strict source ABI comparison. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "devm_qcom_tzmem_pool_new": "0xe8cf2bb2",
+    "qcom_tzmem_alloc": "0x56c0c832",
+    "qcom_tzmem_enable": "0x49734d60",
+    "qcom_tzmem_free": "0xa9f07619",
+    "qcom_tzmem_pool_free": "0xb033a173",
+    "qcom_tzmem_pool_new": "0x309d000c",
+    "qcom_tzmem_to_phys": "0x2209a62d"
+  },
+  "stock_sha256": "7378e74457a7911d7b3d9f540ec9ffcae1d49f0d3b8fbd67e185a96714efcfb1",
+  "versions_match": true
+}

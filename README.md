@@ -4,7 +4,7 @@
 
 [English](#english) · [Português](#portugues)
 
-[Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md)
+[Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
 ## Integração do kernel / Kernel integration
 
@@ -30,7 +30,13 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Áudio · oito comparações offline adicionais.** [Resultados e fontes](docs/audio-strict-offline-2026-12-30.md). Sem instalação no aparelho. / No device installation.
 
-**Progresso offline / Offline progress.** 263 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Índice estrito / Strict index.** [255 módulos com evidências de comparação](docs/strict-revalidation-2026-12-31.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
+
+**Progresso offline / Offline progress.** 264 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+
+**Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
+
+**SPS.** [sps_drv](docs/sps-drv-source-abi.md) passou em 131/131 funções, 72 CRCs de importação e 35 exportações offline. Sem instalação. / No installation.
 
 **GSI.** [gsim](docs/gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação e 81 exportações offline. Sem instalação. / No installation.
 

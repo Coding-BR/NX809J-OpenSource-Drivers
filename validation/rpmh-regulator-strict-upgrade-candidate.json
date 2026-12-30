@@ -1,0 +1,101 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d4a54c6883cb642fa9a4e0bb269c1e73cf4e288195b1a1738367b9dc373e9e35",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 19,
+  "generated_exports": {},
+  "kernel_source_imports": 27,
+  "matching_export_count": 0,
+  "matching_raw_functions": 19,
+  "module_provider_states": {
+    "cmd-db": "offline_source_match",
+    "debug-regulator": "offline_source_match",
+    "proxy-consumer": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match",
+    "qcom_rpmh": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 27,
+    "source_built_module_export": 11
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "cmd_db_read_addr": {
+      "crc": "0x4d64b501",
+      "owner": "cmd-db"
+    },
+    "cmd_db_read_aux_data": {
+      "crc": "0x820cc539",
+      "owner": "cmd-db"
+    },
+    "cmd_db_read_slave_id": {
+      "crc": "0x8c5083e1",
+      "owner": "cmd-db"
+    },
+    "devm_regulator_debug_register": {
+      "crc": "0xe4205057",
+      "owner": "debug-regulator"
+    },
+    "devm_regulator_proxy_consumer_register": {
+      "crc": "0x01820f36",
+      "owner": "proxy-consumer"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "regulator_proxy_consumer_sync_state": {
+      "crc": "0x60a81c31",
+      "owner": "proxy-consumer"
+    },
+    "rpmh_write": {
+      "crc": "0x226c0915",
+      "owner": "qcom_rpmh"
+    },
+    "rpmh_write_async": {
+      "crc": "0x226c0915",
+      "owner": "qcom_rpmh"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "f9ee14ed0c364e979bb9d66b588b6de2a0f024dc1e449b69380aaaff4ce21d87",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

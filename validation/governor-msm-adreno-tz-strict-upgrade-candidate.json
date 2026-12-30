@@ -1,0 +1,96 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "ca046258d50688d5ba4420e1921616ca932387ab4060b3a717fe4ce8224bf02d",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 14,
+  "generated_exports": {
+    "msm_adreno_tz_reinit": "0xfd32e856"
+  },
+  "kcfi": {
+    "msm_adreno_tz_reinit": {
+      "candidate": "0x1041c9f8",
+      "match": true,
+      "stock": "0x1041c9f8"
+    }
+  },
+  "kernel_source_imports": 22,
+  "matching_export_count": 1,
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 22,
+    "source_built_module_export": 12
+  },
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_dcvs_ca_available": {
+      "crc": "0x5e505530",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_core_available": {
+      "crc": "0x5e505530",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_init_ca_v2": {
+      "crc": "0xedd09942",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_init_v2": {
+      "crc": "0x02f388e3",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_reset": {
+      "crc": "0x7851be11",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_update": {
+      "crc": "0xab762328",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_update_ca_v2": {
+      "crc": "0x5248090d",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_dcvs_update_v2": {
+      "crc": "0xab762328",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_io_reset": {
+      "crc": "0x7851be11",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_allocate_shm": {
+      "crc": "0x8c00d5f5",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_free_shm": {
+      "crc": "0x26761149",
+      "owner": "qcom-scm"
+    },
+    "qtee_shmbridge_is_enabled": {
+      "crc": "0x5e505530",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "msm_adreno_tz_reinit": "0xfd32e856"
+  },
+  "stock_sha256": "ae106d30073cbf3aeddd62a89947f4928080876af08204391dac6ad715cc69e7",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

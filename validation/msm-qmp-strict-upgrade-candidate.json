@@ -1,0 +1,67 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e552e7d6a1085d6ef62b02f01fdf18cc4cc13a9ba95ee2d75a3abf7a29965ace",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 28,
+  "generated_exports": {},
+  "kernel_source_imports": 53,
+  "matching_export_count": 0,
+  "matching_raw_functions": 28,
+  "module_provider_states": {
+    "qcom_aoss": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match",
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 53,
+    "source_built_module_export": 5
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    },
+    "qmp_get": {
+      "crc": "0x91c79421",
+      "owner": "qcom_aoss"
+    },
+    "qmp_send": {
+      "crc": "0x887664c0",
+      "owner": "qcom_aoss"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_aoss",
+      "reference": "nx809j-qcom-aoss-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "a3c043b4fb7d297dff3746aafd54e03487c4fa3d6b3e6f60e251e4b36eb36269",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

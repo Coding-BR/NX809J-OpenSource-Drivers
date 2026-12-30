@@ -1,0 +1,298 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e87a118f3bc79433453d0b688d50a8a45581c6f8045f1eaffeb50a47369970a0",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 131,
+  "generated_exports": {
+    "sps_alloc_endpoint": "0x8a194661",
+    "sps_alloc_mem": "0xe34816bf",
+    "sps_bam_disable_irqs": "0xd8cedbfd",
+    "sps_bam_enable_irqs": "0xd8cedbfd",
+    "sps_bam_process_irq": "0xd8cedbfd",
+    "sps_connect": "0xebe7a64f",
+    "sps_ctrl_bam_dma_clk": "0x24fc4251",
+    "sps_deregister_bam_device": "0xc9e5f60f",
+    "sps_device_reset": "0xd8cedbfd",
+    "sps_disconnect": "0x4307aada",
+    "sps_flow_off": "0xf58a6c61",
+    "sps_flow_on": "0x4307aada",
+    "sps_free_endpoint": "0x14753fe2",
+    "sps_free_mem": "0x458b9e03",
+    "sps_get_bam_addr": "0xfaa3cbeb",
+    "sps_get_bam_debug_info": "0x52fcecf9",
+    "sps_get_config": "0xd0e7e873",
+    "sps_get_event": "0xb1f2a4b9",
+    "sps_get_free_count": "0xd6c3a6a8",
+    "sps_get_iovec": "0x73e331dc",
+    "sps_get_unused_desc_num": "0x642db9b9",
+    "sps_is_pipe_empty": "0x55a52458",
+    "sps_phy2h": "0x6f66d4c6",
+    "sps_pipe_disable": "0xcd8e75a6",
+    "sps_pipe_inject_zlt": "0xec831a87",
+    "sps_pipe_pending_desc": "0x11e264f5",
+    "sps_pipe_reset": "0xcd8e75a6",
+    "sps_register_bam_device": "0x7a56421e",
+    "sps_register_event": "0xef6802f1",
+    "sps_set_config": "0xd0e7e873",
+    "sps_set_owner": "0x2194659b",
+    "sps_setup_bam2bam_fifo": "0x4a2c3dc5",
+    "sps_timer_ctrl": "0x7277dc53",
+    "sps_transfer": "0x9d703ace",
+    "sps_transfer_one": "0xc3a96060"
+  },
+  "kcfi": {
+    "sps_alloc_endpoint": {
+      "candidate": "0x286b8aec",
+      "match": true,
+      "stock": "0x286b8aec"
+    },
+    "sps_alloc_mem": {
+      "candidate": "0x75f0f4da",
+      "match": true,
+      "stock": "0x75f0f4da"
+    },
+    "sps_bam_disable_irqs": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "sps_bam_enable_irqs": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "sps_bam_process_irq": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "sps_connect": {
+      "candidate": "0x47e13c5f",
+      "match": true,
+      "stock": "0x47e13c5f"
+    },
+    "sps_ctrl_bam_dma_clk": {
+      "candidate": "0x81e1eabd",
+      "match": true,
+      "stock": "0x81e1eabd"
+    },
+    "sps_deregister_bam_device": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "sps_device_reset": {
+      "candidate": "0xd2d75b28",
+      "match": true,
+      "stock": "0xd2d75b28"
+    },
+    "sps_disconnect": {
+      "candidate": "0x1318c5ad",
+      "match": true,
+      "stock": "0x1318c5ad"
+    },
+    "sps_flow_off": {
+      "candidate": "0xb99101aa",
+      "match": true,
+      "stock": "0xb99101aa"
+    },
+    "sps_flow_on": {
+      "candidate": "0x1318c5ad",
+      "match": true,
+      "stock": "0x1318c5ad"
+    },
+    "sps_free_endpoint": {
+      "candidate": "0x1318c5ad",
+      "match": true,
+      "stock": "0x1318c5ad"
+    },
+    "sps_free_mem": {
+      "candidate": "0xd5c80530",
+      "match": true,
+      "stock": "0xd5c80530"
+    },
+    "sps_get_bam_addr": {
+      "candidate": "0xdeffc6db",
+      "match": true,
+      "stock": "0xdeffc6db"
+    },
+    "sps_get_bam_debug_info": {
+      "candidate": "0x0e0208dd",
+      "match": true,
+      "stock": "0x0e0208dd"
+    },
+    "sps_get_config": {
+      "candidate": "0x47e13c5f",
+      "match": true,
+      "stock": "0x47e13c5f"
+    },
+    "sps_get_event": {
+      "candidate": "0x9007b63d",
+      "match": true,
+      "stock": "0x9007b63d"
+    },
+    "sps_get_free_count": {
+      "candidate": "0x4cce8e56",
+      "match": true,
+      "stock": "0x4cce8e56"
+    },
+    "sps_get_iovec": {
+      "candidate": "0xb83a3f66",
+      "match": true,
+      "stock": "0xb83a3f66"
+    },
+    "sps_get_unused_desc_num": {
+      "candidate": "0x4cce8e56",
+      "match": true,
+      "stock": "0x4cce8e56"
+    },
+    "sps_is_pipe_empty": {
+      "candidate": "0x4cce8e56",
+      "match": true,
+      "stock": "0x4cce8e56"
+    },
+    "sps_phy2h": {
+      "candidate": "0x7044b0a1",
+      "match": true,
+      "stock": "0x7044b0a1"
+    },
+    "sps_pipe_disable": {
+      "candidate": "0xd78c25fb",
+      "match": true,
+      "stock": "0xd78c25fb"
+    },
+    "sps_pipe_inject_zlt": {
+      "candidate": "0xd78c25fb",
+      "match": true,
+      "stock": "0xd78c25fb"
+    },
+    "sps_pipe_pending_desc": {
+      "candidate": "0x4ea65d30",
+      "match": true,
+      "stock": "0x4ea65d30"
+    },
+    "sps_pipe_reset": {
+      "candidate": "0xd78c25fb",
+      "match": true,
+      "stock": "0xd78c25fb"
+    },
+    "sps_register_bam_device": {
+      "candidate": "0x564ffa7d",
+      "match": true,
+      "stock": "0x564ffa7d"
+    },
+    "sps_register_event": {
+      "candidate": "0xcfc44da9",
+      "match": true,
+      "stock": "0xcfc44da9"
+    },
+    "sps_set_config": {
+      "candidate": "0x47e13c5f",
+      "match": true,
+      "stock": "0x47e13c5f"
+    },
+    "sps_set_owner": {
+      "candidate": "0xa79f0154",
+      "match": true,
+      "stock": "0xa79f0154"
+    },
+    "sps_setup_bam2bam_fifo": {
+      "candidate": "0xa7a3d628",
+      "match": true,
+      "stock": "0xa7a3d628"
+    },
+    "sps_timer_ctrl": {
+      "candidate": "0x736f9823",
+      "match": true,
+      "stock": "0x736f9823"
+    },
+    "sps_transfer": {
+      "candidate": "0x0815466a",
+      "match": true,
+      "stock": "0x0815466a"
+    },
+    "sps_transfer_one": {
+      "candidate": "0x1a2284b3",
+      "match": true,
+      "stock": "0x1a2284b3"
+    }
+  },
+  "kernel_source_imports": 69,
+  "matching_export_count": 35,
+  "matching_raw_functions": 131,
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 69,
+    "source_built_module_export": 3
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "sps_alloc_endpoint": "0x8a194661",
+    "sps_alloc_mem": "0xe34816bf",
+    "sps_bam_disable_irqs": "0xd8cedbfd",
+    "sps_bam_enable_irqs": "0xd8cedbfd",
+    "sps_bam_process_irq": "0xd8cedbfd",
+    "sps_connect": "0xebe7a64f",
+    "sps_ctrl_bam_dma_clk": "0x24fc4251",
+    "sps_deregister_bam_device": "0xc9e5f60f",
+    "sps_device_reset": "0xd8cedbfd",
+    "sps_disconnect": "0x4307aada",
+    "sps_flow_off": "0xf58a6c61",
+    "sps_flow_on": "0x4307aada",
+    "sps_free_endpoint": "0x14753fe2",
+    "sps_free_mem": "0x458b9e03",
+    "sps_get_bam_addr": "0xfaa3cbeb",
+    "sps_get_bam_debug_info": "0x52fcecf9",
+    "sps_get_config": "0xd0e7e873",
+    "sps_get_event": "0xb1f2a4b9",
+    "sps_get_free_count": "0xd6c3a6a8",
+    "sps_get_iovec": "0x73e331dc",
+    "sps_get_unused_desc_num": "0x642db9b9",
+    "sps_is_pipe_empty": "0x55a52458",
+    "sps_phy2h": "0x6f66d4c6",
+    "sps_pipe_disable": "0xcd8e75a6",
+    "sps_pipe_inject_zlt": "0xec831a87",
+    "sps_pipe_pending_desc": "0x11e264f5",
+    "sps_pipe_reset": "0xcd8e75a6",
+    "sps_register_bam_device": "0x7a56421e",
+    "sps_register_event": "0xef6802f1",
+    "sps_set_config": "0xd0e7e873",
+    "sps_set_owner": "0x2194659b",
+    "sps_setup_bam2bam_fifo": "0x4a2c3dc5",
+    "sps_timer_ctrl": "0x7277dc53",
+    "sps_transfer": "0x9d703ace",
+    "sps_transfer_one": "0xc3a96060"
+  },
+  "stock_sha256": "76adc216512ed7bee30b1bbae91d5014f7aa821fff53963ef82344ae0da15dbb",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}
