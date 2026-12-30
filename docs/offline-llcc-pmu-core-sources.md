@@ -126,3 +126,7 @@ A fonte [OnePlus fixada](../references/nx809j-extended/SOURCE.md) foi compilada 
 ## Alocação de cache / Cache allocation
 
 A candidata [qcom_cache_allocation](../references/nx809j-qcom-cache-allocation/SOURCE.md) passou na comparação offline com provedores MPAM reconstruídos. A fonte foi adaptada e inclui caminhos `BUG_ON` inferidos. Esses caminhos exigem revisão antes de qualquer teste no aparelho. / The adapted source includes inferred `BUG_ON` paths that require review before device testing.
+
+## SLC MPAM
+
+A [fonte fixada](../references/nx809j-extended/SOURCE.md) foi compilada com os provedores platform-mpam e mpam-msc reconstruídos. Os arquivos e o Makefile estão no [manifesto ABI](../references/nx809j-slc-mpam-source-abi/). A comparação permanece offline. / The pinned source passed offline comparison with rebuilt providers.

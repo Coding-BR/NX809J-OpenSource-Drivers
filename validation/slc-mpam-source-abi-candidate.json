@@ -1,0 +1,78 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4ceed7410a049de8047bcd6413779f42bbe892a40c60237cc53983e09fdc099b",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 13,
+  "generated_exports": {},
+  "kernel_source_imports": 26,
+  "matching_export_count": 0,
+  "matching_raw_functions": 13,
+  "module_provider_states": {
+    "mpam_msc": "offline_source_match",
+    "platform_mpam": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 26,
+    "source_built_module_export": 9
+  },
+  "scope": "Pinned source and source-generated kernel CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "msc_system_get_device_capability": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_get_mpam_version": {
+      "crc": "0xd2fc5b24",
+      "owner": "mpam_msc"
+    },
+    "msc_system_get_partition": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_mon_config": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_mon_read_all": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_mon_stats_read": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "msc_system_set_partition": {
+      "crc": "0x883549b2",
+      "owner": "mpam_msc"
+    },
+    "platform_mpam_get_root_group": {
+      "crc": "0x2cd6a839",
+      "owner": "platform_mpam"
+    },
+    "qcom_msc_lookup": {
+      "crc": "0x0e355d13",
+      "owner": "mpam_msc"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "mpam_msc",
+      "reference": "nx809j-mpam-msc-source-abi"
+    },
+    {
+      "module": "platform_mpam",
+      "reference": "nx809j-platform-mpam-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "78551609991dbb505b844982ecc9b97d7e185f574990e77edc48d9daf8116629",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

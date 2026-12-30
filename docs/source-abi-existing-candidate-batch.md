@@ -92,6 +92,8 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 
 | qcom-cache-allocation | 62/62 | 45 + 3 módulo/module | 0 | [Relatório](../validation/qcom-cache-allocation-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-cache-allocation-source-abi/) · [Comparações](../validation/source-abi/qcom-cache-allocation/) |
 
+| slc-mpam | 13/13 | 26 + 9 módulo/module | 0 | [Relatório](../validation/slc-mpam-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-slc-mpam-source-abi/) · [Comparações](../validation/source-abi/slc-mpam/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
