@@ -22,6 +22,7 @@ for e in json.loads((root/'references/nx809j-qrtr-source-abi/sources.json').read
 PY
 mkdir "$output"
 cp -a "$root/drivers/qrtr/." "$output/"
+patch -d "$output" -p1 < "$root/references/nx809j-qrtr-source-review/stock-log-alignment.patch"
 cp "$base" "$output/providers.symvers"
 make -C "$kernel" O="$build" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 KBUILD_SYMTYPES=1 CONFIG_DEBUG_INFO_BTF= CONFIG_DEBUG_INFO_BTF_MODULES= -j4 lib/string.o kernel/sched/syscalls.o lib/xarray.o
 for cmd in lib/.string.o.cmd kernel/sched/.syscalls.o.cmd lib/.xarray.o.cmd; do
