@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [Pesquisa AW86938](haptic-86938-source-probe.md). Objeto exploratório com 5 funções brutas coincidentes. Módulo pendente, sem instalação. / Module remains pending, no installation.
+
 **31/12/2026 ·** [SLIMbus NGD com cabeçalho QMI correspondente](slim-qcom-ngd-qmi-source.md). 44/44 funções e 118/118 CRCs coincidem. Cadeia Remoteproc parcial, sem instalação. / Remoteproc chain remains partial, no installation.
 
 **31/12/2026 ·** [SLIMbus NGD e PDR](slim-qcom-ngd-source-partial.md). NGD apresentou 118 CRCs e 41/44 funções normalizadas. Runtime divergente, sem instalação. / Runtime differs, no installation.

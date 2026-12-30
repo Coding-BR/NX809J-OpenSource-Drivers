@@ -24,6 +24,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
+**Haptic AW86938 · pesquisa / research.** [Objeto exploratório e diferenças](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
+
 **SLIMbus NGD · correspondência offline / offline match.** [44/44 funções, 118/118 CRCs e runtime normalizado coincidem](docs/slim-qcom-ngd-qmi-source.md). A cadeia Remoteproc permanece parcial. Sem instalação. / Remoteproc remains partial. No installation.
 
 **qcom_q6v5 · parcial / partial.** [Sysmon e Remoteproc compilados de fonte, 47/47 CRCs de importação e 13/13 KCFI](docs/qcom-q6v5-source-remoteproc.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
