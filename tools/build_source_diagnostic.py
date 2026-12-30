@@ -233,6 +233,33 @@ def main():
     flags = (f"-fmacro-prefix-map={module}={prefix} "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
              f"-fdebug-prefix-map={build}=../nx809j-kernel-out")
+    for define in config.get("config_defines", []):
+        if not re.fullmatch(r"CONFIG_[A-Z0-9_]+(?:=[01])?", define):
+            raise SystemExit("Invalid configuration define")
+        flags += " -D" + define
+    for directory in config.get("module_include_dirs", []):
+        include = (module / directory).resolve()
+        if not include.is_relative_to(module) or not include.is_dir():
+            raise SystemExit("Invalid module include directory")
+        flags += " -I" + str(include)
+    for directory in config.get("kernel_include_dirs", []):
+        relative = Path(directory)
+        include = kernel / relative
+        if relative.is_absolute() or ".." in relative.parts or not include.is_dir():
+            raise SystemExit("Invalid kernel include directory")
+        flags += " -I" + str(include)
+    for filename in config.get("module_forced_includes", []):
+        include = (module / filename).resolve()
+        if not include.is_relative_to(module) or not include.is_file():
+            raise SystemExit("Invalid forced include")
+        flags += " -include " + str(include)
+    for item in config.get("module_prefix_maps", []):
+        source = (module / item["directory"]).resolve()
+        replacement = item["prefix"]
+        if (not source.is_relative_to(module) or not source.is_dir()
+                or not re.fullmatch(r"[A-Za-z0-9_./-]+", replacement)):
+            raise SystemExit("Invalid module prefix map")
+        flags += f" -fmacro-prefix-map={source}={replacement}"
     for directory in config.get("include_dirs", []):
         include = (ROOT / directory).resolve()
         if not include.is_relative_to(ROOT) or not include.is_dir():
@@ -256,6 +283,16 @@ def main():
     if not exports_match and not config.get("allow_export_mismatch"):
         raise SystemExit("Export CRC mismatch")
     runtime_options = ["--codetag-lines", "--named-bss"]
+    if config.get("anonymous_rodata_map"):
+        mapping = (ROOT / config["anonymous_rodata_map"]).resolve()
+        if not mapping.is_relative_to(ROOT) or not mapping.is_file():
+            raise SystemExit("Invalid anonymous rodata map")
+        runtime_options += ["--anonymous-rodata-map", str(mapping)]
+    if config.get("rodata_suffix_bytes"):
+        size = config["rodata_suffix_bytes"]
+        if not isinstance(size, int) or size < 0:
+            raise SystemExit("Invalid rodata suffix size")
+        runtime_options += ["--rodata-suffix-bytes", str(size)]
     if config.get("symbol_map"):
         symbol_map = (ROOT / config["symbol_map"]).resolve()
         if not symbol_map.is_relative_to(ROOT) or not symbol_map.is_file():
@@ -368,7 +405,9 @@ def main():
                            stdout=stream, check=True)
         report["consumer_kcfi_audit_passed"] = True
     if config.get("require_source_match"):
-        if (omitted or config["extra_imports"] or provider_name or type_provider or source_providers or boot_providers
+        if (omitted or config["extra_imports"] or provider_name or type_provider or boot_providers
+                or any(state != "offline_source_match" for state in provider_states.values())
+                or len(provider_states) != len(source_providers)
                 or matches != len(functions) or not functions or not runtime["object_normalized_match"]
                 or not exports_match or not report.get("dependencies_match")
                 or set(report.get("kcfi", {})) != set(stock_exports)

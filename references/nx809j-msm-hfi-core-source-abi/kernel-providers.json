@@ -1,0 +1,488 @@
+[
+  {
+    "build_target": "arch/arm64/kernel/alternative.o",
+    "kernel_path": "arch/arm64/kernel/alternative.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "cf944f4d2c87d3e095ac1d16b76f228f90474c565d4a95018c0cc66de7405e7e",
+    "symbols": {
+      "alt_cb_patch_nops": "0xb8c8345a"
+    }
+  },
+  {
+    "build_target": "arch/arm64/kernel/io.o",
+    "kernel_path": "arch/arm64/kernel/io.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "336bfe54eaec46b04a7bad69ea6eb323b6acf5e63b671506c64a5560440a8926",
+    "symbols": {
+      "__memset_io": "0x35a367f6"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/copy_from_user.o",
+    "kernel_path": "arch/arm64/lib/copy_from_user.S",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "503ca9882cd8e5cafa9a668cf957a3196d24c02f709de43ea28dd550ceec666c",
+    "symbols": {
+      "__arch_copy_from_user": "0x1f42c609"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/copy_to_user.o",
+    "kernel_path": "arch/arm64/lib/copy_to_user.S",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "7d5992dbb545a838e1a6b491ba3f5d5dfde0bf2cd05449873a302f75a19ab559",
+    "symbols": {
+      "__arch_copy_to_user": "0x1f42c609"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/memcpy.o",
+    "kernel_path": "arch/arm64/lib/memcpy.S",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+    "symbols": {
+      "memcpy": "0x8a7493b2"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/memset.o",
+    "kernel_path": "arch/arm64/lib/memset.S",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+    "symbols": {
+      "memset": "0x110f4d3a"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/strnlen.o",
+    "kernel_path": "arch/arm64/lib/strnlen.S",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "ca947eb6c61d229a069f71ceaa84f0e3da61184acdfd1e83aaad7f5868a360d7",
+    "symbols": {
+      "strnlen": "0xb5bedffb"
+    }
+  },
+  {
+    "build_target": "arch/arm64/mm/init.o",
+    "kernel_path": "arch/arm64/mm/init.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "581d885294c4c806cec27cf39aa798b94accb54e67abf4bff18c6267411cf34c",
+    "symbols": {
+      "memstart_addr": "0xc9a2f5d2"
+    }
+  },
+  {
+    "build_target": "arch/arm64/mm/mmu.o",
+    "kernel_path": "arch/arm64/mm/mmu.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "b6f85b071468c43ae537c84e0d1b678e35ccae1dac0ef918d1c9d86de3260484",
+    "symbols": {
+      "kimage_voffset": "0x7f175992"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346",
+      "platform_get_resource_byname": "0xcc1c0f0f"
+    }
+  },
+  {
+    "build_target": "drivers/clocksource/arm_arch_timer.o",
+    "kernel_path": "drivers/clocksource/arm_arch_timer.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "1afd6aff5cca9e0b2d7bb27ce0861e1cd52c66c137508082f1cfcf6dbd34b9e8",
+    "symbols": {
+      "arch_timer_read_counter": "0x36e9bb71"
+    }
+  },
+  {
+    "build_target": "drivers/iommu/iommu.o",
+    "kernel_path": "drivers/iommu/iommu.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "5e8b27cd8c03b1bc1393c888bbe2e4f36a48269897fc443b73b765a99565d4ad",
+    "symbols": {
+      "iommu_get_domain_for_dev": "0xb3574754",
+      "iommu_map": "0x2d47bbbf",
+      "iommu_unmap": "0x5c2b58a7"
+    }
+  },
+  {
+    "build_target": "drivers/mailbox/mailbox.o",
+    "kernel_path": "drivers/mailbox/mailbox.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "df931bd7b0774e2a92c24c9ec6f4e889d3a9ab5a5a90e0d82867b7278d6ea86a",
+    "symbols": {
+      "mbox_client_txdone": "0x746b8249",
+      "mbox_free_channel": "0x087b6e13",
+      "mbox_request_channel": "0x85106c3a",
+      "mbox_send_message": "0xdf009b30"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_device_is_compatible": "0xc993f0e5"
+    }
+  },
+  {
+    "build_target": "drivers/of/device.o",
+    "kernel_path": "drivers/of/device.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+    "symbols": {
+      "of_device_get_match_data": "0xbe4e2011"
+    }
+  },
+  {
+    "build_target": "drivers/of/irq.o",
+    "kernel_path": "drivers/of/irq.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "f784cd2a305b32c20cac3b507d1e12284d57a974c40ff9bd57f7f20efac0acaf",
+    "symbols": {
+      "of_irq_get": "0xe400bded"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_read_variable_u32_array": "0x5de0294f"
+    }
+  },
+  {
+    "build_target": "drivers/remoteproc/remoteproc_core.o",
+    "kernel_path": "drivers/remoteproc/remoteproc_core.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "d11fc621a9f436753f23aa83bbbd97899751f4d0543e43d4877f811c966609d3",
+    "symbols": {
+      "rproc_get_by_phandle": "0xe2ae8100",
+      "rproc_put": "0xdba5e280"
+    }
+  },
+  {
+    "build_target": "drivers/virtio/virtio_ring.o",
+    "kernel_path": "drivers/virtio/virtio_ring.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "ce67db85549a1ae512dd2cce66bba17c7cfdf830188f0118182e2648df3621dd",
+    "symbols": {
+      "virtqueue_add_inbuf": "0x56c0a57e",
+      "virtqueue_add_outbuf": "0x56c0a57e",
+      "virtqueue_detach_unused_buf": "0x7e5947f6",
+      "virtqueue_get_buf": "0xc576aa04",
+      "virtqueue_get_vring": "0x2f9fe5b9",
+      "virtqueue_get_vring_size": "0x94daa7e6",
+      "virtqueue_kick": "0x8c515c9a",
+      "virtqueue_set_dma_premapped": "0xaebc82a1",
+      "vring_del_virtqueue": "0x49e7bb0c",
+      "vring_new_virtqueue": "0xc2487a21"
+    }
+  },
+  {
+    "build_target": "fs/debugfs/file.o",
+    "kernel_path": "fs/debugfs/file.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "4c3db083cce4a558405d55e435d204cd376da59603054c17aa4bfc98320471f2",
+    "symbols": {
+      "debugfs_create_bool": "0x4dc74bab",
+      "debugfs_create_u32": "0x57c32703"
+    }
+  },
+  {
+    "build_target": "fs/debugfs/inode.o",
+    "kernel_path": "fs/debugfs/inode.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "9acab4098946bfe90a431ef4fd3a77c9ccd2d954fcd0cfa43cbb50f38e4d0268",
+    "symbols": {
+      "debugfs_create_dir": "0x85212c97",
+      "debugfs_create_file": "0xd0616c24",
+      "debugfs_remove": "0x608c0df3"
+    }
+  },
+  {
+    "build_target": "fs/libfs.o",
+    "kernel_path": "fs/libfs.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "e6196e1ef7bc9d77f2d6695a39b8d8f69f77410d26802ad709ece017ba6c40c0",
+    "symbols": {
+      "simple_open": "0xc5d3f695"
+    }
+  },
+  {
+    "build_target": "kernel/iomem.o",
+    "kernel_path": "kernel/iomem.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "cc55d9cb22b0a79d4e659025ca43c860162ae0ec0787da3a137612c956ec113c",
+    "symbols": {
+      "memremap": "0x0521dd20",
+      "memunmap": "0xba20531d"
+    }
+  },
+  {
+    "build_target": "kernel/irq/devres.o",
+    "kernel_path": "kernel/irq/devres.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "symbols": {
+      "devm_free_irq": "0xa792bbd4",
+      "devm_request_threaded_irq": "0x4683501f"
+    }
+  },
+  {
+    "build_target": "kernel/irq/manage.o",
+    "kernel_path": "kernel/irq/manage.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "be9d5516fe884186c30a553cbc5a2b53e13d55dc0875dc0826b21991f918330b",
+    "symbols": {
+      "irq_set_irq_wake": "0xfe9be5a6"
+    }
+  },
+  {
+    "build_target": "kernel/kthread.o",
+    "kernel_path": "kernel/kthread.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+    "symbols": {
+      "__kthread_init_worker": "0x02a5361a",
+      "kthread_create_on_node": "0x7672ba8d",
+      "kthread_delayed_work_timer_fn": "0xb0f9b474",
+      "kthread_flush_worker": "0x33f08b33",
+      "kthread_queue_delayed_work": "0x51bfff17",
+      "kthread_stop": "0x50760532",
+      "kthread_worker_fn": "0x9994c9e6"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "__mutex_init": "0x81d49dc6",
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "kernel/sched/build_utility.o",
+    "kernel_path": "kernel/sched/build_utility.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "9291d5887b521d3636e12ad4cff09feda4a8ff8f30980109478ef2edc16451e4",
+    "symbols": {
+      "__init_waitqueue_head": "0xde463212",
+      "__wake_up": "0xf7c60e8b",
+      "finish_wait": "0x3d03c2e0",
+      "init_wait_entry": "0x6668f05d",
+      "prepare_to_wait_event": "0xa29be00c"
+    }
+  },
+  {
+    "build_target": "kernel/sched/core.o",
+    "kernel_path": "kernel/sched/core.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": {
+      "schedule": "0xd272d446",
+      "wake_up_process": "0xb40d9875"
+    }
+  },
+  {
+    "build_target": "kernel/time/timekeeping.o",
+    "kernel_path": "kernel/time/timekeeping.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "3a7df98afc92addca0cf30f6d95d0d6da60babb78fdadd6d74753746ec3e2734",
+    "symbols": {
+      "ktime_get": "0xff9a6e5c"
+    }
+  },
+  {
+    "build_target": "kernel/time/timer.o",
+    "kernel_path": "kernel/time/timer.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+    "symbols": {
+      "init_timer_key": "0x534026f3",
+      "schedule_timeout": "0x0bac81a1"
+    }
+  },
+  {
+    "build_target": "lib/alloc_tag.o",
+    "kernel_path": "lib/alloc_tag.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+    "symbols": {
+      "mem_alloc_profiling_key": "0x8ee1928d"
+    }
+  },
+  {
+    "build_target": "lib/kstrtox.o",
+    "kernel_path": "lib/kstrtox.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "624d0c0cd47d987682b75ff98d407bd067965a0e5364e6e1cfb6450441585917",
+    "symbols": {
+      "kstrtouint": "0xafb18b07"
+    }
+  },
+  {
+    "build_target": "lib/list_debug.o",
+    "kernel_path": "lib/list_debug.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "5b3bba2beed4629aee9fa0f3fcab346713d5e9b057c8911dde6b3e0e6f202ee2",
+    "symbols": {
+      "__list_add_valid_or_report": "0x6fabd45b",
+      "__list_del_entry_valid_or_report": "0x802f8919"
+    }
+  },
+  {
+    "build_target": "lib/scatterlist.o",
+    "kernel_path": "lib/scatterlist.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "c95406351e0759def30e8d938fbbe486716719fde66e81bdb63c96e320bc9aa5",
+    "symbols": {
+      "sg_init_one": "0xc0080556"
+    }
+  },
+  {
+    "build_target": "lib/string.o",
+    "kernel_path": "lib/string.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "edcf49d4e8fbffdcf735dd2330b24d23803e99c7938b4dd2a17045c5b2a6dd0a",
+    "symbols": {
+      "strsep": "0xeac1e857"
+    }
+  },
+  {
+    "build_target": "lib/string_helpers.o",
+    "kernel_path": "lib/string_helpers.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+    "symbols": {
+      "__fortify_panic": "0x31b67631"
+    }
+  },
+  {
+    "build_target": "lib/trace_readwrite.o",
+    "kernel_path": "lib/trace_readwrite.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "128d7c5710bffd1cf6e936000c159a420c896de8a484505ab651aa79cde55823",
+    "symbols": {
+      "log_post_read_mmio": "0xec62c96b",
+      "log_post_write_mmio": "0x295b83ed",
+      "log_read_mmio": "0xf5e9ca2e",
+      "log_write_mmio": "0x295b83ed"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "scnprintf": "0xf4386284",
+      "snprintf": "0xf4386284"
+    }
+  },
+  {
+    "build_target": "mm/maccess.o",
+    "kernel_path": "mm/maccess.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "d4315109d1ca8688c93d6a1cbbeaad9945339d8c1466ffb7ef31c30405741994",
+    "symbols": {
+      "__copy_overflow": "0x259423b0"
+    }
+  },
+  {
+    "build_target": "mm/page_alloc.o",
+    "kernel_path": "mm/page_alloc.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "867631e09b2452f72e71fb853275f25a2ab8976effa9424bca7e1adea5f2cfa1",
+    "symbols": {
+      "alloc_pages_exact_noprof": "0xdde4795e",
+      "free_pages_exact": "0x28fe1921"
+    }
+  },
+  {
+    "build_target": "mm/slab_common.o",
+    "kernel_path": "mm/slab_common.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+    "symbols": {
+      "kmalloc_caches": "0xd6ce5659"
+    }
+  },
+  {
+    "build_target": "mm/slub.o",
+    "kernel_path": "mm/slub.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": {
+      "__kmalloc_cache_noprof": "0x6cc46e45",
+      "__kmalloc_noprof": "0x27865ec7",
+      "kfree": "0x31359e90"
+    }
+  },
+  {
+    "build_target": "mm/usercopy.o",
+    "kernel_path": "mm/usercopy.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "82e69aaedcf0d71acc72df580ff6b0701d26ab7209e27a6c354f9e97c1d42fc3",
+    "symbols": {
+      "__check_object_size": "0x5c76e3f3"
+    }
+  },
+  {
+    "build_target": "mm/util.o",
+    "kernel_path": "mm/util.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "3fc1eb3567fe8ebc12d2313ff88ac0c689f57fdcde11ecb525dfea715aefa696",
+    "symbols": {
+      "kmemdup_noprof": "0x473b50c9"
+    }
+  },
+  {
+    "build_target": "mm/vmalloc.o",
+    "kernel_path": "mm/vmalloc.c",
+    "revision": "NX809J Android 16 kernel 6.12.23 local snapshot",
+    "sha256": "61dd30ed67896f1ecb40e4c4ed52251213985319f5a1e4032d30ccb7327c3767",
+    "symbols": {
+      "vfree": "0x3702a4be",
+      "vzalloc_noprof": "0x38faebe9"
+    }
+  }
+]

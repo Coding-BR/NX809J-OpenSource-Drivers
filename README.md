@@ -6,6 +6,8 @@
 
 ## Painel do projeto
 
+**Lote offline / Offline batch.** [20 candidatas com comparação normalizada e CRCs gerados de fonte](docs/source-abi-existing-candidate-batch.md). Sem instalação ou teste físico / No installation or physical test.
+
 **zte_reboot_ext · parcial / partial.** [32/32 CRCs coincidem com Q6V5 reconstruído](docs/zte-reboot-ext-q6-rebuilt.md). 4.453 cenários emulados passaram. Runtime divergente, sem instalação. / Runtime differs. No installation.
 
 **qcom_q6v5 · parcial / partial.** [47/47 CRCs de importação, 13/13 de exportação e KCFI coincidem](docs/qcom-q6v5-zlog-rebuilt.md). ZLOG recompilado sem ponte de metadados. Runtime divergente, sem instalação. / No installation.

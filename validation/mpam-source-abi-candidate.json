@@ -1,0 +1,114 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "ad359f39f12f5b23b9c673e4f0b248143b06f49395de1df0c5bbbc1f6cf316b7",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 19,
+  "generated_exports": {
+    "qcom_mpam_config_monitor": "0xb55deb98",
+    "qcom_mpam_get_bw_limit": "0xfc9c8b9b",
+    "qcom_mpam_get_bw_limit_rpmsg": "0x7851be11",
+    "qcom_mpam_get_cache_partition": "0xe756b7fc",
+    "qcom_mpam_get_platform_bw_ctrl": "0xcee0e2e1",
+    "qcom_mpam_get_version": "0xd0598d6a",
+    "qcom_mpam_set_bw_limit_rpmsg": "0x92795b4f",
+    "qcom_mpam_set_cache_partition": "0x3eb9022e",
+    "qcom_mpam_set_platform_bw_ctrl": "0x7281b787",
+    "qcom_mpam_set_platform_bw_monitor": "0x2ab95745"
+  },
+  "kcfi": {
+    "qcom_mpam_config_monitor": {
+      "candidate": "0x0dfbc5a3",
+      "match": true,
+      "stock": "0x0dfbc5a3"
+    },
+    "qcom_mpam_get_bw_limit": {
+      "candidate": "0xda823521",
+      "match": true,
+      "stock": "0xda823521"
+    },
+    "qcom_mpam_get_bw_limit_rpmsg": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "qcom_mpam_get_cache_partition": {
+      "candidate": "0x7605c5b0",
+      "match": true,
+      "stock": "0x7605c5b0"
+    },
+    "qcom_mpam_get_platform_bw_ctrl": {
+      "candidate": "0x728be1ff",
+      "match": true,
+      "stock": "0x728be1ff"
+    },
+    "qcom_mpam_get_version": {
+      "candidate": "0x4afb281c",
+      "match": true,
+      "stock": "0x4afb281c"
+    },
+    "qcom_mpam_set_bw_limit_rpmsg": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "qcom_mpam_set_cache_partition": {
+      "candidate": "0x3126b4aa",
+      "match": true,
+      "stock": "0x3126b4aa"
+    },
+    "qcom_mpam_set_platform_bw_ctrl": {
+      "candidate": "0xca17116a",
+      "match": true,
+      "stock": "0xca17116a"
+    },
+    "qcom_mpam_set_platform_bw_monitor": {
+      "candidate": "0x43b67da3",
+      "match": true,
+      "stock": "0x43b67da3"
+    }
+  },
+  "kernel_source_imports": 13,
+  "matching_export_count": 10,
+  "matching_raw_functions": 19,
+  "module_provider_states": {
+    "qcom_scmi_client": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 13,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned MPAM source and source-built SCMI client with offline source comparison. No device test.",
+  "signed": false,
+  "source_provider_imports": {
+    "get_qcom_scmi_device": {
+      "crc": "0x7fbe66c9",
+      "owner": "qcom_scmi_client"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcom_mpam_config_monitor": "0xb55deb98",
+    "qcom_mpam_get_bw_limit": "0xfc9c8b9b",
+    "qcom_mpam_get_bw_limit_rpmsg": "0x7851be11",
+    "qcom_mpam_get_cache_partition": "0xe756b7fc",
+    "qcom_mpam_get_platform_bw_ctrl": "0xcee0e2e1",
+    "qcom_mpam_get_version": "0xd0598d6a",
+    "qcom_mpam_set_bw_limit_rpmsg": "0x92795b4f",
+    "qcom_mpam_set_cache_partition": "0x3eb9022e",
+    "qcom_mpam_set_platform_bw_ctrl": "0x7281b787",
+    "qcom_mpam_set_platform_bw_monitor": "0x2ab95745"
+  },
+  "stock_sha256": "7e247b5ccb1c6f5c25eb2832785841ea3dbcbf8a34801c15c7a0850f8ef83ff3",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,181 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "5325bc7734c75ba1e0482d05dd7455435c482772e56af96a00d9d6cd9fbeb625",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 56,
+  "generated_exports": {
+    "get_global_partition_info": "0xabf429b0",
+    "get_ipclite_feature": "0x80cabd38",
+    "ipclite_atomic_init_i32": "0x3323a500",
+    "ipclite_atomic_init_u32": "0x01685415",
+    "ipclite_global_atomic_dec": "0xc09d71d7",
+    "ipclite_global_atomic_inc": "0xc09d71d7",
+    "ipclite_global_atomic_load_i32": "0xc09d71d7",
+    "ipclite_global_atomic_load_u32": "0x76be60b7",
+    "ipclite_global_atomic_store_i32": "0x3323a500",
+    "ipclite_global_atomic_store_u32": "0x01685415",
+    "ipclite_global_spin_bust": "0x1fabe69b",
+    "ipclite_global_spin_lock_timeout": "0xda547f17",
+    "ipclite_global_spin_unlock": "0x651a29a7",
+    "ipclite_global_test_and_clear_bit": "0xa31476ef",
+    "ipclite_global_test_and_set_bit": "0xa31476ef",
+    "ipclite_hw_mutex_acquire": "0x7851be11",
+    "ipclite_hw_mutex_release": "0x7851be11",
+    "ipclite_msg_send": "0x637ed75d",
+    "ipclite_recover": "0xbd88ddc3",
+    "ipclite_register_client": "0x53f54db6",
+    "ipclite_register_test_client": "0x53f54db6",
+    "ipclite_test_msg_send": "0x637ed75d"
+  },
+  "kcfi": {
+    "get_global_partition_info": {
+      "candidate": "0x59ba82e2",
+      "match": true,
+      "stock": "0x59ba82e2"
+    },
+    "get_ipclite_feature": {
+      "candidate": "0xfdc8b087",
+      "match": true,
+      "stock": "0xfdc8b087"
+    },
+    "ipclite_atomic_init_i32": {
+      "candidate": "0x5a9884c5",
+      "match": true,
+      "stock": "0x5a9884c5"
+    },
+    "ipclite_atomic_init_u32": {
+      "candidate": "0x1cd14ee8",
+      "match": true,
+      "stock": "0x1cd14ee8"
+    },
+    "ipclite_global_atomic_dec": {
+      "candidate": "0x1a1d97d3",
+      "match": true,
+      "stock": "0x1a1d97d3"
+    },
+    "ipclite_global_atomic_inc": {
+      "candidate": "0x1a1d97d3",
+      "match": true,
+      "stock": "0x1a1d97d3"
+    },
+    "ipclite_global_atomic_load_i32": {
+      "candidate": "0x1a1d97d3",
+      "match": true,
+      "stock": "0x1a1d97d3"
+    },
+    "ipclite_global_atomic_load_u32": {
+      "candidate": "0xb0ecedba",
+      "match": true,
+      "stock": "0xb0ecedba"
+    },
+    "ipclite_global_atomic_store_i32": {
+      "candidate": "0x5a9884c5",
+      "match": true,
+      "stock": "0x5a9884c5"
+    },
+    "ipclite_global_atomic_store_u32": {
+      "candidate": "0x1cd14ee8",
+      "match": true,
+      "stock": "0x1cd14ee8"
+    },
+    "ipclite_global_spin_bust": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "ipclite_global_spin_lock_timeout": {
+      "candidate": "0x273d8197",
+      "match": true,
+      "stock": "0x273d8197"
+    },
+    "ipclite_global_spin_unlock": {
+      "candidate": "0x3c2cea32",
+      "match": true,
+      "stock": "0x3c2cea32"
+    },
+    "ipclite_global_test_and_clear_bit": {
+      "candidate": "0xdd2e2cf1",
+      "match": true,
+      "stock": "0xdd2e2cf1"
+    },
+    "ipclite_global_test_and_set_bit": {
+      "candidate": "0xdd2e2cf1",
+      "match": true,
+      "stock": "0xdd2e2cf1"
+    },
+    "ipclite_hw_mutex_acquire": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "ipclite_hw_mutex_release": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "ipclite_msg_send": {
+      "candidate": "0x7eda9adc",
+      "match": true,
+      "stock": "0x7eda9adc"
+    },
+    "ipclite_recover": {
+      "candidate": "0x8ac92423",
+      "match": true,
+      "stock": "0x8ac92423"
+    },
+    "ipclite_register_client": {
+      "candidate": "0x7ea51d5a",
+      "match": true,
+      "stock": "0x7ea51d5a"
+    },
+    "ipclite_register_test_client": {
+      "candidate": "0x7ea51d5a",
+      "match": true,
+      "stock": "0x7ea51d5a"
+    },
+    "ipclite_test_msg_send": {
+      "candidate": "0x7eda9adc",
+      "match": true,
+      "stock": "0x7eda9adc"
+    }
+  },
+  "kernel_source_imports": 50,
+  "matching_export_count": 22,
+  "matching_raw_functions": 56,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 50
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "get_global_partition_info": "0xabf429b0",
+    "get_ipclite_feature": "0x80cabd38",
+    "ipclite_atomic_init_i32": "0x3323a500",
+    "ipclite_atomic_init_u32": "0x01685415",
+    "ipclite_global_atomic_dec": "0xc09d71d7",
+    "ipclite_global_atomic_inc": "0xc09d71d7",
+    "ipclite_global_atomic_load_i32": "0xc09d71d7",
+    "ipclite_global_atomic_load_u32": "0x76be60b7",
+    "ipclite_global_atomic_store_i32": "0x3323a500",
+    "ipclite_global_atomic_store_u32": "0x01685415",
+    "ipclite_global_spin_bust": "0x1fabe69b",
+    "ipclite_global_spin_lock_timeout": "0xda547f17",
+    "ipclite_global_spin_unlock": "0x651a29a7",
+    "ipclite_global_test_and_clear_bit": "0xa31476ef",
+    "ipclite_global_test_and_set_bit": "0xa31476ef",
+    "ipclite_hw_mutex_acquire": "0x7851be11",
+    "ipclite_hw_mutex_release": "0x7851be11",
+    "ipclite_msg_send": "0x637ed75d",
+    "ipclite_recover": "0xbd88ddc3",
+    "ipclite_register_client": "0x53f54db6",
+    "ipclite_register_test_client": "0x53f54db6",
+    "ipclite_test_msg_send": "0x637ed75d"
+  },
+  "stock_sha256": "1952564440c88e2e99c0129b30268c66646a997b4143bcf59643bf83c68347c7",
+  "versions_match": true
+}

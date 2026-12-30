@@ -1,0 +1,24 @@
+{
+  "config_defines": [
+    "CONFIG_USB_REPEATER=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "devm_usb_get_repeater_by_node",
+    "devm_usb_get_repeater_by_phandle",
+    "usb_add_repeater_dev",
+    "usb_get_repeater_by_node",
+    "usb_get_repeater_by_phandle",
+    "usb_put_repeater",
+    "usb_remove_repeater_dev"
+  ],
+  "macro_prefix": "../soc-repo/drivers/usb/repeater",
+  "module_include_dirs": [
+    "include"
+  ],
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Pinned candidate rebuilt with source-generated kernel CRCs. Offline comparison only.",
+  "stock_sha256": "db75e2e90da0b464fb7c1cf0147af104cf1926441b44bae4e39d8c3b920b95d0",
+  "verify_dependencies": true
+}
