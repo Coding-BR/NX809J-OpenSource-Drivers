@@ -3,6 +3,7 @@
 """Compare IMEM board and DDR readers with modeled device-tree and MMIO services."""
 import argparse
 import hashlib
+from itertools import product
 import json
 from pathlib import Path
 import re
@@ -73,6 +74,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("stock", "candidate", "output"):
         parser.add_argument("--" + name, type=Path, required=name != "output")
+    parser.add_argument("--extended", action="store_true",
+                        help="Exercise ID ranges, size boundaries and missing/mapping failures")
     args = parser.parse_args()
     stock, candidate = Imem(args.stock), Imem(args.candidate)
     cases = [(tuple(v), set()) for v in (
@@ -80,6 +83,20 @@ def main():
         (0x80000000, 14, 0, 32768), (None, None, None, None),
         (7, None, 6, 2049), (None, 3, None, None))]
     cases += [((123, 6, 7, 16384), {i}) for i in range(len(NAMES))]
+    if args.extended:
+        # Exercise all byte-sized manufacturer and memory-type IDs independently.
+        cases += [((17, value, 8, 16384), set()) for value in range(256)]
+        cases += [((17, 1, value, 16384), set()) for value in range(256)]
+        boundary = (0, 1, 1023, 1024, 1025, 2047, 2048, 4095, 4096,
+                    0x7fffffff, 0x80000000, 0xfffffbff, 0xfffffc00, 0xffffffff)
+        cases += [((value, 1, 8, 16384), set()) for value in boundary]
+        cases += [((17, 1, 8, value), set()) for value in boundary]
+        # Each node can be present, absent, or present with a failed mapping.
+        for states in product(range(3), repeat=len(NAMES)):
+            values = tuple(None if state == 1 else value
+                           for state, value in zip(states, (17, 1, 8, 16384)))
+            failed = {i for i, state in enumerate(states) if state == 2}
+            cases.append((values, failed))
     failures = []
     count = 0
     for values, failed in cases:
@@ -97,6 +114,9 @@ def main():
               "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
               "cases": count, "differences": failures,
               "scope": "Board and DDR read paths with modeled DT/MMIO and seq_printf. Logs ignored; candidate unmaps successful mappings."}
+    if args.extended:
+        report["extended"] = True
+        report["scope"] += " Includes byte-sized IDs, 32-bit boundaries and all node/map failure combinations."
     text = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.write_text(text)

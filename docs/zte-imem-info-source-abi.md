@@ -28,3 +28,20 @@ Two of eight functions match in raw bytes and direct external calls. Normalized 
 ~~~
 
 Use uma pasta de saída nova e o ambiente de compilação preparado. / Use a new output directory and the prepared build environment.
+
+## Cobertura ampliada / Expanded coverage
+
+A [emulação ampliada](../validation/zte-imem-info-extended-emulation.json) comparou 1.896 execuções das três rotinas de leitura. Foram testados todos os 256 valores de um byte para fabricante e tipo DDR, limites de 32 bits para ID e tamanho e as 81 combinações de nós presentes, ausentes ou com falha de mapeamento. As saídas e chamadas observadas coincidiram. A candidata também liberou os mapeamentos realizados.
+
+A comparação modela árvore de dispositivos, MMIO e formatação. Logs, inicialização completa, concorrência e hardware permanecem fora desta comparação. O runtime normalizado continua divergente e a candidata permanece parcial.
+
+The [expanded emulation](../validation/zte-imem-info-extended-emulation.json) compared 1,896 executions of the three read routines. It covered all 256 byte values for manufacturer and DDR type, 32-bit ID and size boundaries, and all 81 combinations of present, absent and failed-mapping nodes. Observed outputs and calls matched. The candidate also unmapped successful mappings.
+
+Device-tree, MMIO and formatting services are modeled. Logging, full initialization, concurrency and hardware remain outside this comparison. Normalized runtime still differs and the candidate remains partial.
+
+~~~sh
+"$TEST_PYTHON" tools/test_zte_imem_info_emulation.py --extended \
+  --stock /path/originals/zte_imem_info.ko \
+  --candidate /path/build/module/zte_imem_info.ko \
+  --output /path/extended.json
+~~~
