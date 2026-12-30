@@ -1,0 +1,40 @@
+{
+  "boot_source_providers": {
+    "qcom_ipc_logging": "references/nx809j-boot-candidates/qcom_ipc_logging.json"
+  },
+  "config_defines": [
+    "CONFIG_QRTR=1",
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QRTR_NODE_ID=1",
+    "CONFIG_QRTR_WAKEUP_MS=0"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qrtr_endpoint_post",
+    "qrtr_endpoint_register",
+    "qrtr_endpoint_unregister",
+    "qrtr_get_service_id",
+    "qrtr_ns_init",
+    "qrtr_ns_remove",
+    "qrtr_peek_pkt_size",
+    "qrtr_print_wakeup_reason"
+  ],
+  "macro_prefix": "../soc-repo/net/qrtr",
+  "module_forced_includes": [
+    "include/uapi/linux/qrtr.h"
+  ],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Pinned OnePlus QRTR source. IPC logging provider is export-only and remains partial. Offline only.",
+  "stock_sha256": "0035f3f53f2dc11ef1833f02fbd7e017df138f88b0b56ee3f83492f4bdb31700",
+  "verify_dependencies": true
+}

@@ -75,6 +75,11 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | cpucp-log | 34/34 | 59 + 1 módulo/module | 0 | [Relatório](../validation/cpucp-log-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cpucp-log-source-abi/) · [Comparações](../validation/source-abi/cpucp-log/) |
 | qcom-ice-full | 17/17 | 32 + 10 módulo/module | 9 | [Relatório](../validation/qcom-ice-full-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-ice-full-source-abi/) · [Comparações](../validation/source-abi/qcom-ice-full/) |
 
+| tz-log-dlkm | 19/19 | 41 + 10 módulo/module | 0 | [Relatório](../validation/tz-log-dlkm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-tz-log-dlkm-source-abi/) · [Comparações](../validation/source-abi/tz-log-dlkm/) |
+| coresight-remote-etm | 8/8 | 21 + 13 módulo/module | 0 | [Relatório](../validation/coresight-remote-etm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-remote-etm-source-abi/) · [Comparações](../validation/source-abi/coresight-remote-etm/) |
+| coresight-tmc-sec | 14/14 | 48 + 9 módulo/module | 0 | [Relatório](../validation/coresight-tmc-sec-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tmc-sec-source-abi/) · [Comparações](../validation/source-abi/coresight-tmc-sec/) |
+| coresight-uetm | 42/42 | 16 + 8 módulo/module | 0 | [Relatório](../validation/coresight-uetm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-uetm-source-abi/) · [Comparações](../validation/source-abi/coresight-uetm/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
@@ -94,3 +99,5 @@ Quando um objeto do kernel é distribuído como módulo, o manifesto pode regist
 - [QRTR MHI](../validation/qrtr-mhi-source-abi-attempt.json) continua pendente. O CRC do objeto do kernel diverge do módulo original. / The kernel object CRC differs from the stock module.
 - [CoreSight Dummy](../validation/coresight-dummy-source-abi-attempt.json) continua pendente. A candidata libera uma requisição QMI e introduz uma importação ausente no original. É necessário verificar a propriedade da memória antes de alterar essa liberação. / The candidate frees a QMI request and introduces an import absent from stock. Verify ownership before changing cleanup.
 - CoreSight TPDM passou após a recompilação do fornecedor SCM e de suas dependências. / CoreSight TPDM passed after rebuilding SCM and its dependencies.
+
+- [QRTR](../validation/qrtr-source-abi-attempt.json) tem fonte pública fixada e objeto compilado. A ligação falha com quatro importações adicionais e o fornecedor IPC ainda é parcial. Os valores de configuração seguem padrões do Kconfig e permanecem sem confirmação no aparelho. / Pinned public source compiles to an object. Module linking fails on four additional imports, and the IPC provider remains partial. Configuration defaults are unconfirmed on the device.

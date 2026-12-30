@@ -1,0 +1,54 @@
+{
+  "config_defines": [
+    "CONFIG_CORESIGHT_QMI=1",
+    "CONFIG_CORESIGHT_CSR=1",
+    "CONFIG_CORESIGHT_SOURCE_ETM3X=1",
+    "CONFIG_USB_F_QDSS=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "include/coresight-trace-id.h",
+    "include/linux/coresight.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_alloc_device_name": "coresight",
+    "coresight_csr_set_etr_atid": "coresight-csr",
+    "coresight_disable_sysfs": "coresight",
+    "coresight_get_platform_data": "coresight",
+    "coresight_qmi_assign_atid": "coresight-qmi",
+    "coresight_qmi_remote_etm_disable": "coresight-qmi",
+    "coresight_qmi_remote_etm_enable": "coresight-qmi",
+    "coresight_register": "coresight",
+    "coresight_trace_id_free_reserved_id": "coresight",
+    "coresight_trace_id_get_system_id": "coresight",
+    "coresight_trace_id_put_system_id": "coresight",
+    "coresight_trace_id_reserve_id": "coresight",
+    "coresight_unregister": "coresight"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    },
+    {
+      "module": "coresight-qmi",
+      "reference": "nx809j-coresight-qmi-source-abi"
+    }
+  ],
+  "stock_sha256": "cb410907bebb2c3b8665966217c0ea3f70e6c41684e6870b1b73e59811c3624e",
+  "verify_dependencies": true
+}

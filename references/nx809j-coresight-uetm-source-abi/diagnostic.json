@@ -1,0 +1,48 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+    "CONFIG_CORESIGHT_CSR=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+  "module_forced_includes": [
+    "private/coresight-trace-id.h",
+    "include/linux/coresight.h"
+  ],
+  "module_include_dirs": [
+    "include",
+    "private",
+    "."
+  ],
+  "provider_symbols": {
+    "coresight_alloc_device_name": "coresight",
+    "coresight_csr_set_etr_atid": "coresight-csr",
+    "coresight_get_platform_data": "coresight",
+    "coresight_register": "coresight",
+    "coresight_trace_id_get_system_id": "coresight",
+    "coresight_trace_id_put_system_id": "coresight",
+    "coresight_unregister": "coresight",
+    "get_qcom_scmi_device": "qcom_scmi_client"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "stock_sha256": "71cded8ae938df4f10c76c5808aa410bb8f4170756cadac1adf208ee39829104",
+  "verify_dependencies": true
+}

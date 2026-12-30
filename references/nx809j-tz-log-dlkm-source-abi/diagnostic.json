@@ -1,0 +1,41 @@
+{
+  "config_defines": [
+    "CONFIG_MSM_TMECOM_QMP=1",
+    "CONFIG_TZLOG_TIME_CONSOLIDATE=1"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../vendor/qcom/opensource/securemsm-kernel/tz_log",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "provider_symbols": {
+    "qcom_scm_get_tz_feat_id_version": "qcom-scm",
+    "qcom_scm_get_tz_log_feat_id": "qcom-scm",
+    "qcom_scm_query_encrypted_log_feature": "qcom-scm",
+    "qcom_scm_query_log_status": "qcom-scm",
+    "qcom_scm_query_tz_time": "qcom-scm",
+    "qcom_scm_register_qsee_log_buf": "qcom-scm",
+    "qcom_scm_request_encrypted_log": "qcom-scm",
+    "qtee_shmbridge_deregister": "qcom-scm",
+    "qtee_shmbridge_register": "qcom-scm",
+    "tmelog_process_request": "tmecom-intf_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    },
+    {
+      "module": "tmecom-intf_dlkm",
+      "reference": "nx809j-tmecom-intf-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "aba8028751d5f479927fd08de2bca05921926f6fa6d8046b7e7e833b35daa95d",
+  "verify_dependencies": true
+}

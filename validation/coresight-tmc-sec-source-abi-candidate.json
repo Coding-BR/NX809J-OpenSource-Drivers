@@ -1,0 +1,88 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "bc766ab6f2507d92b5687834657ecb6d235439100bccd38b4949f5520958e5f8",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 14,
+  "generated_exports": {},
+  "kernel_source_imports": 48,
+  "matching_export_count": 0,
+  "matching_raw_functions": 14,
+  "module_provider_states": {
+    "coresight": "offline_source_match",
+    "coresight-csr": "offline_source_match",
+    "coresight-qmi": "offline_source_match",
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 48,
+    "source_built_module_export": 9
+  },
+  "scope": "Pinned candidate with rebuilt source providers. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_csr_get": {
+      "crc": "0x691b8a93",
+      "owner": "coresight-csr"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_qmi_etr_assign": {
+      "crc": "0x1c0b82f1",
+      "owner": "coresight-qmi"
+    },
+    "coresight_qmi_remote_etm_enable": {
+      "crc": "0xf85e516f",
+      "owner": "coresight-qmi"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    },
+    "of_get_coresight_csr_name": {
+      "crc": "0x99f56839",
+      "owner": "coresight-csr"
+    },
+    "qcom_scm_assign_mem": {
+      "crc": "0xad9b4ffa",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    },
+    {
+      "module": "coresight-qmi",
+      "reference": "nx809j-coresight-qmi-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "cf28db8714de109d8f31b31ff01029a7c250f5e8f0d06db388f00750264ff546",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

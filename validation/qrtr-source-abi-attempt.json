@@ -1,0 +1,18 @@
+{
+  "build_completed": false,
+  "configuration_assumptions": {
+    "CONFIG_QRTR_NODE_ID": 1,
+    "CONFIG_QRTR_WAKEUP_MS": 0
+  },
+  "device_test": false,
+  "module": "qrtr",
+  "reason": "Pinned OnePlus source compiles to an object, but modpost rejects additional imports absent from the stock import set. The IPC logging provider is export-only and remains partial.",
+  "state": "partial_diagnostic",
+  "stock_sha256": "0035f3f53f2dc11ef1833f02fbd7e017df138f88b0b56ee3f83492f4bdb31700",
+  "unresolved_imports": [
+    "strncpy",
+    "sched_set_fifo_low",
+    "__xa_store",
+    "__xa_erase"
+  ]
+}
