@@ -1,0 +1,92 @@
+{
+  "scope": "offline composite object only; no module load or hardware validation",
+  "profile": "CONFIG_QTI_HW_FENCE=1; CONFIG_QCOM_RPROC_COMMON_MODULE=1; CONFIG_EXTENSIBLE_GLCOREDATA=1",
+  "candidate_sha256": "ad0b0b1828cc2849ba5074809f6111eb4c3ddb37f7875e4e8aa8f0d85f66cea6",
+  "stock_sha256": "40a10f0bccaaecc497331379ecec4a0b9ef6f218a6deeef21b23fb2b65804144",
+  "stock_kgsl_sha256": "35c4413aa5eaf923880a27bcf9321f4777ea5a3d13d0892706e547e9d406e208",
+  "functions": {
+    "stock": 216,
+    "candidate": 216,
+    "raw_matching_name_size_bytes": 157
+  },
+  "exports": {
+    "matching": [
+      "synx_async_wait",
+      "synx_bind",
+      "synx_cancel_async_wait",
+      "synx_columns",
+      "synx_create",
+      "synx_debug",
+      "synx_deregister_ops",
+      "synx_dma_fence_callback",
+      "synx_enable_resources",
+      "synx_external_callback",
+      "synx_fence_callback",
+      "synx_fence_release",
+      "synx_get",
+      "synx_get_fence",
+      "synx_get_status",
+      "synx_import",
+      "synx_initialize",
+      "synx_ipc_callback",
+      "synx_merge",
+      "synx_merge_n",
+      "synx_recover",
+      "synx_register_ops",
+      "synx_release",
+      "synx_release_n",
+      "synx_signal",
+      "synx_test_fence_release",
+      "synx_uninitialize",
+      "synx_wait"
+    ],
+    "mismatching": {},
+    "missing": [],
+    "candidate_only": {}
+  },
+  "kgsl_synx_imports": {
+    "synx_create": {
+      "kgsl": "0x185b8fe2",
+      "stock_provider": "0x185b8fe2",
+      "candidate_provider": "0x185b8fe2"
+    },
+    "synx_enable_resources": {
+      "kgsl": "0x5e9b97cd",
+      "stock_provider": "0x5e9b97cd",
+      "candidate_provider": "0x5e9b97cd"
+    },
+    "synx_import": {
+      "kgsl": "0x7c670d90",
+      "stock_provider": "0x7c670d90",
+      "candidate_provider": "0x7c670d90"
+    },
+    "synx_initialize": {
+      "kgsl": "0x3f5ed08e",
+      "stock_provider": "0x3f5ed08e",
+      "candidate_provider": "0x3f5ed08e"
+    },
+    "synx_release": {
+      "kgsl": "0xc88ea397",
+      "stock_provider": "0xc88ea397",
+      "candidate_provider": "0xc88ea397"
+    },
+    "synx_signal": {
+      "kgsl": "0x9e8a6859",
+      "stock_provider": "0x9e8a6859",
+      "candidate_provider": "0x9e8a6859"
+    },
+    "synx_uninitialize": {
+      "kgsl": "0x72216f83",
+      "stock_provider": "0x72216f83",
+      "candidate_provider": "0x72216f83"
+    }
+  },
+  "undefined": {
+    "stock": 104,
+    "candidate": 105,
+    "stock_only": [],
+    "candidate_only": [
+      "__this_module"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # synx-driver · Reconstrução parcial / Partial reconstruction
 
+> **Atualização offline / Offline update.** A [ligação com provedores de fonte](synx-source-linked-review.md) reproduziu 105/105 CRCs de importação e 28/28 de exportação. O código ainda diverge. Sem instalação. / Code still differs. No installation.
+
 ## Português
 
 **Revisão pendente.** O Synx coordena a sincronização de fences entre clientes e processadores. A candidata local compilou para ARM64 e coincidiu em 105/105 CRCs importados e 28/28 exportados. As dependências declaradas coincidem. Na comparação bruta, 144/216 funções ELF têm bytes idênticos. As seções e relocações ainda divergem.

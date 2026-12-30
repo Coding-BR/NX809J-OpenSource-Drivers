@@ -785,3 +785,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **Cadeia GLINK · fontes offline / offline sources.** [GLINK SMEM](qcom-glink-smem-source-review.md) passou em 13/13 funções e runtime normalizado. Os 82 CRCs do [Remoteproc](rproc-qcom-common-ssr-order.md) agora vêm de fontes compiladas. O GLINK principal permanece parcial pela correção de limites. Sem instalação. / Main GLINK remains partial with its bounds correction. No installation.
 
 **Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](qcom-sysmon-source-chain.md). Dois builds idênticos. A cadeia GLINK permanece parcial. Sem instalação. / Two identical builds. GLINK remains partial. No installation.
+
+**SYNX · ligação offline com fontes / source-backed offline link.** [105/105 CRCs de importação, 28/28 de exportação e 26/26 KCFI](synx-source-linked-review.md). 157/216 funções brutas coincidem. Runtime normalizado ainda diverge. Sem instalação. / Normalized runtime still differs. No installation.

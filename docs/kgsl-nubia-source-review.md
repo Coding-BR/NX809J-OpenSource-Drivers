@@ -38,3 +38,21 @@ O perfil HFI v2 foi recompilado pelo script e reproduziu as contagens. O [objeto
 bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
   "$KERNEL_SOURCE" "$KERNEL_OUT" /path/new-output canoe-hfi-v2
 ~~~
+
+## CRCs dos provedores do kernel / Kernel provider CRCs
+
+A [comparação de CRCs](../validation/kgsl-kernel-crc-review.json) foi executada com o objeto HFI v2. O Kbuild gerou os CRCs a partir dos fontes do kernel preparado, usando `KBUILD_GENDWARFKSYMS_STABLE=1`. A identidade dos fontes foi verificada por SHA-256. A busca adicional de declarações de exportação está fixada em [kernel-export-candidates.json](../references/nx809j-kgsl-nubia/kernel-export-candidates.json).
+
+Dos 495 símbolos indefinidos no objeto, 429 têm CRC igual ao importado pelo original, 2 têm CRC diferente, 57 ainda não têm provedor fixado neste levantamento e 7 têm CRC gerado sem versão correspondente nas importações do original. Os dois divergentes são `sched_set_fifo` e `set_user_nice`. A comparação dos símbolos indefinidos também registra 21 presentes apenas na candidata e 61 apenas no original. `__this_module` é um símbolo especial de módulo. O relatório contém os nomes e a origem de cada CRC observado.
+
+A primeira tentativa incluiu `mm/nommu.c` apesar de o kernel usar MMU e falhou. O script passou a excluir esse alvo incompatível com a configuração e a segunda compilação terminou com código zero. A cobertura de CRC não comprova ligação do módulo, equivalência funcional ou funcionamento no aparelho. Nenhum módulo foi instalado.
+
+The [CRC report](../validation/kgsl-kernel-crc-review.json) compares Kbuild-generated CRCs with stock imports. Of 495 undefined symbols, 429 match, 2 differ, 57 lack a pinned provider in this review and 7 have generated CRCs without corresponding stock import versions. The differing symbols are `sched_set_fifo` and `set_user_nice`. The raw undefined-symbol comparison also shows 21 candidate-only and 61 stock-only names. The first build selected the incompatible NOMMU source; the corrected build completed successfully. Module linking, runtime equivalence and device operation remain unverified.
+
+~~~sh
+python3 tools/collect_kernel_import_crc.py "$KERNEL_SOURCE" "$KERNEL_OUT" \
+  /path/to/candidate/msm_kgsl.o /path/to/stock/msm_kgsl.ko /path/to/report.json \
+  --build --build-log /path/to/kernel-build.log
+~~~
+
+O comando requer a árvore preparada, o mesmo compilador no PATH, `llvm-nm` e `modprobe`. Sem `--build`, ele lê os CRCs já presentes nos arquivos `.cmd`. / The command requires the prepared tree, the same compiler on PATH, `llvm-nm` and `modprobe`. Without `--build` it reads existing `.cmd` files.

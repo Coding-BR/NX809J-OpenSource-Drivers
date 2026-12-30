@@ -2003,3 +2003,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **pm8941-pwrkey · ativo no aparelho / live on device.** [Boot, identidade, vínculos e evento breve da tecla conferidos](docs/pm8941-pwrkey-device-trial.md). Pressão longa e suspensão permanecem sem teste. / Long press and suspend remain untested.
 
 **Diagnóstico offline WCD USBSS I²C** · [Variante parcial usada como provedora do DWC3](docs/wcd-usbss-i2c-source-diagnostic.md). O histórico de ensaio no aparelho permanece separado. / Partial offline provider; device trial history remains separate.
+
+**SYNX · candidata parcial offline / partial offline candidate.** [105/105 CRCs de importação, 28/28 de exportação e 26/26 KCFI](docs/synx-source-linked-review.md). A equivalência funcional permanece pendente. Sem instalação. / Functional equivalence remains unverified. No installation.
