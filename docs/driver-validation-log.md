@@ -799,3 +799,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **si_core_module · ligação offline / offline link.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](si-core-source-review.md). Comparação normalizada passou após selecionar o layout de cabeçalho e a ordem de objetos correspondentes. Dois builds idênticos. Sem instalação. / Two identical builds. No installation.
 
 **smcinvoke_dlkm · ligação offline / offline link.** [103/103 funções, 82/82 CRCs de importação, 2/2 de exportação e 2/2 KCFI](smcinvoke-source-review.md). Comparação normalizada passou com diferenças nas linhas das etiquetas. Sem instalação. / Normalized comparison passed. No installation.
+
+**hdcp_qseecom_dlkm · ligação offline / offline link.** [78/78 funções, 22/22 CRCs de importação, 16/16 de exportação e 16/16 KCFI](hdcp-source-review.md). O cabeçalho OnePlus correspondeu ao layout original. Comparação normalizada e dois builds idênticos. Sem instalação. / No installation.

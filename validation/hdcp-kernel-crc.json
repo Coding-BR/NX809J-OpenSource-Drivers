@@ -1,0 +1,234 @@
+{
+  "scope": "offline kernel export CRC comparison; not module or hardware validation",
+  "candidate_sha256": "24ed126a228ca0642283a5d1bdd1b4032c2642571b147aa1ce1f5ba40e846020",
+  "stock_sha256": "e7c0aa29bc7e3402b543acb70bdd2cd7301529c00f99d43338f5a6225c89e48b",
+  "build_exit_code": 0,
+  "rejected_source_hashes": [],
+  "excluded_incompatible_targets": [
+    "mm/nommu.o"
+  ],
+  "counts": {
+    "match": 15,
+    "no_pinned_source": 6
+  },
+  "stock_imports": 22,
+  "candidate_undefined": 21,
+  "stock_undefined": 21,
+  "candidate_only_undefined": [],
+  "stock_only_undefined": [],
+  "stock_imports_not_in_candidate": [
+    "module_layout"
+  ],
+  "symbols": {
+    "__fortify_panic": {
+      "status": "match",
+      "stock_crc": "0x31b67631",
+      "providers": [
+        {
+          "target": "lib/string_helpers.o",
+          "source": "lib/string_helpers.c",
+          "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+          "crc": "0x31b67631"
+        }
+      ]
+    },
+    "__kmalloc_cache_noprof": {
+      "status": "match",
+      "stock_crc": "0x6cc46e45",
+      "providers": [
+        {
+          "target": "mm/slub.o",
+          "source": "mm/slub.c",
+          "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+          "crc": "0x6cc46e45"
+        }
+      ]
+    },
+    "__stack_chk_fail": {
+      "status": "match",
+      "stock_crc": "0xd272d446",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0xd272d446"
+        }
+      ]
+    },
+    "__warn_printk": {
+      "status": "match",
+      "stock_crc": "0x1127e91b",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0x1127e91b"
+        }
+      ]
+    },
+    "_printk": {
+      "status": "match",
+      "stock_crc": "0x16b5b21d",
+      "providers": [
+        {
+          "target": "kernel/printk/printk.o",
+          "source": "kernel/printk/printk.c",
+          "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+          "crc": "0x16b5b21d"
+        }
+      ]
+    },
+    "firmware_request_from_smcinvoke": {
+      "status": "no_pinned_source",
+      "stock_crc": "0xfb61dab1",
+      "providers": []
+    },
+    "get_client_env_object": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x700f95f3",
+      "providers": []
+    },
+    "kfree": {
+      "status": "match",
+      "stock_crc": "0x31359e90",
+      "providers": [
+        {
+          "target": "mm/slub.o",
+          "source": "mm/slub.c",
+          "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+          "crc": "0x31359e90"
+        }
+      ]
+    },
+    "kfree_sensitive": {
+      "status": "match",
+      "stock_crc": "0xb4b28205",
+      "providers": [
+        {
+          "target": "mm/slab_common.o",
+          "source": "mm/slab_common.c",
+          "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+          "crc": "0xb4b28205"
+        }
+      ]
+    },
+    "kmalloc_caches": {
+      "status": "match",
+      "stock_crc": "0xd6ce5659",
+      "providers": [
+        {
+          "target": "mm/slab_common.o",
+          "source": "mm/slab_common.c",
+          "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+          "crc": "0xd6ce5659"
+        }
+      ]
+    },
+    "mem_alloc_profiling_key": {
+      "status": "match",
+      "stock_crc": "0x8ee1928d",
+      "providers": [
+        {
+          "target": "lib/alloc_tag.o",
+          "source": "lib/alloc_tag.c",
+          "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+          "crc": "0x8ee1928d"
+        }
+      ]
+    },
+    "memcpy": {
+      "status": "match",
+      "stock_crc": "0x8a7493b2",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/memcpy.o",
+          "source": "arch/arm64/lib/memcpy.S",
+          "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+          "crc": "0x8a7493b2"
+        }
+      ]
+    },
+    "msleep": {
+      "status": "match",
+      "stock_crc": "0x67628f51",
+      "providers": [
+        {
+          "target": "kernel/time/timer.o",
+          "source": "kernel/time/timer.c",
+          "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+          "crc": "0x67628f51"
+        }
+      ]
+    },
+    "mutex_lock": {
+      "status": "match",
+      "stock_crc": "0x995658e3",
+      "providers": [
+        {
+          "target": "kernel/locking/mutex.o",
+          "source": "kernel/locking/mutex.c",
+          "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+          "crc": "0x995658e3"
+        }
+      ]
+    },
+    "mutex_unlock": {
+      "status": "match",
+      "stock_crc": "0x995658e3",
+      "providers": [
+        {
+          "target": "kernel/locking/mutex.o",
+          "source": "kernel/locking/mutex.c",
+          "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+          "crc": "0x995658e3"
+        }
+      ]
+    },
+    "of_find_compatible_node": {
+      "status": "match",
+      "stock_crc": "0x730d7351",
+      "providers": [
+        {
+          "target": "drivers/of/base.o",
+          "source": "drivers/of/base.c",
+          "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+          "crc": "0x730d7351"
+        }
+      ]
+    },
+    "of_find_property": {
+      "status": "match",
+      "stock_crc": "0x9a0c7532",
+      "providers": [
+        {
+          "target": "drivers/of/base.o",
+          "source": "drivers/of/base.c",
+          "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+          "crc": "0x9a0c7532"
+        }
+      ]
+    },
+    "qseecom_send_command": {
+      "status": "no_pinned_source",
+      "stock_crc": "0xc72563e0",
+      "providers": []
+    },
+    "qseecom_shutdown_app": {
+      "status": "no_pinned_source",
+      "stock_crc": "0xb4bf3ecd",
+      "providers": []
+    },
+    "qseecom_start_app": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x84dd012e",
+      "providers": []
+    },
+    "qtee_shmbridge_free_shm": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x26761149",
+      "providers": []
+    }
+  }
+}
