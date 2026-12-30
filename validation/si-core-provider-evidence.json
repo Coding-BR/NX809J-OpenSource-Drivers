@@ -1,0 +1,90 @@
+{
+  "providers": {
+    "qcom-scm": {
+      "imports": [
+        "qcom_scm_invoke_smc",
+        "qcom_scm_invoke_callback_response",
+        "qtee_shmbridge_allocate_shm",
+        "qtee_shmbridge_free_shm"
+      ],
+      "sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e"
+    },
+    "qseecom_proxy": {
+      "imports": [
+        "qseecom_process_listener_from_smcinvoke"
+      ],
+      "sha256": "79fdd071eba20ed5d103bdb5c29bb3750a87d3e487f57e26312bd48711621b97"
+    },
+    "vmlinux": {
+      "imports": [
+        "__arch_copy_from_user",
+        "__arch_copy_to_user",
+        "__check_object_size",
+        "__cpu_online_mask",
+        "__kmalloc_cache_noprof",
+        "__list_add_valid_or_report",
+        "__list_del_entry_valid_or_report",
+        "__rcu_read_lock",
+        "__rcu_read_unlock",
+        "__stack_chk_fail",
+        "__trace_trigger_soft_disabled",
+        "__xa_alloc_cyclic",
+        "_printk",
+        "_raw_spin_lock",
+        "_raw_spin_unlock",
+        "alloc_workqueue",
+        "alt_cb_patch_nops",
+        "bpf_trace_run3",
+        "bpf_trace_run4",
+        "bpf_trace_run5",
+        "destroy_workqueue",
+        "ida_alloc_range",
+        "ida_free",
+        "kasprintf",
+        "kernel_kobj",
+        "kfree",
+        "kfree_const",
+        "kmalloc_caches",
+        "kobject_create_and_add",
+        "kobject_put",
+        "kthread_create_on_node",
+        "kthread_should_stop",
+        "kthread_stop",
+        "kvasprintf_const",
+        "mem_alloc_profiling_key",
+        "memcpy",
+        "memset",
+        "module_layout",
+        "msleep",
+        "mutex_lock",
+        "mutex_unlock",
+        "perf_trace_buf_alloc",
+        "perf_trace_run_bpf_submit",
+        "preempt_schedule_notrace",
+        "print_hex_dump",
+        "queue_work_on",
+        "refcount_warn_saturate",
+        "schedule",
+        "scnprintf",
+        "strlen",
+        "synchronize_rcu",
+        "sysfs_create_group",
+        "sysfs_remove_group",
+        "trace_event_buffer_commit",
+        "trace_event_buffer_reserve",
+        "trace_event_printf",
+        "trace_event_raw_init",
+        "trace_event_reg",
+        "trace_handle_return",
+        "trace_raw_output_prep",
+        "wake_up_process",
+        "xa_erase",
+        "xa_find",
+        "xa_find_after",
+        "xas_load"
+      ],
+      "sha256": "a60a95d74dd374a5d0157d6060a5b0b4a6f5131f0eff55613a48e48d06f0e18b"
+    }
+  },
+  "scope": "Source-derived exports. Provider functionality remains unverified."
+}

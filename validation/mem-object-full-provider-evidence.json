@@ -1,0 +1,57 @@
+{
+  "providers": {
+    "mem_buf_dev": {
+      "imports": [
+        "mem_buf_dma_buf_exclusive_owner",
+        "mem_buf_dma_buf_copy_vmperm"
+      ],
+      "sha256": "0b7a45c9e59ad2ba7173825065c90bc1698cdf38f381b0a7ce31d2574ca7b509"
+    },
+    "qcom-scm": {
+      "imports": [
+        "qtee_shmbridge_register",
+        "qtee_shmbridge_deregister"
+      ],
+      "sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e"
+    },
+    "si_core_module": {
+      "imports": [
+        "get_si_object",
+        "put_si_object",
+        "init_si_object_user",
+        "get_async_proto_version"
+      ],
+      "sha256": "5330b990186f92cff150dd5f9c5a95098f9f631adb376f738a7cbe607f0e4498"
+    },
+    "vmlinux": {
+      "imports": [
+        "__kmalloc_cache_noprof",
+        "__list_add_valid_or_report",
+        "__list_del_entry_valid_or_report",
+        "__mutex_init",
+        "__platform_driver_register",
+        "__stack_chk_fail",
+        "__warn_printk",
+        "_printk",
+        "alt_cb_patch_nops",
+        "dma_buf_attach",
+        "dma_buf_detach",
+        "dma_buf_map_attachment_unlocked",
+        "dma_buf_put",
+        "dma_buf_unmap_attachment_unlocked",
+        "dma_set_coherent_mask",
+        "dma_set_mask",
+        "kfree",
+        "kmalloc_caches",
+        "mem_alloc_profiling_key",
+        "module_layout",
+        "mutex_lock",
+        "mutex_unlock",
+        "platform_driver_unregister",
+        "scnprintf"
+      ],
+      "sha256": "c53141cfa682a63de1edc1f99983c9e0ff1d65554e609a94339e2315b73bfba0"
+    }
+  },
+  "scope": "Source-derived exports. Provider functionality remains unverified."
+}

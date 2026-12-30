@@ -795,3 +795,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **msm_performance · ligação offline / offline link.** [23/23 funções, 53/53 CRCs de importação, 1/1 de exportação e 1/1 KCFI](msm-performance-source-review.md) coincidem. A comparação normalizada passou com mapeamentos de caminho e etiquetas. Os provedores WALT e PMU foram conferidos como objetos. Sem instalação. / Normalized comparison passed with documented mappings. No installation.
 
 **mem_object · ligação offline / offline link.** [15/15 funções, 32/32 CRCs de importação, 4/4 de exportação e 4/4 KCFI](mem-object-source-review.md). Comparação normalizada passou com diferenças documentadas nas etiquetas. Dois builds idênticos. Sem instalação. / Two identical builds. No installation.
+
+**si_core_module · ligação offline / offline link.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](si-core-source-review.md). Comparação normalizada passou após selecionar o layout de cabeçalho e a ordem de objetos correspondentes. Dois builds idênticos. Sem instalação. / Two identical builds. No installation.
