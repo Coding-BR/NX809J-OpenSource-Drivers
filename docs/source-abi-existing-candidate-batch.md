@@ -1,0 +1,38 @@
+# Lote de reconstrução offline / Offline reconstruction batch
+
+As candidatas abaixo foram compiladas localmente com CRCs gerados das fontes do kernel NX809J. Os relatórios registram funções, importações, exportações, KCFI quando aplicável e comparação de seções normalizadas. Nenhuma candidata deste lote foi assinada ou instalada. Os testes não comprovam funcionamento físico.
+
+The candidates below were built locally with CRCs generated from NX809J kernel sources. Reports record functions, imports, exports, KCFI where applicable and normalized section comparisons. None of this batch was signed or installed. These checks do not establish physical operation.
+
+| Módulo / Module | Funções / Functions | CRCs do kernel / Kernel CRCs | Exportações / Exports | Evidências / Evidence |
+|---|---:|---:|---:|---|
+| panel-event-notifier | 5/5 | 4 | 3 | [Relatório](../validation/panel-event-notifier-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-panel-event-notifier-source-abi/) · [Comparações](../validation/source-abi/panel-event-notifier/) |
+| qcom-vadc-common | 33/33 | 2 | 11 | [Relatório](../validation/qcom-vadc-common-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-vadc-common-source-abi/) · [Comparações](../validation/source-abi/qcom-vadc-common/) |
+| qti-thermal-vendor-hooks | 3/3 | 5 | 0 | [Relatório](../validation/qti-thermal-vendor-hooks-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-thermal-vendor-hooks-source-abi/) · [Comparações](../validation/source-abi/qti-thermal-vendor-hooks/) |
+| repeater | 8/8 | 18 | 7 | [Relatório](../validation/repeater-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-repeater-source-abi/) · [Comparações](../validation/source-abi/repeater/) |
+| tmecom-intf-dlkm | 8/8 | 27 | 2 | [Relatório](../validation/tmecom-intf-dlkm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-tmecom-intf-dlkm-source-abi/) · [Comparações](../validation/source-abi/tmecom-intf-dlkm/) |
+| qcom-scmi-client | 5/5 | 6 | 2 | [Relatório](../validation/qcom-scmi-client-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-scmi-client-source-abi/) · [Comparações](../validation/source-abi/qcom-scmi-client/) |
+| mpam | 19/19 | 13 + 1 módulo/module | 10 | [Relatório](../validation/mpam-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-mpam-source-abi/) · [Comparações](../validation/source-abi/mpam/) |
+| qcom-sdei | 7/7 | 14 | 0 | [Relatório](../validation/qcom-sdei-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-sdei-source-abi/) · [Comparações](../validation/source-abi/qcom-sdei/) |
+| qcom-edac | 7/7 | 17 | 0 | [Relatório](../validation/qcom-edac-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-edac-source-abi/) · [Comparações](../validation/source-abi/qcom-edac/) |
+| bcl-soc | 10/10 | 20 | 0 | [Relatório](../validation/bcl-soc-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-bcl-soc-source-abi/) · [Comparações](../validation/source-abi/bcl-soc/) |
+| msm-ext-display | 10/10 | 20 | 4 | [Relatório](../validation/msm-ext-display-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-msm-ext-display-source-abi/) · [Comparações](../validation/source-abi/msm-ext-display/) |
+| qcom-voltage-adj | 10/10 | 24 | 2 | [Relatório](../validation/qcom-voltage-adj-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qcom-voltage-adj-source-abi/) · [Comparações](../validation/source-abi/qcom-voltage-adj/) |
+| leds-qcom-lpg | 24/24 | 38 | 0 | [Relatório](../validation/leds-qcom-lpg-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-leds-qcom-lpg-source-abi/) · [Comparações](../validation/source-abi/leds-qcom-lpg/) |
+| ipclite | 56/56 | 50 | 22 | [Relatório](../validation/ipclite-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-ipclite-source-abi/) · [Comparações](../validation/source-abi/ipclite/) |
+| usb-f-ccid | 28/28 | 50 | 0 | [Relatório](../validation/usb-f-ccid-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-usb-f-ccid-source-abi/) · [Comparações](../validation/source-abi/usb-f-ccid/) |
+| phy-qcom-m31-eusb2 | 12/12 | 37 | 0 | [Relatório](../validation/phy-qcom-m31-eusb2-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-qcom-m31-eusb2-source-abi/) · [Comparações](../validation/source-abi/phy-qcom-m31-eusb2/) |
+| nvmem-qfprom | 9/9 | 45 | 0 | [Relatório](../validation/nvmem-qfprom-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-nvmem-qfprom-source-abi/) · [Comparações](../validation/source-abi/nvmem-qfprom/) |
+| pinctrl-spmi-mpp | 26/26 | 39 | 0 | [Relatório](../validation/pinctrl-spmi-mpp-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-pinctrl-spmi-mpp-source-abi/) · [Comparações](../validation/source-abi/pinctrl-spmi-mpp/) |
+| sync-fence | 8/8 | 55 | 1 | [Relatório](../validation/sync-fence-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-sync-fence-source-abi/) · [Comparações](../validation/source-abi/sync-fence/) |
+| msm-hfi-core | 113/113 | 94 | 10 | [Relatório](../validation/msm-hfi-core-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-msm-hfi-core-source-abi/) · [Comparações](../validation/source-abi/msm-hfi-core/) |
+
+## Reprodução / Reproduction
+
+Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para mpam, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
+
+The manifests pin source and stock module hashes. Run tools/build_source_diagnostic.py with the kernel source, prepared kernel output, original module and test Python paths. For mpam, also provide --provider-directory containing original modules. The SCMI provider is rebuilt and checked recursively. See each diagnostic.json for build options.
+
+Mapas de símbolos e intervalos de dados anônimos documentam diferenças de nomes ou posicionamento geradas pelo compilador. Os bytes e as relocações correspondentes continuam sujeitos à comparação. Diferenças de linhas em tags de alocação são registradas separadamente. A correspondência normalizada não é identidade binária.
+
+Symbol maps and anonymous data ranges document compiler-generated naming or placement differences. Corresponding bytes and relocations remain subject to comparison. Allocation-tag line differences are recorded separately. Normalized matching is not binary identity.

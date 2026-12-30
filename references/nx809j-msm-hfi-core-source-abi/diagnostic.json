@@ -1,0 +1,34 @@
+{
+  "evidence": [
+    {
+      "path": "references/nx809j-msm-hfi-core-source-abi/symbol-map.json",
+      "sha256": "e7f4d05f982600b33d1c23865ca8482501763f65d5b7c6884cb1c82576f9a75b"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "hfi_core_allocate_shared_mem",
+    "hfi_core_close_session",
+    "hfi_core_cmds_rx_buf_get",
+    "hfi_core_cmds_tx_buf_get",
+    "hfi_core_cmds_tx_buf_send",
+    "hfi_core_cmds_tx_device_buf_send",
+    "hfi_core_deallocate_shared_mem",
+    "hfi_core_open_session",
+    "hfi_core_release_rx_buffer",
+    "hfi_core_release_tx_buffer"
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/mm-drivers/hfi_core",
+  "module_forced_includes": [
+    "config/kalamammdriversconf.h"
+  ],
+  "module_include_dirs": [
+    "inc"
+  ],
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "stock_sha256": "b6db1f5c3ca6cfeb306694714dacf6aecae76989aa4b6af21dcd802ddad0fa42",
+  "symbol_map": "references/nx809j-msm-hfi-core-source-abi/symbol-map.json",
+  "verify_dependencies": true
+}
