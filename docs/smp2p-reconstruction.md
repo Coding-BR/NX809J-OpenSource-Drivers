@@ -29,3 +29,7 @@ Para repetir, defina `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PY
 [Sources](../references/nx809j-smp2p/SOURCE.md) · [Code](../drivers/smp2p/) · [Audit](../validation/smp2p-candidate.json) · [Reproducibility](../validation/smp2p-reproducibility.json)
 
 To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `TEST_PYTHON` and `OUT`, then run `tools/build_smp2p.sh` with a new output directory. The script does not access the phone.
+
+## Revisão offline adicional / Additional offline review
+
+[Comparação com provedores recompilados / Rebuilt-provider comparison](../validation/smp2p-strict-upgrade-candidate.json). Sem instalação nesta revisão. / No installation in this review.

@@ -68,3 +68,38 @@ CoreSight dummy remains partial. The local cleanup adds an import absent from st
 As seções normalizadas, dependências e exportações coincidiram. Os provedores de módulos foram recompilados a partir das fontes. Nenhum destes resultados comprova operação física. Nenhuma candidata desta rodada foi assinada ou instalada. / Normalized sections, dependencies and exports matched. Module providers were rebuilt from source. Hardware operation remains unverified.
 
 **qsee_ipc_irq_bridge permanece pendente / remains pending.** A preparação da candidata depende de `rproc_qcom_common`, cuja cadeia ainda inclui o GLINK parcial. O lote não executou a compilação dessa candidata. / The batch did not build this candidate because the provider chain remains partial. [Fontes preparadas / Prepared sources](../references/nx809j-qsee-ipc-irq-bridge-source-abi/evidence.json) · [Cadeia GLINK / GLINK chain](../validation/qcom-glink-strict-attempt.json).
+
+## Continuação da comparação offline / Continued offline comparison
+
+| Módulo | Funções | CRCs kernel + módulos | Evidências |
+|---|---:|---:|---|
+| smp2p | 19/19 | 56 + 4 | [Relatório](../validation/smp2p-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-smp2p-source-abi/evidence.json) |
+| msm-mmrm | 51/51 | 42 + 2 | [Relatório](../validation/msm-mmrm-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-msm-mmrm-source-abi/evidence.json) |
+| coresight-replicator | 19/19 | 48 + 6 | [Relatório](../validation/coresight-replicator-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-coresight-replicator-source-abi/evidence.json) |
+| coresight-funnel | 22/22 | 53 + 6 | [Relatório](../validation/coresight-funnel-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-coresight-funnel-source-abi/evidence.json) |
+| coresight-trace-noc | 19/19 | 18 + 6 | [Relatório](../validation/coresight-trace-noc-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-coresight-trace-noc-source-abi/evidence.json) |
+| dcc_v2 | 47/47 | 50 + 1 | [Relatório](../validation/dcc-v2-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-dcc-v2-source-abi/evidence.json) |
+| qcom_va_minidump | 15/15 | 46 + 2 | [Relatório](../validation/qcom-va-minidump-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qcom-va-minidump-source-abi/evidence.json) |
+| msm_sysstats | 13/13 | 47 + 1 | [Relatório](../validation/msm-sysstats-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-msm-sysstats-source-abi/evidence.json) |
+
+Os sete resultados coincidiram nas seções normalizadas, dependências e exportações. As versões dos módulos foram geradas a partir das fontes. O MMRM coincidiu também nas sete exportações. Nenhuma candidata desta rodada foi assinada ou instalada. A operação física permanece sem verificação nesta rodada.
+
+O `msm_sysstats` foi compilado com `CONFIG_MSM_SYSSTATS_STUB_NONEXPORTED_SYMBOLS=1`, como na revisão anterior. Essa opção zera as três métricas de swap e memória virtual no código. A correspondência dos bytes comparados não comprova que essas métricas estejam disponíveis no aparelho.
+
+All seven matched normalized sections, dependencies and exports. Module versions were generated from source. All seven MMRM exports matched. No candidate in this round was signed or installed. Physical operation remains unverified in this round. The `msm_sysstats` build uses the previously documented stub configuration, which zeros three swap and virtual-memory metrics in the source.
+
+### Comparações adicionais / Additional comparisons
+
+| Módulo | Funções | CRCs kernel + módulos | Evidências |
+|---|---:|---:|---|
+| nb7vpq904m | 33/33 | 37 + 2 | [Relatório](../validation/nb7vpq904m-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-nb7vpq904m-source-abi/evidence.json) |
+| memlat | 51/51 | 46 + 14 | [Relatório](../validation/memlat-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-memlat-source-abi/evidence.json) |
+| redriver | 10/10 | 8 + 0 | [Relatório](../validation/redriver-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-redriver-source-abi/evidence.json) |
+| clk-rpmh | 13/13 | 16 + 5 | [Relatório](../validation/clk-rpmh-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-clk-rpmh-source-abi/evidence.json) |
+| kmparam | 13/13 | 6 + 0 | [Relatório](../validation/kmparam-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-kmparam-source-abi/evidence.json) |
+
+O `clk-rpmh` usa a fonte OnePlus SM8850 fixada na revisão e o cabeçalho de bindings correspondente. As quatro substituições registradas no [esquema](../references/strict-legacy-build-specs.json) removem entradas adicionais ausentes da tabela de relocação do original. As 13 funções, as seções normalizadas e os CRCs coincidiram. O `kmparam` já constava na contagem e agora também tem uma compilação de provedor reproduzida.
+
+The pinned OnePlus SM8850 clock source and matching binding header were used. Four recorded source substitutions remove entries absent from the stock relocation table. All 13 functions, normalized sections and CRCs matched. The already-counted `kmparam` now also has a reproducible provider build. No device installation or physical validation occurred.
+
+**pm8941-pwrkey permanece parcial / remains partial.** A fonte comum compilou, mas coincidiu em 4/15 funções e omitiu 21 importações do original, incluindo elementos da política de pressão longa. A candidata adaptada anterior mantém sua limpeza de recursos e continua parcial. [Tentativa](../validation/pm8941-pwrkey-common-strict-attempt.json) · [Fonte](../references/nx809j-pm8941-pwrkey-strict/sources.json) · [Revisão anterior](../validation/pm8941-pwrkey-trial.json). No installation occurred.

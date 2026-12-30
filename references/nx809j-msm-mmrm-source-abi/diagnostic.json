@@ -1,0 +1,40 @@
+{
+  "config_defines": [
+    "CONFIG_MSM_MMRM=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "mmrm_client_check_scaling_supported",
+    "mmrm_client_deregister",
+    "mmrm_client_get_clk_count",
+    "mmrm_client_get_value",
+    "mmrm_client_register",
+    "mmrm_client_set_value",
+    "mmrm_client_set_value_in_range"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../vendor/qcom/opensource/mmrm-driver/driver",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_clk_crm_set_rate": "clk-qcom",
+    "qcom_clk_get_voltage": "clk-qcom"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    }
+  ],
+  "stock_sha256": "2dcb331f44a8c8edda1cbdf1f0f194d636e7712c68a6d3a4214b41c72db081cd",
+  "verify_dependencies": true
+}

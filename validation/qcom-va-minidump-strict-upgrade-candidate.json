@@ -1,0 +1,77 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "c504de413055a5f265666018dd47f9b5b44a26e029065d9aa20ff83d525a71e8",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 15,
+  "generated_exports": {
+    "qcom_va_md_add_region": "0xc7e483eb",
+    "qcom_va_md_enabled": "0x5e505530",
+    "qcom_va_md_register": "0x118e2890",
+    "qcom_va_md_unregister": "0x118e2890"
+  },
+  "kcfi": {
+    "qcom_va_md_add_region": {
+      "candidate": "0xa2c1c365",
+      "match": true,
+      "stock": "0xa2c1c365"
+    },
+    "qcom_va_md_enabled": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_va_md_register": {
+      "candidate": "0x3efafc62",
+      "match": true,
+      "stock": "0x3efafc62"
+    },
+    "qcom_va_md_unregister": {
+      "candidate": "0x3efafc62",
+      "match": true,
+      "stock": "0x3efafc62"
+    }
+  },
+  "kernel_source_imports": 46,
+  "matching_export_count": 4,
+  "matching_raw_functions": 15,
+  "module_provider_states": {
+    "minidump": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 46,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "msm_minidump_add_region": {
+      "crc": "0xdd21467e",
+      "owner": "minidump"
+    },
+    "msm_minidump_enabled": {
+      "crc": "0x5e505530",
+      "owner": "minidump"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcom_va_md_add_region": "0xc7e483eb",
+    "qcom_va_md_enabled": "0x5e505530",
+    "qcom_va_md_register": "0x118e2890",
+    "qcom_va_md_unregister": "0x118e2890"
+  },
+  "stock_sha256": "eda1adb960bee066f9c445b72fa3d85989b3ff26a73cba710da5b5097426e1bf",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

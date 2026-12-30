@@ -1,0 +1,103 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "be57a4207b1b4495e0bf7b7538847b4bbfe9a57a65bf71f304cf18332943ad49",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 51,
+  "generated_exports": {},
+  "kernel_source_imports": 46,
+  "matching_export_count": 0,
+  "matching_raw_functions": 51,
+  "module_provider_states": {
+    "qcom-dcvs": "offline_source_match",
+    "qcom-pmu-lib": "offline_source_match",
+    "qcom_scmi_client": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 46,
+    "source_built_module_export": 14
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "__traceiter_memlat_dev_meas": {
+      "crc": "0xd8a7038d",
+      "owner": "qcom-dcvs"
+    },
+    "__traceiter_memlat_dev_update": {
+      "crc": "0x037a8d4c",
+      "owner": "qcom-dcvs"
+    },
+    "__tracepoint_memlat_dev_meas": {
+      "crc": "0x7c5aa8a7",
+      "owner": "qcom-dcvs"
+    },
+    "__tracepoint_memlat_dev_update": {
+      "crc": "0x7c5aa8a7",
+      "owner": "qcom-dcvs"
+    },
+    "get_qcom_scmi_device": {
+      "crc": "0x7fbe66c9",
+      "owner": "qcom_scmi_client"
+    },
+    "qcom_dcvs_get_ddr_child_node": {
+      "crc": "0xee510dab",
+      "owner": "qcom-dcvs"
+    },
+    "qcom_dcvs_hw_minmax_get": {
+      "crc": "0x083abcc1",
+      "owner": "qcom-dcvs"
+    },
+    "qcom_dcvs_kobject_get": {
+      "crc": "0xb8c5a0a8",
+      "owner": "qcom-dcvs"
+    },
+    "qcom_dcvs_register_voter": {
+      "crc": "0xb69fbc44",
+      "owner": "qcom-dcvs"
+    },
+    "qcom_dcvs_update_votes": {
+      "crc": "0x4af764b2",
+      "owner": "qcom-dcvs"
+    },
+    "qcom_get_cpucp_id": {
+      "crc": "0x4f0c2443",
+      "owner": "qcom-pmu-lib"
+    },
+    "qcom_pmu_event_supported": {
+      "crc": "0x4f0c2443",
+      "owner": "qcom-pmu-lib"
+    },
+    "qcom_pmu_idle_register": {
+      "crc": "0x6a876edd",
+      "owner": "qcom-pmu-lib"
+    },
+    "qcom_pmu_read_all_local": {
+      "crc": "0x1a9c95e3",
+      "owner": "qcom-pmu-lib"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-dcvs",
+      "reference": "nx809j-qcom-dcvs-source-abi"
+    },
+    {
+      "module": "qcom-pmu-lib",
+      "reference": "nx809j-qcom-pmu-lib-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "16b5817894d9dd75609d057c42a0ea310575d3ee8150cebf84f6584893902f36",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

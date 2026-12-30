@@ -1,0 +1,81 @@
+[
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d",
+      "_dev_warn": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk-fixed-factor.o",
+    "kernel_path": "drivers/clk/clk-fixed-factor.c",
+    "sha256": "4ecd5bf604e0261da7a480c482d7ffefdd5f5eb0eb8cb36b02fb2ad79d297904",
+    "symbols": {
+      "clk_fixed_factor_ops": "0xeffa3a35"
+    }
+  },
+  {
+    "build_target": "drivers/clk/clk.o",
+    "kernel_path": "drivers/clk/clk.c",
+    "sha256": "8d5828b4a6fa0e08e12e5c9d1fe7d34ecb36bd7f8a1044ec3d4f2d81e4605680",
+    "symbols": {
+      "clk_hw_get_name": "0xe2b77b90",
+      "clk_hw_is_prepared": "0x041a762e",
+      "devm_clk_hw_register": "0x93b85846",
+      "devm_of_clk_add_hw_provider": "0x6a00061e"
+    }
+  },
+  {
+    "build_target": "drivers/of/device.o",
+    "kernel_path": "drivers/of/device.c",
+    "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+    "symbols": {
+      "of_device_get_match_data": "0xbe4e2011"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446",
+      "__warn_printk": "0x1127e91b"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "config_defines": [
+    "CONFIG_USB_REDRIVER=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "usb_add_redriver",
+    "usb_get_redriver_by_phandle",
+    "usb_put_redriver",
+    "usb_redriver_gadget_pullup_enter",
+    "usb_redriver_gadget_pullup_exit",
+    "usb_redriver_host_powercycle",
+    "usb_redriver_notify_connect",
+    "usb_redriver_notify_disconnect",
+    "usb_redriver_release_lanes",
+    "usb_remove_redriver"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../drivers/usb/redriver",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {},
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [],
+  "stock_sha256": "d3d593072c8efc37569e63daaced8d1b3253bc90bc4cdbd7de03cd17fcae4cc2",
+  "verify_dependencies": true
+}

@@ -1,0 +1,67 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "74c70232664d59f88cc8860c83ac2383ac4f27e7333b1525ecc6c54756273d53",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 13,
+  "generated_exports": {},
+  "kernel_source_imports": 16,
+  "matching_export_count": 0,
+  "matching_raw_functions": 13,
+  "module_provider_states": {
+    "clk-qcom": "offline_source_match",
+    "cmd-db": "offline_source_match",
+    "qcom_rpmh": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 16,
+    "source_built_module_export": 5
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "clk_hw_debug_register": {
+      "crc": "0xb50da65e",
+      "owner": "clk-qcom"
+    },
+    "cmd_db_read_addr": {
+      "crc": "0x4d64b501",
+      "owner": "cmd-db"
+    },
+    "cmd_db_read_aux_data": {
+      "crc": "0x820cc539",
+      "owner": "cmd-db"
+    },
+    "rpmh_write": {
+      "crc": "0x226c0915",
+      "owner": "qcom_rpmh"
+    },
+    "rpmh_write_async": {
+      "crc": "0x226c0915",
+      "owner": "qcom_rpmh"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "2d365ad40e1f144cc535d8767a9f1de1cb0e7f6d3afdd0e42d707efec9efb094",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

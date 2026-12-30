@@ -1,0 +1,32 @@
+{
+  "config_defines": [
+    "CONFIG_USB_REDRIVER=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/usb/redriver",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "usb_add_redriver": "redriver",
+    "usb_remove_redriver": "redriver"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "redriver",
+      "reference": "nx809j-redriver-source-abi"
+    }
+  ],
+  "stock_sha256": "058f6bad816503c20347360c9058439ca58ce9a5f3f3aa9c5af4f4c5300bf224",
+  "verify_dependencies": true
+}

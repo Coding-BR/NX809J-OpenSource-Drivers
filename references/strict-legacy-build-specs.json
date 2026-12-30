@@ -21,6 +21,43 @@
     "macro_prefix": "../soc-repo/drivers/thermal/qcom",
     "source_manifest": "references/nx809j-bcl-pmic5/sources.json"
   },
+  "clk-rpmh": {
+    "defines": [
+      "CONFIG_QCOM_RPMH=1",
+      "CONFIG_QCOM_COMMAND_DB=1"
+    ],
+    "directory": "variants/oneplus-reference/clk-rpmh",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/clk/qcom",
+    "source_manifest": "references/nx809j-clk-rpmh-strict/sources.json",
+    "module_forced_includes": [
+      "qcom-rpmh-bindings.h"
+    ],
+    "source_replacements": [
+      {
+        "kernel_path": "clk-rpmh.c",
+        "before": "DEFINE_CLK_RPMH_VRM(c9a_e0, _div2, \"C9A_E0\", 2);\n",
+        "after": ""
+      },
+      {
+        "kernel_path": "clk-rpmh.c",
+        "before": "\t[RPMH_LN_BB_CLK4]\t= &clk_rpmh_c9a_e0_div2.hw,\n",
+        "after": ""
+      },
+      {
+        "kernel_path": "clk-rpmh.c",
+        "before": "\t[RPMH_LN_BB_CLK4_A]\t= &clk_rpmh_c9a_e0_div2_ao.hw,\n",
+        "after": ""
+      },
+      {
+        "kernel_path": "clk-rpmh.c",
+        "before": "\t[RPMH_DIV_CLK1_A] \t= &clk_rpmh_c11a_e0_div4_ao.hw,\n",
+        "after": ""
+      }
+    ]
+  },
   "coresight-dummy": {
     "defines": [
       "CONFIG_CORESIGHT_MODULE=1",
@@ -31,6 +68,68 @@
     "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
     "source_manifest": "references/nx809j-coresight-dummy/strict-sources.json",
     "symbol_map": "references/nx809j-coresight-dummy/symbol-map.json"
+  },
+  "coresight-funnel": {
+    "defines": [],
+    "directory": "variants/oneplus-reference/coresight-funnel",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+    "module_forced_includes": [
+      "include/linux/coresight.h"
+    ],
+    "source_manifest": "references/nx809j-coresight-funnel-strict/sources.json"
+  },
+  "coresight-replicator": {
+    "defines": [],
+    "directory": "variants/oneplus-reference/coresight-replicator",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+    "module_forced_includes": [
+      "include/linux/coresight.h"
+    ],
+    "source_manifest": "references/nx809j-coresight-replicator-strict/sources.json"
+  },
+  "coresight-trace-noc": {
+    "defines": [
+      "CONFIG_CORESIGHT_QMI=1",
+      "CONFIG_CORESIGHT_CSR=1",
+      "CONFIG_CORESIGHT_SOURCE_ETM3X=1",
+      "CONFIG_USB_F_QDSS=1"
+    ],
+    "directory": "variants/oneplus-reference/coresight-trace-noc",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+    "module_forced_includes": [
+      "include/coresight-trace-id.h",
+      "include/linux/coresight.h"
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-coresight-trace-noc-strict/sources.json"
+  },
+  "dcc_v2": {
+    "defines": [
+      "CONFIG_QCOM_MINIDUMP=1",
+      "CONFIG_QCOM_VA_MINIDUMP=1"
+    ],
+    "directory": "variants/oneplus-reference/dcc_v2",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-dcc-v2-strict/sources.json"
   },
   "debugcc-alor": {
     "defines": [
@@ -118,6 +217,25 @@
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-gh-tlmm-vm-mem-access/sources.json"
   },
+  "memlat": {
+    "defines": [
+      "CONFIG_QTI_SCMI_VENDOR_PROTOCOL=1",
+      "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+      "CONFIG_QCOM_PMU_LIB=1",
+      "CONFIG_QCOM_DCVS=1"
+    ],
+    "directory": "variants/oneplus-reference/memlat",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom/dcvs",
+    "module_include_dirs": [
+      ".",
+      "include",
+      "private"
+    ],
+    "source_manifest": "references/nx809j-memlat-strict/sources.json"
+  },
   "mpam_msc_slc": {
     "defines": [
       "CONFIG_QTI_MPAM_MSC=1",
@@ -132,6 +250,21 @@
     "macro_prefix": "../soc-repo/drivers/soc/qcom/mpam",
     "source_manifest": "references/nx809j-mpam-msc-slc/strict-sources.json"
   },
+  "msm-mmrm": {
+    "defines": [
+      "CONFIG_MSM_MMRM=1"
+    ],
+    "directory": "drivers/msm-mmrm",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../vendor/qcom/opensource/mmrm-driver/driver",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/oneplus-sm8850-mmrm/strict-sources.json"
+  },
   "msm_geni_serial": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
@@ -140,6 +273,29 @@
     "kernel_includes": [],
     "macro_prefix": "../soc-repo/drivers/tty/serial",
     "source_manifest": "references/nx809j-msm-geni-serial/sources.json"
+  },
+  "msm_sysstats": {
+    "defines": [
+      "CONFIG_MSM_SYSSTATS_MODULE=1",
+      "CONFIG_MSM_SYSSTATS_STUB_NONEXPORTED_SYMBOLS=1"
+    ],
+    "directory": "drivers/msm-sysstats",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/kernel",
+    "source_manifest": "references/nx809j-msm-sysstats/strict-sources.json"
+  },
+  "nb7vpq904m": {
+    "defines": [
+      "CONFIG_USB_REDRIVER=1"
+    ],
+    "directory": "variants/oneplus-reference/nb7vpq904m",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/usb/redriver",
+    "source_manifest": "references/nx809j-nb7vpq904m-strict/sources.json"
   },
   "qcom-spmi-adc5-gen3": {
     "defines": [
@@ -154,6 +310,22 @@
       "include/dt-bindings/iio/qcom,spmi-vadc.h"
     ],
     "source_manifest": "references/nx809j-qcom-spmi-adc5-gen3/sources.json"
+  },
+  "qcom_va_minidump": {
+    "defines": [
+      "CONFIG_QCOM_MINIDUMP=1",
+      "CONFIG_QCOM_VA_MINIDUMP=1"
+    ],
+    "directory": "variants/oneplus-reference/qcom_va_minidump",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-qcom-va-minidump-strict/sources.json"
   },
   "qptf": {
     "defines": [
@@ -203,6 +375,28 @@
     "macro_prefix": "../soc-repo/drivers/powercap/qcom",
     "source_manifest": "references/nx809j-qti-ptd-share/sources.json"
   },
+  "redriver": {
+    "defines": [
+      "CONFIG_USB_REDRIVER=1"
+    ],
+    "directory": "drivers/redriver",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../drivers/usb/redriver",
+    "source_manifest": "references/lineage-sm8650-redriver/strict-sources.json"
+  },
+  "smp2p": {
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "drivers/smp2p",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "source_manifest": "references/nx809j-smp2p/strict-sources.json"
+  },
   "spi-msm-geni": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
@@ -237,5 +431,23 @@
     ],
     "macro_prefix": "../soc-repo/drivers/media/rc",
     "source_manifest": "references/nx809j-zte-ir-nx769j/sources.json"
+  },
+  "pm8941-pwrkey": {
+    "directory": "variants/nx809j-kernel-reference/pm8941-pwrkey",
+    "defines": [],
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/input/misc",
+    "source_manifest": "references/nx809j-pm8941-pwrkey-strict/sources.json"
+  },
+  "kmparam": {
+    "directory": "drivers/kmparam",
+    "defines": [],
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/zte",
+    "source_manifest": "references/nx809j-kmparam-strict/sources.json"
   }
 }

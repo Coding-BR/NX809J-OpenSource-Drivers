@@ -1,0 +1,56 @@
+{
+  "config_defines": [
+    "CONFIG_QTI_SCMI_VENDOR_PROTOCOL=1",
+    "CONFIG_QTI_QCOM_SCMI_CLIENT=1",
+    "CONFIG_QCOM_PMU_LIB=1",
+    "CONFIG_QCOM_DCVS=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom/dcvs",
+  "module_include_dirs": [
+    ".",
+    "include",
+    "private"
+  ],
+  "provider_symbols": {
+    "__traceiter_memlat_dev_meas": "qcom-dcvs",
+    "__traceiter_memlat_dev_update": "qcom-dcvs",
+    "__tracepoint_memlat_dev_meas": "qcom-dcvs",
+    "__tracepoint_memlat_dev_update": "qcom-dcvs",
+    "get_qcom_scmi_device": "qcom_scmi_client",
+    "qcom_dcvs_get_ddr_child_node": "qcom-dcvs",
+    "qcom_dcvs_hw_minmax_get": "qcom-dcvs",
+    "qcom_dcvs_kobject_get": "qcom-dcvs",
+    "qcom_dcvs_register_voter": "qcom-dcvs",
+    "qcom_dcvs_update_votes": "qcom-dcvs",
+    "qcom_get_cpucp_id": "qcom-pmu-lib",
+    "qcom_pmu_event_supported": "qcom-pmu-lib",
+    "qcom_pmu_idle_register": "qcom-pmu-lib",
+    "qcom_pmu_read_all_local": "qcom-pmu-lib"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-dcvs",
+      "reference": "nx809j-qcom-dcvs-source-abi"
+    },
+    {
+      "module": "qcom-pmu-lib",
+      "reference": "nx809j-qcom-pmu-lib-source-abi"
+    },
+    {
+      "module": "qcom_scmi_client",
+      "reference": "nx809j-qcom-scmi-client-source-abi"
+    }
+  ],
+  "stock_sha256": "16b5817894d9dd75609d057c42a0ea310575d3ee8150cebf84f6584893902f36",
+  "verify_dependencies": true
+}

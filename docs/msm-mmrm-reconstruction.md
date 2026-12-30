@@ -29,3 +29,7 @@ KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symve
 STOCK=/path/msm-mmrm.ko OUT=/path/new-output TEST_PYTHON=/path/venv/bin/python \
 bash tools/build_vendor_offline.sh msm-mmrm
 ~~~
+
+## Revisão offline adicional / Additional offline review
+
+[Comparação com provedores recompilados / Rebuilt-provider comparison](../validation/msm-mmrm-strict-upgrade-candidate.json). Sem instalação nesta revisão. / No installation in this review.

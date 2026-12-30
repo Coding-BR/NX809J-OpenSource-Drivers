@@ -661,3 +661,7 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 ### Revisão adicional de fontes públicas / Additional public-source review
 
 [zte_sensor_sensitivity](zte-sensor-sensitivity-nx769j-review.md) · NX769J source port, 17/22 raw function bodies matching, 560 modeled cases passing. Lifecycle and normalized runtime still differ. Partial, uninstalled. [Outras fontes examinadas / Other sources reviewed](../references/nx769j-public-source-review.json) remain reference-only.
+
+**Lote adicional / Additional batch.** [Oito correspondências offline / Eight offline matches](strict-provider-upgrades.md), including `msm_sysstats` with its documented stub configuration. No device writes.
+
+**Rodada offline · 226/416.** [Resultados e fontes](strict-provider-upgrades.md) incluem `clk-rpmh`, `memlat`, `nb7vpq904m` e revisão de `redriver` e `kmparam`. [pm8941-pwrkey](../validation/pm8941-pwrkey-common-strict-attempt.json) permanece parcial. Nenhum módulo foi instalado ou testado no aparelho nesta rodada. / No device installation or physical testing in this batch.

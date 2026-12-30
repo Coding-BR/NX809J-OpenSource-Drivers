@@ -1,0 +1,35 @@
+{
+  "config_defines": [
+    "CONFIG_MSM_SYSSTATS_MODULE=1",
+    "CONFIG_MSM_SYSSTATS_STUB_NONEXPORTED_SYMBOLS=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "sysstats_register_kgsl_stats_cb",
+    "sysstats_unregister_kgsl_stats_cb"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/kernel",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_is_dma_buf_file": "qcom_dma_heaps"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_dma_heaps",
+      "reference": "nx809j-qcom-dma-heaps-source-abi"
+    }
+  ],
+  "stock_sha256": "244597c16a4df96a337ead6bda60b061aa6f630e259097c779acc87c4dca47e2",
+  "verify_dependencies": true
+}

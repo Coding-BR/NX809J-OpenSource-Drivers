@@ -41,3 +41,7 @@ Each candidate was built twice in clean directories with identical files. The `v
 Audits are available for [remote ETM](../validation/coresight-remote-etm-candidate.json), [TMC](../validation/coresight-tmc-sec-candidate.json), [NOC](../validation/coresight-trace-noc-candidate.json), [MSC](../validation/mpam-msc-candidate.json) and [SLC](../validation/slc-mpam-candidate.json).
 
 To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK`, `OUT` and `TEST_PYTHON`. For modules with providers, set `PROVIDER_DIR` to the original module directory. Run `tools/build_extended_candidate.sh NAME` with a new output directory.
+
+## Revisão offline adicional / Additional offline review
+
+[Resultados com provedores recompilados / Rebuilt-provider results](strict-provider-upgrades.md). Sem instalação nesta revisão. / No installation in this review.

@@ -35,3 +35,7 @@ The `vermagic` prefix differs. The candidates are unsigned. Kernel acceptance an
 [Sources](../references/nx809j-coresight-pm/SOURCE.md) · [Code](../drivers/coresight_pm/) · [Replicator](../validation/coresight-replicator-candidate.json) · [Funnel](../validation/coresight-funnel-candidate.json) · [Reproducibility](../validation/coresight-pm-reproducibility.json)
 
 To repeat, set `KERNEL_SOURCE`, `KERNEL_OUT`, `SYMVERS`, `STOCK_DIR`, `TEST_PYTHON` and `OUT`, then run `tools/build_coresight_pm.sh`. `STOCK_DIR` must contain the three original modules, including `coresight.ko`. Use a new output directory. The script does not access the phone.
+
+## Revisão offline adicional / Additional offline review
+
+[Resultados com provedores recompilados / Rebuilt-provider results](strict-provider-upgrades.md). Sem instalação nesta revisão. / No installation in this review.

@@ -1,0 +1,32 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_MINIDUMP=1",
+    "CONFIG_QCOM_VA_MINIDUMP=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "msm_minidump_add_region": "minidump"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "minidump",
+      "reference": "nx809j-minidump-source-abi"
+    }
+  ],
+  "stock_sha256": "a435b6eae94b42ab5a7c32fcd40b2298b5c741838cc94ac22042975a8b886668",
+  "verify_dependencies": true
+}

@@ -1,0 +1,68 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_RPMH=1",
+    "CONFIG_QCOM_COMMAND_DB=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/clk/qcom",
+  "module_forced_includes": [
+    "qcom-rpmh-bindings.h"
+  ],
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "clk_hw_debug_register": "clk-qcom",
+    "cmd_db_read_addr": "cmd-db",
+    "cmd_db_read_aux_data": "cmd-db",
+    "rpmh_write": "qcom_rpmh",
+    "rpmh_write_async": "qcom_rpmh"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "cmd-db",
+      "reference": "nx809j-cmd-db-source-abi"
+    },
+    {
+      "module": "qcom_rpmh",
+      "reference": "nx809j-qcom-rpmh-source-abi"
+    }
+  ],
+  "stock_sha256": "2d365ad40e1f144cc535d8767a9f1de1cb0e7f6d3afdd0e42d707efec9efb094",
+  "verify_dependencies": true,
+  "source_replacements": [
+    {
+      "kernel_path": "clk-rpmh.c",
+      "before": "DEFINE_CLK_RPMH_VRM(c9a_e0, _div2, \"C9A_E0\", 2);\n",
+      "after": ""
+    },
+    {
+      "kernel_path": "clk-rpmh.c",
+      "before": "\t[RPMH_LN_BB_CLK4]\t= &clk_rpmh_c9a_e0_div2.hw,\n",
+      "after": ""
+    },
+    {
+      "kernel_path": "clk-rpmh.c",
+      "before": "\t[RPMH_LN_BB_CLK4_A]\t= &clk_rpmh_c9a_e0_div2_ao.hw,\n",
+      "after": ""
+    },
+    {
+      "kernel_path": "clk-rpmh.c",
+      "before": "\t[RPMH_DIV_CLK1_A] \t= &clk_rpmh_c11a_e0_div4_ao.hw,\n",
+      "after": ""
+    }
+  ]
+}

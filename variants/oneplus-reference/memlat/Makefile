@@ -1,0 +1,1 @@
+obj-m += memlat.o

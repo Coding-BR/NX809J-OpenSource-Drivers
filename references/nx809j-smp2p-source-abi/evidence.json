@@ -1,0 +1,40 @@
+{
+  "source_manifest": "references/nx809j-smp2p/strict-sources.json",
+  "sources": [
+    {
+      "basis": null,
+      "generated_kbuild": true,
+      "license": "Project build file",
+      "path": "drivers/smp2p/Makefile",
+      "revision": null,
+      "sha256": "0be30fd74f1c504878fbd458ffb92b05f67599478b1943c3f6ee548e8a642eba",
+      "source_sha256": "0be30fd74f1c504878fbd458ffb92b05f67599478b1943c3f6ee548e8a642eba",
+      "source_url": null,
+      "target": "Makefile"
+    },
+    {
+      "basis": "Pinned IPC logging header",
+      "generated_kbuild": false,
+      "license": "GPL-2.0-only",
+      "path": "drivers/smp2p/include/linux/ipc_logging.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_sha256": "bd844816a83ec14c872fa3cfe74f4f1c906ea81a27f255b20c6e3bf36d76fd72",
+      "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/include/linux/ipc_logging.h",
+      "target": "include/linux/ipc_logging.h"
+    },
+    {
+      "basis": "Existing SMP2P reconstruction; OnePlus sleepstate instrumentation removed",
+      "generated_kbuild": false,
+      "license": "GPL-2.0-only",
+      "path": "drivers/smp2p/smp2p.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "1ca98ebd39d5042b4e075d72bf6af6d602ffe420cacf15a6859da6b43edc74fc",
+      "source_sha256": "a5ccccc574bec0f87b27534e5bbd7805ec6166069ba31287550e49d53af71d91",
+      "source_url": "https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/smp2p.c",
+      "target": "smp2p.c"
+    }
+  ],
+  "stock_module": "smp2p.ko",
+  "stock_sha256": "a16f65c0caf703e4b31b6f346dfc8abe4903186f8f6da1f130e3c65bdba8bf63"
+}

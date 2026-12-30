@@ -124,6 +124,8 @@ def main():
             config["symbol_map"] = spec["symbol_map"]
         if spec.get("module_forced_includes"):
             config["module_forced_includes"] = spec["module_forced_includes"]
+        if spec.get("source_replacements"):
+            config["source_replacements"] = spec["source_replacements"]
         ref.mkdir()
         write(ref / "diagnostic.json", config)
         write(ref / "sources.json", sources)

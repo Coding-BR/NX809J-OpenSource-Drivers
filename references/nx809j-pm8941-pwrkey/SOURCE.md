@@ -26,3 +26,7 @@ The stock `pm8941-pwrkey.ko` used for emulation has SHA-256 `4d7ef3fecc9d925adbd
 
 - [Linux v6.12 timer implementation](https://github.com/torvalds/linux/blob/v6.12/kernel/time/timer.c), tag `v6.12`, SPDX `GPL-2.0`, Git blob `0fc9d066a7be46a18617b728ca8e0116a51f030e`, SHA-256 `04d3df1d76d244c33714f73176b1f60b055b50fe56e836567af77e889cc1cf5d`. Reviewed only, downloaded to `/tmp/nx-linux-v612-timer.c`. The local build tree also contains `kernel/time/timer.c` with SHA-256 `710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8`.
 - The stock module was reviewed with Ghidra 12.2 via REA. [Review](../../validation/pm8941-pwrkey-ghidra-review.json) records the selected functions and findings. O teste emulado verifica a diferença na entrada de `mod_timer`.
+
+## Additional source review / Revisão adicional
+
+[OnePlus SM8850](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/input/misc/pm8941-pwrkey.c), revision `d56830f69fa7cdda22716d65c8a7c89848938cf2`, SHA-256 `eece2cea2125d84ccbe02453243abfceaf8ab783d8c55998dd8f87c69ec18520`, GPL-2.0-only. Reviewed only. A tentativa com a fonte comum está [registrada](../../validation/pm8941-pwrkey-common-strict-attempt.json).
