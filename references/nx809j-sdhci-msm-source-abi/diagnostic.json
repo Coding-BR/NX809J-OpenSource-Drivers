@@ -1,0 +1,73 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/mmc/host",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "cqhci_deactivate": "cqhci",
+    "cqhci_init": "cqhci",
+    "cqhci_irq": "cqhci",
+    "cqhci_pltfm_init": "cqhci",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "msm_spare_read": "pinctrl-msm",
+    "msm_spare_write": "pinctrl-msm",
+    "of_qcom_ice_get": "qcom_ice",
+    "qcom_clk_set_flags": "clk-qcom",
+    "qcom_ice_enable": "qcom_ice",
+    "qcom_ice_evict_key": "qcom_ice",
+    "qcom_ice_program_key": "qcom_ice",
+    "qcom_ice_resume": "qcom_ice",
+    "qcom_ice_suspend": "qcom_ice"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "cqhci",
+      "reference": "nx809j-cqhci-source-abi"
+    },
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    },
+    {
+      "module": "qcom_ice",
+      "reference": "nx809j-qcom-ice-full-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "source_replacements": [
+    {
+      "after": "#include \"sdhci-cqhci.h\"",
+      "before": "#include \"drivers/mmc/host/sdhci-cqhci.h\"",
+      "kernel_path": "sdhci-msm.c"
+    },
+    {
+      "after": "#include \"sdhci-pltfm.h\"",
+      "before": "#include \"drivers/mmc/host/sdhci-pltfm.h\"",
+      "kernel_path": "sdhci-msm.c"
+    }
+  ],
+  "stock_sha256": "b44f62901d58695f092e444068b3987c8d9948c9fc2eaeb1bcb8a1f26ef96dc4",
+  "verify_dependencies": true
+}

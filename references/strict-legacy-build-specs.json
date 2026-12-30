@@ -449,5 +449,32 @@
     ],
     "macro_prefix": "../soc-repo/drivers/zte",
     "source_manifest": "references/nx809j-kmparam-strict/sources.json"
+  },
+  "sdhci-msm": {
+    "directory": "variants/oneplus-reference/sdhci-msm",
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "macro_prefix": "../soc-repo/drivers/mmc/host",
+    "source_manifest": "references/nx809j-sdhci-msm-strict/sources.json",
+    "source_replacements": [
+      {
+        "kernel_path": "sdhci-msm.c",
+        "before": "#include \"drivers/mmc/host/sdhci-cqhci.h\"",
+        "after": "#include \"sdhci-cqhci.h\""
+      },
+      {
+        "kernel_path": "sdhci-msm.c",
+        "before": "#include \"drivers/mmc/host/sdhci-pltfm.h\"",
+        "after": "#include \"sdhci-pltfm.h\""
+      }
+    ]
   }
 }

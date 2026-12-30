@@ -665,3 +665,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **Lote adicional / Additional batch.** [Oito correspondências offline / Eight offline matches](strict-provider-upgrades.md), including `msm_sysstats` with its documented stub configuration. No device writes.
 
 **Rodada offline · 226/416.** [Resultados e fontes](strict-provider-upgrades.md) incluem `clk-rpmh`, `memlat`, `nb7vpq904m` e revisão de `redriver` e `kmparam`. [pm8941-pwrkey](../validation/pm8941-pwrkey-common-strict-attempt.json) permanece parcial. Nenhum módulo foi instalado ou testado no aparelho nesta rodada. / No device installation or physical testing in this batch.
+
+**SDHCI · 227/416 offline.** [sdhci-msm](strict-provider-upgrades.md) coincidiu em 79/79 funções e 155 CRCs. Sem instalação ou teste físico. / No installation or physical test.

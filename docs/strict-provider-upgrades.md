@@ -103,3 +103,9 @@ O `clk-rpmh` usa a fonte OnePlus SM8850 fixada na revisão e o cabeçalho de bin
 The pinned OnePlus SM8850 clock source and matching binding header were used. Four recorded source substitutions remove entries absent from the stock relocation table. All 13 functions, normalized sections and CRCs matched. The already-counted `kmparam` now also has a reproducible provider build. No device installation or physical validation occurred.
 
 **pm8941-pwrkey permanece parcial / remains partial.** A fonte comum compilou, mas coincidiu em 4/15 funções e omitiu 21 importações do original, incluindo elementos da política de pressão longa. A candidata adaptada anterior mantém sua limpeza de recursos e continua parcial. [Tentativa](../validation/pm8941-pwrkey-common-strict-attempt.json) · [Fonte](../references/nx809j-pm8941-pwrkey-strict/sources.json) · [Revisão anterior](../validation/pm8941-pwrkey-trial.json). No installation occurred.
+
+### Armazenamento SDHCI / SDHCI storage
+
+O `sdhci-msm` coincidiu em 79/79 funções, 140 CRCs do kernel e 15 CRCs de módulos, com seções normalizadas e dependências iguais. A fonte OnePlus SM8850 foi compilada com os cabeçalhos SDHCI do kernel fixado e os dois caminhos de inclusão ajustados no [esquema](../references/strict-legacy-build-specs.json). A configuração usa `CONFIG_IPC_LOGGING=1`. [Relatório](../validation/sdhci-msm-strict-upgrade-candidate.json) · [Fontes utilizadas](../references/nx809j-sdhci-msm-strict/sources.json) · [Fontes revisadas](../references/nx809j-sdhci-msm-strict/reviewed-sources.json). Sem instalação ou teste físico.
+
+The `sdhci-msm` candidate matched 79/79 functions, 140 kernel CRCs and 15 module CRCs, normalized sections and dependencies. The build uses pinned SDHCI headers, two recorded include-path changes and `CONFIG_IPC_LOGGING=1`. No installation or physical testing occurred.

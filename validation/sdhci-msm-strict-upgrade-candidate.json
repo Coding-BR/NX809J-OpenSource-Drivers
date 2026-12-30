@@ -1,0 +1,117 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "49750938361438e43108ed41d793a3500c2400ea6943474434d68c2bfa387687",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 79,
+  "generated_exports": {},
+  "kernel_source_imports": 140,
+  "matching_export_count": 0,
+  "matching_raw_functions": 79,
+  "module_provider_states": {
+    "clk-qcom": "offline_source_match",
+    "cqhci": "offline_source_match",
+    "pinctrl-msm": "offline_source_match",
+    "qcom_ice": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 140,
+    "source_built_module_export": 15
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "cqhci_deactivate": {
+      "crc": "0xf4ef48c9",
+      "owner": "cqhci"
+    },
+    "cqhci_init": {
+      "crc": "0x47679059",
+      "owner": "cqhci"
+    },
+    "cqhci_irq": {
+      "crc": "0xf133fcad",
+      "owner": "cqhci"
+    },
+    "cqhci_pltfm_init": {
+      "crc": "0xd722dac6",
+      "owner": "cqhci"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "msm_spare_read": {
+      "crc": "0x5828058a",
+      "owner": "pinctrl-msm"
+    },
+    "msm_spare_write": {
+      "crc": "0x48f14932",
+      "owner": "pinctrl-msm"
+    },
+    "of_qcom_ice_get": {
+      "crc": "0xefc44703",
+      "owner": "qcom_ice"
+    },
+    "qcom_clk_set_flags": {
+      "crc": "0xf03fc34d",
+      "owner": "clk-qcom"
+    },
+    "qcom_ice_enable": {
+      "crc": "0xa124dddf",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_evict_key": {
+      "crc": "0x5ee074fd",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_program_key": {
+      "crc": "0x3ca81cab",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_resume": {
+      "crc": "0xa124dddf",
+      "owner": "qcom_ice"
+    },
+    "qcom_ice_suspend": {
+      "crc": "0xa124dddf",
+      "owner": "qcom_ice"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "cqhci",
+      "reference": "nx809j-cqhci-source-abi"
+    },
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    },
+    {
+      "module": "qcom_ice",
+      "reference": "nx809j-qcom-ice-full-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "b44f62901d58695f092e444068b3987c8d9948c9fc2eaeb1bcb8a1f26ef96dc4",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}
