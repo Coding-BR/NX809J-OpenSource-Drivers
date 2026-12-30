@@ -1,0 +1,41 @@
+{
+  "evidence": [
+    {
+      "path": "references/nx809j-ufshcd-crypto-qti-source-abi/upstream-ufshcd-crypto-qti.c",
+      "sha256": "eaf7a2140d247872602fda4ecf0a2a0db4387e22168f16ad463911673be67309"
+    },
+    {
+      "path": "references/nx809j-ufshcd-crypto-qti-source-abi/upstream-ufs-qcom.h",
+      "sha256": "663efe1f7b9966fc21cbb639f974ca18b2c66601fa2c1c38dcf665d7ecd8e21a"
+    },
+    {
+      "path": "references/nx809j-ufshcd-crypto-qti-source-abi/upstream-ufshcd-crypto.h",
+      "sha256": "fa2662de2e04563105fb566527cca11f831cfd464d367546bb5e36f0e5933c17"
+    },
+    {
+      "path": "references/nx809j-ufshcd-crypto-qti-source-abi/upstream-ice.h",
+      "sha256": "3e01411373b3a2a68eaad011c07e7cf88e9b40ccda3a86d2634118da334499c1"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "ufshcd_qti_hba_init_crypto_capabilities"
+  ],
+  "macro_prefix": "../soc-repo/drivers/ufs/host",
+  "provider_symbols": {
+    "qcom_ice_derive_sw_secret": "qcom_ice",
+    "qcom_ice_evict_key": "qcom_ice",
+    "qcom_ice_program_key_hwkm": "qcom_ice"
+  },
+  "report_exports": true,
+  "scope": "Kernel CRCs and ICE exports generated from source. ICE depends on SCM/QTEE type probes. No hardware test.",
+  "source_providers": [
+    {
+      "module": "qcom_ice",
+      "provider_stock": "qcom-scm",
+      "reference": "nx809j-qcom-ice-source-abi"
+    }
+  ],
+  "stock_sha256": "f3654b7249ecefa569f42f3f83bab816a88e59510edef13074b8dc001728eb2e",
+  "verify_dependencies": true
+}

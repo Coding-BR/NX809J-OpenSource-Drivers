@@ -32,7 +32,7 @@ def main():
     parser.add_argument("--provider-stock", type=Path)
     parser.add_argument("--provider-directory", type=Path)
     a = parser.parse_args()
-    if not re.fullmatch(r"[a-z0-9_]+", a.module):
+    if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", a.module):
         raise SystemExit("Invalid module name")
     reference_name = a.reference or ("nx809j-" + a.module.replace("_", "-"))
     if not re.fullmatch(r"nx809j-[a-z0-9-]+", reference_name):
@@ -42,6 +42,9 @@ def main():
     kernel, out = a.kernel_source.resolve(), a.output.resolve()
     if sha(a.stock) != config["stock_sha256"]:
         raise SystemExit("Unexpected stock module")
+    for entry in config.get("evidence", []):
+        if sha(ROOT / entry["path"]) != entry["sha256"]:
+            raise SystemExit("Evidence hash mismatch: " + entry["path"])
     manifest = json.loads((reference / "kernel-providers.json").read_text())
     sources = json.loads((reference / "sources.json").read_text())
     for entry in manifest:
@@ -59,6 +62,7 @@ def main():
     source_providers = config.get("source_providers", [])
     provider_symbols = config.get("provider_symbols", {})
     provider_versions = {}
+    provider_states = {}
     if source_providers and (provider_name or not a.provider_directory):
         raise SystemExit("Source providers require a stock module directory")
     if source_providers:
@@ -75,13 +79,14 @@ def main():
                        "--test-python", str(a.test_python), "--output", str(provider)]
             if spec.get("provider_stock"):
                 nested = spec["provider_stock"]
-                if not re.fullmatch(r"[a-z0-9_]+", nested):
+                if not re.fullmatch(r"[a-z0-9_][a-z0-9_-]*", nested):
                     raise SystemExit("Invalid nested provider")
                 command += ["--provider-stock", str(a.provider_directory.resolve() / (nested + ".ko"))]
             with (out / ("provider-" + name + ".log")).open("w") as stream:
                 subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
             build = provider / "kernel-out"
             exports = versions(provider / "module" / (name + ".ko"), "--show-exports")
+            provider_states[name] = json.loads((provider / "report.json").read_text())["state"]
             for symbol, owner in provider_symbols.items():
                 if owner == name:
                     if symbol not in exports:
@@ -126,17 +131,32 @@ def main():
             raise SystemExit("Type probe signature evidence hash mismatch")
         probe = out / "type-probe"
         probe.mkdir()
-        for key, target in (("source", "probe.c"), ("header", "walt.h")):
-            entry = type_provider[key]
+        headers = type_provider.get("headers", [])
+        files = [(type_provider["source"], "probe.c")]
+        if headers:
+            files += [(entry, entry["name"]) for entry in headers]
+        else:
+            files.append((type_provider["header"], type_provider.get("header_name", "walt.h")))
+        for entry, target in files:
+            target = Path(target)
+            if target.is_absolute() or ".." in target.parts:
+                raise SystemExit("Invalid type probe file name")
             if sha(ROOT / entry["path"]) != entry["sha256"]:
                 raise SystemExit("Type probe source hash mismatch: " + entry["path"])
+            (probe / target).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / entry["path"], probe / target)
-        (probe / "Makefile").write_text("obj-m += probe.o\nccflags-y += -DCONFIG_SCHED_WALT=1\n")
+        probe_flags = type_provider.get("make_flags", "-DCONFIG_SCHED_WALT=1")
+        (probe / "Makefile").write_text("obj-m += probe.o\nccflags-y += " + probe_flags + "\n")
         run(make + ["M=" + str(probe), "probe.o"], "type-probe-build.log")
         command = (probe / ".probe.o.cmd").read_text()
         provider_exports = dict(re.findall(r"^#SYMVER (\S+) (0x[0-9a-f]+)$", command, re.M))
         original_exports = versions(a.provider_stock, "--show-exports")
-        if any(original_exports.get(n) != c for n, c in provider_exports.items()) or not provider_exports:
+        kernel_type_symbols = set(type_provider.get("kernel_type_symbols", []))
+        target_imports = versions(a.stock, "--show-modversions")
+        if not kernel_type_symbols <= set(provider_exports):
+            raise SystemExit("Missing kernel type probe symbols")
+        if any((target_imports if n in kernel_type_symbols else original_exports).get(n) != c
+               for n, c in provider_exports.items()) or not provider_exports:
             raise SystemExit("Type probe does not match the original provider")
     imports = versions(a.stock, "--show-modversions")
     found = {}
@@ -163,15 +183,23 @@ def main():
     symvers = out / "providers.symvers"
     lines = [f"{v['crc']}\t{n}\tvmlinux\tEXPORT_SYMBOL\t\n" for n, v in sorted(found.items())]
     provider_owner = type_provider["name"] if type_provider else provider_name
-    lines += [f"{c}\t{n}\t{provider_owner}\tEXPORT_SYMBOL\t\n" for n, c in sorted(provider_imports.items())]
+    kernel_type_symbols = set(type_provider.get("kernel_type_symbols", [])) if type_provider else set()
+    lines += [f"{c}\t{n}\t{'vmlinux' if n in kernel_type_symbols else provider_owner}\tEXPORT_SYMBOL\t\n"
+              for n, c in sorted(provider_imports.items())]
     lines += [f"{c}\t{n}\t{provider_symbols[n]}\tEXPORT_SYMBOL\t\n"
               for n, c in sorted(provider_versions.items())]
     symvers.write_text("".join(lines))
     module = out / "module"
     module.mkdir()
+    copied = set()
     for entry in sources:
         source = ROOT / entry["path"]
-        shutil.copyfile(source, module / source.name)
+        target = Path(entry.get("target", source.name))
+        if target.is_absolute() or ".." in target.parts or target in copied:
+            raise SystemExit("Invalid or duplicate source target: " + str(target))
+        copied.add(target)
+        (module / target).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, module / target)
     prefix = config.get("macro_prefix", "../soc-repo/drivers/zte")
     flags = (f"-fmacro-prefix-map={module}={prefix} "
              f"-fdebug-prefix-map={module}=../soc-repo/drivers/zte "
@@ -242,6 +270,9 @@ def main():
         report["dependencies_match"] = True
     if source_providers:
         report["source_providers"] = source_providers
+        report["module_provider_states"] = provider_states
+        report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"],
+                                     "source_built_module_export": len(provider_versions)}
         report["source_provider_imports"] = {n: {"crc": c, "owner": provider_symbols[n]}
                                              for n, c in sorted(provider_versions.items()) if n not in omitted}
         report["unused_validated_provider_exports"] = sorted(set(provider_versions) & omitted)

@@ -1881,3 +1881,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Sysmon e provedores · ABI por fontes / Source ABI.** `qcom_sysmon` e `qmi_helpers` coincidem em 21/21 funções cada. `rproc_qcom_common` permanece parcial com 43/48 funções em bytes e oito imports de provedores originais. Sem instalação nesta rodada. / Remoteproc remains partial. No installation in this round. [Relatório bilíngue / Bilingual report](docs/qcom-sysmon-source-abi.md).
 
 **CPUCP FAST · Comparação offline / Offline comparison.** 5/5 funções e 15/15 CRCs coincidem. O tipo WALT foi conferido por sonda, com implementação do provedor ainda pendente. Sem instalação. / WALT implementation remains unverified. [Relatório / Report](docs/cpucp-fast-source-abi.md).
+
+**UFS Crypto e Qualcomm ICE · Offline.** 5/5 e 17/17 funções coincidem. Os CRCs SCM/QTEE foram conferidos por sondas de tipos, com as implementações ainda pendentes de validação. Sem instalação. / SCM/QTEE implementations remain unverified. [Relatório / Report](docs/ufs-ice-source-abi.md).
