@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
 set -euo pipefail
-if [[ $# != 4 ]]; then
-  echo "Usage: $0 public-checkout kernel-source prepared-kernel-out new-output" >&2
+if [[ $# != 4 && $# != 5 ]]; then
+  echo "Usage: $0 public-checkout kernel-source prepared-kernel-out new-output [canoe-without-synx]" >&2
   exit 2
 fi
 checkout=$(realpath "$1")
@@ -24,4 +24,17 @@ PY
 mkdir "$out"
 cp -a "$root/variants/nx809j-kgsl-nubia/." "$out/"
 cp "$root/references/nx809j-kgsl-nubia/scm-extra.h" "$out/"
-make -C "$kernel" O="$build" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 KBUILD_SYMTYPES=1 M="$out" KGSL_PATH="$out" CONFIG_QCOM_KGSL=m KCFLAGS="-I$checkout/kernel_platform/common/include -I$checkout/vendor/qcom/opensource/mm-drivers/hw_fence/include -include $out/scm-extra.h" -j8 msm_kgsl.o
+flags="-I$checkout/kernel_platform/common/include -I$checkout/vendor/qcom/opensource/mm-drivers/hw_fence/include -include $out/scm-extra.h"
+variables=()
+case "${5:-baseline}" in
+  baseline) ;;
+  canoe-without-synx)
+    while read -r v; do
+      [[ "$v" == CONFIG_QCOM_KGSL_SYNX=y ]] && continue
+      variables+=("$v")
+      flags+=" -D${v%=y}=1"
+    done < <(grep -E '^CONFIG_[A-Z0-9_]+=y$' "$out/config/canoe_perf_gpuconf")
+    ;;
+  *) echo "Unknown profile" >&2; exit 2 ;;
+esac
+make -C "$kernel" O="$build" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 KBUILD_SYMTYPES=1 M="$out" KGSL_PATH="$out" CONFIG_QCOM_KGSL=m "${variables[@]}" KCFLAGS="$flags" -j8 msm_kgsl.o

@@ -16,3 +16,14 @@ bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
 A comparação usa `tools/compare_all_function_symbols.py`. O comando retorna código 1 quando há diferenças. / The comparison tool exits with code 1 when differences remain.
 
 A compilação foi repetida a partir da variante publicada usando o script. A segunda comparação reproduziu 2.634 símbolos na candidata e 1.241 coincidências. / The published variant was rebuilt with the script and reproduced 2,634 candidate symbols and 1,241 matches.
+
+## Perfil de configuração / Configuration profile
+
+O [ensaio de configuração](../validation/kgsl-canoe-profile.json) usou as opções booleanas de `canoe_perf_gpuconf`, exceto SYNX. O objeto resultante teve 1.275 coincidências brutas entre 2.641 símbolos, ante 1.241 na configuração inicial. O perfil completo falhou por diferenças nas declarações da fila SYNX. O original importa sete funções SYNX, portanto esta variante ainda omite funcionalidade necessária. CRCs e runtime permanecem pendentes.
+
+The diagnostic used the profile's boolean options with SYNX omitted. It produced 1,275 raw matches among 2,641 symbols, compared with 1,241 initially. The complete profile failed due to SYNX queue declaration differences. Stock imports seven SYNX functions, so this variant remains incomplete.
+
+~~~sh
+bash tools/build_kgsl_nubia_review.sh /path/public-checkout \
+  "$KERNEL_SOURCE" "$KERNEL_OUT" /path/new-output canoe-without-synx
+~~~
