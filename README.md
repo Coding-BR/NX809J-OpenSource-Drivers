@@ -1887,3 +1887,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).
 
 **Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).
+
+**CQHCI · Offline.** 26/26 funções, 37/37 CRCs de importação e 6/6 exportações com KCFI coincidem. Sem instalação ou teste físico. / Offline match, uninstalled. [Relatório / Report](docs/cqhci-source-abi.md).

@@ -243,6 +243,8 @@ def main():
               "function_count": len(functions), "normalized_runtime_match": runtime["object_normalized_match"],
               "state": "partial_diagnostic", "device_test": False,
               "scope": config["scope"]}
+    if not (provider_name or type_provider or source_providers):
+        report["provider_counts"] = {"source_built_kernel": report["kernel_source_imports"]}
     if provider_name:
         report["source_provider"] = provider_name
         report["source_provider_imports"] = provider_imports
@@ -327,6 +329,14 @@ def main():
                             "--candidate", str(candidate), "--objdump", "llvm-objdump"],
                            stdout=stream, check=True)
         report["consumer_kcfi_audit_passed"] = True
+    if config.get("require_source_match"):
+        if (omitted or config["extra_imports"] or provider_name or type_provider or source_providers
+                or matches != len(functions) or not functions or not runtime["object_normalized_match"]
+                or not exports_match or not report.get("dependencies_match")
+                or set(report.get("kcfi", {})) != set(stock_exports)
+                or not all(v["match"] for v in report["kcfi"].values())):
+            raise SystemExit("Strict source match requirements not met")
+        report.update(state="offline_source_match", versions_match=True, exports_match=True, signed=False)
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps(report, sort_keys=True))
 
