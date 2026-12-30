@@ -30,4 +30,4 @@ A [revisão de configuração 132](qcacld3-config132-review.md) tem uma [nova au
 
 A [revisão do caminho Wi-Fi](qcacld3-micode-dp-review.md) registra a candidata QCACLD3 atual e a [auditoria da pilha](../validation/wifi-stack-micode-dp-v7-closure.json). O [ensaio físico](qcacld3-micode-dp-review.md#ensaio-no-aparelho) confirmou boot, identidade e conectividade selecionada.
 
-A [revisão EHT v9](qcacld3-eht-security-v9.md) registra a candidata atualmente ativa e a [auditoria atualizada](../validation/wifi-stack-eht-v9-closure.json).
+A [revisão EHT v9](qcacld3-eht-security-v9.md) registra o ensaio anterior. A [v10](qcacld3-chain-mask-v10.md) está ativa e tem uma [nova auditoria](../validation/wifi-stack-chain-v10-closure.json).

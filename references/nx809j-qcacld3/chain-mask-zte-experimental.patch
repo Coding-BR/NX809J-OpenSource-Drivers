@@ -1,0 +1,24 @@
+--- a/vendor/qcom/opensource/wlan/qcacld-3.0/core/wma/src/wma_dev_if.c
++++ b/vendor/qcom/opensource/wlan/qcacld-3.0/core/wma/src/wma_dev_if.c
+@@ -7456,9 +7456,7 @@
+ 		return QDF_STATUS_E_FAILURE;
+ 
+ 	wma_debug("pdev pid %d pval %d", id, value);
+-	if (id == wmi_pdev_param_tx_chain_mask ||
+-	    id == wmi_pdev_param_tx_chain_mask_5g ||
+-	    id == wmi_pdev_param_tx_chain_mask_2g) {
++	if (id == wmi_pdev_param_tx_chain_mask) {
+ 		if (wma_check_txrx_chainmask(target_if_get_num_rf_chains(
+ 		    tgt_hdl), value) || !wma_tx_is_chainmask_valid(value,
+ 								   tgt_hdl)) {
+@@ -7466,9 +7464,7 @@
+ 			return QDF_STATUS_E_FAILURE;
+ 		}
+ 	}
+-	if (id == wmi_pdev_param_rx_chain_mask ||
+-	    id == wmi_pdev_param_rx_chain_mask_5g ||
+-	    id == wmi_pdev_param_rx_chain_mask_2g) {
++	if (id == wmi_pdev_param_rx_chain_mask) {
+ 		if (wma_check_txrx_chainmask(target_if_get_num_rf_chains(
+ 					     tgt_hdl), value)) {
+ 			wma_err("failed in validating rtx chainmask");

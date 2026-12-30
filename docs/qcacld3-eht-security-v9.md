@@ -2,7 +2,7 @@
 
 ## Estado
 
-A v9 assinada com o certificado de teste Coding-BR está carregada no NX809J. Boot, identidade e conectividade selecionada em 5 GHz foram verificados. A reconstrução continua parcial. A equivalência integral com o original e a compatibilidade de 100% permanecem sem comprovação.
+A v9 assinada com o certificado de teste Coding-BR foi testada no NX809J. A [v10](qcacld3-chain-mask-v10.md) está ativa atualmente. Boot, identidade e conectividade selecionada em 5 GHz foram verificados. A reconstrução continua parcial. A equivalência integral com o original e a compatibilidade de 100% permanecem sem comprovação.
 
 ## Origem e mudança
 
@@ -24,10 +24,12 @@ O Android concluiu o boot com SELinux enforcing. O Build ID carregado `ed7559faa
 
 Em 5745 MHz, a conexão respondeu a 10/10 pacotes. Após desligar e ligar o Wi-Fi, duas medições estabilizadas receberam 10/10 cada. Uma checagem anterior tentou ler a rota antes de ela estar disponível. O teste TCP local transferiu 512 MiB em cada sentido, com cerca de 223 Mbit/s no envio ao telefone e 264 Mbit/s no recebimento pelo servidor. Os contadores de erros e descartes não aumentaram. [Resultado no aparelho](../validation/qcacld3-eht-v9-device-result.json) · [Transferência](../validation/qcacld3-eht-v9-extended-tcp.json)
 
+A [medição de estabilidade](../validation/qcacld3-eht-v9-link-stability.json) recebeu 60/60 pacotes em 5745 MHz, sem aumento dos contadores de erro ou descarte. A [consulta de capacidades](../validation/qcacld3-eht-v9-radio-capabilities.json) registra as bandas anunciadas. A [v10](qcacld3-chain-mask-v10.md) sucedeu esta versão.
+
 ## Trabalho restante
 
 Ainda faltam testes em outras bandas e pontos de acesso, suspensão e retomada, consumo prolongado, hotspot, coexistência com Bluetooth, roaming e recuperação de firmware. As diferenças de código e as dependências de firmware impedem afirmar equivalência integral.
 
 ## English summary
 
-Signed v9 is live and passed selected boot, identity, 5 GHz reconnection and local TCP tests. The EHT decision function matched the stock module in 235,008 synthetic cases. Full compatibility remains unproven.
+Signed v9 was live and passed selected boot, identity, 5 GHz reconnection and local TCP tests. The EHT decision function matched the stock module in 235,008 synthetic cases. Full compatibility remains unproven.

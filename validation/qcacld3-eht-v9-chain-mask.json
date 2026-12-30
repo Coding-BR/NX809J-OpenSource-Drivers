@@ -1,0 +1,129 @@
+{
+  "scope": "Selected ARM64 chain-mask decisions with synthetic context",
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "candidate_sha256": "baef5a470efefc5943f2c91533c376531096e7691181aa4d5652ffad49a87574",
+  "cases": 792,
+  "matching": 612,
+  "status_differences": 82,
+  "differences_by_id": {
+    "72": 45,
+    "73": 45,
+    "74": 45,
+    "75": 45
+  },
+  "differences": [
+    {
+      "case": {
+        "missing": 0,
+        "valid": 1,
+        "count": 1,
+        "chains": 2,
+        "caps": [
+          1
+        ],
+        "id": 72,
+        "value": 0
+      },
+      "stock": {
+        "status": 0,
+        "checks": []
+      },
+      "candidate": {
+        "status": 16,
+        "checks": [
+          [
+            "check",
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "missing": 0,
+        "valid": 1,
+        "count": 1,
+        "chains": 2,
+        "caps": [
+          1
+        ],
+        "id": 73,
+        "value": 0
+      },
+      "stock": {
+        "status": 0,
+        "checks": []
+      },
+      "candidate": {
+        "status": 0,
+        "checks": [
+          [
+            "check",
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "missing": 0,
+        "valid": 1,
+        "count": 1,
+        "chains": 2,
+        "caps": [
+          1
+        ],
+        "id": 74,
+        "value": 0
+      },
+      "stock": {
+        "status": 0,
+        "checks": []
+      },
+      "candidate": {
+        "status": 16,
+        "checks": [
+          [
+            "check",
+            2,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "missing": 0,
+        "valid": 1,
+        "count": 1,
+        "chains": 2,
+        "caps": [
+          1
+        ],
+        "id": 75,
+        "value": 0
+      },
+      "stock": {
+        "status": 0,
+        "checks": []
+      },
+      "candidate": {
+        "status": 0,
+        "checks": [
+          [
+            "check",
+            2,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Context offsets are inferred from disassembly.",
+    "Logging and the range-check helper are mocked.",
+    "No radio firmware or hardware is exercised."
+  ]
+}

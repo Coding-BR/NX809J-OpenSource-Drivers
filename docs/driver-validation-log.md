@@ -550,3 +550,11 @@ A [revisão v8](qcacld3-eht-security-v8.md) corrigiu uma diferença na decisão 
 ## 2026-12-29 · QCACLD3 EHT v9
 
 A [v9](qcacld3-eht-security-v9.md) substituiu a v8 após autorização e passou no boot, na identidade e nos testes selecionados de Wi-Fi em 5 GHz. A [transferência local](../validation/qcacld3-eht-v9-extended-tcp.json) confirmou 512 MiB em cada sentido sem aumento dos contadores de erros ou descartes. A equivalência integral continua sem comprovação.
+
+## 2026-12-30 · QCACLD3 v9 e candidata v10
+
+A [v9](qcacld3-eht-security-v9.md) recebeu 60/60 pacotes em 5 GHz sem aumento de erros ou descartes. A [v10](qcacld3-chain-mask-v10.md) coincidiu com o original em 792/792 cenários sintéticos de validação de cadeias. A candidata assinada permanece local e não foi instalada. A compatibilidade integral segue sem comprovação.
+
+## 2026-12-30 · QCACLD3 v10 no aparelho
+
+A [v10](qcacld3-chain-mask-v10.md) foi instalada com autorização e passou no boot, identidade, reconexão, estabilidade de 60/60 pacotes e transferência local de 512 MiB em cada sentido em 5 GHz. A equivalência integral permanece sem comprovação.
