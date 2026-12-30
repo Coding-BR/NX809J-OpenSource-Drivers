@@ -1,0 +1,260 @@
+{
+  "stock_sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65",
+  "candidate_sha256": "94c75d9fac5f81a0648aa9e929e95e361aba66a02ab99ae8f2c82ca2cb58a22e",
+  "cases": [
+    {
+      "failure": "none",
+      "stock_init_return": 0,
+      "candidate_init_return": 0,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ],
+        [
+          "proc_create",
+          "vendor_imem/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "vendor_imem/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "driver/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "driver/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ]
+      ],
+      "candidate_exit_events": [
+        [
+          "remove_proc_entry",
+          "driver/board_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "driver/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/board_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem",
+          false
+        ]
+      ]
+    },
+    {
+      "failure": "mkdir",
+      "stock_init_return": 0,
+      "candidate_init_return": -5,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ]
+      ],
+      "candidate_exit_events": []
+    },
+    {
+      "failure": "create_0",
+      "stock_init_return": 0,
+      "candidate_init_return": -5,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ],
+        [
+          "proc_create",
+          "vendor_imem/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem",
+          false
+        ]
+      ],
+      "candidate_exit_events": []
+    },
+    {
+      "failure": "create_1",
+      "stock_init_return": 0,
+      "candidate_init_return": -5,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ],
+        [
+          "proc_create",
+          "vendor_imem/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "vendor_imem/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem",
+          false
+        ]
+      ],
+      "candidate_exit_events": []
+    },
+    {
+      "failure": "create_2",
+      "stock_init_return": 0,
+      "candidate_init_return": -5,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ],
+        [
+          "proc_create",
+          "vendor_imem/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "vendor_imem/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "driver/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/board_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem",
+          false
+        ]
+      ],
+      "candidate_exit_events": []
+    },
+    {
+      "failure": "create_3",
+      "stock_init_return": 0,
+      "candidate_init_return": -5,
+      "init_events": [
+        [
+          "proc_mkdir",
+          "vendor_imem",
+          false
+        ],
+        [
+          "proc_create",
+          "vendor_imem/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "vendor_imem/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "driver/ddr_id",
+          292,
+          false,
+          "ddr_id_proc_fops"
+        ],
+        [
+          "proc_create",
+          "driver/board_id",
+          292,
+          false,
+          "board_id_proc_fops"
+        ],
+        [
+          "remove_proc_entry",
+          "driver/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/board_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem/ddr_id",
+          false
+        ],
+        [
+          "remove_proc_entry",
+          "vendor_imem",
+          false
+        ]
+      ],
+      "candidate_exit_events": []
+    }
+  ],
+  "stock_has_cleanup_module": false,
+  "scope": "Modeled procfs registration, rollback and candidate unload. Candidate returns -EIO on failure and provides unload cleanup. No device test."
+}

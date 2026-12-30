@@ -45,3 +45,16 @@ Device-tree, MMIO and formatting services are modeled. Logging, full initializat
   --candidate /path/build/module/zte_imem_info.ko \
   --output /path/extended.json
 ~~~
+
+## Inicialização e limpeza / Initialization and cleanup
+
+A [comparação de ciclo de vida](../validation/zte-imem-info-lifecycle-emulation.json) executou os dois módulos em seis cenários de procfs. Os nomes, permissões, callbacks e chamadas de remoção durante a reversão coincidiram. O original retorna zero inclusive nas cinco falhas simuladas. A candidata retorna `-EIO` nessas falhas e oferece limpeza no descarregamento, ausente no original. Essas diferenças foram preservadas para sinalizar falhas e liberar recursos. O teste usa serviços simulados e não valida o aparelho.
+
+The [lifecycle comparison](../validation/zte-imem-info-lifecycle-emulation.json) ran both modules in six procfs scenarios. Names, permissions, callbacks and rollback calls matched. The original returns zero even in the five simulated failures. The candidate returns `-EIO` for those failures and provides unload cleanup, which the original lacks. These differences were retained to report failures and release resources. The test models services and does not validate the device.
+
+~~~sh
+"$TEST_PYTHON" tools/test_zte_imem_info_lifecycle.py \
+  --stock /path/originals/zte_imem_info.ko \
+  --candidate /path/build/module/zte_imem_info.ko \
+  --output /path/lifecycle.json
+~~~

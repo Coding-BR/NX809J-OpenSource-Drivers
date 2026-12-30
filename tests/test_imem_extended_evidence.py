@@ -18,5 +18,20 @@ class ImemExtendedEvidenceTests(unittest.TestCase):
         self.assertFalse(candidate["device_test"])
 
 
+class ImemLifecycleEvidenceTests(unittest.TestCase):
+    def test_lifecycle_reports_intentional_differences(self):
+        report = json.loads((ROOT / "validation/zte-imem-info-lifecycle-emulation.json").read_text())
+        candidate = json.loads((ROOT / "validation/zte-imem-info-source-abi-candidate.json").read_text())
+        for key in ("stock_sha256", "candidate_sha256"):
+            self.assertEqual(report[key], candidate[key])
+        self.assertFalse(report["stock_has_cleanup_module"])
+        self.assertEqual(len(report["cases"]), 6)
+        for case in report["cases"]:
+            success = case["failure"] == "none"
+            self.assertEqual(case["stock_init_return"], 0)
+            self.assertEqual(case["candidate_init_return"], 0 if success else -5)
+            self.assertEqual(len(case["candidate_exit_events"]), 5 if success else 0)
+
+
 if __name__ == "__main__":
     unittest.main()

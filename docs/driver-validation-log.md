@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [IMEM ZTE](zte-imem-info-source-abi.md). Seis cenários de inicialização e limpeza simulados. A candidata sinaliza falhas e permite limpeza no descarregamento. / Six modeled lifecycle scenarios, with documented failure and unload differences.
+
 **31/12/2026 ·** [zte_imem_info](zte-imem-info-source-abi.md). 1.896 leituras ARM64 simuladas coincidiram, incluindo limites e falhas de mapeamento. Runtime completo e hardware pendentes, sem instalação. / Expanded read-path emulation, no installation.
 
 **31/12/2026 ·** [ZRAM](zram-oneplus-source-probe.md). Comparação ampliada de 48 casos simulados. 42 coincidiram e seis exibiram a proteção de tamanho inferior a uma página do kernel 6.12. Sem instalação. / 42 matches and six documented zero-page guard differences, no installation.
