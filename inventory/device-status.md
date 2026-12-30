@@ -355,7 +355,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:20:18+00:00` · Kernel `6.12.23-android
 | [wcd939x_slave_dlkm](../docs/wcd939x-slave-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd939x-slave-dlkm-device-trial.md) |
 | [wcd9xxx_dlkm](../docs/wcd9xxx-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd9xxx_dlkm-device-trial.md) |
 | [wcd_core_dlkm](../docs/wcd-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wcd-core-dlkm-device-trial.md) |
-| `wcd_usbss_i2c` | 🔵 Original · ativo / live | — |
+| [wcd_usbss_i2c](../drivers/wcd-usbss-i2c/) | 🔵 Original · ativo / live | [Candidata assinada, sem instalação / Signed, uninstalled](../docs/wcd-usbss-i2c-device-trial.md) |
 | [wlan_firmware_service](../docs/wlan-firmware-service-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wlan_firmware_service-device-trial.md) |
 | [wsa883x_dlkm](../docs/wsa883x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa883x_dlkm-device-trial.md) |
 | [wsa884x_dlkm](../docs/wsa884x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa884x_dlkm-device-trial.md) |

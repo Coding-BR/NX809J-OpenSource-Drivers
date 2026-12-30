@@ -1,0 +1,34 @@
+{
+  "cases": 132,
+  "matching_outcomes": 72,
+  "candidate_expected_returns": {
+    "none": 12,
+    "alloc": 12,
+    "runtime": 12,
+    "supplies": 12,
+    "enable": 12,
+    "regmap": 12,
+    "nvmem": 12,
+    "irq": 12,
+    "mux": 12,
+    "kobject": 12,
+    "sysfs": 12
+  },
+  "emulated_memory_faults": {
+    "stock": {
+      "runtime": 12,
+      "supplies": 12,
+      "enable": 12,
+      "regmap": 12
+    },
+    "candidate": {}
+  },
+  "differing_outcomes_by_injection": {
+    "runtime": 12,
+    "supplies": 12,
+    "enable": 12,
+    "regmap": 12,
+    "mux": 12
+  },
+  "scope": "Mocked probe services and failure returns; a memory fault is not a successful probe. Candidate cleanup intentionally differs."
+}

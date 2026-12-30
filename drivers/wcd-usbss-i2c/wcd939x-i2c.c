@@ -1779,6 +1779,7 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 	struct device *dev = &i2c->dev;
 	int rc = 0, i;
 	unsigned int ver = 0;
+	bool runtime_acquired = false, supplies_enabled = false;
 
 	priv = devm_kzalloc(&i2c->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -1805,6 +1806,7 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 //#endif /* OPLUS_BUG_COMPATIBILITY */
 		goto err_data;
 	}
+	runtime_acquired = true;
 
 	if (ARRAY_SIZE(supply_names) >= WCD_USBSS_SUPPLY_MAX) {
 		dev_err(priv->dev, "Unsupported number of supplies: %ld\n",
@@ -1827,6 +1829,7 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 		dev_err(priv->dev, "Failed to enable supplies: %d\n", rc);
 		goto err_data;
 	}
+	supplies_enabled = true;
 
 	rc = wcd_usbss_init_optional_reset_pins(priv);
 	if (rc) {
@@ -1926,9 +1929,15 @@ static int wcd_usbss_probe(struct i2c_client *i2c)
 	dev_info(priv->dev, "Probe completed!\n");
 	return 0;
 err_data:
+	if (wcd_usbss_ctxt_ == priv)
+		wcd_usbss_ctxt_ = NULL;
+	if (runtime_acquired)
+		release_runtime_env(priv);
+	if (supplies_enabled)
+		regulator_bulk_disable(ARRAY_SIZE(supply_names), priv->supplies);
 	device_init_wakeup(priv->dev, false);
-	pm_runtime_dont_use_autosuspend(wcd_usbss_ctxt_->dev);
-	pm_runtime_disable(wcd_usbss_ctxt_->dev);
+	pm_runtime_dont_use_autosuspend(priv->dev);
+	pm_runtime_disable(priv->dev);
 	return rc;
 }
 

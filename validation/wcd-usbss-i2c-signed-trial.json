@@ -1,0 +1,25 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e",
+  "candidate_signed_sha256": "8b907ae2a60bfce21f4694eb83b25e873e6df347813dba937ca3b3b93f59e887",
+  "candidate_payload_sha256": "a4105e13e62b6ddcbf2bbcf832c504f807a8ef9d0717440f9dae7aeac520640f",
+  "candidate_unstripped_sha256": "d94f869e4d0f8a6727652c6831e6e296e38cdd9d44e6b5f7a54b4604cb188f4a",
+  "certificate_pem_sha256": "a4cfe2f01a420d107858cffe59e34cb13de12ef4b1399f34161d692bc773430d",
+  "certificate_subject": "CN=Coding-BR wcd usbss trial",
+  "candidate_build_id": "2afaaae5e5f0b33fdc0bf3ebd712fe56d3deae2f",
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "reproducible_builds": 2,
+  "matching_stock_import_crcs": 69,
+  "matching_export_crcs": 12,
+  "additional_imports": [
+    "regulator_bulk_disable"
+  ],
+  "partition_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Normalized runtime differs from stock.",
+    "Candidate changes probe error cleanup to release acquired resources and avoid a null global context.",
+    "USB, audio, charging, suspend and concurrency remain untested."
+  ]
+}
