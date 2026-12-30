@@ -1,0 +1,19 @@
+{
+  "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+  "candidate_sha256": "7fce2db96ac73ed702c6bf363e45f0def943d4a0ebe243e126508223949fb982",
+  "cases": 228,
+  "active_removal_cases": 1,
+  "intentional_differences": {
+    "already_enabled": 12,
+    "invalid_label": 20,
+    "invalid_irq": 2,
+    "failure_publication": 20
+  },
+  "differences": [],
+  "limitations": [
+    "Device tree, allocation, PWM, IRQ and regulator are mocked",
+    "Candidate resource ownership and cleanup are checked with mocks",
+    "Already-enabled supply, invalid labels and IRQ errors have intentional differences",
+    "Real device binding and hardware are unverified"
+  ]
+}

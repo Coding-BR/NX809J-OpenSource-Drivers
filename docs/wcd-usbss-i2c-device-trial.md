@@ -27,3 +27,7 @@ After boot, USB ADB was connected, Type-C reported the device role and USB suppl
 ## Evidências / Evidence
 
 [Revisão](wcd-usbss-i2c-review.md) · [Assinatura](../validation/wcd-usbss-i2c-signed-trial.json) · [Imagens](../validation/wcd-usbss-i2c-image-preflight.json) · [Inicialização](../validation/wcd-usbss-i2c-next-probe-lifecycle.json) · [CRCs](../validation/wcd-usbss-i2c-next-versions.json) · [KCFI](../validation/wcd-usbss-i2c-next-kcfi.json) · [Runtime](../validation/wcd-usbss-i2c-next-runtime.json) · [Reprodução](../validation/wcd-usbss-i2c-reproducibility.json) · [Preparação](../tools/prepare_wcd_usbss_trial_image.py) · [Gravação](../tools/write_wcd_usbss_trial.sh) · [Restauração](../tools/restore_wcd_usbss_trial.sh) · [Leitura](../tools/probe_wcd_usbss_device.py)
+
+## Restauração posterior / Subsequent restoration
+
+O par WCD foi restaurado durante a investigação do primeiro ensaio de `soc_fan`. O boot, a identidade e o vínculo foram conferidos antes da nova instalação de `soc_fan`. / The WCD pair was restored during the first fan trial and verified before the fan reinstall. [Resultado](../validation/wcd-usbss-i2c-restored-result.json).

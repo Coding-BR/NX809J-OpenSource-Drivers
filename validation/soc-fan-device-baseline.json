@@ -1,0 +1,35 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "collected_at_utc": "2026-12-30T03:41:06+00:00",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "binding": "../../../../devices/platform/soc/c400000.arbiter/spmi-0/0-01/c426000.spmi:pmh0101@1:qcom,fan@ef00",
+    "driver_module": "../../../../module/soc_fan",
+    "enable": "0",
+    "level": "2",
+    "module": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+    "vendor": "29c343eb00f1fbebabe37eb4f67d88cb1f7d2d4f2e750e18a42762de925a7640",
+    "vbmeta": "9be2e5738d7a5a530417dc81c162d78156fc043256948f06e86ee37ae4e067ed"
+  },
+  "checks": {
+    "model": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "live": true,
+    "binding": true,
+    "driver_module": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": true
+  },
+  "build_id_note_hex": "040000001400000003000000474e5500728641ed43a6ab7a4f464641b90cebd7731f988d",
+  "limitations": [
+    "No fan actuation or speed-count read was performed. Cooling and timing remain unverified."
+  ]
+}

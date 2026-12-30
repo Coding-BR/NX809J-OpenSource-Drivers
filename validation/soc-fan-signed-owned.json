@@ -1,0 +1,30 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "4da6fb10051f99abf84552f6f0dd7ef2dc21f331871ec9988ce2e922e0012793",
+  "candidate_signed_sha256": "7ac83726965a046892aea5c660fff8a04911858266fc2e30bb673d03e9eecc3a",
+  "candidate_payload_sha256": "93188f6d2f208a0857edf551f3649044fd5d24fdce68198eec5eadfb3b7ca23a",
+  "candidate_unstripped_sha256": "7fce2db96ac73ed702c6bf363e45f0def943d4a0ebe243e126508223949fb982",
+  "certificate_pem_sha256": "02a9af5fafb9327c4ba0c413792be51c82e86ecc6e8d463cdeb5f25dc89d2c69",
+  "certificate_subject": "CN=Coding-BR soc fan trial",
+  "candidate_build_id": "f094cd5db71e4898220d886fef67bacbea76ffda",
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "reproducible_builds": 2,
+  "matching_stock_import_crcs": 40,
+  "stock_only_imports": [
+    "_printk"
+  ],
+  "additional_imports": [
+    "free_irq",
+    "gpio_free",
+    "hrtimer_cancel",
+    "kobject_put",
+    "regulator_put"
+  ],
+  "partition_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Fan level control tracks only its own regulator reference. Raw PWM sysfs behavior remains unverified.",
+    "Runtime differs from stock. Physical cooling, timing and concurrency remain unverified."
+  ]
+}

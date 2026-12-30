@@ -4,6 +4,8 @@
 
 [English](#english) · [Português](#portugues)
 
+[Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md)
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.
@@ -148,7 +150,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **st54jese parcial.** [Comparações e correções offline](docs/st54jese-review.md) cobrem alimentação, SPI, ioctl e ciclo de vida. A candidata trata falhas e libera GPIOs. 49 CRCs coincidem, com um import adicional. Hardware pendente. Nada foi instalado. / Partial, with hardware unverified.
 
-**soc_fan parcial.** [3.072 cenários de controle, 228 de inicialização e uma remoção ativa](docs/soc-fan-review.md) foram testados. 41/41 CRCs e 12/12 prefixos KCFI coincidem. Há diferenças deliberadas de limpeza. Hardware pendente. Nada foi instalado. / Partial, with hardware unverified.
+**soc_fan · ativo no aparelho / live on device.** O [ensaio após reinstalação](docs/soc-fan-owned-trial.md) confirmou boot, identidade Coding-BR e vínculo. O usuário confirmou rotação no nível 2. RPM e desempenho térmico permanecem sem medição. / Rotation was user-confirmed.
 
 **ftmmod parcial.** [768 cenários de comportamento e diagnósticos](docs/ftmmod-review.md) coincidiram após corrigir o tamanho do buffer SCM. 16/16 CRCs e 9/9 etiquetas KCFI conferem. Hardware pendente. Nada foi instalado. / Partial, with firmware and hardware unverified.
 
