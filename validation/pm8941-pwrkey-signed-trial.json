@@ -1,0 +1,29 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "4d7ef3fecc9d925adbdc0065d37bdea655d24fcab4ebef3d1dad41d28c20e8b6",
+  "candidate_signed_sha256": "bae39b3667fb8c3b25c202d9ab504d0f7f3f5bcecd2b567586987438a6f3722d",
+  "candidate_payload_sha256": "3e30dc9054db347d1f719999a07567f829e4b4cf63f4b3590b48975f44bf85a0",
+  "candidate_unstripped_sha256": "359336417f1ff2b98e511dd063a1eee6bc0b30937a5b51081fa1f1c9b31a32fa",
+  "certificate_pem_sha256": "1c7d95861fbc4209bad0db9d77d918b392a9bcdad9b86248e6f17bfe0ca0492e",
+  "certificate_subject": "CN=Coding-BR pm8941 pwrkey trial",
+  "candidate_build_id": "6ddb6dc036d64b681c417e14d4791990bf2dece0",
+  "compiler": "Android Clang r536225 build 12833971",
+  "reproducible_builds": 2,
+  "matching_stock_import_crcs": 48,
+  "additional_imports": [
+    "__devm_add_action",
+    "cancel_work_sync",
+    "timer_shutdown_sync"
+  ],
+  "matching_kcfi_prefixes": 13,
+  "emulated_cases": 460,
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "partition_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Candidate adds managed timer and work cleanup. Stock lists kmparam as a dependency and the candidate does not.",
+    "Power key and resin IRQs are bound on stock. Physical key, long press, suspend and reboot behavior remain unverified.",
+    "Power key failure may complicate physical recovery."
+  ]
+}

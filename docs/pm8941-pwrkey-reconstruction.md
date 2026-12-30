@@ -41,3 +41,8 @@ No original, `zte_set_timer` escreve em `timer->expires` antes de chamar `mod_ti
 ## Fonte adicional consultada / Additional source reviewed
 
 A versão [Realme](../references/nx809j-realme-source-review/pm8941-pwrkey.c) não contém a política de pressão longa da candidata anterior. O relatório parcial permanece válido. / The Realme version lacks the previous candidate’s vendor long-press policy. The partial report remains in effect. [Proveniência / Provenance](../references/nx809j-realme-source-review/SOURCE.md).
+
+
+## 2026-12-30 · Ensaio preparado / Trial prepared
+
+Duas compilações idênticas passaram nos 460 casos simulados e nos 48 CRCs originais. A assinatura e as imagens locais passaram na pré-verificação. O original permanece vinculado a `pwrkey` e `resin`. O teste da tecla física permanece pendente. [Ensaio](pm8941-pwrkey-device-trial.md). / The original remains active and bound. Physical key behavior is unverified.

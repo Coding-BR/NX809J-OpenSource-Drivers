@@ -1918,3 +1918,6 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 
 **aw86320 · candidato local / local candidate.** [44 CRCs e 23 etiquetas KCFI conferem](docs/aw86320-core-review.md). A pré-verificação passou. O original está ativo sem dispositivo I2C vinculado visível. A candidata não foi instalada. / No bound I2C device was visible; physical haptics remain unverified.
+
+
+**pm8941-pwrkey · ensaio preparado / trial prepared.** [48 CRCs e 13 prefixos KCFI conferem](docs/pm8941-pwrkey-device-trial.md). O original continua ativo. A tecla física ainda precisa de teste autorizado. / Original remains live; physical key testing is pending.

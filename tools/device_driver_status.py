@@ -1458,6 +1458,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "pm8941-pwrkey":
+            link = "[pm8941-pwrkey](../drivers/pm8941_pwrkey/)"
+            candidate = "[Ensaio local preparado / Local trial prepared](../docs/pm8941-pwrkey-device-trial.md)"
         if name == "st54jnfc":
             link = "[st54jnfc](../drivers/st54jnfc/full/)"
             candidate = "[Boot, identidade e vínculo / Boot, identity and binding](../docs/st54jnfc-device-trial.md)"

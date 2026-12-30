@@ -216,7 +216,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:08:30+00:00` · Kernel `6.12.23-android
 | [pinctrl-spmi-mpp](../docs/pinctrl-spmi-mpp-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl-spmi-mpp-device-trial.md) |
 | [pinctrl_lpi_dlkm](../docs/pinctrl-lpi-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pinctrl_lpi_dlkm-device-trial.md) |
 | [platform_mpam](../docs/platform-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/platform-mpam-device-trial.md) |
-| `pm8941-pwrkey` | 🔵 Original · ativo / live | — |
+| [pm8941-pwrkey](../drivers/pm8941_pwrkey/) | 🔵 Original · ativo / live | [Ensaio local preparado / Local trial prepared](../docs/pm8941-pwrkey-device-trial.md) |
 | [pm_debug](../drivers/pm_debug/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e leitura / Boot, identity and reads](../docs/pm-debug-device-trial.md) |
 | [pmic-glink-debug](../docs/pmic-glink-debug-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/pmic-glink-debug-device-trial.md) |
 | [q6_dlkm](../drivers/q6_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/q6-dlkm-device-trial.md) |

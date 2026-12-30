@@ -618,3 +618,6 @@ O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vín
 
 
 **aw86320 · preparação local.** [Duas compilações e imagens verificadas](aw86320-core-review.md). O firmware instalado passou na verificação de formato e checksum somente de leitura. O módulo original está ativo sem vínculo I2C visível. A candidata não foi instalada. / No physical haptic test was performed.
+
+
+**pm8941-pwrkey · ensaio preparado.** [Assinatura e imagens locais verificadas](pm8941-pwrkey-device-trial.md). O original está vinculado às duas entradas de plataforma. Nada foi gravado no aparelho. / Physical key behavior remains unverified.
