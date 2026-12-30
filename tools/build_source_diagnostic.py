@@ -299,6 +299,18 @@ def main():
         emulation = json.loads((out / "emulation.json").read_text())
         report["emulation_cases"] = emulation["cases"]
         report["emulation_differences"] = len(emulation["differences"])
+    if config.get("emulation_tools"):
+        results = {}
+        for label, tool in config["emulation_tools"].items():
+            if not re.fullmatch(r"[a-z0-9_-]+", label) or not re.fullmatch(r"[a-z0-9_]+\.py", tool):
+                raise SystemExit("Invalid emulation tool")
+            output = out / ("emulation-" + label + ".json")
+            subprocess.run([str(a.test_python), str(ROOT / "tools" / tool),
+                            "--stock", str(a.stock), "--candidate", str(candidate),
+                            "--output", str(output)], stdout=subprocess.DEVNULL, check=True)
+            result = json.loads(output.read_text())
+            results[label] = {"cases": result["cases"], "differences": len(result["differences"])}
+        report["emulation_results"] = results
     if config.get("lifecycle_tool"):
         with (out / "lifecycle.json").open("w") as stream:
             subprocess.run([str(a.test_python), str(ROOT / "tools" / config["lifecycle_tool"]),

@@ -43,3 +43,9 @@ python3 tools/build_source_diagnostic.py --module ufshcd-crypto-qti \
 ~~~
 
 A revisão posterior também compilou o objeto SCM/QTEE e confirmou os dez CRCs de exportação. A implementação SCM permanece parcial. / A subsequent review compiled the SCM/QTEE object and confirmed all ten export CRCs. The SCM implementation remains partial. [Revisão adicional / Additional review](ice-scm-source-review.md).
+
+### Emulação UFS / UFS emulation
+
+Foram comparados 56 cenários dos callbacks e 64 cenários de inicialização. Retornos, chamadas modeladas, campos do perfil e buffers sintéticos coincidiram. A emulação modela MMIO, alocações e serviços ICE. Não exercita o hardware. / The 56 callback and 64 initialization scenarios matched for returns, modeled calls, profile fields and synthetic buffers. MMIO, allocation and ICE services are modeled. Hardware remains untested.
+
+[Callbacks](../validation/source-abi/ufshcd-crypto-qti/emulation-callbacks.json) · [Inicialização / Initialization](../validation/source-abi/ufshcd-crypto-qti/emulation-initialization.json)

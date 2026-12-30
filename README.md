@@ -1885,3 +1885,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **UFS Crypto e Qualcomm ICE · Offline.** 5/5 e 17/17 funções coincidem. Os CRCs SCM/QTEE foram conferidos por sondas de tipos, com as implementações ainda pendentes de validação. Sem instalação. / SCM/QTEE implementations remain unverified. [Relatório / Report](docs/ufs-ice-source-abi.md).
 
 **SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).
+
+**Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).
