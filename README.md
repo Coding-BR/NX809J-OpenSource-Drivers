@@ -1888,6 +1888,8 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **LED pattern trigger · Offline.** 17/17 funções e 28/28 CRCs gerados das fontes locais coincidem. Sem instalação. / No installation. [Relatório / Report](docs/ledtrig-pattern-source-abi.md).
 
+**STM console, ftrace e heartbeat · Offline.** Cada candidata coincide em 5/5 funções. Os CRCs do provedor `stm_core` coincidem, com implementação ainda parcial. Sem instalação. / Provider implementation remains partial. [Relatório / Report](docs/stm-sources-abi.md).
+
 **SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).
 
 **Emulação UFS Crypto.** 120 cenários sintéticos passaram, incluindo inicialização e callbacks. Sem teste no aparelho. / 120 synthetic scenarios passed. [Detalhes / Details](docs/ufs-ice-source-abi.md#emulação-ufs--ufs-emulation).

@@ -1,0 +1,124 @@
+{
+  "cleanup_module": {
+    "candidate": {
+      "external_branches": {
+        "kfree": 1,
+        "stm_source_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "6a249f4f54d099504e569d8b9ba260e56ba13453bf1af6f61e5482b6660fa28a",
+      "raw_sha256": "6a249f4f54d099504e569d8b9ba260e56ba13453bf1af6f61e5482b6660fa28a",
+      "size": 132
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "kfree": 1,
+        "stm_source_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "6a249f4f54d099504e569d8b9ba260e56ba13453bf1af6f61e5482b6660fa28a",
+      "raw_sha256": "6a249f4f54d099504e569d8b9ba260e56ba13453bf1af6f61e5482b6660fa28a",
+      "size": 132
+    }
+  },
+  "init_module": {
+    "candidate": {
+      "external_branches": {
+        "hrtimer_init": 1,
+        "kasprintf": 1,
+        "kfree": 1,
+        "stm_source_register_device": 1,
+        "stm_source_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "7f620b8391f8679c933f28c6edec9593119be8dd6970fcb4d712a46348704ad4",
+      "raw_sha256": "7f620b8391f8679c933f28c6edec9593119be8dd6970fcb4d712a46348704ad4",
+      "size": 428
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "hrtimer_init": 1,
+        "kasprintf": 1,
+        "kfree": 1,
+        "stm_source_register_device": 1,
+        "stm_source_unregister_device": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "7f620b8391f8679c933f28c6edec9593119be8dd6970fcb4d712a46348704ad4",
+      "raw_sha256": "7f620b8391f8679c933f28c6edec9593119be8dd6970fcb4d712a46348704ad4",
+      "size": 428
+    }
+  },
+  "stm_heartbeat_hrtimer_handler": {
+    "candidate": {
+      "external_branches": {
+        "hrtimer_forward": 1,
+        "stm_source_write": 1
+      },
+      "indirect_calls": 1,
+      "normalized_internal_calls_sha256": "672886030c3da4189521315fab56ceccdd09801648e02719d5bcc5d6aceb3a36",
+      "raw_sha256": "672886030c3da4189521315fab56ceccdd09801648e02719d5bcc5d6aceb3a36",
+      "size": 160
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "hrtimer_forward": 1,
+        "stm_source_write": 1
+      },
+      "indirect_calls": 1,
+      "normalized_internal_calls_sha256": "672886030c3da4189521315fab56ceccdd09801648e02719d5bcc5d6aceb3a36",
+      "raw_sha256": "672886030c3da4189521315fab56ceccdd09801648e02719d5bcc5d6aceb3a36",
+      "size": 160
+    }
+  },
+  "stm_heartbeat_link": {
+    "candidate": {
+      "external_branches": {
+        "hrtimer_start_range_ns": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a488fc100967100a8df133ec8fd9fe18681e0a0112544b7ff53d5046eb9113ad",
+      "raw_sha256": "a488fc100967100a8df133ec8fd9fe18681e0a0112544b7ff53d5046eb9113ad",
+      "size": 72
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "hrtimer_start_range_ns": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "a488fc100967100a8df133ec8fd9fe18681e0a0112544b7ff53d5046eb9113ad",
+      "raw_sha256": "a488fc100967100a8df133ec8fd9fe18681e0a0112544b7ff53d5046eb9113ad",
+      "size": 72
+    }
+  },
+  "stm_heartbeat_unlink": {
+    "candidate": {
+      "external_branches": {
+        "hrtimer_cancel": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e3c9cb28651e3a4ca4d3c97601e73b28e8b803cc13cdb0e24fdf8a9b4f0b2990",
+      "raw_sha256": "e3c9cb28651e3a4ca4d3c97601e73b28e8b803cc13cdb0e24fdf8a9b4f0b2990",
+      "size": 36
+    },
+    "direct_external_branches_match": true,
+    "indirect_call_count_matches": true,
+    "stock": {
+      "external_branches": {
+        "hrtimer_cancel": 1
+      },
+      "indirect_calls": 0,
+      "normalized_internal_calls_sha256": "e3c9cb28651e3a4ca4d3c97601e73b28e8b803cc13cdb0e24fdf8a9b4f0b2990",
+      "raw_sha256": "e3c9cb28651e3a4ca4d3c97601e73b28e8b803cc13cdb0e24fdf8a9b4f0b2990",
+      "size": 36
+    }
+  }
+}
