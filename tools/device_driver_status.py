@@ -1452,6 +1452,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "st54jnfc":
+            link = "[st54jnfc](../drivers/st54jnfc/full/)"
+            candidate = "[Ensaio local preparado / Local trial prepared](../docs/st54jnfc-device-trial.md)"
         if name == "snd-usb-audio-qmi":
             link = "[snd-usb-audio-qmi](../drivers/snd-usb-audio-qmi-core/)"
             candidate = "[Boot, identidade e vínculo / Boot, identity and binding](../docs/snd-usb-audio-qmi-device-trial.md)"

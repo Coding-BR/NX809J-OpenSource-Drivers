@@ -605,3 +605,8 @@ O [ensaio](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade Coding-
 
 
 **repeater-qti-pmic-eusb2 · ensaio interrompido.** O TWRP não conseguiu montar `/data` e não pôde acessar a recuperação persistente. Nenhuma partição foi gravada. O original permaneceu ativo após o retorno ao Android. [Resultado](../validation/repeater-eusb2-aborted-trial.json). / No partition write occurred.
+
+
+## 2026-12-30 · st54jnfc · ensaio preparado / trial prepared
+
+Duas compilações idênticas, 54 CRCs compartilhados e 14.808 casos simulados conferidos. A assinatura e as imagens locais passaram na pré-verificação. O original permanece ativo. [Ensaio](st54jnfc-device-trial.md). / Physical NFC remains unverified.

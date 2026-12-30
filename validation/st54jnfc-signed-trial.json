@@ -1,0 +1,34 @@
+{
+  "status": "SIGNED_OFFLINE_TRIAL",
+  "stock_sha256": "d07884f1bb01aecf30be9d7351000d5066de6b15845b5cab617cdbe89a02c068",
+  "candidate_signed_sha256": "55e24901d485365c39f557fe04e88ad0ca135319f0a34902b7842e71aefa5e3f",
+  "candidate_payload_sha256": "18d4ccb34a0b136c67fb661287d38619211d68ca1e2909b1ed5c58bd09beddd4",
+  "candidate_unstripped_sha256": "b8a59a15a5e3bd9825bd9c178ef3406a72533722390794b32d5b82a0b9d30a73",
+  "certificate_pem_sha256": "8db3787ba425637568fc3f1ce90f2d159c08e5a514408f8692ae3b7599d4e2cb",
+  "certificate_subject": "CN=Coding-BR st54jnfc trial",
+  "candidate_build_id": "ee17fc1bae904574fba02b67cf5fcdaa70c403b1",
+  "compiler": "Android Clang r536225 build 12833971",
+  "reproducible_builds": 2,
+  "matching_shared_import_crcs": 54,
+  "stock_imports": 58,
+  "candidate_imports": 55,
+  "stock_only_imports": [
+    "_printk",
+    "desc_to_gpio",
+    "devm_gpiod_put",
+    "sysfs_remove_file_ns"
+  ],
+  "candidate_only_imports": [
+    "__arch_copy_from_user"
+  ],
+  "emulated_cases": 14808,
+  "cms_verified": true,
+  "strip_runtime_preserved": true,
+  "partition_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "Runtime and vermagic differ from stock. Device-managed GPIO cleanup differs.",
+    "Real NFC, IRQ, suspend/resume and concurrency remain unverified.",
+    "The zlog provider exports match the stock CRCs in the current local image."
+  ]
+}

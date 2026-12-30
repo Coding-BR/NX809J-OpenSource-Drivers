@@ -323,7 +323,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T02:43:46+00:00` · Kernel `6.12.23-android
 | `sps_drv` | 🔵 Original · ativo / live | — |
 | [spss_utils](../docs/spss-utils-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spss-utils-device-trial.md) |
 | `st54jese` | 🔵 Original · ativo / live | — |
-| `st54jnfc` | 🔵 Original · ativo / live | — |
+| [st54jnfc](../drivers/st54jnfc/full/) | 🔵 Original · ativo / live | [Ensaio local preparado / Local trial prepared](../docs/st54jnfc-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | `stm_core` | 🔵 Original · ativo / live | — |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |
