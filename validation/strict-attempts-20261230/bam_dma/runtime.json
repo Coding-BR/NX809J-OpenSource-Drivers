@@ -1,0 +1,694 @@
+{
+  "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+  "candidate_sha256": "8a1880d2f08c0855f2c82739dd099ee75e7eb16c196c69eb42354ab9378b3293",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 0,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": []
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".init.eh_frame": false,
+    ".altinstructions": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 422,
+      "candidate_count": 422,
+      "stock_only": [
+        [
+          "bam_dma_irq+35c",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_dma_irq+3bc",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_dma_irq+3cc",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_free_chan+1cc",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_free_chan+1d8",
+          283,
+          "vchan_dma_desc_free_list+0"
+        ],
+        [
+          "bam_free_chan+1f0",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_free_chan+28c",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_free_chan+2c0",
+          283,
+          "dma_free_attrs+0"
+        ],
+        [
+          "bam_free_chan+3d4",
+          275,
+          "string:43616e6e6f7420667265652062757379206368616e6e656c0a"
+        ],
+        [
+          "bam_free_chan+3d8",
+          277,
+          "string:43616e6e6f7420667265652062757379206368616e6e656c0a"
+        ],
+        [
+          "bam_free_chan+3e0",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "bam_free_chan+3e8",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_free_chan+3f8",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_free_chan+428",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "bam_free_chan+70",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_free_chan+84",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_pause+60",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_pause+6c",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_pause+c4",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_pause+cc",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_pause+dc",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_resume+60",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_resume+6c",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_resume+c0",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_resume+c8",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_resume+d8",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_start_dma+284",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "bam_start_dma+2d0",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "bam_start_dma+344",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "bam_start_dma+350",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "bam_start_dma+3a8",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_start_dma+3b8",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_start_dma+8c",
+          283,
+          "__pm_runtime_resume+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "bam_dma_irq+360",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_dma_irq+3c0",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_dma_irq+3d0",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_free_chan+1d0",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_free_chan+1dc",
+          283,
+          "vchan_dma_desc_free_list+0"
+        ],
+        [
+          "bam_free_chan+1f4",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_free_chan+290",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_free_chan+318",
+          283,
+          "dma_free_attrs+0"
+        ],
+        [
+          "bam_free_chan+42c",
+          275,
+          "string:43616e6e6f7420667265652062757379206368616e6e656c0a"
+        ],
+        [
+          "bam_free_chan+430",
+          277,
+          "string:43616e6e6f7420667265652062757379206368616e6e656c0a"
+        ],
+        [
+          "bam_free_chan+438",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "bam_free_chan+440",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_free_chan+450",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_free_chan+480",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "bam_free_chan+74",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_free_chan+88",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_pause+64",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_pause+70",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_pause+c8",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_pause+d0",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_pause+e0",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_resume+64",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "bam_resume+70",
+          283,
+          "_raw_spin_lock_irqsave+0"
+        ],
+        [
+          "bam_resume+c4",
+          283,
+          "_raw_spin_unlock_irqrestore+0"
+        ],
+        [
+          "bam_resume+cc",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_resume+dc",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_start_dma+288",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "bam_start_dma+2d4",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "bam_start_dma+348",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "bam_start_dma+354",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "bam_start_dma+3ac",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "bam_start_dma+3bc",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "bam_start_dma+90",
+          283,
+          "__pm_runtime_resume+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 5,
+      "candidate_count": 5,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 15,
+      "candidate_count": 15,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 11,
+      "candidate_count": 11,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 33,
+      "candidate_count": 33,
+      "stock_only": [
+        [
+          ".init.eh_frame+418",
+          261,
+          "bam_resume+0"
+        ],
+        [
+          ".init.eh_frame+44c",
+          261,
+          "bam_dma_terminate_all+0"
+        ],
+        [
+          ".init.eh_frame+484",
+          261,
+          "bam_issue_pending+0"
+        ],
+        [
+          ".init.eh_frame+4b8",
+          261,
+          "bam_tx_status+0"
+        ],
+        [
+          ".init.eh_frame+4f4",
+          261,
+          "bam_dma_xlate+0"
+        ],
+        [
+          ".init.eh_frame+524",
+          261,
+          "readl_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+558",
+          261,
+          "bam_reset+0"
+        ],
+        [
+          ".init.eh_frame+58c",
+          261,
+          "writel_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+5c4",
+          261,
+          "bam_start_dma+0"
+        ],
+        [
+          ".init.eh_frame+610",
+          261,
+          "bam_chan_init_hw+0"
+        ],
+        [
+          ".init.eh_frame+650",
+          261,
+          "bam_dma_free_desc+0"
+        ],
+        [
+          ".init.eh_frame+67c",
+          261,
+          "bam_dma_suspend+0"
+        ],
+        [
+          ".init.eh_frame+6ac",
+          261,
+          "bam_dma_resume+0"
+        ],
+        [
+          ".init.eh_frame+6e0",
+          261,
+          "bam_dma_runtime_suspend+0"
+        ],
+        [
+          ".init.eh_frame+70c",
+          261,
+          "bam_dma_runtime_resume+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+41c",
+          261,
+          "bam_resume+0"
+        ],
+        [
+          ".init.eh_frame+454",
+          261,
+          "bam_dma_terminate_all+0"
+        ],
+        [
+          ".init.eh_frame+48c",
+          261,
+          "bam_issue_pending+0"
+        ],
+        [
+          ".init.eh_frame+4c0",
+          261,
+          "bam_tx_status+0"
+        ],
+        [
+          ".init.eh_frame+4fc",
+          261,
+          "bam_dma_xlate+0"
+        ],
+        [
+          ".init.eh_frame+52c",
+          261,
+          "readl_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+560",
+          261,
+          "bam_reset+0"
+        ],
+        [
+          ".init.eh_frame+594",
+          261,
+          "writel_relaxed+0"
+        ],
+        [
+          ".init.eh_frame+5cc",
+          261,
+          "bam_start_dma+0"
+        ],
+        [
+          ".init.eh_frame+618",
+          261,
+          "bam_chan_init_hw+0"
+        ],
+        [
+          ".init.eh_frame+658",
+          261,
+          "bam_dma_free_desc+0"
+        ],
+        [
+          ".init.eh_frame+684",
+          261,
+          "bam_dma_suspend+0"
+        ],
+        [
+          ".init.eh_frame+6b4",
+          261,
+          "bam_dma_resume+0"
+        ],
+        [
+          ".init.eh_frame+6e8",
+          261,
+          "bam_dma_runtime_suspend+0"
+        ],
+        [
+          ".init.eh_frame+714",
+          261,
+          "bam_dma_runtime_resume+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 10,
+      "candidate_count": 20,
+      "stock_only": [
+        [
+          ".altinstructions+30",
+          261,
+          "readl_relaxed+38"
+        ],
+        [
+          ".altinstructions+34",
+          261,
+          ".text+2e28"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+2e24"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+30",
+          261,
+          "bam_dma_irq+408"
+        ],
+        [
+          ".altinstructions+34",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+3c",
+          261,
+          "bam_free_chan+2c0"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+2fe0"
+        ],
+        [
+          ".altinstructions+40",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+48",
+          261,
+          "bam_pause+108"
+        ],
+        [
+          ".altinstructions+4c",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+54",
+          261,
+          "bam_resume+104"
+        ],
+        [
+          ".altinstructions+58",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+60",
+          261,
+          "readl_relaxed+38"
+        ],
+        [
+          ".altinstructions+64",
+          261,
+          ".text+2fe4"
+        ],
+        [
+          ".altinstructions+6c",
+          261,
+          "bam_start_dma+3f0"
+        ],
+        [
+          ".altinstructions+70",
+          261,
+          "alt_cb_patch_nops+0"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

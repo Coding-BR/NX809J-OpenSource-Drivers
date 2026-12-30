@@ -681,3 +681,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **WCD Core · 234/416 offline.** [Revisão de fonte](wcd-core-dlkm-source-abi.md) confirmou 53/53 funções, 57 CRCs de importação e 27 exportações. Sem instalação nesta rodada. / No installation in this round.
 
 **SPCOM · 235/416 offline.** [Revisão de fonte](spcom-source-abi.md) confirmou 31/31 funções e 73 CRCs de importação. Sem instalação nesta rodada. / No installation in this round.
+
+**Áudio · 243/416 offline.** [Oito módulos passaram na comparação estrita](audio-strict-offline-2026-12-30.md), incluindo SoundWire e três slaves WCD. Sem instalação ou teste físico. / No installation or hardware test.
+
+**Módulos independentes · 247/416 offline.** [Quatro comparações adicionais](independent-strict-2026-12-30.md) passaram com CRCs de fonte. Sem instalação ou teste físico. / No installation or hardware test.
+
+**Módulos independentes · 249/416 offline.** [cnss_nl e qbt_handler](independent-strict-2026-12-30.md) passaram com 7/7 e 28/28 funções e CRCs gerados de fonte. Sem instalação ou teste físico. / No installation or physical test.

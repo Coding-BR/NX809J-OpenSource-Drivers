@@ -1,0 +1,27 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp/aw882xx",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "smartpa_count_add_t": "smartpa_stat_dlkm",
+    "smartpa_stat_update_t": "smartpa_stat_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "smartpa_stat_dlkm",
+      "reference": "nx809j-smartpa-stat-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "120ff45aa30728760b83fc520c5c97f946943d852564073866800cabf2c45c51",
+  "verify_dependencies": true
+}

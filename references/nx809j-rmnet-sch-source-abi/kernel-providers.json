@@ -1,0 +1,60 @@
+[
+  {
+    "build_target": "arch/arm64/kernel/alternative.o",
+    "kernel_path": "arch/arm64/kernel/alternative.c",
+    "sha256": "cf944f4d2c87d3e095ac1d16b76f228f90474c565d4a95018c0cc66de7405e7e",
+    "symbols": {
+      "alt_cb_patch_nops": "0xb8c8345a"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/params.o",
+    "kernel_path": "kernel/params.c",
+    "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+    "symbols": {
+      "param_array_ops": "0xfc32a8b7",
+      "param_ops_charp": "0xfc32a8b7"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "kernel/sched/core.o",
+    "kernel_path": "kernel/sched/core.c",
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": {
+      "preempt_schedule_notrace": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "net/core/skbuff.o",
+    "kernel_path": "net/core/skbuff.c",
+    "sha256": "1de4aafef440b54ee638ce7be17161b68d251d4d16dc47b1d57e390b7e997865",
+    "symbols": {
+      "kfree_skb_list_reason": "0xbd349df2"
+    }
+  },
+  {
+    "build_target": "net/sched/sch_api.o",
+    "kernel_path": "net/sched/sch_api.c",
+    "sha256": "d6ae802761a0ce0f0b9d7b134b156da4780a6f4cb0f153c04c6bc7bb9ac79e2b",
+    "symbols": {
+      "register_qdisc": "0x8cfed007",
+      "unregister_qdisc": "0xb00b69c3"
+    }
+  }
+]

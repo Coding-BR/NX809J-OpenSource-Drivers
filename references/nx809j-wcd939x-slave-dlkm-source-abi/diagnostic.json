@@ -1,0 +1,36 @@
+{
+  "config_defines": [
+    "CONFIG_SND_SOC_WCD939X_SLAVE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "wcd939x_slave_register_notify"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "swr_driver_register": "swr_dlkm",
+    "swr_driver_unregister": "swr_dlkm",
+    "swr_get_logical_dev_num": "swr_dlkm",
+    "swr_read": "swr_dlkm",
+    "swr_remove_device": "swr_dlkm",
+    "swr_write": "swr_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "ebcd4bfcd4180770494874dfba16d2338b44b634b47575b5f39a90bd44e1c0eb",
+  "verify_dependencies": true
+}

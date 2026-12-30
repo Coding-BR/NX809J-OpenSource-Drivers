@@ -1,0 +1,101 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "8e77a6b72c8c5838d360e8cad935258b7556da27fada0022d6c21c2416363cb8",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 34,
+  "generated_exports": {
+    "rmnet_mem_cb": "0x46517f1d",
+    "rmnet_mem_config_query": "0x7d5d71c5",
+    "rmnet_mem_get_pages_entry": "0xbf858d82",
+    "rmnet_mem_get_pool_size": "0x67d6bc76",
+    "rmnet_mem_info_ref_inc_entry": "0x722cf451",
+    "rmnet_mem_notifier": "0x0982c515",
+    "rmnet_mem_pb_ind": "0xd272d446",
+    "rmnet_mem_put_page_entry": "0x990375e4",
+    "rmnet_mem_register_notifier": "0x0a227d4d",
+    "rmnet_mem_unregister_notifier": "0x0a227d4d"
+  },
+  "kcfi": {
+    "rmnet_mem_cb": {
+      "candidate": "0x8643dd7d",
+      "match": true,
+      "stock": "0x8643dd7d"
+    },
+    "rmnet_mem_config_query": {
+      "candidate": "0x77d77d34",
+      "match": true,
+      "stock": "0x77d77d34"
+    },
+    "rmnet_mem_get_pages_entry": {
+      "candidate": "0x175d74c5",
+      "match": true,
+      "stock": "0x175d74c5"
+    },
+    "rmnet_mem_get_pool_size": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "rmnet_mem_info_ref_inc_entry": {
+      "candidate": "0x1dbe190f",
+      "match": true,
+      "stock": "0x1dbe190f"
+    },
+    "rmnet_mem_pb_ind": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "rmnet_mem_put_page_entry": {
+      "candidate": "0x35183ccc",
+      "match": true,
+      "stock": "0x35183ccc"
+    },
+    "rmnet_mem_register_notifier": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    },
+    "rmnet_mem_unregister_notifier": {
+      "candidate": "0xee2bbb00",
+      "match": true,
+      "stock": "0xee2bbb00"
+    }
+  },
+  "kernel_source_imports": 45,
+  "matching_export_count": 10,
+  "matching_raw_functions": 34,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 45
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "rmnet_mem_cb": "0x46517f1d",
+    "rmnet_mem_config_query": "0x7d5d71c5",
+    "rmnet_mem_get_pages_entry": "0xbf858d82",
+    "rmnet_mem_get_pool_size": "0x67d6bc76",
+    "rmnet_mem_info_ref_inc_entry": "0x722cf451",
+    "rmnet_mem_notifier": "0x0982c515",
+    "rmnet_mem_pb_ind": "0xd272d446",
+    "rmnet_mem_put_page_entry": "0x990375e4",
+    "rmnet_mem_register_notifier": "0x0a227d4d",
+    "rmnet_mem_unregister_notifier": "0x0a227d4d"
+  },
+  "stock_sha256": "759864e85d852c3bf7a817efa69b50106155a10513bf6aec892816be28f3a263",
+  "verified_data_exports": {
+    "rmnet_mem_notifier": {
+      "relocations": 0,
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "size": 16,
+      "targets": []
+    }
+  },
+  "versions_match": true
+}

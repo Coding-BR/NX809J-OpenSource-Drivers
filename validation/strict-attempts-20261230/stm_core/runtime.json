@@ -1,0 +1,1157 @@
+{
+  "stock_sha256": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+  "candidate_sha256": "7269ab1a9efac180ec9c8a373a02bac8876b4c8ef19231014c1baea810d79d38",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 7,
+    "zero_padding_bytes": [
+      24,
+      24
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 8,
+    "zero_padding_bytes": [
+      10,
+      10
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "stm_char_open._alloc_tag",
+        "stock": 497,
+        "candidate": 496
+      },
+      {
+        "symbol": "stm_char_policy_set_ioctl._alloc_tag",
+        "stock": 747,
+        "candidate": 746
+      },
+      {
+        "symbol": "stm_char_write._alloc_tag",
+        "stock": 649,
+        "candidate": 648
+      },
+      {
+        "symbol": "stm_register_device._alloc_tag",
+        "stock": 866,
+        "candidate": 865
+      },
+      {
+        "symbol": "stm_register_protocol._alloc_tag",
+        "stock": 410,
+        "candidate": 409
+      },
+      {
+        "symbol": "stm_source_register_device._alloc_tag",
+        "stock": 1233,
+        "candidate": 1232
+      },
+      {
+        "symbol": "stp_master_alloc._alloc_tag",
+        "stock": 166,
+        "candidate": 165
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 414,
+      "candidate_count": 408,
+      "stock_only": [
+        [
+          "stm_char_write+134",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "stm_char_write+144",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "stm_char_write+14c",
+          283,
+          "kfree+0"
+        ],
+        [
+          "stm_char_write+168",
+          275,
+          "stm_char_write._alloc_tag+0"
+        ],
+        [
+          "stm_char_write+16c",
+          277,
+          "stm_char_write._alloc_tag+0"
+        ],
+        [
+          "stm_char_write+17c",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "stm_char_write+1c8",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "stm_source_link_show+5c",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_show+60",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_show+68",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_link_store+100",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+108",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+110",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+158",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+160",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+168",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+178",
+          283,
+          "kstrdup+0"
+        ],
+        [
+          "stm_source_link_store+1a8",
+          283,
+          "kfree+0"
+        ],
+        [
+          "stm_source_link_store+204",
+          283,
+          "put_device+0"
+        ],
+        [
+          "stm_source_link_store+218",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+220",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+228",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+268",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+270",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+278",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+284",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "stm_source_link_store+28c",
+          283,
+          "module_put+0"
+        ],
+        [
+          "stm_source_link_store+294",
+          283,
+          "put_device+0"
+        ],
+        [
+          "stm_source_link_store+304",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "stm_source_link_store+30c",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "stm_source_link_store+314",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "stm_source_link_store+44",
+          283,
+          "__srcu_read_lock+0"
+        ],
+        [
+          "stm_source_link_store+58",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+70",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+7c",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_link_store+8c",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_store+90",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_store+98",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_link_store+9c",
+          275,
+          "stm_core_up+0"
+        ],
+        [
+          "stm_source_link_store+a0",
+          285,
+          "stm_core_up+0"
+        ],
+        [
+          "stm_source_link_store+a8",
+          275,
+          "stm_class+0"
+        ],
+        [
+          "stm_source_link_store+ac",
+          277,
+          "stm_class+0"
+        ],
+        [
+          "stm_source_link_store+b0",
+          275,
+          "device_match_name+0"
+        ],
+        [
+          "stm_source_link_store+b4",
+          277,
+          "device_match_name+0"
+        ],
+        [
+          "stm_source_link_store+c0",
+          283,
+          "class_find_device+0"
+        ],
+        [
+          "stm_source_link_store+d0",
+          283,
+          "try_module_get+0"
+        ],
+        [
+          "stm_source_link_store+e0",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "stm_source_link_store+e4",
+          275,
+          ".rodata+1e8"
+        ],
+        [
+          "stm_source_link_store+e8",
+          277,
+          ".rodata+1e8"
+        ],
+        [
+          "stm_source_unregister_device+60",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_unregister_device+70",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_unregister_device+74",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_unregister_device+7c",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_unregister_device+84",
+          283,
+          "device_unregister+0"
+        ],
+        [
+          "stm_source_write+ac",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_write+b0",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_write+b8",
+          283,
+          "__srcu_read_unlock+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "stm_char_write+14c",
+          283,
+          "ktime_get_mono_fast_ns+0"
+        ],
+        [
+          "stm_char_write+15c",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "stm_char_write+164",
+          283,
+          "kfree+0"
+        ],
+        [
+          "stm_char_write+180",
+          275,
+          "stm_char_write._alloc_tag+0"
+        ],
+        [
+          "stm_char_write+184",
+          277,
+          "stm_char_write._alloc_tag+0"
+        ],
+        [
+          "stm_char_write+194",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "stm_char_write+1e0",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "stm_source_link_show+64",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_show+68",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_link_show+70",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_link_store+10c",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+114",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+11c",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+164",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+16c",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+174",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+184",
+          283,
+          "kstrdup+0"
+        ],
+        [
+          "stm_source_link_store+1b4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "stm_source_link_store+210",
+          283,
+          "put_device+0"
+        ],
+        [
+          "stm_source_link_store+224",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+22c",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+234",
+          283,
+          "_raw_spin_lock+0"
+        ],
+        [
+          "stm_source_link_store+274",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+27c",
+          283,
+          "_raw_spin_unlock+0"
+        ],
+        [
+          "stm_source_link_store+284",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+290",
+          283,
+          "__pm_runtime_suspend+0"
+        ],
+        [
+          "stm_source_link_store+298",
+          283,
+          "module_put+0"
+        ],
+        [
+          "stm_source_link_store+2a0",
+          283,
+          "put_device+0"
+        ],
+        [
+          "stm_source_link_store+310",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "stm_source_link_store+318",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "stm_source_link_store+320",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "stm_source_link_store+58",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_link_store+68",
+          283,
+          "__srcu_read_lock+0"
+        ],
+        [
+          "stm_source_link_store+7c",
+          283,
+          "mutex_lock+0"
+        ],
+        [
+          "stm_source_link_store+94",
+          283,
+          "mutex_unlock+0"
+        ],
+        [
+          "stm_source_link_store+a8",
+          275,
+          "stm_core_up+0"
+        ],
+        [
+          "stm_source_link_store+ac",
+          285,
+          "stm_core_up+0"
+        ],
+        [
+          "stm_source_link_store+b4",
+          275,
+          "stm_class+0"
+        ],
+        [
+          "stm_source_link_store+b8",
+          277,
+          "stm_class+0"
+        ],
+        [
+          "stm_source_link_store+bc",
+          275,
+          "device_match_name+0"
+        ],
+        [
+          "stm_source_link_store+c0",
+          277,
+          "device_match_name+0"
+        ],
+        [
+          "stm_source_link_store+cc",
+          283,
+          "class_find_device+0"
+        ],
+        [
+          "stm_source_link_store+dc",
+          283,
+          "try_module_get+0"
+        ],
+        [
+          "stm_source_link_store+ec",
+          283,
+          "__pm_runtime_resume+0"
+        ],
+        [
+          "stm_source_link_store+f0",
+          275,
+          ".rodata+1e8"
+        ],
+        [
+          "stm_source_link_store+f4",
+          277,
+          ".rodata+1e8"
+        ],
+        [
+          "stm_source_unregister_device+68",
+          283,
+          "__srcu_read_unlock+0"
+        ],
+        [
+          "stm_source_unregister_device+90",
+          283,
+          "device_unregister+0"
+        ],
+        [
+          "stm_source_write+cc",
+          275,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_write+d0",
+          277,
+          "stm_source_srcu+0"
+        ],
+        [
+          "stm_source_write+d8",
+          283,
+          "__srcu_read_unlock+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 37,
+      "candidate_count": 37,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 13,
+      "candidate_count": 13,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 44,
+      "candidate_count": 44,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 30,
+      "candidate_count": 30,
+      "stock_only": [
+        [
+          "__jump_table+34",
+          261,
+          "stm_char_write+160"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+34",
+          261,
+          "stm_char_write+178"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 40,
+      "candidate_count": 40,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 21,
+      "candidate_count": 21,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 54,
+      "candidate_count": 54,
+      "stock_only": [
+        [
+          ".init.eh_frame+368",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+398",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+3c4",
+          261,
+          "masters_show+0"
+        ],
+        [
+          ".init.eh_frame+3f0",
+          261,
+          "channels_show+0"
+        ],
+        [
+          ".init.eh_frame+41c",
+          261,
+          "hw_override_show+0"
+        ],
+        [
+          ".init.eh_frame+448",
+          261,
+          "stm_char_write+0"
+        ],
+        [
+          ".init.eh_frame+490",
+          261,
+          "stm_char_ioctl+0"
+        ],
+        [
+          ".init.eh_frame+4d4",
+          261,
+          "stm_char_mmap+0"
+        ],
+        [
+          ".init.eh_frame+510",
+          261,
+          "stm_char_open+0"
+        ],
+        [
+          ".init.eh_frame+550",
+          261,
+          "stm_char_release+0"
+        ],
+        [
+          ".init.eh_frame+580",
+          261,
+          "stm_assign_first_policy+0"
+        ],
+        [
+          ".init.eh_frame+5d0",
+          261,
+          "_inline_copy_from_user+0"
+        ],
+        [
+          ".init.eh_frame+604",
+          261,
+          "stm_char_policy_get_ioctl+0"
+        ],
+        [
+          ".init.eh_frame+634",
+          261,
+          "stm_output_free+0"
+        ],
+        [
+          ".init.eh_frame+668",
+          261,
+          "stm_mmap_open+0"
+        ],
+        [
+          ".init.eh_frame+694",
+          261,
+          "stm_mmap_close+0"
+        ],
+        [
+          ".init.eh_frame+6c0",
+          261,
+          "major_match+0"
+        ],
+        [
+          ".init.eh_frame+6d4",
+          261,
+          "stm_source_link_show+0"
+        ],
+        [
+          ".init.eh_frame+704",
+          261,
+          "stm_source_link_store+0"
+        ],
+        [
+          ".init.eh_frame+75c",
+          261,
+          "stp_policy_node_priv+0"
+        ],
+        [
+          ".init.eh_frame+770",
+          261,
+          "stp_policy_node_get_ranges+0"
+        ],
+        [
+          ".init.eh_frame+784",
+          261,
+          "to_pdrv_policy_node+0"
+        ],
+        [
+          ".init.eh_frame+798",
+          261,
+          "get_policy_node_type+0"
+        ],
+        [
+          ".init.eh_frame+7d0",
+          261,
+          "stp_policy_unbind+0"
+        ],
+        [
+          ".init.eh_frame+800",
+          261,
+          "stp_policy_node_lookup+0"
+        ],
+        [
+          ".init.eh_frame+840",
+          261,
+          "stp_policy_node_put+0"
+        ],
+        [
+          ".init.eh_frame+86c",
+          261,
+          "stp_configfs_init+0"
+        ],
+        [
+          ".init.eh_frame+898",
+          261,
+          "stp_configfs_exit+0"
+        ],
+        [
+          ".init.eh_frame+8c4",
+          261,
+          "stp_policy_node_masters_show+0"
+        ],
+        [
+          ".init.eh_frame+8f0",
+          261,
+          "stp_policy_node_masters_store+0"
+        ],
+        [
+          ".init.eh_frame+924",
+          261,
+          "stp_policy_node_channels_show+0"
+        ],
+        [
+          ".init.eh_frame+950",
+          261,
+          "stp_policy_node_channels_store+0"
+        ],
+        [
+          ".init.eh_frame+988",
+          261,
+          "stp_policy_node_release+0"
+        ],
+        [
+          ".init.eh_frame+9b4",
+          261,
+          "stp_policy_node_make+0"
+        ],
+        [
+          ".init.eh_frame+9f4",
+          261,
+          "stp_policy_node_drop+0"
+        ],
+        [
+          ".init.eh_frame+a20",
+          261,
+          "stp_policy_release+0"
+        ],
+        [
+          ".init.eh_frame+a58",
+          261,
+          "stp_policy_device_show+0"
+        ],
+        [
+          ".init.eh_frame+a84",
+          261,
+          "stp_policy_protocol_show+0"
+        ],
+        [
+          ".init.eh_frame+ab0",
+          261,
+          "stp_policy_make+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+36c",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+39c",
+          261,
+          "cleanup_module+0"
+        ],
+        [
+          ".init.eh_frame+3c8",
+          261,
+          "masters_show+0"
+        ],
+        [
+          ".init.eh_frame+3f4",
+          261,
+          "channels_show+0"
+        ],
+        [
+          ".init.eh_frame+420",
+          261,
+          "hw_override_show+0"
+        ],
+        [
+          ".init.eh_frame+44c",
+          261,
+          "stm_char_write+0"
+        ],
+        [
+          ".init.eh_frame+494",
+          261,
+          "stm_char_ioctl+0"
+        ],
+        [
+          ".init.eh_frame+4d8",
+          261,
+          "stm_char_mmap+0"
+        ],
+        [
+          ".init.eh_frame+514",
+          261,
+          "stm_char_open+0"
+        ],
+        [
+          ".init.eh_frame+554",
+          261,
+          "stm_char_release+0"
+        ],
+        [
+          ".init.eh_frame+584",
+          261,
+          "stm_assign_first_policy+0"
+        ],
+        [
+          ".init.eh_frame+5d4",
+          261,
+          "_inline_copy_from_user+0"
+        ],
+        [
+          ".init.eh_frame+608",
+          261,
+          "stm_char_policy_get_ioctl+0"
+        ],
+        [
+          ".init.eh_frame+638",
+          261,
+          "stm_output_free+0"
+        ],
+        [
+          ".init.eh_frame+66c",
+          261,
+          "stm_mmap_open+0"
+        ],
+        [
+          ".init.eh_frame+698",
+          261,
+          "stm_mmap_close+0"
+        ],
+        [
+          ".init.eh_frame+6c4",
+          261,
+          "major_match+0"
+        ],
+        [
+          ".init.eh_frame+6d8",
+          261,
+          "stm_source_link_show+0"
+        ],
+        [
+          ".init.eh_frame+70c",
+          261,
+          "stm_source_link_store+0"
+        ],
+        [
+          ".init.eh_frame+764",
+          261,
+          "stp_policy_node_priv+0"
+        ],
+        [
+          ".init.eh_frame+778",
+          261,
+          "stp_policy_node_get_ranges+0"
+        ],
+        [
+          ".init.eh_frame+78c",
+          261,
+          "to_pdrv_policy_node+0"
+        ],
+        [
+          ".init.eh_frame+7a0",
+          261,
+          "get_policy_node_type+0"
+        ],
+        [
+          ".init.eh_frame+7d8",
+          261,
+          "stp_policy_unbind+0"
+        ],
+        [
+          ".init.eh_frame+808",
+          261,
+          "stp_policy_node_lookup+0"
+        ],
+        [
+          ".init.eh_frame+848",
+          261,
+          "stp_policy_node_put+0"
+        ],
+        [
+          ".init.eh_frame+874",
+          261,
+          "stp_configfs_init+0"
+        ],
+        [
+          ".init.eh_frame+8a0",
+          261,
+          "stp_configfs_exit+0"
+        ],
+        [
+          ".init.eh_frame+8cc",
+          261,
+          "stp_policy_node_masters_show+0"
+        ],
+        [
+          ".init.eh_frame+8f8",
+          261,
+          "stp_policy_node_masters_store+0"
+        ],
+        [
+          ".init.eh_frame+92c",
+          261,
+          "stp_policy_node_channels_show+0"
+        ],
+        [
+          ".init.eh_frame+958",
+          261,
+          "stp_policy_node_channels_store+0"
+        ],
+        [
+          ".init.eh_frame+990",
+          261,
+          "stp_policy_node_release+0"
+        ],
+        [
+          ".init.eh_frame+9bc",
+          261,
+          "stp_policy_node_make+0"
+        ],
+        [
+          ".init.eh_frame+9fc",
+          261,
+          "stp_policy_node_drop+0"
+        ],
+        [
+          ".init.eh_frame+a28",
+          261,
+          "stp_policy_release+0"
+        ],
+        [
+          ".init.eh_frame+a60",
+          261,
+          "stp_policy_device_show+0"
+        ],
+        [
+          ".init.eh_frame+a8c",
+          261,
+          "stp_policy_protocol_show+0"
+        ],
+        [
+          ".init.eh_frame+ab8",
+          261,
+          "stp_policy_make+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 8,
+      "candidate_count": 8,
+      "stock_only": [
+        [
+          ".altinstructions+10",
+          261,
+          ".text+2014"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          ".text+2018"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          ".text+201c"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+2010"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+10",
+          261,
+          ".text+20ac"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          ".text+20b0"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          ".text+20b4"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+20a8"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

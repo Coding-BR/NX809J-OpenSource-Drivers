@@ -1,0 +1,77 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "9aeae8d32399a4294f1eae270fd2a7fccc5b886618bace13f4b95d0ab59a0651",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 9,
+  "generated_exports": {
+    "cnss_deinitialize_prealloc_pool": "0xd272d446",
+    "cnss_initialize_prealloc_pool": "0x5b01e1dc",
+    "wcnss_check_pool_lists": "0xd272d446",
+    "wcnss_pre_alloc_reset": "0x7851be11",
+    "wcnss_prealloc_check_memory_leak": "0xd272d446",
+    "wcnss_prealloc_get": "0x61724803",
+    "wcnss_prealloc_put": "0x132082dc"
+  },
+  "kcfi": {
+    "cnss_deinitialize_prealloc_pool": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "cnss_initialize_prealloc_pool": {
+      "candidate": "0xb990318e",
+      "match": true,
+      "stock": "0xb990318e"
+    },
+    "wcnss_check_pool_lists": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "wcnss_pre_alloc_reset": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "wcnss_prealloc_check_memory_leak": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "wcnss_prealloc_get": {
+      "candidate": "0x1b587ce9",
+      "match": true,
+      "stock": "0x1b587ce9"
+    },
+    "wcnss_prealloc_put": {
+      "candidate": "0xc069e464",
+      "match": true,
+      "stock": "0xc069e464"
+    }
+  },
+  "kernel_source_imports": 19,
+  "matching_export_count": 7,
+  "matching_raw_functions": 9,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 19
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "cnss_deinitialize_prealloc_pool": "0xd272d446",
+    "cnss_initialize_prealloc_pool": "0x5b01e1dc",
+    "wcnss_check_pool_lists": "0xd272d446",
+    "wcnss_pre_alloc_reset": "0x7851be11",
+    "wcnss_prealloc_check_memory_leak": "0xd272d446",
+    "wcnss_prealloc_get": "0x61724803",
+    "wcnss_prealloc_put": "0x132082dc"
+  },
+  "stock_sha256": "ae3c818f0bd1f1c5f60ed0920a89ce28282339d9292a5ac72f6d0b6799981c42",
+  "versions_match": true
+}

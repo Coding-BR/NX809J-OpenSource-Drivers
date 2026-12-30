@@ -1,4 +1,54 @@
 {
+  "arm_smmu": {
+    "directory": "variants/oneplus-reference/arm_smmu",
+    "defines": [
+      "CONFIG_ARM_SMMU_MODULE=1",
+      "CONFIG_ARM_SMMU_QCOM=1",
+      "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
+      "CONFIG_QTI_IOMMU_SUPPORT=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "macro_prefix": "../soc-repo/drivers/iommu/arm/arm-smmu",
+    "source_manifest": "references/nx809j-arm-smmu-strict/sources.json",
+    "source_replacements": [
+      {
+        "kernel_path": "arm-smmu.c",
+        "before": "#include \"../../iommu-logger.h\"",
+        "after": "#include \"iommu-logger.h\""
+      },
+      {
+        "kernel_path": "arm-smmu.c",
+        "before": "#include \"../../qcom-dma-iommu-generic.h\"",
+        "after": "#include \"qcom-dma-iommu-generic.h\""
+      },
+      {
+        "kernel_path": "arm-smmu.c",
+        "before": "#include \"../../qcom-io-pgtable-alloc.h\"",
+        "after": "#include \"qcom-io-pgtable-alloc.h\""
+      },
+      {
+        "kernel_path": "arm-smmu-trace.h",
+        "before": "#define TRACE_INCLUDE_PATH ../../drivers/iommu/arm/arm-smmu",
+        "after": "#define TRACE_INCLUDE_PATH ."
+      },
+      {
+        "kernel_path": "arm-smmu-qcom.c",
+        "before": "#include <linux/adreno-smmu-priv.h>",
+        "after": "#include \"include/linux/adreno-smmu-priv.h\""
+      }
+    ]
+  },
+  "aw882xx_dlkm": {
+    "directory": "drivers/aw882xx_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp/aw882xx",
+    "source_manifest": "references/nx809j-aw882xx-source-manifest.json"
+  },
   "bam_dma": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
@@ -58,16 +108,31 @@
       }
     ]
   },
+  "cnss_nl": {
+    "directory": "drivers/cnss_nl",
+    "macro_prefix": "../vendor/qcom/opensource/wlan/platform/cnss_genl",
+    "source_manifest": "references/nx809j-cnss-nl-strict-sources/sources.json",
+    "defines": [
+      "CONFIG_CNSS_OUT_OF_TREE=1"
+    ]
+  },
+  "cnss_prealloc": {
+    "directory": "drivers/cnss_prealloc",
+    "macro_prefix": "../vendor/qcom/opensource/wlan/platform/cnss_prealloc",
+    "source_manifest": "references/nx809j-cnss-prealloc-strict-sources/sources.json",
+    "defines": [
+      "CONFIG_CNSS_OUT_OF_TREE=1"
+    ]
+  },
   "coresight-dummy": {
+    "directory": "variants/oneplus-reference/coresight-dummy",
     "defines": [
       "CONFIG_CORESIGHT_MODULE=1",
       "CONFIG_CORESIGHT_QMI_MODULE=1",
       "CONFIG_CORESIGHT_CSR_MODULE=1"
     ],
-    "directory": "drivers/coresight-dummy",
     "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
-    "source_manifest": "references/nx809j-coresight-dummy/strict-sources.json",
-    "symbol_map": "references/nx809j-coresight-dummy/symbol-map.json"
+    "source_manifest": "references/nx809j-coresight-dummy-oneplus/sources.json"
   },
   "coresight-funnel": {
     "defines": [],
@@ -171,6 +236,27 @@
     "macro_prefix": "../soc-repo/drivers/usb/gadget/function",
     "source_manifest": "references/nx809j-f-fs-ipc-log/strict-sources.json"
   },
+  "gh_irq_lend": {
+    "defines": [
+      "CONFIG_GH_RM_DRV=1",
+      "CONFIG_GH_IRQ_LEND_MODULE=1",
+      "CONFIG_GH_ARM64_DRV=1",
+      "CONFIG_GH_PANIC_NOTIFIER=1",
+      "CONFIG_ARCH_QTI_VM=1",
+      "CONFIG_QTVM_WITH_AVF=1",
+      "CONFIG_HVC_GUNYAH_CONSOLE=1"
+    ],
+    "directory": "variants/oneplus-reference/gh_irq_lend",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/virt/gunyah",
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-gh-irq-lend-strict/sources.json"
+  },
   "gh_panic_notifier": {
     "defines": [
       "CONFIG_GH_PANIC_NOTIFIER=1",
@@ -216,6 +302,47 @@
     ],
     "macro_prefix": "../soc-repo/drivers/soc/qcom",
     "source_manifest": "references/nx809j-gh-tlmm-vm-mem-access/sources.json"
+  },
+  "i2c-msm-geni": {
+    "directory": "variants/oneplus-reference/i2c-msm-geni",
+    "defines": [
+      "CONFIG_IPC_LOGGING=1",
+      "CONFIG_MSM_GPI_DMA=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "macro_prefix": "../soc-repo/drivers/i2c/busses",
+    "source_manifest": "references/nx809j-i2c-msm-geni-strict/sources.json"
+  },
+  "i3c-master-msm-geni": {
+    "directory": "variants/oneplus-reference/i3c-master-msm-geni",
+    "defines": [
+      "CONFIG_IPC_LOGGING=1",
+      "CONFIG_MSM_GPI_DMA=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "macro_prefix": "../soc-repo/drivers/i3c/master",
+    "source_manifest": "references/nx809j-i3c-master-msm-geni-strict/sources.json"
+  },
+  "kmparam": {
+    "directory": "drivers/kmparam",
+    "defines": [],
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/zte",
+    "source_manifest": "references/nx809j-kmparam-strict/sources.json"
   },
   "memlat": {
     "defines": [
@@ -297,6 +424,38 @@
     "macro_prefix": "../soc-repo/drivers/usb/redriver",
     "source_manifest": "references/nx809j-nb7vpq904m-strict/sources.json"
   },
+  "pdr_interface": {
+    "defines": [
+      "CONFIG_QCOM_PDR_HELPERS=1"
+    ],
+    "directory": "drivers/pdr_interface",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "source_manifest": "references/nx809j-pdr-interface/sources.json"
+  },
+  "pm8941-pwrkey": {
+    "directory": "variants/nx809j-kernel-reference/pm8941-pwrkey",
+    "defines": [],
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/input/misc",
+    "source_manifest": "references/nx809j-pm8941-pwrkey-strict/sources.json"
+  },
+  "q6_dlkm": {
+    "directory": "drivers/q6_dlkm",
+    "macro_prefix": "../soc-repo/vendor/qcom/opensource/audio-kernel/dsp",
+    "source_manifest": "references/nx809j-q6-dlkm-strict-sources/sources.json",
+    "symbol_map": "references/nx809j-q6-dlkm/symbol-map.json"
+  },
+  "qbt_handler": {
+    "directory": "drivers/qbt_handler",
+    "macro_prefix": "../vendor/qcom/opensource/fingerprint",
+    "source_manifest": "references/nx809j-qbt-handler-strict-sources/sources.json",
+    "symbol_map": "drivers/qbt_handler/symbol-map.json"
+  },
   "qcom-spmi-adc5-gen3": {
     "defines": [
       "CONFIG_IPC_LOGGING=1",
@@ -310,6 +469,50 @@
       "include/dt-bindings/iio/qcom,spmi-vadc.h"
     ],
     "source_manifest": "references/nx809j-qcom-spmi-adc5-gen3/sources.json"
+  },
+  "qcom_iommu_util": {
+    "directory": "variants/oneplus-reference/qcom_iommu_util",
+    "defines": [
+      "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
+      "CONFIG_IOMMU_IO_PGTABLE_LPAE=1",
+      "CONFIG_QCOM_IOMMU_UTIL_MODULE=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "macro_prefix": "../soc-repo/drivers/iommu",
+    "source_manifest": "references/nx809j-qcom-iommu-util-strict/sources.json"
+  },
+  "qcom_tsens": {
+    "directory": "variants/oneplus-reference/qcom_tsens",
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/thermal/qcom",
+    "source_manifest": "references/nx809j-qcom-tsens-strict/sources.json",
+    "source_replacements": [
+      {
+        "after": "#include \"thermal_hwmon.h\"",
+        "before": "#include \"drivers/thermal/thermal_hwmon.h\"",
+        "kernel_path": "tsens.c"
+      },
+      {
+        "after": "",
+        "before": "\tif (mode == THERMAL_DEVICE_DISABLED && tz->ops.set_trips)\n\t\ttz->ops.set_trips(tz, -INT_MAX, INT_MAX);\n",
+        "kernel_path": "thermal_zone_internal.h"
+      }
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ]
   },
   "qcom_va_minidump": {
     "defines": [
@@ -386,69 +589,24 @@
     "macro_prefix": "../drivers/usb/redriver",
     "source_manifest": "references/lineage-sm8650-redriver/strict-sources.json"
   },
-  "smp2p": {
+  "rmnet_mem": {
+    "directory": "drivers/rmnet_mem",
+    "macro_prefix": "../vendor/qcom/opensource/datarmnet-ext/mem",
+    "source_manifest": "references/nx809j-rmnet-mem-strict-sources/sources.json",
+    "symbol_map": "drivers/rmnet_mem/symbol-map.json"
+  },
+  "rmnet_sch": {
+    "directory": "drivers/rmnet_sch",
+    "macro_prefix": "../vendor/qcom/opensource/datarmnet-ext/sch",
+    "source_manifest": "references/nx809j-rmnet-sch-strict-sources/sources.json"
+  },
+  "sdca_registers_dlkm": {
     "defines": [
-      "CONFIG_IPC_LOGGING=1"
+      "CONFIG_SND_SOC_SDCA_REGISTERS_MODULE=1"
     ],
-    "directory": "drivers/smp2p",
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/soc/qcom",
-    "source_manifest": "references/nx809j-smp2p/strict-sources.json"
-  },
-  "spi-msm-geni": {
-    "defines": [
-      "CONFIG_IPC_LOGGING=1"
-    ],
-    "directory": "variants/oneplus-reference/spi-msm-geni",
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/spi",
-    "module_include_dirs": [
-      ".",
-      "include",
-      "private"
-    ],
-    "source_manifest": "references/nx809j-spi-msm-geni/strict-sources.json"
-  },
-  "stm_core": {
-    "defines": [
-      "CONFIG_STM=1"
-    ],
-    "directory": "drivers/stm_core",
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/hwtracing/stm",
-    "source_manifest": "references/nx809j-stm-core/sources.json"
-  },
-  "zte_ir": {
-    "directory": "variants/nx769j-reference/zte_ir",
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/media/rc",
-    "source_manifest": "references/nx809j-zte-ir-nx769j/sources.json"
-  },
-  "pm8941-pwrkey": {
-    "directory": "variants/nx809j-kernel-reference/pm8941-pwrkey",
-    "defines": [],
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/input/misc",
-    "source_manifest": "references/nx809j-pm8941-pwrkey-strict/sources.json"
-  },
-  "kmparam": {
-    "directory": "drivers/kmparam",
-    "defines": [],
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/zte",
-    "source_manifest": "references/nx809j-kmparam-strict/sources.json"
+    "directory": "drivers/sdca_registers_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
+    "source_manifest": "references/nx809j-sdca-registers-source-manifest.json"
   },
   "sdhci-msm": {
     "directory": "variants/oneplus-reference/sdhci-msm",
@@ -477,162 +635,32 @@
       }
     ]
   },
-  "qcom_tsens": {
-    "directory": "variants/oneplus-reference/qcom_tsens",
+  "smartpa_stat_dlkm": {
+    "defines": [
+      "CONFIG_SMARTPA_STAT_MODULE=1"
+    ],
+    "directory": "drivers/smartpa_stat_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp/sound",
+    "source_manifest": "references/nx809j-smartpa-stat-source-manifest.json"
+  },
+  "smp2p": {
     "defines": [
       "CONFIG_IPC_LOGGING=1"
     ],
+    "directory": "drivers/smp2p",
     "kernel_includes": [
       "."
     ],
-    "macro_prefix": "../soc-repo/drivers/thermal/qcom",
-    "source_manifest": "references/nx809j-qcom-tsens-strict/sources.json",
-    "source_replacements": [
-      {
-        "after": "#include \"thermal_hwmon.h\"",
-        "before": "#include \"drivers/thermal/thermal_hwmon.h\"",
-        "kernel_path": "tsens.c"
-      },
-      {
-        "after": "",
-        "before": "\tif (mode == THERMAL_DEVICE_DISABLED && tz->ops.set_trips)\n\t\ttz->ops.set_trips(tz, -INT_MAX, INT_MAX);\n",
-        "kernel_path": "thermal_zone_internal.h"
-      }
-    ],
-    "module_include_dirs": [
-      ".",
-      "include"
-    ]
+    "macro_prefix": "../soc-repo/drivers/soc/qcom",
+    "source_manifest": "references/nx809j-smp2p/strict-sources.json"
   },
-  "i2c-msm-geni": {
-    "directory": "variants/oneplus-reference/i2c-msm-geni",
+  "snd_event_dlkm": {
     "defines": [
-      "CONFIG_IPC_LOGGING=1",
-      "CONFIG_MSM_GPI_DMA=1"
+      "CONFIG_SND_EVENT=1"
     ],
-    "kernel_includes": [
-      "."
-    ],
-    "module_include_dirs": [
-      ".",
-      "include"
-    ],
-    "macro_prefix": "../soc-repo/drivers/i2c/busses",
-    "source_manifest": "references/nx809j-i2c-msm-geni-strict/sources.json"
-  },
-  "i3c-master-msm-geni": {
-    "directory": "variants/oneplus-reference/i3c-master-msm-geni",
-    "defines": [
-      "CONFIG_IPC_LOGGING=1",
-      "CONFIG_MSM_GPI_DMA=1"
-    ],
-    "kernel_includes": [
-      "."
-    ],
-    "module_include_dirs": [
-      ".",
-      "include"
-    ],
-    "macro_prefix": "../soc-repo/drivers/i3c/master",
-    "source_manifest": "references/nx809j-i3c-master-msm-geni-strict/sources.json"
-  },
-  "qcom_iommu_util": {
-    "directory": "variants/oneplus-reference/qcom_iommu_util",
-    "defines": [
-      "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
-      "CONFIG_IOMMU_IO_PGTABLE_LPAE=1",
-      "CONFIG_QCOM_IOMMU_UTIL_MODULE=1"
-    ],
-    "kernel_includes": [
-      "."
-    ],
-    "module_include_dirs": [
-      ".",
-      "include"
-    ],
-    "macro_prefix": "../soc-repo/drivers/iommu",
-    "source_manifest": "references/nx809j-qcom-iommu-util-strict/sources.json"
-  },
-  "arm_smmu": {
-    "directory": "variants/oneplus-reference/arm_smmu",
-    "defines": [
-      "CONFIG_ARM_SMMU_MODULE=1",
-      "CONFIG_ARM_SMMU_QCOM=1",
-      "CONFIG_IOMMU_IO_PGTABLE_FAST=1",
-      "CONFIG_QTI_IOMMU_SUPPORT=1"
-    ],
-    "kernel_includes": [
-      "."
-    ],
-    "module_include_dirs": [
-      ".",
-      "include"
-    ],
-    "macro_prefix": "../soc-repo/drivers/iommu/arm/arm-smmu",
-    "source_manifest": "references/nx809j-arm-smmu-strict/sources.json",
-    "source_replacements": [
-      {
-        "kernel_path": "arm-smmu.c",
-        "before": "#include \"../../iommu-logger.h\"",
-        "after": "#include \"iommu-logger.h\""
-      },
-      {
-        "kernel_path": "arm-smmu.c",
-        "before": "#include \"../../qcom-dma-iommu-generic.h\"",
-        "after": "#include \"qcom-dma-iommu-generic.h\""
-      },
-      {
-        "kernel_path": "arm-smmu.c",
-        "before": "#include \"../../qcom-io-pgtable-alloc.h\"",
-        "after": "#include \"qcom-io-pgtable-alloc.h\""
-      },
-      {
-        "kernel_path": "arm-smmu-trace.h",
-        "before": "#define TRACE_INCLUDE_PATH ../../drivers/iommu/arm/arm-smmu",
-        "after": "#define TRACE_INCLUDE_PATH ."
-      },
-      {
-        "kernel_path": "arm-smmu-qcom.c",
-        "before": "#include <linux/adreno-smmu-priv.h>",
-        "after": "#include \"include/linux/adreno-smmu-priv.h\""
-      }
-    ]
-  },
-  "gh_irq_lend": {
-    "defines": [
-      "CONFIG_GH_RM_DRV=1",
-      "CONFIG_GH_IRQ_LEND_MODULE=1",
-      "CONFIG_GH_ARM64_DRV=1",
-      "CONFIG_GH_PANIC_NOTIFIER=1",
-      "CONFIG_ARCH_QTI_VM=1",
-      "CONFIG_QTVM_WITH_AVF=1",
-      "CONFIG_HVC_GUNYAH_CONSOLE=1"
-    ],
-    "directory": "variants/oneplus-reference/gh_irq_lend",
-    "kernel_includes": [
-      "."
-    ],
-    "macro_prefix": "../soc-repo/drivers/virt/gunyah",
-    "module_include_dirs": [
-      ".",
-      "include"
-    ],
-    "source_manifest": "references/nx809j-gh-irq-lend-strict/sources.json"
-  },
-  "stub_dlkm": {
-    "directory": "drivers/stub_dlkm",
-    "macro_prefix": "../soc-repo/sound/soc/qcom",
-    "source_manifest": "references/nx809j-stub-dlkm-source-manifest.json"
-  },
-  "wcd_core_dlkm": {
-    "directory": "drivers/wcd_core_dlkm",
-    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
-    "source_manifest": "references/nx809j-wcd-core-source-manifest.json",
-    "defines": [
-      "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
-      "CONFIG_MSM_CDC_PINCTRL=1",
-      "CONFIG_SND_SOC_WCD_IRQ=1"
-    ]
+    "directory": "drivers/snd_event_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/soc",
+    "source_manifest": "references/nx809j-snd-event-source-manifest.json"
   },
   "spcom": {
     "directory": "drivers/spcom-qualcomm",
@@ -644,5 +672,87 @@
     "kernel_includes": [
       "."
     ]
+  },
+  "spi-msm-geni": {
+    "defines": [
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "variants/oneplus-reference/spi-msm-geni",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/spi",
+    "module_include_dirs": [
+      ".",
+      "include",
+      "private"
+    ],
+    "source_manifest": "references/nx809j-spi-msm-geni/strict-sources.json"
+  },
+  "stm_core": {
+    "defines": [
+      "CONFIG_STM=1"
+    ],
+    "directory": "drivers/stm_core",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/stm",
+    "source_manifest": "references/nx809j-stm-core/sources.json"
+  },
+  "stub_dlkm": {
+    "directory": "drivers/stub_dlkm",
+    "macro_prefix": "../soc-repo/sound/soc/qcom",
+    "source_manifest": "references/nx809j-stub-dlkm-source-manifest.json"
+  },
+  "swr_dlkm": {
+    "defines": [
+      "CONFIG_SOUNDWIRE=1"
+    ],
+    "directory": "drivers/swr_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/soc",
+    "source_manifest": "references/nx809j-swr-source-manifest.json"
+  },
+  "wcd9378_slave_dlkm": {
+    "defines": [
+      "CONFIG_SND_SOC_WCD9378_SLAVE=1"
+    ],
+    "directory": "drivers/wcd9378_slave_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378",
+    "source_manifest": "references/nx809j-wcd9378-slave-dlkm-source-manifest.json"
+  },
+  "wcd938x_slave_dlkm": {
+    "defines": [
+      "CONFIG_SND_SOC_WCD938X_SLAVE=1"
+    ],
+    "directory": "drivers/wcd938x_slave_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd938x",
+    "source_manifest": "references/nx809j-wcd938x-slave-dlkm-source-manifest.json"
+  },
+  "wcd939x_slave_dlkm": {
+    "defines": [
+      "CONFIG_SND_SOC_WCD939X_SLAVE=1"
+    ],
+    "directory": "drivers/wcd939x_slave_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x",
+    "source_manifest": "references/nx809j-wcd939x-slave-dlkm-source-manifest.json"
+  },
+  "wcd_core_dlkm": {
+    "directory": "drivers/wcd_core_dlkm",
+    "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
+    "source_manifest": "references/nx809j-wcd-core-source-manifest.json",
+    "defines": [
+      "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+      "CONFIG_MSM_CDC_PINCTRL=1",
+      "CONFIG_SND_SOC_WCD_IRQ=1"
+    ]
+  },
+  "zte_ir": {
+    "directory": "variants/nx769j-reference/zte_ir",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/media/rc",
+    "source_manifest": "references/nx809j-zte-ir-nx769j/sources.json"
   }
 }

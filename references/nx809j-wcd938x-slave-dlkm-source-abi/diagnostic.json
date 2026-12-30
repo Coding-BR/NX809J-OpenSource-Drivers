@@ -1,0 +1,34 @@
+{
+  "config_defines": [
+    "CONFIG_SND_SOC_WCD938X_SLAVE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd938x",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "swr_driver_register": "swr_dlkm",
+    "swr_driver_unregister": "swr_dlkm",
+    "swr_get_logical_dev_num": "swr_dlkm",
+    "swr_read": "swr_dlkm",
+    "swr_remove_device": "swr_dlkm",
+    "swr_write": "swr_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "7dbf731da8f82ce056112f17d28b3066e5eb301914536485f066bbebd5a07130",
+  "verify_dependencies": true
+}

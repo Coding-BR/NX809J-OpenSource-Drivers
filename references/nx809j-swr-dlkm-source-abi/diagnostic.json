@@ -1,0 +1,54 @@
+{
+  "config_defines": [
+    "CONFIG_SOUNDWIRE=1"
+  ],
+  "data_exports": [
+    "soundwire_type"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "__devm_regmap_init_swr",
+    "__regmap_init_swr",
+    "get_matching_swr_slave_device",
+    "of_register_swr_devices",
+    "swr_bulk_write",
+    "swr_connect_port",
+    "swr_connect_port_v2",
+    "swr_device_down",
+    "swr_device_handle_interrupt",
+    "swr_device_up",
+    "swr_device_wakeup_unvote",
+    "swr_device_wakeup_vote",
+    "swr_disconnect_port",
+    "swr_driver_register",
+    "swr_driver_unregister",
+    "swr_get_logical_dev_num",
+    "swr_init_port_params",
+    "swr_master_add_boarddevices",
+    "swr_new_device",
+    "swr_port_response",
+    "swr_read",
+    "swr_register_master",
+    "swr_remove_device",
+    "swr_remove_from_group",
+    "swr_reset_device",
+    "swr_set_device_group",
+    "swr_slvdev_datapath_control",
+    "swr_unregister_master",
+    "swr_write"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/soc",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {},
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [],
+  "stock_sha256": "9a4eef22ff9a50cb3b3be814651fbc45078f5f2622e0251da5775dab44c30895",
+  "verify_dependencies": true
+}

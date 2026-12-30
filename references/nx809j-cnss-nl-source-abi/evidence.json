@@ -1,0 +1,40 @@
+{
+  "source_manifest": "references/nx809j-cnss-nl-strict-sources/sources.json",
+  "sources": [
+    {
+      "basis": null,
+      "generated_kbuild": true,
+      "license": null,
+      "path": "drivers/cnss_nl/Makefile",
+      "revision": null,
+      "sha256": "618566de3a7f5f7e0fe4badcf21ed7df99ee44e1aeb09b2b7511bc38702f4dce",
+      "source_sha256": null,
+      "source_url": null,
+      "target": "Makefile"
+    },
+    {
+      "basis": "Local adaptation; see compat.patch",
+      "generated_kbuild": false,
+      "license": "GPL-2.0-only",
+      "path": "drivers/cnss_nl/cnss_nl.c",
+      "revision": "19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5",
+      "sha256": "ab96ee8b7787e2be013059a5deeacbbad50a1584ccd53d7eb173669e03d03b9c",
+      "source_sha256": "4485fa85bc56b6159a7ad57320cf7138600dfc3e309478707a45baa743e08645",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750-modules/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/cnss_genl/cnss_nl.c",
+      "target": "cnss_nl.c"
+    },
+    {
+      "basis": "Unmodified upstream",
+      "generated_kbuild": false,
+      "license": "GPL-2.0-only",
+      "path": "drivers/cnss_nl/include/cnss_nl.h",
+      "revision": "19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5",
+      "sha256": "710f9d3b94a1ee793e8b7c36418768e5bcdcdb59c793092afb2f346fc7b13a51",
+      "source_sha256": "710f9d3b94a1ee793e8b7c36418768e5bcdcdb59c793092afb2f346fc7b13a51",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750-modules/19aa9e83f713c75d3eac7dcf101ea6acf03fa2f5/qcom/opensource/wlan/platform/inc/cnss_nl.h",
+      "target": "include/cnss_nl.h"
+    }
+  ],
+  "stock_module": "cnss_nl.ko",
+  "stock_sha256": "cfc526ce032b21417f50abe305323f7a6a6212c1e65578ce22f95bb5598ee9ae"
+}

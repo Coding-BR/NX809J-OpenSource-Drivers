@@ -1,0 +1,24 @@
+--- a/coresight-dummy.c
++++ b/coresight-dummy.c
+@@ -11,7 +11,10 @@
+ #include <linux/pm_runtime.h>
+ 
+ #include "coresight-priv.h"
+-#include "coresight-trace-id.h"
++extern int coresight_trace_id_get_system_id(void);
++extern void coresight_trace_id_put_system_id(int id);
++extern int coresight_trace_id_reserve_id(int id);
++extern void coresight_trace_id_free_reserved_id(int id);
+ #include "coresight-common.h"
+ #include "coresight-qmi.h"
+ 
+@@ -85,7 +88,8 @@
+ }
+ 
+ static int dummy_source_enable(struct coresight_device *csdev,
+-			       struct perf_event *event, enum cs_mode mode)
++			       struct perf_event *event, enum cs_mode mode,
++			       __maybe_unused struct coresight_trace_id_map *id_map)
+ {
+ 	int ret;
+ 	int trace_id;
