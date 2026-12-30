@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-30T02:33:21+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T02:43:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 258 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 259 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 44 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 43 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -313,7 +313,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T02:33:21+00:00` · Kernel `6.12.23-android
 | [smmu_proxy_dlkm](../docs/smmu-proxy-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smmu-proxy-dlkm-device-trial.md) |
 | [smp2p](../docs/smp2p-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-device-trial.md) |
 | [smp2p_sleepstate](../docs/smp2p-sleepstate-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-sleepstate-device-trial.md) |
-| `snd-usb-audio-qmi` | 🔵 Original · ativo / live | — |
+| [snd-usb-audio-qmi](../drivers/snd-usb-audio-qmi-core/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/snd-usb-audio-qmi-device-trial.md) |
 | [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
 | `soc_fan` | 🔵 Original · ativo / live | — |
 | [spcom](../docs/spcom-qualcomm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spcom-qualcomm-device-trial.md) |

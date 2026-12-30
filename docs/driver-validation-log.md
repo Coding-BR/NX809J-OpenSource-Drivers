@@ -592,3 +592,8 @@ O [ensaio](msm-show-resume-device-trial.md) confirmou boot, identidade Coding-BR
 ## 2026-12-30 · snd-usb-audio-qmi · ensaio preparado / trial prepared
 
 Duas compilações idênticas, 64 CRCs compartilhados e sete etiquetas KCFI conferidos. As imagens e a assinatura local passaram na pré-verificação. O módulo original permanece ativo no aparelho. O runtime difere e o áudio USB real permanece sem teste. [Ensaio](snd-usb-audio-qmi-device-trial.md) · [Resultados](../validation/snd-usb-audio-qmi-signed-trial.json). / The original remains active. The prepared candidate is uninstalled and real USB audio remains untested.
+
+
+## 2026-12-30 · snd-usb-audio-qmi no NX809J / device trial
+
+O [ensaio](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade Coding-BR e vínculo da plataforma. As duas partições foram conferidas. O áudio USB real, DSP, IOMMU e concorrência permanecem sem teste. / Boot, identity and binding passed. Real USB audio, DSP, IOMMU and concurrency remain unverified.

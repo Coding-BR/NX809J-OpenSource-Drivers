@@ -1,0 +1,32 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "collected_at_utc": "2026-12-30T02:42:37.226300+00:00",
+  "values": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "state": "live",
+    "binding": "../../../../devices/platform/soc/soc:usb_audio_qmi_dev",
+    "module": "caf5e6276889678375ba40175536fbf85bc74ca6ddc37f41898385445a951627",
+    "vendor": "eb8c00a329d4a47ba90b649ac334231029a6ea1491f584856a58a4e4a33fb47b",
+    "vbmeta": "605bfdeddc9eeef1102b4f0dbc0dac17d22304855658ddfd6f1cabc6b525a643"
+  },
+  "checks": {
+    "model": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "live": true,
+    "binding": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": true
+  },
+  "build_id_note_hex": "040000001400000003000000474e5500b09a3744eb2f254426d13ea759a8bc5c8a9167fe",
+  "limitations": [
+    "Registration does not verify USB audio offload, DSP, IOMMU or QMI transport."
+  ]
+}
