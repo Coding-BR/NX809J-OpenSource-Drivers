@@ -1,0 +1,190 @@
+{
+  "additional_imports": [
+    "class_destroy"
+  ],
+  "candidate_sha256": "34eca2596eb0f55da9bcb9864d9789022b3656c85f1b68e6db0a9b4e20cbacc2",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 131,
+  "generated_exports": {
+    "dwc3_msm_release_ss_lane": "0x2fc51fe1",
+    "dwc3_msm_set_dp_mode": "0xf24b71cb",
+    "msm_data_fifo_config": "0x236a917c",
+    "msm_dwc3_reset_dbm_ep": "0x1c73de0d",
+    "msm_ep_clear_ops": "0x1c73de0d",
+    "msm_ep_config": "0xad3d3575",
+    "msm_ep_set_mode": "0x5b634536",
+    "msm_ep_unconfig": "0x1c73de0d",
+    "msm_ep_update_ops": "0x1c73de0d",
+    "usb_gsi_ep_op": "0x505fdf80"
+  },
+  "kcfi": {
+    "dwc3_msm_release_ss_lane": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "dwc3_msm_set_dp_mode": {
+      "candidate": "0xb3f3756e",
+      "match": true,
+      "stock": "0xb3f3756e"
+    },
+    "msm_data_fifo_config": {
+      "candidate": "0xb92381d6",
+      "match": true,
+      "stock": "0xb92381d6"
+    },
+    "msm_dwc3_reset_dbm_ep": {
+      "candidate": "0x3344b94c",
+      "match": true,
+      "stock": "0x3344b94c"
+    },
+    "msm_ep_clear_ops": {
+      "candidate": "0x3344b94c",
+      "match": true,
+      "stock": "0x3344b94c"
+    },
+    "msm_ep_config": {
+      "candidate": "0xb4f13a43",
+      "match": true,
+      "stock": "0xb4f13a43"
+    },
+    "msm_ep_set_mode": {
+      "candidate": "0xb3a65ea5",
+      "match": true,
+      "stock": "0xb3a65ea5"
+    },
+    "msm_ep_unconfig": {
+      "candidate": "0x3344b94c",
+      "match": true,
+      "stock": "0x3344b94c"
+    },
+    "msm_ep_update_ops": {
+      "candidate": "0x3344b94c",
+      "match": true,
+      "stock": "0x3344b94c"
+    },
+    "usb_gsi_ep_op": {
+      "candidate": "0xa7db3ba7",
+      "match": true,
+      "stock": "0xa7db3ba7"
+    }
+  },
+  "kernel_source_imports": 195,
+  "matching_export_count": 10,
+  "matching_raw_functions": 57,
+  "module_provider_states": {
+    "clk-qcom": "offline_source_match",
+    "qcom_ipc_logging": "offline_source_match",
+    "redriver": "offline_source_match",
+    "repeater": "offline_source_match",
+    "wcd_usbss_i2c": "partial_diagnostic"
+  },
+  "normalized_runtime_match": false,
+  "provider_counts": {
+    "source_built_kernel": 195,
+    "source_built_module_export": 15
+  },
+  "scope": "Offline partial DWC3 MSM candidate with inferred online control. Runtime and hardware equivalence remain unverified.",
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qcom_clk_set_flags": {
+      "crc": "0xf03fc34d",
+      "owner": "clk-qcom"
+    },
+    "usb_get_redriver_by_phandle": {
+      "crc": "0x838e676f",
+      "owner": "redriver"
+    },
+    "usb_get_repeater_by_phandle": {
+      "crc": "0xa12b90e6",
+      "owner": "repeater"
+    },
+    "usb_put_redriver": {
+      "crc": "0xd66fc26c",
+      "owner": "redriver"
+    },
+    "usb_redriver_gadget_pullup_enter": {
+      "crc": "0xfbf3ebdc",
+      "owner": "redriver"
+    },
+    "usb_redriver_gadget_pullup_exit": {
+      "crc": "0xfbf3ebdc",
+      "owner": "redriver"
+    },
+    "usb_redriver_host_powercycle": {
+      "crc": "0x010c7b2c",
+      "owner": "redriver"
+    },
+    "usb_redriver_notify_connect": {
+      "crc": "0xb4c7b3b2",
+      "owner": "redriver"
+    },
+    "usb_redriver_notify_disconnect": {
+      "crc": "0x010c7b2c",
+      "owner": "redriver"
+    },
+    "usb_redriver_release_lanes": {
+      "crc": "0x71d14e02",
+      "owner": "redriver"
+    },
+    "wcd_usbss_dpdm_switch_update": {
+      "crc": "0xad8448e7",
+      "owner": "wcd_usbss_i2c"
+    },
+    "wcd_usbss_switch_update": {
+      "crc": "0x9aa26819",
+      "owner": "wcd_usbss_i2c"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "redriver",
+      "reference": "nx809j-redriver-source-abi"
+    },
+    {
+      "module": "repeater",
+      "reference": "nx809j-repeater-source-abi"
+    },
+    {
+      "module": "wcd_usbss_i2c",
+      "reference": "nx809j-wcd-usbss-i2c-source-diagnostic"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "dwc3_msm_release_ss_lane": "0x2fc51fe1",
+    "dwc3_msm_set_dp_mode": "0xf24b71cb",
+    "msm_data_fifo_config": "0x236a917c",
+    "msm_dwc3_reset_dbm_ep": "0x1c73de0d",
+    "msm_ep_clear_ops": "0x1c73de0d",
+    "msm_ep_config": "0xad3d3575",
+    "msm_ep_set_mode": "0x5b634536",
+    "msm_ep_unconfig": "0x1c73de0d",
+    "msm_ep_update_ops": "0x1c73de0d",
+    "usb_gsi_ep_op": "0x505fdf80"
+  },
+  "stock_sha256": "2ea4978cf1cd0d9bf5239c33d5314a60fd228026c33fbde2103271e3229b1913",
+  "unused_validated_provider_exports": []
+}

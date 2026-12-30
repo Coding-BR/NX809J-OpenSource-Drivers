@@ -10,7 +10,7 @@ A [adaptação experimental](../references/nx809j-dwc3-msm-source-probe/nx809j-o
 
 O [objeto adaptado](../validation/dwc3-msm-source-probe/zte-online/report.json) contém os 129 nomes de funções do original. Foram 57 correspondências brutas e 62 normalizadas com chamadas externas coincidentes, além de 90 prefixos KCFI compartilhados sem diferenças. Os 209 nomes de importação do original aparecem no objeto, junto de `class_destroy`. A igualdade de nomes e prefixos não comprova equivalência funcional.
 
-A compilação produziu um objeto relocável. A geração de um módulo com CRCs de importação e exportação verificados, a análise dos provedores e os testes funcionais seguem pendentes. Nenhum módulo foi carregado ou instalado. O estado de execução do smartphone permanece inalterado.
+Esta etapa exploratória produziu um objeto relocável. A etapa seguinte, descrita abaixo, gerou o módulo parcial e verificou seus CRCs e provedores. Os testes funcionais seguem pendentes. Nenhum módulo foi carregado ou instalado. O estado de execução do smartphone permanece inalterado.
 
 ### Reproduzir
 
@@ -31,4 +31,28 @@ The Qualcomm DWC3 MSM USB glue driver was compiled offline from pinned OnePlus a
 
 The experimental NX809J online-control patch adds the inferred sysfs control and state events. Its object shares all 129 stock function names, with 57 raw and 62 normalized matches under the same criteria. All 90 shared KCFI tags match. All 209 stock undefined names are present, with one additional `class_destroy` import for cleanup. State integration across all role transitions remains under review.
 
-Only relocatable objects were built. Module CRCs, provider compatibility, runtime equivalence and hardware behavior remain unverified. No device changes occurred. The reproduction command above also accepts `oneplus` and `lineage`.
+This exploratory stage built relocatable objects. The subsequent section records the partial module and CRC checks. Runtime equivalence and hardware behavior remain unverified. No device changes occurred. The reproduction command above also accepts `oneplus` and `lineage`.
+
+## Módulo parcial compilado / Partial module build
+
+A etapa seguinte produziu um `dwc3_msm.ko` ARM64 offline. A [fonte derivada](../variants/abi-rebuilt/dwc3_msm/dwc3-msm-core.c), a [proveniência](../references/nx809j-dwc3-msm-source-partial/provenance.json) e a [configuração](../references/nx809j-dwc3-msm-source-partial/diagnostic.json) identificam a variante. Os CRCs foram gerados da fonte de 195 símbolos do kernel e de 15 importações de provedores recompilados. O relatório inclui 210 CRCs originais coincidentes, contando `module_layout`, e a importação adicional `class_destroy`. Os 10 CRCs de exportação e os 10 prefixos KCFI exportados coincidem.
+
+O provedor [WCD USBSS](wcd-usbss-i2c-source-diagnostic.md) permanece parcial. Os demais provedores diretos passaram na comparação offline de fonte. A comparação de funções manteve 57/129 corpos brutos e 62/129 após normalização das chamadas internas, verificando destinos externos. O runtime completo diverge. A segunda compilação do módulo produziu o mesmo SHA-256 usando os mesmos provedores em cache validado. Não houve instalação, carregamento ou teste físico.
+
+[Relatório](../validation/dwc3-msm-source-partial-candidate.json) · [Versões](../validation/dwc3-msm-source-partial/versions.json) · [Funções](../validation/dwc3-msm-source-partial/functions.json) · [Runtime](../validation/dwc3-msm-source-partial/runtime.json) · [KCFI](../validation/dwc3-msm-source-partial/kcfi.json) · [Repetição](../validation/dwc3-msm-source-partial/reproducibility.json) · [Busca de provedores](../validation/dwc3-msm-abi-leads.json).
+
+The offline ARM64 module build generated 195 kernel CRCs and 15 imports from rebuilt providers. All 210 stock CRCs, including `module_layout`, match. `class_destroy` is an additional import. All 10 export CRCs and exported KCFI tags match. WCD USBSS remains partial. Raw and normalized function comparisons remain 57/129 and 62/129. Full runtime differs. A repeat root build using the validated provider cache produced the same SHA-256. No module was installed or loaded.
+
+### Reproduzir / Reproduce
+
+Use Android Clang 12833971, the prepared kernel output and the pinned stock modules. The output directory must be new. Provider compilation needs several GiB of free space.
+
+~~~sh
+python3 tools/build_source_diagnostic.py --module dwc3_msm \
+  --reference nx809j-dwc3-msm-source-partial --kernel-source /path/kernel-source \
+  --kernel-out /path/prepared-kernel-out --stock /path/originals/dwc3-msm.ko \
+  --provider-directory /path/originals --test-python /path/venv/bin/python3 \
+  --provider-cache /path/new-provider-cache --output /path/new-output
+~~~
+
+A comparação estática e a repetição não estabelecem equivalência funcional. / Static comparison and repeatability do not establish functional equivalence.

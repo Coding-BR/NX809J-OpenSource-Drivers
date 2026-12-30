@@ -1,0 +1,44 @@
+{
+  "allow_export_mismatch": true,
+  "allow_partial_cache": true,
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [
+    "regulator_bulk_disable"
+  ],
+  "kcfi_symbols": [
+    "wcd_usbss_audio_config",
+    "wcd_usbss_dpdm_switch_update",
+    "wcd_usbss_get_sbu_switch_orientation",
+    "wcd_usbss_linearizer_rdac_cal_code_select",
+    "wcd_usbss_reg_notifier",
+    "wcd_usbss_register_update",
+    "wcd_usbss_regmap_init",
+    "wcd_usbss_set_linearizer_sw_tap",
+    "wcd_usbss_set_switch_settings_enable",
+    "wcd_usbss_switch_update",
+    "wcd_usbss_unreg_notifier",
+    "wcd_usbss_update_default_trim"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "devm_regmap_qti_debugfs_register": "qti-regmap-debugfs"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "Partial WCD USBSS source diagnostic with an additional regulator cleanup import.",
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    }
+  ],
+  "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e",
+  "verify_dependencies": true
+}

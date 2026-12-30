@@ -357,6 +357,10 @@ def main():
         if not re.fullmatch(r"CONFIG_[A-Z0-9_]+(?:=[01])?", define):
             raise SystemExit("Invalid configuration define")
         flags += " -D" + define
+    for warning in config.get("nonfatal_warnings", []):
+        if warning not in {"macro-redefined", "shift-count-overflow"}:
+            raise SystemExit("Unsupported nonfatal warning")
+        flags += " -Wno-error=" + warning
     for directory in config.get("module_include_dirs", []):
         include = (module / directory).resolve()
         if not include.is_relative_to(module) or not include.is_dir():

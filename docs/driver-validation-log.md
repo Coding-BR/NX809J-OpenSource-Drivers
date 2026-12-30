@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [DWC3 MSM](dwc3-msm-source-probe.md) compilou duas vezes com SHA-256 idêntico e 210 CRCs de importação coincidentes. Runtime e [WCD USBSS](wcd-usbss-i2c-source-diagnostic.md) permanecem parciais. Sem instalação. / Repeat build matched; runtime and WCD USBSS remain partial. No installation.
+
 **31/12/2026 ·** [DWC3 MSM](dwc3-msm-source-probe.md). Objeto parcial com 129 nomes compartilhados, 57 corpos brutos e 90 KCFI coincidentes. Controle online experimental, sem módulo validado ou instalação. / Partial object, no validated module or installation.
 
 **31/12/2026 ·** [Pesquisa AW86938](haptic-86938-source-probe.md). Objeto exploratório com 5 funções brutas coincidentes. Módulo pendente, sem instalação. / Module remains pending, no installation.

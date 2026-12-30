@@ -1,0 +1,128 @@
+{
+  "additional_imports": [
+    "regulator_bulk_disable"
+  ],
+  "candidate_sha256": "a5e135753840a34b70a42e769bf02de24b3a890482eb6452879607828f27d5e6",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 42,
+  "generated_exports": {
+    "wcd_usbss_audio_config": "0xe4577f2a",
+    "wcd_usbss_dpdm_switch_update": "0xad8448e7",
+    "wcd_usbss_get_sbu_switch_orientation": "0x61dd645d",
+    "wcd_usbss_linearizer_rdac_cal_code_select": "0x8be22186",
+    "wcd_usbss_reg_notifier": "0x2992bfd4",
+    "wcd_usbss_register_update": "0xdeaa22aa",
+    "wcd_usbss_regmap_init": "0x8be07142",
+    "wcd_usbss_set_linearizer_sw_tap": "0x2be9582f",
+    "wcd_usbss_set_switch_settings_enable": "0x88e9b7b8",
+    "wcd_usbss_switch_update": "0x9aa26819",
+    "wcd_usbss_unreg_notifier": "0x2992bfd4",
+    "wcd_usbss_update_default_trim": "0x7851be11"
+  },
+  "kcfi": {
+    "wcd_usbss_audio_config": {
+      "candidate": "0xbe3940e8",
+      "match": true,
+      "stock": "0xbe3940e8"
+    },
+    "wcd_usbss_dpdm_switch_update": {
+      "candidate": "0x3463e8d3",
+      "match": true,
+      "stock": "0x3463e8d3"
+    },
+    "wcd_usbss_get_sbu_switch_orientation": {
+      "candidate": "0x96f5ee9a",
+      "match": true,
+      "stock": "0x96f5ee9a"
+    },
+    "wcd_usbss_linearizer_rdac_cal_code_select": {
+      "candidate": "0xec5b19e7",
+      "match": true,
+      "stock": "0xec5b19e7"
+    },
+    "wcd_usbss_reg_notifier": {
+      "candidate": "0x9c8b19af",
+      "match": true,
+      "stock": "0x9c8b19af"
+    },
+    "wcd_usbss_register_update": {
+      "candidate": "0x3b60e68a",
+      "match": true,
+      "stock": "0x3b60e68a"
+    },
+    "wcd_usbss_regmap_init": {
+      "candidate": "0x41133e5a",
+      "match": true,
+      "stock": "0x41133e5a"
+    },
+    "wcd_usbss_set_linearizer_sw_tap": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "wcd_usbss_set_switch_settings_enable": {
+      "candidate": "0x520512ad",
+      "match": true,
+      "stock": "0x520512ad"
+    },
+    "wcd_usbss_switch_update": {
+      "candidate": "0x16ed29b5",
+      "match": true,
+      "stock": "0x16ed29b5"
+    },
+    "wcd_usbss_unreg_notifier": {
+      "candidate": "0x9c8b19af",
+      "match": true,
+      "stock": "0x9c8b19af"
+    },
+    "wcd_usbss_update_default_trim": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    }
+  },
+  "kernel_source_imports": 68,
+  "matching_export_count": 12,
+  "matching_raw_functions": 32,
+  "module_provider_states": {
+    "qti-regmap-debugfs": "offline_source_match"
+  },
+  "normalized_runtime_match": false,
+  "provider_counts": {
+    "source_built_kernel": 68,
+    "source_built_module_export": 1
+  },
+  "scope": "Partial WCD USBSS source diagnostic with an additional regulator cleanup import.",
+  "source_provider_imports": {
+    "devm_regmap_qti_debugfs_register": {
+      "crc": "0xea7f7efb",
+      "owner": "qti-regmap-debugfs"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {
+    "wcd_usbss_audio_config": "0xe4577f2a",
+    "wcd_usbss_dpdm_switch_update": "0xad8448e7",
+    "wcd_usbss_get_sbu_switch_orientation": "0x61dd645d",
+    "wcd_usbss_linearizer_rdac_cal_code_select": "0x8be22186",
+    "wcd_usbss_reg_notifier": "0x2992bfd4",
+    "wcd_usbss_register_update": "0xdeaa22aa",
+    "wcd_usbss_regmap_init": "0x8be07142",
+    "wcd_usbss_set_linearizer_sw_tap": "0x2be9582f",
+    "wcd_usbss_set_switch_settings_enable": "0x88e9b7b8",
+    "wcd_usbss_switch_update": "0x9aa26819",
+    "wcd_usbss_unreg_notifier": "0x2992bfd4",
+    "wcd_usbss_update_default_trim": "0x7851be11"
+  },
+  "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e",
+  "unused_validated_provider_exports": []
+}

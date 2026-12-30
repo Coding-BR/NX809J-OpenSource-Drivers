@@ -1,0 +1,1784 @@
+{
+  "counts": {
+    "literal_kernel_source_leads": 28,
+    "matching_stock_provider_exports": 15,
+    "prior_kernel_source_leads": 167,
+    "stock_imports": 210,
+    "unresolved": 0
+  },
+  "imports": {
+    "__const_udelay": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/delay.c"
+      ],
+      "stock_crc": "0xb7d17430",
+      "stock_provider_matches": []
+    },
+    "__dev_fwnode": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/property.c"
+      ],
+      "stock_crc": "0xa67611e0",
+      "stock_provider_matches": []
+    },
+    "__devm_reset_control_get": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/reset/core.c"
+      ],
+      "stock_crc": "0x626736d3",
+      "stock_provider_matches": []
+    },
+    "__flush_workqueue": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0xc3325950",
+      "stock_provider_matches": []
+    },
+    "__fortify_panic": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/string_helpers.c"
+      ],
+      "stock_crc": "0x31b67631",
+      "stock_provider_matches": []
+    },
+    "__kmalloc_cache_noprof": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "mm/slub.c"
+      ],
+      "stock_crc": "0x6cc46e45",
+      "stock_provider_matches": []
+    },
+    "__list_add_valid_or_report": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/list_debug.c"
+      ],
+      "stock_crc": "0x6fabd45b",
+      "stock_provider_matches": []
+    },
+    "__list_del_entry_valid_or_report": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/list_debug.c"
+      ],
+      "stock_crc": "0x802f8919",
+      "stock_provider_matches": []
+    },
+    "__memcpy_toio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/kernel/io.c"
+      ],
+      "stock_crc": "0x45336082",
+      "stock_provider_matches": []
+    },
+    "__msecs_to_jiffies": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/time.c"
+      ],
+      "stock_crc": "0x7162a662",
+      "stock_provider_matches": []
+    },
+    "__mutex_init": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/locking/mutex.c"
+      ],
+      "stock_crc": "0x81d49dc6",
+      "stock_provider_matches": []
+    },
+    "__of_parse_phandle_with_args": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0xe99699d5",
+      "stock_provider_matches": []
+    },
+    "__platform_driver_register": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/platform.c"
+      ],
+      "stock_crc": "0x26d0cf2d",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_disable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0x18a6f2bd",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_idle": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xcc47d0a5",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_resume": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xcc47d0a5",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_set_status": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xb7a7c919",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_suspend": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xcc47d0a5",
+      "stock_provider_matches": []
+    },
+    "__pm_runtime_use_autosuspend": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xea344070",
+      "stock_provider_matches": []
+    },
+    "__stack_chk_fail": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/panic.c"
+      ],
+      "stock_crc": "0xd272d446",
+      "stock_provider_matches": []
+    },
+    "__warn_printk": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/panic.c"
+      ],
+      "stock_crc": "0x1127e91b",
+      "stock_provider_matches": []
+    },
+    "_dev_err": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0x6b10178d",
+      "stock_provider_matches": []
+    },
+    "_dev_info": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0x6b10178d",
+      "stock_provider_matches": []
+    },
+    "_printk": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/printk/printk.c"
+      ],
+      "stock_crc": "0x16b5b21d",
+      "stock_provider_matches": []
+    },
+    "_raw_spin_lock_irqsave": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/locking/spinlock.c"
+      ],
+      "stock_crc": "0xaa615763",
+      "stock_provider_matches": []
+    },
+    "_raw_spin_unlock_irqrestore": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/locking/spinlock.c"
+      ],
+      "stock_crc": "0x582af1c8",
+      "stock_provider_matches": []
+    },
+    "alloc_workqueue": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0xc531e61f",
+      "stock_provider_matches": []
+    },
+    "alt_cb_patch_nops": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/kernel/alternative.c"
+      ],
+      "stock_crc": "0xb8c8345a",
+      "stock_provider_matches": []
+    },
+    "arm64_use_ng_mappings": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/kernel/cpufeature.c"
+      ],
+      "stock_crc": "0x3239fbdb",
+      "stock_provider_matches": []
+    },
+    "cancel_delayed_work_sync": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0x22a4e35b",
+      "stock_provider_matches": []
+    },
+    "cancel_work_sync": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0x35480a5b",
+      "stock_provider_matches": []
+    },
+    "class_create": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/class.c"
+      ],
+      "stock_crc": "0x934914c3",
+      "stock_provider_matches": []
+    },
+    "clk_disable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x97ab43c4",
+      "stock_provider_matches": []
+    },
+    "clk_enable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x6b710bab",
+      "stock_provider_matches": []
+    },
+    "clk_prepare": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x6b710bab",
+      "stock_provider_matches": []
+    },
+    "clk_round_rate": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x10eac6d8",
+      "stock_provider_matches": []
+    },
+    "clk_set_rate": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x8a847c1d",
+      "stock_provider_matches": []
+    },
+    "clk_unprepare": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk.c"
+      ],
+      "stock_crc": "0x97ab43c4",
+      "stock_provider_matches": []
+    },
+    "cpu_latency_qos_add_request": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/power/qos.c"
+      ],
+      "stock_crc": "0xe97483ae",
+      "stock_provider_matches": []
+    },
+    "cpu_latency_qos_remove_request": {
+      "literal_kernel_exports": [
+        {
+          "path": "kernel/power/qos.c",
+          "sha256": "63d3d755c3d17dafa97967dd641d1b97dda15eb72b1cd0cc114d9e9f2bdf0465"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x99f0775b",
+      "stock_provider_matches": []
+    },
+    "cpu_latency_qos_update_request": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/power/qos.c"
+      ],
+      "stock_crc": "0xa123312b",
+      "stock_provider_matches": []
+    },
+    "debugfs_create_bool": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/debugfs/file.c"
+      ],
+      "stock_crc": "0x4dc74bab",
+      "stock_provider_matches": []
+    },
+    "debugfs_create_dir": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/debugfs/inode.c"
+      ],
+      "stock_crc": "0x85212c97",
+      "stock_provider_matches": []
+    },
+    "debugfs_create_file": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/debugfs/inode.c"
+      ],
+      "stock_crc": "0xd0616c24",
+      "stock_provider_matches": []
+    },
+    "debugfs_create_u8": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/debugfs/file.c"
+      ],
+      "stock_crc": "0xf141ae27",
+      "stock_provider_matches": []
+    },
+    "debugfs_remove": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/debugfs/inode.c"
+      ],
+      "stock_crc": "0x608c0df3",
+      "stock_provider_matches": []
+    },
+    "delayed_work_timer_fn": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0xb0f9b474",
+      "stock_provider_matches": []
+    },
+    "destroy_workqueue": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0xc3325950",
+      "stock_provider_matches": []
+    },
+    "dev_driver_string": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0xb24ae2ee",
+      "stock_provider_matches": []
+    },
+    "dev_pm_domain_attach_by_id": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/base/power/common.c",
+          "sha256": "752b7301d5873ffa70b951245f0a31782e968ba617cabef4fea39f125d3f0f7b"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x7df6f297",
+      "stock_provider_matches": []
+    },
+    "dev_pm_domain_detach": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/base/power/common.c",
+          "sha256": "752b7301d5873ffa70b951245f0a31782e968ba617cabef4fea39f125d3f0f7b"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x4f959a49",
+      "stock_provider_matches": []
+    },
+    "device_create": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0xecc3b985",
+      "stock_provider_matches": []
+    },
+    "device_create_file": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0x4aef3c59",
+      "stock_provider_matches": []
+    },
+    "device_destroy": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/core.c"
+      ],
+      "stock_crc": "0x1416903f",
+      "stock_provider_matches": []
+    },
+    "device_set_wakeup_capable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x07ce4252",
+      "stock_provider_matches": []
+    },
+    "device_wakeup_disable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x27603da2",
+      "stock_provider_matches": []
+    },
+    "device_wakeup_enable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x036fbc53",
+      "stock_provider_matches": []
+    },
+    "devm_clk_get": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/clk/clk-devres.c"
+      ],
+      "stock_crc": "0xf92eae1a",
+      "stock_provider_matches": []
+    },
+    "devm_gpio_request_one": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/gpio/gpiolib-legacy.c"
+      ],
+      "stock_crc": "0xffa395f1",
+      "stock_provider_matches": []
+    },
+    "devm_ioremap": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/devres.c"
+      ],
+      "stock_crc": "0x6d7dac4a",
+      "stock_provider_matches": []
+    },
+    "devm_kmalloc": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/devres.c"
+      ],
+      "stock_crc": "0xd1263f9d",
+      "stock_provider_matches": []
+    },
+    "devm_of_phy_get": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/phy/phy-core.c",
+          "sha256": "277215588ed3ace60c4d33c793ccc0dea20f9cfafe37b9a8b61ae8268302977f"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x4387a9d4",
+      "stock_provider_matches": []
+    },
+    "devm_regulator_get": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/regulator/devres.c"
+      ],
+      "stock_crc": "0x98863b61",
+      "stock_provider_matches": []
+    },
+    "devm_regulator_get_optional": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/regulator/devres.c"
+      ],
+      "stock_crc": "0x98863b61",
+      "stock_provider_matches": []
+    },
+    "devm_request_threaded_irq": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/devres.c"
+      ],
+      "stock_crc": "0x4683501f",
+      "stock_provider_matches": []
+    },
+    "devm_usb_get_phy_by_node": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/phy/phy.c",
+          "sha256": "294936fe180d34919add113929a2b1a279d77e72fced262cc88f1e9c32a8d637"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x0ce24054",
+      "stock_provider_matches": []
+    },
+    "disable_irq": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/manage.c"
+      ],
+      "stock_crc": "0x8e3336dd",
+      "stock_provider_matches": []
+    },
+    "disable_irq_nosync": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/manage.c"
+      ],
+      "stock_crc": "0x8e3336dd",
+      "stock_provider_matches": []
+    },
+    "dma_alloc_attrs": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0xcf96de2a",
+      "stock_provider_matches": []
+    },
+    "dma_free_attrs": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0x111d26af",
+      "stock_provider_matches": []
+    },
+    "dma_get_sgtable_attrs": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0xf9b67479",
+      "stock_provider_matches": []
+    },
+    "dma_map_page_attrs": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0x88e45c5f",
+      "stock_provider_matches": []
+    },
+    "dma_map_resource": {
+      "literal_kernel_exports": [
+        {
+          "path": "kernel/dma/mapping.c",
+          "sha256": "13d48f4099de8962234164f25b76478aa31eb034a1405e95dcd5827509b38193"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x84123a27",
+      "stock_provider_matches": []
+    },
+    "dma_set_coherent_mask": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0xb49a38f6",
+      "stock_provider_matches": []
+    },
+    "dma_set_mask": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0xb49a38f6",
+      "stock_provider_matches": []
+    },
+    "dma_unmap_page_attrs": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/dma/mapping.c"
+      ],
+      "stock_crc": "0x589e13d5",
+      "stock_provider_matches": []
+    },
+    "enable_irq": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/manage.c"
+      ],
+      "stock_crc": "0x8e3336dd",
+      "stock_provider_matches": []
+    },
+    "extcon_get_edev_by_phandle": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/extcon/extcon.c",
+          "sha256": "0773345df46573934ee110ec066f9db543dfad0b3bf48434f052b5a1429ec34a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x1e2b050c",
+      "stock_provider_matches": []
+    },
+    "extcon_get_edev_name": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/extcon/extcon.c",
+          "sha256": "0773345df46573934ee110ec066f9db543dfad0b3bf48434f052b5a1429ec34a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xd284055f",
+      "stock_provider_matches": []
+    },
+    "extcon_get_property": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/extcon/extcon.c",
+          "sha256": "0773345df46573934ee110ec066f9db543dfad0b3bf48434f052b5a1429ec34a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xd6e51270",
+      "stock_provider_matches": []
+    },
+    "extcon_get_state": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/extcon/extcon.c"
+      ],
+      "stock_crc": "0x9ff0d4e8",
+      "stock_provider_matches": []
+    },
+    "extcon_register_notifier": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/extcon/extcon.c",
+          "sha256": "0773345df46573934ee110ec066f9db543dfad0b3bf48434f052b5a1429ec34a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x789b803e",
+      "stock_provider_matches": []
+    },
+    "flush_work": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0x35480a5b",
+      "stock_provider_matches": []
+    },
+    "fwnode_typec_switch_get": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/typec/mux.c",
+          "sha256": "4d05be823e305c59a2fc43998fc57d5cb1832f30c15b39c3b7fde405d68c0945"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x0098f216",
+      "stock_provider_matches": []
+    },
+    "gpio_to_desc": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/gpio/gpiolib.c"
+      ],
+      "stock_crc": "0xa49e2188",
+      "stock_provider_matches": []
+    },
+    "gpiod_get_raw_value": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/gpio/gpiolib.c"
+      ],
+      "stock_crc": "0x8fdfd4d8",
+      "stock_provider_matches": []
+    },
+    "hrtimer_active": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/hrtimer.c"
+      ],
+      "stock_crc": "0x78b01014",
+      "stock_provider_matches": []
+    },
+    "icc_put": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/interconnect/core.c"
+      ],
+      "stock_crc": "0x09240565",
+      "stock_provider_matches": []
+    },
+    "icc_set_bw": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/interconnect/core.c"
+      ],
+      "stock_crc": "0x14a7a969",
+      "stock_provider_matches": []
+    },
+    "init_timer_key": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/timer.c"
+      ],
+      "stock_crc": "0x534026f3",
+      "stock_provider_matches": []
+    },
+    "ioremap_prot": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/mm/ioremap.c"
+      ],
+      "stock_crc": "0xc948ac44",
+      "stock_provider_matches": []
+    },
+    "iounmap": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "mm/ioremap.c"
+      ],
+      "stock_crc": "0xfbb66790",
+      "stock_provider_matches": []
+    },
+    "ipc_log_context_create": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x946a038b",
+      "stock_provider_matches": [
+        "qcom_ipc_logging"
+      ]
+    },
+    "ipc_log_context_destroy": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x059e503c",
+      "stock_provider_matches": [
+        "qcom_ipc_logging"
+      ]
+    },
+    "ipc_log_string": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x5feed93c",
+      "stock_provider_matches": [
+        "qcom_ipc_logging"
+      ]
+    },
+    "irq_modify_status": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/chip.c"
+      ],
+      "stock_crc": "0xd467c05d",
+      "stock_provider_matches": []
+    },
+    "irq_set_irq_type": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/chip.c"
+      ],
+      "stock_crc": "0x8ff6b033",
+      "stock_provider_matches": []
+    },
+    "irq_set_irq_wake": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/manage.c"
+      ],
+      "stock_crc": "0xfe9be5a6",
+      "stock_provider_matches": []
+    },
+    "irq_set_irqchip_state": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/manage.c"
+      ],
+      "stock_crc": "0xfc2e35c0",
+      "stock_provider_matches": []
+    },
+    "irq_to_desc": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/irq/irqdesc.c"
+      ],
+      "stock_crc": "0xa39da802",
+      "stock_provider_matches": []
+    },
+    "is_vmalloc_addr": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "mm/vmalloc.c"
+      ],
+      "stock_crc": "0xf159075d",
+      "stock_provider_matches": []
+    },
+    "jiffies": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/jiffies.c"
+      ],
+      "stock_crc": "0xf2a4b08a",
+      "stock_provider_matches": []
+    },
+    "kfree": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "mm/slub.c"
+      ],
+      "stock_crc": "0x31359e90",
+      "stock_provider_matches": []
+    },
+    "kmalloc_caches": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "mm/slab_common.c"
+      ],
+      "stock_crc": "0xd6ce5659",
+      "stock_provider_matches": []
+    },
+    "kobject_uevent": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/kobject_uevent.c"
+      ],
+      "stock_crc": "0x4c68a99a",
+      "stock_provider_matches": []
+    },
+    "kobject_uevent_env": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/kobject_uevent.c"
+      ],
+      "stock_crc": "0x37679765",
+      "stock_provider_matches": []
+    },
+    "kstrtobool": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/kstrtox.c"
+      ],
+      "stock_crc": "0xb9f815fe",
+      "stock_provider_matches": []
+    },
+    "kstrtoint": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/kstrtox.c"
+      ],
+      "stock_crc": "0x8a4521ee",
+      "stock_provider_matches": []
+    },
+    "ktime_get_mono_fast_ns": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/timekeeping.c"
+      ],
+      "stock_crc": "0xf018baf9",
+      "stock_provider_matches": []
+    },
+    "log_post_read_mmio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/trace_readwrite.c"
+      ],
+      "stock_crc": "0xec62c96b",
+      "stock_provider_matches": []
+    },
+    "log_post_write_mmio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/trace_readwrite.c"
+      ],
+      "stock_crc": "0x295b83ed",
+      "stock_provider_matches": []
+    },
+    "log_read_mmio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/trace_readwrite.c"
+      ],
+      "stock_crc": "0xf5e9ca2e",
+      "stock_provider_matches": []
+    },
+    "log_write_mmio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/trace_readwrite.c"
+      ],
+      "stock_crc": "0x295b83ed",
+      "stock_provider_matches": []
+    },
+    "match_string": {
+      "literal_kernel_exports": [
+        {
+          "path": "lib/string_helpers.c",
+          "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x7b3da183",
+      "stock_provider_matches": []
+    },
+    "mem_alloc_profiling_key": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/alloc_tag.c"
+      ],
+      "stock_crc": "0x8ee1928d",
+      "stock_provider_matches": []
+    },
+    "memcpy": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/memcpy.S"
+      ],
+      "stock_crc": "0x8a7493b2",
+      "stock_provider_matches": []
+    },
+    "memset": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/memset.S"
+      ],
+      "stock_crc": "0x110f4d3a",
+      "stock_provider_matches": []
+    },
+    "module_layout": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/module/version.c"
+      ],
+      "stock_crc": "0xe976b219",
+      "stock_provider_matches": []
+    },
+    "msleep": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/timer.c"
+      ],
+      "stock_crc": "0x67628f51",
+      "stock_provider_matches": []
+    },
+    "mutex_lock": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/locking/mutex.c"
+      ],
+      "stock_crc": "0x995658e3",
+      "stock_provider_matches": []
+    },
+    "mutex_unlock": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/locking/mutex.c"
+      ],
+      "stock_crc": "0x995658e3",
+      "stock_provider_matches": []
+    },
+    "of_count_phandle_with_args": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0x8144ad5b",
+      "stock_provider_matches": []
+    },
+    "of_device_is_available": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0x7a32b0be",
+      "stock_provider_matches": []
+    },
+    "of_device_is_compatible": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0xc993f0e5",
+      "stock_provider_matches": []
+    },
+    "of_find_compatible_node": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0x730d7351",
+      "stock_provider_matches": []
+    },
+    "of_find_device_by_node": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/platform.c"
+      ],
+      "stock_crc": "0x65e45ac5",
+      "stock_provider_matches": []
+    },
+    "of_find_property": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0x9a0c7532",
+      "stock_provider_matches": []
+    },
+    "of_get_named_gpio": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/gpio/gpiolib-of.c"
+      ],
+      "stock_crc": "0x08f8b82c",
+      "stock_provider_matches": []
+    },
+    "of_get_next_available_child": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0xf2308994",
+      "stock_provider_matches": []
+    },
+    "of_get_property": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/base.c"
+      ],
+      "stock_crc": "0x25eb83ce",
+      "stock_provider_matches": []
+    },
+    "of_icc_get": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/interconnect/core.c"
+      ],
+      "stock_crc": "0x74b94212",
+      "stock_provider_matches": []
+    },
+    "of_iomap": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/address.c"
+      ],
+      "stock_crc": "0xe2ff4068",
+      "stock_provider_matches": []
+    },
+    "of_irq_get": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/irq.c"
+      ],
+      "stock_crc": "0xe400bded",
+      "stock_provider_matches": []
+    },
+    "of_platform_depopulate": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/platform.c"
+      ],
+      "stock_crc": "0x40c78540",
+      "stock_provider_matches": []
+    },
+    "of_platform_populate": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/platform.c"
+      ],
+      "stock_crc": "0xf44b6715",
+      "stock_provider_matches": []
+    },
+    "of_property_match_string": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/property.c"
+      ],
+      "stock_crc": "0x8249f9a8",
+      "stock_provider_matches": []
+    },
+    "of_property_read_string": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/property.c"
+      ],
+      "stock_crc": "0xfc9f25c0",
+      "stock_provider_matches": []
+    },
+    "of_property_read_variable_u32_array": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/of/property.c"
+      ],
+      "stock_crc": "0x5de0294f",
+      "stock_provider_matches": []
+    },
+    "param_ops_uint": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/params.c"
+      ],
+      "stock_crc": "0xfc32a8b7",
+      "stock_provider_matches": []
+    },
+    "phy_exit": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/phy/phy-core.c"
+      ],
+      "stock_crc": "0xbe5086e9",
+      "stock_provider_matches": []
+    },
+    "phy_init": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/phy/phy-core.c"
+      ],
+      "stock_crc": "0xbe5086e9",
+      "stock_provider_matches": []
+    },
+    "phy_power_off": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/phy/phy-core.c"
+      ],
+      "stock_crc": "0xbe5086e9",
+      "stock_provider_matches": []
+    },
+    "phy_power_on": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/phy/phy-core.c"
+      ],
+      "stock_crc": "0xbe5086e9",
+      "stock_provider_matches": []
+    },
+    "phy_set_mode_ext": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/phy/phy-core.c"
+      ],
+      "stock_crc": "0x8a9a69dc",
+      "stock_provider_matches": []
+    },
+    "platform_device_put": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/platform.c"
+      ],
+      "stock_crc": "0x34abe26a",
+      "stock_provider_matches": []
+    },
+    "platform_driver_unregister": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/platform.c"
+      ],
+      "stock_crc": "0x8af50346",
+      "stock_provider_matches": []
+    },
+    "platform_get_irq_byname": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/platform.c"
+      ],
+      "stock_crc": "0x95367eeb",
+      "stock_provider_matches": []
+    },
+    "platform_get_resource_byname": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/platform.c"
+      ],
+      "stock_crc": "0xcc1c0f0f",
+      "stock_provider_matches": []
+    },
+    "pm_relax": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x27603da2",
+      "stock_provider_matches": []
+    },
+    "pm_runtime_allow": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0x5255a8ce",
+      "stock_provider_matches": []
+    },
+    "pm_runtime_barrier": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/base/power/runtime.c",
+          "sha256": "9816a269f7b45f81e086aea0282e1d9aa985a09f14462b0341fecd8198fe02ba"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x3ea837b4",
+      "stock_provider_matches": []
+    },
+    "pm_runtime_enable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0x5255a8ce",
+      "stock_provider_matches": []
+    },
+    "pm_runtime_forbid": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0x5255a8ce",
+      "stock_provider_matches": []
+    },
+    "pm_runtime_set_autosuspend_delay": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/runtime.c"
+      ],
+      "stock_crc": "0xeed67a01",
+      "stock_provider_matches": []
+    },
+    "pm_stay_awake": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x27603da2",
+      "stock_provider_matches": []
+    },
+    "pm_wakeup_dev_event": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/base/power/wakeup.c"
+      ],
+      "stock_crc": "0x528983ab",
+      "stock_provider_matches": []
+    },
+    "qcom_clk_set_flags": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xf03fc34d",
+      "stock_provider_matches": [
+        "clk-qcom"
+      ]
+    },
+    "queue_delayed_work_on": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0xbb4f284a",
+      "stock_provider_matches": []
+    },
+    "queue_work_on": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0x8f4cd990",
+      "stock_provider_matches": []
+    },
+    "register_kretprobe": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/kprobes.c"
+      ],
+      "stock_crc": "0x2a38fe47",
+      "stock_provider_matches": []
+    },
+    "regulator_disable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/regulator/core.c"
+      ],
+      "stock_crc": "0x3d3e5d40",
+      "stock_provider_matches": []
+    },
+    "regulator_enable": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/regulator/core.c"
+      ],
+      "stock_crc": "0x3d3e5d40",
+      "stock_provider_matches": []
+    },
+    "regulator_is_enabled": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/regulator/core.c"
+      ],
+      "stock_crc": "0x3d3e5d40",
+      "stock_provider_matches": []
+    },
+    "regulator_register_notifier": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/regulator/core.c",
+          "sha256": "ac7b4b2956a253bb31849b5db5f61239bd924df09ccd4be1f05e68dfff1c83c6"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xf676ff13",
+      "stock_provider_matches": []
+    },
+    "regulator_unregister_notifier": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/regulator/core.c",
+          "sha256": "ac7b4b2956a253bb31849b5db5f61239bd924df09ccd4be1f05e68dfff1c83c6"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xf676ff13",
+      "stock_provider_matches": []
+    },
+    "reset_control_assert": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/reset/core.c"
+      ],
+      "stock_crc": "0xe9d03f05",
+      "stock_provider_matches": []
+    },
+    "reset_control_deassert": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/reset/core.c"
+      ],
+      "stock_crc": "0xe9d03f05",
+      "stock_provider_matches": []
+    },
+    "sched_set_normal": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/sched/build_policy.c"
+      ],
+      "stock_crc": "0x22433bac",
+      "stock_provider_matches": []
+    },
+    "scnprintf": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/vsprintf.c"
+      ],
+      "stock_crc": "0xf4386284",
+      "stock_provider_matches": []
+    },
+    "seq_printf": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/seq_file.c"
+      ],
+      "stock_crc": "0x8b6a8169",
+      "stock_provider_matches": []
+    },
+    "seq_putc": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/seq_file.c"
+      ],
+      "stock_crc": "0x59f5f5ad",
+      "stock_provider_matches": []
+    },
+    "seq_read": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/seq_file.c"
+      ],
+      "stock_crc": "0x6a5ad82b",
+      "stock_provider_matches": []
+    },
+    "sg_free_table": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/scatterlist.c"
+      ],
+      "stock_crc": "0xb1ccae18",
+      "stock_provider_matches": []
+    },
+    "sg_next": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/scatterlist.c"
+      ],
+      "stock_crc": "0xc57ccfca",
+      "stock_provider_matches": []
+    },
+    "single_open": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "fs/seq_file.c"
+      ],
+      "stock_crc": "0xd34d4b7a",
+      "stock_provider_matches": []
+    },
+    "sized_strscpy": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/string.c"
+      ],
+      "stock_crc": "0x8f8e273c",
+      "stock_provider_matches": []
+    },
+    "snprintf": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/vsprintf.c"
+      ],
+      "stock_crc": "0xf4386284",
+      "stock_provider_matches": []
+    },
+    "strcmp": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/strcmp.S"
+      ],
+      "stock_crc": "0xf5df0401",
+      "stock_provider_matches": []
+    },
+    "strlen": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/strlen.S"
+      ],
+      "stock_crc": "0x90d19584",
+      "stock_provider_matches": []
+    },
+    "strnlen": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "arch/arm64/lib/strnlen.S"
+      ],
+      "stock_crc": "0xb5bedffb",
+      "stock_provider_matches": []
+    },
+    "strnstr": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/string.c"
+      ],
+      "stock_crc": "0x7e514d40",
+      "stock_provider_matches": []
+    },
+    "sysfs_streq": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "lib/string_helpers.c"
+      ],
+      "stock_crc": "0x630f4ceb",
+      "stock_provider_matches": []
+    },
+    "system_wq": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/workqueue.c"
+      ],
+      "stock_crc": "0x571c73d5",
+      "stock_provider_matches": []
+    },
+    "typec_switch_put": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/typec/mux.c",
+          "sha256": "4d05be823e305c59a2fc43998fc57d5cb1832f30c15b39c3b7fde405d68c0945"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xfbaa2bed",
+      "stock_provider_matches": []
+    },
+    "typec_switch_set": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/typec/mux.c",
+          "sha256": "4d05be823e305c59a2fc43998fc57d5cb1832f30c15b39c3b7fde405d68c0945"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x87e945ab",
+      "stock_provider_matches": []
+    },
+    "unregister_kretprobe": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/kprobes.c"
+      ],
+      "stock_crc": "0x3d5e2716",
+      "stock_provider_matches": []
+    },
+    "usb_decode_ctrl": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/common/debug.c",
+          "sha256": "1c7cb351b997d86c6b19115634c12587a98eac5edaeed87eeaa2c43bff25d8ce"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x63df2db6",
+      "stock_provider_matches": []
+    },
+    "usb_gadget_wakeup": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "drivers/usb/gadget/udc/core.c"
+      ],
+      "stock_crc": "0xb6c75a4c",
+      "stock_provider_matches": []
+    },
+    "usb_get_redriver_by_phandle": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x838e676f",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_get_repeater_by_phandle": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xa12b90e6",
+      "stock_provider_matches": [
+        "repeater"
+      ]
+    },
+    "usb_hcd_is_primary_hcd": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/core/hcd.c",
+          "sha256": "09827bd9f590e200213cde4025b10181e7c59545afb6894256b3a80a282c631b"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xb482fdfa",
+      "stock_provider_matches": []
+    },
+    "usb_phy_set_charger_current": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/phy/phy.c",
+          "sha256": "294936fe180d34919add113929a2b1a279d77e72fced262cc88f1e9c32a8d637"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xa19989bf",
+      "stock_provider_matches": []
+    },
+    "usb_put_redriver": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xd66fc26c",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_gadget_pullup_enter": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xfbf3ebdc",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_gadget_pullup_exit": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xfbf3ebdc",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_host_powercycle": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x010c7b2c",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_notify_connect": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xb4c7b3b2",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_notify_disconnect": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x010c7b2c",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_redriver_release_lanes": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x71d14e02",
+      "stock_provider_matches": [
+        "redriver"
+      ]
+    },
+    "usb_register_notify": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/core/notify.c",
+          "sha256": "0872b606c34d9144a2e54a655eab0b393f22c88cebd240a32080faf32492fb3a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x8c705ff7",
+      "stock_provider_matches": []
+    },
+    "usb_role_switch_find_by_fwnode": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/roles/class.c",
+          "sha256": "c5a669b77283fcbd32ec5c5a5801ec0d6a6d83969a2ddf901bab948a3c486443"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xb239ee9a",
+      "stock_provider_matches": []
+    },
+    "usb_role_switch_get_drvdata": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/roles/class.c",
+          "sha256": "c5a669b77283fcbd32ec5c5a5801ec0d6a6d83969a2ddf901bab948a3c486443"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xf77bd8c4",
+      "stock_provider_matches": []
+    },
+    "usb_role_switch_register": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/roles/class.c",
+          "sha256": "c5a669b77283fcbd32ec5c5a5801ec0d6a6d83969a2ddf901bab948a3c486443"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x3fcf0290",
+      "stock_provider_matches": []
+    },
+    "usb_role_switch_set_role": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/roles/class.c",
+          "sha256": "c5a669b77283fcbd32ec5c5a5801ec0d6a6d83969a2ddf901bab948a3c486443"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x9842075d",
+      "stock_provider_matches": []
+    },
+    "usb_role_switch_unregister": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/roles/class.c",
+          "sha256": "c5a669b77283fcbd32ec5c5a5801ec0d6a6d83969a2ddf901bab948a3c486443"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x4d29245d",
+      "stock_provider_matches": []
+    },
+    "usb_speed_string": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/common/common.c",
+          "sha256": "3b7bb4b07cf93f1f7f00a604279363f2da5515fc390a6c5c90f98687fa59275f"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x66bc1f0e",
+      "stock_provider_matches": []
+    },
+    "usb_unregister_notify": {
+      "literal_kernel_exports": [
+        {
+          "path": "drivers/usb/core/notify.c",
+          "sha256": "0872b606c34d9144a2e54a655eab0b393f22c88cebd240a32080faf32492fb3a"
+        }
+      ],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x8c705ff7",
+      "stock_provider_matches": []
+    },
+    "usleep_range_state": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [
+        "kernel/time/timer.c"
+      ],
+      "stock_crc": "0xfdbae8c6",
+      "stock_provider_matches": []
+    },
+    "wcd_usbss_dpdm_switch_update": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0xad8448e7",
+      "stock_provider_matches": [
+        "wcd_usbss_i2c"
+      ]
+    },
+    "wcd_usbss_switch_update": {
+      "literal_kernel_exports": [],
+      "prior_kernel_source_paths": [],
+      "stock_crc": "0x9aa26819",
+      "stock_provider_matches": [
+        "wcd_usbss_i2c"
+      ]
+    }
+  },
+  "scope": "Source leads and stock export CRCs only. No new source-generated CRCs or module build.",
+  "stock_providers": {
+    "clk-qcom": "f22b752f45bc0191f39980d086eb4cc221b773adca04473206293f6d6df48bea",
+    "qcom_ipc_logging": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add",
+    "redriver": "d3d593072c8efc37569e63daaced8d1b3253bc90bc4cdbd7de03cd17fcae4cc2",
+    "repeater": "db75e2e90da0b464fb7c1cf0147af104cf1926441b44bae4e39d8c3b920b95d0",
+    "wcd_usbss_i2c": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e"
+  },
+  "stock_sha256": "2ea4978cf1cd0d9bf5239c33d5314a60fd228026c33fbde2103271e3229b1913"
+}

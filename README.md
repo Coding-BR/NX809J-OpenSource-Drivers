@@ -24,7 +24,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**DWC3 MSM · objeto parcial / partial object.** [129 nomes de funções e 90 KCFI compartilhados; 57 corpos brutos com chamadas coincidentes](docs/dwc3-msm-source-probe.md). CRCs e teste físico pendentes. / CRCs and hardware testing remain pending.
+**DWC3 MSM · módulo parcial offline / partial offline module.** [210 CRCs de importação e 10 de exportação coincidem](docs/dwc3-msm-source-probe.md). Runtime divergente, provedor WCD USBSS parcial, sem instalação. / Runtime differs, WCD USBSS provider remains partial, no installation.
 
 **Haptic AW86938 · pesquisa / research.** [Objeto exploratório e diferenças](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
 
@@ -1977,3 +1977,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 
 **pm8941-pwrkey · ativo no aparelho / live on device.** [Boot, identidade, vínculos e evento breve da tecla conferidos](docs/pm8941-pwrkey-device-trial.md). Pressão longa e suspensão permanecem sem teste. / Long press and suspend remain untested.
+
+**Diagnóstico offline WCD USBSS I²C** · [Variante parcial usada como provedora do DWC3](docs/wcd-usbss-i2c-source-diagnostic.md). O histórico de ensaio no aparelho permanece separado. / Partial offline provider; device trial history remains separate.
