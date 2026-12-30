@@ -1,0 +1,163 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "6f984462aafd6bcf7c107e879c78e5c269a06b44e5cf4544fedc28eb5f818898",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 104,
+  "generated_exports": {
+    "debug_pintctrl_msm_disable": "0xd272d446",
+    "debug_pintctrl_msm_enable": "0xd272d446",
+    "msm_gpio_get_pin_address": "0x8311c962",
+    "msm_gpio_mpm_wake_set": "0xd7c04c7b",
+    "msm_pinctrl_dev_pm_ops": "0xc1366869",
+    "msm_pinctrl_probe": "0xde6cd623",
+    "msm_pinctrl_remove": "0xf6106ed5",
+    "msm_qup_read": "0x0ce9f098",
+    "msm_qup_write": "0xe7059f23",
+    "msm_spare_read": "0x5828058a",
+    "msm_spare_write": "0x48f14932",
+    "noirq_msm_pinctrl_dev_pm_ops": "0xc1366869",
+    "vendor_free_gpio_buffer": "0x7851be11",
+    "vendor_print_gpio_buffer": "0xf1b2ebef",
+    "zte_pm_vendor_before_powercollapse": "0xd272d446"
+  },
+  "kcfi": {
+    "debug_pintctrl_msm_disable": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "debug_pintctrl_msm_enable": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    },
+    "msm_gpio_get_pin_address": {
+      "candidate": "0x22444536",
+      "match": true,
+      "stock": "0x22444536"
+    },
+    "msm_gpio_mpm_wake_set": {
+      "candidate": "0xefa4f50c",
+      "match": true,
+      "stock": "0xefa4f50c"
+    },
+    "msm_pinctrl_probe": {
+      "candidate": "0x062a6ba1",
+      "match": true,
+      "stock": "0x062a6ba1"
+    },
+    "msm_pinctrl_remove": {
+      "candidate": "0x24a11bb9",
+      "match": true,
+      "stock": "0x24a11bb9"
+    },
+    "msm_qup_read": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "msm_qup_write": {
+      "candidate": "0xeeccc2f4",
+      "match": true,
+      "stock": "0xeeccc2f4"
+    },
+    "msm_spare_read": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "msm_spare_write": {
+      "candidate": "0xb7e1224e",
+      "match": true,
+      "stock": "0xb7e1224e"
+    },
+    "vendor_free_gpio_buffer": {
+      "candidate": "0x6fbb3035",
+      "match": true,
+      "stock": "0x6fbb3035"
+    },
+    "vendor_print_gpio_buffer": {
+      "candidate": "0xc487372f",
+      "match": true,
+      "stock": "0xc487372f"
+    },
+    "zte_pm_vendor_before_powercollapse": {
+      "candidate": "0xe5c47d60",
+      "match": true,
+      "stock": "0xe5c47d60"
+    }
+  },
+  "kernel_source_imports": 111,
+  "matching_export_count": 15,
+  "matching_raw_functions": 104,
+  "module_provider_states": {
+    "qcom-scm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 111,
+    "source_built_module_export": 2
+  },
+  "scope": "Pinned boot source and source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_scm_io_readl": {
+      "crc": "0xe75bf3fe",
+      "owner": "qcom-scm"
+    },
+    "qcom_scm_io_writel": {
+      "crc": "0x985baf44",
+      "owner": "qcom-scm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "debug_pintctrl_msm_disable": "0xd272d446",
+    "debug_pintctrl_msm_enable": "0xd272d446",
+    "msm_gpio_get_pin_address": "0x8311c962",
+    "msm_gpio_mpm_wake_set": "0xd7c04c7b",
+    "msm_pinctrl_dev_pm_ops": "0xc1366869",
+    "msm_pinctrl_probe": "0xde6cd623",
+    "msm_pinctrl_remove": "0xf6106ed5",
+    "msm_qup_read": "0x0ce9f098",
+    "msm_qup_write": "0xe7059f23",
+    "msm_spare_read": "0x5828058a",
+    "msm_spare_write": "0x48f14932",
+    "noirq_msm_pinctrl_dev_pm_ops": "0xc1366869",
+    "vendor_free_gpio_buffer": "0x7851be11",
+    "vendor_print_gpio_buffer": "0xf1b2ebef",
+    "zte_pm_vendor_before_powercollapse": "0xd272d446"
+  },
+  "stock_sha256": "779e3090534ae9f0a0b58116f8cdac16c17912daa01bbedfb5681ca4d0d290a5",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "msm_pinctrl_dev_pm_ops": {
+      "relocations": 6,
+      "sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+      "size": 192,
+      "targets": [
+        "msm_pinctrl_resume+0",
+        "msm_pinctrl_suspend+0"
+      ]
+    },
+    "noirq_msm_pinctrl_dev_pm_ops": {
+      "relocations": 1,
+      "sha256": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+      "size": 192,
+      "targets": [
+        "noirq_msm_pinctrl_suspend+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

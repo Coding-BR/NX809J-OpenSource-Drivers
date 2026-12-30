@@ -687,3 +687,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **Módulos independentes · 247/416 offline.** [Quatro comparações adicionais](independent-strict-2026-12-30.md) passaram com CRCs de fonte. Sem instalação ou teste físico. / No installation or hardware test.
 
 **Módulos independentes · 249/416 offline.** [cnss_nl e qbt_handler](independent-strict-2026-12-30.md) passaram com 7/7 e 28/28 funções e CRCs gerados de fonte. Sem instalação ou teste físico. / No installation or physical test.
+
+**Rodada offline · 261/416.** [Comparações de áudio e rede](offline-source-wave-2026-12-31.md) incluem QRNG, WSA, QMP, CNSS, HDMI, áudio ION e IPCLite. [Tentativas parciais](../validation/strict-attempts-20261231/index.json) preservam as divergências. Nenhum módulo foi instalado ou testado fisicamente nesta rodada. / No device installation or physical test.

@@ -1,0 +1,180 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "89ed8dc5a8dbe6577de821bcb6bf2dd4d0a23fa65a69098755dbade9c6b09d53",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 56,
+  "generated_exports": {
+    "wsa883x_codec_get_dev_num": "0x990fcc15",
+    "wsa883x_codec_info_create_codec_entry": "0x165e8155",
+    "wsa883x_set_channel_map": "0x2cbf240a"
+  },
+  "kcfi": {
+    "wsa883x_codec_get_dev_num": {
+      "candidate": "0xd4c07a76",
+      "match": true,
+      "stock": "0xd4c07a76"
+    },
+    "wsa883x_codec_info_create_codec_entry": {
+      "candidate": "0xc039743a",
+      "match": true,
+      "stock": "0xc039743a"
+    },
+    "wsa883x_set_channel_map": {
+      "candidate": "0x131059ad",
+      "match": true,
+      "stock": "0x131059ad"
+    }
+  },
+  "kernel_source_imports": 64,
+  "matching_export_count": 3,
+  "matching_raw_functions": 56,
+  "module_provider_states": {
+    "qti-regmap-debugfs": "offline_source_match",
+    "swr_dlkm": "offline_source_match",
+    "wcd_core_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 64,
+    "source_built_module_export": 27
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "__devm_regmap_init_swr": {
+      "crc": "0x9ec978cd",
+      "owner": "swr_dlkm"
+    },
+    "devm_regmap_qti_debugfs_register": {
+      "crc": "0xea7f7efb",
+      "owner": "qti-regmap-debugfs"
+    },
+    "msm_cdc_enable_static_supplies": {
+      "crc": "0x8e49900b",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_get_power_supplies": {
+      "crc": "0x4e2a5832",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_init_supplies": {
+      "crc": "0x14f1106e",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_pinctrl_get_state": {
+      "crc": "0x0a327c35",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_pinctrl_select_active_state": {
+      "crc": "0x0a327c35",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_pinctrl_select_sleep_state": {
+      "crc": "0x0a327c35",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_release_supplies": {
+      "crc": "0x8e49900b",
+      "owner": "wcd_core_dlkm"
+    },
+    "msm_cdc_set_supplies_lpm_mode": {
+      "crc": "0x758e125d",
+      "owner": "wcd_core_dlkm"
+    },
+    "swr_connect_port": {
+      "crc": "0xefd0755d",
+      "owner": "swr_dlkm"
+    },
+    "swr_disconnect_port": {
+      "crc": "0x30c2adf8",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_register": {
+      "crc": "0x6efcbdd4",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_unregister": {
+      "crc": "0xe5343bee",
+      "owner": "swr_dlkm"
+    },
+    "swr_get_logical_dev_num": {
+      "crc": "0xe2af5b7b",
+      "owner": "swr_dlkm"
+    },
+    "swr_read": {
+      "crc": "0x5e6b9976",
+      "owner": "swr_dlkm"
+    },
+    "swr_remove_device": {
+      "crc": "0x3c5cd0d0",
+      "owner": "swr_dlkm"
+    },
+    "swr_remove_from_group": {
+      "crc": "0x6d60e951",
+      "owner": "swr_dlkm"
+    },
+    "swr_set_device_group": {
+      "crc": "0x79015778",
+      "owner": "swr_dlkm"
+    },
+    "swr_slvdev_datapath_control": {
+      "crc": "0x610d4ef8",
+      "owner": "swr_dlkm"
+    },
+    "swr_write": {
+      "crc": "0x831671a4",
+      "owner": "swr_dlkm"
+    },
+    "wcd_disable_irq": {
+      "crc": "0x226f44bf",
+      "owner": "wcd_core_dlkm"
+    },
+    "wcd_enable_irq": {
+      "crc": "0x226f44bf",
+      "owner": "wcd_core_dlkm"
+    },
+    "wcd_free_irq": {
+      "crc": "0xbce694a3",
+      "owner": "wcd_core_dlkm"
+    },
+    "wcd_irq_exit": {
+      "crc": "0xd1ddb0fa",
+      "owner": "wcd_core_dlkm"
+    },
+    "wcd_irq_init": {
+      "crc": "0x4f79ba54",
+      "owner": "wcd_core_dlkm"
+    },
+    "wcd_request_irq": {
+      "crc": "0x69f89781",
+      "owner": "wcd_core_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    },
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    },
+    {
+      "module": "wcd_core_dlkm",
+      "reference": "nx809j-wcd-core-dlkm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "wsa883x_codec_get_dev_num": "0x990fcc15",
+    "wsa883x_codec_info_create_codec_entry": "0x165e8155",
+    "wsa883x_set_channel_map": "0x2cbf240a"
+  },
+  "stock_sha256": "2a47ab2f24cd1c58d7e43b86f76e8ddba3281c51da2c586da44975319437f8ca",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

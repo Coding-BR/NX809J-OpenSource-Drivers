@@ -1,0 +1,160 @@
+{
+  "stock_sha256": "779e3090534ae9f0a0b58116f8cdac16c17912daa01bbedfb5681ca4d0d290a5",
+  "candidate_sha256": "6f984462aafd6bcf7c107e879c78e5c269a06b44e5cf4544fedc28eb5f818898",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 21,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 7,
+    "zero_padding_bytes": [
+      11,
+      11
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "gpio_status_debug_init._alloc_tag",
+        "stock": 1422,
+        "candidate": 1407
+      },
+      {
+        "symbol": "msm_gpio_init_valid_mask._alloc_tag",
+        "stock": 1582,
+        "candidate": 1567
+      },
+      {
+        "symbol": "msm_pinctrl_probe._alloc_tag",
+        "stock": 2936,
+        "candidate": 2917
+      },
+      {
+        "symbol": "pinctrl_hibernation_notifier._alloc_tag",
+        "stock": 2492,
+        "candidate": 2477
+      },
+      {
+        "symbol": "pinctrl_hibernation_notifier._alloc_tag.94",
+        "stock": 2497,
+        "candidate": 2482
+      },
+      {
+        "symbol": "zte_pm_vendor_before_powercollapse._alloc_tag",
+        "stock": 1378,
+        "candidate": 1363
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": true,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 736,
+      "candidate_count": 736,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 24,
+      "candidate_count": 24,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 107,
+      "candidate_count": 107,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 104,
+      "candidate_count": 104,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 30,
+      "candidate_count": 30,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

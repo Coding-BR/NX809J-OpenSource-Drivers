@@ -1,0 +1,139 @@
+[
+  {
+    "build_target": "arch/arm64/lib/memcpy.o",
+    "kernel_path": "arch/arm64/lib/memcpy.S",
+    "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+    "symbols": {
+      "memcpy": "0x8a7493b2"
+    }
+  },
+  {
+    "build_target": "arch/arm64/lib/strnlen.o",
+    "kernel_path": "arch/arm64/lib/strnlen.S",
+    "sha256": "ca947eb6c61d229a069f71ceaa84f0e3da61184acdfd1e83aaad7f5868a360d7",
+    "symbols": {
+      "strnlen": "0xb5bedffb"
+    }
+  },
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kfree": "0x963fe25e",
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d"
+    }
+  },
+  {
+    "build_target": "drivers/gpio/gpiolib-legacy.o",
+    "kernel_path": "drivers/gpio/gpiolib-legacy.c",
+    "sha256": "591296abdea7065d8846511fd50c8ea77931f72a0954bb299994db6b84a0ef89",
+    "symbols": {
+      "gpio_request": "0x69656318"
+    }
+  },
+  {
+    "build_target": "drivers/gpio/gpiolib-of.o",
+    "kernel_path": "drivers/gpio/gpiolib-of.c",
+    "sha256": "bd65c392fca1590ffd3e717ea25408ea88cf27b2af46aadf2f7688d7c6d54cb2",
+    "symbols": {
+      "of_get_named_gpio": "0x08f8b82c"
+    }
+  },
+  {
+    "build_target": "drivers/gpio/gpiolib.o",
+    "kernel_path": "drivers/gpio/gpiolib.c",
+    "sha256": "6377a8ace586f2d6da305cbc6947d16c3bec298e62686348db02fbeec2a18727",
+    "symbols": {
+      "gpio_to_desc": "0xa49e2188",
+      "gpiod_direction_input": "0xee449b83",
+      "gpiod_get_raw_value": "0x8fdfd4d8"
+    }
+  },
+  {
+    "build_target": "drivers/pinctrl/core.o",
+    "kernel_path": "drivers/pinctrl/core.c",
+    "sha256": "4504a66eb6be9e789d1c98663808158f4c64f591bcadf49d165b2ad67ffa11da",
+    "symbols": {
+      "devm_pinctrl_get": "0xb0d7647e",
+      "devm_pinctrl_put": "0x4a2e74aa",
+      "pinctrl_lookup_state": "0x4a59b739",
+      "pinctrl_select_state": "0x5be6d775"
+    }
+  },
+  {
+    "build_target": "fs/sysfs/group.o",
+    "kernel_path": "fs/sysfs/group.c",
+    "sha256": "ecbd38d79ea3513b7138d42a0ca7104f41ca28bac95c139529c131440925e64b",
+    "symbols": {
+      "sysfs_create_group": "0x3ee3b24e",
+      "sysfs_remove_group": "0xe6c16e7a"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "kernel/time/timer.o",
+    "kernel_path": "kernel/time/timer.c",
+    "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+    "symbols": {
+      "msleep": "0x67628f51"
+    }
+  },
+  {
+    "build_target": "lib/kobject.o",
+    "kernel_path": "lib/kobject.c",
+    "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+    "symbols": {
+      "kobject_create_and_add": "0x3e531720",
+      "kobject_put": "0x1291a453"
+    }
+  },
+  {
+    "build_target": "lib/string_helpers.o",
+    "kernel_path": "lib/string_helpers.c",
+    "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+    "symbols": {
+      "__fortify_panic": "0x31b67631"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "snprintf": "0xf4386284",
+      "sscanf": "0xf5197fd4"
+    }
+  }
+]

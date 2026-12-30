@@ -1,0 +1,73 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "a699ceb403ad800ad506947e36b12f37dbe27fb27080baa9a20575a41009b364",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 12,
+  "generated_exports": {
+    "smem_mailbox_read": "0x26f0d8bf",
+    "smem_mailbox_start": "0xb753b350",
+    "smem_mailbox_stop": "0x3560edfe",
+    "smem_mailbox_write": "0xe1d2f01a"
+  },
+  "kcfi": {
+    "smem_mailbox_read": {
+      "candidate": "0x6766c011",
+      "match": true,
+      "stock": "0x6766c011"
+    },
+    "smem_mailbox_start": {
+      "candidate": "0x8c4239a7",
+      "match": true,
+      "stock": "0x8c4239a7"
+    },
+    "smem_mailbox_stop": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "smem_mailbox_write": {
+      "candidate": "0x5e3943d9",
+      "match": true,
+      "stock": "0x5e3943d9"
+    }
+  },
+  "kernel_source_imports": 20,
+  "matching_export_count": 4,
+  "matching_raw_functions": 12,
+  "module_provider_states": {
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 20,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "smem_mailbox_read": "0x26f0d8bf",
+    "smem_mailbox_start": "0xb753b350",
+    "smem_mailbox_stop": "0x3560edfe",
+    "smem_mailbox_write": "0xe1d2f01a"
+  },
+  "stock_sha256": "10432416909739eb5cfa9ab782c17e2e08a732321142ed9de8f394974af3c20a",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

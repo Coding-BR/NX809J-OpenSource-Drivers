@@ -1,0 +1,86 @@
+[
+  {
+    "build_target": "arch/arm64/kernel/cpufeature.o",
+    "kernel_path": "arch/arm64/kernel/cpufeature.c",
+    "sha256": "8596cafff91fd70b51512655539854c2f47264129a04979498b0e15e2c08527d",
+    "symbols": {
+      "arm64_use_ng_mappings": "0x3239fbdb"
+    }
+  },
+  {
+    "build_target": "arch/arm64/mm/ioremap.o",
+    "kernel_path": "arch/arm64/mm/ioremap.c",
+    "sha256": "b16662203c8756436f717c8b68868e1a2018586865e7b553d89ca7f7d70efc44",
+    "symbols": {
+      "ioremap_prot": "0xc948ac44"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_probe": "0x69024949",
+      "platform_device_register": "0xf64980e1",
+      "platform_device_unregister": "0x34abe26a",
+      "platform_driver_unregister": "0x8af50346"
+    }
+  },
+  {
+    "build_target": "drivers/of/address.o",
+    "kernel_path": "drivers/of/address.c",
+    "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+    "symbols": {
+      "of_iomap": "0xe2ff4068"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_compatible_node": "0x730d7351"
+    }
+  },
+  {
+    "build_target": "fs/sysfs/group.o",
+    "kernel_path": "fs/sysfs/group.c",
+    "sha256": "ecbd38d79ea3513b7138d42a0ca7104f41ca28bac95c139529c131440925e64b",
+    "symbols": {
+      "sysfs_create_group": "0x3ee3b24e"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "snprintf": "0xf4386284",
+      "sscanf": "0xf5197fd4"
+    }
+  }
+]

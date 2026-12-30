@@ -120,6 +120,10 @@ def main():
                   "required_clang_build": "12833971", "provider_symbols": owners,
                   "source_providers": [{"module": dep, "reference": references[dep]} for dep in sorted(deps)],
                   "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only."}
+        if spec.get("module_prefix_maps"):
+            config["module_prefix_maps"] = spec["module_prefix_maps"]
+        if spec.get("anonymous_rodata_map"):
+            config["anonymous_rodata_map"] = spec["anonymous_rodata_map"]
         if spec.get("symbol_map"):
             config["symbol_map"] = spec["symbol_map"]
         if spec.get("module_forced_includes"):

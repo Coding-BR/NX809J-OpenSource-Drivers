@@ -1,0 +1,59 @@
+{
+  "config_defines": [
+    "CONFIG_CNSS_PLAT_IPC_QMI_SVC=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [
+    "cnss_plat_ipc_qmi_file_download_ind_msg_v01_ei",
+    "cnss_plat_ipc_qmi_file_download_req_msg_v01_ei",
+    "cnss_plat_ipc_qmi_file_download_resp_msg_v01_ei",
+    "cnss_plat_ipc_qmi_file_upload_ind_msg_v01_ei",
+    "cnss_plat_ipc_qmi_file_upload_req_msg_v01_ei",
+    "cnss_plat_ipc_qmi_file_upload_resp_msg_v01_ei",
+    "cnss_plat_ipc_qmi_init_setup_req_msg_v01_ei",
+    "cnss_plat_ipc_qmi_init_setup_resp_msg_v01_ei",
+    "cnss_plat_ipc_qmi_reg_client_req_msg_v01_ei",
+    "cnss_plat_ipc_qmi_reg_client_resp_msg_v01_ei"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "cnss_plat_ipc_qmi_daemon_config",
+    "cnss_plat_ipc_qmi_file_download",
+    "cnss_plat_ipc_qmi_file_upload",
+    "cnss_plat_ipc_register",
+    "cnss_plat_ipc_unregister"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/wlan/platform/cnss_utils",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qmi_add_server": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_response_type_v01_ei": "qmi_helpers",
+    "qmi_send_indication": "qmi_helpers",
+    "qmi_send_response": "qmi_helpers"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "e6e3eee29db821f03642af5f4f5914c3efa00f70816d280b786421a1540c1f67",
+  "verify_dependencies": true
+}

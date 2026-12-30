@@ -1,0 +1,659 @@
+{
+  "stock_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96",
+  "candidate_sha256": "2a216ff708f9800e88f2139c6c9a4045727ee3ef97d9accda7dc762f3a3e52f3",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 3,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 1,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "zte_add_del_listener._alloc_tag",
+        "stock": 422,
+        "candidate": 162
+      },
+      {
+        "symbol": "zte_parse._alloc_tag",
+        "stock": 475,
+        "candidate": 133
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    ".init.text": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": false,
+    ".bss": true,
+    ".init.eh_frame": false,
+    ".altinstructions": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 86,
+      "candidate_count": 96,
+      "stock_only": [
+        [
+          "zte_add_del_listener+100",
+          283,
+          "__kmalloc_cache_node_noprof+0"
+        ],
+        [
+          "zte_add_del_listener+12c",
+          283,
+          "down_write+0"
+        ],
+        [
+          "zte_add_del_listener+198",
+          286,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_add_del_listener+1a0",
+          275,
+          "zte_add_del_listener._alloc_tag+0"
+        ],
+        [
+          "zte_add_del_listener+1a4",
+          277,
+          "zte_add_del_listener._alloc_tag+0"
+        ],
+        [
+          "zte_add_del_listener+1b8",
+          283,
+          "__kmalloc_cache_node_noprof+0"
+        ],
+        [
+          "zte_add_del_listener+1e4",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "zte_add_del_listener+1f4",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_add_del_listener+1fc",
+          283,
+          "up_write+0"
+        ],
+        [
+          "zte_add_del_listener+230",
+          283,
+          "down_write+0"
+        ],
+        [
+          "zte_add_del_listener+28",
+          285,
+          "__cpu_possible_mask+0"
+        ],
+        [
+          "zte_add_del_listener+48",
+          283,
+          "task_active_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+4c",
+          275,
+          "init_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+50",
+          277,
+          "init_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+84",
+          275,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+88",
+          277,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+8c",
+          275,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+90",
+          277,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+a8",
+          275,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_add_del_listener+b4",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "zte_add_del_listener+c0",
+          283,
+          "up_write+0"
+        ],
+        [
+          "zte_add_del_listener+c8",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_add_del_listener+f0",
+          286,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_parse+80",
+          283,
+          "bitmap_parselist+0"
+        ],
+        [
+          "zte_parse+8c",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_parse+a8",
+          275,
+          "zte_parse._alloc_tag+0"
+        ],
+        [
+          "zte_parse+ac",
+          277,
+          "zte_parse._alloc_tag+0"
+        ],
+        [
+          "zte_parse+bc",
+          283,
+          "__kmalloc_noprof+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "zte_add_del_listener+118",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_add_del_listener+120",
+          283,
+          "up_write+0"
+        ],
+        [
+          "zte_add_del_listener+124",
+          285,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+144",
+          283,
+          "__list_del_entry_valid_or_report+0"
+        ],
+        [
+          "zte_add_del_listener+150",
+          285,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+15c",
+          275,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_add_del_listener+160",
+          275,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+164",
+          277,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+178",
+          286,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_add_del_listener+188",
+          283,
+          "__kmalloc_cache_node_noprof+0"
+        ],
+        [
+          "zte_add_del_listener+194",
+          275,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+198",
+          277,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+1b0",
+          283,
+          "down_write+0"
+        ],
+        [
+          "zte_add_del_listener+220",
+          283,
+          "up_write+0"
+        ],
+        [
+          "zte_add_del_listener+228",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_add_del_listener+22c",
+          285,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+24",
+          285,
+          "__cpu_possible_mask+0"
+        ],
+        [
+          "zte_add_del_listener+250",
+          283,
+          "__list_add_valid_or_report+0"
+        ],
+        [
+          "zte_add_del_listener+258",
+          286,
+          "kmalloc_caches+28"
+        ],
+        [
+          "zte_add_del_listener+260",
+          275,
+          "zte_add_del_listener._alloc_tag+0"
+        ],
+        [
+          "zte_add_del_listener+264",
+          277,
+          "zte_add_del_listener._alloc_tag+0"
+        ],
+        [
+          "zte_add_del_listener+278",
+          283,
+          "__kmalloc_cache_node_noprof+0"
+        ],
+        [
+          "zte_add_del_listener+28c",
+          285,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+44",
+          283,
+          "task_active_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+48",
+          275,
+          "init_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+4c",
+          277,
+          "init_pid_ns+0"
+        ],
+        [
+          "zte_add_del_listener+80",
+          275,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+8c",
+          285,
+          "nr_cpu_ids+0"
+        ],
+        [
+          "zte_add_del_listener+9c",
+          275,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+a0",
+          277,
+          "__per_cpu_offset+0"
+        ],
+        [
+          "zte_add_del_listener+a8",
+          275,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+ac",
+          277,
+          "zte_listener_array+0"
+        ],
+        [
+          "zte_add_del_listener+c4",
+          283,
+          "down_write+0"
+        ],
+        [
+          "zte_parse+8c",
+          283,
+          "bitmap_parselist+0"
+        ],
+        [
+          "zte_parse+98",
+          283,
+          "kfree+0"
+        ],
+        [
+          "zte_parse+b4",
+          275,
+          "zte_parse._alloc_tag+0"
+        ],
+        [
+          "zte_parse+b8",
+          277,
+          "zte_parse._alloc_tag+0"
+        ],
+        [
+          "zte_parse+c8",
+          283,
+          "__kmalloc_noprof+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 17,
+      "candidate_count": 17,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [
+        [
+          "__jump_table+10",
+          261,
+          "zte_add_del_listener+ec"
+        ],
+        [
+          "__jump_table+14",
+          261,
+          "zte_add_del_listener+198"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "zte_parse+a0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+10",
+          261,
+          "zte_add_del_listener+174"
+        ],
+        [
+          "__jump_table+14",
+          261,
+          "zte_add_del_listener+258"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "zte_parse+ac"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 8,
+      "candidate_count": 8,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": false,
+      "stock_count": 8,
+      "candidate_count": 8,
+      "stock_only": [
+        [
+          ".init.eh_frame+134",
+          261,
+          "zte_add_del_listener+0"
+        ],
+        [
+          ".init.eh_frame+180",
+          261,
+          "zte_prepare_reply+0"
+        ],
+        [
+          ".init.eh_frame+1b8",
+          261,
+          "zte_mk_reply+0"
+        ],
+        [
+          ".init.eh_frame+58",
+          261,
+          "init_module+0"
+        ],
+        [
+          ".init.eh_frame+9c",
+          261,
+          "zte_taskstats_user_cmd+0"
+        ],
+        [
+          ".init.eh_frame+e4",
+          261,
+          "zte_cgroupstats_user_cmd+0"
+        ],
+        [
+          ".init.eh_frame+f8",
+          261,
+          "zte_parse+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".init.eh_frame+110",
+          261,
+          "zte_taskstats_user_cmd+0"
+        ],
+        [
+          ".init.eh_frame+158",
+          261,
+          "zte_cgroupstats_user_cmd+0"
+        ],
+        [
+          ".init.eh_frame+16c",
+          261,
+          "zte_parse+0"
+        ],
+        [
+          ".init.eh_frame+1a8",
+          261,
+          "zte_add_del_listener+0"
+        ],
+        [
+          ".init.eh_frame+58",
+          261,
+          "zte_prepare_reply+0"
+        ],
+        [
+          ".init.eh_frame+90",
+          261,
+          "zte_mk_reply+0"
+        ],
+        [
+          ".init.eh_frame+cc",
+          261,
+          "init_module+0"
+        ]
+      ]
+    },
+    ".rela.altinstructions": {
+      "match": false,
+      "stock_count": 8,
+      "candidate_count": 8,
+      "stock_only": [
+        [
+          ".altinstructions+0",
+          261,
+          "zte_taskstats_user_cmd+ec"
+        ],
+        [
+          ".altinstructions+10",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+18",
+          261,
+          "zte_prepare_reply+7c"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          ".text+d90"
+        ],
+        [
+          ".altinstructions+24",
+          261,
+          "zte_prepare_reply+88"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          ".text+d94"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+c",
+          261,
+          "zte_taskstats_user_cmd+4e4"
+        ]
+      ],
+      "candidate_only": [
+        [
+          ".altinstructions+0",
+          261,
+          "zte_prepare_reply+7c"
+        ],
+        [
+          ".altinstructions+10",
+          261,
+          ".text+db8"
+        ],
+        [
+          ".altinstructions+18",
+          261,
+          "zte_taskstats_user_cmd+ec"
+        ],
+        [
+          ".altinstructions+1c",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+24",
+          261,
+          "zte_taskstats_user_cmd+4e4"
+        ],
+        [
+          ".altinstructions+28",
+          261,
+          "alt_cb_patch_nops+0"
+        ],
+        [
+          ".altinstructions+4",
+          261,
+          ".text+db4"
+        ],
+        [
+          ".altinstructions+c",
+          261,
+          "zte_prepare_reply+88"
+        ]
+      ]
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

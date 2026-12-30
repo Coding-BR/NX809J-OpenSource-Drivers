@@ -1,0 +1,207 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "d5c5e0583b336e967e52de5609ba77150b1c9bba232e2aaeb4d59e2a722b90ef",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 16,
+  "generated_exports": {
+    "cnss_plat_ipc_qmi_daemon_config": "0xfd0f2909",
+    "cnss_plat_ipc_qmi_file_download": "0xfb2ca695",
+    "cnss_plat_ipc_qmi_file_download_ind_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_file_download_req_msg_v01_ei": "0xd7873d1c",
+    "cnss_plat_ipc_qmi_file_download_resp_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_file_upload": "0xd2d4fe32",
+    "cnss_plat_ipc_qmi_file_upload_ind_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_file_upload_req_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_file_upload_resp_msg_v01_ei": "0xd7873d1c",
+    "cnss_plat_ipc_qmi_init_setup_req_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_init_setup_resp_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_reg_client_req_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_reg_client_resp_msg_v01_ei": "0x6256c8ff",
+    "cnss_plat_ipc_register": "0x08d7e9a6",
+    "cnss_plat_ipc_unregister": "0x5ca7b1fa"
+  },
+  "kcfi": {
+    "cnss_plat_ipc_qmi_daemon_config": {
+      "candidate": "0xcfe703ec",
+      "match": true,
+      "stock": "0xcfe703ec"
+    },
+    "cnss_plat_ipc_qmi_file_download": {
+      "candidate": "0x9d25c86c",
+      "match": true,
+      "stock": "0x9d25c86c"
+    },
+    "cnss_plat_ipc_qmi_file_upload": {
+      "candidate": "0x072f38eb",
+      "match": true,
+      "stock": "0x072f38eb"
+    },
+    "cnss_plat_ipc_register": {
+      "candidate": "0x9f679433",
+      "match": true,
+      "stock": "0x9f679433"
+    },
+    "cnss_plat_ipc_unregister": {
+      "candidate": "0x9b063974",
+      "match": true,
+      "stock": "0x9b063974"
+    }
+  },
+  "kernel_source_imports": 27,
+  "matching_export_count": 15,
+  "matching_raw_functions": 16,
+  "module_provider_states": {
+    "qcom_ipc_logging": "offline_source_match",
+    "qmi_helpers": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 27,
+    "source_built_module_export": 9
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "qmi_add_server": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_indication": {
+      "crc": "0x1419ad0a",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_response": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "cnss_plat_ipc_qmi_daemon_config": "0xfd0f2909",
+    "cnss_plat_ipc_qmi_file_download": "0xfb2ca695",
+    "cnss_plat_ipc_qmi_file_download_ind_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_file_download_req_msg_v01_ei": "0xd7873d1c",
+    "cnss_plat_ipc_qmi_file_download_resp_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_file_upload": "0xd2d4fe32",
+    "cnss_plat_ipc_qmi_file_upload_ind_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_file_upload_req_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_file_upload_resp_msg_v01_ei": "0xd7873d1c",
+    "cnss_plat_ipc_qmi_init_setup_req_msg_v01_ei": "0xbb3791bd",
+    "cnss_plat_ipc_qmi_init_setup_resp_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_reg_client_req_msg_v01_ei": "0x46395360",
+    "cnss_plat_ipc_qmi_reg_client_resp_msg_v01_ei": "0x6256c8ff",
+    "cnss_plat_ipc_register": "0x08d7e9a6",
+    "cnss_plat_ipc_unregister": "0x5ca7b1fa"
+  },
+  "stock_sha256": "e6e3eee29db821f03642af5f4f5914c3efa00f70816d280b786421a1540c1f67",
+  "unused_validated_provider_exports": [],
+  "verified_data_exports": {
+    "cnss_plat_ipc_qmi_file_download_ind_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "dadaabed57751b4dba69eac4d6efe47971bcbbd8269549221b76bbd6039efd10",
+      "size": 96,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_file_download_req_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "6f204f53a5f128a1e608ef645617cc175beebb7c621b223802e2835342adf0d5",
+      "size": 224,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_file_download_resp_msg_v01_ei": {
+      "relocations": 1,
+      "sha256": "ecb72938ef1b644ed3a759d1dbccca693b0f67ae0b545c1a7f29cbb3f58eef13",
+      "size": 128,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "cnss_plat_ipc_qmi_file_upload_ind_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "ca5685055e4fa42963a1f53107a7236767acec373f87ac4a72092bc66b12488c",
+      "size": 128,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_file_upload_req_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "ef0d6dd10129f80821e02c65b6e6ba843e52883e06bb9793d05db672d435e7f6",
+      "size": 96,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_file_upload_resp_msg_v01_ei": {
+      "relocations": 1,
+      "sha256": "a73d735174437effb415609c9d8311e95030d734f24bc901eb22505f2b393dcf",
+      "size": 224,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "cnss_plat_ipc_qmi_init_setup_req_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "25fbbe9edc8b54a7f1e67cf7ec8cb1163a6f5bdc9f9a8c6b74bbf7fc957e574d",
+      "size": 128,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_init_setup_resp_msg_v01_ei": {
+      "relocations": 1,
+      "sha256": "77229933a927320dd328c82502b466c31fbf9c8a7b998fc020d9ebfee3900fdd",
+      "size": 96,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    },
+    "cnss_plat_ipc_qmi_reg_client_req_msg_v01_ei": {
+      "relocations": 0,
+      "sha256": "5293a9651d414cb9e2ee9db330a5d4250c197a392ea84d35de429e1bf711e4d4",
+      "size": 96,
+      "targets": []
+    },
+    "cnss_plat_ipc_qmi_reg_client_resp_msg_v01_ei": {
+      "relocations": 1,
+      "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+      "size": 64,
+      "targets": [
+        "qmi_response_type_v01_ei+0"
+      ]
+    }
+  },
+  "versions_match": true
+}

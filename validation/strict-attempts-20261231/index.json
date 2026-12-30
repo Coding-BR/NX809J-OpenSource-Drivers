@@ -1,0 +1,185 @@
+{
+  "ftmmod": {
+    "candidate_sha256": "86ce2ea778a27108555e61f012aeaebf41f5b9cd712d3b2d7ddaad8f2c5dcbb4",
+    "device_test": false,
+    "different_functions": [
+      "show_efs_recovery",
+      "show_simlock_status",
+      "store_efs_recovery"
+    ],
+    "function_count": 9,
+    "matching_raw_functions": 6,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-ftmmod-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb"
+  },
+  "gpio_keys_nubia": {
+    "candidate_sha256": "7f6a693479e07de0780a696a8bb2e1de89e638ffdbc437deab9ebf3f51096d55",
+    "device_test": false,
+    "different_functions": [
+      "gpio_keys_attr_store_helper",
+      "gpio_keys_gpio_report_event",
+      "gpio_keys_gpio_work_func",
+      "gpio_keys_probe",
+      "gpio_keys_resume",
+      "gpio_keys_show_GamekeyStatus",
+      "gpio_keys_show_disabled_switches",
+      "gpio_keys_shutdown",
+      "gpio_keys_store_disabled_switches"
+    ],
+    "function_count": 24,
+    "matching_raw_functions": 15,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-gpio-keys-nubia-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "8cb89f5068195396a5db5fba1c51f2cf6056884dbb00f7ee8af5041ccd6f32b3"
+  },
+  "msm_show_resume_irq": {
+    "build_errors": [
+      "ERROR: modpost: \"tracepoint_srcu\" undefined!",
+      "ERROR: modpost: \"synchronize_srcu\" undefined!",
+      "ERROR: modpost: \"synchronize_rcu\" undefined!",
+      "ERROR: modpost: \"sysfs_remove_group\" undefined!",
+      "ERROR: modpost: \"destroy_workqueue\" undefined!",
+      "ERROR: modpost: \"sysfs_emit\" undefined!"
+    ],
+    "device_test": false,
+    "reference": "references/nx809j-msm-show-resume-irq-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "659c66d1b9af6a699b1ac49fb7320d68c1c999222b578a3b6d98733637384058"
+  },
+  "nubia_hw_version": {
+    "candidate_sha256": "bb9f99d6134d5a097d32dfb02819bc785afb9130da93c313e2db2855105adea9",
+    "device_test": false,
+    "different_functions": [
+      "nubia_charge_version_show",
+      "nubia_get_hw_id",
+      "nubia_get_hw_pcb_version",
+      "nubia_get_pcb_table_item_by_gpio",
+      "nubia_get_rf_band_by_gpio",
+      "nubia_hw_rf_band_show",
+      "nubia_hw_ver_probe",
+      "nubia_pcb_entry"
+    ],
+    "function_count": 21,
+    "matching_raw_functions": 13,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-nubia-hw-version-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "b24e66e189267f240d637d826169d1bcb28abda390260a88cf52124dbbabfc6c"
+  },
+  "qcom_glink_spss": {
+    "dependency": "qcom_glink",
+    "device_test": false,
+    "reference": "references/nx809j-qcom-glink-spss-source-abi",
+    "state": "dependency_blocked",
+    "stock_sha256": "56d386785ad657a83d800325f202550e49e0a001184ecd5ba6e65e5187d6de78"
+  },
+  "qpace_drv": {
+    "candidate_sha256": "d24eaf0d3852a1440a3eecbc3c284980ba47ae69c50025a6296fd69423cea8c4",
+    "device_test": false,
+    "different_functions": [
+      "qpace_urgent_compress",
+      "qpace_urgent_decompress"
+    ],
+    "function_count": 22,
+    "matching_raw_functions": 20,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-qpace-drv-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "fc7cb7e75899d1a3d8c405b46c6b6eeda29042ccf2947a1b9209377bf2a6f2fe"
+  },
+  "repeater-qti-pmic-eusb2": {
+    "candidate_sha256": "7b76b52856a02b8edf129d5425fb4f2fbfc3ed889291f599e7c6077997f082e7",
+    "device_test": false,
+    "different_functions": [
+      "diagram_param_show",
+      "diagram_param_store",
+      "eusb2_repeater_init",
+      "eusb2_repeater_probe",
+      "eusb2_repeater_register_tune_register",
+      "eusb2_repeater_register_tune_unregister",
+      "eusb2_repeater_remove",
+      "user_input_param_override",
+      "user_input_param_save"
+    ],
+    "function_count": 19,
+    "matching_raw_functions": 10,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-repeater-qti-pmic-eusb2-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "9b92e12d865a9289d49a090f3b1f5de2b0899bd6d0f399bb94988d333bba5d41"
+  },
+  "wcd_usbss_i2c": {
+    "build_errors": [
+      "ERROR: modpost: \"regulator_bulk_disable\" undefined!"
+    ],
+    "device_test": false,
+    "reference": "references/nx809j-wcd-usbss-i2c-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e"
+  },
+  "zlog_exception": {
+    "build_errors": [
+      "ERROR: modpost: \"misc_deregister\" undefined!"
+    ],
+    "device_test": false,
+    "reference": "references/nx809j-zlog-exception-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "30948fd9026aa0a33d5602c0a395f8bf89c9aaa717317c4c2866e29ab7cad372"
+  },
+  "zte_imem_info": {
+    "build_errors": [
+      "ERROR: modpost: \"__stack_chk_fail\" undefined!",
+      "ERROR: modpost: \"iounmap\" undefined!"
+    ],
+    "device_test": false,
+    "reference": "references/nx809j-zte-imem-info-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "6a0fff182e40e9676a321e6c55796ed94d382faf3ec1e1999a53e5076ffd3e65"
+  },
+  "zte_misc": {
+    "build_errors": [
+      "ERROR: modpost: \"mutex_lock\" undefined!",
+      "ERROR: modpost: \"mutex_unlock\" undefined!",
+      "ERROR: modpost: \"kfree\" undefined!"
+    ],
+    "device_test": false,
+    "reference": "references/nx809j-zte-misc-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d"
+  },
+  "zte_ramdisk_reboot": {
+    "candidate_sha256": "f2def2d4b809c1929e4b797ddb33a3caa963e57d0c5ffd242edcd1262d432912",
+    "device_test": false,
+    "different_functions": [
+      "extract_sn_info",
+      "zte_check_xbl_log_lines",
+      "zte_get_xbl_log_memory_region",
+      "zte_ramdisk_reboot_probe",
+      "zte_ramdisk_reboot_write"
+    ],
+    "function_count": 13,
+    "matching_raw_functions": 8,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-zte-ramdisk-reboot-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740"
+  },
+  "zte_stats_info": {
+    "candidate_sha256": "2a216ff708f9800e88f2139c6c9a4045727ee3ef97d9accda7dc762f3a3e52f3",
+    "device_test": false,
+    "different_functions": [
+      "zte_add_del_listener",
+      "zte_parse",
+      "zte_taskstats_user_cmd"
+    ],
+    "function_count": 8,
+    "matching_raw_functions": 5,
+    "normalized_runtime_match": false,
+    "reference": "references/nx809j-zte-stats-info-source-abi",
+    "state": "partial_diagnostic",
+    "stock_sha256": "20f5f60ddbdc5412de08a5ec0a62d34bfe3dd8cebba0cb54cda6ffc7bdb64d96"
+  }
+}

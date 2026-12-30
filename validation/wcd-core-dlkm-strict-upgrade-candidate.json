@@ -1,0 +1,234 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "e2bc6bdf66a64d9a18612c6d5590ad6dc214955f418363157a79b4c58e070732",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 53,
+  "generated_exports": {
+    "msm_cdc_check_supply_vote": "0x249921d8",
+    "msm_cdc_disable_ondemand_supply": "0xdbc584be",
+    "msm_cdc_disable_static_supplies": "0x8e49900b",
+    "msm_cdc_enable_ondemand_supply": "0xdbc584be",
+    "msm_cdc_enable_static_supplies": "0x8e49900b",
+    "msm_cdc_enable_wcd_supply": "0x4553712b",
+    "msm_cdc_get_gpio_state": "0x0a327c35",
+    "msm_cdc_get_power_supplies": "0x4e2a5832",
+    "msm_cdc_init_supplies": "0x14f1106e",
+    "msm_cdc_init_supplies_v2": "0xf60dfd51",
+    "msm_cdc_init_wcd_supply": "0xf5dedf07",
+    "msm_cdc_is_ondemand_supply": "0x249921d8",
+    "msm_cdc_pinctrl_get_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_active_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_alt_active_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_sleep_state": "0x0a327c35",
+    "msm_cdc_pinctrl_set_wakeup_capable": "0xc4be4b7f",
+    "msm_cdc_release_supplies": "0x8e49900b",
+    "msm_cdc_set_supplies_lpm_mode": "0x758e125d",
+    "msm_cdc_set_supply_min_voltage": "0x62a98b89",
+    "msm_cdc_supply_supports_retention_mode": "0x249921d8",
+    "wcd_disable_irq": "0x226f44bf",
+    "wcd_enable_irq": "0x226f44bf",
+    "wcd_free_irq": "0xbce694a3",
+    "wcd_irq_exit": "0xd1ddb0fa",
+    "wcd_irq_init": "0x4f79ba54",
+    "wcd_request_irq": "0x69f89781"
+  },
+  "kcfi": {
+    "msm_cdc_check_supply_vote": {
+      "candidate": "0x811e084a",
+      "match": true,
+      "stock": "0x811e084a"
+    },
+    "msm_cdc_disable_ondemand_supply": {
+      "candidate": "0x38d470ff",
+      "match": true,
+      "stock": "0x38d470ff"
+    },
+    "msm_cdc_disable_static_supplies": {
+      "candidate": "0x175ecdd8",
+      "match": true,
+      "stock": "0x175ecdd8"
+    },
+    "msm_cdc_enable_ondemand_supply": {
+      "candidate": "0x38d470ff",
+      "match": true,
+      "stock": "0x38d470ff"
+    },
+    "msm_cdc_enable_static_supplies": {
+      "candidate": "0x175ecdd8",
+      "match": true,
+      "stock": "0x175ecdd8"
+    },
+    "msm_cdc_enable_wcd_supply": {
+      "candidate": "0x7ea7219a",
+      "match": true,
+      "stock": "0x7ea7219a"
+    },
+    "msm_cdc_get_gpio_state": {
+      "candidate": "0xcf131caa",
+      "match": true,
+      "stock": "0xcf131caa"
+    },
+    "msm_cdc_get_power_supplies": {
+      "candidate": "0x5951ccda",
+      "match": true,
+      "stock": "0x5951ccda"
+    },
+    "msm_cdc_init_supplies": {
+      "candidate": "0xd42c8e23",
+      "match": true,
+      "stock": "0xd42c8e23"
+    },
+    "msm_cdc_init_supplies_v2": {
+      "candidate": "0xeeffbc2b",
+      "match": true,
+      "stock": "0xeeffbc2b"
+    },
+    "msm_cdc_init_wcd_supply": {
+      "candidate": "0xd9f30c55",
+      "match": true,
+      "stock": "0xd9f30c55"
+    },
+    "msm_cdc_is_ondemand_supply": {
+      "candidate": "0x811e084a",
+      "match": true,
+      "stock": "0x811e084a"
+    },
+    "msm_cdc_pinctrl_get_state": {
+      "candidate": "0xcf131caa",
+      "match": true,
+      "stock": "0xcf131caa"
+    },
+    "msm_cdc_pinctrl_select_active_state": {
+      "candidate": "0xcf131caa",
+      "match": true,
+      "stock": "0xcf131caa"
+    },
+    "msm_cdc_pinctrl_select_alt_active_state": {
+      "candidate": "0xcf131caa",
+      "match": true,
+      "stock": "0xcf131caa"
+    },
+    "msm_cdc_pinctrl_select_sleep_state": {
+      "candidate": "0xcf131caa",
+      "match": true,
+      "stock": "0xcf131caa"
+    },
+    "msm_cdc_pinctrl_set_wakeup_capable": {
+      "candidate": "0x3e8769c4",
+      "match": true,
+      "stock": "0x3e8769c4"
+    },
+    "msm_cdc_release_supplies": {
+      "candidate": "0x175ecdd8",
+      "match": true,
+      "stock": "0x175ecdd8"
+    },
+    "msm_cdc_set_supplies_lpm_mode": {
+      "candidate": "0xa8692213",
+      "match": true,
+      "stock": "0xa8692213"
+    },
+    "msm_cdc_set_supply_min_voltage": {
+      "candidate": "0x485a9fc3",
+      "match": true,
+      "stock": "0x485a9fc3"
+    },
+    "msm_cdc_supply_supports_retention_mode": {
+      "candidate": "0x811e084a",
+      "match": true,
+      "stock": "0x811e084a"
+    },
+    "wcd_disable_irq": {
+      "candidate": "0x1e451d95",
+      "match": true,
+      "stock": "0x1e451d95"
+    },
+    "wcd_enable_irq": {
+      "candidate": "0x1e451d95",
+      "match": true,
+      "stock": "0x1e451d95"
+    },
+    "wcd_free_irq": {
+      "candidate": "0x1ee6b945",
+      "match": true,
+      "stock": "0x1ee6b945"
+    },
+    "wcd_irq_exit": {
+      "candidate": "0xa993a504",
+      "match": true,
+      "stock": "0xa993a504"
+    },
+    "wcd_irq_init": {
+      "candidate": "0xeb0dcfe0",
+      "match": true,
+      "stock": "0xeb0dcfe0"
+    },
+    "wcd_request_irq": {
+      "candidate": "0x78854728",
+      "match": true,
+      "stock": "0x78854728"
+    }
+  },
+  "kernel_source_imports": 56,
+  "matching_export_count": 27,
+  "matching_raw_functions": 53,
+  "module_provider_states": {
+    "pinctrl-msm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 56,
+    "source_built_module_export": 1
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "msm_gpio_mpm_wake_set": {
+      "crc": "0xd7c04c7b",
+      "owner": "pinctrl-msm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "msm_cdc_check_supply_vote": "0x249921d8",
+    "msm_cdc_disable_ondemand_supply": "0xdbc584be",
+    "msm_cdc_disable_static_supplies": "0x8e49900b",
+    "msm_cdc_enable_ondemand_supply": "0xdbc584be",
+    "msm_cdc_enable_static_supplies": "0x8e49900b",
+    "msm_cdc_enable_wcd_supply": "0x4553712b",
+    "msm_cdc_get_gpio_state": "0x0a327c35",
+    "msm_cdc_get_power_supplies": "0x4e2a5832",
+    "msm_cdc_init_supplies": "0x14f1106e",
+    "msm_cdc_init_supplies_v2": "0xf60dfd51",
+    "msm_cdc_init_wcd_supply": "0xf5dedf07",
+    "msm_cdc_is_ondemand_supply": "0x249921d8",
+    "msm_cdc_pinctrl_get_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_active_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_alt_active_state": "0x0a327c35",
+    "msm_cdc_pinctrl_select_sleep_state": "0x0a327c35",
+    "msm_cdc_pinctrl_set_wakeup_capable": "0xc4be4b7f",
+    "msm_cdc_release_supplies": "0x8e49900b",
+    "msm_cdc_set_supplies_lpm_mode": "0x758e125d",
+    "msm_cdc_set_supply_min_voltage": "0x62a98b89",
+    "msm_cdc_supply_supports_retention_mode": "0x249921d8",
+    "wcd_disable_irq": "0x226f44bf",
+    "wcd_enable_irq": "0x226f44bf",
+    "wcd_free_irq": "0xbce694a3",
+    "wcd_irq_exit": "0xd1ddb0fa",
+    "wcd_irq_init": "0x4f79ba54",
+    "wcd_request_irq": "0x69f89781"
+  },
+  "stock_sha256": "9304289ccccc5f13fd587073ae17ea0c7c2c70084c78b8faa02c0749b048981a",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

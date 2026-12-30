@@ -1,0 +1,30 @@
+{
+  "config_defines": [
+    "CONFIG_MSM_EXT_DISPLAY=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "msm_ext_disp_register_audio_codec": "msm_ext_display",
+    "msm_ext_disp_select_audio_codec": "msm_ext_display"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "msm_ext_display",
+      "reference": "nx809j-msm-ext-display-source-abi"
+    }
+  ],
+  "stock_sha256": "7e586e778683febc1524651bbff4f0110cd6ed3a930fc960f360cd9e0891c5e7",
+  "verify_dependencies": true
+}

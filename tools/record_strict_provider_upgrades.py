@@ -37,6 +37,8 @@ def main():
         report = json.loads(report_path.read_text())
         config_path = ROOT / "references" / reference / "diagnostic.json"
         config = json.loads(config_path.read_text())
+        if not (config_path.parent / "evidence.json").is_file():
+            raise SystemExit("Missing source evidence: " + reference)
         if (not config.get("require_source_match") or report["state"] != "offline_source_match"
                 or report["matching_raw_functions"] != report["function_count"]
                 or not all(report.get(k) for k in ("versions_match", "exports_match",

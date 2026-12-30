@@ -1,0 +1,114 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "62332ac0ebe3bc0a067801b7770cbd26c04c17852dacc229f42c5e9cf062c1c4",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 32,
+  "generated_exports": {
+    "stream_agg_add_channel": "0x6bdef8e9",
+    "stream_agg_prepare_channel": "0x6059ad06",
+    "stream_agg_remove_channel": "0x6059ad06",
+    "update_ch_per_substream": "0x21c2f0c5"
+  },
+  "kcfi": {
+    "stream_agg_add_channel": {
+      "candidate": "0x38063fbc",
+      "match": true,
+      "stock": "0x38063fbc"
+    },
+    "stream_agg_prepare_channel": {
+      "candidate": "0x209889ce",
+      "match": true,
+      "stock": "0x209889ce"
+    },
+    "stream_agg_remove_channel": {
+      "candidate": "0x209889ce",
+      "match": true,
+      "stock": "0x209889ce"
+    },
+    "update_ch_per_substream": {
+      "candidate": "0x0791ffac",
+      "match": true,
+      "stock": "0x0791ffac"
+    }
+  },
+  "kernel_source_imports": 45,
+  "matching_export_count": 4,
+  "matching_raw_functions": 32,
+  "module_provider_states": {
+    "qti-regmap-debugfs": "offline_source_match",
+    "swr_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 45,
+    "source_built_module_export": 10
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "__devm_regmap_init_swr": {
+      "crc": "0x9ec978cd",
+      "owner": "swr_dlkm"
+    },
+    "devm_regmap_qti_debugfs_register": {
+      "crc": "0xea7f7efb",
+      "owner": "qti-regmap-debugfs"
+    },
+    "devm_regmap_qti_debugfs_unregister": {
+      "crc": "0x1223759c",
+      "owner": "qti-regmap-debugfs"
+    },
+    "swr_connect_port": {
+      "crc": "0xefd0755d",
+      "owner": "swr_dlkm"
+    },
+    "swr_disconnect_port": {
+      "crc": "0x30c2adf8",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_register": {
+      "crc": "0x6efcbdd4",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_unregister": {
+      "crc": "0xe5343bee",
+      "owner": "swr_dlkm"
+    },
+    "swr_get_logical_dev_num": {
+      "crc": "0xe2af5b7b",
+      "owner": "swr_dlkm"
+    },
+    "swr_init_port_params": {
+      "crc": "0x6a0681e7",
+      "owner": "swr_dlkm"
+    },
+    "swr_slvdev_datapath_control": {
+      "crc": "0x610d4ef8",
+      "owner": "swr_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    },
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "stream_agg_add_channel": "0x6bdef8e9",
+    "stream_agg_prepare_channel": "0x6059ad06",
+    "stream_agg_remove_channel": "0x6059ad06",
+    "update_ch_per_substream": "0x21c2f0c5"
+  },
+  "stock_sha256": "d6785ddc8b604ed931f76bdaa661adfda996ed76e4e46ba97cad2a1ea74e6ec0",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

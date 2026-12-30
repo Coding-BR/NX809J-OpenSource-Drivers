@@ -1,0 +1,32 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "eusb2_repeater_register_tune_register",
+    "eusb2_repeater_register_tune_unregister",
+    "user_input_param_override"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/usb/repeater",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "usb_add_repeater_dev": "repeater",
+    "usb_remove_repeater_dev": "repeater"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "repeater",
+      "reference": "nx809j-repeater-source-abi"
+    }
+  ],
+  "stock_sha256": "9b92e12d865a9289d49a090f3b1f5de2b0899bd6d0f399bb94988d333bba5d41",
+  "verify_dependencies": true
+}

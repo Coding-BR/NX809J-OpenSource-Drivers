@@ -24,11 +24,13 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
+**Áudio e rede · nova rodada offline.** [Resultados, fontes e pendências](docs/offline-source-wave-2026-12-31.md). Nenhuma instalação nesta rodada. / No device installation.
+
 **Módulos independentes · seis comparações adicionais.** [Resultados e fontes](docs/independent-strict-2026-12-30.md). Sem instalação. / No installation.
 
 **Áudio · oito comparações offline adicionais.** [Resultados e fontes](docs/audio-strict-offline-2026-12-30.md). Sem instalação no aparelho. / No device installation.
 
-**Progresso offline / Offline progress.** 249 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 261 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 

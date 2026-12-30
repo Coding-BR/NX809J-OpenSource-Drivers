@@ -1,0 +1,40 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qcom_glink_spss_register",
+    "qcom_glink_spss_unregister"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/rpmsg",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "qcom_glink_native_probe": "qcom_glink",
+    "qcom_glink_native_remove": "qcom_glink",
+    "qcom_glink_native_rx": "qcom_glink",
+    "qcom_glink_native_start": "qcom_glink",
+    "qcom_smem_alloc": "smem",
+    "qcom_smem_get": "smem",
+    "qcom_smem_virt_to_phys": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_glink",
+      "reference": "nx809j-qcom-glink-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "56d386785ad657a83d800325f202550e49e0a001184ecd5ba6e65e5187d6de78",
+  "symbol_map": "drivers/qcom_glink_spss/symbol-map.json",
+  "verify_dependencies": true
+}

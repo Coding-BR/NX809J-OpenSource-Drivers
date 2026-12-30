@@ -1,0 +1,32 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "smem_mailbox_read",
+    "smem_mailbox_start",
+    "smem_mailbox_stop",
+    "smem_mailbox_write"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/data-kernel/drivers/smem-mailbox",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "qcom_smem_get": "smem"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "10432416909739eb5cfa9ab782c17e2e08a732321142ed9de8f394974af3c20a",
+  "verify_dependencies": true
+}

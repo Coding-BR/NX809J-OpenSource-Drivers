@@ -1,0 +1,35 @@
+{
+  "config_defines": [
+    "CONFIG_SPF_CORE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "msm_audio_get_handle_from_phy_addr",
+    "msm_audio_get_phy_addr",
+    "msm_audio_ion_crash_handler"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/dsp",
+  "module_include_dirs": [
+    ".",
+    "include",
+    "include/uapi/audio"
+  ],
+  "provider_symbols": {
+    "qcom_scm_assign_mem": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "86133655b08d59e5f409e0c050fd4b6a44e91e3f3834e2df3a6d5c82e4d6d118",
+  "symbol_map": "drivers/audpkt_ion_dlkm/symbol-map.json",
+  "verify_dependencies": true
+}

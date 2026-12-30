@@ -1,0 +1,165 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "689c9d47f607e56c111285404881ace5810fba31af0bca08081a0948bea305ad",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 21,
+  "generated_exports": {
+    "cnss_utils_fmd_status": "0xda5b4fc4",
+    "cnss_utils_get_cc_source": "0x7bde577d",
+    "cnss_utils_get_driver_load_cnt": "0xa868f875",
+    "cnss_utils_get_wlan_derived_mac_address": "0x124cfd48",
+    "cnss_utils_get_wlan_mac_address": "0x124cfd48",
+    "cnss_utils_get_wlan_unsafe_channel": "0xc5dfcd68",
+    "cnss_utils_increment_driver_load_cnt": "0x5c1f19a7",
+    "cnss_utils_register_status_notifier": "0x4f5aac07",
+    "cnss_utils_set_cc_source": "0x7ebcf2d6",
+    "cnss_utils_set_wlan_derived_mac_address": "0x324761e6",
+    "cnss_utils_set_wlan_mac_address": "0x324761e6",
+    "cnss_utils_set_wlan_unsafe_channel": "0xa9c290eb",
+    "cnss_utils_smem_mailbox_write": "0xd82924ca",
+    "cnss_utils_update_device_type": "0x48311df8",
+    "cnss_utils_wlan_get_dfs_nol": "0x986f1973",
+    "cnss_utils_wlan_set_dfs_nol": "0x302ee1ab"
+  },
+  "kcfi": {
+    "cnss_utils_fmd_status": {
+      "candidate": "0xcdde824b",
+      "match": true,
+      "stock": "0xcdde824b"
+    },
+    "cnss_utils_get_cc_source": {
+      "candidate": "0xd22c0267",
+      "match": true,
+      "stock": "0xd22c0267"
+    },
+    "cnss_utils_get_driver_load_cnt": {
+      "candidate": "0x2a703c0b",
+      "match": true,
+      "stock": "0x2a703c0b"
+    },
+    "cnss_utils_get_wlan_derived_mac_address": {
+      "candidate": "0x661d5f1a",
+      "match": true,
+      "stock": "0x661d5f1a"
+    },
+    "cnss_utils_get_wlan_mac_address": {
+      "candidate": "0x661d5f1a",
+      "match": true,
+      "stock": "0x661d5f1a"
+    },
+    "cnss_utils_get_wlan_unsafe_channel": {
+      "candidate": "0xcb7fb609",
+      "match": true,
+      "stock": "0xcb7fb609"
+    },
+    "cnss_utils_increment_driver_load_cnt": {
+      "candidate": "0x6c81b8c8",
+      "match": true,
+      "stock": "0x6c81b8c8"
+    },
+    "cnss_utils_register_status_notifier": {
+      "candidate": "0x1e9ec878",
+      "match": true,
+      "stock": "0x1e9ec878"
+    },
+    "cnss_utils_set_cc_source": {
+      "candidate": "0xcdb23231",
+      "match": true,
+      "stock": "0xcdb23231"
+    },
+    "cnss_utils_set_wlan_derived_mac_address": {
+      "candidate": "0x6f3f8192",
+      "match": true,
+      "stock": "0x6f3f8192"
+    },
+    "cnss_utils_set_wlan_mac_address": {
+      "candidate": "0x6f3f8192",
+      "match": true,
+      "stock": "0x6f3f8192"
+    },
+    "cnss_utils_set_wlan_unsafe_channel": {
+      "candidate": "0x2d8a7d47",
+      "match": true,
+      "stock": "0x2d8a7d47"
+    },
+    "cnss_utils_smem_mailbox_write": {
+      "candidate": "0x215b7a99",
+      "match": true,
+      "stock": "0x215b7a99"
+    },
+    "cnss_utils_update_device_type": {
+      "candidate": "0x264b12bb",
+      "match": true,
+      "stock": "0x264b12bb"
+    },
+    "cnss_utils_wlan_get_dfs_nol": {
+      "candidate": "0x5da900fc",
+      "match": true,
+      "stock": "0x5da900fc"
+    },
+    "cnss_utils_wlan_set_dfs_nol": {
+      "candidate": "0x3b166163",
+      "match": true,
+      "stock": "0x3b166163"
+    }
+  },
+  "kernel_source_imports": 32,
+  "matching_export_count": 16,
+  "matching_raw_functions": 21,
+  "module_provider_states": {
+    "smem-mailbox": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 32,
+    "source_built_module_export": 3
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "smem_mailbox_start": {
+      "crc": "0xb753b350",
+      "owner": "smem-mailbox"
+    },
+    "smem_mailbox_stop": {
+      "crc": "0x3560edfe",
+      "owner": "smem-mailbox"
+    },
+    "smem_mailbox_write": {
+      "crc": "0xe1d2f01a",
+      "owner": "smem-mailbox"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "smem-mailbox",
+      "reference": "nx809j-smem-mailbox-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "cnss_utils_fmd_status": "0xda5b4fc4",
+    "cnss_utils_get_cc_source": "0x7bde577d",
+    "cnss_utils_get_driver_load_cnt": "0xa868f875",
+    "cnss_utils_get_wlan_derived_mac_address": "0x124cfd48",
+    "cnss_utils_get_wlan_mac_address": "0x124cfd48",
+    "cnss_utils_get_wlan_unsafe_channel": "0xc5dfcd68",
+    "cnss_utils_increment_driver_load_cnt": "0x5c1f19a7",
+    "cnss_utils_register_status_notifier": "0x4f5aac07",
+    "cnss_utils_set_cc_source": "0x7ebcf2d6",
+    "cnss_utils_set_wlan_derived_mac_address": "0x324761e6",
+    "cnss_utils_set_wlan_mac_address": "0x324761e6",
+    "cnss_utils_set_wlan_unsafe_channel": "0xa9c290eb",
+    "cnss_utils_smem_mailbox_write": "0xd82924ca",
+    "cnss_utils_update_device_type": "0x48311df8",
+    "cnss_utils_wlan_get_dfs_nol": "0x986f1973",
+    "cnss_utils_wlan_set_dfs_nol": "0x302ee1ab"
+  },
+  "stock_sha256": "bc94ae9b43b5e3d95ae85c6c60551196d185d9a6ec4b6dc451a8f5f739607298",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

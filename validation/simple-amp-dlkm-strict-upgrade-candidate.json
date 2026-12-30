@@ -1,0 +1,86 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "180ad9c2ce59c5bfd079033a82c2fdf3bdc10be4a2e7f3c34d7d9fc14f23b8a7",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 47,
+  "generated_exports": {},
+  "kernel_source_imports": 64,
+  "matching_export_count": 0,
+  "matching_raw_functions": 47,
+  "module_provider_states": {
+    "qti-regmap-debugfs": "offline_source_match",
+    "swr_dlkm": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 64,
+    "source_built_module_export": 11
+  },
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "signed": false,
+  "source_provider_imports": {
+    "__devm_regmap_init_swr": {
+      "crc": "0x9ec978cd",
+      "owner": "swr_dlkm"
+    },
+    "devm_regmap_qti_debugfs_register": {
+      "crc": "0xea7f7efb",
+      "owner": "qti-regmap-debugfs"
+    },
+    "devm_regmap_qti_debugfs_unregister": {
+      "crc": "0x1223759c",
+      "owner": "qti-regmap-debugfs"
+    },
+    "swr_connect_port_v2": {
+      "crc": "0xc8fae165",
+      "owner": "swr_dlkm"
+    },
+    "swr_disconnect_port": {
+      "crc": "0x30c2adf8",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_register": {
+      "crc": "0x6efcbdd4",
+      "owner": "swr_dlkm"
+    },
+    "swr_driver_unregister": {
+      "crc": "0xe5343bee",
+      "owner": "swr_dlkm"
+    },
+    "swr_get_logical_dev_num": {
+      "crc": "0xe2af5b7b",
+      "owner": "swr_dlkm"
+    },
+    "swr_read": {
+      "crc": "0x5e6b9976",
+      "owner": "swr_dlkm"
+    },
+    "swr_slvdev_datapath_control": {
+      "crc": "0x610d4ef8",
+      "owner": "swr_dlkm"
+    },
+    "swr_write": {
+      "crc": "0x831671a4",
+      "owner": "swr_dlkm"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    },
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "6a6f5737f4b62c62ee447a597b731938890bd56d179098f06f2de5b392166ad8",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

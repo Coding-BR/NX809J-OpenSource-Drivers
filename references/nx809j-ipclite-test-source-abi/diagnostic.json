@@ -1,0 +1,42 @@
+{
+  "config_defines": [
+    "CONFIG_EXTENSIBLE_GLCOREDATA=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/synx-kernel/msm/synx/test",
+  "module_include_dirs": [
+    "."
+  ],
+  "module_prefix_maps": [
+    {
+      "directory": "test",
+      "prefix": "../vendor/qcom/opensource/synx-kernel/msm/synx/test"
+    }
+  ],
+  "provider_symbols": {
+    "get_global_partition_info": "ipclite",
+    "ipclite_global_atomic_dec": "ipclite",
+    "ipclite_global_atomic_inc": "ipclite",
+    "ipclite_global_test_and_clear_bit": "ipclite",
+    "ipclite_global_test_and_set_bit": "ipclite",
+    "ipclite_hw_mutex_acquire": "ipclite",
+    "ipclite_hw_mutex_release": "ipclite",
+    "ipclite_register_test_client": "ipclite",
+    "ipclite_test_msg_send": "ipclite"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "ipclite",
+      "reference": "nx809j-ipclite-source-abi"
+    }
+  ],
+  "stock_sha256": "adbc32fcec828d342ae8eea66a97cb6bd22df13a8b0e7232dfb227888eb97da8",
+  "verify_dependencies": true
+}

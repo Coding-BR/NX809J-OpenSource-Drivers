@@ -1,0 +1,49 @@
+{
+  "config_defines": [
+    "CONFIG_CNSS_OUT_OF_TREE=1",
+    "CONFIG_FEATURE_SMEM_MAILBOX=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "cnss_utils_fmd_status",
+    "cnss_utils_get_cc_source",
+    "cnss_utils_get_driver_load_cnt",
+    "cnss_utils_get_wlan_derived_mac_address",
+    "cnss_utils_get_wlan_mac_address",
+    "cnss_utils_get_wlan_unsafe_channel",
+    "cnss_utils_increment_driver_load_cnt",
+    "cnss_utils_register_status_notifier",
+    "cnss_utils_set_cc_source",
+    "cnss_utils_set_wlan_derived_mac_address",
+    "cnss_utils_set_wlan_mac_address",
+    "cnss_utils_set_wlan_unsafe_channel",
+    "cnss_utils_smem_mailbox_write",
+    "cnss_utils_update_device_type",
+    "cnss_utils_wlan_get_dfs_nol",
+    "cnss_utils_wlan_set_dfs_nol"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/wlan/platform/cnss_utils",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "smem_mailbox_start": "smem-mailbox",
+    "smem_mailbox_stop": "smem-mailbox",
+    "smem_mailbox_write": "smem-mailbox"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "smem-mailbox",
+      "reference": "nx809j-smem-mailbox-source-abi"
+    }
+  ],
+  "stock_sha256": "bc94ae9b43b5e3d95ae85c6c60551196d185d9a6ec4b6dc451a8f5f739607298",
+  "verify_dependencies": true
+}

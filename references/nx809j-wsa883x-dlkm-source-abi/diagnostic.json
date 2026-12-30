@@ -1,0 +1,70 @@
+{
+  "config_defines": [
+    "CONFIG_REGMAP_QTI_DEBUGFS=1",
+    "CONFIG_WCD9XXX_CODEC_CORE=1",
+    "CONFIG_SND_SOC_WSA883X=1",
+    "CONFIG_MSM_CDC_PINCTRL=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "wsa883x_codec_get_dev_num",
+    "wsa883x_codec_info_create_codec_entry",
+    "wsa883x_set_channel_map"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa883x",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "__devm_regmap_init_swr": "swr_dlkm",
+    "devm_regmap_qti_debugfs_register": "qti-regmap-debugfs",
+    "msm_cdc_enable_static_supplies": "wcd_core_dlkm",
+    "msm_cdc_get_power_supplies": "wcd_core_dlkm",
+    "msm_cdc_init_supplies": "wcd_core_dlkm",
+    "msm_cdc_pinctrl_get_state": "wcd_core_dlkm",
+    "msm_cdc_pinctrl_select_active_state": "wcd_core_dlkm",
+    "msm_cdc_pinctrl_select_sleep_state": "wcd_core_dlkm",
+    "msm_cdc_release_supplies": "wcd_core_dlkm",
+    "msm_cdc_set_supplies_lpm_mode": "wcd_core_dlkm",
+    "swr_connect_port": "swr_dlkm",
+    "swr_disconnect_port": "swr_dlkm",
+    "swr_driver_register": "swr_dlkm",
+    "swr_driver_unregister": "swr_dlkm",
+    "swr_get_logical_dev_num": "swr_dlkm",
+    "swr_read": "swr_dlkm",
+    "swr_remove_device": "swr_dlkm",
+    "swr_remove_from_group": "swr_dlkm",
+    "swr_set_device_group": "swr_dlkm",
+    "swr_slvdev_datapath_control": "swr_dlkm",
+    "swr_write": "swr_dlkm",
+    "wcd_disable_irq": "wcd_core_dlkm",
+    "wcd_enable_irq": "wcd_core_dlkm",
+    "wcd_free_irq": "wcd_core_dlkm",
+    "wcd_irq_exit": "wcd_core_dlkm",
+    "wcd_irq_init": "wcd_core_dlkm",
+    "wcd_request_irq": "wcd_core_dlkm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qti-regmap-debugfs",
+      "reference": "nx809j-qti-regmap-debugfs-source-abi"
+    },
+    {
+      "module": "swr_dlkm",
+      "reference": "nx809j-swr-dlkm-source-abi"
+    },
+    {
+      "module": "wcd_core_dlkm",
+      "reference": "nx809j-wcd-core-dlkm-source-abi"
+    }
+  ],
+  "stock_sha256": "2a47ab2f24cd1c58d7e43b86f76e8ddba3281c51da2c586da44975319437f8ca",
+  "verify_dependencies": true
+}

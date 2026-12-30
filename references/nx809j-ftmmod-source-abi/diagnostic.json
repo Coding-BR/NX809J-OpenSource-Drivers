@@ -1,0 +1,31 @@
+{
+  "config_defines": [],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../vendor/qcom/opensource/wlan/platform",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "is_secboot_device": "kmparam",
+    "qcom_scm_qseecom_call": "qcom-scm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "kmparam",
+      "reference": "nx809j-kmparam-source-abi"
+    },
+    {
+      "module": "qcom-scm",
+      "reference": "nx809j-qcom-scm-source-abi"
+    }
+  ],
+  "stock_sha256": "fe598a656ef1dbbcc48c78b0f9eb94ee1e6fe05c07f4e073f3e1c6470abbc4eb",
+  "verify_dependencies": true
+}
