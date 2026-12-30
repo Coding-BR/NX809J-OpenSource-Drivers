@@ -4,8 +4,8 @@ set -eu
 D=/tmp/nx809j-snd-usb-qmi-caf5e627
 V=/dev/block/mapper/vendor_dlkm_a
 B=/dev/block/by-name/vbmeta_a
-OLDV=eb8c00a329d4a47ba90b649ac334231029a6ea1491f584856a58a4e4a33fb47b
-OLDB=605bfdeddc9eeef1102b4f0dbc0dac17d22304855658ddfd6f1cabc6b525a643
+OLDV=f416ec713c813ebb15f25a10849b375f6865fdeaa748126c841e08855f830c8e
+OLDB=d7e29159faf5b1bb0335dd4899bbfea3c1d43f0559c884aed86b28ee84ca776b
 NEWV=eb8c00a329d4a47ba90b649ac334231029a6ea1491f584856a58a4e4a33fb47b
 NEWB=605bfdeddc9eeef1102b4f0dbc0dac17d22304855658ddfd6f1cabc6b525a643
 changed=0
