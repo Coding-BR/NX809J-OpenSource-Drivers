@@ -51,6 +51,10 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 | coresight-tgu | 9/9 | 14 + 3 módulo/module | 0 | [Relatório](../validation/coresight-tgu-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tgu-source-abi/) · [Comparações](../validation/source-abi/coresight-tgu/) |
 | coresight-tpda | 29/29 | 28 + 6 módulo/module | 0 | [Relatório](../validation/coresight-tpda-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-coresight-tpda-source-abi/) · [Comparações](../validation/source-abi/coresight-tpda/) |
 
+| phy-msm-ssusb-qmp | 14/14 | 42 | 0 | [Relatório](../validation/phy-msm-ssusb-qmp-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-msm-ssusb-qmp-source-abi/) · [Comparações](../validation/source-abi/phy-msm-ssusb-qmp/) |
+| phy-qcom-qmp-combo | 39/39 | 61 | 0 | [Relatório](../validation/phy-qcom-qmp-combo-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-phy-qcom-qmp-combo-source-abi/) · [Comparações](../validation/source-abi/phy-qcom-qmp-combo/) |
+| cdsprm | 41/41 | 68 | 10 | [Relatório](../validation/cdsprm-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-cdsprm-source-abi/) · [Comparações](../validation/source-abi/cdsprm/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.
