@@ -1,0 +1,174 @@
+{
+  "repository": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube",
+  "revision": "efee6f411184886b0fbdaf63fc9db36b3ed96036",
+  "provenance": "Public reconstruction tree, not verified manufacturer original. Source files describe themselves as reconstructed.",
+  "method": "ARM64 Kbuild objects, same prepared kernel configuration and compiler, direct external branch comparison. No module linking or hardware test.",
+  "device_test": false,
+  "modules": [
+    {
+      "module": "zte_imem_info",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_imem_info/zte_imem_info.c",
+      "source_sha256": "158b4f96e4b686e328318004a8323ebf0ef5b9a665d84a863b98a87c17a75cde",
+      "baseline_sha256": "a43d410507d184d2527a64ad696f95a8db59f25a4db05561f2032943bec77e97",
+      "baseline": {
+        "common": 6,
+        "raw": 2,
+        "normalized": 2
+      },
+      "public": {
+        "common": 6,
+        "raw": 3,
+        "normalized": 3
+      },
+      "public_only_raw": [
+        "init_module"
+      ],
+      "baseline_only_raw": []
+    },
+    {
+      "module": "zte_led",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_led/zte_led.c",
+      "source_sha256": "de7dff4486aced3eae8c83cd19c163c3576ea88f70a86ebd9b79e7c031f39c37",
+      "baseline_sha256": "e62a62a945ce87eb9807efaee7b952358c96729d457e4165829cbb4f26456a1d",
+      "baseline": {
+        "common": 53,
+        "raw": 12,
+        "normalized": 12
+      },
+      "public": {
+        "common": 27,
+        "raw": 4,
+        "normalized": 4
+      },
+      "public_only_raw": [
+        "aw22xxx_fw_init"
+      ],
+      "baseline_only_raw": [
+        "aw22xxx_effect_show",
+        "aw22xxx_fw_show",
+        "aw22xxx_fw_store",
+        "aw22xxx_hwen_show",
+        "aw22xxx_multi_breath_pattern_show",
+        "aw22xxx_rgb_show",
+        "aw22xxx_task0_show",
+        "aw22xxx_task1_show",
+        "aw22xxx_task_irq_show"
+      ]
+    },
+    {
+      "module": "zte_misc",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_misc/zte_misc.c",
+      "source_sha256": "35d4c93079b0e3bf77181f769115b1a96146d28159e2955694e9df7f9c1e9071",
+      "baseline_sha256": "80fb28883709ff1fc60d821bb6b4c9e67fc766966332d8ac894971134d1157ff",
+      "baseline": {
+        "common": 15,
+        "raw": 9,
+        "normalized": 9
+      },
+      "public": {
+        "common": 14,
+        "raw": 3,
+        "normalized": 3
+      },
+      "public_only_raw": [
+        "get_sysnumber_byname"
+      ],
+      "baseline_only_raw": [
+        "battery_module_pack_vendor_get",
+        "zte_misc_get_design_capacity",
+        "zte_misc_get_node_val",
+        "zte_misc_init",
+        "zte_misc_register_callback",
+        "zte_poweroff_charging_status",
+        "zte_timezone_setup"
+      ]
+    },
+    {
+      "module": "zte_power_supply",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_power_supply/zte_power_supply.c",
+      "source_sha256": "0299ef36bceb4f285c8387cdf937ec2f2b28a82c23df4dcad17691bb9d6cc851",
+      "baseline_sha256": "3af905d95cf74fb88d64062d0bee129f52d77c070824fa7df2116fbffbca0448",
+      "baseline": {
+        "common": 47,
+        "raw": 28,
+        "normalized": 31
+      },
+      "public": {
+        "common": 37,
+        "raw": 3,
+        "normalized": 3
+      },
+      "public_only_raw": [],
+      "baseline_only_raw": [
+        "__zte_power_supply_find_supply_from_node",
+        "device_init_wakeup",
+        "init_module",
+        "zte_devm_power_supply_put",
+        "zte_devm_power_supply_release",
+        "zte_power_supply_changed",
+        "zte_power_supply_changed_work",
+        "zte_power_supply_deferred_register_work",
+        "zte_power_supply_dev_release",
+        "zte_power_supply_external_power_changed",
+        "zte_power_supply_get_by_name",
+        "zte_power_supply_get_by_phandle",
+        "zte_power_supply_get_by_phandle_array",
+        "zte_power_supply_get_drvdata",
+        "zte_power_supply_get_property",
+        "zte_power_supply_init_attrs",
+        "zte_power_supply_match_device_node",
+        "zte_power_supply_powers",
+        "zte_power_supply_property_is_writeable",
+        "zte_power_supply_put",
+        "zte_power_supply_put_battery_info",
+        "zte_power_supply_register",
+        "zte_power_supply_set_battery_charged",
+        "zte_power_supply_set_property",
+        "zte_power_supply_unregister"
+      ]
+    },
+    {
+      "module": "zte_sensor_sensitivity",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_sensor_sensitivity/zte_sensor_sensitivity.c",
+      "source_sha256": "f399e8abb45eb91a9ad3aa3149e0ae21b646bf6896b6a3766aef1ede02ad66f8",
+      "baseline_sha256": "dc7c6455482d60143f8ac9c27e896dcade3b4ce0c50efe460d2d148f7e2cded8",
+      "baseline": {
+        "common": 21,
+        "raw": 1,
+        "normalized": 1
+      },
+      "public": {
+        "common": 19,
+        "raw": 0,
+        "normalized": 0
+      },
+      "public_only_raw": [],
+      "baseline_only_raw": [
+        "cleanup_module"
+      ]
+    },
+    {
+      "module": "zte_stats_info",
+      "source_path": "vendor/qcom/opensource/zte-drivers/zte_stats_info/zte_stats_info.c",
+      "source_sha256": "e85266e38066276f91f00de842e602da492ed4da394893177242c54fbdaf8ec2",
+      "baseline_sha256": "073f787c8b8ec0efb7189524c3868d80aa45eb0f2eeb08da72c69d951b422718",
+      "baseline": {
+        "common": 8,
+        "raw": 5,
+        "normalized": 5
+      },
+      "public": {
+        "common": 8,
+        "raw": 1,
+        "normalized": 1
+      },
+      "public_only_raw": [],
+      "baseline_only_raw": [
+        "__zte_lock_task_sighand",
+        "init_module",
+        "zte_mk_reply",
+        "zte_prepare_reply"
+      ]
+    }
+  ]
+}

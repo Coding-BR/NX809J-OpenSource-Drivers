@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [Fontes públicas NX809J](nubia-public-source-review.md). Seis objetos comparados. As candidatas locais foram preservadas após revisão das diferenças de inicialização e concorrência. / Six public source objects compared, no installation.
+
 **31/12/2026 ·** [QRTR](qrtr-source-review.md). Ajuste do registro conforme o original, 52 funções brutas coincidentes. Runtime parcial, sem instalação. / Stock-aligned log, partial runtime, no installation.
 
 **31/12/2026 ·** [QRTR](qrtr-source-review.md). Fonte compilada em objeto ARM64, 27/54 funções brutas coincidentes. Módulo e CRCs pendentes. / Object-only review, module and CRCs pending.
