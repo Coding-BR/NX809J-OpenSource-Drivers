@@ -1,14 +1,14 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-Coleta UTC / Snapshot UTC `2026-12-30T02:43:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-30T03:08:30+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Resumo / Summary
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 259 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 260 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 43 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 42 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -323,7 +323,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T02:43:46+00:00` · Kernel `6.12.23-android
 | `sps_drv` | 🔵 Original · ativo / live | — |
 | [spss_utils](../docs/spss-utils-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spss-utils-device-trial.md) |
 | `st54jese` | 🔵 Original · ativo / live | — |
-| `st54jnfc` | 🔵 Original · ativo / live | — |
+| [st54jnfc](../drivers/st54jnfc/full/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/st54jnfc-device-trial.md) |
 | [stm_console](../drivers/stm_console/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-console-device-trial.md) |
 | `stm_core` | 🔵 Original · ativo / live | — |
 | [stm_ftrace](../drivers/stm_ftrace/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-ftrace-device-trial.md) |

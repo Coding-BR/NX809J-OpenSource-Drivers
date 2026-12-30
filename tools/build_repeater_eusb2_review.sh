@@ -26,6 +26,8 @@ for pair in "compare_all_function_symbols:functions" "compare_module_versions:ve
   set -e
   (( rc <= 1 )) || exit "$rc"
 done
+"$TEST_PYTHON" "$ROOT/tools/compare_module_export_classes.py" --stock "$STOCK" \
+  --candidate "$C" > "$OUT/export_classes.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_repeater_eusb2_kcfi.py" --stock "$STOCK" \
   --candidate "$C" > "$OUT/kcfi.json"
 for scope in emulation tune_emulation probe_emulation remove_emulation; do

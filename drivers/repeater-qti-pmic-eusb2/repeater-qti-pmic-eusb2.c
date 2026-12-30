@@ -384,7 +384,7 @@ void user_input_param_override(struct register_tune *errt)
 	for (i = 0; i < tune->count; i += 2)
 		tune->ops->write(tune->repeater, tune->sequence[i], tune->sequence[i + 1]);
 }
-EXPORT_SYMBOL(user_input_param_override);
+EXPORT_SYMBOL_GPL(user_input_param_override);
 
 static int user_input_param_save(struct register_tune *tune, const char *input)
 {
@@ -469,20 +469,25 @@ static DEVICE_ATTR_RW(diagram_param);
 static struct attribute *diagram_tune_attrs[] = { &dev_attr_diagram_param.attr, NULL };
 static const struct attribute_group diagram_tune_attr_group = { .attrs = diagram_tune_attrs };
 
+/*
+ * Parameter names are inferred from the stock version CRC. Their spelling
+ * affects gendwarfksyms; register_repeater contains the operations and
+ * tune_register is the owning device.
+ */
 struct register_tune *eusb2_repeater_register_tune_register(
-	struct eusb2_repeater *er, const struct register_tune_ops *ops,
-	struct device *dev);
+	struct eusb2_repeater *rep_data, const struct register_tune_ops *register_repeater,
+	struct device *tune_register);
 void eusb2_repeater_register_tune_unregister(struct register_tune *tune);
 
 struct register_tune *eusb2_repeater_register_tune_register(
-	struct eusb2_repeater *er, const struct register_tune_ops *ops,
-	struct device *dev)
+	struct eusb2_repeater *rep_data, const struct register_tune_ops *register_repeater,
+	struct device *tune_register)
 {
 	struct register_tune *tune;
 	struct device *class_dev;
 	int ret;
 
-	if (!er || !ops || !dev) {
+	if (!rep_data || !register_repeater || !tune_register) {
 		pr_err("Invalid parameters for tune registration\n");
 		return ERR_PTR(-EINVAL);
 	}
@@ -494,15 +499,15 @@ struct register_tune *eusb2_repeater_register_tune_register(
 			return ERR_PTR(ret);
 		}
 	}
-	tune = devm_kzalloc(dev, sizeof(*tune), GFP_KERNEL);
+	tune = devm_kzalloc(tune_register, sizeof(*tune), GFP_KERNEL);
 	if (!tune)
 		return ERR_PTR(-ENOMEM);
 	mutex_init(&tune->lock);
-	tune->repeater = er;
-	tune->ops = ops;
-	tune->dev = dev;
-	tune->buffer = devm_kzalloc(dev, 100, GFP_KERNEL);
-	tune->sequence = devm_kzalloc(dev, 12, GFP_KERNEL);
+	tune->repeater = rep_data;
+	tune->ops = register_repeater;
+	tune->dev = tune_register;
+	tune->buffer = devm_kzalloc(tune_register, 100, GFP_KERNEL);
+	tune->sequence = devm_kzalloc(tune_register, 12, GFP_KERNEL);
 	if (!tune->buffer || !tune->sequence)
 		return ERR_PTR(-ENOMEM);
 	class_dev = device_create(repeater_tune_class, NULL, 0, NULL, "register_tune");
@@ -518,7 +523,7 @@ struct register_tune *eusb2_repeater_register_tune_register(
 	}
 	return tune;
 }
-EXPORT_SYMBOL(eusb2_repeater_register_tune_register);
+EXPORT_SYMBOL_GPL(eusb2_repeater_register_tune_register);
 
 void eusb2_repeater_register_tune_unregister(struct register_tune *errt)
 {
@@ -535,7 +540,7 @@ void eusb2_repeater_register_tune_unregister(struct register_tune *errt)
 		repeater_tune_class = NULL;
 	}
 }
-EXPORT_SYMBOL(eusb2_repeater_register_tune_unregister);
+EXPORT_SYMBOL_GPL(eusb2_repeater_register_tune_unregister);
 
 #define INIT_MAX_CNT 5
 static int eusb2_repeater_init(struct usb_repeater *ur)

@@ -597,3 +597,21 @@ Duas compilações idênticas, 64 CRCs compartilhados e sete etiquetas KCFI conf
 ## 2026-12-30 · snd-usb-audio-qmi no NX809J / device trial
 
 O [ensaio](snd-usb-audio-qmi-device-trial.md) confirmou boot, identidade Coding-BR e vínculo da plataforma. As duas partições foram conferidas. O áudio USB real, DSP, IOMMU e concorrência permanecem sem teste. / Boot, identity and binding passed. Real USB audio, DSP, IOMMU and concurrency remain unverified.
+
+
+## 2026-12-30 · repeater-qti-pmic-eusb2 · interface revisada / interface reviewed
+
+44/44 CRCs de importação, 3/3 de exportação e 5/5 KCFI conferem em duas compilações idênticas. As exportações são GPL como no original. Os nomes de parâmetros são inferidos. [Ensaio local](repeater-eusb2-device-trial.md) preparado, sem instalação. O teste exige recuperação independente de USB. / Local trial prepared, with physical USB and charging unverified.
+
+
+**repeater-qti-pmic-eusb2 · ensaio interrompido.** O TWRP não conseguiu montar `/data` e não pôde acessar a recuperação persistente. Nenhuma partição foi gravada. O original permaneceu ativo após o retorno ao Android. [Resultado](../validation/repeater-eusb2-aborted-trial.json). / No partition write occurred.
+
+
+## 2026-12-30 · st54jnfc · ensaio preparado / trial prepared
+
+Duas compilações idênticas, 54 CRCs compartilhados e 14.808 casos simulados conferidos. A assinatura e as imagens locais passaram na pré-verificação. O original permanece ativo. [Ensaio](st54jnfc-device-trial.md). / Physical NFC remains unverified.
+
+
+## 2026-12-30 · st54jnfc no NX809J / device trial
+
+O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vínculo I2C. As partições foram conferidas. NFC físico, interrupções e suspensão permanecem sem validação. / Boot, identity and binding passed. Physical NFC remains unverified.
