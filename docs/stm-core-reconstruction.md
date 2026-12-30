@@ -37,3 +37,12 @@ Requer Clang Android 19 r536225, compilação ARM64 preparada, pyelftools e Unic
 ## Revisão estrita adicional / Additional strict review
 
 47/54 funções brutas coincidiram com CRCs de kernel gerados de fonte. O runtime normalizado continua divergente. As verificações KCFI foram mantidas. [Diagnóstico](../validation/stm-core-local-strict-attempt.json). Sem instalação. / No installation.
+
+### Revisão adicional da fonte upstream
+
+O `core.c` local coincide byte a byte com Linux estável v6.12.23.
+As sete funções com diferenças no binário também têm texto idêntico nessa
+revisão. Os 49 prefixos KCFI identificados nos dois módulos coincidem, mas
+a instrumentação de chamadas indiretas ainda difere. O módulo permanece
+parcial e a proteção foi mantida.
+[Fontes consultadas e resultados](../validation/stm-core-upstream-source-review.json).
