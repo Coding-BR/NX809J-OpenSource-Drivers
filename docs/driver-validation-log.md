@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [KGSL](kgsl-nubia-source-review.md). Objeto ARM64 compilado da árvore pública NX809J. 1.241 símbolos de função coincidentes, módulo parcial sem instalação. / Composite object only, no installation.
+
 **31/12/2026 ·** [Fontes públicas NX809J](nubia-public-source-review.md). Seis objetos comparados. As candidatas locais foram preservadas após revisão das diferenças de inicialização e concorrência. / Six public source objects compared, no installation.
 
 **31/12/2026 ·** [QRTR](qrtr-source-review.md). Ajuste do registro conforme o original, 52 funções brutas coincidentes. Runtime parcial, sem instalação. / Stock-aligned log, partial runtime, no installation.
