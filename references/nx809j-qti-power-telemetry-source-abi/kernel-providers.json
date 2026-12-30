@@ -1,0 +1,243 @@
+[
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346",
+      "platform_get_irq": "0xa39e1523"
+    }
+  },
+  {
+    "build_target": "drivers/base/power/runtime.o",
+    "kernel_path": "drivers/base/power/runtime.c",
+    "sha256": "9816a269f7b45f81e086aea0282e1d9aa985a09f14462b0341fecd8198fe02ba",
+    "symbols": {
+      "__pm_runtime_disable": "0x18a6f2bd",
+      "pm_runtime_enable": "0x5255a8ce"
+    }
+  },
+  {
+    "build_target": "drivers/nvmem/core.o",
+    "kernel_path": "drivers/nvmem/core.c",
+    "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+    "symbols": {
+      "devm_nvmem_device_get": "0xb070a40c",
+      "nvmem_device_read": "0x9cf885fe",
+      "nvmem_device_write": "0x9cf885fe"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_property": "0x9a0c7532"
+    }
+  },
+  {
+    "build_target": "drivers/of/platform.o",
+    "kernel_path": "drivers/of/platform.c",
+    "sha256": "06c93dc6fd3ffb96bb2f13e89f17799332e3560d5ff5af5f58ecbf301735887c",
+    "symbols": {
+      "of_find_device_by_node": "0x65e45ac5"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_count_elems_of_size": "0xa657ffb0",
+      "of_property_read_string_helper": "0xa5f75b8e",
+      "of_property_read_variable_u16_array": "0x36a9c604"
+    }
+  },
+  {
+    "build_target": "drivers/pmdomain/core.o",
+    "kernel_path": "drivers/pmdomain/core.c",
+    "sha256": "73d448695923c639325cd5dc35d438737a77658bea616e0ddc35ea0713b9514a",
+    "symbols": {
+      "dev_pm_genpd_add_notifier": "0xfdb3ae15",
+      "dev_pm_genpd_remove_notifier": "0x11699bf9"
+    }
+  },
+  {
+    "build_target": "kernel/cpu.o",
+    "kernel_path": "kernel/cpu.c",
+    "sha256": "d96e0dfa725d293425af62629157366d0de8ba1e603a05d068e207354115293a",
+    "symbols": {
+      "__cpu_online_mask": "0x4e994f70"
+    }
+  },
+  {
+    "build_target": "kernel/events/core.o",
+    "kernel_path": "kernel/events/core.c",
+    "sha256": "acb4931d99916d11634240819c3c8e6b7599ab410224981c6e42757ae8a9bce1",
+    "symbols": {
+      "perf_trace_run_bpf_submit": "0x2a290ade"
+    }
+  },
+  {
+    "build_target": "kernel/irq/chip.o",
+    "kernel_path": "kernel/irq/chip.c",
+    "sha256": "03b47481757c238f9004a66b4c931d55b4eea638adf58c3a3af37ef464c8b69d",
+    "symbols": {
+      "irq_modify_status": "0xd467c05d"
+    }
+  },
+  {
+    "build_target": "kernel/irq/devres.o",
+    "kernel_path": "kernel/irq/devres.c",
+    "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "symbols": {
+      "devm_request_threaded_irq": "0x4683501f"
+    }
+  },
+  {
+    "build_target": "kernel/irq/manage.o",
+    "kernel_path": "kernel/irq/manage.c",
+    "sha256": "be9d5516fe884186c30a553cbc5a2b53e13d55dc0875dc0826b21991f918330b",
+    "symbols": {
+      "disable_irq_nosync": "0x8e3336dd",
+      "enable_irq": "0x8e3336dd",
+      "irq_set_irq_wake": "0xfe9be5a6"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "__mutex_init": "0x81d49dc6",
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/params.o",
+    "kernel_path": "kernel/params.c",
+    "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+    "symbols": {
+      "param_ops_int": "0xfc32a8b7"
+    }
+  },
+  {
+    "build_target": "kernel/sched/core.o",
+    "kernel_path": "kernel/sched/core.c",
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": {
+      "preempt_schedule_notrace": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/time/timekeeping.o",
+    "kernel_path": "kernel/time/timekeeping.c",
+    "sha256": "3a7df98afc92addca0cf30f6d95d0d6da60babb78fdadd6d74753746ec3e2734",
+    "symbols": {
+      "ktime_get": "0xff9a6e5c"
+    }
+  },
+  {
+    "build_target": "kernel/trace/bpf_trace.o",
+    "kernel_path": "kernel/trace/bpf_trace.c",
+    "sha256": "7ccb0b8865f9ce2ba1e696115b79bf8616477e3f318bf2785fcd43f11273a95a",
+    "symbols": {
+      "bpf_trace_run4": "0x1c4f6ddb"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace.o",
+    "kernel_path": "kernel/trace/trace.c",
+    "sha256": "cf647e5e94e25bb31c001eac0984499b457ef980dfb65a38cdb6b1139532ea34",
+    "symbols": {
+      "trace_event_buffer_commit": "0xffe3783c",
+      "trace_handle_return": "0x214af8bf"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_event_perf.o",
+    "kernel_path": "kernel/trace/trace_event_perf.c",
+    "sha256": "ee835803aba2fde3d5d8835652246289ab31346c04edff2d5ca7eafb0d06db13",
+    "symbols": {
+      "perf_trace_buf_alloc": "0x231ad1b8"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_events.o",
+    "kernel_path": "kernel/trace/trace_events.c",
+    "sha256": "7b60fff86e262b8da3f73ac530c0ae00f7dfdf97fb3f6ec7cb7220f710f894f1",
+    "symbols": {
+      "trace_event_buffer_reserve": "0x40964d00",
+      "trace_event_raw_init": "0x03bb0b0a",
+      "trace_event_reg": "0xa592c8d9"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_events_trigger.o",
+    "kernel_path": "kernel/trace/trace_events_trigger.c",
+    "sha256": "598e05cb633ba3fbdb1ade7737c7383ee2627893127b173c3ded5b7edc6efaf2",
+    "symbols": {
+      "__trace_trigger_soft_disabled": "0xcb5e01d7"
+    }
+  },
+  {
+    "build_target": "kernel/trace/trace_output.o",
+    "kernel_path": "kernel/trace/trace_output.c",
+    "sha256": "9c39eb4f57a79689b2f982e9e6c50904326787f538be0a09637b13a53b23a9d5",
+    "symbols": {
+      "trace_event_printf": "0xa84d2cea",
+      "trace_raw_output_prep": "0xa5de8526"
+    }
+  },
+  {
+    "build_target": "lib/list_debug.o",
+    "kernel_path": "lib/list_debug.c",
+    "sha256": "5b3bba2beed4629aee9fa0f3fcab346713d5e9b057c8911dde6b3e0e6f202ee2",
+    "symbols": {
+      "__list_add_valid_or_report": "0x6fabd45b",
+      "__list_del_entry_valid_or_report": "0x802f8919"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "scnprintf": "0xf4386284"
+    }
+  }
+]

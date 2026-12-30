@@ -1,0 +1,30 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/tty/serial",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "cf9b94d698d292b2329323f11f7bf43aa6790a27c4f553c0563322d3e7907bdb",
+  "verify_dependencies": true
+}

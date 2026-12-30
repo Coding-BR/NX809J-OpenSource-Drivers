@@ -1,0 +1,53 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_POWER_TELEMETRY_FRAMEWORK=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/powercap/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_smem_alloc": "smem",
+    "qcom_smem_get": "smem",
+    "qcom_smem_is_available": "smem",
+    "qptm_available_node_count": "qptf",
+    "qptm_data_update_notifier_register": "qptf",
+    "qptm_data_update_notifier_unregister": "qptf",
+    "qptm_for_each_node": "qptf",
+    "qptm_get_energy_in_uj": "qptf",
+    "qptm_get_node_id": "qptf",
+    "qptm_get_node_name": "qptf",
+    "qptm_get_power_in_uw": "qptf"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qptf",
+      "reference": "nx809j-qptf-source-abi"
+    },
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "stock_sha256": "5b8a892deb76dee260b6f22018ef41389228ca2109aea2c20ee77d449b8376e3",
+  "verify_dependencies": true
+}

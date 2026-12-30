@@ -29,3 +29,11 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_qptf.sh
 ~~~
 
 Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a host C compiler are required. The script produces an unsigned candidate.
+
+## Revisão estrita offline / Strict offline review
+
+A comparação com provedores recompilados passou em 39/39 funções brutas, 29 CRCs do kernel, 0 CRCs de módulos e 12 exportações. As seções e relocações normalizadas e as dependências coincidiram. Esta candidata não foi assinada ou instalada nesta revisão. A operação física permanece sem teste nesta revisão. Os ensaios anteriores permanecem como histórico.
+
+The comparison with rebuilt providers matched raw functions, kernel and module CRCs, exports, normalized sections and relocations, and dependencies. This revision was unsigned and uninstalled. Physical behavior remains untested for this revision. Earlier trials remain historical.
+
+[Relatório / Report](../validation/qptf-strict-upgrade-candidate.json) · [Fontes / Sources](../references/nx809j-qptf-source-abi/evidence.json) · [Comparações / Comparisons](../validation/strict-provider-upgrades/qptf/)

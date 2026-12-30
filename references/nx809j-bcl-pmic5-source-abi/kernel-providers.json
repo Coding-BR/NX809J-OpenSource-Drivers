@@ -1,0 +1,193 @@
+[
+  {
+    "build_target": "arch/arm64/lib/memcpy.o",
+    "kernel_path": "arch/arm64/lib/memcpy.S",
+    "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+    "symbols": {
+      "memcpy": "0x8a7493b2"
+    }
+  },
+  {
+    "build_target": "drivers/base/core.o",
+    "kernel_path": "drivers/base/core.c",
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": {
+      "_dev_err": "0x6b10178d"
+    }
+  },
+  {
+    "build_target": "drivers/base/devres.o",
+    "kernel_path": "drivers/base/devres.c",
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": {
+      "devm_kmalloc": "0xd1263f9d"
+    }
+  },
+  {
+    "build_target": "drivers/base/platform.o",
+    "kernel_path": "drivers/base/platform.c",
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": {
+      "__platform_driver_register": "0x26d0cf2d",
+      "platform_driver_unregister": "0x8af50346",
+      "platform_get_irq_byname": "0x95367eeb"
+    }
+  },
+  {
+    "build_target": "drivers/base/regmap/regmap.o",
+    "kernel_path": "drivers/base/regmap/regmap.c",
+    "sha256": "f0013194f42845a0da59cb6c68b9566b6d08caeed83e5bd7262034f75e259632",
+    "symbols": {
+      "dev_get_regmap": "0x38acd0f5",
+      "regmap_bulk_read": "0x230bd3d9",
+      "regmap_read": "0x23aa8f00",
+      "regmap_write": "0x8b1835dc"
+    }
+  },
+  {
+    "build_target": "drivers/nvmem/core.o",
+    "kernel_path": "drivers/nvmem/core.c",
+    "sha256": "7bae35b35ea3fea2c1ecbf8f8ae82a8ebcab5de62ace841a229131cd54de56e6",
+    "symbols": {
+      "nvmem_cell_get": "0x8ac07a09",
+      "nvmem_cell_put": "0x14c13a02",
+      "nvmem_cell_read": "0x22690a37"
+    }
+  },
+  {
+    "build_target": "drivers/of/address.o",
+    "kernel_path": "drivers/of/address.c",
+    "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+    "symbols": {
+      "__of_get_address": "0xc07a2e81"
+    }
+  },
+  {
+    "build_target": "drivers/of/base.o",
+    "kernel_path": "drivers/of/base.c",
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": {
+      "of_find_property": "0x9a0c7532"
+    }
+  },
+  {
+    "build_target": "drivers/of/device.o",
+    "kernel_path": "drivers/of/device.c",
+    "sha256": "cf8f77133cf15587976eeb4adf0d4116f1890fe93770ddc98da7c378d06cb2a8",
+    "symbols": {
+      "of_device_get_match_data": "0xbe4e2011"
+    }
+  },
+  {
+    "build_target": "drivers/of/property.o",
+    "kernel_path": "drivers/of/property.c",
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": {
+      "of_property_read_string": "0xfc9f25c0"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_core.o",
+    "kernel_path": "drivers/thermal/thermal_core.c",
+    "sha256": "19aaf1a34f0a28d6c9d361a4230f4b0518a26c43d5f9cb81db9e215bb7bdde5e",
+    "symbols": {
+      "thermal_zone_device_enable": "0x5523afbd",
+      "thermal_zone_device_unregister": "0xd2811e7e",
+      "thermal_zone_device_update": "0xdefb5df8"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_helpers.o",
+    "kernel_path": "drivers/thermal/thermal_helpers.c",
+    "sha256": "b09d7154b67c6d124c566ab4fec764a66b2581e6aea5132f7d474128b634959b",
+    "symbols": {
+      "thermal_cdev_update": "0x331d8a55"
+    }
+  },
+  {
+    "build_target": "drivers/thermal/thermal_of.o",
+    "kernel_path": "drivers/thermal/thermal_of.c",
+    "sha256": "595a1f64a744237f78380cfc7e63226bb1890ef03de7202842aa4490c87879cf",
+    "symbols": {
+      "devm_thermal_of_zone_register": "0x0a45cfe3"
+    }
+  },
+  {
+    "build_target": "kernel/irq/devres.o",
+    "kernel_path": "kernel/irq/devres.c",
+    "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+    "symbols": {
+      "devm_request_threaded_irq": "0x4683501f"
+    }
+  },
+  {
+    "build_target": "kernel/irq/manage.o",
+    "kernel_path": "kernel/irq/manage.c",
+    "sha256": "be9d5516fe884186c30a553cbc5a2b53e13d55dc0875dc0826b21991f918330b",
+    "symbols": {
+      "disable_irq_nosync": "0x8e3336dd",
+      "enable_irq": "0x8e3336dd",
+      "irq_set_irq_wake": "0xfe9be5a6"
+    }
+  },
+  {
+    "build_target": "kernel/locking/mutex.o",
+    "kernel_path": "kernel/locking/mutex.c",
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": {
+      "__mutex_init": "0x81d49dc6",
+      "mutex_lock": "0x995658e3",
+      "mutex_unlock": "0x995658e3"
+    }
+  },
+  {
+    "build_target": "kernel/module/version.o",
+    "kernel_path": "kernel/module/version.c",
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": {
+      "module_layout": "0xe976b219"
+    }
+  },
+  {
+    "build_target": "kernel/notifier.o",
+    "kernel_path": "kernel/notifier.c",
+    "sha256": "1f4a1b2384a8751d780d39a748ef5beda21149f6e715af54df131ff9add2c44e",
+    "symbols": {
+      "blocking_notifier_call_chain": "0x559ff49a",
+      "blocking_notifier_chain_register": "0xbde3e279",
+      "blocking_notifier_chain_unregister": "0xbde3e279"
+    }
+  },
+  {
+    "build_target": "kernel/panic.o",
+    "kernel_path": "kernel/panic.c",
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": {
+      "__stack_chk_fail": "0xd272d446"
+    }
+  },
+  {
+    "build_target": "kernel/printk/printk.o",
+    "kernel_path": "kernel/printk/printk.c",
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": {
+      "_printk": "0x16b5b21d"
+    }
+  },
+  {
+    "build_target": "lib/vsprintf.o",
+    "kernel_path": "lib/vsprintf.c",
+    "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+    "symbols": {
+      "snprintf": "0xf4386284"
+    }
+  },
+  {
+    "build_target": "mm/slub.o",
+    "kernel_path": "mm/slub.c",
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": {
+      "kfree": "0x31359e90"
+    }
+  }
+]

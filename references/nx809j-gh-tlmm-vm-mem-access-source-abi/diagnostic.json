@@ -1,0 +1,51 @@
+{
+  "config_defines": [
+    "CONFIG_QTVM_WITH_AVF=1",
+    "CONFIG_GH_MEM_NOTIFIER=1",
+    "CONFIG_GH_RM_DRV=1",
+    "CONFIG_GH_ARM64_DRV=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/soc/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "gh_mem_notifier_register": "gh_mem_notifier",
+    "gh_mem_notifier_unregister": "gh_mem_notifier",
+    "gh_rm_get_vm_name": "gh_rm_drv",
+    "gh_rm_mem_notify": "gh_rm_drv",
+    "gh_rm_register_notifier": "gh_rm_drv",
+    "gh_rm_unregister_notifier": "gh_rm_drv",
+    "ghd_rm_get_vmid": "gh_rm_drv",
+    "ghd_rm_mem_reclaim": "gh_rm_drv",
+    "ghd_rm_mem_share": "gh_rm_drv",
+    "msm_gpio_get_pin_address": "pinctrl-msm"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "gh_mem_notifier",
+      "reference": "nx809j-gh-mem-notifier-source-abi"
+    },
+    {
+      "module": "gh_rm_drv",
+      "reference": "nx809j-gh-rm-drv-source-abi"
+    },
+    {
+      "module": "pinctrl-msm",
+      "reference": "nx809j-pinctrl-msm-source-abi"
+    }
+  ],
+  "stock_sha256": "d3c3662c610e469542ad44e95a0e1842dca9faa36fe31d93cf44133e753e9c6e",
+  "verify_dependencies": true
+}

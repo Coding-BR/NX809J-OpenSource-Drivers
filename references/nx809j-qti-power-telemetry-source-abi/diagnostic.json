@@ -1,0 +1,40 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_POWER_TELEMETRY_FRAMEWORK=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/powercap/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qptm_channel_register": "qptf",
+    "qptm_channel_unregister": "qptf",
+    "qptm_power_data_update": "qptf"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "qptf",
+      "reference": "nx809j-qptf-source-abi"
+    }
+  ],
+  "stock_sha256": "05476b84433f2fcc6fd72aca3e7406a0bbe048833543b276c9c9e19db4a07437",
+  "verify_dependencies": true
+}

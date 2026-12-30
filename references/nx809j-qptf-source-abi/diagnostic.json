@@ -1,0 +1,38 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_POWER_TELEMETRY_FRAMEWORK=1",
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "get_qptm_by_powerzone",
+    "qptm_available_node_count",
+    "qptm_channel_register",
+    "qptm_channel_unregister",
+    "qptm_data_update_notifier_register",
+    "qptm_data_update_notifier_unregister",
+    "qptm_for_each_node",
+    "qptm_get_energy_in_uj",
+    "qptm_get_node_id",
+    "qptm_get_node_name",
+    "qptm_get_power_in_uw",
+    "qptm_power_data_update"
+  ],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/powercap/qcom",
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {},
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [],
+  "stock_sha256": "840bfce0b5d11087aec6340724b08e66a026fd502ef5131848d9af5bfeef95ab",
+  "verify_dependencies": true
+}

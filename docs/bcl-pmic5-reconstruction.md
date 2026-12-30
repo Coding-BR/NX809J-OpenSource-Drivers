@@ -39,3 +39,11 @@ Requer Clang Android 19 r536225, arquivos de compilação ARM64, Python com pyel
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-bcl-pmic5-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Revisão estrita offline / Strict offline review
+
+A comparação com provedores recompilados passou em 20/20 funções brutas, 37 CRCs do kernel, 2 CRCs de módulos e 0 exportações. As seções e relocações normalizadas e as dependências coincidiram. Esta candidata não foi assinada ou instalada nesta revisão. A operação física permanece sem teste nesta revisão. Os ensaios anteriores permanecem como histórico.
+
+The comparison with rebuilt providers matched raw functions, kernel and module CRCs, exports, normalized sections and relocations, and dependencies. This revision was unsigned and uninstalled. Physical behavior remains untested for this revision. Earlier trials remain historical.
+
+[Relatório / Report](../validation/bcl-pmic5-strict-upgrade-candidate.json) · [Fontes / Sources](../references/nx809j-bcl-pmic5-source-abi/evidence.json) · [Comparações / Comparisons](../validation/strict-provider-upgrades/bcl-pmic5/)

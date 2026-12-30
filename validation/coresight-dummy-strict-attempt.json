@@ -1,0 +1,13 @@
+{
+  "device_test": false,
+  "failure_stage": "modpost",
+  "reason": "Existing local request cleanup adaptation adds kfree. The strict build did not link. Preserve the cleanup until ownership can be established.",
+  "reference": "references/nx809j-coresight-dummy-source-abi/evidence.json",
+  "signed": false,
+  "state": "partial_diagnostic",
+  "stock_imports_kfree": false,
+  "stock_sha256": "fa1180942b07c60ab039d50ed0d74cd77a26816294d16e30734593d2d5e0db12",
+  "unresolved_imports": [
+    "kfree"
+  ]
+}

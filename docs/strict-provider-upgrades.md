@@ -22,3 +22,25 @@ Prepare o ambiente conforme a [comparação em lote](offline-provider-batch.md).
 A tentativa estrita de [qcom_glink](../validation/qcom-glink-strict-attempt.json) coincidiu em 49/50 funções e nos CRCs de importação e exportação. Uma adaptação local existente mantém uma diferença de código. As seções normalizadas ainda divergem. As candidatas de `qcom_glink_smem`, `rproc_qcom_common` e `qcom_sysmon` aguardam a validação do provedor. A [proveniência das fontes e do kernel](../references/glink-chain-source-provenance.json) fixa as entradas. Os arquivos em [registro](../tools/register_strict_glink_chain.py) preparam a tentativa e as fontes de referência estão em [GLINK](../references/nx809j-qcom-glink/sources.json), [GLINK SMEM](../references/nx809j-qcom-glink-smem/sources.json), [remoteproc](../references/nx809j-rproc-qcom-common/SOURCE.md) e [sysmon](../references/nx809j-qcom-sysmon/SOURCE.md).
 
 The strict GLINK attempt matched 49/50 functions and import/export CRCs. An existing local adaptation leaves a code difference, and normalized sections still differ. Its three dependent candidates remain unverified. No device installation occurred.
+
+## Rodada adicional · Additional batch
+
+| Módulo | Funções | CRCs kernel + módulos | Exportações | Evidências |
+|---|---:|---:|---:|---|
+| debugcc-alor | 2/2 | 7 + 5 | 0 | [Relatório](../validation/debugcc-alor-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-debugcc-alor-source-abi/evidence.json) |
+| gh_tlmm_vm_mem_access | 9/9 | 24 + 10 | 0 | [Relatório](../validation/gh-tlmm-vm-mem-access-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-gh-tlmm-vm-mem-access-source-abi/evidence.json) |
+| qptf | 39/39 | 29 + 0 | 12 | [Relatório](../validation/qptf-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qptf-source-abi/evidence.json) |
+| bcl_pmic5 | 20/20 | 37 + 2 | 0 | [Relatório](../validation/bcl-pmic5-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-bcl-pmic5-source-abi/evidence.json) |
+| qcom-spmi-adc5-gen3 | 26/26 | 49 + 7 | 3 | [Relatório](../validation/qcom-spmi-adc5-gen3-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qcom-spmi-adc5-gen3-source-abi/evidence.json) |
+| qti_power_telemetry | 22/22 | 45 + 5 | 0 | [Relatório](../validation/qti-power-telemetry-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qti-power-telemetry-source-abi/evidence.json) |
+| msm_geni_serial | 89/89 | 134 + 2 | 0 | [Relatório](../validation/msm-geni-serial-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-msm-geni-serial-source-abi/evidence.json) |
+
+As sete candidatas coincidiram em funções, dependências, CRCs, exportações e seções normalizadas. As fontes de kernel estão fixadas na [proveniência](../references/strict-legacy-kernel-provenance.json). Os [esquemas de compilação](../references/strict-legacy-build-specs.json) e o [registrador](../tools/register_legacy_strict_batch.py) documentam as entradas. Nenhuma candidata desta rodada foi assinada, instalada ou testada no telefone.
+
+All seven candidates matched the checked offline criteria. Physical operation remains unverified. No candidate was signed or installed in this batch.
+
+**CoreSight dummy permanece parcial.** A adaptação local libera uma requisição e introduz `kfree`, ausente nas importações do original. O modpost falhou. A limpeza foi preservada enquanto a propriedade da memória não for esclarecida. [Tentativa](../validation/coresight-dummy-strict-attempt.json) · [Fontes](../references/nx809j-coresight-dummy/strict-sources.json).
+
+CoreSight dummy remains partial. The local cleanup adds an import absent from stock, and modpost failed. Ownership needs review before changing cleanup.
+
+**qti_ptd_share.** 8/8 funções, 10 CRCs do kernel e 14 CRCs de módulos coincidem, com dependências e seções normalizadas. Sem instalação. / No installation. [Relatório](../validation/qti-ptd-share-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qti-ptd-share-source-abi/evidence.json).

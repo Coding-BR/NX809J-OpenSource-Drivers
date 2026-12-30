@@ -1,0 +1,48 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QCOM_SPMI_ADC5_GEN3_MODULE=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "adc_tm_channel_measure_gen3",
+    "adc_tm_disable_chan_meas_gen3",
+    "get_adc_tm_gen3"
+  ],
+  "kernel_include_dirs": [],
+  "macro_prefix": "../soc-repo/drivers/iio/adc",
+  "module_forced_includes": [
+    "include/linux/iio/adc/qcom-vadc-common.h",
+    "include/dt-bindings/iio/qcom,spmi-vadc.h"
+  ],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "adc_tm_absolute_rthr_gen3": "qcom-vadc-common",
+    "adc_tm_scale_therm_voltage_100k_gen3": "qcom-vadc-common",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "qcom_adc5_hw_scale": "qcom-vadc-common",
+    "qcom_adc5_prescaling_from_dt": "qcom-vadc-common"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "qcom-vadc-common",
+      "reference": "nx809j-qcom-vadc-common-source-abi"
+    },
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    }
+  ],
+  "stock_sha256": "d2e3b893155ec584a775688e06bf52bc4e012fb3159165f19bb81fd408ac0584",
+  "verify_dependencies": true
+}

@@ -1,4 +1,52 @@
 {
+  "bcl-pmic5": {
+    "comparisons": "validation/strict-provider-upgrades/bcl-pmic5",
+    "exports": 0,
+    "functions": 20,
+    "kernel_imports": 37,
+    "module": "bcl_pmic5",
+    "module_imports": 2,
+    "reference": "references/nx809j-bcl-pmic5-source-abi",
+    "report": "validation/bcl-pmic5-strict-upgrade-candidate.json",
+    "report_sha256": "046154b3c6264d8faece6a7f833cee980b57f130b105e3be823e12669225318a",
+    "source_evidence": "references/nx809j-bcl-pmic5-source-abi/evidence.json"
+  },
+  "debugcc-alor": {
+    "comparisons": "validation/strict-provider-upgrades/debugcc-alor",
+    "exports": 0,
+    "functions": 2,
+    "kernel_imports": 7,
+    "module": "debugcc-alor",
+    "module_imports": 5,
+    "reference": "references/nx809j-debugcc-alor-source-abi",
+    "report": "validation/debugcc-alor-strict-upgrade-candidate.json",
+    "report_sha256": "76780d08841b5ddd09d6968b1aa36ec700780c2a80afd02d41b69f56dff8348b",
+    "source_evidence": "references/nx809j-debugcc-alor-source-abi/evidence.json"
+  },
+  "gh-tlmm-vm-mem-access": {
+    "comparisons": "validation/strict-provider-upgrades/gh-tlmm-vm-mem-access",
+    "exports": 0,
+    "functions": 9,
+    "kernel_imports": 24,
+    "module": "gh_tlmm_vm_mem_access",
+    "module_imports": 10,
+    "reference": "references/nx809j-gh-tlmm-vm-mem-access-source-abi",
+    "report": "validation/gh-tlmm-vm-mem-access-strict-upgrade-candidate.json",
+    "report_sha256": "d0dffec304d675e9c3a923f8f3a8a949eab8ef27dcfab42158bcb55c7497aa26",
+    "source_evidence": "references/nx809j-gh-tlmm-vm-mem-access-source-abi/evidence.json"
+  },
+  "msm-geni-serial": {
+    "comparisons": "validation/strict-provider-upgrades/msm-geni-serial",
+    "exports": 0,
+    "functions": 89,
+    "kernel_imports": 134,
+    "module": "msm_geni_serial",
+    "module_imports": 2,
+    "reference": "references/nx809j-msm-geni-serial-source-abi",
+    "report": "validation/msm-geni-serial-strict-upgrade-candidate.json",
+    "report_sha256": "3946fa278443917a82e6678091ca89c16962aa596f63c52f47ec7e2bd03db7f8",
+    "source_evidence": "references/nx809j-msm-geni-serial-source-abi/evidence.json"
+  },
   "msm-gpi": {
     "comparisons": "validation/strict-provider-upgrades/msm-gpi",
     "exports": 13,
@@ -10,6 +58,54 @@
     "report": "validation/msm-gpi-strict-upgrade-candidate.json",
     "report_sha256": "ff6f1f240a093af4753fe036075587bbbb36e6aa96e944eadde2ce81c780a84e",
     "source_evidence": "references/nx809j-msm-gpi-source-abi/evidence.json"
+  },
+  "qcom-spmi-adc5-gen3": {
+    "comparisons": "validation/strict-provider-upgrades/qcom-spmi-adc5-gen3",
+    "exports": 3,
+    "functions": 26,
+    "kernel_imports": 49,
+    "module": "qcom-spmi-adc5-gen3",
+    "module_imports": 7,
+    "reference": "references/nx809j-qcom-spmi-adc5-gen3-source-abi",
+    "report": "validation/qcom-spmi-adc5-gen3-strict-upgrade-candidate.json",
+    "report_sha256": "0f819223df4f6c4c17317b4eb3cd66576d54cc01572d1a15a7417133950a90f3",
+    "source_evidence": "references/nx809j-qcom-spmi-adc5-gen3-source-abi/evidence.json"
+  },
+  "qptf": {
+    "comparisons": "validation/strict-provider-upgrades/qptf",
+    "exports": 12,
+    "functions": 39,
+    "kernel_imports": 29,
+    "module": "qptf",
+    "module_imports": 0,
+    "reference": "references/nx809j-qptf-source-abi",
+    "report": "validation/qptf-strict-upgrade-candidate.json",
+    "report_sha256": "a6bb3e8ad354ff6115d8d56dc1cb25cfaa0aef2d79b9f131e61ebb477b106e84",
+    "source_evidence": "references/nx809j-qptf-source-abi/evidence.json"
+  },
+  "qti-power-telemetry": {
+    "comparisons": "validation/strict-provider-upgrades/qti-power-telemetry",
+    "exports": 0,
+    "functions": 22,
+    "kernel_imports": 45,
+    "module": "qti_power_telemetry",
+    "module_imports": 5,
+    "reference": "references/nx809j-qti-power-telemetry-source-abi",
+    "report": "validation/qti-power-telemetry-strict-upgrade-candidate.json",
+    "report_sha256": "4800f61edf9f295c333a0db4dafcb7786e4f8077c8e4c7c59ae782171290ff96",
+    "source_evidence": "references/nx809j-qti-power-telemetry-source-abi/evidence.json"
+  },
+  "qti-ptd-share": {
+    "comparisons": "validation/strict-provider-upgrades/qti-ptd-share",
+    "exports": 0,
+    "functions": 8,
+    "kernel_imports": 10,
+    "module": "qti_ptd_share",
+    "module_imports": 14,
+    "reference": "references/nx809j-qti-ptd-share-source-abi",
+    "report": "validation/qti-ptd-share-strict-upgrade-candidate.json",
+    "report_sha256": "92ebc27ea17fb596078e9236b7c777cacf3aa50afe5e4ac63b0acd226730eb6d",
+    "source_evidence": "references/nx809j-qti-ptd-share-source-abi/evidence.json"
   },
   "ufshcd-crypto-qti": {
     "comparisons": "validation/strict-provider-upgrades/ufshcd-crypto-qti",

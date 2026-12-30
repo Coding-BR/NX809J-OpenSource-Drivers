@@ -1,0 +1,38 @@
+{
+  "config_defines": [
+    "CONFIG_IPC_LOGGING=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "kernel_include_dirs": [
+    "."
+  ],
+  "macro_prefix": "../soc-repo/drivers/clk/qcom",
+  "module_include_dirs": [
+    "."
+  ],
+  "provider_symbols": {
+    "clk_debug_measure_register": "clk-qcom",
+    "clk_debug_mux_ops": "clk-qcom",
+    "clk_dummy_ops": "clk-dummy",
+    "devm_clk_register_debug_mux": "clk-qcom",
+    "map_debug_bases": "clk-qcom"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned legacy source with source-generated kernel and module CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "clk-dummy",
+      "reference": "nx809j-clk-dummy-source-abi"
+    },
+    {
+      "module": "clk-qcom",
+      "reference": "nx809j-clk-qcom-source-abi"
+    }
+  ],
+  "stock_sha256": "84accb3b3385091913a2ba151d5bc09bec0ea4ef1b9286d62a167317656d1198",
+  "verify_dependencies": true
+}

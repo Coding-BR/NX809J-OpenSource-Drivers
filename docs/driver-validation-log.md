@@ -647,3 +647,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **qcom_cache_allocation · comparação offline / offline comparison.** [Relatório](../validation/qcom-cache-allocation-source-abi-candidate.json) confirma funções, CRCs e runtime normalizado com provedores MPAM. As [alterações inferidas](../references/nx809j-qcom-cache-allocation/SOURCE.md) incluem `BUG_ON` e exigem revisão antes de teste físico. Sem instalação nesta etapa. / No installation in this stage.
 
 **slc_mpam · comparação offline / offline comparison.** [Relatório](../validation/slc-mpam-source-abi-candidate.json) registra funções, CRCs e runtime normalizado com provedores reconstruídos. Sem teste físico nesta etapa. / No physical test in this stage.
+
+## Revisão estrita offline / Strict offline review
+
+[Sete comparações adicionais](strict-provider-upgrades.md) passaram com fontes de kernel e módulos recompiladas. Cinco módulos elevaram o inventário a 207/416. [CoreSight dummy](../validation/coresight-dummy-strict-attempt.json) falhou no modpost por uma importação adicionada pela limpeza local. Sem assinatura, instalação ou teste físico nesta rodada. / Seven strict comparisons passed; five changed the inventory classification. CoreSight dummy remains partial. No device installation or test.
+
+**qti_ptd_share · revisão estrita offline.** 8/8 funções e 24 CRCs coincidiram com provedores recompilados. O inventário passou a 208/416. Sem instalação ou teste físico. / No installation or physical test. [Evidências](strict-provider-upgrades.md).

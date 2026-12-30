@@ -16,9 +16,11 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
+**Progresso offline / Offline progress.** 208 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 
-[Provedores reconstruídos de MSM GPI e UFS / Rebuilt MSM GPI and UFS providers](docs/strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.
+[Provedores reconstruídos e revisões estritas / Rebuilt providers and strict reviews](docs/strict-provider-upgrades.md). Comparação offline, sem instalação. / Offline comparison, no installation.
 
 **Novas comparações offline / New offline comparisons.** [Provedores e módulos](docs/offline-provider-batch.md) · [Reconstrução offline de clk-qcom](docs/clk-qcom-lineage-probe.md). Sem instalação no aparelho / No device installation.
 

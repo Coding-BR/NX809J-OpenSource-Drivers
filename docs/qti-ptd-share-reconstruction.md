@@ -33,3 +33,9 @@ Android Clang 19 r536225, ARM64 kernel build files, Python with pyelftools and a
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-qti-ptd-share-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Revisão estrita offline / Strict offline review
+
+Coincidiram 8/8 funções, 10 CRCs do kernel, 14 CRCs de módulos, dependências e seções normalizadas. A candidata não foi assinada nem instalada nesta revisão. / The candidate was unsigned and uninstalled. Physical operation remains untested for this revision.
+
+[Relatório](../validation/qti-ptd-share-strict-upgrade-candidate.json) · [Fontes](../references/nx809j-qti-ptd-share-source-abi/evidence.json) · [Comparações](../validation/strict-provider-upgrades/qti-ptd-share/)

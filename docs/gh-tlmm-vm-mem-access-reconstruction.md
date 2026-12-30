@@ -41,3 +41,11 @@ Requires Android Clang 19 r536225, ARM64 kernel build files, Python with pyelfto
 ## Assinatura do ensaio / Trial signature
 
 [Certificado público Coding-BR do ensaio / Trial public certificate](../certificates/coding-br-gh-tlmm-vm-mem-access-trial.pem). A nova assinatura foi verificada antes da instalação. / The new signature was verified before installation.
+
+## Revisão estrita offline / Strict offline review
+
+A comparação com provedores recompilados passou em 9/9 funções brutas, 24 CRCs do kernel, 10 CRCs de módulos e 0 exportações. As seções e relocações normalizadas e as dependências coincidiram. Esta candidata não foi assinada ou instalada nesta revisão. A operação física permanece sem teste nesta revisão. Os ensaios anteriores permanecem como histórico.
+
+The comparison with rebuilt providers matched raw functions, kernel and module CRCs, exports, normalized sections and relocations, and dependencies. This revision was unsigned and uninstalled. Physical behavior remains untested for this revision. Earlier trials remain historical.
+
+[Relatório / Report](../validation/gh-tlmm-vm-mem-access-strict-upgrade-candidate.json) · [Fontes / Sources](../references/nx809j-gh-tlmm-vm-mem-access-source-abi/evidence.json) · [Comparações / Comparisons](../validation/strict-provider-upgrades/gh-tlmm-vm-mem-access/)
