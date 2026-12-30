@@ -47,3 +47,9 @@ A candidata foi assinada com certificado local Coding-BR e instalada no NX809J. 
 O script atualizado foi executado novamente com Android Clang 19.0.1, r536225, build 12833971. O módulo sem assinatura coincidiu byte a byte com a compilação usada no ensaio. Outra distribuição do Clang 19.0.1, build 12414805, alterou o hash e o Build ID. Use a versão indicada para reproduzir o hash. / The updated script produced a byte-identical unsigned module with build 12833971. A different Clang build changed the hash and Build ID.
 
 [Resultado de reprodução / Reproduction result](../validation/qpace-drv-reproducibility.json)
+
+## Revisão adicional de fontes / Additional source review
+
+Foram revisadas 36 revisões públicas de `qpace.c` no repositório OnePlus. Os links e hashes estão no [registro de revisão](../references/nx809j-qpace-drv-partial-provider/reviewed-history-20261231.json). A revisão mais próxima na comparação textual foi [aa72d73a](https://github.com/LineageOS/android_kernel_oneplus_sm8850/blob/aa72d73ae4a743b4076e32d615325c3f04b55bc2/drivers/soc/qcom/qpace/qpace.c). A fonte local mantém a ordenação de escrita DMA e a tentativa adicional existentes na candidata. Nenhuma dessas revisões foi incorporada nesta rodada. A equivalência completa permanece pendente.
+
+36 public OnePlus `qpace.c` revisions were reviewed. The review record contains links and hashes. The local candidate retains its DMA write ordering and additional retry. No reviewed revision was incorporated in this round. Full equivalence remains pending.

@@ -29,3 +29,13 @@
  	bitmap_sz = BITS_TO_LONGS(nr_pages) * sizeof(long);
  	bitmap = kvzalloc(bitmap_sz, GFP_KERNEL);
  	if (!bitmap) {
+@@ -2790,7 +2794,8 @@
+ 	struct zram *zram;
+ 	int ret, device_id;
+ 
+-	static bool use_qpace = true;
++	/* The NX809J stock zram_add does not select QPaCE at creation. */
++	static bool use_qpace = false;
+ 
+ 	zram = kzalloc(sizeof(struct zram), GFP_KERNEL);
+ 	if (!zram)

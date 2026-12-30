@@ -2,29 +2,34 @@
 
 ## Português
 
-A candidata foi compilada a partir da revisão pública [OnePlus 94d8d14d](../references/nx809j-zram-source-probe/sources.json), com a integração QPaCE e writeback presentes no original. O [patch](../references/nx809j-zram-source-probe/port.patch) adapta a inclusão do cabeçalho QPaCE e a abertura do dispositivo de apoio à API 6.12. A verificação de tamanho zero segue o código do kernel 6.12. Os caminhos e hashes das fontes estão no manifesto.
+A candidata usa a revisão pública [OnePlus 94d8d14d](../references/nx809j-zram-source-probe/sources.json). O [patch](../references/nx809j-zram-source-probe/port.patch) adapta a inclusão do QPaCE e a abertura do dispositivo de apoio à API 6.12. Mantém a rejeição de um dispositivo de apoio sem páginas, conforme o kernel 6.12.
 
-Os 127 CRCs de importação coincidem. Foram gerados 109 pelo kernel e 18 pelos provedores recompilados. O ZSMALLOC passou na comparação estrita. O QPaCE tem 10/10 CRCs de exportação e 10/10 prefixos KCFI coincidentes, com 20/22 funções brutas. Seu runtime permanece parcial.
+Na criação de dispositivos, a fonte OnePlus selecionava QPaCE quando disponível. A função compilada do NX809J chama a consulta de disponibilidade e não seleciona QPaCE nesse ponto. A candidata mantém a seleção desativada para reproduzir o comportamento observado. Essa adaptação é uma inferência a partir do binário e precisa de validação adicional.
 
-No ZRAM, 50/58 corpos coincidem diretamente. A comparação que normaliza chamadas internas e verifica chamadas externas coincide em 56/58. `backing_dev_store` e `zram_add` ainda divergem nesse critério. O runtime normalizado completo diverge. O módulo é experimental, não foi assinado nem instalado e não teve teste físico.
+Os 127 CRCs de importação coincidem. O kernel gerou 109 e os provedores recompilados geraram 18. O ZSMALLOC passou na comparação estrita. O QPaCE tem 10/10 CRCs de exportação e 10/10 prefixos KCFI coincidentes, com 20/22 funções brutas. Seu runtime permanece parcial.
+
+No ZRAM, 53/58 corpos coincidem diretamente. A comparação que normaliza chamadas internas e verifica chamadas externas coincide em 57/58. A diferença restante é `backing_dev_store`. Em emulação ARM64 com serviços simulados, as seis sequências de criação coincidiram. Oito dos nove casos de configuração do dispositivo de apoio coincidiram. No tamanho zero, a candidata retorna EINVAL e preserva o dispositivo anterior, enquanto o original aceita a configuração no modelo simulado. O runtime completo continua divergente. A candidata não foi assinada, instalada ou testada fisicamente.
 
 ## English
 
-The candidate was built from the public [OnePlus 94d8d14d revision](../references/nx809j-zram-source-probe/sources.json), with QPaCE and writeback integration present in stock. The patch adapts the QPaCE header inclusion and backing-device opening to the 6.12 API. The zero-size check follows the 6.12 kernel source.
+The candidate uses the public [OnePlus 94d8d14d revision](../references/nx809j-zram-source-probe/sources.json). The [patch](../references/nx809j-zram-source-probe/port.patch) adapts the QPaCE include and backing-device opening to the 6.12 API. It retains the Linux 6.12 check for a backing device with no pages.
 
-All 127 import CRCs match. The kernel generated 109 and rebuilt providers generated 18. ZSMALLOC passed strict comparison. QPaCE has 10/10 matching export CRCs and 10/10 matching KCFI prefixes, with 20/22 raw functions. Its runtime remains partial.
+The OnePlus source selected QPaCE when available during device creation. The NX809J compiled function calls the availability check and does not select QPaCE at that point. The candidate disables selection to reproduce the observed behavior. This adaptation is inferred from the binary and needs further validation.
 
-For ZRAM, 50/58 function bodies match directly. Normalizing internal calls and checking external calls gives 56/58 matches. `backing_dev_store` and `zram_add` still differ under this comparison. Full normalized runtime differs. The module is experimental and was not signed, installed or physically tested.
+All 127 import CRCs match. The kernel generated 109 and rebuilt providers generated 18. ZSMALLOC passed strict comparison. QPaCE has 10/10 matching export CRCs and KCFI prefixes, and 20/22 raw functions. Its runtime remains partial.
+
+For ZRAM, 53/58 bodies match directly. Normalizing internal calls and checking external calls gives 57/58. The remaining difference is `backing_dev_store`. Six creation sequences matched in ARM64 emulation with mocked services. Eight of nine backing-device cases matched. For zero size, the candidate returns EINVAL and preserves the previous device, while stock accepts the configuration in the simulated model. Full runtime still differs. The candidate was not signed, installed or physically tested.
 
 ## Evidências / Evidence
 
-- [Fontes / Sources](../references/nx809j-zram-source-probe/sources.json) · [Provedores do kernel / Kernel providers](../references/nx809j-zram-source-probe/kernel-providers.json) · [Revisões / Reviewed sources](../references/nx809j-zram-source-probe/reviewed.json)
+- [Fontes / Sources](../references/nx809j-zram-source-probe/sources.json) · [Provedores / Kernel providers](../references/nx809j-zram-source-probe/kernel-providers.json) · [Revisões / Reviewed sources](../references/nx809j-zram-source-probe/reviewed.json)
 - [Resultado / Result](../validation/zram-oneplus-source-probe-candidate.json) · [Funções / Functions](../validation/zram-oneplus-source-probe/functions.json) · [Runtime](../validation/zram-oneplus-source-probe/runtime.json)
+- [Criação / Creation](../validation/zram-oneplus-source-probe/add-emulation.json) · [Dispositivo de apoio / Backing device](../validation/zram-oneplus-source-probe/backing-emulation.json) · [Layout](../references/nx809j-zram-source-probe/layout.json)
 - [QPaCE](../validation/zram-oneplus-source-probe/qpace_drv-report.json) · [ZSMALLOC](../validation/zram-oneplus-source-probe/zsmalloc-report.json)
 
 ## Reproduzir / Reproduce
 
-Use uma saída Kbuild ARM64 preparada e Android Clang 12833971. O diretório de provedores deve conter os originais `qpace_drv.ko` e `zsmalloc.ko` com os hashes dos respectivos manifestos. / Use prepared ARM64 Kbuild and Android Clang 12833971. The provider directory must contain the pinned original modules for comparison.
+Use Kbuild ARM64 preparado e Android Clang 12833971. O diretório de provedores deve conter os originais fixados nos manifestos. / Use prepared ARM64 Kbuild and Android Clang 12833971. The provider directory must contain the pinned originals. A saída deve ser nova. / The output directory must be new.
 
 ~~~sh
 python3 tools/build_source_diagnostic.py --module zram \
@@ -34,4 +39,20 @@ python3 tools/build_source_diagnostic.py --module zram \
   --output /path/new-output
 ~~~
 
-O diretório de saída deve ser novo. O resultado continua parcial até a validação das diferenças e do provedor QPaCE. / The output directory must be new. The result remains partial pending review of differences and the QPaCE provider.
+Para repetir a emulação, use Python com pyelftools e Unicorn. / For emulation, use Python with pyelftools and Unicorn.
+
+~~~sh
+python3 tools/test_zram_add_emulation.py --stock /path/originals/zram.ko \
+  --candidate /path/new-output/module/zram.ko --output /path/add.json
+python3 tools/test_zram_backing_emulation.py --stock /path/originals/zram.ko \
+  --candidate /path/new-output/module/zram.ko --output /path/backing.json
+~~~
+
+O [probe de layout](../tools/zram_layout_probe.c) usa `zram_drv.h` e `zcomp.h` da revisão fixada. Para gerar o layout, copie os três arquivos para um diretório novo, crie um Makefile com `obj-m += probe.o` e compile `probe.o` pelo Kbuild com `CONFIG_ZRAM_WRITEBACK=1` e `CONFIG_QTI_PAGE_COMPRESSION_ENGINE=1` em KCFLAGS. / The layout probe uses the pinned headers. Build it with those defines, then extract the offsets.
+
+~~~sh
+python3 tools/read_zram_layout_probe.py --object /path/probe.o \
+  --config /path/prepared-kernel-out/.config --output /path/layout.json
+~~~
+
+O layout depende da configuração do kernel. Os resultados simulados cobrem apenas os serviços e casos descritos. / Layout depends on the kernel configuration. Simulation covers only the listed services and cases.

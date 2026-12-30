@@ -1,0 +1,491 @@
+{
+  "scope": "Offline ARM64 emulation of zram_add with mocked kernel services",
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "603b91e2fb2a9ccaee9e9d64562dfa479fc4a7c5e13bc8a4fa5cc2e744379c73",
+  "layout_sha256": "e96a188e9c23a6b73263ecc8dcab1dfb61c28378c32d3ddb169fd4a9fdc9fbca",
+  "matching_sequences": 6,
+  "total_sequences": 6,
+  "sequences": {
+    "qpace_available_then_second": {
+      "equal": true,
+      "stock": [
+        {
+          "return": 0,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 0,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram0",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        },
+        {
+          "return": 1,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 1,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram1",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": 0,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 0,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram0",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        },
+        {
+          "return": 1,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 1,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram1",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        }
+      ]
+    },
+    "no_qpace": {
+      "equal": true,
+      "stock": [
+        {
+          "return": 0,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 0,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram0",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        },
+        {
+          "return": 1,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 1,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram1",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": 0,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 0,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram0",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        },
+        {
+          "return": 1,
+          "state": {
+            "qpace": 0,
+            "major": 240,
+            "first_minor": 1,
+            "minors": 1,
+            "flags": 4,
+            "name": "zram1",
+            "private_data_ok": true,
+            "fops_ok": true,
+            "algorithm": "lzo-rle"
+          },
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "free_null"
+          ]
+        }
+      ]
+    },
+    "allocation_failure": {
+      "equal": true,
+      "stock": [
+        {
+          "return": -12,
+          "state": null,
+          "limits": null,
+          "events": [
+            "allocate_zram"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": -12,
+          "state": null,
+          "limits": null,
+          "events": [
+            "allocate_zram"
+          ]
+        }
+      ]
+    },
+    "id_failure": {
+      "equal": true,
+      "stock": [
+        {
+          "return": -28,
+          "state": null,
+          "limits": null,
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "free_zram"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": -28,
+          "state": null,
+          "limits": null,
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "free_zram"
+          ]
+        }
+      ]
+    },
+    "disk_failure": {
+      "equal": true,
+      "stock": [
+        {
+          "return": -12,
+          "state": null,
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "remove_id",
+              0
+            ],
+            "free_zram"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": -12,
+          "state": null,
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "remove_id",
+              0
+            ],
+            "free_zram"
+          ]
+        }
+      ]
+    },
+    "add_failure": {
+      "equal": true,
+      "stock": [
+        {
+          "return": -5,
+          "state": null,
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "put_disk",
+            [
+              "remove_id",
+              0
+            ],
+            "free_zram"
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "return": -5,
+          "state": null,
+          "limits": {
+            "logical_block_size": 4096,
+            "physical_block_size": 4096,
+            "io_min": 4096,
+            "io_opt": 4096,
+            "max_hw_discard_sectors": 4294967295,
+            "max_write_zeroes_sectors": 4294967295,
+            "features": 96
+          },
+          "events": [
+            "allocate_zram",
+            "qpace_available",
+            "allocate_id",
+            "init_rwsem",
+            "allocate_disk",
+            [
+              "capacity",
+              0
+            ],
+            "add_disk",
+            "put_disk",
+            [
+              "remove_id",
+              0
+            ],
+            "free_zram"
+          ]
+        }
+      ]
+    }
+  },
+  "device_tested": false
+}

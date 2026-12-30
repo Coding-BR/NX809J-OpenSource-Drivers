@@ -2794,7 +2794,8 @@ static int zram_add(void)
 	struct zram *zram;
 	int ret, device_id;
 
-	static bool use_qpace = true;
+	/* The NX809J stock zram_add does not select QPaCE at creation. */
+	static bool use_qpace = false;
 
 	zram = kzalloc(sizeof(struct zram), GFP_KERNEL);
 	if (!zram)

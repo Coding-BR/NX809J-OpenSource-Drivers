@@ -24,7 +24,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**ZRAM · parcial / partial.** [50/58 corpos brutos, 56/58 com chamadas internas normalizadas e 127 CRCs coincidentes](docs/zram-oneplus-source-probe.md). QPaCE permanece parcial. Sem instalação. / QPaCE remains partial. No installation.
+**ZRAM · parcial / partial.** [53/58 corpos brutos, 57/58 com chamadas internas normalizadas e 127 CRCs coincidentes](docs/zram-oneplus-source-probe.md). QPaCE permanece parcial. Sem instalação. / QPaCE remains partial. No installation.
 
 **AW9620x · parcial / partial.** [Fonte NX769J compilada, 63 CRCs coincidentes e 10/80 funções na comparação estrita](docs/aw9620x-nx769j-source-review.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
 

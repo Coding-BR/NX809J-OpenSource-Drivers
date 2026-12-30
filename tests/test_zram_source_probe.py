@@ -60,6 +60,21 @@ class ZramSourceProbeTests(unittest.TestCase):
             self.assertTrue(entry["revision"])
             self.assertTrue(entry["license"])
 
+    def test_offline_emulation_evidence(self):
+        report = load(ROOT / "validation/zram-oneplus-source-probe-candidate.json")
+        for filename in ("add-emulation.json", "backing-emulation.json"):
+            evidence = load(EVIDENCE / filename)
+            self.assertEqual(evidence["candidate_sha256"], report["candidate_sha256"])
+            self.assertEqual(evidence["stock_sha256"], report["stock_sha256"])
+            self.assertEqual(evidence["layout_sha256"], digest(REF / "layout.json"))
+            self.assertFalse(evidence["device_tested"])
+        creation = load(EVIDENCE / "add-emulation.json")
+        backing = load(EVIDENCE / "backing-emulation.json")
+        self.assertEqual(creation["matching_sequences"], creation["total_sequences"])
+        self.assertEqual(backing["matching_cases"], 8)
+        self.assertFalse(backing["cases"]["zero_size"]["equal"])
+        self.assertEqual(backing["cases"]["zero_size"]["candidate"]["return"], -22)
+
 
 if __name__ == "__main__":
     unittest.main()

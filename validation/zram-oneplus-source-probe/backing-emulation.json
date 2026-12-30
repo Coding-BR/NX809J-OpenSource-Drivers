@@ -1,0 +1,550 @@
+{
+  "scope": "Offline ARM64 emulation of backing_dev_store with mocked kernel services",
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "603b91e2fb2a9ccaee9e9d64562dfa479fc4a7c5e13bc8a4fa5cc2e744379c73",
+  "layout_sha256": "e96a188e9c23a6b73263ecc8dcab1dfb61c28378c32d3ddb169fd4a9fdc9fbca",
+  "matching_cases": 8,
+  "total_cases": 9,
+  "cases": {
+    "new": {
+      "equal": true,
+      "stock": {
+        "return": 16,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 16,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "without_newline": {
+      "equal": true,
+      "stock": {
+        "return": 15,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 15,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "replace": {
+      "equal": true,
+      "stock": {
+        "return": 16,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          [
+            "close",
+            "old"
+          ],
+          [
+            "kvfree",
+            "old_bitmap"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": 16,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "new",
+          "nr_pages": 10
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          [
+            "close",
+            "old"
+          ],
+          [
+            "kvfree",
+            "old_bitmap"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "initialized": {
+      "equal": true,
+      "stock": {
+        "return": -16,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "kvfree",
+            "null"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -16,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "kvfree",
+            "null"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "name_oom": {
+      "equal": true,
+      "stock": {
+        "return": -12,
+        "state": {
+          "backing_dev": null,
+          "bdev": null,
+          "bitmap": null,
+          "nr_pages": 0
+        },
+        "events": [
+          "allocate_name"
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "state": {
+          "backing_dev": null,
+          "bdev": null,
+          "bitmap": null,
+          "nr_pages": 0
+        },
+        "events": [
+          "allocate_name"
+        ]
+      }
+    },
+    "open_error": {
+      "equal": true,
+      "stock": {
+        "return": -2,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -2,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "regular_file": {
+      "equal": true,
+      "stock": {
+        "return": -15,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          [
+            "close",
+            "new"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -15,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          [
+            "close",
+            "new"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "zero_size": {
+      "equal": false,
+      "stock": {
+        "return": 16,
+        "state": {
+          "backing_dev": "new",
+          "bdev": "new",
+          "bitmap": "zero_size_ptr",
+          "nr_pages": 0
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            0
+          ],
+          [
+            "close",
+            "old"
+          ],
+          [
+            "kvfree",
+            "old_bitmap"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -22,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          [
+            "close",
+            "new"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    },
+    "bitmap_oom": {
+      "equal": true,
+      "stock": {
+        "return": -12,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          [
+            "close",
+            "new"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      },
+      "candidate": {
+        "return": -12,
+        "state": {
+          "backing_dev": "old",
+          "bdev": "old",
+          "bitmap": "old",
+          "nr_pages": 17
+        },
+        "events": [
+          "allocate_name",
+          "down_write",
+          [
+            "open",
+            "/dev/block/test",
+            131202,
+            0
+          ],
+          [
+            "allocate_bitmap",
+            8
+          ],
+          [
+            "kvfree",
+            "null"
+          ],
+          [
+            "close",
+            "new"
+          ],
+          "up_write",
+          [
+            "kfree",
+            "name"
+          ]
+        ]
+      }
+    }
+  },
+  "device_tested": false
+}
