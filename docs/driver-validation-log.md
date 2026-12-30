@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu a passagem de temporizações na inicialização. Comparação offline de 5/11 para 11/11. Sem instalação. / Timing argument correction, 11/11 mocked comparisons. No installation.
+
 **31/12/2026 ·** [AW86938 OnePlus](haptic-86938-source-probe.md). Nova base compilada como objeto, 15 funções brutas coincidentes, duas rotinas com I²C simulado coincidente e uma divergente. Módulo e runtime pendentes, sem instalação. / Object probe only, no installation.
 
 **31/12/2026 ·** [DWC3 MSM online v2](dwc3-msm-source-probe.md). Controle de VBUS revisado, 63/129 funções normalizadas e CRCs coincidentes. Runtime parcial, sem instalação. / Revised VBUS control, partial runtime, no installation.
@@ -74,7 +76,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom-vadc-common` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Ensaio](qcom-vadc-common-device-trial.md) · [Auditoria](qcom-vadc-common-legacy-reconstruction.md) |
 | `msm_show_resume_irq` | 🟠 Parcial, 41/41 CRCs, 906 cenários e 12 casos de ciclo de vida / Partial | [Fontes](../references/nx809j-msm-show-resume-irq/SOURCE.md) · [Código](../drivers/msm_show_resume_irq/) | [Auditoria](msm-show-resume-irq-reconstruction.md) · [ABI](../validation/msm-show-resume-irq-abi-probe.json) |
 | `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos e 4 diferenças de temporizador verificadas / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
-| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.178 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
+| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.189 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟢 Boot e identidade / Boot and identity | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Ensaio](mem-offline-device-trial.md) · [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟢 Boot e identidade / Boot and identity | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Ensaio](cnss_prealloc-device-trial.md) · [Auditoria](cnss-prealloc-reconstruction.md) |
