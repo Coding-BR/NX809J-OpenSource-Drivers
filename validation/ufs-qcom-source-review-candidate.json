@@ -1,0 +1,63 @@
+{
+  "adaptations": "references/nx809j-ufs-qcom-source-review/adaptations.json",
+  "build_scope": "ARM64 object only; no module link, CRC validation or device test",
+  "comparison_scope": "Named ELF function bytes and direct external branches; normalized comparison also replaces internal function branches by name",
+  "configuration_assumptions": [
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QCOM_MINIDUMP=1",
+    "CONFIG_SCHED_WALT=1",
+    "CONFIG_SCSI_UFS_CRYPTO_QTI=1"
+  ],
+  "device_test": false,
+  "module": "ufs-qcom",
+  "normalized_and_external_match_count": 107,
+  "object_sha256": "f7742a48f14283ba65ac469464fcd6d41d76b2243ec1322ea493366ce6ce9ff1",
+  "raw_and_external_match_count": 99,
+  "shared_function_count": 174,
+  "source_function_count": 198,
+  "source_manifest": "references/nx809j-ufs-qcom-source-review/sources.json",
+  "source_only_functions": [
+    "__bpf_trace_ufs_fwork",
+    "__bpf_trace_ufs_qcom_update_qos_constraints",
+    "__bpf_trace_ufs_set_storage_boost",
+    "__probestub_ufs_fwork",
+    "__probestub_ufs_qcom_update_qos_constraints",
+    "__probestub_ufs_set_storage_boost",
+    "__traceiter_ufs_fwork",
+    "__traceiter_ufs_qcom_update_qos_constraints",
+    "__traceiter_ufs_set_storage_boost",
+    "cancel_dwork_unvote_cpufreq",
+    "perf_trace_ufs_fwork",
+    "perf_trace_ufs_qcom_update_qos_constraints",
+    "perf_trace_ufs_set_storage_boost",
+    "trace_event_raw_event_ufs_fwork",
+    "trace_event_raw_event_ufs_qcom_update_qos_constraints",
+    "trace_event_raw_event_ufs_set_storage_boost",
+    "trace_raw_output_ufs_fwork",
+    "trace_raw_output_ufs_qcom_update_qos_constraints",
+    "trace_raw_output_ufs_set_storage_boost",
+    "ufs_pm_mode_show",
+    "ufs_pm_mode_store",
+    "ufs_qcom_opp_freq_to_clk_freq",
+    "ufs_qcom_setup_vreg_to_enable",
+    "ufs_qcom_update_qos_constraints"
+  ],
+  "source_only_imports": [
+    "__this_module",
+    "bpf_trace_run2",
+    "clk_set_rate",
+    "dev_pm_opp_find_freq_exact_indexed",
+    "dev_pm_opp_get_freq_indexed",
+    "dev_pm_opp_put",
+    "pm_suspend_target_state",
+    "sized_strscpy",
+    "strncasecmp"
+  ],
+  "state": "partial_diagnostic",
+  "stock_function_count": 174,
+  "stock_only_functions": [],
+  "stock_only_imports": [
+    "of_device_is_compatible"
+  ],
+  "stock_sha256": "30b5cae74d52ecf570d0015ff55d679c8757bcc1b90bede1a15e6a7cd7e5cd68"
+}
