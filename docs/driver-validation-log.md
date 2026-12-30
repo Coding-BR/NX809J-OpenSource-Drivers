@@ -633,3 +633,5 @@ O [ensaio](st54jnfc-device-trial.md) confirmou boot, identidade Coding-BR e vín
 ## 2026-12-30 · LLCC, PMU e componentes de sistema / LLCC, PMU and system components
 
 As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reguladores e EUD](source-abi-existing-candidate-batch.md) passaram nas comparações offline de funções, CRCs e runtime normalizado. [Fontes e hashes](offline-llcc-pmu-core-sources.md). Nenhum módulo foi assinado ou instalado nesta etapa. A operação física permanece sem teste. / The candidates passed offline function, CRC and normalized runtime comparisons. No module was signed or installed in this stage. Physical operation remains untested.
+
+**qti-fixed-regulator · comparação offline adicional / additional offline comparison.** [9/9 funções e 29/29 CRCs de importação](../validation/qti-fixed-regulator-source-abi-candidate.json) coincidem com runtime normalizado. Os dois provedores foram recompilados. A candidata usa uma base adaptada, descrita nas [fontes](../references/nx809j-qti-fixed-regulator/SOURCE.md). Nenhum teste físico nesta etapa. / No physical test in this stage.

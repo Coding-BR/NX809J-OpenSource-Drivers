@@ -1,0 +1,34 @@
+{
+  "config_defines": [
+    "CONFIG_REGULATOR_DEBUG_CONTROL=1",
+    "CONFIG_REGULATOR_PROXY_CONSUMER=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/regulator",
+  "module_include_dirs": [
+    "include"
+  ],
+  "provider_symbols": {
+    "devm_regulator_debug_register": "debug-regulator",
+    "devm_regulator_proxy_consumer_register": "proxy-consumer",
+    "regulator_proxy_consumer_sync_state": "proxy-consumer"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "required_clang_build": "12833971",
+  "scope": "Pinned source and source-generated kernel CRCs. Offline only.",
+  "source_providers": [
+    {
+      "module": "debug-regulator",
+      "reference": "nx809j-debug-regulator-source-abi"
+    },
+    {
+      "module": "proxy-consumer",
+      "reference": "nx809j-proxy-consumer-source-abi"
+    }
+  ],
+  "stock_sha256": "78e5c77c7ac03d0b9894134f51ff29bd2903b25ca271335b001bccc1d281654b",
+  "verify_dependencies": true
+}

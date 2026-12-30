@@ -83,6 +83,8 @@ The candidates below were built locally with CRCs generated from NX809J kernel s
 
 | eud | 27/27 | 58 + 2 módulo/module | 0 | [Relatório](../validation/eud-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-eud-source-abi/) · [Comparações](../validation/source-abi/eud/) |
 
+| qti-fixed-regulator | 9/9 | 26 + 3 módulo/module | 0 | [Relatório](../validation/qti-fixed-regulator-source-abi-candidate.json) · [Fontes e configuração](../references/nx809j-qti-fixed-regulator-source-abi/) · [Comparações](../validation/source-abi/qti-fixed-regulator/) |
+
 ## Reprodução / Reproduction
 
 Os manifestos em references fixam hashes das fontes e dos módulos originais. Use tools/build_source_diagnostic.py com os caminhos do kernel, da saída preparada, do módulo original e do Python de testes. Para candidatas com provedores de módulos, forneça também --provider-directory com os módulos originais; o provedor SCMI é recompilado e verificado recursivamente. Consulte os campos de cada diagnostic.json para opções de compilação.

@@ -110,3 +110,7 @@ A comparação usa a [documentação oficial de módulos do Linux 6.12](https://
 | `drivers/eud/eud.c` | `7937ee204f2d9c24a2f1126e88e49a654075ecc6e252fd525736a24bf725d91a` | [Fonte / Source](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/soc/qcom/eud.c) | GPL-2.0-only |
 
 [Manifesto ABI / ABI manifest](../references/nx809j-eud-source-abi/) · [Relatório / Report](../validation/eud-source-abi-candidate.json)
+
+## qti-fixed-regulator
+
+A candidata usa a base Linux local e adaptações QTI documentadas em [fontes e patches](../references/nx809j-qti-fixed-regulator/SOURCE.md). Os arquivos exatos e hashes constam no [manifesto ABI](../references/nx809j-qti-fixed-regulator-source-abi/). A comparação offline passou com os provedores debug-regulator e proxy-consumer reconstruídos. Não houve instalação nesta etapa. / The candidate uses the local Linux base and recorded QTI adaptations. Both source-built providers passed. No installation occurred in this stage.
