@@ -11,3 +11,26 @@ A comparação anterior foi preservada em [auditoria original](../validation/qse
 The [original audit](../validation/qsee-ipc-irq-bridge-legacy-candidate.json) is preserved. Debug information was removed and the artifact was signed with Coding-BR. Static checks covered function bytes and branches, normalized sections and relocations, CRCs, exports, the vermagic suffix and CMS signature. The live kernel provided the original identity and symbol ownership. Import CRCs match the original. The static checks did not exercise hardware.
 
 [Auditoria / Audit](../validation/qsee-ipc-irq-bridge-candidate.json) · [Relocações / Relocations](../validation/qsee-ipc-irq-bridge-legacy-runtime-comparison.json) · [Certificado / Certificate](../certificates/coding-br-nx809j-legacy.pem) · [Proprietários / Owners](../validation/qsee-ipc-irq-bridge-abi-owners.json)
+
+## Revisão adicional de fontes / Additional source review
+
+Duas compilações limpas da [fonte OnePlus fixada](../references/nx809j-qsee-ipc-irq-bridge/strict-sources.json)
+produziram o mesmo SHA-256. A comparação de execução normalizada passou.
+A [auditoria](../validation/qsee-ipc-irq-bridge-source-crc-audit.json) encontrou
+37/37 CRCs em fontes compiladas, sendo 32 do kernel, três da implementação IPC
+e dois de um objeto remoteproc com configuração explícita. A integração dos
+provedores completos e o hardware seguem sem validação nesta rodada.
+
+Two clean builds produced the same SHA-256. Normalized runtime comparison
+passed. The audit matched 37/37 imports to source-built CRCs. Full provider
+integration and hardware remain unverified in this round. The new candidate
+is unsigned and was not loaded.
+
+[Runtime](../validation/qsee-ipc-irq-bridge-source-runtime.json) ·
+[Versões / Versions](../validation/qsee-ipc-irq-bridge-source-versions.json) ·
+[Resumo / Summary](../validation/qsee-ipc-irq-bridge-source-audit-candidate.json)
+
+Use [build_qsee_ipc_source_review.sh](../tools/build_qsee_ipc_source_review.sh)
+com `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK` e `OUT` definidos. Use uma pasta
+de saída nova e o compilador Android preparado no PATH. / Set the variables
+and use a new output directory with the prepared Android compiler on PATH.
