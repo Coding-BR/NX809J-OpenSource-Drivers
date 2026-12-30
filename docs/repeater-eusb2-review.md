@@ -43,3 +43,6 @@ Duas compilações idênticas com Android Clang r536225 build 12833971 conferira
 Two identical builds matched the 44 import CRCs, three export CRCs and five KCFI tags. All three exports now use the stock GPL class. Parameter spellings were inferred from CRCs and their original spelling remains unknown. A 32-bit CRC can collide. Normalized runtime still differs. All 2,929 simulated cases passed.
 
 [Ensaio preparado / Prepared trial](repeater-eusb2-device-trial.md) · [CRCs](../validation/repeater-eusb2-repro-versions.json) · [Classe de exportação / Export class](../validation/repeater-eusb2-repro-export_classes.json) · [KCFI](../validation/repeater-eusb2-repro-kcfi.json) · [Assinatura / Signature](../validation/repeater-eusb2-signed-trial.json)
+
+
+O ensaio autorizado foi interrompido antes de gravar porque o TWRP não montou `/data`. O driver original continua ativo. [Resultado](../validation/repeater-eusb2-aborted-trial.json). / The authorized trial stopped before writing because TWRP could not mount data. The original remains active.

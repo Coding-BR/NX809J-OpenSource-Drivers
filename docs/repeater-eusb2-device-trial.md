@@ -19,3 +19,12 @@ A separately authorized trial writes only `vendor_dlkm_a` and `vbmeta_a`. Boot i
 ## Evidências / Evidence
 
 [Revisão / Review](repeater-eusb2-review.md) · [Assinatura / Signature](../validation/repeater-eusb2-signed-trial.json) · [Imagens / Images](../validation/repeater-eusb2-image-preflight.json) · [Preparação / Preparation](../tools/prepare_repeater_eusb2_trial_image.py) · [Gravação / Write](../tools/write_repeater_eusb2_trial.sh) · [Restauração / Recovery](../tools/restore_repeater_eusb2_trial.sh) · [Leitura / Read-only probe](../tools/probe_repeater_eusb2_device.py)
+
+
+## 2026-12-30 · Ensaio interrompido antes da gravação / Trial aborted before writing
+
+O TWRP 3.7.1_16-ZTE-SM88XX retornou `Failed to mount '/data' (Invalid argument)`. Os arquivos preparados no armazenamento do Android não ficaram acessíveis no TWRP. A condição de recuperação não foi atendida. Nenhuma partição foi gravada. O Android voltou com o módulo original ativo e vinculado e os hashes anteriores conferidos. Os arquivos temporários foram removidos após verificação. O backup local permanece disponível. [Resultado](../validation/repeater-eusb2-aborted-trial.json).
+
+TWRP could not mount encrypted data. The recovery files staged in Android were inaccessible in TWRP, so the partition write was skipped. Android returned with the original module active and bound, and the prior partition hashes matched. Verified temporary files were removed. Local recovery images remain available.
+
+A verificação local das imagens e dos hashes nos dois scripts pode ser repetida com `tools/verify_trial_guard_hashes.py`. Ela não comprova a montagem do armazenamento no TWRP. / Local guard verification does not establish TWRP storage access.
