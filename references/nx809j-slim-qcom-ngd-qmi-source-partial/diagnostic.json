@@ -1,0 +1,85 @@
+{
+  "allow_partial_cache": true,
+  "config_defines": [
+    "CONFIG_SLIMBUS=1",
+    "CONFIG_SLIM_QCOM_NGD_CTRL=1",
+    "CONFIG_QCOM_PDR_HELPERS=1",
+    "CONFIG_IPC_LOGGING=1",
+    "CONFIG_QCOM_RPROC_COMMON=1"
+  ],
+  "data_exports": [],
+  "extra_imports": [],
+  "included_kernel_sources": [
+    {
+      "included_by": "kernel/sched/build_utility.c",
+      "kernel_path": "kernel/sched/completion.c",
+      "sha256": "0a0426c7ba68149a7018383513591439e97f84a9af56fb5bd7a53095de3d8204"
+    }
+  ],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo/drivers/slimbus",
+  "module_forced_includes": [
+    "include/linux/slimbus.h",
+    "include/linux/soc/qcom/qmi.h"
+  ],
+  "module_include_dirs": [
+    ".",
+    "include"
+  ],
+  "provider_symbols": {
+    "__traceiter_rproc_qcom_event": "rproc_qcom_common",
+    "__tracepoint_rproc_qcom_event": "rproc_qcom_common",
+    "ipc_log_context_create": "qcom_ipc_logging",
+    "ipc_log_context_destroy": "qcom_ipc_logging",
+    "ipc_log_string": "qcom_ipc_logging",
+    "of_slim_get_device": "slimbus",
+    "pdr_add_lookup": "pdr_interface",
+    "pdr_handle_alloc": "pdr_interface",
+    "pdr_handle_release": "pdr_interface",
+    "qcom_register_ssr_notifier": "rproc_qcom_common",
+    "qcom_unregister_ssr_notifier": "rproc_qcom_common",
+    "qmi_add_lookup": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_response_type_v01_ei": "qmi_helpers",
+    "qmi_send_request": "qmi_helpers",
+    "qmi_txn_cancel": "qmi_helpers",
+    "qmi_txn_init": "qmi_helpers",
+    "qmi_txn_wait": "qmi_helpers",
+    "slim_alloc_txn_tid": "slimbus",
+    "slim_free_txn_tid": "slimbus",
+    "slim_get_logical_addr": "slimbus",
+    "slim_msg_response": "slimbus",
+    "slim_register_controller": "slimbus",
+    "slim_report_absent": "slimbus",
+    "slim_unregister_controller": "slimbus"
+  },
+  "report_exports": true,
+  "require_source_match": false,
+  "required_clang_build": "12833971",
+  "scope": "SLIMbus NGD with the source-provider QMI header layout. Offline only; Remoteproc chain remains partial.",
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "pdr_interface",
+      "reference": "nx809j-pdr-interface-source-partial"
+    },
+    {
+      "module": "slimbus",
+      "reference": "nx809j-slimbus-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "ae111161b7d38e2fcd7c976b466f6517990c6f07287ea1cac5ec734460cffb39",
+  "verify_dependencies": true
+}

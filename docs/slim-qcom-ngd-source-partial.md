@@ -1,5 +1,7 @@
 # SLIMbus NGD · comparação offline / offline comparison
 
+**Revisão posterior / Later review.** O [cabeçalho QMI correspondente](slim-qcom-ngd-qmi-source.md) resolveu as três diferenças normalizadas. / The matching QMI header resolved the three normalized differences.
+
 ## Português
 
 O controlador `slim-qcom-ngd-ctrl` foi compilado da revisão fixa OnePlus SM8850 com os provedores SLIMbus, QMI, PDR, Remoteproc e IPC Logging gerados de fonte. Os 118 CRCs de importação coincidem com o módulo original. São 92 gerados de unidades do kernel e 26 de provedores compilados. As dependências também coincidem.

@@ -1,0 +1,158 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "a2ff5348f18941a92b7fb85e332ec2ef6076e638a554a6f4750b500a096d4df3",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 44,
+  "generated_exports": {},
+  "kernel_source_imports": 92,
+  "matching_export_count": 0,
+  "matching_raw_functions": 44,
+  "module_provider_states": {
+    "pdr_interface": "partial_diagnostic",
+    "qcom_ipc_logging": "offline_source_match",
+    "qmi_helpers": "offline_source_match",
+    "rproc_qcom_common": "partial_diagnostic",
+    "slimbus": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 92,
+    "source_built_module_export": 26
+  },
+  "scope": "SLIMbus NGD with the source-provider QMI header layout. Offline only; Remoteproc chain remains partial.",
+  "source_provider_imports": {
+    "__traceiter_rproc_qcom_event": {
+      "crc": "0x205ca9be",
+      "owner": "rproc_qcom_common"
+    },
+    "__tracepoint_rproc_qcom_event": {
+      "crc": "0x7c5aa8a7",
+      "owner": "rproc_qcom_common"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "owner": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "owner": "qcom_ipc_logging"
+    },
+    "of_slim_get_device": {
+      "crc": "0x3a0b1992",
+      "owner": "slimbus"
+    },
+    "pdr_add_lookup": {
+      "crc": "0x1668891b",
+      "owner": "pdr_interface"
+    },
+    "pdr_handle_alloc": {
+      "crc": "0x9f786dec",
+      "owner": "pdr_interface"
+    },
+    "pdr_handle_release": {
+      "crc": "0xe37e953d",
+      "owner": "pdr_interface"
+    },
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "owner": "rproc_qcom_common"
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "owner": "rproc_qcom_common"
+    },
+    "qmi_add_lookup": {
+      "crc": "0x25fd8f30",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_init": {
+      "crc": "0x202daefb",
+      "owner": "qmi_helpers"
+    },
+    "qmi_handle_release": {
+      "crc": "0x43e77c9f",
+      "owner": "qmi_helpers"
+    },
+    "qmi_response_type_v01_ei": {
+      "crc": "0x77b5c22d",
+      "owner": "qmi_helpers"
+    },
+    "qmi_send_request": {
+      "crc": "0xe4ad36b0",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_cancel": {
+      "crc": "0x01f951b1",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_init": {
+      "crc": "0xf0cd9030",
+      "owner": "qmi_helpers"
+    },
+    "qmi_txn_wait": {
+      "crc": "0xdb001aa5",
+      "owner": "qmi_helpers"
+    },
+    "slim_alloc_txn_tid": {
+      "crc": "0x4119c0cc",
+      "owner": "slimbus"
+    },
+    "slim_free_txn_tid": {
+      "crc": "0x0575f3c7",
+      "owner": "slimbus"
+    },
+    "slim_get_logical_addr": {
+      "crc": "0xef03b771",
+      "owner": "slimbus"
+    },
+    "slim_msg_response": {
+      "crc": "0x6bb350c9",
+      "owner": "slimbus"
+    },
+    "slim_register_controller": {
+      "crc": "0xb94df10b",
+      "owner": "slimbus"
+    },
+    "slim_report_absent": {
+      "crc": "0xeaa3eda5",
+      "owner": "slimbus"
+    },
+    "slim_unregister_controller": {
+      "crc": "0xb94df10b",
+      "owner": "slimbus"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "qcom_ipc_logging",
+      "reference": "nx809j-qcom-ipc-logging-source-abi"
+    },
+    {
+      "module": "rproc_qcom_common",
+      "reference": "nx809j-rproc-qcom-common-source-partial"
+    },
+    {
+      "module": "pdr_interface",
+      "reference": "nx809j-pdr-interface-source-partial"
+    },
+    {
+      "module": "slimbus",
+      "reference": "nx809j-slimbus-source-abi"
+    },
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "ae111161b7d38e2fcd7c976b466f6517990c6f07287ea1cac5ec734460cffb39",
+  "unused_validated_provider_exports": []
+}

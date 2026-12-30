@@ -34,6 +34,21 @@ class SlimNgdSourceTests(unittest.TestCase):
         self.assertTrue(pdr["normalized_runtime_match"])
         self.assertEqual(pdr["state"], "partial_diagnostic")
 
+    def test_matching_qmi_layout(self):
+        reference = ROOT / "references/nx809j-slim-qcom-ngd-qmi-source-partial"
+        config = json.loads((reference / "diagnostic.json").read_text())
+        self.assertIn("include/linux/soc/qcom/qmi.h", config["module_forced_includes"])
+        for entry in json.loads((reference / "sources.json").read_text()):
+            self.assertEqual(hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest(),
+                             entry["sha256"])
+        report = json.loads((ROOT / "validation/slim-qcom-ngd-qmi-source-candidate.json").read_text())
+        self.assertEqual((report["matching_raw_functions"], report["function_count"]), (44, 44))
+        self.assertTrue(report["normalized_runtime_match"])
+        self.assertTrue(report["dependencies_match"])
+        self.assertEqual(sum(report["provider_counts"].values()), 118)
+        self.assertEqual(report["module_provider_states"]["rproc_qcom_common"], "partial_diagnostic")
+        self.assertFalse(report["device_test"])
+
 
 if __name__ == "__main__":
     unittest.main()
