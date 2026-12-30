@@ -1,3 +1,5 @@
+> [GLINK SMEM com exportações desta variante / GLINK SMEM using exports from this variant](qcom-glink-smem-source-review.md)
+
 # qcom_glink · Reconstrução / Reconstruction
 
 [Português](#português) · [English](#english)

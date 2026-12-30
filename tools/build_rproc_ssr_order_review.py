@@ -34,6 +34,7 @@ def logged(command, path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock-dir", "built-smd", "built-smem",
+                 "built-glink", "built-glink-smem",
                  "test-python", "output"):
         p.add_argument("--" + name, type=Path, required=True)
     a = p.parse_args()
@@ -62,12 +63,21 @@ def main():
     for provider, digest in inputs["diagnostic_provider_sha256"].items():
         if sha(stock / (provider + ".ko")) != digest:
             raise SystemExit("Unexpected stock provider: " + provider)
-    built = {"qcom_smd": a.built_smd.resolve(), "smem": a.built_smem.resolve()}
+    built = {"qcom_smd": a.built_smd.resolve(), "smem": a.built_smem.resolve(),
+             "qcom_glink": a.built_glink.resolve(), "qcom_glink_smem": a.built_glink_smem.resolve()}
+    provider_reports = {
+        "qcom_smd": ("qcom-smd-strict-upgrade-candidate.json", "offline_source_match"),
+        "smem": ("smem-strict-upgrade-candidate.json", "offline_source_match"),
+        "qcom_glink": ("qcom-glink-strict-attempt.json", "partial_diagnostic"),
+        "qcom_glink_smem": ("qcom-glink-smem-source-review-candidate.json", "offline_match_with_partial_provider"),
+    }
+    provider_states = {}
     for provider, path in built.items():
-        report = ROOT / ("validation/" + provider.replace("_", "-") + "-strict-upgrade-candidate.json")
-        proof = json.loads(report.read_text())
-        if proof["state"] != "offline_source_match" or sha(path) != proof["candidate_sha256"]:
+        report, state = provider_reports[provider]
+        proof = json.loads((ROOT / "validation" / report).read_text())
+        if proof["state"] != state or sha(path) != proof["candidate_sha256"]:
             raise SystemExit("Unverified source-built provider: " + provider)
+        provider_states[provider] = state
     out.mkdir()
     make = ["make", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
             "KBUILD_GENDWARFKSYMS_STABLE=1", "KBUILD_SYMTYPES=1",
@@ -98,6 +108,9 @@ def main():
         if actual != crc:
             raise SystemExit("Provider CRC mismatch: " + symbol)
         symbols[symbol] = dict(crc=crc, owner=owner, kind=kind)
+        if owner in built:
+            symbols[symbol].update(provider_sha256=sha(built[owner]),
+                                   provider_report="validation/" + provider_reports[owner][0])
     symvers = out / "providers.symvers"
     symvers.write_text("".join(f"{v['crc']}\t{k}\t{v['owner']}\tEXPORT_SYMBOL\t\n"
                                for k, v in sorted(symbols.items())))
@@ -147,10 +160,9 @@ def main():
           matching_raw_functions=matches, function_count=len(functions),
           matching_import_count=len(imports), matching_export_count=len(exports),
           import_versions_match=True, export_versions_match=True, dependencies_match=True,
-          provider_counts=counts, module_provider_states={"qcom_glink": "partial_diagnostic",
-          "qcom_glink_smem": "partial_diagnostic", "qcom_smd": "offline_source_match",
-          "smem": "offline_source_match"}, kcfi=kcfi, device_test=False, installed=False,
-          scope="Offline runtime match. Five GLINK imports still use original provider CRCs."))
+          provider_counts=counts, module_provider_states=provider_states,
+          kcfi=kcfi, device_test=False, installed=False,
+          scope="Offline runtime match. GLINK provider retains a documented bounds correction and is partial."))
     print("Offline match", matches, "functions;", counts)
 
 

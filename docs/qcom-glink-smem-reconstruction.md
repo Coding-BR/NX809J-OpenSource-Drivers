@@ -1,3 +1,5 @@
+> [Nova comparação offline com provedores de fonte / New offline source-provider comparison](qcom-glink-smem-source-review.md)
+
 # qcom_glink_smem · Reconstrução / Reconstruction
 
 [Português](#português) · [English](#english)

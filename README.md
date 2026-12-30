@@ -10,7 +10,9 @@
 
 **Sensor de sensibilidade · correspondência offline / offline match.** [21/21 funções, 19/19 CRCs e 560 cenários simulados](docs/zte-sensor-sensitivity-stock-review.md). O tratamento de falhas original exige revisão antes de ensaio. Sem instalação. / Stock failure handling needs review before a trial. No installation.
 
-**Remoteproc Qualcomm · comparação offline / offline comparison.** [48/48 funções e runtime normalizado coincidem](docs/rproc-qcom-common-ssr-order.md). Cinco CRCs GLINK ainda usam provedores originais. Sem instalação. / Five GLINK CRCs still use stock providers. No installation.
+**Remoteproc Qualcomm · comparação offline / offline comparison.** [48/48 funções e runtime normalizado coincidem](docs/rproc-qcom-common-ssr-order.md). Os 82 CRCs vêm de fontes compiladas. O GLINK principal permanece parcial. Sem instalação. / All 82 CRCs come from source builds. Main GLINK remains partial. No installation.
+
+**GLINK SMEM · revisão offline / offline review.** [13/13 funções e runtime normalizado coincidem](docs/qcom-glink-smem-source-review.md). O provedor GLINK principal conserva a correção de limites. Sem instalação. / Main GLINK retains its bounds correction. No installation.
 
 ## Integração do kernel / Kernel integration
 

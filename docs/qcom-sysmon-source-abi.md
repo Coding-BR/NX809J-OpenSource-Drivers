@@ -2,7 +2,7 @@
 
 [Português](#português) · [English](#english)
 
-> A [nova variante remoteproc](rproc-qcom-common-ssr-order.md) alcançou 48/48 funções e runtime coincidente. Cinco CRCs GLINK ainda dependem dos módulos originais. / The new remoteproc variant matched 48/48 functions and runtime. Five GLINK CRCs still use stock modules.
+> A [nova variante remoteproc](rproc-qcom-common-ssr-order.md) alcançou 48/48 funções e runtime coincidente. Os CRCs GLINK do Remoteproc agora vêm de módulos compilados de fonte, com GLINK principal parcial. / The new remoteproc variant matched 48/48 functions and runtime. Remoteproc now uses source-built GLINK CRCs, with the main GLINK still partial.
 
 ## Português
 

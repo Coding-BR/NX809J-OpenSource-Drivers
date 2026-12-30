@@ -35,17 +35,16 @@
   "matching_raw_functions": 48,
   "module_provider_states": {
     "qcom_glink": "partial_diagnostic",
-    "qcom_glink_smem": "partial_diagnostic",
+    "qcom_glink_smem": "offline_match_with_partial_provider",
     "qcom_smd": "offline_source_match",
     "smem": "offline_source_match"
   },
   "normalized_runtime_match": true,
   "provider_counts": {
     "source_built_kernel": 74,
-    "source_built_module_export": 3,
-    "stock_provider": 5
+    "source_built_module_export": 8
   },
-  "scope": "Offline runtime match. Five GLINK imports still use original provider CRCs.",
+  "scope": "Offline runtime match. GLINK provider retains a documented bounds correction and is partial.",
   "state": "offline_match_with_partial_provider",
   "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686"
 }

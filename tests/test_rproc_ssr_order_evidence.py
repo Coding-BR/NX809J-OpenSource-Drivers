@@ -38,7 +38,7 @@ class RprocSsrOrderEvidenceTests(unittest.TestCase):
     def test_provider_limit_and_reproducibility(self):
         report = load("rproc-qcom-common-ssr-order-candidate")
         self.assertEqual(report["provider_counts"], {"source_built_kernel": 74,
-                         "source_built_module_export": 3, "stock_provider": 5})
+                         "source_built_module_export": 8})
         self.assertEqual(report["kcfi"]["function_exports"], 18)
         self.assertTrue(load("rproc-ssr-order-emulation")["match"])
         builds = load("rproc-ssr-order-reproducibility")["clean_build_sha256"]
