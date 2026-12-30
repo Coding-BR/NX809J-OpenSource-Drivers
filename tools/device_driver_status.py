@@ -1470,6 +1470,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "soc_fan":
+            link = "[soc_fan](../drivers/soc_fan/)"
+            candidate = "[Candidata assinada, sem instalação / Signed, uninstalled](../docs/soc-fan-owned-trial.md)"
         if name == "wcd_usbss_i2c":
             link = "[wcd_usbss_i2c](../drivers/wcd-usbss-i2c/)"
             candidate = "[Boot, identidade e vínculo / Boot, identity and binding](../docs/wcd-usbss-i2c-device-trial.md)"

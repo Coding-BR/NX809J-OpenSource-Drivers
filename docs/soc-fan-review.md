@@ -33,3 +33,7 @@ TEST_PYTHON=/path/venv/bin/python bash tools/build_soc_fan_review.sh
 ~~~
 
 Use o Clang Android do projeto e uma pasta de saída nova. A ferramenta compila e compara arquivos locais. A emulação exige pyelftools e Unicorn. / Use the project Android Clang and a new output directory. The tool only builds and compares local files. Emulation requires pyelftools and Unicorn.
+
+## Revisão posterior / Subsequent review
+
+A [revisão de referências do regulador](soc-fan-owned-trial.md) corrigiu a contagem de uso compartilhado e o gancho de PWM da emulação. Os resultados anteriores correspondem à versão anterior da candidata. Duas novas compilações, 768 comparações delimitadas, 228 casos de ciclo de vida e 32 casos de referências foram verificados. A candidata está assinada localmente. O original permanece ativo no aparelho. / The prior results refer to the earlier candidate. Physical testing remains pending.

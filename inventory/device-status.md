@@ -315,7 +315,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:33:47+00:00` · Kernel `6.12.23-android
 | [smp2p_sleepstate](../docs/smp2p-sleepstate-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/smp2p-sleepstate-device-trial.md) |
 | [snd-usb-audio-qmi](../drivers/snd-usb-audio-qmi-core/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/snd-usb-audio-qmi-device-trial.md) |
 | [snd_event_dlkm](../drivers/snd_event_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/snd-event-dlkm-device-trial.md) |
-| `soc_fan` | 🔵 Original · ativo / live | — |
+| [soc_fan](../drivers/soc_fan/) | 🔵 Original · ativo / live | [Candidata assinada, sem instalação / Signed, uninstalled](../docs/soc-fan-owned-trial.md) |
 | [spcom](../docs/spcom-qualcomm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spcom-qualcomm-device-trial.md) |
 | [spf_core_dlkm](../docs/spf-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spf_core_dlkm-device-trial.md) |
 | [spi-msm-geni](../docs/spi-msm-geni-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spi-msm-geni-device-trial.md) |

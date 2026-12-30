@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Compare soc_fan probe paths using a synthetic device tree and mocked services."""
+from unicorn import UC_HOOK_CODE
 import argparse
 import hashlib
 import json
@@ -18,6 +19,9 @@ class ProbeModule(Module):
                     "regulator_is_enabled", "regulator_disable", "regulator_enable",
                     "msleep", "gpiod_direction_output_raw")):
             return super().service(uc, pc, size, ctx)
+        if name == "pwm_apply" and not self.control_mode and not self.active_remove:
+            uc.reg_write(arm.UC_ARM64_REG_X0, 0)
+            return
         if name in ("_printk", "pwm_apply"):
             return super().service(uc, pc, size, ctx)
         if name in ("mutex_lock", "mutex_unlock"):
@@ -153,6 +157,7 @@ class ProbeModule(Module):
     def probe(self, case, activate=False):
         self.case, self.events = case, []
         self.control_mode = self.active_remove = False
+        case.setdefault("apply", 0)
         self.resources, self.cleanup = set(), []
         self.power, self.gpio = False, 0
         for addr, size in ((0x2000, 0x100), (0x3000, 0x100), (0x9000, 0x1000),
@@ -171,7 +176,7 @@ class ProbeModule(Module):
         self.u64(MEM + 0x4018, MEM + 0x5000)
         self.u64(MEM + 0x4020, 40000)
         self.u32(MEM + 0x4028, 1)
-        self.byte(MEM + 0x4045, 1)
+        self.byte(MEM + 0x4045, 0)
         self.u64(MEM + 0x5390, MEM + 0x5800)
         self.u64(MEM + 0x5818, STUB + 0x8000)
         result = self.invoke("nb_fan_probe", MEM + 0x9000) & 0xffffffff
@@ -211,6 +216,7 @@ def main():
     stock.is_candidate, candidate.is_candidate = False, True
     for module in (stock, candidate):
         module.names[STUB + 0x8000] = "pwm_apply"
+        module.uc.hook_add(UC_HOOK_CODE, module.service, begin=STUB + 0x8000, end=STUB + 0x8000)
         module.u32(STUB + 0x7ffc, 0xddd097d0)
         module.u32(STUB + 0x8000, 0xd65f03c0)
     failures = (None, "chip_alloc", "reg_get", "voltage", "set_voltage", "already_enabled",
@@ -241,6 +247,9 @@ def main():
                 intentional["failure_publication"] += 1
             left = (left[0], [e for e in left[1] if e[0] != "driver_data"])
             right = (right[0], [e for e in right[1] if e[0] != "driver_data"])
+        # Stock may make an extra read-only device-tree iterator call.
+        left = (left[0], [e for e in left[1] if e[0] != "of_get_next_available_child"])
+        right = (right[0], [e for e in right[1] if e[0] != "of_get_next_available_child"])
         if left != right and len(differences) < 5:
             differences.append({"case": case, "stock": left, "candidate": right})
     active_case = dict(fail=None, children=1, label=True, fan_label=True, apply=0, rpm=0)

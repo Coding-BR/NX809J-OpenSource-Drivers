@@ -60,28 +60,46 @@ static int fan_apply(struct pwm_device *pwm, const struct pwm_state *state)
 	return pwm->chip->ops->apply(pwm->chip, pwm, state);
 }
 
+/* Track this consumer's reference independently of the shared rail state. */
+static int fan_supply_enable(void)
+{
+	int ret;
+
+	if (!chip->supply || chip->supply_enabled)
+		return 0;
+	ret = regulator_enable(chip->supply);
+	if (!ret) {
+		chip->supply_enabled = true;
+		msleep(10);
+	}
+	return ret;
+}
+
+static int fan_supply_disable(void)
+{
+	int ret;
+
+	if (!chip->supply || !chip->supply_enabled)
+		return 0;
+	ret = regulator_disable(chip->supply);
+	if (!ret)
+		chip->supply_enabled = false;
+	return ret;
+}
+
 static int fan_level_set(struct fan_data *fan, u8 level)
 {
 	struct pwm_state state = {};
 	int gpio_value, ret;
+	bool acquired = false;
 
 	if (fan->level == level)
-		return 0;
-	if (chip->supply) {
-		int enabled = regulator_is_enabled(chip->supply);
-
-		if (!level && enabled) {
-			if (!regulator_disable(chip->supply))
-				chip->supply_enabled = false;
-		} else if (level && !enabled) {
-			int power_ret = regulator_enable(chip->supply);
-
-			if (power_ret)
-				pr_err("soc_fan: regulator enable failed: %d\n", power_ret);
-			else
-				chip->supply_enabled = true;
-			msleep(10);
-		}
+		return level ? 0 : fan_supply_disable();
+	if (level && chip->supply && !chip->supply_enabled) {
+		ret = fan_supply_enable();
+		if (ret)
+			return ret;
+		acquired = true;
 	}
 	state.period = 40000;
 	state.duty_cycle = (u32)level * 8000;
@@ -100,8 +118,13 @@ static int fan_level_set(struct fan_data *fan, u8 level)
 		gpiod_direction_output_raw(gpio_to_desc(chip->fan->pwm_gpio), 1);
 	}
 	ret = fan_apply(fan->pwm, &state);
-	if (ret >= 0)
+	if (ret >= 0) {
 		fan->level = level;
+		if (!level)
+			return fan_supply_disable();
+	} else if (acquired) {
+		fan_supply_disable();
+	}
 	return ret;
 }
 
@@ -314,20 +337,9 @@ static ssize_t fan_speed_show(struct kobject *kobj, struct kobj_attribute *attr,
 	if (level && estimate <= (u32)level * 1000) {
 		if (rpm_reset_count > 10)
 			goto out;
-		fan_level_set(fan, 0);
-		if (chip->supply && regulator_is_enabled(chip->supply) &&
-		    !regulator_disable(chip->supply))
-			chip->supply_enabled = false;
+		if (fan_level_set(fan, 0))
+			goto out;
 		msleep(50);
-		if (chip->supply && !regulator_is_enabled(chip->supply)) {
-			int power_ret = regulator_enable(chip->supply);
-
-			if (power_ret)
-				pr_err("soc_fan: regulator enable failed: %d\n", power_ret);
-			else
-				chip->supply_enabled = true;
-			msleep(10);
-		}
 		fan_level_set(fan, level);
 		rpm_reset_count++;
 	} else {

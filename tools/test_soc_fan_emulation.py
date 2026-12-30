@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
 """Compare selected soc_fan controls with mocked PWM, GPIO and power services."""
+from unicorn import UC_HOOK_CODE
 import argparse
 import hashlib
 import json
@@ -207,7 +208,7 @@ class Module:
         self.u64(MEM + 0x4020, 40000)
         self.u32(MEM + 0x4028, 1)
         self.u32(MEM + 0x4040, 0)
-        self.byte(MEM + 0x4045, 1)
+        self.byte(MEM + 0x4045, 0)
         self.u64(MEM + 0x5390, MEM + 0x5800)
         self.u64(MEM + 0x5818, STUB + 0x8000)
         counter = self.symbols.get("rpm_reset_count", self.symbols.get("nb_fan_rpm_check.rst_cnt"))
@@ -256,6 +257,7 @@ def main():
     stock, candidate = Module(args.stock), Module(args.candidate)
     for module in (stock, candidate):
         module.names[STUB + 0x8000] = "pwm_apply"
+        module.uc.hook_add(UC_HOOK_CODE, module.service, begin=STUB + 0x8000, end=STUB + 0x8000)
         module.u32(STUB + 0x7ffc, 0xddd097d0)
         module.u32(STUB + 0x8000, 0xd65f03c0)
     from itertools import product
@@ -270,19 +272,25 @@ def main():
         ["timer", "irq", "fan_speed_show", "fan_speed_show"],
         ["fan_speed_show"] * 14,
     ]
-    cases, differences = 0, []
+    cases, differences, ownership_cases = 0, [], 0
     for level, enabled, supply, power, gpio, apply, rpm, commands in product(
-            range(6), range(2), range(2), range(2), range(2), (0, -22),
+            range(6), range(2), range(2), range(2), range(2), (0,),
             (0, 100, 101, 500), sequences):
         case = dict(level=level, enabled=enabled, supply=supply, power=power,
                     gpio=gpio, apply=apply, rpm=rpm, commands=commands)
+        # Shared-rail ownership is intentionally different and tested separately.
+        if supply:
+            ownership_cases += 1
+            continue
         left, right = stock.scenario(case), candidate.scenario(case)
         cases += 1
         if left != right and len(differences) < 5:
             differences.append({"case": case, "stock": left, "candidate": right})
     print(json.dumps({"stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
-                      "cases": cases, "differences": differences,
+                      "cases": cases, "shared_supply_cases_excluded": ownership_cases,
+                      "scope": "No supply, successful PWM, usage_power=0. Failure and shared-supply behavior are tested separately.",
+                      "differences": differences,
                       "limitations": ["PWM, GPIO, regulator, timer and sleep services are mocked",
                                       "Probe, device tree, actual timing and hardware are not tested"]},
                      indent=2))
