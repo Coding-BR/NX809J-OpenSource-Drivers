@@ -1,0 +1,45 @@
+{
+  "candidate_sha256": "d6b476889bd97dc31fb43563c6bd2ec35f5b726715bf356f00da0047f84de12a",
+  "device_test": false,
+  "provider_function_byte_matches": {
+    "qcom_scm_clear_ice_key": false,
+    "qcom_scm_config_set_ice_key": false,
+    "qcom_scm_derive_sw_secret": false,
+    "qcom_scm_ice_available": false,
+    "qcom_scm_ice_set_key": false,
+    "qcom_scm_is_available": true,
+    "qtee_shmbridge_allocate_shm": true,
+    "qtee_shmbridge_flush_shm_buf": true,
+    "qtee_shmbridge_free_shm": true,
+    "qtee_shmbridge_inv_shm_buf": true
+  },
+  "provider_manifest_sha256": "9bc2debcc8767a6b85f818deb7a8c5dd81770d16431afc1e9033b48a694e9e64",
+  "provider_normalized_internal_call_matches": {
+    "qcom_scm_clear_ice_key": false,
+    "qcom_scm_config_set_ice_key": false,
+    "qcom_scm_derive_sw_secret": true,
+    "qcom_scm_ice_available": true,
+    "qcom_scm_ice_set_key": false,
+    "qcom_scm_is_available": true,
+    "qtee_shmbridge_allocate_shm": true,
+    "qtee_shmbridge_flush_shm_buf": true,
+    "qtee_shmbridge_free_shm": true,
+    "qtee_shmbridge_inv_shm_buf": true
+  },
+  "provider_stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94",
+  "scope": "SCM/QTEE export CRCs generated from pinned source. Provider code is partial; matching CRCs do not establish functional equivalence. No device test.",
+  "signed": false,
+  "source_export_crcs": {
+    "qcom_scm_clear_ice_key": "0xac9c121f",
+    "qcom_scm_config_set_ice_key": "0x7f161746",
+    "qcom_scm_derive_sw_secret": "0xc964b7cb",
+    "qcom_scm_ice_available": "0x5e505530",
+    "qcom_scm_ice_set_key": "0xc19ee7ed",
+    "qcom_scm_is_available": "0x5e505530",
+    "qtee_shmbridge_allocate_shm": "0x8c00d5f5",
+    "qtee_shmbridge_flush_shm_buf": "0x26761149",
+    "qtee_shmbridge_free_shm": "0x26761149",
+    "qtee_shmbridge_inv_shm_buf": "0x26761149"
+  },
+  "stock_sha256": "6d39f5099c72f420b3be156681a173336f17ecb518725f3e853dd99ccadf2ac0"
+}

@@ -1883,3 +1883,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **CPUCP FAST · Comparação offline / Offline comparison.** 5/5 funções e 15/15 CRCs coincidem. O tipo WALT foi conferido por sonda, com implementação do provedor ainda pendente. Sem instalação. / WALT implementation remains unverified. [Relatório / Report](docs/cpucp-fast-source-abi.md).
 
 **UFS Crypto e Qualcomm ICE · Offline.** 5/5 e 17/17 funções coincidem. Os CRCs SCM/QTEE foram conferidos por sondas de tipos, com as implementações ainda pendentes de validação. Sem instalação. / SCM/QTEE implementations remain unverified. [Relatório / Report](docs/ufs-ice-source-abi.md).
+
+**SCM/QTEE · Revisão adicional.** Os 10 CRCs usados pelo ICE coincidem com exportações geradas da fonte. Cinco funções coincidem em bytes e sete após normalização de chamadas internas. Sem instalação. / SCM remains partial. [Revisão / Review](docs/ice-scm-source-review.md).

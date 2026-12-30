@@ -41,3 +41,5 @@ python3 tools/build_source_diagnostic.py --module ufshcd-crypto-qti \
   --provider-directory /path/original-modules \
   --test-python /path/venv/bin/python3 --output /path/new-output
 ~~~
+
+A revisão posterior também compilou o objeto SCM/QTEE e confirmou os dez CRCs de exportação. A implementação SCM permanece parcial. / A subsequent review compiled the SCM/QTEE object and confirmed all ten export CRCs. The SCM implementation remains partial. [Revisão adicional / Additional review](ice-scm-source-review.md).
