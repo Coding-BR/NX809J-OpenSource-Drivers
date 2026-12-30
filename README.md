@@ -30,9 +30,13 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Áudio · oito comparações offline adicionais.** [Resultados e fontes](docs/audio-strict-offline-2026-12-30.md). Sem instalação no aparelho. / No device installation.
 
-**Índice estrito / Strict index.** [255 módulos com evidências de comparação](docs/strict-revalidation-2026-12-31.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
+**CoreSight STM · parcial / partial.** [29/29 funções e 26/26 KCFI coincidem](docs/coresight-stm-provider-review.md). O provedor STM permanece parcial. Sem instalação. / STM provider remains partial. No installation.
 
-**Progresso offline / Offline progress.** 264 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**CoreSight dummy · offline.** [9/9 funções, KCFI e 29 CRCs coincidem](docs/coresight-dummy-prefix-source-abi.md). Sem instalação. / No installation.
+
+**Índice estrito / Strict index.** [256 módulos com evidências de comparação](docs/strict-revalidation-2026-12-31.md), incluindo revalidações de módulos já contados. Sem instalação nesta rodada. / Includes revalidation of previously counted modules. No device installation.
+
+**Progresso offline / Offline progress.** 265 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 **Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
 

@@ -46,3 +46,11 @@ revisão. Os 49 prefixos KCFI identificados nos dois módulos coincidem, mas
 a instrumentação de chamadas indiretas ainda difere. O módulo permanece
 parcial e a proteção foi mantida.
 [Fontes consultadas e resultados](../validation/stm-core-upstream-source-review.json).
+
+### Ciclo de vínculo emulado / Emulated link lifecycle
+
+[54 cenários ARM64 adicionais](../validation/stm-core-link-arm64.json) compararam a leitura do vínculo e a remoção com o original. Foram verificados os caminhos de vínculo igual, diferente ou ausente, ordem dos callbacks, argumentos e estado da lista. Os serviços do kernel e a liberação da saída foram simulados. Concorrência real, políticas e hardware continuam sem validação.
+
+[54 additional ARM64 scenarios](../validation/stm-core-link-arm64.json) compared link display and detach against stock. They checked matching, different and absent links, callback order and arguments, and list state. Kernel services and output release were mocked. Real concurrency, policies and hardware remain unverified.
+
+[Teste / Test](../tools/test_stm_link_arm64.py) · [Layout / Layout](../tools/probe_stm_link_layout.c)

@@ -1,0 +1,103 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "287c27fa427c3f7aa96f600b817342931791f1500d9d1a2502c0ba069ce2fb5a",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "function_count": 29,
+  "generated_exports": {},
+  "kernel_object_module_owners": {
+    "stm_register_device": "stm_core",
+    "stm_unregister_device": "stm_core"
+  },
+  "kernel_source_imports": 39,
+  "matching_export_count": 0,
+  "matching_raw_functions": 29,
+  "module_provider_states": {
+    "coresight": "offline_source_match",
+    "coresight-csr": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 39,
+    "source_built_module_export": 15
+  },
+  "scope": "Diagnostic only. STM core exports are generated from the pinned kernel object; full STM core runtime remains partial.",
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_csr_set_etr_atid": {
+      "crc": "0xdbea7ff0",
+      "owner": "coresight-csr"
+    },
+    "coresight_disable_sysfs": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    },
+    "coresight_enable_sysfs": {
+      "crc": "0xea1e2dfb",
+      "owner": "coresight"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_init_driver": {
+      "crc": "0xdee70440",
+      "owner": "coresight"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_remove_driver": {
+      "crc": "0x4525eb6e",
+      "owner": "coresight"
+    },
+    "coresight_simple_show32": {
+      "crc": "0xb2c8e940",
+      "owner": "coresight"
+    },
+    "coresight_timeout": {
+      "crc": "0xdb8aeae9",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_free_reserved_id": {
+      "crc": "0x87697d5a",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_get_system_id": {
+      "crc": "0x7851be11",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_put_system_id": {
+      "crc": "0x87697d5a",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_reserve_id": {
+      "crc": "0x3560edfe",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    }
+  ],
+  "state": "partial_diagnostic",
+  "stock_exports": {},
+  "stock_sha256": "4e96a62b2c12ba4c0dcabd005d5612cc933ca1dc18f99ed03a5287b1b8944813",
+  "unused_validated_provider_exports": []
+}

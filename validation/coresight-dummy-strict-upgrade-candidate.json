@@ -1,0 +1,87 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "4478382c61f457db3787e1c25899f1f9fa012cb1a3c05892a1c64fd263ae5e2c",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 9,
+  "generated_exports": {},
+  "kernel_source_imports": 19,
+  "matching_export_count": 0,
+  "matching_raw_functions": 9,
+  "module_provider_states": {
+    "coresight": "offline_source_match",
+    "coresight-csr": "offline_source_match",
+    "coresight-qmi": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 19,
+    "source_built_module_export": 10
+  },
+  "scope": "Offline comparison against the validated CoreSight provider header and callback ABI.",
+  "signed": false,
+  "source_provider_imports": {
+    "coresight_alloc_device_name": {
+      "crc": "0x33049551",
+      "owner": "coresight"
+    },
+    "coresight_csr_set_etr_atid": {
+      "crc": "0xdbea7ff0",
+      "owner": "coresight-csr"
+    },
+    "coresight_get_platform_data": {
+      "crc": "0x92ac5fc1",
+      "owner": "coresight"
+    },
+    "coresight_qmi_assign_atid": {
+      "crc": "0x99b1a8fa",
+      "owner": "coresight-qmi"
+    },
+    "coresight_register": {
+      "crc": "0x6e922ca6",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_free_reserved_id": {
+      "crc": "0x87697d5a",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_get_system_id": {
+      "crc": "0x7851be11",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_put_system_id": {
+      "crc": "0x87697d5a",
+      "owner": "coresight"
+    },
+    "coresight_trace_id_reserve_id": {
+      "crc": "0x3560edfe",
+      "owner": "coresight"
+    },
+    "coresight_unregister": {
+      "crc": "0x19925e8d",
+      "owner": "coresight"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "coresight",
+      "reference": "nx809j-coresight-source-abi"
+    },
+    {
+      "module": "coresight-csr",
+      "reference": "nx809j-coresight-csr-source-abi"
+    },
+    {
+      "module": "coresight-qmi",
+      "reference": "nx809j-coresight-qmi-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "fa1180942b07c60ab039d50ed0d74cd77a26816294d16e30734593d2d5e0db12",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

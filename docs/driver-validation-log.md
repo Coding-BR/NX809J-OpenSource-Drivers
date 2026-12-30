@@ -707,3 +707,9 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 A [rodada de comparação](strict-revalidation-2026-12-31.md) registra provedores recompilados, diferenças e fontes revisadas. O [sps_drv](sps-drv-source-abi.md) passou sem instalação. / The comparison records rebuilt providers, differences and reviewed sources. No device installation occurred.
 
 **Índice estrito · 255 módulos / Strict index · 255 modules.** [Revalidação offline](strict-revalidation-2026-12-31.md) com fontes fixadas, CRCs e comparações por módulo. O inventário permanece em 264/416 correspondências de fontes e CRCs. Sem instalação ou teste físico. / Offline revalidation with pinned sources and per-module comparisons. No installation or physical test.
+
+**coresight-dummy · 265/416 offline.** [Callback alinhado ao provedor](coresight-dummy-prefix-source-abi.md), 9/9 funções e 29 CRCs coincidentes. Sem instalação. / Callback aligned with the provider; no installation.
+
+**coresight-stm · parcial / partial.** [29/29 funções, KCFI e CRCs coincidentes](coresight-stm-provider-review.md). O provedor `stm_core` continua parcial. Sem instalação. / The STM provider remains partial. No installation.
+
+**stm_core · 54 cenários adicionais / 54 additional scenarios.** [Vínculo e remoção emulados](stm-core-reconstruction.md). A implementação permanece parcial. Sem instalação. / Link and detach emulation passed. Implementation remains partial. No installation.

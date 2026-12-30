@@ -190,6 +190,28 @@
     ],
     "source_manifest": "references/nx809j-coresight-replicator-strict/sources.json"
   },
+  "coresight-stm": {
+    "defines": [
+      "CONFIG_CORESIGHT_QMI=1",
+      "CONFIG_CORESIGHT_CSR=1",
+      "CONFIG_CORESIGHT_SOURCE_ETM3X=1",
+      "CONFIG_USB_F_QDSS=1",
+      "CONFIG_IPC_LOGGING=1"
+    ],
+    "directory": "variants/strict/coresight-stm",
+    "kernel_includes": [
+      "."
+    ],
+    "macro_prefix": "../soc-repo/drivers/hwtracing/coresight",
+    "module_forced_includes": [
+      "include/linux/coresight.h"
+    ],
+    "module_include_dirs": [
+      ".",
+      "include"
+    ],
+    "source_manifest": "references/nx809j-coresight-stm-strict-sources.json"
+  },
   "coresight-trace-noc": {
     "defines": [
       "CONFIG_CORESIGHT_QMI=1",

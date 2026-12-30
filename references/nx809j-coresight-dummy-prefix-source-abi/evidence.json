@@ -1,0 +1,83 @@
+{
+  "source_manifest": "references/nx809j-coresight-dummy-prefix-source-abi/sources.json",
+  "sources": [
+    {
+      "basis": null,
+      "generated_kbuild": true,
+      "license": null,
+      "path": "variants/oneplus-reference/coresight-dummy/Makefile",
+      "revision": null,
+      "sha256": "28a19e0b94750e0e40e80565d8c204c95a288ee4dde810f0cafcd1a7add98f44",
+      "source_sha256": null,
+      "source_url": null,
+      "target": "Makefile"
+    },
+    {
+      "basis": null,
+      "generated_kbuild": false,
+      "license": "GPL-2.0",
+      "path": "variants/oneplus-reference/coresight-dummy/coresight-common.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "ce6c99e1f9917455a78599ecd2a91310bc4547e579af40bb855fb2e4de47170d",
+      "source_sha256": "ce6c99e1f9917455a78599ecd2a91310bc4547e579af40bb855fb2e4de47170d",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-common.h",
+      "target": "coresight-common.h"
+    },
+    {
+      "basis": "Pinned OnePlus candidate with callback signature aligned to the validated CoreSight provider. See callback-signature.patch and the existing candidate changes.",
+      "generated_kbuild": false,
+      "license": "GPL-2.0",
+      "path": "variants/strict/coresight-dummy-prefix/coresight-dummy.c",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "ae431c661a0f3a8fd5430d920ae9f3d0da4ad386bb947fbce859854c9edaef92",
+      "source_sha256": "94c9ba24f09f14628c9bebd1f56f7eca9460e46158ee7f0507325291c445dd88",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-dummy.c",
+      "target": "coresight-dummy.c"
+    },
+    {
+      "basis": null,
+      "generated_kbuild": false,
+      "license": "GPL-2.0",
+      "path": "variants/oneplus-reference/coresight-dummy/coresight-priv.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "73dd1bb67e4d034b76b03a5a0f368d46961489a5dea5762c60c2989f218aa00f",
+      "source_sha256": "73dd1bb67e4d034b76b03a5a0f368d46961489a5dea5762c60c2989f218aa00f",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-priv.h",
+      "target": "coresight-priv.h"
+    },
+    {
+      "basis": null,
+      "generated_kbuild": false,
+      "license": "GPL-2.0",
+      "path": "variants/oneplus-reference/coresight-dummy/coresight-qmi.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "3e608706c1870cea1b968ad0dbf1844c474112b4ed10cb9e252b64e87400214b",
+      "source_sha256": "3e608706c1870cea1b968ad0dbf1844c474112b4ed10cb9e252b64e87400214b",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-qmi.h",
+      "target": "coresight-qmi.h"
+    },
+    {
+      "basis": null,
+      "generated_kbuild": false,
+      "license": "GPL-2.0",
+      "path": "variants/oneplus-reference/coresight-dummy/coresight-trace-id.h",
+      "revision": "d56830f69fa7cdda22716d65c8a7c89848938cf2",
+      "sha256": "59600b99c8db39f7c7885e7dd3b451f6a2dcbf0018da3f39c35b7186fcafe1f9",
+      "source_sha256": "59600b99c8db39f7c7885e7dd3b451f6a2dcbf0018da3f39c35b7186fcafe1f9",
+      "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8850/d56830f69fa7cdda22716d65c8a7c89848938cf2/drivers/hwtracing/coresight/coresight-trace-id.h",
+      "target": "coresight-trace-id.h"
+    },
+    {
+      "basis": "Same pinned public header used by the strictly compared coresight provider.",
+      "license": "GPL-2.0",
+      "path": "drivers/coresight/include/linux/coresight.h",
+      "revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
+      "sha256": "d5e93bc0958649d478b1c21ae5c169ce8e500a4560e6842b37a771accf7eb0a4",
+      "source_sha256": "d5e93bc0958649d478b1c21ae5c169ce8e500a4560e6842b37a771accf7eb0a4",
+      "source_url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/coresight.h",
+      "target": "include/linux/coresight.h"
+    }
+  ],
+  "stock_module": "coresight-dummy.ko",
+  "stock_sha256": "fa1180942b07c60ab039d50ed0d74cd77a26816294d16e30734593d2d5e0db12"
+}

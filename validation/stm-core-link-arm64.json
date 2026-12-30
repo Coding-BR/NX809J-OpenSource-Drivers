@@ -1,0 +1,30 @@
+{
+  "stock_sha256": "84874660b42cde6c365b5477206a0e7610483529a6da33859d39e9bf086e8a23",
+  "candidate_sha256": "7269ab1a9efac180ec9c8a373a02bac8876b4c8ef19231014c1baea810d79d38",
+  "cases": 54,
+  "paths": {
+    "show": 6,
+    "drop": 48
+  },
+  "unexpected_differences": 0,
+  "layout": {
+    "off_stm_source_device_data": 912,
+    "off_stm_source_device_link_lock": 920,
+    "off_stm_source_device_link": 928,
+    "off_stm_source_device_link_entry": 936,
+    "off_stm_source_device_output": 952,
+    "off_stm_device_owner": 912,
+    "off_stm_device_data": 984,
+    "off_stm_device_link_lock": 1040,
+    "off_stm_output_master": 4,
+    "off_stm_output_channel": 8,
+    "off_stm_source_data_unlink": 40,
+    "off_stm_data_unlink": 64,
+    "off_device_init_name": 112,
+    "off_device_kobj_name": 0
+  },
+  "limitations": [
+    "Kernel locks, power, callbacks and output_free are mocked.",
+    "Real concurrency and hardware are untested."
+  ]
+}
