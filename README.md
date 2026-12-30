@@ -148,7 +148,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **st54jese parcial.** [Comparações e correções offline](docs/st54jese-review.md) cobrem alimentação, SPI, ioctl e ciclo de vida. A candidata trata falhas e libera GPIOs. 49 CRCs coincidem, com um import adicional. Hardware pendente. Nada foi instalado. / Partial, with hardware unverified.
 
-**soc_fan · candidata assinada / signed candidate.** A [revisão do regulador](docs/soc-fan-owned-trial.md) passou em 768 comparações delimitadas, 228 casos de ciclo de vida e 32 casos de referências. O original permanece ativo. Refrigeração física pendente. / Physical cooling remains unverified.
+**soc_fan · ativo no aparelho / live on device.** O [ensaio após reinstalação](docs/soc-fan-owned-trial.md) confirmou boot, identidade Coding-BR e vínculo. O usuário confirmou rotação no nível 2. RPM e desempenho térmico permanecem sem medição. / Rotation was user-confirmed.
 
 **ftmmod parcial.** [768 cenários de comportamento e diagnósticos](docs/ftmmod-review.md) coincidiram após corrigir o tamanho do buffer SCM. 16/16 CRCs e 9/9 etiquetas KCFI conferem. Hardware pendente. Nada foi instalado. / Partial, with firmware and hardware unverified.
 

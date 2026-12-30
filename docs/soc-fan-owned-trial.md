@@ -10,7 +10,7 @@ A revisão dos testes revelou que o destino simulado de PWM não estava ligado a
 
 Duas compilações limpas coincidem. Dos 41 CRCs de importação originais, 40 estão presentes e coincidem. O log `_printk` foi omitido. Há cinco importações adicionais para limpeza. Os 12 prefixos KCFI coincidem. O runtime difere do original.
 
-**A candidata está assinada localmente e não foi instalada.** A pré-verificação das imagens passou. Um teste físico exige autorização específica e recuperação acessível no TWRP. Uma falha pode comprometer a refrigeração ou a retomada. Não provocar aquecimento para testar. A rotação real, a temperatura, a concorrência e a suspensão permanecem sem validação.
+**A candidata está ativa após reinstalação autorizada.** O primeiro ensaio confirmou boot e vínculo. Como o usuário inicialmente não percebeu rotação, o par anterior foi restaurado pelo TWRP e conferido. Na reinstalação, o usuário confirmou que a ventoinha girava com o nível 2 habilitado. O sistema confirmou identidade Coding-BR, vínculo e hashes das partições. A rotação foi informada pelo usuário. RPM, desempenho térmico, concorrência e suspensão permanecem sem medição. [Resultado](../validation/soc-fan-device-trial.json).
 
 ## English
 
@@ -22,7 +22,7 @@ Review found that the previous emulation did not hook the simulated PWM target. 
 
 Two clean builds match. Forty of 41 stock import CRCs match. `_printk` was omitted. Five additional imports support cleanup. All 12 KCFI prefixes match. Runtime differs from stock.
 
-**The candidate is signed locally and uninstalled.** Image preflight passed. Physical testing requires specific authorization and accessible TWRP recovery. Failure may affect cooling or resume. Do not induce heat for testing. Real rotation, temperature, concurrency and suspend remain unverified.
+**The candidate is active after an authorized reinstall.** The first trial passed boot and binding. The user initially did not perceive rotation, so the previous pair was restored and verified through TWRP. After reinstalling, the user confirmed rotation at enabled level 2. Coding-BR identity, binding and partition hashes matched. RPM, cooling performance, concurrency and suspend remain unmeasured. [Result](../validation/soc-fan-device-trial.json).
 
 ## Evidências / Evidence
 

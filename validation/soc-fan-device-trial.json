@@ -1,0 +1,28 @@
+{
+  "status": "PASS_BOOT_BINDING_AND_USER_REPORTED_ROTATION",
+  "collected_at_utc": "2026-12-30T03:52:33+00:00",
+  "first_trial": {
+    "boot_and_binding_passed": true,
+    "user_initially_reported_no_rotation": true,
+    "previous_pair_restored_and_verified": true,
+    "restored_module": "wcd_usbss_i2c",
+    "result": "soc-fan-first-trial-result.json"
+  },
+  "reinstall": {
+    "authorized": true,
+    "twrp_recovery_verified": true,
+    "partitions_written": [
+      "vendor_dlkm_a",
+      "vbmeta_a"
+    ],
+    "partition_readback_verified": true,
+    "boot_and_binding_passed": true,
+    "fan_enable_observed": 1,
+    "fan_level_observed": 2,
+    "thermal_status_observed": 0,
+    "user_reported_rotation": true
+  },
+  "limitations": [
+    "Rotation was confirmed by the user. RPM, cooling performance, suspend and concurrency were not measured."
+  ]
+}
