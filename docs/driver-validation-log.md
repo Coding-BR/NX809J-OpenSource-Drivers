@@ -582,3 +582,8 @@ O [ensaio](nubia-hw-version-device-trial.md) confirmou boot, identidade Coding-B
 ## 2026-12-30 · msm_show_resume_irq · preparação local
 
 Duas compilações idênticas, 41 CRCs originais, 12 prefixos KCFI compartilhados, 906 casos simulados e 12 casos de ciclo de vida conferidos. [Candidata e imagens](msm-show-resume-source-abi.md) assinadas e verificadas localmente. O runtime difere. Nenhuma gravação desta candidata foi feita. / Physical hook delivery, suspend/resume and concurrency remain unverified.
+
+
+## 2026-12-30 · msm_show_resume_irq no NX809J / device trial
+
+O [ensaio](msm-show-resume-device-trial.md) confirmou boot, identidade Coding-BR, vínculo e leitura do atributo de estado. O ciclo de tela via USB passou. Suspensão profunda, entrega dos hooks e concorrência permanecem sem validação. / Boot, identity, binding and a USB screen cycle passed. Deep suspend and hook delivery remain unverified.
