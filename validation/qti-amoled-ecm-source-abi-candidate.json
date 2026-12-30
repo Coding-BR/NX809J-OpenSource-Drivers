@@ -1,0 +1,53 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "add1b750c442e28c7ce44e0dc75ec6854955771d17e280c3ba2cdbff3664fad2",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 16,
+  "generated_exports": {},
+  "kernel_source_imports": 36,
+  "matching_export_count": 0,
+  "matching_raw_functions": 16,
+  "module_provider_states": {
+    "hwmon": "offline_source_match",
+    "panel_event_notifier": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 36,
+    "source_built_module_export": 3
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "devm_hwmon_device_register_with_groups": {
+      "crc": "0xae545b10",
+      "owner": "hwmon"
+    },
+    "panel_event_notifier_register": {
+      "crc": "0x055dab23",
+      "owner": "panel_event_notifier"
+    },
+    "panel_event_notifier_unregister": {
+      "crc": "0xdc3bddd1",
+      "owner": "panel_event_notifier"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "hwmon",
+      "reference": "nx809j-hwmon-source-abi"
+    },
+    {
+      "module": "panel_event_notifier",
+      "reference": "nx809j-panel-event-notifier-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {},
+  "stock_sha256": "f74fe0c88ee051a5bab6537219578381f1edde2cfb1633b1b85c3de7c5ae19ed",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

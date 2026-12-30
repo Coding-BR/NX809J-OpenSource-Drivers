@@ -1,0 +1,93 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "6a91cfd0261baa6998d5e8f2cc6567da982f365b010891068489ccd9909b6f4a",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 20,
+  "generated_exports": {
+    "sysmon_stats_query_ddr_residency": "0x52b60212",
+    "sysmon_stats_query_hmx_utlization": "0x87d447ca",
+    "sysmon_stats_query_hvx_utlization": "0xf050d718",
+    "sysmon_stats_query_power_residency": "0x1b45b184",
+    "sysmon_stats_query_q6_load": "0xc5ac526a",
+    "sysmon_stats_query_q6_votes": "0x13581d37",
+    "sysmon_stats_query_sleep": "0xf68179d2"
+  },
+  "kcfi": {
+    "sysmon_stats_query_ddr_residency": {
+      "candidate": "0x91ed576d",
+      "match": true,
+      "stock": "0x91ed576d"
+    },
+    "sysmon_stats_query_hmx_utlization": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "sysmon_stats_query_hvx_utlization": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "sysmon_stats_query_power_residency": {
+      "candidate": "0xdd93b7a7",
+      "match": true,
+      "stock": "0xdd93b7a7"
+    },
+    "sysmon_stats_query_q6_load": {
+      "candidate": "0x6cd55873",
+      "match": true,
+      "stock": "0x6cd55873"
+    },
+    "sysmon_stats_query_q6_votes": {
+      "candidate": "0xa62dc32a",
+      "match": true,
+      "stock": "0xa62dc32a"
+    },
+    "sysmon_stats_query_sleep": {
+      "candidate": "0x4a24d644",
+      "match": true,
+      "stock": "0x4a24d644"
+    }
+  },
+  "kernel_source_imports": 27,
+  "matching_export_count": 7,
+  "matching_raw_functions": 20,
+  "module_provider_states": {
+    "smem": "offline_source_match"
+  },
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 27,
+    "source_built_module_export": 1
+  },
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "signed": false,
+  "source_provider_imports": {
+    "qcom_smem_get": {
+      "crc": "0x869bde71",
+      "owner": "smem"
+    }
+  },
+  "source_providers": [
+    {
+      "module": "smem",
+      "reference": "nx809j-smem-source-abi"
+    }
+  ],
+  "state": "offline_source_match",
+  "stock_exports": {
+    "sysmon_stats_query_ddr_residency": "0x52b60212",
+    "sysmon_stats_query_hmx_utlization": "0x87d447ca",
+    "sysmon_stats_query_hvx_utlization": "0xf050d718",
+    "sysmon_stats_query_power_residency": "0x1b45b184",
+    "sysmon_stats_query_q6_load": "0xc5ac526a",
+    "sysmon_stats_query_q6_votes": "0x13581d37",
+    "sysmon_stats_query_sleep": "0xf68179d2"
+  },
+  "stock_sha256": "52967b553494539fb1948f341fb36ce0f6f810d5d6bf39e5afff35954d8714b2",
+  "unused_validated_provider_exports": [],
+  "versions_match": true
+}

@@ -1,0 +1,84 @@
+{
+  "additional_imports": [],
+  "candidate_sha256": "878f2218e8c4e63b01598247ebb853ea3840be72ce438c71a34cbc7b13945062",
+  "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
+  "dependencies_match": true,
+  "device_test": false,
+  "export_versions_match": true,
+  "exports_match": true,
+  "function_count": 21,
+  "generated_exports": {
+    "qcom_smem_alloc": "0xabdd305c",
+    "qcom_smem_bust_hwspin_lock_by_host": "0x689540ba",
+    "qcom_smem_get": "0x869bde71",
+    "qcom_smem_get_feature_code": "0xd42b61df",
+    "qcom_smem_get_free_space": "0x689540ba",
+    "qcom_smem_get_soc_id": "0x784d59f2",
+    "qcom_smem_is_available": "0x5e505530",
+    "qcom_smem_virt_to_phys": "0x22e6478c"
+  },
+  "kcfi": {
+    "qcom_smem_alloc": {
+      "candidate": "0x90d9efa2",
+      "match": true,
+      "stock": "0x90d9efa2"
+    },
+    "qcom_smem_bust_hwspin_lock_by_host": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_smem_get": {
+      "candidate": "0x22a87339",
+      "match": true,
+      "stock": "0x22a87339"
+    },
+    "qcom_smem_get_feature_code": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "qcom_smem_get_free_space": {
+      "candidate": "0xf80d940d",
+      "match": true,
+      "stock": "0xf80d940d"
+    },
+    "qcom_smem_get_soc_id": {
+      "candidate": "0xb3d2bcd5",
+      "match": true,
+      "stock": "0xb3d2bcd5"
+    },
+    "qcom_smem_is_available": {
+      "candidate": "0x2fad8a96",
+      "match": true,
+      "stock": "0x2fad8a96"
+    },
+    "qcom_smem_virt_to_phys": {
+      "candidate": "0x41b78b02",
+      "match": true,
+      "stock": "0x41b78b02"
+    }
+  },
+  "kernel_source_imports": 24,
+  "matching_export_count": 8,
+  "matching_raw_functions": 21,
+  "normalized_runtime_match": true,
+  "provider_counts": {
+    "source_built_kernel": 24
+  },
+  "scope": "Pinned SMEM source from boot candidate, rebuilt with kernel-generated CRCs. Offline only.",
+  "signed": false,
+  "state": "offline_source_match",
+  "stock_exports": {
+    "qcom_smem_alloc": "0xabdd305c",
+    "qcom_smem_bust_hwspin_lock_by_host": "0x689540ba",
+    "qcom_smem_get": "0x869bde71",
+    "qcom_smem_get_feature_code": "0xd42b61df",
+    "qcom_smem_get_free_space": "0x689540ba",
+    "qcom_smem_get_soc_id": "0x784d59f2",
+    "qcom_smem_is_available": "0x5e505530",
+    "qcom_smem_virt_to_phys": "0x22e6478c"
+  },
+  "stock_sha256": "685ff70a66515a62986a78405cad77f32c84934166c9cc267e73d62077cd1738",
+  "versions_match": true
+}

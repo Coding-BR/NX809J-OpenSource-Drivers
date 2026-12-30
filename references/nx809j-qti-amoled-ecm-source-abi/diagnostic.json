@@ -1,0 +1,36 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_PANEL_EVENT_NOTIFIER=1"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-qti-amoled-ecm-source-abi/symbol-map.json",
+      "sha256": "c2530422c1955b9151a1ee6627ca52e280d7d5cebb5d602a19ef14623b5febad"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "devm_hwmon_device_register_with_groups": "hwmon",
+    "panel_event_notifier_register": "panel_event_notifier",
+    "panel_event_notifier_unregister": "panel_event_notifier"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "rodata_suffix_bytes": 12,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "hwmon",
+      "reference": "nx809j-hwmon-source-abi"
+    },
+    {
+      "module": "panel_event_notifier",
+      "reference": "nx809j-panel-event-notifier-source-abi"
+    }
+  ],
+  "stock_sha256": "f74fe0c88ee051a5bab6537219578381f1edde2cfb1633b1b85c3de7c5ae19ed",
+  "symbol_map": "references/nx809j-qti-amoled-ecm-source-abi/symbol-map.json",
+  "verify_dependencies": true
+}

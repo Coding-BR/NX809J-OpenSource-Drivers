@@ -1,0 +1,46 @@
+{
+  "config_defines": [
+    "CONFIG_QCOM_LPM_MONITOR=1"
+  ],
+  "evidence": [
+    {
+      "path": "references/nx809j-qcom-lpm-monitor-source-abi/symbol-map.json",
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    }
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [
+    "qlpmm_get_subsystem_lpm_data"
+  ],
+  "macro_prefix": "../soc-repo",
+  "module_include_dirs": [
+    "include",
+    "."
+  ],
+  "module_prefix_maps": [
+    {
+      "directory": "core",
+      "prefix": "../soc-repo/drivers/soc/qcom"
+    }
+  ],
+  "provider_symbols": {
+    "qmi_add_server": "qmi_helpers",
+    "qmi_handle_init": "qmi_helpers",
+    "qmi_handle_release": "qmi_helpers",
+    "qmi_response_type_v01_ei": "qmi_helpers",
+    "qmi_send_indication": "qmi_helpers",
+    "qmi_send_response": "qmi_helpers"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "145ae1ade36655236e4dd748d37f91cd700571585463568801bca7d16077de16",
+  "symbol_map": "references/nx809j-qcom-lpm-monitor-source-abi/symbol-map.json",
+  "verify_dependencies": true
+}

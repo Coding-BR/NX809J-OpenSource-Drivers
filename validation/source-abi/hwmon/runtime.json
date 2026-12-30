@@ -1,0 +1,161 @@
+{
+  "stock_sha256": "0dac679357e329af440bd2210bd82d17aa06e441b9a282f1c8d517ed56a9fd83",
+  "candidate_sha256": "039d9d15854150ea2efa5e979fc2c149efe15a1955446635583fd840687b94ec",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 16,
+    "zero_padding_bytes": [
+      3,
+      3
+    ]
+  },
+  "named_data": {
+    "match": true,
+    "objects": 19,
+    "zero_padding_bytes": [
+      5,
+      5
+    ]
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 0,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "__hwmon_create_attrs._alloc_tag",
+        "stock": 846,
+        "candidate": 847
+      },
+      {
+        "symbol": "__hwmon_device_register._alloc_tag",
+        "stock": 884,
+        "candidate": 885
+      },
+      {
+        "symbol": "__hwmon_device_register._alloc_tag.181",
+        "stock": 900,
+        "candidate": 901
+      },
+      {
+        "symbol": "hwmon_genattr._alloc_tag",
+        "stock": 518,
+        "candidate": 519
+      }
+    ]
+  },
+  "symbol_map": {
+    "__hwmon_device_register._alloc_tag.179": "__hwmon_device_register._alloc_tag.181",
+    "__hwmon_device_register._alloc_tag_cntr.178": "__hwmon_device_register._alloc_tag_cntr.180"
+  },
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": false,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".init.eh_frame": true,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 267,
+      "candidate_count": 267,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 41,
+      "candidate_count": 41,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 21,
+      "candidate_count": 21,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 16,
+      "candidate_count": 16,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 163,
+      "candidate_count": 163,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 47,
+      "candidate_count": 47,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "data_exports": [
+    "dhms_mem_alloc_addr_info_type_v01_ei",
+    "mem_alloc_generic_req_msg_data_v01_ei",
+    "mem_alloc_generic_resp_msg_data_v01_ei",
+    "mem_free_generic_req_msg_data_v01_ei",
+    "mem_free_generic_resp_msg_data_v01_ei",
+    "mem_query_size_req_msg_data_v01_ei",
+    "mem_query_size_resp_msg_data_v01_ei"
+  ],
+  "extra_imports": [],
+  "kcfi_symbols": [],
+  "macro_prefix": "../soc-repo",
+  "provider_symbols": {
+    "qmi_response_type_v01_ei": "qmi_helpers"
+  },
+  "report_exports": true,
+  "require_source_match": true,
+  "scope": "Existing pinned candidate source with kernel-generated import CRCs. Offline comparison only.",
+  "source_providers": [
+    {
+      "module": "qmi_helpers",
+      "reference": "nx809j-qmi-helpers-source-abi"
+    }
+  ],
+  "stock_sha256": "b4f23934310b693f389fdd16b0a152bee44eaf699e4acc42416ff2defc10f837",
+  "verify_dependencies": true
+}

@@ -1,0 +1,53 @@
+{
+  "dhms_mem_alloc_addr_info_type_v01_ei": {
+    "relocations": 0,
+    "sha256": "b31c54579b30add474d96ebdcba1d032726ec5153b2f6f8ebeb7b0cac7765226",
+    "size": 96,
+    "targets": []
+  },
+  "mem_alloc_generic_req_msg_data_v01_ei": {
+    "relocations": 0,
+    "sha256": "c9d72e2f9e96661eeaea790d7db484cbc69d7cdc85651c82d983548c3789a72d",
+    "size": 288,
+    "targets": []
+  },
+  "mem_alloc_generic_resp_msg_data_v01_ei": {
+    "relocations": 2,
+    "sha256": "b44244112c7933b310922f2f86df8fda50d8daeab4437cb2acb6a4e207aaad08",
+    "size": 224,
+    "targets": [
+      "dhms_mem_alloc_addr_info_type_v01_ei+0",
+      "qmi_response_type_v01_ei+0"
+    ]
+  },
+  "mem_free_generic_req_msg_data_v01_ei": {
+    "relocations": 1,
+    "sha256": "2c49286b0ca6d0ecb78802dc650074b2d8271c28769bfec916e7a816cc5e1b25",
+    "size": 224,
+    "targets": [
+      "dhms_mem_alloc_addr_info_type_v01_ei+0"
+    ]
+  },
+  "mem_free_generic_resp_msg_data_v01_ei": {
+    "relocations": 1,
+    "sha256": "a8af38c0bfb5c05a144706b83bffbe4a2bdfe75b779c9ed63aeffdac95dcabae",
+    "size": 64,
+    "targets": [
+      "qmi_response_type_v01_ei+0"
+    ]
+  },
+  "mem_query_size_req_msg_data_v01_ei": {
+    "relocations": 0,
+    "sha256": "b01058adf4666e3089dc5666b5150cf1fde5c375fbf1d96b2c4a608c09bc1186",
+    "size": 128,
+    "targets": []
+  },
+  "mem_query_size_resp_msg_data_v01_ei": {
+    "relocations": 1,
+    "sha256": "cf00ebf9366d26e4cab644e34b1b9aa8743a24d46100360221f8a638699508cc",
+    "size": 128,
+    "targets": [
+      "qmi_response_type_v01_ei+0"
+    ]
+  }
+}
