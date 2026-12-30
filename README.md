@@ -16,7 +16,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 ## Painel do projeto
 
-**Progresso offline / Offline progress.** 231 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
+**Progresso offline / Offline progress.** 232 de 416 módulos passaram no critério de fontes e CRCs do [inventário](inventory/offline-progress.csv). Isso não comprova funcionamento integral no aparelho. [Rodada recente](docs/strict-provider-upgrades.md). / Hardware equivalence remains unverified.
 
 [Fontes e hashes do lote LLCC, PMU e componentes de sistema / LLCC, PMU and system source provenance](docs/offline-llcc-pmu-core-sources.md). Comparações offline, sem instalação. / Offline comparisons, no installation.
 

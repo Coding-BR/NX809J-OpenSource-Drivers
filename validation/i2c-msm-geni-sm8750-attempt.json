@@ -1,0 +1,23 @@
+{
+  "state": "partial_object_only",
+  "source_url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_oneplus_sm8750/6028f47faddaa27700f8dd3a1d83906ea8f27170/drivers/i2c/busses/i2c-msm-geni.c",
+  "source_sha256": "4a8e29dbbbce1f9a5c5c6b2918714386b6a7b0529668969268a30760c5b54599",
+  "adaptation_patch": "references/nx809j-i2c-msm-geni-source-abi/sm8750-adaptation.patch",
+  "adapted_source_sha256": "c9ebbf14d4bc57a8014416e68fecd7342a89674a02951143a61241c8d0724572",
+  "object_sha256": "a5f4304aa32b03836486f66bb17782181b872a6b684c554471bff9f0ebd96426",
+  "build_notes": [
+    "Use SM8850 local headers and the existing source-ABI diagnostic configuration",
+    "Add ccflags-y += -Wno-error=macro-redefined to the module Makefile",
+    "The 6.12 remove callback and ICC helper were adapted in the patch",
+    "modpost failed on undefined sysfs_streq; no loadable module was produced"
+  ],
+  "comparison": {
+    "stock_functions": 48,
+    "raw_matches": 21,
+    "normalized_internal_calls_matches": 24,
+    "missing_stock_functions": 4,
+    "extra_functions": 1
+  },
+  "device_test": false,
+  "installed": false
+}

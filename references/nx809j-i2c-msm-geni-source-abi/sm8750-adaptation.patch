@@ -1,0 +1,46 @@
+--- a/i2c-msm-geni.c
++++ b/i2c-msm-geni.c
+@@ -3234,7 +3234,7 @@
+ 	/* for levm and PM control clients skip auto suspend timer */
+ 	if (!gi2c->is_le_vm && !gi2c->pm_ctrl_client) {
+ 		dev_err(&pdev->dev, "fpga i2c base %p ird = %d name = %s\n",gi2c->base,gi2c->irq,kobj->name);
+-		if(strcmp(kobj->name, "990000.i2c") == 0) {
++		if(sysfs_streq(kobj->name, "990000.i2c")) {
+ 			dev_err(&pdev->dev, "fpga i2c test\n");
+ 			pm_runtime_set_autosuspend_delay(gi2c->dev, 100);
+ 		} else {
+@@ -3292,7 +3292,7 @@
+ 	return 0;
+ }
+ 
+-static int geni_i2c_remove(struct platform_device *pdev)
++static void geni_i2c_remove(struct platform_device *pdev)
+ {
+ 	struct geni_i2c_dev *gi2c = platform_get_drvdata(pdev);
+ 	int i;
+@@ -3300,7 +3300,7 @@
+ 	if (atomic_read(&gi2c->is_xfer_in_progress)) {
+ 		I2C_LOG_ERR(gi2c->ipcl, true, gi2c->dev,
+ 			    "%s: Xfer is in progress\n", __func__);
+-		return -EBUSY;
++		return;
+ 	}
+ 
+ 	if (!pm_runtime_status_suspended(gi2c->dev)) {
+@@ -3338,7 +3338,6 @@
+ 
+ 	if (gi2c->ipcl)
+ 		ipc_log_context_destroy(gi2c->ipcl);
+-	return 0;
+ }
+ 
+ /**
+@@ -3504,7 +3503,7 @@
+ 			return ret;
+ 		}
+ 
+-		ret = geni_icc_set_bw(&gi2c->i2c_rsc);
++		ret = geni_common_icc_set_bw(&gi2c->i2c_rsc, gi2c->ipcl);
+ 		if (ret) {
+ 			I2C_LOG_ERR(gi2c->ipcl, true, gi2c->dev,
+ 			"%s failing at icc set bw ret=%d\n", __func__, ret);

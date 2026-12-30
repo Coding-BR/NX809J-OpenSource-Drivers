@@ -1,0 +1,18 @@
+{
+  "state": "partial_diagnostic",
+  "source_url": "https://raw.githubusercontent.com/xiaomi17-pudding-dev/android_kernel_xiaomi_sm8850/45705be1220b4cfa8100516ad86711656c0b634e/drivers/i2c/busses/i2c-msm-geni.c",
+  "source_sha256": "d5a987f88e81c21d2d66fb5c0e81c079ae2a502473eafb36390f9e0756297135",
+  "candidate_sha256": "2b2c3ffa9c7cfd60695cdba4f8aa4528ed38665db2108bdb013dc7f699b8f011",
+  "stock_functions": 48,
+  "raw_matches": 40,
+  "normalized_internal_calls_matches": 45,
+  "normalized_differences": [
+    "geni_i2c_hib_resume_noirq",
+    "geni_i2c_runtime_resume",
+    "geni_i2c_xfer"
+  ],
+  "dependencies_match": true,
+  "device_test": false,
+  "installed": false,
+  "scope": "Xiaomi source with existing OnePlus headers and NX809J diagnostic configuration. Runtime PM differences retained."
+}

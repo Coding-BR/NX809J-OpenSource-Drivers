@@ -671,3 +671,5 @@ As candidatas [LLCC, PMU, hung-task, USB cdev, Gunyah control, memory hooks, reg
 **I3C e IOMMU · 229/416 offline.** [Resultados e tentativas parciais](strict-provider-upgrades.md). Sem instalação ou teste físico. / No installation or physical testing.
 
 **Gunyah e sensores térmicos · 231/416 offline.** [Evidências](strict-provider-upgrades.md) registram 15/15 e 51/51 funções. O resultado térmico usa comparação por símbolos. Sem instalação ou teste físico. / No installation or physical testing.
+
+**I²C GENI · 232/416 offline.** [Evidências](strict-provider-upgrades.md) registram 48/48 funções e 104 CRCs de importação. Sem instalação ou teste físico. / No installation or physical testing.

@@ -1,0 +1,715 @@
+{
+  "all_match": true,
+  "candidate_sha256": "b40ece388f727a2ee067b87cccd0e9004828e395caa164fedc77497d93f67b39",
+  "cases": [
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": 0,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "resume",
+        "logging": false,
+        "mode": 1,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": 0,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "return_u32": null,
+        "state_sha256": "ef3c0998346ee52f602ccba3bae40e2e3b899af892ac51f8ce6d85f659a850a6"
+      },
+      "case": {
+        "after": 0,
+        "before": 0,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 1
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "return_u32": null,
+        "state_sha256": "ef3c0998346ee52f602ccba3bae40e2e3b899af892ac51f8ce6d85f659a850a6"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "ef3c0998346ee52f602ccba3bae40e2e3b899af892ac51f8ce6d85f659a850a6"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 1
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "ef3c0998346ee52f602ccba3bae40e2e3b899af892ac51f8ce6d85f659a850a6"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      },
+      "case": {
+        "after": 3,
+        "before": 0,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      },
+      "case": {
+        "after": 3,
+        "before": 1,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ],
+          [
+            "dump_registers"
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "8e1c188a0ec47da1b8eca31bf5447e358082931fbf2e36829ce19d7c6329744c",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      },
+      "case": {
+        "after": 1,
+        "before": 1,
+        "device": true,
+        "function": "stop",
+        "logging": false,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ],
+          [
+            "dump_registers"
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "8e1c188a0ec47da1b8eca31bf5447e358082931fbf2e36829ce19d7c6329744c",
+        "return_u32": null,
+        "state_sha256": "6c2ae03e598762aba196adc0d5bcf5308ab8e495ca61f8c08d7cb361a8a00809"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": 0,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "resume",
+        "logging": true,
+        "mode": 1,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": 0,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "return_u32": null,
+        "state_sha256": "80bdfda340fa0437fedb4d98b31ef3623c8f2e090c330fee76493db6aced5363"
+      },
+      "case": {
+        "after": 0,
+        "before": 0,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 1
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+        "return_u32": null,
+        "state_sha256": "80bdfda340fa0437fedb4d98b31ef3623c8f2e090c330fee76493db6aced5363"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "80bdfda340fa0437fedb4d98b31ef3623c8f2e090c330fee76493db6aced5363"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 1
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 0,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "80bdfda340fa0437fedb4d98b31ef3623c8f2e090c330fee76493db6aced5363"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      },
+      "case": {
+        "after": 3,
+        "before": 3,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [],
+        "log_calls": [],
+        "mode": 0,
+        "registers_sha256": "43a474d5e20ec69e28f9b8a521ca3dd7b1c6c45daf0cc6803eb865b0756594ec",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      },
+      "case": {
+        "after": 3,
+        "before": 0,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      },
+      "case": {
+        "after": 3,
+        "before": 1,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "2841c6b0c7020deecd43085f3d357620d18ad4e058e32049b23d510717aecbde",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      }
+    },
+    {
+      "candidate": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ],
+          [
+            "dump_registers"
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "8e1c188a0ec47da1b8eca31bf5447e358082931fbf2e36829ce19d7c6329744c",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      },
+      "case": {
+        "after": 1,
+        "before": 1,
+        "device": true,
+        "function": "stop",
+        "logging": true,
+        "mode": 0,
+        "shared": 0
+      },
+      "match": true,
+      "stock": {
+        "cfg_sent": 1,
+        "error_field": 0,
+        "events": [
+          [
+            "register_write",
+            1536,
+            4,
+            939524096
+          ],
+          [
+            "wait_for_completion_timeout",
+            1272,
+            250
+          ],
+          [
+            "dump_registers"
+          ]
+        ],
+        "log_calls": [
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log",
+          "ipc_log_string",
+          "i2c_trace_log"
+        ],
+        "mode": 0,
+        "registers_sha256": "8e1c188a0ec47da1b8eca31bf5447e358082931fbf2e36829ce19d7c6329744c",
+        "return_u32": null,
+        "state_sha256": "4bece71302754daf6fcf868c51b07c7cd59643fdb00d9bd6c213c5627eb2d2c3"
+      }
+    }
+  ],
+  "device_test": false,
+  "limitations": [
+    "No GSI or timeout recovery paths",
+    "Logging calls are counted; log arguments and source line numbers are not compared",
+    "No physical hardware or full module equivalence is established"
+  ],
+  "scope": "resume and non-GSI stop with successful completion only",
+  "source_manifest": "references/nx809j-i2c-msm-geni-source-abi/sources.json",
+  "stock_sha256": "179df4d6d4b3f1db1561dc745f5b26b8432a729e8f90f31f8a3ae7dc0cd5f2f5"
+}

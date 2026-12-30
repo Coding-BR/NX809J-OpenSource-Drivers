@@ -151,3 +151,32 @@ The thermal candidate uses the pinned SM8850 source with the documented helper
 adaptation. The symbol-order comparison passed, while the original section-order
 comparison remains different. Five controlled mutations were rejected.
 Neither candidate was signed, installed or tested on hardware.
+
+## I²C GENI · 48/48 funções offline
+
+A revisão [OnePlus SM8850 cf87422](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/blob/cf87422c8f0b932fe27ce6a00e6d5e6b5aad3440/drivers/i2c/busses/i2c-msm-geni.c)
+coincidiu em 48/48 funções brutas, 99 CRCs do kernel e 5 de módulos.
+As dependências e as seções de execução normalizadas coincidiram. A revisão
+inclui a inicialização de erro na parada GSI e a correção de mapeamento DMA.
+[Relatório](../validation/i2c-msm-geni-strict-upgrade-candidate.json) ·
+[Comparações](../validation/strict-provider-upgrades/i2c-msm-geni/) ·
+[Fontes](../references/nx809j-i2c-msm-geni-source-abi/evidence.json).
+
+A comparação simulada adicional passou em 14 cenários de retomada e parada
+fora do modo GSI, com conclusão bem-sucedida. Ela compara estado, escritas,
+esperas e contagem de chamadas de log. Não cobre recuperação por timeout,
+GSI, argumentos de log ou hardware físico.
+[Resultados](../validation/i2c-msm-geni-bounded-emulation.json) ·
+[Teste](../tools/test_i2c_msm_geni_emulation.py).
+
+A tentativa SM8750 teve 24/48 funções normalizadas no objeto e falhou no
+modpost por `sysfs_streq`. A variante Xiaomi SM8850 compilou, mas obteve
+45/48 funções normalizadas. [Tentativa Xiaomi](../validation/i2c-msm-geni-xiaomi-attempt.json) ·
+[Tentativa SM8750](../validation/i2c-msm-geni-sm8750-attempt.json).
+Nenhuma candidata foi instalada ou assinada.
+
+Para repetir a simulação, use Python com Unicorn e pyelftools.
+
+```bash
+python3 tools/test_i2c_msm_geni_emulation.py   --stock /caminho/original/i2c-msm-geni.ko   --candidate /caminho/candidata/i2c-msm-geni.ko
+```
