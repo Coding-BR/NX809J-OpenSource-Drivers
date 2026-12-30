@@ -1464,6 +1464,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "wcd_usbss_i2c":
+            link = "[wcd_usbss_i2c](../drivers/wcd-usbss-i2c/)"
+            candidate = "[Candidata assinada, sem instalação / Signed, uninstalled](../docs/wcd-usbss-i2c-device-trial.md)"
         if name == "pm8941-pwrkey":
             link = "[pm8941-pwrkey](../drivers/pm8941_pwrkey/)"
             candidate = "[Boot, vínculos e tecla / Boot, bindings and key](../docs/pm8941-pwrkey-device-trial.md)"
