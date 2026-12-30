@@ -48,7 +48,7 @@ python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OU
  --exclude "$STOCK" --provider "smcinvoke_dlkm=$SMCINVOKE_PROVIDER" "${providers[@]}" "${inferred[@]}" "${source_args[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
  KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
- KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/securemsm-kernel -DCONFIG_QTI_SMMU_PROXY=1 -DCONFIG_QCOM_MEM_BUF=1 -DCONFIG_GH_MSGQ=1" \
+ KCFLAGS="-fmacro-prefix-map=$OUT/module=../vendor/qcom/opensource/securemsm-kernel -fdebug-prefix-map=$OUT/module=../vendor/qcom/opensource/securemsm-kernel -DCONFIG_QTI_SMMU_PROXY=1 -DCONFIG_QCOM_MEM_BUF=1 -DCONFIG_GH_MSGQ=1" \
  KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$OUT/module/smmu_proxy_dlkm.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_module_runtime.py" --stock "$STOCK" --candidate "$CANDIDATE" --codetag-lines > "$OUT/runtime.json"

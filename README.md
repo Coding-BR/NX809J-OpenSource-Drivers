@@ -24,6 +24,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Bluetooth codec e RMNET control · auditoria de fontes offline.** [btfmcodec](docs/btfmcodec-reconstruction.md) tem 64/64 CRCs em objetos de fonte. [rmnet_ctl](docs/rmnet-ctl-reconstruction.md) tem 23/27 em objetos e três em sondagens de tipos. Um CRC IPA só coincide com o provedor original. / One IPA CRC remains without a matching source probe.
 
+**SMMU proxy · sondagem de tipos offline.** [38/38 CRCs](docs/smmu-proxy-dlkm-reconstruction.md) têm evidência de fontes ou sondagem de tipo. A implementação completa de SMInvoke segue pendente. / Full SMInvoke implementation remains unverified.
+
 **QSEE IPC IRQ bridge · auditoria offline.** [37/37 CRCs](docs/qsee-ipc-irq-bridge-legacy-reconstruction.md) coincidem com fontes compiladas. Duas compilações idênticas passaram na comparação normalizada. Provedores completos e hardware seguem pendentes. / Full providers and hardware remain unverified.
 
 ## Painel do projeto
