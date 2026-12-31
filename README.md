@@ -2027,3 +2027,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **Reprodução no NVMe / NVMe reproduction.** [QSEECom e HDCP](docs/qseecom-hdcp-rebuild.md) passaram na cadeia offline com o proxy recompilado. Sem instalação. / Offline chain passed with the rebuilt proxy. No installation.
 
 **QRTR · CRCs resolvidos offline.** [A revisão de energia](docs/qrtr-power-review.md) coincide em 145/145 CRCs de importação, 8/8 de exportação e 8/8 KCFI. A limpeza difere por segurança do rastreamento. Sem instalação. / [Offline power review](docs/qrtr-power-review.md#english) matches all stock CRCs. No installation.
+
+**GLINK offline / GLINK local.** [Comparação com o original e limites de segurança / Stock comparison and safety bounds](docs/qcom-glink-stock-review.md) · 50/50 funções, 81/81 CRCs de importação e 16/16 de exportação na variante de diagnóstico. A variante corrigida permanece separada. Nada foi instalado. / The corrected variant remains separate. Nothing was installed.

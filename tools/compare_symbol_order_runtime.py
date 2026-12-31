@@ -117,6 +117,18 @@ def canonical_frame_records(data, entries):
     return sorted(parsed)
 
 
+def identical_data_layout(first, second, name):
+    """Accept unnamed data only when every byte and named object position agrees."""
+    def layout(elf):
+        index = elf.get_section_index(name)
+        section = elf.get_section_by_name(name)
+        symbols = sorted((s.name, s["st_value"], s["st_size"])
+                         for s in elf.get_section_by_name(".symtab").iter_symbols()
+                         if s["st_shndx"] == index and s["st_info"]["type"] == "STT_OBJECT")
+        return section.data(), symbols
+    return layout(first) == layout(second)
+
+
 def compare(stock, candidate, anonymous_rodata=None):
     a_reloc, b_reloc = inspect(stock), inspect(candidate, anonymous_rodata=anonymous_rodata)
     reloc = {k: a_reloc[k] == b_reloc[k] for k in a_reloc if k != ".rela.init.eh_frame"}
@@ -138,7 +150,7 @@ def compare(stock, candidate, anonymous_rodata=None):
             elif name == ".rodata.str1.1":
                 contents[name] = Counter(s.data().split(b"\0")) == Counter(t.data().split(b"\0"))
             elif name in (".data", ".rodata", ".bss"):
-                contents[name] = compare_named_objects(
+                contents[name] = identical_data_layout(x, y, name) or compare_named_objects(
                     stock, candidate, name, aliases={}, anonymous_rodata=anonymous_rodata)["match"]
             elif name == ".codetag.alloc_tags":
                 contents[name] = compare_codetag_lines(stock, candidate)["match"]
