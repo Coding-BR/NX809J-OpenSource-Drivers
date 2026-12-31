@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Cabeçalho de leitura TCM v1 / TCM v1 read header
+
+A [leitura do cabeçalho](../validation/zte-tpd-v1-read-message.json) agora usa campos tipados, valida o tamanho inicial e libera o bloqueio nas falhas. As 816 comparações simuladas incluem alocação, falhas, previsão e limites de transporte. Uma proteção adicional rejeita um tamanho de fragmento inválido. A continuação e o despacho ainda contêm código em reconstrução.
+
+A bateria soma **506.589 verificações em 97 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 127 diagnósticos rigorosos em 16 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [read header](../validation/zte-tpd-v1-read-message.json) now uses typed fields, checks the initial size and releases the lock on failure. The 816 simulated comparisons cover allocation, failures, prediction and transport limits. An additional guard rejects an invalid fragment size. Continuation and dispatch still contain code under reconstruction.
+
+The suite contains **506,589 checks across 97 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 127 strict diagnostics remain in 16 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Escrita TCM v1 / TCM v1 writes
 
 A [escrita tipada](../validation/zte-tpd-v1-write.json) passou em 395 comparações ARM64 simuladas de fragmentação, CRC, IRQ, espera, alocação e falhas. Cinco verificações adicionais cobrem proteções. Na emulação do original, uma escrita de CRC de dois bytes ocorreu no deslocamento 12 de um buffer com capacidade declarada de 8 bytes. A candidata rejeita essa operação com `-EINVAL`. Também rejeita carga útil ausente. Essas diferenças de segurança permanecem abertas para análise de protocolo e impedem afirmar equivalência completa.

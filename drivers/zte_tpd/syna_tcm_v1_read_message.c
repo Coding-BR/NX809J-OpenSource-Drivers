@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/unaligned.h>
+#include "syna_tcm_buf_alloc_impl.h"
 int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
 {
   __int64 a1 = (__int64)tcm_dev;
@@ -201,169 +204,74 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
   unsigned int v203; // [xsp+24h] [xbp-Ch]
   const void **v204; // [xsp+28h] [xbp-8h]
 
-  if ( !a1 )
-  {
-    v65 = unk_3365A;
-LABEL_93:
-    printk(v65, "syna_tcm_v1_read_message");
-    return (unsigned int)-241;
-  }
-  if ( !*(_QWORD *)(a1 + 72) )
-  {
-    v65 = unk_3C6C4;
-    goto LABEL_93;
-  }
-  v4 = a2;
-  if ( *(_BYTE *)(a1 + 890) != 1 )
-  {
-    v5 = 0;
-    if ( !a2 )
-      goto LABEL_8;
-    goto LABEL_7;
-  }
-  v5 = *(_DWORD *)(a1 + 504) == 0;
-  if ( a2 )
-LABEL_7:
-    *a2 = -1;
-LABEL_8:
-  *(_BYTE *)(a1 + 509) = 0;
-  mutex_lock(a1 + 840);
-  if ( *(_BYTE *)(a1 + 640) )
-    printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a1 + 640));
-  mutex_lock(a1 + 592);
-  ++*(_BYTE *)(a1 + 640);
-  if ( v5 )
-  {
-    v6 = *(_DWORD *)(a1 + 892);
-    v7 = 4;
-    if ( v6 )
-    {
-      v8 = v6 + *(unsigned __int8 *)(a1 + 900);
-      if ( *(_BYTE *)(a1 + 896) )
-        v9 = 6;
-      else
-        v9 = 4;
-      v7 = v8 + v9 + 1;
+  /*
+   * Read and validate the initial header under the transport and buffer
+   * locks. The remaining report dispatch still uses the recovered flow.
+   */
+  if (!tcm_dev || !tcm_dev->transport)
+    return -241;
+
+  v4 = code;
+  v5 = tcm_dev->predict_reading_enabled == 1 && !tcm_dev->command_status;
+  if (v4)
+    *v4 = 0xff;
+  tcm_dev->status_code = 0;
+  mutex_lock((struct mutex *)tcm_dev->rw_mutex);
+  if (tcm_dev->message_buf.lock_depth)
+    printk("\0013[error] %s: Buffer access out of balance, %d\n",
+           "syna_tcm_buf_lock", tcm_dev->message_buf.lock_depth);
+  mutex_lock((struct mutex *)tcm_dev->message_buf.mutex);
+  tcm_dev->message_buf.lock_depth++;
+
+  v7 = 4;
+  if (v5 && tcm_dev->predict_reading_offset) {
+    u64 predicted = (u64)tcm_dev->predict_reading_offset +
+                    tcm_dev->marker_byte_enabled +
+                    (tcm_dev->prediction_flag ? 6 : 4) + 1;
+    if (predicted > U32_MAX) {
+      v35 = -241;
+      goto initial_read_failed;
     }
+    v7 = predicted;
   }
-  else
-  {
-    v7 = 4;
+  if (tcm_dev->transport->chunk_enabled == 1 &&
+      v7 > tcm_dev->transport->chunk_limit) {
+    u32 unit = tcm_dev->transport->chunk_unit;
+    v7 = unit ? v7 / unit * unit : 0;
   }
-  v10 = *(_QWORD *)(a1 + 72);
-  v204 = (const void **)(a1 + 576);
-  if ( *(_BYTE *)(v10 + 21) == 1 && v7 > *(_DWORD *)(v10 + 28) )
-  {
-    v11 = *(_DWORD *)(v10 + 24);
-    if ( !v11 )
-    {
-      v7 = 0;
-      v12 = (unsigned int *)(a1 + 584);
-      goto LABEL_29;
-    }
-    v7 = v7 / v11 * v11;
+  if (v7 < 4) {
+    v35 = -241;
+    goto initial_read_failed;
   }
-  v12 = (unsigned int *)(a1 + 584);
-  if ( v7 > *(_DWORD *)(a1 + 584) )
-  {
-    v13 = *v204;
-    if ( *v204 )
-    {
-      v14 = syna_request_managed_device();
-      if ( !v14 )
-      {
-        printk(unk_3BE43, "syna_pal_mem_free", v15);
-        v16 = syna_request_managed_device();
-        if ( v16 )
-          goto LABEL_26;
-        goto LABEL_260;
-      }
-      devm_kfree(v14, v13);
-    }
-    v16 = syna_request_managed_device();
-    if ( v16 )
-    {
-LABEL_26:
-      if ( (int)v7 > 0 )
-      {
-        v18 = (void *)devm_kmalloc(v16, v7, 3520);
-        *v204 = v18;
-        if ( v18 )
-        {
-          *(_DWORD *)(a1 + 584) = v7;
-          memset(v18, 0, v7);
-          *(_DWORD *)(a1 + 588) = 0;
-          goto LABEL_29;
-        }
-LABEL_262:
-        printk(unk_3703C, "syna_tcm_buf_alloc", v7);
-        *(_QWORD *)(a1 + 584) = 0;
-        printk(unk_343B9, "syna_tcm_v1_read_message", v170);
-        v171 = *(unsigned __int8 *)(a1 + 640);
-        if ( (_DWORD)v171 == 1 )
-        {
-          v172 = 0;
-        }
-        else
-        {
-          printk(unk_38244, "syna_tcm_buf_unlock", v171);
-          v172 = *(_BYTE *)(a1 + 640) - 1;
-        }
-        *(_BYTE *)(a1 + 640) = v172;
-        mutex_unlock(a1 + 592);
-        *(_DWORD *)(a1 + 512) = 0;
-        v35 = -243;
-        *(_BYTE *)(a1 + 509) = -1;
-        goto LABEL_349;
-      }
-      v68 = unk_38286;
-LABEL_261:
-      printk(v68, "syna_pal_mem_alloc", v17);
-      *v204 = nullptr;
-      goto LABEL_262;
-    }
-LABEL_260:
-    v68 = unk_3BE43;
-    goto LABEL_261;
+  v12 = &tcm_dev->message_buf.buf_size;
+  v204 = (const void **)&tcm_dev->message_buf.data;
+  if (v7 > tcm_dev->message_buf.buf_size) {
+    v35 = syna_tcm_buf_alloc_impl(&tcm_dev->message_buf, v7);
+    if ((int)v35 < 0)
+      goto initial_read_failed;
   }
-LABEL_29:
-  v19 = syna_tcm_v1_read(tcm_dev, v7, tcm_dev->message_buf.data, tcm_dev->message_buf.buf_size);
-  if ( (v19 & 0x80000000) != 0 )
-  {
-    v35 = v19;
-    printk(unk_38466, "syna_tcm_v1_read_message", v7);
-    v66 = *(unsigned __int8 *)(a1 + 640);
-    if ( (_DWORD)v66 == 1 )
-    {
-      v67 = 0;
-    }
-    else
-    {
-      printk(unk_38244, "syna_tcm_buf_unlock", v66);
-      v67 = *(_BYTE *)(a1 + 640) - 1;
-    }
-    *(_BYTE *)(a1 + 640) = v67;
-    mutex_unlock(a1 + 592);
-    *(_DWORD *)(a1 + 512) = 0;
-    *(_BYTE *)(a1 + 509) = -1;
-    goto LABEL_349;
+  v35 = syna_tcm_v1_read(tcm_dev, v7, tcm_dev->message_buf.data,
+                         tcm_dev->message_buf.buf_size);
+  if ((int)v35 < 0)
+    goto initial_read_failed;
+  if (!tcm_dev->message_buf.data || tcm_dev->message_buf.buf_size < 4) {
+    v35 = -241;
+    goto initial_read_failed;
   }
-  v20 = *(_QWORD *)(a1 + 576);
-  *(_DWORD *)(a1 + 512) = *(unsigned __int16 *)(v20 + 2);
-  if ( *(_BYTE *)(v20 + 1) )
-    *(_BYTE *)(a1 + 509) = *(_BYTE *)(v20 + 1);
-  v21 = *(unsigned __int8 *)(a1 + 640);
-  if ( (_DWORD)v21 == 1 )
-  {
-    v22 = 0;
-  }
-  else
-  {
-    printk(unk_38244, "syna_tcm_buf_unlock", v21);
-    v22 = *(_BYTE *)(a1 + 640) - 1;
-  }
-  *(_BYTE *)(a1 + 640) = v22;
-  mutex_unlock(a1 + 592);
+  v20 = (__int64)tcm_dev->message_buf.data;
+  tcm_dev->continuation_size = get_unaligned_le16(tcm_dev->message_buf.data + 2);
+  if (tcm_dev->message_buf.data[1])
+    tcm_dev->status_code = tcm_dev->message_buf.data[1];
+  syna_tcm_buf_unlock(&tcm_dev->message_buf);
+  goto initial_read_complete;
+
+initial_read_failed:
+  syna_tcm_buf_unlock(&tcm_dev->message_buf);
+  tcm_dev->continuation_size = 0;
+  tcm_dev->status_code = 0xff;
+  goto LABEL_349;
+
+initial_read_complete:
   v23 = *(_DWORD *)(a1 + 512);
   if ( !v23 )
     goto LABEL_157;

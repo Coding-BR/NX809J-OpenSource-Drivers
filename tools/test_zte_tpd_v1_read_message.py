@@ -72,7 +72,7 @@ class Message(Touch):
             count = uc.mem_read(x + 64, 1)[0]
             uc.mem_write(x + 64, bytes(((count - 1) & 255,)))
         elif name == 'syna_request_managed_device':
-            result = TASK
+            result = TASK if self.managed else 0
         elif name == 'syna_tcm_v1_parse_idinfo':
             self.calls.append(('idinfo', n))
         else:
@@ -99,8 +99,11 @@ class Message(Touch):
                     uc.mem_write(x, bytes((y & 255,)) * n)
                 result = x
             elif name == 'devm_kmalloc':
-                result = ALLOCATION + self.allocated
+                self.calls.append(('alloc', y))
+                result = 0 if self.alloc_fail else ALLOCATION + self.allocated
                 self.allocated += (y + 15) & ~15
+            elif name == 'devm_kfree':
+                self.calls.append(('free', y))
             elif name == 'complete':
                 self.calls.append(('complete',))
             elif name not in ('_printk', 'mutex_lock', 'mutex_unlock', 'devm_kfree',
@@ -108,9 +111,11 @@ class Message(Touch):
                 raise ValueError(name)
         uc.reg_write(arm.UC_ARM64_REG_X0, result & 0xffffffffffffffff)
 
-    def run(self, code, payload, fail_at, callback, predict, crc):
+    def run(self, code, payload, fail_at, callback, predict, crc, allocate=False,
+            managed=True, alloc_fail=False, chunk_enabled=0, unit=0, limit=0):
         uc = self.uc
         self.code, self.payload, self.fail_at = code, payload, fail_at
+        self.managed, self.alloc_fail = managed, alloc_fail
         self.index, self.allocated, self.calls = 0, 0, []
         uc.mem_write(DEVICE, bytes(0x2000))
         uc.mem_write(TASK + 0x4000, bytes(0x20000))
@@ -118,7 +123,10 @@ class Message(Touch):
                               (0x148, RESPONSE), (0x1c0, OUTPUT)):
             uc.mem_write(DEVICE + offset, struct.pack('<Q', value))
         for offset in (0x248, 0x108, 0x150, 0x1c8):
-            uc.mem_write(DEVICE + offset, struct.pack('<I', 0x2000 if offset == 0x248 else 0x1000))
+            size = (0 if allocate else 0x2000) if offset == 0x248 else 0x1000
+            uc.mem_write(DEVICE + offset, struct.pack('<I', size))
+        uc.mem_write(PLATFORM + 0x15, bytes([chunk_enabled]))
+        uc.mem_write(PLATFORM + 0x18, struct.pack('<II', unit, limit))
         uc.mem_write(PLATFORM + 0x20, struct.pack('<Q', READ))
         if predict:
             uc.mem_write(DEVICE + 890, bytes((1,)))
@@ -137,7 +145,7 @@ class Message(Touch):
         return (uc.reg_read(arm.UC_ARM64_REG_X0) & 0xffffffff, self.calls,
                 *(bytes(uc.mem_read(address, length)).hex()
                   for address, length in ((OUTPUT, 1), (DEVICE + 0x1f4, 20), (BUFFER, 40),
-                                          (REPORT, 32), (RESPONSE, 32))))
+                                          (REPORT, 32), (RESPONSE, 32), (ALLOCATION, 40))))
 
 
 def main():
@@ -146,9 +154,16 @@ def main():
         parser.add_argument('--' + name, required=True, type=Path)
     args = parser.parse_args()
     stock, candidate = Message(args.stock), Message(args.candidate)
-    cases = itertools.product((0, 1, 2, 3, 0x10, 0x11, 0x12, 0x1f, 0x20, 0x80),
-                              (b'', b'abc', bytes(range(12))), (-1, 0, 1),
-                              (False, True), (False, True), (False, True))
+    cases = list(itertools.product((0, 1, 2, 3, 0x10, 0x11, 0x12, 0x1f, 0x20, 0x80),
+                                   (b'', b'abc', bytes(range(12))), (-1, 0, 1),
+                                   (False, True), (False, True), (False, True)))
+    cases += [(code, b'abc', fail, False, predict, crc, True, managed, alloc_fail)
+              for code in (0, 0x10, 0x20) for fail in (-1, 0)
+              for predict in (False, True) for crc in (False, True)
+              for managed, alloc_fail in ((True, False), (False, False), (True, True))]
+    cases += [(code, bytes(range(12)), -1, False, True, crc, False, True, False, 1, unit, limit)
+              for code in (0, 0x10, 0x20) for crc in (False, True)
+              for unit, limit in ((4, 8), (4, 16), (8, 16), (4, 4))]
     failures, count = [], 0
     for case in cases:
         count += 1
@@ -156,12 +171,15 @@ def main():
         if old != new:
             failures.append(dict(case=[case[0], case[1].hex(), *case[2:]],
                                  differing_fields=[i for i, (a, b) in enumerate(zip(old, new)) if a != b]))
+    guards = [candidate.run(0, b'', -1, False, False, False,
+                            False, True, False, 1, 0, 0)[0] == 0xffffff0f]
     print(json.dumps(dict(stock_sha256=hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                           match=not failures, passed=count-len(failures), case_count=count,
-                          failures=failures[:12], device_access=False,
+                          failures=failures[:12], invalid_chunk_guards_passed=sum(guards),
+                          invalid_chunk_guard_cases=len(guards), device_access=False,
                           scope='Mocked headers, continuation, callbacks, prediction, CRC and read failures'), indent=2))
-    if failures:
+    if failures or not all(guards):
         raise SystemExit(1)
 
 

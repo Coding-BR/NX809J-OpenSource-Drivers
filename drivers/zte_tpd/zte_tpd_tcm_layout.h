@@ -229,7 +229,7 @@ struct tcm_dev {
 	u32 command_active;
 	u32 command_status;
 	u8 command_code;
-	u8 reserved_01fd;
+	u8 status_code;
 	u8 response_code;
 	u8 reserved_01ff;
 	u32 continuation_size;
@@ -311,6 +311,7 @@ static_assert(offsetof(struct tcm_dev, timing_01e8) == 0x1e8);
 static_assert(offsetof(struct tcm_dev, timing_01ec) == 0x1ec);
 static_assert(offsetof(struct tcm_dev, command_active) == 0x1f4);
 static_assert(offsetof(struct tcm_dev, command_status) == 0x1f8);
+static_assert(offsetof(struct tcm_dev, status_code) == 0x1fd);
 static_assert(offsetof(struct tcm_dev, response_code) == 0x1fe);
 static_assert(offsetof(struct tcm_dev, command_code) == 0x1fc);
 static_assert(offsetof(struct tcm_dev, continuation_size) == 0x200);
