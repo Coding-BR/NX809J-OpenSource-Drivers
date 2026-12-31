@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "e745b0835a0c1aef5a790d6cec522ed60a002d1ccf848c5ecce61d2b73b693c4",
+  "candidate_sha256": "272fb361acd2412c4c0d20a98b8722bc098de53286fe1f0919b29259c2dbddda",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "31d2479490c88b46371f9c0cd13d4e4c7b5dcb9d",
+  "candidate_build_id": "0f6c53506fe17e4d59ea944833ba05da73c76cf2",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -48,7 +48,8 @@
     "buffer-unlock": true,
     "buffer-unlock-second": true,
     "static-config": true,
-    "set-static-config": true
+    "set-static-config": true,
+    "dynamic-config": true
   },
   "offline_cases": {
     "resets": 8,
@@ -85,7 +86,8 @@
     "buffer-unlock": 1024,
     "buffer-unlock-second": 1024,
     "static-config": 34994,
-    "set-static-config": 1442
+    "set-static-config": 1442,
+    "dynamic-config": 3892
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -378,7 +380,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 122,
+    "identical": 121,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -473,6 +475,7 @@
       "syna_tcm_do_fw_update",
       "syna_tcm_do_fw_update_ex",
       "syna_tcm_erase_mtp_data",
+      "syna_tcm_get_dynamic_config",
       "syna_tcm_get_static_config",
       "syna_tcm_identify",
       "syna_tcm_parse_fw_image",

@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Configuração dinâmica / Dynamic configuration
+
+A leitura e a escrita usam o comando tipado e bytes explícitos na resposta. A [comparação ARM64](../validation/zte-tpd-dynamic-config.json) passou em 3.892 casos simulados de transporte, tamanho de resposta, mensagens e CFI. A [referência pública](../references/nx809j-zte-tpd/reviewed/nx809j-dynamic-source.json) confirma os comandos e a ordem dos bytes. Sua API e o tratamento de resposta curta diferem do original. Nenhum código foi importado dessa referência. O [relatório completo](../validation/zte-tpd-trial.json) reúne 238.567 verificações offline. A compilação rigorosa ainda registra 405 diagnósticos em 65 arquivos. Duas compilações coincidem. Sem instalação.
+
+Typed reads and writes use explicit response bytes. ARM64 comparison passed 3,892 simulated cases covering transport, response size, logging and CFI. The public reference confirms command IDs and byte order. Its API and short-response handling differ from stock. No code was imported from it. The full report contains 238,567 offline checks. The strict build still reports 405 diagnostics in 65 files. Two builds matched. No installation.
+
 ## Escrita de configuração estática / Static configuration write
 
 A escrita tipada confere o modo, o tamanho e o atraso antes de enviar o comando. A [comparação ARM64](../validation/zte-tpd-set-static-config.json) passou em 1.442 casos com transporte e mensagens simulados, incluindo falhas e rejeição de callback com CFI inválido. A [validação completa](../validation/zte-tpd-trial.json) reúne 234.675 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda registra 405 diagnósticos em 65 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.

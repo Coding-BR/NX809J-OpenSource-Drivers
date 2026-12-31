@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Configurações dinâmicas passaram em 3.892 casos ARM64 simulados. Duas compilações idênticas. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Dynamic configurations passed 3,892 simulated ARM64 cases. Two builds matched. 405 diagnostics remain in 65 files. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita estática passou em 1.442 casos ARM64. Duas compilações idênticas. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration writes passed 1,442 ARM64 cases. Two builds matched. 405 diagnostics remain in 65 files. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura de configuração estática passou em 34.994 casos ARM64. A saída da compilação rigorosa foi sincronizada e conferida. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration reads passed 34,994 ARM64 cases. Strict build output is synchronized and checked. 405 diagnostics remain in 65 files. No installation.
