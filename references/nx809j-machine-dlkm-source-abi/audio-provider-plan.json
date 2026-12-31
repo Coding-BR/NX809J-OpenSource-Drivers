@@ -1,0 +1,276 @@
+{
+  "include_order": [
+    "variants/nx809j-machine-dlkm-port/include",
+    "variants/nx809j-machine-dlkm-port/asoc",
+    "drivers/mbhc_dlkm/include",
+    "drivers/wcd_core_dlkm/include",
+    "drivers/wcd9378_dlkm/include",
+    "drivers/wcd939x_dlkm/include",
+    "drivers/wsa883x_dlkm/include",
+    "drivers/wsa884x_dlkm/include",
+    "drivers/lpass_cdc_dlkm/include",
+    "drivers/spf_core_dlkm/include",
+    "drivers/audio_prm_dlkm/include",
+    "drivers/snd_event_dlkm/include",
+    "drivers/wcd-usbss-i2c/include"
+  ],
+  "modules": {
+    "audio_prm_dlkm": {
+      "defines": [],
+      "exports": {
+        "audio_prm_set_cdc_earpa_duty_cycling_req": "0xcc833e1d",
+        "audio_prm_set_lpass_clk_cfg": "0xc14a391c",
+        "audio_prm_set_lpi_logging_status": "0x96231179",
+        "audio_prm_set_vote_against_sleep": "0x7bfacf20"
+      },
+      "module": "audio_prm_dlkm",
+      "source_tree": {
+        "file_count": 10,
+        "sha256": "31d74dd54ef2cbddac57e8cfe2ca3a0e707154c06759cae486f2bc252fcb5191"
+      },
+      "stock_sha256": "421942a04d38117bf859c8888598c01d4a21cc46c5c5db882bbece7d011a95b7"
+    },
+    "lpass_cdc_dlkm": {
+      "defines": [
+        "CONFIG_SND_SOC_LPASS_CDC=1",
+        "CONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "exports": {
+        "lpass_cdc_info_create_codec_entry": "0x4b2d9b4c",
+        "lpass_cdc_register_wake_irq": "0x07279e75",
+        "lpass_cdc_set_port_map": "0xd2880ba1"
+      },
+      "module": "lpass_cdc_dlkm",
+      "source_tree": {
+        "file_count": 18,
+        "sha256": "c70ea4da9f868685360893f2a1bbb573257e88c8ea642a0187f975b2ad7af16d"
+      },
+      "stock_sha256": "51ae85bc20b25391c9a19e13309101623bf6e8eaac0c584d9c9f2f90a3d47b60"
+    },
+    "lpass_cdc_rx_macro_dlkm": {
+      "defines": [
+        "CONFIG_SND_SOC_LPASS_CDC=1",
+        "CONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "exports": {
+        "lpass_cdc_rx_set_fir_capability": "0x59f7a8d3"
+      },
+      "module": "lpass_cdc_rx_macro_dlkm",
+      "source_tree": {
+        "file_count": 11,
+        "sha256": "650e913fc163da7bc90ff0f2418ed8c3b3a983cd6d49b214c9dbb9de50feeae7"
+      },
+      "stock_sha256": "df518d86a017823bf6471c76aacf9b75f74e7c387b86ddf509ab092e47d0dbad"
+    },
+    "snd_event_dlkm": {
+      "defines": [
+        "CONFIG_SND_EVENT=1"
+      ],
+      "exports": {
+        "snd_event_master_deregister": "0xdcce17f9",
+        "snd_event_master_register": "0xf96b45ef",
+        "snd_event_mstr_add_client": "0x17739de8",
+        "snd_event_notify": "0xa321590a"
+      },
+      "module": "snd_event_dlkm",
+      "source_tree": {
+        "file_count": 4,
+        "sha256": "67bdb01377f9998ed5a6a34f224c6d4e386b75b77164326daeb273a28113cefc"
+      },
+      "stock_sha256": "117c8650638935a63a556977c173bdffb500141e574bd992e5b43243c8491852"
+    },
+    "socinfo": {
+      "defines": [],
+      "exports": {
+        "socinfo_get_part_info": "0x8d1a6de2"
+      },
+      "module": "socinfo",
+      "source_tree": {
+        "file_count": 5,
+        "sha256": "1fb7e0133caed6ceb9c957983a66713c031046e3732d4d5d47617c3a1ef0e629"
+      },
+      "stock_sha256": "87f14889ca360e48609b893e844a83c920a4d5178c9cd109eed3cc6697cbdb33"
+    },
+    "spf_core_dlkm": {
+      "defines": [
+        "CONFIG_DIGITAL_CDC_RSC_MGR=1"
+      ],
+      "exports": {
+        "digital_cdc_rsc_mgr_hw_vote_disable": "0xe70b1f0f",
+        "digital_cdc_rsc_mgr_hw_vote_enable": "0x61e545e2"
+      },
+      "module": "spf_core_dlkm",
+      "source_tree": {
+        "file_count": 9,
+        "sha256": "bfe9b45bbeb9f190342d80ecbfc5497975f68c163fa97890c9981dfbf56652f2"
+      },
+      "stock_sha256": "5185f5340eea44d6efcf2a46990c4ae3a15ef64db6f0786b05ac7b808994e57b"
+    },
+    "wcd-usbss-i2c": {
+      "defines": [],
+      "exports": {
+        "wcd_usbss_switch_update": "0x9aa26819"
+      },
+      "module": "wcd_usbss_i2c",
+      "source_tree": {
+        "file_count": 11,
+        "sha256": "8e3f90fe3e332a897624d5da59d425ebef8590a1aa2d6f93bd5811c68a73a34a"
+      },
+      "stock_sha256": "5421b58d26a3548f2bd9d931d8541440a1fb73c67d0f4487f2923833076af61e"
+    },
+    "wcd9378_dlkm": {
+      "defines": [
+        "CONFIG_SND_SOC_WCD9378=1",
+        "CONFIG_MSM_CDC_PINCTRL=1",
+        "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+        "CONFIG_SND_SOC_WCD9XXX_V2=1",
+        "CONFIG_SND_SOC_WCD_MBHC=1"
+      ],
+      "exports": {
+        "wcd9378_codec_get_dev_num": "0xc536ffd0",
+        "wcd9378_info_create_codec_entry": "0x880359fe",
+        "wcd9378_mbhc_hs_detect": "0x59396197"
+      },
+      "module": "wcd9378_dlkm",
+      "source_tree": {
+        "file_count": 25,
+        "sha256": "f8f9433e476f8d3a866c1e632dd402f316251e1a09cef7939a6b0e8fb4749998"
+      },
+      "stock_sha256": "204140a1e294a1c4d6fc5e2a270b9dc6ef4f80124535089a8e563caccb944f8a"
+    },
+    "wcd939x_dlkm": {
+      "defines": [
+        "CONFIG_SND_SOC_WCD939X=1",
+        "CONFIG_MSM_CDC_PINCTRL=1",
+        "CONFIG_QCOM_WCD_USBSS_I2C=1",
+        "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+        "CONFIG_SND_SOC_WCD9XXX_V2=1",
+        "CONFIG_SND_SOC_WCD_MBHC=1"
+      ],
+      "exports": {
+        "wcd939x_codec_get_dev_num": "0xc536ffd0",
+        "wcd939x_get_codec_variant": "0xc536ffd0",
+        "wcd939x_info_create_codec_entry": "0x880359fe",
+        "wcd939x_mbhc_hs_detect": "0x59396197"
+      },
+      "module": "wcd939x_dlkm",
+      "source_tree": {
+        "file_count": 27,
+        "sha256": "0ccca518c70224b017215d487a1a0bcb8b9411c0bd00aee2173c62f60bd93b44"
+      },
+      "stock_sha256": "cfde357165708e00cdfa1b05ea8311aac84e52d7d367e20035f4ffbe220e2a24"
+    },
+    "wcd_core_dlkm": {
+      "defines": [
+        "CONFIG_WCD9XXX_CODEC_CORE_V2=1",
+        "CONFIG_MSM_CDC_PINCTRL=1",
+        "CONFIG_SND_SOC_WCD_IRQ=1"
+      ],
+      "exports": {
+        "msm_cdc_pinctrl_select_active_state": "0x0a327c35",
+        "msm_cdc_pinctrl_select_sleep_state": "0x0a327c35",
+        "msm_cdc_pinctrl_set_wakeup_capable": "0xc4be4b7f"
+      },
+      "module": "wcd_core_dlkm",
+      "source_tree": {
+        "file_count": 12,
+        "sha256": "eca505866bb77139ad826137b3500baca3bdcad29bb05be03cf69dcae5c3c64b"
+      },
+      "stock_sha256": "9304289ccccc5f13fd587073ae17ea0c7c2c70084c78b8faa02c0749b048981a"
+    },
+    "wsa883x_dlkm": {
+      "defines": [
+        "CONFIG_WCD9XXX_CODEC_CORE=1",
+        "CONFIG_SND_SOC_WSA883X=1",
+        "CONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "exports": {
+        "wsa883x_codec_get_dev_num": "0x990fcc15",
+        "wsa883x_codec_info_create_codec_entry": "0x165e8155",
+        "wsa883x_set_channel_map": "0x2cbf240a"
+      },
+      "module": "wsa883x_dlkm",
+      "source_tree": {
+        "file_count": 15,
+        "sha256": "a2004d0aca8dfd59afcd2fd4ab3f129851e4005fabb00156a8e48632c9d78ecf"
+      },
+      "stock_sha256": "2a47ab2f24cd1c58d7e43b86f76e8ddba3281c51da2c586da44975319437f8ca"
+    },
+    "wsa884x_dlkm": {
+      "defines": [
+        "CONFIG_WCD9XXX_CODEC_CORE=1",
+        "CONFIG_SND_SOC_WSA884X=1",
+        "CONFIG_MSM_CDC_PINCTRL=1"
+      ],
+      "exports": {
+        "wsa884x_codec_get_dev_num": "0x990fcc15",
+        "wsa884x_codec_info_create_codec_entry": "0x165e8155",
+        "wsa884x_set_channel_map": "0x2cbf240a"
+      },
+      "module": "wsa884x_dlkm",
+      "source_tree": {
+        "file_count": 17,
+        "sha256": "b9aafcfb01a2cc3ca2c15ab5628f13275e5151bdbf056ffa3d2a4d8df9068fab"
+      },
+      "stock_sha256": "69d865cb4cde25f6b9062f406224fa36d8f689ed071f97375556673ec5e7eebe"
+    }
+  },
+  "port_makefile_sha256": "472289fc1e27db282c22ae5f50ef5a6cd44146ad67ee61fab7262f28b23ea219",
+  "scope": "Source-built provider export CRCs only. Provider imports use stock diagnostic CRCs.",
+  "shared_include_dirs": {
+    "drivers/audio_prm_dlkm/include": {
+      "file_count": 7,
+      "sha256": "41a39dc5cb71df72cf7169fb86a1a6cd5a8f5f08082db1ed0fd32827b0955d61"
+    },
+    "drivers/lpass_cdc_dlkm/include": {
+      "file_count": 5,
+      "sha256": "2aa5675893d6607ff036c3e5af2dbc4a955fdfb13132535c6093a07b29012bc3"
+    },
+    "drivers/mbhc_dlkm/include": {
+      "file_count": 8,
+      "sha256": "231a1dc6bc1954604573d4a746de8939afdf2fa9595e81a4447b0ebed3029076"
+    },
+    "drivers/snd_event_dlkm/include": {
+      "file_count": 1,
+      "sha256": "4565c5f3882668cf3022bfaf7efd543a8f5d5593f849c12f0525de0c998f45f2"
+    },
+    "drivers/spf_core_dlkm/include": {
+      "file_count": 5,
+      "sha256": "0ff81015b4e20c0f5a7360db6dce7c744b72ba16b1068e059db66852629f7c6d"
+    },
+    "drivers/wcd-usbss-i2c/include": {
+      "file_count": 2,
+      "sha256": "9e78b5e2db98e26180a4733656295b6464428a41ccf75b2ce0613e5ff1dce914"
+    },
+    "drivers/wcd9378_dlkm/include": {
+      "file_count": 14,
+      "sha256": "a13ddcec12eac443ec8ad79ed5fb73b3fc8e0009eaf2d4a5050be7b0b1f742eb"
+    },
+    "drivers/wcd939x_dlkm/include": {
+      "file_count": 14,
+      "sha256": "ad3a038cba13154b6634c22e68d9618b92cabd5e3fd5ca75d52ac4617634e59b"
+    },
+    "drivers/wcd_core_dlkm/include": {
+      "file_count": 7,
+      "sha256": "e51977a82b5e735f0ba29efcaf3f20da7566a257f508d9ec765e9af580592545"
+    },
+    "drivers/wsa883x_dlkm/include": {
+      "file_count": 7,
+      "sha256": "3a83ac3d49989a73e2465bc6bdcb13125ae854c923e14fc40faabaa9ca9e3b46"
+    },
+    "drivers/wsa884x_dlkm/include": {
+      "file_count": 7,
+      "sha256": "3a83ac3d49989a73e2465bc6bdcb13125ae854c923e14fc40faabaa9ca9e3b46"
+    },
+    "variants/nx809j-machine-dlkm-port/asoc": {
+      "file_count": 18,
+      "sha256": "d11800f4acc3c4aa90cd467e60e535b7aa962e2f8ef3831c6a678e61b0290dc3"
+    },
+    "variants/nx809j-machine-dlkm-port/include": {
+      "file_count": 13,
+      "sha256": "0c2e455d14ae71b923ba1684a07413d2729e0b5000bdc47bd743807255af6dea"
+    }
+  },
+  "stock_sha256": "644b4356c03c055d9875d14ed42de3b3ebfb2daf693ac1e31ccee0b77ecdc64b",
+  "stock_symvers_sha256": "a8c3f3edf46a41802ea5e1341b9319ea5af206ef3380c344c8819d20df0d4fcc"
+}

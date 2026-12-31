@@ -1,6 +1,6 @@
 {
   "candidate_function_count": 42,
-  "candidate_sha256": "569ab5ccb094769db790db6f263ebdafd62ed1d63bf511272dbd9affc83919ff",
+  "candidate_sha256": "71c4fba4063c12721b30dde5e1f478ea5ca71f1a70dfa0af49a87ed710b9e2d9",
   "device_test": false,
   "different_content_sections": [
     ".rodata",
@@ -20,10 +20,14 @@
   "matching_raw_functions": 42,
   "normalized_runtime_match": false,
   "provider_counts": {
-    "diagnostic_stock_providers": 103
+    "source_built_kernel": 71,
+    "source_built_module_export": 32
   },
+  "provider_limitations": [
+    "Provider builds use stock CRCs for their own imports. socinfo has three unresolved diagnostic modpost warnings."
+  ],
   "repeat_build_bytes_equal": true,
-  "scope": "Offline diagnostic module. Stock providers supplied all import CRCs. Raw function equality excludes relocations. Full equivalence and device behavior remain unverified.",
+  "scope": "All direct import CRCs are source-generated. Provider dependency chains and full runtime equivalence remain unverified.",
   "signed": false,
   "state": "partial_diagnostic",
   "stock_sha256": "644b4356c03c055d9875d14ed42de3b3ebfb2daf693ac1e31ccee0b77ecdc64b",

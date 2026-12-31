@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [machine_dlkm](machine-dlkm-offline-review.md). Os 103 CRCs diretos coincidem com fontes compiladas, sendo 71 do kernel e 32 de 12 provedores. Duas compilações idênticas. Os provedores ainda usam CRCs originais em suas importações e três símbolos de socinfo permanecem sem resolução. Equivalência integral pendente. Sem instalação. / All 103 direct CRCs match source builds. Provider dependencies and full equivalence remain unverified. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Recuperação após reinício passou em 1.152 casos simulados. Restam 348 diagnósticos em 47 arquivos. Sem instalação. / Reset recovery passed 1,152 simulated cases. 348 diagnostics remain in 47 files. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Gestos de baixo consumo e inicialização passaram em 2.940 casos simulados. Restam 352 diagnósticos em 48 arquivos. Sem instalação. / Low-power gestures and startup passed 2,940 simulated cases. 352 diagnostics remain in 48 files. No installation.

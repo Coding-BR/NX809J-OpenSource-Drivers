@@ -1,29 +1,40 @@
-# Áudio `machine_dlkm` no NX809J · revisão offline
+# Áudio machine_dlkm no NX809J · revisão offline
 
 ## Português
 
-A candidata em [código-fonte](../variants/nx809j-machine-dlkm-port/) foi compilada para ARM64 em duas pastas independentes. Os arquivos resultantes são idênticos entre si. A compilação usa CRCs de provedores originais fornecidos para diagnóstico. Os 103 CRCs coincidem com os do módulo original. Ainda precisamos obter e verificar os CRCs a partir das fontes dos provedores.
+A [candidata](../variants/nx809j-machine-dlkm-port/) foi compilada duas vezes para ARM64 com arquivos resultantes idênticos. Os 103 CRCs de importação coincidem com o original. Desses, 71 foram gerados de fontes do kernel e 32 de exportações de 12 módulos de áudio compilados de fonte.
 
-Os 42 corpos de função comparados têm bytes iguais antes de aplicar as realocações. A comparação normalizada do módulo completo ainda diverge. Há diferenças em dados somente leitura e referências de código e tabelas. A igualdade dos corpos e CRCs não comprova equivalência integral.
+Os módulos provedores ainda usam CRCs originais para suas próprias importações. A compilação de diagnóstico de socinfo registrou três símbolos não resolvidos, soc_device_register, add_device_randomness e soc_device_unregister. A cadeia completa dos provedores permanece pendente.
 
-A fonte pública da plataforma SM8850 forneceu a base. O `Kbuild` dessa revisão não seleciona `audio_machine.o`, então a montagem usada aqui é uma configuração experimental. Foram ajustados os limites de detecção do headset, as teclas e os componentes AW882xx da interface MI2S principal conforme os dados do original. Também foi restaurado o registro do estado USB-C. Os detalhes e hashes estão no [manifesto das fontes](../variants/nx809j-machine-dlkm-port/sources.json).
+Os 42 corpos de função comparados têm bytes iguais antes das realocações. A comparação normalizada do módulo completo ainda diverge em dados somente leitura e referências de código e tabelas. Os testes ARM64 cobriram 2.930 nomes de interface, 144 casos de dados e recuperação do cartão e 48 casos de troca USB-C, com serviços e campos simulados. A equivalência integral permanece sem comprovação.
 
-Os testes ARM64 compararam 2.930 nomes de interface, 144 casos de três funções de dados e recuperação do cartão e 48 casos de troca USB-C. Os serviços e campos de dispositivo foram simulados. Os testes não cobrem todos os caminhos do driver, o codec físico ou a reprodução de áudio.
+A base pública SM8850 foi fixada no [manifesto](../variants/nx809j-machine-dlkm-port/sources.json). O Kbuild dessa revisão não seleciona audio_machine.o. A montagem é experimental. Limiares do headset, teclas, componentes AW882xx da MI2S principal e registro USB-C foram ajustados conforme o original.
 
-**Estado parcial.** Nenhum módulo foi instalado ou testado no aparelho. A candidata não deve ser carregada. Faltam revisar as realocações e tabelas, validar os provedores por fonte e ampliar os testes de inicialização, roteamento e suspensão.
+**Estado parcial.** Nenhum módulo foi instalado ou testado no aparelho. A candidata não deve ser carregada. Faltam revisar tabelas e realocações, validar as dependências transitivas e ampliar os testes de inicialização, roteamento e suspensão.
 
 ## English
 
-The [source candidate](../variants/nx809j-machine-dlkm-port/) builds for ARM64. Two independent output directories produced identical files. All 103 import CRCs match stock because the diagnostic build uses stock providers. Source-built provider CRCs still need verification.
+The [candidate](../variants/nx809j-machine-dlkm-port/) was built twice for ARM64 with identical output. All 103 import CRCs match stock. Of these, 71 came from kernel source builds and 32 from exports of 12 source-built audio modules.
 
-All 42 compared function bodies match before relocations are applied. The normalized full-module comparison still differs in read-only data and code/table references. This does not establish complete equivalence.
+Provider builds still use stock CRCs for their own imports. The diagnostic socinfo build reported three unresolved symbols, soc_device_register, add_device_randomness and soc_device_unregister. The complete provider chain remains pending.
 
-The public SM8850 source supplied the starting point. Its `Kbuild` does not select `audio_machine.o`, so this build uses an experimental configuration. Headset thresholds, key codes, primary MI2S AW882xx components and USB-C logging were aligned with the observed stock data. The [source manifest](../variants/nx809j-machine-dlkm-port/sources.json) records provenance and changes.
+All 42 compared function bodies match before relocation. The normalized full-module comparison still differs in read-only data and code and table references. ARM64 simulation covered 2,930 interface names, 144 card helper cases and 48 USB-C swap cases using simulated services and fields. Full equivalence remains unproven.
 
-ARM64 simulation covered 2,930 interface names, 144 card helper cases and 48 USB-C swap cases. Device fields and services were simulated. No device installation or physical audio test was performed. The candidate remains partial and must not be loaded.
+The [manifest](../variants/nx809j-machine-dlkm-port/sources.json) pins the public SM8850 base. Its Kbuild does not select audio_machine.o. The build is experimental. Headset thresholds, keys, primary MI2S AW882xx components and USB-C logging were aligned with stock.
+
+**Partial status.** No module was installed or tested on the device. The candidate must not be loaded. Table and relocation review, transitive dependency validation and broader initialization, routing and suspend tests remain pending.
 
 ## Evidências e reprodução
 
-- [Resumo](../validation/machine-dlkm-20261231-candidate.json) e [comparações e testes](../validation/machine-dlkm-20261231-helpers/).
-- [Compilação de diagnóstico](../tools/build_machine_dlkm_diagnostic.sh) usa `KERNEL_SOURCE`, `KERNEL_OUT`, `STOCK_MODULE`, `STOCK_SYMVERS` e `OUT`. Requer Clang ARM64 e uma árvore de kernel preparada.
-- [Fonte SM8850 fixada](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc) e [documentação de ASoC do Linux](https://docs.kernel.org/sound/soc/index.html).
+- [Resumo](../validation/machine-dlkm-20261231-candidate.json), [relatório de fontes](../validation/machine-dlkm-20261231-helpers/source-abi.json) e [comparações](../validation/machine-dlkm-20261231-helpers/).
+- [Planos fixados](../references/nx809j-machine-dlkm-source-abi/) e [pipeline offline](../tools/build_machine_source_abi.py). Os planos verificam hashes das fontes locais, da configuração e das entradas originais. A origem dos provedores está registrada nos respectivos arquivos SOURCE.md em references/.
+- Requer árvore de kernel e saída de compilação preparadas, Clang ARM64, modprobe e os módulos originais. Use uma pasta de saída nova, sem espaços ou parênteses.
+
+~~~sh
+python3 tools/build_machine_source_abi.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --stock-symvers "$STOCK_SYMVERS" \
+  --output "$NEW_OUTPUT"
+~~~
+
+- [Fonte SM8850 fixada](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc) e [documentação ASoC do Linux](https://docs.kernel.org/sound/soc/index.html).
