@@ -1,0 +1,1115 @@
+{
+  "scope": "Unique shared functions with identifiable relocations. Only w3 immediates near SYNX-format _printk calls are ignored. This is not whole-module equivalence.",
+  "stock_sha256": "40a10f0bccaaecc497331379ecec4a0b9ef6f218a6deeef21b23fb2b65804144",
+  "candidate_sha256": "f7a7e0070a554b631b8c0dfee9ec44ea11bf913298d4f4261e874898f7a943ea",
+  "shared_unique_functions": 208,
+  "duplicate_names": [
+    "_inline_copy_from_user",
+    "_inline_copy_to_user",
+    "dma_fence_put",
+    "kref_get"
+  ],
+  "counts": {
+    "normalized_match": 134,
+    "review": 19,
+    "printk_lines_only": 55
+  },
+  "printk_lines_only": {
+    "init_module": [
+      {
+        "offset": "0xfc",
+        "stock": 4240,
+        "candidate": 4246
+      },
+      {
+        "offset": "0x128",
+        "stock": 4248,
+        "candidate": 4254
+      },
+      {
+        "offset": "0x240",
+        "stock": 4230,
+        "candidate": 4236
+      },
+      {
+        "offset": "0x2cc",
+        "stock": 4234,
+        "candidate": 4240
+      },
+      {
+        "offset": "0x334",
+        "stock": 4303,
+        "candidate": 4309
+      },
+      {
+        "offset": "0x364",
+        "stock": 4271,
+        "candidate": 4277
+      },
+      {
+        "offset": "0x424",
+        "stock": 4326,
+        "candidate": 4332
+      },
+      {
+        "offset": "0x444",
+        "stock": 4288,
+        "candidate": 4294
+      },
+      {
+        "offset": "0x478",
+        "stock": 4297,
+        "candidate": 4303
+      },
+      {
+        "offset": "0x4a0",
+        "stock": 4309,
+        "candidate": 4315
+      },
+      {
+        "offset": "0x4c8",
+        "stock": 4318,
+        "candidate": 4324
+      },
+      {
+        "offset": "0x4ec",
+        "stock": 4330,
+        "candidate": 4336
+      }
+    ],
+    "qcom_synx_hibernation_notifier": [
+      {
+        "offset": "0x4c",
+        "stock": 4133,
+        "candidate": 4139
+      },
+      {
+        "offset": "0x84",
+        "stock": 4173,
+        "candidate": 4179
+      },
+      {
+        "offset": "0xd4",
+        "stock": 4153,
+        "candidate": 4159
+      },
+      {
+        "offset": "0x128",
+        "stock": 4137,
+        "candidate": 4143
+      },
+      {
+        "offset": "0x14c",
+        "stock": 4177,
+        "candidate": 4183
+      },
+      {
+        "offset": "0x170",
+        "stock": 4157,
+        "candidate": 4163
+      },
+      {
+        "offset": "0x194",
+        "stock": 4197,
+        "candidate": 4203
+      },
+      {
+        "offset": "0x1c8",
+        "stock": 4193,
+        "candidate": 4199
+      }
+    ],
+    "synx_bind": [
+      {
+        "offset": "0x15c",
+        "stock": 1920,
+        "candidate": 1926
+      },
+      {
+        "offset": "0x190",
+        "stock": 1930,
+        "candidate": 1936
+      },
+      {
+        "offset": "0x3a0",
+        "stock": 1938,
+        "candidate": 1944
+      },
+      {
+        "offset": "0x3f0",
+        "stock": 1947,
+        "candidate": 1953
+      },
+      {
+        "offset": "0x41c",
+        "stock": 1955,
+        "candidate": 1961
+      },
+      {
+        "offset": "0x448",
+        "stock": 1968,
+        "candidate": 1974
+      },
+      {
+        "offset": "0x474",
+        "stock": 1999,
+        "candidate": 2005
+      },
+      {
+        "offset": "0x4a0",
+        "stock": 2013,
+        "candidate": 2019
+      }
+    ],
+    "synx_cdsp_restart_notifier": [
+      {
+        "offset": "0xdc",
+        "stock": 4044,
+        "candidate": 4050
+      },
+      {
+        "offset": "0x104",
+        "stock": 4065,
+        "candidate": 4071
+      },
+      {
+        "offset": "0x128",
+        "stock": 4060,
+        "candidate": 4066
+      },
+      {
+        "offset": "0x154",
+        "stock": 4053,
+        "candidate": 4059
+      }
+    ],
+    "synx_deregister_ops": [
+      {
+        "offset": "0xc8",
+        "stock": 3871,
+        "candidate": 3877
+      },
+      {
+        "offset": "0xf0",
+        "stock": 3879,
+        "candidate": 3885
+      }
+    ],
+    "synx_external_callback": [
+      {
+        "offset": "0x84",
+        "stock": 43,
+        "candidate": 44
+      },
+      {
+        "offset": "0xb4",
+        "stock": 53,
+        "candidate": 54
+      }
+    ],
+    "synx_fence_callback": [
+      {
+        "offset": "0x10c",
+        "stock": 827,
+        "candidate": 825
+      }
+    ],
+    "synx_fence_enable_handler": [
+      {
+        "offset": "0xd4",
+        "stock": 81,
+        "candidate": 82
+      },
+      {
+        "offset": "0x158",
+        "stock": 75,
+        "candidate": 76
+      },
+      {
+        "offset": "0x190",
+        "stock": 96,
+        "candidate": 95
+      }
+    ],
+    "synx_fence_enable_signaling": [
+      {
+        "offset": "0xbc",
+        "stock": 129,
+        "candidate": 127
+      },
+      {
+        "offset": "0xe8",
+        "stock": 132,
+        "candidate": 130
+      }
+    ],
+    "synx_fence_release": [
+      {
+        "offset": "0x58",
+        "stock": 152,
+        "candidate": 150
+      }
+    ],
+    "synx_get_child_status": [
+      {
+        "offset": "0x134",
+        "stock": 678,
+        "candidate": 676
+      },
+      {
+        "offset": "0x194",
+        "stock": 665,
+        "candidate": 663
+      }
+    ],
+    "synx_handle_async_wait": [
+      {
+        "offset": "0xec",
+        "stock": 3309,
+        "candidate": 3315
+      }
+    ],
+    "synx_handle_cancel_async_wait": [
+      {
+        "offset": "0xe8",
+        "stock": 3338,
+        "candidate": 3344
+      }
+    ],
+    "synx_handle_conversion": [
+      {
+        "offset": "0xdc",
+        "stock": 2103,
+        "candidate": 2109
+      },
+      {
+        "offset": "0x130",
+        "stock": 2079,
+        "candidate": 2085
+      },
+      {
+        "offset": "0x1e8",
+        "stock": 2124,
+        "candidate": 2130
+      }
+    ],
+    "synx_handle_get_fence": [
+      {
+        "offset": "0x138",
+        "stock": 180,
+        "candidate": 178
+      }
+    ],
+    "synx_handle_import": [
+      {
+        "offset": "0x140",
+        "stock": 2882,
+        "candidate": 2888
+      }
+    ],
+    "synx_handle_import_arr": [
+      {
+        "offset": "0x31c",
+        "stock": 3010,
+        "candidate": 3016
+      }
+    ],
+    "synx_handle_import_arr_v2": [
+      {
+        "offset": "0x374",
+        "stock": 3094,
+        "candidate": 3100
+      }
+    ],
+    "synx_handle_import_v2": [
+      {
+        "offset": "0x14c",
+        "stock": 2935,
+        "candidate": 2941
+      }
+    ],
+    "synx_handle_initialize": [
+      {
+        "offset": "0x110",
+        "stock": 2732,
+        "candidate": 2738
+      },
+      {
+        "offset": "0x138",
+        "stock": 2747,
+        "candidate": 2753
+      }
+    ],
+    "synx_handle_initialize_v3": [
+      {
+        "offset": "0x188",
+        "stock": 2765,
+        "candidate": 2771
+      },
+      {
+        "offset": "0x1ac",
+        "stock": 2784,
+        "candidate": 2790
+      }
+    ],
+    "synx_handle_merge": [
+      {
+        "offset": "0x204",
+        "stock": 3179,
+        "candidate": 3185
+      }
+    ],
+    "synx_handle_merge_n": [
+      {
+        "offset": "0x238",
+        "stock": 3232,
+        "candidate": 3238
+      }
+    ],
+    "synx_internal_cancel_async_wait": [
+      {
+        "offset": "0x308",
+        "stock": 1269,
+        "candidate": 1271
+      },
+      {
+        "offset": "0x334",
+        "stock": 1278,
+        "candidate": 1280
+      },
+      {
+        "offset": "0x35c",
+        "stock": 972,
+        "candidate": 970
+      },
+      {
+        "offset": "0x3bc",
+        "stock": 1295,
+        "candidate": 1301
+      },
+      {
+        "offset": "0x3e0",
+        "stock": 985,
+        "candidate": 983
+      },
+      {
+        "offset": "0x41c",
+        "stock": 1248,
+        "candidate": 1250
+      },
+      {
+        "offset": "0x440",
+        "stock": 1218,
+        "candidate": 1220
+      },
+      {
+        "offset": "0x478",
+        "stock": 1227,
+        "candidate": 1229
+      },
+      {
+        "offset": "0x4c0",
+        "stock": 1314,
+        "candidate": 1320
+      },
+      {
+        "offset": "0x54c",
+        "stock": 1235,
+        "candidate": 1237
+      },
+      {
+        "offset": "0x578",
+        "stock": 1308,
+        "candidate": 1314
+      }
+    ],
+    "synx_internal_create": [
+      {
+        "offset": "0x118",
+        "stock": 346,
+        "candidate": 344
+      },
+      {
+        "offset": "0x27c",
+        "stock": 259,
+        "candidate": 257
+      },
+      {
+        "offset": "0x2ac",
+        "stock": 358,
+        "candidate": 356
+      },
+      {
+        "offset": "0x308",
+        "stock": 401,
+        "candidate": 399
+      },
+      {
+        "offset": "0x354",
+        "stock": 352,
+        "candidate": 350
+      },
+      {
+        "offset": "0x3b0",
+        "stock": 411,
+        "candidate": 409
+      },
+      {
+        "offset": "0x3d4",
+        "stock": 389,
+        "candidate": 387
+      }
+    ],
+    "synx_internal_get_fence": [
+      {
+        "offset": "0x118",
+        "stock": 202,
+        "candidate": 200
+      },
+      {
+        "offset": "0x14c",
+        "stock": 212,
+        "candidate": 210
+      },
+      {
+        "offset": "0x17c",
+        "stock": 218,
+        "candidate": 216
+      }
+    ],
+    "synx_internal_get_handle_status": [
+      {
+        "offset": "0xac",
+        "stock": 2292,
+        "candidate": 2298
+      },
+      {
+        "offset": "0x10c",
+        "stock": 2284,
+        "candidate": 2290
+      }
+    ],
+    "synx_internal_get_status": [
+      {
+        "offset": "0x100",
+        "stock": 2036,
+        "candidate": 2042
+      },
+      {
+        "offset": "0x134",
+        "stock": 2046,
+        "candidate": 2052
+      },
+      {
+        "offset": "0x164",
+        "stock": 2057,
+        "candidate": 2063
+      }
+    ],
+    "synx_internal_import": [
+      {
+        "offset": "0xc4",
+        "stock": 2694,
+        "candidate": 2700
+      },
+      {
+        "offset": "0x120",
+        "stock": 2641,
+        "candidate": 2647
+      },
+      {
+        "offset": "0x1d4",
+        "stock": 2700,
+        "candidate": 2706
+      },
+      {
+        "offset": "0x1fc",
+        "stock": 2655,
+        "candidate": 2661
+      }
+    ],
+    "synx_internal_init_ops": [
+      {
+        "offset": "0xd4",
+        "stock": 4075,
+        "candidate": 4081
+      }
+    ],
+    "synx_internal_initialize": [
+      {
+        "offset": "0x1cc",
+        "stock": 3757,
+        "candidate": 3763
+      },
+      {
+        "offset": "0x264",
+        "stock": 3732,
+        "candidate": 3738
+      }
+    ],
+    "synx_internal_merge": [
+      {
+        "offset": "0x134",
+        "stock": 1373,
+        "candidate": 1379
+      },
+      {
+        "offset": "0x1b0",
+        "stock": 1343,
+        "candidate": 1349
+      },
+      {
+        "offset": "0x28c",
+        "stock": 1349,
+        "candidate": 1355
+      },
+      {
+        "offset": "0x3fc",
+        "stock": 1365,
+        "candidate": 1371
+      },
+      {
+        "offset": "0x424",
+        "stock": 1384,
+        "candidate": 1390
+      },
+      {
+        "offset": "0x648",
+        "stock": 1472,
+        "candidate": 1478
+      },
+      {
+        "offset": "0x68c",
+        "stock": 1480,
+        "candidate": 1486
+      },
+      {
+        "offset": "0x6c4",
+        "stock": 1423,
+        "candidate": 1429
+      },
+      {
+        "offset": "0x77c",
+        "stock": 1490,
+        "candidate": 1496
+      },
+      {
+        "offset": "0x7a4",
+        "stock": 1455,
+        "candidate": 1461
+      },
+      {
+        "offset": "0x828",
+        "stock": 1355,
+        "candidate": 1361
+      },
+      {
+        "offset": "0x8bc",
+        "stock": 1429,
+        "candidate": 1435
+      },
+      {
+        "offset": "0x958",
+        "stock": 1436,
+        "candidate": 1442
+      }
+    ],
+    "synx_internal_merge_n": [
+      {
+        "offset": "0x14c",
+        "stock": 1581,
+        "candidate": 1587
+      },
+      {
+        "offset": "0x1c8",
+        "stock": 1551,
+        "candidate": 1557
+      },
+      {
+        "offset": "0x2c0",
+        "stock": 1557,
+        "candidate": 1563
+      },
+      {
+        "offset": "0x434",
+        "stock": 1573,
+        "candidate": 1579
+      },
+      {
+        "offset": "0x45c",
+        "stock": 1597,
+        "candidate": 1603
+      },
+      {
+        "offset": "0x68c",
+        "stock": 1686,
+        "candidate": 1692
+      },
+      {
+        "offset": "0x6d0",
+        "stock": 1696,
+        "candidate": 1702
+      },
+      {
+        "offset": "0x700",
+        "stock": 1636,
+        "candidate": 1642
+      },
+      {
+        "offset": "0x7b4",
+        "stock": 1706,
+        "candidate": 1712
+      },
+      {
+        "offset": "0x7dc",
+        "stock": 1668,
+        "candidate": 1674
+      },
+      {
+        "offset": "0x860",
+        "stock": 1563,
+        "candidate": 1569
+      },
+      {
+        "offset": "0x904",
+        "stock": 1642,
+        "candidate": 1648
+      },
+      {
+        "offset": "0x9a0",
+        "stock": 1649,
+        "candidate": 1655
+      }
+    ],
+    "synx_internal_recover": [
+      {
+        "offset": "0x90",
+        "stock": 3964,
+        "candidate": 3970
+      },
+      {
+        "offset": "0xbc",
+        "stock": 3976,
+        "candidate": 3982
+      }
+    ],
+    "synx_internal_release": [
+      {
+        "offset": "0x11c",
+        "stock": 1771,
+        "candidate": 1777
+      }
+    ],
+    "synx_internal_release_n": [
+      {
+        "offset": "0xa4",
+        "stock": 1805,
+        "candidate": 1811
+      },
+      {
+        "offset": "0x1a0",
+        "stock": 1835,
+        "candidate": 1841
+      },
+      {
+        "offset": "0x20c",
+        "stock": 1791,
+        "candidate": 1797
+      },
+      {
+        "offset": "0x33c",
+        "stock": 1822,
+        "candidate": 1828
+      },
+      {
+        "offset": "0x368",
+        "stock": 1813,
+        "candidate": 1819
+      },
+      {
+        "offset": "0x390",
+        "stock": 1796,
+        "candidate": 1802
+      },
+      {
+        "offset": "0x3b4",
+        "stock": 1839,
+        "candidate": 1845
+      },
+      {
+        "offset": "0x3dc",
+        "stock": 1831,
+        "candidate": 1837
+      }
+    ],
+    "synx_internal_signal": [
+      {
+        "offset": "0x114",
+        "stock": 936,
+        "candidate": 934
+      },
+      {
+        "offset": "0x178",
+        "stock": 900,
+        "candidate": 898
+      },
+      {
+        "offset": "0x1a8",
+        "stock": 910,
+        "candidate": 908
+      },
+      {
+        "offset": "0x220",
+        "stock": 953,
+        "candidate": 951
+      },
+      {
+        "offset": "0x258",
+        "stock": 921,
+        "candidate": 919
+      },
+      {
+        "offset": "0x29c",
+        "stock": 956,
+        "candidate": 954
+      }
+    ],
+    "synx_internal_signal_fence": [
+      {
+        "offset": "0x40",
+        "stock": 4009,
+        "candidate": 4015
+      },
+      {
+        "offset": "0x98",
+        "stock": 4004,
+        "candidate": 4010
+      }
+    ],
+    "synx_internal_wait": [
+      {
+        "offset": "0x10c",
+        "stock": 1857,
+        "candidate": 1863
+      },
+      {
+        "offset": "0x140",
+        "stock": 1866,
+        "candidate": 1872
+      },
+      {
+        "offset": "0x1e0",
+        "stock": 1893,
+        "candidate": 1899
+      },
+      {
+        "offset": "0x20c",
+        "stock": 1889,
+        "candidate": 1895
+      }
+    ],
+    "synx_ipc_callback": [
+      {
+        "offset": "0xcc",
+        "stock": 3918,
+        "candidate": 3924
+      },
+      {
+        "offset": "0xf8",
+        "stock": 3924,
+        "candidate": 3930
+      }
+    ],
+    "synx_ipc_handler": [
+      {
+        "offset": "0x9c",
+        "stock": 3896,
+        "candidate": 3902
+      },
+      {
+        "offset": "0xc4",
+        "stock": 3897,
+        "candidate": 3903
+      }
+    ],
+    "synx_native_create_core": [
+      {
+        "offset": "0x16c",
+        "stock": 297,
+        "candidate": 295
+      },
+      {
+        "offset": "0x19c",
+        "stock": 322,
+        "candidate": 320
+      },
+      {
+        "offset": "0x1d4",
+        "stock": 330,
+        "candidate": 328
+      },
+      {
+        "offset": "0x25c",
+        "stock": 288,
+        "candidate": 286
+      }
+    ],
+    "synx_native_signal_core": [
+      {
+        "offset": "0x15c",
+        "stock": 455,
+        "candidate": 453
+      },
+      {
+        "offset": "0x2c8",
+        "stock": 515,
+        "candidate": 513
+      },
+      {
+        "offset": "0x2f8",
+        "stock": 497,
+        "candidate": 495
+      },
+      {
+        "offset": "0x31c",
+        "stock": 480,
+        "candidate": 478
+      },
+      {
+        "offset": "0x344",
+        "stock": 502,
+        "candidate": 500
+      },
+      {
+        "offset": "0x37c",
+        "stock": 509,
+        "candidate": 507
+      }
+    ],
+    "synx_native_signal_fence": [
+      {
+        "offset": "0x70",
+        "stock": 538,
+        "candidate": 536
+      },
+      {
+        "offset": "0x184",
+        "stock": 543,
+        "candidate": 541
+      },
+      {
+        "offset": "0x1b8",
+        "stock": 552,
+        "candidate": 550
+      },
+      {
+        "offset": "0x214",
+        "stock": 567,
+        "candidate": 565
+      },
+      {
+        "offset": "0x238",
+        "stock": 562,
+        "candidate": 560
+      },
+      {
+        "offset": "0x25c",
+        "stock": 595,
+        "candidate": 593
+      }
+    ],
+    "synx_native_signal_merged_fence": [
+      {
+        "offset": "0x19c",
+        "stock": 615,
+        "candidate": 613
+      }
+    ],
+    "synx_open": [
+      {
+        "offset": "0x50",
+        "stock": 3800,
+        "candidate": 3806
+      }
+    ],
+    "synx_poll": [
+      {
+        "offset": "0xe4",
+        "stock": 3701,
+        "candidate": 3707
+      }
+    ],
+    "synx_prepare_pm_ops": [
+      {
+        "offset": "0x44",
+        "stock": 4102,
+        "candidate": 4108
+      },
+      {
+        "offset": "0x98",
+        "stock": 4109,
+        "candidate": 4115
+      },
+      {
+        "offset": "0xd4",
+        "stock": 4115,
+        "candidate": 4121
+      }
+    ],
+    "synx_read": [
+      {
+        "offset": "0xcc",
+        "stock": 3642,
+        "candidate": 3648
+      },
+      {
+        "offset": "0x264",
+        "stock": 3648,
+        "candidate": 3654
+      },
+      {
+        "offset": "0x2a0",
+        "stock": 3662,
+        "candidate": 3668
+      },
+      {
+        "offset": "0x2c4",
+        "stock": 3679,
+        "candidate": 3685
+      },
+      {
+        "offset": "0x2f0",
+        "stock": 3686,
+        "candidate": 3692
+      }
+    ],
+    "synx_register_ops": [
+      {
+        "offset": "0xcc",
+        "stock": 3836,
+        "candidate": 3842
+      },
+      {
+        "offset": "0x16c",
+        "stock": 3855,
+        "candidate": 3861
+      },
+      {
+        "offset": "0x198",
+        "stock": 3851,
+        "candidate": 3857
+      }
+    ],
+    "synx_signal_handler": [
+      {
+        "offset": "0xd4",
+        "stock": 729,
+        "candidate": 727
+      },
+      {
+        "offset": "0x168",
+        "stock": 743,
+        "candidate": 741
+      },
+      {
+        "offset": "0x1bc",
+        "stock": 775,
+        "candidate": 773
+      },
+      {
+        "offset": "0x250",
+        "stock": 764,
+        "candidate": 762
+      },
+      {
+        "offset": "0x27c",
+        "stock": 767,
+        "candidate": 765
+      },
+      {
+        "offset": "0x2c4",
+        "stock": 792,
+        "candidate": 790
+      },
+      {
+        "offset": "0x374",
+        "stock": 811,
+        "candidate": 809
+      },
+      {
+        "offset": "0x39c",
+        "stock": 814,
+        "candidate": 812
+      },
+      {
+        "offset": "0x3c8",
+        "stock": 806,
+        "candidate": 804
+      }
+    ],
+    "synx_signal_offload_job": [
+      {
+        "offset": "0xe8",
+        "stock": 882,
+        "candidate": 880
+      }
+    ],
+    "synx_start_timer": [
+      {
+        "offset": "0x90",
+        "stock": 1081,
+        "candidate": 1083
+      }
+    ],
+    "synx_timer_cb": [
+      {
+        "offset": "0xf4",
+        "stock": 1057,
+        "candidate": 1059
+      }
+    ],
+    "synx_timer_handler": [
+      {
+        "offset": "0x138",
+        "stock": 1012,
+        "candidate": 1010
+      },
+      {
+        "offset": "0x19c",
+        "stock": 1020,
+        "candidate": 1018
+      },
+      {
+        "offset": "0x1c0",
+        "stock": 1023,
+        "candidate": 1021
+      },
+      {
+        "offset": "0x1f4",
+        "stock": 1029,
+        "candidate": 1027
+      }
+    ]
+  },
+  "review": [
+    "__fence_state",
+    "synx_debugfs_util_get_state_name",
+    "synx_debugfs_util_print_csl_fence",
+    "synx_debugfs_util_print_dma_fence",
+    "synx_debugfs_util_print_global_shared_memory",
+    "synx_debugfs_util_print_hash_table",
+    "synx_global_map_core_id",
+    "synx_global_recover_index",
+    "synx_global_recover_interop",
+    "synx_global_update_status_core",
+    "synx_handle_release_n",
+    "synx_internal_async_wait",
+    "synx_internal_notify_recover",
+    "synx_internal_uninitialize",
+    "synx_ioctl",
+    "synx_native_import_indv",
+    "synx_register_hw_fence",
+    "synx_util_get_object_status",
+    "synx_util_map_client_id_to_core"
+  ]
+}

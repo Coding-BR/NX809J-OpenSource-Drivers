@@ -8,6 +8,12 @@ A [nova ligação](../validation/synx-free-callback-versions.json) mantém 105/1
 
 The current candidate frees the work callback on every exit. The stock function calls `kfree` after releasing the map entry where applicable. Seven paths were exercised with host-side stubs. The ARM64 comparison matches instructions and relocations after accounting for three diagnostic line numbers. This covers one function only. The linked module retains all import and export CRCs, while whole-module runtime still differs. No device installation or signing occurred.
 
+## Diagnóstico de diferenças / Difference audit
+
+A [auditoria conservadora](../validation/synx-free-callback-printk-audit.json) separou 134 funções com instruções e referências normalizadas coincidentes e 55 com diferenças restritas a imediatos de diagnóstico antes de chamadas `_printk` no formato SYNX. Outras 19 de 208 funções compartilhadas com nome único exigem revisão por esse método. Quatro nomes duplicados ficam fora da contagem. [A tabela de cliente para núcleo](../validation/synx-free-callback-client-map.json) também coincidiu em instruções, limite, valor padrão e 14 entradas. A comparação reconhece apenas a sequência ARM64 específica observada. Dados de outras funções e comportamento permanecem em análise.
+
+The [conservative audit](../validation/synx-free-callback-printk-audit.json) found 134 normalized instruction/reference matches and 55 functions differing only in diagnostic immediates near SYNX-format `_printk` calls. Another 19 of 208 shared unique names require review. Four duplicate names are excluded. The [client-to-core lookup](../validation/synx-free-callback-client-map.json) also matched in instructions, bound, default and 14 table entries. The lookup checker accepts only the observed ARM64 instruction shape. Other referenced data and behavior remain under review.
+
 ## Registro anterior / Earlier record
 
 ## Português
