@@ -27,7 +27,9 @@
     "variants/nbia-reconstruction/sched-walt/nbia_scp_work.c",
     "variants/nbia-reconstruction/sched-walt/nbia_scp_work.h",
     "variants/nbia-reconstruction/sched-walt/nbia_init.c",
-    "variants/nbia-reconstruction/sched-walt/nbia_init.h"
+    "variants/nbia-reconstruction/sched-walt/nbia_init.h",
+    "variants/nbia-reconstruction/sched-walt/nbia_safg.c",
+    "variants/nbia-reconstruction/sched-walt/nbia_safg.h"
   ],
   "nbia_init_attribute_evidence": {
     "method": "ELF .data and .rodata relocations plus ARM64 emulation of ordered names and permissions",
@@ -36,6 +38,13 @@
       "nbia_attrs",
       "nbia_attr_group"
     ]
+  },
+  "safg_parameter_evidence": {
+    "method": "Stock ELF .data and .bss symbols; per-CPU layouts from .data..percpu",
+    "safg_enable": 0,
+    "safg_policy": 4,
+    "safg_reduce_maxutil_pct": 100,
+    "safg_reduce_pct": 90
   },
   "scope": "Stock ARM64 symbols and secondary decompiler references. Decompiled output is not compilable source.",
   "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d",
@@ -302,6 +311,14 @@
       "raw_sha256": "623e9ca673f03d67268dc96ad6e02c1ad93ab6736cd0d96c305bb4c1b0811ad8",
       "section": ".text",
       "size": 336
+    },
+    "safg_adjust_util": {
+      "decompiler_reference_sha256": "838fe483348c169775d6d298db76736c1b30499314e076bd667fda506e3c08cc",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/safg_adjust_util.c",
+      "offset": "0x2708",
+      "raw_sha256": "62ef7ac3a6b65539da79f803fa78c77fddf8390e802b8123c007ad049b929187",
+      "section": ".text",
+      "size": 400
     },
     "sched_affinity_ctrl_show": {
       "decompiler_reference_sha256": "1d8e756f224a14196213343ed98cebbdef216027af3fc140ac5b80524896f02a",

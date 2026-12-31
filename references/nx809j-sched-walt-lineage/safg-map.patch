@@ -1,0 +1,19 @@
+--- a/kernel/sched/walt/cpufreq_walt.c
++++ b/kernel/sched/walt/cpufreq_walt.c
+@@ -14,6 +14,7 @@
+ #include <trace/events/power.h>
+ 
+ #include "walt.h"
++#include "nbia_safg.h"
+ #include "trace.h"
+ #include "sysctl_walt_stats.h"
+ 
+@@ -202,6 +203,8 @@
+ 	unsigned long util_boost_factor = 0;
+ 	int i = 0;
+ 
++	safg_adjust_util(cpu, &util);
++
+ 	if (!wg_policy) {
+ 		wg_cpu = &per_cpu(waltgov_cpu, cpu);
+ 		if (!wg_cpu)

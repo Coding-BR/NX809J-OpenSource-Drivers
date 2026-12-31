@@ -70,6 +70,8 @@ class Image:
                     return bases.get(index, 0) + symbol["st_value"]
                 if index == "SHN_ABS":
                     return symbol["st_value"]
+                if index == "SHN_UNDEF" and symbol.name == "__per_cpu_offset":
+                    return RING + 0xf0000
                 if index == "SHN_UNDEF" and symbol.name == "_ctype":
                     return 0x70001000
                 if index == "SHN_UNDEF" and symbol.name:
@@ -1046,6 +1048,50 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def safg_adjust_cases(images, check, rng):
+    for _ in range(4000):
+        cpu = rng.randrange(32)
+        enabled = rng.choice((0, 1, 1, 1, 2))
+        policy = rng.choice((-1, 0, 1, 2, 3, 4, 5, 6))
+        pct = rng.choice((-1, 0, 1, 50, 90, 100, 150, 0x7fffffff))
+        maximum = rng.choice((-1, 0, 1, 50, 100, 150, 0x7fffffff))
+        normal = rng.choice((0, 1, 500, 1023, 1024, 1025, (1 << 64) - 1))
+        stall = rng.choice((0, 1, 500, 1023, 1024, 1025, (1 << 64) - 1))
+        original = rng.choice((0, 1, 512, 1024, 2048, (1 << 63), (1 << 64) - 1))
+        results = []
+        for image in images:
+            uc = image.uc
+            for name, value in (("safg_enable", enabled), ("safg_policy", policy),
+                                ("safg_reduce_pct", pct), ("safg_reduce_maxutil_pct", maximum)):
+                uc.mem_write(image.symbols[name], struct.pack("<I", value & 0xffffffff))
+            offsets = RING + 0xf0000
+            base = image.symbols["sau_normal_util"]
+            for index in range(32):
+                offset = RING + 0x40000 + index * 0x100 - base
+                uc.mem_write(offsets + index * 8, struct.pack("<Q", offset))
+            offset = struct.unpack("<Q", uc.mem_read(offsets + cpu * 8, 8))[0]
+            uc.mem_write(base + offset, struct.pack("<Q", normal))
+            uc.mem_write(image.symbols["sau_stall_util"] + offset, struct.pack("<Q", stall))
+            if "nr_cpu_ids" in image.stubs:
+                uc.mem_write(image.stubs["nr_cpu_ids"], struct.pack("<I", 32))
+            ptr = RING + 0x9000
+            uc.mem_write(ptr, struct.pack("<Q", original))
+            result = image.call("safg_adjust_util", cpu, ptr) & 0xffffffff
+            results.append((result, bytes(uc.mem_read(ptr, 8))))
+        check("safg_adjust_util", results, [cpu, enabled, policy, pct, maximum, normal, stall, original])
+    image = images[1]
+    uc = image.uc
+    uc.mem_write(image.symbols["safg_enable"], struct.pack("<I", 1))
+    if "nr_cpu_ids" in image.stubs:
+        uc.mem_write(image.stubs["nr_cpu_ids"], struct.pack("<I", 32))
+    ptr = RING + 0x9000
+    for cpu, address in ((32, ptr), (0xffffffff, ptr), (0, 0)):
+        uc.mem_write(ptr, struct.pack("<Q", 777))
+        result = image.call("safg_adjust_util", cpu, address) & 0xffffffff
+        actual = (result, struct.unpack("<Q", uc.mem_read(ptr, 8))[0])
+        check("safg_adjust_candidate_safety", [(cpu, 777), actual], [cpu, address])
+
+
 def nbia_init_cases(images, check):
     def read_string(image, pointer):
         data = bytearray()
@@ -1204,6 +1250,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["safg_adjust_util"] = 0
+    counts["safg_adjust_candidate_safety"] = 0
     counts["nbia_init_attributes"] = 0
     counts["nbia_init_failure_safety"] = 0
     failures = []
@@ -1327,6 +1375,7 @@ def run(stock, candidate):
     scp_work_cases(images, check, rng)
     scp_wakeup_safety_cases(images, check)
     nbia_init_cases(images, check)
+    safg_adjust_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

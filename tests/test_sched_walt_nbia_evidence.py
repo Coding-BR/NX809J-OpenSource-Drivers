@@ -24,7 +24,8 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("hybrid_patch_sha256", "oneplus-hybrid.patch"),
                             ("nbia_update_history_patch_sha256", "nbia-update-history.patch"),
                             ("nbia_fork_patch_sha256", "nbia-fork.patch"),
-                            ("nbia_init_patch_sha256", "nbia-init.patch")):
+                            ("nbia_init_patch_sha256", "nbia-init.patch"),
+                            ("safg_map_patch_sha256", "safg-map.patch")):
             self.assertEqual(sha(prefix + name), report[field])
 
     def test_comparison_scope_and_regressions(self):
@@ -85,6 +86,8 @@ class NbiaEvidenceTests(unittest.TestCase):
             self.assertEqual(emulation["cases_by_function"][name], count)
         self.assertEqual(emulation["cases_by_function"]["nbia_init_attributes"], 1)
         self.assertEqual(emulation["cases_by_function"]["nbia_init_failure_safety"], 6)
+        self.assertEqual(emulation["cases_by_function"]["safg_adjust_util"], 4000)
+        self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 
