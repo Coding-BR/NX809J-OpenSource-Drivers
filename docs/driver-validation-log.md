@@ -1,6 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
 
+**31/12/2026 ·** [HDCP](hdcp-device-trial.md) instalado com autorização. Boot, identidade, vínculo com msm_drm e tela comum confirmados. Reprodução protegida pendente. / Protected playback remains unverified.
+
+
 **31/12/2026 ·** [I³C GENI](i3c-master-review.md) recompilado duas vezes e instalado com autorização pelo TWRP. Boot, identidade e registro passaram. Sem controlador vinculado; transferências e retomada pendentes. / Boot, identity and registration passed. Transfers and resume unverified.
 
 **31/12/2026 ·** [WALT Nubia](sched-walt-nbia-reconstruction.md). Objeto parcial com 684 corpos e 24 CRCs coincidentes. Buffer, aumento de demanda e inicialização por tarefa passaram na emulação limitada. Sem instalação. / Partial object with 684 matching bodies and 24 matching CRCs. Bounded emulation passed. No installation.

@@ -1,0 +1,47 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "mode": "trial",
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "module": "32c3c28832973352eff7a6e7b189bdb027b8a12b7e9cdfe68233ce8c97c29f46",
+    "vendor": "99855dec013ae72f8c729b52baa5218fdc28f19faaec0e4de461362340d40fa5",
+    "vbmeta": "9b081f8edde0a10e124a232d145064587c5669cc5cc18b203577034ecad7fbaa",
+    "holder": "../../msm_drm",
+    "note": "040000001400000003000000474e5500a5e0a03d30f5a5665b6f104e3c887aa9c6f65768"
+  },
+  "checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "consumer": true,
+    "build_id": true
+  },
+  "limits": [
+    "Protected playback and secure firmware interactions remain unverified."
+  ],
+  "collected_at_utc": "2026-12-31T11:45:02+00:00",
+  "trial": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "recovery_pair_verified_before_write": true,
+    "partition_hashes_verified_before_reboot": true,
+    "restoration_required": false,
+    "cms_signer": "Coding-BR NX809J Reconstruction",
+    "consumer": "msm_drm",
+    "ordinary_screen_user_confirmed": true,
+    "protected_playback_tested": false,
+    "suspend_resume_tested": false,
+    "recovery_storage": "Host backup verified and copied to TWRP /tmp over USB; /tmp is volatile.",
+    "precondition_retry": "The first write script stopped before writing because the old hashes were set incorrectly. Corrected and verified before the successful write."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "SIGNED_OFFLINE_REVIEW",
+  "stock_sha256": "e7c0aa29bc7e3402b543acb70bdd2cd7301529c00f99d43338f5a6225c89e48b",
+  "candidate_signed_sha256": "32c3c28832973352eff7a6e7b189bdb027b8a12b7e9cdfe68233ce8c97c29f46",
+  "candidate_payload_sha256": "7671bb4013cc2c854ff90473fa43dcf83690d391c36d621b6a2a55728879f505",
+  "certificate_pem_sha256": "4e5eec69882fb52ee14561d143a9edacc63bab4442c60d60b7d1fde34cb2d285",
+  "certificate_subject": "subject=CN=Coding-BR NX809J Reconstruction",
+  "candidate_build_id": "a5e0a03d30f5a5665b6f104e3c887aa9c6f65768",
+  "cms_verified": true,
+  "matching_raw_functions": 78,
+  "matching_import_crcs": 22,
+  "matching_export_crcs": 16,
+  "matching_export_kcfi_prefixes": 16,
+  "reproducible_builds": 2,
+  "reproducible_build_sha256": "fec3fd903e158bbece7bb3cbf19fed84125afa2114942e4bc5b3f00cf86a5965",
+  "partition_writes": false,
+  "hardware_tested": false,
+  "limitations": [
+    "The live msm_drm module holds this provider. Protected playback and secure firmware interactions remain untested.",
+    "The rebuilt proxy and SCM and the stock SMInvoke provider were used for CRC verification. The prior source-built SMInvoke comparison also matched.",
+    "Kbuild skipped BTF without vmlinux."
+  ]
+}

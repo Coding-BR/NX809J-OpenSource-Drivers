@@ -1,0 +1,47 @@
+{
+  "providers": {
+    "qcom-scm": {
+      "imports": [
+        "qtee_shmbridge_free_shm"
+      ],
+      "sha256": "e99acfc9064a61b52782f959162929b14f17f841bec8f5c78bdd57726833bb1e"
+    },
+    "qseecom_proxy": {
+      "imports": [
+        "qseecom_start_app",
+        "qseecom_shutdown_app",
+        "qseecom_send_command"
+      ],
+      "sha256": "09ab47b7a560d4bb0931c286bc0a089ebae1f266de85dfb58aa4ddc492d001fa"
+    },
+    "smcinvoke_dlkm": {
+      "imports": [
+        "firmware_request_from_smcinvoke",
+        "get_client_env_object"
+      ],
+      "sha256": "3ed1117ec313430311bf0bfe6914fb0fbc3d999ef889bb1f78ed4a883919d7f5"
+    },
+    "vmlinux": {
+      "imports": [
+        "__fortify_panic",
+        "__kmalloc_cache_noprof",
+        "__stack_chk_fail",
+        "__warn_printk",
+        "_printk",
+        "kfree",
+        "kfree_sensitive",
+        "kmalloc_caches",
+        "mem_alloc_profiling_key",
+        "memcpy",
+        "module_layout",
+        "msleep",
+        "mutex_lock",
+        "mutex_unlock",
+        "of_find_compatible_node",
+        "of_find_property"
+      ],
+      "sha256": "1e6aabbf1ed31065d47e49a6f48e3b722ffb155b37d3b5aa04b5eb7ad1628ed2"
+    }
+  },
+  "scope": "Source-derived exports. Provider functionality remains unverified."
+}

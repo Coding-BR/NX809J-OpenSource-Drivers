@@ -22,6 +22,8 @@
 
 **Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](docs/qcom-sysmon-source-chain.md). A cadeia ainda inclui GLINK parcial. Sem instalação. / The chain still includes partial GLINK. No installation.
 
+**HDCP · ativo em ensaio / live in trial.** [Boot, identidade, vínculo com msm_drm e tela comum confirmados](docs/hdcp-device-trial.md). Reprodução protegida e retomada pendentes. / Protected playback and resume remain unverified.
+
 **I³C GENI · ativo em ensaio / live in trial.** [74 funções, 134 CRCs e 42 prefixos KCFI coincidem; imagens atuais verificadas](docs/i3c-master-review.md). [Boot, identidade e registro confirmados](validation/i3c-master-device-result.json). Sem controlador vinculado; transferências e retomada pendentes. / No controller bound, transfers and resume unverified.
 
 **AWP1921 · revisão offline / offline review.** [A variante evita espera pelo próprio trabalho](docs/awp1921-worker-review.md). Os testes simulados passaram com diferenças documentadas. Sem instalação. / Simulated tests passed with documented differences. No installation.
