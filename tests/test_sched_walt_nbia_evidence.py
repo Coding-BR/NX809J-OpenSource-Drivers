@@ -56,6 +56,7 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_giant_capacity_patch_sha256", "nbia-giant-capacity.patch"),
                             ("nbia_core_need_patch_sha256", "nbia-core-need.patch"),
                             ("nbia_inject_sleep_patch_sha256", "nbia-inject-sleep.patch"),
+                            ("nbia_safg_tick_init_patch_sha256", "nbia-safg-tick-init.patch"),
                             ("safg_map_patch_sha256", "safg-map.patch"),
                             ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
@@ -69,6 +70,15 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(evidence["stock_sha256"], report["stock_sha256"])
         self.assertEqual(evidence["cases"], 2344)
         self.assertEqual(evidence["guarded_differences"], 72)
+
+    def test_safg_tick_init_evidence(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        evidence = load("validation/sched-walt-safg-init.json")
+        self.assertTrue(evidence["passed"])
+        self.assertFalse(evidence["failures"])
+        self.assertEqual(evidence["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(evidence["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(evidence["cases"], 4)
 
     def test_comparison_scope_and_regressions(self):
         base = load("validation/sched-walt-source-review.json")
@@ -187,7 +197,7 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_android_rvh_wakeup_success", 2), ("scp_candidate_safety", 2)):
             self.assertEqual(emulation["cases_by_function"][name], count)
         self.assertEqual(emulation["cases_by_function"]["nbia_init_attributes"], 1)
-        self.assertEqual(emulation["cases_by_function"]["nbia_init_failure_safety"], 7)
+        self.assertEqual(emulation["cases_by_function"]["nbia_init_failure_safety"], 6)
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_util"], 4000)
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)

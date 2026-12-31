@@ -376,8 +376,7 @@ class Image:
                 result = 0 if self.init_failure == "kobject" else RING + 0xc100
             elif name == "sysfs_create_group" and self.init_failure == "sysfs":
                 result = 0xfffffff4
-            elif name == "tracepoint_probe_register" and self.init_failure == (
-                    "tick_hook" if b == self.symbols["safg_sau_update_tick_handler"] else "hook"):
+            elif name == "tracepoint_probe_register" and self.init_failure == "hook":
                 result = 0xffffffea
             else:
                 result = 0
@@ -1996,17 +1995,13 @@ def nbia_init_cases(images, check):
                                  "kobject_put", "destroyRingBuffer"]),
         "hook": (0xffffffea, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
                               "tracepoint_probe_register", "nbia_stop_worker", "kobject_put", "destroyRingBuffer"]),
-        "tick_hook": (0xffffffea, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
-                                   "tracepoint_probe_register", "tracepoint_probe_register",
-                                   "tracepoint_probe_unregister", "synchronize_srcu", "synchronize_rcu",
-                                   "nbia_stop_worker", "kobject_put", "destroyRingBuffer"]),
         "sysfs": (0xfffffff4, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
-                               "tracepoint_probe_register", "tracepoint_probe_register", "sysfs_create_group",
-                               "tracepoint_probe_unregister", "tracepoint_probe_unregister",
+                               "tracepoint_probe_register", "sysfs_create_group",
+                               "tracepoint_probe_unregister",
                                "synchronize_srcu", "synchronize_rcu", "nbia_stop_worker", "kobject_put",
                                "destroyRingBuffer"]),
         None: (0, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
-                   "tracepoint_probe_register", "tracepoint_probe_register", "sysfs_create_group"]),
+                   "tracepoint_probe_register", "sysfs_create_group"]),
     }
     for failure, (return_value, calls) in expected.items():
         image.reset_heap()

@@ -131,6 +131,8 @@ def main():
                         str(LINEAGE / "nbia-core-need.patch")], cwd=stage, check=True)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-inject-sleep.patch")], cwd=stage, check=True)
+        subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+                        str(LINEAGE / "nbia-safg-tick-init.patch")], cwd=stage, check=True)
         names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity", "nbia_controls", "nbia_migrate", "nbia_restore", "nbia_scp_controls", "nbia_priority", "nbia_wakeup", "nbia_sysfs_extra", "nbia_scp_config", "nbia_scp_work", "nbia_init", "nbia_safg", "nbia_trace"))
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
@@ -229,6 +231,7 @@ def main():
         report["limitations"][3] = "All stock unique function names are present in this NBIA object. Behavioral and trace delivery differences remain."
         report["nbia_core_need_patch_sha256"] = sha(LINEAGE / "nbia-core-need.patch")
         report["nbia_inject_sleep_patch_sha256"] = sha(LINEAGE / "nbia-inject-sleep.patch")
+        report["nbia_safg_tick_init_patch_sha256"] = sha(LINEAGE / "nbia-safg-tick-init.patch")
         report["nbia_giant_capacity_patch_sha256"] = sha(LINEAGE / "nbia-giant-capacity.patch")
         report["nbia_rotation_patch_sha256"] = sha(LINEAGE / "nbia-rotation.patch")
         report["nbia_predicted_demand_patch_sha256"] = sha(LINEAGE / "nbia-predicted-demand.patch")

@@ -12,7 +12,6 @@
 #include "nbia_migrate.h"
 #include "nbia_priority.h"
 #include "nbia_ring.h"
-#include "nbia_safg.h"
 #include "nbia_scp_controls.h"
 #include "nbia_sysfs_extra.h"
 
@@ -100,18 +99,11 @@ int nbia_init(void)
 			nbia_sched_setaffinity_early, NULL);
 	if (ret)
 		goto stop_worker;
-	ret = register_trace_android_vh_scheduler_tick(
-			safg_sau_update_tick_handler, NULL);
-	if (ret)
-		goto unregister_affinity;
 	ret = sysfs_create_group(nbia_kobj, &nbia_attr_group);
 	if (ret)
-		goto unregister_tick;
+		goto unregister_affinity;
 	return 0;
 
-unregister_tick:
-	unregister_trace_android_vh_scheduler_tick(
-			safg_sau_update_tick_handler, NULL);
 unregister_affinity:
 	unregister_trace_android_vh_sched_setaffinity_early(
 			nbia_sched_setaffinity_early, NULL);

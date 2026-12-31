@@ -1,0 +1,18 @@
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -25,6 +25,7 @@
+ #include "walt.h"
+ #include "nbia_boost.h"
+ #include "nbia_init.h"
++#include "nbia_safg.h"
+ #include "nbia_wakeup.h"
+ #include "nbia_task.h"
+ #include "trace.h"
+@@ -6132,6 +6133,7 @@
+ 	walt_cfs_init();
+ 	walt_halt_init();
+ 	walt_mvp_lock_ordering_init();
++	register_trace_android_vh_scheduler_tick(safg_sau_update_tick_handler, NULL);
+ 	if (nbia_init())
+ 		pr_err("sched-walt: NBIA initialization failed\n");
+ 
