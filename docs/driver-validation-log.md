@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). SCM recuperou 11 versões de importação. Coincidem 93/93 importações e 132/132 funções. Ainda há 80 imports diagnósticos. Sem instalação. / SCM recovered 11 import versions. 93 imports and 132 functions match. 80 imports remain diagnostic. No installation.
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Depuração sysfs passou em 384 cenários simulados, com limpeza intencional do ponteiro na falha. Restam 267 diagnósticos em 39 arquivos. Sem instalação. / Debug sysfs passed 384 simulated cases with intentional pointer cleanup on failure. No installation.
+
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). A cadeia Gunyah gerou 20 CRCs selecionados de fontes. `gh_rm_drv` e heap coincidem em 85/85 e 19/19 versões. SCM segue parcial. Sem instalação. / Gunyah generated 20 selected source CRCs. Driver and heap import versions match. SCM remains partial. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Detecção TouchComm passou em 1.080 cenários simulados após corrigir atraso e códigos de erro. Restam 273 diagnósticos em 40 arquivos. Sem instalação. / TouchComm detection passed 1,080 simulated scenarios after correcting delay and error codes. 273 diagnostics remain in 40 files. No installation.

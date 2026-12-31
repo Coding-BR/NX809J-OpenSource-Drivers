@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Depuração sysfs / Debug sysfs
+
+A [rotina tipada](../validation/zte-tpd-sysfs-debug.json) passou em 384 cenários simulados. Na falha de criação do grupo, o original mantém o ponteiro após `kobject_put`. A candidata limpa o ponteiro depois da liberação. Os quatro casos dessa diferença verificam a mesma sequência de chamadas e o estado corrigido. A [análise Ghidra](../validation/zte-tpd-sysfs-debug-ghidra.json) cobriu 312 bytes do símbolo original.
+
+A bateria soma **429.912 verificações em 74 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 267 diagnósticos rigorosos em 39 arquivos. A candidata continua parcial, sem assinatura e sem instalação.
+
+[Typed debug sysfs](../validation/zte-tpd-sysfs-debug.json) passed 384 simulated scenarios. On group creation failure, stock retains the pointer after `kobject_put`. The candidate clears it after release. Four cases verify this intentional difference with matching service ordering. [Ghidra analysis](../validation/zte-tpd-sysfs-debug-ghidra.json) covered 312 bytes of the original symbol.
+
+The full suite contains **429,912 checks across 74 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 267 strict diagnostics remain in 39 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Detecção TouchComm v1 / TouchComm v1 detection
 
 A [detecção tipada](../validation/zte-tpd-v1-detect.json) passou em 1.080 cenários ARM64 simulados. A comparação corrigiu o atraso do comando para o campo 0x1ec e os códigos de erro de escrita, identificação e verificação. Foram comparados os callbacks, o estado e a ordem dos serviços. A [análise Ghidra](../validation/zte-tpd-v1-detect-ghidra.json) cobriu 1.236 bytes do símbolo original.

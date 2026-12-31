@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "1b06f8ac8ad932d3b9a21c2e05403b064ec0837f59035e0a54749b48bcd0aabf",
+  "candidate_sha256": "e942ef4159747a5005ff8d7bfc0c72723fcdf88364984a2974b43a29ed964495",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "5a51085833f2a182a366bdc7d8cfef3f7baeea77",
+  "candidate_build_id": "dc9acd352b29b581f7523de7ebbc9218537b5f7c",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -38,6 +38,8 @@
     "tcm-remove": true,
     "tcm-allocate": true,
     "v1-detect": true,
+    "sysfs-debug": true,
+    "sysfs_debug_cleanup_reviewed": true,
     "power": true,
     "raw-read": true,
     "raw-write": true,
@@ -115,6 +117,7 @@
     "tcm-remove": 5377,
     "tcm-allocate": 2016,
     "v1-detect": 1080,
+    "sysfs-debug": 384,
     "power": 138,
     "raw-read": 9216,
     "raw-write": 13824,
@@ -173,7 +176,7 @@
     "candidate_names": 511,
     "stock_symbols": 368,
     "candidate_symbols": 513,
-    "matching_normalized_names": 113,
+    "matching_normalized_names": 112,
     "match": false
   },
   "vermagic": [
@@ -464,7 +467,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 122,
+    "identical": 121,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -546,6 +549,7 @@
       "syna_spi_read",
       "syna_spi_remove",
       "syna_spi_write",
+      "syna_sysfs_debug_store",
       "syna_sysfs_fw_update_store",
       "syna_sysfs_get_delta_show",
       "syna_sysfs_info_show",
