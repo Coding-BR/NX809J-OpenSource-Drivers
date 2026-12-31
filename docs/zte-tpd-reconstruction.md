@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Seleção do painel / Panel selection
+
+A [seleção tipada](../validation/zte-tpd-panel-select.json) passou em 159 comparações simuladas de árvore de dispositivos e DRM. A candidata valida o dispositivo ausente e chama `of_node_put` para cada nó obtido. O original não libera explicitamente essas referências. A configuração usada na compilação deixa essa operação sem efeito quando a contagem dinâmica está desativada. A [análise Ghidra](../validation/zte-tpd-panel-select-ghidra.json) cobriu 412 bytes.
+
+A bateria soma **467.946 verificações em 81 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 252 diagnósticos rigorosos em 32 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+[Typed selection](../validation/zte-tpd-panel-select.json) passed 159 simulated device-tree and DRM comparisons. The candidate checks a missing device and calls `of_node_put` for each acquired node. Stock has no explicit release. In the build configuration this operation is a no-op when dynamic reference counting is disabled. [Ghidra analysis](../validation/zte-tpd-panel-select-ghidra.json) covered 412 bytes.
+
+The full suite contains **467,946 checks across 81 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 252 strict diagnostics remain in 32 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Registro do painel / Panel registration
 
 O [registro tipado](../validation/zte-tpd-panel-register.json) passou em 27 comparações simuladas. Sete casos adicionais verificam a proteção contra ponteiros de erro e proprietário ausente. O original armazena ponteiros de erro não nulos. A candidata os rejeita para evitar uma possível desinscrição inválida. A [análise Ghidra](../validation/zte-tpd-panel-register-ghidra.json) cobriu 136 bytes.

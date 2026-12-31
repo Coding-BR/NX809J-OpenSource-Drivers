@@ -24,6 +24,7 @@ SUITES['suspend'] = 3072
 SUITES['wait-report'] = 20088
 SUITES['flash-access'] = 2736
 SUITES['panel-register'] = 27
+SUITES['panel-select'] = 159
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
@@ -144,6 +145,8 @@ def main():
             checks['flash_access_input_guard'] = result.get('invalid_input_safety_cases') == 4
         if suite == 'panel-register':
             checks['panel_register_input_guard'] = result.get('invalid_input_safety_cases') == 7
+        if suite == 'panel-select':
+            checks['panel_select_null_device_guard'] = result.get('null_device_safety_cases') == 1
         tests[suite] = result['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
