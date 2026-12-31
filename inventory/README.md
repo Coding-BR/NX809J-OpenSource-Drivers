@@ -4,6 +4,13 @@
 
 [Português](pt.md) · [English](en.md) · [CSV](vendor_dlkm.csv)
 
+[Progresso offline dos 416 módulos / Offline progress for 416 modules](offline-progress.csv)
+separa a evidência de compilação do estado histórico no aparelho. As sondagens
+parciais selecionadas estão em [source-probe-index.json](../validation/source-probe-index.json).
+Uma sondagem parcial não comprova equivalência integral ou funcionamento físico.
+The offline index separates build evidence from historical device state.
+Selected partial probes are listed in the source-probe index.
+
 ## Português
 
 A coleta do slot A contém **305 módulos**. Há 13 candidatos com o mesmo nome no projeto, incluindo o parcial `zte_tpd`. Para os **292 restantes**, a disponibilidade de fontes externos ainda está em investigação. A lista exclui system_dlkm e imagens de boot. O candidato zte_ramdisk_reboot e a variante nx809j_imem_probe não fazem parte dos 305.

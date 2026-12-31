@@ -54,6 +54,31 @@ def classify(report):
     return "partial_report"
 
 
+def load_source_probes(root, inventory):
+    """Load explicitly selected partial probes with a verified stock hash."""
+    manifest = root / "validation/source-probe-index.json"
+    if not manifest.exists():
+        return []
+    entries = json.loads(manifest.read_text())
+    if (not isinstance(entries, list) or not all(isinstance(x, str) for x in entries)
+            or len(entries) != len(set(entries))):
+        raise ValueError("Invalid source probe index")
+    probes = []
+    for relative in entries:
+        path = Path(relative)
+        if (path.is_absolute() or ".." in path.parts or not path.parts
+                or path.parts[0] != "validation" or path.name != "report.json"):
+            raise ValueError("Invalid source probe path")
+        report = json.loads((root / path).read_text())
+        stock = report.get("stock_sha256")
+        candidate = report.get("candidate_object_sha256")
+        if (report.get("state") != "source_probe_only" or stock not in inventory
+                or not isinstance(candidate, str) or not re.fullmatch(r"[0-9a-f]{64}", candidate)):
+            raise ValueError("Invalid source probe report: " + relative)
+        probes.append((stock, "partial_report", path.as_posix()))
+    return probes
+
+
 def main():
     inventory = {}
     for name in ("vendor_dlkm.csv", "vendor_boot_only.csv"):
@@ -100,6 +125,9 @@ def main():
     for sha, entries in fallback.items():
         if entries:
             reports[sha].append(("partial_report", min(entries)[1]))
+    for sha, state, relative in load_source_probes(ROOT, inventory):
+        if not any(path == relative for _, path in reports[sha]):
+            reports[sha].append((state, relative))
     output = []
     for sha, (name, origin) in sorted(inventory.items(), key=lambda item: item[1][0]):
         evidence = sorted(reports[sha], key=lambda item: (
