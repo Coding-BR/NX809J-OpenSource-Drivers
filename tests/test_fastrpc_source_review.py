@@ -29,6 +29,15 @@ class FastRpcReviewTests(unittest.TestCase):
             with self.subTest(header=name):
                 self.assertEqual(sha(ROOT / name), digest)
 
+    def test_signal_emulation_evidence(self):
+        report = load(ROOT / "validation/frpc-adsprpc-20261231-candidate.json")
+        signal = load(ROOT / "validation/fastrpc-adsprpc-source-20261231/signal-arm64.json")
+        self.assertEqual(signal["candidate_sha256"], report["candidate_sha256"])
+        self.assertEqual(signal["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(signal["cases"], 8750)
+        self.assertEqual(signal["differences"], 0)
+        self.assertEqual(signal["layout"]["nx_layout_signal_size"], 40)
+
     def test_evidence_remains_partial(self):
         report = load(ROOT / "validation/frpc-adsprpc-20261231-candidate.json")
         build = load(EVIDENCE / "build-report.json")

@@ -10,6 +10,8 @@ Dos 225 corpos de função, 202 coincidem em bytes brutos e 223 após normalizar
 
 A revisão recuperou as notificações de processos dinâmicos, a consulta de PIDs e o tratamento de sinal já recebido. O Kbuild habilita mem_buf e GLINK para o diagnóstico e prioriza o cabeçalho GLINK do fabricante. A diferença entre as duas funções e a ordem das operações precisam de revisão adicional. Nenhum módulo foi assinado, instalado ou testado no aparelho nesta rodada. Não carregar a candidata.
 
+A espera de sinais coincidiu em 8.750 cenários ARM64 simulados, incluindo cancelamento, ausência de grupo, valores de tempo limite e estados após despertar. Os offsets da candidata foram conferidos em um objeto ARM64 compilado. Bloqueios, espera e conversão de tempo foram simulados. Concorrência real, tracepoints ativos e DSP seguem sem teste. O [relatório](../validation/fastrpc-adsprpc-source-20261231/signal-arm64.json) registra o escopo.
+
 ## English
 
 The [candidate](../variants/nx809j-fastrpc-port/) combines pinned public OnePlus and OPPO SM8850 revisions. The [manifest](../variants/nx809j-fastrpc-port/sources.json) records URLs, hashes and adaptations. The [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) uses normalized line endings. Unmodified files retain their upstream bytes.
@@ -19,6 +21,8 @@ Two ARM64 builds produced identical SHA-256 hashes. All 184 import CRCs and thre
 Of 225 function bodies, 202 match raw bytes and 223 match after direct-branch normalization. `fastrpc_device_ioctl` and `fastrpc_dspsignal_wait` still differ. The stricter reference audit also leaves `init_module` unresolved. Runtime code, alternative relocations and jump relocations differ. Selected data and tables match as recorded in the report. Full equivalence remains unverified.
 
 The review restored dynamic-process notifications, PID queries and handling of an already-signaled completion. Kbuild enables mem_buf and GLINK for diagnosis and prioritizes the vendor GLINK header. The remaining function differences and operation ordering require review. No signing, installation or device testing occurred in this round. Do not load the candidate.
+
+Signal-wait behavior matched in 8,750 emulated ARM64 scenarios covering cancellation, missing groups, timeouts and post-wakeup states. Candidate offsets were checked against a compiled ARM64 layout object. Locks, waits and time conversion were mocked. Real concurrency, active tracepoints and DSP hardware remain untested. The [report](../validation/fastrpc-adsprpc-source-20261231/signal-arm64.json) records the scope.
 
 ## Evidências e reprodução / Evidence and reproduction
 
@@ -50,6 +54,19 @@ python3 tools/build_fastrpc_source_review.py \
   --stock "$STOCK_DIR/frpc-adsprpc.ko" --stock-symvers "$STOCK_DIAGNOSTIC_SYMVERS" \
   --source-symvers "$NEW_DIR/providers/source-providers.symvers" \
   --output "$NEW_DIR/fastrpc"
+~~~
+
+Para repetir a simulação, instale as dependências listadas em [requirements](../tools/requirements-fastrpc-emulation.txt) no ambiente Python de trabalho. To repeat the simulation, use the listed Python dependencies.
+
+~~~sh
+python3 tools/build_fastrpc_layout.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --output "$NEW_DIR/layout"
+
+python3 tools/test_fastrpc_signal_arm64.py \
+  --stock "$STOCK_DIR/frpc-adsprpc.ko" \
+  --candidate "$NEW_DIR/fastrpc/build-a/frpc-adsprpc.ko" \
+  --layout "$NEW_DIR/layout/fastrpc_layout.o"
 ~~~
 
 O diretório de saída do kernel deve ser isolado e gravável. A tabela de diagnóstico serve apenas às dependências transitivas dos provedores. O [relatório de origem dos CRCs](../validation/fastrpc-adsprpc-source-20261231/source-abi.json) registra os símbolos não resolvidos. / Use a writable isolated kernel output directory. Stock diagnostic CRCs are used for the providers’ transitive imports.

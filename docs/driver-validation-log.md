@@ -2,6 +2,7 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). A liberação TouchComm passou em 5.377 cenários simulados após corrigir a ordem dos buffers. Restam 297 diagnósticos em 42 arquivos. Sem instalação. / TouchComm teardown passed 5,377 simulated scenarios after correcting buffer order. 297 diagnostics remain in 42 files. No installation.
 
+**31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). A espera de sinais coincidiu em 8.750 cenários ARM64 simulados. Concorrência e DSP seguem sem teste. Sem instalação. / Signal waits matched in 8,750 emulated ARM64 cases. Concurrency and DSP remain untested. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Inicialização Synaptics tipada e 52 cenários específicos passaram. A bateria totaliza 421.055 verificações. Restam 304 diagnósticos em 43 arquivos. Sem instalação. / Typed Synaptics initialization passed 52 scoped scenarios. The full suite has 421,055 checks. 304 diagnostics remain in 43 files. No installation.
 
