@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "0bdad429944259aaa806652f2af022881607cbad84b7f7596343749d962aad03",
+  "candidate_sha256": "02c7d0a0cf27be1e10b27cd825147f01f57d78634940ffb2d609381657b61ff8",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "dc741185a4e8f7713d485fe0eb033050f7ece94d",
+  "candidate_build_id": "1947fa595d45f285110a0c13a8ba3379043a0ce7",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -36,7 +36,9 @@
     "dev-probe": true,
     "power": true,
     "raw-read": true,
-    "raw-write": true
+    "raw-write": true,
+    "buffer-copy": true,
+    "buffer-copy-second": true
   },
   "offline_cases": {
     "resets": 8,
@@ -61,7 +63,9 @@
     "dev-probe": 11,
     "power": 138,
     "raw-read": 9216,
-    "raw-write": 13824
+    "raw-write": 13824,
+    "buffer-copy": 28416,
+    "buffer-copy-second": 28416
   },
   "device_tested": false,
   "approved_for_installation": false,

@@ -16,6 +16,8 @@ SUITES['dev-probe'] = 11
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
+SUITES['buffer-copy'] = 28416
+SUITES['buffer-copy-second'] = 28416
 
 
 def functions(path):

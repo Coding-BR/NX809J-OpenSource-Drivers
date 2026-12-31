@@ -1,10 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Atualização atual do buffer / Current buffer update
+
+As duas cópias com retorno de syna_tcm_buf_copy agora usam a estrutura tipada e preservam a ordem das travas, a alocação, os retornos e as mensagens de erro. As comparações ARM64 passaram em [28.416](../validation/zte-tpd-buffer-copy.json) e [28.416](../validation/zte-tpd-buffer-copy-second.json) casos. O [relatório completo](../validation/zte-tpd-trial.json) reúne 106.199 verificações offline. As demais cópias da rotina ainda precisam de revisão. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 445 diagnósticos em 71 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) produziram bytes idênticos. O driver continua parcial e não foi instalado.
+
+The two return-valued copies of syna_tcm_buf_copy now use the typed structure and preserve lock order, allocation, return values and error messages. ARM64 comparisons passed 28,416 cases each. The full report contains 106,199 offline checks. Other copies still need review. The strict build reports 445 diagnostics in 71 files. Both builds produced identical bytes. The driver remains partial and was not installed.
+
 ## Leitura e escrita brutas do dispositivo
 
 As rotinas `syna_cdev_ioctl_raw_read` e `syna_cdev_ioctl_raw_write` agora usam o tipo dos callbacks de transporte e o mutex no deslocamento `0x348`. O buffer compartilhado continua usando o armazenamento existente dos outros ioctls. A alocação preserva as flags do original, incluindo a inicialização com zeros.
 
-A [comparação de leitura](../validation/zte-tpd-raw-read.json) passou em 9.216/9.216 casos. A [escrita](../validation/zte-tpd-raw-write.json) passou em 13.824/13.824, incluindo cópias parciais e retornos positivos e negativos do transporte. Ela compara retorno, ordem das travas, alocação, liberação, callback e cópia para o usuário com serviços simulados. As duas [compilações](../validation/zte-tpd-reproducibility.json) produziram o mesmo ELF após a correção. O [relatório completo](../validation/zte-tpd-trial.json) reúne 49.367 verificações. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda apresenta 452 diagnósticos em 72 arquivos, antes 459 em 73. O touchscreen segue parcial e não foi instalado.
+A [comparação de leitura](../validation/zte-tpd-raw-read.json) passou em 9.216/9.216 casos. A [escrita](../validation/zte-tpd-raw-write.json) passou em 13.824/13.824, incluindo cópias parciais e retornos positivos e negativos do transporte. Ela compara retorno, ordem das travas, alocação, liberação, callback e cópia para o usuário com serviços simulados. As duas [compilações](../validation/zte-tpd-reproducibility.json) produziram o mesmo ELF após a correção. O ensaio anterior reunia 49.367 verificações. A compilação rigorosa anterior apresentava 452 diagnósticos em 72 arquivos, antes 459 em 73. O touchscreen segue parcial e não foi instalado.
 
 A fonte [Synaptics do Google](../references/nx809j-zte-tpd/reviewed/raw-read-source.json) foi consultada para o ciclo de vida do buffer. A variante tem diferenças e nenhum código foi copiado dela. A referência de comportamento é o ELF original do NX809J. O [arquivo consultado](../references/nx809j-zte-tpd/reviewed/google-syna-tcm2-cdev.c) mantém a licença e os avisos de origem.
 
@@ -12,7 +18,7 @@ A fonte [Synaptics do Google](../references/nx809j-zte-tpd/reviewed/raw-read-sou
 
 The raw-read and raw-write ioctls now use typed transport callbacks and the mutex at offset `0x348`. It retains the shared storage used by the other ioctls and the original allocation flags, including zero initialization.
 
-The [read comparison](../validation/zte-tpd-raw-read.json) passed 9,216/9,216 cases. The [write comparison](../validation/zte-tpd-raw-write.json) passed 13,824/13,824, including partial copies and positive and negative transport results. Both use mocked services. It covers return values, locking, allocation, freeing, callbacks and user copies. The [two builds](../validation/zte-tpd-reproducibility.json) produced identical ELF files after the correction. The [full report](../validation/zte-tpd-trial.json) contains 49,367 checks. The [strict build](../validation/zte-tpd-strict.json) still reports 452 diagnostics in 72 files, down from 459 in 73. The touchscreen remains partial and was not installed.
+The [read comparison](../validation/zte-tpd-raw-read.json) passed 9,216/9,216 cases. The [write comparison](../validation/zte-tpd-raw-write.json) passed 13,824/13,824, including partial copies and positive and negative transport results. Both use mocked services. It covers return values, locking, allocation, freeing, callbacks and user copies. The [two builds](../validation/zte-tpd-reproducibility.json) produced identical ELF files after the correction. The previous trial contained 49,367 checks. The previous strict build reported 452 diagnostics in 72 files, down from 459 in 73. The touchscreen remains partial and was not installed.
 
 The [Google Synaptics source](../references/nx809j-zte-tpd/reviewed/raw-read-source.json) was reviewed for buffer lifecycle. It is a different variant and no code was copied from it. The NX809J stock ELF is the behavioral reference.
 

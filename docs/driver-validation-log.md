@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Duas cópias da rotina de buffer tipadas passaram em 56.832 comparações ARM64 com mensagens de erro e serviços simulados. Duas compilações idênticas. Restam 445 diagnósticos em 71 arquivos. Sem instalação. / Two typed buffer copies passed 56,832 ARM64 comparisons with simulated services and error messages. Two builds matched. 445 diagnostics remain in 71 files. No installation.
+
 **31/12/2026 ·** [SMCInvoke](smcinvoke-device-preflight.md). O ensaio iniciou o Android, mas o Build ID ativo permaneceu original. O par SPS foi restaurado e conferido. Há uma cópia original no ramdisk vendor_boot. O novo preparo de três imagens passou apenas offline. / The trial booted with the stock Build ID. SPS was restored. A stock copy is present in vendor_boot. New three-image preparation passed offline.
 
 **31/12/2026 ·** [mem_object](mem-object-source-review.md). Dois novos builds idênticos, 14 KCFI compartilhados e comparação normalizada aprovados. O original está em vendor_boot e o Build ID em execução coincide. Cópia Coding-BR assinada e CMS verificado. Sem instalação. / Two builds, normalized checks and CMS passed. Stock is in vendor_boot. No installation.

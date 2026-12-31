@@ -1,179 +1,99 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 #ifndef SYNA_TCM_BUF_COPY_STORAGE
 #define SYNA_TCM_BUF_COPY_STORAGE
 #endif
 
+/* The included copies use the same buffer layout and lock order. */
 SYNA_TCM_BUF_COPY_STORAGE int syna_tcm_buf_copy_2(struct tcm_buffer *dst,
-						  struct tcm_buffer *src)
+					       struct tcm_buffer *src)
 {
-  __int64 a1 = (__int64)dst;
-  __int64 a2 = (__int64)src;
-  __int64 v4; // x2
-  unsigned int v5; // w21
-  unsigned int v6; // w3
-  size_t v7; // x22
-  void *v8; // x0
-  void *v9; // x23
-  __int64 v10; // x0
-  __int64 v11; // x2
-  __int64 v12; // x0
-  __int64 v13; // x2
-  __int64 v14; // x2
-  __int64 v15; // x2
-  char v16; // w8
-  __int64 v17; // x2
-  unsigned int v18; // w20
-  char v19; // w8
-  __int64 v21; // x2
-  char v22; // w8
-  void *v23; // x0
-  __int64 v24; // x2
-  char v25; // w8
+	struct device *device;
+	u32 size;
+	int result = 0;
 
-  if ( *(_BYTE *)(a1 + 64) )
-    printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a1 + 64));
-  mutex_lock(a1 + 16);
-  ++*(_BYTE *)(a1 + 64);
-  if ( *(_BYTE *)(a2 + 64) )
-    printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a2 + 64));
-  mutex_lock(a2 + 16);
-  v5 = *(_DWORD *)(a2 + 12);
-  ++*(_BYTE *)(a2 + 64);
-  v6 = *(_DWORD *)(a1 + 8);
-  if ( v6 < v5 )
-  {
-    if ( !a1 )
-    {
-      printk(unk_3BA82, "syna_tcm_buf_alloc", v4);
-      goto LABEL_38;
-    }
-    v7 = v5 + 1;
-    v8 = *(void **)a1;
-    if ( v6 >= (unsigned int)v7 )
-    {
-      v7 = *(unsigned int *)(a1 + 8);
-      goto LABEL_16;
-    }
-    if ( v8 )
-    {
-      v9 = *(void **)a1;
-      v10 = syna_request_managed_device();
-      if ( !v10 )
-      {
-        printk(unk_3BE43, "syna_pal_mem_free", v11);
-        v12 = syna_request_managed_device();
-        if ( v12 )
-          goto LABEL_12;
-        goto LABEL_35;
-      }
-      devm_kfree(v10, v9);
-    }
-    v12 = syna_request_managed_device();
-    if ( v12 )
-    {
-LABEL_12:
-      if ( v5 < 0x7FFFFFFF )
-      {
-        v8 = (void *)devm_kmalloc(v12, v5 + 1, 3520);
-        *(_QWORD *)a1 = v8;
-        if ( v8 )
-        {
-          *(_DWORD *)(a1 + 8) = v7;
-LABEL_16:
-          memset(v8, 0, v7);
-          *(_DWORD *)(a1 + 12) = 0;
-          v6 = *(_DWORD *)(a1 + 8);
-          v5 = *(_DWORD *)(a2 + 12);
-          goto LABEL_17;
-        }
-        goto LABEL_37;
-      }
-      v23 = unk_38286;
-LABEL_36:
-      printk(v23, "syna_pal_mem_alloc", v13);
-      *(_QWORD *)a1 = 0;
-LABEL_37:
-      printk(unk_3703C, "syna_tcm_buf_alloc", (unsigned int)v7);
-      *(_QWORD *)(a1 + 8) = 0;
-LABEL_38:
-      printk(unk_378CD, "syna_tcm_buf_copy", (unsigned int)(*(_DWORD *)(a2 + 12) + 1));
-      v24 = *(unsigned __int8 *)(a2 + 64);
-      if ( (_DWORD)v24 == 1 )
-      {
-        v25 = 0;
-      }
-      else
-      {
-        printk(unk_38244, "syna_tcm_buf_unlock", v24);
-        v25 = *(_BYTE *)(a2 + 64) - 1;
-      }
-      *(_BYTE *)(a2 + 64) = v25;
-      mutex_unlock(a2 + 16);
-      v17 = *(unsigned __int8 *)(a1 + 64);
-      v18 = -243;
-      if ( (_DWORD)v17 != 1 )
-        goto LABEL_41;
-      goto LABEL_30;
-    }
-LABEL_35:
-    v23 = unk_3BE43;
-    goto LABEL_36;
-  }
-LABEL_17:
-  if ( !*(_QWORD *)a1 || !*(_QWORD *)a2 )
-    goto LABEL_27;
-  v14 = *(unsigned int *)(a2 + 8);
-  if ( v5 > v6 || v5 > (unsigned int)v14 )
-  {
-    printk(unk_3944E, "syna_pal_mem_cpy", v14);
-    v5 = *(_DWORD *)(a2 + 12);
-LABEL_27:
-    printk(unk_34F34, "syna_tcm_buf_copy", v5);
-    v21 = *(unsigned __int8 *)(a2 + 64);
-    if ( (_DWORD)v21 == 1 )
-    {
-      v22 = 0;
-    }
-    else
-    {
-      printk(unk_38244, "syna_tcm_buf_unlock", v21);
-      v22 = *(_BYTE *)(a2 + 64) - 1;
-    }
-    *(_BYTE *)(a2 + 64) = v22;
-    mutex_unlock(a2 + 16);
-    v17 = *(unsigned __int8 *)(a1 + 64);
-    v18 = -22;
-    if ( (_DWORD)v17 != 1 )
-      goto LABEL_41;
-LABEL_30:
-    v19 = 0;
-    goto LABEL_25;
-  }
-  memcpy(*(void **)a1, *(const void **)a2, v5);
-  *(_DWORD *)(a1 + 12) = *(_DWORD *)(a2 + 12);
-  v15 = *(unsigned __int8 *)(a2 + 64);
-  if ( (_DWORD)v15 == 1 )
-  {
-    v16 = 0;
-  }
-  else
-  {
-    printk(unk_38244, "syna_tcm_buf_unlock", v15);
-    v16 = *(_BYTE *)(a2 + 64) - 1;
-  }
-  *(_BYTE *)(a2 + 64) = v16;
-  mutex_unlock(a2 + 16);
-  v17 = *(unsigned __int8 *)(a1 + 64);
-  v18 = 0;
-  if ( (_DWORD)v17 != 1 )
-  {
-LABEL_41:
-    printk(unk_38244, "syna_tcm_buf_unlock", v17);
-    v19 = *(_BYTE *)(a1 + 64) - 1;
-    goto LABEL_25;
-  }
-  v19 = 0;
-LABEL_25:
-  *(_BYTE *)(a1 + 64) = v19;
-  mutex_unlock(a1 + 16);
-  return v18;
+	if (dst->lock_depth)
+		printk("\0013[error] %s: Buffer access out-of balance, %d\n",
+		       "syna_tcm_buf_lock", dst->lock_depth);
+	mutex_lock((struct mutex *)dst->mutex);
+	dst->lock_depth++;
+	if (src->lock_depth)
+		printk("\0013[error] %s: Buffer access out-of balance, %d\n",
+		       "syna_tcm_buf_lock", src->lock_depth);
+	mutex_lock((struct mutex *)src->mutex);
+	src->lock_depth++;
+
+	if (dst->buf_size < src->data_length) {
+		/* The original performs this addition in 32 bits. */
+		size = src->data_length + 1;
+		if (dst->buf_size >= size) {
+			size = dst->buf_size;
+		} else {
+			if (dst->data) {
+				device = syna_request_managed_device();
+				if (device)
+					devm_kfree(device, dst->data);
+				else
+					printk("\0013[error] %s: Invalid managed device\n",
+					       "syna_pal_mem_free");
+			}
+			device = syna_request_managed_device();
+			dst->data = NULL;
+			if (!device)
+				printk("\0013[error] %s: Invalid managed device\n",
+				       "syna_pal_mem_alloc");
+			else if (src->data_length >= 0x7fffffffU)
+				printk("\0013[error] %s: Invalid parameter\n",
+				       "syna_pal_mem_alloc");
+			else {
+				dst->data = devm_kmalloc(device, size,
+							 GFP_KERNEL | __GFP_ZERO);
+			}
+			if (!dst->data) {
+				printk("\0013[error] %s: Fail to allocate memory (size = %d)\n",
+				       "syna_tcm_buf_alloc", size);
+				dst->buf_size = 0;
+				dst->data_length = 0;
+				printk("\0013[error] %s: Fail to reallocate the given buffer, size: %d\n",
+				       "syna_tcm_buf_copy", size);
+				result = -243;
+				goto unlock;
+			}
+			dst->buf_size = size;
+		}
+		memset(dst->data, 0, size);
+		dst->data_length = 0;
+	}
+
+	if (!dst->data || !src->data) {
+		result = -EINVAL;
+		goto copy_error;
+	}
+	if (src->data_length > dst->buf_size || src->data_length > src->buf_size) {
+		printk("\0013[error] %s: Invalid size. src:%d, dest:%d, size to copy:%d\n",
+		       "syna_pal_mem_cpy", src->buf_size, dst->buf_size,
+		       src->data_length);
+		result = -EINVAL;
+		goto copy_error;
+	}
+	memcpy(dst->data, src->data, src->data_length);
+	dst->data_length = src->data_length;
+	goto unlock;
+
+copy_error:
+	printk("\0013[error] %s: Fail to copy data to caller, size: %d\n",
+	       "syna_tcm_buf_copy", src->data_length);
+unlock:
+	if (src->lock_depth != 1)
+		printk("\0013[error] %s: Buffer access out-of balance, %d\n",
+		       "syna_tcm_buf_unlock", src->lock_depth);
+	src->lock_depth = src->lock_depth == 1 ? 0 : src->lock_depth - 1;
+	mutex_unlock((struct mutex *)src->mutex);
+	if (dst->lock_depth != 1)
+		printk("\0013[error] %s: Buffer access out-of balance, %d\n",
+		       "syna_tcm_buf_unlock", dst->lock_depth);
+	dst->lock_depth = dst->lock_depth == 1 ? 0 : dst->lock_depth - 1;
+	mutex_unlock((struct mutex *)dst->mutex);
+	return result;
 }
