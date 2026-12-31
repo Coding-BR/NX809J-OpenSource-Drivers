@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Espera por relatórios / Report waits
+
+A [espera tipada](../validation/zte-tpd-wait-report.json) passou em 20.088 comparações simuladas de eventos, tempo e interrupções. A candidata verifica o transporte ausente em um caso adicional. A [análise Ghidra](../validation/zte-tpd-wait-report-ghidra.json) cobriu 604 bytes.
+
+Intervalos zero sem correspondência imediata foram excluídos porque o original pode repetir indefinidamente. A candidata preserva esse risco e exige revisão antes de instalação. A bateria soma **465.024 verificações em 78 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 261 diagnósticos rigorosos em 35 arquivos. Sem instalação.
+
+[Typed report waits](../validation/zte-tpd-wait-report.json) passed 20,088 simulated event, timing and IRQ comparisons. The candidate checks a missing transport in one additional case. [Ghidra analysis](../validation/zte-tpd-wait-report-ghidra.json) covered 604 bytes.
+
+Zero intervals without an immediate match were excluded because stock may spin indefinitely. The candidate retains this risk and requires review before installation. The full suite contains **465,024 checks across 78 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 261 strict diagnostics remain in 35 files. No installation.
+
+
 ## Suspensão / Suspend
 
 A [suspensão tipada](../validation/zte-tpd-suspend.json) passou em 3.072 comparações simuladas. Foram conferidos os caminhos de gesto, repouso, interrupção e falha. A candidata valida três objetos ausentes antes de acessá-los. Esses três casos foram testados somente nela. A [análise Ghidra](../validation/zte-tpd-suspend-ghidra.json) cobriu 392 bytes.
