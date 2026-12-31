@@ -2,6 +2,7 @@
   "branch_normalized_matches": 223,
   "cached_info_emulation_cases": 54,
   "candidate_sha256": "542d4ac2f122c9020c89326e47303b7ea8da83f5d7942054da59a040a50e5614",
+  "chain_source_exports": 20,
   "device_test": false,
   "evidence": "validation/fastrpc-adsprpc-source-20261231",
   "export_count": 3,
@@ -22,7 +23,7 @@
     "source_built_module_export": 4
   },
   "provider_limitations": [
-    "mem_buf_dev now builds with all 104 import versions matching stock. Seven of its imports come from source builds and 97 from the stock diagnostic table. gh_rm_drv and gh_rm_heap_manager retain unresolved diagnostic imports. qcom_glink retains its bounds correction."
+    "The selected Gunyah and memory dependencies now use source-generated CRCs. gh_rm_drv and gh_rm_heap_manager match all stock import versions. Other provider imports still use the stock diagnostic table. qcom-scm remains partial with 11 missing import versions."
   ],
   "repeat_build_bytes_equal": true,
   "scope": "All direct CRCs are source-generated. Two functions and other runtime sections still differ. Provider chains and hardware remain unverified.",

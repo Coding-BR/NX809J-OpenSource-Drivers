@@ -61,7 +61,17 @@ class FastRpcReviewTests(unittest.TestCase):
         self.assertEqual(source["memory_import_count"], 104)
         self.assertEqual(source["memory_source_imports"], 7)
         self.assertEqual(source["providers"]["mem_buf_dev"]["unresolved_transitive_imports"], [])
-        self.assertTrue(source["providers"]["gh_rm_drv"]["unresolved_transitive_imports"])
+        self.assertEqual(source["providers"]["gh_rm_drv"]["unresolved_transitive_imports"], [])
+        self.assertEqual(source["providers"]["gh_rm_heap_manager"]["unresolved_transitive_imports"], [])
+        self.assertEqual(source["providers"]["gh_rm_drv"]["matching_import_versions"], 85)
+        self.assertEqual(source["providers"]["gh_rm_heap_manager"]["matching_import_versions"], 19)
+        self.assertEqual(len(source["providers"]["gh_rm_drv"]["source_imports"]), 13)
+        chain_dir = ROOT / "validation/fastrpc-adsprpc-source-20261231"
+        chain = load(chain_dir / "gunyah-chain.json")
+        self.assertEqual(len(chain["source_exports"]), 20)
+        self.assertEqual(sha(chain_dir / "gunyah-chain.symvers"), chain["source_symvers_sha256"])
+        self.assertEqual(len(chain["modules"]["qcom-scm"]["import_crc_differences"]), 11)
+        self.assertFalse(chain["modules"]["mem-prot"]["import_crc_differences"])
         self.assertEqual(sha(ROOT / "validation/fastrpc-adsprpc-source-20261231/source-providers.symvers"),
                          source["source_symvers_sha256"])
         self.assertEqual(report["stock_sha256"], build["stock_sha256"])

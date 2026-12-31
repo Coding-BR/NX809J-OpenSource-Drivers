@@ -40,7 +40,7 @@ def versions(path, mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for option in ("kernel", "kernel-out", "stock-dir", "stock-symvers", "kernel-crcs", "xarray-crcs", "output"):
+    for option in ("kernel", "kernel-out", "stock-dir", "stock-symvers", "kernel-crcs", "xarray-crcs", "chain-symvers", "chain-report", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
     args = parser.parse_args()
     kernel, build, stock_dir, baseline, kernel_crcs, out = (
@@ -68,7 +68,17 @@ def main():
         raise SystemExit("Unexpected XArray source table")
     if any(mem_imports.get(n) != row[0] for n, row in xarray.items()):
         raise SystemExit("XArray CRC differs from memory provider")
-    mem_extra = dict(xarray)
+    chain = rows(args.chain_symvers.resolve())
+    chain_report = json.loads(args.chain_report.read_text())
+    if sha(args.chain_symvers.resolve()) != chain_report["source_symvers_sha256"] or set(chain) != set(chain_report["source_exports"]):
+        raise SystemExit("Unexpected Gunyah source table")
+    if len(chain) != 20:
+        raise SystemExit("Unexpected Gunyah source export count")
+    source_extra = dict(xarray)
+    for name, row in chain.items():
+        if name in source_extra:
+            raise SystemExit("Duplicate source CRC: " + name)
+        source_extra[name] = row
     providers = {}
     for name in ("gh_rm_drv", "gh_rm_heap_manager", "mem_buf_dev", "qcom_glink"):
         stock = stock_dir / (name + ".ko")
@@ -122,13 +132,15 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "tools/prepare_module_symvers.py"),
                         "--input", str(baseline), "--output", str(extra), "--exclude", str(stock)],
                        check=True)
-        if name == "mem_buf_dev":
-            diagnostic = rows(extra)
-            for symbol, row in mem_extra.items():
-                if symbol in diagnostic and diagnostic[symbol][0] != row[0]:
-                    raise SystemExit("Conflicting diagnostic CRC: " + symbol)
-                diagnostic[symbol] = row
-            extra.write_text("".join("\t".join(diagnostic[n]) + "\n" for n in sorted(diagnostic)))
+        diagnostic = rows(extra)
+        own = versions(stock, "--show-exports")
+        for symbol, row in source_extra.items():
+            if symbol in own:
+                continue
+            if symbol in diagnostic and diagnostic[symbol][0] != row[0]:
+                raise SystemExit("Conflicting diagnostic CRC: " + symbol)
+            diagnostic[symbol] = row
+        extra.write_text("".join("\t".join(diagnostic[n]) + "\n" for n in sorted(diagnostic)))
         command = ["make", "-j8", "-C", str(kernel), "O=" + str(build), "ARCH=arm64", "LLVM=1",
                    "KBUILD_GENDWARFKSYMS_STABLE=1", "M=" + str(dest), "NX809J_ROOT=" + str(ROOT),
                    "KBUILD_EXTRA_SYMBOLS=" + str(extra), "KBUILD_MODPOST_WARN=1", "modules"]
@@ -142,16 +154,26 @@ def main():
         log_text = log.read_text()
         warnings = sorted(set(re.findall(r'WARNING: modpost: "([^"]+)"[^\n]* undefined!', log_text)))
         if name in ("gh_rm_drv", "gh_rm_heap_manager"):
-            needed = ({"gh_rm_mem_donate"} if name == "gh_rm_drv" else
+            needed = ({"gh_rm_mem_donate", "gh_rm_heap_query", "gh_rm_add_heap_memory",
+                       "gh_rm_remove_heap_memory"} if name == "gh_rm_drv" else
                       {"gh_rm_heap_memlend_prealloc", "gh_rm_heap_shrink"})
             for symbol in needed:
-                if (exports.get(symbol) != mem_imports.get(symbol) or
+                consumer = (versions(stock_dir / "gh_rm_heap_manager.ko", "--show-modversions")
+                            if symbol in {"gh_rm_heap_query", "gh_rm_add_heap_memory", "gh_rm_remove_heap_memory"}
+                            else mem_imports)
+                if (exports.get(symbol) != consumer.get(symbol) or
                         exports.get(symbol) != stock_exports.get(symbol) or symbol not in module_rows):
                     raise SystemExit("Gunyah provider CRC differs: " + symbol)
                 row = module_rows[symbol][:]
                 row[2] = name
-                mem_extra[symbol] = row
-            providers[name] = {"sha256": sha(ko), "memory_symbols": sorted(needed),
+                source_extra[symbol] = row
+            imports = versions(ko, "--show-modversions")
+            original_imports = versions(stock, "--show-modversions")
+            if imports != original_imports or warnings:
+                raise SystemExit("Gunyah import versions or dependencies differ: " + name)
+            providers[name] = {"sha256": sha(ko), "consumer_symbols": sorted(needed), "matching_import_versions": len(imports),
+                               "source_imports": sorted(set(imports) & set(source_extra)),
+                               "diagnostic_import_count": len(set(imports) - set(source_extra)),
                                "unresolved_transitive_imports": warnings}
             continue
         if name == "mem_buf_dev":
@@ -179,8 +201,9 @@ def main():
               "module_source_crcs": sum(len(p.get("direct_symbols", {})) for p in providers.values()),
               "xarray_crcs_sha256": sha(args.xarray_crcs.resolve()),
               "providers": providers, "memory_import_count": len(mem_imports),
-              "memory_source_imports": len(mem_extra),
-              "scope": "Provider transitive imports use stock diagnostic CRCs except the seven memory imports generated from source.",
+              "memory_source_imports": len(set(mem_imports) & set(source_extra)),
+              "chain_source_symvers_sha256": sha(args.chain_symvers.resolve()),
+              "scope": "Selected Gunyah and memory imports use source CRCs. Other provider imports use the stock diagnostic table.",
               "device_test": False}
     (out / "source-abi.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print("Verified source-generated direct CRCs:", len(combined))
