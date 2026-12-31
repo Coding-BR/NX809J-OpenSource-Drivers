@@ -1,0 +1,48 @@
+{
+  "match": true,
+  "stock_sha256": "af426b66792267ed7a53c4ab1a64be0cc8acde841ec34b80bb4225b9003160df",
+  "candidate_sha256": "1ea28b61bc759a7eb1cab8b8cfd99f75f7f563022259a3b17d48e165cfcdc79e",
+  "anonymous_rodata_map": null,
+  "content_sections": {
+    ".text": true,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": true,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": true,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "relocation_sections": {
+    ".rela.text": true,
+    ".rela.init.text": true,
+    ".rela.exit.text": true,
+    ".rela.data": true,
+    ".rela__jump_table": true,
+    ".rela.init.data": true,
+    ".rela.exit.data": true,
+    ".rela.codetag.alloc_tags": true,
+    ".rela.rodata": true,
+    ".rela.altinstructions": true,
+    ".rela.gnu.linkonce.this_module": true
+  },
+  "scope": "Named function bytes, data and runtime relocations. ARM64 jump and alternative records are compared as multisets with their fields and targets preserved.",
+  "original_comparator_match": false,
+  "record_comparisons": {
+    "jump_table": {
+      "match": true,
+      "count": 26
+    },
+    "alternatives": {
+      "match": true,
+      "count": 25
+    }
+  }
+}

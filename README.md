@@ -2029,3 +2029,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **QRTR · CRCs resolvidos offline.** [A revisão de energia](docs/qrtr-power-review.md) coincide em 145/145 CRCs de importação, 8/8 de exportação e 8/8 KCFI. A limpeza difere por segurança do rastreamento. Sem instalação. / [Offline power review](docs/qrtr-power-review.md#english) matches all stock CRCs. No installation.
 
 **GLINK offline / GLINK local.** [Comparação com o original e limites de segurança / Stock comparison and safety bounds](docs/qcom-glink-stock-review.md) · 50/50 funções, 81/81 CRCs de importação e 16/16 de exportação na variante de diagnóstico. A variante corrigida permanece separada. Nada foi instalado. / The corrected variant remains separate. Nothing was installed.
+
+**MHI host offline / MHI host local.** [Comparação com o original / Stock comparison](docs/mhi-host-source-review.md) · 215/215 funções, 134/134 CRCs de importação e 63/63 de exportação. Sem instalação ou teste físico. / No installation or hardware test.
