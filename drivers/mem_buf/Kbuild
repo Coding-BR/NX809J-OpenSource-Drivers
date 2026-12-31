@@ -1,0 +1,8 @@
+obj-m += mem_buf.o
+mem_buf-y  := source/drivers/soc/qcom/mem_buf/mem-buf.o source/drivers/soc/qcom/mem_buf/mem-buf-gh.o
+ccflags-y += -I$(src)/source -I$(src)/source/include -I$(src)/source/drivers/soc/qcom/mem_buf -I$(srctree) -DCONFIG_QCOM_MEM_BUF=1 -DCONFIG_QCOM_MEM_BUF_GH=1 -DCONFIG_QCOM_SECURE_BUFFER=1 -DCONFIG_QCOM_SCM_MODULE=1 -DCONFIG_GH_RM_DRV=1 -DCONFIG_GH_MEM_NOTIFIER=1 -DCONFIG_GH_RM_HEAP_MANAGER=1 -include $(src)/source/include/linux/firmware/qcom/qcom_scm.h -Wno-error=macro-redefined -Wno-error=visibility -Wno-error=shift-count-overflow
+ccflags-y += -DCONFIG_GH_MSGQ=1 -DCONFIG_QCOM_MEM_BUF_DEV=1
+ccflags-y += -DCONFIG_QCOM_MEM_BUF_MSGQ=1
+ccflags-y += -DCONFIG_GH_SECURE_VM_LOADER=1
+ccflags-y += -DCONFIG_QCOM_MEM_BUF_DEV_GH=1 -DCONFIG_QTVM_WITH_AVF=1 -DCONFIG_GUNYAH_QCOM_TRUSTED_VM=1
+ccflags-y += -fmacro-prefix-map=$(src)/source=../soc-repo

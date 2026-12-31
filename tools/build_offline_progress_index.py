@@ -18,6 +18,8 @@ RANK = {
 
 
 def classify(report):
+    if report.get("state") == "partial_offline" and report.get("export_versions_match") is False:
+        return "partial_report"
     # A source-linked consumer still depends on the unsafe stock-trace QRTR
     # diagnostic. Keep it outside the unrestricted source-CRC category.
     if (report.get("state") == "offline_source_linked_diagnostic"

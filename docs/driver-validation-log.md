@@ -1,5 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [mem_buf](mem-buf-offline-review.md). 39/39 funções e 123/123 CRCs de importação coincidem. Um CRC de exportação de `prepare_altmap` diverge. Revisão parcial, sem instalação. / 39/39 functions and 123/123 import CRCs match. One `prepare_altmap` export CRC differs. Partial review, no installation.
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Lockdown passou em 775 comparações simuladas. Sete de nove chamadores flash tipados. Restam 230 diagnósticos em 29 arquivos. Sem operação física ou instalação. / Lockdown passed 775 simulated comparisons. Seven of nine flash callers typed. No physical operation or installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Atualização MTP passou em 582 comparações simuladas. Seis de nove chamadores flash tipados. Restam 239 diagnósticos em 30 arquivos. Sem escrita física ou instalação. / MTP update passed 582 simulated comparisons. Six of nine flash callers typed. No physical write or installation.
