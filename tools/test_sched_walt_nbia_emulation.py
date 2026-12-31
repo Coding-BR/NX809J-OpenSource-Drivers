@@ -29,6 +29,9 @@ OPS = ("addItem", "dump", "dumpToBuf", "clear", "getCnt", "getSize",
 ENQUEUE_CALL_ARGS = {"migrate_busy_time_addition": 3, "task_fits_max": 2,
                      "walt_cfs_enqueue_task": 2, "fixup_cumulative_runnable_avg": 3,
                      "inc_rq_walt_stats": 2, "sched_update_nr_prod": 2, "update_rq_clock": 1}
+SETCPU_CALL_ARGS = {"walt_update_task_ravg": 5, "update_cluster_load_subtractions": 4,
+                    "raw_spin_rq_lock_nested": 2, "raw_spin_rq_unlock": 1,
+                    "system_32bit_el0_cpumask": 0, "_printk_deferred": 8, "cycle": 2}
 FUNCTIONS = ("isEmpty", "isFull", "getCnt", "getSize", "setSize", "debug",
              "clear", "addItem", "getMostFrequent", "dump", "print", "printAttr",
              "dumpToBuf")
@@ -81,6 +84,9 @@ class Image:
                 if index == "SHN_UNDEF" and symbol.name == "arch_freq_scale":
                     runqueue = table.get_symbol_by_name("walt_rq")[0]
                     return bases[runqueue["st_shndx"]] + runqueue["st_value"] + 0x1000
+                if index == "SHN_UNDEF" and symbol.name == "runqueues":
+                    runqueue = table.get_symbol_by_name("walt_rq")[0]
+                    return bases[runqueue["st_shndx"]] + runqueue["st_value"] + 0x10000
                 if index == "SHN_UNDEF" and symbol.name == "__per_cpu_offset":
                     return RING + 0xf0000
                 if index == "SHN_UNDEF" and symbol.name in ("init_task", "vendor_data_pad"):
@@ -189,6 +195,8 @@ class Image:
         self.enqueue_mode = False
         self.enqueue_fits = 0
         self.enqueue_calls = []
+        self.setcpu_mode = False
+        self.setcpu_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -212,6 +220,29 @@ class Image:
 
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
+    def setcpu_stub(self, uc, name):
+        arguments = tuple(uc.reg_read(register) for register in ARGS[:SETCPU_CALL_ARGS[name]])
+        if name == "_printk_deferred":
+            def read_string(pointer):
+                value = bytearray()
+                for offset in range(256):
+                    byte = bytes(uc.mem_read(pointer + offset, 1))
+                    if byte == b"\0":
+                        return value.decode()
+                    value.extend(byte)
+                raise ValueError("Unterminated WALT diagnostic string")
+
+            fmt = read_string(arguments[0])
+            specs = re.findall(r"%(?:ll?[dux]|[diuxs%])", fmt)
+            values = []
+            for spec, value in zip((spec for spec in specs if spec != "%%"), arguments[1:]):
+                values.append(read_string(value) if spec == "%s" else value if "l" in spec else value & 0xffffffff)
+            arguments = (fmt, *values)
+        self.setcpu_calls.append((name, arguments))
+        result = RING + 0xb1000 if name == "system_32bit_el0_cpumask" else 123 if name == "cycle" else 0
+        uc.reg_write(ARGS[0], result)
+        uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
     def enqueue_stub(self, uc, name):
         arguments = tuple(uc.reg_read(register) for register in ARGS[:ENQUEUE_CALL_ARGS[name]])
         self.enqueue_calls.append((name, arguments))
@@ -219,6 +250,9 @@ class Image:
         uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
 
     def stub(self, uc, pc, external):
+        if self.setcpu_mode and external.get(pc) in SETCPU_CALL_ARGS:
+            self.setcpu_stub(uc, external[pc])
+            return
         if self.enqueue_mode:
             name = external.get(pc)
             if pc == self.symbols.get("sched_update_nr_prod"):
@@ -1178,6 +1212,66 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def set_task_cpu_cases(images, check, verify_lookups=True):
+    hooks = []
+    task, mask, compat_mask, cycle = RING + 0x80000, RING + 0xa0000, RING + 0xb1000, RING + 0xb2000
+    for image in images:
+        for name in ("walt_update_task_ravg", "update_cluster_load_subtractions"):
+            for address in image.function_addresses[name]:
+                def intercept(uc, pc, size, _, image=image, name=name):
+                    if image.setcpu_mode:
+                        image.setcpu_stub(uc, name)
+                hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+
+        def cycle_read(uc, pc, size, _, image=image):
+            image.setcpu_stub(uc, "cycle")
+        hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, cycle_read, begin=cycle, end=cycle)))
+        image.uc.mem_write(cycle - 4, struct.pack("<I", 0x1ad10dea))
+        image.uc.mem_write(image.symbols["walt_get_cycle_counts_cb"], struct.pack("<Q", cycle))
+    try:
+        for disabled, state, old, new, affinity, compat, allowed, execve, pending, debug in itertools.product(
+                (0, 1), (0, 512), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1, 2), (0, 1), (0, 1), (0, 1)):
+            results = []
+            for image in images:
+                uc = image.uc
+                wts = task + 0x1440
+                uc.mem_write(task, bytes(0x1800))
+                uc.mem_write(task, struct.pack("<Q", (1 << 22) if compat else 0))
+                uc.mem_write(task + 0x28, struct.pack("<II", old, state))
+                uc.mem_write(task + 0x6c0, struct.pack("<H", 4 if execve else 0))
+                uc.mem_write(task + 0x560, struct.pack("<Q", mask))
+                uc.mem_write(mask, struct.pack("<Q", 3 if affinity else 1 << old))
+                uc.mem_write(compat_mask, struct.pack("<Q", (0, 1 << old, 3)[allowed]))
+                uc.mem_write(wts + 0x168, bytes([pending]))
+                uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+                for name in ("in_sched_bug", "boost_policy"):
+                    uc.mem_write(image.symbols[name], bytes(4))
+                uc.mem_write(image.symbols["sysctl_panic_on_walt_bug"], struct.pack("<I", 0x4544de10 if debug else 0))
+                for cpu in range(2):
+                    offset = RING + 0x40000 + cpu * 0x2000 - image.symbols["walt_rq"]
+                    uc.mem_write(RING + 0xf0000 + cpu * 8, struct.pack("<Q", offset))
+                    wrq = image.symbols["walt_rq"] + offset
+                    uc.mem_write(wrq, bytes(0x298))
+                    uc.mem_write(wrq + 0x10000, bytes(0x1000))
+                    uc.mem_write(wrq + 0x10000 + 0xe30, struct.pack("<I", cpu))
+                image.setcpu_mode, image.setcpu_calls = True, []
+                image.call("android_rvh_set_task_cpu", 0, task, new)
+                lookups = int(not disabled and compat and not execve)
+                if lookups and debug and not ((0, 1 << old, 3)[allowed] & (1 << new)):
+                    lookups += 1
+                if verify_lookups and image.setcpu_calls.count(("system_32bit_el0_cpumask", ())) != lookups:
+                    raise ValueError("Unexpected compatibility mask lookup")
+                results.append((bytes(uc.mem_read(wts, 512)), image.setcpu_calls[:]))
+                image.setcpu_mode = False
+            check("android_rvh_set_task_cpu", results,
+                  [disabled, state, old, new, affinity, compat, allowed, execve, pending, debug])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+        for image in images:
+            image.setcpu_mode = False
+
+
 def enqueue_cases(images, check):
     hooks = []
     for image in images:
@@ -1859,6 +1953,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["android_rvh_set_task_cpu"] = 0
     counts["android_rvh_enqueue_task"] = 0
     counts["task_fits_max"] = 0
     counts["android_rvh_update_misfit_status"] = 0
@@ -2008,6 +2103,7 @@ def run(stock, candidate):
     misfit_status_cases(images, check)
     task_fits_max_cases(images, check)
     enqueue_cases(images, check)
+    set_task_cpu_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
