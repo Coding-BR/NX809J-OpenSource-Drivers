@@ -1,0 +1,11 @@
+obj-m += frpc-adsprpc.o
+frpc-adsprpc-y := dsp/fastrpc.o dsp/fastrpc_rpmsg.o dsp/fastrpc_sysfs.o
+ccflags-y += -I$(src)/include/linux -I$(src)/include/uapi -I$(src)/dsp
+ccflags-y += -DCONFIG_DSP_CANOE=1
+
+ccflags-y += -I$(NX809J_ROOT)/candidates/boot/mem_buf_dev/include -I$(NX809J_ROOT)/candidates/boot/gh_rm_drv/include
+
+ccflags-y += -DCONFIG_QCOM_MEM_BUF_DEV=1 -DCONFIG_RPMSG_QCOM_GLINK_SMEM=1 -DCONFIG_RPMSG_QCOM_GLINK=1
+ccflags-y += -I$(NX809J_ROOT)/drivers/qcom_glink_smem/include
+
+ccflags-y += -include $(NX809J_ROOT)/drivers/qcom_glink_smem/include/linux/rpmsg/qcom_glink.h

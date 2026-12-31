@@ -173,3 +173,7 @@ validation/machine-dlkm-20261231-helpers/source-providers.symvers -whitespace
 variants/nx809j-msm-eva-port/** -text -whitespace
 variants/nx809j-fastrpc-provider/** -text -whitespace
 validation/msm-eva-20261231-helpers/source-providers.symvers -whitespace
+
+# Preserve the pinned FastRPC port and its LF-normalized review patch.
+variants/nx809j-fastrpc-port/** -text -whitespace
+references/nx809j-fastrpc-source-review/*.patch -whitespace

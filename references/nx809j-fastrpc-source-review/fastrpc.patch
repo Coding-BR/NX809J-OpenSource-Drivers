@@ -1,0 +1,193 @@
+--- a/dsp/fastrpc.c
++++ b/dsp/fastrpc.c
+@@ -18,7 +18,6 @@
+ #include <linux/sort.h>
+ #include <linux/of_platform.h>
+ #include <linux/iommu.h>
+-#include <linux/msm_dma_iommu_mapping.h>
+ #include <linux/genalloc.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+@@ -813,6 +812,7 @@
+ 	for (i = 0; i < ctx->nbufs; i++)
+ 		fastrpc_map_put(ctx->maps[i]);
+ 	mutex_unlock(&ctx->fl->map_mutex);
++	trace_fastrpc_msg("fastrpc_context_free: free_maps");
+ 
+ 	if (ctx->buf)
+ 		fastrpc_buf_free(ctx->buf, true);
+@@ -1866,6 +1866,9 @@
+ 		}
+ 	}
+ 
++	trace_fastrpc_get_args((uint64_t)ctx,
++		ctx->ctxid, ctx->handle, ctx->sc);
++
+ 	for (i = ctx->nbufs; i < ctx->nscalars; ++i) {
+ 		list[i].num = ctx->args[i].length ? 1 : 0;
+ 		list[i].pgidx = i;
+@@ -2180,9 +2183,11 @@
+ 
+ 		if (is_timer_set) {
+ 			// Delete timer after ssr callback is completed
+-			if (!del_timer_sync(&ctx->ssr_timer))
+-				interrupted = -ETIME;
+-
++			#if (KERNEL_VERSION(6, 15, 0) > LINUX_VERSION_CODE)
++			del_timer_sync(&ctx->ssr_timer);
++			#else
++			timer_delete_sync(&ctx->ssr_timer);
++			#endif
+ 			dev_dbg(cctx->dev,
+ 				"%s: deleted timer for domain %d, handle 0x%x, sc 0x%x, pid %d, tid %d\n",
+ 				__func__, cctx->domain_id, ctx->handle,
+@@ -2224,6 +2229,9 @@
+ 				}
+ 
+ 				atomic_set(&fl->state, DSP_EXIT_COMPLETE);
++				if (IS_DYNAMIC_PD(fl->pd_type))
++					fastrpc_sysfs_notify_pids(cctx->domain);
++
+ 				interrupted = -ETIME;
+ 			} else if (timeleft < 0) {
+ 				/* RPC call interrupted */
+@@ -3835,6 +3843,8 @@
+ 	}
+ 
+ 	atomic_set(&fl->state, DSP_EXIT_COMPLETE);
++	if (IS_DYNAMIC_PD(fl->pd_type))
++		fastrpc_sysfs_notify_pids(cctx->domain);
+ 
+ 	spin_lock_irqsave(&cctx->lock, flags);
+ 	locked = true;
+@@ -5325,11 +5335,14 @@
+ 		return -ENOENT;
+ 	}
+ 	if (s->state != DSPSIGNAL_STATE_PENDING) {
+-		if ((s->state == DSPSIGNAL_STATE_CANCELED) || (s->state == DSPSIGNAL_STATE_UNUSED))
++		if (s->state == DSPSIGNAL_STATE_SIGNALED) {
++			reinit_completion(&s->comp);
++			s->state = DSPSIGNAL_STATE_PENDING;
++		} else if (s->state == DSPSIGNAL_STATE_CANCELED ||
++			   s->state == DSPSIGNAL_STATE_UNUSED) {
+ 			err = -EINTR;
++		}
+ 		spin_unlock_irqrestore(&fl->dspsignals_lock, irq_flags);
+-		dev_dbg(fl->cctx->dev, "Signal %u in state %u, complete wait immediately",
+-				signal_id, s->state);
+ 		return err;
+ 	}
+ 	spin_unlock_irqrestore(&fl->dspsignals_lock, irq_flags);
+@@ -6377,8 +6390,7 @@
+ 		err = fastrpc_device_create(fl);
+ 		if (err)
+ 			atomic_set(&fl->state, DEFAULT_PROC_STATE);
+-		else
+-			atomic_set(&fl->state, DSP_CREATE_COMPLETE);
++
+ 	}
+ 
+ 	spin_lock_irqsave(&cctx->lock, flags);
+@@ -6786,6 +6798,9 @@
+ 	frpc_dev->fl = fl;
+ 	frpc_dev->handle = fl->tgid_frpc;
+ 	fl->device = frpc_dev;
++	atomic_set(&fl->state, DSP_CREATE_COMPLETE);
++	if (IS_DYNAMIC_PD(fl->pd_type))
++		fastrpc_sysfs_notify_pids(fl->cctx->domain);
+ 	return err;
+ }
+ 
+@@ -8078,3 +8093,81 @@
+ #else
+ MODULE_IMPORT_NS(DMA_BUF);
+ #endif
++
++int fastrpc_get_domain_pid_info(struct fastrpc_domain *domain, char **out_buf,
++				int *len_written)
++{
++	struct fastrpc_channel_ctx *cctx = NULL;
++	struct fastrpc_user *fl = NULL;
++	unsigned long flags;
++	int *pids = NULL;
++	int pid_count = 0, total_len = 0, err = 0, i = 0;
++	char *pid_buf = NULL;
++
++	*out_buf = NULL;
++	*len_written = 0;
++
++	pids = kcalloc(FASTRPC_MAX_SESS_PER_DOMAIN,
++			sizeof(int), GFP_KERNEL);
++	if (!pids)
++		return -ENOMEM;
++
++	cctx = domain->cctx;
++	if (!cctx) {
++		err = -EINVAL;
++		goto bail;
++	}
++
++	spin_lock_irqsave(&cctx->lock, flags);
++	list_for_each_entry(fl, &cctx->users, user) {
++		/* Only include pids of apps with dynamic type remote sessions on DSP */
++		if (!IS_DYNAMIC_PD(fl->pd_type) ||
++			atomic_read(&fl->state) != DSP_CREATE_COMPLETE)
++			continue;
++
++		if (pid_count >= FASTRPC_MAX_SESS_PER_DOMAIN) {
++			/* Too many PIDs */
++			err = -ENOSPC;
++			goto bail_unlock;
++		}
++
++		pids[pid_count++] = fl->tgid_app;
++
++		/* Add length of PID + 1 for comma (if not first) */
++		total_len += snprintf(NULL, 0, "%d", fl->tgid_app) + 1;
++	}
++
++	/* Exit if no pids with active sessions */
++	if (pid_count == 0)
++		goto bail_unlock;
++
++	/* Add +1 to total length for null terminator */
++	total_len++;
++
++	pid_buf = kzalloc(total_len, GFP_ATOMIC);
++	if (!pid_buf) {
++		err = -ENOMEM;
++		goto bail_unlock;
++	}
++
++	for (i = 0; i < pid_count; i++) {
++		if (i > 0) {
++			*len_written += snprintf(pid_buf + *len_written,
++						total_len - *len_written, ",");
++		}
++		*len_written += snprintf(pid_buf + *len_written,
++						total_len - *len_written, "%d", pids[i]);
++	}
++
++	/* Add newline character */
++	snprintf(pid_buf + *len_written, total_len - *len_written, "\n");
++	*len_written += 1;
++
++	*out_buf = pid_buf;
++
++bail_unlock:
++	spin_unlock_irqrestore(&cctx->lock, flags);
++bail:
++	kfree(pids);
++	return err;
++}
+--- a/dsp/fastrpc_trace.h
++++ b/dsp/fastrpc_trace.h
+@@ -18,7 +18,7 @@
+ #endif
+ 
+ #undef TRACE_INCLUDE_PATH
+-#define TRACE_INCLUDE_PATH DSP_TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH .
+ 
+ /* Name of trace header file */
+ #undef TRACE_INCLUDE_FILE

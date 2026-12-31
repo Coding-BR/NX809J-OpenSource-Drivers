@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [gsim](gsim-device-preflight.md). Comparação estática e duas compilações coincidentes. O aparelho confirmou GSI original e vínculo com ipam. Ensaio preparado sem gravação. / Static comparison and two matching builds. The device reported stock GSI and an ipam binding. Trial prepared without writes.
 
+**31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). Duas compilações ARM64 idênticas, 184/184 CRCs de importação diagnósticos e 3/3 exportações coincidentes. Duas funções e partes do runtime ainda divergem. Sem instalação. / Two identical ARM64 builds. Two functions and parts of runtime still differ. No installation.
+
 **31/12/2026 ·** [msm-eva](msm-eva-offline-review.md). 252 CRCs diretos gerados de fontes, 491 corpos brutos e relocações selecionadas coincidentes. A exportação msm_cvp_open e outras partes do runtime seguem divergentes. Cadeia transitiva pendente. Sem instalação. / Direct CRCs and selected relocations match. One export and other runtime sections differ. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Desconexão e falha de alocação da fila passaram em 1.932 cenários simulados. A candidata evita agendar trabalho em fila nula. Restam 334 diagnósticos em 44 arquivos. Sem instalação. / Disconnect and queue allocation failure passed 1,932 simulated scenarios. The candidate avoids scheduling work on a null queue. No installation.

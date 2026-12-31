@@ -1,0 +1,69 @@
+{
+  "adaptations": {
+    "Kbuild": "Enable memory-buffer and GLINK configurations and include the vendor GLINK header before the kernel header.",
+    "dsp/fastrpc.c": "OnePlus initial revision with OPPO context_free, wait_for_response, file_put, get_domain_pid_info and device_create; add process-exit notifications and reset an already-signaled completion. Preserve trace in get_args. Remove unused msm_dma_iommu_mapping include. See normalized-text patch and source review.",
+    "dsp/fastrpc_trace.h": "Set TRACE_INCLUDE_PATH to . for external Kbuild."
+  },
+  "external_headers": {
+    "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_common.h": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+    "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_rm_drv.h": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+    "candidates/boot/mem_buf_dev/include/linux/mem-buf.h": "d4ca6730c3942342bc43d6d4cacabcf2e667ce92fc5855f26b9e97735028fe4a",
+    "candidates/boot/mem_buf_dev/include/soc/qcom/secure_buffer.h": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+    "candidates/boot/mem_buf_dev/include/uapi/linux/mem-buf.h": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580",
+    "drivers/qcom_glink_smem/include/linux/rpmsg/qcom_glink.h": "0f71c0eb7da85a054e3cfa2d8a7bfb019b8a0d10601d3f49194d251e54140170"
+  },
+  "files": {
+    "dsp/fastrpc.c": {
+      "additional_source": {
+        "path": "dsp/fastrpc.c",
+        "sha256": "04225747c13e6cead0f8089f9f01ce727a7a76cb8af6486824fbd7bf05d6a519",
+        "url": "https://raw.githubusercontent.com/oppo-source/android_kernel_modules_and_devicetree_oppo_sm8850/9c00d76025550b3e60b25ea1e210cf3160540f6c/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc.c"
+      },
+      "license": "GPL-2.0 (upstream SPDX)",
+      "local_sha256": "bf16d27f023f3f6dda1c7a10be8a18e6fb42068e1cba4428521f2455ffa06433",
+      "upstream_sha256": "c397feebfa529af6909dfabe77dcfae60f5fc1f6f65f9d1b5a626b80f4f45b34",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/7122d08fa2f3dc5e6f3da61fde10b596d7b61aea/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc.c"
+    },
+    "dsp/fastrpc_rpmsg.c": {
+      "license": "GPL-2.0 (upstream SPDX)",
+      "local_sha256": "fb279466697adc05a58fbd48e72e4d55d1839b8e78b6566e7d5dd390373229c6",
+      "upstream_sha256": "fb279466697adc05a58fbd48e72e4d55d1839b8e78b6566e7d5dd390373229c6",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_rpmsg.c"
+    },
+    "dsp/fastrpc_shared.h": {
+      "license": "GPL-2.0 (upstream SPDX)",
+      "local_sha256": "a1f2bc9d02621e0a5cfdbbc42de5645c34e3cd2de0876b0cfa28e88fe103f879",
+      "upstream_sha256": "a1f2bc9d02621e0a5cfdbbc42de5645c34e3cd2de0876b0cfa28e88fe103f879",
+      "url": "https://raw.githubusercontent.com/oppo-source/android_kernel_modules_and_devicetree_oppo_sm8850/9c00d76025550b3e60b25ea1e210cf3160540f6c/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_shared.h"
+    },
+    "dsp/fastrpc_sysfs.c": {
+      "license": "No SPDX identifier in file; Qualcomm copyright retained",
+      "local_sha256": "6817e657b42e51811672f4d1588886719998ea10937993c742198c590cf03c24",
+      "upstream_sha256": "6817e657b42e51811672f4d1588886719998ea10937993c742198c590cf03c24",
+      "url": "https://raw.githubusercontent.com/oppo-source/android_kernel_modules_and_devicetree_oppo_sm8850/9c00d76025550b3e60b25ea1e210cf3160540f6c/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_sysfs.c"
+    },
+    "dsp/fastrpc_trace.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "51925c97c6010b38b78b259a10ca349bc49ad9239526d268dc04756858f6bbc9",
+      "upstream_sha256": "1107a1e0079dfdc00da6cdcd5d8a7c11d3ab4b5e64c664b6798771cb8e558c46",
+      "url": "https://raw.githubusercontent.com/oppo-source/android_kernel_modules_and_devicetree_oppo_sm8850/9c00d76025550b3e60b25ea1e210cf3160540f6c/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_trace.h"
+    },
+    "include/linux/fastrpc.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "c1685a2fd519954fad9b5e07d541b92e4b54dc18999b1c5777909de8f3ff02b1",
+      "upstream_sha256": "c1685a2fd519954fad9b5e07d541b92e4b54dc18999b1c5777909de8f3ff02b1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/include/linux/fastrpc.h"
+    },
+    "include/uapi/misc/fastrpc.h": {
+      "license": "GPL-2.0 WITH Linux-syscall-note",
+      "local_sha256": "f8173b64321e083c820fc89c5eb4d5c061baaa0aeca9d4e9ba54554683872130",
+      "upstream_sha256": "f8173b64321e083c820fc89c5eb4d5c061baaa0aeca9d4e9ba54554683872130",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/include/uapi/misc/fastrpc.h"
+    }
+  },
+  "kbuild_sha256": "673cd26b33b8df39b9132690337dd6094f8b4a2bbd3c705c5f99f4af3dbc115c",
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "patch_note": "Patch uses LF-normalized upstream and local text. Unmodified files retain upstream bytes.",
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935",
+  "stock_symvers_sha256": "a8c3f3edf46a41802ea5e1341b9319ea5af206ef3380c344c8819d20df0d4fcc"
+}

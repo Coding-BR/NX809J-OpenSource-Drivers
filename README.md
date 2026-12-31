@@ -8,6 +8,8 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
+**FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs de importação diagnósticos e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). Duas compilações idênticas. Duas funções e partes do runtime ainda divergem. Sem instalação. / Two functions and parts of runtime still differ. No installation.
+
 **EVA `msm-eva` · parcial offline / offline partial.** [252/252 CRCs diretos de fontes e 491/491 corpos brutos](docs/msm-eva-offline-review.md). Uma exportação e partes do runtime ainda divergem. Sem instalação. / One export and parts of runtime still differ. No installation.
 
 **Áudio `machine_dlkm` · runtime normalizado / normalized runtime.** [103/103 CRCs diretos de fontes, 42/42 corpos brutos e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). Dependências transitivas e equivalência funcional integral pendentes. Sem instalação. / Direct CRCs are source-generated. Transitive dependencies and full functional equivalence remain unverified. No installation.
