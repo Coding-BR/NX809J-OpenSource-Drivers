@@ -1,0 +1,32 @@
+[
+  {
+    "source": "kernel/tracepoint.c",
+    "sha256": "11bceb207ab5a0c67a369c8f723187ffa25446fed8ab20d1e51f479e472c972d",
+    "command": "kernel/.tracepoint.o.cmd",
+    "symbols": {
+      "tracepoint_srcu": "0x3093feed",
+      "tracepoint_probe_unregister": "0x15cb871d"
+    }
+  },
+  {
+    "source": "kernel/rcu/srcutree.c",
+    "sha256": "bfbf51ee5029883735445a49d3f9f3186f7189bcf0a033d49ca8dbe6dabf05c7",
+    "command": "kernel/rcu/.srcutree.o.cmd",
+    "symbols": {
+      "synchronize_srcu": "0xd6eb2fc9"
+    }
+  },
+  {
+    "source": "kernel/rcu/tree.c",
+    "sha256": "9286ae757ea9881f05ba3c99c24b9ae267b57ef8d844cfd67a62b676773b58d4",
+    "command": "kernel/rcu/.tree.o.cmd",
+    "symbols": {
+      "synchronize_rcu": "0xd272d446"
+    }
+  },
+  {
+    "source": "include/trace/events/power.h",
+    "sha256": "1b77bcc77dc67445fd29a676f9c2a62b63b2d69813bd4e35f8a11763c0d46756",
+    "symbols": {}
+  }
+]

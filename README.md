@@ -2017,3 +2017,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **smcinvoke_dlkm · candidata offline / offline candidate.** [103/103 funções, 82/82 CRCs de importação, 2/2 de exportação e 2/2 KCFI](docs/smcinvoke-source-review.md). Comparação normalizada passou com diferenças documentadas. Sem instalação. / Normalized comparison passed with documented differences. No installation.
 
 **hdcp_qseecom_dlkm · candidata offline / offline candidate.** [78/78 funções, 22/22 CRCs de importação, 16/16 de exportação e 16/16 KCFI](docs/hdcp-source-review.md). Comparação normalizada e reprodução passaram. Sem instalação. / Normalized comparison and reproducibility passed. No installation.
+
+**Reprodução no NVMe / NVMe reproduction.** [QSEECom e HDCP](docs/qseecom-hdcp-rebuild.md) passaram na cadeia offline com o proxy recompilado. Sem instalação. / Offline chain passed with the rebuilt proxy. No installation.
+
+**QRTR · CRCs resolvidos offline.** [A revisão de energia](docs/qrtr-power-review.md) coincide em 145/145 CRCs de importação, 8/8 de exportação e 8/8 KCFI. A limpeza difere por segurança do rastreamento. Sem instalação. / [Offline power review](docs/qrtr-power-review.md#english) matches all stock CRCs. No installation.

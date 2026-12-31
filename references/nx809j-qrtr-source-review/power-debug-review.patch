@@ -1,0 +1,206 @@
+--- a/af_qrtr.c
++++ b/af_qrtr.c
+@@ -18,6 +18,7 @@
+ #include <linux/pm_wakeup.h>
+ #include <linux/completion.h>
+ #include <linux/ipc_logging.h>
++#include <trace/events/power.h>
+ 
+ #include <net/sock.h>
+ #include <uapi/linux/sched/types.h>
+@@ -25,8 +26,40 @@
+ #include "qrtr.h"
+ 
+ #define QRTR_LOG_PAGE_CNT 4
+-#define QRTR_INFO(ctx, x, ...)				\
+-	ipc_log_string(ctx, x, ##__VA_ARGS__)
++static int msm_pm_debug_mask;
++static int qrtr_count;
++static bool qrtr_suspend_trace_registered;
++module_param_named(debug_mask, msm_pm_debug_mask, int, 0664);
++
++int can_qrtr_output(void);
++int can_qrtr_output(void)
++{
++	int count;
++
++	if (msm_pm_debug_mask == 1)
++		return 1;
++	count = qrtr_count - 1;
++	if (count < 0)
++		return 0;
++	qrtr_count = count;
++	return 1;
++}
++
++static void qrtr_debug_suspend_trace_probe(void *unused, const char *action,
++					  int val, bool start)
++{
++	if (val >= 1 && start && !strcmp("machine_suspend", action))
++		qrtr_count = 3;
++	if (val >= 1 && !start && !strcmp("dpm_resume", action))
++		qrtr_count = 0;
++}
++
++#define QRTR_INFO(ctx, x, ...) ipc_log_string(ctx, x, ##__VA_ARGS__)
++#define QRTR_RX_INFO(ctx, x, ...) do { \
++	ipc_log_string(ctx, x, ##__VA_ARGS__); \
++	if (can_qrtr_output()) \
++		printk(KERN_INFO x, ##__VA_ARGS__); \
++} while (0)
+ 
+ #define QRTR_PROTO_VER_1 1
+ #define QRTR_PROTO_VER_2 3
+@@ -250,10 +283,10 @@
+ 
+ void qrtr_print_wakeup_reason(const void *data)
+ {
+-	struct qrtr_cb cb;
+-	unsigned int size;
++	struct qrtr_cb cb = {};
++	unsigned int size = 0;
+ 	int service_id;
+-	size_t hdrlen;
++	size_t hdrlen = 0;
+ 	u64 preview = 0;
+ 
+ 	qrtr_parse_header(&cb, &hdrlen, &size, data);
+@@ -262,11 +295,10 @@
+ 	if (service_id < 0)
+ 		service_id = qrtr_get_service_id(cb.dst_node, cb.dst_port);
+ 
+-	size = (sizeof(preview) > size) ? size : sizeof(preview);
+-	memcpy(&preview, data + hdrlen, size);
+-
+-	pr_info("%s: size[0x%x] src[0x%x:0x%x] dst[0x%x:0x%x] [%08x %08x] service[0x%x]\n",
+-		__func__, size,
++	memcpy(&preview, data + hdrlen, min_t(size_t, size, sizeof(preview)));
++
++	pr_info("%s: src[0x%x:0x%x] dst[0x%x:0x%x] [%08x %08x] service[0x%x]\n",
++		__func__,
+ 		cb.src_node, cb.src_port,
+ 		cb.dst_node, cb.dst_port,
+ 		(unsigned int)preview, (unsigned int)(preview >> 32),
+@@ -396,7 +428,7 @@
+ 
+ 	if (cb->type == QRTR_TYPE_DATA) {
+ 		skb_copy_bits(skb, 0, &pl_buf, sizeof(pl_buf));
+-		QRTR_INFO(node->ilc,
++		QRTR_RX_INFO(node->ilc,
+ 			  "RX DATA: Len:0x%x CF:0x%x src[0x%x:0x%x] dst[0x%x:0x%x] [%08x %08x]\n",
+ 			  skb->len, cb->confirm_rx, cb->src_node, cb->src_port,
+ 			  cb->dst_node, cb->dst_port,
+@@ -405,7 +437,7 @@
+ 		skb_copy_bits(skb, 0, &pkt, sizeof(pkt));
+ 		if (cb->type == QRTR_TYPE_NEW_SERVER ||
+ 		    cb->type == QRTR_TYPE_DEL_SERVER)
+-			QRTR_INFO(node->ilc,
++			QRTR_RX_INFO(node->ilc,
+ 				  "RX CTRL: cmd:0x%x SVC[0x%x:0x%x] addr[0x%x:0x%x]\n",
+ 				  cb->type, le32_to_cpu(pkt.server.service),
+ 				  le32_to_cpu(pkt.server.instance),
+@@ -413,13 +445,13 @@
+ 				  le32_to_cpu(pkt.server.port));
+ 		else if (cb->type == QRTR_TYPE_DEL_CLIENT ||
+ 			 cb->type == QRTR_TYPE_RESUME_TX)
+-			QRTR_INFO(node->ilc,
++			QRTR_RX_INFO(node->ilc,
+ 				  "RX CTRL: cmd:0x%x addr[0x%x:0x%x]\n",
+ 				  cb->type, le32_to_cpu(pkt.client.node),
+ 				  le32_to_cpu(pkt.client.port));
+ 		else if (cb->type == QRTR_TYPE_HELLO ||
+ 			 cb->type == QRTR_TYPE_BYE)
+-			QRTR_INFO(node->ilc,
++			QRTR_RX_INFO(node->ilc,
+ 				  "RX CTRL: cmd:0x%x node[0x%x]\n",
+ 				  cb->type, cb->src_node);
+ 	}
+@@ -2507,6 +2539,11 @@
+ 		goto err_sock;
+ 
+ 	qrtr_backup_init();
++	rc = register_trace_suspend_resume(qrtr_debug_suspend_trace_probe, NULL);
++	if (!rc)
++		qrtr_suspend_trace_registered = true;
++	else
++		pr_warn("qrtr: failed to register suspend trace: %d\n", rc);
+ 
+ 	return 0;
+ 
+@@ -2525,6 +2562,10 @@
+ 	proto_unregister(&qrtr_proto);
+ 
+ 	qrtr_backup_deinit();
++	if (qrtr_suspend_trace_registered) {
++		unregister_trace_suspend_resume(qrtr_debug_suspend_trace_probe, NULL);
++		tracepoint_synchronize_unregister();
++	}
+ }
+ module_exit(qrtr_proto_fini);
+ 
+--- a/ns.c
++++ b/ns.c
+@@ -108,22 +108,14 @@
+ 	struct qrtr_server *srv;
+ 	struct qrtr_node *node;
+ 	unsigned long index;
+-	unsigned int svc_id;
+-	unsigned long flags;
+-
+ 	node = xa_load(&nodes, node_id);
+ 	if (!node)
+ 		return -EINVAL;
+ 
+-	xa_lock_irqsave(&node->servers, flags);
+ 	xa_for_each(&node->servers, index, srv) {
+-		if (srv->node == node_id && srv->port == port_id) {
+-			svc_id = srv->service;
+-			xa_unlock_irqrestore(&node->servers, flags);
+-			return svc_id;
+-		}
+-	}
+-	xa_unlock_irqrestore(&node->servers, flags);
++		if (srv->node == node_id && srv->port == port_id)
++			return srv->service;
++	}
+ 
+ 	return -EINVAL;
+ }
+@@ -316,7 +308,7 @@
+ 		goto err;
+ 
+ 	/* Delete the old server on the same port */
+-	old = xa_store_irq(&node->servers, port, srv, GFP_KERNEL);
++	old = xa_store(&node->servers, port, srv, GFP_KERNEL);
+ 	if (old) {
+ 		if (xa_is_err(old)) {
+ 			pr_err("failed to add server [0x%x:0x%x] ret:%d\n",
+@@ -350,7 +342,7 @@
+ 	if (!srv)
+ 		return 0;
+ 
+-	xa_erase_irq(&node->servers, port);
++	xa_erase(&node->servers, port);
+ 
+ 	/* Broadcast the removal of local servers */
+ 	if (srv->node == qrtr_ns.local_node && bcast)
+@@ -367,9 +359,7 @@
+ 		lookup_notify(&lookup->sq, srv, false);
+ 	}
+ 
+-	xa_lock_irq(&node->servers);
+ 	kfree(srv);
+-	xa_unlock_irq(&node->servers);
+ 
+ 	return 0;
+ }
+@@ -819,9 +809,6 @@
+ 		       PTR_ERR(qrtr_ns.task));
+ 		goto err_sock;
+ 	}
+-
+-	/* Camera Team, BugID: 9846848, Set the task priority to FIFO low */
+-	sched_set_fifo_low(qrtr_ns.task);
+ 
+ 	qrtr_ns.sock->sk->sk_data_ready = qrtr_ns_data_ready;
+ 

@@ -1,0 +1,41 @@
+{
+  "stock_sha256": "0035f3f53f2dc11ef1833f02fbd7e017df138f88b0b56ee3f83492f4bdb31700",
+  "candidate_sha256": "229cb8b5eacfa175a87103c8370bd4389bfa43ab9cb5ab3433cee64df7de829f",
+  "imports": {
+    "stock": 145,
+    "candidate": 149,
+    "matching": 145,
+    "extra": {
+      "tracepoint_probe_unregister": "0x15cb871d",
+      "tracepoint_srcu": "0x3093feed",
+      "synchronize_srcu": "0xd6eb2fc9",
+      "synchronize_rcu": "0xd272d446"
+    },
+    "missing": {},
+    "different": {}
+  },
+  "exports": {
+    "stock": 8,
+    "candidate": 8,
+    "matching": 8,
+    "extra": {},
+    "missing": {},
+    "different": {}
+  },
+  "functions": {
+    "common": 65,
+    "raw": 63,
+    "normalized": 63,
+    "different": [
+      "cleanup_module",
+      "init_module"
+    ]
+  },
+  "kcfi": {
+    "total": 8,
+    "matching": 8
+  },
+  "runtime_match": false,
+  "device_installation": false,
+  "hardware_test": false
+}

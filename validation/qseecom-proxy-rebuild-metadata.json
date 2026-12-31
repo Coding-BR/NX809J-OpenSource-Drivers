@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "qseecom_proxy"
+      ],
+      "candidate": [
+        "qseecom_proxy"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        ""
+      ],
+      "candidate": [
+        ""
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [],
+      "candidate": [],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "provide_qseecom_kernel_fun_ops",
+    "qseecom_process_listener_from_smcinvoke",
+    "qseecom_send_command",
+    "qseecom_shutdown_app",
+    "qseecom_start_app"
+  ],
+  "candidate_function_names": [
+    "provide_qseecom_kernel_fun_ops",
+    "qseecom_process_listener_from_smcinvoke",
+    "qseecom_send_command",
+    "qseecom_shutdown_app",
+    "qseecom_start_app"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 5
+}

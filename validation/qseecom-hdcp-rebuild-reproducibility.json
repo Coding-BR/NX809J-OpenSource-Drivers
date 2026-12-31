@@ -1,0 +1,30 @@
+{
+  "scope": "Offline source rebuild; no signing, installation or device testing.",
+  "qseecom_proxy": {
+    "build_sha256": [
+      "09ab47b7a560d4bb0931c286bc0a089ebae1f266de85dfb58aa4ddc492d001fa",
+      "09ab47b7a560d4bb0931c286bc0a089ebae1f266de85dfb58aa4ddc492d001fa"
+    ],
+    "identical": true
+  },
+  "hdcp_qseecom_dlkm": {
+    "sha256": "b7c815c2a6973ff13db86e2ad200027a1cc315241323e961f1c73e6ca9e8533c",
+    "qseecom_provider_sha256": "09ab47b7a560d4bb0931c286bc0a089ebae1f266de85dfb58aa4ddc492d001fa",
+    "other_providers": [
+      "smcinvoke_dlkm",
+      "qcom-scm"
+    ]
+  },
+  "evidence": [
+    "qseecom-proxy-rebuild-functions.json",
+    "qseecom-proxy-rebuild-kcfi.json",
+    "qseecom-proxy-rebuild-runtime.json",
+    "qseecom-proxy-rebuild-versions.json",
+    "qseecom-proxy-rebuild-metadata.json",
+    "hdcp-rebuilt-qsee-provider-evidence.json",
+    "hdcp-rebuilt-qsee-kernel-crc.json",
+    "hdcp-rebuilt-qsee-functions.json",
+    "hdcp-rebuilt-qsee-runtime.json",
+    "hdcp-rebuilt-qsee-kcfi.json"
+  ]
+}

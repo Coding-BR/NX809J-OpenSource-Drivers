@@ -805,3 +805,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **smcinvoke_dlkm · ligação offline / offline link.** [103/103 funções, 82/82 CRCs de importação, 2/2 de exportação e 2/2 KCFI](smcinvoke-source-review.md). Comparação normalizada passou com diferenças nas linhas das etiquetas. Sem instalação. / Normalized comparison passed. No installation.
 
 **hdcp_qseecom_dlkm · ligação offline / offline link.** [78/78 funções, 22/22 CRCs de importação, 16/16 de exportação e 16/16 KCFI](hdcp-source-review.md). O cabeçalho OnePlus correspondeu ao layout original. Comparação normalizada e dois builds idênticos. Sem instalação. / No installation.
+
+**QSEECom e HDCP · reprodução no NVMe / NVMe reproduction.** [O proxy foi recompilado duas vezes](qseecom-hdcp-rebuild.md) com 5/5 funções e 8/8 CRCs de importação e exportação somados. O HDCP ligado ao novo proxy manteve 78/78 funções e 16/16 KCFI. Sem instalação. / Two proxy builds matched; HDCP matched with the rebuilt provider. No installation.
+
+**QRTR · revisão de energia offline / offline power review.** [A inclusão do cabeçalho de rastreamento resolveu os três CRCs de endpoint](qrtr-power-review.md). 145/145 importações originais, 8/8 exportações, 8/8 KCFI e 63/65 funções brutas coincidem. Quatro importações adicionais permitem remover o rastreamento com segurança. Dois builds idênticos. Runtime integral divergente, IPC parcial e hardware sem teste. Sem instalação. / Full runtime differs, IPC remains partial and hardware is untested. No installation.
