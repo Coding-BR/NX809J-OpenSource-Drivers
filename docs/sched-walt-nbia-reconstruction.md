@@ -2,7 +2,7 @@
 
 ## Português
 
-A candidata combina a fonte pública OnePlus SM8850, duas funções da LineageOS e código reconstruído a partir do módulo NX809J original. Dois builds ARM64 offline em diretórios distintos produziram objetos idênticos em bytes com os caminhos de compilação normalizados. Foram encontrados 688 corpos idênticos em bytes e 705 após normalizar chamadas internas, entre 820 nomes únicos do original. Os 24 CRCs exportados coincidem. Restam 36 nomes do original ausentes e 14 nomes adicionais na candidata. A comparação agrupa nomes duplicados e não comprova relocações, dados, ABI completa ou execução no kernel.
+A candidata combina a fonte pública OnePlus SM8850, duas funções da LineageOS e código reconstruído a partir do módulo NX809J original. Dois builds ARM64 offline em diretórios distintos produziram objetos idênticos em bytes com os caminhos de compilação normalizados. Foram encontrados 689 corpos idênticos em bytes e 706 após normalizar chamadas internas, entre 820 nomes únicos do original. Os 24 CRCs exportados coincidem. Restam 33 nomes do original ausentes e 15 nomes adicionais na candidata. A comparação agrupa nomes duplicados e não comprova relocações, dados, ABI completa ou execução no kernel.
 
 A reconstrução acrescentou o buffer circular, o cálculo `nbia_task_demand_boost` e a inicialização `nbia_fork_init`. Os dois últimos foram ligados aos pontos correspondentes de atualização de histórico e inicialização de tarefas. A emulação ARM64 comparou estados, retornos e mensagens de depuração das rotinas de buffer, além de 1.460 casos de aumento de demanda e 500 casos de inicialização. O teste usa substitutos para chamadas do kernel. Para a inicialização, projeta os campos do original em `task+0xec0` e os da candidata no armazenamento dinâmico do kernel preparado. Essa projeção não comprova compatibilidade do layout no aparelho.
 
@@ -24,11 +24,13 @@ O controle de afinidade por tarefa e o conversor decimal foram reconstruídos. N
 
 A configuração persistente SCP foi reconstruída com leitura e escrita. Em 374 sequências, a emulação comparou a saída, os registros e os 272 bytes do estado, com depuração ligada e desligada. O relógio foi simulado. Foram incluídas entradas inválidas, campos extras e substituições de configuração. O registro no sysfs e a aplicação em tarefas reais continuam pendentes.
 
-Ainda faltam outros controles sysfs/sysctl, tracepoints Nubia e SAFG, além de diferenças nas funções já presentes. Os recursos opcionais OPLUS e estatísticas WALT permanecem desativados na configuração de diagnóstico. A candidata continua parcial, sem módulo carregável validado e sem teste no telefone.
+A fila SCP, o trabalhador e a entrada de despertar foram reconstruídos. A emulação comparou 1.400 casos de fila, 1.800 de trabalhador e dois estados de habilitação. Dois testes adicionais verificaram a liberação após falha de fila e a rejeição de prioridade. A candidata usa alocação atômica e limita os nomes de tarefas usados nas mensagens. O registro do hook e a concorrência real continuam pendentes.
+
+Ainda faltam a inicialização NBIA, os tracepoints Nubia e SAFG, rotinas SAFG e diferenças nas funções já presentes. Os recursos opcionais OPLUS e estatísticas WALT permanecem desativados na configuração de diagnóstico. A candidata continua parcial, sem módulo carregável validado e sem teste no telefone.
 
 ## English
 
-The candidate combines public OnePlus SM8850 source, two LineageOS functions and code reconstructed from the NX809J stock module. Two clean offline ARM64 builds in different directories produced byte-identical objects with build paths mapped. Of 820 unique stock function names, 688 bodies matched byte for byte and 705 matched after normalizing internal calls. All 24 exported CRCs matched. The candidate still lacks 36 stock names and has 14 additional names. Name-based comparison collapses duplicates and does not establish data, relocation, full ABI or kernel runtime equivalence.
+The candidate combines public OnePlus SM8850 source, two LineageOS functions and code reconstructed from the NX809J stock module. Two clean offline ARM64 builds in different directories produced byte-identical objects with build paths mapped. Of 820 unique stock function names, 689 bodies matched byte for byte and 706 matched after normalizing internal calls. All 24 exported CRCs matched. The candidate still lacks 33 stock names and has 15 additional names. Name-based comparison collapses duplicates and does not establish data, relocation, full ABI or kernel runtime equivalence.
 
 The reconstruction adds the circular buffer, `nbia_task_demand_boost` and `nbia_fork_init`. The latter two are wired into the corresponding history and task initialization paths. ARM64 emulation compared state, return values and debug messages for the buffer routines, plus 1,460 demand-boost cases and 500 initialization cases. Kernel calls are stubbed. The initialization test projects fields from stock `task+0xec0` to the prepared kernel's dynamic vendor storage. This projection does not prove device layout compatibility.
 
@@ -50,7 +52,9 @@ Per-task affinity controls and the decimal converter have been reconstructed. Ni
 
 Persistent SCP configuration read/write callbacks are reconstructed. Emulation compared output, logs and all 272 state bytes in 374 sequences with debugging enabled and disabled. The clock was stubbed. Tests include invalid inputs, extra fields and configuration replacement. Sysfs registration and application to real tasks remain pending.
 
-Other sysfs/sysctl controls, Nubia and SAFG tracepoints, and differences in existing functions remain unresolved. Optional OPLUS features and WALT statistics are disabled in the diagnostic configuration. The candidate remains partial, with no validated loadable module or phone test.
+The SCP queue, worker and wakeup entry have been reconstructed. Emulation compared 1,400 queue cases, 1,800 worker cases and two enable states. Two additional tests check freeing on queue failure and scheduler rejection. The candidate uses atomic allocation and bounds task names in logs. Hook registration and real concurrency remain pending.
+
+NBIA initialization, Nubia and SAFG tracepoints, SAFG routines and differences in existing functions remain unresolved. Optional OPLUS features and WALT statistics are disabled in the diagnostic configuration. The candidate remains partial, with no validated loadable module or phone test.
 
 ## Fontes e reprodução / Sources and reproduction
 

@@ -137,6 +137,8 @@ class Image:
         self.affinity_result = 0
         self.fail_alloc = False
         self.normal_calls = []
+        self.scheduler_calls = []
+        self.scheduler_result = 0
 
     def stub(self, uc, pc, external):
         if pc not in external:
@@ -153,7 +155,7 @@ class Image:
                 fmt.extend(byte)
             fmt = fmt.decode("utf-8", "replace")
             values = []
-            for kind, value in zip(re.findall(r"%([dpxus])", fmt), args[1:]):
+            for (width, kind), value in zip(re.findall(r"%(ll)?([dpxus])", fmt), args[1:]):
                 if kind == "s":
                     data = bytearray()
                     for offset in range(64):
@@ -163,7 +165,7 @@ class Image:
                         data.extend(byte)
                     values.append(data.decode("utf-8", "replace"))
                 else:
-                    values.append(value if kind == "p" else value & 0xffffffff)
+                    values.append(value if kind == "p" or width else value & 0xffffffff)
             self.logs.append((fmt, tuple(values)))
             result = 37
         elif name in ("__kmalloc_cache_noprof", "__kmalloc_noprof", "kmalloc_trace",
@@ -227,6 +229,24 @@ class Image:
             data = data.split(b"\0", 1)[0]
             uc.mem_write(a, data.ljust(c, b"\0"))
             result = a
+        elif name == "strnstr":
+            hay = bytes(uc.mem_read(a, c)).split(b"\0", 1)[0] if c else b""
+            needle = bytearray()
+            for offset in range(256):
+                byte = bytes(uc.mem_read(b + offset, 1))
+                if byte == b"\0":
+                    break
+                needle.extend(byte)
+            index = hay.find(needle)
+            result = a + index if index >= 0 else 0
+        elif name == "sched_setscheduler_nocheck":
+            priority = struct.unpack("<I", uc.mem_read(c, 4))[0]
+            self.scheduler_calls.append((b & 0xffffffff, priority))
+            if not self.scheduler_result:
+                uc.mem_write(a + 1352, struct.pack("<I", b & 0xffffffff))
+            result = self.scheduler_result
+        elif name == "__put_task_struct":
+            result = 0
         elif name == "skip_spaces":
             result = a
             while bytes(uc.mem_read(result, 1)) in (b" ", b"\t", b"\r", b"\n", b"\v", b"\f"):
@@ -295,6 +315,9 @@ class Image:
             if callback == self.symbols["restore_task_to_cfs_work"]:
                 pid, priority = struct.unpack("<II", uc.mem_read(b - 8, 8))
                 self.queued.append(("restore", pid, priority))
+            elif callback == self.symbols.get("scp_work"):
+                pid = struct.unpack("<I", uc.mem_read(b - 8, 4))[0]
+                self.queued.append(("scp", pid))
             else:
                 pid, mask = struct.unpack("<I4xQ", uc.mem_read(b - 16, 16))
                 self.queued.append((pid, mask, callback == self.symbols["nbia_affinity_ctrl_work"]))
@@ -323,6 +346,8 @@ class Image:
         elif name in ("memset", "__memset"):
             uc.mem_write(a, bytes([b & 255]) * c)
             result = a
+        elif name in ("bcmp", "memcmp"):
+            result = int(bytes(uc.mem_read(a, c)) != bytes(uc.mem_read(b, c)))
         elif name in ("memcpy", "__memcpy", "memmove"):
             uc.mem_write(a, bytes(uc.mem_read(b, c)))
             result = a
@@ -850,6 +875,146 @@ def scp_config_cases(images, check):
             check("scp_config_store_show", results, [debug, [x.decode() for x in sequence]])
 
 
+def scp_work_cases(images, check, rng):
+    for _ in range(1400):
+        creator_ok, target_ok = rng.randrange(3), rng.randrange(3)
+        same_group, mode = rng.randrange(2), rng.choice((0, 42, 43))
+        start, token = rng.choice((0, 1, 2)), rng.choice((0, 1, 2))
+        queued, policy, debug = rng.randrange(5), rng.randrange(5), rng.randrange(2)
+        running, fail = rng.randrange(2), rng.randrange(2)
+        results = []
+        for image, offset, worker in zip(images, (3320, 5184), ("kthread_running", "nbia_worker_running")):
+            uc = image.uc
+            creator, task = RING + 0xa000, RING + 0xb000
+            image.reset_heap()
+            image.logs = []
+            image.fail_alloc = bool(fail)
+            image.queue_success = True
+            uc.mem_write(creator + offset + 448, bytes(48))
+            uc.mem_write(task + offset + 448, bytes(48))
+            uc.mem_write(creator + offset + 456, bytes([creator_ok]))
+            uc.mem_write(task + offset + 456, bytes([target_ok]))
+            uc.mem_write(task + offset + 480, struct.pack("<IiQ", queued, 120, token))
+            uc.mem_write(creator + 1804, struct.pack("<I", 42 if same_group else 43))
+            uc.mem_write(task + 1800, struct.pack("<II", 77, 42))
+            uc.mem_write(task + 1352, struct.pack("<I", policy))
+            uc.mem_write(task + 2320, b"worker\0" + bytes(9))
+            scp = image.symbols["scp_udata"]
+            uc.mem_write(scp, bytes(272))
+            uc.mem_write(scp, struct.pack("<I", mode))
+            uc.mem_write(scp + 0x100, struct.pack("<Q", start))
+            uc.mem_write(scp + 0x108, bytes([debug]))
+            uc.mem_write(image.symbols[worker], bytes([running]))
+            image.call("q_scp_work", creator, task)
+            results.append((image.queued[:], [n for _, n in image.allocations], len(image.frees), image.logs[:]))
+        check("q_scp_work", results, [creator_ok, target_ok, same_group, mode, start, token,
+                                     queued, policy, debug, running, fail])
+
+    for _ in range(1800):
+        mode, queued = rng.choice((0, 42, 43)), rng.randrange(5)
+        start, token = rng.choice((0, 1, 2)), rng.choice((0, 1, 2))
+        policy, debug = rng.randrange(5), rng.randrange(2)
+        active = rng.choice((0, 100, 123456789, 200000000))
+        arrival, runtime = rng.choice((0, 123456700, 200000000)), rng.choice((0, 1000, 200000000))
+        static, normal = rng.choice((90, 100, 120)), rng.choice((90, 100, 120))
+        names = rng.choice(((b"worker",), (b"other",), (b"other", b"worker"), ()))
+        results = []
+        for image, offset in zip(images, (3320, 5184)):
+            uc = image.uc
+            task, args = RING + 0xb000, RING + 0x20000
+            image.reset_heap()
+            image.logs = []
+            image.test_task = task
+            uc.mem_write(args, struct.pack("<I", 77) + bytes(44))
+            uc.mem_write(task + 64, struct.pack("<I", 2))
+            uc.mem_write(task + 0x98, struct.pack("<ii", static, normal))
+            uc.mem_write(task + 0x120, struct.pack("<Q", runtime))
+            uc.mem_write(task + 0x628, struct.pack("<Q", arrival))
+            uc.mem_write(task + 1352, struct.pack("<I", policy))
+            uc.mem_write(task + 1800, struct.pack("<II", 77, 42))
+            uc.mem_write(task + 2320, b"worker\0" + bytes(9))
+            uc.mem_write(task + offset + 448, bytes(48))
+            uc.mem_write(task + offset + 480, struct.pack("<IiQ", queued, 120, token))
+            scp = image.symbols["scp_udata"]
+            uc.mem_write(scp, bytes(272))
+            uc.mem_write(scp, struct.pack("<II", mode, len(names)))
+            for i, name in enumerate(names):
+                uc.mem_write(scp + 8 + 24 * i, name.ljust(16, b"\0") + struct.pack("<II", 1, 50))
+            uc.mem_write(scp + 0xf8, struct.pack("<QQ", active, start))
+            uc.mem_write(scp + 0x108, bytes([debug]))
+            image.call("scp_work", args + 8)
+            results.append((bytes(uc.mem_read(task + offset + 448, 48)),
+                            bytes(uc.mem_read(task + 1352, 4)),
+                            bytes(uc.mem_read(task + 64, 4)), image.scheduler_calls[:],
+                            len(image.frees), image.logs[:]))
+        check("scp_work", results, [mode, queued, start, token, policy, debug, active, arrival,
+                                    runtime, static, normal, [x.decode() for x in names]])
+
+
+def scp_wakeup_safety_cases(images, check):
+    for disabled in (0, 1):
+        results = []
+        for image, offset, worker in zip(images, (3320, 5184), ("kthread_running", "nbia_worker_running")):
+            uc = image.uc
+            creator, task = RING + 0xa000, RING + 0xb000
+            image.reset_heap()
+            image.logs = []
+            uc.mem_write(creator + offset + 456, b"\x01")
+            uc.mem_write(task + offset + 456, b"\x01")
+            uc.mem_write(creator + 1804, struct.pack("<I", 42))
+            uc.mem_write(task + 1800, struct.pack("<II", 77, 42))
+            uc.mem_write(task + offset + 480, struct.pack("<IiQ", 1, 120, 0))
+            uc.mem_write(task + 2320, b"worker\0" + bytes(9))
+            uc.mem_write(image.symbols["scp_udata"], bytes(272))
+            uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+            uc.mem_write(image.symbols[worker], b"\x01")
+            image.call("nbia_android_rvh_wakeup_success", creator, task)
+            results.append((image.queued[:], [n for _, n in image.allocations], len(image.frees), image.logs[:]))
+        check("nbia_android_rvh_wakeup_success", results, [disabled])
+    image = images[1]
+    uc = image.uc
+    creator, task = RING + 0xa000, RING + 0xb000
+    image.reset_heap()
+    image.logs = []
+    image.queue_success = False
+    uc.mem_write(creator + 5184 + 456, b"\x01")
+    uc.mem_write(task + 5184 + 456, b"\x01")
+    uc.mem_write(creator + 1804, struct.pack("<I", 42))
+    uc.mem_write(task + 1800, struct.pack("<II", 77, 42))
+    uc.mem_write(task + 5184 + 480, struct.pack("<IiQ", 1, 120, 0))
+    uc.mem_write(task + 2320, b"worker\0" + bytes(9))
+    scp = image.symbols["scp_udata"]
+    uc.mem_write(scp, bytes(272))
+    uc.mem_write(scp + 0x108, b"\x01")
+    uc.mem_write(image.symbols["nbia_worker_running"], b"\x01")
+    image.call("q_scp_work", creator, task)
+    actual = (len(image.frees), ["failed!" in fmt for fmt, _ in image.logs],
+              any("success!" in fmt for fmt, _ in image.logs))
+    check("scp_candidate_safety", [(1, [True], False), actual], ["queue_failure"])
+    image.reset_heap()
+    image.logs = []
+    image.test_task = task
+    image.scheduler_result = 0xffffffea
+    args = RING + 0x20000
+    uc.mem_write(args, struct.pack("<I", 77) + bytes(44))
+    uc.mem_write(task + 64, struct.pack("<I", 2))
+    uc.mem_write(task + 0x98, struct.pack("<ii", 120, 120))
+    uc.mem_write(task + 0x120, struct.pack("<Q", 200000000))
+    uc.mem_write(task + 0x628, struct.pack("<Q", 200000000))
+    uc.mem_write(task + 1352, bytes(4))
+    uc.mem_write(task + 5184 + 480, struct.pack("<IiQ", 1, 120, 1))
+    uc.mem_write(scp, bytes(272))
+    uc.mem_write(scp, struct.pack("<II", 42, 1))
+    uc.mem_write(scp + 8, b"worker".ljust(16, b"\0") + struct.pack("<II", 1, 50))
+    uc.mem_write(scp + 0x100, struct.pack("<Q", 1))
+    uc.mem_write(scp + 0x108, b"\x01")
+    image.call("scp_work", args + 8)
+    actual = (image.scheduler_calls[:], len(image.frees),
+              any("set rt sched class failed!" in fmt for fmt, _ in image.logs),
+              struct.unpack("<I", uc.mem_read(task + 5184 + 480, 4))[0])
+    check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
+
+
 def scp_control_cases(images, check):
     values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
               b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
@@ -950,6 +1115,10 @@ def run(stock, candidate):
     counts["affinity_sysfs_store_show"] = 0
     counts["affinity_sysfs_candidate_safety"] = 0
     counts["scp_config_store_show"] = 0
+    counts["q_scp_work"] = 0
+    counts["scp_work"] = 0
+    counts["nbia_android_rvh_wakeup_success"] = 0
+    counts["scp_candidate_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -1068,6 +1237,8 @@ def run(stock, candidate):
     wakeup_cases(images, check, rng)
     extra_sysfs_cases(images, check)
     scp_config_cases(images, check)
+    scp_work_cases(images, check, rng)
+    scp_wakeup_safety_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
