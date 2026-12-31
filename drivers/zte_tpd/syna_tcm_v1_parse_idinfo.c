@@ -1,35 +1,28 @@
-__int64 __fastcall syna_tcm_v1_parse_idinfo(__int64 a1, const void *a2, __int64 a3, unsigned int a4)
-{
-  size_t v4; // x4
-  int v6; // w8
-  __int64 result; // x0
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/unaligned.h>
+#include "defs.h"
 
-  if ( a2 && a4 )
-  {
-    if ( a4 >= 0x30 )
-      v4 = 48;
-    else
-      v4 = a4;
-    if ( (unsigned int)v4 > (unsigned int)a3 )
-    {
-      printk(unk_3944E, "syna_pal_mem_cpy", a3);
-      printk("%s", (const char *)unk_320CD);
-      return 4294967274LL;
-    }
-    else
-    {
-      memcpy((void *)(a1 + 128), a2, v4);
-      v6 = *(_DWORD *)(a1 + 146);
-      if ( *(_DWORD *)(a1 + 12) != v6 )
-        *(_DWORD *)(a1 + 12) = v6;
-      result = 0;
-      *(_BYTE *)(a1 + 9) = *(_BYTE *)(a1 + 129);
-    }
-  }
-  else
-  {
-    printk(unk_3B313, "syna_tcm_v1_parse_idinfo", a3);
-    return 4294967055LL;
-  }
-  return result;
+int syna_tcm_v1_parse_idinfo(struct tcm_dev *tcm, const void *data,
+			     unsigned int capacity, unsigned int length)
+{
+	unsigned int size;
+	u32 build_id;
+
+	if (!data || !length) {
+		printk("\0013[error] %s: Invalid given data buffer\n", "syna_tcm_v1_parse_idinfo");
+		return -241;
+	}
+	size = min(length, 48U);
+	if (size > capacity) {
+		printk("\0013[error] %s: Invalid size. src:%d, dest:%d, size to copy:%d\n",
+		       "syna_pal_mem_cpy", capacity, 48, size);
+		printk("\0013[error] %s: Fail to copy identification info\n", "syna_tcm_v1_parse_idinfo");
+		return -22;
+	}
+	memcpy(&tcm->identification_info, data, size);
+	build_id = get_unaligned_le32(tcm->identification_info.build_id);
+	if (tcm->build_id != build_id)
+		tcm->build_id = build_id;
+	tcm->firmware_mode = tcm->identification_info.mode;
+	return 0;
 }

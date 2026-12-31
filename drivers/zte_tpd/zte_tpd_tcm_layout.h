@@ -2,6 +2,8 @@
 #ifndef _ZTE_TPD_TCM_LAYOUT_H
 #define _ZTE_TPD_TCM_LAYOUT_H
 
+#include <linux/completion.h>
+
 struct tcm_dev;
 struct tcm_hw_platform;
 
@@ -173,13 +175,17 @@ struct tcm_dev {
 	u8 reserved_0190[0x58];
 	u32 timing_01e8;
 	u32 timing_01ec;
-	u8 reserved_01f0[0x18];
+	u8 reserved_01f0[0x08];
+	u32 command_status;
+	u8 command_code;
+	u8 reserved_01fd[0x0b];
 	u32 timing_0208;
 	u32 command_delay_ms;
 	u32 timing_0210;
 	u32 timing_0214;
 	u32 timing_0218;
-	u8 reserved_021c[0x24];
+	u8 reserved_021c[0x04];
+	struct completion command_completion;
 	struct tcm_buffer message_buf;
 	u8 reserved_0288[0xc0];
 	u8 rw_mutex[0x30];
@@ -233,6 +239,9 @@ static_assert(offsetof(struct tcm_dev, response.mutex) == 0x158);
 static_assert(offsetof(struct tcm_dev, response.lock_depth) == 0x188);
 static_assert(offsetof(struct tcm_dev, timing_01e8) == 0x1e8);
 static_assert(offsetof(struct tcm_dev, timing_01ec) == 0x1ec);
+static_assert(offsetof(struct tcm_dev, command_status) == 0x1f8);
+static_assert(offsetof(struct tcm_dev, command_code) == 0x1fc);
+static_assert(offsetof(struct tcm_dev, command_completion) == 0x220);
 static_assert(offsetof(struct tcm_dev, timing_0208) == 0x208);
 static_assert(offsetof(struct tcm_dev, command_delay_ms) == 0x20c);
 static_assert(offsetof(struct tcm_dev, timing_0210) == 0x210);

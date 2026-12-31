@@ -1,19 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 void syna_tcm_v1_terminate(struct tcm_dev *tcm)
 {
-  __int64 raw = (__int64)(unsigned long)tcm;
-
-  if ( !tcm )
-  {
-    printk(unk_3365A, "syna_tcm_v1_terminate");
-    return;
-  }
-
-  if ( *(_DWORD *)(raw + 504) != 1 )
-    return;
-
-  printk(unk_3B33C, "syna_tcm_v1_terminate",
-         *(unsigned __int8 *)(raw + 508));
-  *(_DWORD *)(raw + 504) = 2;
-  if ( !completion_done(raw + 544) )
-    complete(raw + 544);
+	if (!tcm) {
+		printk("\0013[error] %s: Invalid tcm device handle\n", "syna_tcm_v1_terminate");
+		return;
+	}
+	if (tcm->command_status != 1)
+		return;
+	printk("\0016[info ] %s: Terminate the processing of command %02X\n\n",
+	       "syna_tcm_v1_terminate", tcm->command_code);
+	tcm->command_status = 2;
+	if (!completion_done(&tcm->command_completion))
+		complete(&tcm->command_completion);
 }

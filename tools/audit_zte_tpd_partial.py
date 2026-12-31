@@ -46,6 +46,8 @@ SUITES['app-info'] = 6912
 SUITES['info-queries'] = 10368
 SUITES['identify'] = 5184
 SUITES['rw-size'] = 27648
+SUITES['parse-idinfo'] = 714
+SUITES['terminate'] = 160
 
 
 def functions(path):

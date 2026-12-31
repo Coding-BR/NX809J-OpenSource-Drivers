@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Resposta de identificação e encerramento / Identification response and termination
+
+A leitura da identificação passou em [714 casos](../validation/zte-tpd-parse-idinfo.json), incluindo cópia parcial e ID sem alinhamento. O encerramento passou em [160 casos](../validation/zte-tpd-terminate.json), incluindo o estado da conclusão. O relatório soma 326.316 verificações offline. São 109 de 359 nomes normalizados iguais e 250 diferentes. Restam 368 diagnósticos em 55 arquivos. Duas compilações coincidem. Sem instalação.
+
+Identification parsing passed 714 cases including partial copies and unaligned build IDs. Termination passed 160 cases including completion state. The report totals 326,316 offline checks. Normalized comparison matched 109 of 359 names, with 250 different. 368 diagnostics remain in 55 files. Two builds matched. No installation.
+
 ## Identificação e limites de transferência / Identification and transfer limits
 
 A identificação passou em [5.184 casos](../validation/zte-tpd-identify.json) e os limites de leitura e escrita em [27.648 casos](../validation/zte-tpd-rw-size.json). Foram comparados modos de firmware, respostas curtas, capacidade, erros e travas. O [relatório](../validation/zte-tpd-trial.json) reúne 325.442 verificações offline. A comparação normalizada encontrou 107 de 359 nomes iguais e 252 diferentes. Restam 370 diagnósticos em 56 arquivos. [Duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. Sem instalação.
