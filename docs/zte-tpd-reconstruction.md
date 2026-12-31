@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Níveis de toque / Touch levels
+
+As rotinas de acompanhamento, sensibilidade e estabilidade usam campos com offsets conferidos em compilação. A [comparação ARM64](../validation/zte-tpd-touch-levels.json) passou em 2.592 casos com valores extremos, composição dos campos, falhas e mensagens simuladas. O [relatório completo](../validation/zte-tpd-trial.json) reúne 241.951 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 384 diagnósticos em 60 arquivos. Duas compilações coincidem. O driver continua parcial e não foi instalado.
+
+The follow-hand, sensitivity and stability routines use fields with compile-time offset checks. ARM64 comparison passed 2,592 cases covering boundary values, packed fields, failures and mocked logging. The full report contains 241,951 offline checks. The strict build reports 384 diagnostics in 60 files. Two builds matched. The driver remains partial and was not installed.
+
 ## Modo de jogo e frequência de toque / Game mode and touch report rate
 
 As duas rotinas agora usam estruturas tipadas e preservam a sequência de comandos e mensagens. O [modo de jogo](../validation/zte-tpd-play-game.json) passou em 432 casos ARM64 e a [frequência](../validation/zte-tpd-report-rate.json) em 360. Foram comparados valores inválidos, falhas de comando e registros simulados. As frequências nos registros são os rótulos do original e não medições físicas. O [relatório completo](../validation/zte-tpd-trial.json) reúne 239.359 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 399 diagnósticos em 63 arquivos. Duas compilações coincidem. Sem instalação.

@@ -31,6 +31,7 @@ SUITES['set-static-config'] = 1442
 SUITES['dynamic-config'] = 3892
 SUITES['play-game'] = 432
 SUITES['report-rate'] = 360
+SUITES['touch-levels'] = 2592
 
 
 def functions(path):
