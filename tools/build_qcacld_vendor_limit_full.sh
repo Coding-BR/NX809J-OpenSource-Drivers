@@ -19,6 +19,14 @@ mkdir "$6"
 out=$(realpath "$6")
 mkdir "$out/source"
 tar -C "$prepared" --exclude='./.git' -cf - . | tar -C "$out/source" -xf -
+# Generate the compatibility headers only in the isolated build copy.
+inc="$out/source/.nx-qcacld3-include"
+mkdir -p "$inc/linux/sched" "$inc/soc/qcom" "$inc/qmi-overlay/linux/soc/qcom"
+cp "$root/drivers/cnss2/include/linux/qcom-iommu-util.h" "$inc/linux/qcom-iommu-util.h"
+cp "$root/drivers/cnss2/include/soc/qcom/secure_buffer.h" "$inc/soc/qcom/secure_buffer.h"
+cp "$root/drivers/cnss2/include/soc/qcom/minidump.h" "$inc/soc/qcom/minidump.h"
+cp "$root/references/oneplus-sm8850-qcacld3/headers/walt.h" "$inc/linux/sched/walt.h"
+cp "$root/references/nx809j-qmi-provider/qmi.h" "$inc/qmi-overlay/linux/soc/qcom/qmi.h"
 patch --batch --fuzz=0 -p1 -d "$out/source" < "$root/references/nx809j-qcacld3/vendor-config-limit.patch"
 case "${NX_QCACLD_CHANNEL_WIDTH_LIMIT:-0}" in
     0) ;;

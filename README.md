@@ -8,6 +8,8 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
+**Wi-Fi · ligação parcial de fontes / partial source link.** [564/595 CRCs vêm de fontes compiladas](docs/qcacld3-source-link.md), incluindo 43 de cfg80211 parcial. Restam 31 CRCs de diagnóstico e diferenças de código. Sem instalação. / Full equivalence remains unverified.
+
 **CNSS2 · provedores recompilados / rebuilt providers.** [372/372 CRCs de importação vêm de fontes compiladas](docs/cnss2-source-audit.md). As duas compilações coincidem e 511/511 funções correspondem após normalização. Sem instalação ou teste físico nesta rodada. / Two identical builds, no installation or hardware test in this round.
 
 **BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs e 5.088 cenários simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
