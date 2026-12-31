@@ -1,124 +1,77 @@
-__int64 __fastcall syna_tcm_set_up_flash_access(__int64 a1, __int64 a2, __int64 a3, unsigned int a4)
-{
-  __int64 result; // x0
-  unsigned int v7; // w21
-  unsigned int boot_info; // w0
-  __int64 v10; // x2
-  void *v11; // x8
-  unsigned int v12; // w19
-  __int64 v13; // x2
-  unsigned __int64 i; // x8
-  unsigned int v15; // w19
-  unsigned int v16; // w20
-  __int64 v17; // x2
-  __int64 v18; // x2
-  __int64 v19; // x2
-  unsigned int v20; // w8
-  int v21; // w8
-  _BYTE *v22; // x9
-  void *v23; // x0
-  __int64 v24; // x2
-  _QWORD v25[7]; // [xsp+8h] [xbp-38h] BYREF
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/unaligned.h>
+#include "defs.h"
 
-  v25[6] = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  memset(v25, 0, 48);
-  if ( !a2 )
-  {
-    printk(unk_33F04, "syna_tcm_set_up_flash_access", a3);
-    result = 4294967055LL;
-    goto LABEL_27;
-  }
-  v7 = a3;
-  printk(unk_38AA0, "syna_tcm_set_up_flash_access", a3);
-  boot_info = syna_tcm_identify(
-      (struct tcm_dev *)a1,
-      (struct tcm_identification_info *)v25, v7);
-  if ( (boot_info & 0x80000000) != 0 )
-  {
-    v11 = unk_3BB0C;
-LABEL_5:
-    v12 = boot_info;
-    printk(v11, "syna_tcm_set_up_flash_access", v10);
-    result = v12;
-    goto LABEL_27;
-  }
-  if ( BYTE1(v25[0]) == 1 )
-  {
-    printk(unk_372D2, "syna_tcm_set_up_flash_access", v10);
-    boot_info = syna_tcm_switch_fw_mode(a1, 11, a4);
-    if ( (boot_info & 0x80000000) != 0 )
-    {
-      v11 = unk_3B47F;
-      goto LABEL_5;
-    }
-  }
-  v13 = *(unsigned __int8 *)(a1 + 9);
-  if ( (_DWORD)v13 != 11 )
-  {
-    v15 = boot_info;
-    printk(unk_356FE, "syna_tcm_set_up_flash_access", v13);
-    result = v15;
-    goto LABEL_27;
-  }
-  for ( i = 0; i != 16; ++i )
-  {
-    if ( *(_BYTE *)(a1 + i + 130) == 58 )
-    {
-      if ( i > 0xC )
-        __break(0x5512u);
-      if ( (*(_BYTE *)(a1 + i + 133) & 0x20) != 0 )
-        *(_BYTE *)(a2 + 136) = 1;
-    }
-  }
-  *(_QWORD *)(a2 + 32) = a1 + 224;
-  boot_info = syna_tcm_get_boot_info(
-      (struct tcm_dev *)a1,
-      (struct tcm_boot_info *)(a1 + 224), v7);
-  if ( (boot_info & 0x80000000) != 0 )
-  {
-    v11 = unk_363CD;
-    goto LABEL_5;
-  }
-  printk(unk_3573B, "syna_tcm_set_up_flash_access", **(unsigned __int8 **)(a2 + 32));
-  v16 = *(_DWORD *)(a1 + 56);
-  v17 = 2 * (unsigned int)*(unsigned __int8 *)(*(_QWORD *)(a2 + 32) + 4LL);
-  *(_DWORD *)(a2 + 44) = v17;
-  printk(unk_3C1A2, "syna_tcm_set_up_flash_access", v17);
-  v18 = 2 * (unsigned int)*(unsigned __int16 *)(*(_QWORD *)(a2 + 32) + 5LL);
-  *(_DWORD *)(a2 + 40) = v18;
-  printk(unk_32C26, "syna_tcm_set_up_flash_access", v18);
-  v19 = *(unsigned __int16 *)(*(_QWORD *)(a2 + 32) + 7LL);
-  *(_DWORD *)(a2 + 48) = v19;
-  printk(unk_37A01, "syna_tcm_set_up_flash_access", v19);
-  v20 = *(_DWORD *)(a2 + 44);
-  if ( v16 && v20 > v16 )
-  {
-    *(_DWORD *)(a2 + 44) = v16;
-  }
-  else if ( !v20 )
-  {
-    v23 = unk_3ADEA;
-    goto LABEL_30;
-  }
-  v21 = *(_DWORD *)(a2 + 40);
-  if ( !v21 )
-  {
-    v23 = unk_3B4AC;
-LABEL_30:
-    printk(v23, "syna_tcm_set_up_flash_access", 0);
-    result = 4294967055LL;
-    goto LABEL_27;
-  }
-  v22 = *(_BYTE **)(a2 + 32);
-  if ( *v22 == 3 )
-  {
-    v24 = v21 * (unsigned int)(unsigned __int8)v22[20];
-    *(_DWORD *)(a2 + 60) = v24;
-    printk(unk_35097, "syna_tcm_set_up_flash_access", v24);
-    printk(unk_3BB35, "syna_tcm_set_up_flash_access", *(unsigned __int8 *)(*(_QWORD *)(a2 + 32) + 20LL));
-  }
-  result = 0;
-LABEL_27:
-  _ReadStatusReg(SP_EL0);
-  return result;
+/* Partial layout of the flash-access descriptor used by the stock callers. */
+struct tcm_flash_access {
+	u8 reserved_00[0x20];
+	struct tcm_boot_info *boot_info;
+	u32 erase_page_size;
+	u32 write_block_size;
+	u32 max_write_payload_size;
+	u8 reserved_34[0x08];
+	u32 v3_page_size;
+	u8 reserved_40[0x48];
+	u8 feature_88;
+};
+static_assert(offsetof(struct tcm_flash_access, boot_info) == 0x20);
+static_assert(offsetof(struct tcm_flash_access, erase_page_size) == 0x28);
+static_assert(offsetof(struct tcm_flash_access, write_block_size) == 0x2c);
+static_assert(offsetof(struct tcm_flash_access, max_write_payload_size) == 0x30);
+static_assert(offsetof(struct tcm_flash_access, v3_page_size) == 0x3c);
+static_assert(offsetof(struct tcm_flash_access, feature_88) == 0x88);
+static_assert(offsetof(struct tcm_dev, boot_info) == 0xe0);
+
+int syna_tcm_set_up_flash_access(struct tcm_dev *tcm, struct tcm_flash_access *access,
+				unsigned int timeout_ms, unsigned int delay_ms)
+{
+	struct tcm_identification_info id = {};
+	const u8 *ident;
+	unsigned int i;
+	u32 write_size, erase_size;
+	int ret;
+
+	if (!tcm || !access)
+		return -241;
+
+	ret = syna_tcm_identify(tcm, &id, timeout_ms);
+	if (ret < 0)
+		return ret;
+	if (id.mode == 1) {
+		ret = syna_tcm_switch_fw_mode(tcm, 11, delay_ms);
+		if (ret < 0)
+			return ret;
+	}
+	if (tcm->firmware_mode != 11)
+		return ret;
+
+	ident = (const u8 *)&tcm->identification_info;
+	for (i = 0; i < 16; i++) {
+		if (ident[2 + i] != ':')
+			continue;
+		if (i > 12)
+			return -EINVAL;
+		if (ident[5 + i] & 0x20)
+			access->feature_88 = 1;
+	}
+
+	access->boot_info = &tcm->boot_info;
+	ret = syna_tcm_get_boot_info(tcm, access->boot_info, timeout_ms);
+	if (ret < 0)
+		return ret;
+
+	access->write_block_size = 2 * tcm->boot_info.write_block_size_words;
+	access->erase_page_size = 2 * get_unaligned_le16(tcm->boot_info.erase_page_size_words);
+	access->max_write_payload_size = get_unaligned_le16(tcm->boot_info.max_write_payload_size);
+	write_size = access->write_block_size;
+	erase_size = access->erase_page_size;
+	if (tcm->max_write_size && write_size > tcm->max_write_size)
+		access->write_block_size = tcm->max_write_size;
+	else if (!write_size)
+		return -241;
+	if (!erase_size)
+		return -241;
+	if (tcm->boot_info.version == 3)
+		access->v3_page_size = erase_size * tcm->boot_info.v3_page_size_words;
+	return 0;
 }

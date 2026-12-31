@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Acesso flash / Flash access
+
+A [rotina tipada](../validation/zte-tpd-flash-access.json) passou em 2.736 comparações simuladas de identificação, mudança de modo e dados de boot. A candidata também trata quatro entradas inválidas. O original pode interromper a execução com separadores tardios, enquanto a candidata retorna erro. A [análise Ghidra](../validation/zte-tpd-flash-access-ghidra.json) cobriu 740 bytes.
+
+Os chamadores ainda usam representações decompiladas da pilha. O layout, a duração dos objetos e a ABI desses chamadores precisam de auditoria antes de um teste físico. Não houve escrita flash. A bateria soma **467.760 verificações em 79 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 260 diagnósticos rigorosos em 34 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+[Typed flash access](../validation/zte-tpd-flash-access.json) passed 2,736 simulated identification, mode-switch and boot-data comparisons. The candidate also handles four invalid inputs. Stock may trap on late separators while the candidate returns an error. [Ghidra analysis](../validation/zte-tpd-flash-access-ghidra.json) covered 740 bytes.
+
+Callers still use decompiled stack representations. Their layout, object lifetime and ABI require an audit before a physical trial. No flash writes were performed. The full suite contains **467,760 checks across 79 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 260 strict diagnostics remain in 34 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Espera por relatórios / Report waits
 
 A [espera tipada](../validation/zte-tpd-wait-report.json) passou em 20.088 comparações simuladas de eventos, tempo e interrupções. A candidata verifica o transporte ausente em um caso adicional. A [análise Ghidra](../validation/zte-tpd-wait-report-ghidra.json) cobriu 604 bytes.
