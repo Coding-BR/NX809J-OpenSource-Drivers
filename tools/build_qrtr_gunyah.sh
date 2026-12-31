@@ -22,7 +22,7 @@ done
 args+=(--inferred qcom_scm_assign_mem=qcom-scm)
 python3 "$ROOT/tools/prepare_module_symvers.py" --input "$SYMVERS" --output "$OUT/providers.symvers" --exclude "$STOCK" "${args[@]}"
 make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 KBUILD_GENDWARFKSYMS_STABLE=1 M="$M" \
-  KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/net/qrtr -I$ROOT/drivers/dmesg_dumper/include -I$KERNEL_SOURCE -DCONFIG_GH_DBL=1 -DCONFIG_GH_RM_DRV=1 -DCONFIG_QTVM_WITH_AVF=1 -Wno-error=macro-redefined" \
+  KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/net/qrtr -fdebug-prefix-map=$M=../soc-repo/net/qrtr -fdebug-prefix-map=$KERNEL_OUT=../nx809j-kernel-out -fdebug-prefix-map=$ROOT=../nx809j -I$ROOT/drivers/dmesg_dumper/include -I$KERNEL_SOURCE -DCONFIG_GH_DBL=1 -DCONFIG_GH_RM_DRV=1 -DCONFIG_QTVM_WITH_AVF=1 -Wno-error=macro-redefined" \
   KBUILD_EXTRA_SYMBOLS="$OUT/providers.symvers" modules 2>&1 | tee "$OUT/build.log"
 CANDIDATE="$M/qrtr-gunyah.ko"
 "$TEST_PYTHON" "$ROOT/tools/compare_all_function_symbols.py" --stock "$STOCK" --candidate "$CANDIDATE" > "$OUT/functions.json"

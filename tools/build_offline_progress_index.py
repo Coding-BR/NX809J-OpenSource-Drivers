@@ -18,6 +18,14 @@ RANK = {
 
 
 def classify(report):
+    # A source-linked consumer still depends on the unsafe stock-trace QRTR
+    # diagnostic. Keep it outside the unrestricted source-CRC category.
+    if (report.get("state") == "offline_source_linked_diagnostic"
+            and report.get("normalized_runtime_match") is True
+            and report.get("provider_limitations")
+            and report.get("matching_function_bytes") == report.get("function_count")
+            and report.get("function_count", 0) > 0):
+        return "offline_match_with_partial_provider"
     if (report.get("core_provider") == "candidate_diagnostic"
             and report.get("runtime_match") is True
             and report.get("layout_match") is True

@@ -30,6 +30,11 @@ bash tools/build_qrtr_stock_trace_review.sh "$KERNEL_SOURCE" "$KERNEL_OUT" \
   validation/qrtr-power-review-base.json "$NEW_QRTR_DIR" \
   "$NEW_IPC_DIR/module/qcom_ipc_logging.ko" "$NEW_IPC_DIR/report.json"
 
+"$TEST_PYTHON" tools/report_qrtr_stock_trace.py \
+  --stock "$STOCK_DIR/qrtr.ko" --candidate "$NEW_QRTR_DIR/qrtr.ko" \
+  --ipc "$NEW_IPC_DIR/module/qcom_ipc_logging.ko" \
+  --ipc-report "$NEW_IPC_DIR/report.json" --output "$NEW_REPORT_DIR"
+
 "$TEST_PYTHON" tests/test_qrtr_stock_trace_review.py
 ~~~
 

@@ -2,6 +2,8 @@
 
 > **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qrtr-gunyah-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.
 
+> **Revisão offline posterior / Later offline review** — [Cadeia de provedores recompilados](qrtr-gunyah-source-link.md) compara todos os CRCs de importação com fontes locais. / The [source-linked review](qrtr-gunyah-source-link.md) compares all imports using locally built providers.
+
 ## Português
 
 **Correspondência offline com revisão dos provedores pendente.** O módulo transporta pacotes QRTR por uma fila compartilhada com Gunyah e usa campainhas para notificação.

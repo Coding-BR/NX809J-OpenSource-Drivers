@@ -1,0 +1,162 @@
+{
+  "arch/arm64/kernel/io.c": {
+    "sha256": "336bfe54eaec46b04a7bad69ea6eb323b6acf5e63b671506c64a5560440a8926",
+    "symbols": [
+      "__memcpy_fromio",
+      "__memcpy_toio"
+    ]
+  },
+  "arch/arm64/lib/memset.S": {
+    "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+    "symbols": [
+      "memset"
+    ]
+  },
+  "drivers/base/core.c": {
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": [
+      "_dev_err"
+    ]
+  },
+  "drivers/base/devres.c": {
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": [
+      "devm_kmalloc"
+    ]
+  },
+  "drivers/base/platform.c": {
+    "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+    "symbols": [
+      "__platform_driver_register",
+      "platform_driver_unregister"
+    ]
+  },
+  "drivers/of/address.c": {
+    "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+    "symbols": [
+      "of_address_to_resource"
+    ]
+  },
+  "drivers/of/base.c": {
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": [
+      "__of_parse_phandle_with_args",
+      "of_find_compatible_node",
+      "of_find_property"
+    ]
+  },
+  "drivers/of/property.c": {
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": [
+      "of_property_read_variable_u32_array"
+    ]
+  },
+  "drivers/virt/gunyah/gunyah_qtvm.c": {
+    "sha256": "284181fd773fd2e8da6611db49f67d63440e875bc95ce6362087914f6657850d",
+    "symbols": [
+      "gunyah_qtvm_register_notifier",
+      "gunyah_qtvm_unregister_notifier"
+    ]
+  },
+  "kernel/dma/mapping.c": {
+    "sha256": "13d48f4099de8962234164f25b76478aa31eb034a1405e95dcd5827509b38193",
+    "symbols": [
+      "dma_alloc_attrs",
+      "dma_free_attrs"
+    ]
+  },
+  "kernel/locking/mutex.c": {
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": [
+      "__mutex_init",
+      "mutex_lock",
+      "mutex_unlock"
+    ]
+  },
+  "kernel/locking/spinlock.c": {
+    "sha256": "ad0959a4499a6d63778884b78d264050360f4c74bc3b9396dacedec8944b02c6",
+    "symbols": [
+      "_raw_spin_lock_irqsave",
+      "_raw_spin_unlock_irqrestore"
+    ]
+  },
+  "kernel/module/version.c": {
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": [
+      "module_layout"
+    ]
+  },
+  "kernel/panic.c": {
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": [
+      "__stack_chk_fail"
+    ]
+  },
+  "kernel/sched/build_utility.c": {
+    "sha256": "9291d5887b521d3636e12ad4cff09feda4a8ff8f30980109478ef2edc16451e4",
+    "symbols": [
+      "__init_waitqueue_head",
+      "__wake_up",
+      "finish_wait",
+      "init_wait_entry",
+      "prepare_to_wait_event"
+    ]
+  },
+  "kernel/time/timer.c": {
+    "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+    "symbols": [
+      "schedule_timeout"
+    ]
+  },
+  "kernel/workqueue.c": {
+    "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+    "symbols": [
+      "cancel_work_sync",
+      "queue_work_on",
+      "system_wq"
+    ]
+  },
+  "lib/alloc_tag.c": {
+    "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+    "symbols": [
+      "mem_alloc_profiling_key"
+    ]
+  },
+  "lib/devres.c": {
+    "sha256": "0675da21c72f851fd39f0e2007b6350710911511e66f161da19a99c92691165f",
+    "symbols": [
+      "devm_ioremap_resource"
+    ]
+  },
+  "lib/scatterlist.c": {
+    "sha256": "c95406351e0759def30e8d938fbbe486716719fde66e81bdb63c96e320bc9aa5",
+    "symbols": [
+      "sg_init_table",
+      "sg_miter_next",
+      "sg_miter_skip",
+      "sg_miter_start",
+      "sg_miter_stop",
+      "sg_nents"
+    ]
+  },
+  "mm/slab_common.c": {
+    "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+    "symbols": [
+      "kmalloc_caches"
+    ]
+  },
+  "mm/slub.c": {
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": [
+      "__kmalloc_cache_noprof",
+      "kfree"
+    ]
+  },
+  "net/core/skbuff.c": {
+    "sha256": "1de4aafef440b54ee638ce7be17161b68d251d4d16dc47b1d57e390b7e997865",
+    "symbols": [
+      "sk_skb_reason_drop",
+      "skb_to_sgvec"
+    ]
+  }
+}
