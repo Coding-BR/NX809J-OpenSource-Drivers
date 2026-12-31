@@ -34,6 +34,7 @@ SUITES['flash-update-lockdown'] = 775
 SUITES['flash-firmware'] = 966
 SUITES['flash-update-cs'] = 773
 SUITES['flash-check-block'] = 12674
+SUITES['flash-write'] = 3243
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824

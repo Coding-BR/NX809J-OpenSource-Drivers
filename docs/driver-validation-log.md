@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita flash passou em 3.243 comparações emuladas. Restam 215 diagnósticos em 26 arquivos. Sem escrita física ou instalação. / Flash write passed 3,243 emulated comparisons. No physical write or installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Seleção de blocos passou em 12.674 comparações emuladas. Restam 220 diagnósticos em 27 arquivos. Sem instalação. / Block eligibility passed 12,674 emulated comparisons. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). CS passou em 773 comparações simuladas. Nove chamadores flash tipados. Restam 220 diagnósticos em 27 arquivos. Sem instalação. / CS passed 773 simulated comparisons. Nine flash callers typed. No installation.

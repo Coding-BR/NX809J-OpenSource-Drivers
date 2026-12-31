@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Escrita flash emulada / Emulated flash write
+
+A [rotina tipada](../validation/zte-tpd-flash-write.json) passou em 3.243 comparações de pacotes, divisão em partes, atrasos e falhas de alocação ou transporte. A [análise Ghidra](../validation/zte-tpd-flash-write-ghidra.json) cobriu 964 bytes. A candidata rejeita tamanhos e ponteiros inválidos. Nenhuma escrita física ocorreu.
+
+A bateria soma **497.054 verificações em 91 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 215 diagnósticos rigorosos em 26 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed routine](../validation/zte-tpd-flash-write.json) passed 3,243 packet, chunking, delay and failure comparisons. [Ghidra analysis](../validation/zte-tpd-flash-write-ghidra.json) covered 964 bytes. The candidate rejects invalid sizes and pointers. No physical write occurred.
+
+The suite contains **497,054 checks across 91 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 215 strict diagnostics remain in 26 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Seleção de blocos flash / Flash block eligibility
 
 A [seleção tipada](../validation/zte-tpd-flash-check-block.json) passou em 12.674 comparações emuladas. Os testes identificaram diferenças nos casos de tamanho zero e configuração ausente, corrigidas antes da compilação final. A [análise Ghidra](../validation/zte-tpd-flash-check-block-ghidra.json) cobriu 476 bytes. Dois casos adicionais verificam entradas ausentes. Nenhuma operação física foi realizada.

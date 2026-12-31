@@ -156,6 +156,8 @@ struct tcm_flash_access {
 	u8 feature_88;
 	u8 reserved_89[3];
 	u32 field_8c;
+	u32 transferred_90;
+	u32 reserved_94;
 };
 static_assert(offsetof(struct tcm_flash_access, boot_info) == 0x20);
 static_assert(offsetof(struct tcm_flash_access, erase_page_size) == 0x28);
@@ -165,7 +167,8 @@ static_assert(offsetof(struct tcm_flash_access, boot_config_start) == 0x38);
 static_assert(offsetof(struct tcm_flash_access, v3_page_size) == 0x3c);
 static_assert(offsetof(struct tcm_flash_access, buffer) == 0x40);
 static_assert(offsetof(struct tcm_flash_access, feature_88) == 0x88);
-static_assert(sizeof(struct tcm_flash_access) == 0x90);
+static_assert(offsetof(struct tcm_flash_access, transferred_90) == 0x90);
+static_assert(sizeof(struct tcm_flash_access) == 0x98);
 
 struct tcm_features_info {
 	u8 raw[0x10];
