@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Consulta F0 RichTap passou em cinco casos adicionais. Regressões passaram. Sem instalação. / RichTap F0 query passed five additional cases. Regressions passed. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Rotação passou em 1.000 casos simulados. Restam 381 diagnósticos em 59 arquivos. Duas compilações idênticas. Sem instalação. / Rotation passed 1,000 simulated cases. 381 diagnostics remain in 59 files. Two builds matched. No installation.
 
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Enfileiramento RichTap comparado em dois estados simulados. Fila ainda precisa de integração. Sem instalação. / RichTap stop queue matched two simulated outcomes. Queue lifecycle integration remains pending. No installation.

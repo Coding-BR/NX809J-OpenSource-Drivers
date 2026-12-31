@@ -499,3 +499,26 @@ probe allocates an ordered queue. Candidate queue creation, failure handling
 and destruction still need lifecycle integration. Fourteen simulated ioctl
 cases and prior regressions passed. Two code sections matched. The ioctl is
 unregistered and hardware remains unverified. No installation took place.
+
+## Consulta F0 RichTap · R21 offline
+
+O comando `0x5211` copia quatro bytes para o usuário. O campo do original
+é identificado como F0 pelo uso em `aw8693x_get_f0`. A
+[rotina candidata](../drivers/haptic_86938_review/nx809j_richtap_simple_ioctl.h)
+copia o valor armazenado e retorna `-EFAULT` quando a cópia falha.
+
+Os [19 casos de ioctl](../validation/haptic-86938-nx809j-richtap-f0/ioctl-emulation.json)
+incluem cinco casos novos para F0, com zero, valor típico, valor máximo,
+falha de cópia e ponteiro nulo. As
+[regressões](../validation/haptic-86938-nx809j-richtap-f0/regression-summary.json)
+passaram e [duas compilações](../validation/haptic-86938-nx809j-richtap-f0/reproducibility.json)
+produziram a mesma seção de código. O ioctl continua sem registro.
+Integração, CRCs e hardware seguem pendentes. Sem instalação.
+
+## RichTap F0 query · R21 offline
+
+Command `0x5211` copies four bytes to userspace. The stock field is
+identified as F0 from its use in `aw8693x_get_f0`. Five F0 cases matched,
+including copy failures and a null pointer. Prior regressions passed and two
+code sections matched. The ioctl remains unregistered. Integration, CRCs and
+hardware remain unverified. No installation took place.

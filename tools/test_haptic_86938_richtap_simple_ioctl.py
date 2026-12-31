@@ -43,7 +43,7 @@ def extract(path, symbol):
         return bytes(code)
 
 
-def run(code, stock, cmd, fail, gain=None, queue_result=None, missing_queue=False):
+def run(code, stock, cmd, fail, gain=None, queue_result=None, missing_queue=False, f0=None):
     uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     for addr, size in ((CODE, 0x4000), (SERVICES, 0x1000), (DATA, 0x8000),
                        (STACK, 0x4000), (STOP, 0x1000)):
@@ -58,6 +58,8 @@ def run(code, stock, cmd, fail, gain=None, queue_result=None, missing_queue=Fals
     funcs = DATA + 0x4000
     uc.mem_write(haptic + (0x5c8 if stock else 1320), struct.pack("<Q", funcs))
     uc.mem_write(funcs + (0x88 if stock else 120), struct.pack("<Q", GAIN))
+    if f0 is not None:
+        uc.mem_write(haptic + (0x60 if stock else 108), struct.pack("<I", f0))
     queue = DATA + 0x6000
     if not missing_queue:
         uc.mem_write(haptic + (0x448 if stock else 1128), struct.pack("<Q", queue))
@@ -65,7 +67,8 @@ def run(code, stock, cmd, fail, gain=None, queue_result=None, missing_queue=Fals
     pointer = 0 if fail == "null" else user
     uc.reg_write(arm.UC_ARM64_REG_SP, STACK + 0x3ff0)
     uc.reg_write(arm.UC_ARM64_REG_X30, STOP)
-    uc.reg_write(arm.UC_ARM64_REG_X0, file if stock else haptic if gain is not None or queue_result is not None else cmd)
+    needs_haptic = gain is not None or queue_result is not None or f0 is not None
+    uc.reg_write(arm.UC_ARM64_REG_X0, file if stock else haptic if needs_haptic else cmd)
     uc.reg_write(arm.UC_ARM64_REG_X1, cmd if stock else gain if gain is not None else pointer)
     uc.reg_write(arm.UC_ARM64_REG_X2, (gain if gain is not None else pointer) if stock else 0)
     copies, gains, queues, recent = [], [], [], deque(maxlen=12)
@@ -155,6 +158,14 @@ def main():
     missing = run(stop_code, False, 0x5212, False, queue_result=0, missing_queue=True)
     if missing["return"] != -19 or missing["queues"]:
         raise AssertionError(f"Missing queue guard failed: {missing}")
+    f0_code = extract(a.candidate, "richtap_f0_ioctl")
+    for value, failure in ((0, False), (1735, False), (0xffffffff, False),
+                           (1735, "copy_failure"), (1735, "null")):
+        before = run(old, True, 0x5211, failure, f0=value)
+        after = run(f0_code, False, 0x5211, failure, f0=value)
+        if before != after:
+            raise AssertionError(f"F0 {value}: {before=} {after=}")
+        cases.append({"command": "0x5211", "f0": value, "copy_failure": failure, "match": True, **after})
     result = {"stock_sha256": STOCK_SHA, "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
               "cases": cases, "candidate_missing_queue_guard": missing,
               "scope": "Selected commands only. User access, logging and queueing are simulated. No ioctl registration or hardware test."}

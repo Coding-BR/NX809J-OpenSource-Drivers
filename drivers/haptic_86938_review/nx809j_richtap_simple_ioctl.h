@@ -39,3 +39,12 @@ static __used noinline long richtap_queue_stop_ioctl(struct aw_haptic *aw_haptic
 		      &aw_haptic->richtap_stop_work);
 	return 0;
 }
+
+/* Command 0x5211 returns the cached F0 value. */
+static __used noinline long richtap_f0_ioctl(struct aw_haptic *aw_haptic,
+					     unsigned long arg)
+{
+	u32 f0 = aw_haptic->f0;
+
+	return copy_to_user((void __user *)arg, &f0, sizeof(f0)) ? -EFAULT : 0;
+}
