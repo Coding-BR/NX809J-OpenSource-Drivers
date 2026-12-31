@@ -29,7 +29,9 @@
     "variants/nbia-reconstruction/sched-walt/nbia_init.c",
     "variants/nbia-reconstruction/sched-walt/nbia_init.h",
     "variants/nbia-reconstruction/sched-walt/nbia_safg.c",
-    "variants/nbia-reconstruction/sched-walt/nbia_safg.h"
+    "variants/nbia-reconstruction/sched-walt/nbia_safg.h",
+    "variants/nbia-reconstruction/sched-walt/nbia_trace.c",
+    "variants/nbia-reconstruction/sched-walt/nbia_trace.h"
   ],
   "nbia_init_attribute_evidence": {
     "method": "ELF .data and .rodata relocations plus ARM64 emulation of ordered names and permissions",
@@ -528,5 +530,16 @@
       "section": ".text",
       "size": 748
     }
+  },
+  "trace_metadata_evidence": {
+    "comparison_tool": "tools/compare_sched_walt_trace_metadata.py",
+    "events": [
+      "safg_sau_adjust_util",
+      "safg_sau_cnt_calc",
+      "safg_update_sau_counter",
+      "sched_nbia_task_demand_boost",
+      "sched_nbia_task_sched_switch"
+    ],
+    "source": "Stock ELF trace_event_fields and print_fmt symbols"
   }
 }

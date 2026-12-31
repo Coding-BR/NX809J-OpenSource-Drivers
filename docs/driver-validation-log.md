@@ -867,3 +867,4 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 
 
 **ZRAM · variante experimental / experimental variant.** [58/58 funções, 127 CRCs, 46 marcadores KCFI e 1.050 relocações](zram-oneplus-source-probe.md) coincidem. Passaram 48 limites e seis sequências emulados. A proteção de tamanho zero foi removida somente na variante experimental. QPaCE permanece parcial e o swap está ativo. Sem instalação. / QPaCE remains partial and swap is active. No installation.
+**WALT · rastreamento / tracing.** [Cinco eventos Nubia e SAFG](sched-walt-nbia-reconstruction.md) têm campos e formatos de impressão idênticos aos do ELF original. Demanda e ajuste SAFG ligados aos caminhos candidatos. 711 corpos coincidem em bytes, 728 após normalização de chamadas, com 24 CRCs exportados coincidentes. Resta uma função ausente por nome. Dois builds idênticos. Sem instalação. / Other emissions and kernel delivery remain unverified. No installation.

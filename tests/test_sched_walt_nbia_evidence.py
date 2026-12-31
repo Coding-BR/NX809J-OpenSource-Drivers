@@ -25,7 +25,8 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_update_history_patch_sha256", "nbia-update-history.patch"),
                             ("nbia_fork_patch_sha256", "nbia-fork.patch"),
                             ("nbia_init_patch_sha256", "nbia-init.patch"),
-                            ("safg_map_patch_sha256", "safg-map.patch")):
+                            ("safg_map_patch_sha256", "safg-map.patch"),
+                            ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
 
     def test_comparison_scope_and_regressions(self):
@@ -48,6 +49,15 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertTrue(repro["byte_identical"])
         self.assertEqual(repro["object_sha256"], report["object_sha256"])
         self.assertFalse(repro["device_test"])
+
+    def test_trace_metadata_matches_stock(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        traces = load("validation/sched-walt-trace-metadata.json")
+        self.assertTrue(traces["passed"])
+        self.assertEqual(traces["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(traces["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(len(traces["events"]), 5)
+        self.assertTrue(all(event["matches"] for event in traces["events"].values()))
 
     def test_emulation_evidence_matches_object(self):
         report = load("validation/sched-walt-nbia-review.json")

@@ -1,0 +1,25 @@
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -27,6 +27,7 @@
+ #include "nbia_init.h"
+ #include "nbia_task.h"
+ #include "trace.h"
++#include "nbia_trace.h"
+ #include "sysctl_walt_stats.h"
+ #if IS_ENABLED(CONFIG_OPLUS_FEATURE_FRAME_BOOST)
+ #include <frame_boost/frame_group.h>
+@@ -2504,8 +2505,12 @@
+ 		update_obet_task(p, rq, demand);
+ 	pred_demand_scaled = predict_and_update_buckets(p, runtime_scaled);
+ 	demand_scaled = scale_time_to_util(demand);
+-	demand_scaled = max_t(u32, demand_scaled,
+-			      nbia_task_demand_boost(p, demand_scaled));
++	{
++		u32 nbia_demand = nbia_task_demand_boost(p, demand_scaled);
++
++		trace_sched_nbia_task_demand_boost(p, demand_scaled, nbia_demand);
++		demand_scaled = max_t(u32, demand_scaled, nbia_demand);
++	}
+ 
+ 	/*
+ 	 * Avoid double accounting of task demand as demand will be updated

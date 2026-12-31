@@ -4,6 +4,7 @@
 #include <linux/percpu.h>
 #include <linux/types.h>
 #include "nbia_safg.h"
+#include "nbia_trace.h"
 
 static int safg_enable;
 static int safg_policy = 4;
@@ -58,5 +59,8 @@ unsigned int safg_adjust_util(unsigned int cpu, unsigned long *util)
 	default:
 		break;
 	}
+	trace_safg_sau_adjust_util(cpu, original, normal, stall,
+				  (u64)(s64)READ_ONCE(safg_reduce_pct), original - min(reduction, maximum),
+				  *util, policy);
 	return cpu;
 }

@@ -1,0 +1,233 @@
+{
+  "candidate_sha256": "99862c66cfbc10d3ceed591456f63078d8aa942178bb45538c2a952753814052",
+  "events": {
+    "safg_sau_adjust_util": {
+      "matches": true,
+      "metadata": {
+        "fields": [
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "cpu",
+            "type": "int"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "orig",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "normal",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "stall",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "reduce_pct",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "sau_result",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "final_util",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "policy",
+            "type": "int"
+          },
+          {
+            "layout_bytes": "000000000000000000000000000000000000000000000000",
+            "name": null,
+            "type": null
+          }
+        ],
+        "format": "\"cpu=%d orig=%llu normal=%llu stall=%llu reduce_pct=%llu sau_result=%llu final_util=%llu report_policy=%d\", REC->cpu, REC->orig, REC->normal, REC->stall, REC->reduce_pct, REC->sau_result, REC->final_util, REC->policy"
+      }
+    },
+    "safg_sau_cnt_calc": {
+      "matches": true,
+      "metadata": {
+        "fields": [
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "cpu",
+            "type": "int"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "avg_freq",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "stall_avg",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "max_freq",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "capacity",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "000000000000000000000000000000000000000000000000",
+            "name": null,
+            "type": null
+          }
+        ],
+        "format": "\"cpu=%d avg_freq=%lu stall_avg=%lu max_freq=%lu capacity=%lu\", REC->cpu, REC->avg_freq, REC->stall_avg, REC->max_freq, REC->capacity"
+      }
+    },
+    "safg_update_sau_counter": {
+      "matches": true,
+      "metadata": {
+        "fields": [
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "cpu",
+            "type": "int"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "time",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "delta_0",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "delta_1",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "delta_2",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "delta_3",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "delta_time",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "normal_util",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "stall_util",
+            "type": "u64"
+          },
+          {
+            "layout_bytes": "000000000000000000000000000000000000000000000000",
+            "name": null,
+            "type": null
+          }
+        ],
+        "format": "\"cpu=%d delta_cntr=%llu,%llu,%llu,%llu delta_time=%llu util=%llu,%llu time=%llu\", REC->cpu, REC->delta_0, REC->delta_1, REC->delta_2, REC->delta_3, REC->delta_time, REC->normal_util, REC->stall_util, REC->time"
+      }
+    },
+    "sched_nbia_task_demand_boost": {
+      "matches": true,
+      "metadata": {
+        "fields": [
+          {
+            "layout_bytes": "100000000100000000000000000000001000000000000000",
+            "name": "comm",
+            "type": "char[TASK_COMM_LEN]"
+          },
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "pid",
+            "type": "pid_t"
+          },
+          {
+            "layout_bytes": "040000000400000000000000000000000000000000000000",
+            "name": "pred_demand",
+            "type": "unsigned int"
+          },
+          {
+            "layout_bytes": "040000000400000000000000000000000000000000000000",
+            "name": "nbia_demand",
+            "type": "unsigned int"
+          },
+          {
+            "layout_bytes": "000000000000000000000000000000000000000000000000",
+            "name": null,
+            "type": null
+          }
+        ],
+        "format": "\"nbia_task_demand_boost %d (%s): pred_demand %u nbia_demand %d \n\", REC->pid, REC->comm, REC->pred_demand, REC->nbia_demand"
+      }
+    },
+    "sched_nbia_task_sched_switch": {
+      "matches": true,
+      "metadata": {
+        "fields": [
+          {
+            "layout_bytes": "100000000100000000000000000000001000000000000000",
+            "name": "p_comm",
+            "type": "char[TASK_COMM_LEN]"
+          },
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "p_pid",
+            "type": "pid_t"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "p_affinity",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "100000000100000000000000000000001000000000000000",
+            "name": "q_comm",
+            "type": "char[TASK_COMM_LEN]"
+          },
+          {
+            "layout_bytes": "040000000400000001000000000000000000000000000000",
+            "name": "q_pid",
+            "type": "pid_t"
+          },
+          {
+            "layout_bytes": "080000000800000000000000000000000000000000000000",
+            "name": "q_affinity",
+            "type": "unsigned long"
+          },
+          {
+            "layout_bytes": "000000000000000000000000000000000000000000000000",
+            "name": null,
+            "type": null
+          }
+        ],
+        "format": "\"nbia_task_sched_switch pre %d (%s) affinity=%lx  next %d (%s) affinity=%lx \n\", REC->p_pid, REC->p_comm, REC->p_affinity, REC->q_pid, REC->q_comm, REC->q_affinity"
+      }
+    }
+  },
+  "passed": true,
+  "scope": "ELF field layouts and print formats only. Runtime event delivery is unverified.",
+  "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d"
+}

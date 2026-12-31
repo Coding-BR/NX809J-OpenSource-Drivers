@@ -105,7 +105,7 @@ def main():
                             str(LINEAGE / "oneplus-hybrid.patch")], cwd=stage, check=True)
     names = list(config["module_sources"])
     if a.variant == "nbia":
-        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h"):
+        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h", "nbia_trace.c", "nbia_trace.h"):
             shutil.copyfile(ROOT / "variants/nbia-reconstruction/sched-walt" / name, walt / name)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-update-history.patch")], cwd=stage, check=True)
@@ -115,7 +115,9 @@ def main():
                         str(LINEAGE / "nbia-init.patch")], cwd=stage, check=True)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "safg-map.patch")], cwd=stage, check=True)
-        names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity", "nbia_controls", "nbia_migrate", "nbia_restore", "nbia_scp_controls", "nbia_priority", "nbia_wakeup", "nbia_sysfs_extra", "nbia_scp_config", "nbia_scp_work", "nbia_init", "nbia_safg"))
+        subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+                        str(LINEAGE / "nbia-trace.patch")], cwd=stage, check=True)
+        names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity", "nbia_controls", "nbia_migrate", "nbia_restore", "nbia_scp_controls", "nbia_priority", "nbia_wakeup", "nbia_sysfs_extra", "nbia_scp_config", "nbia_scp_work", "nbia_init", "nbia_safg", "nbia_trace"))
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
     extra = " -DCONFIG_SCHED_WALT_NR_CPUS=8" if a.variant == "lineage" else ""
@@ -202,8 +204,9 @@ def main():
     if a.variant == "nbia":
         report["nbia_source_sha256"] = {
             name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
-            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h")
+            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h", "nbia_trace.c", "nbia_trace.h")
         }
+        report["nbia_trace_patch_sha256"] = sha(LINEAGE / "nbia-trace.patch")
         report["safg_map_patch_sha256"] = sha(LINEAGE / "safg-map.patch")
         report["nbia_init_patch_sha256"] = sha(LINEAGE / "nbia-init.patch")
         report["nbia_update_history_patch_sha256"] = sha(LINEAGE / "nbia-update-history.patch")

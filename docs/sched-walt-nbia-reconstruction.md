@@ -2,7 +2,7 @@
 
 ## Português
 
-A candidata combina a fonte pública OnePlus SM8850, duas funções da LineageOS e código reconstruído a partir do módulo NX809J original. Dois builds ARM64 offline em diretórios distintos produziram objetos idênticos em bytes com os caminhos de compilação normalizados. Foram encontrados 689 corpos idênticos em bytes e 706 após normalizar chamadas internas, entre 820 nomes únicos do original. Os 24 CRCs exportados coincidem. Restam 31 nomes do original ausentes e 15 nomes adicionais na candidata. A comparação agrupa nomes duplicados e não comprova relocações, dados, ABI completa ou execução no kernel.
+A candidata combina a fonte pública OnePlus SM8850, duas funções da LineageOS e código reconstruído a partir do módulo NX809J original. Dois builds ARM64 offline em diretórios distintos produziram objetos idênticos em bytes com os caminhos de compilação normalizados. Foram encontrados 711 corpos idênticos em bytes e 728 após normalizar chamadas internas, entre 820 nomes únicos do original. Os 24 CRCs exportados coincidem. Restam 1 nome do original ausentes e 15 nomes adicionais na candidata. A comparação agrupa nomes duplicados e não comprova relocações, dados, ABI completa ou execução no kernel.
 
 A reconstrução acrescentou o buffer circular, o cálculo `nbia_task_demand_boost` e a inicialização `nbia_fork_init`. Os dois últimos foram ligados aos pontos correspondentes de atualização de histórico e inicialização de tarefas. A emulação ARM64 comparou estados, retornos e mensagens de depuração das rotinas de buffer, além de 1.460 casos de aumento de demanda e 500 casos de inicialização. O teste usa substitutos para chamadas do kernel. Para a inicialização, projeta os campos do original em `task+0xec0` e os da candidata no armazenamento dinâmico do kernel preparado. Essa projeção não comprova compatibilidade do layout no aparelho.
 
@@ -30,9 +30,11 @@ A inicialização NBIA foi reconstruída e ligada ao caminho de inicialização 
 
 O ajuste de utilização SAFG foi reconstruído e ligado ao cálculo de frequência. A emulação comparou 4.000 combinações de CPU, políticas, percentuais e utilização, incluindo limites de 64 bits. Três testes exclusivos verificam entradas inválidas. O cálculo usa valores por CPU, cuja atualização ainda está pendente. A candidata ignora índices inválidos e ponteiros nulos.
 
+As cinco definições de rastreamento Nubia e SAFG foram reconstruídas. A comparação ELF confirmou os campos, seus tipos, deslocamentos e formatos de impressão. Os eventos de demanda e ajuste SAFG foram ligados aos respectivos caminhos. A emissão dos demais eventos e a entrega no kernel continuam sem validação.
+
 ## English
 
-The candidate combines public OnePlus SM8850 source, two LineageOS functions and code reconstructed from the NX809J stock module. Two clean offline ARM64 builds in different directories produced byte-identical objects with build paths mapped. Of 820 unique stock function names, 689 bodies matched byte for byte and 706 matched after normalizing internal calls. All 24 exported CRCs matched. The candidate still lacks 31 stock names and has 15 additional names. Name-based comparison collapses duplicates and does not establish data, relocation, full ABI or kernel runtime equivalence.
+The candidate combines public OnePlus SM8850 source, two LineageOS functions and code reconstructed from the NX809J stock module. Two clean offline ARM64 builds in different directories produced byte-identical objects with build paths mapped. Of 820 unique stock function names, 711 bodies matched byte for byte and 728 matched after normalizing internal calls. All 24 exported CRCs matched. The candidate still lacks 1 stock name and has 15 additional names. Name-based comparison collapses duplicates and does not establish data, relocation, full ABI or kernel runtime equivalence.
 
 The reconstruction adds the circular buffer, `nbia_task_demand_boost` and `nbia_fork_init`. The latter two are wired into the corresponding history and task initialization paths. ARM64 emulation compared state, return values and debug messages for the buffer routines, plus 1,460 demand-boost cases and 500 initialization cases. Kernel calls are stubbed. The initialization test projects fields from stock `task+0xec0` to the prepared kernel's dynamic vendor storage. This projection does not prove device layout compatibility.
 
@@ -56,7 +58,7 @@ Persistent SCP configuration read/write callbacks are reconstructed. Emulation c
 
 The SCP queue, worker and wakeup entry have been reconstructed. Emulation compared 1,400 queue cases, 1,800 worker cases and two enable states. Two additional tests check freeing on queue failure and scheduler rejection. The candidate uses atomic allocation and bounds task names in logs. Hook registration and real concurrency remain pending.
 
-NBIA initialization is reconstructed and wired into WALT initialization. The 11 attributes and permissions match stock. Six emulated scenarios cover success and allocation, object, worker, hook and sysfs failures. The candidate publishes the group after starting the worker and registering the affinity hook, and releases acquired resources on failure. Other hooks and complete unload remain unverified. Nubia and SAFG tracepoints, SAFG counter updates and differences in existing functions remain unresolved. Optional OPLUS features and WALT statistics are disabled in the diagnostic configuration. The candidate remains partial, with no validated loadable module or phone test.
+NBIA initialization is reconstructed and wired into WALT initialization. The 11 attributes and permissions match stock. Six emulated scenarios cover success and allocation, object, worker, hook and sysfs failures. The candidate publishes the group after starting the worker and registering the affinity hook, and releases acquired resources on failure. Other hooks and complete unload remain unverified. SAFG counter updates and differences in existing functions remain unresolved. Optional OPLUS features and WALT statistics are disabled in the diagnostic configuration. The candidate remains partial, with no validated loadable module or phone test.
 
 ## Fontes e reprodução / Sources and reproduction
 
@@ -81,3 +83,5 @@ python3 tools/test_sched_walt_nbia_emulation.py \
 As variantes `hybrid` e `lineage` também podem ser compiladas para comparação. A opção `--lineage-source` aceita uma árvore local com os arquivos e hashes do manifesto. / The Lineage variant can use a verified local source tree through `--lineage-source`.
 
 SAFG utilization adjustment is reconstructed and wired into frequency mapping. Emulation compared 4,000 combinations of CPU, policy, percentage and utilization, including 64-bit boundaries. Three candidate-only tests check invalid inputs. Per-CPU counter updates remain pending. The candidate ignores invalid CPU indices and null pointers.
+
+Five Nubia and SAFG trace definitions are reconstructed. ELF comparison confirmed field types, offsets and print formats. Demand and SAFG adjustment events are wired into their paths. Other event emissions and kernel delivery remain unverified.
