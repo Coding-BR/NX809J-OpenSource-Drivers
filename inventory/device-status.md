@@ -1,8 +1,16 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
-[Contagem do slot ativo / Active-slot count](device-module-counts.md) · Este painel cobre apenas vendor_dlkm / This dashboard covers vendor_dlkm only.
+[Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T03:46:03+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T03:55:53+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+
+## Inventário completo do slot ativo / Full active-slot inventory
+
+Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:00`.
+
+**518** nomes únicos / unique names · **510** carregados / loaded · **8** presentes e não carregados / present, not loaded.
+
+744 entradas de arquivos, 713 hashes distintos. [Método e limites / Method and limits](device-module-counts.md).
 
 ## Resumo / Summary
 

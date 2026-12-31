@@ -2752,10 +2752,19 @@ def render(data):
                    if probe == "Live" and loaded.get("zte_imem_info") == "Live"
                    else "🟣 Ativo / live" if probe == "Live"
                    else "⚪ Não listado / not listed" if not probe else f"🟠 {probe}")
+    full_inventory = json.loads((ROOT / "validation/device-module-inventory.json").read_text())
+    full_counts = full_inventory["counts"]
     lines = [
         "# Estado dos drivers no NX809J / NX809J driver status", "",
-        "[Contagem do slot ativo / Active-slot count](device-module-counts.md) · Este painel cobre apenas vendor_dlkm / This dashboard covers vendor_dlkm only.", "",
+        "[Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.", "",
         f"Coleta UTC / Snapshot UTC `{data['collected_at_utc']}` · Kernel `{data['kernel']}` · Slot `{data['slot']}`", "",
+        "## Inventário completo do slot ativo / Full active-slot inventory", "",
+        f"Coleta abrangente concluída / Full snapshot completed `{full_inventory['collection_completed_at_utc']}`.", "",
+        f"**{full_counts['unique_module_names']}** nomes únicos / unique names · "
+        f"**{full_counts['loaded_module_names']}** carregados / loaded · "
+        f"**{full_counts['file_names_not_loaded']}** presentes e não carregados / present, not loaded.", "",
+        f"{full_counts['module_file_entries']} entradas de arquivos, {full_counts['unique_file_sha256']} hashes distintos. "
+        "[Método e limites / Method and limits](device-module-counts.md).", "",
         "## Resumo / Summary", "",
         "| Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |",
         "|---|---:|",
