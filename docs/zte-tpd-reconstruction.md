@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura de dados CS e MTP / CS and MTP data reads
+
+Os [leitores tipados](../validation/zte-tpd-flash-data-readers.json) passaram em 1.740 comparações simuladas de alinhamento, mudança de modo e falhas. A [análise REA](../validation/zte-tpd-flash-data-rea.json) confirmou os tamanhos de 788 e 832 bytes. O Ghidra sinalizou truncamento de fluxo nas análises de [CS](../validation/zte-tpd-flash-data-cs-ghidra.json) e [MTP](../validation/zte-tpd-flash-data-mtp-ghidra.json). O leitor MTP verifica a presença da informação de boot. Nenhuma leitura física foi executada.
+
+A bateria soma **506.278 verificações em 97 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 140 diagnósticos rigorosos em 18 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed readers](../validation/zte-tpd-flash-data-readers.json) passed 1,740 simulated alignment, mode-change and failure comparisons. [REA metadata](../validation/zte-tpd-flash-data-rea.json) confirmed sizes of 788 and 832 bytes. Ghidra reported truncated control flow for [CS](../validation/zte-tpd-flash-data-cs-ghidra.json) and [MTP](../validation/zte-tpd-flash-data-mtp-ghidra.json). The MTP reader checks for missing boot information. No physical read was performed.
+
+The suite contains **506,278 checks across 97 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 140 strict diagnostics remain in 18 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Despacho de áreas flash / Flash area dispatch
 
 O [despachante tipado](../validation/zte-tpd-read-area.json) passou em 1.426 comparações simuladas de áreas, modos, leitura de configuração e registros de bloqueio. A [análise Ghidra](../validation/zte-tpd-read-area-ghidra.json) cobriu 2.012 bytes. A candidata verifica os limites dos registros e restaura o modo inicial quando aplicável. Nenhuma leitura física foi executada.
