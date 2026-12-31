@@ -115,3 +115,62 @@ python3 tools/probe_haptic_86938_oneplus.py \
 ## Selected AW8693X operations · offline review
 
 The chip-operations variant ports 13 operations from the pinned Awinic source into the OnePlus base. The ARM64 object has 17 matching raw bodies with matching external call targets. Fourteen isolated operations passed 598 simulated cases, including every byte value for PWM and boost voltage. The separate three-function simulation passed 15 cases. The original field layout remains inferred, and bus errors, concurrency, full initialization and hardware remain untested. The strict module build failed at modpost with the available symbol inputs. The kernel Module.symvers was absent. A direct relocation map identifies the candidate-only imports, and disabling the OnePlus option globally caused compilation errors. The complete module and its CRCs remain unverified. No device changes were made.
+
+## Limpeza RichTap · revisão R5 offline
+
+O original chama `richtap_clean_buf` no caminho de ioctl observado em
+`richtap_file_unlocked_ioctl`. A função zera 1.000 bytes de dados em cada um
+dos 16 buffers ligados e marca o estado como 0xff. A base OnePlus anterior
+marcava o estado sem zerar os dados. A [implementação revisada](../drivers/haptic_86938_review/nx809j_richtap_clean_buf.h)
+foi adicionada à variante de compilação por `--nx809j-richtap-clean`.
+Na base OnePlus, a chamada fica em `aw_stream_mode`. A equivalência do
+caminho de ioctl e da sincronização ainda precisa ser investigada.
+
+Os [12 cenários ARM64](../validation/haptic-86938-nx809j-richtap-clean/buffer-emulation.json)
+compararam os bytes finais e a sequência de 16 chamadas a memset em listas
+com ordem e conteúdo variados. Os deslocamentos da cabeça da lista são
+0x610 no original e 0x588 na candidata. O segundo foi identificado pelo
+DWARF da estrutura compilada. O teste usa memória válida e serviços simulados.
+
+Duas compilações produziram a mesma seção de código
+[conforme o registro](../validation/haptic-86938-nx809j-richtap-clean/reproducibility.json).
+O [relatório](../validation/haptic-86938-nx809j-richtap-clean/report.json)
+registra 72 nomes compartilhados e 17 corpos brutos coincidentes com
+destinos externos correspondentes. A regressão das operações de chip passou em [598 casos](../validation/haptic-86938-nx809j-richtap-clean/chip-ops-regression.json). O módulo completo continua parcial, com
+integração Oplus e CRCs pendentes. Nenhum módulo foi instalado.
+
+Também foram examinados arquivos das bases LineageOS Xiaomi SM8250,
+OnePlus SM8250 e OnePlus SM8350. O [registro de pesquisa](../references/nx809j-haptic-86938-chip-ops/reviewed-sources.json)
+contém as URLs, revisões e hashes. Esses arquivos serviram apenas para
+consulta e não forneceram o código da nova função. As bases examinadas não
+contêm a função com o nome pesquisado.
+
+### Reproduzir
+
+Acrescente `--nx809j-richtap-clean` ao comando da variante
+`--nx809j-chip-ops`. Para testar o objeto resultante, use Python com
+pyelftools e Unicorn.
+
+```sh
+python3 tools/probe_haptic_86938_oneplus.py \
+  --kernel-source /path/kernel-source --kernel-out /path/kernel-out \
+  --stock /path/originals/haptic_86938.ko --test-python /path/venv/bin/python3 \
+  --source-cache /path/source-cache --download --nx809j-chip-ops \
+  --nx809j-richtap-clean --output /path/new-output
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_clean.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --candidate-offset 0x588 --output /path/buffer-emulation.json
+```
+
+## RichTap cleanup · R5 offline review
+
+The stock function clears 1,000 payload bytes and sets status 0xff for
+each of 16 linked buffers. The prior OnePlus base only set status. Twelve
+ARM64 simulations matched the resulting buffers and memset calls. Two
+builds produced identical code sections. The candidate invokes the helper
+from `aw_stream_mode`, while the stock caller is an ioctl path. Call-site
+semantics, synchronization, vendor integration, module CRCs and hardware
+behavior remain unverified. No device installation took place. The
+[reviewed sources](../references/nx809j-haptic-86938-chip-ops/reviewed-sources.json)
+were consulted only.

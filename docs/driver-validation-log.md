@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Cinco cópias tipadas passaram em 142.080 comparações ARM64. Duas compilações idênticas. Restam 421 diagnósticos em 68 arquivos. Sem instalação. / Five typed copies passed 142,080 ARM64 comparisons. Two builds matched. 421 diagnostics remain in 68 files. No installation.
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Limpeza RichTap adaptada, 12 cenários ARM64 simulados aprovados e duas seções de código idênticas. Caminho de ioctl, integração e CRCs pendentes. Sem instalação. / RichTap cleanup passed 12 simulated cases and two builds had identical code sections. Ioctl path, integration and CRCs remain pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Duas cópias da rotina de buffer tipadas passaram em 56.832 comparações ARM64 com mensagens de erro e serviços simulados. Duas compilações idênticas. Restam 445 diagnósticos em 71 arquivos. Sem instalação. / Two typed buffer copies passed 56,832 ARM64 comparisons with simulated services and error messages. Two builds matched. 445 diagnostics remain in 71 files. No installation.
 
 **31/12/2026 ·** [SMCInvoke](smcinvoke-device-preflight.md). O ensaio iniciou o Android, mas o Build ID ativo permaneceu original. O par SPS foi restaurado e conferido. Há uma cópia original no ramdisk vendor_boot. O novo preparo de três imagens passou apenas offline. / The trial booted with the stock Build ID. SPS was restored. A stock copy is present in vendor_boot. New three-image preparation passed offline.

@@ -204,6 +204,21 @@ def apply_nx809j_chip_ops(module):
     source.write_text(text.replace(include, include + '\n#include "nx809j_aw8693x_regs.h"'))
 
 
+def apply_nx809j_richtap_clean(module):
+    """Port the stock buffer reset semantics into the pinned source base."""
+    source = module / "haptic_hv.c"
+    text = source.read_text()
+    start, end = function_span(text, "haptic_clean_buf")
+    old_call = "haptic_clean_buf(aw_haptic, MMAP_BUF_DATA_INVALID);"
+    if text.count(old_call) != 1:
+        raise ValueError("Unexpected active buffer reset call")
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_clean_buf.h"
+    shutil.copyfile(header, module / header.name)
+    text = text[:start] + '#include "' + header.name + '"' + text[end:]
+    text = text.replace(old_call, "richtap_clean_buf(aw_haptic);")
+    source.write_text(text)
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -217,6 +232,7 @@ def main():
     variant = parser.add_mutually_exclusive_group()
     variant.add_argument("--nx809j-vbat", action="store_true", help="Use pinned AW8693X VBAT register definitions")
     variant.add_argument("--nx809j-chip-ops", action="store_true", help="Port selected pinned AW8693X operations")
+    parser.add_argument("--nx809j-richtap-clean", action="store_true", help="Port the observed stock buffer reset")
     a = parser.parse_args()
     if sha(a.stock.read_bytes()) != STOCK_SHA:
         raise SystemExit("Unexpected stock module")
@@ -227,6 +243,8 @@ def main():
         apply_nx809j_vbat(module)
     if a.nx809j_chip_ops:
         apply_nx809j_chip_ops(module)
+    if a.nx809j_richtap_clean:
+        apply_nx809j_richtap_clean(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -262,6 +280,8 @@ def main():
     if a.nx809j_chip_ops:
         report["variant"] = "nx809j_chip_ops"
         report["scope"] += " Selected operations use the pinned AW8693X source."
+    if a.nx809j_richtap_clean:
+        report["richtap_clean"] = "stock_buffer_reset_port"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 
