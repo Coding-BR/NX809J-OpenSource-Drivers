@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Atualização de lockdown / Lockdown update
+
+A [atualização tipada](../validation/zte-tpd-flash-update-lockdown.json) passou em 775 comparações simuladas e duas proteções adicionais. A [análise Ghidra](../validation/zte-tpd-flash-update-lockdown-ghidra.json) cobriu 900 bytes. O código verifica o estado de bloqueio e a faixa do endereço antes de escrever. Nenhuma operação física de lockdown foi executada.
+
+Sete de nove chamadores flash estão tipados. Restam atualização de firmware e CS. A bateria soma **479.398 verificações em 87 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 230 diagnósticos rigorosos em 29 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed update](../validation/zte-tpd-flash-update-lockdown.json) passed 775 simulated comparisons and two additional guards. [Ghidra analysis](../validation/zte-tpd-flash-update-lockdown-ghidra.json) covered 900 bytes. The code checks the lock state and address range before writing. No physical lockdown operation was performed.
+
+Seven of nine flash callers are typed. Firmware and CS updates remain. The suite contains **479,398 checks across 87 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 230 strict diagnostics remain in 29 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Atualização MTP / MTP update
 
 A [atualização tipada](../validation/zte-tpd-flash-update-mtp.json) passou em 582 comparações simuladas e quatro verificações de proteção. A [análise Ghidra](../validation/zte-tpd-flash-update-mtp-ghidra.json) cobriu 772 bytes. A candidata preserva a alocação zerada do original, libera a cópia temporária após o comando e rejeita tamanhos inválidos. A liberação adicional é uma diferença deliberada. Nenhuma escrita física foi executada.
