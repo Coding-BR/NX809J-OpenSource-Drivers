@@ -22,6 +22,7 @@ READ = STUB + 0x800
 
 class RawRead(Touch):
     functions = ('syna_cdev_ioctl_raw_read',)
+    callback_offset = 0x20
     extra_data = ('g_cdev_data',)
     services = dict.fromkeys((
         '_printk', 'mutex_lock', 'mutex_unlock', 'syna_request_managed_device',
@@ -114,7 +115,7 @@ class RawRead(Touch):
         uc.mem_write(TASK + 0x1000, bytes(0x9000))
         uc.mem_write(HANDLE, struct.pack('<Q', TCM))
         uc.mem_write(TCM + 0x48, struct.pack('<Q', HW if transport else 0))
-        uc.mem_write(HW + 0x20, struct.pack('<Q', READ if callback else 0))
+        uc.mem_write(HW + self.callback_offset, struct.pack('<Q', READ if callback else 0))
         uc.mem_write(self.buffer_state, struct.pack('<QII', BUFFER if capacity else 0,
                                                     capacity, 7))
         uc.mem_write(self.buffer_state + 0x40, bytes((depth,)))

@@ -65,9 +65,11 @@ struct tcm_transport_overlay {
 	u8 flags;
 	u8 reserved_0015[0x0b];
 	int (*read)(struct tcm_hw_platform *platform, u8 *data, u32 length);
+	int (*write)(struct tcm_hw_platform *platform, u8 *data, u32 length);
 };
 static_assert(offsetof(struct tcm_transport_overlay, flags) == 0x14);
 static_assert(offsetof(struct tcm_transport_overlay, read) == 0x20);
+static_assert(offsetof(struct tcm_transport_overlay, write) == 0x28);
 
 /*
  * TCM protocol payloads. Multi-byte wire values remain byte arrays because

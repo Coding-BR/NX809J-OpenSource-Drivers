@@ -281,7 +281,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
 
-**Touchscreen em reconstrução.** A leitura bruta passou em mais 9.216 casos simulados. O total é de 35.543 verificações.  O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, 11 comparações de inicialização, 138 cenários de energia e 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
+**Touchscreen em reconstrução.** A leitura e a escrita brutas passaram em 23.040 casos simulados. O total é de 49.367 verificações.  O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, 11 comparações de inicialização, 138 cenários de energia e 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
 
 **Quatro correções verificadas offline.** Os quatro módulos somam 47/47 funções idênticas, 95/95 CRCs de importação e 2.497 cenários ARM64 aprovados. O NX809J continua usando os quatro originais. [Fontes SM8850 e reprodução](references/oneplus-sm8850-recovery/SOURCE.md) · [Inventário de 305 módulos](inventory/reconstruction-status.md).
 
@@ -1009,7 +1009,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
 
-**Touchscreen reconstruction in progress.** Raw reads passed 9,216 additional simulated cases, bringing the total to 35,543 checks.  [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases 17,712 report FIFO cases and 1,920 disconnect cases, 11 device initialization comparisons and 138 power scenarios on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
+**Touchscreen reconstruction in progress.** Raw reads and writes passed 23,040 simulated cases, bringing the total to 49,367 checks.  [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases 17,712 report FIFO cases and 1,920 disconnect cases, 11 device initialization comparisons and 138 power scenarios on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 
 **Four fixes verified offline.** All 47 functions, 95 import CRCs and 2,497 ARM64 cases matched. The NX809J still runs the four original modules. [SM8850 sources and reproduction](references/oneplus-sm8850-recovery/SOURCE.md#english) · [All 305 modules](inventory/reconstruction-status.md).
 
@@ -1716,7 +1716,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | [31 kernel CRCs and one partial provider](docs/zte-reboot-ext-partial.md), 8/14 raw functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
-| [zte_tpd](drivers/zte_tpd/) | [35,543 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
+| [zte_tpd](drivers/zte_tpd/) | [49,367 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
 
 ### Sensor investigation
 
@@ -1772,7 +1772,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | [31 CRCs do kernel e um provedor parcial](docs/zte-reboot-ext-partial.md), 8/14 funções em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
-| [zte_tpd](drivers/zte_tpd/) | [35.543 verificações offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
+| [zte_tpd](drivers/zte_tpd/) | [49.367 verificações offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
 
 ### Investigação dos sensores
 

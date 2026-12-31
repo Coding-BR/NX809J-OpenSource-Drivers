@@ -15,6 +15,7 @@ SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 1
 SUITES['dev-probe'] = 11
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
+SUITES['raw-write'] = 13824
 
 
 def functions(path):
