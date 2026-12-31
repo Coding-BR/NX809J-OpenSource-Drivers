@@ -1,0 +1,28 @@
+{
+  "state": "stock_trace_diagnostic_unsafe_to_unload",
+  "stock_sha256": "0035f3f53f2dc11ef1833f02fbd7e017df138f88b0b56ee3f83492f4bdb31700",
+  "candidate_sha256": "f9129e940dbc569b0f761417f11a9965e2fea2a79b4ca2898090f2404cf4c65d",
+  "function_bytes": {
+    "matching": 65,
+    "total": 65
+  },
+  "imports": 145,
+  "exports": 8,
+  "kcfi_prefixes": 53,
+  "normalized_runtime_match": true,
+  "reproducible_builds": 2,
+  "ipc_provider_sha256": "10bd449f1cd4542e61c4609e980cb8986b506f3bf960a37b9cf4b59e1fa60703",
+  "ipc_build_report": "validation/qrtr-stock-trace-ipc-build.json",
+  "ipc_provider_report": "validation/qrtr-stock-trace-ipc-providers.json",
+  "source_record": "references/qrtr-web-crosscheck-2026-12-31.json",
+  "trace_lifetime_reference": "https://docs.kernel.org/6.15/trace/tracepoints.html",
+  "limitations": [
+    "Stock-like trace registration ignores errors and has no observed unregister at module exit.",
+    "The cleanup-safe variant remains in qrtr-power-review-summary.json.",
+    "The source-built IPC chain includes a minidump provider. Hardware and kernel acceptance are untested.",
+    "Normalized comparisons do not establish full functional equivalence."
+  ],
+  "device_installation": false,
+  "hardware_test": false,
+  "signed": false
+}

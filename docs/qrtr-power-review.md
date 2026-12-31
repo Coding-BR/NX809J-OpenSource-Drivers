@@ -1,5 +1,7 @@
 # QRTR · revisão de energia e CRCs
 
+> **Revisão posterior / Later review** — [Comparação da variante de rastreamento](qrtr-stock-trace-review.md) reproduz o código observado na saída, com risco de descarregamento. A variante abaixo preserva a limpeza. / The later trace comparison matches the observed exit path, with an unload risk. The variant below retains cleanup.
+
 ## Português
 
 A investigação cruzou o módulo original do NX809J, o kernel local e [fontes públicas fixadas por revisão](../references/qrtr-web-crosscheck-2026-12-31.json). O commit do kernel comum corresponde ao identificador `f1bdb13583da` exibido pelo aparelho. Os arquivos QRTR dessa revisão são iguais aos do kernel local. A variante de fornecedor usada como base continua sendo a OnePlus já registrada em [sources.json](../references/nx809j-qrtr-source-abi/sources.json).

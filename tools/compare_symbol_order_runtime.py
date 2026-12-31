@@ -81,7 +81,12 @@ def frame_records(elf):
             if not names:
                 raise ValueError("Unresolved frame relocation target")
             entries.append((item["r_offset"], item["r_info_type"], tuple(names)))
-    records, pos, used = [], 0, 0
+    return canonical_frame_records(data, entries)
+
+
+def canonical_frame_records(data, entries):
+    """Resolve .eh_frame CIE back-pointers before comparing reordered FDEs."""
+    parsed, cies, pos, used = [], {}, 0, 0
     while pos < len(data):
         if len(data) - pos < 4:
             raise ValueError("Truncated frame length")
@@ -90,16 +95,26 @@ def frame_records(elf):
             if any(data[pos:]):
                 raise ValueError("Unexpected frame terminator")
             break
-        if length == 0xffffffff or pos + 4 + length > len(data):
+        if length < 4 or length == 0xffffffff or pos + 4 + length > len(data):
             raise ValueError("Invalid frame length")
         end = pos + 4 + length
-        related = [(off - pos, typ, target) for off, typ, target in entries if pos <= off < end]
+        related = tuple(sorted((off - pos, typ, target) for off, typ, target in entries
+                               if pos <= off < end))
         used += len(related)
-        records.append((data[pos:end], tuple(sorted(related))))
+        raw = data[pos:end]
+        pointer = struct.unpack_from("<I", raw, 4)[0]
+        if pointer == 0:
+            cies[pos] = (raw, related)
+            parsed.append((raw, related, ()))
+        else:
+            cie_pos = pos + 4 - pointer
+            if cie_pos not in cies:
+                raise ValueError("Invalid frame CIE pointer")
+            parsed.append((raw[:4] + bytes(4) + raw[8:], related, cies[cie_pos]))
         pos = end
     if used != len(entries):
         raise ValueError("Frame relocation outside a record")
-    return sorted(records)
+    return sorted(parsed)
 
 
 def compare(stock, candidate, anonymous_rodata=None):

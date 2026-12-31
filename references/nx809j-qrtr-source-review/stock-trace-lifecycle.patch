@@ -1,0 +1,40 @@
+--- a/af_qrtr.c
++++ b/af_qrtr.c
+@@ -28,11 +28,10 @@
+ #define QRTR_LOG_PAGE_CNT 4
+ static int msm_pm_debug_mask;
+ static int qrtr_count;
+-static bool qrtr_suspend_trace_registered;
+ module_param_named(debug_mask, msm_pm_debug_mask, int, 0664);
+ 
+-int can_qrtr_output(void);
+-int can_qrtr_output(void)
++bool can_qrtr_output(void);
++bool can_qrtr_output(void)
+ {
+ 	int count;
+ 
+@@ -2539,11 +2538,7 @@
+ 		goto err_sock;
+ 
+ 	qrtr_backup_init();
+-	rc = register_trace_suspend_resume(qrtr_debug_suspend_trace_probe, NULL);
+-	if (!rc)
+-		qrtr_suspend_trace_registered = true;
+-	else
+-		pr_warn("qrtr: failed to register suspend trace: %d\n", rc);
++	register_trace_suspend_resume(qrtr_debug_suspend_trace_probe, NULL);
+ 
+ 	return 0;
+ 
+@@ -2562,10 +2557,6 @@
+ 	proto_unregister(&qrtr_proto);
+ 
+ 	qrtr_backup_deinit();
+-	if (qrtr_suspend_trace_registered) {
+-		unregister_trace_suspend_resume(qrtr_debug_suspend_trace_probe, NULL);
+-		tracepoint_synchronize_unregister();
+-	}
+ }
+ module_exit(qrtr_proto_fini);
+ 
