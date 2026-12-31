@@ -15,7 +15,7 @@ from elftools.elf.elffile import ELFFile
 from compare_qcacld3_relocations import read_elf
 
 
-def inspect(path, name, objdump):
+def inspect(path, name, objdump, explanations=None):
     with path.open("rb") as stream:
         elf = ELFFile(stream)
         symbols = elf.get_section_by_name(".symtab").get_symbol_by_name(name) or []
@@ -24,7 +24,9 @@ def inspect(path, name, objdump):
             raise ValueError("Expected one function: " + name)
         start, size = symbols[0]["st_value"], symbols[0]["st_size"]
         section = elf.get_section(symbols[0]["st_shndx"]).name
-    details = read_elf(path, [name])["explanations"].get(name, [])
+    if explanations is None:
+        explanations = read_elf(path, [name])["explanations"]
+    details = explanations.get(name, [])
     if len(details) != 1:
         raise ValueError("Ambiguous reference list: " + name)
     refs = {pos: (typ, target) for pos, typ, target in details[0][1]}
@@ -95,6 +97,11 @@ def canonicalize(info, name, bool_offset, stock):
             else:
                 raise ValueError("Unhandled relocated instruction: " + op)
             value = (op, prefix, typ, target)
+        elif op == "adr":
+            match = re.search(r"0x[0-9a-f]+(?= <)", operand)
+            if not match:
+                raise ValueError("Unrecognized local address: " + operand)
+            value = (op, operand[:match.start()].strip().rstrip(",").strip(), destination(operand))
         elif op in ("b", "bl", "cbz", "cbnz", "tbz", "tbnz") or op.startswith("b."):
             match = re.search(r"0x[0-9a-f]+(?= <)", operand)
             if not match:

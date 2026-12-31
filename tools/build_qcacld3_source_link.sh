@@ -83,4 +83,18 @@ PY
   --differences "$out/differences.json" > "$out/relocations.json"
 "$TEST_PYTHON" "$root/tools/test_qcacld3_chain_mask_arm64.py" --stock "$stock" --candidate "$ko" \
   --summary --require-match > "$out/chain-mask.json"
+if [[ ${NX_QCACLD_DEEP_AUDIT:-0} == 1 ]]; then
+  "$TEST_PYTHON" "$root/tools/triage_qcacld3_source_link.py" --stock "$stock" --candidate "$ko" \
+    --report "$out/relocations.json" --differences "$out/differences.json" --output "$out/triage.json"
+  "$TEST_PYTHON" "$root/tools/prove_qcacld3_branch_targets.py" --stock "$stock" --candidate "$ko" \
+    --triage "$out/triage.json" --objdump "$CLANG_BIN/llvm-objdump" --output "$out/branches.json"
+  "$TEST_PYTHON" "$root/tools/audit_qcacld3_line_arguments.py" --stock "$stock" --candidate "$ko" \
+    --output "$out/line-arguments.json"
+  "$TEST_PYTHON" "$root/tools/prove_qcacld3_wmm_table.py" --stock "$stock" --candidate "$ko" \
+    --objdump "$CLANG_BIN/llvm-objdump" --output "$out/wmm-table.json"
+  "$TEST_PYTHON" "$root/tools/prove_qcacld3_numbered_bss.py" --stock "$stock" --candidate "$ko" \
+    --output "$out/numbered-bss.json"
+  "$TEST_PYTHON" "$root/tools/audit_qcacld3_source_paths.py" --candidate "$ko" \
+    --source-root "$out/qca-build/source" --output "$out/paths.json"
+fi
 echo "Offline diagnostic only. No device operations. Output $out"

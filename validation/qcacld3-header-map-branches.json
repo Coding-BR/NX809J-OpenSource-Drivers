@@ -1,0 +1,85 @@
+{
+  "candidate_sha256": "ec9f7659400216a608e2a4dc0dcd65c97988f150385de4ca63b2a24330108066",
+  "functions": {
+    "ce_cancel_send_next_srng": {
+      "instruction_counts": [
+        82,
+        82
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_completed_recv_next_nolock_srng": {
+      "instruction_counts": [
+        210,
+        210
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_completed_send_next_nolock_srng": {
+      "instruction_counts": [
+        98,
+        98
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_recv_buf_enqueue_srng": {
+      "instruction_counts": [
+        161,
+        161
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_ring_setup_srng": {
+      "instruction_counts": [
+        136,
+        136
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_send_entries_done_nolock_srng": {
+      "instruction_counts": [
+        40,
+        40
+      ],
+      "symbolic_instructions_match": true
+    },
+    "ce_send_nolock_srng": {
+      "instruction_counts": [
+        140,
+        140
+      ],
+      "symbolic_instructions_match": true
+    },
+    "hdd_chan_change_notify_work_handler": {
+      "instruction_counts": [
+        330,
+        330
+      ],
+      "symbolic_instructions_match": true
+    },
+    "hdd_wmm_addts": {
+      "instruction_counts": [
+        355,
+        355
+      ],
+      "symbolic_instructions_match": false
+    },
+    "hdd_wmm_delts": {
+      "instruction_counts": [
+        188,
+        188
+      ],
+      "symbolic_instructions_match": true
+    },
+    "hdd_wmm_sme_callback": {
+      "instruction_counts": [
+        612,
+        612
+      ],
+      "symbolic_instructions_match": false
+    }
+  },
+  "limitation": "Symbolic disassembly compares direct operands and references. It does not establish transitive data or runtime equivalence.",
+  "matching": 9,
+  "stock_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2"
+}

@@ -51,6 +51,15 @@ esac
 W="$S/vendor/qcom/opensource/wlan"
 INC="$S/.nx-qcacld3-include"
 test -f "$INC/qmi-overlay/linux/soc/qcom/qmi.h"
+# These headers live in the shared source tree. The stock build recorded them
+# through qcacld-3.0/cmn, so preserve that diagnostic path in __FILE__.
+header_maps=""
+for header in dp/wifi3.0/dp_internal.h hal/wifi3.0/hal_generic_api.h \
+              umac/cmn_services/obj_mgr/inc/wlan_objmgr_pdev_obj.h; do
+    source_header="$W/qca-wifi-host-cmn/$header"
+    test -f "$source_header"
+    header_maps+=" -fmacro-prefix-map=$source_header=/proc/self/cwd/vendor/qcom/opensource/wlan/qcacld-3.0/cmn/$header"
+done
 make -j"$jobs" -C "$kernel" O="$kernel_out" ARCH=arm64 LLVM=1 \
     KBUILD_GENDWARFKSYMS_STABLE=1 "NOSTDINC_FLAGS=-nostdinc -I$INC/qmi-overlay" \
     M="$W/qcacld-3.0" WLAN_ROOT="$W/qcacld-3.0" WLAN_COMMON_ROOT=cmn \
@@ -62,5 +71,5 @@ make -j"$jobs" -C "$kernel" O="$kernel_out" ARCH=arm64 LLVM=1 \
     CONFIG_LINUX_QCMBR=y CONFIG_WLAN_DUMP_IN_PROGRESS=y CONFIG_DRIVER_PASSTHRU_MODE=n \
     CONFIG_WLAN_DISABLE_EXPORT_SYMBOL=y CONFIG_CNSS_HW_SECURE_DISABLE=y CONFIG_WLAN_TX_POWERBOOST=y \
     WLAN_CTRL_NAME=wlan CONFIG_QCA_CLD_WLAN=m CONFIG_QCA_CLD_WLAN_PROFILE=canoe_gki_peach-v2 \
-    KCFLAGS="-DCONFIG_IPA3=1 -DCONFIG_ARM_SMMU=1 -DCONFIG_QCOM_IOMMU_UTIL=1 -D__ANDROID_COMMON_KERNEL__ -DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_QCOM_MINIDUMP=1 -DCONFIG_QCOM_VA_MINIDUMP=1 -DCONFIG_SCHED_WALT=1 -DWALT_GET_CPU_TAKEN_SUPPORT -DIPA_OPT_WIFI_DP_CTRL -DIPA_WDI3_PENDING_BUFF_REPORT -DTX_NSS_STATS_SUPPORT -DWLAN_BCN_RATECODE_ENABLE -DQCA_WIFI_PEACH_V2 -DCONFIG_NL80211_TESTMODE=1 -DWLAN_OPEN_SOURCE -DENABLE_CE4_COMP_DISABLE_HTT_HTC_MISC_LIST -DWLAN_TRACE_HIDE_MAC_ADDRESS -I$INC" \
+    KCFLAGS="-fmacro-prefix-map=$S=.. $header_maps -DCONFIG_IPA3=1 -DCONFIG_ARM_SMMU=1 -DCONFIG_QCOM_IOMMU_UTIL=1 -D__ANDROID_COMMON_KERNEL__ -DCONFIG_QCOM_RPROC_COMMON=1 -DCONFIG_QCOM_MINIDUMP=1 -DCONFIG_QCOM_VA_MINIDUMP=1 -DCONFIG_SCHED_WALT=1 -DWALT_GET_CPU_TAKEN_SUPPORT -DIPA_OPT_WIFI_DP_CTRL -DIPA_WDI3_PENDING_BUFF_REPORT -DTX_NSS_STATS_SUPPORT -DWLAN_BCN_RATECODE_ENABLE -DQCA_WIFI_PEACH_V2 -DCONFIG_NL80211_TESTMODE=1 -DWLAN_OPEN_SOURCE -DENABLE_CE4_COMP_DISABLE_HTT_HTC_MISC_LIST -DWLAN_TRACE_HIDE_MAC_ADDRESS -I$INC" \
     KBUILD_EXTRA_SYMBOLS="$symvers" "${extra[@]}" modules

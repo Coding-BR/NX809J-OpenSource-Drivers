@@ -10,15 +10,16 @@ A candidata experimental do Wi‑Fi compilou offline com os 595 CRCs de importa�
 | [CNSS2 auditado](cnss2-source-audit.md) | 66 |
 | Seis provedores de módulos com comparação estrita | 26 |
 | [cfg80211 recompilado parcialmente](wireless-stack-review.md) | 43 |
-| Original usado apenas para diagnóstico | 31 |
+| [IPA compilado, no escopo de 28 funções](qcacld3-ipa-source-audit.md) | 28 |
+| Objetos de remoteproc e WALT com escopo de três funções | 3 |
 
-Os 26 símbolos vêm de `cnss_prealloc`, `cnss_utils`, `qmi_helpers`, `qcom_iommu_util`, `qcom_va_minidump` e `cnss_nl`. Os 31 CRCs ainda dependem de `ipam` (28), `rproc_qcom_common` (2) e `sched-walt` (1). A compilação de investigação do IPA encontrou cabeçalhos ausentes e incompatibilidades com a árvore preparada. Esses provedores não foram declarados reconstruídos.
+Os 26 símbolos vêm de `cnss_prealloc`, `cnss_utils`, `qmi_helpers`, `qcom_iommu_util`, `qcom_va_minidump` e `cnss_nl`. Os 31 restantes usam `ipam` (28), `rproc_qcom_common` (2) e `sched-walt` (1). A comparação cobre as funções usadas nesta ligação. A equivalência integral desses módulos continua pendente.
 
 Na parte usada pelo QCACLD3, o `cfg80211` gerou os 43 CRCs esperados e 43 prefixos KCFI coincidem. O mapeamento dos caminhos de compilação corrigiu duas diferenças de referências de diagnóstico. A configuração `CONFIG_CFG80211_DEFAULT_PS=n` removeu de `wiphy_new_nm` a ativação de economia de energia que não aparece nesse trecho do original. São 42/43 comparações diretas. Para `cfg80211_calculate_bitrate`, a análise adicional conferiu as seis entradas de 64 bits da tabela anônima, os limites de indexação e a ausência de relocações na tabela. Assim, as 43 funções usadas têm correspondência estática no escopo verificado. O comportamento e o consumo no aparelho seguem sem teste. A tabela de CRCs permaneceu idêntica após essas mudanças. Uma compilação em outra pasta repetiu as contagens e os testes sintéticos, com hash de arquivo diferente.
 
 A candidata QCACLD3 manteve o SHA-256 `0753f5cab571e45dffc6eab141ab4b7026aa85220d05905f879f559109d6ae15` nas religações. São 19.008 entradas de função idênticas em bytes entre 19.383 entradas originais. A comparação por nome com relocações diretas encontrou 18.291 correspondências e 925 nomes divergentes ou sem resolução. Os 792 casos sintéticos de máscara de cadeia coincidem. Esses casos não exercitam o rádio ou o firmware.
 
-A próxima investigação deve priorizar os 28 símbolos do IPA e os 925 nomes divergentes ou sem resolução no QCACLD3. Diferenças só devem ser aceitas como melhorias após análise do comportamento e das consequências. A validação física continua pendente e qualquer instalação exige autorização específica e recuperação verificada.
+A [auditoria atualizada](qcacld3-ipa-source-audit.md) registra o IPA completo, os provedores de escopo limitado e a análise dos 925 nomes divergentes ou sem resolução no QCACLD3. Os relatórios de ligação mais antigos abaixo preservam o histórico. Diferenças só devem ser aceitas como melhorias após análise do comportamento e das consequências. A validação física continua pendente e qualquer instalação exige autorização específica e recuperação verificada.
 
 ### Evidências e fontes
 
@@ -66,6 +67,6 @@ Defina `TEST_PYTHON` para o interpretador com pyelftools. O script confere os ha
 
 ## English
 
-The offline Wi‑Fi candidate has 595/595 matching import CRCs. Of those, 521 come from the audited CNSS2, compiled kernel objects and six strictly checked module providers. Another 43 come from a partial cfg80211 build. The remaining 31 use stock diagnostic entries for IPA, rproc and WALT.
+The offline Wi‑Fi candidate has 595/595 matching import CRCs. Of those, 521 come from the audited CNSS2, compiled kernel objects and six strictly checked module providers. Another 43 come from a partial cfg80211 build. The remaining 31 come from scoped IPA, rproc and WALT source builds. The [current audit](qcacld3-ipa-source-audit.md) records their limits.
 
 The cfg80211 source-path mapping and disabled default power-save setting increased direct matches to 42 of 43 scoped functions. A bounded six-entry table comparison resolves the remaining bitrate reference. The full cfg80211 module and device behavior remain unverified. QCACLD3 has 925 differing or unresolved function names under the direct-reference comparison. All 792 synthetic chain-mask cases matched. Full equivalence and hardware behavior remain unverified. Nothing was signed, installed or loaded in this round. The Portuguese section contains the sources and reproduction commands.
