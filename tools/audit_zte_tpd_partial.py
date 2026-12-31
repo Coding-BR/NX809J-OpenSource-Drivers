@@ -14,6 +14,7 @@ REF = ROOT / 'references/nx809j-zte-tpd'
 SUITES = {'resets': 8, 'workers': 10, 'edge': 200, 'gestures': 281, 'charger': 182, 'queues': 3, 'spi-layout': 13, 'spi-power': 36, 'spi-probe': 10, 'spi-transfer': 48, 'v1-read': 11, 'v1-write': 180, 'v1-read-message': 720, 'v1-limits': 1728, 'ioctls': 44, 'tcm-reset': 768, 'tcm-command': 2304, 'reports': 17712, 'disconnect': 1920}
 SUITES['dev-probe'] = 11
 SUITES['power'] = 138
+SUITES['raw-read'] = 9216
 
 
 def functions(path):

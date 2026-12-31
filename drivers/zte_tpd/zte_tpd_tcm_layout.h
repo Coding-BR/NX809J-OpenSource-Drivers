@@ -179,7 +179,9 @@ struct tcm_dev {
 	u32 timing_0218;
 	u8 reserved_021c[0x24];
 	struct tcm_buffer message_buf;
-	u8 reserved_0288[0xf2];
+	u8 reserved_0288[0xc0];
+	u8 rw_mutex[0x30];
+	u8 reserved_0378[0x02];
 	u8 predict_reading_enabled;
 	u8 reserved_037b;
 	u32 predict_reading_offset;
@@ -240,6 +242,7 @@ static_assert(offsetof(struct tcm_dev, message_buf.buf_size) == 0x248);
 static_assert(offsetof(struct tcm_dev, message_buf.data_length) == 0x24c);
 static_assert(offsetof(struct tcm_dev, message_buf.mutex) == 0x250);
 static_assert(offsetof(struct tcm_dev, message_buf.lock_depth) == 0x280);
+static_assert(offsetof(struct tcm_dev, rw_mutex) == 0x348);
 static_assert(offsetof(struct tcm_dev, predict_reading_enabled) == 0x37a);
 static_assert(offsetof(struct tcm_dev, predict_reading_offset) == 0x37c);
 static_assert(offsetof(struct tcm_dev, read_message) == 0x390);

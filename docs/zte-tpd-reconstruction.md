@@ -1,5 +1,21 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura bruta do dispositivo
+
+A rotina `syna_cdev_ioctl_raw_read` agora usa o tipo do callback de transporte e o mutex no deslocamento `0x348`. O buffer compartilhado continua usando o armazenamento existente dos outros ioctls. A alocação preserva as flags do original, incluindo a inicialização com zeros.
+
+A [comparação ARM64](../validation/zte-tpd-raw-read.json) passou em 9.216/9.216 casos. Ela compara retorno, ordem das travas, alocação, liberação, callback e cópia para o usuário com serviços simulados. As duas [compilações](../validation/zte-tpd-reproducibility.json) produziram o mesmo ELF após a correção. O [relatório completo](../validation/zte-tpd-trial.json) reúne 35.543 verificações. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda apresenta 459 diagnósticos em 73 arquivos, antes 462 em 74. O touchscreen segue parcial e não foi instalado.
+
+A fonte [Synaptics do Google](../references/nx809j-zte-tpd/reviewed/raw-read-source.json) foi consultada para o ciclo de vida do buffer. A variante tem diferenças e nenhum código foi copiado dela. A referência de comportamento é o ELF original do NX809J. O [arquivo consultado](../references/nx809j-zte-tpd/reviewed/google-syna-tcm2-cdev.c) mantém a licença e os avisos de origem.
+
+## Raw device read
+
+The raw-read ioctl now uses the typed transport callback and the mutex at offset `0x348`. It retains the shared storage used by the other ioctls and the original allocation flags, including zero initialization.
+
+The [ARM64 comparison](../validation/zte-tpd-raw-read.json) passed 9,216/9,216 cases with mocked services. It covers return values, locking, allocation, freeing, callbacks and user copies. The [two builds](../validation/zte-tpd-reproducibility.json) produced identical ELF files after the correction. The [full report](../validation/zte-tpd-trial.json) contains 35,543 checks. The [strict build](../validation/zte-tpd-strict.json) still reports 459 diagnostics in 73 files, down from 462 in 74. The touchscreen remains partial and was not installed.
+
+The [Google Synaptics source](../references/nx809j-zte-tpd/reviewed/raw-read-source.json) was reviewed for buffer lifecycle. It is a different variant and no code was copied from it. The NX809J stock ELF is the behavioral reference.
+
 [Português](#português) · [English](#english) · [Código / Code](../drivers/zte_tpd/) · [Fontes / Sources](../references/nx809j-zte-tpd/SOURCE.md) · [Auditoria / Audit](../validation/zte-tpd-trial.json)
 
 ## Português
@@ -66,7 +82,7 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 
 ### O que ainda impede a instalação
 
-- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **462 diagnósticos em 74 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
+- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **459 diagnósticos em 73 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
 - Entre 353 nomes únicos compartilhados, 121 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
 - As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
 - A prioridade seguinte é conferir os demais campos e a limpeza de `syna_dev_probe`, os caminhos de interrupção e os tipos de ponteiros ainda pendentes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.

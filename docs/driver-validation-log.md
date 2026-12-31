@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura bruta tipada e 9.216 casos ARM64 simulados aprovados. Duas compilações coincidiram. Restam 459 diagnósticos em 73 arquivos na compilação rigorosa. Sem instalação. / Typed raw reads passed 9,216 simulated ARM64 cases. Two builds matched. The strict build still reports 459 diagnostics in 73 files. No installation.
+
 **31/12/2026 ·** [zte_ramdisk_reboot](zte-ramdisk-reboot-reconstruction.md). Emulação ampliada para 1.484 casos. O ponteiro global permanece após remoção nos dois binários. Sem instalação. / Expanded emulation passed, with a remaining lifetime concern. No installation.
 
 **31/12/2026 ·** [zte_reboot_ext](zte-reboot-stock-cleanup-review.md). Variante experimental passou de 8/14 para 11/14 funções coincidentes. A fonte principal mantém a proteção na remoção. Sem instalação. / The main source retains the removal guard. No installation.
