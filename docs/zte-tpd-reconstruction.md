@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Atualização CS / CS update
+
+A [atualização tipada](../validation/zte-tpd-flash-update-cs.json) passou em 773 comparações simuladas e cinco verificações de proteção. A [análise Ghidra](../validation/zte-tpd-flash-update-cs-ghidra.json) cobriu 996 bytes. A candidata rejeita buffers curtos, overflow e espaço insuficiente. Nenhuma escrita física ocorreu.
+
+Os nove chamadores flash estão tipados. As rotinas internas de escrita e o restante do driver ainda precisam de revisão. A bateria soma **481.137 verificações em 89 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 220 diagnósticos rigorosos em 27 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed update](../validation/zte-tpd-flash-update-cs.json) passed 773 simulated comparisons and five safety checks. [Ghidra analysis](../validation/zte-tpd-flash-update-cs-ghidra.json) covered 996 bytes. The candidate rejects short buffers, overflow and insufficient space. No physical write occurred.
+
+All nine flash callers are typed. Internal write routines and the rest of the driver still need review. The suite contains **481,137 checks across 89 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 220 strict diagnostics remain in 27 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Coordenação de firmware / Firmware sequencing
 
 O [coordenador tipado](../validation/zte-tpd-flash-firmware.json) passou em 966 comparações simuladas de seleção de partições, falhas e reset. A [análise Ghidra](../validation/zte-tpd-flash-firmware-ghidra.json) cobriu 800 bytes. Os serviços de atualização de bloco e reset foram simulados. A implementação interna de atualização de bloco continua pendente.

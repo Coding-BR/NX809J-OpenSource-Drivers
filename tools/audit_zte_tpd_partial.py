@@ -32,6 +32,7 @@ SUITES['flash-erase'] = 3459
 SUITES['flash-update-mtp'] = 582
 SUITES['flash-update-lockdown'] = 775
 SUITES['flash-firmware'] = 966
+SUITES['flash-update-cs'] = 773
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
@@ -154,6 +155,8 @@ def main():
             checks['panel_register_input_guard'] = result.get('invalid_input_safety_cases') == 7
         if suite == 'panel-select':
             checks['panel_select_null_device_guard'] = result.get('null_device_safety_cases') == 1
+        if suite == 'flash-update-cs':
+            checks['flash_update_cs_safety'] = result.get('safety_cases') == 5
         if suite == 'flash-update-lockdown':
             checks['flash_update_lockdown_safety'] = result.get('safety_cases') == 2
         if suite == 'flash-update-mtp':
