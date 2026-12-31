@@ -37,6 +37,9 @@ SUITES['set-touch-report'] = 10370
 SUITES['clear-command'] = 8
 SUITES['bounds'] = 1728
 SUITES['partition-names'] = 33
+SUITES['predict-charger'] = 256
+SUITES['config-id'] = 120
+SUITES['config-flow'] = 2304
 
 
 def functions(path):

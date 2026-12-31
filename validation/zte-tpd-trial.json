@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "94f7b5ec18028e6fe060501b9780b5112813aaa99f409aad7e7477a21a6b9d24",
+  "candidate_sha256": "b8a22cdc5e9114eba40591a4af9edf77423c569c9ff895bb065427f649e860b7",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "f3eded0e32775d48c41ae8a01a632c4902005b30",
+  "candidate_build_id": "07fc12e00d92bedf389a720ac6ab4455fecd1240",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -58,6 +58,9 @@
     "clear-command": true,
     "bounds": true,
     "partition-names": true,
+    "predict-charger": true,
+    "config-id": true,
+    "config-flow": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -105,7 +108,10 @@
     "set-touch-report": 10370,
     "clear-command": 8,
     "bounds": 1728,
-    "partition-names": 33
+    "partition-names": 33,
+    "predict-charger": 256,
+    "config-id": 120,
+    "config-flow": 2304
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -115,7 +121,7 @@
     "candidate_names": 511,
     "stock_symbols": 368,
     "candidate_symbols": 513,
-    "matching_normalized_names": 110,
+    "matching_normalized_names": 111,
     "match": false
   },
   "vermagic": [
@@ -406,7 +412,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 121,
+    "identical": 122,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -468,7 +474,6 @@
       "syna_dev_reflash_startup_work",
       "syna_dev_remove",
       "syna_dev_resume",
-      "syna_dev_set_charger_mode",
       "syna_dev_set_display_rotation",
       "syna_dev_set_follow_hand_level",
       "syna_dev_set_sensibility_level",

@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Configuração, leitura prevista e carregador passaram em 2.680 casos simulados. 111 de 359 nomes normalizados coincidem. Sem instalação. / Configuration, predicted reading and charger mode passed 2,680 simulated cases. 111 of 359 normalized names match. No installation.
+
 **31/12/2026 ·** [AW9620x](aw9620x-nx809j-offline-review.md). Cinco rotinas comparadas em 1.318 casos ARM64 simulados. Duas compilações idênticas e 63 CRCs de importação coincidentes. Equivalência completa pendente. Sem instalação. / Five routines compared in 1,318 simulated ARM64 cases. Two identical builds and 63 matching import CRCs. Full equivalence remains pending. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Limites e partições passaram em 1.761 casos ARM64. Comparação normalizada encontrou 110 de 359 nomes iguais. Sem instalação. / Bounds and partitions passed 1,761 ARM64 cases. Normalized comparison matched 110 of 359 names. No installation.

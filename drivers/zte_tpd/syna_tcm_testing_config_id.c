@@ -1,89 +1,48 @@
-int syna_tcm_testing_config_id(struct tcm_dev *tcm,
-                               struct testing_item *item,
-                               bool dual_firmware)
-{
-  __int64 a1 = (__int64)tcm;
-  __int64 a2 = (__int64)item;
-  char a3 = dual_firmware;
-  unsigned int v3; // w8
-  int app_info; // w0
-  __int64 v8; // x2
-  int v9; // w19
-  const char *v10; // x2
-  __int64 v11; // x9
-  int v12; // w22
-  int v13; // w0
-  int v14; // w8
-  __int64 v15; // x8
-  int v16; // w21
-  char v17; // w8
-  _QWORD v18[2]; // [xsp+8h] [xbp-38h] BYREF
-  _QWORD v19[5]; // [xsp+18h] [xbp-28h] BYREF
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  v19[4] = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v3 = -161;
-  if ( a1 && a2 )
-  {
-    memset(v19, 0, 32);
-    v18[0] = 0;
-    v18[1] = 0;
-    app_info = syna_tcm_get_app_info(
-        tcm, (struct tcm_application_info *)v18, 0);
-    if ( app_info < 0 )
-    {
-      printk(unk_3298B, "syna_tcm_testing_config_id", v8);
-      *(_BYTE *)(a2 + 16) = 0;
-      v9 = -163;
-      v10 = "fail";
-    }
-    else
-    {
-      v11 = a2;
-      if ( *(_QWORD *)(a2 + 216) )
-      {
-        v12 = app_info;
-        v13 = syna_tcm_buf_alloc_0(item->result_data);
-        v11 = a2;
-        v14 = v13;
-        app_info = v12;
-        if ( (v14 & 0x80000000) == 0 )
-        {
-          syna_pal_mem_cpy_0(**(_QWORD **)(a2 + 216), *(unsigned int *)(*(_QWORD *)(a2 + 216) + 8LL), v19);
-          v11 = a2;
-          app_info = v12;
-          *(_DWORD *)(*(_QWORD *)(a2 + 216) + 12LL) = 16;
-        }
-      }
-      if ( (a3 & 1) != 0 )
-      {
-        v9 = app_info;
-        v10 = "pass";
-        *(_BYTE *)(v11 + 16) = 1;
-      }
-      else
-      {
-        v15 = *(_QWORD *)(v11 + 56);
-        if ( v15 && *(_DWORD *)(v15 + 8) )
-        {
-          v16 = app_info;
-          v17 = syna_tcm_testing_0002_check_config_id(v19, *(_QWORD *)v15);
-          v11 = a2;
-          app_info = v16;
-          *(_BYTE *)(a2 + 16) = v17 & 1;
-        }
-        if ( *(_BYTE *)(v11 + 16) )
-          v9 = app_info;
-        else
-          v9 = -162;
-        if ( *(_BYTE *)(v11 + 16) )
-          v10 = "pass";
-        else
-          v10 = "fail";
-      }
-    }
-    printk(unk_3310F, "syna_tcm_testing_config_id", v10);
-    v3 = v9;
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
+int syna_tcm_testing_config_id(struct tcm_dev *tcm, struct testing_item *item,
+			       bool dual_firmware)
+{
+	struct tcm_application_info app = {};
+	struct tcm_buffer *buffer;
+	int ret;
+
+	if (!tcm || !item)
+		return -161;
+	ret = syna_tcm_get_app_info(tcm, &app, 0);
+	if (ret < 0) {
+		printk("\0013[error] %s: Fail to get application info\n",
+		       "syna_tcm_testing_config_id");
+		item->result = false;
+		ret = -163;
+		goto report;
+	}
+	buffer = item->result_data;
+	if (buffer && syna_tcm_buf_alloc_0(buffer) >= 0) {
+		if (buffer->data) {
+			if (buffer->buf_size < sizeof(app.customer_config_id))
+				printk("\0013[error] %s: Invalid size. src:%d, dest:%d, size to copy:%d\n",
+				       "syna_pal_mem_cpy", 16, 16, buffer->buf_size);
+			else
+				memcpy(buffer->data, app.customer_config_id, 16);
+		}
+		buffer->data_length = 16;
+	}
+	if (dual_firmware) {
+		item->result = true;
+		printk("\0016[info ] %s: Result = %s\n",
+		       "syna_tcm_testing_config_id", "pass");
+		return ret;
+	}
+	if (item->limit_primary && item->limit_primary->size)
+		item->result = syna_tcm_testing_0002_check_config_id(
+			app.customer_config_id, item->limit_primary->data,
+			(int)item->limit_primary->size);
+	if (!item->result)
+		ret = -162;
+report:
+	printk("\0016[info ] %s: Result = %s\n",
+	       "syna_tcm_testing_config_id", item->result ? "pass" : "fail");
+	return ret;
 }

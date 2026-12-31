@@ -1,5 +1,12 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Identificação e leitura prevista / Identification and predicted reading
+
+A comparação do ID de configuração passou em [120 casos](../validation/zte-tpd-config-id.json) e seu fluxo em [2.304 casos](../validation/zte-tpd-config-flow.json). Leitura prevista e modo de carregador passaram em [256 casos](../validation/zte-tpd-predict-charger.json). Os testes simulam transporte, resultados de alocação e mensagens. O [relatório](../validation/zte-tpd-trial.json) reúne 257.770 verificações offline. A comparação normalizada encontrou 111 de 359 nomes iguais e 248 diferentes. Restam 374 diagnósticos em 57 arquivos. Duas compilações coincidem. Sem instalação.
+
+Configuration ID comparison passed 120 cases and its workflow passed 2,304 cases. Predicted reading and charger mode passed 256 cases. Tests mock transport, allocation results and logs. The report contains 257,770 offline checks. Normalized comparison matched 111 of 359 stock names, with 248 different. 374 diagnostics remain in 57 files. Two builds matched. No installation.
+
+
 ## Limites e partições / Bounds and partitions
 
 Quatro comparações de limites passaram em [1.728 casos ARM64](../validation/zte-tpd-bounds.json), cobrindo valores com e sem sinal e entradas desalinhadas. A [tabela de partições](../validation/zte-tpd-partition-names.json) passou em 33 casos, incluindo IDs inválidos. A comparação da tabela resolve os ponteiros ELF e verifica as strings. O comparador de funções ainda pode distinguir a tabela nomeada da tabela original. O [relatório completo](../validation/zte-tpd-trial.json) reúne 255.090 verificações offline. São 110 de 359 nomes originais normalizados iguais e 249 diferentes. Restam 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.
