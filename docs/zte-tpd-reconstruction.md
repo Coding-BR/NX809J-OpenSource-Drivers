@@ -1,5 +1,12 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Identificadores de firmware e dispositivo / Firmware and device IDs
+
+A busca do identificador de dispositivo passou em [280 casos](../validation/zte-tpd-device-id.json). O fluxo de identificação passou em [17.280 casos](../validation/zte-tpd-build-id.json), com resultados independentes de comparação, alocação e transporte. O [relatório](../validation/zte-tpd-trial.json) reúne 275.330 verificações offline. São 111 de 359 nomes normalizados iguais e 248 diferentes. Restam 370 diagnósticos em 56 arquivos. Duas compilações coincidem. Sem instalação.
+
+Device ID searching passed 280 cases. The identification workflow passed 17,280 cases with independent comparison, allocation and transport outcomes. The report contains 275,330 offline checks. Normalized comparison matched 111 of 359 stock names, with 248 different. 370 diagnostics remain in 56 files. Two builds matched. No installation.
+
+
 ## Identificação e leitura prevista / Identification and predicted reading
 
 A comparação do ID de configuração passou em [120 casos](../validation/zte-tpd-config-id.json) e seu fluxo em [2.304 casos](../validation/zte-tpd-config-flow.json). Leitura prevista e modo de carregador passaram em [256 casos](../validation/zte-tpd-predict-charger.json). Os testes simulam transporte, resultados de alocação e mensagens. O [relatório](../validation/zte-tpd-trial.json) reúne 257.770 verificações offline. A comparação normalizada encontrou 111 de 359 nomes iguais e 248 diferentes. Restam 374 diagnósticos em 57 arquivos. Duas compilações coincidem. Sem instalação.

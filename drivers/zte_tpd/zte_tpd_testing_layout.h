@@ -53,6 +53,8 @@ static_assert(offsetof(struct testing_item, result_aux) == 0xe0);
 int syna_tcm_testing_build_id(struct tcm_dev *tcm,
 			      struct testing_item *item,
 			      bool dual_firmware);
+bool syna_tcm_testing_0001_check_device_id(const char *firmware,
+                                          const char *limit, size_t length);
 bool syna_tcm_testing_0002_check_config_id(const u8 *firmware,
                                           const u8 *limit, int size);
 int syna_tcm_testing_config_id(struct tcm_dev *tcm,

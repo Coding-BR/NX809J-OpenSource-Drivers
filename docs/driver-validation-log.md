@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Identificação de firmware e dispositivo passou em 17.560 casos simulados. Restam 370 diagnósticos em 56 arquivos. Sem instalação. / Firmware and device identification passed 17,560 simulated cases. 370 diagnostics remain in 56 files. No installation.
+
 **31/12/2026 ·** [AW9620x](aw9620x-nx809j-offline-review.md). Diagnóstico de IRQ e fluxo de atualização revisados. 1.426 comparações ARM64, 266 casos da identificação NVR e 24 cenários de fluxo passaram localmente. O módulo completo ainda diverge. Sem instalação. / IRQ diagnostics and update flow revised. 1,426 ARM64 comparisons, 266 NVR gate cases and 24 flow scenarios passed locally. The full module still differs. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Configuração, leitura prevista e carregador passaram em 2.680 casos simulados. 111 de 359 nomes normalizados coincidem. Sem instalação. / Configuration, predicted reading and charger mode passed 2,680 simulated cases. 111 of 359 normalized names match. No installation.

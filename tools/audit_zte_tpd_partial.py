@@ -40,6 +40,8 @@ SUITES['partition-names'] = 33
 SUITES['predict-charger'] = 256
 SUITES['config-id'] = 120
 SUITES['config-flow'] = 2304
+SUITES['device-id'] = 280
+SUITES['build-id'] = 17280
 
 
 def functions(path):
