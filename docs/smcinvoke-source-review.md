@@ -23,3 +23,5 @@ bash tools/link_smcinvoke_review.sh "$NUBIA_CHECKOUT" "$KERNEL_SOURCE" "$KERNEL_
 ~~~
 
 Use Clang r536225, kmod e Python com pyelftools. / Use Clang r536225, kmod and Python with pyelftools. O checkout Nubia deve corresponder ao manifesto KGSL. / The Nubia checkout must match the KGSL manifest.
+
+A [rodada posterior de preparo](smcinvoke-device-preflight.md) assinou uma cópia e verificou as imagens locais. O ensaio físico aguarda autorização. / The [later preparation](smcinvoke-device-preflight.md) signed a copy and verified local images. A physical trial awaits authorization.

@@ -1,0 +1,46 @@
+{
+  "scope": "Read-only device and stock-provider identity check",
+  "properties": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "vendor": "d31e6016b5edf079f7542e036417571fc2266336370ceaa3ebe0c7e58ef4301c",
+    "vbmeta": "7a325808297641b497d69c2fff6232df5a7d5e8deb1c59dd987782ed299bc840",
+    "update": "none"
+  },
+  "providers": {
+    "smcinvoke_dlkm": {
+      "stock_sha256": "3ed1117ec313430311bf0bfe6914fb0fbc3d999ef889bb1f78ed4a883919d7f5",
+      "build_id": "206359b6e1a2366a9f9c2d05fb93e23999d16d0a",
+      "state": "live",
+      "holders": [
+        "camera",
+        "hdcp_qseecom_dlkm",
+        "smmu_proxy_dlkm"
+      ]
+    },
+    "si_core_module": {
+      "stock_sha256": "5db5f2994d0e581094eca060671c98333cfbbec5ab27a62f3058ec5cf73a92cc",
+      "build_id": "dc4823fb990279e0fb8c9234a972ce0a372de35e",
+      "state": "live"
+    },
+    "mem_object": {
+      "stock_sha256": "53606bd143c26c1e9127a4fa8c21e74995b4dca1176037e9f20afe6ef96d55ba",
+      "build_id": "2c8fd08c316b6f12318f9b7b863b9c130ab37111",
+      "state": "live"
+    },
+    "qseecom_proxy": {
+      "stock_sha256": "fc6fd8ccd4765b6216189274a73f4f0e3e4b9b101ecedd764abfb8bbbef88631",
+      "build_id": "5635e9c0354263f96a58a96cc8142f560c9ebaa7",
+      "state": "live"
+    },
+    "qcom_scm": {
+      "stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94",
+      "build_id": "2f394ba5fa40da68100fd2c939e58d36ba8b2bf0",
+      "state": "live"
+    }
+  },
+  "target_file_matches_baseline": true
+}

@@ -855,3 +855,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · configuração SCP / SCP configuration.** [Leitura e escrita](sched-walt-nbia-reconstruction.md) passaram em 374 sequências emuladas com relógio simulado. A comparação inclui estado e mensagens. Restam 36 nomes ausentes. Dois builds idênticos. Sem instalação. / Sysfs registration and real task behavior remain unverified.
 
 **zte_reboot_ext · limites NVMEM / NVMEM boundaries.** [4.096 combinações e 512 casos variados](zte-reboot-ext-q6-rebuilt.md) passaram em emulação. Nove de 14 funções coincidem após normalizar desvios diretos. Cinco permanecem em revisão. Sem instalação. / Nine of 14 functions match after direct branch normalization. No installation.
+
+**SMCInvoke · preparo offline / offline preparation.** [103/103 funções e 84 CRCs](smcinvoke-device-preflight.md) coincidem. A assinatura e as imagens locais foram verificadas. Os provedores originais estão ativos. Nenhuma gravação realizada. / Signature and local images verified. Stock providers are live. No writes performed.
