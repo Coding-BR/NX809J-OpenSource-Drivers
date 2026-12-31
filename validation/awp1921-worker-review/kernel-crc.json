@@ -1,0 +1,431 @@
+{
+  "scope": "offline kernel export CRC comparison; not module or hardware validation",
+  "candidate_sha256": "ccee8ccbed5cc09068dfa860724972a6a3139b7f43bda031adab4c9a099e16dd",
+  "stock_sha256": "7574edbb00eb8bf3fa812a950796e5acd3b266661ebb5c0dab320e370de4d101",
+  "build_exit_code": null,
+  "rejected_source_hashes": [],
+  "excluded_incompatible_targets": [
+    "mm/nommu.o"
+  ],
+  "counts": {
+    "match": 34
+  },
+  "stock_imports": 35,
+  "candidate_undefined": 34,
+  "stock_undefined": 34,
+  "candidate_only_undefined": [],
+  "stock_only_undefined": [],
+  "stock_imports_not_in_candidate": [
+    "module_layout"
+  ],
+  "symbols": {
+    "__arch_copy_from_user": {
+      "status": "match",
+      "stock_crc": "0x1f42c609",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/copy_from_user.o",
+          "source": "arch/arm64/lib/copy_from_user.S",
+          "sha256": "503ca9882cd8e5cafa9a668cf957a3196d24c02f709de43ea28dd550ceec666c",
+          "crc": "0x1f42c609"
+        }
+      ]
+    },
+    "__check_object_size": {
+      "status": "match",
+      "stock_crc": "0x5c76e3f3",
+      "providers": [
+        {
+          "target": "mm/usercopy.o",
+          "source": "mm/usercopy.c",
+          "sha256": "82e69aaedcf0d71acc72df580ff6b0701d26ab7209e27a6c354f9e97c1d42fc3",
+          "crc": "0x5c76e3f3"
+        }
+      ]
+    },
+    "__fortify_panic": {
+      "status": "match",
+      "stock_crc": "0x31b67631",
+      "providers": [
+        {
+          "target": "lib/string_helpers.o",
+          "source": "lib/string_helpers.c",
+          "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+          "crc": "0x31b67631"
+        }
+      ]
+    },
+    "__stack_chk_fail": {
+      "status": "match",
+      "stock_crc": "0xd272d446",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0xd272d446"
+        }
+      ]
+    },
+    "_printk": {
+      "status": "match",
+      "stock_crc": "0x16b5b21d",
+      "providers": [
+        {
+          "target": "kernel/printk/printk.o",
+          "source": "kernel/printk/printk.c",
+          "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+          "crc": "0x16b5b21d"
+        }
+      ]
+    },
+    "cancel_delayed_work_sync": {
+      "status": "match",
+      "stock_crc": "0x22a4e35b",
+      "providers": [
+        {
+          "target": "kernel/workqueue.o",
+          "source": "kernel/workqueue.c",
+          "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+          "crc": "0x22a4e35b"
+        }
+      ]
+    },
+    "delayed_work_timer_fn": {
+      "status": "match",
+      "stock_crc": "0xb0f9b474",
+      "providers": [
+        {
+          "target": "kernel/workqueue.o",
+          "source": "kernel/workqueue.c",
+          "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+          "crc": "0xb0f9b474"
+        }
+      ]
+    },
+    "devm_kmalloc": {
+      "status": "match",
+      "stock_crc": "0xd1263f9d",
+      "providers": [
+        {
+          "target": "drivers/base/devres.o",
+          "source": "drivers/base/devres.c",
+          "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+          "crc": "0xd1263f9d"
+        }
+      ]
+    },
+    "devm_request_threaded_irq": {
+      "status": "match",
+      "stock_crc": "0x4683501f",
+      "providers": [
+        {
+          "target": "kernel/irq/devres.o",
+          "source": "kernel/irq/devres.c",
+          "sha256": "fb75fdd63d44cd3a71edfcc437b8857424d3df40a4c593ed6d782c68cc31fae1",
+          "crc": "0x4683501f"
+        }
+      ]
+    },
+    "gpio_free": {
+      "status": "match",
+      "stock_crc": "0xebe5da4a",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib-legacy.o",
+          "source": "drivers/gpio/gpiolib-legacy.c",
+          "sha256": "591296abdea7065d8846511fd50c8ea77931f72a0954bb299994db6b84a0ef89",
+          "crc": "0xebe5da4a"
+        }
+      ]
+    },
+    "gpio_request": {
+      "status": "match",
+      "stock_crc": "0x69656318",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib-legacy.o",
+          "source": "drivers/gpio/gpiolib-legacy.c",
+          "sha256": "591296abdea7065d8846511fd50c8ea77931f72a0954bb299994db6b84a0ef89",
+          "crc": "0x69656318"
+        }
+      ]
+    },
+    "gpio_to_desc": {
+      "status": "match",
+      "stock_crc": "0xa49e2188",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib.o",
+          "source": "drivers/gpio/gpiolib.c",
+          "sha256": "6377a8ace586f2d6da305cbc6947d16c3bec298e62686348db02fbeec2a18727",
+          "crc": "0xa49e2188"
+        }
+      ]
+    },
+    "gpiod_direction_output_raw": {
+      "status": "match",
+      "stock_crc": "0x107cc0bb",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib.o",
+          "source": "drivers/gpio/gpiolib.c",
+          "sha256": "6377a8ace586f2d6da305cbc6947d16c3bec298e62686348db02fbeec2a18727",
+          "crc": "0x107cc0bb"
+        }
+      ]
+    },
+    "gpiod_to_irq": {
+      "status": "match",
+      "stock_crc": "0x8fdfd4d8",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib.o",
+          "source": "drivers/gpio/gpiolib.c",
+          "sha256": "6377a8ace586f2d6da305cbc6947d16c3bec298e62686348db02fbeec2a18727",
+          "crc": "0x8fdfd4d8"
+        }
+      ]
+    },
+    "i2c_del_driver": {
+      "status": "match",
+      "stock_crc": "0xef821497",
+      "providers": [
+        {
+          "target": "drivers/i2c/i2c-core-base.o",
+          "source": "drivers/i2c/i2c-core-base.c",
+          "sha256": "d74e0b1b0ae799285a7a9928c2a9c1ca00aa71557a9cd48f897677cdc9e8e6d7",
+          "crc": "0xef821497"
+        }
+      ]
+    },
+    "i2c_register_driver": {
+      "status": "match",
+      "stock_crc": "0x6f0760fb",
+      "providers": [
+        {
+          "target": "drivers/i2c/i2c-core-base.o",
+          "source": "drivers/i2c/i2c-core-base.c",
+          "sha256": "d74e0b1b0ae799285a7a9928c2a9c1ca00aa71557a9cd48f897677cdc9e8e6d7",
+          "crc": "0x6f0760fb"
+        }
+      ]
+    },
+    "i2c_transfer": {
+      "status": "match",
+      "stock_crc": "0xa293b777",
+      "providers": [
+        {
+          "target": "drivers/i2c/i2c-core-base.o",
+          "source": "drivers/i2c/i2c-core-base.c",
+          "sha256": "d74e0b1b0ae799285a7a9928c2a9c1ca00aa71557a9cd48f897677cdc9e8e6d7",
+          "crc": "0xa293b777"
+        }
+      ]
+    },
+    "init_timer_key": {
+      "status": "match",
+      "stock_crc": "0x534026f3",
+      "providers": [
+        {
+          "target": "kernel/time/timer.o",
+          "source": "kernel/time/timer.c",
+          "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+          "crc": "0x534026f3"
+        }
+      ]
+    },
+    "kstrtouint": {
+      "status": "match",
+      "stock_crc": "0xafb18b07",
+      "providers": [
+        {
+          "target": "lib/kstrtox.o",
+          "source": "lib/kstrtox.c",
+          "sha256": "624d0c0cd47d987682b75ff98d407bd067965a0e5364e6e1cfb6450441585917",
+          "crc": "0xafb18b07"
+        }
+      ]
+    },
+    "memcpy": {
+      "status": "match",
+      "stock_crc": "0x8a7493b2",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/memcpy.o",
+          "source": "arch/arm64/lib/memcpy.S",
+          "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+          "crc": "0x8a7493b2"
+        }
+      ]
+    },
+    "memset": {
+      "status": "match",
+      "stock_crc": "0x110f4d3a",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/memset.o",
+          "source": "arch/arm64/lib/memset.S",
+          "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+          "crc": "0x110f4d3a"
+        }
+      ]
+    },
+    "msleep": {
+      "status": "match",
+      "stock_crc": "0x67628f51",
+      "providers": [
+        {
+          "target": "kernel/time/timer.o",
+          "source": "kernel/time/timer.c",
+          "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+          "crc": "0x67628f51"
+        }
+      ]
+    },
+    "of_get_named_gpio": {
+      "status": "match",
+      "stock_crc": "0x08f8b82c",
+      "providers": [
+        {
+          "target": "drivers/gpio/gpiolib-of.o",
+          "source": "drivers/gpio/gpiolib-of.c",
+          "sha256": "bd65c392fca1590ffd3e717ea25408ea88cf27b2af46aadf2f7688d7c6d54cb2",
+          "crc": "0x08f8b82c"
+        }
+      ]
+    },
+    "proc_create": {
+      "status": "match",
+      "stock_crc": "0xbcb84f5d",
+      "providers": [
+        {
+          "target": "fs/proc/generic.o",
+          "source": "fs/proc/generic.c",
+          "sha256": "8da03403a2fd614e3f7d50238b1dd14bd454d6069f5fb9603f1bcc32203eed8c",
+          "crc": "0xbcb84f5d"
+        }
+      ]
+    },
+    "proc_mkdir": {
+      "status": "match",
+      "stock_crc": "0x17dad4e0",
+      "providers": [
+        {
+          "target": "fs/proc/generic.o",
+          "source": "fs/proc/generic.c",
+          "sha256": "8da03403a2fd614e3f7d50238b1dd14bd454d6069f5fb9603f1bcc32203eed8c",
+          "crc": "0x17dad4e0"
+        }
+      ]
+    },
+    "queue_delayed_work_on": {
+      "status": "match",
+      "stock_crc": "0xbb4f284a",
+      "providers": [
+        {
+          "target": "kernel/workqueue.o",
+          "source": "kernel/workqueue.c",
+          "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+          "crc": "0xbb4f284a"
+        }
+      ]
+    },
+    "remove_proc_entry": {
+      "status": "match",
+      "stock_crc": "0x1b68847f",
+      "providers": [
+        {
+          "target": "fs/proc/generic.o",
+          "source": "fs/proc/generic.c",
+          "sha256": "8da03403a2fd614e3f7d50238b1dd14bd454d6069f5fb9603f1bcc32203eed8c",
+          "crc": "0x1b68847f"
+        }
+      ]
+    },
+    "simple_read_from_buffer": {
+      "status": "match",
+      "stock_crc": "0xf7ec7b9a",
+      "providers": [
+        {
+          "target": "fs/libfs.o",
+          "source": "fs/libfs.c",
+          "sha256": "e6196e1ef7bc9d77f2d6695a39b8d8f69f77410d26802ad709ece017ba6c40c0",
+          "crc": "0xf7ec7b9a"
+        }
+      ]
+    },
+    "snprintf": {
+      "status": "match",
+      "stock_crc": "0xf4386284",
+      "providers": [
+        {
+          "target": "lib/vsprintf.o",
+          "source": "lib/vsprintf.c",
+          "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+          "crc": "0xf4386284"
+        }
+      ]
+    },
+    "sprintf": {
+      "status": "match",
+      "stock_crc": "0x69b7acda",
+      "providers": [
+        {
+          "target": "lib/vsprintf.o",
+          "source": "lib/vsprintf.c",
+          "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+          "crc": "0x69b7acda"
+        }
+      ]
+    },
+    "sscanf": {
+      "status": "match",
+      "stock_crc": "0xf5197fd4",
+      "providers": [
+        {
+          "target": "lib/vsprintf.o",
+          "source": "lib/vsprintf.c",
+          "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+          "crc": "0xf5197fd4"
+        }
+      ]
+    },
+    "strnlen": {
+      "status": "match",
+      "stock_crc": "0xb5bedffb",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/strnlen.o",
+          "source": "arch/arm64/lib/strnlen.S",
+          "sha256": "ca947eb6c61d229a069f71ceaa84f0e3da61184acdfd1e83aaad7f5868a360d7",
+          "crc": "0xb5bedffb"
+        }
+      ]
+    },
+    "system_wq": {
+      "status": "match",
+      "stock_crc": "0x571c73d5",
+      "providers": [
+        {
+          "target": "kernel/workqueue.o",
+          "source": "kernel/workqueue.c",
+          "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+          "crc": "0x571c73d5"
+        }
+      ]
+    },
+    "usleep_range_state": {
+      "status": "match",
+      "stock_crc": "0xfdbae8c6",
+      "providers": [
+        {
+          "target": "kernel/time/timer.o",
+          "source": "kernel/time/timer.c",
+          "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+          "crc": "0xfdbae8c6"
+        }
+      ]
+    }
+  }
+}

@@ -20,6 +20,8 @@
 
 **I³C GENI · ensaio preparado / trial prepared.** [74 funções, 134 CRCs e 42 prefixos KCFI coincidem](docs/i3c-master-review.md). Sem controlador vinculado na coleta; instalação pendente. / No controller bound in the snapshot, installation pending.
 
+**AWP1921 · revisão offline / offline review.** [A variante evita espera pelo próprio trabalho](docs/awp1921-worker-review.md). Os testes simulados passaram com diferenças documentadas. Sem instalação. / Simulated tests passed with documented differences. No installation.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

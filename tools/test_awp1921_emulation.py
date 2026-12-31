@@ -273,6 +273,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--worker-no-self-cancel", action="store_true",
+                   help="Compare the worker after removing only stock synchronous self-cancellation")
     args = p.parse_args()
     stock, candidate = PumpModule(args.stock), PumpModule(args.candidate)
     base = dict(op="", status=0, failures=(), gpio=12, enabled=0, speed=24, freq=4,
@@ -290,9 +292,17 @@ def main():
     for op, status, fail in product(("reset", "check", "irq"), (0, 0x20, 0xffff),
                                     ((), (-5, -5, 2))):
         scenarios.append(dict(base, op=op, status=status, failures=fail))
-    mismatches, examples = 0, []
+    mismatches, examples, worker_differences = 0, [], 0
     for case in scenarios:
         left, right = stock.scenario(case), candidate.scenario(case)
+        if (args.worker_no_self_cancel and left != right and case["op"] == "check"
+                and case["status"] & 0x20 and case["gpio"] >= 0):
+            removed = [event for event in left[1] if event[0] == "cancel_delayed_work_sync"]
+            remaining = [event for event in left[1] if event[0] != "cancel_delayed_work_sync"]
+            normalized = (left[0], remaining, *left[2:])
+            if removed and all(event[1] for event in removed) and normalized == right:
+                worker_differences += 1
+                continue
         if left != right:
             mismatches += 1
             if len(examples) < 5:
@@ -374,7 +384,7 @@ def main():
                       "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                       "control_cases": len(scenarios), "probe_cases": probe_cases, "proc_cases": proc_cases, "lifecycle_cases": lifecycle_cases,
                       "cases": len(scenarios) + probe_cases + proc_cases + lifecycle_cases,
-                      "allocation_failure": "stock null dereference; candidate returns -1", "mismatch_count": mismatches, "intentional_safety_differences": intentional,
+                      "allocation_failure": "stock null dereference; candidate returns -1", "worker_self_cancel_differences": worker_differences, "mismatch_count": mismatches, "intentional_safety_differences": intentional,
                       "examples": examples,
                       "limitations": ["I2C, GPIO, scheduling and delays are mocked",
                                       "Logs, concurrency and hardware are untested"]},

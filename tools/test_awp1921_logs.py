@@ -50,6 +50,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--worker-no-self-cancel", action="store_true")
     args = p.parse_args()
     stock, candidate = LoggedPump(args.stock), LoggedPump(args.candidate)
     base = dict(op="", status=0, failures=(), gpio=12, enabled=0, speed=24, freq=4,
@@ -66,8 +67,18 @@ def main():
                                          ((), (-5,) * 6, (2,) + (-5,) * 6,
                                           (2, 2) + (-5,) * 6)):
         cases.append(dict(base, op=op, status=status, failures=failures))
+    worker_differences = 0
     for case in cases:
         a, b = stock.logged(case), candidate.logged(case)
+        if (args.worker_no_self_cancel and a != b and case["op"] == "check"
+                and case["status"] & 0x20 and case["gpio"] >= 0):
+            observed, logs = a
+            removed = [event for event in observed[1] if event[0] == "cancel_delayed_work_sync"]
+            normalized = (observed[0], [event for event in observed[1]
+                                      if event[0] != "cancel_delayed_work_sync"], *observed[2:])
+            if removed and all(event[1] for event in removed) and (normalized, logs) == b:
+                worker_differences += 1
+                continue
         if a != b:
             # Keep failure output bounded even for the register dump.
             diff = next((i for i, pair in enumerate(zip(a[1], b[1])) if pair[0] != pair[1]),
@@ -78,7 +89,7 @@ def main():
         "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
         "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
         "scope": "I2C, pump enable, periodic check, IRQ and shutdown diagnostic formats and typed arguments",
-        "cases": len(cases), "mismatches": 0,
+        "cases": len(cases), "worker_self_cancel_differences": worker_differences, "mismatches": 0,
         "limitations": ["Kernel services and I2C are mocked",
                         "Probe, proc diagnostics, real concurrency and hardware remain unverified"]
     }, indent=2))
