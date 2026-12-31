@@ -1,0 +1,11 @@
+--- a/qpace.c
++++ b/qpace.c
+@@ -192,8 +192,6 @@
+ 
+ 	urg_addr_field_upper = input_addr;
+ 
+-	/* Ensure that preceding stores that QPaCE will depend on are done executing */
+-	dma_wmb();
+ 
+ 	if (retry) {
+ 		/* The NX809J binary retries a failed urgent request with 32-bit writes. */

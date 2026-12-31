@@ -53,3 +53,7 @@ O script atualizado foi executado novamente com Android Clang 19.0.1, r536225, b
 Foram revisadas 36 revisões públicas de `qpace.c` no repositório OnePlus. Os links e hashes estão no [registro de revisão](../references/nx809j-qpace-drv-partial-provider/reviewed-history-20261231.json). A revisão mais próxima na comparação textual foi [aa72d73a](https://github.com/LineageOS/android_kernel_oneplus_sm8850/blob/aa72d73ae4a743b4076e32d615325c3f04b55bc2/drivers/soc/qcom/qpace/qpace.c). A fonte local mantém a ordenação de escrita DMA e a tentativa adicional existentes na candidata. Nenhuma dessas revisões foi incorporada nesta rodada. A equivalência completa permanece pendente.
 
 36 public OnePlus `qpace.c` revisions were reviewed. The review record contains links and hashes. The local candidate retains its DMA write ordering and additional retry. No reviewed revision was incorporated in this round. Full equivalence remains pending.
+
+## Revisão de ordenação / Ordering review
+
+[A comparação das rotinas urgentes](qpace-urgent-ordering-review.md) registra três variantes offline e os limites da simulação. / The review records three offline variants and simulation limits.

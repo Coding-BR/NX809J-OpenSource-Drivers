@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [QPaCE urgente](qpace-urgent-ordering-review.md). Mais 1.728 cenários simulados coincidiram. Três variantes reproduzíveis mantiveram diferenças no runtime. Sem instalação. / Additional simulated scenarios matched. Three reproducible variants retained runtime differences. No installation.
+
 
 **31/12/2026 ·** [zte_reboot_ext](zte-reboot-ext-q6-rebuilt.md) passou em mais 41.284 formatos e 10.000 casos de buffer simulados. O runtime completo ainda diverge. Sem instalação. / Additional simulated checks passed, full runtime still differs.
 

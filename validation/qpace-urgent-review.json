@@ -1,0 +1,55 @@
+{
+  "stock_sha256": "fc7cb7e75899d1a3d8c405b46c6b6eeda29042ccf2947a1b9209377bf2a6f2fe",
+  "baseline_source_sha256": "ddc06da166e7f903122b809014546592dd099b58db4c043bbd76797df857b35a",
+  "baseline_offline_module_sha256": "d24eaf0d3852a1440a3eecbc3c284980ba47ae69c50025a6296fd69423cea8c4",
+  "rea": {
+    "provider": "Ghidra 12.2 via REA",
+    "evidence_id": "ev_55b115ca206a377ad4c70976624ec92df4371633f8fed1d84d1f7b7b4c9b06a9",
+    "export_sha256": "638cab62e8a11e07371389bbeb62b16575789833b9fad146c7808940ff339f24",
+    "scope": "Decompiled two functions; static pseudocode only"
+  },
+  "variants": {
+    "no-extra-barrier": {
+      "patch_sha256": "bba796b52f9a7468a70a4e4f8dc69ccd31647c8c13c255ca8221234c6222fde3",
+      "module_sha256": "d2e970b83ba8508f4b34f1266501861ba99bb95a4ac7822e9f96b74311fdee70",
+      "two_builds_identical": true,
+      "raw_matching_functions": 20,
+      "stock_functions": 22,
+      "imports": 44,
+      "exports": 10,
+      "normalized_runtime_match": false,
+      "urgent_ordering_cases": 1728,
+      "urgent_ordering_match": true,
+      "platform_cases": 30,
+      "offline_emulation_match": true
+    },
+    "explicit-retry": {
+      "patch_sha256": "e2d6c56639c4d6e2c3fb1a114da0d93e675b8493d5fe4ef69b82d889af8cf213",
+      "module_sha256": "3c4b9fd2f779322a6ee059945e1058a86afd0b86c41f3e0d2473096cd79bb45d",
+      "two_builds_identical": true,
+      "raw_matching_functions": 20,
+      "stock_functions": 22,
+      "imports": 44,
+      "exports": 10,
+      "normalized_runtime_match": false,
+      "urgent_ordering_cases": 1728,
+      "urgent_ordering_match": true,
+      "platform_cases": 30,
+      "offline_emulation_match": true
+    },
+    "split-submit": {
+      "patch_sha256": "c1bb1d170e9d44980151578d7c9e677b28e6731846fd797983e1100a5989724a",
+      "module_sha256": "b9c8786b3c16b184d83d4109790487b47925493d6b26be7800181e9299416d98",
+      "two_builds_identical": true,
+      "raw_matching_functions": 20,
+      "stock_functions": 22,
+      "imports": 44,
+      "exports": 10,
+      "normalized_runtime_match": false,
+      "urgent_ordering_cases": 1728,
+      "urgent_ordering_match": true,
+      "platform_cases": 30,
+      "offline_emulation_match": true
+    }
+  }
+}

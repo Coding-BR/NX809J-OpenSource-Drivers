@@ -1,0 +1,136 @@
+--- a/qpace.c
++++ b/qpace.c
+@@ -175,50 +175,48 @@
+  * =============================================================================
+  */
+ 
+-static inline u32 qpace_urgent_command_trigger(phys_addr_t input_addr,
+-					       phys_addr_t output_addr,
+-					       int urg_reg_num,
+-					       enum urg_reg_cxts command,
+-					       bool retry)
++static inline u32 qpace_urgent_wait(int urg_reg_num)
+ {
+-	void *td_dst_src_reg = qpace_urg_regs + (urg_reg_num * QPACE_REG_PAGE_SIZE) +
+-			       QPACE_URG_CMD_0_TD_DST_ADDR_L_CFG_CNTXT_OFFSET;
+-	u64 urg_addr_field_lower, urg_addr_field_upper;
+ 	u32 stat_reg;
+ 
+-	urg_addr_field_lower = FIELD_PREP(URG_CMD_0_TD_DST_ADDR_L__CMD_CFG_CNTXT,
+-					command);
+-	urg_addr_field_lower |= GENMASK(63, 8) & output_addr;
+-
+-	urg_addr_field_upper = input_addr;
+-
+-	/* Ensure that preceding stores that QPaCE will depend on are done executing */
+-	dma_wmb();
+-
+-	if (retry) {
+-		/* The NX809J binary retries a failed urgent request with 32-bit writes. */
+-		QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x0, lower_32_bits(urg_addr_field_lower));
+-		QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x4, upper_32_bits(urg_addr_field_lower));
+-		QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x8, lower_32_bits(urg_addr_field_upper));
+-		QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0xc, upper_32_bits(urg_addr_field_upper));
+-	} else {
+-		asm volatile(
+-		"stp %0, %1, [%2]\n"
+-		: : "r" (urg_addr_field_lower), "r" (urg_addr_field_upper), "r" (td_dst_src_reg)
+-		: "memory");
+-	}
+-
+ 	stat_reg = QPACE_READ_URG_CMD_REG(urg_reg_num,
+ 					  QPACE_URG_CMD_0_ED_STAT_OFFSET);
+-
+-	/* Wait for operation to finish */
+ 	while (FIELD_GET(URG_CMD_0_ED_STAT_COMP_CODE, stat_reg) == OP_URG_ONGOING)
+ 		stat_reg = QPACE_READ_URG_CMD_REG(urg_reg_num,
+ 						  QPACE_URG_CMD_0_ED_STAT_OFFSET);
+-
+ 	return stat_reg;
+ }
+ 
++static inline u32 qpace_urgent_command_trigger(phys_addr_t input_addr,
++					       phys_addr_t output_addr,
++					       int urg_reg_num,
++					       enum urg_reg_cxts command)
++{
++	void *td_dst_src_reg = qpace_urg_regs + (urg_reg_num * QPACE_REG_PAGE_SIZE) +
++			       QPACE_URG_CMD_0_TD_DST_ADDR_L_CFG_CNTXT_OFFSET;
++	u64 lower = (GENMASK(63, 8) & output_addr) |
++		    FIELD_PREP(URG_CMD_0_TD_DST_ADDR_L__CMD_CFG_CNTXT, command);
++
++	asm volatile("stp %0, %1, [%2]\n"
++		     : : "r" (lower), "r" (input_addr), "r" (td_dst_src_reg)
++		     : "memory");
++	return qpace_urgent_wait(urg_reg_num);
++}
++
++static inline u32 qpace_urgent_command_retry(phys_addr_t input_addr,
++					      phys_addr_t output_addr,
++					      int urg_reg_num,
++					      enum urg_reg_cxts command)
++{
++	QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x0,
++		(lower_32_bits(output_addr) & ~0xffU) |
++		FIELD_PREP(URG_CMD_0_TD_DST_ADDR_L__CMD_CFG_CNTXT, command));
++	QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x4, upper_32_bits(output_addr));
++	QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0x8, lower_32_bits(input_addr));
++	QPACE_WRITE_URG_CMD_REG(urg_reg_num, 0xc, upper_32_bits(input_addr));
++	return qpace_urgent_wait(urg_reg_num);
++}
++
+ /*
+  * qpace_urgent_compress() - compress a page
+  * @input_addr: Input address of the page to be compressed
+@@ -234,18 +232,18 @@
+ 	/* We have 8 cores and 8 urgent command registers */
+ 	int urg_reg_num;
+ 	u32 stat_reg, stat_reg_val;
+-	bool retry = false;
+-
+-again:
+ 	urg_reg_num = get_cpu();
+ 	stat_reg = qpace_urgent_command_trigger(input_addr, output_addr, urg_reg_num,
+-						URG_COMP_CNTXT, retry);
++						URG_COMP_CNTXT);
+ 	put_cpu();
+ 
+ 	stat_reg_val = FIELD_GET(URG_CMD_0_ED_STAT_COMP_CODE, stat_reg);
+-	if (stat_reg_val != OP_OK && !retry) {
+-		retry = true;
+-		goto again;
++	if (stat_reg_val != OP_OK) {
++		urg_reg_num = get_cpu();
++		stat_reg = qpace_urgent_command_retry(input_addr, output_addr, urg_reg_num,
++						URG_COMP_CNTXT);
++		put_cpu();
++		stat_reg_val = FIELD_GET(URG_CMD_0_ED_STAT_COMP_CODE, stat_reg);
+ 	}
+ 	if (stat_reg_val != OP_OK) {
+ 		pr_err("%s: register %d failed with %u\n",
+@@ -277,18 +275,18 @@
+ 	/* We have 8 cores and 8 urgent command registers */
+ 	int urg_reg_num;
+ 	u32 stat_reg, stat_reg_val;
+-	bool retry = false;
+-
+-again:
+ 	urg_reg_num = get_cpu();
+ 	stat_reg = qpace_urgent_command_trigger(input_addr, output_addr, urg_reg_num,
+-						URG_DECOMP_CNTXT, retry);
++						URG_DECOMP_CNTXT);
+ 	put_cpu();
+ 
+ 	stat_reg_val = FIELD_GET(URG_CMD_0_ED_STAT_COMP_CODE, stat_reg);
+-	if (stat_reg_val != OP_OK && !retry) {
+-		retry = true;
+-		goto again;
++	if (stat_reg_val != OP_OK) {
++		urg_reg_num = get_cpu();
++		stat_reg = qpace_urgent_command_retry(input_addr, output_addr, urg_reg_num,
++						URG_DECOMP_CNTXT);
++		put_cpu();
++		stat_reg_val = FIELD_GET(URG_CMD_0_ED_STAT_COMP_CODE, stat_reg);
+ 	}
+ 	if (stat_reg_val != OP_OK) {
+ 		pr_err("%s: register %d failed with %u\n",

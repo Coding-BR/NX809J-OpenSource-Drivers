@@ -1,0 +1,279 @@
+{
+  "stock": {
+    "qpace_urgent_compress": [
+      {
+        "offset": "0x50",
+        "event": "64-bit paired store, non-SP base"
+      },
+      {
+        "offset": "0x60",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x7c",
+        "event": "call readl"
+      },
+      {
+        "offset": "0xd4",
+        "event": "call writel"
+      },
+      {
+        "offset": "0xe8",
+        "event": "call writel"
+      },
+      {
+        "offset": "0xfc",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x110",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x120",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x13c",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x18c",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1a4",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1c8",
+        "event": "call _printk"
+      }
+    ],
+    "qpace_urgent_decompress": [
+      {
+        "offset": "0x54",
+        "event": "64-bit paired store, non-SP base"
+      },
+      {
+        "offset": "0x64",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x80",
+        "event": "call readl"
+      },
+      {
+        "offset": "0xdc",
+        "event": "call writel"
+      },
+      {
+        "offset": "0xf0",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x104",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x118",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x128",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x144",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x194",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1ac",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1d0",
+        "event": "call _printk"
+      }
+    ],
+    "writel": [
+      {
+        "offset": "0x40",
+        "event": "call log_write_mmio"
+      },
+      {
+        "offset": "0x44",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0x64",
+        "event": "call log_post_write_mmio"
+      }
+    ],
+    "readl": [
+      {
+        "offset": "0x34",
+        "event": "call log_read_mmio"
+      },
+      {
+        "offset": "0x3c",
+        "event": "dmb option 0x1"
+      },
+      {
+        "offset": "0x64",
+        "event": "call log_post_read_mmio"
+      }
+    ]
+  },
+  "candidate": {
+    "qpace_urgent_compress": [
+      {
+        "offset": "0x44",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0x54",
+        "event": "64-bit paired store, non-SP base"
+      },
+      {
+        "offset": "0x64",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x80",
+        "event": "call readl"
+      },
+      {
+        "offset": "0xd0",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0xe4",
+        "event": "call writel"
+      },
+      {
+        "offset": "0xf8",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x10c",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x120",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x130",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x14c",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x1b4",
+        "event": "call _printk"
+      },
+      {
+        "offset": "0x1c4",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1d4",
+        "event": "call preempt_schedule"
+      }
+    ],
+    "qpace_urgent_decompress": [
+      {
+        "offset": "0x40",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0x58",
+        "event": "64-bit paired store, non-SP base"
+      },
+      {
+        "offset": "0x68",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x84",
+        "event": "call readl"
+      },
+      {
+        "offset": "0xd4",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0xe8",
+        "event": "call writel"
+      },
+      {
+        "offset": "0xfc",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x110",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x124",
+        "event": "call writel"
+      },
+      {
+        "offset": "0x134",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x150",
+        "event": "call readl"
+      },
+      {
+        "offset": "0x1b8",
+        "event": "call _printk"
+      },
+      {
+        "offset": "0x1c8",
+        "event": "call preempt_schedule"
+      },
+      {
+        "offset": "0x1d8",
+        "event": "call preempt_schedule"
+      }
+    ],
+    "writel": [
+      {
+        "offset": "0x40",
+        "event": "call log_write_mmio"
+      },
+      {
+        "offset": "0x44",
+        "event": "dmb option 0x2"
+      },
+      {
+        "offset": "0x64",
+        "event": "call log_post_write_mmio"
+      }
+    ],
+    "readl": [
+      {
+        "offset": "0x34",
+        "event": "call log_read_mmio"
+      },
+      {
+        "offset": "0x3c",
+        "event": "dmb option 0x1"
+      },
+      {
+        "offset": "0x64",
+        "event": "call log_post_read_mmio"
+      }
+    ]
+  },
+  "scope": "Static instruction inventory only. Non-SP paired stores are not automatically MMIO. Calls are not recursively expanded."
+}

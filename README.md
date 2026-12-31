@@ -30,6 +30,8 @@
 
 **ZLOG · revisão protegida / Protected review.** [zlog_common e zlog_test passaram no teste funcional limitado no aparelho](docs/zlog-protected-device-trial.md). A equivalência integral segue sem comprovação. / Both passed scoped device testing. Full equivalence remains unproven.
 
+**QPaCE · revisão de ordenação / ordering review.** [1.728 cenários adicionais coincidiram](docs/qpace-urgent-ordering-review.md). Duas rotinas ainda diferem em bytes e a ordenação física permanece sem comprovação. / Two routines still differ in bytes; physical ordering remains unverified.
+
 [Instruções de continuidade / Continuation instructions](PROMPT_RECONSTRUCAO_NX809J.md)
 
 ## Integração do kernel / Kernel integration
