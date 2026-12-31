@@ -1,0 +1,35 @@
+{
+  "candidate_function_count": 42,
+  "candidate_sha256": "569ab5ccb094769db790db6f263ebdafd62ed1d63bf511272dbd9affc83919ff",
+  "device_test": false,
+  "different_content_sections": [
+    ".rodata",
+    ".rodata.str1.1"
+  ],
+  "different_relocation_sections": [
+    ".rela.codetag.alloc_tags",
+    ".rela.rodata",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "emulation_cases": 3122,
+  "evidence": "validation/machine-dlkm-20261231-helpers",
+  "function_count": 42,
+  "import_count": 103,
+  "import_versions_match": true,
+  "matching_raw_functions": 42,
+  "normalized_runtime_match": false,
+  "provider_counts": {
+    "diagnostic_stock_providers": 103
+  },
+  "repeat_build_bytes_equal": true,
+  "scope": "Offline diagnostic module. Stock providers supplied all import CRCs. Raw function equality excludes relocations. Full equivalence and device behavior remain unverified.",
+  "signed": false,
+  "state": "partial_diagnostic",
+  "stock_sha256": "644b4356c03c055d9875d14ed42de3b3ebfb2daf693ac1e31ccee0b77ecdc64b",
+  "test_cases": {
+    "card_helpers": 144,
+    "index": 2930,
+    "usb_swap": 48
+  }
+}

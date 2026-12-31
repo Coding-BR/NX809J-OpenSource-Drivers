@@ -8,6 +8,8 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
+**Áudio `machine_dlkm` · parcial offline / partial offline.** [42/42 corpos de função e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). A compilação usa CRCs de provedores originais. Equivalência integral pendente, sem instalação. / Stock CRC providers were used. Full equivalence remains pending. No installation.
+
 **Wi-Fi · ligação de fontes / source link.** [595/595 CRCs têm origem em fontes compiladas](docs/qcacld3-ipa-source-audit.md). [A revisão atual](docs/qcacld3-source-triage.md) registra 18.416 nomes coincidentes e 800 pendentes. Sem instalação. / Full equivalence remains unverified.
 
 **CNSS2 · provedores recompilados / rebuilt providers.** [372/372 CRCs de importação vêm de fontes compiladas](docs/cnss2-source-audit.md). As duas compilações coincidem e 511/511 funções correspondem após normalização. Sem instalação ou teste físico nesta rodada. / Two identical builds, no installation or hardware test in this round.

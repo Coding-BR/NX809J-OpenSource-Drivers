@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [machine_dlkm](machine-dlkm-offline-review.md). Compilação de diagnóstico ARM64 repetível. 42 corpos de função iguais antes das realocações e 3.122 casos simulados. CRCs de provedores originais e equivalência integral pendente. Sem instalação. / Repeatable ARM64 diagnostic build. 42 function bodies match before relocation and 3,122 simulated cases passed. Stock CRC providers were used. Full equivalence remains pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Memória, dados de quadro e TRX passaram em 85.660 casos simulados. Restam 360 diagnósticos em 50 arquivos. Sem instalação. / Memory, frame data and TRX passed 85,660 simulated cases. 360 diagnostics remain in 50 files. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Identificação e encerramento passaram em 874 casos simulados. Restam 368 diagnósticos em 55 arquivos. Sem instalação. / Identification parsing and termination passed 874 simulated cases. 368 diagnostics remain in 55 files. No installation.

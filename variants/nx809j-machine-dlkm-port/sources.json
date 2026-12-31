@@ -1,0 +1,203 @@
+{
+  "adaptations": {
+    "asoc/audio_machine.c": "Restored active-state log and default headset thresholds observed in the NX809J stock late-probe code. Aligned headset key codes with stock.",
+    "asoc/codecs/wcd9378/wcd9378.h": " Removed trailing blank lines.",
+    "asoc/msm_common.c": "Removed unused msm_audio_ion.h include; no symbols from it are used.",
+    "asoc/msm_dailink.h": "Restored primary MI2S AW882xx component names from stock data relocations. Removed trailing blank lines.",
+    "include/bindings/qcom,gpr.h": " Removed trailing blank lines.",
+    "include/soc/audio_mod_devicetable.h": " Removed trailing blank lines."
+  },
+  "commit": "4c03af1d6d462b9573a7a9f85b983c6bae49497a",
+  "excluded": "OPLUS feedback header has no explicit license. Its feature is disabled. Unused ion header excluded.",
+  "files": {
+    "asoc/audio_machine.c": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "d3f5d128970892ffc4e376dc353e00027544dd819024a45e04678ee5619607b1",
+      "upstream_sha256": "033ad663854a912528b573f9d3a211ba6c5970d0b156527a9df781128a743e4e",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/audio_machine.c"
+    },
+    "asoc/canoe-port-config.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "c460fa98aab845cd07cbea3bc44834c4a05b16d4ae82f0ae86e27086bab3abd1",
+      "upstream_sha256": "c460fa98aab845cd07cbea3bc44834c4a05b16d4ae82f0ae86e27086bab3abd1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/canoe-port-config.h"
+    },
+    "asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "c8c0ad0b384dda6f768a9dc8f1327afedba53330a8e550f0d5ab51095552a299",
+      "upstream_sha256": "c8c0ad0b384dda6f768a9dc8f1327afedba53330a8e550f0d5ab51095552a299",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc-wsa-macro.h"
+    },
+    "asoc/codecs/lpass-cdc/lpass-cdc.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "e12242ed6468f6fbf34782d293fe921e558c30d7b276d35ed00a015c641fccc1",
+      "upstream_sha256": "e12242ed6468f6fbf34782d293fe921e558c30d7b276d35ed00a015c641fccc1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/lpass-cdc/lpass-cdc.h"
+    },
+    "asoc/codecs/wcd9378/wcd9378-mbhc.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "561b0637624d97848c138a109ef2dbbd291a0dbb4b2418fde338e2d8a3af11a1",
+      "upstream_sha256": "561b0637624d97848c138a109ef2dbbd291a0dbb4b2418fde338e2d8a3af11a1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378-mbhc.h"
+    },
+    "asoc/codecs/wcd9378/wcd9378.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "72c1299f21ef7011bdceb5e3e9383aa5175ac9a7bec6974fc3623f3bfc9e5334",
+      "upstream_sha256": "3226c7aade32279b18d1914be44feb9fb62dda4c98760e2deb85c76e6be177b6",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd9378/wcd9378.h"
+    },
+    "asoc/codecs/wcd939x/wcd939x-mbhc.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "92852d5836581010fcac40bbf2f3572559e75816dd09e0c5ad823089d36d216b",
+      "upstream_sha256": "92852d5836581010fcac40bbf2f3572559e75816dd09e0c5ad823089d36d216b",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x-mbhc.h"
+    },
+    "asoc/codecs/wcd939x/wcd939x.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "c7c282e846bf7b21e7e97680c7d59449d17f36be97bb380a36c6708cd07740f1",
+      "upstream_sha256": "c7c282e846bf7b21e7e97680c7d59449d17f36be97bb380a36c6708cd07740f1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wcd939x/wcd939x.h"
+    },
+    "asoc/codecs/wsa883x/wsa883x.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "0ef39d2323c22bdf1406ed661d95c079855e597820d8b642f9fdfaba8ea4aed2",
+      "upstream_sha256": "0ef39d2323c22bdf1406ed661d95c079855e597820d8b642f9fdfaba8ea4aed2",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa883x/wsa883x.h"
+    },
+    "asoc/codecs/wsa884x/wsa884x-reg-masks.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "35c22114e4c64d1d3922ff755b45d154cfc86d3927911989d13ad48ad848f3cb",
+      "upstream_sha256": "35c22114e4c64d1d3922ff755b45d154cfc86d3927911989d13ad48ad848f3cb",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa884x/wsa884x-reg-masks.h"
+    },
+    "asoc/codecs/wsa884x/wsa884x-reg-shifts.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "2cac39fce9570d508414e1a620365a5752c17bdc40ad2479995e9695e5c3a5bc",
+      "upstream_sha256": "2cac39fce9570d508414e1a620365a5752c17bdc40ad2479995e9695e5c3a5bc",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa884x/wsa884x-reg-shifts.h"
+    },
+    "asoc/codecs/wsa884x/wsa884x-registers.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "95b91ca90c9473260176ee70c96ac8bc1a2db33c82447098951dcff17a06f2e1",
+      "upstream_sha256": "95b91ca90c9473260176ee70c96ac8bc1a2db33c82447098951dcff17a06f2e1",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa884x/wsa884x-registers.h"
+    },
+    "asoc/codecs/wsa884x/wsa884x.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "0bb9822ea88e1c64283a086d3e5348b3fd6f5d43f98220c2b0d2a7dc7366e69c",
+      "upstream_sha256": "0bb9822ea88e1c64283a086d3e5348b3fd6f5d43f98220c2b0d2a7dc7366e69c",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/codecs/wsa884x/wsa884x.h"
+    },
+    "asoc/device_event.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "a4240d7cd801440ce83cc4e06d068dba2bcaad9eb3ee310218f84d83e786c715",
+      "upstream_sha256": "a4240d7cd801440ce83cc4e06d068dba2bcaad9eb3ee310218f84d83e786c715",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/device_event.h"
+    },
+    "asoc/msm-audio-defs.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "28203569f966f6f491e208ba418d39605245d704d289551b31ccb0223ac4073b",
+      "upstream_sha256": "28203569f966f6f491e208ba418d39605245d704d289551b31ccb0223ac4073b",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/msm-audio-defs.h"
+    },
+    "asoc/msm_common.c": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "fc036fade9f2fa50ab1c20cd59300004aa1ad4f190ff5d76ef5dd20d73d3c841",
+      "upstream_sha256": "6085c942e94795dca80c8535ccfa643610838863995b08dc92db70a65def0e04",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/msm_common.c"
+    },
+    "asoc/msm_common.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "4f728e0ad07bcde8770d3953dfc7d7ca35b3d8a636b4cd331774ebc8c6f25bf8",
+      "upstream_sha256": "4f728e0ad07bcde8770d3953dfc7d7ca35b3d8a636b4cd331774ebc8c6f25bf8",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/msm_common.h"
+    },
+    "asoc/msm_dailink.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "6079e3e5fbe42ba18f7f05e2fe544d7a115ef49a430a53b460ffcdd43e156396",
+      "upstream_sha256": "7fcd4d54dca668860363a42fdeb7170e029bd5fb5c03a7be76111ba950454825",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/asoc/msm_dailink.h"
+    },
+    "include/asoc/msm-cdc-pinctrl.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "5ed3b36ec782747347a8ead566af2c2f607f7ce9869dc8fbc0de37f139471bcb",
+      "upstream_sha256": "5ed3b36ec782747347a8ead566af2c2f607f7ce9869dc8fbc0de37f139471bcb",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/asoc/msm-cdc-pinctrl.h"
+    },
+    "include/asoc/wcd-mbhc-v2.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "805e61dec25d3839ec6b139071fdd9f1b40eed66b349ab0818a9fa529d6701d4",
+      "upstream_sha256": "805e61dec25d3839ec6b139071fdd9f1b40eed66b349ab0818a9fa529d6701d4",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/asoc/wcd-mbhc-v2.h"
+    },
+    "include/asoc/wcdcal-hwdep.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "58fdab7b34bc04de81294413f5bd96f15844ca55d87b8d343f560649156ce07d",
+      "upstream_sha256": "58fdab7b34bc04de81294413f5bd96f15844ca55d87b8d343f560649156ce07d",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/asoc/wcdcal-hwdep.h"
+    },
+    "include/bindings/audio-codec-port-types.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "0fdf6dd9e9896044da28ded367389d36316b6aff068e25ac6f2b40a08a04d584",
+      "upstream_sha256": "0fdf6dd9e9896044da28ded367389d36316b6aff068e25ac6f2b40a08a04d584",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/bindings/audio-codec-port-types.h"
+    },
+    "include/bindings/qcom,gpr.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "1fdb531d560e1a72b0eae69cdf6ebca75e43c4e07d16d15a37c498a604b8ac1d",
+      "upstream_sha256": "6071cbde9db5820c0c2611b9789a8823725e0d54a9782d40e45bcb8318df8916",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/bindings/qcom,gpr.h"
+    },
+    "include/dsp/audio_prm.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "f7fc313dbcee35b8a8fbe4525b4b0664194b8283f68e2fe6cac41cd8c232d53b",
+      "upstream_sha256": "f7fc313dbcee35b8a8fbe4525b4b0664194b8283f68e2fe6cac41cd8c232d53b",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/dsp/audio_prm.h"
+    },
+    "include/dsp/digital-cdc-rsc-mgr.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "bb4ff0f1c176e38db138fccf1d1cda0f7e5c8f0608f3d6637d1deca2e986f311",
+      "upstream_sha256": "bb4ff0f1c176e38db138fccf1d1cda0f7e5c8f0608f3d6637d1deca2e986f311",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/dsp/digital-cdc-rsc-mgr.h"
+    },
+    "include/dsp/spf-core.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "1510a00867426d36e66728b107df1697a18c72ecdf93b36c6de953586c0ebb56",
+      "upstream_sha256": "1510a00867426d36e66728b107df1697a18c72ecdf93b36c6de953586c0ebb56",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/dsp/spf-core.h"
+    },
+    "include/ipc/gpr-lite.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "2f7169f33cb936a49df53f1734ed6ed4468bdd143d1a32b535a8c252aad97710",
+      "upstream_sha256": "2f7169f33cb936a49df53f1734ed6ed4468bdd143d1a32b535a8c252aad97710",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/ipc/gpr-lite.h"
+    },
+    "include/soc/audio_mod_devicetable.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "44937672e359c873539f061574d68ea493af5d215b2679178c1f815945c633d7",
+      "upstream_sha256": "1b5bd7024846b7744a3dc50a9121ffe2c8b13d80105ddda8fef022a6df26823f",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/soc/audio_mod_devicetable.h"
+    },
+    "include/soc/snd_event.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "81cc0b3116c6436874dbc064c573bf70efa7a486b657875776ea73936530fdf4",
+      "upstream_sha256": "81cc0b3116c6436874dbc064c573bf70efa7a486b657875776ea73936530fdf4",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/soc/snd_event.h"
+    },
+    "include/soc/soundwire.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "7ab62ca8660eff14842e911adda2b7e241a987a0fc315b5ac151d2db2ac916cb",
+      "upstream_sha256": "7ab62ca8660eff14842e911adda2b7e241a987a0fc315b5ac151d2db2ac916cb",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/soc/soundwire.h"
+    },
+    "include/soc/swr-common.h": {
+      "license": "GPL-2.0-only",
+      "local_sha256": "5255dd2315331c183d0f0c2c762fa58ea7e650cf9e5739aebfbe7bad59e4ddc9",
+      "upstream_sha256": "5255dd2315331c183d0f0c2c762fa58ea7e650cf9e5739aebfbe7bad59e4ddc9",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/audio-kernel/include/soc/swr-common.h"
+    }
+  },
+  "license": "GPL-2.0-only",
+  "repository": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850",
+  "scope": "Exploratory port. Upstream Kbuild does not select audio_machine.o. No device installation."
+}
