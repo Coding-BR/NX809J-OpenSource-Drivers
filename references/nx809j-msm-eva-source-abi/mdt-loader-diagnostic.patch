@@ -9,7 +9,17 @@
  
  static bool mdt_phdr_valid(const struct elf32_phdr *phdr)
  {
-@@ -201,7 +201,7 @@
+@@ -143,6 +143,9 @@
+ 	if (phdrs[0].p_type == PT_LOAD)
+ 		return ERR_PTR(-EINVAL);
+ 
++	if (fw->size < sizeof(*ehdr) + ehdr->e_phnum * sizeof(*phdrs))
++		return ERR_PTR(-EINVAL);
++
+ 	for (i = 1; i < ehdr->e_phnum; i++) {
+ 		if ((phdrs[i].p_flags & QCOM_MDT_TYPE_MASK) == QCOM_MDT_TYPE_HASH) {
+ 			hash_segment = i;
+@@ -201,7 +204,7 @@
   */
  int qcom_mdt_pas_init(struct device *dev, const struct firmware *fw,
  		      const char *fw_name, int pas_id, phys_addr_t mem_phys,
@@ -18,7 +28,7 @@
  {
  	const struct elf32_phdr *phdrs;
  	const struct elf32_phdr *phdr;
-@@ -241,9 +241,14 @@
+@@ -241,9 +244,14 @@
  	}
  
  	ret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx);
@@ -34,7 +44,7 @@
  		dev_err(dev, "error %d initializing firmware %s\n", ret, fw_name);
  		goto out;
  	}
-@@ -253,6 +258,9 @@
+@@ -253,6 +261,9 @@
  		if (ret) {
  			/* Unable to set up relocation */
  			dev_err(dev, "error %d setting up firmware %s\n", ret, fw_name);
@@ -44,7 +54,7 @@
  			goto out;
  		}
  	}
-@@ -411,7 +419,7 @@
+@@ -411,7 +422,7 @@
  {
  	int ret;
  
