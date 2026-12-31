@@ -285,6 +285,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
 
+**GSI preparado para ensaio.** [gsim](docs/gsim-device-preflight.md) passou na comparação estática e na sondagem de identidade do original. As imagens locais foram verificadas. Nenhuma partição foi gravada.
+
 **Touchscreen em reconstrução.** A desconexão e a falha da fila passaram em 1.932 casos simulados. O conjunto soma 421.003 verificações offline. O layout das filas foi conferido no BTF do aparelho. O [relatório](docs/zte-tpd-reconstruction.md) registra as limitações. O driver não foi instalado.
 
 Na etapa anterior, a leitura e a escrita brutas passaram em 23.040 casos simulados. O total é de 49.367 verificações.  O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, 11 comparações de inicialização, 138 cenários de energia e 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
@@ -1014,6 +1016,8 @@ python3 lab-app/client.py sample both --seconds 8
 **CoreSight TPDA offline match.** [coresight-tpda](docs/core-thermal-reconstruction.md#english) matches 29/29 functions and 34/34 CRCs. Nothing was installed.
 
 **CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
+
+**GSI trial prepared.** [gsim](docs/gsim-device-preflight.md) passed static comparison and the stock identity probe. Local images were verified. No partition was written.
 
 **Touchscreen reconstruction in progress.** Disconnect and queue allocation failure passed 1,932 simulated cases. The suite totals 421,003 offline checks. Queue layout was checked against device BTF. The [report](docs/zte-tpd-reconstruction.md) records the limitations. The driver was not installed.
 

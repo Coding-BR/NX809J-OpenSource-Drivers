@@ -151,7 +151,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [governor_msm_adreno_tz](../docs/governor-msm-adreno-tz-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-msm-adreno-tz-device-trial.md) |
 | [gpio_keys_nubia](../drivers/gpio_keys_nubia/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e chave Game Space / Boot, identity and Game Space switch](../docs/gpio-keys-nubia-device-trial.md) |
 | [gpr_dlkm](../docs/gpr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gpr_dlkm-device-trial.md) |
-| `gsim` | 🔵 Original · ativo / live | — |
+| [gsim](../drivers/gsim/) | 🔵 Original · ativo / live | [Ensaio preparado / Trial prepared](../docs/gsim-device-preflight.md) |
 | [gunyah_trace](../docs/gunyah-trace-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gunyah-trace-device-trial.md) |
 | `haptic_86938` | 🔵 Original · ativo / live | — |
 | [hdcp_qseecom_dlkm](../drivers/hdcp_qseecom_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, vínculo e tela comum / Boot, consumer and ordinary screen](../docs/hdcp-device-trial.md) |

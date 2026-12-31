@@ -1,5 +1,11 @@
 # gsim · validação offline / offline validation
 
+## Nova verificação / New verification
+
+O [preparo do ensaio](gsim-device-preflight.md) registra duas compilações limpas, comparação normalizada, assinatura e sondagem somente de leitura. O módulo ainda não foi instalado.
+
+The [trial preparation](gsim-device-preflight.md) records two clean builds, normalized comparison, signing and a read-only probe. The module has not been installed.
+
 ## Português
 
 O módulo GSI passou na comparação estrita offline. Os 214 corpos de função coincidiram em bytes. As seções normalizadas, dependências, 76 CRCs de importação e 81 exportações também coincidiram.
