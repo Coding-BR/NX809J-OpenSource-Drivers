@@ -132,16 +132,21 @@ void safg_sau_update_tick_handler(void *unused, struct rq *rq)
 	cluster = READ_ONCE(wrq->cluster);
 	capacity = READ_ONCE(wrq->cpu_capacity_orig);
 	scale = READ_ONCE(per_cpu(cpu_scale, cpu));
-	if (!cluster || !scale)
+	if (!cluster)
 		goto clear;
 	freq = READ_ONCE(cluster->max_possible_freq);
-	divisor = (u32)((freq % scale) * capacity / scale) +
-		  (u32)(freq / scale) * (u32)capacity;
-	if (!divisor)
-		goto clear;
-	per_cpu(sau_normal_util, cpu) = capacity * avg / divisor;
-	per_cpu(sau_stall_util, cpu) = capacity * stall / divisor;
-	trace_safg_sau_cnt_calc(cpu, avg, stall, freq, capacity);
+	/* ARM64 division by zero produces zero in the stock calculation. */
+	divisor = scale ? (u32)((freq % scale) * capacity / scale) +
+			  (u32)(freq / scale) * (u32)capacity : 0;
+	if (divisor) {
+		per_cpu(sau_normal_util, cpu) = capacity * avg / divisor;
+		per_cpu(sau_stall_util, cpu) = capacity * stall / divisor;
+	} else {
+		per_cpu(sau_normal_util, cpu) = 0;
+		per_cpu(sau_stall_util, cpu) = 0;
+	}
+	/* The stock trace passes the computed divisor as max_freq. */
+	trace_safg_sau_cnt_calc(cpu, avg, stall, divisor, capacity);
 	return;
 clear:
 	per_cpu(sau_normal_util, cpu) = 0;

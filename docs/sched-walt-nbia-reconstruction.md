@@ -192,3 +192,15 @@ The patch uses the capacity stored in `walt_rq.cpu_capacity_orig` to calculate t
 O [ajuste](../references/nx809j-sched-walt-lineage/nbia-core-need.patch) remove de `eval_need` a condição adicional de espera da rotação. O binário original não lê o timestamp de rotação nessa função. Os chamadores foram ajustados à assinatura observada. A [comparação](../validation/sched-walt-core-need-regression.json) cobriu 12.144 cenários de carga, limites, boost, tempo e CPUs pausadas. A versão anterior divergiu em 57 e a corrigida em nenhum. Relógio e bloqueios simulados. Dois builds idênticos. Sem instalação.
 
 The patch removes the extra rotation-wait condition from `eval_need`. The stock binary does not read the rotation timestamp in this function. Callers use the observed signature. The comparison covered 12,144 cases of load, limits, boost, time and paused CPUs. The previous candidate differed in 57 and the corrected one in none. Clock and locks were stubbed. Two identical builds. No installation.
+
+## Rastreamento SAFG habilitado / Enabled SAFG tracing
+
+A comparação das chamadas com os pontos de rastreamento habilitados revelou que o original passa o divisor calculado no campo `max_freq` de `safg_sau_cnt_calc`. A candidata agora reproduz esse valor e emite o evento quando o divisor é zero, mantendo a utilização em zero. Um cluster nulo continua sendo tratado com segurança, pois o original desreferencia o ponteiro.
+
+A [emulação de rastreamento](../validation/sched-walt-safg-trace.json) compara o estado por CPU, leituras simuladas e argumentos de cálculo. Na função de atualização, o código original de `__traceiter_safg_update_sau_counter` só preserva explicitamente CPU e tempo. Os demais registradores e a pilha não fornecem uma referência confiável para os campos adicionais. A candidata passa os deltas, o intervalo e as utilizações calculados. Essa diferença de rastreamento permanece documentada e não foi validada no aparelho.
+
+The comparison with tracepoints enabled showed that stock passes the computed divisor in the `max_freq` field of `safg_sau_cnt_calc`. The candidate now reproduces that value and emits the event for a zero divisor while keeping utilization at zero. A null cluster remains safely handled because stock dereferences the pointer.
+
+The [trace emulation](../validation/sched-walt-safg-trace.json) compares per-CPU state, simulated reads and calculation arguments. In the update path, the stock implementation of `__traceiter_safg_update_sau_counter` explicitly preserves only CPU and time. Other registers and stack slots are an unreliable reference for the additional fields. The candidate supplies the calculated deltas, interval and utilization values. This trace difference remains documented and has no device validation.
+
+Two independent offline builds produced identical objects. The normalized comparison still has 68 differences. The object remains a partial diagnostic candidate without installation.
