@@ -321,8 +321,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stock", type=Path, required=True)
     p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--candidate-private-size", type=int, default=168)
+    p.add_argument("--stock-cleanup", action="store_true",
+                   help="Check the experimental unconditional kretprobe removal")
     a = p.parse_args()
-    modules = [Module(a.stock, 160), Module(a.candidate, 168)]
+    modules = [Module(a.stock, 160), Module(a.candidate, a.candidate_private_size)]
     counts = {}
     formats = (None, b"", b"plain", b"%s", b"%d %s", b"%s %s", b"%% %s",
                b"%08x %s", b"%*s", b"%p", b"%s %*d", b"%d%d%d%d",
@@ -387,6 +390,10 @@ def main():
     # candidate tracks registration and avoids unregistering an inactive probe.
     for error in (-1, -12, -22, -16):
         stock_result, candidate_result = [m.lifecycle_case(("ok",) * 4, 0x5a, error) for m in modules]
+        if a.stock_cleanup:
+            assert stock_result == candidate_result, ("stock_cleanup", error, stock_result, candidate_result)
+            counts["stock_failed_kretprobe_cleanup"] = counts.get("stock_failed_kretprobe_cleanup", 0) + 1
+            continue
         assert stock_result[:2] == candidate_result[:2] and stock_result[3:] == candidate_result[3:], ("probe_failure_state", error)
         assert stock_result[2][-1] == ("unregister_kretprobe",)
         assert candidate_result[2] == stock_result[2][:-1], ("probe_failure_cleanup", error, stock_result[2], candidate_result[2])
@@ -399,7 +406,8 @@ def main():
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "passed": counts, "total": sum(counts.values()),
                       "limitations": ["Selected caller format arguments are compared without kernel printf rendering",
-                                      "Candidate skips unregistering a failed kretprobe registration",
+                                      ("Experimental candidate unregisters even after a failed registration"
+                                       if a.stock_cleanup else "Candidate skips unregistering a failed kretprobe registration"),
                                       "No actual panic, NVMEM or kernel execution"]},
                      indent=2))
 

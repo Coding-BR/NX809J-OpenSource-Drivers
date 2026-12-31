@@ -32,6 +32,8 @@
 
 **QPaCE · revisão de ordenação / ordering review.** [1.728 cenários adicionais coincidiram](docs/qpace-urgent-ordering-review.md). Duas rotinas ainda diferem em bytes e a ordenação física permanece sem comprovação. / Two routines still differ in bytes; physical ordering remains unverified.
 
+**zte_reboot_ext · revisão offline / offline review.** [A variante experimental coincidiu em 11/14 funções](docs/zte-reboot-stock-cleanup-review.md). A proteção após falha de registro permanece na fonte principal. Sem instalação. / The main source retains the registration-failure guard. No installation.
+
 [Instruções de continuidade / Continuation instructions](PROMPT_RECONSTRUCAO_NX809J.md)
 
 ## Integração do kernel / Kernel integration

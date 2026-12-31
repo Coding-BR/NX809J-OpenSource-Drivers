@@ -1,0 +1,7 @@
+# Fontes / Sources
+
+- [Fonte local base](../../drivers/zte_reboot_ext/zte_reboot_ext.c) · GPL-2.0-only, SHA-256 `3408eb331188a1cc1a4fc6c0eef0bda234eacfcf3e724ca46fa24100464c60ea`. A [origem pública e as adaptações](../nx809j-zte-reboot-ext-review/SOURCE.md) estão registradas separadamente.
+- [stock-cleanup.patch](stock-cleanup.patch) · alteração experimental local, SHA-256 `f4d9c42bbf3cdcfba7d8da4a7128f54c8113bfa66877b1b407602fac7cc2fca2`. Reproduz a remoção observada no ELF. Preservar a proteção da fonte principal para falha de registro.
+- ELF original do NX809J, licença GPL declarada, SHA-256 `1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f`. Acervo local de evidências. / Stock ELF in the local evidence archive.
+- [Linux 6.12.23 kprobes.c](https://github.com/gregkh/linux/blob/v6.12.23/kernel/kprobes.c) · consultado / reviewed, SHA-256 `3166bc5af0f1de4b197a964892f209e8deedf75f270e6b73c2fb6e4935c8ff8e`, cópia local idêntica em `$KERNEL_SOURCE/kernel/kprobes.c`, licença da [árvore Linux](https://github.com/gregkh/linux/blob/v6.12.23/COPYING).
+- [Documentação oficial de kprobes](https://docs.kernel.org/6.12/trace/kprobes.html) · fonte [kprobes.rst](https://github.com/gregkh/linux/blob/v6.12.23/Documentation/trace/kprobes.rst), SHA-256 `8cd9cbeafa6323a8a5ce98435cc7e439829cc877378cd730b577483759957bf4`, cópia local idêntica em `$KERNEL_SOURCE/Documentation/trace/kprobes.rst`, licença da árvore Linux. / Reviewed for the registration and removal contract.

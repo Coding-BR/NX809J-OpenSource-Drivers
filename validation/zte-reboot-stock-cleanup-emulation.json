@@ -1,0 +1,27 @@
+{
+  "scope": "ARM64 panic entry, buffer, format counting, NVMEM and probe decisions",
+  "checks": [
+    "buffer contents and copy/zeroing calls",
+    "log format strings, typed arguments for the test corpus and call order",
+    "NVMEM writes and probe, panic notifier and removal decisions"
+  ],
+  "stock_sha256": "1e5b8e9e91f304236802d52a316570f6649b8f504b58558b28909d48c62d910f",
+  "candidate_sha256": "1f59bbac88298ea939aa2dc6031f39f91beddfc3e40a7c9cf1e82bf8c69f99c1",
+  "passed": {
+    "panic_entry": 128,
+    "panic_argument_position": 14,
+    "panic_printk_arguments": 8,
+    "fill": 240,
+    "count": 3112,
+    "nvmem_write_decisions": 162,
+    "probe": 17,
+    "probe_panic_remove": 768,
+    "stock_failed_kretprobe_cleanup": 4
+  },
+  "total": 4453,
+  "limitations": [
+    "Selected caller format arguments are compared without kernel printf rendering",
+    "Experimental candidate unregisters even after a failed registration",
+    "No actual panic, NVMEM or kernel execution"
+  ]
+}
