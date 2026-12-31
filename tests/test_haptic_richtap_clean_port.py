@@ -101,5 +101,18 @@ class RichtapStopPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_stop(module)
 
 
+class RichtapRtpStartPortTests(unittest.TestCase):
+    def test_stages_unregistered_start_sequence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            source = module / "haptic_hv.c"
+            source.write_text("/* base */")
+            PROBE.apply_nx809j_richtap_rtp_start(module)
+            self.assertIn('#include "nx809j_richtap_rtp_start.h"', source.read_text())
+            self.assertTrue((module / "nx809j_richtap_rtp_start.h").exists())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_rtp_start(module)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Início RTP corrigido após divergência na espera de timeout. 21 cenários simulados e regressões passaram. Ioctl e CRCs pendentes. Sem instalação. / RTP start passed 21 simulated cases after a timeout fix. Ioctl and CRCs remain pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Trava e desbloqueios tipados passaram em 3.072 comparações ARM64. Duas compilações idênticas. Restam 404 diagnósticos em 65 arquivos. Sem instalação. / Typed lock and unlock routines passed 3,072 ARM64 comparisons. Two builds matched. 404 diagnostics remain in 65 files. No installation.
 
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Trabalhador de parada corrigido após divergência emulada. Os dois estados válidos passaram. Agendamento e ioctl pendentes. Sem instalação. / Stop worker corrected after an emulation mismatch. Both valid flag states passed. Scheduling and ioctl remain pending. No installation.

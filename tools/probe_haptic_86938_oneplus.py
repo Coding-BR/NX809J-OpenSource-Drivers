@@ -264,6 +264,17 @@ def apply_nx809j_richtap_stop(module):
     header.write_text(declarations)
 
 
+def apply_nx809j_richtap_rtp_start(module):
+    """Stage the isolated RTP start sequence for offline comparison."""
+    source = module / "haptic_hv.c"
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_rtp_start.h"
+    text = source.read_text()
+    if header.name in text or "richtap_rtp_start(" in text:
+        raise ValueError("RTP start already staged")
+    shutil.copyfile(header, module / header.name)
+    source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -281,6 +292,7 @@ def main():
     parser.add_argument("--nx809j-richtap-file-ops", action="store_true", help="Stage RichTap file callbacks without registration")
     parser.add_argument("--nx809j-richtap-mmap", action="store_true", help="Stage the mmap callback and zero backing pages")
     parser.add_argument("--nx809j-richtap-stop", action="store_true", help="Stage the RichTap stop worker")
+    parser.add_argument("--nx809j-richtap-rtp-start", action="store_true", help="Stage the RichTap RTP start sequence")
     a = parser.parse_args()
     if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
         parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
@@ -301,6 +313,8 @@ def main():
         apply_nx809j_richtap_mmap(module)
     if a.nx809j_richtap_stop:
         apply_nx809j_richtap_stop(module)
+    if a.nx809j_richtap_rtp_start:
+        apply_nx809j_richtap_rtp_start(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -344,6 +358,8 @@ def main():
         report["richtap_mmap"] = "callback_only_zeroed_allocation"
     if a.nx809j_richtap_stop:
         report["richtap_stop"] = "worker_initialized_not_scheduled"
+    if a.nx809j_richtap_rtp_start:
+        report["richtap_rtp_start"] = "isolated_callback_unregistered"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

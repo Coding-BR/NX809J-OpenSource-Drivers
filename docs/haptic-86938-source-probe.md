@@ -292,3 +292,43 @@ RTP mode flag. The stock flag identity is inferred from the use of the
 wrote to the wrong field and failed emulation. The corrected version
 matched both valid flag states with mocked services. Scheduling and
 integration remain pending. No device installation occurred.
+
+## Início RTP RichTap · R11 offline
+
+A [sequência candidata](../drivers/haptic_86938_review/nx809j_richtap_rtp_start.h)
+solicita o modo RTP e o início da reprodução, aguarda o estado 0x08 em até
+200 consultas e solicita a parada em caso de esgotamento. O teste detectou
+uma espera adicional na primeira tentativa de timeout. A revisão R11
+removeu essa espera do caminho de falha.
+
+Os [21 cenários simulados](../validation/haptic-86938-nx809j-richtap-rtp-start/rtp-start-emulation.json)
+comparam chamadas, ordem, esperas e retorno. A comparação normaliza o valor
+do modo RTP, que é 2 no original e 3 na enumeração da base candidata.
+As mensagens foram comparadas por categoria. A redação do log candidato
+difere do original. A duração real e o comportamento do chip seguem sem teste.
+
+[Regressões](../validation/haptic-86938-nx809j-richtap-rtp-start/regression-summary.json)
+e [duas compilações](../validation/haptic-86938-nx809j-richtap-rtp-start/reproducibility.json)
+passaram. O [objeto R11](../validation/haptic-86938-nx809j-richtap-rtp-start/report.json)
+tem 79 nomes compartilhados e 21 corpos brutos coincidentes. A sequência
+está compilada para comparação e ainda não foi ligada ao ioctl. O módulo
+completo e seus CRCs continuam pendentes. Sem instalação.
+
+Para reproduzir, acrescente `--nx809j-richtap-rtp-start` às opções R9 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_rtp_start.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --output /path/rtp-start-emulation.json
+```
+
+## RichTap RTP start · R11 offline
+
+The start sequence passed 21 simulated scenarios covering readiness and
+timeout. A first attempt had an extra sleep on timeout; the corrected
+revision matches the service sequence. RTP enum values and log categories
+are normalized for comparison. Candidate log wording differs. Two code
+sections matched and prior simulated regressions passed. Ioctl integration,
+full module CRCs and physical behavior remain unverified. No installation
+took place.
