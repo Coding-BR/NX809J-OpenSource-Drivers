@@ -297,6 +297,17 @@ def apply_nx809j_richtap_fifo(module):
     header.write_text(declarations)
 
 
+def apply_nx809j_richtap_rtp_work(module):
+    """Stage the isolated playback worker for comparison."""
+    source = module / "haptic_hv.c"
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_rtp_work.h"
+    text = source.read_text()
+    if header.name in text or "richtap_rtp_start.h" not in text or "richtap_fifo.h" not in text:
+        raise ValueError("RichTap start and FIFO helpers must be staged first")
+    shutil.copyfile(header, module / header.name)
+    source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -316,7 +327,10 @@ def main():
     parser.add_argument("--nx809j-richtap-stop", action="store_true", help="Stage the RichTap stop worker")
     parser.add_argument("--nx809j-richtap-rtp-start", action="store_true", help="Stage the RichTap RTP start sequence")
     parser.add_argument("--nx809j-richtap-fifo", action="store_true", help="Stage bounded RichTap FIFO copying")
+    parser.add_argument("--nx809j-richtap-rtp-work", action="store_true", help="Stage the RichTap playback worker")
     a = parser.parse_args()
+    if a.nx809j_richtap_rtp_work and not (a.nx809j_richtap_fifo and a.nx809j_richtap_rtp_start):
+        parser.error("--nx809j-richtap-rtp-work requires the FIFO and RTP start helpers")
     if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
         parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
     if sha(a.stock.read_bytes()) != STOCK_SHA:
@@ -340,6 +354,8 @@ def main():
         apply_nx809j_richtap_rtp_start(module)
     if a.nx809j_richtap_fifo:
         apply_nx809j_richtap_fifo(module)
+    if a.nx809j_richtap_rtp_work:
+        apply_nx809j_richtap_rtp_work(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -387,6 +403,8 @@ def main():
         report["richtap_rtp_start"] = "isolated_callback_unregistered"
     if a.nx809j_richtap_fifo:
         report["richtap_fifo"] = "bounded_helper_initialized_not_called"
+    if a.nx809j_richtap_rtp_work:
+        report["richtap_rtp_work"] = "isolated_worker_not_scheduled"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

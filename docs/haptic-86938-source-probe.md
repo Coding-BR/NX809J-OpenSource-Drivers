@@ -373,3 +373,52 @@ copying. Thirty simulated cases matched for valid buffers, including
 simulated publication during waits. Earlier regression checks passed and
 two builds had identical code sections. Playback and ioctl integration,
 module CRCs and hardware remain unverified. No installation took place.
+
+## Reprodução RichTap · R16 offline
+
+O [trabalhador candidato](../drivers/haptic_86938_review/nx809j_richtap_rtp_work.h)
+preenche a área RTP a partir dos buffers ligados, inicia a reprodução e
+consulta o espaço do FIFO antes de solicitar mais dados. A saída consulta o
+estado do chip e ajusta os callbacks na ordem observada no original. O
+significado de alguns campos do original foi inferido pelo uso no binário.
+O candidato também limita comprimentos e ponteiros antes de copiar.
+
+Os [73 cenários ARM64](../validation/haptic-86938-nx809j-richtap-rtp-work/rtp-work-emulation.json)
+compararam chamadas, dados, cursores e estado final com serviços simulados.
+Incluem falha de início, reprodução interrompida, buffers parciais e
+publicação durante a espera. A primeira versão divergiu na ordem dos
+callbacks e na consulta inicial ao FIFO. A revisão R16 corrigiu essas
+diferenças.
+
+O [objeto R16](../validation/haptic-86938-nx809j-richtap-rtp-work/report.json)
+mantém 81 nomes de funções compartilhados e 21 corpos brutos coincidentes.
+As [regressões](../validation/haptic-86938-nx809j-richtap-rtp-work/regression-summary.json)
+passaram e [duas compilações](../validation/haptic-86938-nx809j-richtap-rtp-work/reproducibility.json)
+produziram a mesma seção de código. O trabalhador está compilado para
+comparação, sem agendamento pelo caminho de ioctl. Integração completa,
+concorrência, CRCs do módulo e comportamento físico seguem pendentes.
+Nenhuma instalação foi feita.
+
+Para reproduzir, acrescente `--nx809j-richtap-rtp-work` às opções R12 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_rtp_work.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --candidate-layout validation/haptic-86938-nx809j-richtap-rtp-work/candidate-layout.json \
+  --output /path/rtp-work-emulation.json
+```
+
+## RichTap playback · R16 offline
+
+The candidate pre-fills the RTP area from linked buffers, starts playback,
+checks FIFO space and requests more data. Cleanup callbacks follow the
+observed stock order. Some stock field meanings are inferred. The candidate
+also checks lengths and pointers before copying.
+
+Seventy-three ARM64 scenarios matched with simulated services. Earlier
+callback ordering and FIFO checks were corrected. Prior regressions passed
+and two builds had identical code sections. The worker is compiled for
+comparison and is still unscheduled by ioctl. Full integration, concurrency,
+module CRCs and physical behavior remain unverified. No installation
+took place.

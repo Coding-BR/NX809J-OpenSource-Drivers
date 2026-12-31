@@ -138,5 +138,29 @@ class RichtapFifoPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_fifo(module)
 
 
+class RichtapPlaybackPortTests(unittest.TestCase):
+    def test_stages_worker_after_helpers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            source = module / "haptic_hv.c"
+            source.write_text('#include "nx809j_richtap_rtp_start.h"\n'
+                              '#include "nx809j_richtap_fifo.h"\n')
+            PROBE.apply_nx809j_richtap_rtp_work(module)
+            self.assertIn('#include "nx809j_richtap_rtp_work.h"', source.read_text())
+            self.assertEqual((module / "nx809j_richtap_rtp_work.h").read_bytes(),
+                             (ROOT / "drivers/haptic_86938_review/nx809j_richtap_rtp_work.h").read_bytes())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_rtp_work(module)
+
+    def test_requires_both_helpers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            source = module / "haptic_hv.c"
+            source.write_text('#include "nx809j_richtap_rtp_start.h"\n')
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_rtp_work(module)
+            self.assertFalse((module / "nx809j_richtap_rtp_work.h").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,8 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita estática passou em 1.442 casos ARM64. Duas compilações idênticas. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration writes passed 1,442 ARM64 cases. Two builds matched. 405 diagnostics remain in 65 files. No installation.
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Reprodução RichTap corrigida e aprovada em 73 cenários ARM64 simulados. Duas seções de código idênticas. Agendamento, integração, CRCs e hardware pendentes. Sem instalação. / RichTap playback passed 73 simulated ARM64 scenarios after corrections. Two code sections matched. Scheduling, integration, CRCs and hardware remain pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura de configuração estática passou em 34.994 casos ARM64. A saída da compilação rigorosa foi sincronizada e conferida. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration reads passed 34,994 ARM64 cases. Strict build output is synchronized and checked. 405 diagnostics remain in 65 files. No installation.
 
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Cópia FIFO passou em 30 cenários ARM64 simulados. Limites adicionados e regressões aprovadas. Integração pendente. Sem instalação. / FIFO copying passed 30 simulated ARM64 cases. Bounds added and regressions passed. Integration remains pending. No installation.
