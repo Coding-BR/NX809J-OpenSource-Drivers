@@ -251,6 +251,12 @@ class Image:
                 if value & 0x80000000:
                     value -= 1 << 32
                 data = str(value).encode()
+            elif fmt == b"[%d, %d] [%d, %d] [%d, %d] [%d, %d]\n":
+                values = [r & 0xffffffff for r in args[3:8]]
+                stack = uc.reg_read(arm.UC_ARM64_REG_SP)
+                values.extend(struct.unpack("<I", uc.mem_read(stack + 8 * i, 4))[0] for i in range(3))
+                values = [v - (1 << 32) if v & 0x80000000 else v for v in values]
+                data = (" ".join("[%d, %d]" % tuple(values[i:i+2]) for i in range(0, 8, 2)) + "\n").encode()
             elif fmt.startswith(b"[%d, %d, %d, %d, %d]"):
                 values = [r & 0xffffffff for r in args[3:8]]
                 stack = uc.reg_read(arm.UC_ARM64_REG_SP)
@@ -725,6 +731,72 @@ def wakeup_cases(images, check, rng):
             image.uc.hook_del(hook)
 
 
+def extra_sysfs_cases(images, check):
+    for text in (b"", b"  -123  ", b"+42x", b"--4", b"00000001",
+                 b"4294967295", b"4294967296", b"99999999999999999999", b"  + 1"):
+        results = []
+        for image in images:
+            uc = image.uc
+            addr = RING + 0xf100
+            uc.mem_write(addr, text + b"\0" + bytes(256))
+            value = image.call("atoi", addr) & 0xffffffff
+            results.append((value, bytes(uc.mem_read(addr, len(text) + 1))))
+        check("atoi", results, [text.decode()])
+
+    hooks = []
+    for image in images:
+        image.changes = []
+        def intercept(uc, pc, size, _, image=image):
+            pid, ptr, restore = (uc.reg_read(r) for r in ARGS[:3])
+            mask = struct.unpack("<Q", uc.mem_read(ptr, 8))[0]
+            image.changes.append((pid & 0xffffffff, mask, restore & 0xffffffff))
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+        address = image.symbols["change_affinity"]
+        hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+    sequences = [
+        (b"", b"no delimiter", b"1@", b"@1", b"1@256", b"-1@2",
+         b"0@-1", b"0@1", b"0@0"),
+        (b"42@1", b"43@128", b"42@255", b"0@42", b"0@0"),
+        (b" 17 @ 3 ", b"+18@+4x", b"1@@2", b"0@17", b"0@0"),
+        tuple((" %d@%d" % (i, i % 255 + 1)).encode() for i in range(1, 104)) + (b"0@0",),
+    ]
+    try:
+        for sequence in sequences:
+            results = []
+            for image in images:
+                uc = image.uc
+                uc.mem_write(image.symbols["cmask_bundles"], bytes(800))
+                uc.mem_write(image.symbols["bundles_array_index"], bytes(4))
+                image.logs, image.changes = [], []
+                returns = []
+                for text in sequence:
+                    addr = RING + 0xf100
+                    uc.mem_write(addr, text + b"\0" + bytes(256))
+                    returns.append(image.call("sched_affinity_ctrl_store", 0, 0, addr, len(text)) & 0xffffffff)
+                out = RING + 0xf400
+                uc.mem_write(out, bytes(256))
+                shown = image.call("sched_affinity_ctrl_show", 0, 0, out) & 0xffffffff
+                results.append((returns, shown, bytes(uc.mem_read(out, 256)), image.changes[:],
+                                bytes(uc.mem_read(image.symbols["cmask_bundles"], 800)),
+                                bytes(uc.mem_read(image.symbols["bundles_array_index"], 4)), image.logs[:]))
+            check("affinity_sysfs_store_show", results, [len(sequence)])
+        image = images[1]
+        uc = image.uc
+        addr = RING + 0xf100
+        uc.mem_write(addr, b"1@2@3\0" + bytes(256))
+        result = image.call("sched_affinity_ctrl_store", 0, 0, addr, 5) & 0xffffffff
+        check("affinity_sysfs_candidate_safety", [5, result], ["extra_field"])
+        uc.mem_write(image.symbols["cmask_bundles"], bytes(800))
+        uc.mem_write(image.symbols["bundles_array_index"], struct.pack("<I", 0xffffffff))
+        uc.mem_write(addr, b"999@1\0" + bytes(256))
+        image.call("sched_affinity_ctrl_store", 0, 0, addr, 5)
+        entry = struct.unpack("<IB", uc.mem_read(image.symbols["cmask_bundles"] + 95 * 8, 5))
+        check("affinity_sysfs_candidate_safety", [(999, 1), entry], ["wrapped_index"])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+
+
 def scp_control_cases(images, check):
     values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
               b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
@@ -821,6 +893,9 @@ def run(stock, candidate):
     counts["priority_candidate_safety"] = 0
     counts["nbia_wakeup_new_task"] = 0
     counts["wakeup_candidate_null_safety"] = 0
+    counts["atoi"] = 0
+    counts["affinity_sysfs_store_show"] = 0
+    counts["affinity_sysfs_candidate_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -937,6 +1012,7 @@ def run(stock, candidate):
     scp_control_cases(images, check)
     priority_cases(images, check)
     wakeup_cases(images, check, rng)
+    extra_sysfs_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

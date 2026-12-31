@@ -1,6 +1,6 @@
 {
   "build_config_sha256": "06a3a981e0e5f881bf1e8c1847d4c11a51a7c3b5776a5b8928df15d0be7b7ef9",
-  "candidate_function_symbols": 804,
+  "candidate_function_symbols": 807,
   "candidate_only_functions": [
     "nbia_parse_decimal",
     "nbia_queue_work",
@@ -21,7 +21,7 @@
     "__this_module",
     "_ctype"
   ],
-  "candidate_unique_function_names": 793,
+  "candidate_unique_function_names": 796,
   "compiler": "Android (12833971, +pgo, +bolt, +lto, +mlgo, based on r536225) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project b3a530ec6537146650e42be89f1089e9a3588460)",
   "device_test": false,
   "hybrid_patch_sha256": "358d98f1812740fa9a5515cbb917c6536ff634f4a006944d9b7220d2867dce93",
@@ -54,6 +54,8 @@
     "nbia_ring.h": "6ba05ddcdf0ab09bf5e7ae86acb4bd070954b24fed5bcd9b51f6b47ea77fdaf0",
     "nbia_scp_controls.c": "081a290fae29068f7c8f18b930fc118f01f9d472fecb0faf2149037addbe7529",
     "nbia_scp_controls.h": "a2fab7e210abb1f22f3723a0c755b8ce91611a8f4db76817f6fd60f2dfd760dd",
+    "nbia_sysfs_extra.c": "bbd7bb279357c5acd488c723b84722e4ef177dd417ab98d871994a5f82faf1a4",
+    "nbia_sysfs_extra.h": "07da4a0c88f8b3184c98526d3f621e4679a06a95ac77c97424dab49914fc5059",
     "nbia_task.c": "b2983ff686a345a9b0712520c222d234ce96e556824cbbda0b7272a4f5df98f2",
     "nbia_task.h": "e43c8f758631b339ae646fcb79408c2c0653b3ea5a6a5f88e76b595c460006ce",
     "nbia_wakeup.c": "970e431cd8b88bd5347fffed90d55d1f2b1377eaaadf6dfe4210db90ba63186b",
@@ -179,7 +181,7 @@
     "walt_update_task_ravg"
   ],
   "normalized_internal_call_matches": 705,
-  "object_sha256": "c8cd10e4502e32f144c58518ce75cdfb2ae6a34ae8f3f0d2dac871c6664c333c",
+  "object_sha256": "988fb68e535932ac72db1bab014b69588391f58bba7a4b5c8e12f381a16c1ae8",
   "raw_and_branch_matches": 688,
   "raw_differences": [
     "__bpf_trace_safg_sau_adjust_util",
@@ -321,7 +323,7 @@
     "source_crc": "0xfa585d9f",
     "stock_crc": "0xfa585d9f"
   },
-  "shared_function_names": 779,
+  "shared_function_names": 782,
   "source_export_crcs": {
     "core_ctl_notifier_register": "0xdd98a2ad",
     "core_ctl_notifier_unregister": "0xdd98a2ad",
@@ -394,7 +396,6 @@
     "__traceiter_safg_update_sau_counter",
     "__traceiter_sched_nbia_task_demand_boost",
     "__traceiter_sched_nbia_task_sched_switch",
-    "atoi",
     "nbia_android_rvh_wakeup_success",
     "nbia_init",
     "perf_trace_safg_sau_adjust_util",
@@ -405,8 +406,6 @@
     "q_scp_work",
     "safg_adjust_util",
     "safg_sau_update_tick_handler",
-    "sched_affinity_ctrl_show",
-    "sched_affinity_ctrl_store",
     "sched_class_persisted_show",
     "sched_class_persisted_store",
     "scp_work",
@@ -426,7 +425,6 @@
     "kobject_create_and_add",
     "param_ops_int",
     "socinfo_get_id_string",
-    "strim",
     "sysfs_create_group"
   ],
   "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d",
