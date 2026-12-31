@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Escrita de configuração estática / Static configuration write
+
+A escrita tipada confere o modo, o tamanho e o atraso antes de enviar o comando. A [comparação ARM64](../validation/zte-tpd-set-static-config.json) passou em 1.442 casos com transporte e mensagens simulados, incluindo falhas e rejeição de callback com CFI inválido. A [validação completa](../validation/zte-tpd-trial.json) reúne 234.675 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda registra 405 diagnósticos em 65 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+
+The typed write checks mode, size and delay before sending the command. ARM64 comparison passed 1,442 cases with mocked transport and logging, including failures and invalid CFI callbacks. The full validation contains 234,675 offline checks. The strict build still reports 405 diagnostics in 65 files. Both builds matched. The driver remains partial and was not installed.
+
 ## Leitura de configuração estática / Static configuration read
 
 A leitura usa estruturas tipadas para o comando, a resposta e as travas. A [comparação ARM64](../validation/zte-tpd-static-config.json) passou em 34.994 casos, incluindo erros de transporte, limites, mensagens e rejeição de callback com CFI inválido. O [relatório completo](../validation/zte-tpd-trial.json) reúne 233.233 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 405 diagnósticos em 65 arquivos. A saída agora é sincronizada e conferida com os totais do compilador. A contagem anterior de 404 omitiu pelo menos uma linha misturada na saída paralela. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.

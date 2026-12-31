@@ -281,7 +281,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
 
-**Touchscreen em reconstrução.** As cinco cópias tipadas de buffer passaram em 142.080 casos simulados, totalizando 233.233 verificações com os novos testes de configuração estática. O [relatório](docs/zte-tpd-reconstruction.md) registra as limitações. O driver não foi instalado.
+**Touchscreen em reconstrução.** As cinco cópias tipadas de buffer passaram em 142.080 casos simulados, totalizando 234.675 verificações com os testes de configuração estática. O [relatório](docs/zte-tpd-reconstruction.md) registra as limitações. O driver não foi instalado.
 
 Na etapa anterior, a leitura e a escrita brutas passaram em 23.040 casos simulados. O total é de 49.367 verificações.  O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, 11 comparações de inicialização, 138 cenários de energia e 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
 
@@ -1011,7 +1011,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
 
-**Touchscreen reconstruction in progress.** Five typed buffer copies passed 142,080 simulated cases, bringing the total to 233,233 checks with the new static configuration tests. The [report](docs/zte-tpd-reconstruction.md) records the limitations. The driver was not installed.
+**Touchscreen reconstruction in progress.** Five typed buffer copies passed 142,080 simulated cases, bringing the total to 234,675 checks with the static configuration tests. The [report](docs/zte-tpd-reconstruction.md) records the limitations. The driver was not installed.
 
 In the previous stage, raw reads and writes passed 23,040 simulated cases, bringing the total to 49,367 checks.  [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases 17,712 report FIFO cases and 1,920 disconnect cases, 11 device initialization comparisons and 138 power scenarios on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 
@@ -1720,7 +1720,7 @@ The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivi
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARTIAL | [31 kernel CRCs and one partial provider](docs/zte-reboot-ext-partial.md), 8/14 raw functions, hardware untested |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Lifecycle and sysfs reviewed](docs/sensor-sensitivity.md), signed Coding-BR replacement active |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Coding-BR replacement live](docs/zte-stats-info-deployment.md), PID/TGID tested |
-| [zte_tpd](drivers/zte_tpd/) | [233,233 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
+| [zte_tpd](drivers/zte_tpd/) | [234,675 offline checks](docs/zte-tpd-reconstruction.md) | Partial reconstruction |
 
 ### Sensor investigation
 
@@ -1776,7 +1776,7 @@ As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) for
 | [zte_reboot_ext](drivers/zte_reboot_ext/) | PARCIAL | [31 CRCs do kernel e um provedor parcial](docs/zte-reboot-ext-partial.md), 8/14 funções em bytes, sem ensaio físico |
 | [zte_sensor_sensitivity](drivers/zte_sensor_sensitivity/) | PASS | [Ciclo de vida e sysfs revisados](docs/sensor-sensitivity.md), substituto ativo, assinado Coding-BR |
 | [zte_stats_info](drivers/zte_stats_info/) | PASS | [Substituto Coding-BR ativo](docs/zte-stats-info-deployment.md), PID/TGID testados |
-| [zte_tpd](drivers/zte_tpd/) | [233.233 verificações offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
+| [zte_tpd](drivers/zte_tpd/) | [234.675 verificações offline](docs/zte-tpd-reconstruction.md) | Reconstrução parcial |
 
 ### Investigação dos sensores
 

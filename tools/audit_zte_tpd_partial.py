@@ -27,6 +27,7 @@ SUITES['buffer-lock'] = 1024
 SUITES['buffer-unlock'] = 1024
 SUITES['buffer-unlock-second'] = 1024
 SUITES['static-config'] = 34994
+SUITES['set-static-config'] = 1442
 
 
 def functions(path):

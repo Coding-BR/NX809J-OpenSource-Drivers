@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "3ea17b408088ea2bff06e5922efc08e45417ad1e987504ef24a0eeadb7b3ef7d",
+  "candidate_sha256": "e745b0835a0c1aef5a790d6cec522ed60a002d1ccf848c5ecce61d2b73b693c4",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "6b30afdc7be4a0c5b68254bf649dc8b99ea408c8",
+  "candidate_build_id": "31d2479490c88b46371f9c0cd13d4e4c7b5dcb9d",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -47,7 +47,8 @@
     "buffer-lock": true,
     "buffer-unlock": true,
     "buffer-unlock-second": true,
-    "static-config": true
+    "static-config": true,
+    "set-static-config": true
   },
   "offline_cases": {
     "resets": 8,
@@ -83,7 +84,8 @@
     "buffer-lock": 1024,
     "buffer-unlock": 1024,
     "buffer-unlock-second": 1024,
-    "static-config": 34994
+    "static-config": 34994,
+    "set-static-config": 1442
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -376,7 +378,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 121,
+    "identical": 122,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -490,7 +492,6 @@
       "syna_tcm_run_production_test",
       "syna_tcm_send_command",
       "syna_tcm_set_game_partition_config",
-      "syna_tcm_set_static_config",
       "syna_tcm_set_touch_report_config",
       "syna_tcm_set_up_flash_access",
       "syna_tcm_testing_0001_check_device_id",
