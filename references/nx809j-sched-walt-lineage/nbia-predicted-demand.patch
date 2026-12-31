@@ -1,0 +1,20 @@
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -2505,13 +2505,13 @@
+ 	if (walt_fair_task(p))
+ 		update_obet_task(p, rq, demand);
+ 	pred_demand_scaled = predict_and_update_buckets(p, runtime_scaled);
+-	demand_scaled = scale_time_to_util(demand);
+ 	{
+-		u32 nbia_demand = nbia_task_demand_boost(p, demand_scaled);
++		u32 nbia_demand = nbia_task_demand_boost(p, pred_demand_scaled);
+ 
+-		trace_sched_nbia_task_demand_boost(p, demand_scaled, nbia_demand);
+-		demand_scaled = max_t(u32, demand_scaled, nbia_demand);
++		trace_sched_nbia_task_demand_boost(p, pred_demand_scaled, nbia_demand);
++		pred_demand_scaled = max_t(u32, pred_demand_scaled, nbia_demand);
+ 	}
++	demand_scaled = scale_time_to_util(demand);
+ 
+ 	/*
+ 	 * Avoid double accounting of task demand as demand will be updated

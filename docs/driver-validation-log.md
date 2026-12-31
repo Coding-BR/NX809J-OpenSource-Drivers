@@ -902,3 +902,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **SPS · ensaio alternativo preparado / alternate trial prepared.** [Dois builds idênticos e imagens verificadas](sps-drv-device-preflight.md). 131 funções, 72 CRCs de importação, 35 exportações e 35 KCFI coincidiram. O consumidor ativo usa 13 CRCs coincidentes. Sem gravação ou teste físico. / No device writes or physical test.
 
 **WALT · migração e afinidade de 32 bits / migration and 32-bit affinity.** [Ordem da consulta corrigida](sched-walt-nbia-reconstruction.md). A candidata passou em 1.536 cenários emulados, com 736 divergências na anterior. Dois builds idênticos, 24 CRCs exportados coincidentes e 84 diferenças normalizadas restantes. Sem instalação. / Kernel calls were stubbed. No installation.
+
+**WALT · histórico de demanda / demand history.** [Aumento NBIA aplicado à previsão](sched-walt-nbia-reconstruction.md). Passaram 2.000 cenários emulados, com 552 divergências na candidata anterior. Dois builds idênticos. Aumento NBIA e atualização de fila simulados. Sem instalação. / No installation.

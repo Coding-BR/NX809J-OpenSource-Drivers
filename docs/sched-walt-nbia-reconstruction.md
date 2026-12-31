@@ -155,3 +155,13 @@ A [regressão emulada](../validation/sched-walt-setcpu-regression.json) comparou
 The stock binary queries the 32-bit CPU mask only for compatible tasks outside `execve`. The previous candidate queried the mask first and skipped the diagnostic condition when the mask was empty. The local patch follows the observed order. The OnePlus base is pinned in the source manifest and the stock module hash is recorded above. The object report pins the patch hash.
 
 The emulated regression covered 1,536 combinations of task state, affinity, compatibility, empty or populated masks, pending migration and diagnostics. The previous candidate differed in 736 cases and the corrected candidate in none. Kernel calls and cycle time were stubbed. WALT state, arguments and diagnostic messages were compared. Panic behavior and kernel runtime remain unverified. No installation.
+
+## Demanda prevista NBIA / NBIA predicted demand
+
+A comparação de `update_history` mostrou que o original aplica o resultado NBIA à demanda prevista. A candidata anterior o aplicava à demanda atual. O [ajuste](../references/nx809j-sched-walt-lineage/nbia-predicted-demand.patch) corrige a entrada do cálculo, o campo atualizado e os argumentos do evento de rastreamento. A demanda atual continua sendo calculada a partir do histórico.
+
+A [regressão emulada](../validation/sched-walt-history-regression.json) cobriu 2.000 combinações de política, duração, amostras, estado ocioso, prioridade, fila e aumento NBIA. Houve 552 divergências antes e nenhuma depois. O teste simula o retorno do aumento NBIA e a atualização das estatísticas da fila. O funcionamento completo da fila e a entrega dos eventos no kernel continuam sem validação. Sem instalação. O ajuste deriva do mesmo módulo original e da base OnePlus identificados acima.
+
+The stock `update_history` applies the NBIA result to predicted demand. The previous candidate applied it to current demand. The patch corrects the input, updated field and trace arguments. Current demand remains calculated from history.
+
+The emulated regression covered 2,000 policy, duration, sample, idle-state, priority, queue and NBIA boost combinations. The previous candidate differed in 552 cases and the corrected candidate in none. NBIA boost and runqueue statistics updates were stubbed. Full runqueue behavior and kernel event delivery remain unverified. No installation.

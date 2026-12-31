@@ -27,6 +27,7 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_init_patch_sha256", "nbia-init.patch"),
                             ("nbia_ilb_patch_sha256", "nbia-ilb.patch"),
                             ("nbia_setcpu_patch_sha256", "nbia-setcpu.patch"),
+                            ("nbia_predicted_demand_patch_sha256", "nbia-predicted-demand.patch"),
                             ("safg_map_patch_sha256", "safg-map.patch"),
                             ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
@@ -62,11 +63,21 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(len(traces["events"]), 5)
         self.assertTrue(all(event["matches"] for event in traces["events"].values()))
 
+    def test_history_regression(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        regression = load("validation/sched-walt-history-regression.json")
+        self.assertTrue(regression["passed"])
+        self.assertEqual(regression["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(regression["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(regression["previous"], {"cases": 2000, "mismatches": 552})
+        self.assertEqual(regression["candidate"], {"cases": 2000, "mismatches": 0})
+
     def test_setcpu_regression(self):
         report = load("validation/sched-walt-nbia-review.json")
         regression = load("validation/sched-walt-setcpu-regression.json")
         self.assertTrue(regression["passed"])
-        self.assertEqual(regression["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(regression["candidate_sha256"],
+                         load("validation/sched-walt-history-regression.json")["previous_sha256"])
         self.assertEqual(regression["stock_sha256"], report["stock_sha256"])
         self.assertEqual(regression["previous"]["cases"], 1536)
         self.assertEqual(regression["previous"]["mismatches"], 736)
@@ -118,6 +129,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["task_fits_max"], 2880)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_enqueue_task"], 3072)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_set_task_cpu"], 1536)
+        self.assertEqual(emulation["cases_by_function"]["update_history"], 2000)
         self.assertEqual(emulation["cases_by_function"]["android_vh_dup_task_struct"], 6)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_wake_up_new_task"], 16)
         self.assertEqual(emulation["cases_by_function"]["smart_freq_init"], 110)
