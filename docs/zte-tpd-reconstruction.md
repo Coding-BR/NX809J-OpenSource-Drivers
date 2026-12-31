@@ -2,9 +2,15 @@
 
 ## Atualização atual do buffer / Current buffer update
 
-As duas cópias com retorno de syna_tcm_buf_copy agora usam a estrutura tipada e preservam a ordem das travas, a alocação, os retornos e as mensagens de erro. As comparações ARM64 passaram em [28.416](../validation/zte-tpd-buffer-copy.json) e [28.416](../validation/zte-tpd-buffer-copy-second.json) casos. O [relatório completo](../validation/zte-tpd-trial.json) reúne 106.199 verificações offline. As demais cópias da rotina ainda precisam de revisão. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 445 diagnósticos em 71 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) produziram bytes idênticos. O driver continua parcial e não foi instalado.
+As cinco cópias de syna_tcm_buf_copy agora usam a estrutura tipada. Cada uma passou em 28.416 comparações ARM64, incluindo ordem das travas, alocação, operações de memória e mensagens de erro. As três cópias antigas são usadas por testes de produção e seus chamadores ignoram o retorno. Nelas, a comparação cobre os efeitos observáveis, sem comparar o retorno. [Cópia 1](../validation/zte-tpd-buffer-copy.json) · [Cópia 2](../validation/zte-tpd-buffer-copy-second.json) · [Cópias antigas](../validation/zte-tpd-buffer-copy-legacy.json) · [0](../validation/zte-tpd-buffer-copy-legacy-zero.json) · [1](../validation/zte-tpd-buffer-copy-legacy-one.json).
 
-The two return-valued copies of syna_tcm_buf_copy now use the typed structure and preserve lock order, allocation, return values and error messages. ARM64 comparisons passed 28,416 cases each. The full report contains 106,199 offline checks. Other copies still need review. The strict build reports 445 diagnostics in 71 files. Both builds produced identical bytes. The driver remains partial and was not installed.
+O [relatório completo](../validation/zte-tpd-trial.json) reúne 191.447 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 421 diagnósticos em 68 arquivos, antes 445 em 71. As [duas compilações](../validation/zte-tpd-reproducibility.json) produziram bytes idênticos. O driver continua parcial e não foi instalado.
+
+The five copies of syna_tcm_buf_copy now use the typed structure. Each passed 28,416 ARM64 comparisons covering lock order, allocation, memory operations and error messages. The three legacy copies serve production tests whose callers ignore the return value. Their comparisons cover side effects without comparing the return value.
+
+The full report contains 191,447 offline checks. The strict build reports 421 diagnostics in 68 files, down from 445 in 71. Both builds produced identical bytes. The driver remains partial and was not installed.
+
+A [referência Synaptics do Google](../references/nx809j-zte-tpd/reviewed/buffer-copy-source.json) foi consultada para alocação e cópia. A variante difere do NX809J e nenhum código foi copiado. / The Google Synaptics reference was reviewed for allocation and copying. It is a different variant and no code was copied.
 
 ## Leitura e escrita brutas do dispositivo
 

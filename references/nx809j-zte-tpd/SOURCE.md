@@ -20,6 +20,9 @@ The Nubia 8550 code informed the public signatures and touch behavior. UMS9620, 
 
 ## Referências / References
 
+A [referência Google Synaptics para buffers](reviewed/buffer-copy-source.json) foi consultada sem copiar código. / The Google Synaptics buffer reference was reviewed without copying code.
+
+
 - [Linux · DWARF module versioning](https://docs.kernel.org/kbuild/gendwarfksyms.html)
 - [Linux · Building external modules](https://docs.kernel.org/kbuild/modules.html)
 - [Linux · Multi-touch protocol](https://docs.kernel.org/input/multi-touch-protocol.html)

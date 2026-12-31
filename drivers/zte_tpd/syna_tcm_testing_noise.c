@@ -1,3 +1,5 @@
+extern int syna_tcm_buf_copy(struct tcm_buffer *dst, struct tcm_buffer *src);
+
 int syna_tcm_testing_noise(struct tcm_dev *tcm,
                            struct testing_item *item,
                            bool dual_firmware)
@@ -22,24 +24,17 @@ int syna_tcm_testing_noise(struct tcm_dev *tcm,
   __int64 v21; // x19
   __int64 v22; // x0
   __int64 v23; // x2
-  __int64 v24; // [xsp+0h] [xbp-50h] BYREF
-  __int64 v25; // [xsp+8h] [xbp-48h]
-  _QWORD v26[6]; // [xsp+10h] [xbp-40h] BYREF
-  __int64 v27; // [xsp+40h] [xbp-10h]
+  struct tcm_buffer buffer = { 0 };
   __int64 v28; // [xsp+48h] [xbp-8h]
 
   v28 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
   v3 = -161;
   if ( a1 && a2 )
   {
-    v27 = 0;
-    v25 = 0;
-    memset(v26, 0, sizeof(v26));
-    v24 = 0;
-    _mutex_init(v26, "(struct mutex *)ptr", &syna_pal_mutex_alloc___key_4);
+    _mutex_init((struct mutex *)buffer.mutex, "(struct mutex *)ptr", &syna_pal_mutex_alloc___key_4);
     v9 = *(_DWORD *)(a1 + 28);
     v8 = *(_DWORD *)(a1 + 32);
-    v10 = syna_tcm_run_production_test(a1, 10, &v24, 0);
+    v10 = syna_tcm_run_production_test(tcm, 10, &buffer, 0);
     if ( v10 < 0 )
     {
       printk(unk_3B2B9, "syna_tcm_testing_noise", 10);
@@ -53,7 +48,7 @@ int syna_tcm_testing_noise(struct tcm_dev *tcm,
       if ( *(_QWORD *)(a2 + 216) )
       {
         v14 = v10;
-        syna_tcm_buf_copy(*(_QWORD *)(a2 + 216), &v24);
+        syna_tcm_buf_copy(item->result_data, &buffer);
         v13 = a2;
         v10 = v14;
       }
@@ -70,8 +65,8 @@ int syna_tcm_testing_noise(struct tcm_dev *tcm,
         if ( v15 )
         {
           v18 = syna_tcm_testing_check_frame_data(
-                  v24,
-                  HIDWORD(v25),
+                  (__int64)buffer.data,
+                  buffer.data_length,
                   v9,
                   v8,
                   syna_tcm_testing_0A00_check_upper_bound,
@@ -88,8 +83,8 @@ int syna_tcm_testing_noise(struct tcm_dev *tcm,
         if ( v19 )
         {
           v20 = syna_tcm_testing_check_frame_data(
-                  v24,
-                  HIDWORD(v25),
+                  (__int64)buffer.data,
+                  buffer.data_length,
                   v9,
                   v8,
                   syna_tcm_testing_0A00_check_lower_bound,
@@ -113,9 +108,9 @@ int syna_tcm_testing_noise(struct tcm_dev *tcm,
       }
     }
     printk(unk_3310F, "syna_tcm_testing_noise", v12);
-    if ( (_BYTE)v27 )
-      printk(unk_34845, "syna_tcm_buf_release", (unsigned __int8)v27);
-    v21 = v24;
+    if ( buffer.lock_depth )
+      printk(unk_34845, "syna_tcm_buf_release", buffer.lock_depth);
+    v21 = (__int64)buffer.data;
     v22 = syna_request_managed_device();
     if ( v22 )
     {

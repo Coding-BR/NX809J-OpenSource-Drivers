@@ -18,7 +18,7 @@ STOP = STUB + 0xff0
 
 
 class BufferCopy:
-    def __init__(self, path, index):
+    def __init__(self, path, index, symbol="syna_tcm_buf_copy"):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         for base, size in ((STACK, 0x10000), (STUB, 0x1000), (MEM, 0x10000)):
             uc.mem_map(base, size)
@@ -27,7 +27,7 @@ class BufferCopy:
             if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian:
                 raise ValueError("Expected little-endian AArch64")
             symtab = elf.get_section_by_name(".symtab")
-            syms = sorted((s for s in symtab.get_symbol_by_name("syna_tcm_buf_copy") or []
+            syms = sorted((s for s in symtab.get_symbol_by_name(symbol) or []
                            if s["st_info"]["type"] == "STT_FUNC"),
                           key=lambda s: s["st_value"])
             if index < 0:
@@ -103,12 +103,14 @@ class BufferCopy:
         elif name == "memcpy":
             if n > 256:
                 raise ValueError("Unsafe simulated copy")
+            self.calls.append((name, x, y, n))
             if n:
                 uc.mem_write(x, bytes(uc.mem_read(y, n)))
             result = x
         elif name == "memset":
             if n > 256:
                 raise ValueError("Unsafe simulated clear")
+            self.calls.append((name, x, y, n))
             if n:
                 uc.mem_write(x, bytes([y & 255]) * n)
             result = x
@@ -156,9 +158,12 @@ def main():
     p.add_argument("--candidate", type=Path, required=True)
     p.add_argument("--stock-index", type=int, default=-1)
     p.add_argument("--candidate-index", type=int, default=-1)
+    p.add_argument("--candidate-symbol", default="syna_tcm_buf_copy")
+    p.add_argument("--ignore-return", action="store_true")
     p.add_argument("--boundaries-only", action="store_true")
     a = p.parse_args()
-    old, new = BufferCopy(a.stock, a.stock_index), BufferCopy(a.candidate, a.candidate_index)
+    old = BufferCopy(a.stock, a.stock_index)
+    new = BufferCopy(a.candidate, a.candidate_index, a.candidate_symbol)
     failures, count, failed = [], 0, 0
     cases = itertools.product((0, 4, 16, 32), (0, 4, 16, 32), (0, 1, 4, 8, 16, 32),
                               (False, True), (False, True),
@@ -176,6 +181,8 @@ def main():
     boundaries = (case for case in boundaries if case[3] or case[0] == 0)
     for case in itertools.chain(() if a.boundaries_only else cases, boundaries):
         x, y = old.run(*case), new.run(*case)
+        if a.ignore_return:
+            x, y = x[1:], y[1:]
         count += 1
         if x != y:
             failed += 1
@@ -184,7 +191,8 @@ def main():
     print(json.dumps({"stock_sha256": hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                       "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                       "case_count": count, "passed": count - failed, "match": not failed, "examples": failures,
-                      "scope": "Return-valued copy, distinct buffers and mocked locks, allocation and memory services",
+                      "scope": ("Copy side effects, return ignored, distinct buffers and mocked kernel services"
+                                if a.ignore_return else "Return-valued copy, distinct buffers and mocked locks, allocation and memory services"),
                       "device_access": False}, indent=2))
     if failures:
         raise SystemExit(1)

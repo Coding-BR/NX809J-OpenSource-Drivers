@@ -59,6 +59,13 @@ for index in 1 2; do
     --candidate "$OUT/module/zte_tpd.ko" --stock-index 3 --candidate-index "$index" \
     > "$OUT/zte-tpd-$suffix.json"
 done
+for entry in 'legacy:0:syna_tcm_buf_copy' 'legacy-zero:1:syna_tcm_buf_copy_0' 'legacy-one:2:syna_tcm_buf_copy_1'; do
+  IFS=: read -r suffix stock_index symbol <<< "$entry"
+  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_copy.py" --stock "$STOCK" \
+    --candidate "$OUT/module/zte_tpd.ko" --stock-index "$stock_index" \
+    --candidate-index 0 --candidate-symbol "$symbol" --ignore-return \
+    > "$OUT/zte-tpd-buffer-copy-$suffix.json"
+done
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

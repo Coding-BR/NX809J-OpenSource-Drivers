@@ -18,6 +18,9 @@ SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
 SUITES['buffer-copy'] = 28416
 SUITES['buffer-copy-second'] = 28416
+SUITES['buffer-copy-legacy'] = 28416
+SUITES['buffer-copy-legacy-zero'] = 28416
+SUITES['buffer-copy-legacy-one'] = 28416
 
 
 def functions(path):
