@@ -76,6 +76,8 @@ class Image:
                     return bases[normal["st_shndx"]] + normal["st_value"] + 0x1000
                 if index == "SHN_UNDEF" and symbol.name == "__per_cpu_offset":
                     return RING + 0xf0000
+                if index == "SHN_UNDEF" and symbol.name in ("init_task", "vendor_data_pad"):
+                    return RING + (0xd0000 if symbol.name == "init_task" else 0xd8000)
                 if index == "SHN_UNDEF" and symbol.name == "_ctype":
                     return 0x70001000
                 if index == "SHN_UNDEF" and symbol.name:
@@ -1128,6 +1130,19 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def duplicate_task_clear_cases(images, check):
+    for initial_task, fill in itertools.product((False, True), (0, 0x55, 0xff)):
+        results = []
+        for image in images:
+            uc = image.uc
+            task = RING + (0xd0000 if initial_task else 0xc0000)
+            data = RING + 0xd8000 if initial_task else task + 0x1440
+            uc.mem_write(data, bytes([fill]) * 512)
+            image.call("android_vh_dup_task_struct", 0, task, 0)
+            results.append(bytes(uc.mem_read(data, 512)))
+        check("android_vh_dup_task_struct", results, [initial_task, fill])
+
+
 def walt_wakeup_hook_cases(images, check):
     for disabled, has_group, enabled, attached in itertools.product((0, 1), repeat=4):
         results = []
@@ -1564,6 +1579,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["android_vh_dup_task_struct"] = 0
     counts["android_rvh_wake_up_new_task"] = 0
     counts["smart_freq_init"] = 0
     counts["early_walt_config"] = 0
@@ -1703,6 +1719,7 @@ def run(stock, candidate):
     walt_config_cases(images, check)
     smart_frequency_init_cases(images, check)
     walt_wakeup_hook_cases(images, check)
+    duplicate_task_clear_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

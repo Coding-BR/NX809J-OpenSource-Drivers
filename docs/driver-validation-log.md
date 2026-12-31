@@ -888,3 +888,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · despertar NBIA / NBIA wakeup.** [Chamada ausente no hook](sched-walt-nbia-reconstruction.md) corrigida. Dezesseis combinações emuladas passaram, incluindo oito que falhavam antes. Restam 89 diferenças normalizadas e 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / The called NBIA routine was stubbed in the integration test. No installation.
 
 **ZTE Stats · máscaras de CPU / CPU masks.** [Variante local](zte-stats-wide-mask-review.md) corrige o retorno para índices 32–63 e usa memória temporária acima de 64 CPUs. Dois builds idênticos, 45 CRCs coincidentes, 224 comparações e 160 casos de máscara ampla. Sem instalação. / No installation.
+
+**WALT · limpeza de tarefas / task clearing.** [Limite de 496 bytes](sched-walt-nbia-reconstruction.md) corrigido. Seis testes emulados passaram, quatro divergiam antes. Restam 88 diferenças normalizadas e 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / No installation.

@@ -7,6 +7,7 @@
 struct task_struct;
 
 /* Stock task-local fields begin at offset 448 in dynamic vendor data. */
+#define NBIA_TASK_OFFSET 448
 struct nbia_task_state {
 	u64 reserved;
 	u8 eligible;

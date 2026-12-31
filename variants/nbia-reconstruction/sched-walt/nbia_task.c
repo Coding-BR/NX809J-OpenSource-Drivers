@@ -6,9 +6,8 @@
 #include "nbia_task.h"
 #include "walt.h"
 
-#define NBIA_TASK_OFFSET 448
-
-static_assert(sizeof(struct walt_task_struct) <= NBIA_TASK_OFFSET);
+static_assert(sizeof(struct walt_task_struct) == NBIA_TASK_OFFSET);
+static_assert(sizeof(struct nbia_task_state) == 48);
 static_assert(NBIA_TASK_OFFSET + sizeof(struct nbia_task_state) <=
 	      CONFIG_GKI_TASK_STRUCT_VENDOR_SIZE_MAX);
 static_assert(offsetof(struct nbia_task_state, eligible) == 8);

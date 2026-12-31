@@ -117,3 +117,9 @@ Initialization passed 110 emulated ARM64 scenarios covering known and unknown So
 A revisão encontrou uma chamada ausente no hook de criação de tarefa. O código agora chama `nbia_wakeup_new_task` após a inicialização e a associação ao grupo. Em 16 combinações emuladas, a ordem e os argumentos das chamadas e as alterações da lista coincidiram com o original. A versão anterior falhou em oito dessas combinações. As rotinas NBIA e de inicialização foram simuladas neste teste de integração e têm testes separados. Dois builds produziram o mesmo objeto. Sem instalação.
 
 Review found a missing call in the new-task hook. The candidate now calls `nbia_wakeup_new_task` after initialization and group assignment. In 16 emulated combinations, call order, arguments and list changes matched stock. The previous candidate failed eight combinations. The NBIA and initialization routines were stubbed in this integration test and have separate tests. Two builds produced the same object. No installation.
+
+## Limpeza de tarefas / Task clearing
+
+O hook de duplicação agora limpa 496 bytes, como o original. A candidata anterior limpava 448 bytes e preservava os 48 bytes de estado NBIA. A estrutura e o deslocamento têm verificações de compilação. Seis testes emulados verificam tarefas normais e a tarefa inicial, com três preenchimentos prévios e 16 bytes de limite preservados. Quatro casos divergiam antes da correção. Dois builds idênticos passaram. Sem instalação.
+
+The duplication hook now clears 496 bytes, as in stock. The previous candidate cleared 448 bytes and left the 48-byte NBIA state untouched. Compile-time checks pin the structure size and offset. Six emulated cases cover ordinary and initial tasks, three prior fill values and the 16-byte boundary. Four cases differed before the correction. Two identical builds passed. No installation.
