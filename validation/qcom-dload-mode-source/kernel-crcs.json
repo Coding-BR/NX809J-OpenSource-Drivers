@@ -1,0 +1,409 @@
+{
+  "scope": "offline kernel export CRC comparison; not module or hardware validation",
+  "candidate_sha256": "f350a176c5a8d3ae62116b79eb684abb96023c0aafee7bb520c0b3afc3861841",
+  "stock_sha256": "5216b4ff8750619fc0fff79ed5f295c4f50a8bcf2d26947450bf1955db1a4f1d",
+  "build_exit_code": 0,
+  "rejected_source_hashes": [],
+  "excluded_incompatible_targets": [
+    "mm/nommu.o"
+  ],
+  "counts": {
+    "match": 29,
+    "no_pinned_source": 7
+  },
+  "stock_imports": 36,
+  "candidate_undefined": 36,
+  "stock_undefined": 35,
+  "candidate_only_undefined": [
+    "__this_module"
+  ],
+  "stock_only_undefined": [],
+  "stock_imports_not_in_candidate": [
+    "module_layout"
+  ],
+  "symbols": {
+    "__platform_driver_register": {
+      "status": "match",
+      "stock_crc": "0x26d0cf2d",
+      "providers": [
+        {
+          "target": "drivers/base/platform.o",
+          "source": "drivers/base/platform.c",
+          "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+          "crc": "0x26d0cf2d"
+        }
+      ]
+    },
+    "__stack_chk_fail": {
+      "status": "match",
+      "stock_crc": "0xd272d446",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0xd272d446"
+        }
+      ]
+    },
+    "__this_module": {
+      "status": "no_pinned_source",
+      "stock_crc": null,
+      "providers": []
+    },
+    "_printk": {
+      "status": "match",
+      "stock_crc": "0x16b5b21d",
+      "providers": [
+        {
+          "target": "kernel/printk/printk.o",
+          "source": "kernel/printk/printk.c",
+          "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+          "crc": "0x16b5b21d"
+        }
+      ]
+    },
+    "atomic_notifier_chain_register": {
+      "status": "match",
+      "stock_crc": "0xd4b63632",
+      "providers": [
+        {
+          "target": "kernel/notifier.o",
+          "source": "kernel/notifier.c",
+          "sha256": "1f4a1b2384a8751d780d39a748ef5beda21149f6e715af54df131ff9add2c44e",
+          "crc": "0xd4b63632"
+        }
+      ]
+    },
+    "atomic_notifier_chain_unregister": {
+      "status": "match",
+      "stock_crc": "0xd4b63632",
+      "providers": [
+        {
+          "target": "kernel/notifier.o",
+          "source": "kernel/notifier.c",
+          "sha256": "1f4a1b2384a8751d780d39a748ef5beda21149f6e715af54df131ff9add2c44e",
+          "crc": "0xd4b63632"
+        }
+      ]
+    },
+    "devm_kmalloc": {
+      "status": "match",
+      "stock_crc": "0xd1263f9d",
+      "providers": [
+        {
+          "target": "drivers/base/devres.o",
+          "source": "drivers/base/devres.c",
+          "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+          "crc": "0xd1263f9d"
+        }
+      ]
+    },
+    "iounmap": {
+      "status": "match",
+      "stock_crc": "0xfbb66790",
+      "providers": [
+        {
+          "target": "mm/ioremap.o",
+          "source": "mm/ioremap.c",
+          "sha256": "0fbda7e24749b383c432c86b2d011ff03f41f7eb90d5209a149739ae642df348",
+          "crc": "0xfbb66790"
+        }
+      ]
+    },
+    "is_kernel_log_driver_enabled": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x5e505530",
+      "providers": []
+    },
+    "kernel_kobj": {
+      "status": "match",
+      "stock_crc": "0x45e1f39a",
+      "providers": [
+        {
+          "target": "kernel/ksysfs.o",
+          "source": "kernel/ksysfs.c",
+          "sha256": "e2f6bbf9a76a9eeafa9cf202428c86c974c4dac07f7fa7553850691e68695f21",
+          "crc": "0x45e1f39a"
+        }
+      ]
+    },
+    "kobject_del": {
+      "status": "match",
+      "stock_crc": "0x1291a453",
+      "providers": [
+        {
+          "target": "lib/kobject.o",
+          "source": "lib/kobject.c",
+          "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+          "crc": "0x1291a453"
+        }
+      ]
+    },
+    "kobject_init_and_add": {
+      "status": "match",
+      "stock_crc": "0xdcf6bcc3",
+      "providers": [
+        {
+          "target": "lib/kobject.o",
+          "source": "lib/kobject.c",
+          "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+          "crc": "0xdcf6bcc3"
+        }
+      ]
+    },
+    "kobject_put": {
+      "status": "match",
+      "stock_crc": "0x1291a453",
+      "providers": [
+        {
+          "target": "lib/kobject.o",
+          "source": "lib/kobject.c",
+          "sha256": "0161a3faaa770cf7a724f94773104a5ab33c5dbafe525729276360cd8120d4ab",
+          "crc": "0x1291a453"
+        }
+      ]
+    },
+    "kstrtobool": {
+      "status": "match",
+      "stock_crc": "0xb9f815fe",
+      "providers": [
+        {
+          "target": "lib/kstrtox.o",
+          "source": "lib/kstrtox.c",
+          "sha256": "624d0c0cd47d987682b75ff98d407bd067965a0e5364e6e1cfb6450441585917",
+          "crc": "0xb9f815fe"
+        }
+      ]
+    },
+    "msm_minidump_enabled": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x5e505530",
+      "providers": []
+    },
+    "of_find_compatible_node": {
+      "status": "match",
+      "stock_crc": "0x730d7351",
+      "providers": [
+        {
+          "target": "drivers/of/base.o",
+          "source": "drivers/of/base.c",
+          "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+          "crc": "0x730d7351"
+        }
+      ]
+    },
+    "of_iomap": {
+      "status": "match",
+      "stock_crc": "0xe2ff4068",
+      "providers": [
+        {
+          "target": "drivers/of/address.o",
+          "source": "drivers/of/address.c",
+          "sha256": "af61fd12ec13d39dc8ab03faf1df26860c5a54f2f1ca03ac12b8e8647f5d1fd7",
+          "crc": "0xe2ff4068"
+        }
+      ]
+    },
+    "panic": {
+      "status": "match",
+      "stock_crc": "0x1127e91b",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0x1127e91b"
+        }
+      ]
+    },
+    "panic_notifier_list": {
+      "status": "match",
+      "stock_crc": "0x3cf68c21",
+      "providers": [
+        {
+          "target": "kernel/panic.o",
+          "source": "kernel/panic.c",
+          "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+          "crc": "0x3cf68c21"
+        }
+      ]
+    },
+    "param_get_int": {
+      "status": "match",
+      "stock_crc": "0x34999177",
+      "providers": [
+        {
+          "target": "kernel/params.o",
+          "source": "kernel/params.c",
+          "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+          "crc": "0x34999177"
+        }
+      ]
+    },
+    "param_set_int": {
+      "status": "match",
+      "stock_crc": "0xdca2caff",
+      "providers": [
+        {
+          "target": "kernel/params.o",
+          "source": "kernel/params.c",
+          "sha256": "901757da5f0b485d0a37c28b135ab05fe3894c21af7f9b5dba7e9fb2a5c0328f",
+          "crc": "0xdca2caff"
+        }
+      ]
+    },
+    "platform_driver_unregister": {
+      "status": "match",
+      "stock_crc": "0x8af50346",
+      "providers": [
+        {
+          "target": "drivers/base/platform.o",
+          "source": "drivers/base/platform.c",
+          "sha256": "deb56bde49fca1e12ec4e81fb7107713db3d3e8e6a953ddc6d8218c3d6dfc1c8",
+          "crc": "0x8af50346"
+        }
+      ]
+    },
+    "qcom_scm_disable_sdi": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x7851be11",
+      "providers": []
+    },
+    "qcom_scm_get_download_mode": {
+      "status": "no_pinned_source",
+      "stock_crc": "0xdadfafb2",
+      "providers": []
+    },
+    "qcom_scm_set_download_mode": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x7b11da95",
+      "providers": []
+    },
+    "reboot_mode": {
+      "status": "match",
+      "stock_crc": "0x4de165c3",
+      "providers": [
+        {
+          "target": "kernel/reboot.o",
+          "source": "kernel/reboot.c",
+          "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+          "crc": "0x4de165c3"
+        }
+      ]
+    },
+    "register_reboot_notifier": {
+      "status": "match",
+      "stock_crc": "0x0a227d4d",
+      "providers": [
+        {
+          "target": "kernel/reboot.o",
+          "source": "kernel/reboot.c",
+          "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+          "crc": "0x0a227d4d"
+        }
+      ]
+    },
+    "register_restart_handler": {
+      "status": "match",
+      "stock_crc": "0x0a227d4d",
+      "providers": [
+        {
+          "target": "kernel/reboot.o",
+          "source": "kernel/reboot.c",
+          "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+          "crc": "0x0a227d4d"
+        }
+      ]
+    },
+    "scnprintf": {
+      "status": "match",
+      "stock_crc": "0xf4386284",
+      "providers": [
+        {
+          "target": "lib/vsprintf.o",
+          "source": "lib/vsprintf.c",
+          "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+          "crc": "0xf4386284"
+        }
+      ]
+    },
+    "strcmp": {
+      "status": "match",
+      "stock_crc": "0xf5df0401",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/strcmp.o",
+          "source": "arch/arm64/lib/strcmp.S",
+          "sha256": "5d321aedc07042aa5b89a2a9ece5f3e4019e993de0ecfcca9382e10dbb6c1ef6",
+          "crc": "0xf5df0401"
+        }
+      ]
+    },
+    "strncmp": {
+      "status": "match",
+      "stock_crc": "0xd6761c95",
+      "providers": [
+        {
+          "target": "arch/arm64/lib/strncmp.o",
+          "source": "arch/arm64/lib/strncmp.S",
+          "sha256": "153f869af6568c30738de35b41777ac3531a0e68489c218040d53e82f7f5f841",
+          "crc": "0xd6761c95"
+        }
+      ]
+    },
+    "sysfs_create_group": {
+      "status": "match",
+      "stock_crc": "0x3ee3b24e",
+      "providers": [
+        {
+          "target": "fs/sysfs/group.o",
+          "source": "fs/sysfs/group.c",
+          "sha256": "ecbd38d79ea3513b7138d42a0ca7104f41ca28bac95c139529c131440925e64b",
+          "crc": "0x3ee3b24e"
+        }
+      ]
+    },
+    "sysfs_streq": {
+      "status": "match",
+      "stock_crc": "0x630f4ceb",
+      "providers": [
+        {
+          "target": "lib/string_helpers.o",
+          "source": "lib/string_helpers.c",
+          "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+          "crc": "0x630f4ceb"
+        }
+      ]
+    },
+    "unregister_reboot_notifier": {
+      "status": "match",
+      "stock_crc": "0x0a227d4d",
+      "providers": [
+        {
+          "target": "kernel/reboot.o",
+          "source": "kernel/reboot.c",
+          "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+          "crc": "0x0a227d4d"
+        }
+      ]
+    },
+    "unregister_restart_handler": {
+      "status": "match",
+      "stock_crc": "0x0a227d4d",
+      "providers": [
+        {
+          "target": "kernel/reboot.o",
+          "source": "kernel/reboot.c",
+          "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+          "crc": "0x0a227d4d"
+        }
+      ]
+    },
+    "zte_set_wdt_trigger_flag": {
+      "status": "no_pinned_source",
+      "stock_crc": "0x7851be11",
+      "providers": []
+    }
+  }
+}

@@ -1075,3 +1075,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **31/12/2026 ·** [SYNX · correção do callback](synx-source-linked-review.md). A candidata agora libera a alocação em todas as saídas. Sete caminhos passaram em teste com dependências simuladas. A função ARM64 coincide após desconsiderar três números de linha; o módulo completo ainda diverge. 105/105 CRCs de importação e 28/28 de exportação coincidem. Sem instalação. / Callback cleanup corrected and tested offline. Whole-module equivalence remains unverified.
 
 **31/12/2026 ·** [EVA · revisões de cabeçalho](msm-eva-offline-review.md). Três variantes de fonte não resolveram o CRC de `msm_cvp_open`. Fontes e resultados registrados, sem alterar a candidata. / Three source header revisions did not resolve the export CRC. No device test.
+
+**31/12/2026 ·** [qcom-dload-mode](qcom-dload-mode-offline-review.md). 36/36 CRCs diretos de fontes e 15/16 funções na auditoria de relocações coincidem. O manipulador de diagnóstico ainda difere. Nenhum comando de falha foi executado e não houve instalação. / Partial offline reconstruction, no device test.

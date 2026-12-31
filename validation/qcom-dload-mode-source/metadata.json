@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "qcom_dload_mode"
+      ],
+      "candidate": [
+        "qcom_dload_mode"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL"
+      ],
+      "candidate": [
+        "GPL"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "minidump,qcom-scm,qcom_wdt_core,kmparam"
+      ],
+      "candidate": [
+        "qcom-scm,qcom_wdt_core,minidump,kmparam"
+      ],
+      "match": false
+    },
+    "alias": {
+      "stock": [
+        "platform:qcom-dload-mode"
+      ],
+      "candidate": [
+        "platform:qcom-dload-mode"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "attr_show",
+    "attr_store",
+    "cleanup_module",
+    "dload_mode_show",
+    "dload_mode_store",
+    "emmc_dload_show",
+    "emmc_dload_store",
+    "init_module",
+    "map_prop_mem",
+    "msm_enable_dump_mode",
+    "param_set_download_mode",
+    "qcom_dload_panic",
+    "qcom_dload_probe",
+    "qcom_dload_reboot",
+    "qcom_dload_remove",
+    "qcom_dload_restart"
+  ],
+  "candidate_function_names": [
+    "attr_show",
+    "attr_store",
+    "cleanup_module",
+    "dload_mode_show",
+    "dload_mode_store",
+    "emmc_dload_show",
+    "emmc_dload_store",
+    "init_module",
+    "map_prop_mem",
+    "msm_enable_dump_mode",
+    "param_set_download_mode",
+    "qcom_dload_panic",
+    "qcom_dload_probe",
+    "qcom_dload_reboot",
+    "qcom_dload_remove",
+    "qcom_dload_restart"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 16
+}

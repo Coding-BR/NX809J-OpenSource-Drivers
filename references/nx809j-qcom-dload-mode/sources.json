@@ -1,0 +1,46 @@
+{
+  "stock_sha256": "5216b4ff8750619fc0fff79ed5f295c4f50a8bcf2d26947450bf1955db1a4f1d",
+  "upstream_revision": "557159b6a0d06f1c6f07ec4c1f22bc9309a113e4",
+  "upstream_source_sha256": "651b3e5928ebaed401a6664b00a56f4bbce888c8b418051b96f468027befa474",
+  "files": [
+    {
+      "path": "drivers/qcom-dload-mode/qcom-dload-mode.c",
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/drivers/power/reset/qcom-dload-mode.c",
+      "local_sha256": "ca80f483c3461db2b0cb15c17589c6cf34bca0cca9ff4763a70765c3d330a95e",
+      "change": "NX809J adaptations inferred from stock disassembly"
+    },
+    {
+      "path": "drivers/qcom-dload-mode/include/linux/firmware/qcom/qcom_scm.h",
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/linux/firmware/qcom/qcom_scm.h",
+      "local_sha256": "201214a9d0430b00747478e4e0f94f40772562e1eccadc7055bfa50a20cbe01b",
+      "change": "Unmodified upstream header"
+    },
+    {
+      "path": "drivers/qcom-dload-mode/include/soc/qcom/minidump.h",
+      "url": "https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/include/soc/qcom/minidump.h",
+      "local_sha256": "cf4b98adea59a85ba37940a0e197e675b48f5b3f41742782cfaa5db881c081cf",
+      "change": "Unmodified upstream header"
+    },
+    {
+      "path": "drivers/qcom-dload-mode/Kbuild",
+      "url": null,
+      "local_sha256": "3ae455832552517f01048495ed04d29a9973da15ddcf6ccd86193ed6abef091b",
+      "change": "Offline Kbuild profile"
+    }
+  ],
+  "provider_reports": [
+    "validation/qcom-scm-source-abi-candidate.json",
+    "validation/minidump-source-abi-candidate.json"
+  ],
+  "scope": "Partial offline reconstruction. Diagnostic crash commands are present. Never invoke them in routine tests.",
+  "provider_local_files": [
+    {
+      "path": "candidates/partial/qcom_wdt_core/qcom_wdt_core.c",
+      "sha256": "b16c8fa73bacca49814b4aeaa9ae71c327eb324e3332c96d96c14fbbde8e8901"
+    },
+    {
+      "path": "drivers/kmparam/kmparam.c",
+      "sha256": "bb8a4450b7f349b0892f718abeea35707da8ccaaba1c1be114bf9dcd53681619"
+    }
+  ]
+}

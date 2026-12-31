@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m += qcom-dload-mode.o
+ccflags-y += -I$(src)/include -DCONFIG_QCOM_MINIDUMP=1 -DCONFIG_QCOM_VA_MINIDUMP=1
+ccflags-y += -DCONFIG_POWER_RESET_QCOM_DOWNLOAD_MODE=1 -DCONFIG_POWER_RESET_QCOM_DOWNLOAD_MODE_DEFAULT=1
+ccflags-y += -fmacro-prefix-map=$(src)=../soc-repo/drivers/power/reset
+# The prepared kernel has older SCM declarations with a different include guard.
+ccflags-y += -include $(src)/include/linux/firmware/qcom/qcom_scm.h
+ccflags-y += -include $(src)/include/soc/qcom/minidump.h
