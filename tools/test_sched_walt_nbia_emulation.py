@@ -251,6 +251,8 @@ class Image:
                 if value & 0x80000000:
                     value -= 1 << 32
                 data = str(value).encode()
+            elif fmt == b"%llu":
+                data = str(value).encode()
             elif fmt == b"%s":
                 data = bytearray()
                 for offset in range(512):
@@ -655,6 +657,31 @@ def restore_cases(images, check):
             image.uc.hook_del(hook)
 
 
+def scp_control_cases(images, check):
+    values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
+              b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
+    for name, text, debug in itertools.product(
+            ("sched_class_persisted_debug", "sched_class_persisted_active_tms"), values, (0, 1)):
+        results = []
+        for image in images:
+            uc = image.uc
+            scp, source, output = image.symbols["scp_udata"], RING + 0xf100, RING + 0xf400
+            uc.mem_write(scp, bytes(0x110))
+            uc.mem_write(scp + 0xf8, struct.pack("<Q", 32000000))
+            uc.mem_write(scp + 0x108, bytes([debug]))
+            uc.mem_write(image.symbols["sched_nbia_class_persisted_debug"], struct.pack("<I", 7))
+            uc.mem_write(source, text + b"\0" + bytes(256))
+            uc.mem_write(output, bytes(256))
+            image.logs = []
+            result = image.call(name + "_store", 0, 0, source, len(text))
+            shown = image.call(name + "_show", 0, 0, output)
+            results.append((result, shown, bytes(uc.mem_read(output, 256)),
+                            bytes(uc.mem_read(scp + 0xf8, 17)),
+                            bytes(uc.mem_read(image.symbols["sched_nbia_class_persisted_debug"], 4)),
+                            image.logs[:]))
+        check(name + "_store_show", results, [text.decode(), debug])
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
@@ -671,6 +698,8 @@ def run(stock, candidate):
     counts["migrate_candidate_safety"] = 0
     for name in ("q_restore_cfs_task", "q_restore_log_safety", "restore_task_to_cfs_work", "check_scpt_child_state"):
         counts[name] = 0
+    for name in ("sched_class_persisted_debug", "sched_class_persisted_active_tms"):
+        counts[name + "_store_show"] = 0
     failures = []
 
     def check(name, results, case):
@@ -784,6 +813,7 @@ def run(stock, candidate):
     control_cases(images, check)
     migrate_cases(images, check)
     restore_cases(images, check)
+    scp_control_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

@@ -7,13 +7,12 @@
 #include <linux/string.h>
 #include "nbia_controls.h"
 #include "nbia_migrate.h"
+#include "nbia_scp_controls.h"
 #include "walt.h"
 
 int sched_early_up_migrate[8];
 int sched_early_down_migrate[8];
 static DEFINE_MUTEX(ud_value_data_lock);
-/* Only the debug byte has been identified in the stock SCP state. */
-u8 scp_udata[0x110];
 
 static_assert(offsetof(struct walt_sched_cluster, cpus) -
 	      offsetof(struct walt_sched_cluster, list) == 16);

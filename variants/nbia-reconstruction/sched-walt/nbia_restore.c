@@ -7,6 +7,7 @@
 #include <linux/slab.h>
 #include "nbia_affinity.h"
 #include "nbia_migrate.h"
+#include "nbia_scp_controls.h"
 #include "nbia_restore.h"
 #include "nbia_task.h"
 

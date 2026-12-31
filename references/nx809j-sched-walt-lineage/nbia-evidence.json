@@ -14,7 +14,9 @@
     "variants/nbia-reconstruction/sched-walt/nbia_migrate.c",
     "variants/nbia-reconstruction/sched-walt/nbia_migrate.h",
     "variants/nbia-reconstruction/sched-walt/nbia_restore.c",
-    "variants/nbia-reconstruction/sched-walt/nbia_restore.h"
+    "variants/nbia-reconstruction/sched-walt/nbia_restore.h",
+    "variants/nbia-reconstruction/sched-walt/nbia_scp_controls.c",
+    "variants/nbia-reconstruction/sched-walt/nbia_scp_controls.h"
   ],
   "scope": "Stock ARM64 symbols and secondary decompiler references. Decompiled output is not compilable source.",
   "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d",
@@ -241,6 +243,38 @@
       "raw_sha256": "623e9ca673f03d67268dc96ad6e02c1ad93ab6736cd0d96c305bb4c1b0811ad8",
       "section": ".text",
       "size": 336
+    },
+    "sched_class_persisted_active_tms_show": {
+      "decompiler_reference_sha256": "06fe5102dc1ce5f6a40b75f379e5c2f1dafe530cae72f8febf21de03e35b43ae",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_class_persisted_active_tms_show.c",
+      "offset": "0x3e7f4",
+      "raw_sha256": "3e85bfa9b13f4a879a5bb3179fa8ef08073db7a183924ff18ffa07b98457b141",
+      "section": ".text",
+      "size": 232
+    },
+    "sched_class_persisted_active_tms_store": {
+      "decompiler_reference_sha256": "098ca146dd550f234eefb5ae65e681fcac47e510ce26a6f22fc8cd23a8f04e96",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_class_persisted_active_tms_store.c",
+      "offset": "0x3e8e0",
+      "raw_sha256": "f014d65b2d2404cb8dbc89f93ab96054c9df1e8d2ec8ccd9aa09e6bf4c3a511a",
+      "section": ".text",
+      "size": 272
+    },
+    "sched_class_persisted_debug_show": {
+      "decompiler_reference_sha256": "893c148583271229aa111c3118007e5d86fc1490b6e7fe560934584df09fc209",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_class_persisted_debug_show.c",
+      "offset": "0x3e9f4",
+      "raw_sha256": "23f52486c9feb95dfe82569d6cca1b5c7e88456bf04ff8cc1e1175e12a55acba",
+      "section": ".text",
+      "size": 232
+    },
+    "sched_class_persisted_debug_store": {
+      "decompiler_reference_sha256": "d2cd4103fd8e5c8f553cd4e9ab5ef5ef5ee5b5abcdec1e1dc82b5eb7f9db1863",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_class_persisted_debug_store.c",
+      "offset": "0x3eae0",
+      "raw_sha256": "5ecc98d3196292297bb6c1d5dc89586a71211955b80841eb8b09bee677676abb",
+      "section": ".text",
+      "size": 272
     },
     "sched_early_downmigrate_show": {
       "decompiler_reference_sha256": "5d7f3ca8b35c59f054ce948cdc6ace694f83673661f8e6d950068b31f5fb7018",

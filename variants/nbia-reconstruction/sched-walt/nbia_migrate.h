@@ -7,7 +7,6 @@
 struct kobject;
 struct kobj_attribute;
 
-extern u8 scp_udata[0x110];
 extern int sched_early_up_migrate[8];
 extern int sched_early_down_migrate[8];
 unsigned int get_early_up_migrate(unsigned int cpu);
