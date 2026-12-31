@@ -204,7 +204,7 @@ class Image:
                     result = start
         elif name == "scnprintf":
             fmt = bytearray()
-            for offset in range(64):
+            for offset in range(256):
                 byte = bytes(uc.mem_read(c + offset, 1))
                 if byte == b"\0":
                     break
@@ -240,7 +240,7 @@ class Image:
             result = a + start
         elif name == "snprintf":
             fmt = bytearray()
-            for offset in range(64):
+            for offset in range(256):
                 byte = bytes(uc.mem_read(c + offset, 1))
                 if byte == b"\0":
                     break
@@ -251,16 +251,24 @@ class Image:
                 if value & 0x80000000:
                     value -= 1 << 32
                 data = str(value).encode()
+            elif fmt.startswith(b"[%d, %d, %d, %d, %d]"):
+                values = [r & 0xffffffff for r in args[3:8]]
+                stack = uc.reg_read(arm.UC_ARM64_REG_SP)
+                values.extend(struct.unpack("<I", uc.mem_read(stack + 8 * i, 4))[0]
+                              for i in range(15))
+                values = [v - (1 << 32) if v & 0x80000000 else v for v in values]
+                data = (" ".join("[" + ", ".join(map(str, values[i:i+5])) + "]"
+                                 for i in range(0, 20, 5)) + "\n").encode()
             elif fmt == b"%llu":
                 data = str(value).encode()
-            elif fmt == b"%s":
+            elif fmt in (b"%s", b"%s\n"):
                 data = bytearray()
                 for offset in range(512):
                     byte = bytes(uc.mem_read(value + offset, 1))
                     if byte == b"\0":
                         break
                     data.extend(byte)
-                data = bytes(data)
+                data = bytes(data) + (b"\n" if fmt == b"%s\n" else b"")
             else:
                 raise ValueError("Unsupported snprintf format " + repr(fmt))
             if b:
@@ -682,6 +690,55 @@ def scp_control_cases(images, check):
         check(name + "_store_show", results, [text.decode(), debug])
 
 
+def priority_cases(images, check):
+    sequences = [
+        (b"",), (b"no delimiter",), (b"1@2",), (b"-1@2@0@120",),
+        (b"1@0@0@120",), (b"1@2@1@120",), (b"1@2@0@100",), (b"1@2@0@101",),
+        (b"1@2@7@140@5",), (b"1@2@3@139@-1",), (b"0@0@0@0@0",),
+        (b"0@-1@0@0",), (b"1@@2@0@120",), (b"1@2@0@120", b"1@2@3@130@8",
+         b"1@3@7@110", b"0@2@0@0", b"0@3@0@0"),
+        (b"1@2@0@120", b"0@0@0@0@0"),
+        tuple(("1@%d@0@120@0" % i).encode() for i in range(1, 103)),
+    ]
+    for sequence in sequences:
+        results = []
+        for image in images:
+            uc = image.uc
+            for symbol, data in (("sched_prio_adjusted_info", bytes(2000)),
+                                 ("prio_adj_info_data_changed", bytes(1)),
+                                 ("ring_array_index", bytes(4))):
+                uc.mem_write(image.symbols[symbol], data)
+            image.logs = []
+            returns = []
+            for text in sequence:
+                source = RING + 0xf100
+                uc.mem_write(source, text + b"\0" + bytes(256))
+                returns.append(image.call("sched_prio_adjusted_info_store", 0, 0, source, len(text)) & 0xffffffff)
+            output = RING + 0xf400
+            uc.mem_write(output, bytes(256))
+            shown = image.call("sched_prio_adjusted_info_show", 0, 0, output) & 0xffffffff
+            results.append((returns, shown, bytes(uc.mem_read(output, 256)),
+                            bytes(uc.mem_read(image.symbols["sched_prio_adjusted_info"], 2000)),
+                            bytes(uc.mem_read(image.symbols["prio_adj_info_data_changed"], 1)),
+                            bytes(uc.mem_read(image.symbols["ring_array_index"], 4)), image.logs[:]))
+        check("priority_store_show", results, [x.decode() for x in sequence[:5]] + [len(sequence)])
+
+    # Stock traps on a negative remainder after the signed counter wraps.
+    image = images[1]
+    uc = image.uc
+    table = image.symbols["sched_prio_adjusted_info"]
+    entries = b"".join(struct.pack("<5i", 1, i + 1, 0, 120, 0) for i in range(100))
+    uc.mem_write(table, entries)
+    uc.mem_write(image.symbols["ring_array_index"], struct.pack("<I", 0xffffffff))
+    source = RING + 0xf100
+    uc.mem_write(source, b"1@999@0@120@0\0" + bytes(256))
+    image.call("sched_prio_adjusted_info_store", 0, 0, source, 13)
+    actual = (bytes(uc.mem_read(table + 95 * 20, 20)),
+              struct.unpack("<I", uc.mem_read(image.symbols["ring_array_index"], 4))[0])
+    check("priority_candidate_safety", [(struct.pack("<5i", 1, 999, 0, 120, 0), 0), actual],
+          ["wrapped_index"])
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
@@ -700,6 +757,8 @@ def run(stock, candidate):
         counts[name] = 0
     for name in ("sched_class_persisted_debug", "sched_class_persisted_active_tms"):
         counts[name + "_store_show"] = 0
+    counts["priority_store_show"] = 0
+    counts["priority_candidate_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -814,6 +873,7 @@ def run(stock, candidate):
     migrate_cases(images, check)
     restore_cases(images, check)
     scp_control_cases(images, check)
+    priority_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

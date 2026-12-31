@@ -71,6 +71,8 @@ class NbiaEvidenceTests(unittest.TestCase):
             self.assertEqual(emulation["cases_by_function"][name], count)
         for name in ("sched_class_persisted_debug", "sched_class_persisted_active_tms"):
             self.assertEqual(emulation["cases_by_function"][name + "_store_show"], 28)
+        self.assertEqual(emulation["cases_by_function"]["priority_store_show"], 16)
+        self.assertEqual(emulation["cases_by_function"]["priority_candidate_safety"], 1)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

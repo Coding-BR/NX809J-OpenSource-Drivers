@@ -836,3 +836,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · restauração de prioridade / priority restoration.** [Três rotinas](sched-walt-nbia-reconstruction.md) passaram em 384 verificações, 24 casos de fila e 54 casos de trabalhador emulados. A candidata evita registrar sucesso após falha de fila. Restam 48 nomes ausentes. Dois builds idênticos. Sem instalação. / The candidate corrects a misleading failure-path log. No installation.
 
 **WALT · controles SCP / SCP controls.** [Depuração e tempo ativo](sched-walt-nbia-reconstruction.md) passaram em 28 cenários emulados por par. Restam 44 nomes de funções ausentes. Dois builds idênticos. Os controles ainda não foram registrados. Sem instalação. / Controls remain unregistered. No installation.
+
+**WALT · tabela de prioridade / priority table.** [Leitura e escrita](sched-walt-nbia-reconstruction.md) passaram em 16 sequências emuladas, incluindo rotação de 102 entradas. Um teste verifica a proteção do índice negativo. Restam 42 nomes ausentes. Dois builds idênticos. Sem instalação. / The candidate bounds a wrapped index. No installation.

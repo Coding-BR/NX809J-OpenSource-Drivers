@@ -16,7 +16,9 @@
     "variants/nbia-reconstruction/sched-walt/nbia_restore.c",
     "variants/nbia-reconstruction/sched-walt/nbia_restore.h",
     "variants/nbia-reconstruction/sched-walt/nbia_scp_controls.c",
-    "variants/nbia-reconstruction/sched-walt/nbia_scp_controls.h"
+    "variants/nbia-reconstruction/sched-walt/nbia_scp_controls.h",
+    "variants/nbia-reconstruction/sched-walt/nbia_priority.c",
+    "variants/nbia-reconstruction/sched-walt/nbia_priority.h"
   ],
   "scope": "Stock ARM64 symbols and secondary decompiler references. Decompiled output is not compilable source.",
   "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d",
@@ -371,6 +373,22 @@
       "raw_sha256": "709c7fc75776382070a99381638ddf4002139a6c6f88b0f2c2d66baf6851c8dd",
       "section": ".text",
       "size": 360
+    },
+    "sched_prio_adjusted_info_show": {
+      "decompiler_reference_sha256": "8cb7885becb6226217d3ad2a30a14b8bc37553936d353527e62f8fbf2b8cbbfe",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_prio_adjusted_info_show.c",
+      "offset": "0x3d478",
+      "raw_sha256": "7e2aa72b4e9408b02aa3ef489a26ee6a5d7f91cdee5beeb85226886ff25fbc05",
+      "section": ".text",
+      "size": 308
+    },
+    "sched_prio_adjusted_info_store": {
+      "decompiler_reference_sha256": "0adc77d56718e73a86babbd3c69b545d1482d004025a4bb867ec0b7ff4f7d98d",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/sched_prio_adjusted_info_store.c",
+      "offset": "0x3d5b0",
+      "raw_sha256": "d49dde15a5f34da97cd4c92f6dbaad624923360c07f093866eb9df1147210ba2",
+      "section": ".text",
+      "size": 900
     },
     "setSize": {
       "decompiler_reference_sha256": "bf50b8bb17534bb113a93877eddfc82f3e43aa2fbe96cca1171a53ed9a430267",
