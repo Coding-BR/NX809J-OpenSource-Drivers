@@ -1051,3 +1051,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **31/12/2026 ·** [Diagnóstico de tipos do msm-eva](msm-eva-offline-review.md). 382 marcas KCFI coincidem. Dez variantes de visibilidade de tipos não resolveram o CRC de msm_cvp_open. Candidata permanece parcial e sem instalação. / 382 KCFI tags match. Ten type visibility probes did not resolve the export CRC. Candidate remains partial and uninstalled.
 
 **31/12/2026 ·** [mdt_loader](mdt-loader-offline-review.md). 20/20 CRCs de importação de fontes, 4/5 exportações e 4/7 corpos brutos coincidem. CRC e runtime ainda divergem. Sem instalação. / Partial diagnostic build, not installed.
+
+**31/12/2026 ·** [llcc-qcom](llcc-qcom-offline-review.md). 27/27 CRCs de fontes, 8/8 exportações, 17/17 funções e 14/14 marcas KCFI coincidem. Duas compilações com runtime normalizado coincidente. Sem instalação. / Offline match, no installation.

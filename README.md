@@ -14,6 +14,8 @@
 
 **FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs de fontes e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). Duas compilações idênticas. Gunyah e heap coincidem em 85/85 e 19/19 versões. SCM recuperou 93/93 versões com 80 ainda diagnósticas. Duas funções e partes do runtime seguem pendentes. Sem instalação. / Gunyah and heap import versions match. SCM matches 93/93 versions with 80 still diagnostic. Two functions and runtime sections remain pending. No installation.
 
+**LLCC `llcc-qcom` · correspondência offline / offline match.** [27/27 CRCs de fontes, 8/8 exportações, 17/17 funções e 14/14 marcas KCFI](docs/llcc-qcom-offline-review.md). Runtime normalizado coincidente em duas compilações. Sem instalação ou teste físico. / Two builds match normalized runtime. No installation or hardware test.
+
 **EVA `msm-eva` · parcial offline / offline partial.** [252/252 CRCs diretos de fontes e 491/491 corpos brutos](docs/msm-eva-offline-review.md). Uma exportação e partes do runtime ainda divergem. Sem instalação. / One export and parts of runtime still differ. No installation.
 
 **Áudio `machine_dlkm` · runtime normalizado / normalized runtime.** [103/103 CRCs diretos de fontes, 42/42 corpos brutos e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). Dependências transitivas e equivalência funcional integral pendentes. Sem instalação. / Direct CRCs are source-generated. Transitive dependencies and full functional equivalence remain unverified. No installation.
