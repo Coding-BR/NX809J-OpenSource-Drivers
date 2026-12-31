@@ -244,6 +244,26 @@ def apply_nx809j_richtap_mmap(module):
     source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
 
 
+def apply_nx809j_richtap_stop(module):
+    """Stage the stop worker and initialize its separate work item."""
+    source, header = module / "haptic_hv.c", module / "haptic_hv.h"
+    text, declarations = source.read_text(), header.read_text()
+    field = "\tstruct work_struct haptic_rtp_work;"
+    init = "\tINIT_WORK(&aw_haptic->haptic_rtp_work, rtp_work_proc);"
+    anchor = "static int aac_init(struct aw_haptic *aw_haptic)"
+    if (declarations.count(field) != 1 or text.count(init) != 1 or text.count(anchor) != 1):
+        raise ValueError("Unexpected RichTap work layout")
+    part = ROOT / "drivers/haptic_86938_review/nx809j_richtap_stop_work.h"
+    if part.name in text or "richtap_stop_work;" in declarations:
+        raise ValueError("Stop worker already staged")
+    shutil.copyfile(part, module / part.name)
+    declarations = declarations.replace(field, field + "\n\tstruct work_struct richtap_stop_work;")
+    text = text.replace(anchor, '#include "' + part.name + '"\n\n' + anchor)
+    text = text.replace(init, init + "\n\tINIT_WORK(&aw_haptic->richtap_stop_work, richtap_stop_work);")
+    source.write_text(text)
+    header.write_text(declarations)
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -260,6 +280,7 @@ def main():
     parser.add_argument("--nx809j-richtap-clean", action="store_true", help="Port the observed stock buffer reset")
     parser.add_argument("--nx809j-richtap-file-ops", action="store_true", help="Stage RichTap file callbacks without registration")
     parser.add_argument("--nx809j-richtap-mmap", action="store_true", help="Stage the mmap callback and zero backing pages")
+    parser.add_argument("--nx809j-richtap-stop", action="store_true", help="Stage the RichTap stop worker")
     a = parser.parse_args()
     if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
         parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
@@ -278,6 +299,8 @@ def main():
         apply_nx809j_richtap_file_ops(module)
     if a.nx809j_richtap_mmap:
         apply_nx809j_richtap_mmap(module)
+    if a.nx809j_richtap_stop:
+        apply_nx809j_richtap_stop(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -319,6 +342,8 @@ def main():
         report["richtap_file_ops"] = "callbacks_only_unregistered"
     if a.nx809j_richtap_mmap:
         report["richtap_mmap"] = "callback_only_zeroed_allocation"
+    if a.nx809j_richtap_stop:
+        report["richtap_stop"] = "worker_initialized_not_scheduled"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

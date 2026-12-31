@@ -249,3 +249,46 @@ Seventy-two simulated cases matched stock results and service arguments.
 The stock CPU alternative was modeled as described above. Two builds had
 identical code sections. Registration, ioctl, vendor integration, CRCs and
 physical behavior remain unverified. No installation took place.
+
+## Trabalhador de parada RichTap · R9 offline
+
+A [rotina candidata](../drivers/haptic_86938_review/nx809j_richtap_stop_work.h)
+usa um item de trabalho separado. Sob o mutex, solicita limpeza da interrupção
+e parada do chip. Após liberar o mutex, desativa a interrupção de FIFO e
+limpa o indicador de modo RTP. A identificação do indicador no original é
+inferida pelo uso do campo de 32 bits em 0x6bc. Na candidata ele é booleano.
+
+A primeira tentativa escreveu no campo `state`. A comparação ARM64 revelou
+a divergência. A revisão R9 corrigiu o campo e passou nos dois estados
+válidos do indicador. O [layout candidato](../validation/haptic-86938-nx809j-richtap-stop/candidate-layout.json)
+foi obtido por DWARF. O teste simula mutex e callbacks do chip. A rotina
+é inicializada, mas ainda não é agendada pelo caminho de ioctl reconstruído.
+
+O [relatório R9](../validation/haptic-86938-nx809j-richtap-stop/report.json)
+continua parcial. Registro, ioctl, integração do fornecedor, CRCs e
+funcionamento físico permanecem pendentes. Sem instalação.
+
+O [registro de busca em árvores públicas](../references/nx809j-haptic-86938-chip-ops/public-tree-search.json)
+inclui os repositórios consultados e indica árvores truncadas. A busca
+filtrou nomes de arquivos e não forneceu código para a candidata. Árvores
+truncadas não permitem concluir ausência de uma implementação.
+
+Para reproduzir, acrescente `--nx809j-richtap-stop` às opções R7 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_stop.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --candidate-layout validation/haptic-86938-nx809j-richtap-stop/candidate-layout.json \
+  --output /path/stop-emulation.json
+```
+
+## RichTap stop worker · R9 offline
+
+The worker uses a separate work item. It clears the interrupt and stops
+the chip under the mutex, then disables the FIFO interrupt and clears the
+RTP mode flag. The stock flag identity is inferred from the use of the
+32-bit field at 0x6bc. The candidate uses a boolean. An earlier attempt
+wrote to the wrong field and failed emulation. The corrected version
+matched both valid flag states with mocked services. Scheduling and
+integration remain pending. No device installation occurred.

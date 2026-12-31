@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Trava e desbloqueios tipados passaram em 3.072 comparações ARM64. Duas compilações idênticas. Restam 404 diagnósticos em 65 arquivos. Sem instalação. / Typed lock and unlock routines passed 3,072 ARM64 comparisons. Two builds matched. 404 diagnostics remain in 65 files. No installation.
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Trabalhador de parada corrigido após divergência emulada. Os dois estados válidos passaram. Agendamento e ioctl pendentes. Sem instalação. / Stop worker corrected after an emulation mismatch. Both valid flag states passed. Scheduling and ioctl remain pending. No installation.
+
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Mapeamento RichTap passou em 72 casos ARM64 simulados. Duas seções de código idênticas. Registro, ioctl e CRCs pendentes. Sem instalação. / RichTap mapping passed 72 simulated ARM64 cases. Two code sections matched. Registration, ioctl and CRCs remain pending. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Alocação variável e fixa passaram em 3.720 comparações ARM64. Duas compilações idênticas. Restam 404 diagnósticos em 66 arquivos. Sem instalação. / Variable and fixed allocation passed 3,720 ARM64 comparisons. Two builds matched. 404 diagnostics remain in 66 files. No installation.

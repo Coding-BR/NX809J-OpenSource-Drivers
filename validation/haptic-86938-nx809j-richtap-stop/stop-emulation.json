@@ -1,0 +1,87 @@
+{
+  "candidate_layout": {
+    "func": 1320,
+    "irq_clear": 216,
+    "lock": 720,
+    "mode": 1489,
+    "mode_bytes": 1,
+    "play_stop": 40,
+    "set_rtp_aei": 248,
+    "work": 1456
+  },
+  "candidate_sha256": "b9f1fb51d604d6869d772ddd29f57450528bc2795de8431882815b662706ea76",
+  "cases": [
+    {
+      "initial_state": 0,
+      "match": true,
+      "result": {
+        "events": [
+          [
+            "mutex_lock",
+            0
+          ],
+          [
+            "irq_clear",
+            0
+          ],
+          [
+            "play_stop",
+            0
+          ],
+          [
+            "mutex_unlock",
+            0
+          ],
+          [
+            "set_rtp_aei",
+            0,
+            0
+          ]
+        ],
+        "state": 0
+      }
+    },
+    {
+      "initial_state": 1,
+      "match": true,
+      "result": {
+        "events": [
+          [
+            "mutex_lock",
+            1
+          ],
+          [
+            "irq_clear",
+            1
+          ],
+          [
+            "play_stop",
+            1
+          ],
+          [
+            "mutex_unlock",
+            1
+          ],
+          [
+            "set_rtp_aei",
+            1,
+            0
+          ]
+        ],
+        "state": 0
+      }
+    }
+  ],
+  "scope": "Isolated worker with mocked mutex and chip callbacks. No scheduling or hardware validation.",
+  "stock_layout_inferred": {
+    "func": 1480,
+    "irq_clear": 240,
+    "lock": 752,
+    "mode": 1724,
+    "mode_bytes": 4,
+    "play_stop": 56,
+    "set_rtp_aei": 272,
+    "work": 1640
+  },
+  "stock_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e"
+}

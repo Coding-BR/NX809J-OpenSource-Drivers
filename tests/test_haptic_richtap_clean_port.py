@@ -77,5 +77,29 @@ class RichtapMmapPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_mmap(module)
 
 
+class RichtapStopPortTests(unittest.TestCase):
+    def test_stages_separate_work_item(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text(
+                "static int aac_init(struct aw_haptic *aw_haptic)\n"
+                "{\n\tINIT_WORK(&aw_haptic->haptic_rtp_work, rtp_work_proc);\n}\n")
+            (module / "haptic_hv.h").write_text("\tstruct work_struct haptic_rtp_work;\n")
+            PROBE.apply_nx809j_richtap_stop(module)
+            self.assertIn("richtap_stop_work;", (module / "haptic_hv.h").read_text())
+            self.assertIn("INIT_WORK(&aw_haptic->richtap_stop_work, richtap_stop_work);",
+                          (module / "haptic_hv.c").read_text())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_stop(module)
+
+    def test_rejects_unexpected_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text("unknown")
+            (module / "haptic_hv.h").write_text("unknown")
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_stop(module)
+
+
 if __name__ == "__main__":
     unittest.main()
