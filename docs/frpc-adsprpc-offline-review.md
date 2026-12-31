@@ -4,7 +4,7 @@
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
 
-Duas compilações ARM64 produziram o mesmo SHA-256. Os 184 CRCs de importação e as três exportações coincidem com o módulo original. Os 184 CRCs diretos são gerados de fontes, com 180 do kernel e quatro de dois provedores. O `mem_buf_dev` recompila com 104/104 versões coincidentes. Sete vêm de fontes. As outras 97 usam a tabela original de diagnóstico. O `gh_rm_drv` e o gerenciador de heap também coincidem em 85/85 e 19/19 versões. Seus 13 e cinco imports de origem foram gerados a partir de fontes. A cadeia ainda inclui o `qcom-scm` parcial, com 11 versões ausentes no candidato. O `qcom_glink` mantém a correção de limites. Sem teste no aparelho.
+Duas compilações ARM64 produziram o mesmo SHA-256. Os 184 CRCs de importação e as três exportações coincidem com o módulo original. Os 184 CRCs diretos são gerados de fontes, com 180 do kernel e quatro de dois provedores. O `mem_buf_dev` recompila com 104/104 versões coincidentes. Sete vêm de fontes. As outras 97 usam a tabela original de diagnóstico. O `gh_rm_drv` e o gerenciador de heap também coincidem em 85/85 e 19/19 versões. Seus 13 e cinco imports de origem foram gerados a partir de fontes. A etapa inicial do `qcom-scm` tinha 11 versões ausentes. A revisão complementar recuperou as 11. O SCM agora coincide em 93/93 importações, 98/98 exportações e 132/132 funções em bytes. Treze importações vêm de fontes e 80 da tabela de diagnóstico. O firmware segue sem teste. O `qcom_glink` mantém a correção de limites. Sem teste no aparelho.
 
 Dos 225 corpos de função, 202 coincidem em bytes brutos e 223 após normalizar destinos de desvios diretos. `fastrpc_device_ioctl` e `fastrpc_dspsignal_wait` ainda diferem. A auditoria de referências mais estrita também não resolve `init_module`. O runtime apresenta diferenças em código e nas relocações de alternativas e saltos. Dados e tabelas selecionados coincidem conforme o relatório. A equivalência integral permanece pendente.
 
@@ -18,7 +18,7 @@ O `ioctl` também coincidiu em 480 cenários de erros e encerramento e 54 consul
 
 The [candidate](../variants/nx809j-fastrpc-port/) combines pinned public OnePlus and OPPO SM8850 revisions. The [manifest](../variants/nx809j-fastrpc-port/sources.json) records URLs, hashes and adaptations. The [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) uses normalized line endings. Unmodified files retain their upstream bytes.
 
-Two ARM64 builds produced identical SHA-256 hashes. All 184 import CRCs and three exports match stock. The 184 direct CRCs are source-generated, with 180 from kernel objects and four from providers. `mem_buf_dev` matches 104/104 import versions. Seven are source-generated and 97 use the stock diagnostic table. `gh_rm_drv` and the heap manager also match 85/85 and 19/19 versions. Their 13 and five source imports were generated from source. The chain still includes partial `qcom-scm`, with 11 missing import versions in the candidate. `qcom_glink` retains its bounds correction. No device test.
+Two ARM64 builds produced identical SHA-256 hashes. All 184 import CRCs and three exports match stock. The 184 direct CRCs are source-generated, with 180 from kernel objects and four from providers. `mem_buf_dev` matches 104/104 import versions. Seven are source-generated and 97 use the stock diagnostic table. `gh_rm_drv` and the heap manager also match 85/85 and 19/19 versions. Their 13 and five source imports were generated from source. The initial `qcom-scm` stage had 11 missing versions. The supplemental review recovered all 11. SCM now matches 93/93 imports, 98/98 exports and 132/132 raw functions. Thirteen imports are source-generated and 80 use the diagnostic table. Firmware remains untested. `qcom_glink` retains its bounds correction. No device test.
 
 Of 225 function bodies, 202 match raw bytes and 223 match after direct-branch normalization. `fastrpc_device_ioctl` and `fastrpc_dspsignal_wait` still differ. The stricter reference audit also leaves `init_module` unresolved. Runtime code, alternative relocations and jump relocations differ. Selected data and tables match as recorded in the report. Full equivalence remains unverified.
 
@@ -74,6 +74,21 @@ python3 tools/build_fastrpc_source_providers.py \
   --chain-report "$NEW_DIR/gunyah-chain/report.json" \
   --output "$NEW_DIR/providers"
 
+python3 tools/build_kernel_import_crcs.py \
+  --kernel "$KERNEL_SOURCE" --build "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/qcom-scm.ko" \
+  --plan references/nx809j-fastrpc-source-review/scm-kernel-crc-plan.json \
+  --output "$NEW_DIR/scm-crcs.json"
+
+python3 tools/build_fastrpc_scm_chain.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --stock-symvers "$STOCK_DIAGNOSTIC_SYMVERS" \
+  --scm-kernel-crcs "$NEW_DIR/scm-crcs.symvers" \
+  --mem-prot-kernel-crcs "$NEW_DIR/mem-prot-crcs.symvers" \
+  --gh-rm-provider "$NEW_DIR/providers/gh_rm_drv" \
+  --gh-rm-report "$NEW_DIR/providers/source-abi.json" \
+  --output "$NEW_DIR/scm-chain"
+
 python3 tools/build_fastrpc_source_review.py \
   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
   --stock "$STOCK_DIR/frpc-adsprpc.ko" --stock-symvers "$STOCK_DIAGNOSTIC_SYMVERS" \
@@ -109,3 +124,5 @@ Fontes utilizadas / Sources used
 - [Linux 6.12, módulos externos / external modules](https://docs.kernel.org/6.12/kbuild/modules.html)
 
 [Relatório da cadeia Gunyah / Gunyah chain report](../validation/fastrpc-adsprpc-source-20261231/gunyah-chain.json) · [CRCs gerados / Generated CRCs](../validation/fastrpc-adsprpc-source-20261231/gunyah-chain.symvers)
+
+[SCM complementar / Supplemental SCM](../validation/fastrpc-adsprpc-source-20261231/scm-chain.json) · [Funções / Functions](../validation/fastrpc-adsprpc-source-20261231/scm-functions.json) · [Runtime](../validation/fastrpc-adsprpc-source-20261231/scm-runtime.json)

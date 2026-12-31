@@ -12,7 +12,7 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
-**FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs de fontes e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). Duas compilações idênticas. Gunyah e heap coincidem em 85/85 e 19/19 versões. Duas funções, partes do runtime e a cadeia SCM seguem pendentes. Sem instalação. / Gunyah and heap import versions match. Two functions, runtime sections and the SCM chain remain pending. No installation.
+**FastRPC `frpc-adsprpc` · parcial offline / offline partial.** [184/184 CRCs de fontes e 3/3 exportações coincidem](docs/frpc-adsprpc-offline-review.md). Duas compilações idênticas. Gunyah e heap coincidem em 85/85 e 19/19 versões. SCM recuperou 93/93 versões com 80 ainda diagnósticas. Duas funções e partes do runtime seguem pendentes. Sem instalação. / Gunyah and heap import versions match. SCM matches 93/93 versions with 80 still diagnostic. Two functions and runtime sections remain pending. No installation.
 
 **EVA `msm-eva` · parcial offline / offline partial.** [252/252 CRCs diretos de fontes e 491/491 corpos brutos](docs/msm-eva-offline-review.md). Uma exportação e partes do runtime ainda divergem. Sem instalação. / One export and parts of runtime still differ. No installation.
 

@@ -1,0 +1,38 @@
+{
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "stock_sha256": "0ce277e1903c855b49d274e0dc305628d6bdf817f8687c91db44bf699cb49d94",
+  "objects": [
+    {
+      "source": "arch/arm64/kernel/smccc-call.S",
+      "target": "arch/arm64/kernel/smccc-call.o",
+      "sha256": "3b4068804287a6f675cc6d85795e3f2f03bf0ae8075b34e44624b36c51bf7421",
+      "symbols": {
+        "__arm_smccc_smc": "0xe096d5d0"
+      }
+    },
+    {
+      "source": "drivers/reset/core.c",
+      "target": "drivers/reset/core.o",
+      "sha256": "9f8c95d56aa7638785209b784a55cc47a271d9d0fdc40b7c5c5455c4a48b3cd9",
+      "symbols": {
+        "devm_reset_controller_register": "0xbe6e8a92"
+      }
+    },
+    {
+      "source": "kernel/reboot.c",
+      "target": "kernel/reboot.o",
+      "sha256": "2a5646aa4eb8167aac574e5cf6de72aaf5de197487d620388801dec7986e2f9d",
+      "symbols": {
+        "register_restart_handler": "0x0a227d4d"
+      }
+    },
+    {
+      "source": "lib/genalloc.c",
+      "target": "lib/genalloc.o",
+      "sha256": "2f1b409121ed1d66d1a6eee5350dbddef0a75ba7864239a30e1fa63d61cedc83",
+      "symbols": {
+        "gen_pool_virt_to_phys": "0x5a1dcb1e"
+      }
+    }
+  ]
+}

@@ -48,6 +48,21 @@ class FastRpcReviewTests(unittest.TestCase):
         self.assertEqual(ioctl["differences"], 0)
         self.assertIn("__arch_copy_to_user", ioctl["observed_services"])
 
+    def test_scm_chain_evidence(self):
+        folder = ROOT / "validation/fastrpc-adsprpc-source-20261231"
+        scm = load(folder / "scm-chain.json")
+        runtime = load(folder / "scm-runtime.json")
+        functions = load(folder / "scm-functions.json")
+        self.assertEqual(scm["matching_import_versions"], 93)
+        self.assertEqual(scm["matching_export_versions"], 98)
+        self.assertEqual(len(scm["source_imports"]), 13)
+        self.assertEqual(scm["diagnostic_import_count"], 80)
+        self.assertEqual(scm["matching_raw_functions"], 132)
+        self.assertEqual(len(functions), 132)
+        self.assertTrue(runtime["object_normalized_match"])
+        self.assertEqual(runtime["candidate_sha256"], scm["candidate_sha256"])
+        self.assertFalse(scm["device_test"])
+
     def test_evidence_remains_partial(self):
         report = load(ROOT / "validation/frpc-adsprpc-20261231-candidate.json")
         build = load(EVIDENCE / "build-report.json")
