@@ -1,6 +1,35 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <linux/unaligned.h>
 #include "syna_tcm_buf_alloc_impl.h"
+/* Drain an invalid continued message without dispatching its contents. */
+static __always_inline int syna_tcm_v1_discard_message(struct tcm_dev *tcm)
+{
+  struct tcm_hw_platform *platform = (void *)tcm->transport;
+  struct device *device;
+  u32 length = tcm->max_read_size ? tcm->max_read_size : 64;
+  u8 *data;
+  unsigned int attempt;
+
+  if (length > INT_MAX - 1 || !platform || !platform->read)
+    return -242;
+  device = syna_request_managed_device();
+  if (!device)
+    return -242;
+  data = devm_kmalloc(device, length + 1, GFP_KERNEL | __GFP_ZERO);
+  if (!data)
+    return -242;
+
+  for (attempt = 0; attempt < 100; attempt++) {
+    if (platform->read(platform, data, length) < 0 || !data[1])
+      break;
+    usleep_range(1000, 2000);
+  }
+  device = syna_request_managed_device();
+  if (device)
+    devm_kfree(device, data);
+  return -242;
+}
+
 int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
 {
   __int64 a1 = (__int64)tcm_dev;
@@ -275,78 +304,9 @@ initial_read_complete:
   v23 = *(_DWORD *)(a1 + 512);
   if ( !v23 )
     goto LABEL_157;
-  if ( *(_BYTE *)(v20 + 1) == 3 )
-  {
-    if ( *(_DWORD *)(a1 + 60) )
-      v24 = *(_DWORD *)(a1 + 60);
-    else
-      v24 = 64;
-    v25 = syna_request_managed_device();
-    if ( v25 )
-    {
-      if ( v24 <= 0x7FFFFFFE )
-      {
-        v27 = devm_kmalloc(v25, v24 + 1, 3520);
-        if ( v27 )
-        {
-          v29 = v27;
-          v30 = unk_37DFA;
-          v31 = 100;
-          while ( 1 )
-          {
-            v32 = *(_QWORD *)(a1 + 72);
-            if ( !v32 )
-              goto LABEL_279;
-            v33 = ((struct tcm_hw_platform *)v32)->read;
-            if ( !v33 )
-              break;
-            if ( v33((struct tcm_hw_platform *)v32, (u8 *)v29, v24) < 0 )
-              goto LABEL_280;
-            if ( *(_BYTE *)(v29 + 1) )
-            {
-              usleep_range_state(1000, 2000, 2);
-              if ( --v31 )
-                continue;
-            }
-            v34 = syna_request_managed_device();
-            if ( v34 )
-              goto LABEL_51;
-            goto LABEL_281;
-          }
-          v30 = unk_3617E;
-LABEL_279:
-          printk(v30, "syna_tcm_read", v28);
-LABEL_280:
-          printk(unk_31A6B, "syna_tcm_v1_discard_message", v24);
-          v34 = syna_request_managed_device();
-          if ( v34 )
-          {
-LABEL_51:
-            devm_kfree(v34, v29);
-            v35 = -242;
-            goto LABEL_349;
-          }
-LABEL_281:
-          v174 = unk_3BE43;
-          v175 = "syna_pal_mem_free";
-          goto LABEL_282;
-        }
-LABEL_268:
-        v174 = unk_37F60;
-        v175 = "syna_tcm_v1_discard_message";
-LABEL_282:
-        printk(v174, v175, v28);
-        v35 = -242;
-        goto LABEL_349;
-      }
-      v173 = unk_38286;
-    }
-    else
-    {
-      v173 = unk_3BE43;
-    }
-    printk(v173, "syna_pal_mem_alloc", v26);
-    goto LABEL_268;
+  if (tcm_dev->message_buf.data[1] == 3) {
+    v35 = syna_tcm_v1_discard_message(tcm_dev);
+    goto LABEL_349;
   }
   v36 = v23 - (v7 - 4);
   if ( v23 < v7 - 4 )

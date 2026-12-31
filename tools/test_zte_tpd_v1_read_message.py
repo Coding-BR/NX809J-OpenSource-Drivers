@@ -53,7 +53,7 @@ class Message(Touch):
         if self.index == 0:
             frame = bytes((0xa5, self.code, len(self.payload) & 255, len(self.payload) >> 8))
         else:
-            frame = bytes((0xa5, 3))
+            frame = bytes((0xa5, 0 if self.index == self.discard_clear_at else 3))
         frame += self.payload
         self.index += 1
         self.uc.mem_write(buffer, (frame + bytes((0x5a,)) * length)[:length])
@@ -106,16 +106,20 @@ class Message(Touch):
                 self.calls.append(('free', y))
             elif name == 'complete':
                 self.calls.append(('complete',))
+            elif name == 'usleep_range_state':
+                self.sleep_count += 1
             elif name not in ('_printk', 'mutex_lock', 'mutex_unlock', 'devm_kfree',
-                              'usleep_range_state', 'completion_done'):
+                              'completion_done'):
                 raise ValueError(name)
         uc.reg_write(arm.UC_ARM64_REG_X0, result & 0xffffffffffffffff)
 
     def run(self, code, payload, fail_at, callback, predict, crc, allocate=False,
-            managed=True, alloc_fail=False, chunk_enabled=0, unit=0, limit=0):
+            managed=True, alloc_fail=False, chunk_enabled=0, unit=0, limit=0,
+            discard_clear_at=None, max_read=0):
         uc = self.uc
         self.code, self.payload, self.fail_at = code, payload, fail_at
         self.managed, self.alloc_fail = managed, alloc_fail
+        self.discard_clear_at, self.sleep_count = discard_clear_at, 0
         self.index, self.allocated, self.calls = 0, 0, []
         uc.mem_write(DEVICE, bytes(0x2000))
         uc.mem_write(TASK + 0x4000, bytes(0x20000))
@@ -125,6 +129,7 @@ class Message(Touch):
         for offset in (0x248, 0x108, 0x150, 0x1c8):
             size = (0 if allocate else 0x2000) if offset == 0x248 else 0x1000
             uc.mem_write(DEVICE + offset, struct.pack('<I', size))
+        uc.mem_write(DEVICE + 0x3c, struct.pack('<I', max_read))
         uc.mem_write(PLATFORM + 0x15, bytes([chunk_enabled]))
         uc.mem_write(PLATFORM + 0x18, struct.pack('<II', unit, limit))
         uc.mem_write(PLATFORM + 0x20, struct.pack('<Q', READ))
@@ -142,7 +147,7 @@ class Message(Touch):
         uc.emu_start(self.fn['syna_tcm_v1_read_message'][0], STOP, count=200000)
         if uc.reg_read(arm.UC_ARM64_REG_PC) != STOP:
             raise ValueError('Read message did not return')
-        return (uc.reg_read(arm.UC_ARM64_REG_X0) & 0xffffffff, self.calls,
+        return (uc.reg_read(arm.UC_ARM64_REG_X0) & 0xffffffff, self.calls, self.sleep_count,
                 *(bytes(uc.mem_read(address, length)).hex()
                   for address, length in ((OUTPUT, 1), (DEVICE + 0x1f4, 20), (BUFFER, 40),
                                           (REPORT, 32), (RESPONSE, 32), (ALLOCATION, 40))))
@@ -164,6 +169,8 @@ def main():
     cases += [(code, bytes(range(12)), -1, False, True, crc, False, True, False, 1, unit, limit)
               for code in (0, 0x10, 0x20) for crc in (False, True)
               for unit, limit in ((4, 8), (4, 16), (8, 16), (4, 4))]
+    cases += [(3, b'abc', fail, False, False, False, False, True, False, 0, 0, 0, clear, size)
+              for fail in (-1, 1, 2) for clear in (1, 3, None) for size in (0, 32)]
     failures, count = [], 0
     for case in cases:
         count += 1
