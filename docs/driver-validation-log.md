@@ -912,3 +912,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · histórico de demanda / demand history.** [Aumento NBIA aplicado à previsão](sched-walt-nbia-reconstruction.md). Passaram 2.000 cenários emulados, com 552 divergências na candidata anterior. Dois builds idênticos. Aumento NBIA e atualização de fila simulados. Sem instalação. / No installation.
 
 **WALT · contabilização / runtime accounting.** [Comparação emulada](sched-walt-nbia-reconstruction.md) passou em 4.608 cenários com janelas, CPUs e contadores de ciclos simulados. Histórico e estatísticas foram substituídos no teste. Sem instalação. / No installation.
+
+**WALT · rotação / rotation.** [17.280 etapas emuladas](sched-walt-nbia-reconstruction.md) passaram após corrigir a contagem de CPUs possíveis. A candidata anterior divergiu em 10.832 etapas. Atualização de frequência simulada. Sem instalação. / 17,280 emulated steps passed. Frequency updates were stubbed. No installation.

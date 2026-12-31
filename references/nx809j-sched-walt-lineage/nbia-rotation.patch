@@ -1,0 +1,13 @@
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -4846,6 +4846,10 @@
+ 	if (!hmp_capable())
+ 		return;
+ 
++	/* Match the vendor checkpoint's count of possible CPUs. */
++	plenty_giant_tasks = (unsigned int)nr_giant >=
++			    cpumask_weight(cpu_possible_mask);
++
+ 	if (!sysctl_sched_walt_rotate_big_tasks || sched_boost_type != NO_BOOST)
+ 		walt_rotation_enabled = 0;
+ 	else

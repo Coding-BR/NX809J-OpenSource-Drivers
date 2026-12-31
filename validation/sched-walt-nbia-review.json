@@ -39,6 +39,7 @@
   "nbia_ilb_patch_sha256": "07447e11eaa7e1945dec84cd082ea106755a863a57cab9ed5da423522496b68d",
   "nbia_init_patch_sha256": "8e9b99f3bdc5f310bd9691d7d5e132fbf1a97648498f3c64a34da3801fae0d3b",
   "nbia_predicted_demand_patch_sha256": "db7703d17d320cc8500c15a61ac0781a27c3e623a9e66034e77949ee5bff473c",
+  "nbia_rotation_patch_sha256": "24d71cc1e009d4457ace69a571b5219734cbc663b0899e08e5326e483aa7c26f",
   "nbia_setcpu_patch_sha256": "d6e63c89daed2736cf52c428eefb3cee243abd94d7a68a90875f6ab713acf61b",
   "nbia_source_sha256": {
     "nbia_affinity.c": "344303673847cb3bb25f0a289e34c30d216ecb611e2e17db497ebc70883ecf67",
@@ -75,7 +76,7 @@
   },
   "nbia_trace_patch_sha256": "00bf8678b7eb1483e960cf1953d8e20220b603c27d545ec5703d0edeb5a7da49",
   "nbia_update_history_patch_sha256": "7d28669769975e08fcaa95eb424669d5df75ac8cb0387402394aa9fc62ccd6e3",
-  "normalized_and_branch_matches": 736,
+  "normalized_and_branch_matches": 737,
   "normalized_differences": [
     "__bpf_trace_safg_update_sau_counter",
     "__bpf_trace_sched_nbia_task_sched_switch",
@@ -158,13 +159,12 @@
     "walt_init",
     "walt_irq_work",
     "walt_map_util_freq",
-    "walt_rotation_checkpoint",
     "walt_rq_dump",
     "walt_update_task_ravg"
   ],
-  "normalized_internal_call_matches": 736,
-  "object_sha256": "424b3dd9ac87cdb484c80cb97b7a77811760fd2826a64f74176a2754c27eafab",
-  "raw_and_branch_matches": 728,
+  "normalized_internal_call_matches": 737,
+  "object_sha256": "b5afb11c56563e3f2765f185db61d31d49115f501a94cf6dc17c5f3d9e907e51",
+  "raw_and_branch_matches": 729,
   "raw_differences": [
     "__bpf_trace_safg_update_sau_counter",
     "__bpf_trace_sched_nbia_task_sched_switch",
@@ -255,11 +255,10 @@
     "walt_init",
     "walt_irq_work",
     "walt_map_util_freq",
-    "walt_rotation_checkpoint",
     "walt_rq_dump",
     "walt_update_task_ravg"
   ],
-  "raw_matches": 728,
+  "raw_matches": 729,
   "safg_map_patch_sha256": "b89968f330f7f0d5c037cc562fb1bed5c932bcc8d4f1e49370d44d9c5749035f",
   "sched_walt_oscillate": {
     "raw_match": true,
