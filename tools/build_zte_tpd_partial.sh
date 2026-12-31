@@ -66,6 +66,10 @@ for entry in 'legacy:0:syna_tcm_buf_copy' 'legacy-zero:1:syna_tcm_buf_copy_0' 'l
     --candidate-index 0 --candidate-symbol "$symbol" --ignore-return \
     > "$OUT/zte-tpd-buffer-copy-$suffix.json"
 done
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_alloc.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-buffer-alloc.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_alloc.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" --fixed > "$OUT/zte-tpd-buffer-alloc-fixed.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

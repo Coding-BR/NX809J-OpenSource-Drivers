@@ -61,7 +61,7 @@ LABEL_27:
     src = *(_DWORD *)((char *)&v26 + 2);
     if ( v11 )
     {
-      v13 = syna_tcm_buf_alloc(v11, 4);
+      v13 = syna_tcm_buf_alloc(item->result_data, 4);
       v12 = a2;
       v14 = v13;
       v7 = v9;
@@ -75,7 +75,7 @@ LABEL_27:
     }
     if ( *(_QWORD *)(v12 + 224) )
     {
-      v15 = syna_tcm_buf_alloc(*(_QWORD *)(v12 + 224), 16);
+      v15 = syna_tcm_buf_alloc(item->result_aux, 16);
       v12 = a2;
       v16 = v15;
       v7 = v9;

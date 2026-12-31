@@ -21,6 +21,8 @@ SUITES['buffer-copy-second'] = 28416
 SUITES['buffer-copy-legacy'] = 28416
 SUITES['buffer-copy-legacy-zero'] = 28416
 SUITES['buffer-copy-legacy-one'] = 28416
+SUITES['buffer-alloc'] = 1776
+SUITES['buffer-alloc-fixed'] = 1944
 
 
 def functions(path):

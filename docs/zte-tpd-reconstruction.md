@@ -1,14 +1,20 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
-## Atualização atual do buffer / Current buffer update
+## Alocação de buffers / Buffer allocation
+
+As versões de tamanho variável e de 16 bytes agora usam uma rotina tipada. Os testes ARM64 passaram em [1.776](../validation/zte-tpd-buffer-alloc.json) e [1.944](../validation/zte-tpd-buffer-alloc-fixed.json) casos, incluindo falhas, reutilização e limpeza de memória. O [relatório completo](../validation/zte-tpd-trial.json) reúne 195.167 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 404 diagnósticos em 66 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+
+The variable-size and fixed 16-byte versions now share typed allocation logic. ARM64 tests passed 1,776 and 1,944 cases, including failures, reuse and clearing. The full report contains 195,167 offline checks. The strict build reports 404 diagnostics in 66 files. Both builds matched. The driver remains partial and was not installed.
+
+## Atualização anterior do buffer / Previous buffer update
 
 As cinco cópias de syna_tcm_buf_copy agora usam a estrutura tipada. Cada uma passou em 28.416 comparações ARM64, incluindo ordem das travas, alocação, operações de memória e mensagens de erro. As três cópias antigas são usadas por testes de produção e seus chamadores ignoram o retorno. Nelas, a comparação cobre os efeitos observáveis, sem comparar o retorno. [Cópia 1](../validation/zte-tpd-buffer-copy.json) · [Cópia 2](../validation/zte-tpd-buffer-copy-second.json) · [Cópias antigas](../validation/zte-tpd-buffer-copy-legacy.json) · [0](../validation/zte-tpd-buffer-copy-legacy-zero.json) · [1](../validation/zte-tpd-buffer-copy-legacy-one.json).
 
-O [relatório completo](../validation/zte-tpd-trial.json) reúne 191.447 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 421 diagnósticos em 68 arquivos, antes 445 em 71. As [duas compilações](../validation/zte-tpd-reproducibility.json) produziram bytes idênticos. O driver continua parcial e não foi instalado.
+O ensaio anterior reunia 191.447 verificações offline. A compilação rigorosa registrava 421 diagnósticos em 68 arquivos, antes 445 em 71. As [duas compilações](../validation/zte-tpd-reproducibility.json) produziram bytes idênticos. O driver continua parcial e não foi instalado.
 
 The five copies of syna_tcm_buf_copy now use the typed structure. Each passed 28,416 ARM64 comparisons covering lock order, allocation, memory operations and error messages. The three legacy copies serve production tests whose callers ignore the return value. Their comparisons cover side effects without comparing the return value.
 
-The full report contains 191,447 offline checks. The strict build reports 421 diagnostics in 68 files, down from 445 in 71. Both builds produced identical bytes. The driver remains partial and was not installed.
+The previous trial contained 191,447 offline checks. Its strict build reported 421 diagnostics in 68 files, down from 445 in 71. Both builds produced identical bytes. The driver remains partial and was not installed.
 
 A [referência Synaptics do Google](../references/nx809j-zte-tpd/reviewed/buffer-copy-source.json) foi consultada para alocação e cópia. A variante difere do NX809J e nenhum código foi copiado. / The Google Synaptics reference was reviewed for allocation and copying. It is a different variant and no code was copied.
 

@@ -42,7 +42,7 @@ int syna_tcm_testing_config_id(struct tcm_dev *tcm,
       if ( *(_QWORD *)(a2 + 216) )
       {
         v12 = app_info;
-        v13 = syna_tcm_buf_alloc_0(*(_QWORD *)(a2 + 216));
+        v13 = syna_tcm_buf_alloc_0(item->result_data);
         v11 = a2;
         v14 = v13;
         app_info = v12;

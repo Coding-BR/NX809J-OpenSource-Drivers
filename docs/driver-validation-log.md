@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Alocação variável e fixa passaram em 3.720 comparações ARM64. Duas compilações idênticas. Restam 404 diagnósticos em 66 arquivos. Sem instalação. / Variable and fixed allocation passed 3,720 ARM64 comparisons. Two builds matched. 404 diagnostics remain in 66 files. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Cinco cópias tipadas passaram em 142.080 comparações ARM64. Duas compilações idênticas. Restam 421 diagnósticos em 68 arquivos. Sem instalação. / Five typed copies passed 142,080 ARM64 comparisons. Two builds matched. 421 diagnostics remain in 68 files. No installation.
 
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Limpeza RichTap adaptada, 12 cenários ARM64 simulados aprovados e duas seções de código idênticas. Caminho de ioctl, integração e CRCs pendentes. Sem instalação. / RichTap cleanup passed 12 simulated cases and two builds had identical code sections. Ioctl path, integration and CRCs remain pending. No installation.
