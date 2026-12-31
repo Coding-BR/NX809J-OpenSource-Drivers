@@ -26,6 +26,9 @@ RING = 0x60000000
 OUTPUT = RING + 0x8000
 OPS = ("addItem", "dump", "dumpToBuf", "clear", "getCnt", "getSize",
        "setSize", "isEmpty", "isFull", "debug", "getMostFrequent")
+ENQUEUE_CALL_ARGS = {"migrate_busy_time_addition": 3, "task_fits_max": 2,
+                     "walt_cfs_enqueue_task": 2, "fixup_cumulative_runnable_avg": 3,
+                     "inc_rq_walt_stats": 2, "sched_update_nr_prod": 2, "update_rq_clock": 1}
 FUNCTIONS = ("isEmpty", "isFull", "getCnt", "getSize", "setSize", "debug",
              "clear", "addItem", "getMostFrequent", "dump", "print", "printAttr",
              "dumpToBuf")
@@ -75,6 +78,9 @@ class Image:
                 if index == "SHN_UNDEF" and symbol.name == "cpu_scale":
                     normal = table.get_symbol_by_name("sau_normal_util")[0]
                     return bases[normal["st_shndx"]] + normal["st_value"] + 0x1000
+                if index == "SHN_UNDEF" and symbol.name == "arch_freq_scale":
+                    runqueue = table.get_symbol_by_name("walt_rq")[0]
+                    return bases[runqueue["st_shndx"]] + runqueue["st_value"] + 0x1000
                 if index == "SHN_UNDEF" and symbol.name == "__per_cpu_offset":
                     return RING + 0xf0000
                 if index == "SHN_UNDEF" and symbol.name in ("init_task", "vendor_data_pad"):
@@ -180,6 +186,9 @@ class Image:
         self.fit_mode = False
         self.fit_uclamp = (0, 0)
         self.fit_calls = []
+        self.enqueue_mode = False
+        self.enqueue_fits = 0
+        self.enqueue_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -203,7 +212,20 @@ class Image:
 
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
+    def enqueue_stub(self, uc, name):
+        arguments = tuple(uc.reg_read(register) for register in ARGS[:ENQUEUE_CALL_ARGS[name]])
+        self.enqueue_calls.append((name, arguments))
+        uc.reg_write(ARGS[0], self.enqueue_fits if name == "task_fits_max" else 0)
+        uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
     def stub(self, uc, pc, external):
+        if self.enqueue_mode:
+            name = external.get(pc)
+            if pc == self.symbols.get("sched_update_nr_prod"):
+                name = "sched_update_nr_prod"
+            if name in ENQUEUE_CALL_ARGS:
+                self.enqueue_stub(uc, name)
+                return
         if self.misfit_mode and pc == self.symbols.get("sched_update_nr_prod"):
             self.misfit_calls.append(("sched_update_nr_prod", uc.reg_read(ARGS[0]) & 0xffffffff,
                                       uc.reg_read(ARGS[1]) & 0xffffffff))
@@ -1156,6 +1178,80 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def enqueue_cases(images, check):
+    hooks = []
+    for image in images:
+        for name in ENQUEUE_CALL_ARGS:
+            if name == "sched_update_nr_prod":
+                continue
+            for address in image.function_addresses.get(name, []):
+                def intercept(uc, pc, size, _, image=image, name=name):
+                    if image.enqueue_mode:
+                        image.enqueue_stub(uc, name)
+                hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+    try:
+        for disabled, delayed, flags, previous, migration, prio, fits, cpu, clusters, big_pid in itertools.product(
+                (0, 1), (0, 1), (0, 1, 512, 513), (0, 1), (0, 1), (50, 120), (0, 1), (0, 1), (0, 2), (0, 42, 77)):
+            results = []
+            for image in images:
+                uc = image.uc
+                task, rq, mask = RING + 0x80000, RING + 0x90000, RING + 0xa0000
+                wts = task + 0x1440
+                uc.mem_write(task, bytes(0x1800))
+                uc.mem_write(rq, bytes(0x1000))
+                uc.mem_write(task + 0x28, struct.pack("<I", cpu))
+                uc.mem_write(task + 0x94, struct.pack("<i", prio))
+                uc.mem_write(task + 0x708, struct.pack("<i", 42))
+                uc.mem_write(task + 0x111, bytes([delayed]))
+                uc.mem_write(task + 0x560, struct.pack("<Q", mask))
+                uc.mem_write(mask, struct.pack("<Q", 1 << cpu))
+                uc.mem_write(wts + 0x114, struct.pack("<I", previous))
+                uc.mem_write(wts + 0x168, bytes([migration]))
+                uc.mem_write(rq + 0xe30, struct.pack("<I", cpu))
+                uc.mem_write(rq + 0xd40, struct.pack("<I", 4))
+                uc.mem_write(rq + 0xd48, struct.pack("<Q", 777))
+                uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+                for name in ("debugfs_walt_features", "in_sched_bug", "sysctl_panic_on_walt_bug"):
+                    uc.mem_write(image.symbols[name], bytes(4))
+                offset = RING + 0x40000 + cpu * 0x2000 - image.symbols["walt_rq"]
+                uc.mem_write(RING + 0xf0000 + cpu * 8, struct.pack("<Q", offset))
+                wrq = image.symbols["walt_rq"] + offset
+                uc.mem_write(image.symbols["num_sched_clusters"], struct.pack("<I", clusters))
+                uc.mem_write(image.symbols["max_possible_cluster_id"], struct.pack("<I", 1))
+                outer, masks = RING + 0xb0000, RING + 0xb1000
+                uc.mem_write(image.symbols["cpu_array"], struct.pack("<Q", outer))
+                uc.mem_write(outer, struct.pack("<Q", masks))
+                uc.mem_write(masks, struct.pack("<Q", 1))
+                cluster = RING + 0xa1000 + cpu * 0x400
+                uc.mem_write(cluster + 0x20, struct.pack("<I", cpu))
+                uc.mem_write(wrq, bytes(0x298))
+                uc.mem_write(wrq + 8, struct.pack("<Q", cluster))
+                uc.mem_write(image.symbols["big_task_pid"] + offset, struct.pack("<i", big_pid))
+                uc.mem_write(wrq + 0x268, struct.pack("<Q", 555))
+                uc.mem_write(wrq + 0x1000, struct.pack("<Q", 1024))
+                uc.mem_write(image.symbols["wakeup_ctr"] + offset, bytes(4))
+                uc.mem_write(image.symbols["waltgov_cb_data"] + offset, bytes(8))
+                image.enqueue_mode, image.enqueue_fits, image.enqueue_calls = True, fits, []
+                image.call("android_rvh_enqueue_task", 0, rq, task, flags)
+                if not disabled and (not delayed or flags & 512) and clusters == 2 and cpu == 1 and not fits:
+                    expected = 42 if big_pid in (0, 42) else -1
+                    actual = struct.unpack("<i", uc.mem_read(image.symbols["big_task_pid"] + offset, 4))[0]
+                    if actual != expected:
+                        raise ValueError("Big task PID path was not exercised")
+                results.append((bytes(uc.mem_read(wts, 512)), bytes(uc.mem_read(wrq, 0x298)),
+                                bytes(uc.mem_read(image.symbols["wakeup_ctr"] + offset, 4)),
+                                bytes(uc.mem_read(image.symbols["big_task_pid"] + offset, 4)),
+                                image.enqueue_calls[:]))
+                image.enqueue_mode = False
+            check("android_rvh_enqueue_task", results,
+                  [disabled, delayed, flags, previous, migration, prio, fits, cpu, clusters, big_pid])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+        for image in images:
+            image.enqueue_mode = False
+
+
 def task_fits_max_cases(images, check):
     hooks = []
     originals = []
@@ -1763,6 +1859,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["android_rvh_enqueue_task"] = 0
     counts["task_fits_max"] = 0
     counts["android_rvh_update_misfit_status"] = 0
     counts["walt_find_new_ilb"] = 0
@@ -1910,6 +2007,7 @@ def run(stock, candidate):
     ilb_selection_cases(images, check, rng)
     misfit_status_cases(images, check)
     task_fits_max_cases(images, check)
+    enqueue_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

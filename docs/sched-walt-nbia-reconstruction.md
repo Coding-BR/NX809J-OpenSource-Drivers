@@ -139,3 +139,9 @@ As duas versões locais de `task_fits_max` foram executadas em 2.880 combinaçõ
 The misfit update passed 128 emulated combinations of prior state, task presence, utilization and CPU. The test compares runqueue and task changes, the update flag and scheduler calls. The capacity decision was stubbed in that test.
 
 Both local `task_fits_max` implementations ran across 2,880 combinations of affinity, cluster, utilization, utilization clamps, partial halt and migration decisions. Results and observed calls matched stock. Pipeline, migration and utilization-clamp decisions were stubbed. The test controls topology and margins. This does not validate the complete module or behavior on the device. No installation.
+
+## Entrada de tarefas na fila / Task enqueue
+
+O hook `android_rvh_enqueue_task` passou em 3.072 combinações emuladas. Foram comparados o estado da tarefa, os 664 bytes da fila WALT, o contador de despertar, o PID de tarefa grande e a sequência de chamadas. Os casos incluem WALT desabilitado, entrada atrasada, despertar, migração, entrada duplicada e dois clusters. A atualização do relógio da fila, a contabilização e a decisão de capacidade foram simuladas. O teste também verifica a atualização esperada do PID no cluster de maior capacidade. Sem instalação.
+
+The `android_rvh_enqueue_task` hook passed 3,072 emulated combinations. The test compared task state, 664 bytes of the WALT runqueue, the wakeup counter, big-task PID and call sequence. Cases include disabled WALT, delayed enqueue, wakeup, migration, double enqueue and two clusters. Runqueue clock updates, accounting and capacity decisions were stubbed. The test also checks the expected PID update on the highest-capacity cluster. No installation.
