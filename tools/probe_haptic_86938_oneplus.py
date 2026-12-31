@@ -231,6 +231,19 @@ def apply_nx809j_richtap_file_ops(module):
     source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
 
 
+def apply_nx809j_richtap_mmap(module):
+    """Stage the mmap callback and zero the backing allocation."""
+    source = module / "haptic_hv.c"
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_mmap.h"
+    text = source.read_text()
+    allocation = "__get_free_pages(GFP_KERNEL, RICHTAP_MMAP_PAGE_ORDER)"
+    if text.count(allocation) != 1 or header.name in text:
+        raise ValueError("Unexpected RichTap allocation or existing mmap callback")
+    shutil.copyfile(header, module / header.name)
+    text = text.replace(allocation, "__get_free_pages(GFP_KERNEL | __GFP_ZERO, RICHTAP_MMAP_PAGE_ORDER)")
+    source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -246,7 +259,10 @@ def main():
     variant.add_argument("--nx809j-chip-ops", action="store_true", help="Port selected pinned AW8693X operations")
     parser.add_argument("--nx809j-richtap-clean", action="store_true", help="Port the observed stock buffer reset")
     parser.add_argument("--nx809j-richtap-file-ops", action="store_true", help="Stage RichTap file callbacks without registration")
+    parser.add_argument("--nx809j-richtap-mmap", action="store_true", help="Stage the mmap callback and zero backing pages")
     a = parser.parse_args()
+    if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
+        parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
     if sha(a.stock.read_bytes()) != STOCK_SHA:
         raise SystemExit("Unexpected stock module")
     out = a.output.resolve()
@@ -260,6 +276,8 @@ def main():
         apply_nx809j_richtap_clean(module)
     if a.nx809j_richtap_file_ops:
         apply_nx809j_richtap_file_ops(module)
+    if a.nx809j_richtap_mmap:
+        apply_nx809j_richtap_mmap(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -299,6 +317,8 @@ def main():
         report["richtap_clean"] = "stock_buffer_reset_port"
     if a.nx809j_richtap_file_ops:
         report["richtap_file_ops"] = "callbacks_only_unregistered"
+    if a.nx809j_richtap_mmap:
+        report["richtap_mmap"] = "callback_only_zeroed_allocation"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

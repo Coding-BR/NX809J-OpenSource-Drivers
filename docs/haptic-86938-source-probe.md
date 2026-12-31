@@ -208,3 +208,44 @@ mocked module reference services. The object has 21 matching raw bodies with
 matching external targets. The callbacks are compiled for comparison and
 remain unregistered. The mmap and ioctl paths, integration and module CRCs
 remain pending. No device installation took place.
+
+## Mapeamento RichTap · R7 offline
+
+A [candidata mmap](../drivers/haptic_86938_review/nx809j_richtap_mmap.h)
+confere a proteção da página, o tamanho de quatro páginas e solicita o
+mapeamento dos buffers alocados pelo driver. A alocação candidata agora
+zera as páginas desde o início. Os ponteiros inválidos recebem erro explícito
+na candidata. O callback continua sem registro no dispositivo.
+
+Os [72 cenários](../validation/haptic-86938-nx809j-richtap-mmap/mmap-emulation.json)
+compararam retornos e argumentos de serviços simulados. A emulação aplicou
+a alternativa de CPU `ALWAYS_SYSTEM` que substitui a instrução de desvio
+por NOP. As demais alternativas presentes nesse trecho foram verificadas
+como equivalentes a NOP ou desvio para a próxima instrução. A comparação
+usa ponteiros válidos e não cria mapeamentos reais.
+
+O [relatório R7](../validation/haptic-86938-nx809j-richtap-mmap/report.json)
+registra 77 nomes compartilhados e 21 corpos brutos coincidentes.
+[Duas compilações](../validation/haptic-86938-nx809j-richtap-mmap/reproducibility.json)
+produziram a mesma seção de código. Registro, ioctl, integração Oplus,
+CRCs e funcionamento físico permanecem pendentes. Nenhuma instalação ocorreu.
+
+Para reproduzir, acrescente `--nx809j-richtap-mmap` às opções R6 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_mmap.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --candidate-buf-offset 0x588 --candidate-dev-offset 0x2c0 \
+  --output /path/mmap-emulation.json
+```
+
+## RichTap mapping · R7 offline
+
+The mmap callback checks page protection and the four-page size before
+requesting a mapping of the driver allocation. The candidate now zeroes the
+backing pages on allocation. Invalid pointers return an explicit error.
+Seventy-two simulated cases matched stock results and service arguments.
+The stock CPU alternative was modeled as described above. Two builds had
+identical code sections. Registration, ioctl, vendor integration, CRCs and
+physical behavior remain unverified. No installation took place.

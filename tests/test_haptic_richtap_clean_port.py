@@ -56,5 +56,26 @@ class RichtapFilePortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_file_ops(module)
 
 
+class RichtapMmapPortTests(unittest.TestCase):
+    def test_stages_mmap_and_zeroes_backing_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            source = module / "haptic_hv.c"
+            source.write_text("__get_free_pages(GFP_KERNEL, RICHTAP_MMAP_PAGE_ORDER)")
+            PROBE.apply_nx809j_richtap_mmap(module)
+            result = source.read_text()
+            self.assertIn("GFP_KERNEL | __GFP_ZERO", result)
+            self.assertIn('#include "nx809j_richtap_mmap.h"', result)
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_mmap(module)
+
+    def test_rejects_unknown_allocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text("unknown allocation")
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_mmap(module)
+
+
 if __name__ == "__main__":
     unittest.main()
