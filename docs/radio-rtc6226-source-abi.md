@@ -8,7 +8,7 @@ Os dois arquivos C e o cabeçalho foram copiados sem alterações da árvore pú
 
 [Relatório](../validation/radio-i2c-rtc6226-qca-strict-upgrade-candidate.json) · [Fontes e provedores](../references/nx809j-radio-i2c-rtc6226-qca-source-abi/evidence.json) · [Comparações](../validation/strict-provider-upgrades/radio-i2c-rtc6226-qca/)
 
-Nenhum módulo foi assinado, instalado ou testado no aparelho nesta rodada. A operação do sintonizador e a recepção de rádio permanecem sem validação física.
+A candidata foi posteriormente assinada e preparada para ensaio local. Ainda não foi instalada. Consulte o [ensaio](radio-rtc6226-trial.md). A operação do sintonizador e a recepção permanecem sem validação física.
 
 ## English
 
@@ -16,4 +16,4 @@ The RTC6226 FM radio module passed strict offline comparison. All 53 function bo
 
 The two C files and header are unchanged from the pinned public SM8850 tree. The [source record](../references/nx809j-radio-i2c-rtc6226-qca-strict-sources/sources.json) lists URLs, licenses and hashes. The local Kbuild uses the component order observed in the stock ELF. The initial reverse order preserved function bodies but changed section layout.
 
-No module was signed, installed or tested on the phone in this round. Physical tuner operation and reception remain unverified.
+The candidate was subsequently signed and prepared locally. It has not been installed. See the [trial](radio-rtc6226-trial.md). Physical tuner operation and reception remain unverified.

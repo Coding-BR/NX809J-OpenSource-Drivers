@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [RTC6226](radio-rtc6226-trial.md) assinado e preparado localmente. Duas compilações idênticas, 53 funções e 78 CRCs coincidentes. Sem instalação. / Signed and prepared locally, no installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu os callbacks de energia. 138/138 cenários simulados passaram no NVMe. Sem instalação. / Power callbacks passed 138 mocked scenarios. No installation.
 
 **31/12/2026 ·** [KGSL HFI v2](kgsl-nubia-source-review.md). Perfil Canoe recompilado com SYNX e tipos HFI v2, 1.275 símbolos brutos coincidentes. Sem instalação. / Composite build reproduced, no installation.

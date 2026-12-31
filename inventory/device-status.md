@@ -284,7 +284,7 @@ Coleta UTC / Snapshot UTC `2026-12-30T03:52:40+00:00` · Kernel `6.12.23-android
 | [qti_qmi_sensor_v2](../docs/qti-qmi-sensor-v2-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-qmi-sensor-v2-device-trial.md) |
 | [qti_thermal_vendor_hooks](../docs/qti-thermal-vendor-hooks-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti-thermal-vendor-hooks-device-trial.md) |
 | [qti_userspace_cdev](../docs/qti-userspace-cdev-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/qti_userspace_cdev-device-trial.md) |
-| `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | — |
+| `radio-i2c-rtc6226-qca` | 🔵 Original · ativo / live | [Candidata preparada / Trial prepared](../docs/radio-rtc6226-trial.md) |
 | [rdbg](../docs/rdbg-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/rdbg-device-trial.md) |
 | [reboot-mode](../drivers/reboot_mode/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/reboot-mode-device-trial.md) |
 | [redriver](../docs/redriver-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/redriver-device-trial.md) |

@@ -1,0 +1,42 @@
+{
+  "status": "PREPARED_OFFLINE_AWAITING_AUTHORIZATION",
+  "module": "radio-i2c-rtc6226-qca.ko",
+  "baseline": {
+    "vendor_dlkm_a": "5ce84a252e1c674734a66062a9ce4fcb8c5f685f4486a538aa46ba475d35cb63",
+    "vbmeta_a": "a0c13887c1f1a678244215e48f8148a4267daa9adacca57597a4394029470900"
+  },
+  "trial": {
+    "vendor_dlkm_a": "299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930",
+    "vbmeta_a": "323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336"
+  },
+  "partition_bytes": {
+    "vendor_dlkm_a": 27422720,
+    "vbmeta_a": 65536
+  },
+  "verification": {
+    "only_target_file_changed": true,
+    "erofs_metadata_preserved": true,
+    "vbmeta_signature_verified": true,
+    "same_avb_key_and_rollback": true,
+    "unchanged_other_descriptors": 23,
+    "vendor_hashtree_verified": true
+  },
+  "device_readonly": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot_completed": true,
+    "selinux": "Enforcing",
+    "module_state": "live",
+    "stock_sha256": "be40bb58b0bf394649865487eeecd2d1e8f03eed3c5eadac5220d9031d8648f5",
+    "registered_i2c_driver": true,
+    "bound_i2c_devices": 0
+  },
+  "writes_performed": false,
+  "physical_test": false,
+  "limits": [
+    "TWRP access must be reconfirmed before any write.",
+    "No bound I2C device was observed for rtc6226. FM reception is unverified.",
+    "The trial uses a local test certificate and a locally signed AVB image."
+  ]
+}
