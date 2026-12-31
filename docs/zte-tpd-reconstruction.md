@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura de configuração de boot / Boot configuration read
+
+A [leitura tipada](../validation/zte-tpd-flash-read-boot.json) passou em 1.922 comparações simuladas de versões, alocação e falhas. A [análise Ghidra](../validation/zte-tpd-flash-read-boot-ghidra.json) cobriu 556 bytes. A candidata protege entradas ausentes. Nenhuma leitura ou escrita de flash física ocorreu neste teste.
+
+A bateria soma **498.976 verificações em 92 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 210 diagnósticos rigorosos em 25 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed read](../validation/zte-tpd-flash-read-boot.json) passed 1,922 simulated version, allocation and failure comparisons. [Ghidra analysis](../validation/zte-tpd-flash-read-boot-ghidra.json) covered 556 bytes. The candidate guards missing inputs. No physical flash read or write occurred in this test.
+
+The suite contains **498,976 checks across 92 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 210 strict diagnostics remain in 25 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Escrita flash emulada / Emulated flash write
 
 A [rotina tipada](../validation/zte-tpd-flash-write.json) passou em 3.243 comparações de pacotes, divisão em partes, atrasos e falhas de alocação ou transporte. A [análise Ghidra](../validation/zte-tpd-flash-write-ghidra.json) cobriu 964 bytes. A candidata rejeita tamanhos e ponteiros inválidos. Nenhuma escrita física ocorreu.
