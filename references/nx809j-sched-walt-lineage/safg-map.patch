@@ -8,12 +8,35 @@
  #include "trace.h"
  #include "sysctl_walt_stats.h"
  
-@@ -202,6 +203,8 @@
+@@ -202,14 +203,18 @@
  	unsigned long util_boost_factor = 0;
  	int i = 0;
  
 +	safg_adjust_util(cpu, &util);
 +
  	if (!wg_policy) {
- 		wg_cpu = &per_cpu(waltgov_cpu, cpu);
- 		if (!wg_cpu)
+-		wg_cpu = &per_cpu(waltgov_cpu, cpu);
+-		if (!wg_cpu)
++		if (cpu < 0 || cpu >= 32 || cpu >= nr_cpu_ids)
+ 			return 0;
++		wg_cpu = &per_cpu(waltgov_cpu, cpu);
+ 		wg_policy = wg_cpu->wg_policy;
+ 		if (!wg_policy)
+ 			return 0;
+ 	}
++	if (!wg_policy->policy)
++		return 0;
+ 
+ 	util = min(MAX_UTIL, util);
+ 	fmax = wg_policy->policy->cpuinfo.max_freq;
+@@ -228,7 +233,9 @@
+ 		}
+ 	}
+ 
+-	return (util_boost_factor * util/cap);
++	if (!cap)
++		return 0;
++	return util_boost_factor * util / cap;
+ }
+ 
+ static inline unsigned int get_adaptive_level_1(struct waltgov_policy *wg_policy)

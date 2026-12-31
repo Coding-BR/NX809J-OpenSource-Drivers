@@ -91,3 +91,9 @@ Five Nubia and SAFG trace definitions are reconstructed. ELF comparison confirme
 A atualização por CPU foi reconstruída e ligada ao hook de tick na inicialização candidata. Em 2.500 comparações ARM64, os estados coincidiram com registradores AMU simulados, incluindo os limites de 8 ms. Uma proteção adicional ignora CPUs sem a indicação de suporte AMU. A disponibilidade efetiva dos contadores, a concorrência e a entrega dos eventos precisam de validação no kernel. Nenhum módulo foi instalado.
 
 Per-CPU updates are reconstructed and connected to the tick hook during candidate initialization. In 2,500 ARM64 comparisons, state matched with simulated AMU registers, including the 8 ms boundary. An additional guard skips CPUs without the AMU support indication. Actual counter availability, concurrency and event delivery still require kernel validation. No module was installed.
+
+## Conversão de frequência / Frequency mapping
+
+A conversão de utilização em frequência foi comparada em 2.500 cenários ARM64 emulados, com zonas, políticas, limites de frequência e ajuste SAFG. A candidata também rejeita índices inválidos na busca por CPU, política nula e divisor zero. Esses casos de proteção têm três verificações exclusivas. Dois builds limpos produziram o mesmo objeto. A validação de frequência real e concorrência no kernel permanece pendente. Nenhum módulo foi instalado.
+
+Frequency mapping passed 2,500 emulated ARM64 comparisons with zones, policies, frequency limits and SAFG adjustment. The candidate also rejects invalid CPU indices when looking up a policy, a null policy and a zero divisor. Three candidate-only checks cover these guards. Two clean builds produced the same object. Actual frequency behavior and kernel concurrency remain unverified. No module was installed.

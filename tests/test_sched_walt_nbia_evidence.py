@@ -100,6 +100,8 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
         self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
+        self.assertEqual(emulation["cases_by_function"]["walt_map_util_freq"], 2500)
+        self.assertEqual(emulation["cases_by_function"]["walt_frequency_candidate_safety"], 3)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

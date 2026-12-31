@@ -35,9 +35,9 @@
     "Linked relocatable object only. No verified loadable module or complete import CRC audit.",
     "Source comparison by unique function name collapses duplicate symbol names.",
     "Raw code hashes and branch counts do not prove data, relocation or runtime equivalence.",
-    "Nubia-specific scheduler functions and tracepoints remain missing.",
+    "All stock unique function names are present in this NBIA object. Behavioral and trace delivery differences remain.",
     "Optional WALT stats and OPLUS features are disabled. Two functions were transplanted from LineageOS.",
-    "NBIA initialization is a safety-oriented candidate. Other hooks, tracepoints and full module lifecycle remain unverified."
+    "NBIA initialization is a safety-oriented candidate. Full hook lifecycle and kernel event delivery remain unverified."
   ],
   "lineage_manifest_sha256": "93412f4a07837123764870e37d941c16231184c7f28acf56994a608c7b1a7f13",
   "matching_stock_export_crcs": 24,
@@ -174,7 +174,7 @@
     "walt_update_task_ravg"
   ],
   "normalized_internal_call_matches": 728,
-  "object_sha256": "41af856db68f4de310cdedd276d9276b578b94759ea3600e0408ea70b4dd8170",
+  "object_sha256": "6900506f1bfcd725eab1b3d7d29abf45c02778bc170fae1b28375e7a5e5cc19e",
   "raw_and_branch_matches": 711,
   "raw_differences": [
     "__bpf_trace_safg_update_sau_counter",
@@ -288,7 +288,7 @@
     "walt_update_task_ravg"
   ],
   "raw_matches": 711,
-  "safg_map_patch_sha256": "df890150729c392f9a83688d296dacf79cb6019899d395446963f67bb30cccaa",
+  "safg_map_patch_sha256": "b89968f330f7f0d5c037cc562fb1bed5c932bcc8d4f1e49370d44d9c5749035f",
   "sched_walt_oscillate": {
     "raw_match": true,
     "source_crc": "0xfa585d9f",

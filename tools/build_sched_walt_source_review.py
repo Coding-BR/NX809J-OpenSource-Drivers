@@ -206,13 +206,14 @@ def main():
             name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
             for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h", "nbia_trace.c", "nbia_trace.h")
         }
+        report["limitations"][3] = "All stock unique function names are present in this NBIA object. Behavioral and trace delivery differences remain."
         report["nbia_trace_patch_sha256"] = sha(LINEAGE / "nbia-trace.patch")
         report["safg_map_patch_sha256"] = sha(LINEAGE / "safg-map.patch")
         report["nbia_init_patch_sha256"] = sha(LINEAGE / "nbia-init.patch")
         report["nbia_update_history_patch_sha256"] = sha(LINEAGE / "nbia-update-history.patch")
         report["nbia_fork_patch_sha256"] = sha(LINEAGE / "nbia-fork.patch")
         report["limitations"].append(
-            "NBIA initialization is a safety-oriented candidate. Other hooks, tracepoints and full module lifecycle remain unverified.")
+            "NBIA initialization is a safety-oriented candidate. Full hook lifecycle and kernel event delivery remain unverified.")
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "raw_matches",
           "normalized_internal_call_matches", "matching_stock_export_crcs")}, sort_keys=True))

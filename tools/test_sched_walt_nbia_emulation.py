@@ -1082,6 +1082,54 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def walt_frequency_cases(images, check, rng):
+    for _ in range(2500):
+        cpu = rng.randrange(8)
+        util = rng.choice((0, 1, 127, 256, 512, 1023, 1024, 1025, (1 << 64) - 1))
+        cap = rng.choice((0, 1, 256, 512, 1024, 2048))
+        enabled, policy = rng.randrange(2), rng.choice((1, 3, 4, 5, 6))
+        normal, stall = rng.randrange(2048), rng.randrange(2048)
+        maximum = rng.choice((0, 300000, 1000000, 3200000, 0xffffffff))
+        zones = [(rng.choice((-2, -1, 0, 128, 256, 512, 768, 1024, 2048)),
+                  rng.choice((-1, 0, 100, 500, 1000, 0x7fffffff))) for _ in range(10)]
+        mode = rng.randrange(3)
+        results = []
+        for image in images:
+            uc = image.uc
+            for name, value in (("safg_enable", enabled), ("safg_policy", policy),
+                                ("safg_reduce_pct", 90), ("safg_reduce_maxutil_pct", 100)):
+                uc.mem_write(image.symbols[name], struct.pack("<I", value))
+            base = image.symbols["sau_normal_util"]
+            for index in range(8):
+                off = RING + 0x40000 + index * 0x2000 - base
+                uc.mem_write(RING + 0xf0000 + index * 8, struct.pack("<Q", off))
+            off = struct.unpack("<Q", uc.mem_read(RING + 0xf0000 + cpu * 8, 8))[0]
+            uc.mem_write(base + off, struct.pack("<Q", normal))
+            uc.mem_write(image.symbols["sau_stall_util"] + off, struct.pack("<Q", stall))
+            if "nr_cpu_ids" in image.stubs:
+                uc.mem_write(image.stubs["nr_cpu_ids"], struct.pack("<I", 32))
+            gov, freq = RING + 0xc000, RING + 0xd000
+            uc.mem_write(gov, bytes(160))
+            uc.mem_write(gov, struct.pack("<Q", freq))
+            uc.mem_write(freq + 40, struct.pack("<I", maximum))
+            for index, (threshold, factor) in enumerate(zones):
+                uc.mem_write(gov + 72 + index * 8, struct.pack("<ii", threshold, factor))
+            uc.mem_write(image.symbols["waltgov_cpu"] + off + 8,
+                         struct.pack("<Q", 0 if mode == 2 else gov))
+            result = image.call("walt_map_util_freq", util, gov if mode == 0 else 0, cap, cpu)
+            results.append(result)
+        check("walt_map_util_freq", results, [cpu, util, cap, enabled, policy, normal, stall, maximum, mode, zones])
+    image = images[1]
+    image.uc.mem_write(image.symbols["safg_enable"], bytes(4))
+    for cpu in (32, 0xffffffff):
+        result = image.call("walt_map_util_freq", 100, 0, 100, cpu)
+        check("walt_frequency_candidate_safety", [0, result], [cpu])
+    gov = RING + 0xc000
+    image.uc.mem_write(gov, bytes(8))
+    result = image.call("walt_map_util_freq", 100, gov, 100, 0)
+    check("walt_frequency_candidate_safety", [0, result], ["null_policy"])
+
+
 def safg_tick_cases(images, check, rng):
     for image in images:
         image.enable_counter_simulation()
@@ -1345,6 +1393,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["walt_map_util_freq"] = 0
+    counts["walt_frequency_candidate_safety"] = 0
     counts["safg_sau_update_tick_handler"] = 0
     counts["safg_tick_candidate_safety"] = 0
     counts["safg_adjust_util"] = 0
@@ -1474,6 +1524,7 @@ def run(stock, candidate):
     nbia_init_cases(images, check)
     safg_adjust_cases(images, check, rng)
     safg_tick_cases(images, check, rng)
+    walt_frequency_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
