@@ -1,0 +1,44 @@
+--- a/kernel/sched/walt/core_ctl.c
++++ b/kernel/sched/walt/core_ctl.c
+@@ -1153,8 +1153,7 @@
+ 						cluster_paused_cpus(cluster)));
+ }
+ 
+-#define GIANT_TASK_OFFLINE_DELAY_NS 300000000
+-static bool eval_need(struct cluster_data *cluster, u64 window_start)
++static bool eval_need(struct cluster_data *cluster)
+ {
+ 	unsigned long flags;
+ 	unsigned int need_cpus = 0, last_need;
+@@ -1168,10 +1167,7 @@
+ 
+ 	spin_lock_irqsave(&state_lock, flags);
+ 
+-	if (cluster->boost || !cluster->enable ||
+-		(walt_rotation_stop_hyst_start_ts &&
+-		 (window_start - walt_rotation_stop_hyst_start_ts <
+-		  GIANT_TASK_OFFLINE_DELAY_NS)))
++	if (cluster->boost || !cluster->enable)
+ 		need_cpus = cluster->max_cpus;
+ 	else
+ 		need_cpus = apply_task_need(cluster);
+@@ -1216,9 +1212,7 @@
+ 
+ static void sysfs_param_changed(struct cluster_data *cluster)
+ {
+-	u64 now = walt_sched_clock();
+-
+-	if (eval_need(cluster, now))
++	if (eval_need(cluster))
+ 		wake_up_core_ctl_thread();
+ }
+ 
+@@ -1517,7 +1511,7 @@
+ 	update_running_avg(window_start, wakeup_ctr_sum);
+ 
+ 	for_each_cluster(cluster, index)
+-		wakeup |= eval_need(cluster, window_start);
++		wakeup |= eval_need(cluster);
+ 
+ 	if (wakeup)
+ 		do_core_ctl();
