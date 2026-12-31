@@ -308,6 +308,17 @@ def apply_nx809j_richtap_rtp_work(module):
     source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
 
 
+def apply_nx809j_richtap_simple_ioctl(module):
+    """Stage the independently reviewed RichTap command subset."""
+    source = module / "haptic_hv.c"
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_simple_ioctl.h"
+    text = source.read_text()
+    if header.name in text:
+        raise ValueError("Simple RichTap ioctl already staged")
+    shutil.copyfile(header, module / header.name)
+    source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -328,6 +339,7 @@ def main():
     parser.add_argument("--nx809j-richtap-rtp-start", action="store_true", help="Stage the RichTap RTP start sequence")
     parser.add_argument("--nx809j-richtap-fifo", action="store_true", help="Stage bounded RichTap FIFO copying")
     parser.add_argument("--nx809j-richtap-rtp-work", action="store_true", help="Stage the RichTap playback worker")
+    parser.add_argument("--nx809j-richtap-simple-ioctl", action="store_true", help="Stage selected RichTap ioctl commands")
     a = parser.parse_args()
     if a.nx809j_richtap_rtp_work and not (a.nx809j_richtap_fifo and a.nx809j_richtap_rtp_start):
         parser.error("--nx809j-richtap-rtp-work requires the FIFO and RTP start helpers")
@@ -356,6 +368,8 @@ def main():
         apply_nx809j_richtap_fifo(module)
     if a.nx809j_richtap_rtp_work:
         apply_nx809j_richtap_rtp_work(module)
+    if a.nx809j_richtap_simple_ioctl:
+        apply_nx809j_richtap_simple_ioctl(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -405,6 +419,8 @@ def main():
         report["richtap_fifo"] = "bounded_helper_initialized_not_called"
     if a.nx809j_richtap_rtp_work:
         report["richtap_rtp_work"] = "isolated_worker_not_scheduled"
+    if a.nx809j_richtap_simple_ioctl:
+        report["richtap_simple_ioctl"] = "isolated_command_subset_unregistered"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

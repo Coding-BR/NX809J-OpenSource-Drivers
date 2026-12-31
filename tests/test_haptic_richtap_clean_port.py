@@ -138,6 +138,20 @@ class RichtapFifoPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_fifo(module)
 
 
+class RichtapSimpleIoctlPortTests(unittest.TestCase):
+    def test_stages_unregistered_subset_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            source = module / "haptic_hv.c"
+            source.write_text("/* base */\n")
+            PROBE.apply_nx809j_richtap_simple_ioctl(module)
+            self.assertIn('#include "nx809j_richtap_simple_ioctl.h"', source.read_text())
+            self.assertEqual((module / "nx809j_richtap_simple_ioctl.h").read_bytes(),
+                             (ROOT / "drivers/haptic_86938_review/nx809j_richtap_simple_ioctl.h").read_bytes())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_simple_ioctl(module)
+
+
 class RichtapPlaybackPortTests(unittest.TestCase):
     def test_stages_worker_after_helpers(self):
         with tempfile.TemporaryDirectory() as tmp:

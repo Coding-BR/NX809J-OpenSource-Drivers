@@ -4,6 +4,8 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Modo de jogo e frequência passaram em 792 casos ARM64 simulados. Restam 399 diagnósticos em 63 arquivos. Duas compilações idênticas. Sem instalação. / Game mode and report rate passed 792 simulated ARM64 cases. 399 diagnostics remain in 63 files. Two builds matched. No installation.
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Quatro comandos RichTap passaram em 12 casos simulados. Integração e CRCs pendentes. Sem instalação. / Four RichTap commands passed 12 simulated cases. Integration and CRCs remain pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Configurações dinâmicas passaram em 3.892 casos ARM64 simulados. Duas compilações idênticas. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Dynamic configurations passed 3,892 simulated ARM64 cases. Two builds matched. 405 diagnostics remain in 65 files. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita estática passou em 1.442 casos ARM64. Duas compilações idênticas. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration writes passed 1,442 ARM64 cases. Two builds matched. 405 diagnostics remain in 65 files. No installation.

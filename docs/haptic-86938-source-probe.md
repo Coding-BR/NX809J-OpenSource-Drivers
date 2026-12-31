@@ -422,3 +422,49 @@ and two builds had identical code sections. The worker is compiled for
 comparison and is still unscheduled by ioctl. Full integration, concurrency,
 module CRCs and physical behavior remain unverified. No installation
 took place.
+
+## Comandos RichTap selecionados · R19 offline
+
+O [candidato parcial](../drivers/haptic_86938_review/nx809j_richtap_simple_ioctl.h)
+implementa a consulta do tipo de atuador `0x5203`, o ajuste de ganho
+`0x5205` com limite de 128, e os retornos observados para `0x5206` e
+`0x5213`. A consulta usa `copy_to_user` e retorna `-EFAULT` quando a
+cópia falha. O ajuste chama o callback de ganho. O comando `0x520a`
+também executa ações de reprodução e permanece por implementar.
+
+Os [12 casos simulados](../validation/haptic-86938-nx809j-richtap-simple-ioctl/ioctl-emulation.json)
+compararam retorno, bytes copiados e chamadas de ganho com o binário original.
+Os testes incluem falha de cópia, ponteiro nulo e valores de ganho acima do
+limite. A cópia para o usuário e os logs foram simulados. O candidato ainda
+não está registrado no ioctl e os demais comandos seguem pendentes.
+
+O [objeto R19](../validation/haptic-86938-nx809j-richtap-simple-ioctl/report.json)
+foi compilado duas vezes. As [regressões](../validation/haptic-86938-nx809j-richtap-simple-ioctl/regression-summary.json)
+e a [comparação de código](../validation/haptic-86938-nx809j-richtap-simple-ioctl/reproducibility.json)
+registram o escopo verificado. CRCs do módulo completo, concorrência e
+hardware seguem sem validação. Sem instalação.
+
+As referências são o binário original identificado pelo SHA-256 no relatório,
+a [base pública fixada](../references/nx809j-haptic-86938-oneplus-probe/sources.json),
+a [documentação Linux de acesso à memória de usuário](https://docs.kernel.org/kernel-hacking/hacking.html)
+e a [documentação de ioctl](https://docs.kernel.org/driver-api/ioctl.html).
+A busca por nomes no grep.app recebeu HTTP 429 e não forneceu código.
+
+Para reproduzir, acrescente `--nx809j-richtap-simple-ioctl` às opções R16
+e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_simple_ioctl.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --output /path/ioctl-emulation.json
+```
+
+## Selected RichTap commands · R19 offline
+
+The partial candidate handles actuator type query `0x5203`, gain setting
+`0x5205` capped at 128, and the observed returns for `0x5206` and `0x5213`.
+Twelve simulated cases matched return values, copied bytes and gain calls.
+The stream command `0x520a` also performs playback actions and remains
+unimplemented. The subset is unregistered. Full integration, module CRCs,
+concurrency and hardware remain unverified. No installation took place.
