@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura e despacho TCM v1 / TCM v1 reading and dispatch
+
+A leitura de continuações, o cabeçalho e o despacho de relatórios e respostas agora usam rotinas tipadas. As [3.190 comparações simuladas](../validation/zte-tpd-v1-read-message.json) registram 3.139 resultados idênticos. Em 12 casos, a candidata evita uma leitura de marcador além da capacidade declarada. Em 39, libera o bloqueio que o original mantém quando o marcador não cabe. A simulação também cobre estados de comando, callbacks e falhas de alocação. A emulação não valida o transporte físico nem a concorrência real.
+
+A bateria soma **508.963 verificações em 97 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 96 diagnósticos rigorosos em 15 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Continuation reads, header handling and report and response dispatch now use typed routines. The [3,190 simulated comparisons](../validation/zte-tpd-v1-read-message.json) include 3,139 identical results. In 12 cases the candidate avoids a marker read beyond the declared capacity. In 39 it releases a lock that stock retains when the marker does not fit. The simulation also covers command states, callbacks and allocation failures. Physical transport and real concurrency remain untested.
+
+The suite contains **508,963 checks across 97 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 96 strict diagnostics remain in 15 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Crescimento do buffer TCM v1 / TCM v1 buffer growth
 
 O crescimento do buffer de leitura agora preserva o cabeçalho em uma rotina tipada. As [850 comparações simuladas](../validation/zte-tpd-v1-read-message.json) incluem falhas na segunda e terceira alocações. A continuação e o despacho ainda contêm código em reconstrução.

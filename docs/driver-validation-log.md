@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura e despacho TCM v1 passaram em 3.190 cenários simulados, com 51 diferenças de segurança documentadas. Restam 96 diagnósticos em 15 arquivos. Sem instalação. / TCM v1 reading and dispatch passed 3,190 simulated scenarios, with 51 documented safety differences. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Crescimento do buffer TCM passou em 850 comparações simuladas. Restam 117 diagnósticos em 16 arquivos. Sem instalação. / TCM buffer growth passed 850 simulated comparisons. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Descarte TCM passou em 834 comparações simuladas. Restam 122 diagnósticos em 16 arquivos. Sem instalação. / TCM discard passed 834 simulated comparisons. No installation.

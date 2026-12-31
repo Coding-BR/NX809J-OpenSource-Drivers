@@ -225,7 +225,8 @@ struct tcm_dev {
 	u8 reserved_01d8[0x10];
 	u32 timing_01e8;
 	u32 timing_01ec;
-	u8 reserved_01f0[0x04];
+	u8 command_flag_01f0;
+	u8 reserved_01f1[0x03];
 	u32 command_active;
 	u32 command_status;
 	u8 command_code;
@@ -309,6 +310,7 @@ static_assert(offsetof(struct tcm_dev, response.mutex) == 0x158);
 static_assert(offsetof(struct tcm_dev, response.lock_depth) == 0x188);
 static_assert(offsetof(struct tcm_dev, timing_01e8) == 0x1e8);
 static_assert(offsetof(struct tcm_dev, timing_01ec) == 0x1ec);
+static_assert(offsetof(struct tcm_dev, command_flag_01f0) == 0x1f0);
 static_assert(offsetof(struct tcm_dev, command_active) == 0x1f4);
 static_assert(offsetof(struct tcm_dev, command_status) == 0x1f8);
 static_assert(offsetof(struct tcm_dev, status_code) == 0x1fd);
