@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "be59a803a394df7465b31613a61d6a7b7f0d844ecb4c3034b4feb2a5ba03f7ed",
+  "candidate_sha256": "9e871827dbcfbebc283e02cc5e3239204b18703452cf72540a91894f10b529eb",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "11f39244bf584972da343dae0b6543e86df14435",
+  "candidate_build_id": "a35ec5bbed7a5ed89cb9f6ee19465695d5a2c3e1",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -63,6 +63,8 @@
     "config-flow": true,
     "device-id": true,
     "build-id": true,
+    "app-info": true,
+    "info-queries": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -115,7 +117,9 @@
     "config-id": 120,
     "config-flow": 2304,
     "device-id": 280,
-    "build-id": 17280
+    "build-id": 17280,
+    "app-info": 6912,
+    "info-queries": 10368
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -125,7 +129,7 @@
     "candidate_names": 511,
     "stock_symbols": 368,
     "candidate_symbols": 513,
-    "matching_normalized_names": 111,
+    "matching_normalized_names": 110,
     "match": false
   },
   "vermagic": [
@@ -416,7 +420,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 122,
+    "identical": 121,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -510,6 +514,7 @@
       "syna_tcm_do_fw_update",
       "syna_tcm_do_fw_update_ex",
       "syna_tcm_erase_mtp_data",
+      "syna_tcm_get_app_info",
       "syna_tcm_get_dynamic_config",
       "syna_tcm_get_static_config",
       "syna_tcm_identify",

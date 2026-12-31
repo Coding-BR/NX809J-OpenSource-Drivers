@@ -1,5 +1,12 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Consultas de informações / Information queries
+
+As consultas de aplicativo, bootloader e recursos passaram em [6.912 casos](../validation/zte-tpd-app-info.json) e [10.368 casos](../validation/zte-tpd-info-queries.json). A revisão corrigiu as mensagens de desequilíbrio de trava conforme o original e usou leituras de 16 bits sem exigir alinhamento. Os testes cobrem resposta curta, capacidade insuficiente, CFI e travas. A [referência Synaptics](../references/nx809j-zte-tpd/reviewed/nx809j-tcm-source-review-20261231.json) registra revisão, licença, hashes e diferenças de API. O [relatório](../validation/zte-tpd-trial.json) reúne 292.610 verificações offline. São 110 de 359 nomes normalizados iguais e 249 diferentes. Restam 370 diagnósticos em 56 arquivos. Duas compilações coincidem. Sem instalação.
+
+Application, bootloader and feature queries passed 6,912 and 10,368 cases. The revision corrected lock-balance logs against stock and used unaligned-safe 16-bit reads. Tests cover short responses, insufficient capacity, CFI and locks. The Synaptics reference records its revision, license, hashes and API differences. The report contains 292,610 offline checks. Normalized comparison matched 110 of 359 stock names, with 249 different. 370 diagnostics remain in 56 files. Two builds matched. No installation.
+
+
 ## Identificadores de firmware e dispositivo / Firmware and device IDs
 
 A busca do identificador de dispositivo passou em [280 casos](../validation/zte-tpd-device-id.json). O fluxo de identificação passou em [17.280 casos](../validation/zte-tpd-build-id.json), com resultados independentes de comparação, alocação e transporte. O [relatório](../validation/zte-tpd-trial.json) reúne 275.330 verificações offline. São 111 de 359 nomes normalizados iguais e 248 diferentes. Restam 370 diagnósticos em 56 arquivos. Duas compilações coincidem. Sem instalação.

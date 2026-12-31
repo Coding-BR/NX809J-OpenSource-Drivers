@@ -1,0 +1,61 @@
+{
+  "repository": "https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction",
+  "revision": "bd08b97c8af09a18f010647aa8261d19aeb5de8e",
+  "files": [
+    {
+      "path": "nx809j-reference-synaptics_tcm.h",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm.h",
+      "sha256": "e08d72baf0352f3247598953153d4ab4da35edea7db4595a6959963ac72e1e28",
+      "bytes": 2362,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_core.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_core.c",
+      "sha256": "6e2226fe68c0592750e9ec9360297edcc49013aa60f857e112286d915bfd5e3b",
+      "bytes": 90997,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_device.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_device.c",
+      "sha256": "259dbe807bcb90d5c11cd12ec5c45088092d2202188f4bb390b99fe2beed363f",
+      "bytes": 15906,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_diagnostics.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_diagnostics.c",
+      "sha256": "16234e305c2d6fca83a4e03869fc3f659a3519b22c26c86a042752407392defa",
+      "bytes": 12736,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_testing.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_testing.c",
+      "sha256": "1c2f924568b7eb693a8e4d38daf7085e2cf71074cf91954c794e80fb76afed81",
+      "bytes": 44086,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_testing.h",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_testing.h",
+      "sha256": "a3a1c2d49f49fb325fa95833f479ebdf0ad6ab7e636c45f579e803304f866be7",
+      "bytes": 3020,
+      "license": "GPL-2.0-or-later"
+    },
+    {
+      "path": "nx809j-reference-synaptics_tcm_spi.c",
+      "url": "https://raw.githubusercontent.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction/bd08b97c8af09a18f010647aa8261d19aeb5de8e/vendor/qcom/opensource/touch-drivers/synaptics_tcm/synaptics_tcm_spi.c",
+      "sha256": "09bda20e921a030ddf99db761e23f23453a5a234be8990c5977ea969d3dd719e",
+      "bytes": 16641,
+      "license": "GPL-2.0-or-later"
+    }
+  ],
+  "scope": "Public Synaptics TCM reference for command flow and protocol comparison. Different API and lifecycle from the NX809J stock module. No source from these files was imported into the reconstructed driver.",
+  "findings": [
+    "Application and boot information use separate commands and bounded copies.",
+    "Identification uses a command and a bounded copy, with a separate mutex in this reference.",
+    "The reference read/write message implementation and testing API differ from the stock NX809J ABI."
+  ]
+}

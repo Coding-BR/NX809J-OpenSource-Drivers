@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 int syna_tcm_get_boot_info(struct tcm_dev *tcm,
                            struct tcm_boot_info *boot_info,
                            unsigned int timeout_ms)
