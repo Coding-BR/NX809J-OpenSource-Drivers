@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Comando de apagamento MTP / MTP erase command
+
+O [chamador tipado](../validation/zte-tpd-flash-erase.json) passou em 3.459 comparações emuladas de payload, atraso e falhas, além de três proteções de entrada. A [análise Ghidra](../validation/zte-tpd-flash-erase-ghidra.json) cobriu os 760 bytes do símbolo. A descompilação teve aviso de fluxo de controle. O código valida informações de boot, tamanho de página e transporte antes de emitir o comando. Nenhum apagamento físico foi executado.
+
+Cinco de nove chamadores flash estão tipados. Ainda faltam atualização de firmware, CS, lockdown e MTP. A bateria soma **478.041 verificações em 85 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 245 diagnósticos rigorosos em 31 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed caller](../validation/zte-tpd-flash-erase.json) passed 3,459 emulated payload, delay and failure comparisons, plus three input guards. [Ghidra analysis](../validation/zte-tpd-flash-erase-ghidra.json) covered the 760-byte symbol. Decompilation reported a control-flow warning. The code checks boot information, page size and transport before issuing the command. No physical erase was performed.
+
+Five of nine flash callers are typed. Firmware, CS, lockdown and MTP updates remain. The suite contains **478,041 checks across 85 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 245 strict diagnostics remain in 31 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Despacho de leitura flash / Flash read dispatch
 
 O [despacho tipado](../validation/zte-tpd-flash-area-caller.json) passou em 386 comparações simuladas de leitura CS, MTP, boot, configuração de aplicativo e entradas inválidas. A [análise Ghidra](../validation/zte-tpd-flash-area-caller-ghidra.json) cobriu 2.012 bytes. Os caminhos de lockdown e tabela de partições seguem sem teste.
