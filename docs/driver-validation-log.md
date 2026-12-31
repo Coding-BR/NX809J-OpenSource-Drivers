@@ -1,7 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
 
-**31/12/2026 ·** [I³C GENI](i3c-master-review.md) recompilado duas vezes. Imagens atualizadas sobre o par ZLOG passaram na comparação de todos os arquivos e na verificação AVB. Sem instalação. / Updated images verified offline, no installation.
+**31/12/2026 ·** [I³C GENI](i3c-master-review.md) recompilado duas vezes e instalado com autorização pelo TWRP. Boot, identidade e registro passaram. Sem controlador vinculado; transferências e retomada pendentes. / Boot, identity and registration passed. Transfers and resume unverified.
 
 **31/12/2026 ·** [WALT Nubia](sched-walt-nbia-reconstruction.md). Objeto parcial com 684 corpos e 24 CRCs coincidentes. Buffer, aumento de demanda e inicialização por tarefa passaram na emulação limitada. Sem instalação. / Partial object with 684 matching bodies and 24 matching CRCs. Bounded emulation passed. No installation.
 **31/12/2026 ·** [ZLOG protegido](zlog-test-protected-review.md). Duas compilações idênticas e teste ARM64 isolado com falhas, concorrência e entrega de registros. Sem instalação no aparelho. / Reproducible builds and isolated lifecycle tests passed. No device installation.

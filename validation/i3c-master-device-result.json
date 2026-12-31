@@ -1,0 +1,46 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "mode": "trial",
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "module": "83aa51131dc8ead8feadea3ebbe0091f28c16c0a43d198decc8f154bb306de45",
+    "vendor": "74b2bb69fc779330237ad9f430b98e5796f9a30185fb4ebf7f0c2a4e1b6e3c36",
+    "vbmeta": "b434d4c86c935a567235d755da46b591f0dc19c7e997fa9dbcddd225bab5e109",
+    "driver": "../../../../module/i3c_master_msm_geni",
+    "bound": "0",
+    "note": "040000001400000003000000474e55002a371d5388aa7a2cb057a1f8ba958bc58c33d75b"
+  },
+  "checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "driver_registered": true,
+    "build_id": true
+  },
+  "limits": [
+    "Registration does not prove hardware binding or I3C transfers."
+  ],
+  "collected_at_utc": "2026-12-31T11:36:29+00:00",
+  "trial": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "recovery_pair_verified_before_write": true,
+    "partition_hashes_verified_before_reboot": true,
+    "restoration_required": false,
+    "cms_signer": "Coding-BR NX809J Reconstruction",
+    "bound_controllers": 0,
+    "physical_transfer_test": false,
+    "suspend_resume_test": false,
+    "recovery_storage": "Host backup verified and copied to TWRP /tmp over USB before writing; /tmp is volatile."
+  }
+}
