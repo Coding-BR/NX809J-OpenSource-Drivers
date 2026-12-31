@@ -3,7 +3,7 @@
 
 void syna_dev_reflash_startup_work(struct work_struct *work)
 {
-	struct syna_tcm *tcm = container_of(work, struct syna_tcm, reflash_work);
+	struct syna_tcm *tcm = container_of((void *)work, struct syna_tcm, reflash_work);
 	int ret;
 
 	wait_for_completion_timeout(&tcm->reflash_ready, 250);

@@ -138,12 +138,16 @@ struct syna_tcm {
 	u32 max_x;
 	u32 max_y;
 	u8 reserved_03c0[0x08];
-	struct work_struct reflash_work;
-	u8 reserved_03e8[0x60];
+	struct syna_delayed_work_layout reflash_work;
+	u8 reserved_0438[0x10];
 	wait_queue_head_t frame_wait;
 	u8 reserved_0460[0x08];
 	u32 frame_available;
-	u8 reserved_046c[0xec];
+	u8 reserved_046c[0xb4];
+	u32 helper_pending;
+	u8 reserved_0524[0x04];
+	struct work_struct helper_work;
+	u8 reserved_0548[0x10];
 	struct completion pm_resume_completion;
 	u8 pm_resume_wait_enabled;
 	u8 reserved_0579[0x03];
@@ -171,7 +175,9 @@ struct syna_tcm {
 	struct delayed_work charger_work;
 	struct workqueue_struct *charger_queue;
 	struct notifier_block charger_notifier;
-	u8 reserved_06a8[0x28];
+	u8 reserved_06a8[0x10];
+	int (*set_up_app_fw)(struct syna_tcm *tcm);
+	u8 reserved_06c0[0x10];
 };
 
 struct ufp_tp_ops_struct {
@@ -256,6 +262,10 @@ static_assert(offsetof(struct syna_tcm, reflash_work) == 0x3c8);
 static_assert(offsetof(struct syna_tcm, reflash_initialized) == 0x583);
 static_assert(offsetof(struct syna_tcm, reflash_ready) == 0x588);
 static_assert(offsetof(struct syna_tcm, default_report_rate) == 0x5f8);
+static_assert(offsetof(struct syna_tcm, reflash_work.wq) == 0x430);
+static_assert(offsetof(struct syna_tcm, helper_pending) == 0x520);
+static_assert(offsetof(struct syna_tcm, helper_work) == 0x528);
+static_assert(offsetof(struct syna_tcm, set_up_app_fw) == 0x6b8);
 static_assert(offsetof(struct syna_tcm, frame_wait) == 0x448);
 static_assert(offsetof(struct syna_tcm, frame_available) == 0x468);
 static_assert(offsetof(struct syna_tcm, pm_resume_completion) == 0x558);

@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Recuperação após reinício / Reset recovery work
+
+O [trabalho de recuperação](../validation/zte-tpd-helper-work.json) passou em 1.152 casos simulados de modo, fila, estado e assinatura de callback. O relatório soma 416.068 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 348 diagnósticos em 47 arquivos. Duas compilações coincidem. Sem instalação.
+
+Recovery work passed 1,152 simulated mode, queue, status and callback-signature cases. The report totals 416,068 offline checks. Normalized comparison matched 112 of 359 names, with 247 different. 348 diagnostics remain in 47 files. Two builds matched. No installation.
+
 ## Gestos e inicialização / Gestures and startup
 
 Gestos de baixo consumo passaram em [2.400 casos](../validation/zte-tpd-lowpwr-gesture.json), incluindo mudanças de IRQ e erros de configuração. A [inicialização](../validation/zte-tpd-startup-work.json) passou em 540 casos simulados de firmware, registro de entrada e energia. O relatório soma 414.916 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 352 diagnósticos em 48 arquivos. Duas compilações coincidem. Sem instalação.

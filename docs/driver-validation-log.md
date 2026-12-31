@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Recuperação após reinício passou em 1.152 casos simulados. Restam 348 diagnósticos em 47 arquivos. Sem instalação. / Reset recovery passed 1,152 simulated cases. 348 diagnostics remain in 47 files. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Gestos de baixo consumo e inicialização passaram em 2.940 casos simulados. Restam 352 diagnósticos em 48 arquivos. Sem instalação. / Low-power gestures and startup passed 2,940 simulated cases. 352 diagnostics remain in 48 files. No installation.
 
 **31/12/2026 ·** [machine_dlkm](machine-dlkm-offline-review.md). Compilação de diagnóstico ARM64 repetível. 42 corpos de função iguais antes das realocações e 3.122 casos simulados. CRCs de provedores originais e equivalência integral pendente. Sem instalação. / Repeatable ARM64 diagnostic build. 42 function bodies match before relocation and 3,122 simulated cases passed. Stock CRC providers were used. Full equivalence remains pending. No installation.
