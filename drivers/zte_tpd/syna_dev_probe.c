@@ -4,7 +4,6 @@
 
 extern int syna_tcm_allocate_device(struct tcm_dev **out,
 		struct tcm_hw_platform *platform, struct syna_tcm *owner);
-extern void syna_ts_register_for_panel_events(struct syna_tcm *tcm);
 
 int syna_dev_probe(struct platform_device *pdev)
 {

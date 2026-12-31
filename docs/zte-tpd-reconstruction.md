@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Registro do painel / Panel registration
+
+O [registro tipado](../validation/zte-tpd-panel-register.json) passou em 27 comparações simuladas. Sete casos adicionais verificam a proteção contra ponteiros de erro e proprietário ausente. O original armazena ponteiros de erro não nulos. A candidata os rejeita para evitar uma possível desinscrição inválida. A [análise Ghidra](../validation/zte-tpd-panel-register-ghidra.json) cobriu 136 bytes.
+
+A bateria soma **467.787 verificações em 80 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 258 diagnósticos rigorosos em 33 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+[Typed registration](../validation/zte-tpd-panel-register.json) passed 27 simulated comparisons. Seven additional cases check guards for error pointers and a missing owner. Stock stores non-null error pointers. The candidate rejects them to avoid a possible invalid unregister. [Ghidra analysis](../validation/zte-tpd-panel-register-ghidra.json) covered 136 bytes.
+
+The full suite contains **467,787 checks across 80 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 258 strict diagnostics remain in 33 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Acesso flash / Flash access
 
 A [rotina tipada](../validation/zte-tpd-flash-access.json) passou em 2.736 comparações simuladas de identificação, mudança de modo e dados de boot. A candidata também trata quatro entradas inválidas. O original pode interromper a execução com separadores tardios, enquanto a candidata retorna erro. A [análise Ghidra](../validation/zte-tpd-flash-access-ghidra.json) cobriu 740 bytes.

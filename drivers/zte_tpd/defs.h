@@ -486,6 +486,7 @@ extern int get_tp_algo_item_id(char *name);
 extern void change_tp_state(enum lcdchange state);
 extern int set_gpio_mode(u8 mode);
 #ifndef ZTE_TPD_INPUT_ALGORITHM
+void syna_ts_register_for_panel_events(struct syna_tcm *tcm);
 extern void syna_ts_panel_notifier_callback(enum panel_event_notifier_tag tag, struct panel_event_notification *notification, void *client_data);
 #endif
 extern bool syna_work_charger_detect_work_status;

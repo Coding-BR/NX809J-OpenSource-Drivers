@@ -1,15 +1,23 @@
-__int64 __fastcall syna_ts_register_for_panel_events(__int64 a1)
-{
-  __int64 v2; // x0
-  __int64 v3; // x2
-  __int64 result; // x0
-  __int64 v5; // x20
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/err.h>
+#include "defs.h"
 
-  v2 = panel_event_notifier_register(1, 0, active_panel, syna_ts_panel_notifier_callback, a1);
-  if ( !v2 )
-    return printk(unk_3A3A7, "syna_ts_register_for_panel_events", v3);
-  v5 = v2;
-  result = printk(unk_3A96E, "syna_ts_register_for_panel_events", active_panel);
-  *(_QWORD *)(a1 + 1360) = v5;
-  return result;
+void syna_ts_register_for_panel_events(struct syna_tcm *tcm)
+{
+	void *cookie;
+
+	if (!tcm)
+		return;
+
+	cookie = panel_event_notifier_register(PANEL_EVENT_NOTIFICATION_PRIMARY,
+			PANEL_EVENT_NOTIFIER_CLIENT_PRIMARY_TOUCH, active_panel,
+			syna_ts_panel_notifier_callback, tcm);
+	if (IS_ERR_OR_NULL(cookie)) {
+		printk("\0013[error] %s: Failed to register for panel events\n", __func__);
+		return;
+	}
+
+	printk("\0016[info ] %s: registered for panel notifications panel: 0x%p\n",
+	       __func__, active_panel);
+	tcm->panel_cookie = cookie;
 }

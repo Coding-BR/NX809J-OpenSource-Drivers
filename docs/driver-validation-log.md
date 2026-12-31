@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Registro do painel passou em 27 comparações e sete casos de proteção. Restam 258 diagnósticos em 33 arquivos. Sem instalação. / Panel registration passed 27 comparisons and seven guard cases. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Acesso flash passou em 2.736 comparações e quatro casos de proteção. ABI dos chamadores pendente. Restam 260 diagnósticos em 34 arquivos. Sem instalação. / Flash access passed 2,736 comparisons and four guard cases. Caller ABI remains pending. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Espera por relatórios passou em 20.088 comparações. Restam 261 diagnósticos em 35 arquivos. Intervalos zero exigem revisão. Sem instalação. / Report waits passed 20,088 comparisons. Zero intervals need review. No installation.
