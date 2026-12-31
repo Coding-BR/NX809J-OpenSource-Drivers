@@ -55,9 +55,20 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_rotation_patch_sha256", "nbia-rotation.patch"),
                             ("nbia_giant_capacity_patch_sha256", "nbia-giant-capacity.patch"),
                             ("nbia_core_need_patch_sha256", "nbia-core-need.patch"),
+                            ("nbia_inject_sleep_patch_sha256", "nbia-inject-sleep.patch"),
                             ("safg_map_patch_sha256", "safg-map.patch"),
                             ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
+
+    def test_inject_sleep_evidence(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        evidence = load("validation/sched-walt-inject-sleep.json")
+        self.assertTrue(evidence["passed"])
+        self.assertFalse(evidence["failures"])
+        self.assertEqual(evidence["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(evidence["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(evidence["cases"], 2344)
+        self.assertEqual(evidence["guarded_differences"], 72)
 
     def test_comparison_scope_and_regressions(self):
         base = load("validation/sched-walt-source-review.json")
