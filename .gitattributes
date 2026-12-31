@@ -168,3 +168,8 @@ references/nx809j-sched-walt-lineage/nbia-core-need.patch -whitespace
 
 # Preserve Kbuild Module.symvers tab-separated fields.
 validation/machine-dlkm-20261231-helpers/source-providers.symvers -whitespace
+
+# Keep pinned EVA and FastRPC source bytes and Kbuild symbol columns intact.
+variants/nx809j-msm-eva-port/** -text -whitespace
+variants/nx809j-fastrpc-provider/** -text -whitespace
+validation/msm-eva-20261231-helpers/source-providers.symvers -whitespace

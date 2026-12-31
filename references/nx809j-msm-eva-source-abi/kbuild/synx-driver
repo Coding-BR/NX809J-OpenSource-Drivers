@@ -1,0 +1,4 @@
+obj-m += synx-driver.o
+synx-driver-y := msm/synx/synx.o msm/synx/synx_global.o msm/synx/synx_util.o msm/synx/synx_debugfs.o msm/synx/synx_debugfs_util.o msm/synx/synx_compat.o msm/synx/synx_test_ioctl.o
+ccflags-y += -I$(src)/include -I$(src)/include/uapi -I$(src)/include/uapi/synx/media -I$(src)/msm/synx
+ccflags-y += -I$(NX809J_ROOT)/drivers/msm-hw-fence/include -DCONFIG_QTI_HW_FENCE=1 -DCONFIG_QCOM_RPROC_COMMON_MODULE=1 -DCONFIG_EXTENSIBLE_GLCOREDATA=1

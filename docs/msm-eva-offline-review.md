@@ -1,0 +1,58 @@
+# msm-eva · revisão offline / offline review
+
+## Português
+
+O [código candidato](../variants/nx809j-msm-eva-port/) foi compilado duas vezes para ARM64 com saída idêntica. Os 252 CRCs de importação coincidem com o original. Foram gerados 224 CRCs de objetos do kernel e 28 das exportações de oito provedores compilados de fonte.
+
+Os 491 corpos de função coincidem em bytes antes das relocações. As relocações de texto, inicialização, saída e dados coincidem após verificar seis faixas de constantes anônimas byte a byte e normalizar a ordem dos símbolos. Os [relatórios](../validation/msm-eva-20261231-helpers/) preservam os resultados e as limitações.
+
+**A reconstrução continua parcial.** Sete das oito exportações têm o CRC original. `msm_cvp_open` apresenta `0x0d24073e` na candidata e `0x8e552234` no original. As tentativas com retorno `void *`, parâmetro enum, parâmetro unsigned e cabeçalho mais recente também não coincidiram. A causa da diferença de tipo permanece aberta. O runtime completo ainda diverge nas comparações de código ordenado, dados anônimos, BSS e tabelas de alternativas e saltos. A correspondência dos corpos e das relocações selecionadas não comprova equivalência funcional integral.
+
+Os oito provedores usam a tabela original de diagnóstico para suas próprias importações transitivas. Quatro deles registraram símbolos não resolvidos na compilação de diagnóstico. Ainda é preciso reconstruir e validar essa cadeia, resolver o CRC da exportação e revisar as tabelas restantes. Não houve assinatura, instalação ou teste físico. A candidata não deve ser carregada.
+
+A base pública SM8850 e as adaptações estão fixadas nos [manifestos](../variants/nx809j-msm-eva-port/sources.json) e no [plano dos provedores](../references/nx809j-msm-eva-source-abi/provider-plan.json). A compilação desativa avisos de formato do código de log da base e usa configurações explícitas de módulos. O FastRPC remove um include não utilizado e ajusta o caminho de trace para Kbuild externo. O provedor mem_buf_dev também ajusta esse caminho.
+
+## English
+
+The [candidate](../variants/nx809j-msm-eva-port/) was built twice for ARM64 with identical output. All 252 import CRCs match stock. Kernel objects generated 224 CRCs and eight source-built providers supplied 28.
+
+All 491 function bodies match before relocation. Text, init, exit and data relocations match after six anonymous constant ranges were verified byte for byte and symbol ordering was normalized. The [reports](../validation/msm-eva-20261231-helpers/) retain the results and limitations.
+
+**Reconstruction remains partial.** Seven of eight export CRCs match. `msm_cvp_open` is `0x0d24073e` in the candidate and `0x8e552234` in stock. Probes with a `void *` return, enum or unsigned parameter and a newer header also differed. The type difference remains unresolved. The complete runtime still differs in ordered code, anonymous data, BSS, alternative and jump tables. Matching bodies and selected relocations do not establish full functional equivalence.
+
+The eight providers use stock diagnostic CRCs for their own transitive imports. Four provider builds reported unresolved diagnostic symbols. The provider chain, export CRC and remaining tables need further review. No signing, installation or hardware test occurred. Do not load this candidate.
+
+## Reprodução / Reproduction
+
+Use a prepared isolated kernel build directory with the pinned configuration, ARM64 Clang in PATH, Python, pyelftools and modprobe. Use new output directories without spaces or parentheses. The kernel CRC builder writes objects to the supplied build directory. Preserve the original build and source trees.
+
+~~~sh
+python3 tools/build_kernel_import_crcs.py \
+  --kernel "$KERNEL_SOURCE" --build "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/msm-eva.ko" \
+  --plan references/nx809j-msm-eva-source-abi/kernel-crc-plan.json \
+  --output "$NEW_DIR/kernel-crcs.json"
+
+python3 tools/build_msm_eva_providers.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock-dir "$STOCK_DIR" --stock "$STOCK_DIR/msm-eva.ko" \
+  --stock-symvers "$STOCK_SYMVERS" --kernel-crcs "$NEW_DIR/kernel-crcs.symvers" \
+  --output "$NEW_DIR/providers"
+
+python3 tools/build_msm_eva_source_review.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/msm-eva.ko" --stock-symvers "$STOCK_SYMVERS" \
+  --source-symvers "$NEW_DIR/providers/source-providers.symvers" \
+  --output "$NEW_DIR/candidate"
+
+python3 tools/compare_msm_eva_relocations.py \
+  --stock "$STOCK_DIR/msm-eva.ko" --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
+~~~
+
+## Fontes / Sources
+
+- [OnePlus SM8850 EVA, revisão fixada](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/eva-kernel)
+- [Revisão inicial usada em quatro arquivos](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/7122d08fa2f3dc5e6f3da61fde10b596d7b61aea/vendor/qcom/opensource/eva-kernel)
+- [FastRPC, revisão fixada](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel)
+- [Documentação Linux sobre módulos externos](https://docs.kernel.org/6.12/kbuild/modules.html)
+- [Resultados de exportação e tentativas](../validation/msm-eva-20261231-helpers/exports.json)

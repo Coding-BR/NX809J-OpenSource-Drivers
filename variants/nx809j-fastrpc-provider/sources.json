@@ -1,0 +1,52 @@
+{
+  "repo": "OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850",
+  "commit": "4c03af1d6d462b9573a7a9f85b983c6bae49497a",
+  "files": [
+    {
+      "path": "dsp/fastrpc.c",
+      "sha256": "2e934713a026546f63acdb18080e49d980b08a4377a29d393f6b01f85ccfe38a",
+      "git_blob": "f8f15c10882b79c3b94dc5cff821eef15ab43cce",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc.c"
+    },
+    {
+      "path": "dsp/fastrpc_rpmsg.c",
+      "sha256": "fb279466697adc05a58fbd48e72e4d55d1839b8e78b6566e7d5dd390373229c6",
+      "git_blob": "d7c77e09dd9d05fe2275aadc3c9978358c690dea",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_rpmsg.c"
+    },
+    {
+      "path": "dsp/fastrpc_shared.h",
+      "sha256": "94f704477944ce740032d43566e6e62462d773e02dcb465118af3b60c2781583",
+      "git_blob": "ebf4d4feecb9d9e2e6a07ce02740e6cc8e27b704",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_shared.h"
+    },
+    {
+      "path": "dsp/fastrpc_sysfs.c",
+      "sha256": "ef5bb97395f6588e5b66154d0524de63f175976bd75b381e96334a42fec18088",
+      "git_blob": "3358051e737a2b681fcf97727f5e7815d4350cba",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_sysfs.c"
+    },
+    {
+      "path": "dsp/fastrpc_trace.h",
+      "sha256": "4a956fb472adb738fdeae966632d8658f925a57f79eb8977933ab8ee295376b4",
+      "git_blob": "2e4825de2363c9d77610c2000bc526e3cbc1d24e",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/dsp/fastrpc_trace.h"
+    },
+    {
+      "path": "include/linux/fastrpc.h",
+      "sha256": "c1685a2fd519954fad9b5e07d541b92e4b54dc18999b1c5777909de8f3ff02b1",
+      "git_blob": "88c1250ddbdc3baab81363b16d36d3e6912077c9",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/include/linux/fastrpc.h"
+    },
+    {
+      "path": "include/uapi/misc/fastrpc.h",
+      "sha256": "f8173b64321e083c820fc89c5eb4d5c061baaa0aeca9d4e9ba54554683872130",
+      "git_blob": "8cdf756825c26e33db325c2fd9960985d0f443c4",
+      "url": "https://raw.githubusercontent.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel/include/uapi/misc/fastrpc.h"
+    }
+  ],
+  "adaptations": {
+    "dsp/fastrpc.c": "Remove unused downstream-only msm_dma_iommu_mapping.h include for this kernel.",
+    "dsp/fastrpc_trace.h": "Set TRACE_INCLUDE_PATH to . for external Kbuild."
+  }
+}

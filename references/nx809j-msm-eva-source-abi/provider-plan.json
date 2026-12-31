@@ -1,0 +1,564 @@
+{
+  "adaptations": {
+    "fastrpc": "Remove unused msm_dma_iommu_mapping.h include and set TRACE_INCLUDE_PATH to . for external Kbuild.",
+    "mem_buf_dev": "Set TRACE_INCLUDE_PATH to . in trace-mem-buf.h for external Kbuild."
+  },
+  "external_files": [
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_debug.h",
+      "sha256": "284fd03f5f4c6cbef53570671b9ef1bee72eae63e8a8ca3b753df31da4aa2c1d"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_fence.h",
+      "sha256": "03e02b7c68b07c1b6bdbdcafa8c4f13616da09ffa6fe9f7a0eaa9374adc8ef43"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_interop.h",
+      "sha256": "f6f2d09c5a56a960198459e9150f54f4d6cfd9e6968e1583697ff4eaf52e0da9"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_ipc.h",
+      "sha256": "153ba3bc1b80dd5b55e9b0e02bf01ca9f552d943b287d7cfe9df196752ffea7f"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_priv.h",
+      "sha256": "1ec3d19e58c2a55f5d000da67d48588cd32e239a62e794dec48c7a4358852acb"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/hw_fence_drv_utils.h",
+      "sha256": "afbc2e15086a31bc26e1cc07a36dca9de929d0b662a45a21db6b58cca27b1f60"
+    },
+    {
+      "path": "drivers/msm-hw-fence/include/msm_hw_fence.h",
+      "sha256": "2f6968c604a2b8ea56a8d1c2c89735dc824639627b953976b394d6ccf8d3b930"
+    }
+  ],
+  "note": "Provider builds use stock diagnostic symvers for their own transitive imports. Only source-built exports are used for the final target.",
+  "providers": {
+    "fastrpc": {
+      "files": [
+        {
+          "path": "variants/nx809j-fastrpc-provider/dsp/fastrpc.c",
+          "sha256": "2e934713a026546f63acdb18080e49d980b08a4377a29d393f6b01f85ccfe38a",
+          "target": "dsp/fastrpc.c"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/dsp/fastrpc_rpmsg.c",
+          "sha256": "fb279466697adc05a58fbd48e72e4d55d1839b8e78b6566e7d5dd390373229c6",
+          "target": "dsp/fastrpc_rpmsg.c"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/dsp/fastrpc_shared.h",
+          "sha256": "94f704477944ce740032d43566e6e62462d773e02dcb465118af3b60c2781583",
+          "target": "dsp/fastrpc_shared.h"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/dsp/fastrpc_sysfs.c",
+          "sha256": "ef5bb97395f6588e5b66154d0524de63f175976bd75b381e96334a42fec18088",
+          "target": "dsp/fastrpc_sysfs.c"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/dsp/fastrpc_trace.h",
+          "sha256": "4a956fb472adb738fdeae966632d8658f925a57f79eb8977933ab8ee295376b4",
+          "target": "dsp/fastrpc_trace.h"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/include/linux/fastrpc.h",
+          "sha256": "c1685a2fd519954fad9b5e07d541b92e4b54dc18999b1c5777909de8f3ff02b1",
+          "target": "include/linux/fastrpc.h"
+        },
+        {
+          "path": "variants/nx809j-fastrpc-provider/include/uapi/misc/fastrpc.h",
+          "sha256": "f8173b64321e083c820fc89c5eb4d5c061baaa0aeca9d4e9ba54554683872130",
+          "target": "include/uapi/misc/fastrpc.h"
+        }
+      ],
+      "kbuild_sha256": "f17978e1c51b69598925d296d50fc554233c40e43d15b0324d90b549e27389c0",
+      "owner": "frpc-adsprpc",
+      "stock_module": "frpc-adsprpc.ko",
+      "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935"
+    },
+    "gh_msgq": {
+      "files": [
+        {
+          "path": "candidates/boot/gh_msgq/arch/arm64/include/asm/gunyah/hcall.h",
+          "sha256": "9deb6066351926dff56a7125246fa6f7177abee79fecde2c09464313e4fdb4b0",
+          "target": "arch/arm64/include/asm/gunyah/hcall.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/drivers/virt/gunyah/gh_msgq.c",
+          "sha256": "90338a0dce2f6d276286f9bbd196684694213bea2e0e745d947c1956d736843c",
+          "target": "drivers/virt/gunyah/gh_msgq.c"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/drivers/virt/gunyah/hcall_msgq.h",
+          "sha256": "6fdf1eb168222983b255e62248d7a1a21c1ac529c6d7433ccb1579ebbe97fa8f",
+          "target": "drivers/virt/gunyah/hcall_msgq.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/include/linux/firmware/qcom/qcom_scm.h",
+          "sha256": "2d12008e58d3702020b6c2cc9b297eeb83cf7752bc3d670b1f1cd3d12d8a1d00",
+          "target": "include/linux/firmware/qcom/qcom_scm.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/include/linux/gunyah/gh_common.h",
+          "sha256": "9c2f5dffa3d4394ba3f42d47431be03bdf47ec0bfe0be7bd080d7183ca77dbae",
+          "target": "include/linux/gunyah/gh_common.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/include/linux/gunyah/gh_errno.h",
+          "sha256": "f9a68d76aa4c56a17fda7b5a14212e953a4c9cb53314c08a09e085d919d454fd",
+          "target": "include/linux/gunyah/gh_errno.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/include/linux/gunyah/gh_msgq.h",
+          "sha256": "98003bf04b605df92675f67a8d095702b961801fc4a253d52b1b05d225d34842",
+          "target": "include/linux/gunyah/gh_msgq.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/include/linux/gunyah/hcall_common.h",
+          "sha256": "5cdb6be093f410cfd75a232ed8081cf29affca3e9e16065bf4bf09a0d11f35a0",
+          "target": "include/linux/gunyah/hcall_common.h"
+        },
+        {
+          "path": "candidates/boot/gh_msgq/Makefile",
+          "sha256": "cda809d9b71f9b3d9ed461d520f31b7c78202870b3d322a97f8f8cfc64b66454",
+          "target": "Makefile"
+        }
+      ],
+      "kbuild_sha256": "cc3d4a9813a39a105cb75869078d7256b74e4725b9d69a9e2ea9a99bac13cfc4",
+      "owner": "gh_msgq",
+      "stock_module": "gh_msgq.ko",
+      "stock_sha256": "798fb5b005dbaa4ce2efbade39d459601274a0e5b674796e7a8bc90e0bc93722"
+    },
+    "gh_rm_drv": {
+      "files": [
+        {
+          "path": "candidates/boot/gh_rm_drv/drivers/virt/gunyah/gh_rm_core.c",
+          "sha256": "aacb4a08ccb55d9a5c93484db3c619c37973f0a562bbc3109b99552f359d5151",
+          "target": "drivers/virt/gunyah/gh_rm_core.c"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/drivers/virt/gunyah/gh_rm_drv_private.h",
+          "sha256": "0bcf6b45a7cf9f237ae87d39caee278d9e879a022dc7f94930324ff776c4569c",
+          "target": "drivers/virt/gunyah/gh_rm_drv_private.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/drivers/virt/gunyah/gh_rm_iface.c",
+          "sha256": "03df8e6f2e53d49dee6ee0805d1fd433400c3c25741f191a047ae70eab63671b",
+          "target": "drivers/virt/gunyah/gh_rm_iface.c"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/firmware/qcom/qcom_scm.h",
+          "sha256": "201214a9d0430b00747478e4e0f94f40772562e1eccadc7055bfa50a20cbe01b",
+          "target": "include/linux/firmware/qcom/qcom_scm.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_common.h",
+          "sha256": "9c2f5dffa3d4394ba3f42d47431be03bdf47ec0bfe0be7bd080d7183ca77dbae",
+          "target": "include/linux/gunyah/gh_common.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_dbl.h",
+          "sha256": "004911a03ce3c1d913eab6a8b6f72bc80866cf51cdd5d4ffc63cd524254aef2e",
+          "target": "include/linux/gunyah/gh_dbl.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_devices.h",
+          "sha256": "474ebad097a1d4eff0739146bc1fd40dbcc9ab259d861b6a9de403d58299cfdc",
+          "target": "include/linux/gunyah/gh_devices.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_msgq.h",
+          "sha256": "98003bf04b605df92675f67a8d095702b961801fc4a253d52b1b05d225d34842",
+          "target": "include/linux/gunyah/gh_msgq.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_rm_drv.h",
+          "sha256": "8d05783370d67992f1ab9c0d6e982853a6238238199b38daf35861ea887f63e6",
+          "target": "include/linux/gunyah/gh_rm_drv.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/linux/gunyah/gh_vm.h",
+          "sha256": "94c1b7d0edb80d932efee9f421562bf8bcbee3a1cf9bf886448e9e9ecbbaa08f",
+          "target": "include/linux/gunyah/gh_vm.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/soc/qcom/secure_buffer.h",
+          "sha256": "7ba9f7b4d209c3fb65d02b563d7cdc39c4f2c3ac7ead0f383d7f8e1f39781e11",
+          "target": "include/soc/qcom/secure_buffer.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/include/trace/events/gunyah.h",
+          "sha256": "e0d44e218bda1090b3609ef43d4cdf68962dbb99704d66a223f84a98ffbd8fe0",
+          "target": "include/trace/events/gunyah.h"
+        },
+        {
+          "path": "candidates/boot/gh_rm_drv/Makefile",
+          "sha256": "dff074d1ba76dbbeb83e39e553a82e53f2049a04139b903769ebf8b225ffda03",
+          "target": "Makefile"
+        }
+      ],
+      "kbuild_sha256": "dff074d1ba76dbbeb83e39e553a82e53f2049a04139b903769ebf8b225ffda03",
+      "owner": "gh_rm_drv",
+      "stock_module": "gh_rm_drv.ko",
+      "stock_sha256": "41bfd45b7f1f33dad56d6f81b82bd212c86738b1ece1933a150cabb4bee5c343"
+    },
+    "llcc-qcom": {
+      "files": [
+        {
+          "path": "drivers/llcc-qcom/drivers/soc/qcom/llcc-qcom.c",
+          "sha256": "a3332fe68daa2f52d10c542b1f5f7629a4cd9c8c5926ba48fd1d6762263a99ff",
+          "target": "drivers/soc/qcom/llcc-qcom.c"
+        },
+        {
+          "path": "drivers/llcc-qcom/include/linux/soc/qcom/llcc-qcom.h",
+          "sha256": "b18b40e8baafe2b1eb729fc161be6febf068afb0ad767c6691f97ea46bab5f80",
+          "target": "include/linux/soc/qcom/llcc-qcom.h"
+        },
+        {
+          "path": "drivers/llcc-qcom/include/soc/qcom/socinfo.h",
+          "sha256": "5798e49514841c8e692e82e5fee8617e614f09efc28049d389353c90452e4314",
+          "target": "include/soc/qcom/socinfo.h"
+        }
+      ],
+      "kbuild_sha256": "083e7d0e07b188622a7d538ccacb2d8c728a7cf062b0e33ddec46f7bb0611a81",
+      "owner": "llcc-qcom",
+      "stock_module": "llcc-qcom.ko",
+      "stock_sha256": "c7be8e504871caa26ceee9e17e1e6e1a294e6906f7809cc946f42bcb91a48049"
+    },
+    "mdt_loader": {
+      "files": [
+        {
+          "kernel_path": "drivers/soc/qcom/mdt_loader.c",
+          "sha256": "ea79424add96b68c81ab9dfbde64ffac3ea5089a17259ba980c896f5d5e441ed",
+          "target": "mdt_loader.c"
+        }
+      ],
+      "kbuild_sha256": "05c856cc0c02e8df03ae6caff7e018a46d42506c2fb8df9a86ff9f7678d1aac9",
+      "owner": "mdt_loader",
+      "stock_module": "mdt_loader.ko",
+      "stock_sha256": "cb57afdddb990f4557c1924cf8651e187b958ad74b3c64a51638f806077210fa"
+    },
+    "mem_buf_dev": {
+      "files": [
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/dma-buf/heaps/deferred-free-helper.h",
+          "sha256": "2a153d3f1124c9293bdf6d3e72c98264092b4b47ba854107598672872f6b4d4b",
+          "target": "drivers/dma-buf/heaps/deferred-free-helper.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/dma-buf/heaps/qcom_dma_heap_priv.h",
+          "sha256": "1e50a989eda904410743ab86ea6d8cbd852ece0ef286ee0b5e51359cb9be017d",
+          "target": "drivers/dma-buf/heaps/qcom_dma_heap_priv.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/dma-buf/heaps/qcom_sg_ops.h",
+          "sha256": "f3b81fa76bd089a54df4351cd9fe78c58718e41a63187ec9d4f8b90525fc41df",
+          "target": "drivers/dma-buf/heaps/qcom_sg_ops.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev-gh.c",
+          "sha256": "d3319b0ae0b5c6dc91e0d9628da5724d516b6ace24ea2ced311620ed49c8ecc9",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-dev-gh.c"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev.c",
+          "sha256": "70d65c46ebb6aea3d8b4c9e60998c81d1a74c8029d25e7f968e21f5501589dad",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-dev.c"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-dev.h",
+          "sha256": "2572db96a97ef542b92fe84c78e3094f48c3c1ef5b1fcab6b46872d7cd993109",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-dev.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-gh.h",
+          "sha256": "35c9f80cd72457e6e8774c7183f40f237abe9fdc3323ab32eddf08c238aa622e",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-gh.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-ids.c",
+          "sha256": "fc346a1b578fe3253c2e030cb916f3be28f9a123386f3d5c6aa9235db35f9379",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-ids.c"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-ids.h",
+          "sha256": "a632c9fbcf2756bd417dd81b44aa1802c33f5d1fcbb023bddba33d3c120b3495",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-ids.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem-buf-msgq.h",
+          "sha256": "0a51226f455fdee3aab2cac3d7a8684b88be727e5857044a9ea6b0a88581a90e",
+          "target": "drivers/soc/qcom/mem_buf/mem-buf-msgq.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c",
+          "sha256": "7e6a34a039e81e4bcbfdfc87ef29a81f657d9935982498cb811e7edfd900f2f1",
+          "target": "drivers/soc/qcom/mem_buf/mem_buf_dma_buf.c"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/drivers/soc/qcom/mem_buf/trace-mem-buf.h",
+          "sha256": "6d90ab5e7854cec6f1413bca64c170817de04c517cce3c6a02e5bd9acf2cdf70",
+          "target": "drivers/soc/qcom/mem_buf/trace-mem-buf.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/firmware/qcom/qcom_scm.h",
+          "sha256": "2d12008e58d3702020b6c2cc9b297eeb83cf7752bc3d670b1f1cd3d12d8a1d00",
+          "target": "include/linux/firmware/qcom/qcom_scm.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_rm_drv.h",
+          "sha256": "24d2afbebe06ebd64d90b7ac20d90c950bbbcd185a5645b5153c47ca26da9ed8",
+          "target": "include/linux/gunyah/gh_rm_drv.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_rm_heap_manager.h",
+          "sha256": "ce634a6f733de97135fb95085377d35df3a93c25ef1eacf79750310d376d534d",
+          "target": "include/linux/gunyah/gh_rm_heap_manager.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/mem-buf-exporter.h",
+          "sha256": "5723941378a9b4aca7cc4eb2ee163be6653d251464394703c6b289baa213fb2d",
+          "target": "include/linux/mem-buf-exporter.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/soc/qcom/secure_buffer.h",
+          "sha256": "bad28e36313d4d9a2173f1b783bf716a0447e821364cfb5a6cf0d90049fba6b6",
+          "target": "include/soc/qcom/secure_buffer.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/mem-buf.h",
+          "sha256": "d4ca6730c3942342bc43d6d4cacabcf2e667ce92fc5855f26b9e97735028fe4a",
+          "target": "include/linux/mem-buf.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/mem-buf-altmap.h",
+          "sha256": "e47128a230d168eac5c11b27e5e8ef4821515d6dcacdda50e0df211babbc2d62",
+          "target": "include/linux/mem-buf-altmap.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/uapi/linux/mem-buf.h",
+          "sha256": "cd26ecdce9686d1b98338e5fb37305832cde8927add3330bad75fff3701d4580",
+          "target": "include/uapi/linux/mem-buf.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_mem_notifier.h",
+          "sha256": "a3f2e8962e56ea2cb68bd84a182bddbe7cb81583602309127a4aceb2249e04ef",
+          "target": "include/linux/gunyah/gh_mem_notifier.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/include/linux/gunyah/gh_common.h",
+          "sha256": "9fb6fcdae831cae26610fa1255d643c8db6f5b8928287e2a2a493ca85d034449",
+          "target": "include/linux/gunyah/gh_common.h"
+        },
+        {
+          "path": "candidates/boot/mem_buf_dev/Makefile",
+          "sha256": "8e9213b3ffc37ccd2d6cdba4fb7f8ab087bd2a606b5e5cd53dbf1a53ffe2f414",
+          "target": "Makefile"
+        }
+      ],
+      "kbuild_sha256": "8e9213b3ffc37ccd2d6cdba4fb7f8ab087bd2a606b5e5cd53dbf1a53ffe2f414",
+      "owner": "mem_buf_dev",
+      "stock_module": "mem_buf_dev.ko",
+      "stock_sha256": "de72367f6bdc39a63c456a2d37689c92e48a5b1c1cb5f4d8f667340d74bc09e8"
+    },
+    "msm-mmrm": {
+      "files": [
+        {
+          "path": "drivers/msm-mmrm/include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h",
+          "sha256": "6e722d0cd9ae12c2315886873e1634c2bf513bbe7f62a0398467ac6c141e0b7b",
+          "target": "include/dt-bindings/regulator/qcom,rpmh-regulator-levels.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/include/linux/clk/qcom.h",
+          "sha256": "aecc740afdb0d931dfb1f2bf7b6fd7ec238286b8323cce74364c07f29c6281d7",
+          "target": "include/linux/clk/qcom.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/include/linux/soc/qcom/msm_mmrm.h",
+          "sha256": "2cbd765ae75c7adfbf14b9659878fafe8667003a6bdf1b4663d41dab1b95a873",
+          "target": "include/linux/soc/qcom/msm_mmrm.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/include/soc/qcom/crm.h",
+          "sha256": "413c1a7543f9a4e29d7e80ca9db7064f8c7484410e53a02970ed347a7e32c378",
+          "target": "include/soc/qcom/crm.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_clk_rsrc_mgr.c",
+          "sha256": "771dc81095720f3577eadad87c01731c0c3bc86494a6e3e39b8ebcfc847b00d7",
+          "target": "src/mmrm_clk_rsrc_mgr.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_clk_rsrc_mgr.h",
+          "sha256": "c6676a371922b6c486b556e0e6b8d722edc26e8b91686f224418c6c89339e5a6",
+          "target": "src/mmrm_clk_rsrc_mgr.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_clk_rsrc_mgr_sw.c",
+          "sha256": "fab00d5d7bbecb542fa1dcc1bc4f43d352d9f31ca3ff4e4d61032ab180788a01",
+          "target": "src/mmrm_clk_rsrc_mgr_sw.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_debug.c",
+          "sha256": "f004343296f5db54203ab7cdccba07576b6c817002fcab0f00894cd36d791544",
+          "target": "src/mmrm_debug.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_debug.h",
+          "sha256": "e9dc0a63e148c259d2febb99964ce3f106979dfe7a77a30f62e46bf4f58aa32c",
+          "target": "src/mmrm_debug.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_fixedpoint.h",
+          "sha256": "caa7b7ede319aa13b7dbe2bcfbc90f6d71b8da13058a86a4d421bb43f1fcb711",
+          "target": "src/mmrm_fixedpoint.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_internal.c",
+          "sha256": "ef1a3ce651b3bc29298d73c4375883aa4ba6df476ec1659c32fa6868bbd3a783",
+          "target": "src/mmrm_internal.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_internal.h",
+          "sha256": "64d98e2ecddb9de5d3a2639b04a0867ef9e86dc9983fcdc4f1fbced6846f58c7",
+          "target": "src/mmrm_internal.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_res_parse.c",
+          "sha256": "b1fff984402f4d3bd60145816b20fc2c89ce4acab25647f6355a8446b0c51c92",
+          "target": "src/mmrm_res_parse.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/mmrm_resources.h",
+          "sha256": "8077bce096cb5a5755a9323f89a693ca7a33fac73fc911ff909014680fc7edf3",
+          "target": "src/mmrm_resources.h"
+        },
+        {
+          "path": "drivers/msm-mmrm/src/msm_mmrm.c",
+          "sha256": "04047f71d5f6a5b03dacabf5f7dd36da564b21415c873b984cad1682e26dcf1d",
+          "target": "src/msm_mmrm.c"
+        },
+        {
+          "path": "drivers/msm-mmrm/tests/host_test.c",
+          "sha256": "e8978cd26ca323948c5adbafea3e9ccd6ea34331fcc4405ffc52d43361e6fc6f",
+          "target": "tests/host_test.c"
+        }
+      ],
+      "kbuild_sha256": "4f9c135add4ff51ae90fc37badf6835aad0ae3f5a7a87449ad76bff90b1ccad9",
+      "owner": "msm-mmrm",
+      "stock_module": "msm-mmrm.ko",
+      "stock_sha256": "2dcb331f44a8c8edda1cbdf1f0f194d636e7712c68a6d3a4214b41c72db081cd"
+    },
+    "synx-driver": {
+      "files": [
+        {
+          "path": "drivers/synx-driver/include/uapi/synx/media/synx_header.h",
+          "sha256": "a4df6745d7569fe2b5f6ed39eacc0e6dcf6a079515e55c1d6b76133cccc57efc",
+          "target": "include/uapi/synx/media/synx_header.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/ipclite.h",
+          "sha256": "a505334208e062a1a6e5f339a522e70e1bbc9282d6c780fb526e198998a67975",
+          "target": "msm/synx/ipclite.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/ipclite_client.h",
+          "sha256": "03e5e55df041b888cf7c3ef18af5d9e1e1ee9422c51e77afa646b28a8f40721a",
+          "target": "msm/synx/ipclite_client.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx.c",
+          "sha256": "2f74c841b66685563ff6fd7d7a83c17a3fd7b54c68a172233f532aa6f148209f",
+          "target": "msm/synx/synx.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_api.h",
+          "sha256": "0ed42a9f9308c37b1d2a80ee5d65536554aa845c60c741208696a40c6e7dc86a",
+          "target": "msm/synx/synx_api.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_compat.c",
+          "sha256": "83662ed9014967ca24c35743cbcf6852e19d61adc8173c5afdd2f37d6d226084",
+          "target": "msm/synx/synx_compat.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_debugfs.c",
+          "sha256": "1c649661a2e10c02b06253225b5820a1dffa598fc044bb01bf7820e7f08fcf45",
+          "target": "msm/synx/synx_debugfs.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_debugfs.h",
+          "sha256": "e95f5f547e7c72bab713610efec94a06a0b8e5499f810a292a95ccd29fa674aa",
+          "target": "msm/synx/synx_debugfs.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_debugfs_util.c",
+          "sha256": "3fd99bb32602be32c40e32c826c35f631cce6a1ebcc50670d8e67851011c214f",
+          "target": "msm/synx/synx_debugfs_util.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_debugfs_util.h",
+          "sha256": "96a8a1944540962f6bd167feaef85a30b3a7866e8d99afc58b0dec8c99189fff",
+          "target": "msm/synx/synx_debugfs_util.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_err.h",
+          "sha256": "3b6e64fd520bec5aa53db4daaf1422821ab9713a341bf2d6426ceffa56f0d230",
+          "target": "msm/synx/synx_err.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_extension_api.h",
+          "sha256": "903d17e8d7681e492cb077e43a3ba0eebbb9371092e1fc7da417b740b7547f54",
+          "target": "msm/synx/synx_extension_api.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_global.c",
+          "sha256": "eb3a83f34726b9364cdee49098822cea50b9af4441d6fe7a0e79b5ab4e2966d6",
+          "target": "msm/synx/synx_global.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_global.h",
+          "sha256": "418a68fb324498fb383df85c1ce29b0bd58994bd1da2b24c2db46b65de2332d1",
+          "target": "msm/synx/synx_global.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_hwfence.h",
+          "sha256": "1a27231738f27eb4e01597263e70215ada2812abfa7efc2ee266ee9a05167fed",
+          "target": "msm/synx/synx_hwfence.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_interop.h",
+          "sha256": "66a825a06c2f4df10b5e49501404c8a71ecf26e2f5fceaaf6d11b77c68ab15d1",
+          "target": "msm/synx/synx_interop.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_private.h",
+          "sha256": "a871b5b0e5818cc6b62d4d80e7078b4758406b119aa25705076761733a047a89",
+          "target": "msm/synx/synx_private.h"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_test_ioctl.c",
+          "sha256": "85aef11a9599ebc426f44de2b4fea40c706d815ddf5f773838d7ac471537b326",
+          "target": "msm/synx/synx_test_ioctl.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_util.c",
+          "sha256": "35f0e15dff0b16dea28ac96dc7653fbd705782ff5cdcea41ec98de8612926f8d",
+          "target": "msm/synx/synx_util.c"
+        },
+        {
+          "path": "drivers/synx-driver/msm/synx/synx_util.h",
+          "sha256": "ea190c9159d8acd5f2934b7e763d0345b0fc4d92d1de09dcbcd5288b50e82e97",
+          "target": "msm/synx/synx_util.h"
+        }
+      ],
+      "kbuild_sha256": "7c9823c38cae2faa180cd6e2adcd82a9654e17f5d03e398b18de95c9416f0b3e",
+      "owner": "synx-driver",
+      "stock_module": "synx-driver.ko",
+      "stock_sha256": "40a10f0bccaaecc497331379ecec4a0b9ef6f218a6deeef21b23fb2b65804144"
+    }
+  },
+  "stock_symvers_sha256": "a8c3f3edf46a41802ea5e1341b9319ea5af206ef3380c344c8819d20df0d4fcc"
+}

@@ -1,0 +1,44 @@
+{
+  "candidate_exports": {
+    "msm_cvp_close": "0x1aee4008",
+    "msm_cvp_debug": "0x7ec472ba",
+    "msm_cvp_debug_out": "0x7ec472ba",
+    "msm_cvp_load_u32_table": "0xda1f5c28",
+    "msm_cvp_open": "0x0d24073e",
+    "msm_cvp_poll": "0xbde30711",
+    "msm_cvp_private": "0x88429e77",
+    "msm_cvp_suspend": "0x7851be11"
+  },
+  "matching_exports": [
+    "msm_cvp_close",
+    "msm_cvp_debug",
+    "msm_cvp_debug_out",
+    "msm_cvp_load_u32_table",
+    "msm_cvp_poll",
+    "msm_cvp_private",
+    "msm_cvp_suspend"
+  ],
+  "mismatches": {
+    "msm_cvp_open": {
+      "candidate": "0x0d24073e",
+      "stock": "0x8e552234"
+    }
+  },
+  "probe_crc": {
+    "enum_session_type": "0x130128c9",
+    "latest_internal_header": "0xa51f0b53",
+    "unsigned_session_type": "0xafafa6b5",
+    "void_return": "0x7e4ce5f3"
+  },
+  "probe_note": "Alternative diagnostic builds did not match the stock CRC. No alternative was adopted.",
+  "stock_exports": {
+    "msm_cvp_close": "0x1aee4008",
+    "msm_cvp_debug": "0x7ec472ba",
+    "msm_cvp_debug_out": "0x7ec472ba",
+    "msm_cvp_load_u32_table": "0xda1f5c28",
+    "msm_cvp_open": "0x8e552234",
+    "msm_cvp_poll": "0xbde30711",
+    "msm_cvp_private": "0x88429e77",
+    "msm_cvp_suspend": "0x7851be11"
+  }
+}
