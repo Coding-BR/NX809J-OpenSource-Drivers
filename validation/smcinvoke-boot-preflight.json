@@ -1,0 +1,31 @@
+{
+  "status": "PASS_OFFLINE_PREPARATION",
+  "test_sha256": {
+    "vbmeta.img": "d757bdd2989c5a0177912986ca249f98540a46e83188abb5eb3b0d8eda1d0a09",
+    "vendor_boot.img": "4193349aac36f2d761698d90266993cd69fc35af1845d9d1535653eaf0d61f00",
+    "vendor_dlkm.img": "d0443d8b6b78b67edb1a8ec4337f2c49b915afd006514a4890d1ae3f1630e028"
+  },
+  "recovery_sha256": {
+    "vbmeta.img": "81234777a92f29d2f52dcf7f7289e080d83c30d7281ff3be961fafc4a47053ce",
+    "vendor_boot.img": "475a44bf727e52eaef771eec239ef50354ca50599ff063e38e1702038843c33c",
+    "vendor_dlkm.img": "3142df9607c6d32eeac379a2e53905ba27753b039cc8ab3e4e41a8206d5c941e"
+  },
+  "candidate_sha256": "23f4f0a248b4d68f5ee37c82b7834348d0db3061d0d873965a2c4b8b906142c5",
+  "checks": {
+    "ramdisk_single_target_changed": true,
+    "lz4_roundtrip": true,
+    "dtb_and_bootconfig_unchanged": true,
+    "boot_footer_properties_unchanged": true,
+    "boot_hash_verified": true,
+    "root_signature_verified": true,
+    "same_root_key_and_rollback": true,
+    "unrelated_descriptors_unchanged": true,
+    "root_matches_both_images": true
+  },
+  "device_writes": false,
+  "physical_test": false,
+  "limits": [
+    "Vendor boot and recovery boot behavior remain untested.",
+    "A separate authorization and verified recovery path are required."
+  ]
+}

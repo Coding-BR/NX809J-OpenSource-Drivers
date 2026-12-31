@@ -1,6 +1,10 @@
 #!/system/bin/sh
 # Authorized NX809J trial only. No reboot. Restore the verified pair on write failure.
 set -eu
+# The two-partition trial left the vendor_boot copy active. Keep this historical
+# procedure disabled until a separate boot-aware plan has been authorized.
+echo "Historical trial disabled: vendor_boot contains the stock module" >&2
+exit 2
 [ "${1:-}" = "--authorized-smcinvoke-trial" ] || { echo "Specific SMCInvoke authorization required" >&2; exit 2; }
 D=$(dirname "$0")
 V=/dev/block/mapper/vendor_dlkm_a

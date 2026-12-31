@@ -1,0 +1,55 @@
+{
+  "status": "IDENTITY_FAILED_RESTORED",
+  "authorized_partitions": [
+    "vendor_dlkm_a",
+    "vbmeta_a"
+  ],
+  "boot_completed": true,
+  "trial_partition_readback_verified": true,
+  "trial_checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": false,
+    "class": true,
+    "character_device": true
+  },
+  "expected_build_id": "3a50f011e2391b1a243e54a5502de02f84980230",
+  "observed_build_id": "206359b6e1a2366a9f9c2d05fb93e23999d16d0a",
+  "trial_file_sha256": "23f4f0a248b4d68f5ee37c82b7834348d0db3061d0d873965a2c4b8b906142c5",
+  "trial_vendor_dlkm_sha256": "d0443d8b6b78b67edb1a8ec4337f2c49b915afd006514a4890d1ae3f1630e028",
+  "trial_vbmeta_sha256": "d14902c4a66323440d78009b9b386aa5af2f71e3262cc6bc05aaf23ffb29b092",
+  "rollback_verified": true,
+  "restored_checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "build_id": true,
+    "class": true,
+    "character_device": true
+  },
+  "restored_vendor_dlkm_sha256": "3142df9607c6d32eeac379a2e53905ba27753b039cc8ab3e4e41a8206d5c941e",
+  "restored_vbmeta_sha256": "81234777a92f29d2f52dcf7f7289e080d83c30d7281ff3be961fafc4a47053ce",
+  "vendor_boot": {
+    "sha256": "475a44bf727e52eaef771eec239ef50354ca50599ff063e38e1702038843c33c",
+    "ramdisk_path": "lib/modules/smcinvoke_dlkm.ko",
+    "stock_sha256": "3ed1117ec313430311bf0bfe6914fb0fbc3d999ef889bb1f78ed4a883919d7f5",
+    "stock_build_id": "206359b6e1a2366a9f9c2d05fb93e23999d16d0a",
+    "modules_load_entries": 2
+  },
+  "interpretation": "The vendor_boot ramdisk contains the same stock module. Its early load is consistent with the stock running Build ID after replacing vendor_dlkm alone.",
+  "secure_world_function_tested": false,
+  "vendor_boot_written": false
+}

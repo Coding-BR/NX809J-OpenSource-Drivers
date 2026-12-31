@@ -6,7 +6,7 @@ A [fonte pública Nubia](../references/nx809j-smcinvoke/sources.json) está fixa
 
 O [módulo ligado](../validation/smcinvoke-linked-review.json) coincidiu em **103/103 funções brutas, 82/82 CRCs de importação e 2/2 de exportação**. Os [dois KCFI](../validation/smcinvoke-kcfi.json) coincidiram. Nome, licença, dependências, vermagic e alias coincidiram. A [tabela de provedores](../validation/smcinvoke-provider-evidence.json) contém 72 versões do kernel, incluindo module_layout, e dez exportações dos módulos de fonte si_core_module, mem_object, qcom-scm e qseecom_proxy.
 
-A [comparação normalizada](../validation/smcinvoke-linked-runtime.json) passou nas seções e relocações examinadas. O [ELF bruto](../validation/smcinvoke-linked-alloc.json) difere em .codetag.alloc_tags, .modinfo e .note.gnu.build-id. Dez números de linha das etiquetas mudaram devido ao include acrescentado. Kbuild avisou sobre a ausência do Module.symvers global e omitiu BTF sem vmlinux. [Duas compilações](../validation/smcinvoke-reproducibility.json) produziram bytes idênticos. Nenhum módulo foi assinado, instalado ou testado no aparelho.
+A [comparação normalizada](../validation/smcinvoke-linked-runtime.json) passou nas seções e relocações examinadas. O [ELF bruto](../validation/smcinvoke-linked-alloc.json) difere em .codetag.alloc_tags, .modinfo e .note.gnu.build-id. Dez números de linha das etiquetas mudaram devido ao include acrescentado. Kbuild avisou sobre a ausência do Module.symvers global e omitiu BTF sem vmlinux. [Duas compilações](../validation/smcinvoke-reproducibility.json) produziram bytes idênticos. A cópia assinada passou por um [ensaio posterior](smcinvoke-device-preflight.md), restaurado após divergência do Build ID em execução.
 
 ## English
 
@@ -14,7 +14,7 @@ The [public Nubia source](../references/nx809j-smcinvoke/sources.json) is pinned
 
 The [linked module](../validation/smcinvoke-linked-review.json) matched **103/103 raw functions, 82/82 import CRCs and 2/2 export CRCs**. Both [KCFI prefixes](../validation/smcinvoke-kcfi.json) matched. Name, license, dependencies, vermagic and alias matched. The [provider table](../validation/smcinvoke-provider-evidence.json) contains 72 kernel versions including module_layout and ten exports from source-built si_core_module, mem_object, qcom-scm and qseecom_proxy.
 
-The [normalized comparison](../validation/smcinvoke-linked-runtime.json) passed for inspected sections and relocations. The [raw ELF](../validation/smcinvoke-linked-alloc.json) differs in .codetag.alloc_tags, .modinfo and .note.gnu.build-id. Ten allocation-tag line numbers changed due to the added include. Kbuild warned about the missing global Module.symvers and skipped BTF without vmlinux. [Two builds](../validation/smcinvoke-reproducibility.json) were byte-identical. No module was signed, installed or tested on the device.
+The [normalized comparison](../validation/smcinvoke-linked-runtime.json) passed for inspected sections and relocations. The [raw ELF](../validation/smcinvoke-linked-alloc.json) differs in .codetag.alloc_tags, .modinfo and .note.gnu.build-id. Ten allocation-tag line numbers changed due to the added include. Kbuild warned about the missing global Module.symvers and skipped BTF without vmlinux. [Two builds](../validation/smcinvoke-reproducibility.json) were byte-identical. The signed copy underwent a [later trial](smcinvoke-device-preflight.md), restored after the running Build ID differed.
 
 ## Reproduzir / Reproduce
 
@@ -24,4 +24,4 @@ bash tools/link_smcinvoke_review.sh "$NUBIA_CHECKOUT" "$KERNEL_SOURCE" "$KERNEL_
 
 Use Clang r536225, kmod e Python com pyelftools. / Use Clang r536225, kmod and Python with pyelftools. O checkout Nubia deve corresponder ao manifesto KGSL. / The Nubia checkout must match the KGSL manifest.
 
-A [rodada posterior de preparo](smcinvoke-device-preflight.md) assinou uma cópia e verificou as imagens locais. O ensaio físico aguarda autorização. / The [later preparation](smcinvoke-device-preflight.md) signed a copy and verified local images. A physical trial awaits authorization.
+A [rodada posterior de preparo](smcinvoke-device-preflight.md) assinou uma cópia e verificou as imagens locais. O ensaio posterior foi restaurado após a divergência de identidade. / The [later trial](smcinvoke-device-preflight.md) was restored after the identity mismatch.

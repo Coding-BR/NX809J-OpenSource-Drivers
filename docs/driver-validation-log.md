@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [SMCInvoke](smcinvoke-device-preflight.md). O ensaio iniciou o Android, mas o Build ID ativo permaneceu original. O par SPS foi restaurado e conferido. Há uma cópia original no ramdisk vendor_boot. O novo preparo de três imagens passou apenas offline. / The trial booted with the stock Build ID. SPS was restored. A stock copy is present in vendor_boot. New three-image preparation passed offline.
+
 **31/12/2026 ·** [mem_object](mem-object-source-review.md). Dois novos builds idênticos, 14 KCFI compartilhados e comparação normalizada aprovados. O original está em vendor_boot e o Build ID em execução coincide. Cópia Coding-BR assinada e CMS verificado. Sem instalação. / Two builds, normalized checks and CMS passed. Stock is in vendor_boot. No installation.
 
 **SMCInvoke · imagens atualizadas / refreshed images.** [Ensaio preparado sobre a base SPS](smcinvoke-device-preflight.md). A sondagem somente de leitura confirmou o módulo original e a identidade da base. Os hashes locais, a assinatura AVB e a preservação dos demais arquivos foram conferidos. Sem gravação. Recuperação no TWRP e autorização específica pendentes. / Read-only baseline and local image checks passed. No writes. TWRP recovery check and specific authorization remain pending.

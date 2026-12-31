@@ -2042,7 +2042,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **SPS · ativo / live.** [Boot, vínculo e quatro casos AES](docs/sps-drv-device-preflight.md) confirmados. Retomada ainda não testada. / Boot, binding and four AES cases verified. Resume untested.
 
-**smcinvoke_dlkm · ensaio preparado / trial prepared.** [103/103 funções, 82/82 CRCs de importação e 2/2 de exportação](docs/smcinvoke-device-preflight.md). [Imagens e hashes reconferidos sobre a base SPS ativa](validation/smcinvoke-preflight-refresh.json). Aguardando autorização específica e conferência no TWRP. / Images and hashes checked against the active SPS baseline. Specific authorization and TWRP checks pending.
+**smcinvoke_dlkm · identidade falhou, restaurado / identity failed, restored.** [O original permanece no ramdisk vendor_boot](docs/smcinvoke-device-preflight.md). O [novo preparo local](validation/smcinvoke-boot-preflight.json) inclui três imagens. Nenhuma gravação de vendor_boot foi autorizada. / New local preparation covers three images. No vendor_boot write authorized.
 
 **hdcp_qseecom_dlkm · candidata offline / offline candidate.** [78/78 funções, 22/22 CRCs de importação, 16/16 de exportação e 16/16 KCFI](docs/hdcp-source-review.md). Comparação normalizada e reprodução passaram. Sem instalação. / Normalized comparison and reproducibility passed. No installation.
 
