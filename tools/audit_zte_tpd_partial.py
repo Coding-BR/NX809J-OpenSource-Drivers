@@ -29,6 +29,8 @@ SUITES['buffer-unlock-second'] = 1024
 SUITES['static-config'] = 34994
 SUITES['set-static-config'] = 1442
 SUITES['dynamic-config'] = 3892
+SUITES['play-game'] = 432
+SUITES['report-rate'] = 360
 
 
 def functions(path):

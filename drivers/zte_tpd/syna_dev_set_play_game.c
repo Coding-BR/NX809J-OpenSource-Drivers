@@ -1,14 +1,17 @@
-int syna_dev_set_play_game(struct syna_tcm *tcm, int value,
-                           unsigned int delay_ms)
-{
-  _QWORD *a1 = (_QWORD *)tcm;
-  unsigned int a2 = (unsigned int)value;
-  unsigned int a3 = delay_ms;
-  int v6; // w0
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  printk(unk_35F27, "syna_dev_set_play_game", a2);
-  if ( !a1 )
-    return -22;
-  v6 = syna_tcm_set_dynamic_config(*a1, 213, a2 | (2 * a2), a3);
-  return v6 & (unsigned int)(v6 >> 31);
+int syna_dev_set_play_game(struct syna_tcm *tcm, int value,
+			   unsigned int delay_ms)
+{
+	u32 bits = (u32)value;
+	int result;
+
+	printk("\0016[info ] %s: enter,state is %d\n",
+	       "syna_dev_set_play_game", value);
+	if (!tcm)
+		return -22;
+	result = syna_tcm_set_dynamic_config(tcm->tcm_dev, 213,
+					    bits | (bits << 1), delay_ms);
+	return result < 0 ? result : 0;
 }

@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T14:18:46+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T15:39:24+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 

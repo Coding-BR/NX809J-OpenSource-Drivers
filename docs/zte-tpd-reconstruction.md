@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Modo de jogo e frequência de toque / Game mode and touch report rate
+
+As duas rotinas agora usam estruturas tipadas e preservam a sequência de comandos e mensagens. O [modo de jogo](../validation/zte-tpd-play-game.json) passou em 432 casos ARM64 e a [frequência](../validation/zte-tpd-report-rate.json) em 360. Foram comparados valores inválidos, falhas de comando e registros simulados. As frequências nos registros são os rótulos do original e não medições físicas. O [relatório completo](../validation/zte-tpd-trial.json) reúne 239.359 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 399 diagnósticos em 63 arquivos. Duas compilações coincidem. Sem instalação.
+
+Both routines use typed structures and preserve command and log sequences. Game mode passed 432 ARM64 cases and report rate passed 360, including invalid values and mocked command failures. Frequency labels come from stock logs and have no physical measurement. The full report contains 239,359 offline checks. The strict build reports 399 diagnostics in 63 files. Two builds matched. No installation.
+
 ## Configuração dinâmica / Dynamic configuration
 
 A leitura e a escrita usam o comando tipado e bytes explícitos na resposta. A [comparação ARM64](../validation/zte-tpd-dynamic-config.json) passou em 3.892 casos simulados de transporte, tamanho de resposta, mensagens e CFI. A [referência pública](../references/nx809j-zte-tpd/reviewed/nx809j-dynamic-source.json) confirma os comandos e a ordem dos bytes. Sua API e o tratamento de resposta curta diferem do original. Nenhum código foi importado dessa referência. O [relatório completo](../validation/zte-tpd-trial.json) reúne 238.567 verificações offline. A compilação rigorosa ainda registra 405 diagnósticos em 65 arquivos. Duas compilações coincidem. Sem instalação.

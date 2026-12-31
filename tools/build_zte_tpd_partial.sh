@@ -81,6 +81,10 @@ done
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-set-static-config.json"
 "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_dynamic_config.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-dynamic-config.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_play_game.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-play-game.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_report_rate.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-report-rate.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."
