@@ -1,20 +1,28 @@
 {
   "branch_normalized_matches": 223,
-  "candidate_sha256": "e330471e4b807640f18bfe612d3162513dc0cb36c25d8d9bd8ef096622544f56",
+  "candidate_sha256": "542d4ac2f122c9020c89326e47303b7ea8da83f5d7942054da59a040a50e5614",
   "device_test": false,
-  "evidence": "validation/fastrpc-adsprpc-20261231",
+  "evidence": "validation/fastrpc-adsprpc-source-20261231",
   "export_count": 3,
   "function_count": 225,
   "import_count": 184,
   "import_versions_match": true,
   "matching_export_count": 3,
   "matching_raw_functions": 202,
+  "module_provider_states": {
+    "mem_buf_dev": "partial_diagnostic",
+    "qcom_glink": "partial_diagnostic"
+  },
   "normalized_runtime_match": false,
   "provider_counts": {
-    "diagnostic_stock_provider": 184
+    "source_built_kernel": 180,
+    "source_built_module_export": 4
   },
+  "provider_limitations": [
+    "mem_buf_dev now builds with all 104 import versions matching stock. Seven of its imports come from source builds and 97 from the stock diagnostic table. gh_rm_drv and gh_rm_heap_manager retain unresolved diagnostic imports. qcom_glink retains its bounds correction."
+  ],
   "repeat_build_bytes_equal": true,
-  "scope": "Two identical ARM64 builds. Branch normalization matches 223 functions; ioctl and dspsignal_wait differ. The stricter reference audit also cannot resolve init_module. Runtime text, alternative and jump relocations differ. All import CRCs use the stock diagnostic table.",
+  "scope": "All direct CRCs are source-generated. Two functions and other runtime sections still differ. Provider chains and hardware remain unverified.",
   "signed": false,
   "state": "partial_diagnostic",
   "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935"

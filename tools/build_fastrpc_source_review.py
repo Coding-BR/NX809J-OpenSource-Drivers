@@ -26,6 +26,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ("kernel", "kernel-out", "stock", "stock-symvers", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
+    parser.add_argument("--source-symvers", type=Path, help="Source-generated direct provider table")
     args = parser.parse_args()
     kernel, build, stock, symvers, out = (
         getattr(args, name).resolve() for name in
@@ -52,6 +53,12 @@ def main():
                     "--input", str(symvers), "--output", str(extra), "--exclude", str(stock)],
                    check=True)
     expected_imports = symbols(stock, "--show-modversions")
+    if args.source_symvers:
+        extra = args.source_symvers.resolve()
+        rows = [line.split("\t") for line in extra.read_text().splitlines()]
+        if (any(len(row) != 5 for row in rows) or len(rows) != len(expected_imports)
+                or {row[1]: row[0].lower() for row in rows} != expected_imports):
+            raise SystemExit("Source table does not match target imports")
     hashes = []
     for label in ("a", "b"):
         target = out / ("build-" + label)
@@ -75,7 +82,7 @@ def main():
                    for n in sorted(old.keys() | new.keys()) if old.get(n) != new.get(n)}
     report = {"stock_sha256": sha(stock), "candidate_sha256": hashes[0],
               "matching_import_crcs": len(expected_imports), "repeat_build_bytes_equal": True,
-              "provider_crc_source": "stock diagnostic symvers",
+              "provider_crc_source": "source-generated direct providers" if args.source_symvers else "stock diagnostic symvers",
               "stock_export_count": len(old), "matching_exports": len(set(old) - set(differences)),
               "export_mismatches": differences, "device_test": False, "signed": False}
     (out / "build-report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

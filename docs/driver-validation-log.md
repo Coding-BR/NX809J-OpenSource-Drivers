@@ -5,6 +5,7 @@
 
 **31/12/2026 ·** [gsim](gsim-device-preflight.md). Ensaio autorizado no slot A. Boot, identidade, vínculo com ipam e 3/3 respostas pela rede Wi-Fi confirmados. Suspensão e retomada pendentes. / Authorized slot A trial. Boot, identity, ipam binding and 3/3 Wi-Fi replies confirmed. Suspend and resume remain untested.
 
+**31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). Os 184 CRCs diretos vêm de fontes compiladas. O provedor de memória coincide em 104 importações, sete de fontes. A cadeia Gunyah e duas funções seguem pendentes. Sem instalação. / The memory provider matches 104 imports, seven source-generated. The Gunyah chain and two functions remain pending. No installation.
 
 **31/12/2026 ·** [gsim](gsim-device-preflight.md). Comparação estática e duas compilações coincidentes. O aparelho confirmou GSI original e vínculo com ipam. Ensaio preparado sem gravação. / Static comparison and two matching builds. The device reported stock GSI and an ipam binding. Trial prepared without writes.
 

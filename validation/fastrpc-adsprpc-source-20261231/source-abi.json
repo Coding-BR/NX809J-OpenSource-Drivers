@@ -1,0 +1,62 @@
+{
+  "device_test": false,
+  "kernel_crcs_sha256": "ee66bcac0f4005a95e8e7152e8192ad2a30096bcd9f89849e191a9e7521c7e5f",
+  "kernel_source_crcs": 180,
+  "memory_import_count": 104,
+  "memory_source_imports": 7,
+  "module_source_crcs": 4,
+  "providers": {
+    "gh_rm_drv": {
+      "memory_symbols": [
+        "gh_rm_mem_donate"
+      ],
+      "sha256": "e34bcbda1d6ca5b75c2318d9f06c98bb6e51108258b69908eacb78975d80e197",
+      "unresolved_transitive_imports": [
+        "gh_dbl_populate_cap_info",
+        "gh_dbl_reset_cap_info",
+        "gh_get_irq",
+        "gh_msgq_populate_cap_info",
+        "gh_msgq_reset_cap_info",
+        "gh_put_irq",
+        "gunyah_rm_notifier_register",
+        "gunyah_rm_notifier_unregister",
+        "of_get_compatible_child",
+        "uuid_parse"
+      ]
+    },
+    "gh_rm_heap_manager": {
+      "memory_symbols": [
+        "gh_rm_heap_memlend_prealloc",
+        "gh_rm_heap_shrink"
+      ],
+      "sha256": "0accefb800c771ce1b81f5c15120c00ce33fe4bb1893f2ea1e3e6d035c31f7d4",
+      "unresolved_transitive_imports": [
+        "gh_rm_add_heap_memory",
+        "gh_rm_heap_query",
+        "gh_rm_remove_heap_memory",
+        "mem_prot_pool_alloc",
+        "mem_prot_pool_free"
+      ]
+    },
+    "mem_buf_dev": {
+      "direct_symbols": {
+        "is_mem_buf_dma_buf": "0x4094732d",
+        "mem_buf_current_vmid": "0x7851be11",
+        "mem_buf_dma_buf_get_vmperm": "0x4be63d67"
+      },
+      "sha256": "49901bde8a75951b7efc2f99249172682210f6af374bd1d2acf2f87ec6c41bf8",
+      "unresolved_transitive_imports": []
+    },
+    "qcom_glink": {
+      "direct_symbols": {
+        "qcom_glink_is_wakeup": "0xeb5ed000"
+      },
+      "sha256": "473f9609af4830b4f86e7f66180c6c4d1b6decf2f076976b21bbf6174f9d95fb",
+      "unresolved_transitive_imports": []
+    }
+  },
+  "scope": "Provider transitive imports use stock diagnostic CRCs except the seven memory imports generated from source.",
+  "source_symvers_sha256": "b5a4664420e25070cfba3470b33d4077fe26c15765f505f04fc7c6999ca27013",
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935",
+  "xarray_crcs_sha256": "60c996eca166407630b69715e9d48f3a050550f0a6cff3d744122e1b1a573c59"
+}
