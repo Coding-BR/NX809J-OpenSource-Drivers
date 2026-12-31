@@ -1,5 +1,77 @@
 {
-  "anonymous_rodata_map": null,
+  "allocation_tag_line_differences": [
+    {
+      "candidate": 688,
+      "stock": 488,
+      "symbol": "def_wcd_mbhc_cal._alloc_tag"
+    },
+    {
+      "candidate": 633,
+      "stock": 634,
+      "symbol": "msm_audio_add_qos_request._alloc_tag"
+    },
+    {
+      "candidate": 880,
+      "stock": 881,
+      "symbol": "msm_channel_map_get._alloc_tag"
+    },
+    {
+      "candidate": 930,
+      "stock": 931,
+      "symbol": "msm_channel_map_get._alloc_tag.46"
+    },
+    {
+      "candidate": 1246,
+      "stock": 1247,
+      "symbol": "msm_common_dai_link_init._alloc_tag"
+    },
+    {
+      "candidate": 961,
+      "stock": 962,
+      "symbol": "msm_common_get_backend_name._alloc_tag"
+    },
+    {
+      "candidate": 700,
+      "stock": 701,
+      "symbol": "msm_common_snd_init._alloc_tag"
+    },
+    {
+      "candidate": 227,
+      "stock": 228,
+      "symbol": "snd_card_sysfs_init._alloc_tag"
+    }
+  ],
+  "anonymous_rodata_map": [
+    {
+      "candidate_offset": 22896,
+      "size": 96,
+      "stock_offset": 0
+    },
+    {
+      "candidate_offset": 23088,
+      "size": 16,
+      "stock_offset": 192
+    },
+    {
+      "candidate_offset": 23616,
+      "size": 56,
+      "stock_offset": 720
+    },
+    {
+      "candidate_offset": 9016,
+      "size": 72,
+      "stock_offset": 9792
+    },
+    {
+      "candidate_offset": 22768,
+      "size": 128,
+      "stock_offset": 23544
+    }
+  ],
+  "build_path_aliases": {
+    "nx809j-machine/asoc/audio_machine.c": "../vendor/qcom/opensource/audio-kernel/asoc/audio_machine.c",
+    "nx809j-machine/asoc/msm_common.c": "../vendor/qcom/opensource/audio-kernel/asoc/msm_common.c"
+  },
   "candidate_sha256": "71c4fba4063c12721b30dde5e1f478ea5ca71f1a70dfa0af49a87ed710b9e2d9",
   "content_sections": {
     ".altinstructions": true,
@@ -13,25 +85,25 @@
     ".init.data": true,
     ".init.eh_frame": true,
     ".init.text": true,
-    ".rodata": false,
-    ".rodata.str1.1": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
     ".text": true,
     "__jump_table": true
   },
-  "match": false,
+  "normalized_match": true,
   "relocation_sections": {
     ".rela.altinstructions": true,
-    ".rela.codetag.alloc_tags": false,
+    ".rela.codetag.alloc_tags": true,
     ".rela.data": true,
     ".rela.exit.data": true,
     ".rela.exit.text": true,
     ".rela.gnu.linkonce.this_module": true,
     ".rela.init.data": true,
     ".rela.init.text": true,
-    ".rela.rodata": false,
-    ".rela.text": false,
-    ".rela__jump_table": false
+    ".rela.rodata": true,
+    ".rela.text": true,
+    ".rela__jump_table": true
   },
-  "scope": "Named function bytes and preceding type words, remaining bytes, named data, string multisets, frame records with resolved targets, and runtime relocations.",
+  "scope": "Runtime sections and relocations, with named function ordering, verified anonymous ranges, two build-path strings, allocation-tag line numbers and jump-record ordering normalized. This does not establish hardware behavior or provider equivalence.",
   "stock_sha256": "644b4356c03c055d9875d14ed42de3b3ebfb2daf693ac1e31ccee0b77ecdc64b"
 }

@@ -2,23 +2,28 @@
   "candidate_function_count": 42,
   "candidate_sha256": "71c4fba4063c12721b30dde5e1f478ea5ca71f1a70dfa0af49a87ed710b9e2d9",
   "device_test": false,
-  "different_content_sections": [
-    ".rodata",
-    ".rodata.str1.1"
-  ],
-  "different_relocation_sections": [
-    ".rela.codetag.alloc_tags",
-    ".rela.rodata",
-    ".rela.text",
-    ".rela__jump_table"
-  ],
   "emulation_cases": 3122,
   "evidence": "validation/machine-dlkm-20261231-helpers",
   "function_count": 42,
   "import_count": 103,
   "import_versions_match": true,
+  "matching_function_bytes": 42,
   "matching_raw_functions": 42,
-  "normalized_runtime_match": false,
+  "module_provider_states": {
+    "audio_prm_dlkm": "partial_diagnostic",
+    "lpass_cdc_dlkm": "partial_diagnostic",
+    "lpass_cdc_rx_macro_dlkm": "partial_diagnostic",
+    "snd_event_dlkm": "partial_diagnostic",
+    "socinfo": "partial_diagnostic",
+    "spf_core_dlkm": "partial_diagnostic",
+    "wcd-usbss-i2c": "partial_diagnostic",
+    "wcd9378_dlkm": "partial_diagnostic",
+    "wcd939x_dlkm": "partial_diagnostic",
+    "wcd_core_dlkm": "partial_diagnostic",
+    "wsa883x_dlkm": "partial_diagnostic",
+    "wsa884x_dlkm": "partial_diagnostic"
+  },
+  "normalized_runtime_match": true,
   "provider_counts": {
     "source_built_kernel": 71,
     "source_built_module_export": 32
@@ -26,10 +31,20 @@
   "provider_limitations": [
     "Provider builds use stock CRCs for their own imports. socinfo has three unresolved diagnostic modpost warnings."
   ],
+  "raw_different_content_sections": [
+    ".rodata",
+    ".rodata.str1.1"
+  ],
+  "raw_different_relocation_sections": [
+    ".rela.codetag.alloc_tags",
+    ".rela.rodata",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
   "repeat_build_bytes_equal": true,
-  "scope": "All direct import CRCs are source-generated. Provider dependency chains and full runtime equivalence remain unverified.",
+  "scope": "Runtime matches after documented build-path, allocation-tag line and jump-record ordering normalization. Direct CRCs are source-generated. Provider chains and hardware remain unverified.",
   "signed": false,
-  "state": "partial_diagnostic",
+  "state": "offline_normalized_with_partial_provider",
   "stock_sha256": "644b4356c03c055d9875d14ed42de3b3ebfb2daf693ac1e31ccee0b77ecdc64b",
   "test_cases": {
     "card_helpers": 144,

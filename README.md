@@ -8,7 +8,7 @@
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
-**Áudio `machine_dlkm` · parcial offline / partial offline.** [103/103 CRCs diretos gerados de fontes, 42/42 corpos brutos e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). Dependências transitivas e equivalência integral pendentes. Sem instalação. / Direct CRCs are source-generated. Transitive dependencies and full equivalence remain unverified. No installation.
+**Áudio `machine_dlkm` · runtime normalizado / normalized runtime.** [103/103 CRCs diretos de fontes, 42/42 corpos brutos e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). Dependências transitivas e equivalência funcional integral pendentes. Sem instalação. / Direct CRCs are source-generated. Transitive dependencies and full functional equivalence remain unverified. No installation.
 
 **Wi-Fi · ligação de fontes / source link.** [595/595 CRCs têm origem em fontes compiladas](docs/qcacld3-ipa-source-audit.md). [A revisão atual](docs/qcacld3-source-triage.md) registra 18.416 nomes coincidentes e 800 pendentes. Sem instalação. / Full equivalence remains unverified.
 
