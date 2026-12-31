@@ -36,5 +36,25 @@ class RichtapPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_clean(module)
 
 
+class RichtapFilePortTests(unittest.TestCase):
+    def test_stages_callbacks_without_registration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text("/* base */\n")
+            PROBE.apply_nx809j_richtap_file_ops(module)
+            source = (module / "haptic_hv.c").read_text()
+            self.assertIn('#include "nx809j_richtap_file_ops.h"', source)
+            self.assertTrue((module / "nx809j_richtap_file_ops.h").exists())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_file_ops(module)
+
+    def test_rejects_existing_callbacks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text("static int richtap_file_open(void);")
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_file_ops(module)
+
+
 if __name__ == "__main__":
     unittest.main()

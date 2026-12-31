@@ -174,3 +174,37 @@ semantics, synchronization, vendor integration, module CRCs and hardware
 behavior remain unverified. No device installation took place. The
 [reviewed sources](../references/nx809j-haptic-86938-chip-ops/reviewed-sources.json)
 were consulted only.
+
+## Callbacks de arquivo RichTap · R6 offline
+
+Foram reconstruídos `richtap_file_open`, `richtap_file_release`,
+`richtap_read` e `richtap_write` em
+[callbacks](../drivers/haptic_86938_review/nx809j_richtap_file_ops.h).
+A abertura solicita uma referência ao módulo e associa o contexto ao arquivo.
+O fechamento libera a referência. A leitura retorna zero e a escrita retorna
+a contagem recebida, como no binário original examinado.
+
+Os [14 casos ARM64](../validation/haptic-86938-nx809j-richtap-file-ops/file-ops-emulation.json)
+compararam retorno, dados privados e chamadas simuladas de referência.
+O [objeto R6](../validation/haptic-86938-nx809j-richtap-file-ops/report.json)
+apresentou 76 nomes compartilhados e 21 corpos brutos coincidentes com
+destinos externos correspondentes. Os callbacks foram compilados como
+funções isoladas. Ainda faltam a integração e o registro do dispositivo,
+incluindo os caminhos de mmap e ioctl. Não houve instalação.
+
+Para reproduzir, acrescente `--nx809j-richtap-file-ops` ao comando R5 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_file_ops.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --output /path/file-ops-emulation.json
+```
+
+## RichTap file callbacks · R6 offline
+
+Four callbacks were reconstructed and checked in 14 ARM64 simulations with
+mocked module reference services. The object has 21 matching raw bodies with
+matching external targets. The callbacks are compiled for comparison and
+remain unregistered. The mmap and ioctl paths, integration and module CRCs
+remain pending. No device installation took place.

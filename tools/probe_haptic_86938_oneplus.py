@@ -219,6 +219,18 @@ def apply_nx809j_richtap_clean(module):
     source.write_text(text)
 
 
+def apply_nx809j_richtap_file_ops(module):
+    """Stage the reconstructed callbacks without registering a device."""
+    source = module / "haptic_hv.c"
+    header = ROOT / "drivers/haptic_86938_review/nx809j_richtap_file_ops.h"
+    text = source.read_text()
+    if header.name in text or any(name in text for name in ("richtap_file_open(", "richtap_file_release(",
+                                     "richtap_read(", "richtap_write(")):
+        raise ValueError("Unexpected existing RichTap file callbacks")
+    shutil.copyfile(header, module / header.name)
+    source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -233,6 +245,7 @@ def main():
     variant.add_argument("--nx809j-vbat", action="store_true", help="Use pinned AW8693X VBAT register definitions")
     variant.add_argument("--nx809j-chip-ops", action="store_true", help="Port selected pinned AW8693X operations")
     parser.add_argument("--nx809j-richtap-clean", action="store_true", help="Port the observed stock buffer reset")
+    parser.add_argument("--nx809j-richtap-file-ops", action="store_true", help="Stage RichTap file callbacks without registration")
     a = parser.parse_args()
     if sha(a.stock.read_bytes()) != STOCK_SHA:
         raise SystemExit("Unexpected stock module")
@@ -245,6 +258,8 @@ def main():
         apply_nx809j_chip_ops(module)
     if a.nx809j_richtap_clean:
         apply_nx809j_richtap_clean(module)
+    if a.nx809j_richtap_file_ops:
+        apply_nx809j_richtap_file_ops(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -282,6 +297,8 @@ def main():
         report["scope"] += " Selected operations use the pinned AW8693X source."
     if a.nx809j_richtap_clean:
         report["richtap_clean"] = "stock_buffer_reset_port"
+    if a.nx809j_richtap_file_ops:
+        report["richtap_file_ops"] = "callbacks_only_unregistered"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

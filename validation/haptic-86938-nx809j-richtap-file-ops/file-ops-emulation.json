@@ -1,0 +1,159 @@
+{
+  "candidate_sha256": "a6517b85cca38bb63140d610f0a728dfa71ecc43ad0f80bbeb5d01cbf8b9fafe",
+  "cases": [
+    {
+      "function": "richtap_file_open",
+      "input": 0,
+      "match": true,
+      "result": {
+        "events": [
+          "try_module_get"
+        ],
+        "private_data": 11259375,
+        "return": 4294967277
+      }
+    },
+    {
+      "function": "richtap_file_open",
+      "input": 1,
+      "match": true,
+      "result": {
+        "events": [
+          "try_module_get"
+        ],
+        "private_data": 3158016,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_file_release",
+      "input": 0,
+      "match": true,
+      "result": {
+        "events": [
+          "module_put"
+        ],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_file_release",
+      "input": 1,
+      "match": true,
+      "result": {
+        "events": [
+          "module_put"
+        ],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_file_release",
+      "input": 4096,
+      "match": true,
+      "result": {
+        "events": [
+          "module_put"
+        ],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_file_release",
+      "input": 18446744073709551615,
+      "match": true,
+      "result": {
+        "events": [
+          "module_put"
+        ],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_read",
+      "input": 0,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_read",
+      "input": 1,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_read",
+      "input": 4096,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_read",
+      "input": 18446744073709551615,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_write",
+      "input": 0,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 0
+      }
+    },
+    {
+      "function": "richtap_write",
+      "input": 1,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 1
+      }
+    },
+    {
+      "function": "richtap_write",
+      "input": 4096,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 4096
+      }
+    },
+    {
+      "function": "richtap_write",
+      "input": 18446744073709551615,
+      "match": true,
+      "result": {
+        "events": [],
+        "private_data": 11259375,
+        "return": 18446744073709551615
+      }
+    }
+  ],
+  "scope": "Isolated callbacks with simulated module reference services. No registration or hardware test.",
+  "stock_sha256": "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e"
+}
