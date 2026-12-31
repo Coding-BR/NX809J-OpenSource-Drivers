@@ -14,7 +14,7 @@ int sched_nbia_queuework_enable = 1;
 int sched_nbia_rate_tns;
 
 /* The stock interface accepts a signed decimal prefix and wraps at 32 bits. */
-static u32 nbia_decimal(const char *input)
+u32 nbia_parse_decimal(const char *input)
 {
 	u32 value = 0;
 	bool negative = false;
@@ -50,7 +50,7 @@ ssize_t sched_nbia_debug_store(struct kobject *kobj, struct kobj_attribute *attr
 	s32 value;
 
 	nbia_control_copy(input, buf);
-	value = nbia_decimal(input);
+	value = nbia_parse_decimal(input);
 	if (value <= 1)
 		WRITE_ONCE(sched_nbia_debug, value);
 	return count;
@@ -70,7 +70,7 @@ ssize_t sched_nbia_queuework_enable_store(struct kobject *kobj, struct kobj_attr
 
 	nbia_control_copy(input, buf);
 	printk(KERN_INFO "sched_nbia_queuework_enable_store-buf:%s \n", input);
-	value = nbia_decimal(input);
+	value = nbia_parse_decimal(input);
 	if (value <= 1) {
 		WRITE_ONCE(sched_nbia_queuework_enable, value);
 		mutex_lock(&r_buffer_lock);
@@ -94,7 +94,7 @@ ssize_t sched_nbia_rate_tns_store(struct kobject *kobj, struct kobj_attribute *a
 
 	nbia_control_copy(input, buf);
 	printk(KERN_INFO "sched_nbia_rate_tns_store-buf:%s \n", input);
-	value = nbia_decimal(input);
+	value = nbia_parse_decimal(input);
 	if (value <= 1000000000U)
 		WRITE_ONCE(sched_nbia_rate_tns, (int)value);
 	return count;
@@ -122,7 +122,7 @@ ssize_t sched_nbia_rbuffer_size_store(struct kobject *kobj, struct kobj_attribut
 
 	nbia_control_copy(input, buf);
 	printk(KERN_INFO "sched_nbia_rbuffer_size_store-buf:%s \n", input);
-	value = nbia_decimal(input);
+	value = nbia_parse_decimal(input);
 	if (((value - 1) >> 4) <= 0x270) {
 		mutex_lock(&r_buffer_lock);
 		if (r_buffer) {

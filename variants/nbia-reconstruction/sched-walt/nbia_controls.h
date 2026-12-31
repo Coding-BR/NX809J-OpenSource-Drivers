@@ -13,6 +13,7 @@ extern struct nbia_ring *r_buffer;
 extern struct mutex r_buffer_lock;
 extern int sched_nbia_queuework_enable;
 extern int sched_nbia_rate_tns;
+u32 nbia_parse_decimal(const char *input);
 
 #define NBIA_CONTROL_DECL(name) \
 	ssize_t name##_show(struct kobject *kobj, struct kobj_attribute *attr, char *buf); \

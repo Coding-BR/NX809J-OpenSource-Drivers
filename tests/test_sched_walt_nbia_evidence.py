@@ -63,6 +63,9 @@ class NbiaEvidenceTests(unittest.TestCase):
         for name in ("sched_nbia_debug", "sched_nbia_queuework_enable",
                      "sched_nbia_rate_tns", "sched_nbia_rbuffer_size"):
             self.assertEqual(emulation["cases_by_function"][name + "_store_show"], 34)
+        for name, count in (("get_early_migrate", 30), ("migrate_store_show", 96),
+                            ("migrate_candidate_safety", 4)):
+            self.assertEqual(emulation["cases_by_function"][name], count)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

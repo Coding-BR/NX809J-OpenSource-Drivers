@@ -89,3 +89,7 @@ For the isolated guest, set `GUEST` to a new path without spaces. Repeat with a 
 OUT="$GUEST" HARDENED=1 tools/build_zte_qemu_kernel.sh
 KERNEL_OUT="$GUEST/kernel-build" OUT="$GUEST/run" tools/run_zte_power_supply_qemu.sh
 ~~~
+
+### Gerador histórico do QEMU
+
+A evidência QEMU preserva o hash do gerador usado na execução original. A [cópia histórica](../references/zte-qemu-historical/README.md) mantém essa versão. O gerador atual inclui a suíte ZLOG. Um teste local compara os arquivos gerados para as suítes históricas com entradas sintéticas e confirma saídas idênticas. O teste de compatibilidade não executa o kernel convidado.

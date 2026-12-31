@@ -173,6 +173,50 @@ class Image:
                 raise ValueError("Harness heap exhausted")
             uc.mem_write(result, bytes(length))
             self.allocations.append((result, length))
+        elif name in ("strchr", "strnlen", "strsep"):
+            start = struct.unpack("<Q", uc.mem_read(a, 8))[0] if name == "strsep" else a
+            if not start:
+                result = 0
+            else:
+                data = bytearray()
+                for offset in range(min(b, 4096) if name == "strnlen" else 4096):
+                    byte = bytes(uc.mem_read(start + offset, 1))
+                    if byte == b"\0":
+                        break
+                    data.extend(byte)
+                if name == "strnlen":
+                    result = len(data)
+                elif name == "strchr":
+                    index = bytes(data).find(bytes([b & 255]))
+                    result = start + index if index >= 0 else (start + len(data) if not b else 0)
+                else:
+                    delimiter = bytes(uc.mem_read(b, 1))
+                    index = bytes(data).find(delimiter)
+                    next_ptr = start + index + 1 if index >= 0 else 0
+                    if index >= 0:
+                        uc.mem_write(start + index, b"\0")
+                    uc.mem_write(a, struct.pack("<Q", next_ptr))
+                    result = start
+        elif name == "scnprintf":
+            fmt = bytearray()
+            for offset in range(64):
+                byte = bytes(uc.mem_read(c + offset, 1))
+                if byte == b"\0":
+                    break
+                fmt.extend(byte)
+            if fmt == b" %d":
+                value = args[3] & 0xffffffff
+                if value & 0x80000000:
+                    value -= 1 << 32
+                data = (" " + str(value)).encode()
+            elif fmt == b"\n":
+                data = b"\n"
+            else:
+                raise ValueError("Unsupported scnprintf format " + repr(fmt))
+            data = data[:max(0, b-1)]
+            if b:
+                uc.mem_write(a, data + b"\0")
+            result = len(data)
         elif name == "strncpy":
             data = bytes(uc.mem_read(b, c))
             data = data.split(b"\0", 1)[0]
@@ -458,6 +502,74 @@ def control_cases(images, check):
             image.uc.hook_del(hook)
 
 
+def migrate_cases(images, check):
+    for up, debug, cpu in itertools.product((0, 1), (0, 1, 2), (0, 1, 7, 8, 0x7fffffff)):
+        results = []
+        for image in images:
+            uc = image.uc
+            for name, start in (("sched_early_up_migrate", 10), ("sched_early_down_migrate", 20)):
+                uc.mem_write(image.symbols[name], struct.pack("<8I", *range(start, start + 8)))
+            uc.mem_write(image.symbols["scp_udata"] + 0x108, bytes([debug]))
+            image.logs = []
+            result = image.call("get_early_" + ("up" if up else "down") + "_migrate", cpu) & 0xffffffff
+            results.append((result, image.logs[:]))
+        check("get_early_migrate", results, [up, debug, cpu])
+
+    values = (b"", b"1", b"1@", b"@1", b"1@2@3", b"1@@3", b"@@", b"1@2@3@4",
+              b"-1@2@3", b"1@-2", b"1@2@-3", b"+10@20@30\n", b"x@y@z",
+              b" 1 @ 2 @ 3 ", b"4294967296@2@3", b"999999999999999@2@3")
+    topologies = ((3, 12, 48, 192), (1, 2, 4, 8), (0, 0, 0, 0))
+    for up, text, masks in itertools.product((0, 1), values, topologies):
+        results = []
+        for image in images:
+            uc = image.uc
+            head = image.symbols["cluster_head"]
+            nodes = [RING + 0xd000 + 0x100 * i for i in range(4)]
+            chain = [head] + nodes
+            for i, node in enumerate(chain):
+                uc.mem_write(node, struct.pack("<QQ", chain[(i+1) % 5], chain[(i-1) % 5]))
+            for node, mask in zip(nodes, masks):
+                uc.mem_write(node + 16, struct.pack("<Q", mask))
+            uc.mem_write(image.symbols["num_sched_clusters"], struct.pack("<I", 4))
+            for name in ("sched_early_up_migrate", "sched_early_down_migrate"):
+                uc.mem_write(image.symbols[name], struct.pack("<8I", *range(8)))
+            source, output = RING + 0xf100, RING + 0x80000
+            uc.mem_write(source, text + b"\0" + bytes(256))
+            uc.mem_write(output, bytes(4096))
+            image.logs = []
+            prefix = "sched_early_" + ("up" if up else "down") + "migrate"
+            ret = image.call(prefix + "_store", 0, 0, source, len(text))
+            shown = image.call(prefix + "_show", 0, 0, output)
+            results.append((ret, shown, bytes(uc.mem_read(output, 128)),
+                            bytes(uc.mem_read(image.symbols["sched_early_up_migrate"], 32)),
+                            bytes(uc.mem_read(image.symbols["sched_early_down_migrate"], 32)), image.logs[:]))
+        check("migrate_store_show", results, [up, text.decode(), masks])
+
+    # Stock traps on these inputs. The candidate rejects them without writing.
+    image = images[1]
+    for cpu in (0xffffffff, 0x80000000):
+        actual = image.call("get_early_up_migrate", cpu) & 0xffffffff
+        check("migrate_candidate_safety", [0, actual], ["invalid_cpu", cpu])
+    for masks in ((0x100, 0, 0, 0), (1, 2, 4, 8)):
+        uc = image.uc
+        head = image.symbols["cluster_head"]
+        nodes = [RING + 0xd000 + 0x100 * i for i in range(4)]
+        chain = [head] + nodes
+        for i, node in enumerate(chain):
+            uc.mem_write(node, struct.pack("<QQ", chain[(i+1) % 5], chain[(i-1) % 5]))
+        for node, mask in zip(nodes, masks):
+            uc.mem_write(node + 16, struct.pack("<Q", mask))
+        uc.mem_write(image.symbols["num_sched_clusters"], struct.pack("<I", 5))
+        address = image.symbols["sched_early_up_migrate"]
+        before = struct.pack("<8I", *range(8))
+        uc.mem_write(address, before)
+        source = RING + 0xf100
+        uc.mem_write(source, b"1@2@3\0" + bytes(256))
+        result = image.call("sched_early_upmigrate_store", 0, 0, source, 5) & 0xffffffff
+        actual = (result, bytes(uc.mem_read(address, 32)))
+        check("migrate_candidate_safety", [((-22) & 0xffffffff, before), actual], ["topology", masks])
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
@@ -469,6 +581,9 @@ def run(stock, candidate):
     for name in ("sched_nbia_debug", "sched_nbia_queuework_enable", "sched_nbia_rate_tns",
                  "sched_nbia_rbuffer_size"):
         counts[name + "_store_show"] = 0
+    counts["get_early_migrate"] = 0
+    counts["migrate_store_show"] = 0
+    counts["migrate_candidate_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -580,6 +695,7 @@ def run(stock, candidate):
         check("nbia_fork_init", results, [uid, mask, prio, present])
     affinity_cases(images, check, rng)
     control_cases(images, check)
+    migrate_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

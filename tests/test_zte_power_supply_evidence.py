@@ -95,7 +95,8 @@ class PowerSupplyEvidence(unittest.TestCase):
             self.assertEqual(run["passed_iterations"], 10)
             self.assertEqual(run["kernel_failure_markers"], 0)
         for name, sha in qemu["source_sha256"].items():
-            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), sha, name)
+            source = qemu.get("historical_sources", {}).get(name, name)
+            self.assertEqual(hashlib.sha256((ROOT / source).read_bytes()).hexdigest(), sha, name)
         for name, sha in read("type-trace")["source_sha256"].items():
             self.assertEqual(qemu["source_sha256"]["variants/u30-reference/zte_power_supply/" + name], sha)
 
