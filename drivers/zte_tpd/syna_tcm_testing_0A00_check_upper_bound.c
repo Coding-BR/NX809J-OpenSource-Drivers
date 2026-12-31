@@ -1,17 +1,15 @@
-bool __fastcall syna_tcm_testing_0A00_check_upper_bound(void *data,
-                                                       void *limit,
-                                                       int column,
-                                                       int row)
-{
-  __int16 *a1 = data;
-  __int16 *a2 = limit;
-  int v4; // w19
-  int v5; // w20
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+#include <linux/unaligned.h>
 
-  v4 = *a1;
-  v5 = *a2;
-  if ( v4 > v5 )
-    printk(unk_3C643, "syna_tcm_testing_0A00_check_upper_bound",
-           (unsigned int)row, (unsigned int)column, v4, v5);
-  return v4 <= v5;
+bool syna_tcm_testing_0A00_check_upper_bound(void *data, void *limit,
+				int column, int row)
+{
+	s16 value = (s16)get_unaligned_le16(data);
+	s16 threshold = (s16)get_unaligned_le16(limit);
+
+	if (value > threshold)
+		printk("\0013[error] %s: Fail on (rows:%2d,cols:%2d)=%5d, limit(upper bound):%4d\n",
+		       "syna_tcm_testing_0A00_check_upper_bound", row, column, value, threshold);
+	return value <= threshold;
 }

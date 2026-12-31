@@ -26,73 +26,8 @@ make -j"${JOBS:-8}" -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
   KBUILD_GENDWARFKSYMS_STABLE=1 M="$OUT/module" \
   KCFLAGS="-fmacro-prefix-map=$OUT/module=../soc-repo/drivers/input/touchscreen/zte -fdebug-prefix-map=$OUT/module=../soc-repo/drivers/input/touchscreen/zte" \
   KBUILD_EXTRA_SYMBOLS="$OUT/resolved.symvers" modules 2>&1 | tee "$OUT/build.log"
-for suite in resets workers edge gestures charger queues; do
-  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_$suite.py" --stock "$STOCK" \
-    --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-$suite.json"
-done
-for suite in spi-layout spi-power spi-probe spi-transfer v1-read v1-write v1-read-message v1-limits; do
-  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_${suite//-/_}.py" --stock "$STOCK" \
-    --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-$suite.json"
-done
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_tcm_reset.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-tcm-reset.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_ioctls.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-ioctls.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_tcm_command.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-tcm-command.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_reports.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-reports.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_disconnect.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-disconnect.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_dev_probe.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-dev-probe.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_power.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-power.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_raw_read.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-raw-read.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_raw_write.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-raw-write.json"
-for index in 1 2; do
-  suffix=buffer-copy
-  if [[ "$index" == 2 ]]; then suffix=buffer-copy-second; fi
-  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_copy.py" --stock "$STOCK" \
-    --candidate "$OUT/module/zte_tpd.ko" --stock-index 3 --candidate-index "$index" \
-    > "$OUT/zte-tpd-$suffix.json"
-done
-for entry in 'legacy:0:syna_tcm_buf_copy' 'legacy-zero:1:syna_tcm_buf_copy_0' 'legacy-one:2:syna_tcm_buf_copy_1'; do
-  IFS=: read -r suffix stock_index symbol <<< "$entry"
-  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_copy.py" --stock "$STOCK" \
-    --candidate "$OUT/module/zte_tpd.ko" --stock-index "$stock_index" \
-    --candidate-index 0 --candidate-symbol "$symbol" --ignore-return \
-    > "$OUT/zte-tpd-buffer-copy-$suffix.json"
-done
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_alloc.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-buffer-alloc.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_alloc.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" --fixed > "$OUT/zte-tpd-buffer-alloc-fixed.json"
-for operation in lock unlock unlock-second; do
-  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_lock.py" --stock "$STOCK" \
-    --candidate "$OUT/module/zte_tpd.ko" --operation "$operation" \
-    > "$OUT/zte-tpd-buffer-$operation.json"
-done
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_static_config.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-static-config.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_set_static_config.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-set-static-config.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_dynamic_config.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-dynamic-config.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_play_game.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-play-game.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_report_rate.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-report-rate.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_touch_levels.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-touch-levels.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_display_rotation.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-display-rotation.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_set_touch_report.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-set-touch-report.json"
-"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_clear_command.py" --stock "$STOCK" \
-  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-clear-command.json"
+"$TEST_PYTHON" "$ROOT/tools/run_zte_tpd_suites.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" --jobs "${TEST_JOBS:-4}"
 "$TEST_PYTHON" "$ROOT/tools/compare_zte_tpd_functions.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --report-only > "$OUT/zte-tpd-functions.json"
 "$TEST_PYTHON" "$ROOT/tools/test_compare_zte_tpd_functions.py" --stock "$STOCK" \

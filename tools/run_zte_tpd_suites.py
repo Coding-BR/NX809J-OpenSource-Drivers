@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Run independent offline ARM64 comparisons with bounded concurrency."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+import subprocess
+import sys
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("stock", "candidate", "reports"):
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--jobs", type=int, default=4)
+    a = p.parse_args()
+    root = Path(__file__).resolve().parent
+    suites = """resets workers edge gestures charger queues spi-layout spi-power spi-probe
+    spi-transfer v1-read v1-write v1-read-message v1-limits tcm-reset ioctls tcm-command
+    reports disconnect dev-probe power raw-read raw-write buffer-alloc buffer-lock buffer-unlock
+    buffer-unlock-second static-config set-static-config dynamic-config play-game report-rate
+    touch-levels display-rotation set-touch-report clear-command bounds partition-names""".split()
+    special = {"buffer-lock": ("buffer_lock", ["--operation", "lock"]),
+               "buffer-unlock": ("buffer_lock", ["--operation", "unlock"]),
+               "buffer-unlock-second": ("buffer_lock", ["--operation", "unlock-second"]),
+               "buffer-alloc-fixed": ("buffer_alloc", ["--fixed"])}
+    for i, suffix in enumerate(("", "-second", "-legacy", "-legacy-zero", "-legacy-one")):
+        if i < 2:
+            args = ["--stock-index", "3", "--candidate-index", str(i + 1)]
+        else:
+            symbol = ("syna_tcm_buf_copy", "syna_tcm_buf_copy_0", "syna_tcm_buf_copy_1")[i-2]
+            args = ["--stock-index", str(i-2), "--candidate-index", "0",
+                    "--candidate-symbol", symbol, "--ignore-return"]
+        special["buffer-copy" + suffix] = ("buffer_copy", args)
+    names = sorted(set(suites) | special.keys())
+    a.reports.mkdir(parents=True, exist_ok=True)
+    def run(name):
+        stem, extra = special.get(name, (name.replace("-", "_"), []))
+        cmd = [sys.executable, str(root / ("test_zte_tpd_" + stem + ".py")),
+               "--stock", str(a.stock), "--candidate", str(a.candidate), *extra]
+        result = subprocess.run(cmd, capture_output=True, text=True)
+        if result.returncode:
+            raise RuntimeError(f"{name}: {result.stderr}\n{result.stdout[:1000]}")
+        (a.reports / ("zte-tpd-" + name + ".json")).write_text(result.stdout)
+        return name
+    with ThreadPoolExecutor(max_workers=max(1, min(a.jobs, 8))) as pool:
+        for future in as_completed([pool.submit(run, n) for n in names]):
+            print("PASS", future.result(), flush=True)
+if __name__ == "__main__":
+    main()

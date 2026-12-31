@@ -1,5 +1,12 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Limites e partições / Bounds and partitions
+
+Quatro comparações de limites passaram em [1.728 casos ARM64](../validation/zte-tpd-bounds.json), cobrindo valores com e sem sinal e entradas desalinhadas. A [tabela de partições](../validation/zte-tpd-partition-names.json) passou em 33 casos, incluindo IDs inválidos. A comparação da tabela resolve os ponteiros ELF e verifica as strings. O comparador de funções ainda pode distinguir a tabela nomeada da tabela original. O [relatório completo](../validation/zte-tpd-trial.json) reúne 255.090 verificações offline. São 110 de 359 nomes originais normalizados iguais e 249 diferentes. Restam 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.
+
+Four bound comparisons passed 1,728 ARM64 cases covering signed and unsigned values and unaligned inputs. The partition table passed 33 cases, including invalid IDs. The table test resolves ELF pointers and checks the strings. The function comparator can still distinguish the named table from the original table. The full report contains 255,090 offline checks. Normalized comparison matched 110 of 359 stock names, with 249 different. 376 diagnostics remain in 58 files. Two builds matched. No installation.
+
+
 ## Encerramento de comando / Command termination
 
 O encerramento agora verifica o ponteiro e chama o callback tipado. A [comparação ARM64](../validation/zte-tpd-clear-command.json) passou em 8 casos de ponteiro, callback e CFI. O [relatório](../validation/zte-tpd-trial.json) reúne 253.329 verificações offline. A comparação normalizada encontrou 106 de 359 nomes originais iguais e 253 diferentes. Restam 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.

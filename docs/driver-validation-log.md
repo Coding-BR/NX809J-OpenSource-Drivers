@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Limites e partições passaram em 1.761 casos ARM64. Comparação normalizada encontrou 110 de 359 nomes iguais. Sem instalação. / Bounds and partitions passed 1,761 ARM64 cases. Normalized comparison matched 110 of 359 names. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Encerramento de comando passou em 8 casos ARM64. Comparação normalizada encontrou 106 de 359 nomes iguais. Sem instalação. / Command termination passed 8 ARM64 cases. Normalized comparison matched 106 of 359 names. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Relatórios de toque passaram em 10.370 casos simulados. Comparação normalizada encontrou 105 de 359 nomes iguais. Restam 376 diagnósticos em 58 arquivos. Sem instalação. / Touch-report settings passed 10,370 simulated cases. Normalized comparison matched 105 of 359 names. 376 diagnostics remain in 58 files. No installation.

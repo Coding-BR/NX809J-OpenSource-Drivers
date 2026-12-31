@@ -1,4 +1,7 @@
-static const char *const partition_names[23] = {
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+static const char * const partition_names[] = {
   "APP_CODE",
   "APP_CODE_COPRO",
   "APP_CONFIG",
@@ -28,7 +31,7 @@ char *syna_tcm_get_partition_id_string(enum flash_area partition_id)
 {
   unsigned int index = (unsigned int)partition_id - 1;
 
-  if (index <= 0x16)
+  if (index < ARRAY_SIZE(partition_names))
     return (char *)partition_names[index];
 
   return " ";
