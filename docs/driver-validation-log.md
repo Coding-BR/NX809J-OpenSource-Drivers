@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitores CS e MTP passaram em 2.600 comparações. Três de nove chamadores flash tipados. Restam 249 diagnósticos em 32 arquivos. Sem instalação. / CS and MTP readers passed 2,600 comparisons. Three of nine flash callers typed. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Primeiro chamador flash tipado passou em 3.650 comparações. Oito chamadores pendentes. Restam 251 diagnósticos em 32 arquivos. Sem instalação. / First typed flash caller passed 3,650 comparisons. Eight callers remain. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Seleção do painel passou em 159 comparações. Restam 252 diagnósticos em 32 arquivos. Sem instalação. / Panel selection passed 159 comparisons. No installation.

@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura de configuração CS e MTP / CS and MTP configuration reads
+
+Os [dois leitores](../validation/zte-tpd-flash-readers.json) agora usam estruturas de acesso e buffer com layout definido. Passaram em 2.600 comparações simuladas, 1.300 por leitor. O leitor MTP também rejeita a ausência de dados de boot. As análises Ghidra de [CS](../validation/zte-tpd-flash-cs-ghidra.json) e [MTP](../validation/zte-tpd-flash-mtp-ghidra.json) cobriram 788 e 832 bytes. A descompilação teve avisos de fluxo de controle e foi parcial.
+
+O teste detectou uma diferença nos buffers temporários de pilha. A correção usa `struct tcm_buffer`. O campo de versão é lido como um byte, conforme a instrução original. Três dos nove chamadores flash têm descritor tipado. Os outros seis exigem auditoria antes da instalação. A bateria soma **474.196 verificações em 83 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 249 diagnósticos rigorosos em 32 arquivos. Sem acesso físico à flash ou instalação.
+
+The [two readers](../validation/zte-tpd-flash-readers.json) now use defined access and buffer layouts. They passed 2,600 simulated comparisons, 1,300 per reader. The MTP reader also rejects a missing boot-info pointer. Ghidra analyses of [CS](../validation/zte-tpd-flash-cs-ghidra.json) and [MTP](../validation/zte-tpd-flash-mtp-ghidra.json) covered 788 and 832 bytes. Decompilation was partial with control-flow warnings.
+
+Testing exposed a mismatch in the temporary stack buffers. The fix uses `struct tcm_buffer`. The version is read as one byte, matching the stock instruction. Three of nine flash callers have typed descriptors. The other six require audit before installation. The full suite contains **474,196 checks across 83 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 249 strict diagnostics remain in 32 files. No physical flash access or installation.
+
+
 ## Chamador de leitura flash / Flash read caller
 
 O [primeiro chamador](../validation/zte-tpd-flash-caller.json) agora reserva uma estrutura de acesso flash com tamanho e deslocamentos verificados. Passou em 3.650 comparações simuladas de leitura, alocação e mudança de modo. A [análise Ghidra](../validation/zte-tpd-flash-caller-ghidra.json) cobriu 732 bytes de código. A descompilação teve avisos de fluxo de controle e foi parcial.

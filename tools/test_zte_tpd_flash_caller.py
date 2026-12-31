@@ -21,8 +21,8 @@ class FlashCaller(BufferCopy):
                    "syna_tcm_read_flash", "__mutex_init", "__stack_chk_fail")
     data_symbols = {"dummy_lock_key": MEM+0x7000}
 
-    def __init__(self, path):
-        super().__init__(path, 0, "syna_tcm_read_flash_address")
+    def __init__(self, path, symbol="syna_tcm_read_flash_address"):
+        super().__init__(path, 0, symbol)
         uc = self.uc
         uc.mem_map(TASK, 0x10000)
         uc.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
@@ -31,7 +31,7 @@ class FlashCaller(BufferCopy):
         with path.open("rb") as f:
             elf = ELFFile(f)
             syms = elf.get_section_by_name(".symtab")
-            selected = (syms.get_symbol_by_name("syna_tcm_read_flash_address") or [])[0]
+            selected = (syms.get_symbol_by_name(symbol) or [])[0]
             targets = {CODE+s["st_value"]: n for n in self.extra_stubs
                        for s in syms.get_symbol_by_name(n) or []
                        if s["st_shndx"] == selected["st_shndx"]}
