@@ -38,6 +38,16 @@ class FastRpcReviewTests(unittest.TestCase):
         self.assertEqual(signal["differences"], 0)
         self.assertEqual(signal["layout"]["nx_layout_signal_size"], 40)
 
+    def test_ioctl_emulation_evidence(self):
+        report = load(ROOT / "validation/frpc-adsprpc-20261231-candidate.json")
+        ioctl = load(ROOT / "validation/fastrpc-adsprpc-source-20261231/ioctl-arm64.json")
+        self.assertEqual(ioctl["candidate_sha256"], report["candidate_sha256"])
+        self.assertEqual(ioctl["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(ioctl["cases"], 480)
+        self.assertEqual(ioctl["cached_info_cases"], 54)
+        self.assertEqual(ioctl["differences"], 0)
+        self.assertIn("__arch_copy_to_user", ioctl["observed_services"])
+
     def test_evidence_remains_partial(self):
         report = load(ROOT / "validation/frpc-adsprpc-20261231-candidate.json")
         build = load(EVIDENCE / "build-report.json")

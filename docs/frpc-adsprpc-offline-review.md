@@ -12,6 +12,8 @@ A revisão recuperou as notificações de processos dinâmicos, a consulta de PI
 
 A espera de sinais coincidiu em 8.750 cenários ARM64 simulados, incluindo cancelamento, ausência de grupo, valores de tempo limite e estados após despertar. Os offsets da candidata foram conferidos em um objeto ARM64 compilado. Bloqueios, espera e conversão de tempo foram simulados. Concorrência real, tracepoints ativos e DSP seguem sem teste. O [relatório](../validation/fastrpc-adsprpc-source-20261231/signal-arm64.json) registra o escopo.
 
+O `ioctl` também coincidiu em 480 cenários de erros e encerramento e 54 consultas de informações em cache. As cópias de usuário e os serviços do kernel foram simulados. Consultas sem cache e outras operações bem-sucedidas ainda dependem de validação. O [relatório](../validation/fastrpc-adsprpc-source-20261231/ioctl-arm64.json) registra o escopo.
+
 ## English
 
 The [candidate](../variants/nx809j-fastrpc-port/) combines pinned public OnePlus and OPPO SM8850 revisions. The [manifest](../variants/nx809j-fastrpc-port/sources.json) records URLs, hashes and adaptations. The [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) uses normalized line endings. Unmodified files retain their upstream bytes.
@@ -23,6 +25,8 @@ Of 225 function bodies, 202 match raw bytes and 223 match after direct-branch no
 The review restored dynamic-process notifications, PID queries and handling of an already-signaled completion. Kbuild enables mem_buf and GLINK for diagnosis and prioritizes the vendor GLINK header. The remaining function differences and operation ordering require review. No signing, installation or device testing occurred in this round. Do not load the candidate.
 
 Signal-wait behavior matched in 8,750 emulated ARM64 scenarios covering cancellation, missing groups, timeouts and post-wakeup states. Candidate offsets were checked against a compiled ARM64 layout object. Locks, waits and time conversion were mocked. Real concurrency, active tracepoints and DSP hardware remain untested. The [report](../validation/fastrpc-adsprpc-source-20261231/signal-arm64.json) records the scope.
+
+The `ioctl` matched in 480 error and teardown scenarios and 54 cached information queries. User copies and kernel services were modeled. Uncached queries and other successful operations remain untested. The [report](../validation/fastrpc-adsprpc-source-20261231/ioctl-arm64.json) records the scope.
 
 ## Evidências e reprodução / Evidence and reproduction
 
@@ -64,6 +68,11 @@ python3 tools/build_fastrpc_layout.py \
   --output "$NEW_DIR/layout"
 
 python3 tools/test_fastrpc_signal_arm64.py \
+  --stock "$STOCK_DIR/frpc-adsprpc.ko" \
+  --candidate "$NEW_DIR/fastrpc/build-a/frpc-adsprpc.ko" \
+  --layout "$NEW_DIR/layout/fastrpc_layout.o"
+
+python3 tools/test_fastrpc_ioctl_arm64.py \
   --stock "$STOCK_DIR/frpc-adsprpc.ko" \
   --candidate "$NEW_DIR/fastrpc/build-a/frpc-adsprpc.ko" \
   --layout "$NEW_DIR/layout/fastrpc_layout.o"
