@@ -1,0 +1,19 @@
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -24,6 +24,7 @@
+ #include <trace/events/power.h>
+ #include "walt.h"
+ #include "nbia_boost.h"
++#include "nbia_init.h"
+ #include "nbia_task.h"
+ #include "trace.h"
+ #include "sysctl_walt_stats.h"
+@@ -6121,6 +6122,8 @@
+ 	walt_cfs_init();
+ 	walt_halt_init();
+ 	walt_mvp_lock_ordering_init();
++	if (nbia_init())
++		pr_err("sched-walt: NBIA initialization failed\n");
+ 
+ 	wait_for_completion_interruptible(&tick_sched_clock_completion);
+ 

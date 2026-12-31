@@ -125,6 +125,11 @@ class Image:
         external = {address: name for name, address in self.stubs.items()}
         uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
                     begin=STUB, end=STOP - 1)
+        for name in ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker"):
+            address = self.symbols.get(name)
+            if address:
+                uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
+                            begin=address, end=address)
 
     def reset_heap(self):
         self.heap = RING + 0x20000
@@ -139,14 +144,40 @@ class Image:
         self.normal_calls = []
         self.scheduler_calls = []
         self.scheduler_result = 0
+        self.init_mode = False
+        self.init_failure = None
+        self.init_calls = []
 
     def stub(self, uc, pc, external):
+        if self.init_mode:
+            internal = ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker")
+            for name in internal:
+                if pc == self.symbols.get(name):
+                    self.init_calls.append(name)
+                    result = (0 if self.init_failure == "ring" else RING + 0xc000) if name == "createRingBuffer" else 0
+                    if name == "nbia_start_worker" and self.init_failure == "worker":
+                        result = 0xfffffff4
+                    uc.reg_write(ARGS[0], result)
+                    uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+                    return
         if pc not in external:
             return
         name = external[pc]
         args = [uc.reg_read(register) for register in ARGS]
         a, b, c = args[:3]
-        if name in ("_printk", "printk", "_printk_deferred"):
+        if self.init_mode and name in ("kobject_create_and_add", "kobject_put", "sysfs_create_group",
+                                       "tracepoint_probe_register", "tracepoint_probe_unregister",
+                                       "synchronize_rcu", "synchronize_srcu"):
+            self.init_calls.append(name)
+            if name == "kobject_create_and_add":
+                result = 0 if self.init_failure == "kobject" else RING + 0xc100
+            elif name == "sysfs_create_group" and self.init_failure == "sysfs":
+                result = 0xfffffff4
+            elif name == "tracepoint_probe_register" and self.init_failure == "hook":
+                result = 0xffffffea
+            else:
+                result = 0
+        elif name in ("_printk", "printk", "_printk_deferred"):
             fmt = bytearray()
             for offset in range(512):
                 byte = bytes(uc.mem_read(a + offset, 1))
@@ -1015,6 +1046,60 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def nbia_init_cases(images, check):
+    def read_string(image, pointer):
+        data = bytearray()
+        for offset in range(128):
+            byte = bytes(image.uc.mem_read(pointer + offset, 1))
+            if byte == b"\0":
+                return data.decode()
+            data.extend(byte)
+        raise ValueError("Unterminated attribute name")
+
+    def attrs(image):
+        uc = image.uc
+        group = image.symbols["nbia_attr_group"]
+        array = struct.unpack("<Q", uc.mem_read(group + 24, 8))[0]
+        result = []
+        for i in range(32):
+            pointer = struct.unpack("<Q", uc.mem_read(array + 8 * i, 8))[0]
+            if not pointer:
+                return result
+            name, mode = struct.unpack("<QH", uc.mem_read(pointer, 10))
+            show, store = struct.unpack("<QQ", uc.mem_read(pointer + 16, 16))
+            result.append((read_string(image, name), mode, bool(show), bool(store)))
+        raise ValueError("Unterminated attribute list")
+
+    check("nbia_init_attributes", [attrs(image) for image in images], ["stock_order_mode_callbacks"])
+    image = images[1]
+    uc = image.uc
+    expected = {
+        "ring": (0xfffffff4, ["createRingBuffer"]),
+        "kobject": (0xfffffff4, ["createRingBuffer", "kobject_create_and_add", "destroyRingBuffer"]),
+        "worker": (0xfffffff4, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
+                                 "kobject_put", "destroyRingBuffer"]),
+        "hook": (0xffffffea, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
+                              "tracepoint_probe_register", "nbia_stop_worker", "kobject_put", "destroyRingBuffer"]),
+        "sysfs": (0xfffffff4, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
+                               "tracepoint_probe_register", "sysfs_create_group", "tracepoint_probe_unregister",
+                               "synchronize_srcu", "synchronize_rcu", "nbia_stop_worker", "kobject_put",
+                               "destroyRingBuffer"]),
+        None: (0, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
+                   "tracepoint_probe_register", "sysfs_create_group"]),
+    }
+    for failure, (return_value, calls) in expected.items():
+        image.reset_heap()
+        image.init_mode, image.init_failure, image.init_calls = True, failure, []
+        uc.mem_write(image.symbols["r_buffer"], bytes(8))
+        uc.mem_write(image.symbols["scp_udata"], bytes([0xff]) * 272)
+        result = image.call("nbia_init") & 0xffffffff
+        image.init_mode = False
+        active = struct.unpack("<Q", uc.mem_read(image.symbols["scp_udata"] + 0xf8, 8))[0]
+        ring = struct.unpack("<Q", uc.mem_read(image.symbols["r_buffer"], 8))[0]
+        actual = (result, image.init_calls[:], active, bool(ring))
+        check("nbia_init_failure_safety", [(return_value, calls, 32000000, failure is None), actual], [failure])
+
+
 def scp_control_cases(images, check):
     values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
               b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
@@ -1119,6 +1204,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["nbia_init_attributes"] = 0
+    counts["nbia_init_failure_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -1239,6 +1326,7 @@ def run(stock, candidate):
     scp_config_cases(images, check)
     scp_work_cases(images, check, rng)
     scp_wakeup_safety_cases(images, check)
+    nbia_init_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

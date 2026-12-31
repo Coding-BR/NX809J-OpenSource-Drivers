@@ -861,3 +861,4 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 
 
 **ZRAM · limites e fonte Linux / boundaries and Linux source.** [A revisão 6.12.23](zram-oneplus-source-probe.md) documenta a proteção de tamanho zero e sua diferença em seis casos simulados. A candidata permanece parcial, sem instalação. / The candidate remains partial. No installation.
+**WALT · inicialização NBIA / NBIA initialization.** [Grupo de 11 atributos e caminho de inicialização](sched-walt-nbia-reconstruction.md) reconstruídos. A emulação verificou nomes e permissões e seis cenários de sucesso e falha com liberação de recursos. Restam 32 nomes de funções ausentes. Dois builds idênticos. Sem instalação. / Other hooks and complete unload remain unverified. No installation.

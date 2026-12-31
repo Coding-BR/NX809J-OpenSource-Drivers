@@ -25,8 +25,18 @@
     "variants/nbia-reconstruction/sched-walt/nbia_sysfs_extra.h",
     "variants/nbia-reconstruction/sched-walt/nbia_scp_config.c",
     "variants/nbia-reconstruction/sched-walt/nbia_scp_work.c",
-    "variants/nbia-reconstruction/sched-walt/nbia_scp_work.h"
+    "variants/nbia-reconstruction/sched-walt/nbia_scp_work.h",
+    "variants/nbia-reconstruction/sched-walt/nbia_init.c",
+    "variants/nbia-reconstruction/sched-walt/nbia_init.h"
   ],
+  "nbia_init_attribute_evidence": {
+    "method": "ELF .data and .rodata relocations plus ARM64 emulation of ordered names and permissions",
+    "mode": "0664",
+    "stock_symbols": [
+      "nbia_attrs",
+      "nbia_attr_group"
+    ]
+  },
   "scope": "Stock ARM64 symbols and secondary decompiler references. Decompiled output is not compilable source.",
   "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d",
   "symbols": {
@@ -204,6 +214,14 @@
       "raw_sha256": "042e5709183ae4cb936e3b4935780d8f956c2e414962183a111074c93e21e50c",
       "section": ".text",
       "size": 76
+    },
+    "nbia_init": {
+      "decompiler_reference_sha256": "41fcefcff8cdfff4e921811786b1227bade6326bb78b5642a6bc4c06b2c42256",
+      "decompiler_reference_url": "https://raw.githubusercontent.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt/nbia_init.c",
+      "offset": "0x3cae8",
+      "raw_sha256": "c6ad8e142ae4f355af898a42c59d9969c972d339bee0635710bc632464903b21",
+      "section": ".text",
+      "size": 464
     },
     "nbia_sched_setaffinity_early": {
       "decompiler_reference_sha256": "701b72f3ff6b342af84f7cc4e9986ccc327f2ada675ceaa35a270600f3b5f431",
