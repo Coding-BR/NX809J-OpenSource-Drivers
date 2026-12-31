@@ -130,6 +130,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["android_rvh_enqueue_task"], 3072)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_set_task_cpu"], 1536)
         self.assertEqual(emulation["cases_by_function"]["update_history"], 2000)
+        self.assertEqual(emulation["cases_by_function"]["walt_update_task_ravg"], 4608)
         self.assertEqual(emulation["cases_by_function"]["android_vh_dup_task_struct"], 6)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_wake_up_new_task"], 16)
         self.assertEqual(emulation["cases_by_function"]["smart_freq_init"], 110)

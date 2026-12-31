@@ -34,6 +34,8 @@ SETCPU_CALL_ARGS = {"walt_update_task_ravg": 5, "update_cluster_load_subtraction
                     "system_32bit_el0_cpumask": 0, "_printk_deferred": 8, "cycle": 2}
 HISTORY_CALL_ARGS = {"nbia_task_demand_boost": 2, "fixup_walt_sched_stats_common": 4,
                      "sched_update_nr_prod": 2, "update_rq_clock": 1}
+RAVG_CALL_ARGS = {"update_history": 5, "fixup_walt_sched_stats_common": 4,
+                  "sched_update_nr_prod": 2, "account_yields": 1, "update_rq_clock": 1}
 FUNCTIONS = ("isEmpty", "isFull", "getCnt", "getSize", "setSize", "debug",
              "clear", "addItem", "getMostFrequent", "dump", "print", "printAttr",
              "dumpToBuf")
@@ -202,6 +204,8 @@ class Image:
         self.history_mode = False
         self.history_boost = 0
         self.history_calls = []
+        self.ravg_mode = False
+        self.ravg_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -224,6 +228,12 @@ class Image:
                     uc.reg_write(getattr(arm, "UC_ARM64_REG_X" + str(reg)), value)
 
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
+
+    def ravg_stub(self, uc, name):
+        arguments = tuple(uc.reg_read(register) for register in ARGS[:RAVG_CALL_ARGS[name]])
+        self.ravg_calls.append((name, arguments))
+        uc.reg_write(ARGS[0], 0)
+        uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
 
     def history_stub(self, uc, name):
         arguments = tuple(uc.reg_read(register) for register in ARGS[:HISTORY_CALL_ARGS[name]])
@@ -262,6 +272,17 @@ class Image:
         uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
 
     def stub(self, uc, pc, external):
+        if self.ravg_mode:
+            name = external.get(pc)
+            if pc == self.symbols.get("sched_update_nr_prod"):
+                name = "sched_update_nr_prod"
+            if name in RAVG_CALL_ARGS:
+                self.ravg_stub(uc, name)
+                return
+            if name == "__sw_hweight16":
+                uc.reg_write(ARGS[0], (uc.reg_read(ARGS[0]) & 65535).bit_count())
+                uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+                return
         if self.history_mode:
             name = external.get(pc)
             if pc == self.symbols.get("sched_update_nr_prod"):
@@ -1231,6 +1252,80 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def ravg_cases(images, check):
+    hooks = []
+    seen = set()
+    task, rq, cycle = RING + 0x80000, RING + 0x90000, RING + 0xb2000
+    for image in images:
+        for name in ("update_history", "fixup_walt_sched_stats_common", "account_yields"):
+            for address in image.function_addresses[name]:
+                def intercept(uc, pc, size, _, image=image, name=name):
+                    if image.ravg_mode:
+                        image.ravg_stub(uc, name)
+                hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+
+        def cycle_read(uc, pc, size, _, image=image):
+            image.ravg_calls.append(("cycle", tuple(uc.reg_read(r) for r in ARGS[:2])))
+            uc.reg_write(ARGS[0], uc.reg_read(ARGS[1]) * 2)
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
+        hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, cycle_read, begin=cycle, end=cycle)))
+        image.uc.mem_write(cycle - 4, struct.pack("<I", 0x1ad10dea))
+        image.uc.mem_write(image.symbols["walt_get_cycle_counts_cb"], struct.pack("<Q", cycle))
+
+    try:
+        for event, mark, wall, irq, idle, queued, cpu, cycles, current in itertools.product(
+                range(6), (0, 100000000, 100001000), (100001000, 105000000, 120000000, 145000000),
+                (0, 1000), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)):
+            results = []
+            for image in images:
+                uc = image.uc
+                wts, wrq = task + 0x1440, RING + 0x40000 + cpu * 0x2000
+                uc.mem_write(task, bytes(0x1800))
+                uc.mem_write(rq, bytes(0x1000))
+                uc.mem_write(wrq, bytes(0x1000))
+                uc.mem_write(RING + 0xc0000, bytes(0x1800))
+                uc.mem_write(rq, struct.pack("<I", 1))
+                uc.mem_write(rq + 0xe30, struct.pack("<I", cpu))
+                uc.mem_write(rq + 0xd10, struct.pack("<Q", task if current else RING + 0xc0000))
+                uc.mem_write(task + 0x28, struct.pack("<I", cpu))
+                uc.mem_write(task + 0x90, struct.pack("<I", queued))
+                uc.mem_write(task + 0x94, struct.pack("<i", 120))
+                uc.mem_write(wts, struct.pack("<I", 4 if idle else 0))
+                uc.mem_write(wts + 8, struct.pack("<QQ", mark, 100000000))
+                uc.mem_write(wrq + 8, struct.pack("<Q", RING + 0xa1000))
+                uc.mem_write(RING + 0xa1024, struct.pack("<II", 1000, 1000))
+                offset = wrq - image.symbols["walt_rq"]
+                uc.mem_write(image.symbols["sau_normal_util"] + 0x1000 + offset, struct.pack("<I", 1024))
+                uc.mem_write(wrq + 0x40, struct.pack("<Q", 100000000))
+                uc.mem_write(wrq + 0x78, struct.pack("<Q", 1024 if cpu == 0 else 512))
+                uc.mem_write(wrq + 0x268, struct.pack("<Q", 100000000))
+                uc.mem_write(wrq + 0x200, struct.pack("<QQ", RING + 0xb3000, RING + 0xb4000))
+                uc.mem_write(RING + 0xb3000, bytes(1000))
+                uc.mem_write(RING + 0xb4000, bytes(1000))
+                uc.mem_write(RING + 0xf0000 + cpu * 8, struct.pack("<Q", offset))
+                for name, value in (("sched_ravg_window", 20000000), ("walt_scale_demand_divisor", 19531),
+                                    ("use_cycle_counter", cycles), ("pipeline_nr", 0), ("sysctl_walt_features", 0),
+                                    ("sysctl_panic_on_walt_bug", 0), ("in_sched_bug", 0),
+                                    ("sched_load_granule", 20000), ("boost_policy", 0), ("num_sched_clusters", 1)):
+                    uc.mem_write(image.symbols[name], struct.pack("<I", value))
+                image.ravg_mode, image.ravg_calls = True, []
+                image.call("walt_update_task_ravg", task, rq, event, wall, irq)
+                seen.update(name for name, _ in image.ravg_calls)
+                results.append((bytes(uc.mem_read(wts, 512)), bytes(uc.mem_read(wrq, 0x298)),
+                                bytes(uc.mem_read(RING + 0xb3000, 1000)),
+                                bytes(uc.mem_read(RING + 0xb4000, 1000)), image.ravg_calls[:]))
+                image.ravg_mode = False
+            check("walt_update_task_ravg", results, [event, mark, wall, irq, idle, queued, cpu, cycles, current])
+        if not {"update_history", "account_yields", "fixup_walt_sched_stats_common", "cycle"} <= seen:
+            raise ValueError("Missing WALT accounting paths")
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+        for image in images:
+            image.ravg_mode = False
+
+
 def history_cases(images, check):
     hooks = []
     for image in images:
@@ -2030,6 +2125,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["walt_update_task_ravg"] = 0
     counts["update_history"] = 0
     counts["android_rvh_set_task_cpu"] = 0
     counts["android_rvh_enqueue_task"] = 0
@@ -2183,6 +2279,7 @@ def run(stock, candidate):
     enqueue_cases(images, check)
     set_task_cpu_cases(images, check)
     history_cases(images, check)
+    ravg_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

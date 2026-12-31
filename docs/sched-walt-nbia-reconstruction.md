@@ -165,3 +165,9 @@ A [regressão emulada](../validation/sched-walt-history-regression.json) cobriu 
 The stock `update_history` applies the NBIA result to predicted demand. The previous candidate applied it to current demand. The patch corrects the input, updated field and trace arguments. Current demand remains calculated from history.
 
 The emulated regression covered 2,000 policy, duration, sample, idle-state, priority, queue and NBIA boost combinations. The previous candidate differed in 552 cases and the corrected candidate in none. NBIA boost and runqueue statistics updates were stubbed. Full runqueue behavior and kernel event delivery remain unverified. No installation.
+
+## Contabilização de execução / Runtime accounting
+
+A rotina `walt_update_task_ravg` passou em 4.608 combinações emuladas de evento, relógio, início de janela, interrupção, tarefa ociosa, fila, CPU, contador de ciclos e tarefa corrente. Foram comparados o estado WALT da tarefa, a fila, as duas tabelas de tarefas e a sequência de chamadas. O teste cobre janelas simples e múltiplas com bloqueio da fila simulado. Atualizações de histórico, estatísticas e chamadas externas de contabilização foram substituídas. O contador de ciclos usa um relógio simulado. A entrega real de eventos, a concorrência e o comportamento no aparelho continuam sem validação. Sem instalação.
+
+The `walt_update_task_ravg` routine passed 4,608 emulated combinations of event, clock, window start, IRQ time, idle state, queue state, CPU, cycle counter and current task. The comparison covers task WALT state, the runqueue, both task tables and call sequence. Single and multiple windows were tested with a simulated runqueue lock. History updates, statistics and external accounting calls were stubbed. Cycle time is simulated. Real event delivery, concurrency and device behavior remain unverified. No installation.
