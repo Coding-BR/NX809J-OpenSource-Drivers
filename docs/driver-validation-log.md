@@ -882,3 +882,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · identificação do SoC / SoC identification.** [Configuração inicial e principal](sched-walt-nbia-reconstruction.md) coincidem em bytes após habilitar a identificação no build de diagnóstico. Passaram 40 e 44 cenários emulados. Restam 90 diferenças normalizadas e 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / The provider and runtime remain unverified. No installation.
 
 **WALT · frequência inteligente / smart frequency.** [Inicialização](sched-walt-nbia-reconstruction.md) passou em 110 cenários emulados. A atualização de capacidade foi simulada e o corpo compilado ainda difere do original. Sem instalação. / Capacity updates were stubbed. No installation.
+
+**IMEM ZTE · leitura inline / inline read.** [Variante experimental](zte-imem-inline-review.md) reproduzível, 1.896 leituras e seis cenários de inicialização simulados. Duas de oito funções coincidem em bytes e chamadas diretas. Runtime divergente. Identidade do módulo anterior conferida somente por leitura. Sem instalação da variante. / Runtime differs. No experimental installation.

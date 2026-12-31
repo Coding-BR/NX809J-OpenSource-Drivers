@@ -1,0 +1,11 @@
+--- a/zte_imem_info.c
++++ b/zte_imem_info.c
+@@ -71,7 +71,7 @@
+  * Helper: find a compatible DT node, iomap it, and return the u32 value.
+  * Returns zero on success or a negative errno.
+  */
+-static int imem_read_u32(const char *compatible, u32 *out)
++static __always_inline int imem_read_u32(const char *compatible, u32 *out)
+ {
+ 	struct device_node *np;
+ 	void __iomem *addr;
