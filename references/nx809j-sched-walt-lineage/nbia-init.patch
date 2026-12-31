@@ -1,14 +1,23 @@
 --- a/kernel/sched/walt/walt.c
 +++ b/kernel/sched/walt/walt.c
-@@ -24,6 +24,7 @@
+@@ -24,6 +24,8 @@
  #include <trace/events/power.h>
  #include "walt.h"
  #include "nbia_boost.h"
 +#include "nbia_init.h"
++#include "nbia_wakeup.h"
  #include "nbia_task.h"
  #include "trace.h"
  #include "sysctl_walt_stats.h"
-@@ -6121,6 +6122,8 @@
+@@ -5060,6 +5062,7 @@
+ 		return;
+ 	init_new_task_load(new);
+ 	add_new_task_to_grp(new);
++	nbia_wakeup_new_task(unused, new);
+ }
+ 
+ static void walt_cpu_frequency_limits(void *unused, struct cpufreq_policy *policy)
+@@ -6121,6 +6124,8 @@
  	walt_cfs_init();
  	walt_halt_init();
  	walt_mvp_lock_ordering_init();

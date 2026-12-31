@@ -133,7 +133,8 @@ class Image:
         uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
                     begin=STUB, end=STOP - 1)
         for name in ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker",
-                     "update_smart_freq_capacities_one_cluster"):
+                     "update_smart_freq_capacities_one_cluster", "init_new_task_load",
+                     "nbia_wakeup_new_task"):
             address = self.symbols.get(name)
             if address:
                 uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
@@ -164,6 +165,8 @@ class Image:
         self.config_calls = []
         self.freq_mode = False
         self.freq_clusters = []
+        self.wake_mode = False
+        self.wake_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -188,6 +191,14 @@ class Image:
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
     def stub(self, uc, pc, external):
+        if self.wake_mode:
+            for name in ("init_new_task_load", "nbia_wakeup_new_task"):
+                if pc == self.symbols.get(name):
+                    arguments = (uc.reg_read(ARGS[0]),) if name == "init_new_task_load" else (uc.reg_read(ARGS[0]), uc.reg_read(ARGS[1]))
+                    self.wake_calls.append((name, arguments))
+                    uc.reg_write(ARGS[0], 0)
+                    uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+                    return
         if self.freq_mode and pc == self.symbols.get("update_smart_freq_capacities_one_cluster"):
             cluster = uc.reg_read(ARGS[0])
             self.freq_clusters.append(struct.unpack("<I", uc.mem_read(cluster + 0x20, 4))[0])
@@ -217,6 +228,10 @@ class Image:
         a, b, c = args[:3]
         if self.config_mode and name == "socinfo_get_id_string":
             result = self.config_name
+        elif self.wake_mode and name in ("__rcu_read_lock", "__rcu_read_unlock", "_raw_write_lock_irqsave",
+                                         "_raw_write_unlock_irqrestore", "_raw_spin_lock", "_raw_spin_unlock"):
+            self.wake_calls.append(name)
+            result = 0x55 if name == "_raw_write_lock_irqsave" else 0
         elif self.config_mode and name == "strcmp":
             def read_string(pointer):
                 data = bytearray()
@@ -1113,6 +1128,31 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def walt_wakeup_hook_cases(images, check):
+    for disabled, has_group, enabled, attached in itertools.product((0, 1), repeat=4):
+        results = []
+        for image in images:
+            uc = image.uc
+            image.wake_mode = True
+            image.wake_calls = []
+            task, signal, group = RING + 0x80000, RING + 0x84000, RING + 0x88000
+            uc.mem_write(task, bytes(0x3000))
+            uc.mem_write(signal, bytes(0x100))
+            uc.mem_write(group, bytes(0x400))
+            uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+            uc.mem_write(task + 0xb38, struct.pack("<Q", signal))
+            uc.mem_write(signal + 8, struct.pack("<Q", group if has_group else 0))
+            uc.mem_write(image.symbols["related_thread_groups"] + 8, struct.pack("<Q", group))
+            uc.mem_write(group + 0x268, bytes([enabled]))
+            uc.mem_write(task + 0x1440 + 0xf0, struct.pack("<Q", group if attached else 0))
+            uc.mem_write(group + 8, struct.pack("<QQ", group + 8, group + 8))
+            image.call("android_rvh_wake_up_new_task", 0, task)
+            results.append((image.wake_calls[:], bytes(uc.mem_read(task + 0x1440 + 0xf0, 24)),
+                            bytes(uc.mem_read(group + 8, 16))))
+            image.wake_mode = False
+        check("android_rvh_wake_up_new_task", results, [disabled, has_group, enabled, attached])
+
+
 def smart_frequency_init_cases(images, check):
     names = ("SUN", "SUNP", "CANOE", "ALOR_INTERPOSER", "ALOR", "PINEAPPLE",
              "TUNA", "KERA", "UNKNOWN", "", None)
@@ -1524,6 +1564,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["android_rvh_wake_up_new_task"] = 0
     counts["smart_freq_init"] = 0
     counts["early_walt_config"] = 0
     counts["walt_config"] = 0
@@ -1661,6 +1702,7 @@ def run(stock, candidate):
     walt_frequency_cases(images, check, rng)
     walt_config_cases(images, check)
     smart_frequency_init_cases(images, check)
+    walt_wakeup_hook_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

@@ -111,3 +111,9 @@ The override does not establish that the provider is linked or available in the 
 A inicialização passou em 110 cenários ARM64 emulados para nomes de SoC conhecidos e desconhecidos, nome nulo, listas vazias e de até quatro clusters, em duas ordens. A comparação inclui configurações globais, associação dos clusters e chamadas de atualização. A atualização de capacidade foi simulada. O corpo compilado de `smart_freq_init` ainda difere em bytes do original.
 
 Initialization passed 110 emulated ARM64 scenarios covering known and unknown SoC names, a null name, empty lists and up to four clusters in two orders. Comparison includes global settings, cluster associations and update calls. Capacity updates were stubbed. The compiled `smart_freq_init` body still differs from stock in bytes.
+
+## Integração do despertar NBIA / NBIA wakeup integration
+
+A revisão encontrou uma chamada ausente no hook de criação de tarefa. O código agora chama `nbia_wakeup_new_task` após a inicialização e a associação ao grupo. Em 16 combinações emuladas, a ordem e os argumentos das chamadas e as alterações da lista coincidiram com o original. A versão anterior falhou em oito dessas combinações. As rotinas NBIA e de inicialização foram simuladas neste teste de integração e têm testes separados. Dois builds produziram o mesmo objeto. Sem instalação.
+
+Review found a missing call in the new-task hook. The candidate now calls `nbia_wakeup_new_task` after initialization and group assignment. In 16 emulated combinations, call order, arguments and list changes matched stock. The previous candidate failed eight combinations. The NBIA and initialization routines were stubbed in this integration test and have separate tests. Two builds produced the same object. No installation.

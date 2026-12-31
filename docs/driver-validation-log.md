@@ -884,3 +884,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · frequência inteligente / smart frequency.** [Inicialização](sched-walt-nbia-reconstruction.md) passou em 110 cenários emulados. A atualização de capacidade foi simulada e o corpo compilado ainda difere do original. Sem instalação. / Capacity updates were stubbed. No installation.
 
 **IMEM ZTE · leitura inline / inline read.** [Variante experimental](zte-imem-inline-review.md) reproduzível, 1.896 leituras e seis cenários de inicialização simulados. Duas de oito funções coincidem em bytes e chamadas diretas. Runtime divergente. Identidade do módulo anterior conferida somente por leitura. Sem instalação da variante. / Runtime differs. No experimental installation.
+
+**WALT · despertar NBIA / NBIA wakeup.** [Chamada ausente no hook](sched-walt-nbia-reconstruction.md) corrigida. Dezesseis combinações emuladas passaram, incluindo oito que falhavam antes. Restam 89 diferenças normalizadas e 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / The called NBIA routine was stubbed in the integration test. No installation.
