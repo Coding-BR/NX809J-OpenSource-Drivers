@@ -44,6 +44,8 @@ class Image:
         self.reset_heap()
         for address, size in ((STUB, 0x10000), (RING, 0x100000), (0x70000000, 0x100000)):
             uc.mem_map(address, size)
+        uc.mem_write(0x70001000, bytes(0x20 if i in (9, 10, 11, 12, 13, 32) else 0
+                                        for i in range(256)))
         uc.reg_write(arm.UC_ARM64_REG_SP_EL0, RING + 0xa000)
         with path.open("rb") as stream:
             elf = ELFFile(stream)
@@ -68,6 +70,8 @@ class Image:
                     return bases.get(index, 0) + symbol["st_value"]
                 if index == "SHN_ABS":
                     return symbol["st_value"]
+                if index == "SHN_UNDEF" and symbol.name == "_ctype":
+                    return 0x70001000
                 if index == "SHN_UNDEF" and symbol.name:
                     if symbol.name not in self.stubs:
                         self.stubs[symbol.name] = STUB + 16 * len(self.stubs)
@@ -169,6 +173,48 @@ class Image:
                 raise ValueError("Harness heap exhausted")
             uc.mem_write(result, bytes(length))
             self.allocations.append((result, length))
+        elif name == "strncpy":
+            data = bytes(uc.mem_read(b, c))
+            data = data.split(b"\0", 1)[0]
+            uc.mem_write(a, data.ljust(c, b"\0"))
+            result = a
+        elif name == "strim":
+            data = bytearray()
+            for offset in range(256):
+                byte = bytes(uc.mem_read(a + offset, 1))
+                if byte == b"\0":
+                    break
+                data.extend(byte)
+            start = len(data) - len(data.lstrip(b" \t\r\n\v\f"))
+            end = len(data.rstrip(b" \t\r\n\v\f"))
+            uc.mem_write(a + end, b"\0")
+            result = a + start
+        elif name == "snprintf":
+            fmt = bytearray()
+            for offset in range(64):
+                byte = bytes(uc.mem_read(c + offset, 1))
+                if byte == b"\0":
+                    break
+                fmt.extend(byte)
+            value = args[3]
+            if fmt == b"%d":
+                value &= 0xffffffff
+                if value & 0x80000000:
+                    value -= 1 << 32
+                data = str(value).encode()
+            elif fmt == b"%s":
+                data = bytearray()
+                for offset in range(512):
+                    byte = bytes(uc.mem_read(value + offset, 1))
+                    if byte == b"\0":
+                        break
+                    data.extend(byte)
+                data = bytes(data)
+            else:
+                raise ValueError("Unsupported snprintf format " + repr(fmt))
+            if b:
+                uc.mem_write(a, data[:b-1] + b"\0")
+            result = len(data)
         elif name == "kthread_queue_work":
             pid, mask = struct.unpack("<I4xQ", uc.mem_read(b - 16, 16))
             callback = struct.unpack("<Q", uc.mem_read(b + 16, 8))[0]
@@ -361,6 +407,57 @@ def affinity_cases(images, check, rng):
             image.uc.hook_del(hook)
 
 
+def control_cases(images, check):
+    names = ("sched_nbia_debug", "sched_nbia_queuework_enable",
+             "sched_nbia_rate_tns", "sched_nbia_rbuffer_size")
+    values = (b"", b"0", b"1\n", b"2", b"-1", b"-2", b"+1junk", b"  -1 \n",
+              b"nonsense", b"9999", b"10000", b"10001", b"1000000000",
+              b"1000000001", b"4294967295", b"4294967296", b"999999999999999999999")
+    hooks = []
+    for image in images:
+        for function in ("getSize", "setSize", "clear"):
+            def intercept(uc, pc, size, _, image=image, function=function):
+                task = uc.reg_read(ARGS[0])
+                if function == "getSize":
+                    result = struct.unpack("<I", uc.mem_read(task + 24, 4))[0]
+                elif function == "setSize":
+                    result = uc.reg_read(ARGS[1]) & 0xffffffff
+                    uc.mem_write(task + 24, struct.pack("<I", result))
+                else:
+                    result = 0
+                    uc.mem_write(task + 28, bytes(8))
+                image.ring_calls.append((function, result if function == "setSize" else None))
+                uc.reg_write(ARGS[0], result)
+                uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+            address = image.symbols[function]
+            hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+    try:
+        for name, text, present in itertools.product(names, values, (0, 1)):
+            results = []
+            for image in images:
+                uc = image.uc
+                ring, source, output = RING + 0xc000, RING + 0xf100, RING + 0xf400
+                image.logs, image.ring_calls = [], []
+                uc.mem_write(ring, bytes(128))
+                uc.mem_write(ring + 24, struct.pack("<III", 8, 2, 4))
+                for off, function in ((64, "clear"), (80, "getSize"), (88, "setSize")):
+                    uc.mem_write(ring + off, struct.pack("<Q", image.symbols[function]))
+                uc.mem_write(image.symbols["r_buffer"], struct.pack("<Q", ring if present else 0))
+                for symbol in names[:3]:
+                    uc.mem_write(image.symbols[symbol], struct.pack("<I", 7))
+                uc.mem_write(source, text + b"\0" + bytes(256))
+                uc.mem_write(output, bytes(256))
+                result = image.call(name + "_store", 0, 0, source, len(text))
+                shown = image.call(name + "_show", 0, 0, output)
+                results.append((result, shown, bytes(uc.mem_read(output, 256)),
+                                tuple(bytes(uc.mem_read(image.symbols[n], 4)) for n in names[:3]),
+                                bytes(uc.mem_read(ring + 24, 12)), image.ring_calls[:], image.logs[:]))
+            check(name + "_store_show", results, [text.decode(), present])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
@@ -369,6 +466,9 @@ def run(stock, candidate):
     counts = {name: 0 for name in FUNCTIONS + ("isEquels", "createRingBuffer", "destroyRingBuffer", "nbia_task_demand_boost", "nbia_fork_init",
                                                    "q_affinity_work", "nbia_affinity_ctrl_work", "change_allowed", "change_affinity",
                                                    "nbia_sched_setaffinity_early", "nbia_update_cpus_allowed")}
+    for name in ("sched_nbia_debug", "sched_nbia_queuework_enable", "sched_nbia_rate_tns",
+                 "sched_nbia_rbuffer_size"):
+        counts[name + "_store_show"] = 0
     failures = []
 
     def check(name, results, case):
@@ -479,6 +579,7 @@ def run(stock, candidate):
             results.append((result, bytes(uc.mem_read(task + vendor_offset, 512))))
         check("nbia_fork_init", results, [uid, mask, prio, present])
     affinity_cases(images, check, rng)
+    control_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

@@ -105,13 +105,13 @@ def main():
                             str(LINEAGE / "oneplus-hybrid.patch")], cwd=stage, check=True)
     names = list(config["module_sources"])
     if a.variant == "nbia":
-        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c"):
+        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c"):
             shutil.copyfile(ROOT / "variants/nbia-reconstruction/sched-walt" / name, walt / name)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-update-history.patch")], cwd=stage, check=True)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-fork.patch")], cwd=stage, check=True)
-        names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity"))
+        names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity", "nbia_controls"))
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
     extra = " -DCONFIG_SCHED_WALT_NR_CPUS=8" if a.variant == "lineage" else ""
@@ -198,12 +198,12 @@ def main():
     if a.variant == "nbia":
         report["nbia_source_sha256"] = {
             name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
-            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c")
+            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c")
         }
         report["nbia_update_history_patch_sha256"] = sha(LINEAGE / "nbia-update-history.patch")
         report["nbia_fork_patch_sha256"] = sha(LINEAGE / "nbia-fork.patch")
         report["limitations"].append(
-            "Ring, demand boost, task initialization and affinity routines are partial. Worker lifecycle and early hook are not wired into NBIA initialization. Sysfs/sysctl controls and tracepoints remain absent.")
+            "Ring, demand boost, task initialization and affinity routines are partial. Worker lifecycle and early hook are not wired into NBIA initialization. Some sysfs/sysctl controls and tracepoints remain absent.")
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "raw_matches",
           "normalized_internal_call_matches", "matching_stock_export_crcs")}, sort_keys=True))

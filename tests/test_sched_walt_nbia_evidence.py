@@ -60,6 +60,9 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("q_affinity_work", 128), ("nbia_affinity_ctrl_work", 192),
                             ("nbia_sched_setaffinity_early", 500), ("nbia_update_cpus_allowed", 500)):
             self.assertEqual(emulation["cases_by_function"][name], count)
+        for name in ("sched_nbia_debug", "sched_nbia_queuework_enable",
+                     "sched_nbia_rate_tns", "sched_nbia_rbuffer_size"):
+            self.assertEqual(emulation["cases_by_function"][name + "_store_show"], 34)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 
