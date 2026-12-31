@@ -33,6 +33,7 @@ SUITES['play-game'] = 432
 SUITES['report-rate'] = 360
 SUITES['touch-levels'] = 2592
 SUITES['display-rotation'] = 1000
+SUITES['set-touch-report'] = 10370
 
 
 def functions(path):
@@ -93,10 +94,23 @@ def main():
                          result['passed'] == result['case_count'] == count and
                          all(result[k] == v for k, v in hashes.items()))
         tests[suite] = result['passed']
+    normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
+    comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
+    checks['function_comparison_evidence'] = (
+        all(normalized[k] == v for k, v in hashes.items()) and normalized['device_access'] is False
+        and normalized['matching_normalized_names'] == len(normalized['matching_names'])
+        and normalized['match'] == (not any(normalized[k] for k in ('stock_only', 'candidate_only', 'different'))))
+    checks['function_comparator_test'] = (
+        comparator['stock_sha256'] == hashes['stock_sha256'] and comparator['match'] is True
+        and comparator['repeatable'] is True and comparator['changed_instruction_detected'] is True
+        and comparator['device_access'] is False)
     signed = bool(run('modinfo', '-F', 'signer', str(args.candidate)))
     report = dict(status='REVIEW_REQUIRED', **hashes, stock_build_id=build_id(args.stock),
                   candidate_build_id=build_id(args.candidate), checks=checks, offline_cases=tests,
                   device_tested=False, approved_for_installation=False, signed=signed,
+                  normalized_functions={k: normalized[k] for k in (
+                      'stock_names', 'candidate_names', 'stock_symbols', 'candidate_symbols',
+                      'matching_normalized_names', 'match')},
                   vermagic=[run('modinfo', '-F', 'vermagic', str(p)) for p in files],
                   stock_and_candidate_providers=providers, diagnostic_imports=list(map(len, imports)),
                   additional_imports=extras,

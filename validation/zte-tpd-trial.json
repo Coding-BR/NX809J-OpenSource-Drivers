@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "d94e207732892b9ee11fce0a4c3eabb9405bc2ca32d997bf3a5137b1a01f95f3",
+  "candidate_sha256": "24f0d2eef862ed04c69ffe766d72657960a206c396b14f4b2b1d49943407ee03",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "d0201b942a58e8aee507f11b00dab2a5039094d4",
+  "candidate_build_id": "be184484d6b929e7e6dcf4ee834688e408c0be6a",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -53,7 +53,10 @@
     "play-game": true,
     "report-rate": true,
     "touch-levels": true,
-    "display-rotation": true
+    "display-rotation": true,
+    "set-touch-report": true,
+    "function_comparison_evidence": true,
+    "function_comparator_test": true
   },
   "offline_cases": {
     "resets": 8,
@@ -95,11 +98,20 @@
     "play-game": 432,
     "report-rate": 360,
     "touch-levels": 2592,
-    "display-rotation": 1000
+    "display-rotation": 1000,
+    "set-touch-report": 10370
   },
   "device_tested": false,
   "approved_for_installation": false,
   "signed": false,
+  "normalized_functions": {
+    "stock_names": 359,
+    "candidate_names": 511,
+    "stock_symbols": 368,
+    "candidate_symbols": 513,
+    "matching_normalized_names": 105,
+    "match": false
+  },
   "vermagic": [
     "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
     "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"

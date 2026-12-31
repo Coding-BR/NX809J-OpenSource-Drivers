@@ -89,6 +89,12 @@ done
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-touch-levels.json"
 "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_display_rotation.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-display-rotation.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_set_touch_report.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-set-touch-report.json"
+"$TEST_PYTHON" "$ROOT/tools/compare_zte_tpd_functions.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" --report-only > "$OUT/zte-tpd-functions.json"
+"$TEST_PYTHON" "$ROOT/tools/test_compare_zte_tpd_functions.py" --stock "$STOCK" \
+  > "$OUT/zte-tpd-function-comparator-test.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

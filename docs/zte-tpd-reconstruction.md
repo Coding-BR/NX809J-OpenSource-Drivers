@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Configuração dos relatórios de toque / Touch report configuration
+
+A rotina valida o modo e o tamanho, aloca um buffer zerado, copia os dados e envia o comando 38. A cópia interna não pode falhar por tamanho ou ponteiro após essas verificações e a alocação bem-sucedida. A [comparação ARM64](../validation/zte-tpd-set-touch-report.json) passou em 10.370 casos simulados, incluindo preenchimento com zeros, falhas de alocação, comando, limpeza e CFI. O [relatório completo](../validation/zte-tpd-trial.json) reúne 253.321 verificações offline. A compilação rigorosa registra 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.
+
+O [comparador de funções](../validation/zte-tpd-functions.json) encontrou 105 de 359 nomes originais com corpos e referências normalizados iguais. Outros 254 nomes diferem. Há 152 nomes adicionais na candidata. O [teste do comparador](../validation/zte-tpd-function-comparator-test.json) detectou uma instrução alterada em uma cópia temporária. A comparação não cobre todo o conteúdo dos dados, a ABI ou o hardware.
+
+The routine checks mode and size, allocates a zeroed buffer, copies the data and sends command 38. The internal copy cannot fail its pointer or size checks after these checks and successful allocation. ARM64 comparison passed 10,370 simulated cases, including zero padding, allocation and command failures, cleanup and CFI. The full report contains 253,321 offline checks. The strict build reports 376 diagnostics in 58 files. Two builds matched. No installation.
+
+The function comparison found 105 of 359 stock names with matching normalized bodies and references. Another 254 names differ. The candidate has 152 additional names. The comparator test detected an instruction changed in a temporary copy. The comparison does not cover all data contents, ABI or hardware.
+
 ## Rotação da tela / Display rotation
 
 A sequência de três comandos passou em [1.000 casos ARM64](../validation/zte-tpd-display-rotation.json), incluindo falhas em cada etapa e leitura com ponteiro nulo. O original lê o campo antes de verificar o ponteiro. A candidata preserva essa ordem e a falha foi observada apenas na simulação. O [relatório completo](../validation/zte-tpd-trial.json) reúne 242.951 verificações offline. A compilação rigorosa registra 381 diagnósticos em 59 arquivos. Duas compilações coincidem. Sem instalação.

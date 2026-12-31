@@ -1,115 +1,72 @@
-int syna_tcm_set_touch_report_config(struct tcm_dev *tcm, char *config,
-                                     unsigned int length,
-                                     unsigned int delay_ms)
-{
-  __int64 a1 = (__int64)(unsigned long)tcm;
-  char *a2 = config;
-  unsigned int a3 = length;
-  unsigned int a4 = delay_ms;
-  void *v4; // x0
-  unsigned int v6; // w22
-  __int64 v7; // x19
-  void *v8; // x20
-  unsigned int v9; // w21
-  __int64 v10; // x20
-  void *v11; // x22
-  unsigned int v12; // w24
-  unsigned int v13; // w21
-  __int64 v14; // x23
-  __int64 v15; // x0
-  __int64 v16; // x2
-  __int64 v17; // x2
-  __int64 v18; // x0
-  __int64 v19; // x19
-  int v20; // w0
-  __int64 v21; // x2
-  int v22; // w20
-  void *v23; // x0
-  tcm_write_message_fn v24; // x8
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  if ( !a1 )
-  {
-    v4 = unk_3365A;
-LABEL_12:
-    printk(v4, "syna_tcm_set_touch_report_config");
-    return -241;
-  }
-  if ( !a2 || !(_DWORD)a3 )
-  {
-    v4 = unk_34B2B;
-    goto LABEL_12;
-  }
-  if ( *(_BYTE *)(a1 + 9) != 1 )
-  {
-    printk(unk_36DD4, "syna_tcm_set_touch_report_config", *(unsigned __int8 *)(a1 + 9));
-    return -241;
-  }
-  if ( !a4 )
-  {
-    if ( (*(_BYTE *)(*(_QWORD *)(a1 + 72) + 20LL) & 1) == 0 )
-    {
-      v6 = *(_DWORD *)(a1 + 524);
-      v7 = a1;
-      v8 = a2;
-      v9 = a3;
-      printk(unk_3BA3F, "syna_tcm_set_touch_report_config", a3);
-      a2 = v8;
-      a3 = v9;
-      a4 = v6;
-      a1 = v7;
-      if ( !*(_WORD *)(v7 + 176) )
-        goto LABEL_10;
-      goto LABEL_17;
-    }
-    a4 = 0;
-  }
-  if ( !*(_WORD *)(a1 + 176) )
-  {
-LABEL_10:
-    v4 = unk_3C27E;
-    goto LABEL_12;
-  }
-LABEL_17:
-  v10 = *(unsigned __int16 *)(a1 + 188);
-  if ( (unsigned int)v10 < (unsigned int)a3 )
-  {
-    printk(unk_332E4, "syna_tcm_set_touch_report_config", a3, v10);
-    return -241;
-  }
-  v11 = a2;
-  v12 = a3;
-  v13 = a4;
-  v14 = a1;
-  v15 = syna_request_managed_device();
-  if ( !v15 )
-  {
-    printk(unk_3BE43, "syna_pal_mem_alloc");
-LABEL_22:
-    printk(unk_351D9, "syna_tcm_set_touch_report_config");
-    return -243;
-  }
-  v18 = devm_kmalloc(v15, v10, 3520);
-  if ( !v18 )
-    goto LABEL_22;
-  v19 = v18;
-  v20 = syna_pal_mem_cpy_1(v18, v10, v11, v12, v12);
-  if ( v20 < 0 )
-  {
-    v22 = v20;
-    v23 = unk_38006;
-  }
-  else
-  {
-    v24 = tcm->write_message;
-    if ( *(_DWORD *)((char *)v24 - 4) != 606091918 )
-      __break(0x8228u);
-    v22 = v24(tcm, 38, (u8 *)v19, (unsigned int)v10, NULL, v13);
-    if ( v22 >= 0 )
-      v23 = unk_3A63C;
-    else
-      v23 = unk_373B9;
-  }
-  printk(v23, "syna_tcm_set_touch_report_config");
-  syna_pal_mem_free_0(v19);
-  return v22;
+int syna_tcm_set_touch_report_config(struct tcm_dev *tcm, char *config,
+				     unsigned int length, unsigned int delay_ms)
+{
+	struct device *device;
+	u8 *buffer;
+	u16 capacity;
+	int result;
+
+	if (!tcm) {
+		printk("\0013[error] %s: Invalid tcm device handle\n",
+		       "syna_tcm_set_touch_report_config");
+		return -241;
+	}
+	if (!config || !length) {
+		printk("\0013[error] %s: Invalid given config data\n",
+		       "syna_tcm_set_touch_report_config");
+		return -241;
+	}
+	if (tcm->firmware_mode != 1) {
+		printk("\0013[error] %s: Not in application fw mode, mode: %d\n",
+		       "syna_tcm_set_touch_report_config", tcm->firmware_mode);
+		return -241;
+	}
+	if (!delay_ms && !(tcm->transport->flags & 1)) {
+		delay_ms = tcm->command_delay_ms;
+		printk("\0015[info ] %s: No support of IRQ control, use polling mode instead\n",
+		       "syna_tcm_set_touch_report_config");
+	}
+	if (!(tcm->application_info.version[0] | tcm->application_info.version[1])) {
+		printk("\0013[error] %s: Invalid application information\n",
+		       "syna_tcm_set_touch_report_config");
+		return -241;
+	}
+	capacity = tcm->application_info.max_touch_report_config_size[0] |
+		   (tcm->application_info.max_touch_report_config_size[1] << 8);
+	if (length > capacity) {
+		printk("\0013[error] %s: Invalid config size: %d (max: %d)\n",
+		       "syna_tcm_set_touch_report_config", length, capacity);
+		return -241;
+	}
+	device = syna_request_managed_device();
+	if (!device) {
+		printk("\0013[error] %s: Invalid managed device\n", "syna_pal_mem_alloc");
+		goto allocation_failed;
+	}
+	buffer = devm_kmalloc(device, capacity, GFP_KERNEL | __GFP_ZERO);
+	if (!buffer)
+		goto allocation_failed;
+	/* Both pointers and the length were checked before allocation. */
+	memcpy(buffer, config, length);
+	result = tcm->write_message(tcm, 38, buffer, capacity, NULL, delay_ms);
+	if (result < 0)
+		printk("\0013[error] %s: Fail to write command CMD_SET_TOUCH_REPORT_CONFIG\n",
+		       "syna_tcm_set_touch_report_config");
+	else
+		printk("\0016[info ] %s: Set touch config done\n",
+		       "syna_tcm_set_touch_report_config");
+	device = syna_request_managed_device();
+	if (device)
+		devm_kfree(device, buffer);
+	else
+		printk("\0013[error] %s: Invalid managed device\n", "syna_pal_mem_free");
+	return result;
+
+allocation_failed:
+	printk("\0013[error] %s: Fail to allocate memory for touch config setting\n",
+	       "syna_tcm_set_touch_report_config");
+	return -243;
 }

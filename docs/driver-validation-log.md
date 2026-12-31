@@ -1,5 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Relatórios de toque passaram em 10.370 casos simulados. Comparação normalizada encontrou 105 de 359 nomes iguais. Restam 376 diagnósticos em 58 arquivos. Sem instalação. / Touch-report settings passed 10,370 simulated cases. Normalized comparison matched 105 of 359 names. 376 diagnostics remain in 58 files. No installation.
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Consulta F0 RichTap passou em cinco casos adicionais. Regressões passaram. Sem instalação. / RichTap F0 query passed five additional cases. Regressions passed. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Rotação passou em 1.000 casos simulados. Restam 381 diagnósticos em 59 arquivos. Duas compilações idênticas. Sem instalação. / Rotation passed 1,000 simulated cases. 381 diagnostics remain in 59 files. Two builds matched. No installation.
