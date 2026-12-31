@@ -81,11 +81,23 @@ out:
 	kfree(args);
 }
 
+bool nbia_queue_work(struct kthread_work *work, bool *running)
+{
+	unsigned long flags;
+	bool queued = false;
+
+	raw_spin_lock_irqsave(&nbia_worker_lock, flags);
+	*running = nbia_worker_running;
+	if (*running)
+		queued = kthread_queue_work(&nbia_worker, work);
+	raw_spin_unlock_irqrestore(&nbia_worker_lock, flags);
+	return queued;
+}
+
 noinline void q_affinity_work(pid_t pid, const s32 *mask)
 {
 	struct nbia_affinity_args *args;
-	unsigned long flags;
-	bool running, queued = false;
+	bool running, queued;
 
 	if (pid < 1)
 		return;
@@ -104,11 +116,7 @@ noinline void q_affinity_work(pid_t pid, const s32 *mask)
 	args->pid = pid;
 	args->mask = get_unaligned((const u64 *)mask);
 	kthread_init_work(&args->work, nbia_affinity_ctrl_work);
-	raw_spin_lock_irqsave(&nbia_worker_lock, flags);
-	running = nbia_worker_running;
-	if (running)
-		queued = kthread_queue_work(&nbia_worker, &args->work);
-	raw_spin_unlock_irqrestore(&nbia_worker_lock, flags);
+	queued = nbia_queue_work(&args->work, &running);
 	if (!running) {
 		if (sched_nbia_debug)
 			printk(KERN_INFO "[nbia_q_affinity_work] ---- kthread not started!\n");

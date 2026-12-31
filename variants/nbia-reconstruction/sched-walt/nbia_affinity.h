@@ -10,6 +10,7 @@ struct task_struct;
 
 bool change_allowed(bool allowed, const s32 *mask);
 void change_affinity(pid_t pid, const u64 *mask, bool restore);
+bool nbia_queue_work(struct kthread_work *work, bool *running);
 int nbia_start_worker(void);
 void nbia_stop_worker(void);
 void q_affinity_work(pid_t pid, const s32 *mask);

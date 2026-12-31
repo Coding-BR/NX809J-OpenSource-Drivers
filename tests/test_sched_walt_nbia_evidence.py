@@ -66,6 +66,9 @@ class NbiaEvidenceTests(unittest.TestCase):
         for name, count in (("get_early_migrate", 30), ("migrate_store_show", 96),
                             ("migrate_candidate_safety", 4)):
             self.assertEqual(emulation["cases_by_function"][name], count)
+        for name, count in (("check_scpt_child_state", 384), ("q_restore_cfs_task", 24),
+                            ("restore_task_to_cfs_work", 54), ("q_restore_log_safety", 1)):
+            self.assertEqual(emulation["cases_by_function"][name], count)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

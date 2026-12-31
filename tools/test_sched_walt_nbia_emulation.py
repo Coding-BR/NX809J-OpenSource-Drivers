@@ -135,6 +135,8 @@ class Image:
         self.queue_success = True
         self.test_task = RING + 0xb000
         self.affinity_result = 0
+        self.fail_alloc = False
+        self.normal_calls = []
 
     def stub(self, uc, pc, external):
         if pc not in external:
@@ -167,12 +169,15 @@ class Image:
         elif name in ("__kmalloc_cache_noprof", "__kmalloc_noprof", "kmalloc_trace",
                       "__kmalloc_node_noprof", "kvmalloc_node_noprof"):
             length = c if "cache" in name else a
-            result = self.heap
-            self.heap += (length + 15) & ~15
-            if self.heap >= RING + 0x100000:
-                raise ValueError("Harness heap exhausted")
-            uc.mem_write(result, bytes(length))
-            self.allocations.append((result, length))
+            if self.fail_alloc:
+                result = 0
+            else:
+                result = self.heap
+                self.heap += (length + 15) & ~15
+                if self.heap >= RING + 0x100000:
+                    raise ValueError("Harness heap exhausted")
+                uc.mem_write(result, bytes(length))
+                self.allocations.append((result, length))
         elif name in ("strchr", "strnlen", "strsep"):
             start = struct.unpack("<Q", uc.mem_read(a, 8))[0] if name == "strsep" else a
             if not start:
@@ -260,10 +265,18 @@ class Image:
                 uc.mem_write(a, data[:b-1] + b"\0")
             result = len(data)
         elif name == "kthread_queue_work":
-            pid, mask = struct.unpack("<I4xQ", uc.mem_read(b - 16, 16))
             callback = struct.unpack("<Q", uc.mem_read(b + 16, 8))[0]
-            self.queued.append((pid, mask, callback == self.symbols["nbia_affinity_ctrl_work"]))
+            if callback == self.symbols["restore_task_to_cfs_work"]:
+                pid, priority = struct.unpack("<II", uc.mem_read(b - 8, 8))
+                self.queued.append(("restore", pid, priority))
+            else:
+                pid, mask = struct.unpack("<I4xQ", uc.mem_read(b - 16, 16))
+                self.queued.append((pid, mask, callback == self.symbols["nbia_affinity_ctrl_work"]))
             result = int(self.queue_success)
+        elif name == "sched_set_normal":
+            self.normal_calls.append((a, b & 0xffffffff))
+            uc.mem_write(a + 1352, bytes(4))
+            result = 0
         elif name in ("mutex_lock", "mutex_unlock", "__rcu_read_lock", "__rcu_read_unlock",
                       "_raw_spin_lock_irqsave", "_raw_spin_unlock_irqrestore"):
             result = 0
@@ -570,6 +583,78 @@ def migrate_cases(images, check):
         check("migrate_candidate_safety", [((-22) & 0xffffffff, before), actual], ["topology", masks])
 
 
+def restore_cases(images, check):
+    for running, success, fail, debug in itertools.product((0, 1), (0, 1), (0, 1), (0, 1, 2)):
+        results = []
+        for image, running_symbol in zip(images, ("kthread_running", "nbia_worker_running")):
+            image.reset_heap()
+            image.logs = []
+            image.fail_alloc = bool(fail)
+            image.queue_success = bool(success)
+            image.uc.mem_write(image.symbols[running_symbol], bytes([running]))
+            image.uc.mem_write(image.symbols["scp_udata"] + 0x108, bytes([debug]))
+            image.call("q_restore_cfs_task", 42, 120)
+            results.append((image.allocations[:], image.frees[:], image.queued[:], image.logs[:]))
+        if running and not success and not fail and debug == 1:
+            # Stock logs success after a failed enqueue. The candidate omits that false message.
+            stock_logs, candidate_logs = results[0][3], results[1][3]
+            expected = len(stock_logs) == 2 and "queue work success" in stock_logs[-1][0]
+            check("q_restore_log_safety", [True, expected], [running, success, fail, debug])
+            results[0] = (*results[0][:3], stock_logs[:-1])
+        check("q_restore_cfs_task", results, [running, success, fail, debug])
+
+    for priority, exists, debug in itertools.product((0, 100, 101, 119, 120, 139, 140, 141, 0xffffffff),
+                                                    (0, 1), (0, 1, 2)):
+        results = []
+        for image in images:
+            image.reset_heap()
+            image.logs = []
+            uc = image.uc
+            task, args = RING + 0xb000, RING + 0x20000
+            image.test_task = task if exists else 0
+            uc.mem_write(args, struct.pack("<II", 42, priority) + bytes(40))
+            uc.mem_write(task + 64, struct.pack("<I", 2))
+            uc.mem_write(task + 1352, struct.pack("<I", 2))
+            uc.mem_write(image.symbols["scp_udata"] + 0x108, bytes([debug]))
+            image.call("restore_task_to_cfs_work", args + 8)
+            results.append((image.frees[:], image.normal_calls[:], bytes(uc.mem_read(task + 64, 4)),
+                            bytes(uc.mem_read(task + 1352, 4)), image.logs[:]))
+        check("restore_task_to_cfs_work", results, [priority, exists, debug])
+
+    hooks = []
+    for image in images:
+        image.restores = []
+        def intercept(uc, pc, size, _, image=image):
+            image.restores.append(tuple(uc.reg_read(r) & 0xffffffff for r in ARGS[:2]))
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+        address = image.symbols["q_restore_cfs_task"]
+        hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+    try:
+        for eligible, queued, target_policy, current_policy, debug, exists in itertools.product(
+                (0, 1), (0, 1), (0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2), (0, 1)):
+            results = []
+            for image, offset in zip(images, (3320, 5184)):
+                uc = image.uc
+                current, task = RING + 0xa000, RING + 0xb000
+                uc.mem_write(current + offset + 448, bytes(48))
+                uc.mem_write(current + offset + 456, bytes([eligible]))
+                uc.mem_write(current + offset + 480, struct.pack("<Ii", queued, 123))
+                uc.mem_write(current + 1352, struct.pack("<I", current_policy))
+                uc.mem_write(current + 1800, struct.pack("<I", 7))
+                uc.mem_write(task + 1352, struct.pack("<I", target_policy))
+                uc.mem_write(task + 1800, struct.pack("<I", 42))
+                uc.mem_write(task + 2320, b"child\0")
+                uc.mem_write(image.symbols["scp_udata"] + 0x108, bytes([debug]))
+                image.logs, image.restores = [], []
+                image.call("check_scpt_child_state", task if exists else 0)
+                results.append((image.restores[:], image.logs[:]))
+            check("check_scpt_child_state", results,
+                  [eligible, queued, target_policy, current_policy, debug, exists])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
@@ -584,6 +669,8 @@ def run(stock, candidate):
     counts["get_early_migrate"] = 0
     counts["migrate_store_show"] = 0
     counts["migrate_candidate_safety"] = 0
+    for name in ("q_restore_cfs_task", "q_restore_log_safety", "restore_task_to_cfs_work", "check_scpt_child_state"):
+        counts[name] = 0
     failures = []
 
     def check(name, results, case):
@@ -696,6 +783,7 @@ def run(stock, candidate):
     affinity_cases(images, check, rng)
     control_cases(images, check)
     migrate_cases(images, check)
+    restore_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
