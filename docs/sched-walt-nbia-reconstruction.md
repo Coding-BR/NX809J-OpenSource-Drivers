@@ -222,3 +222,9 @@ The [sleep adjustment](../references/nx809j-sched-walt-lineage/nbia-inject-sleep
 O registro do callback SAFG foi movido para a inicialização WALT, após a inicialização MVP e antes do NBIA, conforme o original. A [emulação](../validation/sched-walt-safg-init.json) verificou o ponto de rastreamento, o callback e a sequência em quatro casos, com sucesso e falha simulados no registro. A falha de inicialização NBIA deixa de remover o callback SAFG. A execução completa no kernel permanece sem validação.
 
 SAFG callback registration now follows MVP initialization and precedes NBIA, as in stock. The emulation checked the tracepoint, callback and sequence in four cases with simulated registration success and failure. NBIA initialization failure no longer unregisters the SAFG callback. Full kernel execution remains unverified.
+
+## Diagnóstico da fila / Runqueue diagnostics
+
+A [comparação de walt_rq_dump](../validation/sched-walt-rq-dump.json) cobriu 128 estados de oito CPUs. Os argumentos das mensagens e a tarefa encaminhada ao diagnóstico coincidiram. O original conserva uma referência à tarefa para o caminho de pânico. A candidata libera a referência quando o diagnóstico retorna, evitando acumulá-la em chamadas repetidas. A execução de impressão e de diagnóstico da tarefa foi simulada.
+
+The comparison covered 128 states across eight CPUs. Message arguments and the task passed to the diagnostic routine matched. Stock retains a task reference for its panic path. The candidate releases the reference when the diagnostic returns, avoiding accumulation on repeated calls. Printing and task diagnostics were stubbed.

@@ -934,3 +934,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · espera de quadro / Frame sleep.** [2.344 cenários](../validation/sched-walt-inject-sleep.json) verificaram a proteção aritmética. Em 72 houve diferença intencional em relação ao original. Dois builds idênticos e regressões offline passaram. Sem instalação. / Two identical builds and offline regressions passed. The 72 intentional differences avoid arithmetic wrap. No installation.
 
 **WALT · inicialização SAFG / SAFG initialization.** [Quatro casos](../validation/sched-walt-safg-init.json) confirmaram a ordem e os argumentos de registro antes do NBIA. Dois builds idênticos e regressões offline passaram. Sem instalação. / Registration order and arguments matched in four emulated cases. No installation.
+
+**WALT · diagnóstico de fila / runqueue diagnostics.** [128 estados](../validation/sched-walt-rq-dump.json) tiveram mensagens e argumentos coincidentes na emulação. A candidata libera a referência da tarefa quando o diagnóstico retorna. Sem instalação. / The candidate releases the task reference on return. No installation.
