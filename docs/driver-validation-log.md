@@ -916,3 +916,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · contabilização / runtime accounting.** [Comparação emulada](sched-walt-nbia-reconstruction.md) passou em 4.608 cenários com janelas, CPUs e contadores de ciclos simulados. Histórico e estatísticas foram substituídos no teste. Sem instalação. / No installation.
 
 **WALT · rotação / rotation.** [17.280 etapas emuladas](sched-walt-nbia-reconstruction.md) passaram após corrigir a contagem de CPUs possíveis. A candidata anterior divergiu em 10.832 etapas. Atualização de frequência simulada. Sem instalação. / 17,280 emulated steps passed. Frequency updates were stubbed. No installation.
+
+**WALT · capacidade de tarefas grandes / giant-task capacity.** [27.648 combinações emuladas](sched-walt-nbia-reconstruction.md) passaram após usar a capacidade armazenada pelo WALT. A versão anterior divergiu em 2.304. Contabilização cumulativa simulada. Sem instalação. / Cumulative accounting was stubbed. No installation.

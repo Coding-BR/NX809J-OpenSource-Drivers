@@ -29,6 +29,7 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_setcpu_patch_sha256", "nbia-setcpu.patch"),
                             ("nbia_predicted_demand_patch_sha256", "nbia-predicted-demand.patch"),
                             ("nbia_rotation_patch_sha256", "nbia-rotation.patch"),
+                            ("nbia_giant_capacity_patch_sha256", "nbia-giant-capacity.patch"),
                             ("safg_map_patch_sha256", "safg-map.patch"),
                             ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
@@ -72,6 +73,16 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(regression["stock_sha256"], report["stock_sha256"])
         self.assertEqual(regression["previous"], {"cases": 2000, "mismatches": 552})
         self.assertEqual(regression["candidate"], {"cases": 2000, "mismatches": 0})
+
+    def test_giant_capacity_regression(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        regression = load("validation/sched-walt-giant-capacity-regression.json")
+        self.assertTrue(regression["passed"])
+        self.assertEqual(regression["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(regression["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(regression["candidate"]["cases"], 27648)
+        self.assertEqual(regression["candidate"]["failures"], 0)
+        self.assertEqual(regression["previous"]["failures"], 2304)
 
     def test_rotation_regression(self):
         report = load("validation/sched-walt-nbia-review.json")
