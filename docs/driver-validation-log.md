@@ -1057,3 +1057,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **31/12/2026 ·** [llcc-qcom](llcc-qcom-offline-review.md). 27/27 CRCs de fontes, 8/8 exportações, 17/17 funções e 14/14 marcas KCFI coincidem. Duas compilações com runtime normalizado coincidente. Sem instalação. / Offline match, no installation.
 
 **31/12/2026 ·** [msm-mmrm](msm-mmrm-offline-review.md). 44/44 CRCs de fontes, 7/7 exportações, 51/51 funções e 43/43 marcas KCFI coincidem. Duas compilações com runtime normalizado coincidente. Sem instalação. / Offline match, no installation.
+
+**31/12/2026 ·** [gh_msgq](gh-msgq-offline-review.md). 24/24 CRCs de fontes, 7/7 exportações, 13/13 funções e 12/12 marcas KCFI coincidem. Runtime normalizado coincidente em duas compilações. Sem instalação. / Offline match, no installation.
