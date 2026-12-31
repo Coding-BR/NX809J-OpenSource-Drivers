@@ -33,6 +33,15 @@
  }
  
  
+@@ -907,7 +909,7 @@
+ 		} else {
+ 			AWLOGE(aw9620x->dev, "init over irq no ok cnt: %d", cnt);
+ 		}
+-		msleep(1);
++		usleep_range(1000, 1010);
+ 	} while (cnt--);
+ 
+ 	if (cnt < 0) {
 @@ -927,8 +929,8 @@
  	do {
  		ret = aw9620x_i2c_read(aw9620x, REG_ISP_GO, &r_isp_go_reg);
@@ -174,10 +183,24 @@
  					irq_gpio_name);
  		AWLOGD(aw9620x->dev, "devm_gpio_request_one-sar%d",aw9620x->sar_num);
  		if (ret) {
-@@ -3211,6 +3221,38 @@
+@@ -3211,95 +3221,155 @@
  	return AW_OK;
  }
  
++/* Collect diagnostic registers after an initialization IRQ timeout. */
++static noinline int32_t aw9620x_get_err_info(struct aw9620x *aw9620x)
++{
++	uint32_t state = 0, update = 0, config = 0;
++
++	aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_OPEN_APB_ACCESS_EN);
++	aw9620x_i2c_read(aw9620x, AW_BT_STATE_INFO_ERR, &state);
++	aw9620x_i2c_read(aw9620x, REG_UPDATA_DIS, &update);
++	aw9620x_i2c_read(aw9620x, REG_MCFG00, &config);
++	AWLOGE(aw9620x->dev, "0x1c00:0x%x, 0x4744:0x%x, 0x4444:0x%x",
++		state, update, config);
++	return aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_ACCESSEN_CLOSE);
++}
++
 +/*
 + * Restore the trim register after a firmware recovery. The stock driver opens
 + * APB access before reading and closes it after the optional trim write.
@@ -210,23 +233,189 @@
 +	return AW_OK;
 +}
 +
++/* The stock recovery path reads the chip ID from NVR through APB. */
++static noinline int32_t aw9620x_check_nvr_chipid(struct aw9620x *aw9620x)
++{
++	uint32_t id = 0;
++	int32_t ret;
++
++	ret = aw9620x_reg_read_all_val(aw9620x, &id, AW_NVR_CHIP_ID_ADDR);
++	if (ret != AW_OK)
++		return -AW_ERR;
++	switch (id) {
++	case AW96203CSR_CHIP_ID:
++	case AW96205DNR_CHIP_ID:
++	case AW96208CSR_CHIP_ID:
++		return AW_OK;
++	default:
++		AWLOGE(aw9620x->dev, "invalid NVR chip ID 0x%08x", id);
++		return -AW_ERR;
++	}
++}
++
++static int32_t aw9620x_recover_boot(struct aw9620x *aw9620x)
++{
++	int32_t ret;
++
++	ret = aw9620x_reg_update_boot_work(aw9620x);
++	if (ret != AW_OK)
++		return ret;
++	aw9620x->update_fw_mode = REG_UPDATE_FW;
++	ret = aw9620x_load_frimware_work(aw9620x);
++	if (ret != AW_OK)
++		return ret;
++	ret = aw9620x_recover_fun(aw9620x, 0);
++	if (ret != AW_OK)
++		return ret;
++	ret = aw9620x_soft_reset(aw9620x);
++	if (ret != AW_OK)
++		return ret;
++	ret = aw9620x_read_chipid(aw9620x);
++	if (ret != AW_OK)
++		return ret;
++	return aw9620x_read_init_over_irq(aw9620x);
++}
++
  static void aw9620x_update_work(struct work_struct *work)
  {
- 	int32_t ret = -AW_ERR;
-@@ -3239,6 +3281,12 @@
- 		ret = aw9620x_load_frimware_work(aw9620x);
- 		if (ret != AW_OK) {
- 			AWLOGE(aw9620x->dev, "reg frimware load err!");
-+			goto update_err;
-+		}
-+
-+		ret = aw9620x_recover_fun(aw9620x, 0);
-+		if (ret != AW_OK) {
-+			AWLOGE(aw9620x->dev, "trim recovery failed");
- 			goto update_err;
- 		}
+-	int32_t ret = -AW_ERR;
+-
+ 	struct aw9620x *aw9620x = container_of(work, struct aw9620x, update_work.work);
++	int32_t ret;
  
-@@ -3320,8 +3368,8 @@
+ 	mutex_lock(&aw_lock);
+-
+ 	AWLOGD(aw9620x->dev, "enter");
+ 
+-	//error handling
+-	if ((aw9620x->init_err_flag == AW_ERR_CHIPID ||
+-			aw9620x->init_err_flag == AW_ERR_IRQ_INIT)) {
+-		AWLOGD(aw9620x->dev, "error handling");
+-		//1.reg_update_boot
++	if (aw9620x->init_err_flag == AW_ERR_OLD_BOOT)
++		goto recover_boot;
++	if (aw9620x->init_err_flag > AW_ERR_IRQ_INIT)
++		goto out;
++
++	if (aw9620x->arr_update_flag && aw9620x->init_err_flag != AW_ERR_IRQ_INIT) {
++		if (aw9620x->init_err_flag != AW_ERR_CHIPID)
++			goto out;
++		ret = aw9620x_check_nvr_chipid(aw9620x);
++		if (ret != AW_OK)
++			goto out;
+ 		ret = aw9620x_reg_update_boot_work(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "reg_update_boot err");
+-			goto update_err;
+-		} else {
+-			AWLOGD(aw9620x->dev, "reg_update_boot ok");
+-		}
+-
+-		//2.reg update fw
+-		aw9620x->update_fw_mode = REG_UPDATE_FW;
+-		ret = aw9620x_load_frimware_work(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "reg frimware load err!");
+-			goto update_err;
+-		}
+-
++		if (ret != AW_OK)
++			goto out;
+ 		ret = aw9620x_soft_reset(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "soft_reset err");
+-			goto update_err;
+-		}
+-
+-		//3.Calibration chip
++		if (ret != AW_OK)
++			goto out;
+ 		ret = aw9620x_read_chipid(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "read_chipid err");
+-			goto update_err;
+-		}
+-
++		if (ret != AW_OK)
++			goto out;
+ 		ret = aw9620x_read_init_over_irq(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "init_over_irq err");
+-			goto update_err;
+-		}
+-
+-		//4.update def_reg, active chip
+-		if (aw9620x->arr_update_flag == AW_TURE) {
+-			aw9620x->arr_update_flag = AW_FALSE;
+-			aw9620x_para_loaded(aw9620x);
+-		} else {
+-			ret = aw9620x_load_def_reg_bin(aw9620x);
+-			if (ret != AW_OK) {
+-				AWLOGE(aw9620x->dev, "reg_bin load err!");
+-				goto update_err;
+-			}
+-		}
++		if (ret == -AW_ERR_IRQ_INIT) {
++			if (aw9620x_get_err_info(aw9620x) < 0)
++				AWLOGE(aw9620x->dev, "error information close failed");
++		} else if (ret != AW_OK) {
++			goto out;
++		}
++	}
++
++	aw9620x->update_fw_mode = AGREEMENT_UPDATE_FW;
++	ret = aw9620x_load_frimware_work(aw9620x);
++	if (ret == AW_OK)
++		goto parameters;
++
++recover_boot:
++	ret = aw9620x_recover_boot(aw9620x);
++	if (ret != AW_OK) {
++		AWLOGE(aw9620x->dev, "boot recovery failed: %d", ret);
++		goto out;
++	}
++
++parameters:
++	if (aw9620x->arr_update_flag) {
++		aw9620x->arr_update_flag = AW_FALSE;
++		aw9620x_para_loaded(aw9620x);
+ 	} else {
+-		//1.Agreement update fw
+-		ret = aw9620x_load_frimware_work(aw9620x);
+-		if (ret != AW_OK) {
+-			AWLOGE(aw9620x->dev, "frimware load err!");
+-		}
+-
+-		//2.update def_reg, active chip
+-		if (aw9620x->updata_flag != AW_TURE) {
+-			if (aw9620x->arr_update_flag == AW_TURE) {
+-				aw9620x->arr_update_flag = AW_FALSE;
+-				aw9620x_para_loaded(aw9620x);
+-			} else {
+-				ret = aw9620x_load_def_reg_bin(aw9620x);
+-				if (ret != AW_OK) {
+-					AWLOGE(aw9620x->dev, "reg_bin load err!");
+-					goto update_err;
+-				}
+-			}
+-
+-		}
+-	}
+-
+-update_err:
+-
++		ret = aw9620x_load_def_reg_bin(aw9620x);
++		if (ret != AW_OK)
++			AWLOGE(aw9620x->dev, "reg_bin load err!");
++	}
++out:
+ 	mutex_unlock(&aw_lock);
+-
+-	return;
+ }
+ 
+ void aw9620x_update(struct aw9620x *aw9620x)
+@@ -3320,8 +3390,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -237,7 +426,7 @@
  		return count;
  	}
  
-@@ -3343,8 +3391,8 @@
+@@ -3343,8 +3413,8 @@
  	uint32_t curr_status = 0;
  	uint32_t irq_status = 0;
  
@@ -248,7 +437,7 @@
  		return count;
  	}
  
-@@ -3459,8 +3507,8 @@
+@@ -3459,8 +3529,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -259,7 +448,7 @@
  		return count;
  	}
  
-@@ -3497,8 +3545,8 @@
+@@ -3497,8 +3567,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -270,7 +459,7 @@
  		return count;
  	}
  
-@@ -3532,8 +3580,8 @@
+@@ -3532,8 +3602,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -281,7 +470,7 @@
  		return count;
  	}
  
-@@ -3562,13 +3610,13 @@
+@@ -3562,13 +3632,13 @@
  						struct device_attribute *attr,
  						const char *buf, size_t count)
  {
@@ -298,7 +487,7 @@
  		return count;
  	}
  
-@@ -3816,7 +3864,7 @@
+@@ -3816,7 +3886,7 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -307,7 +496,7 @@
  		return count;
  
  	if (cali_flag == AW_TURE) {
-@@ -3924,8 +3972,8 @@
+@@ -3924,8 +3994,8 @@
  	struct led_classdev *cdev = dev_get_drvdata(dev);
  	struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -318,7 +507,7 @@
  		return count;
  	}
     AWLOGD(aw9620x->dev, "flag = %d", flag);
-@@ -4136,7 +4184,7 @@
+@@ -4136,7 +4206,7 @@
  
  
  
@@ -327,22 +516,59 @@
  {
  	struct aw9620x *aw9620x = NULL;
  	int32_t ret = -1;
-@@ -4262,6 +4310,12 @@
+@@ -4241,8 +4311,8 @@
+ 	ret = aw9620x_old_boot_nvr_modify(aw9620x);
+ 	if (ret == AW_OLD_BT) {
+ 		AWLOGE(aw9620x->dev, "old boot");
+-		aw9620x->init_err_flag = AW_ERR_CHIPID;
+-		aw9620x-> old_bt_flag = true;
++		aw9620x->init_err_flag = AW_ERR_OLD_BOOT;
++		aw9620x->old_bt_flag = true;
  		goto update_chip;
- 	} else {
+ 	} else if (ret == -AW_ERR){
+ 		AWLOGE(aw9620x->dev, "i2c err!");
+@@ -4264,6 +4334,12 @@
  		AWLOGE(aw9620x->dev, "read chipid ok!");
-+	}
-+
+ 	}
+ 
 +	ret = aw9620x_recover_fun(aw9620x, 1);
 +	if (ret != AW_OK) {
 +		AWLOGE(aw9620x->dev, "trim recovery failed");
 +		goto err_soft_reset;
++	}
++
+ 	//6.soft reset
+ 	ret = aw9620x_soft_reset(aw9620x);
+ 	if (ret != AW_OK) {
+@@ -4278,13 +4354,16 @@
+ 		goto err_init_over_irq;
+ 	} else if (ret == -AW_ERR_IRQ_INIT) {
+ 		AWLOGE(aw9620x->dev, "_read_init_over_irq, ret=%d, ", ret);
+-		aw9620x->init_err_flag = AW_ERR_CHIPID;
++		if (aw9620x_get_err_info(aw9620x) < 0)
++			AWLOGE(aw9620x->dev, "error information close failed");
++		aw9620x->init_err_flag = AW_ERR_IRQ_INIT;
+ 		goto update_chip;
+ 	} else {
+ 		AWLOGE(aw9620x->dev, "read_init_over_irq ok!");
  	}
  
- 	//6.soft reset
+ 	//8.update firmware
++	aw9620x->init_err_flag = AW_OK;
+ 	aw9620x->updata_flag = AW_FALSE;
+ 	aw9620x->update_fw_mode = AGREEMENT_UPDATE_FW;
+ 
 --- a/aw9620x.h
 +++ b/aw9620x.h
-@@ -241,6 +241,7 @@
+@@ -219,6 +219,7 @@
+ #define REG_RAMBIST_OUT00		(0x4494)
+ #define REG_BOOT_LOADER_ACTIVE		(0x4748)
+ #define REG_CHIP_ID			(0xFF00)
++#define AW_NVR_CHIP_ID_ADDR		(0x4190)
+ #define REG_CHIPSTAT			(0xFF04)
+ #define REG_HOSTCTRL1			(0xFF10)
+ #define REG_HOSTCTRL2			(0xFF14)
+@@ -241,6 +242,7 @@
  #define REG_ISP_CMD			(0x4710)
  #define REG_ACCESS_MAIN_ARR		(0x05)
  #define REG_ISP_CMD_MAIN_ARR		(0X03)
@@ -350,7 +576,7 @@
  #define REG_ISP_CMD_CONFIG		(0x0c)
  
  #define REG_T_RCV			(0x472c)
-@@ -255,6 +256,7 @@
+@@ -255,6 +257,7 @@
  #define REG_OPEN_REG_ACCESS_EN		(0x3c00ffff)
  #define REG_OPEN_MCFG_EN		(0x10000)
  #define REG_OPEN_APB_ACCESS_EN		(0x3c00f091)
@@ -358,7 +584,7 @@
  
  #define REG_SET_MCFG00			(0x0)
  
-@@ -276,6 +278,7 @@
+@@ -276,6 +279,7 @@
  
  #define REG_MCFG00_CPU_HALT		(0x00010000)
  #define REG_APB_ACCESS_EN_ACCESS	(0x3CFFFFFF)
@@ -366,7 +592,7 @@
  #define REG_BOOT_LOADER_ACTIVE_CLOSE	(0x00000000)
  #define NVR3_PROTECT			(0x4788)
  #define NVR3_PROTECT_OPEN		(0x5A637922)
-@@ -1056,7 +1059,7 @@
+@@ -1056,7 +1060,7 @@
  	uint8_t module;
  	uint8_t command;
  	uint16_t length;
@@ -375,3 +601,11 @@
  };
  /************************************************/
  
+@@ -1066,6 +1070,7 @@
+ 	AW_ERR_CHIPID,
+ 	AW_ERR_IRQ_INIT,
+ 	AW_PROT_UPDATE_ERR,
++	AW_ERR_OLD_BOOT = 5,
+ };
+ 
+ enum aw_i2c_flags {

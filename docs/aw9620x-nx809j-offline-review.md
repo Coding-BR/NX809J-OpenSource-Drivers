@@ -4,9 +4,9 @@
 
 A candidata do sensor SAR capacitivo foi recompilada para ARM64. Duas compilações separadas, com a mesma árvore de kernel preparada, produziram o mesmo arquivo. Os 63 CRCs de importação coincidem com os do módulo original. Isso confirma a correspondência das importações e a repetibilidade desta compilação.
 
-A equivalência completa continua pendente. A comparação estrita dos corpos de função aprovou 10 de 80 nomes na união e a comparação normalizada do módulo divergiu. `aw9620x_get_err_info` aparece apenas no original e `aw9620x_para_loaded` apenas na candidata. O sensor físico não foi testado e nenhum módulo foi instalado.
+A equivalência completa continua pendente. A comparação estrita dos corpos de função aprovou 10 de 80 nomes na união e a comparação normalizada do módulo divergiu. Todos os nomes de função do original aparecem na candidata nesta compilação. A candidata acrescenta `aw9620x_check_nvr_chipid`. A presença de nomes não comprova equivalência. O sensor físico não foi testado e nenhum módulo foi instalado.
 
-As correções locais cobrem a escrita mascarada, a seleção de endereço ISP, a sequência de abertura e fechamento APB e a recuperação do valor de ajuste. Foram revisados também os pontos de chamada de leitura dos checksums. A rotina de recuperação foi ligada aos caminhos de inicialização e atualização identificados no original.
+As correções locais cobrem a escrita mascarada, a seleção de endereço ISP, a sequência de abertura e fechamento APB e a recuperação do valor de ajuste. Foram revisados também os pontos de chamada de leitura dos checksums. A rotina de recuperação foi ligada aos caminhos de inicialização e atualização identificados no original. O fluxo de atualização agora distingue boot antigo, identificação NVR e tempo esgotado do IRQ.
 
 ## Testes e limites
 
@@ -16,11 +16,13 @@ As correções locais cobrem a escrita mascarada, a seleção de endereço ISP, 
 | Leitura com acesso APB | 320 | Sequência, retorno e saída coincidem nos caminhos simulados. |
 | Leitura ISP | 384 | Seleção do comando por endereço, retorno e saída coincidem. |
 | Espera de conclusão ISP | 12 | Leituras, atrasos e retorno coincidem, incluindo limite e erro de leitura. |
+| Diagnóstico de IRQ | 96 | Leituras, argumentos de log e retorno coincidem, incluindo falhas de transporte. |
+| Espera de IRQ inicial | 12 | Leituras, intervalos de espera e retorno coincidem nos limites simulados. |
 | Recuperação de ajuste | 342 | Transações coincidem. Em 38 casos de falha de escrita do ajuste, a candidata retorna erro após tentar fechar o acesso. |
 
-São 1.318 comparações com serviços simulados. Os testes cobrem as rotinas indicadas e não comprovam funcionamento integral, sensores, atualização de firmware ou comportamento em suspensão. As diferenças deliberadas de tratamento de erro precisam de revisão na integração.
+São 1.426 comparações ARM64 com serviços simulados. O teste adicional da candidata validou 266 entradas de identificação NVR. Um teste de controle de fluxo em C no computador cobriu 24 cenários com serviços simulados. Os testes cobrem as rotinas indicadas e não comprovam funcionamento integral, sensores, atualização de firmware ou comportamento em suspensão. As diferenças deliberadas de tratamento de erro precisam de revisão na integração.
 
-O caminho de identificação de chip no original também usa leitura APB no endereço `0x4190`. A integração equivalente na candidata ainda precisa ser analisada. Os demais caminhos de firmware, registro de dispositivo e remoção exigem validação própria.
+A identificação NVR usa leitura APB no endereço `0x4190` e aceita os três IDs observados no original. O controle de fluxo foi comparado com a lógica observada no original. Os demais caminhos de firmware, registro de dispositivo e remoção exigem validação própria.
 
 ## Fontes e evidências
 
@@ -35,9 +37,9 @@ Os arquivos descompilados públicos foram usados como referência de leitura e c
 
 The ARM64 SAR sensor candidate builds reproducibly against the same prepared kernel output. Both module builds were byte-identical and all 63 import CRCs matched stock. Strict function comparison matched 10 of 80 names and normalized module comparison still differed. No module was installed and the physical sensor was not tested.
 
-Five routines were compared in 1,318 simulated ARM64 cases. Masked writes, APB and ISP reads, ISP polling and trim recovery were revised. Three additional candidate-only read errors prevent writes. In 38 trim-write failure cases the candidate reports the failure after attempting to close access. The stock behavior differs there.
+Seven routines were compared in 1,426 simulated ARM64 cases. Masked writes, APB and ISP reads, ISP polling and trim recovery were revised. Three additional candidate-only read errors prevent writes. In 38 trim-write failure cases the candidate reports the failure after attempting to close access. The stock behavior differs there.
 
-The stock chip-identification path also reads address `0x4190` through APB. Candidate integration and the remaining firmware, registration and removal paths still need review. The source and evidence links above identify the inputs and test results.
+The candidate NVR gate was tested in 266 cases using address `0x4190` and the three stock IDs. A host C control-flow harness covered 24 scenarios. The remaining firmware, registration and removal paths still need review. The source and evidence links above identify the inputs and test results.
 
 ## Reproduzir / Reproduce
 
@@ -52,4 +54,4 @@ python3 tools/test_aw9620x_reg_read_all_val.py --stock /path/aw9620x.ko \
   --candidate /path/new-output/module/aw9620x.ko --output /path/read-all.json
 ```
 
-Os demais testes seguem o mesmo formato com os scripts em `tools/test_aw9620x_*.py`. Para comparar duas compilações locais, use `tools/compare_aw9620x_builds.py` com `--stock`, `--candidate`, `--repeat` e `--output`. / The other test scripts use the same arguments. The build comparison also accepts a second candidate with `--repeat`.
+Os testes de comparação seguem o mesmo formato com os scripts em `tools/test_aw9620x_*.py`. O teste `test_aw9620x_nvr_chipid.py` recebe somente `--candidate` e `--output`. O teste `test_aw9620x_update_flow.py` recebe `--output` e usa um compilador C local. Para comparar duas compilações locais, use `tools/compare_aw9620x_builds.py` com `--stock`, `--candidate`, `--repeat` e `--output`. / The comparison scripts use the same arguments. The NVR gate takes `--candidate` and `--output`. The host flow test takes `--output` and uses a local C compiler. The build comparison also accepts a second candidate with `--repeat`.

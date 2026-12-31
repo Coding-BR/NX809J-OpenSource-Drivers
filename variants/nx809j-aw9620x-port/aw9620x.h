@@ -219,6 +219,7 @@
 #define REG_RAMBIST_OUT00		(0x4494)
 #define REG_BOOT_LOADER_ACTIVE		(0x4748)
 #define REG_CHIP_ID			(0xFF00)
+#define AW_NVR_CHIP_ID_ADDR		(0x4190)
 #define REG_CHIPSTAT			(0xFF04)
 #define REG_HOSTCTRL1			(0xFF10)
 #define REG_HOSTCTRL2			(0xFF14)
@@ -1069,6 +1070,7 @@ enum aw9620x_err_code {
 	AW_ERR_CHIPID,
 	AW_ERR_IRQ_INIT,
 	AW_PROT_UPDATE_ERR,
+	AW_ERR_OLD_BOOT = 5,
 };
 
 enum aw_i2c_flags {
