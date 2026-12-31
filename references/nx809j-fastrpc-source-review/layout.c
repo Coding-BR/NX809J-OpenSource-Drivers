@@ -48,3 +48,17 @@ OFFSET(nx_layout_channel_invoke_count, fastrpc_channel_ctx, invoke_cnt);
 OFFSET(nx_layout_channel_wait_queue, fastrpc_channel_ctx, ssr_wait_queue);
 OFFSET(nx_layout_channel_valid_attributes, fastrpc_channel_ctx, valid_attributes);
 OFFSET(nx_layout_channel_attributes, fastrpc_channel_ctx, dsp_attributes);
+#define IOCTL(name) const unsigned long nx_ioctl_##name = FASTRPC_IOCTL_##name
+IOCTL(ALLOC_DMA_BUFF);
+IOCTL(FREE_DMA_BUFF);
+IOCTL(INVOKE);
+IOCTL(INIT_ATTACH);
+IOCTL(INIT_CREATE);
+IOCTL(MMAP);
+IOCTL(MUNMAP);
+IOCTL(INIT_ATTACH_SNS);
+IOCTL(INIT_CREATE_STATIC);
+IOCTL(MEM_MAP);
+IOCTL(MEM_UNMAP);
+IOCTL(MULTIMODE_INVOKE);
+IOCTL(GET_DSP_INFO);

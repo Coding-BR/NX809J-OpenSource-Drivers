@@ -2,7 +2,23 @@
   "cached_info_cases": 54,
   "candidate_sha256": "542d4ac2f122c9020c89326e47303b7ea8da83f5d7942054da59a040a50e5614",
   "cases": 480,
+  "commands": {
+    "ALLOC_DMA_BUFF": 3222295041,
+    "FREE_DMA_BUFF": 3221508610,
+    "GET_DSP_INFO": 3223081485,
+    "INIT_ATTACH": 20996,
+    "INIT_ATTACH_SNS": 21000,
+    "INIT_CREATE": 3222819333,
+    "INIT_CREATE_STATIC": 3222295049,
+    "INVOKE": 3222295043,
+    "MEM_MAP": 3225440778,
+    "MEM_UNMAP": 3224392203,
+    "MMAP": 3223343622,
+    "MULTIMODE_INVOKE": 3224916492,
+    "MUNMAP": 3222295047
+  },
   "differences": 0,
+  "dispatch_error_cases": 40,
   "layout": {
     "nx_layout_channel_attributes": 51672,
     "nx_layout_channel_dev": 168,
@@ -24,7 +40,7 @@
     "nx_layout_user_refcount": 664
   },
   "limitations": [
-    "Covers unknown commands, teardown, dead users, failing SNS attach and cached legacy-domain information queries.",
+    "Covers unknown commands, teardown, dead users, failing SNS attach, cached legacy-domain queries and selected early dispatch failures.",
     "Reference releases, locking, attach, user copies and wakeups are modeled. Uncached DSP queries, other successful dispatch and hardware are untested."
   ],
   "observed_services": [

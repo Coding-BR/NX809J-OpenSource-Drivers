@@ -45,6 +45,8 @@ class FastRpcReviewTests(unittest.TestCase):
         self.assertEqual(ioctl["stock_sha256"], report["stock_sha256"])
         self.assertEqual(ioctl["cases"], 480)
         self.assertEqual(ioctl["cached_info_cases"], 54)
+        self.assertEqual(ioctl["dispatch_error_cases"], 40)
+        self.assertEqual(len(ioctl["commands"]), 13)
         self.assertEqual(ioctl["differences"], 0)
         self.assertIn("__arch_copy_to_user", ioctl["observed_services"])
 
