@@ -1,12 +1,12 @@
 {
   "scope": "Offline ARM64 build and isolated generic kernel tests only",
-  "device_test": false,
-  "installed": false,
+  "device_access": false,
+  "device_evidence": "See device-result.json when available",
   "full_binary_equivalence": false,
   "modules": {
     "zte_misc": {
       "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
-      "candidate_sha256": "55ca1d9127df72924c300a1ab57239b71c007875b5af7e3aee75d21704c39bff",
+      "candidate_sha256": "6f60d7a6623cebf85799a0b6e655f71a4156cda902a428d8ae82a4a9726c455a",
       "identical_builds": 2,
       "imports_checked": 37,
       "legacy_exports": {
@@ -16,15 +16,15 @@
       },
       "candidate_exports": {
         "zte_misc_register_callback": "0xfd820cec",
-        "zte_misc_register_owned": "0x6af9a6f7",
-        "zte_misc_unregister_owned": "0x6af9a6f7",
+        "zte_misc_register_owned": "0xd686c194",
+        "zte_misc_unregister_owned": "0xd686c194",
         "zte_misc_get_node_val": "0x61792b78",
         "zte_poweroff_charging_status": "0x7851be11"
       }
     },
     "zlog_common": {
       "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
-      "candidate_sha256": "f8d000dd3038840767f61661df0d042323bdb5ae8f9bb5024bd984aa44eb3ea5",
+      "candidate_sha256": "905632b2a6ab8b600d7f3365d6c3fdf2dca00fb149a992cc5ac29256d35164f0",
       "identical_builds": 2,
       "imports_checked": 36,
       "legacy_exports": {
@@ -45,12 +45,23 @@
     },
     "zlog_test": {
       "stock_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
-      "candidate_sha256": "2f1645b9c3295b0a5dcde138c256738e37d583f8fd19584235ef76ad205c3dcc",
+      "candidate_sha256": "197cbff9c67e9e9612ac02efed949233c670fb7e574b9b8bd3f3944e9791dfec",
       "identical_builds": 2,
       "imports_checked": 21,
       "legacy_exports": {},
       "candidate_exports": {}
     }
+  },
+  "installed_zte_misc": {
+    "sha256": "d3812e4c1f236995669fceda1ad720b6a0b7d1800f7073ebdb8bbeab0125b765",
+    "exports": {
+      "zte_misc_register_callback": "0xfd820cec",
+      "zte_misc_register_owned": "0xd686c194",
+      "zte_misc_unregister_owned": "0xd686c194",
+      "zte_misc_get_node_val": "0x61792b78",
+      "zte_poweroff_charging_status": "0x7851be11"
+    },
+    "matches_built_exports": true
   },
   "qemu": {
     "markers": [
@@ -62,11 +73,11 @@
       "PASS"
     ],
     "console_sha256": {
-      "console.log": "3ee217adc16900df01658f242ae913d2f231491a1aa75aed5dccfaca981b63c3",
-      "console-2.log": "27843976aa9197436ac4d0350b70de99defb6bd1f425a866c6fdf13c19e01af9",
-      "console-3.log": "4a0a79edd27249d1965d381a40d044a40d12db8dd3b4f0de8599f9f4468301d7",
-      "console-4.log": "a339f32873f9951f4e00036ca74bf0504f614be7390ccca69702afc253490899",
-      "console-5.log": "30b33dd1634b400b1b5a7595d98b3de2837446f7e746df49c55b912d846327ab"
+      "console.log": "ae979feb465b563bfb44679ed64081a3d42a94083524d00b6c044b810892582e",
+      "console-2.log": "87ebf19f42b6aa598b513d80668259a26356baa3e286a7b7b0c4df4438a59d91",
+      "console-3.log": "13c7d6f603d49bfcfb1c8842c58f66aed5fd52eab8cf828ee214bec51fc32a36",
+      "console-4.log": "d08c7927429c2a458a37a24fd2b94e908267bc9b5f17496e5432a46a69af09dd",
+      "console-5.log": "d58adeede6c5241c4e1ea12eefa49d33b5258c2cec1f6882fde45dbc57673cd4"
     },
     "runs": 5,
     "cpus": 4,
@@ -81,17 +92,17 @@
   },
   "source_sha256": {
     "variants/protected/zlog_common/Makefile": "6ffaf6714026e23209c92d3dbbffb11f57c71dc5ac0762daafda9c6dc2e5b48b",
-    "variants/protected/zlog_common/zlog_common.c": "88785dae408982d4c2886186b6f2d6fb06df381373de2647a44eb57d38417b6e",
+    "variants/protected/zlog_common/zlog_common.c": "8b13a1880bed38fec4c72436ba57ddf73a34280dc4bfca2bddf09b6d55276e4f",
     "variants/protected/zlog_common/zlog_common.h": "8559bc0a7738c41736285ad98b6defe92bf66a1edf2d8052c320f557a00f190b",
     "variants/protected/zlog_common/zlog_common_protected.h": "6deb4dc291a73e997f99f4aadc4828b4ec570f481784a2f71edd5273766b81a9",
     "variants/protected/zlog_test/Makefile": "7d8163a7b8dfab36aadce2cb86e7dd0dc21b1f01519838fae16c54c9225bba05",
-    "variants/protected/zlog_test/zlog_test.c": "bad64fbf7fe009f80341d46ff40a9e0e572d224547463e5d51822e0a9b0d2204",
+    "variants/protected/zlog_test/zlog_test.c": "b34e6e66f1b66d9e71d40d226c6b49105431c6232e6b24c5a3d0cda7d8361026",
     "tests/kernel/zlog_protected/Makefile": "bc86390bc7f10a40c1f83685463b62c635cf8ddd8487e427803cf8ad1908c22d",
-    "tests/kernel/zlog_protected/init.c": "8768a1588a4e0b3750ac14882425c82778d0577e287a061a7ef752ef7241d574",
+    "tests/kernel/zlog_protected/init.c": "40643b2383eee39ba1eecc9ca23437ec6ae9927fc76fb1dd129e38bc58b3b199",
     "tests/kernel/zlog_protected/zlog_lifetime_test.c": "c02fd8219d3ef2643d4770b859b2fcc7d599171dc01315f165fbc34c2d3c4767",
     "tests/kernel/zlog_protected/zlog_node_collision.c": "68bcbb058e60d78049d931082aef141ffcd7734e69439bcb10fa7a52154466b1",
     "tests/kernel/zlog_protected/zlog_test_support.c": "d2f2577951f45f272fe85ca850bf8f3012055536786df3342fab1ad88b6986b3",
-    "tools/build_zlog_protected_review.sh": "e6fffe304aa67b201375859b54558a6c8752b2ec7e0668129e2aa798a7204e28",
+    "tools/build_zlog_protected_review.sh": "4196d7f742a02a0c039b42d0b7be09d141f192e77df3305b7ef25f8d5a00647a",
     "tools/run_zlog_protected_qemu.sh": "7f822d545727c78685fa1b606f90801f938d1ec1d997e3470655484cd344ec2d"
   }
 }

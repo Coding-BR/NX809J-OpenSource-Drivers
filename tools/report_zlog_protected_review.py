@@ -24,13 +24,14 @@ def modprobe(option, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("review-dir", "stock-dir", "qemu-dir", "kernel-build", "output"):
+    for name in ("review-dir", "stock-dir", "qemu-dir", "kernel-build", "output", "installed-zte-misc"):
         parser.add_argument("--" + name, required=True, type=Path)
     args = parser.parse_args()
     build = args.review_dir / "build-1"
     symbols = {f[1]: f[0] for line in (build / "providers.symvers").read_text().splitlines()
                if len(f := line.split()) >= 4}
     modules = {}
+    installed_exports = modprobe("--show-exports", args.installed_zte_misc)
     for name in ("zte_misc", "zlog_common", "zlog_test"):
         def artifact(n):
             return args.review_dir / f"build-{n}/tree/variants/protected/{name}/{name}.ko"
@@ -44,6 +45,13 @@ def main():
             raise SystemExit("Unresolved or mismatched imports: " + str(mismatches))
         stock_exports = modprobe("--show-exports", args.stock_dir / (name + ".ko"))
         exports = modprobe("--show-exports", first)
+        if name == "zte_misc" and exports != installed_exports:
+            raise SystemExit("Built zte_misc exports differ from the installed provider")
+        if name == "zlog_test" and any(
+            imports.get(symbol) != installed_exports.get(symbol)
+            for symbol in ("zte_misc_register_owned", "zte_misc_unregister_owned")
+        ):
+            raise SystemExit("zlog_test does not match installed zte_misc")
         if any(exports.get(s) != crc for s, crc in stock_exports.items()):
             raise SystemExit("Legacy export CRC mismatch: " + name)
         modules[name] = {
@@ -69,8 +77,14 @@ def main():
              ROOT / "tools/run_zlog_protected_qemu.sh"]
     report = {
         "scope": "Offline ARM64 build and isolated generic kernel tests only",
-        "device_test": False, "installed": False, "full_binary_equivalence": False,
+        "device_access": False, "device_evidence": "See device-result.json when available",
+        "full_binary_equivalence": False,
         "modules": modules,
+        "installed_zte_misc": {
+            "sha256": digest(args.installed_zte_misc),
+            "exports": installed_exports,
+            "matches_built_exports": True,
+        },
         "qemu": {
             "markers": markers, "console_sha256": {log.name: digest(log) for log in logs},
             "runs": len(logs), "cpus": 4,

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Offline reconstruction of the NX809J zlog_test module.
+ * Reconstruction of the NX809J zlog_test module.
  * The stock implementation leaves workqueue lifetime management incomplete.
- * This candidate is for offline review only.
+ * This protected variant cancels work and releases its callbacks on exit.
  */
 #include <linux/init.h>
 #include <linux/module.h>
@@ -224,3 +224,5 @@ MODULE_INFO(built_with, "DDK");
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("zlog test");
 MODULE_AUTHOR("zte.com.cn");
+
+MODULE_VERSION("coding-br-zlog-protected-1");

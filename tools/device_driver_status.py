@@ -88,6 +88,10 @@ def collect(adb):
             name: shell(f"cat /sys/module/{name}/srcversion 2>/dev/null || true")
             for name in ("zte_misc", "zte_charger_policy")
         },
+        "protected_zlog_versions": {
+            name: shell(f"cat /sys/module/{name}/version 2>/dev/null || true")
+            for name in ("zlog_common", "zlog_test")
+        },
         "imem_build_id": imem_id,
         "zlog_build_id": zlog_id,
         "zlog_common_build_id": common_id,
@@ -109,6 +113,7 @@ def render(data):
     led = json.loads((ROOT / "validation/zte-led-wake-fix.json").read_text())
     deployment = json.loads((ROOT / "validation/zte-led-deployment-v2.json").read_text())
     protected = json.loads((ROOT / "validation/zte-misc-protected-signature.json").read_text())
+    protected_zlog = json.loads((ROOT / "validation/zlog-protected-review/device-result.json").read_text())
     trials = {
         "cnss2": (
             json.loads((ROOT / "validation/cnss2-candidate.json").read_text()),
@@ -1436,6 +1441,12 @@ def render(data):
                            and hashes[file] == record["signed_sha256"]
                            and record["srcversion"]
                            and data.get("protected_srcversions", {}).get(name) == record["srcversion"])
+        zlog_record = protected_zlog["modules"].get(name)
+        protected_zlog_match = (
+            zlog_record is not None and protected_zlog["status"] == "PASS_SCOPED"
+            and protected_zlog["cms_verified"] and hashes[file] == zlog_record["signed_sha256"]
+            and data.get("protected_zlog_versions", {}).get(name) == protected_zlog["version"]
+        )
         trial_match = False
         if name in trials:
             audit, result, build_id, hash_key = trials[name]
@@ -1456,7 +1467,7 @@ def render(data):
                               and hashes[file] == installed.get("candidate_file_sha256"))
         if inactive_match:
             key = "installed_inactive"
-        elif state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or trial_match):
+        elif state == "Live" and (led_match or sensor_match or imem_match or zlog_match or stats_match or common_match or ir_match or protected_match or protected_zlog_match or trial_match):
             key = "coding"
         elif not same:
             key = "changed"
@@ -1482,6 +1493,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if zlog_record is not None:
+            link = f"[{name}](../variants/protected/{name}/)"
+            candidate = "[Boot e teste funcional limitado / Boot and scoped functional test](../docs/zlog-protected-device-trial.md)"
         if name == "i3c-master-msm-geni":
             link = "[i3c-master-msm-geni](../variants/oneplus-reference/i3c-master-msm-geni/)"
             candidate = "[Ensaio preparado / Trial prepared](../docs/i3c-master-review.md)"

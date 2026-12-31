@@ -1,0 +1,50 @@
+{
+  "scope": "Staged device trial, including corrected consumer",
+  "device": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot_completed": true,
+    "root_available": true,
+    "selinux": "Enforcing",
+    "module_sig_enforce": false,
+    "zte_misc_version": "coding-br-protected-1",
+    "zlog_test_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+    "zlog_common_sha256": "2fff0a615a91c0c4a2cca94a7d395bb557d25cb1560e1e4bbb494ed13553a9da"
+  },
+  "partitions": {
+    "vendor_dlkm_a": 27422720,
+    "vbmeta_a": 65536
+  },
+  "images": {
+    "base-vendor_dlkm.img": "299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930",
+    "base-vbmeta.img": "323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336",
+    "provider-vendor_dlkm.img": "4de07e7f9029e8581a4a0859d6af652881754347c31653722fafc946d4ea1ffc",
+    "provider-vbmeta.img": "b359fa42c011e2dc7b8738e6d6879ce155327e8afe5cdd6d5024e97ad96424ca",
+    "consumer-vendor_dlkm.img": "fe3afc8c34b103b40c2d0edbf99e7ea8ee1df608276fd5c05c8d635acffe1b0f",
+    "consumer-vbmeta.img": "4a1be53527d8906b215848848558aa5c75afd12d6283933c425eb0b832374e5b"
+  },
+  "module_signatures": "CMS verified against coding-br-zlog-protected-trial.pem",
+  "avb": "Verified hashtree, same public key and rollback settings, 23 unchanged descriptors for each stage",
+  "erofs": "319 paths retain mode, ownership and xattrs; each stage changes only its target module",
+  "device_writes_performed": true,
+  "trial": {
+    "provider": "booted, identity and holders verified",
+    "initial_consumer": "booted but module absent; restored provider pair",
+    "initial_consumer_import_crc": "0x6af9a6f7",
+    "installed_zte_misc_export_crc": "0xd686c194",
+    "corrected_consumer_import_crc": "0xd686c194",
+    "cause": "CRC mismatch identified; probable cause of load failure, no explicit kernel error captured",
+    "recovery": "TWRP temporary files verified against host copies; /data encrypted and unavailable in TWRP",
+    "corrected_images": {
+      "base-vendor_dlkm.img": "299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930",
+      "base-vbmeta.img": "323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336",
+      "provider-vendor_dlkm.img": "4de07e7f9029e8581a4a0859d6af652881754347c31653722fafc946d4ea1ffc",
+      "provider-vbmeta.img": "b359fa42c011e2dc7b8738e6d6879ce155327e8afe5cdd6d5024e97ad96424ca",
+      "consumer-vendor_dlkm.img": "3f635b9684a300e10f45c6169bb68dbccd01a778c560590bafcfd0a4a68aeb6c",
+      "consumer-vbmeta.img": "50f356daf4e7f67b834365caa5bafcc52bf5a67abeff07a8f1766b671434ac8b"
+    },
+    "corrected_module_sha256": "d3f086041b3b470582b340afd96fa498820fe060f46229b32bb7b762a1791ce8",
+    "corrected_test": "PASS_SCOPED"
+  }
+}

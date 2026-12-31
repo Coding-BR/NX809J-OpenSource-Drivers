@@ -1,0 +1,76 @@
+{
+  "status": "PASS_SCOPED",
+  "model": "NX809J",
+  "slot": "_a",
+  "boot_completed": true,
+  "selinux": "Enforcing",
+  "cms_verified": true,
+  "version": "coding-br-zlog-protected-1",
+  "modules": {
+    "zlog_common": {
+      "signed_sha256": "907fcb51505e238082206ea91ba6a4c92412f3d8b7f11e8650f037ce1d264c38",
+      "loaded": true,
+      "holders_include": [
+        "zlog_test",
+        "zte_tpd",
+        "qti_battery_charger",
+        "st54jnfc",
+        "fp_goodix",
+        "zte_led",
+        "qcom_q6v5"
+      ]
+    },
+    "zlog_test": {
+      "signed_sha256": "d3f086041b3b470582b340afd96fa498820fe060f46229b32bb7b762a1791ce8",
+      "loaded": true
+    }
+  },
+  "partition_sha256": {
+    "base-vendor_dlkm.img": "299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930",
+    "base-vbmeta.img": "323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336",
+    "provider-vendor_dlkm.img": "4de07e7f9029e8581a4a0859d6af652881754347c31653722fafc946d4ea1ffc",
+    "provider-vbmeta.img": "b359fa42c011e2dc7b8738e6d6879ce155327e8afe5cdd6d5024e97ad96424ca",
+    "consumer-vendor_dlkm.img": "3f635b9684a300e10f45c6169bb68dbccd01a778c560590bafcfd0a4a68aeb6c",
+    "consumer-vbmeta.img": "50f356daf4e7f67b834365caa5bafcc52bf5a67abeff07a8f1766b671434ac8b"
+  },
+  "functional": {
+    "enabled": 1,
+    "disabled": 0,
+    "duration_seconds": 3,
+    "unregistered_client_ids": [
+      "10",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "kernel_log_sha256": "2f00cd4aa4a6b0afe7bd8fc1fa54dd1ae2ce54cc1ad0cfc85def527f90bc9385",
+    "no_matching_errors_in_captured_log": true,
+    "userspace_consumption_verified": false,
+    "unload_on_device_verified": false,
+    "registered_and_seen_in_report_scan": [
+      "test_dev_1",
+      "test_dev_2",
+      "test_dev_3",
+      "test_dev_4",
+      "test_dev_5"
+    ]
+  },
+  "limitations": [
+    "No direct userspace consumption of shared log queue was verified",
+    "Physical unload and exhaustive equivalence were not tested",
+    "The protected implementation intentionally changes lifecycle management"
+  ],
+  "recovery": "Restored previous provider pair after first failed consumer trial. TWRP temporary recovery files were hash-verified against host copies; encrypted data was unavailable in TWRP.",
+  "source_runtime_comparison": {
+    "zlog_common": {
+      "runtime_sections_match": true,
+      "shared_kcfi_prefixes_match": 13
+    },
+    "zlog_test": {
+      "runtime_sections_match": true,
+      "shared_kcfi_prefixes_match": 11
+    },
+    "note": "The final source only changed comments after signing; rebuilt runtime sections match the deployed modules."
+  }
+}

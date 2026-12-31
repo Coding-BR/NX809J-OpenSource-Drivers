@@ -26,7 +26,7 @@
 
 **AWP1921 · revisão offline / offline review.** [A variante evita espera pelo próprio trabalho](docs/awp1921-worker-review.md). Os testes simulados passaram com diferenças documentadas. Sem instalação. / Simulated tests passed with documented differences. No installation.
 
-**ZLOG · revisão protegida offline / Protected offline review.** [zlog_test e zlog_common](docs/zlog-test-protected-review.md) passaram em testes ARM64 isolados. A validação no smartphone permanece pendente. / Isolated ARM64 tests passed. Phone validation remains pending.
+**ZLOG · revisão protegida / Protected review.** [zlog_common e zlog_test passaram no teste funcional limitado no aparelho](docs/zlog-protected-device-trial.md). A equivalência integral segue sem comprovação. / Both passed scoped device testing. Full equivalence remains unproven.
 
 [Instruções de continuidade / Continuation instructions](PROMPT_RECONSTRUCAO_NX809J.md)
 

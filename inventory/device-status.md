@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T04:10:49+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T11:14:52+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -16,9 +16,9 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 264 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 265 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 38 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 37 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -62,7 +62,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [stm_p_ost](../drivers/stm_p_ost/) | 🟢 Coding-BR · ativo / live | [Boot e identidade / Boot and identity](../docs/stm-p-ost-device-trial.md) |
 | [stub_dlkm](../drivers/stub_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e ALSA / Boot, identity and ALSA](../docs/stub-dlkm-device-trial.md) |
 | [tmecom-intf_dlkm](../docs/tmecom-intf-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/tmecom-intf-device-trial.md) |
-| [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
+| [zlog_common](../variants/protected/zlog_common/) | 🟢 Coding-BR · ativo / live | [Boot e teste funcional limitado / Boot and scoped functional test](../docs/zlog-protected-device-trial.md) |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |
 | [zte_fingerprint](../drivers/zte_fingerprint/) | ⚪ Não listado / not listed | Fonte candidata / candidate |
@@ -369,9 +369,9 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [wlan_firmware_service](../docs/wlan-firmware-service-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wlan_firmware_service-device-trial.md) |
 | [wsa883x_dlkm](../docs/wsa883x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa883x_dlkm-device-trial.md) |
 | [wsa884x_dlkm](../docs/wsa884x-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/wsa884x_dlkm-device-trial.md) |
-| [zlog_common](../drivers/zlog_common/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
+| [zlog_common](../variants/protected/zlog_common/) | 🟢 Coding-BR · ativo / live | [Boot e teste funcional limitado / Boot and scoped functional test](../docs/zlog-protected-device-trial.md) |
 | [zlog_exception](../drivers/zlog_exception/) | 🟢 Coding-BR · ativo / live | Fonte candidata / candidate |
-| `zlog_test` | 🔵 Original · ativo / live | — |
+| [zlog_test](../variants/protected/zlog_test/) | 🟢 Coding-BR · ativo / live | [Boot e teste funcional limitado / Boot and scoped functional test](../docs/zlog-protected-device-trial.md) |
 | `zram` | 🔵 Original · ativo / live | — |
 | [zsmalloc](../docs/zsmalloc-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/zsmalloc-device-trial.md) |
 | [zte_charger_policy](../variants/protected/zte_charger_policy/) | 🟢 Coding-BR · ativo / live | [Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md) |

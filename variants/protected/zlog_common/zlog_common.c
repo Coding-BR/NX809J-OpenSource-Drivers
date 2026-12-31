@@ -576,3 +576,5 @@ module_init(zlog_common_init);
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("zlog common");
 MODULE_AUTHOR("zte.com.cn");
+
+MODULE_VERSION("coding-br-zlog-protected-1");

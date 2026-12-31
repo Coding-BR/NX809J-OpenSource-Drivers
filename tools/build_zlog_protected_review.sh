@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Build two independent NX809J candidates locally. Never accesses the phone.
 set -euo pipefail
-: "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${BASE_SYMVERS:?}" "${OUT:?}"
+: "${KERNEL_SOURCE:?}" "${KERNEL_OUT:?}" "${BASE_SYMVERS:?}" "${OUT:?}" "${INSTALLED_ZTE_MISC:?}"
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 [[ ! -e "$OUT" && "$OUT" != *" "* ]] || { echo 'OUT must be new without spaces' >&2; exit 1; }
 mkdir -p "$OUT"
@@ -40,14 +40,15 @@ for n in 1 2; do
   cp "$OUT/base.symvers" "$D/providers.symvers"
   for module in zte_misc zlog_common zlog_test; do
     M="$D/tree/variants/protected/$module"
-    stable=()
-    if [[ "$module" == zte_misc ]]; then
-      stable=(KBUILD_GENDWARFKSYMS_STABLE=1)
-    fi
     make -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
-      "${stable[@]}" M="$M" \
+      M="$M" \
       KCFLAGS="-fmacro-prefix-map=$M=../soc-repo/drivers/soc/qcom -fdebug-prefix-map=$M=../soc-repo/drivers/soc/qcom" \
       KBUILD_EXTRA_SYMBOLS="$D/providers.symvers" modules > "$D/$module.log" 2>&1
+    if [[ "$module" == zte_misc ]]; then
+      # Consumers must use the exact CRCs of the provider already on the phone.
+      diff -u <(modprobe --show-exports "$INSTALLED_ZTE_MISC" | sort) \
+        <(modprobe --show-exports "$M/$module.ko" | sort)
+    fi
     cat "$M/Module.symvers" >> "$D/providers.symvers"
   done
 done

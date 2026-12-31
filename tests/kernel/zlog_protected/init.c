@@ -144,6 +144,19 @@ static int wait_report(void)
 	return -1;
 }
 
+static int check_version(const char *path)
+{
+	char value[80] = { 0 };
+	FILE *file = fopen(path, "r");
+
+	if (!file)
+		return -1;
+	if (!fgets(value, sizeof(value), file))
+		value[0] = 0;
+	fclose(file);
+	return strncmp(value, "coding-br-zlog-protected-1", 26) ? -1 : 0;
+}
+
 int main(void)
 {
 	int i, failed = 0;
@@ -163,6 +176,10 @@ int main(void)
 		failed = 1;
 		goto done;
 	}
+	if (check_version("/sys/module/zlog_common/version")) {
+		failed = 1;
+		goto done;
+	}
 	for (i = 0; i < 5; i++) {
 		if (fail_allocation(i) || expect_load_error("/zlog_test.ko", ENOMEM)) {
 			failed = 1;
@@ -172,7 +189,7 @@ int main(void)
 	if (fail_allocation(-1) || load("/zlog_node_collision.ko") ||
 	    expect_load_error("/zlog_test.ko", EFAULT) ||
 	    unload("zlog_node_collision") || load("/zlog_test.ko") ||
-	    load("/zlog_lifetime_test.ko")) {
+	    check_version("/sys/module/zlog_test/version") || load("/zlog_lifetime_test.ko")) {
 		failed = 1;
 		goto done;
 	}

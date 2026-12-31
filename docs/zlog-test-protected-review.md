@@ -1,6 +1,6 @@
 # zlog_test e zlog_common · revisão protegida / Protected review
 
-**Estado / Status** · Implementação recompilada e testada em kernel ARM64 isolado. A equivalência binária integral e o funcionamento no NX809J continuam sem comprovação. Nenhum módulo desta revisão foi instalado. / Built and tested in an isolated ARM64 kernel. Full binary equivalence and NX809J operation remain unproven. No module from this review was installed.
+**Estado / Status** · O provedor e o consumidor corrigido passaram no teste funcional limitado no NX809J. A equivalência integral continua sem comprovação. / The provider and corrected consumer passed the scoped NX809J functional test. Full equivalence remains unproven.
 
 ## Resultado / Results
 
@@ -16,8 +16,8 @@
 
 1. Confirmar no aparelho a identidade do `zte_misc` protegido e suas exportações `zte_misc_register_owned` e `zte_misc_unregister_owned`. O código depende dessas interfaces. / Verify the protected `zte_misc` and its exports on the device.
 2. Preparar e validar o par de imagens do novo `zlog_common` com recuperação verificada. O provedor tem consumidores ativos e não oferece descarga. A troca exige reinício. / Prepare the provider image pair with verified recovery. The provider has active consumers and cannot be unloaded.
-3. Solicitar autorização específica para a gravação e o reinício do provedor. Após o teste, conferir boot, identidade, consumidores e registros. / Obtain specific authorization for the provider trial and verify its consumers.
-4. Somente após o provedor passar, preparar o ensaio de `zlog_test` e obter autorização específica. Conferir ativação, entrega de registros, desativação e erros do kernel. Restaurar o par anterior se necessário e autorizado. / Then obtain separate authorization for the consumer trial.
+3. O provedor foi instalado com autorização e passou na verificação de boot, identidade e consumidores. / The authorized provider trial passed boot, identity and holder checks.
+4. O primeiro ensaio de `zlog_test` falhou no carregamento e foi revertido. O consumidor corrigido usa os CRCs do `zte_misc` instalado. O novo ensaio confirmou ativação, processamento dos cinco clientes e desativação. / The corrected consumer passed the authorized activation, five-client processing and disable test.
 
 O ADB não detectou o telefone nesta revisão. O slot, a recuperação e os hashes atuais precisam de nova coleta. Nenhuma partição foi gravada. / ADB did not detect the phone during this review. Current slot, recovery and partition hashes need a fresh check.
 
@@ -41,7 +41,7 @@ Use saídas novas e uma árvore preparada para o NX809J. A tabela diagnóstica d
 
 ~~~sh
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/nx809j-build \
-BASE_SYMVERS=/path/diagnostic.symvers OUT=/tmp/new-zlog-build \
+BASE_SYMVERS=/path/diagnostic.symvers INSTALLED_ZTE_MISC=/path/installed/zte_misc.ko OUT=/tmp/new-zlog-build \
 bash tools/build_zlog_protected_review.sh
 
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/generic-arm64-build \
@@ -49,3 +49,9 @@ OUT=/tmp/new-zlog-qemu QEMU_RUNS=5 bash tools/run_zlog_protected_qemu.sh
 ~~~
 
 Para o kernel genérico, use `ZLOG=1 HARDENED=1` com `tools/build_zte_qemu_kernel.sh`. O teste genérico desativa apenas as asserções de layout específicas do alvo na cópia temporária e injeta falhas nessa cópia. As compilações NX809J mantêm as asserções. O teste não reproduz AVB, hardware ou a configuração completa do fabricante. / The guest does not reproduce AVB, hardware or the full vendor configuration.
+
+## Ensaio no aparelho / Device trial
+
+[Resultados e recuperação](zlog-protected-device-trial.md) · [Evidência das imagens](../validation/zlog-protected-review/image-preflight.json)
+
+A compilação deve usar `INSTALLED_ZTE_MISC` com o módulo extraído do aparelho. O script compara suas exportações com as da compilação antes de vincular os consumidores. A opção `KBUILD_GENDWARFKSYMS_STABLE` alterou os CRCs das novas funções e foi removida. / The build compares the installed provider exports before linking consumers. Stable mode changed the new function CRCs and was removed.
