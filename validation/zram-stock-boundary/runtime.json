@@ -1,0 +1,145 @@
+{
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "3c19ff8342193b2e37fb716db97b508d82fa1ecd1bf6e8ee7f5393dc70223c07",
+  "match": false,
+  "named_rodata": {
+    "match": false,
+    "reason": "Unidentified nonzero bytes in .rodata"
+  },
+  "named_data": {
+    "match": true,
+    "objects": 29,
+    "zero_padding_bytes": [
+      4,
+      4
+    ]
+  },
+  "named_bss": {
+    "match": true,
+    "objects": 6,
+    "zero_padding_bytes": [
+      4,
+      4
+    ]
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "zram_add._alloc_tag",
+        "stock": 2795,
+        "candidate": 2796
+      },
+      {
+        "symbol": "zram_init_compress_queue._alloc_tag",
+        "stock": 3010,
+        "candidate": 3011
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": true,
+  "content_sections": {
+    ".text": true,
+    ".init.text": true,
+    ".exit.text": true,
+    ".data": true,
+    "__jump_table": true,
+    ".init.data": true,
+    ".exit.data": true,
+    ".codetag.alloc_tags": false,
+    ".rodata": true,
+    ".rodata.str1.1": true,
+    ".data..percpu": true,
+    ".bss": true,
+    ".init.eh_frame": true,
+    ".altinstructions": true,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 617,
+      "candidate_count": 617,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 59,
+      "candidate_count": 59,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 82,
+      "candidate_count": 82,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": true,
+      "stock_count": 51,
+      "candidate_count": 51,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 1,
+      "candidate_count": 1,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": true,
+      "stock_count": 52,
+      "candidate_count": 52,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 6,
+      "candidate_count": 6,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 58,
+      "candidate_count": 58,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 98,
+      "candidate_count": 98,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 2,
+      "candidate_count": 2,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}

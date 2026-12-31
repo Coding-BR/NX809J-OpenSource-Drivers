@@ -80,3 +80,32 @@ A [nova execução](../validation/zram-upstream-guard-review.json) encontrou 42 
 The [Linux stable source](../references/nx809j-zram-linux-6.12.23/sources.json) rejects devices with no pages before bitmap allocation. Its comment cites prevention of self-reference. The files are comparison references with hashes and licenses in the manifest.
 
 The [new run](../validation/zram-upstream-guard-review.json) found 42 matches and six differences at 0 to 4095 bytes. The model returns a special pointer for a zero-byte allocation. The candidate returns `-EINVAL` and preserves the previous device. Simulated stock accepts the configuration. The guard remains in place and the difference remains open. No device test occurred.
+
+## Variante experimental com comportamento do original / Stock-behavior experiment
+
+A [variante experimental](../references/nx809j-zram-source-probe/stock-boundary-experiment.patch) remove a rejeição antecipada de dispositivos sem páginas para reproduzir o binário do NX809J. A variante anterior permanece preservada. O Linux 6.12.23 mantém essa proteção para evitar autorreferência. A diferença exige atenção antes de qualquer ensaio físico.
+
+[Dois builds independentes](../validation/zram-stock-boundary/summary.json) produziram o mesmo SHA-256. Coincidiram 58/58 funções brutas, 127/127 CRCs de importação, 46/46 marcadores KCFI e 1.050/1.050 relocações simbólicas. A comparação normalizada de runtime passou. As diferenças em seções alocadas ficaram nas etiquetas de alocação, metadados, Build ID e duas linhas de `__bug_table`. Os flags dessas entradas coincidem. O original contém `built_with=DDK`, ausente na compilação local.
+
+Passaram 48/48 casos de limites e 6/6 sequências de criação em emulação. A [sondagem dos provedores](../validation/zram-stock-boundary/provider-versions.json) conferiu 8 CRCs do QPaCE e 10 do ZSMALLOC nos arquivos e identidades ativos. A tabela de 127 versões usa 109 do kernel e 18 dos provedores compilados, preservados em [tabela](../references/nx809j-zram-source-probe/source-providers.symvers). A [fonte QPaCE](qpace-drv-review.md) continua parcial e o caminho físico de DMA não foi comprovado.
+
+**Sem instalação.** O ZRAM original está em uso como swap no aparelho. A troca afeta memória e boot e exige autorização específica, backup e recuperação verificados. A igualdade de funções e as simulações ainda não comprovam operação física completa.
+
+The [experimental variant](../references/nx809j-zram-source-probe/stock-boundary-experiment.patch) removes the early zero-page rejection to reproduce the NX809J binary. The prior variant is preserved. Linux 6.12.23 retains the guard to prevent self-reference. This difference warrants review before any physical trial.
+
+[Two independent builds](../validation/zram-stock-boundary/summary.json) produced the same SHA-256. All 58 raw functions, 127 import CRCs, 46 KCFI tags and 1,050 symbolic relocations matched. Normalized runtime passed. Allocated-section differences were limited to allocation tags, metadata, Build ID and two `__bug_table` line numbers. The entry flags match. Stock contains `built_with=DDK`, absent from the local build.
+
+All 48 boundary cases and six creation sequences passed in emulation. The [provider check](../validation/zram-stock-boundary/provider-versions.json) verified eight QPaCE and ten ZSMALLOC CRCs against active files and identities. The [version table](../references/nx809j-zram-source-probe/source-providers.symvers) contains 109 kernel and 18 source-built provider versions. [QPaCE source](qpace-drv-review.md) remains partial and physical DMA remains unverified.
+
+**No installation.** Stock ZRAM is in use as swap on the phone. Replacing it affects memory and boot and requires specific authorization and verified recovery. Matching functions and simulations do not prove complete physical operation.
+
+### Reproduzir / Reproduce
+
+~~~sh
+TEST_PYTHON=/path/venv/bin/python3 bash tools/build_zram_stock_boundary_review.sh \
+  /path/kernel-source /path/prepared-kernel-out \
+  references/nx809j-zram-source-probe/source-providers.symvers \
+  /path/stock/zram.ko /path/new-output
+~~~
+
+Use Clang Android r536225 no `PATH`. A saída deve ser nova. O script não acessa o aparelho. / Use Android Clang r536225 in `PATH`. The output must be new. The build script does not access the phone.

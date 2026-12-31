@@ -1,0 +1,30 @@
+{
+  "status": "OFFLINE_EXECUTABLE_MATCH",
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "3c19ff8342193b2e37fb716db97b508d82fa1ecd1bf6e8ee7f5393dc70223c07",
+  "identical_builds": 2,
+  "raw_functions": 58,
+  "stock_functions": 58,
+  "matching_import_crcs": 127,
+  "matching_kcfi_tags": 46,
+  "matching_relocations": 1050,
+  "normalized_runtime_match": true,
+  "boundary_cases": 48,
+  "creation_sequences": 6,
+  "source_patch": "references/nx809j-zram-source-probe/stock-boundary-experiment.patch",
+  "source_provider_table_sha256": "c9368b279bf150d6814f786549f4879ebf477a6ca12b275b06728e9e187ed87f",
+  "provider_source_counts": {
+    "kernel": 109,
+    "qpace_drv": 8,
+    "zsmalloc": 10
+  },
+  "active_provider_export_matches": 18,
+  "signed": false,
+  "installed": false,
+  "limitations": [
+    "QPaCE source remains partial; hardware data path unverified.",
+    "The experimental patch reproduces stock zero-page acceptance in emulation. Upstream rejects it to prevent self-reference.",
+    "Allocation tags and two bug entries have source line differences. Stock has built_with=DDK metadata absent from the build.",
+    "ZRAM is active swap on the phone. A test would require specific authorization and verified recovery."
+  ]
+}

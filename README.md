@@ -70,7 +70,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **IMEM ZTE · parcial / partial.** [1.896 leituras simuladas coincidiram](docs/zte-imem-info-source-abi.md). Runtime e hardware permanecem pendentes. Sem instalação. / Runtime and hardware remain unverified. No installation.
 
-**ZRAM · parcial / partial.** [53/58 corpos brutos, 57/58 com chamadas internas normalizadas e 127 CRCs coincidentes](docs/zram-oneplus-source-probe.md). QPaCE permanece parcial. Sem instalação. / QPaCE remains partial. No installation. [48 casos de limites simulados](validation/zram-backing-boundaries.json) registram 42 coincidências e seis diferenças da proteção de páginas vazias. / 42 matches and six zero-page guard differences.
+**ZRAM · funções coincidentes offline / offline function match.** [58/58 funções, 127 CRCs e 1.050 relocações](docs/zram-oneplus-source-probe.md). A variante experimental reproduz o comportamento de tamanho zero do original. QPaCE permanece parcial. Sem instalação. / QPaCE remains partial. No installation.
 
 **AW9620x · parcial / partial.** [Fonte NX769J compilada, 63 CRCs coincidentes e 10/80 funções na comparação estrita](docs/aw9620x-nx769j-source-review.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
 

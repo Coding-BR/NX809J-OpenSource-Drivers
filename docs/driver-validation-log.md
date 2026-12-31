@@ -864,3 +864,6 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · inicialização NBIA / NBIA initialization.** [Grupo de 11 atributos e caminho de inicialização](sched-walt-nbia-reconstruction.md) reconstruídos. A emulação verificou nomes e permissões e seis cenários de sucesso e falha com liberação de recursos. Restam 32 nomes de funções ausentes. Dois builds idênticos. Sem instalação. / Other hooks and complete unload remain unverified. No installation.
 
 **WALT · ajuste SAFG / SAFG adjustment.** [A rotina](sched-walt-nbia-reconstruction.md) passou em 4.000 comparações emuladas e três testes de entradas inválidas. Dois builds idênticos. Restam 31 nomes ausentes. A atualização dos contadores ainda está pendente. Sem instalação. / Counter updates remain pending. No installation.
+
+
+**ZRAM · variante experimental / experimental variant.** [58/58 funções, 127 CRCs, 46 marcadores KCFI e 1.050 relocações](zram-oneplus-source-probe.md) coincidem. Passaram 48 limites e seis sequências emulados. A proteção de tamanho zero foi removida somente na variante experimental. QPaCE permanece parcial e o swap está ativo. Sem instalação. / QPaCE remains partial and swap is active. No installation.
