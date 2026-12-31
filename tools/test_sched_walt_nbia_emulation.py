@@ -169,6 +169,9 @@ class Image:
         self.freq_clusters = []
         self.wake_mode = False
         self.wake_calls = []
+        self.ilb_mode = False
+        self.ilb_idle = 0
+        self.ilb_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -230,6 +233,9 @@ class Image:
         a, b, c = args[:3]
         if self.config_mode and name == "socinfo_get_id_string":
             result = self.config_name
+        elif self.ilb_mode and name == "available_idle_cpu":
+            self.ilb_calls.append(a & 0xffffffff)
+            result = int(bool(self.ilb_idle & (1 << (a & 31))))
         elif self.wake_mode and name in ("__rcu_read_lock", "__rcu_read_unlock", "_raw_write_lock_irqsave",
                                          "_raw_write_unlock_irqrestore", "_raw_spin_lock", "_raw_spin_unlock"):
             self.wake_calls.append(name)
@@ -1130,6 +1136,35 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def ilb_selection_cases(images, check, rng):
+    for _ in range(2000):
+        clusters = rng.randrange(1, 5)
+        masks = [0] * clusters
+        for cpu in range(8):
+            masks[rng.randrange(clusters)] |= 1 << cpu
+        disabled, current = rng.randrange(2), rng.randrange(8)
+        nohz, idle, online = (rng.randrange(256) for _ in range(3))
+        results = []
+        for image in images:
+            uc = image.uc
+            image.ilb_mode, image.ilb_idle, image.ilb_calls = True, idle, []
+            uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+            uc.mem_write(image.symbols["num_sched_clusters"], struct.pack("<I", clusters))
+            uc.mem_write(image.stubs["nr_cpu_ids"], struct.pack("<I", 8))
+            uc.mem_write(image.stubs["__cpu_online_mask"], struct.pack("<Q", online))
+            uc.mem_write(RING + 0xa000 + 0x28, struct.pack("<I", current))
+            array, row, mask, output = RING + 0x60000, RING + 0x61000, RING + 0xf7000, RING + 0xf8000
+            uc.mem_write(image.symbols["cpu_array"], struct.pack("<Q", array))
+            uc.mem_write(array, struct.pack("<Q", row))
+            uc.mem_write(row, struct.pack("<" + "Q" * clusters, *masks))
+            uc.mem_write(mask, struct.pack("<Q", nohz))
+            uc.mem_write(output, struct.pack("<I", 0x12345678))
+            image.call("walt_find_new_ilb", 0, mask, output)
+            results.append((bytes(uc.mem_read(output, 4)), image.ilb_calls[:]))
+            image.ilb_mode = False
+        check("walt_find_new_ilb", results, [masks, disabled, current, nohz, idle, online])
+
+
 def duplicate_task_clear_cases(images, check):
     for initial_task, fill in itertools.product((False, True), (0, 0x55, 0xff)):
         results = []
@@ -1579,6 +1614,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["walt_find_new_ilb"] = 0
     counts["android_vh_dup_task_struct"] = 0
     counts["android_rvh_wake_up_new_task"] = 0
     counts["smart_freq_init"] = 0
@@ -1720,6 +1756,7 @@ def run(stock, candidate):
     smart_frequency_init_cases(images, check)
     walt_wakeup_hook_cases(images, check)
     duplicate_task_clear_cases(images, check)
+    ilb_selection_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

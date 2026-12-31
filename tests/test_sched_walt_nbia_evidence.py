@@ -25,6 +25,7 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_update_history_patch_sha256", "nbia-update-history.patch"),
                             ("nbia_fork_patch_sha256", "nbia-fork.patch"),
                             ("nbia_init_patch_sha256", "nbia-init.patch"),
+                            ("nbia_ilb_patch_sha256", "nbia-ilb.patch"),
                             ("safg_map_patch_sha256", "safg-map.patch"),
                             ("nbia_trace_patch_sha256", "nbia-trace.patch")):
             self.assertEqual(sha(prefix + name), report[field])
@@ -101,6 +102,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
         self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
+        self.assertEqual(emulation["cases_by_function"]["walt_find_new_ilb"], 2000)
         self.assertEqual(emulation["cases_by_function"]["android_vh_dup_task_struct"], 6)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_wake_up_new_task"], 16)
         self.assertEqual(emulation["cases_by_function"]["smart_freq_init"], 110)
