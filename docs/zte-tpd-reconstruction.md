@@ -2,6 +2,17 @@
 
 
 
+
+## Alocação TouchComm / TouchComm allocation
+
+A [alocação tipada](../validation/zte-tpd-tcm-allocate.json) passou em 2.016 cenários ARM64 simulados. A comparação cobre validação da interface, tamanhos, estado do objeto, inicialização de mutexes, ordem de serviços e falhas de alocação. A primeira versão liberava três buffers adicionais na falha. A ordem e a quantidade de chamadas foram corrigidas conforme o original. A [análise Ghidra](../validation/zte-tpd-allocate-ghidra.json) cobriu o símbolo de 1.448 bytes. O [script](../tools/ghidra/InspectProbe.java) aceita `NX_GHIDRA_SYMBOL` para selecionar a função.
+
+A bateria soma **428.448 verificações em 72 suítes**. Duas compilações limpas coincidiram. A comparação normalizada permanece em 113 de 359 nomes. Restam 285 diagnósticos rigorosos em 41 arquivos. A candidata segue parcial e sem instalação. Os testes simulam serviços do kernel e não comprovam funcionamento físico. Mensagens de diagnóstico não foram comparadas integralmente.
+
+[Typed allocation](../validation/zte-tpd-tcm-allocate.json) passed 2,016 simulated ARM64 scenarios. The comparison covers interface validation, sizes, object state, mutex initialization, service order and allocation failures. The first version released three extra buffers on failure. The call count and order were corrected to match stock. [Ghidra analysis](../validation/zte-tpd-allocate-ghidra.json) covered the 1,448-byte symbol. The [script](../tools/ghidra/InspectProbe.java) accepts `NX_GHIDRA_SYMBOL` to select a function.
+
+The full suite contains **428,448 checks across 72 suites**. Two clean builds matched. Normalized comparison remains at 113 of 359 names. 285 strict diagnostics remain in 41 files. The candidate remains partial and uninstalled. Kernel services are mocked, and hardware operation remains unverified. Diagnostic messages were not compared in full.
+
 ## Liberação TouchComm / TouchComm teardown
 
 A liberação agora usa os seis buffers tipados. Os [5.377 cenários](../validation/zte-tpd-tcm-remove.json) comparam ordem, indisponibilidade do dispositivo gerenciado, contabilidade dos buffers e categorias de log. A primeira comparação detectou a inversão dos dois últimos buffers. A ordem foi corrigida conforme o original. O ponteiro de dados permanece inalterado após a liberação, como no original, e não deve ser reutilizado.

@@ -2,6 +2,9 @@
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). O `ioctl` coincidiu em 480 cenários de erro e encerramento e 54 consultas em cache simuladas. Sem instalação. / `ioctl` matched in 480 error and teardown cases and 54 cached queries in emulation. No installation.
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). A alocação TouchComm passou em 2.016 cenários simulados após corrigir a limpeza em caso de falha. Restam 285 diagnósticos em 41 arquivos. Sem instalação. / TouchComm allocation passed 2,016 simulated scenarios after correcting failure cleanup. 285 diagnostics remain in 41 files. No installation.
+
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). A liberação TouchComm passou em 5.377 cenários simulados após corrigir a ordem dos buffers. Restam 297 diagnósticos em 42 arquivos. Sem instalação. / TouchComm teardown passed 5,377 simulated scenarios after correcting buffer order. 297 diagnostics remain in 42 files. No installation.
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). A espera de sinais coincidiu em 8.750 cenários ARM64 simulados. Concorrência e DSP seguem sem teste. Sem instalação. / Signal waits matched in 8,750 emulated ARM64 cases. Concurrency and DSP remain untested. No installation.

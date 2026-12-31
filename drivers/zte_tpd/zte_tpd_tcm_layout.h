@@ -155,7 +155,7 @@ struct tcm_dev {
 	u32 host_max_write_size;
 	u32 host_max_read_size;
 	struct tcm_transport_overlay *transport;
-	u8 reserved_0050[0x30];
+	u8 mutex_0050[0x30];
 	union {
 		struct tcm_identification_info identification_info;
 		struct {
@@ -191,7 +191,7 @@ struct tcm_dev {
 	struct tcm_buffer message_buf;
 	struct tcm_buffer buffer_0288;
 	struct tcm_buffer buffer_02d0;
-	u8 reserved_0318[0x30];
+	u8 mutex_0318[0x30];
 	u8 rw_mutex[0x30];
 	u8 reserved_0378[0x02];
 	u8 predict_reading_enabled;
@@ -231,6 +231,8 @@ static_assert(offsetof(struct tcm_dev, max_read_size) == 0x3c);
 static_assert(offsetof(struct tcm_dev, host_max_write_size) == 0x40);
 static_assert(offsetof(struct tcm_dev, host_max_read_size) == 0x44);
 static_assert(offsetof(struct tcm_dev, transport) == 0x48);
+static_assert(offsetof(struct tcm_dev, mutex_0050) == 0x50);
+static_assert(offsetof(struct tcm_dev, mutex_0318) == 0x318);
 static_assert(offsetof(struct tcm_dev, protocol_version) == 0x80);
 static_assert(offsetof(struct tcm_dev, identify_max_write_size) == 0x96);
 static_assert(offsetof(struct tcm_dev, identification_info) == 0x80);

@@ -8,7 +8,7 @@
 
 **GSI `gsim` · ativo no ensaio / live in trial.** [Boot, identidade, vínculo com ipam e Wi-Fi confirmados](docs/gsim-device-preflight.md). Suspensão e retomada pendentes. / Boot, identity, ipam binding and Wi-Fi confirmed. Suspend and resume remain untested.
 
-**Touchscreen `zte_tpd` · parcial offline / offline partial.** [426.432 verificações simuladas e 297 diagnósticos pendentes](docs/zte-tpd-reconstruction.md). Inicialização Synaptics revisada. Sem instalação. / Synaptics initialization reviewed. No installation.
+**Touchscreen `zte_tpd` · parcial offline / offline partial.** [428.448 verificações simuladas e 285 diagnósticos pendentes](docs/zte-tpd-reconstruction.md). Inicialização e alocação Synaptics revisadas. Sem instalação. / Synaptics initialization and allocation reviewed. No installation.
 
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
