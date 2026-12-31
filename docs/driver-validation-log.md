@@ -1,6 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Despacho flash passou em 386 comparações de caminhos selecionados. Quatro de nove chamadores tipados. Restam 248 diagnósticos em 32 arquivos. Sem instalação. / Flash dispatch passed 386 selected-path comparisons. Four of nine callers typed. No installation.
+**31/12/2026 ·** [qcom_iommu_debug](qcom-iommu-debug-offline-review.md). 36/36 funções e 83/83 CRCs diretos coincidiram. Duas compilações coincidiram no runtime normalizado. Sem instalação. / All 36 functions and 83 direct CRCs matched. Two builds matched in normalized runtime. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitores CS e MTP passaram em 2.600 comparações. Três de nove chamadores flash tipados. Restam 249 diagnósticos em 32 arquivos. Sem instalação. / CS and MTP readers passed 2,600 comparisons. Three of nine flash callers typed. No installation.
 
