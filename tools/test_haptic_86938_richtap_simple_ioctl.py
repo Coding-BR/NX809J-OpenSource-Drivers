@@ -15,7 +15,7 @@ from unicorn import arm64_const as arm
 CODE, SERVICES, DATA, STACK, STOP = 0x100000, 0x200000, 0x300000, 0x400000, 0x500000
 STOCK_SHA = "05e946134e27ef741fcbb67cdb2dcc93bf9a75f439fa341178459c3e8825187e"
 CALLS = {"_printk": SERVICES, "__arch_copy_to_user": SERVICES + 16,
-         "__stack_chk_fail": SERVICES + 32}
+         "__stack_chk_fail": SERVICES + 32, "queue_work_on": SERVICES + 80}
 GAIN = SERVICES + 64
 
 
@@ -43,7 +43,7 @@ def extract(path, symbol):
         return bytes(code)
 
 
-def run(code, stock, cmd, fail, gain=None):
+def run(code, stock, cmd, fail, gain=None, queue_result=None, missing_queue=False):
     uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     for addr, size in ((CODE, 0x4000), (SERVICES, 0x1000), (DATA, 0x8000),
                        (STACK, 0x4000), (STOP, 0x1000)):
@@ -58,14 +58,17 @@ def run(code, stock, cmd, fail, gain=None):
     funcs = DATA + 0x4000
     uc.mem_write(haptic + (0x5c8 if stock else 1320), struct.pack("<Q", funcs))
     uc.mem_write(funcs + (0x88 if stock else 120), struct.pack("<Q", GAIN))
+    queue = DATA + 0x6000
+    if not missing_queue:
+        uc.mem_write(haptic + (0x448 if stock else 1128), struct.pack("<Q", queue))
     uc.mem_write(user, bytes([0xa5]) * 4)
     pointer = 0 if fail == "null" else user
     uc.reg_write(arm.UC_ARM64_REG_SP, STACK + 0x3ff0)
     uc.reg_write(arm.UC_ARM64_REG_X30, STOP)
-    uc.reg_write(arm.UC_ARM64_REG_X0, file if stock else haptic if gain is not None else cmd)
+    uc.reg_write(arm.UC_ARM64_REG_X0, file if stock else haptic if gain is not None or queue_result is not None else cmd)
     uc.reg_write(arm.UC_ARM64_REG_X1, cmd if stock else gain if gain is not None else pointer)
     uc.reg_write(arm.UC_ARM64_REG_X2, (gain if gain is not None else pointer) if stock else 0)
-    copies, gains, recent = [], [], deque(maxlen=12)
+    copies, gains, queues, recent = [], [], [], deque(maxlen=12)
 
     def hook(machine, pc, size, unused):
         recent.append(hex(pc - CODE))
@@ -94,6 +97,12 @@ def run(code, stock, cmd, fail, gain=None):
                 raise AssertionError("Unexpected gain target")
             gains.append(machine.reg_read(arm.UC_ARM64_REG_X1) & 255)
             machine.reg_write(arm.UC_ARM64_REG_X0, 0)
+        elif pc == CALLS["queue_work_on"]:
+            cpu, wq, work = (machine.reg_read(arm.UC_ARM64_REG_X0 + i) for i in range(3))
+            if cpu != 32 or wq != queue or work != haptic + (0x668 if stock else 1456):
+                raise AssertionError(f"Unexpected queue arguments {cpu=}, {wq=:#x}, {work=:#x}")
+            queues.append([cpu, "stop_worker"])
+            machine.reg_write(arm.UC_ARM64_REG_X0, queue_result)
         elif pc in (SERVICES + 32, SERVICES + 48):
             raise AssertionError("Unexpected external service")
 
@@ -108,7 +117,7 @@ def run(code, stock, cmd, fail, gain=None):
     if value & (1 << 63):
         value -= 1 << 64
     return {"return": value, "user_bytes": bytes(uc.mem_read(user, 4)).hex(),
-            "copies": copies, "gains": gains}
+            "copies": copies, "gains": gains, "queues": queues}
 
 
 def main():
@@ -136,8 +145,19 @@ def main():
         if before != after:
             raise AssertionError(f"Gain {gain}: {before=} {after=}")
         cases.append({"command": "0x5205", "gain": gain, "match": True, **after})
+    stop_code = extract(a.candidate, "richtap_queue_stop_ioctl")
+    for queued in (0, 1):
+        before = run(old, True, 0x5212, False, queue_result=queued)
+        after = run(stop_code, False, 0x5212, False, queue_result=queued)
+        if before != after:
+            raise AssertionError(f"Queue result {queued}: {before=} {after=}")
+        cases.append({"command": "0x5212", "queue_result": queued, "match": True, **after})
+    missing = run(stop_code, False, 0x5212, False, queue_result=0, missing_queue=True)
+    if missing["return"] != -19 or missing["queues"]:
+        raise AssertionError(f"Missing queue guard failed: {missing}")
     result = {"stock_sha256": STOCK_SHA, "candidate_sha256": hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
-              "cases": cases, "scope": "Selected commands only. User access and logging are simulated. No ioctl registration or hardware test."}
+              "cases": cases, "candidate_missing_queue_guard": missing,
+              "scope": "Selected commands only. User access, logging and queueing are simulated. No ioctl registration or hardware test."}
     a.output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
 
 

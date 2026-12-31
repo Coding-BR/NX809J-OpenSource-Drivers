@@ -345,6 +345,8 @@ def main():
         parser.error("--nx809j-richtap-rtp-work requires the FIFO and RTP start helpers")
     if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
         parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
+    if a.nx809j_richtap_simple_ioctl and not a.nx809j_richtap_stop:
+        parser.error("--nx809j-richtap-simple-ioctl requires --nx809j-richtap-stop")
     if sha(a.stock.read_bytes()) != STOCK_SHA:
         raise SystemExit("Unexpected stock module")
     out = a.output.resolve()

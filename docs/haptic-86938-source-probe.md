@@ -468,3 +468,34 @@ Twelve simulated cases matched return values, copied bytes and gain calls.
 The stream command `0x520a` also performs playback actions and remains
 unimplemented. The subset is unregistered. Full integration, module CRCs,
 concurrency and hardware remain unverified. No installation took place.
+
+## Enfileiramento de parada RichTap · R20 offline
+
+O comando `0x5212` do original enfileira o trabalhador de parada e ignora
+o retorno da fila. O [candidato](../drivers/haptic_86938_review/nx809j_richtap_simple_ioctl.h)
+usa a fila do dispositivo e o trabalhador separado. Se a fila estiver ausente,
+retorna `-ENODEV` antes de tentar enfileirar. Essa proteção é uma diferença
+deliberada.
+
+A análise do original encontrou a alocação de uma fila ordenada em
+`aw_i2c_probe`, chamada `aw_haptic_vibrator_work_queue`. A base candidata
+ainda não inicializa essa fila. A criação, o tratamento de falhas e a
+destruição precisam ser integrados ao ciclo de vida do dispositivo antes de
+registrar o ioctl. A [documentação Linux de filas de trabalho](https://docs.kernel.org/core-api/workqueue.html)
+foi consultada junto ao código da árvore de compilação.
+
+Os [14 casos de ioctl](../validation/haptic-86938-nx809j-richtap-queue-stop/ioctl-emulation.json)
+incluem dois retornos simulados de enfileiramento e o teste da proteção de fila
+ausente. As [regressões](../validation/haptic-86938-nx809j-richtap-queue-stop/regression-summary.json)
+e [duas compilações](../validation/haptic-86938-nx809j-richtap-queue-stop/reproducibility.json)
+passaram. O objeto R20 continua parcial e sem registro do ioctl. CRCs,
+concorrência e hardware seguem pendentes. Sem instalação.
+
+## RichTap stop queue · R20 offline
+
+Command `0x5212` queues the separate stop worker and ignores the queue return
+value. The candidate returns `-ENODEV` when the queue is missing. The stock
+probe allocates an ordered queue. Candidate queue creation, failure handling
+and destruction still need lifecycle integration. Fourteen simulated ioctl
+cases and prior regressions passed. Two code sections matched. The ioctl is
+unregistered and hardware remains unverified. No installation took place.
