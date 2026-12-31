@@ -8,12 +8,14 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import urllib.request
 
 from elftools.elf.elffile import ELFFile
 from compare_ledtrig_functions import inspect
 
 ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "references/nx809j-sched-walt-source-review"
+LINEAGE = ROOT / "references/nx809j-sched-walt-lineage"
 OLD = "#if (!IS_ENABLED(CONFIG_OPLUS_FEATURE_SCHED_EXT))\n\tif (!cluster->enable)\n#else\n\tif (!cluster->enable || scx_enabled())\n\t\treturn cluster->num_cpus;\n#endif"
 NEW = "#if (!IS_ENABLED(CONFIG_OPLUS_FEATURE_SCHED_EXT))\n\tif (!cluster->enable)\n#else\n\tif (!cluster->enable || scx_enabled())\n#endif\n\t\treturn cluster->num_cpus;"
 
@@ -37,6 +39,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kernel-source", "kernel-out", "stock", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--variant", choices=("oneplus", "hybrid", "lineage", "nbia"), default="oneplus")
+    p.add_argument("--lineage-source", type=Path,
+                   help="Optional local LineageOS tree, verified against the pinned manifest")
     a = p.parse_args()
     config = json.loads((REF / "build.json").read_text())
     manifest = json.loads((REF / "source-manifest.json").read_text())
@@ -48,27 +53,73 @@ def main():
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     stage = out / "source"
-    for entry in manifest["files"]:
-        source = ROOT / entry["local_path"]
-        if sha(source) != entry["sha256"]:
-            raise SystemExit("Source hash mismatch: " + entry["path"])
-        dest = stage / entry["path"]
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
+    lineage_manifest = json.loads((LINEAGE / "source-manifest.json").read_text())
+    if a.variant == "lineage":
+        revision = lineage_manifest["revision"]
+        for entry in lineage_manifest["files"]:
+            path = Path(entry["path"])
+            if path.is_absolute() or ".." in path.parts:
+                raise SystemExit("Invalid source path")
+            if a.lineage_source:
+                data = (a.lineage_source / path).read_bytes()
+            else:
+                url = ("https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8850/"
+                       + revision + "/" + path.as_posix())
+                with urllib.request.urlopen(url, timeout=60) as response:
+                    data = response.read()
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise SystemExit("Lineage source hash mismatch: " + str(path))
+            dest = stage / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+    else:
+        for entry in manifest["files"]:
+            source = ROOT / entry["local_path"]
+            if sha(source) != entry["sha256"]:
+                raise SystemExit("Source hash mismatch: " + entry["path"])
+            dest = stage / entry["path"]
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
     walt = stage / "kernel/sched/walt"
-    ctl = walt / "core_ctl.c"
-    text = ctl.read_text()
-    if text.count(OLD) != 1:
-        raise SystemExit("Unexpected core_ctl source")
-    ctl.write_text(text.replace(OLD, NEW))
-    names = config["module_sources"]
+    if a.variant == "lineage":
+        replacements = [
+            ("walt.c", "register_trace_android_rvh___set_task_cpu(",
+             "register_trace_android_rvh_set_task_cpu("),
+            ("sysctl.c", "GENMASK_TYPE(u32, (MAX_CLUSTERS * MAX_CPUS_PER_CLUSTER)-1, 0)",
+             "((u32)GENMASK((MAX_CLUSTERS * MAX_CPUS_PER_CLUSTER)-1, 0))"),
+        ]
+        for name, old, new in replacements:
+            path = walt / name
+            text = path.read_text()
+            if text.count(old) != 1:
+                raise SystemExit("Unexpected Lineage source: " + name)
+            path.write_text(text.replace(old, new))
+    else:
+        ctl = walt / "core_ctl.c"
+        text = ctl.read_text()
+        if text.count(OLD) != 1:
+            raise SystemExit("Unexpected core_ctl source")
+        ctl.write_text(text.replace(OLD, NEW))
+        if a.variant in ("hybrid", "nbia"):
+            subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+                            str(LINEAGE / "oneplus-hybrid.patch")], cwd=stage, check=True)
+    names = list(config["module_sources"])
+    if a.variant == "nbia":
+        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c"):
+            shutil.copyfile(ROOT / "variants/nbia-reconstruction/sched-walt" / name, walt / name)
+        subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+                        str(LINEAGE / "nbia-update-history.patch")], cwd=stage, check=True)
+        subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
+                        str(LINEAGE / "nbia-fork.patch")], cwd=stage, check=True)
+        names.extend(("nbia_ring", "nbia_boost", "nbia_task"))
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
+    extra = " -DCONFIG_SCHED_WALT_NR_CPUS=8" if a.variant == "lineage" else ""
     (walt / "Makefile").write_text(
         "obj-m += sched-walt.o\n"
         "sched-walt-y := " + " ".join(n + ".o" for n in names) + "\n"
         f"ccflags-y += -I$(src) -I$(src)/.. -I$(src)/../../../include -I{a.kernel_source.resolve()} "
-        f"-I{a.kernel_source.resolve()}/kernel/sched -DCONFIG_SCHED_WALT=1 -Wno-error=unused-function\n")
+        f"-I{a.kernel_source.resolve()}/kernel/sched -DCONFIG_SCHED_WALT=1 -Wno-error=unused-function{extra}\n")
     build = out / "kernel-out"
     shutil.copytree(a.kernel_out, build, symlinks=True)
     command = ["make", "-j4", "-C", str(a.kernel_source.resolve()), "O=" + str(build),
@@ -130,6 +181,25 @@ def main():
             "Optional WALT stats and OPLUS features are disabled. The core_ctl conditional was corrected."
         ]
     }
+    if a.variant != "oneplus":
+        report["variant"] = a.variant
+        report["lineage_manifest_sha256"] = sha(LINEAGE / "source-manifest.json")
+        report["hybrid_patch_sha256"] = (sha(LINEAGE / "oneplus-hybrid.patch")
+                                          if a.variant in ("hybrid", "nbia") else None)
+        report["limitations"][-1] = (
+            "Optional WALT stats and OPLUS features are disabled. "
+            + ("Two functions were transplanted from LineageOS."
+               if a.variant in ("hybrid", "nbia") else
+               "LineageOS hook name and 24-bit mask expression were adapted for this kernel."))
+    if a.variant == "nbia":
+        report["nbia_source_sha256"] = {
+            name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
+            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c")
+        }
+        report["nbia_update_history_patch_sha256"] = sha(LINEAGE / "nbia-update-history.patch")
+        report["nbia_fork_patch_sha256"] = sha(LINEAGE / "nbia-fork.patch")
+        report["limitations"].append(
+            "Ring, demand boost and task initialization are partial. Sysctl registration, tracepoints and affinity wiring remain absent.")
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "raw_matches",
           "normalized_internal_call_matches", "matching_stock_export_crcs")}, sort_keys=True))

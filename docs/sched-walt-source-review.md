@@ -1,5 +1,7 @@
 # sched-walt · revisão de fonte / source review
 
+[Revisão posterior com rotinas Nubia e emulação / Later Nubia routines and emulation review](sched-walt-nbia-reconstruction.md).
+
 ## Português
 
 A fonte pública OnePlus SM8850 foi compilada offline como objeto ARM64 relocável com o kernel NX809J preparado. A revisão encontrou 666 corpos idênticos em bytes entre 820 nomes únicos do original. A normalização de chamadas internas encontrou 688 correspondências. Os 24 CRCs exportados coincidiram com os do módulo original, incluindo `sched_walt_oscillate` (`0xfa585d9f`). O corpo desse símbolo também coincide em bytes. Isso fornece evidência de implementação para a dependência do [CPUCP Fast](cpucp-fast-source-abi.md), além da sonda de tipo anterior.

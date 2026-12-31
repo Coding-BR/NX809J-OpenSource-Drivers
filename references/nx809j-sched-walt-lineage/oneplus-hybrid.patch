@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Functions sourced from LineageOS SM8850 revision 557159b6a0d06f1c6f07ec4c1f22bc9309a113e4.
+--- a/kernel/sched/walt/cpufreq_walt.c
++++ b/kernel/sched/walt/cpufreq_walt.c
+@@ -1112,16 +1112,13 @@
+ 		cluster = cpu_cluster(wg_policy->policy->cpu);
+ 
+ 		/*
+-		 * Check if target load percentange entered for zones are in range
+-		 * and greater than 80%.
++		 * Check if target load percentange entered for zones are in range [1,100]
+ 		 */
+ 		for (i = 1; i < size; i += 2) {
+-			if (temp[i] < 80 || temp[i] > 100)
+-				goto exit;
+-
+-			if (i > 1 && temp[i] > temp[i-2])
++			if (temp[i] < 1 || temp[i] > 100)
+ 				goto exit;
+ 		}
++
+ 		raw_spin_lock_irqsave(&wg_policy->update_lock, flags);
+ 		set_default_zone_util_pct_values(tunables, wg_policy);
+ 		raw_spin_unlock_irqrestore(&wg_policy->update_lock, flags);
+--- a/kernel/sched/walt/walt_cfs.c
++++ b/kernel/sched/walt/walt_cfs.c
+@@ -1712,14 +1712,14 @@
+ 	if (wts->rtg_high_prio)
+ 		wrq->walt_stats.nr_rtg_high_prio_tasks--;
+ 
++	if (walt_flag_test(p, WALT_TRAILBLAZER_BIT))
++		wrq->walt_stats.nr_trailblazer_tasks--;
++
+ 	if (walt_flag_test(p, WALT_GIANT_BIT))
+ 		wrq->walt_stats.nr_giant_tasks--;
+ 	if (wrq->walt_stats.nr_giant_tasks < 0)
+ 		wrq->walt_stats.nr_giant_tasks = 0;
+ 
+-	if (walt_flag_test(p, WALT_TRAILBLAZER_BIT))
+-		wrq->walt_stats.nr_trailblazer_tasks--;
+-
+ 	BUG_ON(wrq->walt_stats.nr_big_tasks < 0);
+ 	BUG_ON(wrq->walt_stats.nr_trailblazer_tasks < 0);
+ }

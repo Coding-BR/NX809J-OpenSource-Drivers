@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+"""Compare isolated ARM64 ring routines in a stock module and a rebuilt object.
+
+This is a bounded Unicorn instruction harness, not a kernel or module loader.
+Only the relocations and kernel stubs needed by the tested routines are supported.
+"""
+import argparse
+import hashlib
+import json
+import random
+import re
+import struct
+from pathlib import Path
+
+from elftools.elf.elffile import ELFFile
+from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE
+from unicorn import arm64_const as arm
+
+STOCK_SHA256 = "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d"
+ARGS = [getattr(arm, "UC_ARM64_REG_X" + str(i)) for i in range(8)]
+STUB = 0x07000000
+STOP = STUB + 0xf000
+RING = 0x60000000
+OUTPUT = RING + 0x8000
+OPS = ("addItem", "dump", "dumpToBuf", "clear", "getCnt", "getSize",
+       "setSize", "isEmpty", "isFull", "debug", "getMostFrequent")
+FUNCTIONS = ("isEmpty", "isFull", "getCnt", "getSize", "setSize", "debug",
+             "clear", "addItem", "getMostFrequent", "dump", "print", "printAttr",
+             "dumpToBuf")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class Image:
+    def __init__(self, path):
+        self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
+        self.symbols = {}
+        self.stubs = {}
+        self.logs = []
+        self.reset_heap()
+        for address, size in ((STUB, 0x10000), (RING, 0x100000), (0x70000000, 0x100000)):
+            uc.mem_map(address, size)
+        uc.reg_write(arm.UC_ARM64_REG_SP_EL0, RING + 0xa000)
+        with path.open("rb") as stream:
+            elf = ELFFile(stream)
+            if elf["e_machine"] != "EM_AARCH64" or elf["e_type"] != "ET_REL":
+                raise ValueError("Expected a relocatable ARM64 ELF")
+            table = elf.get_section_by_name(".symtab")
+            bases = {}
+            address = 0x1000000
+            for index, section in enumerate(elf.iter_sections()):
+                if not section["sh_flags"] & 2 or not section["sh_size"]:
+                    continue
+                size = (section["sh_size"] + 4095) & ~4095
+                bases[index] = address
+                uc.mem_map(address, size)
+                if section["sh_type"] != "SHT_NOBITS":
+                    uc.mem_write(address, section.data())
+                address += size
+
+            def resolve(symbol):
+                index = symbol["st_shndx"]
+                if isinstance(index, int):
+                    return bases.get(index, 0) + symbol["st_value"]
+                if index == "SHN_ABS":
+                    return symbol["st_value"]
+                if index == "SHN_UNDEF" and symbol.name:
+                    if symbol.name not in self.stubs:
+                        self.stubs[symbol.name] = STUB + 16 * len(self.stubs)
+                        if self.stubs[symbol.name] >= STOP:
+                            raise ValueError("Too many external symbols")
+                    return self.stubs[symbol.name]
+                return 0
+
+            for symbol in table.iter_symbols():
+                if symbol.name and isinstance(symbol["st_shndx"], int) and symbol["st_shndx"] in bases:
+                    self.symbols[symbol.name] = resolve(symbol)
+            for section in elf.iter_sections():
+                if section["sh_type"] != "SHT_RELA" or section["sh_info"] not in bases:
+                    continue
+                base = bases[section["sh_info"]]
+                for relocation in section.iter_relocations():
+                    kind = relocation["r_info_type"]
+                    place = base + relocation["r_offset"]
+                    target = resolve(table.get_symbol(relocation["r_info_sym"])) + relocation["r_addend"]
+                    if kind == 0:
+                        continue
+                    if kind in (257, 260):
+                        value = target if kind == 257 else target - place
+                        uc.mem_write(place, struct.pack("<Q", value & ((1 << 64) - 1)))
+                        continue
+                    if kind in (258, 261):
+                        value = target if kind == 258 else target - place
+                        uc.mem_write(place, struct.pack("<I", value & 0xffffffff))
+                        continue
+                    instruction = struct.unpack("<I", uc.mem_read(place, 4))[0]
+                    if kind in (282, 283):
+                        delta = target - place
+                        if not -(1 << 27) <= delta < (1 << 27):
+                            raise ValueError("Branch relocation out of range")
+                        instruction = (instruction & 0xfc000000) | ((delta >> 2) & 0x3ffffff)
+                    elif kind in (275, 276):
+                        delta = ((target & ~4095) - (place & ~4095)) >> 12
+                        instruction = (instruction & ~0x60ffffe0) | ((delta & 3) << 29) | (((delta >> 2) & 0x7ffff) << 5)
+                    elif kind == 277:
+                        instruction = (instruction & ~0x003ffc00) | ((target & 4095) << 10)
+                    elif kind in (278, 284, 285, 286, 299):
+                        shift = {278: 0, 284: 1, 285: 2, 286: 3, 299: 4}[kind]
+                        instruction = (instruction & ~0x003ffc00) | (((target & 4095) >> shift) << 10)
+                    elif kind in (273, 280):
+                        instruction = (instruction & ~0x00ffffe0) | ((((target - place) >> 2) & 0x7ffff) << 5)
+                    elif kind == 279:
+                        instruction = (instruction & ~0x0007ffe0) | ((((target - place) >> 2) & 0x3fff) << 5)
+                    else:
+                        raise ValueError("Unsupported relocation " + str(kind))
+                    uc.mem_write(place, struct.pack("<I", instruction))
+        external = {address: name for name, address in self.stubs.items()}
+        uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
+                    begin=STUB, end=STOP - 1)
+
+    def reset_heap(self):
+        self.heap = RING + 0x20000
+        self.allocations = []
+        self.frees = []
+
+    def stub(self, uc, pc, external):
+        if pc not in external:
+            return
+        name = external[pc]
+        args = [uc.reg_read(register) for register in ARGS]
+        a, b, c = args[:3]
+        if name in ("_printk", "printk", "_printk_deferred"):
+            fmt = bytearray()
+            for offset in range(512):
+                byte = bytes(uc.mem_read(a + offset, 1))
+                if byte == b"\0":
+                    break
+                fmt.extend(byte)
+            fmt = fmt.decode("utf-8", "replace")
+            values = tuple(value if kind == "p" else value & 0xffffffff
+                           for kind, value in zip(re.findall(r"%([dpxu])", fmt), args[1:]))
+            self.logs.append((fmt, values))
+            result = 37
+        elif name in ("__kmalloc_cache_noprof", "__kmalloc_noprof", "kmalloc_trace",
+                      "__kmalloc_node_noprof", "kvmalloc_node_noprof"):
+            length = c if "cache" in name else a
+            result = self.heap
+            self.heap += (length + 15) & ~15
+            if self.heap >= RING + 0x100000:
+                raise ValueError("Harness heap exhausted")
+            uc.mem_write(result, bytes(length))
+            self.allocations.append((result, length))
+        elif name == "kfree":
+            self.frees.append(a)
+            result = 0
+        elif name in ("memset", "__memset"):
+            uc.mem_write(a, bytes([b & 255]) * c)
+            result = a
+        elif name in ("memcpy", "__memcpy", "memmove"):
+            uc.mem_write(a, bytes(uc.mem_read(b, c)))
+            result = a
+        else:
+            raise ValueError("Unhandled external call " + name)
+        uc.reg_write(ARGS[0], result)
+        uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
+    def call(self, name, *args):
+        uc = self.uc
+        uc.reg_write(arm.UC_ARM64_REG_SP, 0x700ff000)
+        uc.reg_write(arm.UC_ARM64_REG_LR, STOP)
+        for index, register in enumerate(ARGS):
+            uc.reg_write(register, args[index] if index < len(args) else 0)
+        uc.emu_start(self.symbols[name], STOP, count=100000)
+        if uc.reg_read(arm.UC_ARM64_REG_PC) != STOP:
+            raise ValueError("Instruction limit in " + name)
+        return uc.reg_read(ARGS[0])
+
+    def setup(self, head, tail, size, items, flags, output):
+        data, counts = RING + 0x1000, RING + 0x5000
+        header = struct.pack("<h6xQQiii4x", flags, data, counts, size, head, tail)
+        self.uc.mem_write(RING, header + struct.pack("<11Q", *(self.symbols[n] for n in OPS)))
+        self.uc.mem_write(data, b"".join(struct.pack("<4I9Q", *item) for item in items))
+        self.uc.mem_write(counts, struct.pack("<" + "i" * size, *([1] * size)))
+        self.uc.mem_write(OUTPUT, struct.pack("<4I9Q", *output))
+        self.logs = []
+
+    def snapshot(self, size, result, void=False):
+        return (None if void else result & 0xffffffff,
+                bytes(self.uc.mem_read(RING, 40)),
+                bytes(self.uc.mem_read(RING + 0x1000, size * 88)),
+                bytes(self.uc.mem_read(RING + 0x5000, size * 4)),
+                bytes(self.uc.mem_read(OUTPUT, 88)), self.logs[:])
+
+
+def boost_vectors(rng):
+    for slot in range(4):
+        for shift in range(10):
+            for demand in (0, 1, 127, 128, 0x7fffffff, 0xffffffff):
+                for threshold in (0, 1, demand, min(demand + 1, 0xffffffff)):
+                    entries = [0] * 12
+                    entries[slot * 3:slot * 3 + 3] = [42, threshold, shift]
+                    yield 42, demand, 0, 1, 1, entries
+    for _ in range(500):
+        entries = sum(([rng.randrange(7), rng.randrange(1 << 32), rng.randrange(10)]
+                       for _ in range(4)), [])
+        yield rng.randrange(1, 7), rng.randrange(1 << 32), rng.randrange(2), rng.randrange(2), rng.randrange(2), entries
+
+
+def run(stock, candidate):
+    if digest(stock) != STOCK_SHA256:
+        raise ValueError("Unexpected stock module hash")
+    images = [Image(stock), Image(candidate)]
+    rng = random.Random(809)
+    counts = {name: 0 for name in FUNCTIONS + ("isEquels", "createRingBuffer", "destroyRingBuffer", "nbia_task_demand_boost", "nbia_fork_init")}
+    failures = []
+
+    def check(name, results, case):
+        counts[name] += 1
+        if results[0] != results[1]:
+            failures.append({"function": name, "case": case})
+
+    for size in range(2, 9):
+        for head in range(size):
+            for tail in range(size):
+                for flags in (0, 1):
+                    palette = [tuple([rng.randrange(3) for _ in range(4)] +
+                                     [rng.randrange(1 << 32) for _ in range(9)]) for _ in range(3)]
+                    items = [rng.choice(palette) for _ in range(size)]
+                    output = rng.choice(palette)
+                    case = [size, head, tail, flags]
+                    for name in FUNCTIONS + ("isEquels",):
+                        results = []
+                        for image in images:
+                            image.setup(head, tail, size, items, flags, output)
+                            if name in ("addItem", "getMostFrequent", "isEquels"):
+                                args = (RING, OUTPUT) if name != "isEquels" else (RING + 0x1000, OUTPUT)
+                            elif name == "print":
+                                args = (RING + 0x1000, head, 1)
+                            elif name == "dumpToBuf":
+                                args = ()
+                            else:
+                                args = (RING, 1)
+                            result = image.call(name, *args)
+                            results.append(image.snapshot(size, result, name == "dumpToBuf"))
+                        check(name, results, case)
+
+    null_cases = ("isEmpty", "isFull", "getCnt", "getSize", "setSize", "debug",
+                  "clear", "addItem", "getMostFrequent", "dump", "printAttr",
+                  "destroyRingBuffer")
+    for name in null_cases:
+        results = []
+        for image in images:
+            image.setup(0, 0, 2, [tuple([0] * 13)] * 2, 0, tuple([0] * 13))
+            result = image.call(name, 0, OUTPUT if name in ("addItem", "getMostFrequent") else 1)
+            results.append((None if name == "destroyRingBuffer" else result & 0xffffffff, image.logs[:]))
+        check(name, results, ["null ring"])
+    results = []
+    for image in images:
+        image.setup(0, 1, 2, [tuple([0] * 13)] * 2, 0, tuple([0] * 13))
+        result = image.call("getMostFrequent", RING, 0)
+        results.append((result & 0xffffffff, image.logs[:]))
+    check("getMostFrequent", results, ["null output"])
+
+    for size in (-1, 0, 1, 2, 3, 5, 8):
+        results = []
+        for image in images:
+            image.reset_heap()
+            image.logs = []
+            ring = image.call("createRingBuffer", size)
+            if ring:
+                header = struct.unpack("<h6xQQiii", image.uc.mem_read(ring, 36))
+                _, data, votes, actual_size, head, tail = header
+                ops = struct.unpack("<11Q", image.uc.mem_read(ring + 40, 88))
+                expected = tuple(image.symbols[name] for name in OPS)
+                state = (header, ops == expected, bytes(image.uc.mem_read(data, size * 88)),
+                         bytes(image.uc.mem_read(votes, size * 4)), actual_size, head, tail)
+            else:
+                state = None
+            results.append((bool(ring), state, image.allocations[:], image.logs[:]))
+        check("createRingBuffer", results, [size])
+        if size > 1:
+            results = []
+            for image in images:
+                image.reset_heap()
+                ring = image.call("createRingBuffer", size)
+                image.logs = []
+                image.call("destroyRingBuffer", ring)
+                results.append((image.frees[:], image.logs[:]))
+            check("destroyRingBuffer", results, [size])
+    boost_cases = 0
+    for pid, demand, disabled, enabled, debug, entries in boost_vectors(rng):
+        results = []
+        for image in images:
+            uc = image.uc
+            uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+            uc.mem_write(image.symbols["sysctl_sched_nbia_dp"], struct.pack("<i", enabled))
+            uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<i", debug))
+            uc.mem_write(image.symbols["sysctl_sched_nbia_dp_array"], struct.pack("<12I", *entries))
+            task = RING + 0xb000
+            # The stock and prepared NX809J task_struct place pid at offset 0x708.
+            uc.mem_write(task + 0x708, struct.pack("<I", pid))
+            image.logs = []
+            result = image.call("nbia_task_demand_boost", task, demand)
+            results.append((result & 0xffffffff, image.logs[:]))
+        check("nbia_task_demand_boost", results, [pid, demand, disabled, enabled, debug, entries])
+        boost_cases += 1
+    for _ in range(500):
+        uid, mask = rng.randrange(20000), rng.getrandbits(64)
+        prio, present = rng.randrange(100, 140), rng.randrange(2)
+        initial = rng.randbytes(512)
+        results = []
+        # Stock writes task+0xec0 and related offsets. The prepared kernel uses
+        # dynamic vendor data at task+0x1440, so compare the projected state.
+        for image, vendor_offset in zip(images, (3320, 5184)):
+            uc, task, cred = image.uc, RING + 0xb000, RING + 0xe000
+            uc.mem_write(task + vendor_offset, initial)
+            uc.mem_write(task + 2296, struct.pack("<Q", cred if present else 0))
+            uc.mem_write(cred + 8, struct.pack("<I", uid))
+            uc.mem_write(task + 1392, struct.pack("<Q", mask))
+            uc.mem_write(task + 152, struct.pack("<i", prio))
+            result = image.call("nbia_fork_init", task)
+            results.append((result, bytes(uc.mem_read(task + vendor_offset, 512))))
+        check("nbia_fork_init", results, [uid, mask, prio, present])
+    return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
+            "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
+            "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
+            "failures": failures, "passed": not failures}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stock", type=Path, required=True)
+    parser.add_argument("--candidate", type=Path, required=True)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    report = run(args.stock, args.candidate)
+    output = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.report:
+        args.report.write_text(output)
+    print(output, end="")
+    raise SystemExit(0 if report["passed"] else 1)
+
+
+if __name__ == "__main__":
+    main()

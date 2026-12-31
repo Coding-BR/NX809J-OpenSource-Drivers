@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -24,6 +24,7 @@
+ #include <trace/events/power.h>
+ #include "walt.h"
+ #include "nbia_boost.h"
++#include "nbia_task.h"
+ #include "trace.h"
+ #include "sysctl_walt_stats.h"
+ #if IS_ENABLED(CONFIG_OPLUS_FEATURE_FRAME_BOOST)
+@@ -3036,6 +3037,7 @@
+ 	wts->continuous_active	= 0;
+ 	wts->pipeline_activity_cnt = 0;
+ 	atomic_set(&wts->event_windows, 0);
++	nbia_fork_init(p);
+ }
+ 
+ static void init_new_task_load(struct task_struct *p)

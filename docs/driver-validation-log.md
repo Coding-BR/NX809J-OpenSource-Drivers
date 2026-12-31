@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [WALT Nubia](sched-walt-nbia-reconstruction.md). Objeto parcial com 684 corpos e 24 CRCs coincidentes. Buffer, aumento de demanda e inicialização por tarefa passaram na emulação limitada. Sem instalação. / Partial object with 684 matching bodies and 24 matching CRCs. Bounded emulation passed. No installation.
+
 **31/12/2026 ·** [I³C GENI](i3c-master-review.md) preparado offline. Duas compilações idênticas e 134 CRCs coincidentes. Sem instalação. / Trial prepared, no installation.
 
 **31/12/2026 ·** [Inventário real do slot ativo](../inventory/device-module-counts.md) registra 518 nomes únicos e 510 módulos carregados. / Active-slot inventory records 518 unique names and 510 loaded modules.

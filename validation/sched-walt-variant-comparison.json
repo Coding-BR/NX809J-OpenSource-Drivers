@@ -1,0 +1,245 @@
+{
+  "comparisons": {
+    "hybrid": {
+      "export_crc_regressions": [],
+      "normalized_differences": {
+        "regressed": [],
+        "resolved": [
+          "dec_rq_walt_stats",
+          "walt_find_energy_efficient_cpu",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "raw_differences": {
+        "regressed": [],
+        "resolved": [
+          "dec_rq_walt_stats",
+          "walt_cfs_check_preempt_wakeup_fair",
+          "walt_find_energy_efficient_cpu",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "stock_only_functions": {
+        "regressed": [],
+        "resolved": []
+      }
+    },
+    "lineage": {
+      "export_crc_regressions": [
+        "walt_rq"
+      ],
+      "normalized_differences": {
+        "regressed": [
+          "_set_preferred_cluster",
+          "_walt_can_migrate_task",
+          "android_rvh_cpu_capacity_show",
+          "android_rvh_dequeue_task",
+          "android_rvh_new_task_stats",
+          "android_rvh_schedule",
+          "android_rvh_tick_entry",
+          "android_rvh_try_to_wake_up",
+          "android_vh_scheduler_tick",
+          "binder_restore_priority_hook",
+          "binder_set_priority_hook",
+          "boost_store",
+          "do_core_ctl",
+          "find_heaviest_topapp",
+          "get_pred_busy",
+          "is_prime_worthy",
+          "is_sched_lib_based_app",
+          "migrate_busy_time_addition",
+          "move_storage_load",
+          "need_active_lb",
+          "perf_trace_sched_pipeline_tasks",
+          "perf_trace_sched_switch_with_ctrs",
+          "pipeline_demand",
+          "pipeline_fits_smaller_cpus",
+          "pipeline_rearrange",
+          "rearrange_heavy",
+          "rearrange_pipeline_preferred_cpus",
+          "sched_busy_hyst_handler",
+          "sched_cgroup_updown_migrate_handler",
+          "sched_get_nr_running_avg",
+          "sched_lpm_disallowed_time",
+          "sched_smart_freq_ipc_handler",
+          "sched_smart_freq_legacy_freq_handler",
+          "sched_update_nr_prod",
+          "sched_updown_migrate_handler",
+          "sched_walt_oscillate",
+          "should_pipeline_pin_special",
+          "smart_freq_update_reason_common",
+          "swap_pipeline_with_prime_locked",
+          "task_fits_capacity",
+          "task_reject_partialhalt_cpu",
+          "trace_event_raw_event_sched_pipeline_tasks",
+          "trace_event_raw_event_sched_switch_with_ctrs",
+          "trace_raw_output_sched_load_to_gov",
+          "trace_raw_output_sched_task_util",
+          "trailblazer_on_prime",
+          "walt_can_migrate_task",
+          "walt_cfs_check_preempt_wakeup_fair",
+          "walt_cfs_replace_next_task_fair",
+          "walt_cfs_tick",
+          "walt_do_sched_yield_before",
+          "walt_find_busiest_queue",
+          "walt_lb_check_for_rotation",
+          "walt_lb_tick",
+          "walt_newidle_balance",
+          "walt_nohz_balancer_kick",
+          "walt_proc_pipeline_cpus_handler",
+          "walt_rt_find_lowest_rq",
+          "walt_sched_newidle_balance",
+          "walt_select_task_rq_fair",
+          "walt_select_task_rq_rt",
+          "walt_smp_newidle_balance",
+          "walt_update_tg_pointer",
+          "waltgov_next_freq_shared",
+          "waltgov_start"
+        ],
+        "resolved": [
+          "dec_rq_walt_stats",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "raw_differences": {
+        "regressed": [
+          "_set_preferred_cluster",
+          "android_rvh_cpu_capacity_show",
+          "android_rvh_show_max_freq",
+          "binder_restore_priority_hook",
+          "binder_set_priority_hook",
+          "boost_store",
+          "do_core_ctl",
+          "find_heaviest_topapp",
+          "get_pred_busy",
+          "is_prime_worthy",
+          "is_sched_lib_based_app",
+          "move_storage_load",
+          "perf_trace_sched_pipeline_tasks",
+          "perf_trace_sched_switch_with_ctrs",
+          "pipeline_check",
+          "pipeline_demand",
+          "pipeline_fits_smaller_cpus",
+          "pipeline_rearrange",
+          "rearrange_heavy",
+          "rearrange_pipeline_preferred_cpus",
+          "sched_busy_hyst_handler",
+          "sched_cgroup_updown_migrate_handler",
+          "sched_get_nr_running_avg",
+          "sched_lpm_disallowed_time",
+          "sched_smart_freq_ipc_handler",
+          "sched_smart_freq_legacy_freq_handler",
+          "sched_task_handler",
+          "sched_update_nr_prod",
+          "sched_updown_migrate_handler",
+          "sched_walt_oscillate",
+          "should_pipeline_pin_special",
+          "smart_freq_update_reason_common",
+          "swap_pipeline_with_prime_locked",
+          "task_fits_capacity",
+          "task_reject_partialhalt_cpu",
+          "trace_event_raw_event_sched_pipeline_tasks",
+          "trace_event_raw_event_sched_switch_with_ctrs",
+          "trace_raw_output_sched_load_to_gov",
+          "trace_raw_output_sched_task_util",
+          "trailblazer_on_prime",
+          "try_core_ctl",
+          "walt_cfs_replace_next_task_fair",
+          "walt_cfs_tick",
+          "walt_configure_single_thread_pipeline",
+          "walt_do_sched_yield_before",
+          "walt_lb_check_for_rotation",
+          "walt_lb_tick",
+          "walt_nohz_balancer_kick",
+          "walt_proc_pipeline_cpus_handler",
+          "walt_rt_find_lowest_rq",
+          "walt_sched_newidle_balance",
+          "walt_select_task_rq_fair",
+          "walt_select_task_rq_rt",
+          "walt_smp_newidle_balance",
+          "walt_update_tg_pointer",
+          "waltgov_next_freq_shared",
+          "waltgov_start"
+        ],
+        "resolved": [
+          "dec_rq_walt_stats",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "stock_only_functions": {
+        "regressed": [
+          "trailblazer_on_prime"
+        ],
+        "resolved": []
+      }
+    },
+    "nbia": {
+      "export_crc_regressions": [],
+      "normalized_differences": {
+        "regressed": [],
+        "resolved": [
+          "android_rvh_sched_fork_init",
+          "dec_rq_walt_stats",
+          "destroyRingBuffer",
+          "dumpToBuf",
+          "getSize",
+          "init_new_task_load",
+          "isEmpty",
+          "isEquels",
+          "print",
+          "printAttr",
+          "setSize",
+          "walt_find_energy_efficient_cpu",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "raw_differences": {
+        "regressed": [],
+        "resolved": [
+          "android_rvh_account_irq",
+          "android_rvh_new_task_stats",
+          "android_rvh_sched_fork_init",
+          "android_rvh_schedule",
+          "android_rvh_tick_entry",
+          "dec_rq_walt_stats",
+          "destroyRingBuffer",
+          "dumpToBuf",
+          "getSize",
+          "init_new_task_load",
+          "isEmpty",
+          "isEquels",
+          "print",
+          "printAttr",
+          "setSize",
+          "walt_cfs_check_preempt_wakeup_fair",
+          "walt_find_energy_efficient_cpu",
+          "zone_max_util_pct_store"
+        ]
+      },
+      "stock_only_functions": {
+        "regressed": [],
+        "resolved": [
+          "addItem",
+          "clear",
+          "createRingBuffer",
+          "debug",
+          "destroyRingBuffer",
+          "dump",
+          "dumpToBuf",
+          "getCnt",
+          "getMostFrequent",
+          "getSize",
+          "isEmpty",
+          "isEquels",
+          "isFull",
+          "nbia_fork_init",
+          "nbia_task_demand_boost",
+          "print",
+          "printAttr",
+          "setSize"
+        ]
+      }
+    }
+  },
+  "scope": "Unique-name comparison against stock, relative to OnePlus baseline"
+}

@@ -1,0 +1,56 @@
+import hashlib
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(path):
+    return json.loads((ROOT / path).read_text())
+
+
+def sha(path):
+    return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
+class NbiaEvidenceTests(unittest.TestCase):
+    def test_sources_and_patches_are_pinned(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        for name, digest in report["nbia_source_sha256"].items():
+            self.assertEqual(sha("variants/nbia-reconstruction/sched-walt/" + name), digest)
+        prefix = "references/nx809j-sched-walt-lineage/"
+        for field, name in (("lineage_manifest_sha256", "source-manifest.json"),
+                            ("hybrid_patch_sha256", "oneplus-hybrid.patch"),
+                            ("nbia_update_history_patch_sha256", "nbia-update-history.patch"),
+                            ("nbia_fork_patch_sha256", "nbia-fork.patch")):
+            self.assertEqual(sha(prefix + name), report[field])
+
+    def test_comparison_scope_and_regressions(self):
+        base = load("validation/sched-walt-source-review.json")
+        report = load("validation/sched-walt-nbia-review.json")
+        comparison = load("validation/sched-walt-variant-comparison.json")["comparisons"]["nbia"]
+        self.assertFalse(report["installed"])
+        self.assertFalse(report["device_test"])
+        self.assertEqual(report["matching_stock_export_crcs"], 24)
+        for key in ("raw_differences", "normalized_differences", "stock_only_functions"):
+            self.assertEqual(set(comparison[key]["resolved"]), set(base[key]) - set(report[key]))
+            self.assertEqual(set(comparison[key]["regressed"]), set(report[key]) - set(base[key]))
+            self.assertFalse(comparison[key]["regressed"])
+        self.assertFalse(comparison["export_crc_regressions"])
+
+    def test_emulation_evidence_matches_object(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        emulation = load("validation/sched-walt-nbia-emulation.json")
+        self.assertTrue(emulation["passed"])
+        self.assertFalse(emulation["failures"])
+        self.assertEqual(emulation["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(emulation["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(emulation["cases_by_function"]["nbia_task_demand_boost"], 1460)
+        self.assertEqual(emulation["cases_by_function"]["nbia_fork_init"], 500)
+        for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
+            self.assertGreater(emulation["cases_by_function"][name], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

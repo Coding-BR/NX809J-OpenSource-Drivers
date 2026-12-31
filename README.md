@@ -40,7 +40,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **stub_dlkm · revisão offline / offline review.** [4/4 funções e 5/5 CRCs de kernel gerados de fonte](docs/stub-dlkm-source-abi.md). Sem instalação nesta rodada. / No installation in this round.
 
-**WALT · objeto parcial / partial object.** [666 corpos e 24 CRCs coincidentes / 666 matching bodies and 24 matching CRCs](docs/sched-walt-source-review.md). Sem instalação; o módulo completo segue pendente. / No installation; the full module remains pending.
+**WALT · objeto parcial / partial object.** [684 corpos e 24 CRCs coincidentes / 684 matching bodies and 24 matching CRCs](docs/sched-walt-nbia-reconstruction.md). Buffer e rotinas Nubia testados por emulação. Sem instalação; o módulo completo segue pendente. / Nubia routines tested in emulation. No installation; the full module remains pending.
 
 **Bluetooth codec e RMNET control · auditoria de fontes offline.** [btfmcodec](docs/btfmcodec-reconstruction.md) tem 64/64 CRCs em objetos de fonte. [rmnet_ctl](docs/rmnet-ctl-reconstruction.md) tem 23/27 em objetos e três em sondagens de tipos. Um CRC IPA só coincide com o provedor original. / One IPA CRC remains without a matching source probe.
 

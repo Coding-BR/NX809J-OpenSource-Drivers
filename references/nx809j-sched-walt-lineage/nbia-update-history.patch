@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+--- a/kernel/sched/walt/walt.c
++++ b/kernel/sched/walt/walt.c
+@@ -23,6 +23,7 @@
+ #include <trace/hooks/power.h>
+ #include <trace/events/power.h>
+ #include "walt.h"
++#include "nbia_boost.h"
+ #include "trace.h"
+ #include "sysctl_walt_stats.h"
+ #if IS_ENABLED(CONFIG_OPLUS_FEATURE_FRAME_BOOST)
+@@ -2501,6 +2502,8 @@
+ 		update_obet_task(p, rq, demand);
+ 	pred_demand_scaled = predict_and_update_buckets(p, runtime_scaled);
+ 	demand_scaled = scale_time_to_util(demand);
++	demand_scaled = max_t(u32, demand_scaled,
++			      nbia_task_demand_boost(p, demand_scaled));
+ 
+ 	/*
+ 	 * Avoid double accounting of task demand as demand will be updated

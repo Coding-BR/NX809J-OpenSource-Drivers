@@ -1,0 +1,39 @@
+# sched-walt · reconstrução Nubia em análise / Nubia reconstruction review
+
+## Português
+
+A candidata combina a fonte pública OnePlus SM8850, duas funções da LineageOS e código reconstruído a partir do módulo NX809J original. O objeto ARM64 compilou offline. Foram encontrados 684 corpos idênticos em bytes e 701 após normalizar chamadas internas, entre 820 nomes únicos do original. Os 24 CRCs exportados coincidem. Restam 73 nomes do original ausentes e 10 nomes adicionais na candidata. A comparação agrupa nomes duplicados e não comprova relocações, dados, ABI completa ou execução no kernel.
+
+A reconstrução acrescentou o buffer circular, o cálculo `nbia_task_demand_boost` e a inicialização `nbia_fork_init`. Os dois últimos foram ligados aos pontos correspondentes de atualização de histórico e inicialização de tarefas. A emulação ARM64 comparou estados, retornos e mensagens de depuração das rotinas de buffer, além de 1.460 casos de aumento de demanda e 500 casos de inicialização. O teste usa substitutos para chamadas do kernel. Para a inicialização, projeta os campos do original em `task+0xec0` e os da candidata no armazenamento dinâmico do kernel preparado. Essa projeção não comprova compatibilidade do layout no aparelho.
+
+Ainda faltam rotinas de afinidade, trabalho assíncrono, controles sysctl, tracepoints Nubia e SAFG, além de diferenças nas funções já presentes. Os recursos opcionais OPLUS e estatísticas WALT permanecem desativados na configuração de diagnóstico. A candidata continua parcial, sem módulo carregável validado e sem teste no telefone.
+
+## English
+
+The candidate combines public OnePlus SM8850 source, two LineageOS functions and code reconstructed from the NX809J stock module. The ARM64 object compiled offline. Of 820 unique stock function names, 684 bodies matched byte for byte and 701 matched after normalizing internal calls. All 24 exported CRCs matched. The candidate still lacks 73 stock names and has 10 additional names. Name-based comparison collapses duplicates and does not establish data, relocation, full ABI or kernel runtime equivalence.
+
+The reconstruction adds the circular buffer, `nbia_task_demand_boost` and `nbia_fork_init`. The latter two are wired into the corresponding history and task initialization paths. ARM64 emulation compared state, return values and debug messages for the buffer routines, plus 1,460 demand-boost cases and 500 initialization cases. Kernel calls are stubbed. The initialization test projects fields from stock `task+0xec0` to the prepared kernel's dynamic vendor storage. This projection does not prove device layout compatibility.
+
+Affinity routines, asynchronous work, sysctl registration, Nubia and SAFG tracepoints, and differences in existing functions remain unresolved. Optional OPLUS features and WALT statistics are disabled in the diagnostic configuration. The candidate remains partial, with no validated loadable module or phone test.
+
+## Fontes e reprodução / Sources and reproduction
+
+- [OnePlus SM8850, revisão fixada](https://github.com/OnePlusOSS/android_kernel_oneplus_sm8850/tree/d56830f69fa7cdda22716d65c8a7c89848938cf2/kernel/sched/walt) · [manifesto local](../references/nx809j-sched-walt-source-review/source-manifest.json)
+- [LineageOS SM8850, revisão fixada](https://github.com/LineageOS/android_kernel_qcom_sm8850/tree/557159b6a0d06f1c6f07ec4c1f22bc9309a113e4/kernel/sched/walt) · [URLs, hashes e licenças](../references/nx809j-sched-walt-lineage/source-manifest.json)
+- [Referência secundária de descompilação NX809J](https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube/tree/efee6f411184886b0fbdaf63fc9db36b3ed96036/decompiled/boot_modules/sched-walt) · [evidência do binário e hashes](../references/nx809j-sched-walt-lineage/nbia-evidence.json). O binário original coletado é a referência principal. A descompilação foi consultada como apoio.
+- [Código reconstruído](../variants/nbia-reconstruction/sched-walt) · [ajustes híbridos](../references/nx809j-sched-walt-lineage/oneplus-hybrid.patch) · [histórico](../references/nx809j-sched-walt-lineage/nbia-update-history.patch) · [inicialização](../references/nx809j-sched-walt-lineage/nbia-fork.patch)
+- [Relatório do objeto](../validation/sched-walt-nbia-review.json) · [comparação das variantes](../validation/sched-walt-variant-comparison.json) · [emulação](../validation/sched-walt-nbia-emulation.json)
+
+A compilação requer Clang Android 19 build 12833971, Kbuild ARM64 preparado, `patch`, `modprobe` e pyelftools. A emulação requer também Unicorn. O diretório de saída deve ser novo. / Build with the prepared kernel and the specified compiler. Emulation requires the original module and the resulting object.
+
+~~~sh
+python3 tools/build_sched_walt_source_review.py --variant nbia \
+  --kernel-source /path/kernel-source --kernel-out /path/prepared-kernel-out \
+  --stock /path/sched-walt.ko --output /path/new-output
+python3 tools/test_sched_walt_nbia_emulation.py \
+  --stock /path/sched-walt.ko \
+  --candidate /path/new-output/source/kernel/sched/walt/sched-walt.o \
+  --report /path/emulation.json
+~~~
+
+As variantes `hybrid` e `lineage` também podem ser compiladas para comparação. A opção `--lineage-source` aceita uma árvore local com os arquivos e hashes do manifesto. / The Lineage variant can use a verified local source tree through `--lineage-source`.
