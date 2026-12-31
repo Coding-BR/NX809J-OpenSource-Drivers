@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Despacho de leitura flash / Flash read dispatch
+
+O [despacho tipado](../validation/zte-tpd-flash-area-caller.json) passou em 386 comparações simuladas de leitura CS, MTP, boot, configuração de aplicativo e entradas inválidas. A [análise Ghidra](../validation/zte-tpd-flash-area-caller-ghidra.json) cobriu 2.012 bytes. Os caminhos de lockdown e tabela de partições seguem sem teste.
+
+Quatro de nove chamadores flash têm descritores tipados. Cinco seguem pendentes, incluindo rotinas de escrita e apagamento. A bateria soma **474.582 verificações em 84 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 248 diagnósticos rigorosos em 32 arquivos. Sem acesso físico à flash ou instalação.
+
+[Typed dispatch](../validation/zte-tpd-flash-area-caller.json) passed 386 simulated comparisons covering CS, MTP, boot, application configuration and invalid inputs. [Ghidra analysis](../validation/zte-tpd-flash-area-caller-ghidra.json) covered 2,012 bytes. Lockdown and partition-table paths remain untested.
+
+Four of nine flash callers have typed descriptors. Five remain, including write and erase routines. The full suite contains **474,582 checks across 84 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 248 strict diagnostics remain in 32 files. No physical flash access or installation.
+
+
 ## Leitura de configuração CS e MTP / CS and MTP configuration reads
 
 Os [dois leitores](../validation/zte-tpd-flash-readers.json) agora usam estruturas de acesso e buffer com layout definido. Passaram em 2.600 comparações simuladas, 1.300 por leitor. O leitor MTP também rejeita a ausência de dados de boot. As análises Ghidra de [CS](../validation/zte-tpd-flash-cs-ghidra.json) e [MTP](../validation/zte-tpd-flash-mtp-ghidra.json) cobriram 788 e 832 bytes. A descompilação teve avisos de fluxo de controle e foi parcial.

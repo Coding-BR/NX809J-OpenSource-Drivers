@@ -18,7 +18,7 @@ def main():
     spi-transfer v1-read v1-write v1-read-message v1-limits tcm-reset ioctls tcm-command
     reports disconnect dev-probe power raw-read raw-write buffer-alloc buffer-lock buffer-unlock
     buffer-unlock-second static-config set-static-config dynamic-config play-game report-rate
-    touch-levels display-rotation set-touch-report clear-command bounds partition-names predict-charger config-id config-flow device-id build-id app-info info-queries identify rw-size parse-idinfo terminate pal-memory frame-data trx-bits trx-array lowpwr-gesture startup-work helper-work remove shutdown input-setup ufp-queue connect app-fw connect-queue-failure probe-state tcm-remove tcm-allocate v1-detect sysfs-debug sysfs-reset game-recovery suspend wait-report flash-access panel-register panel-select flash-caller flash-readers""".split()
+    touch-levels display-rotation set-touch-report clear-command bounds partition-names predict-charger config-id config-flow device-id build-id app-info info-queries identify rw-size parse-idinfo terminate pal-memory frame-data trx-bits trx-array lowpwr-gesture startup-work helper-work remove shutdown input-setup ufp-queue connect app-fw connect-queue-failure probe-state tcm-remove tcm-allocate v1-detect sysfs-debug sysfs-reset game-recovery suspend wait-report flash-access panel-register panel-select flash-caller flash-readers flash-area-caller""".split()
     special = {"buffer-lock": ("buffer_lock", ["--operation", "lock"]),
                "buffer-unlock": ("buffer_lock", ["--operation", "unlock"]),
                "buffer-unlock-second": ("buffer_lock", ["--operation", "unlock-second"]),

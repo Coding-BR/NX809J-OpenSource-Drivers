@@ -30,7 +30,7 @@ make -j"${JOBS:-8}" -C "$KERNEL_SOURCE" O="$KERNEL_OUT" ARCH=arm64 LLVM=1 \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" --jobs "${TEST_JOBS:-4}"
 "$TEST_PYTHON" "$ROOT/tools/compare_zte_tpd_functions.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --report-only > "$OUT/zte-tpd-functions.json"
-"$TEST_PYTHON" "$ROOT/tools/test_compare_zte_tpd_functions.py" --stock "$STOCK" \
+TMPDIR="$OUT" "$TEST_PYTHON" "$ROOT/tools/test_compare_zte_tpd_functions.py" --stock "$STOCK" \
   > "$OUT/zte-tpd-function-comparator-test.json"
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"

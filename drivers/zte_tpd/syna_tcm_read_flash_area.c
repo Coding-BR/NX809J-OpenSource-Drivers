@@ -1,5 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+extern int syna_tcm_set_up_flash_access(struct tcm_dev *, struct tcm_flash_access *,
+				       unsigned int, unsigned int);
+
 __int64 __fastcall syna_tcm_read_flash_area(__int64 a1, int a2, __int64 a3, unsigned int a4)
 {
+  struct tcm_flash_access access = {};
   void *v4; // x0
   __int64 result; // x0
   unsigned int v10; // w3
@@ -56,15 +61,10 @@ __int64 __fastcall syna_tcm_read_flash_area(__int64 a1, int a2, __int64 a3, unsi
   __int64 v61; // x0
   __int64 v62; // x2
   __int64 partition_id_string; // x0
-  _QWORD v64[5]; // [xsp+8h] [xbp-E8h] BYREF
-  __int64 v65; // [xsp+30h] [xbp-C0h]
-  __int64 v66; // [xsp+38h] [xbp-B8h]
-  __int64 v67; // [xsp+40h] [xbp-B0h]
   __int64 v68; // [xsp+48h] [xbp-A8h]
   __int64 v69; // [xsp+50h] [xbp-A0h]
   _QWORD v70[6]; // [xsp+58h] [xbp-98h] BYREF
   __int64 v71; // [xsp+88h] [xbp-68h]
-  __int64 v72; // [xsp+90h] [xbp-60h]
   __int64 v73; // [xsp+98h] [xbp-58h]
   __int64 v74; // [xsp+A0h] [xbp-50h] BYREF
   __int64 v75; // [xsp+A8h] [xbp-48h]
@@ -73,16 +73,11 @@ __int64 __fastcall syna_tcm_read_flash_area(__int64 a1, int a2, __int64 a3, unsi
   __int64 v78; // [xsp+E8h] [xbp-8h]
 
   v78 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v72 = 0;
   v73 = 0;
   v71 = 0;
   v69 = 0;
   memset(v70, 0, sizeof(v70));
-  v67 = 0;
   v68 = 0;
-  v65 = 0;
-  v66 = 0;
-  memset(v64, 0, sizeof(v64));
   if ( !a1 )
   {
     v4 = unk_3365A;
@@ -103,7 +98,7 @@ LABEL_5:
   v11 = *(unsigned __int8 *)(a1 + 9);
   if ( v11 != 11 )
   {
-    v12 = syna_tcm_set_up_flash_access(a1, (__int64)v64, a4, v10);
+    v12 = syna_tcm_set_up_flash_access((struct tcm_dev *)a1, &access, a4, v10);
     if ( (v12 & 0x80000000) != 0 )
     {
       v14 = v12;
@@ -121,7 +116,7 @@ LABEL_5:
     v15 = a3;
     if ( a2 == 21 )
     {
-      flash_boot_cs_config = syna_tcm_read_flash_boot_cs_config(a1, v64, a3, 0, 0, a4);
+      flash_boot_cs_config = syna_tcm_read_flash_boot_cs_config(a1, (__int64)&access, a3, 0, 0, a4);
       if ( (flash_boot_cs_config & 0x80000000) == 0 )
         goto LABEL_118;
 LABEL_24:
@@ -134,7 +129,7 @@ LABEL_109:
     {
       if ( a2 == 23 )
       {
-        flash_boot_cs_config = syna_tcm_read_flash_mtp_config(a1, v64, a3, 0, 0, a4);
+        flash_boot_cs_config = syna_tcm_read_flash_mtp_config(a1, (__int64)&access, a3, 0, 0, a4);
         if ( (flash_boot_cs_config & 0x80000000) == 0 )
           goto LABEL_118;
         goto LABEL_24;
@@ -162,7 +157,7 @@ LABEL_108:
     v74 = 0;
     v75 = 0;
     _mutex_init(v76, "(struct mutex *)ptr", &syna_pal_mutex_alloc___key_8);
-    v23 = syna_tcm_read_flash_boot_config(a1, v64, &v74, a4);
+    v23 = syna_tcm_read_flash_boot_config(a1, (__int64)&access, &v74, a4);
     if ( v23 < 0 )
     {
       v22 = v23;
@@ -338,7 +333,7 @@ LABEL_79:
       v20 = unk_38A44;
       goto LABEL_110;
     }
-    v25 = *(unsigned __int16 *)(a1 + 184) * HIDWORD(v65);
+    v25 = *(unsigned __int16 *)(a1 + 184) * access.write_block_size;
     if ( !v25 || (v26 = *(unsigned __int16 *)(a1 + 186), !*(_WORD *)(a1 + 186)) )
     {
       printk(unk_3B4D6, "syna_tcm_read_flash_app_config", a3);
@@ -395,7 +390,7 @@ LABEL_75:
   }
   if ( a2 != 6 )
     goto LABEL_29;
-  flash_boot_config = syna_tcm_read_flash_boot_config(a1, v64, a3, a4);
+  flash_boot_config = syna_tcm_read_flash_boot_config(a1, (__int64)&access, a3, a4);
   if ( (flash_boot_config & 0x80000000) == 0 )
     goto LABEL_118;
   v19 = flash_boot_config;
