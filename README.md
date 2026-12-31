@@ -84,7 +84,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **QRTR.** [Seis fontes públicas revisadas](docs/qrtr-public-source-review-2026-12-31.md) ainda divergem nas importações. Sem instalação. / Six public sources still differ in imports. No installation.
 
-**Rádio FM / FM radio.** [RTC6226](docs/radio-rtc6226-trial.md) está preparado para ensaio. 53/53 funções e 78 CRCs coincidem. A instalação e a recepção física estão pendentes. / Trial prepared, installation and reception pending.
+**Rádio FM / FM radio.** [RTC6226](docs/radio-rtc6226-trial.md) está ativo com identidade Coding-BR e registro I²C confirmados. Sem sintonizador vinculado; recepção pendente. / Live and registered, reception unverified.
 
 **Revisão adicional / Additional review.** [stub_dlkm](validation/stub-dlkm-strict-upgrade-candidate.json) passou em 4/4 funções e 5 CRCs. O [vídeo](docs/drm-display-helper-source-review-2026-12-31.md) permanece parcial. Sem instalação. / Video remains partial. No installation.
 

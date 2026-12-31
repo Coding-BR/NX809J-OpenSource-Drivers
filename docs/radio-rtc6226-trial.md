@@ -1,14 +1,14 @@
-# RTC6226 · ensaio preparado / prepared trial
+# RTC6226 · ensaio no aparelho / device trial
 
 ## Português
 
-O candidato [radio-i2c-rtc6226-qca](radio-rtc6226-source-abi.md) está preparado localmente. **Ainda não foi instalado.** A assinatura de teste identifica o certificado [Coding-BR](../certificates/coding-br-radio-rtc6226-trial.pem). Ela não estabelece a autoria do driver original nem comprova aceitação pelo kernel.
+O candidato [radio-i2c-rtc6226-qca](radio-rtc6226-source-abi.md) foi instalado com autorização pelo TWRP. O Android iniciou, e o hash do arquivo, o Build ID e o registro I²C foram confirmados. **A recepção FM continua sem validação física.** A assinatura de teste identifica o certificado [Coding-BR](../certificates/coding-br-radio-rtc6226-trial.pem). Ela não estabelece a autoria do driver original. O carregamento foi observado neste boot, sem comprovar uma cadeia de confiança de produção.
 
 A comparação encontrou 53/53 corpos de função iguais, 78 CRCs de importação iguais, 43/43 prefixos KCFI iguais e correspondência das seções e relocações examinadas. Duas compilações independentes produziram o mesmo SHA-256. O arquivo assinado difere do original por assinatura e metadados de compilação. A equivalência física completa permanece sem comprovação.
 
-[Assinatura e limites](../validation/radio-rtc6226-signed-trial.json) · [Runtime](../validation/radio-rtc6226-signed-runtime.json) · [Funções](../validation/radio-rtc6226-signed-functions.json) · [KCFI](../validation/radio-rtc6226-signed-kcfi.json) · [Imagens e hashes](../validation/radio-rtc6226-image-preflight.json)
+[Resultado no aparelho](../validation/radio-rtc6226-device-result.json) · [Assinatura e limites](../validation/radio-rtc6226-signed-trial.json) · [Runtime](../validation/radio-rtc6226-signed-runtime.json) · [Funções](../validation/radio-rtc6226-signed-functions.json) · [KCFI](../validation/radio-rtc6226-signed-kcfi.json) · [Imagens e hashes](../validation/radio-rtc6226-image-preflight.json)
 
-Na coleta somente de leitura, o módulo original estava carregado e o driver I²C registrado, com zero dispositivos vinculados. Portanto, mesmo um boot bem-sucedido com a candidata só comprovará identidade e registro até que exista um dispositivo vinculado. A recepção de FM e a suspensão e retomada permanecem pendentes.
+Antes e depois do ensaio, o módulo estava carregado e o driver I²C registrado, com zero dispositivos vinculados. O boot comprovou identidade e registro. Não foi observado um dispositivo vinculado. A recepção de FM e a suspensão e retomada permanecem pendentes.
 
 ### Preparação e recuperação
 
@@ -26,8 +26,8 @@ O [script de revisão](../tools/build_radio_rtc6226_review.sh) usa `KERNEL_SOURC
 
 ## English
 
-The candidate is **prepared locally and has not been installed**. All 53 function bodies, 78 import CRCs and 43 identifiable KCFI prefixes match. Two independent builds produced the same SHA-256. The signed file differs from stock in signature and build metadata. Physical equivalence remains unproven.
+The candidate was installed with authorization through TWRP. Android booted, and the file hash, Build ID and I²C registration were confirmed. All 53 function bodies, 78 import CRCs and 43 identifiable KCFI prefixes match. Two independent builds produced the same SHA-256. The signed file differs from stock in signature and build metadata. Physical equivalence remains unproven.
 
-The original module was live and its I²C driver registered, with no bound devices observed. A successful boot would establish identity and registration only. FM reception and suspend/resume remain unverified.
+The original module was live and its I²C driver registered, with no bound devices observed. The successful boot established identity and registration only. FM reception and suspend/resume remain unverified.
 
-The local recovery and test image pairs passed the EROFS and AVB checks described above. Explicit authorization and a fresh TWRP recovery check are required before writing either partition. The linked scripts check hashes and partition conditions. If Android fails to boot, return to TWRP and restore the verified previous pair.
+The previous pair remains backed up locally. The recovery and test image pairs passed the EROFS and AVB checks described above. The authorized trial confirmed TWRP access and the recovery hashes before writing either partition. The linked scripts check hashes and partition conditions. If Android fails to boot, return to TWRP and restore the verified previous pair.

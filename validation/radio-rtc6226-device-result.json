@@ -1,0 +1,44 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "mode": "trial",
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "module": "be6d9acff81787f530579332f816e972e87ac3831051f5eec224656b82258b82",
+    "vendor": "299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930",
+    "vbmeta": "323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336",
+    "driver": "../../../../module/radio_i2c_rtc6226_qca",
+    "bound": "0",
+    "note": "040000001400000003000000474e55006cc27ea9dbed107cec5145b7ab1d1e0ed8e4168f"
+  },
+  "checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "driver_registered": true,
+    "build_id": true
+  },
+  "limits": [
+    "Registration does not prove hardware binding or FM reception."
+  ],
+  "collected_at_utc": "2026-12-31T03:45:56+00:00",
+  "trial": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "recovery_pair_verified_before_write": true,
+    "partition_hashes_verified_before_reboot": true,
+    "restoration_required": false,
+    "physical_fm_test": false,
+    "suspend_resume_test": false,
+    "radio_nodes_observed": 0
+  }
+}

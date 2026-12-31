@@ -1,6 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
-**31/12/2026 ·** [RTC6226](radio-rtc6226-trial.md) assinado e preparado localmente. Duas compilações idênticas, 53 funções e 78 CRCs coincidentes. Sem instalação. / Signed and prepared locally, no installation.
+**31/12/2026 ·** [RTC6226](radio-rtc6226-trial.md) instalado pelo TWRP. Boot, identidade e registro confirmados. Nenhum sintonizador vinculado; recepção pendente. / Boot and registration verified, reception untested.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu os callbacks de energia. 138/138 cenários simulados passaram no NVMe. Sem instalação. / Power callbacks passed 138 mocked scenarios. No installation.
 
