@@ -56,6 +56,9 @@ def main():
         path = a.kernel_source / source
         if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
             raise SystemExit("Kernel source hash mismatch: " + source)
+        for included, item in row.get("included_sources", {}).items():
+            if hashlib.sha256((a.kernel_source / included).read_bytes()).hexdigest() != item["sha256"]:
+                raise SystemExit("Included kernel source hash mismatch: " + included)
         exports = kernel_exports(a.kernel_out / Path(source).with_suffix(".o"))
         for name in row["symbols"]:
             if name in records or name not in wanted:
@@ -78,6 +81,12 @@ def main():
                 raise SystemExit("Missing scoped GLINK export proof")
         elif not evidence["normalized_runtime_match"]:
             raise SystemExit("Unverified provider build: " + name)
+        elif name == "mhi":
+            if (evidence.get("state") != "offline_source_linked_match" or
+                    evidence.get("matching_function_bytes") != 215 or
+                    evidence.get("source_provider_counts") !=
+                    {"vmlinux": 129, "pci-msm-drv": 2, "qcom_ipc_logging": 3}):
+                raise SystemExit("Incomplete MHI source-linked proof")
         elif name == "qrtr":
             if evidence.get("state") != "stock_trace_diagnostic_unsafe_to_unload":
                 raise SystemExit("Unexpected QRTR diagnostic state")
