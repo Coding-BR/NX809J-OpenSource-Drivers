@@ -8,6 +8,10 @@ Os 491 corpos de função coincidem em bytes antes das relocações. As relocaç
 
 **A reconstrução continua parcial.** Sete das oito exportações têm o CRC original. `msm_cvp_open` apresenta `0x0d24073e` na candidata e `0x8e552234` no original. As tentativas com retorno `void *`, parâmetro enum, parâmetro unsigned e cabeçalho mais recente também não coincidiram. A causa da diferença de tipo permanece aberta. As 382 marcas KCFI compartilhadas coincidem, inclusive a de `msm_cvp_open`. Dez compilações de diagnóstico com diferentes tipos visíveis não reproduziram o CRC original. As alterações de diagnóstico não foram incorporadas à candidata. Veja o [relatório](../validation/msm-eva-20261231-helpers/type-visibility.json). O runtime completo ainda diverge nas comparações de código ordenado, dados anônimos, BSS e tabelas de alternativas e saltos. A correspondência dos corpos e das relocações selecionadas não comprova equivalência funcional integral.
 
+Uma [nova sondagem de cabeçalhos](../validation/msm-eva-header-revision-probes.json) compilou o objeto com três revisões alternativas. A revisão OnePlus gerou `0xa51f0b53`, a OPPO gerou `0x27b6dc6a` e a LineageOS gerou `0x20f2cfcd`. Nenhuma reproduziu `0x8e552234`. O [manifesto](../references/nx809j-msm-eva-header-probes.json) registra URLs, revisões e hashes, inclusive cabeçalhos idênticos em outros projetos. As variantes permaneceram isoladas. O cabeçalho da candidata não foi alterado.
+
+Three alternative pinned headers were compiled in isolated core objects. Neither matched the stock export CRC. The [probe tool](../tools/probe_msm_eva_header_revisions.py) reproduces the checks using hash-verified downloads.
+
 A dependência [mdt_loader](mdt-loader-offline-review.md) tem uma candidata parcial com 20/20 CRCs de importação de fontes. A exportação e o runtime ainda divergem. [LLCC](llcc-qcom-offline-review.md), [MMRM](msm-mmrm-offline-review.md) e [Gunyah msgq](gh-msgq-offline-review.md) agora têm revisões próprias com CRCs de fontes. Na compilação EVA registrada, os oito provedores usam a tabela original de diagnóstico para suas próprias importações transitivas. Quatro deles registraram símbolos não resolvidos na compilação de diagnóstico. Ainda é preciso reconstruir e validar essa cadeia, resolver o CRC da exportação e revisar as tabelas restantes. Não houve assinatura, instalação ou teste físico. A candidata não deve ser carregada.
 
 A base pública SM8850 e as adaptações estão fixadas nos [manifestos](../variants/nx809j-msm-eva-port/sources.json) e no [plano dos provedores](../references/nx809j-msm-eva-source-abi/provider-plan.json). A compilação desativa avisos de formato do código de log da base e usa configurações explícitas de módulos. O FastRPC remove um include não utilizado e ajusta o caminho de trace para Kbuild externo. O provedor mem_buf_dev também ajusta esse caminho.
@@ -61,3 +65,11 @@ python3 tools/probe_msm_eva_type_visibility.py \
 - [FastRPC, revisão fixada](https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850/tree/4c03af1d6d462b9573a7a9f85b983c6bae49497a/vendor/qcom/opensource/dsp-kernel)
 - [Documentação Linux sobre módulos externos](https://docs.kernel.org/6.12/kbuild/modules.html)
 - [Resultados de exportação e tentativas](../validation/msm-eva-20261231-helpers/exports.json)
+
+Para repetir as sondagens de cabeçalhos, use uma pasta nova sem espaços e uma cadeia ARM64 preparada. O script baixa apenas os arquivos fixados no manifesto e confere seus hashes. / To repeat the header probes, use a new output path and the prepared ARM64 toolchain.
+
+~~~sh
+python3 tools/probe_msm_eva_header_revisions.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/msm-eva.ko" --output "$NEW_DIR"
+~~~
