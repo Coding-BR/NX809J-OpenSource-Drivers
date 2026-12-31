@@ -1,0 +1,56 @@
+{
+  "candidate_sha256": "25dfd3f92bf414e501df08d9e92c93eb86212c8807fce53b09c322a2d9f92e89",
+  "limitation": "Only these indexed tables and their direct function references were checked.",
+  "stock_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+  "tables": {
+    "ethernet_protocol": {
+      "bytes": 24,
+      "candidate_offset": 211112,
+      "entries": 6,
+      "functions": {
+        "ipa3_eth_get_prot": {
+          "kcfi_match": null,
+          "normalized_references_match": true,
+          "raw_match": true
+        }
+      },
+      "sha256": "d2bd28176c0e6a9a99133d68d645fd17e36ae7d33a9e576cec17d353b4cbe7fd",
+      "stock_offset": 20252,
+      "values": [
+        1,
+        1,
+        9,
+        9,
+        10,
+        5
+      ]
+    },
+    "mac_attribute": {
+      "bytes": 24,
+      "candidate_offset": 211056,
+      "entries": 6,
+      "functions": {
+        "ipa_flt_generate_mac_eq": {
+          "kcfi_match": null,
+          "normalized_references_match": true,
+          "raw_match": true
+        },
+        "ipa_fltrt_generate_mac_hw_rule_bdy": {
+          "kcfi_match": null,
+          "normalized_references_match": true,
+          "raw_match": true
+        }
+      },
+      "sha256": "9739618f5970fe85ad53648ff16caee6af63cfa26cfb090f42869147091ce1c3",
+      "stock_offset": 214276,
+      "values": [
+        262144,
+        131072,
+        1048576,
+        524288,
+        1073741824,
+        536870912
+      ]
+    }
+  }
+}

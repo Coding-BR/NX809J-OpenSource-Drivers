@@ -26,6 +26,12 @@ def main():
         p.add_argument("--" + name, type=Path)
     p.add_argument("--cfg80211", type=Path)
     p.add_argument("--cfg80211-audit", type=Path)
+    for name in ("ipa-object-root", "ipa-source-root", "ipa-manifest", "ipa-audit"):
+        p.add_argument("--" + name, type=Path)
+    for name in ("ipa-full-ko", "ipa-full-source", "ipa-full-audit"):
+        p.add_argument("--" + name, type=Path)
+    p.add_argument("--last-build", type=Path)
+    p.add_argument("--last-audit", type=Path)
     p.add_argument("--verified-provider", action="append", default=[], metavar="NAME=KO=REPORT")
     a = p.parse_args()
     stock = a.stock_dir / "qca_cld3_peach_v2.ko"
@@ -40,6 +46,58 @@ def main():
     deps = subprocess.check_output(["modinfo", "-F", "depends", str(stock)], text=True).strip().split(",")
     entries = {}
     partial = {}
+    ipa_args = (a.ipa_object_root, a.ipa_source_root, a.ipa_manifest, a.ipa_audit)
+    if any(ipa_args) and not all(ipa_args):
+        raise SystemExit("All IPA audit arguments are required")
+    ipa = None
+    if all(ipa_args):
+        from audit_qcacld3_ipa_objects import audit
+        ipa = audit(a.stock_dir, a.ipa_object_root, a.ipa_source_root, a.ipa_manifest)
+        if ipa != json.loads(a.ipa_audit.read_text()) or "ipam" not in deps:
+            raise SystemExit("IPA audit does not match the supplied objects")
+        if not all(r["raw_match"] and r["kcfi_match"] and
+                   (r["direct_references_match"] or r["table_resolved_match"])
+                   for r in ipa["symbols"].values()):
+            raise SystemExit("IPA scoped code or reference mismatch")
+    full_args = (a.ipa_full_ko, a.ipa_full_source, a.ipa_full_audit)
+    if any(full_args) and (not all(full_args) or not ipa):
+        raise SystemExit("Full IPA requires all full and scoped IPA arguments")
+    full_ipa = None
+    if all(full_args):
+        from verify_qcacld3_ipa_sources import verify
+        from audit_qcacld3_ipa_full import audit as audit_full
+        from audit_qcacld3_ipa_objects import OBJECTS
+        verify(a.ipa_full_source, a.ipa_manifest)
+        ipa_dir = a.ipa_full_source / "drivers/platform/msm/ipa"
+        if a.ipa_full_ko.resolve() != (ipa_dir / "ipam.ko").resolve():
+            raise SystemExit("Unexpected full IPA module path")
+        for rel in OBJECTS:
+            obj = ipa_dir / rel
+            cmd = obj.with_name("." + obj.name + ".cmd").read_text()
+            if str(obj.with_suffix(".c").resolve()) not in cmd:
+                raise SystemExit("Full IPA object was built from another source: " + rel)
+        full_ipa = audit_full(a.stock_dir / "ipam.ko", a.ipa_full_ko, a.ipa_audit)
+        # The scope file has a different representation from the object audit.
+        proof = json.loads(a.ipa_full_audit.read_text())
+        if (full_ipa["candidate_sha256"] != proof.get("candidate_sha256") or
+                full_ipa["stock_sha256"] != proof.get("stock_sha256") or
+                full_ipa["scoped_symbols"] != proof["scoped_symbols"] or
+                set(full_ipa["scoped_symbols"]) != set(ipa["symbols"]) or
+                not all(r["raw_match"] and r["kcfi_match"] and
+                        (r["direct_match"] or (r["table_proof"] and r["table_proof"]["references_match"]))
+                        for r in full_ipa["scoped_symbols"].values())):
+            raise SystemExit("Full IPA scoped comparison failed")
+    if bool(a.last_build) != bool(a.last_audit):
+        raise SystemExit("Both last-provider arguments are required")
+    last = None
+    if a.last_build:
+        from audit_qcacld3_last_providers import audit as audit_last
+        last = audit_last(a.stock_dir, a.last_build)
+        if last != json.loads(a.last_audit.read_text()):
+            raise SystemExit("Remoteproc and WALT audit does not match the supplied objects")
+        if not all(r["raw_match"] and r["kcfi_match"] and r["direct_references_match"]
+                   for r in last["symbols"].values()):
+            raise SystemExit("Remoteproc and WALT scoped comparison failed")
     if bool(a.cfg80211) != bool(a.cfg80211_audit):
         raise SystemExit("Both cfg80211 arguments are required")
     if a.cfg80211:
@@ -67,6 +125,8 @@ def main():
         original = a.stock_dir / (owner + ".ko")
         obj = (a.cnss2 if owner == "cnss2" else
                partial.get(owner, verified.get(owner, (original,)))[0])
+        if owner == "ipam" and full_ipa:
+            obj = a.ipa_full_ko
         scoped = {}
         if owner in verified:
             proof = verified[owner][1]
@@ -90,11 +150,28 @@ def main():
                     raise SystemExit("Partial provider export mismatch: " + name)
                 scoped[name] = dict(direct_match=row["direct_match"], kcfi_match=row["kcfi_match"],
                                     table_resolved_match=row["table_resolved_match"])
+            if owner == "ipam" and ipa:
+                row = ipa["symbols"].get(name)
+                if not row or (row["crc"], row["kind"], row["namespace"]) != (crc, kind, ns):
+                    raise SystemExit("Partial IPA export mismatch: " + name)
+                scoped[name] = dict(object=row["object"], raw_match=row["raw_match"],
+                                    kcfi_match=row["kcfi_match"],
+                                    direct_references_match=row["direct_references_match"],
+                                    table_resolved_match=row["table_resolved_match"])
+            if owner in ("rproc_qcom_common", "sched-walt") and last:
+                row = last["symbols"].get(name)
+                if not row or row["owner"] != owner or (row["crc"], row["kind"], row["namespace"]) != (crc, kind, ns):
+                    raise SystemExit("Partial provider export mismatch: " + name)
+                scoped[name] = dict(raw_match=row["raw_match"], kcfi_match=row["kcfi_match"],
+                                    direct_references_match=row["direct_references_match"])
             if owner in verified and name not in scoped:
                 raise SystemExit("Missing scoped export proof: " + owner + "/" + name)
             entries[name] = dict(crc=crc, owner=owner, kind=kind, namespace=ns,
                                  state=("source_audited_cnss2" if owner == "cnss2" else
                                         "source_built_module" if owner in verified else
+                                        "source_built_partial_module" if owner == "ipam" and full_ipa else
+                                        "source_built_partial_object" if owner == "ipam" and ipa else
+                                        "source_built_partial_object" if owner in ("rproc_qcom_common", "sched-walt") and last else
                                         "source_built_partial_module" if owner in partial else "stock_diagnostic"),
                                  **scoped.get(name, {}))
     kernel_args = (a.kernel_source, a.kernel_out, a.kernel_manifest)

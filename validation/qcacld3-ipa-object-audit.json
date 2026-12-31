@@ -1,0 +1,526 @@
+{
+  "counts": {
+    "crc_matches": 28,
+    "direct_reference_matches": 27,
+    "kcfi_matches": 28,
+    "raw_matches": 28,
+    "symbols": 28,
+    "table_resolved_matches": 1
+  },
+  "full_module_built": false,
+  "hardware_tested": false,
+  "manifest_sha256": "1b1d382dddb8da21b0032c30b096b6ea0bad9b625bc222758514420e13fd93d6",
+  "objects": {
+    "ipa_clients/ipa_wdi3.o": {
+      "sha256": "b5cb325f1c97878cb03537511ff092e6739a75bd063d145960026218b3fe7a0d",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_wdi3.c"
+    },
+    "ipa_v3/ipa.o": {
+      "sha256": "bf418d04f0a044d7a1e12ff66da621d715325d79a039ad77a353de728491c079",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa.c"
+    },
+    "ipa_v3/ipa_dp.o": {
+      "sha256": "ecf0a6332ade47d02a03b51ad4c2075df8f89f407d9cf7c7fb9be762642ba490",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_dp.c"
+    },
+    "ipa_v3/ipa_intf.o": {
+      "sha256": "46e9a32d3455a6e7c521aed5de1a29e14d1a9e28dc53a85cb3c1653e5a26b52c",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_intf.c"
+    },
+    "ipa_v3/ipa_uc_wdi.o": {
+      "sha256": "e5ef09912759cc8f209813ffe6fc76f04e5c55c7403f9433ce045f101ad58bbf",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_wdi.c"
+    },
+    "ipa_v3/ipa_utils.o": {
+      "sha256": "11c83d19513a0327d1903cb2499d07488ffc3528b919d88cc504dbf9f460d122",
+      "source": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_utils.c"
+    }
+  },
+  "qca_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "state": "offline_partial_object_audit",
+  "stock_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+  "symbols": {
+    "ipa_free_skb": {
+      "candidate_size": 212,
+      "crc": "0xfa13a086",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa_dp.o",
+      "raw_match": true,
+      "reference_counts": [
+        10,
+        10
+      ],
+      "stock_size": 212,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_get_lan_rx_napi": {
+      "candidate_size": 20,
+      "crc": "0x5e505530",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa.o",
+      "raw_match": true,
+      "reference_counts": [
+        2,
+        2
+      ],
+      "stock_size": 20,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_get_smmu_params": {
+      "candidate_size": 884,
+      "crc": "0xa96a10a8",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa.o",
+      "raw_match": true,
+      "reference_counts": [
+        81,
+        81
+      ],
+      "stock_size": 884,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_get_wdi_stats": {
+      "candidate_size": 832,
+      "crc": "0x888dc36b",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa_uc_wdi.o",
+      "raw_match": true,
+      "reference_counts": [
+        29,
+        29
+      ],
+      "stock_size": 832,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_is_ready": {
+      "candidate_size": 88,
+      "crc": "0x5e505530",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa_utils.o",
+      "raw_match": true,
+      "reference_counts": [
+        5,
+        5
+      ],
+      "stock_size": 88,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_register_ipa_ready_cb": {
+      "candidate_size": 512,
+      "crc": "0xe9966102",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa.o",
+      "raw_match": true,
+      "reference_counts": [
+        48,
+        48
+      ],
+      "stock_size": 512,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_send_msg": {
+      "candidate_size": 2480,
+      "crc": "0x735c74ad",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa_intf.o",
+      "raw_match": true,
+      "reference_counts": [
+        199,
+        199
+      ],
+      "stock_size": 2480,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_setup_sys_pipe": {
+      "candidate_size": 12956,
+      "crc": "0x9893cfa0",
+      "direct_references_match": false,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_v3/ipa_dp.o",
+      "raw_match": true,
+      "reference_counts": [
+        1035,
+        1035
+      ],
+      "stock_size": 12956,
+      "table_proof": {
+        "aligned_in_function": true,
+        "bytes": 468,
+        "entries": 117,
+        "references_match": true,
+        "sha256": "e27e79d79c20b4fb16b416b0598aabbedcc149d7fa0ba24f6dabf20ac62c2edb"
+      },
+      "table_resolved_match": true
+    },
+    "ipa_wdi_cleanup_per_inst": {
+      "candidate_size": 724,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        78,
+        78
+      ],
+      "stock_size": 724,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_conn_pipes_per_inst": {
+      "candidate_size": 4244,
+      "crc": "0xb05c64ff",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        435,
+        435
+      ],
+      "stock_size": 4244,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_create_smmu_mapping_per_inst": {
+      "candidate_size": 936,
+      "crc": "0x7991c655",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        113,
+        113
+      ],
+      "stock_size": 936,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_dereg_intf_per_inst": {
+      "candidate_size": 1384,
+      "crc": "0xea4215bb",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        179,
+        179
+      ],
+      "stock_size": 1384,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_disable_pipes_per_inst": {
+      "candidate_size": 1392,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        200,
+        200
+      ],
+      "stock_size": 1392,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_disconn_pipes_per_inst": {
+      "candidate_size": 1476,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        197,
+        197
+      ],
+      "stock_size": 1476,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_enable_pipes_per_inst": {
+      "candidate_size": 1788,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        238,
+        238
+      ],
+      "stock_size": 1788,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_get_capabilities": {
+      "candidate_size": 248,
+      "crc": "0xfea229df",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        33,
+        33
+      ],
+      "stock_size": 248,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_get_outstanding_buffers": {
+      "candidate_size": 684,
+      "crc": "0x736eca7b",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        81,
+        81
+      ],
+      "stock_size": 684,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_init_per_inst": {
+      "candidate_size": 1640,
+      "crc": "0xc001fb7f",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        214,
+        214
+      ],
+      "stock_size": 1640,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_disable_clk_per_inst": {
+      "candidate_size": 940,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        92,
+        92
+      ],
+      "stock_size": 940,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_enable_clk_per_inst": {
+      "candidate_size": 668,
+      "crc": "0x7f125757",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        62,
+        62
+      ],
+      "stock_size": 668,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_notify_ctrl_flt_rem_per_inst": {
+      "candidate_size": 428,
+      "crc": "0x15956540",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        23,
+        23
+      ],
+      "stock_size": 428,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_notify_flt_rlsd_per_inst": {
+      "candidate_size": 976,
+      "crc": "0xdb186553",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        96,
+        96
+      ],
+      "stock_size": 976,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_notify_flt_rsvd_per_inst": {
+      "candidate_size": 816,
+      "crc": "0xdb186553",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        78,
+        78
+      ],
+      "stock_size": 816,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_register_flt_cb_per_inst": {
+      "candidate_size": 432,
+      "crc": "0x692ea4aa",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        55,
+        55
+      ],
+      "stock_size": 432,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_opt_dpath_register_flt_cb_per_inst_v2": {
+      "candidate_size": 452,
+      "crc": "0x8da06ca7",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        55,
+        55
+      ],
+      "stock_size": 452,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_reg_intf_per_inst": {
+      "candidate_size": 3288,
+      "crc": "0xcb2ab5dc",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        352,
+        352
+      ],
+      "stock_size": 3288,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_release_smmu_mapping_per_inst": {
+      "candidate_size": 768,
+      "crc": "0x7991c655",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        91,
+        91
+      ],
+      "stock_size": 768,
+      "table_proof": null,
+      "table_resolved_match": false
+    },
+    "ipa_wdi_set_perf_profile_per_inst": {
+      "candidate_size": 684,
+      "crc": "0xca7ce4b9",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL",
+      "namespace": "",
+      "object": "ipa_clients/ipa_wdi3.o",
+      "raw_match": true,
+      "reference_counts": [
+        101,
+        101
+      ],
+      "stock_size": 684,
+      "table_proof": null,
+      "table_resolved_match": false
+    }
+  }
+}

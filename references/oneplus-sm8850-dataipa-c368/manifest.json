@@ -1,0 +1,1399 @@
+{
+  "files": {
+    "vendor/qcom/opensource/dataipa/BUILD.bazel": {
+      "git_blob": "b6784fdf919f948413227d45fe36fb3afe251dac",
+      "sha256": "8c1707d62eeeac97b4a115f5948f2f524497de3fb97abb63168b7f3a3ec5fce1"
+    },
+    "vendor/qcom/opensource/dataipa/Makefile": {
+      "git_blob": "a92554b5b3ceedffb5279f1c2a9eb621a67a01fe",
+      "sha256": "09f85fa25c54a8dfbdf8fb059c452aa0e7d231b32db7bc9bcbfdd01f45056c45"
+    },
+    "vendor/qcom/opensource/dataipa/config/Kconfig": {
+      "git_blob": "070d00edcf68c510a6204dc8775c1b833e874997",
+      "sha256": "9f4d04dd928f7111fb8e29ee5d3d1e2d1f7cda6c183686e6d32e85b175ba05d9"
+    },
+    "vendor/qcom/opensource/dataipa/config/LICENSE": {
+      "git_blob": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    "vendor/qcom/opensource/dataipa/config/NOTICE": {
+      "git_blob": "5a30e9af658cff2a8918245d377ab7e860f1dc77",
+      "sha256": "9c860fc7dd0203bd8f419b6ecf49c203f12c353e28a744fc7425e67aae075ec6"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa.h": {
+      "git_blob": "a5e2afc098b0a227adc881aeb668d5b892894fef",
+      "sha256": "f6a02c858c9f4e7ab3b1d18328cb4ba9865060bf93e9e3a7ebeaf69cb04bc577"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_GKI.conf": {
+      "git_blob": "7e9ec964ea70f316178fa7edc7ed447bbd51747f",
+      "sha256": "18d2a35ad93a50c2fba6fa2118ec5254d9512e89beea89e7b18567339c1b2822"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_GKI_consolidate.conf": {
+      "git_blob": "4aad3644407bbcfef735a96951ae37f5c51e378c",
+      "sha256": "b82723eda579356cba213fbe4a5bc4c7716049d2801af3d6748fa74a2ae590fd"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_GKI_ipav4.conf": {
+      "git_blob": "075a7198f28bcfc45e5f654fcccf0ba220c194d6",
+      "sha256": "433569ce17833b4d16c58191fe0ed135b7c94ddb7c4c9718a51bfa542176999d"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_QGKI.conf": {
+      "git_blob": "f0ebdcf6306482ef2332d156de1dcb09c806f56f",
+      "sha256": "fab2371550c5a5cdd0ac1d00c1723070fac02d9d8e724a9278f51c3450be14e9"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_debug.conf": {
+      "git_blob": "2c999cde21d4a7b5156f6a0d5422472096815a59",
+      "sha256": "906cad0f112acbb248e3f51d2dabd7e0704701c44b915125c24a6e8315f8b01f"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_debug.h": {
+      "git_blob": "7b2cc4bc77c5dd40f5fca8358aafd4c6568e4f2a",
+      "sha256": "dddf9f64b94fbd92946bbd1537323f08f89bc7340f44757c3538027cf2514009"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_vendor.h": {
+      "git_blob": "de2033828a1c06972485672aeb4b0b6d9499f824",
+      "sha256": "afb5101f8ee7d757b8d576f700acd105d42c645fb40cdd5fcb8efd1616c47286"
+    },
+    "vendor/qcom/opensource/dataipa/config/dataipa_vendor_ipav4.h": {
+      "git_blob": "6616a9104513fe7f004c821e1fc827650cd60c94",
+      "sha256": "b0b1c4dd06a4a65802811f9b005d25d19f280e9d861d3fe238c79a383c964eef"
+    },
+    "vendor/qcom/opensource/dataipa/config/sa410mdataipa.h": {
+      "git_blob": "296153f1bd321097e4c25dd8af2055935b63e25d",
+      "sha256": "f693db316cbfec3ccf475ad767e37e85bc80c5a91681ae890fef56fd94b2dfc7"
+    },
+    "vendor/qcom/opensource/dataipa/config/sa410mdataipa_QGKI.conf": {
+      "git_blob": "718f6b953ae2b5d144b5ecea0f71c09ab457dc4b",
+      "sha256": "7ca48148bec9afc12b5dacbb839537b50e4f7f0fdc6f1725608fedb0cc254f71"
+    },
+    "vendor/qcom/opensource/dataipa/config/sdx12dataipa.h": {
+      "git_blob": "1efb54b23d0613b4be0fb0d8a522912aab6265a1",
+      "sha256": "1e7bc44a5f2ee09400be7ab07915d738882ceb3f8ab2eb535274c34d37541952"
+    },
+    "vendor/qcom/opensource/dataipa/config/sdx12dataipa_QGKI.conf": {
+      "git_blob": "9ae50f8c38fa9e432094eb2d0a42840185bde0f4",
+      "sha256": "ee662d14be8868bf60ce5308f6dc7146ea1e1c277cf89c2d224a146d0b43532b"
+    },
+    "vendor/qcom/opensource/dataipa/dataipa_binary_vendor_product.mk": {
+      "git_blob": "4b4fc99db778d9a07e826c693ea76927f553de49",
+      "sha256": "aa59800b9b106859dc54d39fc39a09c9b0145a1a484776bc1d926504aab47ca7"
+    },
+    "vendor/qcom/opensource/dataipa/dataipa_dlkm_vendor_board.mk": {
+      "git_blob": "4bac55f8ed5eac121ec6b27929878515c9cf7505",
+      "sha256": "4596022d3ae73ac09987bf610f8973612624a6ce193bdce7dbaebad830cae3c6"
+    },
+    "vendor/qcom/opensource/dataipa/dataipa_dlkm_vendor_product.mk": {
+      "git_blob": "5a4e3b030c83213948398c3d5add3f5a80732b31",
+      "sha256": "01b8c14f52a4fe8f47909b6d45b61d34d5fe837cabd36ce08d08f0b8ed08cfa7"
+    },
+    "vendor/qcom/opensource/dataipa/define_modules.bzl": {
+      "git_blob": "5fc72e7f22d1d9d43cf65f7d4066ec298b03eaa5",
+      "sha256": "13c2df2b7c1a346acd95f181741a4bda4bedfd99cc3463defb05bdb6fe659cca"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/LICENSE": {
+      "git_blob": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/NOTICE": {
+      "git_blob": "5a30e9af658cff2a8918245d377ab7e860f1dc77",
+      "sha256": "9c860fc7dd0203bd8f419b6ecf49c203f12c353e28a744fc7425e67aae075ec6"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/Android.bp": {
+      "git_blob": "d6f2cc0eabda6b94a0b505eec9da358700cdcc48",
+      "sha256": "2a60877d8ef968b498d9e1932939d5697e6d97578f70dad18d3988e49cc76f0d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/Android.mk": {
+      "git_blob": "b66cc6a61cf4a2db7ed35057cdba68d733668a4a",
+      "sha256": "09ec1d9e248ae10bb1e12f558e62f2888db2aaca3763461500dafaba8eacee2b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/Kbuild": {
+      "git_blob": "527d15a43f4d9fe59f951e04c14259941499d513",
+      "sha256": "2ef135aab5a80130f32b4eacd475a6988d8f3ca8df9aaf640ebfacedf86a7a41"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/Makefile": {
+      "git_blob": "ef1cc3333ace9d92105e2601c2c07b4c7a065067",
+      "sha256": "caa3d7d0a0e8ebd0998e8af829dc4345f73f71493200af43efa030f34df7eb9c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/Kbuild": {
+      "git_blob": "e1a7a599ab096913c3aabbe52b4027e292d6b90f",
+      "sha256": "54dd9329e54259666f9b767b5a5847d1febaa36f183f3a6cb5ac86a1c88db3a9"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.c": {
+      "git_blob": "b24b335fca487df406e956d135d357fa1c3d7032",
+      "sha256": "0064015bc3bf32c9fc9e0b292780406c451a2c0145b0e1d1610c3619d0183fd0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi.h": {
+      "git_blob": "7b72b9660f69412a9e86e4ab9048d5be8a218e69",
+      "sha256": "34978ff70e92b144cc1cb330450c6ec1c20350c53652b26e29f5dba9bb16d8bd"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi_dbg.c": {
+      "git_blob": "ba811cd2cadd575c3ae5b73aa96175bab7c2d927",
+      "sha256": "0fa9191def5dac0083b0d023aaaf3422836082690a2a3f146dc34ade8095cede"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi_emulation.c": {
+      "git_blob": "90019a3b404341c4a1c5fb07c0574ba117311fde",
+      "sha256": "54d78464c9dad1fad95baa8171d88c37243866d98fc51b8d1b8318a8153a6303"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi_emulation.h": {
+      "git_blob": "b97750d34cfb3c49b58bb579acec07c3e6f0c0af",
+      "sha256": "34078cb6b67041c9306f4e547c40a22b3b8fdf12a9ea0f44302720421b3c622e"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi_emulation_stubs.h": {
+      "git_blob": "e6064bc0589cefb1e10370c360dd15ae59c123ef",
+      "sha256": "db554a18005c138978d716dff7dcac4cb2c49145142011c0d53123ddb7bcf89f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsi_trace.h": {
+      "git_blob": "3b481fec3c737d5fe2a3052ca16b84fdb10e13f4",
+      "sha256": "dfad2726bb9f792cb1f14c44aca3eae57617b05d7fab8ca4920f418c242aa6ff"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal.c": {
+      "git_blob": "8cd571e62618ca2fee92ddf2f614bac1ca419af9",
+      "sha256": "9ae005ef130a067dc424f30299992859c35c31b61bd37f4ffbe9d194e3f1f003"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal.h": {
+      "git_blob": "bb5af17c6b3c86ff344c73f31217dedc835a55e1",
+      "sha256": "653e8ed7368194399962362828f01be03f5ffadd2b69ad25782a0061444cc314"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal_i.h": {
+      "git_blob": "eece338f51d06c5d4af234cd0fec5b9f5f84d643",
+      "sha256": "d69e3e14b67ab6ba256e337aed45077590cea32da593712300032bddfb4d978c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal_reg.c": {
+      "git_blob": "7ef8cc62943a19e7bcf13af1397f1977c92edc7b",
+      "sha256": "1a465ff16a6959a52ba70927105877aa84fbb78ebe14848a20f58f1ac0696427"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal_reg.h": {
+      "git_blob": "bd02a28e740111ea00d4c9085da83ef5d198383a",
+      "sha256": "6f0abcc8515e3e558c7c27912307be1e618d481a47f7de76d57c29fcf22c671c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/gsi/gsihal/gsihal_reg_i.h": {
+      "git_blob": "6196a5986f2cba369ef8d92cd15deafdafa80e72",
+      "sha256": "4701c2402cbf482748266d4f7fe237c65866766deaaa2e4f44e0b9843ed0cdd3"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa.h": {
+      "git_blob": "bcc2146deaa43fe93dff89a24c14b37bb7e44c36",
+      "sha256": "0ad86c59fde756355dbf5f5ffafbd5ba0691f9df8407f2d75390315e5c8af009"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_eth.h": {
+      "git_blob": "ad42975bb0df5ba5811731d7cf47f09f377a6a56",
+      "sha256": "9bec970cfda6de9ea947fe5a0f874cb4b59f92023bc3bf674f94300477659e0b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_mhi.h": {
+      "git_blob": "dbb1cace27f2d6f666b7a7a309a76a22a7e1cf5f",
+      "sha256": "1b6b1ebaae165971c6faad2e1e83cbcf9d0995adc412d5c20f8f517768ce5ac7"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_odu_bridge.h": {
+      "git_blob": "08658ecee43897ddfb36c7c4cc55778841af9807",
+      "sha256": "a8d0cbd755d3dfee7e2a07ebb747efd657455cd53ee1dd618d47f56cf75c2214"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_qdss.h": {
+      "git_blob": "8a5204d00a2c263e182ee11f614d5bf9a287d92a",
+      "sha256": "c543de7cd419fea0ffadacdcbc989a50a285d8604e440ae64e2a34d17bf2a498"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_uc_offload.h": {
+      "git_blob": "e43b903ac1c8abf253b8798924cd4a0d23555995",
+      "sha256": "d6445b33afb783a476b1956baa755b5ac992f9e47abba1f61dc1ba9fa06d4c6b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wdi3.h": {
+      "git_blob": "5e34956408e15f72def2784c8b5eb990013b27d7",
+      "sha256": "6b469bdc8a5ca4656905f031d761efde2acc8cdd681a43a2f980f2f209f9844f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/ipa_wigig.h": {
+      "git_blob": "d0e57d4aa5abdeb6803c78dc3784a00a26c9ef5d",
+      "sha256": "f2cbc46a68baa875c617c17c73748f60786b2390da0b93a349f5020a79856859"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/linux/msm_gsi.h": {
+      "git_blob": "0779fd7b2dfd706d2f0020b15d2f1c316117d471",
+      "sha256": "b9124170f68f1077f316838c9a3284bf77886f145b9c3da0fd5f7735b3378a5f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/ipa_qmi_service_v01.h": {
+      "git_blob": "7da61e062ef4fa356b05f9cd6f1c7cafeeaaf294",
+      "sha256": "ea53aa5142a40c57cfeffbfd50f9d72ccb6e725dfecb58e4b210b7162eb6fba5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/msm_ipa.h": {
+      "git_blob": "fee8f71532f209cf63e38665eef482997e04054c",
+      "sha256": "e3f262577ea99782964bcc71a5adaf4c0aabf7dbe7fdeba6bed4732725a98e5a"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/include/uapi/linux/rmnet_ipa_fd_ioctl.h": {
+      "git_blob": "12aa9a1ba3c60d7bd44f90334acea598d29a6259",
+      "sha256": "3ab4b1302d4f075af3aca58c92bc73720d776af06fdc4a83c21fdcf8d124bd92"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/Kbuild": {
+      "git_blob": "06bc9bbd08d726ad6ba05ffdd4879c9898893171",
+      "sha256": "a82cebb8e1e5418c6e7e569161e74f9f15408dfda8e06da353e8f8115b4d3e11"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/Kbuild": {
+      "git_blob": "28b307b09ed87718967a992572dbc536c5453b91",
+      "sha256": "5829aface9f5c5ed2afc291ec5367d6cca7617000083308586199c69dfdb8d1f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ecm_ipa.c": {
+      "git_blob": "feaa6da6b8eb457b8a27872f8ff0941ba3acdf66",
+      "sha256": "e4febba84ea5355d50139378f0abc21bb80318a13d6e77242bd2ebe28314e0ec"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ecm_ipa.h": {
+      "git_blob": "8bf2055d906656f5b0d7dc39f8085e5eb219caf5",
+      "sha256": "cb24a3cc3015df40ee5c2424ab68a9fa3c44cc5cdbb3edc843245fd72e2b36cf"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_eth.c": {
+      "git_blob": "865a645f2828933a7dc9978354704f995b1e7d41",
+      "sha256": "33b162d84bd1c53e2144dffa2f9a1ff52ae1a7390ff43f79b38dbb3a3dd40d99"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_gsb.c": {
+      "git_blob": "6e9cc8e9e0e1fcf0a9243024f6353875ba1efd3d",
+      "sha256": "5c6d120b4e7d02ffde8279568e7c6746348d2e5d60cd5897460071a3c71852b4"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_mhi_client.c": {
+      "git_blob": "f1b29e82294dd977f137de49e790e535018c7029",
+      "sha256": "e9ce93ba616c1d2f8227627aaa95d30bdc2a757e8632edbad34ab9fded7f4936"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_uc_offload.c": {
+      "git_blob": "09b2e6648125c70d397ec832dfaea7d77663f1fa",
+      "sha256": "49713ae8851799b02b0015d11282c4f4a1bb6f5ba7c8fe0a140063b11842ff23"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_usb.c": {
+      "git_blob": "baa71825dde1ae3238493064e2fc71d18b7480a9",
+      "sha256": "1e2c129e515fbbc197c502661d150ef89708ec0223d4fa1a67627a7d0bc6123d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_wdi3.c": {
+      "git_blob": "c2bffa11b3dd45e5d144091f3196da369a5a5ef5",
+      "sha256": "e8a2bab9ee0d4ad3c585f720b33fd631521353572c347bcc7c62027af32e6522"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/ipa_wigig.c": {
+      "git_blob": "e6dfa860a5b55d22cc22188a32a836c4cc59c2d5",
+      "sha256": "9db9b8eb63ec92f9b7f1abe2758e53a0323bbb1e5c6aef58a4f624d296bf614a"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa.c": {
+      "git_blob": "c7538f2f7a6f3ab2c9c88da766fe27ce7f90ab04",
+      "sha256": "784f115b2621aee27bbcc6e321b590b48c76d76ade60745603337ec479d96451"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa.h": {
+      "git_blob": "cc1808ed02c7fe84dd55ae3296e2c801fe170fc4",
+      "sha256": "2d597d9fc3976ef2da9eb4f8e5863c9cd70b4210ed3f3e190d9e5a0150c8e34d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_clients/rndis_ipa_trace.h": {
+      "git_blob": "7eb499f646d94893bda35c2bda0797216ddc8e00",
+      "sha256": "6865220a143bde6bd1859a1f7c6d336c1a10cd7fde5e9432369f415eeff49275"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_common_i.h": {
+      "git_blob": "8cb6b4c75e3ce83362ff49f8c777020e49f19b89",
+      "sha256": "8e6ef23b6a79b9d3e542482cd059e6914cafb384df7a1dc4186877c9cfe08876"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm.c": {
+      "git_blob": "7956cb0dd4b1d65cfee93dfb46e5bf3a79a202eb",
+      "sha256": "71a39b69e3043596bf9a6d0df22ec49d1055d89c1a88d5038537769a4f5b174b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_dependency_graph.c": {
+      "git_blob": "9fb8b7afe4c688bad982c4169d52233d6ca7c4de",
+      "sha256": "df38e7f02f28074d81cf9dd0275e6ce8601e0ae76f684874fdbc2449b349269d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_dependency_graph.h": {
+      "git_blob": "d658e62415ed63308d8cfe7ac0a4feab73a6512f",
+      "sha256": "9dd6b06e7e4e19546f7dc0afab5cf6b2d674b084eca9dde370f711ba9a195a1b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_i.h": {
+      "git_blob": "2c23893cc06aac79509839476989f7750dd4bac3",
+      "sha256": "216703f20359af8be0515df5a0d1b085f0b19718669f157ec07ad43556aecc7c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_inactivity_timer.c": {
+      "git_blob": "6419f0fafdab5ba1dfa1955f8c4c7f9bed66da69",
+      "sha256": "ab53b21440bb644801938263239b02f3fea149d405af2560e9bfa388b05d6eb0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_peers_list.c": {
+      "git_blob": "40ac927c42a63c2c4f884294e11f2ab9dfa2408a",
+      "sha256": "34b764d0f30c83ba40a899976b5bd4d24600f932b0fce3190a751c19e63e1b6d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_peers_list.h": {
+      "git_blob": "98415645c38437b899d087c9c3fb7f2ca8010b56",
+      "sha256": "55d99b70ced37a3c9dc42507d6689886eba4b022d67d50e2a4733c76e90ec6b6"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_resource.c": {
+      "git_blob": "a7f83472902277945fce5ec45ece5119bea575b0",
+      "sha256": "8eda90df284271d712d85290ee0251c26f61e64620cc86748d8a81115efa6683"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_rm_resource.h": {
+      "git_blob": "5ce500a4b4daeb6f4dd3b033ed2da532a714e467",
+      "sha256": "9f3a4558cbfc1f8482a25edcf96dd66c090d290cc75466e376091cdecadb4f7b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_test_module/ipa_rm_ut.c": {
+      "git_blob": "07fc68ec755263452195b416ca8a48e7a469be1d",
+      "sha256": "488114c9e81b2a42d708c8cf7dbfc9ab20adab26db4a480ed5960525b2f61ea1"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_test_module/ipa_rm_ut.h": {
+      "git_blob": "0fb7d3fc08e2c1d7e9d1cd5dec990a6984c03414",
+      "sha256": "356b2c3e228919b30d0f8f1e962f1bde1ce8fca4c47566404e8a29a65cf0cafd"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_test_module/ipa_test_module.h": {
+      "git_blob": "96bdf695990004f678f06d6a24e1a3276c8b068e",
+      "sha256": "5faedcaaac3918e6d1546bdfbe26c9c061309aea866f0e5a5d7bfb2fa049e66b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_test_module/ipa_test_module_impl.c": {
+      "git_blob": "654d5333855adc554117c4fe8205a9c9421cb41c",
+      "sha256": "a119ca37be72c322f754843fb9d179d97e5052230a7a9b3f2244a68d8e5efa3f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_test_module/ipa_test_module_tsp.h": {
+      "git_blob": "f4951a1119ee710c41e6b321f153cdb03375d88b",
+      "sha256": "1413e6efd1709e41912fb456b307d4821b189e3abb4277d2f967a73c222afaf0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_uc_offload_common_i.h": {
+      "git_blob": "ecaf93ba3b7ff02d94928938b8f182a7cdf0602b",
+      "sha256": "8f49a03823c62674d61705ea8400a61150fbc7f3780bb7927605dfb644499047"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/Kbuild": {
+      "git_blob": "4f4fa06fa615b5dd213fd2c9ebea845bd5a78e8b",
+      "sha256": "1431e3e1389a13d12cb60ddd8bcafd494c5ddbc91099a54d3138b324ee12fecb"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/gsi_hwio.h": {
+      "git_blob": "1699699af6371a9f3392fc92a54dbc17c88d5381",
+      "sha256": "51a47b1a1e3bd81a851d1188004db11150697224fc52c6233bb77755bf61493a"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/gsi_hwio_def.h": {
+      "git_blob": "e47edf626e5d100788b187ef9ffbce715a1d3cc9",
+      "sha256": "2168c4abbeebb68b73fc197c3bd7ddd2203e30ad1873b996096a4e523cd08fee"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_access_control.h": {
+      "git_blob": "3fdb2edfc4d6c58b92db12f6a271c69815c0fa48",
+      "sha256": "4c18842243f30e31ebd23bc9c8200f948704107fc7e0b1dff5652c342564f197"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_gcc_hwio.h": {
+      "git_blob": "0adf6ad86687a5e7a6d499e4bc2386ae6d88b6f8",
+      "sha256": "2c58038bd8cf1ea90c7e8ea99fb31a6833d8cd183c5fb9d9a7bdef08c9d4ce74"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_gcc_hwio_def.h": {
+      "git_blob": "c841baceb79b2019fc7738e45e2db205a674f74f",
+      "sha256": "b38896cb709c4844ed6a7bb3113082c7271b280549bd882db4444219a889613c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_hw_common_ex.h": {
+      "git_blob": "9fdc926cb0d7f4270fcc4a759f9b74ad54b992e8",
+      "sha256": "9c62984a84ce7cc433215435409aa63c7c56ccbcff54dbd0d0b809810e915328"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_hwio.h": {
+      "git_blob": "c3a884b9e296d803543437c45341eb32fbd7c7ea",
+      "sha256": "187dd62b59733be5351c32c4955cd004c688aad1f554e3dc2729ffe78d90c08d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_hwio_def.h": {
+      "git_blob": "5fbff6025a70022f8cb9d35cbcdd2865b0a7cc92",
+      "sha256": "1d550d6bceae89308e7a7695cc75da41c1fd9dece92ce47b8166263a55a03742"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_pkt_cntxt.h": {
+      "git_blob": "ab31a4f412ece02d4f5e227f778f025f42ab5368",
+      "sha256": "ea9448c7bd87c81d24a64ca35feba802a3c8df29267e0447c7e43fa163ce4f15"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_reg_dump.c": {
+      "git_blob": "cd03a17784e006b37a4056696153926b897ed39b",
+      "sha256": "b94c308535de62888dc8336b5b514290ae11a1d1472ebfec893156fd0715cb25"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa4.5/ipa_reg_dump.h": {
+      "git_blob": "3e67d3c8a8798673130ef65bfcca3d3854f05e0f",
+      "sha256": "743d29f370110e2142cbdc82e919cd2aee77b452768eb6c8f547f97db09db985"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/gsi_hwio.h": {
+      "git_blob": "1248e5c864174fb2c095536a5310b28fec57f508",
+      "sha256": "e249be594d2ab2efbe76990a4480b19d96ea39f24e44c98872092276930ed3bf"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/gsi_hwio_def.h": {
+      "git_blob": "f82db90518c4d382fc60a3cab2793640c64706b8",
+      "sha256": "2653a48cb1ea02da7c3aa0f37cd56e3d77d95df6b501e9ec505ad6f79c439f79"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_access_control.h": {
+      "git_blob": "a4d3dc41d4ce42f7bf46cc4796a8547eff4dedc0",
+      "sha256": "d8d1f764b24bbf5df9f5106d3f05b3f2557982063aab21383aa695c6b312071d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_gcc_hwio.h": {
+      "git_blob": "c71f4f7071b7f170bfaf696d5fe4407447aca781",
+      "sha256": "64b1dd71a970abdf3c31ab700d4eeab8ab7ef7fdc3b0a871f9c59cb2a17fea34"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_gcc_hwio_def.h": {
+      "git_blob": "0e0bcf0831078b600e3a4e10cc870a27f51c6569",
+      "sha256": "b8a61623a1f9a9b348e8816e8ce729faf6944e8e193f04d3ac18778a9dd33f93"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_hw_common_ex.h": {
+      "git_blob": "52856a91db099329770541b8c4c14c980350a101",
+      "sha256": "514016591c1c6641921cf047389db4e11caa44e5df3386bf81840d0a39424102"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_hwio.h": {
+      "git_blob": "6200223dd2ecc3dab07f4d614d291545bff6b1a6",
+      "sha256": "de8c3dc244c16389000fa2f90d781888f971216fb3571edab3279236a62f6e5b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_hwio_def.h": {
+      "git_blob": "471924506314a4893d486609609674f073ca6c0a",
+      "sha256": "3d435b03777288186ec276b736aeb00802ac7f46c370d7cc7811a6f03c890909"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_pkt_cntxt.h": {
+      "git_blob": "535ec6ceb8dd989b8b93670aa509ea5d96e1aa4b",
+      "sha256": "1f438ab89106662227ae29e96cde213677e893c71aeafff7fc62592dd192fe06"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_reg_dump.c": {
+      "git_blob": "456c8ce5f938a96f3215083fb04ca1a3fbc8c0b5",
+      "sha256": "02e7e972496d93ea81e0c70c9244fcd69cffbd5aa6a29ebb11a5ff833bc681f5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.0/ipa_reg_dump.h": {
+      "git_blob": "398914f209eaf8813a16b52d979942f2f6aed47c",
+      "sha256": "2696434cd0212e65226f67ddc1608ec43f0e5e3c8682c03022037ba29a3a20d5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/gsi_hwio.h": {
+      "git_blob": "efbdf4805d2293af749dd31975c3ae00dc7be1d2",
+      "sha256": "57ec36413e6daf38bda59a87e8ebadc78b8f12922a1952979b3b3a8f077a5cf4"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/gsi_hwio_def.h": {
+      "git_blob": "55a66d7bae2c6272c83ad57de1c9bca16fb012ff",
+      "sha256": "9cf1d58cbae357b1cf664bfc6eb09a39d46cb924ae499164e31b60dabe9b4a85"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_access_control.h": {
+      "git_blob": "d9c618a37c88be5522a74642679bf98b0bc1299d",
+      "sha256": "5920ce87148e919e9752f75efac56a9a05ad0edc8117dcc22ac694922ea24341"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_gcc_hwio.h": {
+      "git_blob": "ffa3314ad0c26e7da1008ddaedb7578d5a7a8f90",
+      "sha256": "71d7dd5bd9fda342df03d21f8374ece475242eec7ce90f6b9452bb01d2e44027"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_gcc_hwio_def.h": {
+      "git_blob": "d206e049c61bc055e0d13fcf95474367da1f772d",
+      "sha256": "75c5ef7cc0096596ff2901e115093d472a154b7a32dfcfd16c2a19cc4c8d9090"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_hw_common_ex.h": {
+      "git_blob": "971de851bb80f770bc0ad1e64c461ccb529bf426",
+      "sha256": "c03f1bee16587073e8146dbb2a0ebb6d775d0360b74a6602739bd92d3f393c52"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_hwio.h": {
+      "git_blob": "8ee5952e7ac4405bff42d06a12051286faf7339d",
+      "sha256": "f7c5b9f2bac705b2175a3ec13ed857bf8fc3667a6f4a93095c39c0ba3bde4032"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_hwio_def.h": {
+      "git_blob": "4188de178008edbf8e173903a6d30c03a4971b74",
+      "sha256": "4faa23c59f779c1af0b06cc571b4d135019f4424c217475df7f7533a85c43750"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_pkt_cntxt.h": {
+      "git_blob": "c11f3c0c8fe9ec8340fbd2254797cd1d835614e2",
+      "sha256": "b80e20bd459befb35a55738fffc24d030f73e4484101d56468af8f1454182648"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_reg_dump.c": {
+      "git_blob": "6dff39c5778e5c24782dd8048e73629d6f21fed3",
+      "sha256": "128ae65da671fa71447c7b50096fb2a8d1f338d8cd6780f86974be23e3af3958"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/dump/ipa5.5/ipa_reg_dump.h": {
+      "git_blob": "650ed527648d85c45bd01633cec9db72a56ed3c5",
+      "sha256": "83c996dbd98735d8d6b03a682b46cd7c73287393a38d875dca4abd9440d5e704"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa.c": {
+      "base_git_blob": "cd4de50381cb8c37c477527cf22beaddc5493fcc",
+      "base_sha256": "46060f15fbe167ca4f0ba6ad9269f26dd225486a6bdc8d9b6f5b4d93e4f501c4",
+      "git_blob": "75b6d3875192733d0acf68cb6c151b2cc86465eb",
+      "path": "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa.c",
+      "repository": "https://github.com/hsyscq/hongmo11",
+      "revision": "3ea05dd4de1901cb50ddfcf2a8a248eda915ee38",
+      "sha256": "5be11b3e8e7c018d41b11eadc28420b2b69b6f7c25e544d9bd46a5f17d2ed524"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_client.c": {
+      "git_blob": "ccc4dcdf8cd154bc4f2454d4e32828a304a47f77",
+      "sha256": "267e8a8e3d4adb4704d3fdcc259238454c1753c89de2f383fcc7609ecd77ab06"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c": {
+      "git_blob": "85831686ab43417424268c4d642c5eedaf76c4ba",
+      "sha256": "ee69e55507b06d8a75fb538d1539605e9aec64e99cf68cee185c82aca4b7aaec"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_defs.h": {
+      "git_blob": "364123f503f17a1fc4c8c4f6a6f6a8fcb0f41a97",
+      "sha256": "541497419ccf98656892149c1c1d9edf90f2cd629d616b337239c0570da69f99"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_dma.c": {
+      "git_blob": "ccc38130b18e40f5b2b5a56c411d6dcbe2314ad6",
+      "sha256": "e9dfe9c4c69485af13c25ba3d9bc758ac96346bee5bdc336883f2662d7b80edb"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_dp.c": {
+      "git_blob": "d60063982f844414b14f7c5f7210251ea9d5af09",
+      "sha256": "4625a00fb8c0ebcbb586ddcaee6e184f547f9f1d11d20cc80a1cb83596bdef39"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_dt_replacement.c": {
+      "git_blob": "d54df6409b1f435b8f2d83a34ab69886a5a2d31a",
+      "sha256": "b78feeb0d10849a07da6f0f99c4357612b92ce847935a069d3fc35b55cc2f6cc"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_elf_dump.c": {
+      "git_blob": "02a1e5fc22fc909fe8e9ad34a2cb8789e18a7e6b",
+      "sha256": "7c53ca661035b2b9fa969bbf9644d26e7b1cab07587f90682333921b86d3d470"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_elf_dump.h": {
+      "git_blob": "3bf12556ee698c2e581e7927f3801a3071f8f9ff",
+      "sha256": "a2ba39e301a27f50f54e9801cba8ca684ccce45c9fdca8e521ae88502272c459"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_emulation_stubs.h": {
+      "git_blob": "98cc4c60fd0ecb8c0ebdadbb863e3933fb95e8e1",
+      "sha256": "ee56b5bc760a88d4c75fd6b6d8637d214e97315a34d5a68e9a4eccc2e5d36be5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_eth_i.c": {
+      "git_blob": "e64c6812b77acc62ba8da2f6f9b0a358254002eb",
+      "sha256": "fd8dd5f235cb7abc7b0df63d2c64b5215dad76818d291b8c137b87a71f37781d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_flt.c": {
+      "git_blob": "d386d95f29ad9ab9de4ab7a64667ba315d8ea794",
+      "sha256": "6269f8e011aabf1aed2638c6ddee80309758823787922fd06bf17ca548e28fb0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_hdr.c": {
+      "git_blob": "2f9bc0643bbd24a85dde9c6edc90bab3674c9d1f",
+      "sha256": "cbecd7be7a1249d7dbdfd9c0e091fefb662709d1757071d4b962c885c56df349"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_hw_stats.c": {
+      "git_blob": "d30259ac9bcbe332b74b92bcaa2c523cbaf100bc",
+      "sha256": "1344ccf9ee8d5629e9d2fd8ff7100e07050dba2a04a1741bd2b6d30705183797"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_i.h": {
+      "git_blob": "a591686ed67d95496fad0ff298db84fe88039e85",
+      "sha256": "83d036efb79c128ac1ac71226d784ee9bd8559d1667900967b50bb853d76a1a5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_interrupts.c": {
+      "git_blob": "d7d0f2a878fe84ff6134270f295c011f34300612",
+      "sha256": "5d96fd22c88fb98929f6ed44ef53d988e0a6e9e1aea06eda9feb61592cc23eaf"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_intf.c": {
+      "git_blob": "64e1f5a1b916831b1e0208293200618d244aca97",
+      "sha256": "670d00dccbca6449129ef1fcb5ff990453dc354f109a63553b2be55f8955fdcc"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_mhi.c": {
+      "git_blob": "f793f06ae764a3207d42e62a6a35721b6090b2d4",
+      "sha256": "cd8feb0290870598be2c5b6cda495d195793e3269a3a614be2103f100e489ab6"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_mhi_proxy.c": {
+      "git_blob": "cc69cda3499e29ccc277f755b93540edf36c1ba5",
+      "sha256": "d9df34fd0d141cafdd26fcc2efee3a9197ec81c9c0115781cc60b6d1549112e2"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_mhi_proxy.h": {
+      "git_blob": "405308b770cd1dabbfba902efac8da686bb14741",
+      "sha256": "e8c9e7bfd24cdd3d198b6cb5e9efcbfc0894f64bb7ca3c5be64dd099b532194b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_mpm.c": {
+      "git_blob": "dc3b92a62c9fbe1c09531f3a19d18ebecaa0e2d6",
+      "sha256": "0718ce33e54f2ede7ad0ea08f9105fc7757dcb373ad40b0e76cf746f3ac82dc3"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_nat.c": {
+      "git_blob": "03589d03132b1d9148e84537ee7d6de888eb2ed0",
+      "sha256": "df4b4d5825d80d15dbd09293c145035590e1f0fe9507d251847ce321124cd629"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_net.c": {
+      "git_blob": "a22ae57724946e2ced2fcabf9f453c4889d10bf0",
+      "sha256": "e2a0dea13eb2ea840a14749ae374d6ca0c976de25f117f3854c7de905cd1495f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_odl.c": {
+      "git_blob": "a94352288240153b43a909eb3e559dd2996b56d4",
+      "sha256": "eb2fddfcfe83a6575197a7892726c32013ba77c228abfc2666a7ee5f914f7778"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_odl.h": {
+      "git_blob": "0e19e60681a9eed8de8decab90019fa8faec0ffc",
+      "sha256": "8683b7ac7049fd737b42e98c230fd2986a5f18ec9d00808981a6aae072d9981f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_opt_log.c": {
+      "git_blob": "d13827756ff105829e8a01e73837327cc72b488e",
+      "sha256": "4490f71be88b2e1185f637365d8d47bc1544ca4f2ddf253221c81d91b54e1b95"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_opt_log.h": {
+      "git_blob": "0b1315caf31fbf0c6f14b013a266ff3812257a67",
+      "sha256": "707264e74cc5ff92f870ccb903399488bb6180e76c5fe17838def1a8cfec4a11"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_pm.c": {
+      "git_blob": "0522c14127c054f948a7b3bce59956437bebbd8f",
+      "sha256": "ea74a514ea5d332c03b6197b6d295fb2925fb0258e922d3fda705117fff9395e"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_pm.h": {
+      "git_blob": "5b9f4be335de416c75d4bdde481fa05db730e2ed",
+      "sha256": "4461217ee0f4dcf6192c0855e04e88a8480d9b1046be2bd3146b4673de988d7f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qdss.c": {
+      "git_blob": "ee9d0541c03da734fbc79b7d0961586ba1327f82",
+      "sha256": "6876c7df9159ce66f0912c96a32af8b4eac8c16a6385adff408b90423e801f48"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.c": {
+      "git_blob": "06dc0d516cce4645e65f4cc1dd4a11ea4a8b02a9",
+      "sha256": "c644ac06f6a7aedb80901c5344efbf8e41c495ebdcd44b5e77dc413ef8e06f97"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.h": {
+      "git_blob": "85f8f3ce0a19d117638d68a620dc0775b6b6a65e",
+      "sha256": "1bbec077cfd908b39e8593f12be409e2613fb60f1693b668cc6efe00cfabcb3e"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service_v01.c": {
+      "git_blob": "c9e95b4fa94ace9288c824aec6eaf42cb811a8b9",
+      "sha256": "2c7ce7d94611bda40ac8f89e51e1f39dd30600b30e7e418e48d104a37388e41b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_rt.c": {
+      "git_blob": "7b25fb8c36cbc9f4e5ab3a99b10c50376d1f55f5",
+      "sha256": "2e7d475649865a684dfecba57be80d301d037df2c237e022a2e156f90a952cdd"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_stats.c": {
+      "git_blob": "7e0668e96bd751b27aba4c180e5f2718221298f4",
+      "sha256": "868fc825bfbcde1bc44a233622d4ac306b4bc1db44b1eb2dda4d8eec7d59e20e"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_stats.h": {
+      "git_blob": "30b6105741535bed202d164cf6ed1cfe2216d77f",
+      "sha256": "de91421b8b7861f2fb49bb304b510ff00f692fb2a0cb90f7381803d92f4947f5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_trace.h": {
+      "git_blob": "dceb30a52746cb4300ffbb8263ee07f2fc792c74",
+      "sha256": "85fe639ca9ceb8624beea610f7ccf960b1778d3665694c80d611c26d693f0fb7"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_tsp.c": {
+      "git_blob": "b3a2f2e4a7297238aa40ba5ef864277d55408782",
+      "sha256": "60df7972685c49cc4b9d47182563220ff72634c9ec1c2f22f6a567fc6278485d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_tsp.h": {
+      "git_blob": "3d7800e33cf56a3fe5f5d95d186da11b416f2e55",
+      "sha256": "50aa96764f5731e3c2ed088afdfeb963ade4067860cf22e3691e765cd69603bb"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc.c": {
+      "git_blob": "732ddc882cab3ab10dc60fdf65c748e95bfeaa60",
+      "sha256": "811ee3fcc7be79b1aaa7a22b4437b638cfb9427c864c62ad159214ec8bd9357c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_holb_monitor.c": {
+      "git_blob": "7fe800d57ea57efacef3ddcbe173fd12e96b3467",
+      "sha256": "8a249749285c98ea34a1e55063661e9c1dcd1219024ce5b295eeb5e5a80cbb9f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_holb_monitor.h": {
+      "git_blob": "5db612af63fc815582429f1f87168b0a7b37a805",
+      "sha256": "99b6ce0cdda1c9c5d1cba21d1e6bad2f87b35a5eacb94c2521c4cc754f93f6e1"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_mhi.c": {
+      "git_blob": "054cffef997af9dd8dc55789ddca87f9cbc845b5",
+      "sha256": "18c8208d66ba7246b04efc72dcc3894faeafb85fb8e26b23b9e6065de3072b1c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_ntn.c": {
+      "git_blob": "e961a3fc47415d417f5e48a00c14486db0f9085a",
+      "sha256": "838cfdff75a6666ba10e0318237e302a09544268e8310421cc9e834d26c8ff0f"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_offload_i.h": {
+      "git_blob": "12e770c8de496e2722b4b62fb9df6e630f36df6d",
+      "sha256": "ccbe21357b44ee0fb29f1a7013351b3e043c120cb02abf6c8e7140d1d6957a6c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_uc_wdi.c": {
+      "git_blob": "221b1b3a6d1da835ad4821925947311169e7bc4c",
+      "sha256": "1bd99b4eaeed33ae3efaaa6c6b398e008cdf76259b5facb461354f2dd93cc7ab"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_utils.c": {
+      "git_blob": "edc6cfc3a554dde550f779b91c42423c59348682",
+      "sha256": "9bdf213f78f5c4f6fc46f75f0067e1cfe6d2b5428dc15eb3b0140e7561c0a0cd"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_wdi3_i.c": {
+      "git_blob": "4a7b5c7acd7ca116fde7464761a7430cf3907932",
+      "sha256": "025bd484dea40dfa2cf8b4fc1fe933a9f7381bc7120f01691849c2ffe5edeee0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipa_wigig_i.c": {
+      "git_blob": "d79d749ffcab0d94a81462828f7b6202aa6bcd92",
+      "sha256": "0c40edcac955016791ff21ea5e6fd533aa84bdbd8d0b910edad86289d1f2bc39"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.c": {
+      "git_blob": "0ee7d2497278bc569876ef6d322fd7794d97cb1d",
+      "sha256": "5be9a99885a4a1f165c2f8cf51c2a10cc6b54506013ac8542def9c409921f9e0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.h": {
+      "git_blob": "4e4fa026157a90c036f081d6b3bbf18b3ac65974",
+      "sha256": "e0486546416f30f504d7e4b67032c27750c3368b7b0115704ed8d6be19a05677"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.c": {
+      "git_blob": "fce9d9d85efc98ee73dd4bab2a2786946790ba2d",
+      "sha256": "02cf289d38d44bce5e70bd20e422a08d7dfd96b9d64ed82018888761e8140867"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.h": {
+      "git_blob": "34e6bfd12aa2a24a682c5706488e92cc45408fa7",
+      "sha256": "78e181ff62dedb4e21d6146ac78419408340df855f2797826be6eed735de503a"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt_i.h": {
+      "git_blob": "a5ac3180c9f77ef75de98d4f92100bf8ae35d0c6",
+      "sha256": "fe2d099457e11b526886a56fcb1e8b396d4743878d896ac180e2ea5fcb87c11c"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.c": {
+      "git_blob": "b593cd3bf8e93b7720ec610551e0696c715bc0cc",
+      "sha256": "39c8ee92222e9f14b5eb400a3d378de5c15390a38f06375ab213e89e2bcf1de9"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.h": {
+      "git_blob": "b7aff3b1937087579c5971f80815fe7a9e15c7f5",
+      "sha256": "98d4916c6a48b0dda371721ed0e24d2e8bb89a26015377763efd005684a20bab"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats_i.h": {
+      "git_blob": "1eef2e58643003b12a926d9145b21c0807c905b9",
+      "sha256": "8aa11800d07c8abd0f0638a1258eb3da503239c311f1eb618167b0c18eec79e1"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_i.h": {
+      "git_blob": "4e6bdb46275cf4812e8e7dab3a90093c0b54ea77",
+      "sha256": "464ed3dc08c372b177f18071a0ac3fd15c4d81848a08243b5624c24d9cb70904"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_nat.c": {
+      "git_blob": "53e5efb0f9486956b959f37a7f85cc25bd6ae8d1",
+      "sha256": "fd1133fdf7f2f6154bfed682e2ea4421705ed4bcef65629b390a03397d62b52b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_nat.h": {
+      "git_blob": "edc9b0b834fd1970f596ff787c198052e057750a",
+      "sha256": "d5c55252c6c31f2c444bd40633710a47ae91bbd722ea7de762446f9a2b40c906"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_nat_i.h": {
+      "git_blob": "553cc6e5f7e8c984a731413b4154d15f85ba1352",
+      "sha256": "1982f2d90834ef4c2a39164e1b84874db49b8359e8266e38936f9edcbd686bb9"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.c": {
+      "git_blob": "55094494cb51dd0d0985687515547a9bb2ca71d8",
+      "sha256": "025ab20547a7d49efcb45aebbe2e0239e23a3f4ef3ae6506f671e9ff49a855e0"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.h": {
+      "git_blob": "0293629c121303ee96efbbc7fcb64663a13344df",
+      "sha256": "fb5ff0b5a8b46884ba3feb78a78567dc23bcc3721488f81a4abd3f80b9a40276"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg_i.h": {
+      "git_blob": "9df13aff866a2d4dbd9a703be1197d413e1d4556",
+      "sha256": "caf3da1b1efcae00dced73f9919e01f76927e6cdf9e12d4aa94614d30c65bb93"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_tsp.c": {
+      "git_blob": "948ab23cfdbe563d134e9213e767fd8f7c440984",
+      "sha256": "8090a9f0d5bed641ae249927e805b1fee60a35696eff7bc6daf551977a892c10"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_tsp.h": {
+      "git_blob": "1ec92bcd475f4ccca87709a550657aec806d3493",
+      "sha256": "1792756e6c83bf9ba0b9396385f306307809e50fd69710d9e8ca2e13d0bcb385"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_tsp_i.h": {
+      "git_blob": "1ffae6542c3dbb17da27b2693027255da9fc7c32",
+      "sha256": "7fadfea7790af9b8540a08ff6dcb3ddad2ad105ca703973b7a1bf27f12ab96b3"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/rmnet_ctl_ipa.c": {
+      "git_blob": "3c584a41b8afb5da311eb759f7976c99e484a689",
+      "sha256": "3ee55505e079e6b8faa7e1e0e455e485c287b9cb44dd1d5f2732d8bcee9f560a"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/rmnet_ipa.c": {
+      "git_blob": "3ffc516e3121ac66c37ea2e34bd881b87d9d7145",
+      "sha256": "79317c52b1b03f66181850dff8367c6e6fb1c5589f27ab56bdbdf389585f0ff4"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/rmnet_ipa_fd_ioctl.c": {
+      "git_blob": "5918757ba181b4f8c32cf5d04d0b6d6e6529db86",
+      "sha256": "4653e71dd31d1598bf37a0142ffed4e4f112e8b769c372f39327ab7fd08dec41"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/rmnet_ll_ipa.c": {
+      "git_blob": "d834d239347ad181152f3c650f74d0d2d9cf0023",
+      "sha256": "757920963f6c4e71e7877686f47796466e697da8d7cf02a65c495cd3418df1a6"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/ipa_v3/teth_bridge.c": {
+      "git_blob": "af140ac08bed0be9e3d0797031b731ed6449f65c",
+      "sha256": "47926593fb8ac48b06e28610e27007609f16db5f3d1e04f1a38b73744a485f65"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_pm_ut.c": {
+      "git_blob": "08c9c90ff5370663da3410682cb01d4c3de89238",
+      "sha256": "b9f06532e53009540aa88d846a2d206c78ff1faee97f64949178374fc90c6cbc"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_dma.c": {
+      "git_blob": "6adf3c7c34f5b6759fc6833e37b9664211180ffb",
+      "sha256": "58767f8332bd510a63da939f814d755449ef7f844b3f3c79cb8d2e1d9716d04b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_example.c": {
+      "git_blob": "515102fed888229ad49c063096492eeb05532d62",
+      "sha256": "f898c91ffcb1c986a16623608b031c4d65d3ef2afcbc9033b1344d9d08eef939"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_hw_stats.c": {
+      "git_blob": "ff88d6f60acc75c7b320625ab9ddec96962df23f",
+      "sha256": "38d24aafea3a3f042ba959fa4ff03176257e0e6def22f946ed532aaa2b29c635"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_mhi.c": {
+      "git_blob": "442d225fc44e6efb79833df933520c3cf90f30a7",
+      "sha256": "0b79aa45b3a86cfbf0c49a831a2dda94fc40a1f3f3972a8abfd0a2fb0bda370b"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_ntn.c": {
+      "git_blob": "ca660c36153c4e168bc23097561776d306997c08",
+      "sha256": "0f1cf73d0641790fc32893df58aa1cbb17a89fa4178e10d2a5a84282940319ed"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_test_wdi3.c": {
+      "git_blob": "40f8b698d94b16d398c282776561bd3b64494ab1",
+      "sha256": "14a04f1798b9944cb4a349b35102893254919845eee0aa4ba594f349f633ec90"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_ut_framework.c": {
+      "git_blob": "0a35c5b39757cd57fb9253a94fd66d79889a23b2",
+      "sha256": "6ac5417640efa7720e93da3dc3ccd6536a50737d754a2108aa58edfb6f8d0c4e"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_ut_framework.h": {
+      "git_blob": "c5d93018ab00d7e84dad95b5351f4fb93610887d",
+      "sha256": "ed25fb6c406554c8a04baea28af4487bab97eedca23722f50c1af64a353277c1"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_ut_i.h": {
+      "git_blob": "973f7ede13f1ac178b2aff79fae31b7ec8cbcad3",
+      "sha256": "5a9ac3af5fb6fafc9c4717407732400c6c6b063adcc6f0807ff2dae9c21d4bd4"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa/test/ipa_ut_suite_list.h": {
+      "git_blob": "3db6c49db131425b2602356eccc05259e790f21c",
+      "sha256": "4c89f3b0481986d85e62497557761131aa89da54a53d66218e35ffeed7b3a69d"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa_kernel_headers.py": {
+      "git_blob": "e957e8006fbb6b286e13b28af40e2ec25733e114",
+      "sha256": "2863ce9c1a2ec0969c23f3a7cac128e64d9f37baf95d92edbd6ab1b2df44e6e5"
+    },
+    "vendor/qcom/opensource/dataipa/drivers/platform/msm/ipa_test_kernel_headers.py": {
+      "git_blob": "fcd4de03d040ff0e825b226a6a3f80de032291dc",
+      "sha256": "77e78021ec18128a9e1b9761809ef4da7e75c29c9ed2f1eccf1f254b77a05c21"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/Android.bp": {
+      "git_blob": "c122824832e6501d402281cf8c1592bdb30bde89",
+      "sha256": "93864f70b7a9e6fd55f462cd6040d6b65030bd1de5e91e363a741b5ac1c03e18"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/NOTICE": {
+      "git_blob": "b7f9f90ac809c4113bf82f035c5b40e13ba97d97",
+      "sha256": "e4f7fcddbf129cb77e34d6dfdd861ff64457c8aff90c7209f8c067b63154b761"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_ipv6ct.h": {
+      "git_blob": "7796d30bf1190ca4e4535d0c4cf4609ab341920f",
+      "sha256": "1d1af5deb4d334f3c1216dded7615eec8a95faf0fd969920fa397ae6e6675a9a"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_ipv6cti.h": {
+      "git_blob": "c4dc32af4bdf0818aaa89d92ef267d5833b5a470",
+      "sha256": "1f46f0639fcf1b7ce7af8c0bcb01e1b625d1ec283259daa352a46ed398674eae"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_mem_descriptor.h": {
+      "git_blob": "c7dd7399b40f7a5a2fee06dc71194976c1f6efd7",
+      "sha256": "3d911e0d0879364b2fa6efa1634cdea684589f89332a3643f2981dd68ff21ae8"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_nat_drv.h": {
+      "git_blob": "3686634aff59e8b505b472fcff7b2b3fca1b85a8",
+      "sha256": "7a9bb62d0a1e7ef9f67114a530492be9a0563321848937bf161dae37e600be03"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_nat_drvi.h": {
+      "git_blob": "261583bb54f29e43f0be498284e7c4ce15383a87",
+      "sha256": "00ed2b8c58a3ff2d07e39a09b0368bb39f35fec6db9167becb57335c820a3e55"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_nat_map.h": {
+      "git_blob": "192a9bf34284f52ea84e8c550781f417f696a96a",
+      "sha256": "778b4174f1464a99c8b1178928a4221f80b73e2c9cb82aebd24f0f27ab67d59c"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_nat_statemach.h": {
+      "git_blob": "56d009469cd8b53595224ba3780863b0c01799f7",
+      "sha256": "b63976b056dc02c9db86aa62def3547ca090393af960c776c97ad1ae76e5fc7b"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_nat_utils.h": {
+      "git_blob": "22b99c42877628406750791484c6e7d53ee1a8ed",
+      "sha256": "2f6196722bf9cfbc7f0ca673e41048cd5b9d7d59db58f3e9cf03c11fbd94a6b9"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/inc/ipa_table.h": {
+      "git_blob": "e394a45141513cef6771f31eb9115b906f14a1ac",
+      "sha256": "93604cec8f7b4c4402dfed2ceb8192d7b23a2ab897f87dd7cf9c86828e1c9d61"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/Makefile.am": {
+      "git_blob": "a96fc3c1e204fe5d6026a4b25b6f1359745d3fe6",
+      "sha256": "5bff584d6f53b24ba04dafbca98586fb9e77a2751cc7e5389f3c7dda46bd09a4"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/configure.ac": {
+      "git_blob": "3884ac7ac4d2258d2411988ccbbfe165082147ad",
+      "sha256": "751b46f2b3564bae2ebe163f5b4a7ccdfcdd8d5ff249a04ad33475606225adb9"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_ipv6ct.c": {
+      "git_blob": "45e454c4a9aa632a8fa4f333d9bf83c94a2bc503",
+      "sha256": "5a7f252bb1c1c841a84184102a658ef1a5408038b531d54a95d9b46b0a03a737"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_mem_descriptor.c": {
+      "git_blob": "4ef534346449015fefc99d4bd200640279318f06",
+      "sha256": "1473574c1076905ec943b5fb1e0df74d97eec8ab51f18b9651fdd8fb0de02dbc"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_nat_drv.c": {
+      "git_blob": "0fbf4731fdeab75e11889fa026ecc7cd739a817d",
+      "sha256": "c6396197b02c24c67680ea8f892df90bef73ed73c32c1694f9a68af95e8bdfa8"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_nat_drvi.c": {
+      "git_blob": "53eaa4dd16a1164f70dd2af83633a9a82e29286f",
+      "sha256": "0bbbc277634009213e0258d1bcff469ca61a9d4126e32523eb2727b91f42990b"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_nat_map.cpp": {
+      "git_blob": "46778b24b570738d691da0a3ad74f4c91553ddc5",
+      "sha256": "0ca14930c3e2e36a452bc7a7de8b19dea3109f814d4b1f103cb8c532d060a3dc"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_nat_statemach.c": {
+      "git_blob": "2e77082536d7f9a0b01433dac7ea731ea86070fd",
+      "sha256": "aa64057233777e0807e79ad2536791b48e390f3c64f4a2ce22f71d0d278f3524"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_nat_utils.c": {
+      "git_blob": "a8fdff686106e1928ef5b7f1c3457aed64c469f6",
+      "sha256": "57054e57e41b20c6df5586eb20bfaeac1f1a19c0b1ed116afadf5d07fc42a350"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/src/ipa_table.c": {
+      "git_blob": "0d415b7d32e94554195100fc3c304df60a0ab4ef",
+      "sha256": "3d327d9a94939c732dcd59b1c67bd7bbd7f66515e9d16921d27fa71bb6feac35"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/Makefile.am": {
+      "git_blob": "cefa7edf53eb17aa43ea666e8dd270ee71b9e138",
+      "sha256": "1f97f3eae9647fd927ed939f3670b29513a1cfb17d6a2b931ab2cbcbc9190671"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/README.txt": {
+      "git_blob": "9a84b10095d10e7fa1034e52476fd492ef363f58",
+      "sha256": "e3f54a093b521e569a5d6d5952e036887bffacad0d9568fc97f2c9fd95004624"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test.h": {
+      "git_blob": "963433311e08c43f799a58906b32ffa4af3677cf",
+      "sha256": "f75f2951cbcc3fcdcf978226fb6d1a2e3f08a41e04d63d87a9ff34ec9a16f77a"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test000.c": {
+      "git_blob": "9444fae95cbd1086e68b5bd5d8122730a05840a9",
+      "sha256": "71308de355642c73b72619a559717b00c52bd00629d39d5cfb423b74d4fb9d0b"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test001.c": {
+      "git_blob": "24093d5378b2844c94695137785d3e47e7773f11",
+      "sha256": "e926b1599481ec744b16d3964be499c0163c79b0b3eae1cae9e1f6e374e35a9d"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test002.c": {
+      "git_blob": "788b12ca191cc42baaca50820c9ce570c4f0d256",
+      "sha256": "a3e5475f449f9f9b452a55b30a2b866bead922709835aba54b97536643817935"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test003.c": {
+      "git_blob": "8bc4ecb61b111bb1cb77b8abfb0b2f51bedc7865",
+      "sha256": "b88b7858eb255f593a443e152eb57579f0623803064f04c89de70e673fd2442f"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test004.c": {
+      "git_blob": "a9d84b63a65f7c9e09779cc9d4342fb4ae2aab3d",
+      "sha256": "abc1dbdd7c3bf3c584336c6b4e834c4a21c8a8f7edc41daf4a878cf354639d7d"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test005.c": {
+      "git_blob": "e2bb0f1d3d8cbb9c7b0fdcff144169714688c530",
+      "sha256": "97fa9d719b46f0e4ec601c8d17ba9c556244a015ee6b737bf43d05a95cc6bc9a"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test006.c": {
+      "git_blob": "7ce343c02e32d0e836a71393e56a49b98e19af83",
+      "sha256": "7e2b0c88a8c13baf31b4cb97f69328195d6cc7a51534ea960aaf026415f48340"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test007.c": {
+      "git_blob": "64069411dd59a9768295882c49c26963e9f5d58d",
+      "sha256": "4c12e85dc09edb6005d240b828347c8f979cfeb14986d29d528a8fac9724f601"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test008.c": {
+      "git_blob": "ba4f5c4726600625b49fb5e3242115a6cc40d572",
+      "sha256": "363f074f132911a0dd1946b6f9aa13313dd3a935c61a0492ed2cb92df4292d5f"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test009.c": {
+      "git_blob": "c73cf97d9e0ba6057a5f89f5671a660c2581308d",
+      "sha256": "8ee1067fa77221b36cf3230036fece3d0ceda48da78266c11e75b8303f976f57"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test010.c": {
+      "git_blob": "aa4c2b7023ebbb21512cd2f0d00cca54b70ac22a",
+      "sha256": "86b04b3543ab4de4d302a1346f6a7e6544f973aa2c0aa27dd80beba6fa7f4e2e"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test011.c": {
+      "git_blob": "ab018c796e10cc3be7f2c506122406ec9149337a",
+      "sha256": "fbdb73401a67f9627efee0ac99f8b540096ea9248d754ea4c27e5364a38a8e12"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test012.c": {
+      "git_blob": "7abe1c744215248f8c8d8978aa62cbfd8f728030",
+      "sha256": "5a8d6cc1bc38aeac3e3be79a6d2dc83f9fb39bf978455d7aa0c5ee907fe0fa69"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test013.c": {
+      "git_blob": "9d37abc32700db54204ad47e4c14ce98d97180f6",
+      "sha256": "e780441f4a0ba8519e0bf1df49b14a15becda59ba010e5a2acf4dac83d22032f"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test014.c": {
+      "git_blob": "12834ea57c6384070ffcff65a48a8148b8268971",
+      "sha256": "d32ff68a36aec26983496481f32b1d9b73fb795f9bf5a69251602d09b0fe663e"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test015.c": {
+      "git_blob": "0195535ae1fc9e6b1081b7295816c73082c35fbb",
+      "sha256": "c90304eb2a6a7a8273b922cef5344539dcb3a3ee9f6bc738a0f03925a2096523"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test016.c": {
+      "git_blob": "c5d60b028c02b3f3cb0a6c67fa654216207c0c88",
+      "sha256": "a1cf937979df1c295de38bd31669b73f7247c26e1ad928c2533bd13e21f72d9e"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test017.c": {
+      "git_blob": "a3ea014072b694152f918c98644a7796dc59acba",
+      "sha256": "3b790ef878ff8464bc116f71f136f977766fb0e926dfbc078ae31b42c2839939"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test018.c": {
+      "git_blob": "63cbfacddad7e434b663e5fa18abe6cc0487507a",
+      "sha256": "5ee1243af9b998af3bf65d120c1ca18062f8d00fa05cbbf3641015c5df08240f"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test019.c": {
+      "git_blob": "a6d700f946d4614721a0144de9c862feff790276",
+      "sha256": "8155f8c44d4ccc060bd5ade9823812d5da1fcb09832d2785e76fca51182d7351"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test020.c": {
+      "git_blob": "e9f89a8c9e7906164eaaee718b61e03740422f8a",
+      "sha256": "a7d12ef6837d4d1008fc3663226c65a11529b9fa5c21d8bb59244b2774237659"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test021.c": {
+      "git_blob": "abe712d26e60f258a1523d771e3bbf0fb6fabf3a",
+      "sha256": "7d8f0775986f0c17d1c62cfe777d298eadc82214d807981305dde111158b3db3"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test022.c": {
+      "git_blob": "fdf1efc6b3a559f54fc10f3404e136833856490c",
+      "sha256": "7d078e63a9e4fdfd8962d2a024d3c6579e7105ae61edc2c95e56afffea3ad631"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test023.c": {
+      "git_blob": "7a42247282240fa2510890ba8260701d9137be06",
+      "sha256": "aa0a0a719a375642b346b04e2f0d9c9777e56814ee497c043075ac37b09ac645"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test024.c": {
+      "git_blob": "aeb1af4e661126d8e4518683f2aa22cd84beeafa",
+      "sha256": "27683279ced087afa39afcafa4eaf9736c9d3f50b37717e37bf5a863ec4a2683"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test025.c": {
+      "git_blob": "71ddebe2a790cd5be9488b48f488679b7c51e426",
+      "sha256": "b016ea15eb90d6244e0c3778970c9e16166d4523fddf81856afdc1f5a9e7d4e1"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_test999.c": {
+      "git_blob": "ba213d8f3b5a0b1116ddc05fc0b765e76f23ad71",
+      "sha256": "fe28d66481d62b7d7b4e44acbb37671eca0d5ed8fa2abe71efabed654eb3706c"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_testMODEL.c": {
+      "git_blob": "218b1cf04d9b2cba6e3602bbaea4019cbf4903f5",
+      "sha256": "8045fb33fb203eba81dc77c931119a22dff36ac3bcf17df92638152664e24359"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/ipa_nat_testREG.c": {
+      "git_blob": "f42ce0c9bb175fa7b6e1798b9fb9f9ec48a371f6",
+      "sha256": "cc724b711d813cd2189cfe85bc1061c2319e3598210b829b0616f2f5690c7cc5"
+    },
+    "vendor/qcom/opensource/dataipa/ipanat/test/main.c": {
+      "git_blob": "340ee48506b90d8ffb14eed209564f8bbc08842a",
+      "sha256": "42aa9cbc1f145f7ec009e162feee989ee8a478ff13c21bb8d757abc67475a19c"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Android.bp": {
+      "git_blob": "d48c2032fe216b7710a83548c825fba07e1f199e",
+      "sha256": "8b6c8709b523f7ec8fd12468141e5498f17faf1baac2ebb8ee856d5dfca71f48"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Constants.h": {
+      "git_blob": "7e1ad6b3389e8e07115a4220935285282c08ce6e",
+      "sha256": "ed82dd70bf8012eff943965bf453e8223fe715a503243020ccccd2a3bbd74ee6"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/DataPathTestFixture.cpp": {
+      "git_blob": "e08ecc25627418a8c5a84283680f62101f9dbb8e",
+      "sha256": "82817eca80f217f759e11dcf8609755a772c559b48d8f5ef529a3f580a6d7e37"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/DataPathTestFixture.h": {
+      "git_blob": "e7995a0322bb7bbe5b6936c04c1649bc26198590",
+      "sha256": "3a690bc3b22e7ec5843563973eb3e292714afc5752d3d62468fc67b3d18d0a1f"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/DataPathTests.cpp": {
+      "git_blob": "8d3290c1a8ec6e755d473befb146565115c05035",
+      "sha256": "48af785bd776505172fb58b967ee637f0418df24266548b5eb719b482daea7d4"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/ExceptionTests.cpp": {
+      "git_blob": "5ae9290a7a2e23f00563c57dbc52187df380c320",
+      "sha256": "9d76ae6ce59b6726ec55e32a5ec80b4c1944a95a9c4cc0f74dade33b296c9ee0"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/ExceptionsTestFixture.cpp": {
+      "git_blob": "fae6c9b7bc731ed8c66e52a1b3176b89186efe8b",
+      "sha256": "9b8f864b760adfce3388ec444dc93fc44ea15cb5662e73169e677f44bfc15cf2"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/ExceptionsTestFixture.h": {
+      "git_blob": "4cb5161c01c958ca587aa08fe6506fe40c019614",
+      "sha256": "dc2b2297dd3561439c710999895c7cbf31101ea7e71d467e5eb7961fdcfea1b5"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/ExceptionsTests.cpp": {
+      "git_blob": "8e370eca4141dde731e9fa557d041583ce0264c6",
+      "sha256": "f8dfbcb75b93417c8b6d99cd6b91bcd30ef7f898e1fea8812dda93b8d3cc5aaf"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Feature.cpp": {
+      "git_blob": "e50f9c603f17173b88d6ae97e7e7681ae5e0e165",
+      "sha256": "7730e89a86f58a4498798d03f6d44ddc3efc9084a7f4f3ec88f1e60ce25fba63"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Feature.h": {
+      "git_blob": "f6bcad61a416538ed367dfba94430f6cffafbaca",
+      "sha256": "b46c06db88f90a0007b0411dc1c6360851f169a1a11b9257dfef46739aafe302"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Filtering.cpp": {
+      "git_blob": "bdf6a338e3caa89a757382f9e7f1b9a9d5c58cb1",
+      "sha256": "c793d41b9c469cd981c1397d16584afe6a40e573483f1dbf5711e4cc9f6531f9"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Filtering.h": {
+      "git_blob": "08e618684c902d5d7f841ee90de9278e84148220",
+      "sha256": "49c299873790e2f5a017ad9802afbd37e9c73c1638ed3a4f0b40b6e1057ed2df"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/FilteringEthernetBridgingTestFixture.cpp": {
+      "git_blob": "715b88aa8fca56258337b156012f7b23e1da0a78",
+      "sha256": "bea822e6a8d9a3683628b58f784447c9aa9613f190df89fcdbb43fa50f1eee36"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/FilteringEthernetBridgingTestFixture.h": {
+      "git_blob": "b7340e8abbd71b8f1214617f5ed6d46b3b4416ee",
+      "sha256": "f1cd29ac684c6b38476356dc0cbbf80e4bcc67794dd3a8ce389f608403a5bd56"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/FilteringEthernetBridgingTests.cpp": {
+      "git_blob": "9f01a946edeb407a30aa7588625160ef3a2a0cbd",
+      "sha256": "f81c3c99265825c78dbceca92b2daa7dd46d225111959fdde786c8baf0121532"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/FilteringTest.cpp": {
+      "git_blob": "3e794681c0d9c90f08a72a54e19c15433b6f2382",
+      "sha256": "c8f28bc87b3e69da443f427f26cafb079066b117b648a150c23dca3dd624a655"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderInsertion.cpp": {
+      "git_blob": "68e8434e2e222099ff2360fb6dfd5c366377c365",
+      "sha256": "0ab9228099dc0153d5f28a4e1e5bf76512def48704e84dcc841a5518598ab625"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderInsertion.h": {
+      "git_blob": "90789432d90d57c08608cf5c3a5b073d5b85abb5",
+      "sha256": "edfeb515f12ecbb003e56d6437451a5d890da391f374ed3ca019571b9e1a8869"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderInsertionTests.cpp": {
+      "git_blob": "35bb4f44586aa908f017d620fde8c1355beef71e",
+      "sha256": "8d5770b82eb7340b916d8bcfc5d89dae1530625e748a9fdd399f815add821a31"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderProcessingContextTestFixture.cpp": {
+      "git_blob": "08c3a6de6c975284a458fadcb1102f6926173883",
+      "sha256": "9869de918699a5877ccf4e997665a6cc0a0518cd6472101713b7a01319762510"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderProcessingContextTestFixture.h": {
+      "git_blob": "1667b8cd99a8cdcbbdfd3d849db2c9063c8d7455",
+      "sha256": "c1d57d184b5dfdcc8001f2759962624e4dcf1c373dc27acfea42a002d115ddd4"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderProcessingContextTests.cpp": {
+      "git_blob": "bfed1b99e5255704b1252a4ca0eb246898237f55",
+      "sha256": "72c89edf8abd4c9763f7b7832278117980453cd3f817fe7d483f864834020a90"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderRemovalTestFixture.cpp": {
+      "git_blob": "3067b95caf226ba04d038650f91313fdf105dcc4",
+      "sha256": "30d6eb53d8c5dc497739d9ea047dbae15dbd58b9ea3b5190b71d93548e7bd527"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderRemovalTestFixture.h": {
+      "git_blob": "38e6761b47e31b330277585d3b48d03eb8c0d21c",
+      "sha256": "d0cf49eaa48ea8838a51ff8a003910256e3572510e51b84bfa30b43dd33a4020"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderRemovalTests.cpp": {
+      "git_blob": "a45e503adda426f1b8f96b2647eb02f1fa7638e5",
+      "sha256": "0bafdf33e4875a8d594972b1bade9a5fe2e37cff2603c16e3f3b93b23bd84e1f"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/HeaderRemovalTests.h": {
+      "git_blob": "8bc6967ef1cf1013d4ac5cbdb5bf22747c5583d2",
+      "sha256": "57d944512639aeda1d23546e1c15406586bc633e8bf06784ba4857a0c0b56af0"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPAFilteringTable.cpp": {
+      "git_blob": "cb0896aa5c8329bda563bb9744fab9924a532692",
+      "sha256": "0d48f2c6763849436a5fc879e06dd81d8d62e209dfccb7cacd65895edbb0219e"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPAFilteringTable.h": {
+      "git_blob": "05ce129023afdff0a7137e4a5587564f31a51753",
+      "sha256": "b7fed5d4d9833ced9947ad26b2d85b64781d69d6de51d4aa047a9d84e2a910b4"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPAInterruptsTestFixture.cpp": {
+      "git_blob": "c7b1815ec5961ea791274394af4659f346c0e9b6",
+      "sha256": "06c5a7aff6d7f259d9103311ff796d7b07f937a7730a9febfadd72c625cdc373"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPAInterruptsTestFixture.h": {
+      "git_blob": "d2b3dd0ede26fa88773c471917ed12dc0e9f70e3",
+      "sha256": "4b2ece6eb33a5ecb393711f4ea6ccad9949937fe556cf851a31363d36ffd5516"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPAInterruptsTests.cpp": {
+      "git_blob": "196ca686534afda889db074fe84f490dc28e2da0",
+      "sha256": "0bd55f387ccbe1a317efda505eaa514a8a9faad200cf2dc5b6ac6f6eb3fde662"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPv4Packet.cpp": {
+      "git_blob": "62aa2082f8c1c6776a02c459075d9a88f895a4b5",
+      "sha256": "d7bd226deb0e2f2092b007d53c7f73bf5e3613bb6429c05570a7e993ebb25b1b"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPv4Packet.h": {
+      "git_blob": "07ae9544019ebc28ec2edf0fb9420110f1a88d6d",
+      "sha256": "3a84674a404e003a79cc070c8ae7e9924e3ab6c446e7eee452b9127db2ede8b7"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/IPv6CTTest.cpp": {
+      "git_blob": "e1bbfdf20266eb27b53fc6c0fdb84e011795559c",
+      "sha256": "3cce0acae9f6415310c149eb22d4e1431e450d70d27c66e5a52c902dc4bdddaf"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/InterfaceAbstraction.cpp": {
+      "git_blob": "a5ec73891021c3a0102de758c92fd535f7cc2928",
+      "sha256": "aa14e281e489081f788c34a743daa009837274d4ca95bcc4cf15ed1844ca8d89"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/InterfaceAbstraction.h": {
+      "git_blob": "6a110e5e3d40e5d8b1298b2de282b4605c3db287",
+      "sha256": "b79f259f043be0461a08b5c39bb49ce88c348f90e655d5c6862491a3e4386c63"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Logger.cpp": {
+      "git_blob": "5b226c51d0b10f16df434f04a1db9cfc4dea297c",
+      "sha256": "187c5d4960aa16960577f92da3536bacd31ca7f0e289e9763a2315b9edd134bd"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Logger.h": {
+      "git_blob": "9e991f50e2eb7603acb0392ed0758b65d77c7a89",
+      "sha256": "56b49998e15302f1693cc0efaf6321153ed432bc3da6dc7038a8250a5d613e5a"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/MBIMAggregationTestFixtureConf11.cpp": {
+      "git_blob": "7462d9bf91ac097978b7dc02a5454556f73e7030",
+      "sha256": "cd862a5f30763c6be1bf892768935eee46a59c7a6b846dc23c49953d1443f3f3"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/MBIMAggregationTestFixtureConf11.h": {
+      "git_blob": "f1c90731fe48c9b5008d868a548922bcc853f06c",
+      "sha256": "c638a3f4659cfbbae4143ebbb48ef5484ca2f38a9ec0a0659dcb0065cc81d7d9"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/MBIMAggregationTests.cpp": {
+      "git_blob": "bd21434e0b7a5fefdcc302fdd1160078a03f9223",
+      "sha256": "df706a25b444a855a5c32d5f72f0ff00432789ef6dbc7dd028e21da5cf73e872"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Makefile.am": {
+      "git_blob": "4903729e449bbd52a5b9a18c4af193d861e7c527",
+      "sha256": "8f7ea9d3cf873921ece4b15e666cb5598243af78e94e2ec3f7ad0cfee7076ea0"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/NOTICE": {
+      "git_blob": "6b493a6ba78c14e2c1ef33bbe9b02cb0ac08577a",
+      "sha256": "105c0ce8f0bd6d64dc76e09be005ce558bf488f166dbeaef64c167ff9b64e740"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/NatTest.cpp": {
+      "git_blob": "b863dcadaac40f8bda27e4620c56e65d91dec0ad",
+      "sha256": "c8fff785d428a4026fd145a736df415f026cff13fea45bef0f516712c351a317"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Pipe.cpp": {
+      "git_blob": "84697e72850c1b6e470ab65a514a15d376e04267",
+      "sha256": "404449f0425551f741cf7d5bfecbce51712d20a72a8ce0331066c5e52da36718"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/Pipe.h": {
+      "git_blob": "e6172bc35f84133b1c568d4108d4991cc189696b",
+      "sha256": "1b4b3b5b81854cf9dc79628d01f4a812661c958374781680c2950155ac2a5de1"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/PipeTestFixture.cpp": {
+      "git_blob": "3c483d285380733da9c32ea83cf67185615a4a1a",
+      "sha256": "c66f84599a18b4f916d279999b8d675770e785bd5d21133e9be7da74cf4f5db5"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/PipeTestFixture.h": {
+      "git_blob": "4544607af168fcfcd8fd6d1c04514ffa33c89461",
+      "sha256": "2875b483ac63986496c2b0c8578286583b0a2b7340dde5c592fa72ffde57d0ca"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/PipeTests.cpp": {
+      "git_blob": "737410e0f8fdf4153ec655f09088e71714c5737f",
+      "sha256": "5452155e928c48f404034cb88e12c73ef87c37f01bd654e3fbcdf04361d3a9ee"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/README.txt": {
+      "git_blob": "db60972f224b9a2c1cac570d8b0732b033c7b8b9",
+      "sha256": "eee750e09dedb35afe97a24f61b02b6ab9c5588d44a41496f46c6a39149edc32"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RNDISAggregationTestFixture.cpp": {
+      "git_blob": "803ec2b14c53f838aa2c1cc24ea54b40729a269a",
+      "sha256": "bf97dd41447e53d983cdb77193572aca6c40c9aa7d6300383e17ccc94b5e5ea9"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RNDISAggregationTestFixture.h": {
+      "git_blob": "a5e012f121d0df77a7838df2e699904b4bc9fd44",
+      "sha256": "6dbd4dee01f76f0a529c4b1738b77679b897e0891aee38a279aba8e428143355"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RNDISAggregationTests.cpp": {
+      "git_blob": "7664a8df8349eeb5e74f92f6b4d03697a430bd54",
+      "sha256": "5500e7d60ffc822e332d7f38d1a5c4da27504fce7b5456fcfc6632a07cbcb367"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RoutingDriverWrapper.cpp": {
+      "git_blob": "30fcdf25d867b7f7aea53ade71962ec1dbfd9a70",
+      "sha256": "61900b64ee5f03403ad10d3810e53a525d4a03e3149d0ed134ec2b1bb7abca44"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RoutingDriverWrapper.h": {
+      "git_blob": "4c1e2169ddfd89e887c8e6523016f936a517d792",
+      "sha256": "5e444c178ee59a25b98d98315a54b435e4cf59f4714dd2cf3f6e9e87b29fd877"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/RoutingTests.cpp": {
+      "git_blob": "2ca36c168de12e8ec8b3d046c0465994e10ddbd7",
+      "sha256": "560a367f82e0d5893035bb58a7fd939094112878aeb18386f532c5c9d5994dc9"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TLPAggregationTestFixture.cpp": {
+      "git_blob": "b3b94634ad89d4a0d46a5dbaf8f75d0e4cf2c56b",
+      "sha256": "c1c17bd94becb91dea010314dbb4b045f0cb724c290df7b7d3f4869202692ddc"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TLPAggregationTestFixture.h": {
+      "git_blob": "7e88e7e7404e761b249271982e26d60b8ad379a7",
+      "sha256": "e514b8d5d79b1217055e44c219d936dceabfdf252233f932b71a3efcb08d6473"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TLPAggregationTests.cpp": {
+      "git_blob": "c9bb2a563799e8b6f2eca1f067a0dc9a754d1197",
+      "sha256": "2164d0b460c713e75d03a768fab82cf3442f78dd419820dc731cc0ada958719d"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestBase.cpp": {
+      "git_blob": "f7886ee1eca4d642684bc5f29902c9c199d0dbc5",
+      "sha256": "875eb44db62804bdf2e52b3d20c23a8e3133bfb53ab15d393d7d4c8c54b5f22f"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestBase.h": {
+      "git_blob": "47d0347d0dedbdb2682513ae2eccdc23af72dc2b",
+      "sha256": "f824ac442a423ca1c4022f5242468a8a2727bf8ee79ca1bb49e426d035a7d853"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestManager.cpp": {
+      "git_blob": "268f7391e86196b975c6ea767812bb138c0b7cd8",
+      "sha256": "93d280f34107c77eb529cc92156c6a64c5d2de5843de27429f0ac8df2b1d35f2"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestManager.h": {
+      "git_blob": "c106ad3ebb323f5243257c61d101fc8cfde1a0a6",
+      "sha256": "563c8166922ccf7dcffbde42edfc11e93a7f0c54b168ff7a83e4c8c299e3bc90"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestsUtils.cpp": {
+      "git_blob": "52390a326958d0cb1a2ecfb593802a6496a4f265",
+      "sha256": "8e8fddb5ec265cf7a2173143d64219fe01788f0133c9c34d8b21adab75c7a52e"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/TestsUtils.h": {
+      "git_blob": "268ae8ffd73b61a248a7853b2f8a1c83572fc0b0",
+      "sha256": "124823dc764f470388d3103cbca1d4f07e2661de1f9dece49dd487388c99a2b1"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/UlsoTest.cpp": {
+      "git_blob": "c71756227e69e8906e97cfcae47eb7c378d9cdd2",
+      "sha256": "ba7112ccf17a8889c9b790f0b7c88b758e8de1bc46865f449bb96471fae4d14d"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/UlsoTestFixture.h": {
+      "git_blob": "e2d5aecb375031af9506e778ee55c104060139c1",
+      "sha256": "ced1315a72b2a335cb0d331b141c6bfd4af5947bf4efc4f418d6fdb11a4d38c4"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/autogen.sh": {
+      "git_blob": "53263574ae952687f370e9060e17f3fa9d512102",
+      "sha256": "9d01992e9e1a6344c0e131fd108e647c811c7ff641318d74f6c3c8af4059b1e0"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/build_kernel_tests.py": {
+      "git_blob": "f3014744dc10fe35508a364211b9228192e9a396",
+      "sha256": "c5978ae0d03c5ac6c3c7ecd1632c66dc9834785f8bc68efe013f01ebd9c8d5c7"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/configure.ac": {
+      "git_blob": "97569885bb4c17c7d91ca1f33b908147fdf9f1c9",
+      "sha256": "80882ab2a44570e20f22b7d7e79fcf4350825fd66876a9e23a05882e59195754"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/create_symlinks.sh": {
+      "git_blob": "efe3772708c13381f48f7607069ba576390b81d5",
+      "sha256": "9c54bf6f23298ffa3d5e3b2eb879ecab1d414ce0056642854de7d496db5cdf0b"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/hton.h": {
+      "git_blob": "7da15ee282a79b100e6e48f98ac0ef0f9016a2b8",
+      "sha256": "b6d4972bcb83bef246cd6835b40ebf68d4822cc003085f14052c3532acf5c4de"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/main.cpp": {
+      "git_blob": "6c50ba15b081ced9010f5f91b76747f819db3eef",
+      "sha256": "da3ecc73ae544061ea59472faffba2cc70912699c4aac120bd41218b14ad1ffb"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/CMakeLists.txt": {
+      "git_blob": "599678a7c12e3a312f5d3753f7f4038beb03bfa9",
+      "sha256": "69586e8d974a0521caa8b955b541613136ebee73f69d37304c23f044de973a4a"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/Ethernet2Header.h": {
+      "git_blob": "744e76cf844e98e64517607a2931c48f48c0cf82",
+      "sha256": "b6f566b61e2b43b8d738ae57413219b0842ef29f8c702af2304ebf8be951ed81"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/Header.h": {
+      "git_blob": "040f243c2005fda628b458a9237b72fecdf183a9",
+      "sha256": "5f8a29feea1481c764164785d069bbc11a7ececf56c66f83ec7483b191a12c78"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/IPv4Header.h": {
+      "git_blob": "eb0354cd4491603098269257ea728d05d91dda6b",
+      "sha256": "c29428c34de996f472e8e75231c7ef2b64bd01eb1c72edc4fc9917961fc3b1bd"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/IPv6Header.h": {
+      "git_blob": "2c409eca1490b1e00f999fa6c37c1889c4b2d02a",
+      "sha256": "97f222513c1661cfcb55238a3b3a44cc355b375f01cc4d818a787e7833f71f29"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/InternetHeader.h": {
+      "git_blob": "ca2643ec28336ec76464f1a0f39714d5f4db7b7e",
+      "sha256": "99f5b2d2231ee3be525d4febcdfdf6fe0dd0a564b6f6596f83295d504d1b2d34"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/QmapHeader.h": {
+      "git_blob": "664801ef1c2c2dfff352fe3cf8ff06f0a9ec222e",
+      "sha256": "4beb8ef99ff9fc93525b65b0e3bba4da521cbf45eb9fe1fb6c68a5115a0c422a"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/TcpHeader.h": {
+      "git_blob": "2bc4efe5776f706dc385af764424a348f28d23f1",
+      "sha256": "02c751813633cd44de71d7c43d1fb6572e26cd35030f9a451e3c78182d564340"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/TransportHeader.h": {
+      "git_blob": "4577c4d6fe19d85b940af20229460dc661c368a8",
+      "sha256": "454e7d35bf4ae664e9af02aa50b70b15eb75598b25770b192c836e18ce85d2be"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/UdpHeader.h": {
+      "git_blob": "731a5db4b9adb3d208672105faafc4210f1f26e2",
+      "sha256": "faca4cd29c8a7eefe82c1ee1512e133dcc09e441b8d06bfc791e09881499a5b6"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/UlsoPacket.h": {
+      "git_blob": "8d1498dfd2cf5b1abe6a7ca673b27c083f8abccf",
+      "sha256": "56ba6d19ec0ce5487a32574dd1448e45dd7f50e78d2f14c2bcaf0054f2e4c876"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/bits_utils.h": {
+      "git_blob": "4611cb560ffeec34738d157e52cd262efccfe616",
+      "sha256": "0d1b900ec0a5d116df8844de2a4bbbf7943cd608b1157a8ea5b36b4e48008623"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/main.cpp": {
+      "git_blob": "5d341aa8b59e1aa281b8d6d53d9d7e42142faad9",
+      "sha256": "5f3755a70be968667addad87ae4dce895b3a0f1f642107cffd184fa14dea8aed"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/network_traffic/packets.h": {
+      "git_blob": "e8900f34a68e1a7c625be0df22f85ad76a82a373",
+      "sha256": "5f29399835d6fab7d091b061e73f5e7dd7c7fb8488c74a2eaaed10f0cd23d8d6"
+    },
+    "vendor/qcom/opensource/dataipa/kernel-tests/run.sh": {
+      "git_blob": "36250e74e8775f69dc7a3bd2bbffc0635f928089",
+      "sha256": "34548adf41c75bd7f5f36d393a9f4ebe01e8b765862527b2eadba3a00980289c"
+    },
+    "vendor/qcom/opensource/dataipa/target_variants.bzl": {
+      "git_blob": "269eb4853033266728e117af62ba96e6b50ba382",
+      "sha256": "47ed4d33cca548e3ad1810fa5f76a996c16fde16d395458a87acdd833309d64a"
+    }
+  },
+  "repository": "https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm8850",
+  "revision": "c36883418ca9ecd2c1e6e4a917ee319e3adaa6be"
+}

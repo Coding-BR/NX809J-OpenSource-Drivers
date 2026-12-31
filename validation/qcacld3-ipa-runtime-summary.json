@@ -1,0 +1,134 @@
+{
+  "candidate_sha256": "25dfd3f92bf414e501df08d9e92c93eb86212c8807fce53b09c322a2d9f92e89",
+  "direct": {
+    "candidate_coverage": {
+      "function_relocation_entries": 130484,
+      "unresolved_targets": 210
+    },
+    "differing_or_unresolved_names": 53,
+    "matching_function_names": 1812,
+    "scope": "Function and selected table bytes with supported relocation-owned fields zeroed, plus direct ELF relocation tuples by section, target name and offset or literal. Unknown relocation kinds and unresolved targets prevent a match. Anonymous section offsets can cause false mismatches. No transitive data, runtime or firmware equivalence.",
+    "stock_coverage": {
+      "function_relocation_entries": 130484,
+      "unresolved_targets": 210
+    }
+  },
+  "limitations": "Anonymous offsets and section ordering can cause differences. The data object comparison requires a symbol map and was not enabled. This does not establish transitive data or hardware equivalence.",
+  "runtime": {
+    "allocation_tag_line_differences": 0,
+    "allocation_tags_match": true,
+    "content_sections": {
+      ".altinstructions": false,
+      ".bss": false,
+      ".codetag.alloc_tags": false,
+      ".data": false,
+      ".data..percpu": true,
+      ".exit.data": true,
+      ".exit.text": true,
+      ".gnu.linkonce.this_module": true,
+      ".init.data": true,
+      ".init.eh_frame": false,
+      ".init.text": true,
+      ".rodata": false,
+      ".rodata.str1.1": false,
+      ".text": false,
+      "__jump_table": true
+    },
+    "named_bss": {
+      "match": false,
+      "reason": "Overlapping, duplicate or invalid .bss object"
+    },
+    "named_rodata": {
+      "match": false,
+      "reason": "Overlapping, duplicate or invalid .rodata object"
+    },
+    "object_normalized_match": false,
+    "sections": {
+      ".rela.altinstructions": {
+        "candidate_count": 392,
+        "candidate_only": 268,
+        "match": false,
+        "stock_count": 392,
+        "stock_only": 268
+      },
+      ".rela.codetag.alloc_tags": {
+        "candidate_count": 1132,
+        "candidate_only": 1,
+        "match": false,
+        "stock_count": 1132,
+        "stock_only": 1
+      },
+      ".rela.data": {
+        "candidate_count": 1894,
+        "candidate_only": 1,
+        "match": false,
+        "stock_count": 1894,
+        "stock_only": 1
+      },
+      ".rela.exit.data": {
+        "candidate_count": 1,
+        "candidate_only": 0,
+        "match": true,
+        "stock_count": 1,
+        "stock_only": 0
+      },
+      ".rela.exit.text": {
+        "candidate_count": 14,
+        "candidate_only": 0,
+        "match": true,
+        "stock_count": 14,
+        "stock_only": 0
+      },
+      ".rela.gnu.linkonce.this_module": {
+        "candidate_count": 2,
+        "candidate_only": 0,
+        "match": true,
+        "stock_count": 2,
+        "stock_only": 0
+      },
+      ".rela.init.data": {
+        "candidate_count": 1,
+        "candidate_only": 0,
+        "match": true,
+        "stock_count": 1,
+        "stock_only": 0
+      },
+      ".rela.init.eh_frame": {
+        "candidate_count": 1885,
+        "candidate_only": 1885,
+        "match": false,
+        "stock_count": 1885,
+        "stock_only": 1885
+      },
+      ".rela.init.text": {
+        "candidate_count": 20,
+        "candidate_only": 0,
+        "match": true,
+        "stock_count": 20,
+        "stock_only": 0
+      },
+      ".rela.rodata": {
+        "candidate_count": 3361,
+        "candidate_only": 112,
+        "match": false,
+        "stock_count": 3361,
+        "stock_only": 112
+      },
+      ".rela.text": {
+        "candidate_count": 130450,
+        "candidate_only": 198,
+        "match": false,
+        "stock_count": 130450,
+        "stock_only": 198
+      },
+      ".rela__jump_table": {
+        "candidate_count": 933,
+        "candidate_only": 660,
+        "match": false,
+        "stock_count": 933,
+        "stock_only": 660
+      }
+    }
+  },
+  "stock_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5"
+}

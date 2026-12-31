@@ -38,11 +38,30 @@ for n in qcom_iommu_util qcom_va_minidump cnss_nl; do
     d="$EXTRA_PROVIDER_BUILDS/$n"
     providers+=(--verified-provider "$n=$d/module/$n.ko=$d/report.json")
 done
+ipa=()
+if [[ -n "${IPA_BUILD:-}" ]]; then
+    ipa_build=$(realpath "$IPA_BUILD")
+    ipa+=(--ipa-object-root "$ipa_build/source/drivers/platform/msm/ipa"
+          --ipa-source-root "$ipa_build/source"
+          --ipa-manifest "$root/references/oneplus-sm8850-dataipa-c368/manifest.json"
+          --ipa-audit "$ipa_build/audit.json")
+fi
+if [[ -n "${IPA_FULL_BUILD:-}" ]]; then
+    [[ -n "${IPA_BUILD:-}" ]] || { echo "IPA_BUILD required" >&2; exit 1; }
+    ipa_full=$(realpath "$IPA_FULL_BUILD")
+    ipa+=(--ipa-full-ko "$ipa_full/source/drivers/platform/msm/ipa/ipam.ko"
+          --ipa-full-source "$ipa_full/source" --ipa-full-audit "$ipa_full/audit.json")
+fi
+last=()
+if [[ -n "${LAST_PROVIDER_BUILD:-}" ]]; then
+    last_build=$(realpath "$LAST_PROVIDER_BUILD")
+    last+=(--last-build "$last_build" --last-audit "$last_build/audit.json")
+fi
 "$TEST_PYTHON" "$root/tools/prepare_qcacld3_source_link.py" --stock-dir "$STOCK_DIR" \
   --cnss2 "$CNSS2_KO" --cnss2-summary "$CNSS2_SUMMARY" --kernel-source "$KERNEL_SOURCE" \
   --kernel-out "$out/kernel-out" --kernel-manifest "$manifest" --cfg80211 "$CFG80211_KO" \
   --cfg80211-audit "$out/cfg80211-audit.json" --output "$out/providers.symvers" \
-  --report "$out/providers.json" "${providers[@]}"
+  --report "$out/providers.json" "${providers[@]}" "${ipa[@]}" "${last[@]}"
 export NX_QCACLD_CHANNEL_WIDTH_LIMIT=1 NX_QCACLD_CONFIG132=1 NX_QCACLD_CONFIG_ENUM132=1
 export NX_QCACLD_STOCK_DEFAULTS=1 NX_QCACLD_MICODE_DP_LAYOUT=1 NX_QCACLD_PREALLOC_RETRY=1
 export NX_QCACLD_LAPB_GUARD=1 NX_QCACLD_COUNTRY_OPM=1 NX_QCACLD_EHT_SECURITY_ZTE=1

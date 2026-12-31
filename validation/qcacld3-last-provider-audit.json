@@ -1,0 +1,59 @@
+{
+  "full_module_built": false,
+  "hardware_tested": false,
+  "providers": {
+    "rproc_qcom_common": {
+      "object": "rproc/qcom_common.o",
+      "object_sha256": "a19c220bcd5a142870c0a7148c00cbfa46560e73cefb846d5a6c3775411a298b",
+      "stock_sha256": "81284f669a26acc0ea1c9e931a5f6761760bf70e11774b21f00e6bc90a139686"
+    },
+    "sched-walt": {
+      "object": "walt-source/kernel/sched/walt/walt.o",
+      "object_sha256": "116f34d0314fa4226330d2a7be90e4599f22c19c18fb7bcbe83daa630b3a1e2e",
+      "stock_sha256": "3303f532b1635e3997406699f65abd4e69e51e0865e1b0884995c0596d4ee81d"
+    }
+  },
+  "qca_sha256": "e3c69b594beddb512a73f3e79df21f3f59a8b4037ebab7af013f9b5923c207c2",
+  "state": "offline_partial_object_audit",
+  "symbols": {
+    "qcom_register_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "owner": "rproc_qcom_common",
+      "raw_match": true,
+      "reference_counts": [
+        2,
+        2
+      ]
+    },
+    "qcom_unregister_ssr_notifier": {
+      "crc": "0x52d99790",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "owner": "rproc_qcom_common",
+      "raw_match": true,
+      "reference_counts": [
+        1,
+        1
+      ]
+    },
+    "walt_get_cpus_taken": {
+      "crc": "0xfd7e2bae",
+      "direct_references_match": true,
+      "kcfi_match": true,
+      "kind": "EXPORT_SYMBOL_GPL",
+      "namespace": "",
+      "owner": "sched-walt",
+      "raw_match": true,
+      "reference_counts": [
+        2,
+        2
+      ]
+    }
+  }
+}

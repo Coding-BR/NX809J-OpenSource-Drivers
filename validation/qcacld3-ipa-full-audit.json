@@ -1,0 +1,246 @@
+{
+  "candidate_sha256": "25dfd3f92bf414e501df08d9e92c93eb86212c8807fce53b09c322a2d9f92e89",
+  "diagnostic_stock_import_crcs": true,
+  "functions": {
+    "candidate_only": [],
+    "candidate_unique": 1865,
+    "raw_differences": [],
+    "raw_matches": 1865,
+    "shared": 1865,
+    "stock_only": [],
+    "stock_unique": 1865
+  },
+  "hardware_tested": false,
+  "installed": false,
+  "kcfi": {
+    "matches": 1569,
+    "shared": 1569
+  },
+  "local_modem_references": {
+    "ipa3_wwan_cleanup": {
+      "literal": "mpss",
+      "matching_relocations": 6
+    },
+    "ipa3_wwan_init": {
+      "literal": "mpss",
+      "matching_relocations": 2
+    }
+  },
+  "metadata": {
+    "depends": {
+      "candidate": "qcom_ipc_logging,gsim,qcom-scm,qcom_va_minidump,qcom_iommu_util,smem,mdt_loader,rmnet_mem,qcom_ramdump,rproc_qcom_common,qmi_helpers,usb_f_gsi",
+      "match": true,
+      "order_match": false,
+      "stock": "qcom_ipc_logging,gsim,qcom-scm,qcom_va_minidump,qcom_iommu_util,smem,mdt_loader,qcom_ramdump,rmnet_mem,qmi_helpers,rproc_qcom_common,usb_f_gsi"
+    },
+    "license": {
+      "candidate": "GPL v2\nGPL v2\nGPL v2\nGPL v2\nGPL v2\nGPL v2",
+      "match": true,
+      "order_match": true,
+      "stock": "GPL v2\nGPL v2\nGPL v2\nGPL v2\nGPL v2\nGPL v2"
+    },
+    "vermagic": {
+      "candidate": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64",
+      "match": true,
+      "order_match": true,
+      "stock": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+    }
+  },
+  "scope_sha256": "2588a93c49e7451a717e187b811226bd6a4e79c71f8b0e82ca65eb01ea23339e",
+  "scoped_symbols": {
+    "ipa_free_skb": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_get_lan_rx_napi": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_get_smmu_params": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_get_wdi_stats": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_is_ready": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_register_ipa_ready_cb": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_send_msg": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_setup_sys_pipe": {
+      "direct_match": false,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": {
+        "aligned_in_function": true,
+        "bytes": 468,
+        "entries": 117,
+        "references_match": true,
+        "sha256": "e27e79d79c20b4fb16b416b0598aabbedcc149d7fa0ba24f6dabf20ac62c2edb"
+      }
+    },
+    "ipa_wdi_cleanup_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_conn_pipes_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_create_smmu_mapping_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_dereg_intf_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_disable_pipes_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_disconn_pipes_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_enable_pipes_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_get_capabilities": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_get_outstanding_buffers": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_init_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_disable_clk_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_enable_clk_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_notify_ctrl_flt_rem_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_notify_flt_rlsd_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_notify_flt_rsvd_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_register_flt_cb_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_opt_dpath_register_flt_cb_per_inst_v2": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_reg_intf_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_release_smmu_mapping_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    },
+    "ipa_wdi_set_perf_profile_per_inst": {
+      "direct_match": true,
+      "kcfi_match": true,
+      "raw_match": true,
+      "table_proof": null
+    }
+  },
+  "state": "offline_full_ipa_diagnostic",
+  "stock_sha256": "503e31e9e6061043aea8d85dbceb280af959b697fcb34f7b563c98bd4a5283f5",
+  "versions": {
+    "--show-exports": {
+      "candidate": 293,
+      "candidate_only": [],
+      "differences": [],
+      "matching": 293,
+      "stock": 293,
+      "stock_only": []
+    },
+    "--show-modversions": {
+      "candidate": 382,
+      "candidate_only": [],
+      "differences": [],
+      "matching": 382,
+      "stock": 382,
+      "stock_only": []
+    }
+  }
+}
