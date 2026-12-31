@@ -287,8 +287,10 @@ class Module:
                           0 if null_index else MEM + 0x2000)
         return ret & 0xffffffff, bytes(self.uc.mem_read(MEM + 0x2000, 4))
 
-    def save_case(self, cells, null=False):
+    def save_case(self, cells, null=False, saved=b"1234abcdefgh"):
         self.reset()
+        assert len(saved) == 12
+        self.put(self.symbols["saved_nvmem_buf"], saved)
         for i, cell in enumerate(cells):
             self.put(MEM + 0x3000 + 0x80 + 8 * i, struct.pack("<Q", cell))
         self.invoke("save_panic_buf_data_to_nvmem", 0 if null else MEM + 0x3000)

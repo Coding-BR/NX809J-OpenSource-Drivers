@@ -40,3 +40,15 @@ The [ARM64 audit](../validation/zte-reboot-ext-format-grammar.json) compared 41,
   --stock "$STOCK_DIR/zte_reboot_ext.ko" \
   --candidate /path/zte-reboot-q6-review/module/zte_reboot_ext.ko
 ~~~
+
+## Limites de ponteiros NVMEM / NVMEM pointer boundaries
+
+A [comparação adicional](../validation/zte-reboot-ext-nvmem-boundaries.json) passou em 4.096 combinações de ponteiros, incluindo os limites de `IS_ERR`, e 512 casos com bytes e ponteiros variados. Escritas e mensagens foram simuladas. A normalização de destinos de desvios diretos identifica 9 de 14 funções coincidentes, incluindo `zte_reboot_ext_panic`. Oito coincidem em bytes brutos. As outras cinco ainda exigem análise e a candidata evita desregistrar um kretprobe que falhou ao registrar. Isso não comprova equivalência do módulo completo.
+
+The additional comparison passed 4,096 pointer combinations, including `IS_ERR` boundaries, and 512 cases with varied bytes and pointers. Writes and logs were simulated. Direct branch target normalization matches 9 of 14 functions, including `zte_reboot_ext_panic`. Eight match in raw bytes. Five still need review, and the candidate avoids unregistering a failed kretprobe. Whole-module equivalence remains unproven.
+
+~~~sh
+"$TEST_PYTHON" tools/audit_zte_reboot_nvmem_boundaries.py \
+  --stock "$STOCK_DIR/zte_reboot_ext.ko" \
+  --candidate /path/zte-reboot-q6-review/module/zte_reboot_ext.ko
+~~~
