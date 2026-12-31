@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**SMCInvoke · imagens atualizadas / refreshed images.** [Ensaio preparado sobre a base SPS](smcinvoke-device-preflight.md). A sondagem somente de leitura confirmou o módulo original e a identidade da base. Os hashes locais, a assinatura AVB e a preservação dos demais arquivos foram conferidos. Sem gravação. Recuperação no TWRP e autorização específica pendentes. / Read-only baseline and local image checks passed. No writes. TWRP recovery check and specific authorization remain pending.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita bruta tipada, com 13.824 casos ARM64 simulados aprovados. Duas compilações coincidiram. Restam 452 diagnósticos em 72 arquivos. Sem instalação. / Typed raw writes passed 13,824 simulated ARM64 cases. Two builds matched. 452 diagnostics remain in 72 files. No installation.
 
 **31/12/2026 ·** [SPS](sps-drv-device-preflight.md). Boot, identidade e vínculo com qce50_dlkm confirmados após ensaio autorizado. Quatro casos AES passaram em /dev/qce. DMA por operação e retomada seguem sem comprovação. / Authorized trial passed boot, identity, consumer binding and four AES cases. Per-operation DMA and resume remain unverified.

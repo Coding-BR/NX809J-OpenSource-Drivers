@@ -41,18 +41,28 @@ def main():
     parser.add_argument("--certificate", type=Path,
                         default=ROOT / "certificates/coding-br-smcinvoke-trial.pem")
     parser.add_argument("--baseline-record", type=Path,
-                        help="Verified device result for the currently installed SLIMbus pair")
+                        help="Verified device result for the currently installed pair")
     parser.add_argument("--pcluster-size", type=int, choices=(8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576), default=262144)
     args = parser.parse_args()
     record = json.loads(args.candidate_record.read_text())
     if not args.baseline_record:
-        raise SystemExit("Verified SLIMbus device baseline required")
+        raise SystemExit("Verified device baseline required")
     live = json.loads(args.baseline_record.read_text())
-    if live.get("status") != "PASS_BOOT_IDENTITY_AND_REGISTRATION" or live["values"].get("slot") != "_a":
+    if live.get("status") == "PASS_BOOT_IDENTITY_AND_REGISTRATION":
+        values = live["values"]
+        if values.get("slot") != "_a" or values.get("boot") != "1":
+            raise SystemExit("Verified slot A device baseline required")
+        baseline = {"vendor_dlkm.img": values["vendor"], "vbmeta.img": values["vbmeta"]}
+        baseline_modules = {"slim-qcom-ngd-ctrl.ko": values["module"]}
+    elif live.get("status") == "PASS_IDENTITY_AND_REGISTRATION":
+        values = live["properties"]
+        if values.get("slot") != "_a" or values.get("boot") != "1" or not all(live["checks"].values()):
+            raise SystemExit("Verified slot A device baseline required")
+        baseline = {"vendor_dlkm.img": live["hashes"]["vendor_dlkm_a"],
+                    "vbmeta.img": live["hashes"]["vbmeta_a"]}
+        baseline_modules = {"sps_drv.ko": live["hashes"]["module"]}
+    else:
         raise SystemExit("Verified slot A device baseline required")
-    baseline = {"vendor_dlkm.img": live["values"]["vendor"],
-                "vbmeta.img": live["values"]["vbmeta"]}
-    baseline_modules = {"slim-qcom-ngd-ctrl.ko": live["values"]["module"]}
     expected_module = record["stock_sha256"]
     if args.expected_vendor_sha256 != baseline["vendor_dlkm.img"] or \
        args.expected_vbmeta_sha256 != baseline["vbmeta.img"]:

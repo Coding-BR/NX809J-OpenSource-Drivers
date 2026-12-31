@@ -29,8 +29,15 @@ def main():
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
     baseline = json.loads(a.baseline_record.read_text())
-    assert baseline["status"] == "PASS_BOOT_IDENTITY_AND_REGISTRATION"
-    expected = baseline["values"]
+    if baseline["status"] == "PASS_BOOT_IDENTITY_AND_REGISTRATION":
+        expected = baseline["values"]
+    elif baseline["status"] == "PASS_IDENTITY_AND_REGISTRATION":
+        assert all(baseline["checks"].values())
+        expected = dict(baseline["properties"],
+                        vendor=baseline["hashes"]["vendor_dlkm_a"],
+                        vbmeta=baseline["hashes"]["vbmeta_a"])
+    else:
+        raise ValueError("Verified active device baseline required")
     properties = shell("""set -e
 echo model=$(getprop ro.product.model)
 echo kernel=$(uname -r)

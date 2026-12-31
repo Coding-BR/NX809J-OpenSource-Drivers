@@ -1,13 +1,14 @@
 #!/system/bin/sh
 # Authorized NX809J trial only. No reboot. Restore the verified pair on write failure.
 set -eu
+[ "${1:-}" = "--authorized-smcinvoke-trial" ] || { echo "Specific SMCInvoke authorization required" >&2; exit 2; }
 D=$(dirname "$0")
 V=/dev/block/mapper/vendor_dlkm_a
 B=/dev/block/by-name/vbmeta_a
-OLDV=d31e6016b5edf079f7542e036417571fc2266336370ceaa3ebe0c7e58ef4301c
-OLDB=7a325808297641b497d69c2fff6232df5a7d5e8deb1c59dd987782ed299bc840
-NEWV=8b99e1befbe4832abf0e8730e2b396aa7df60bd86062f976c04f976d35f31d63
-NEWB=8f60b35fcd7d4f33035aac4461e4df2a94248e29330a1a8103361ed9a7bce2f4
+OLDV=3142df9607c6d32eeac379a2e53905ba27753b039cc8ab3e4e41a8206d5c941e
+OLDB=81234777a92f29d2f52dcf7f7289e080d83c30d7281ff3be961fafc4a47053ce
+NEWV=d0443d8b6b78b67edb1a8ec4337f2c49b915afd006514a4890d1ae3f1630e028
+NEWB=d14902c4a66323440d78009b9b386aa5af2f71e3262cc6bc05aaf23ffb29b092
 changed=0
 checkhash() {
  actual=$(sha256sum "$1") || return 1
