@@ -1,0 +1,20 @@
+{
+  "scope": "Host mock with ASan/UBSan, negative tests and Android ARM64 cross-compilation. No device execution.",
+  "source_sha256": "961e8a31aabfc3d34e08c0486ac61add77871d9b633ca789cae5ef3932b817ba",
+  "uapi_header_sha256": "557f1e4a502efc0ce2f210d2485c52dee27487a8bb7c17003b3bebfb4e8dad61",
+  "vector_source": "https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf",
+  "vector_sections": [
+    "C.1",
+    "C.3"
+  ],
+  "vectors_verified_with_openssl": true,
+  "host_mock_cases": [
+    "AES-128 ECB 16 and 4096 bytes encrypt/decrypt",
+    "AES-256 ECB 16 and 4096 bytes encrypt/decrypt",
+    "ioctl failure",
+    "corrupted output",
+    "missing argument"
+  ],
+  "android_cross_build": "NDK r28c, aarch64-linux-android35-clang",
+  "device_test": false
+}

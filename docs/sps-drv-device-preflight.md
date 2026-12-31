@@ -37,3 +37,17 @@ bash tools/rebuild_sps_drv_verified.sh
 ~~~
 
 A tabela de provedores deve vir de uma execução bem-sucedida de `build_source_diagnostic.py` com a referência `nx809j-sps-drv-source-abi` e o diretório dos módulos originais. O compilador exigido é Clang r536225. / Use the provider table from a successful source diagnostic with the pinned SPS reference and stock module directory. Use Clang r536225.
+
+## Teste do consumidor / Consumer test
+
+O [teste preparado](../tools/test_sps_qce_crypto.c) usa o dispositivo `/dev/qce` com chaves públicas de teste, sem chaves de hardware. Ele compara criptografia e descriptografia AES-128 e AES-256 com os blocos de exemplo do [FIPS 197, apêndice C](https://csrc.nist.gov/files/pubs/fips/197/final/docs/fips-197.pdf). São usados buffers de 16 e 4096 bytes. O teste exercita o caminho de `qcedev`; o sucesso sozinho não demonstra que cada transferência passou pelo SPS.
+
+The [prepared test](../tools/test_sps_qce_crypto.c) uses `/dev/qce` with public test keys and no hardware keys. It compares AES-128 and AES-256 encryption and decryption against the FIPS 197 example blocks, using 16- and 4096-byte buffers. It exercises the `qcedev` path. Success alone does not prove that every transfer used SPS.
+
+[Verificação local / Host verification](../validation/sps-qce-crypto-test.json) passou com simulador, sanitizadores, falhas injetadas e compilação cruzada ARM64. Os vetores também foram conferidos com OpenSSL. Nenhum binário foi enviado ao telefone. / Host mock, sanitizers, fault injection and ARM64 cross-build passed. No binary was sent to the phone.
+
+~~~sh
+ANDROID_CC=/path/to/aarch64-linux-android35-clang bash tools/test_sps_qce_crypto_host.sh
+~~~
+
+A execução no aparelho abre `/dev/qce` e solicita operações reais. Prepare e execute somente dentro do ensaio SPS especificamente autorizado. Confira também os registros do consumidor e de retomada. / Device execution opens `/dev/qce` and requests real operations. Run only within the specifically authorized SPS trial, and check consumer and resume logs separately.
