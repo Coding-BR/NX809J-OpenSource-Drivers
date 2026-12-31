@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Atualização de bloco / Block update
+
+A [coordenação tipada](../validation/zte-tpd-update-block.json) passou em 774 comparações simuladas de apagamento, escrita normal e escrita otimizada. A comparação identificou e corrigiu o indicador do primeiro bloco. A [análise Ghidra](../validation/zte-tpd-update-block-ghidra.json) cobriu 2.164 bytes. O Ghidra sinalizou caminhos sem retorno. Não houve escrita física.
+
+A bateria soma **499.750 verificações em 93 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 194 diagnósticos rigorosos em 24 arquivos. A candidata continua parcial, sem assinatura e sem instalação.
+
+The [typed coordinator](../validation/zte-tpd-update-block.json) passed 774 simulated erase, normal-write and optimized-write comparisons. Comparison identified and corrected the first-block indicator. [Ghidra analysis](../validation/zte-tpd-update-block-ghidra.json) covered 2,164 bytes and reported non-returning paths. No physical flash write was performed.
+
+The suite contains **499,750 checks across 93 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 194 strict diagnostics remain in 24 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Leitura de configuração de boot / Boot configuration read
 
 A [leitura tipada](../validation/zte-tpd-flash-read-boot.json) passou em 1.922 comparações simuladas de versões, alocação e falhas. A [análise Ghidra](../validation/zte-tpd-flash-read-boot-ghidra.json) cobriu 556 bytes. A candidata protege entradas ausentes. Nenhuma leitura ou escrita de flash física ocorreu neste teste.

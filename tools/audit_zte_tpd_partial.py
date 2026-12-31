@@ -36,6 +36,7 @@ SUITES['flash-update-cs'] = 773
 SUITES['flash-check-block'] = 12674
 SUITES['flash-write'] = 3243
 SUITES['flash-read-boot'] = 1922
+SUITES['update-block'] = 774
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
