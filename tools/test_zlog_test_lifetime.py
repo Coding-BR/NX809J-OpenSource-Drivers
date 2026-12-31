@@ -62,7 +62,8 @@ class LifetimeModule(Module):
             self.put(MEM + 0x1000, value.encode() + b"\0")
             self.invoke("zlog_enable_test_set", MEM + 0x1000, 0)
         before = sorted(self.pending)
-        self.invoke("cleanup_module")
+        if init == 0:
+            self.invoke("cleanup_module")
         return {"init_return": init, "allocated_after_exit": sorted(self.allocated),
                 "pending_after_exit": sorted(self.pending), "pending_before_exit": before,
                 "callback_registered_after_exit": self.registered,

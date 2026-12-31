@@ -817,3 +817,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **AWP1921 · trabalho periódico / periodic work.** [Revisão offline](awp1921-worker-review.md) com 35/35 CRCs e 14/14 etiquetas KCFI. A variante evita a espera síncrona pelo próprio callback em 24 cenários simulados. Runtime e hardware permanecem pendentes. Sem instalação. / The variant avoids synchronous self-wait in simulated callbacks. Runtime and hardware remain pending. No installation.
 
 **zlog_test · ciclo de vida / lifetime.** [Seis cenários simulados](zlog-test-lifetime-review.md) mostram filas e callbacks sem liberação na saída. Falhas de alocação e registro também retornam sucesso. Sem instalação. / Simulated exit leaves queues and callbacks registered. No installation.
+
+**zlog_test · inicialização / initialization.** [Variante offline](zlog-test-init-review.md) desfaz alocações em seis falhas simuladas. A saída após sucesso continua insegura. Sem instalação. / Successful unload remains unresolved. No installation.

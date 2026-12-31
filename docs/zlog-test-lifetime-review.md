@@ -1,5 +1,7 @@
 # zlog_test · ciclo de vida / Resource lifetime
 
+[Correção parcial da inicialização / Partial initialization fix](zlog-test-init-review.md)
+
 ## Português
 
 **Instalação bloqueada.** A [candidata parcial](zlog-test-review.md) e o ELF original apresentam o mesmo problema nos seis cenários de ciclo de vida simulados. A saída não destrói as cinco filas de trabalho. Com a função ativada, as cinco tarefas ainda estão pendentes no modelo. A saída também não remove os callbacks registrados em `zte_misc`.
