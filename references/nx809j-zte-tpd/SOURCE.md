@@ -20,6 +20,9 @@ The Nubia 8550 code informed the public signatures and touch behavior. UMS9620, 
 
 ## Referências / References
 
+A [fonte Google para configuração estática](reviewed/static-config-source.json) foi consultada para o protocolo, com diferenças de callback e atraso. / The Google source was reviewed for the protocol, with different callback and delay handling.
+
+
 A [referência Google Synaptics para buffers](reviewed/buffer-copy-source.json) foi consultada sem copiar código. / The Google Synaptics buffer reference was reviewed without copying code.
 
 

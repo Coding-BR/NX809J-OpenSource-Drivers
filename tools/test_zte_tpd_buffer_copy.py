@@ -62,7 +62,7 @@ class BufferCopy:
                     kind = rel["r_info_type"]
                     if sym.name in ("_printk", "mutex_lock", "mutex_unlock", "memcpy",
                                     "memset", "syna_request_managed_device", "devm_kfree",
-                                    "devm_kmalloc"):
+                                    "devm_kmalloc") or sym.name in getattr(self, "extra_stubs", ()):
                         target = STUB + 4 * len(self.stubs)
                         self.stubs[target] = sym.name
                     else:

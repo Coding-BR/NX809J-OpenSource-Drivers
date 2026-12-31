@@ -37,7 +37,7 @@ def main():
     shutil.copytree(build / 'module/include', module / 'include')
     with (module / 'Makefile').open('a') as f:
         f.write('\nccflags-y += -ferror-limit=0 ' + ' '.join('-Werror='+w for w in WARNINGS) + '\n')
-    command = ['make', '-k', '-j' + os.environ.get('JOBS', '1'), '-C', os.environ['KERNEL_SOURCE'],
+    command = ['make', '--output-sync=target', '-k', '-j' + os.environ.get('JOBS', '1'), '-C', os.environ['KERNEL_SOURCE'],
                'O=' + os.environ['KERNEL_OUT'], 'ARCH=arm64', 'LLVM=1', 'KBUILD_GENDWARFKSYMS_STABLE=1',
                'M=' + str(module), 'KBUILD_EXTRA_SYMBOLS=' + str(build / 'resolved.symvers'), 'modules']
     with (out / 'strict.log').open('w') as log:
@@ -59,8 +59,14 @@ def main():
         locations.append((file, int(match[2]), int(match[3]), key))
     if status and not errors:
         raise SystemExit('Build infrastructure failed, check strict.log')
+    summaries = re.findall(r'(?m)^(?:\d+ warnings? and )?(\d+) errors? generated\.$',
+                           (out / 'strict.log').read_text())
+    compiler_errors = sum(map(int, summaries))
+    if compiler_errors != sum(counts.values()):
+        raise ValueError('Compiler summaries do not match parsed diagnostics. Inspect strict.log')
     report = dict(source_tree_sha256=source_digest.hexdigest(),
                   clean=status == 0, checks=WARNINGS, make_exit=status, diagnostics=sum(counts.values()),
+                  compiler_reported_errors=compiler_errors, output_synchronized=True,
                   files=len(errors), by_type=dict(sorted(counts.items())), locations=sorted(locations))
     if (build / 'module/zte_tpd.ko').is_file():
         report['candidate_sha256'] = hashlib.sha256((build / 'module/zte_tpd.ko').read_bytes()).hexdigest()

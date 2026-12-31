@@ -1,12 +1,18 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura de configuração estática / Static configuration read
+
+A leitura usa estruturas tipadas para o comando, a resposta e as travas. A [comparação ARM64](../validation/zte-tpd-static-config.json) passou em 34.994 casos, incluindo erros de transporte, limites, mensagens e rejeição de callback com CFI inválido. O [relatório completo](../validation/zte-tpd-trial.json) reúne 233.233 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 405 diagnósticos em 65 arquivos. A saída agora é sincronizada e conferida com os totais do compilador. A contagem anterior de 404 omitiu pelo menos uma linha misturada na saída paralela. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+
+The typed read covers the command, response and locks. ARM64 comparisons passed 34,994 cases, including transport errors, bounds, logging and rejection of an invalid CFI callback. The full report contains 233,233 offline checks. The strict build reports 405 diagnostics in 65 files. Output is now synchronized and checked against compiler summaries. The previous count of 404 omitted at least one interleaved line. Both builds matched. The driver remains partial and was not installed.
+
 ## Travas de buffers / Buffer locks
 
 A trava e as duas cópias de desbloqueio agora usam a estrutura tipada. Os testes ARM64 passaram em 1.024 casos por rotina, cobrindo os 256 valores do contador e as chamadas de mutex e diagnóstico simuladas. [Trava](../validation/zte-tpd-buffer-lock.json) · [Desbloqueio](../validation/zte-tpd-buffer-unlock.json) · [Segunda cópia](../validation/zte-tpd-buffer-unlock-second.json).
 
-O [relatório completo](../validation/zte-tpd-trial.json) reúne 198.239 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda registra 404 diagnósticos em 65 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+O ensaio anterior reunia 198.239 verificações offline e registrava 404 diagnósticos em 65 arquivos antes da sincronização da saída. O driver continua parcial e não foi instalado.
 
-The typed lock and two unlock copies passed 1,024 ARM64 cases each, covering all 256 depth values and mocked mutex and logging calls. The full report contains 198,239 offline checks. The strict build still reports 404 diagnostics in 65 files. Both builds matched. The driver remains partial and was not installed.
+The typed lock and two unlock copies passed 1,024 ARM64 cases each, covering all 256 depth values and mocked mutex and logging calls. The previous trial contained 198,239 offline checks and reported 404 diagnostics in 65 files before output synchronization. The driver remains partial and was not installed.
 
 ## Alocação anterior / Previous allocation
 
