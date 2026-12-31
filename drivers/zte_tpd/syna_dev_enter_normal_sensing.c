@@ -9,7 +9,7 @@ int syna_dev_enter_normal_sensing(struct syna_tcm *tcm)
 	if (ret < 0)
 		return ret;
 	if (((u8 *)tcm)[1409] == 1) {
-		ret = syna_dev_enable_lowpwr_gesture((_QWORD *)tcm, 0, delay);
+		ret = syna_dev_enable_lowpwr_gesture(tcm, 0, delay);
 		if (ret < 0)
 			return ret;
 		msleep(100);

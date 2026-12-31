@@ -31,7 +31,7 @@ LABEL_16:
       v10 = *(unsigned int *)(v9 + 524);
     if ( *(_BYTE *)(v3 + 1409) == 1 )
     {
-      if ( (syna_dev_enable_lowpwr_gesture(v3, 1, v10) & 0x80000000) != 0 )
+      if ( (syna_dev_enable_lowpwr_gesture((struct syna_tcm *)v3, 1, v10) & 0x80000000) != 0 )
       {
         v12 = unk_37671;
 LABEL_15:

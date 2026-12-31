@@ -52,6 +52,8 @@ SUITES['pal-memory'] = 44
 SUITES['frame-data'] = 240
 SUITES['trx-bits'] = 84736
 SUITES['trx-array'] = 640
+SUITES['lowpwr-gesture'] = 2400
+SUITES['startup-work'] = 540
 
 
 def functions(path):

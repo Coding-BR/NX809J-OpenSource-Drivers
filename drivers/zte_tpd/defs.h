@@ -460,7 +460,7 @@ extern int syna_tcm_run_production_test(struct tcm_dev *tcm_dev,
 					unsigned int response_mode);
 extern int syna_tcm_sleep(struct tcm_dev *tcm, bool enable,
 			  unsigned int delay_ms);
-extern __int64 syna_dev_enable_lowpwr_gesture(_QWORD *a1, char a2, unsigned int a3);
+extern int syna_dev_enable_lowpwr_gesture(struct syna_tcm *tcm, u8 enable, unsigned int delay_ms);
 void tpd_touch_press(struct input_dev *input, u16 x, u16 y, u16 id,
                      u8 touch_major, u8 pressure);
 void tpd_touch_release(struct input_dev *input, u16 id);

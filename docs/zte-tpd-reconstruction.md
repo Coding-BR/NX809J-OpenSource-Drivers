@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Gestos e inicialização / Gestures and startup
+
+Gestos de baixo consumo passaram em [2.400 casos](../validation/zte-tpd-lowpwr-gesture.json), incluindo mudanças de IRQ e erros de configuração. A [inicialização](../validation/zte-tpd-startup-work.json) passou em 540 casos simulados de firmware, registro de entrada e energia. O relatório soma 414.916 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 352 diagnósticos em 48 arquivos. Duas compilações coincidem. Sem instalação.
+
+Low-power gestures passed 2,400 cases including IRQ changes and configuration errors. Startup passed 540 simulated firmware, input registration and power cases. The report totals 414,916 offline checks. Normalized comparison matched 112 of 359 names, with 247 different. 352 diagnostics remain in 48 files. Two builds matched. No installation.
+
 ## Memória e autoteste TRX / Memory and TRX self-test
 
 Alocação e liberação passaram em [44 casos](../validation/zte-tpd-pal-memory.json), dados de quadro em [240](../validation/zte-tpd-frame-data.json), bits TRX em [84.736](../validation/zte-tpd-trx-bits.json) e limites de vetores em [640](../validation/zte-tpd-trx-array.json). O relatório soma 411.976 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 360 diagnósticos em 50 arquivos. Duas compilações coincidem. Sem instalação.
