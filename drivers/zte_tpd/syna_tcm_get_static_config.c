@@ -89,7 +89,7 @@ int syna_tcm_get_static_config(struct tcm_dev *tcm, char *config,
       printk(unk_3944E, "syna_pal_mem_cpy", v14, v4);
     }
     printk(unk_39F12, "syna_tcm_get_static_config");
-    syna_tcm_buf_unlock_0(a1 + 328);
+    syna_tcm_buf_unlock_0(&tcm->response);
     return -22;
   }
   return result;

@@ -95,7 +95,7 @@ LABEL_13:
           {
             if ( *(_DWORD *)(a1 + 512) )
             {
-              syna_tcm_buf_lock(a1 + 576);
+              syna_tcm_buf_lock(&((struct tcm_dev *)(unsigned long)a1)->message_buf);
               v26 = *(_DWORD *)(a1 + 512);
               v27 = *(_DWORD *)(a1 + 584);
               if ( v27 > v26 + 5 )
@@ -109,7 +109,7 @@ LABEL_13:
                   if ( v27 >= v30 )
                     *(_BYTE *)(a1 + 901) = *(_BYTE *)(v28 + v30);
                 }
-                syna_tcm_buf_unlock(a1 + 576);
+                syna_tcm_buf_unlock(&((struct tcm_dev *)(unsigned long)a1)->message_buf);
               }
             }
           }
@@ -122,9 +122,9 @@ LABEL_13:
                 (syna_tcm_v1_write_message(a1, v31, 0, 0, v39, *(unsigned int *)(a1 + 492)) & 0x80000000) == 0) )
           {
             if ( *(_BYTE *)(a1 + 9)
-              || (syna_tcm_buf_lock(a1 + 576),
+              || (syna_tcm_buf_lock(&((struct tcm_dev *)(unsigned long)a1)->message_buf),
                   v34 = syna_tcm_v1_parse_idinfo(a1, v17 + 4, 52, 48),
-                  syna_tcm_buf_unlock(a1 + 576),
+                  syna_tcm_buf_unlock(&((struct tcm_dev *)(unsigned long)a1)->message_buf),
                   (v34 & 0x80000000) == 0) )
             {
               if ( (syna_tcm_v1_check_max_rw_size(

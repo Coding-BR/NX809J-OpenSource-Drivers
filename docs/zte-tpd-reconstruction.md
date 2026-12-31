@@ -1,10 +1,18 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
-## Alocação de buffers / Buffer allocation
+## Travas de buffers / Buffer locks
 
-As versões de tamanho variável e de 16 bytes agora usam uma rotina tipada. Os testes ARM64 passaram em [1.776](../validation/zte-tpd-buffer-alloc.json) e [1.944](../validation/zte-tpd-buffer-alloc-fixed.json) casos, incluindo falhas, reutilização e limpeza de memória. O [relatório completo](../validation/zte-tpd-trial.json) reúne 195.167 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 404 diagnósticos em 66 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+A trava e as duas cópias de desbloqueio agora usam a estrutura tipada. Os testes ARM64 passaram em 1.024 casos por rotina, cobrindo os 256 valores do contador e as chamadas de mutex e diagnóstico simuladas. [Trava](../validation/zte-tpd-buffer-lock.json) · [Desbloqueio](../validation/zte-tpd-buffer-unlock.json) · [Segunda cópia](../validation/zte-tpd-buffer-unlock-second.json).
 
-The variable-size and fixed 16-byte versions now share typed allocation logic. ARM64 tests passed 1,776 and 1,944 cases, including failures, reuse and clearing. The full report contains 195,167 offline checks. The strict build reports 404 diagnostics in 66 files. Both builds matched. The driver remains partial and was not installed.
+O [relatório completo](../validation/zte-tpd-trial.json) reúne 198.239 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) ainda registra 404 diagnósticos em 65 arquivos. As [duas compilações](../validation/zte-tpd-reproducibility.json) coincidem. O driver continua parcial e não foi instalado.
+
+The typed lock and two unlock copies passed 1,024 ARM64 cases each, covering all 256 depth values and mocked mutex and logging calls. The full report contains 198,239 offline checks. The strict build still reports 404 diagnostics in 65 files. Both builds matched. The driver remains partial and was not installed.
+
+## Alocação anterior / Previous allocation
+
+As versões de tamanho variável e de 16 bytes agora usam uma rotina tipada. Os testes ARM64 passaram em [1.776](../validation/zte-tpd-buffer-alloc.json) e [1.944](../validation/zte-tpd-buffer-alloc-fixed.json) casos, incluindo falhas, reutilização e limpeza de memória. O ensaio anterior reunia 195.167 verificações offline e registrava 404 diagnósticos em 66 arquivos. O driver continua parcial e não foi instalado.
+
+The variable-size and fixed 16-byte versions now share typed allocation logic. ARM64 tests passed 1,776 and 1,944 cases, including failures, reuse and clearing. The previous trial contained 195,167 offline checks and reported 404 diagnostics in 66 files. The driver remains partial and was not installed.
 
 ## Atualização anterior do buffer / Previous buffer update
 

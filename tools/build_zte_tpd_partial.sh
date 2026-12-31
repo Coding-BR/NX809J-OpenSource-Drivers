@@ -70,6 +70,11 @@ done
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-buffer-alloc.json"
 "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_alloc.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --fixed > "$OUT/zte-tpd-buffer-alloc-fixed.json"
+for operation in lock unlock unlock-second; do
+  "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_buffer_lock.py" --stock "$STOCK" \
+    --candidate "$OUT/module/zte_tpd.ko" --operation "$operation" \
+    > "$OUT/zte-tpd-buffer-$operation.json"
+done
 "$TEST_PYTHON" "$ROOT/tools/audit_zte_tpd_partial.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --reports "$OUT" > "$OUT/zte-tpd-trial.json"
 echo "REVIEW_REQUIRED. Offline tests completed. Not approved for device use."

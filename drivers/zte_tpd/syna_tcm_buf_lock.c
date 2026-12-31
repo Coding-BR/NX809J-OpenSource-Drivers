@@ -1,10 +1,12 @@
-__int64 __fastcall syna_tcm_buf_lock(__int64 a1)
-{
-  __int64 result; // x0
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  if ( *(_BYTE *)(a1 + 64) )
-    printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a1 + 64));
-  mutex_lock(a1 + 16);
-  ++*(_BYTE *)(a1 + 64);
-  return 0;
+int syna_tcm_buf_lock(struct tcm_buffer *buf)
+{
+	if (buf->lock_depth)
+		printk("\0013[error] %s: Buffer access out-of balance, %d\n",
+		       "syna_tcm_buf_lock", buf->lock_depth);
+	mutex_lock((struct mutex *)buf->mutex);
+	buf->lock_depth++;
+	return 0;
 }

@@ -601,7 +601,7 @@ LABEL_207:
               if ( (syna_tcm_v1_parse_idinfo(a1, v147, v146, v145) & 0x80000000) != 0 )
               {
                 printk(unk_39E78, "syna_tcm_v1_dispatch_report", v148);
-                syna_tcm_buf_unlock((__int64)v204);
+                syna_tcm_buf_unlock(&tcm_dev->message_buf);
                 if ( !v4 )
                   goto LABEL_340;
                 goto LABEL_339;
@@ -866,7 +866,7 @@ LABEL_336:
         }
       }
       printk(unk_3AC2B, "syna_tcm_v1_dispatch_response", v154);
-      syna_tcm_buf_unlock((__int64)v204);
+      syna_tcm_buf_unlock(&tcm_dev->message_buf);
       goto LABEL_333;
     }
     if ( v129 )
@@ -903,7 +903,7 @@ LABEL_331:
 LABEL_332:
         printk(v189, "syna_tcm_v1_dispatch_response", v161);
 LABEL_333:
-        syna_tcm_buf_unlock(a1 + 328);
+        syna_tcm_buf_unlock(&tcm_dev->response);
         v152 = *(unsigned __int8 *)(a1 + 510);
         if ( !*(_BYTE *)(a1 + 510) )
           goto LABEL_338;
@@ -998,7 +998,7 @@ LABEL_292:
 LABEL_326:
           *v12 = 0;
           printk(unk_3ABF0, "syna_tcm_v1_continued_read", v181);
-          syna_tcm_buf_unlock((__int64)v204);
+          syna_tcm_buf_unlock(&tcm_dev->message_buf);
           v37 = v200;
           v35 = -243;
           goto LABEL_327;
