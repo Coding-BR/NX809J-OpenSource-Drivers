@@ -1,0 +1,31 @@
+{
+  "status": "PREPARED_OFFLINE_AWAITING_AUTHORIZATION",
+  "module": "sps_drv.ko",
+  "baseline": {
+    "vendor_dlkm_a": "d31e6016b5edf079f7542e036417571fc2266336370ceaa3ebe0c7e58ef4301c",
+    "vbmeta_a": "7a325808297641b497d69c2fff6232df5a7d5e8deb1c59dd987782ed299bc840"
+  },
+  "trial": {
+    "vendor_dlkm_a": "3142df9607c6d32eeac379a2e53905ba27753b039cc8ab3e4e41a8206d5c941e",
+    "vbmeta_a": "81234777a92f29d2f52dcf7f7289e080d83c30d7281ff3be961fafc4a47053ce"
+  },
+  "partition_bytes": {
+    "vendor_dlkm_a": 27422720,
+    "vbmeta_a": 65536
+  },
+  "verification": {
+    "only_target_file_changed": true,
+    "all_extracted_file_hashes_match": true,
+    "erofs_metadata_preserved": true,
+    "erofs_metadata_paths": 319,
+    "vbmeta_signature_verified": true,
+    "same_avb_key_and_rollback": true,
+    "unchanged_other_descriptors": 23,
+    "vendor_hashtree_verified": true
+  },
+  "writes_performed": false,
+  "physical_test": false,
+  "limits": [
+    "The active qce50_dlkm consumer has 13 matching SPS import CRCs. Hardware crypto and resume remain untested."
+  ]
+}

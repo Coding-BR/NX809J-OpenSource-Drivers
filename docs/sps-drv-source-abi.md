@@ -8,7 +8,7 @@ Os arquivos C e cabeçalhos vêm da [base pública OnePlus SM8850](../references
 
 [Relatório](../validation/sps-drv-strict-upgrade-candidate.json) · [Fontes e provedores](../references/nx809j-sps-drv-source-abi/evidence.json) · [Comparações](../validation/strict-provider-upgrades/sps-drv/)
 
-Não houve assinatura, instalação ou teste no aparelho. A operação do hardware permanece sem validação física.
+A [rodada posterior](sps-drv-device-preflight.md) repetiu os builds, assinou uma cópia e preparou imagens locais. Não houve instalação ou teste funcional no aparelho. A operação do hardware permanece sem validação física.
 
 ## English
 
@@ -16,4 +16,4 @@ The SPS candidate passed strict offline comparison. All 131 function bodies, nor
 
 The C files and headers come from the pinned public OnePlus SM8850 tree. The IPC header comes from the pinned project revision. Kbuild follows the component list in the upstream `modules.bzl`. SPS, NDP BAM, IPC and QCE optimized BAM options were selected using offline ELF comparisons. The initial build without the last option differed in BAM functions.
 
-No signing, installation or device testing occurred. Hardware operation remains unverified.
+The [later review](sps-drv-device-preflight.md) repeated the builds, signed a copy and prepared local images. No installation or functional device test occurred. Hardware operation remains unverified.

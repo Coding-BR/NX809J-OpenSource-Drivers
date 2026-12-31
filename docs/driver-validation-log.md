@@ -898,3 +898,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · desajuste e capacidade / misfit and capacity.** [Comparação emulada](sched-walt-nbia-reconstruction.md) passou em 128 cenários de atualização e 2.880 de capacidade para as duas versões locais da rotina. Dependências de migração, pipeline e limites foram simuladas. Sem instalação. / Emulated checks passed with controlled topology and stubbed dependencies. No installation.
 
 **WALT · entrada na fila / enqueue.** [Hook de entrada](sched-walt-nbia-reconstruction.md) passou em 3.072 combinações emuladas, com contabilização e decisões de capacidade simuladas. Sem instalação. / Enqueue state and calls matched with stubbed dependencies. No installation.
+
+**SPS · ensaio alternativo preparado / alternate trial prepared.** [Dois builds idênticos e imagens verificadas](sps-drv-device-preflight.md). 131 funções, 72 CRCs de importação, 35 exportações e 35 KCFI coincidiram. O consumidor ativo usa 13 CRCs coincidentes. Sem gravação ou teste físico. / No device writes or physical test.
