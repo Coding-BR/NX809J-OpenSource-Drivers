@@ -9,7 +9,9 @@ import re
 import subprocess
 
 EXPECTED = {
-    'device': (0x390, {'parent': 0x60, 'driver_data': 0x98}),
+    'device': (0x390, {'parent': 0x60, 'platform_data': 0x90, 'driver_data': 0x98}),
+    'platform_device': (0x3f0, {'dev': 0x10}),
+    'miscdevice': (0x50, {'minor': 0, 'name': 8, 'fops': 0x10, 'parent': 0x28}),
     'mutex': (0x30, {'owner': 0, 'wait_lock': 8, 'wait_list': 0x10}),
     'completion': (0x20, {'done': 0, 'wait': 8}),
     'input_dev': (0x638, {'name': 0, 'phys': 8, 'id': 0x18, 'propbit': 0x20,

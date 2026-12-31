@@ -5,6 +5,7 @@
 #include <linux/build_bug.h>
 #include <linux/completion.h>
 #include <linux/mutex.h>
+#include <linux/miscdevice.h>
 #include <linux/notifier.h>
 #include <linux/platform_device.h>
 #include <linux/stddef.h>
@@ -109,7 +110,8 @@ struct syna_event_data_buffer {
 	void *data;
 	u32 size;
 	u32 length;
-	u8 reserved_0010[0x30];
+	struct mutex mutex;
+	u8 reserved_after_mutex[0x30 - sizeof(struct mutex)];
 	u8 lock_depth;
 	u8 reserved_0041[0x07];
 };
@@ -143,7 +145,11 @@ struct syna_tcm {
 	wait_queue_head_t frame_wait;
 	void *frame_storage;
 	u32 frame_available;
-	u8 reserved_046c[0xb4];
+	u8 reserved_046c[4];
+	struct mutex frame_mutex;
+	u8 reserved_after_frame_mutex[0x4a0 - 0x470 - sizeof(struct mutex)];
+	struct miscdevice misc;
+	u8 reserved_after_misc[0x520 - 0x4a0 - sizeof(struct miscdevice)];
 	u32 helper_pending;
 	u8 reserved_0524[0x04];
 	struct work_struct helper_work;
@@ -172,13 +178,17 @@ struct syna_tcm {
 	u32 touch_level_high;
 	u8 reserved_0608[0x04];
 	u32 display_rotation;
-	u8 reserved_0610[0x10];
+	u8 reserved_0610[8];
+	u32 boot_mode;
+	u32 reserved_061c;
 	struct delayed_work charger_work;
 	struct workqueue_struct *charger_queue;
 	struct notifier_block charger_notifier;
-	u8 reserved_06a8[0x10];
+	int (*connect)(struct syna_tcm *tcm);
+	int (*disconnect)(struct syna_tcm *tcm);
 	int (*set_up_app_fw)(struct syna_tcm *tcm);
-	u8 reserved_06c0[0x10];
+	int (*resume)(struct device *dev);
+	int (*suspend)(struct device *dev);
 };
 
 struct ufp_tp_ops_struct {
@@ -305,9 +315,25 @@ static_assert(offsetof(struct syna_tcm, display_rotation) == 0x60c);
 static_assert(offsetof(struct syna_tcm, charger_work) == 0x620);
 static_assert(offsetof(struct syna_tcm, charger_queue) == 0x688);
 static_assert(offsetof(struct syna_tcm, charger_notifier) == 0x690);
+static_assert(offsetof(struct syna_tcm, event_data.mutex) == 0x2b8);
+static_assert(offsetof(struct syna_tcm, frame_mutex) == 0x470);
+static_assert(offsetof(struct syna_tcm, misc) == 0x4a0);
+static_assert(offsetof(struct syna_tcm, connect) == 0x6a8);
+static_assert(offsetof(struct syna_tcm, disconnect) == 0x6b0);
+static_assert(offsetof(struct syna_tcm, resume) == 0x6c0);
+static_assert(offsetof(struct syna_tcm, suspend) == 0x6c8);
 static_assert(sizeof(struct syna_tcm) == 0x6d0);
 
-/* Device vmlinux BTF confirms the kernel work and timer ABI. */
+/* Device vmlinux BTF confirms these kernel object layouts. */
+static_assert(sizeof(struct device) == 0x390);
+static_assert(offsetof(struct device, platform_data) == 0x90);
+static_assert(sizeof(struct platform_device) == 0x3f0);
+static_assert(offsetof(struct platform_device, dev) == 0x10);
+static_assert(sizeof(struct miscdevice) == 0x50);
+static_assert(offsetof(struct miscdevice, minor) == 0x00);
+static_assert(offsetof(struct miscdevice, name) == 0x08);
+static_assert(offsetof(struct miscdevice, fops) == 0x10);
+static_assert(offsetof(struct miscdevice, parent) == 0x28);
 static_assert(sizeof(struct work_struct) == 0x20);
 static_assert(sizeof(struct timer_list) == 0x28);
 static_assert(offsetof(struct delayed_work, timer) == 0x20);

@@ -1,5 +1,20 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+
+## Inicialização Synaptics / Synaptics initialization
+
+A [sondagem ARM64](../validation/zte-tpd-probe-state.json) passou em 52 combinações de falha, modo de boot e conclusão. Ela compara os campos selecionados, callbacks e parâmetros de alocação e da fila. A [análise Ghidra](../validation/zte-tpd-probe-ghidra.json) usou os 1.408 bytes do símbolo original. O [script](../tools/ghidra/InspectProbe.java) recebe `NX_GHIDRA_PROBE_SIZE` e `NX_GHIDRA_OUTPUT` e deve ser executado em um projeto sem análise automática. Os [tipos do kernel](../validation/zte-tpd-kernel-work-abi.json) foram conferidos pelo BTF do aparelho.
+
+A bateria soma **421.055 verificações em 70 suítes**. Duas compilações limpas coincidiram no [hash](../validation/zte-tpd-reproducibility.json). A comparação normalizada igualou 113 de 359 nomes. Restam 304 diagnósticos rigorosos em 43 arquivos. A candidata continua parcial e sem instalação.
+
+Os caminhos de falha reproduzem comportamentos do original que ainda precisam de revisão. A alocação de quadro e a da fila podem retornar nulo sem verificação local, e a falha de registro do dispositivo misc retorna sem liberar os recursos já preparados. A simulação usa serviços substitutos e não valida o hardware. As mensagens de diagnóstico também não são integralmente reproduzidas. Para repetir a análise Ghidra, importe o ELF original com `-noanalysis` e execute o script como `-postScript`, usando o tamanho do símbolo obtido por `readelf -sW`.
+
+The [ARM64 probe](../validation/zte-tpd-probe-state.json) passed 52 combinations of failure, boot mode and completion state. It compares selected fields, callbacks, allocation and queue parameters. [Ghidra analysis](../validation/zte-tpd-probe-ghidra.json) used the original 1,408-byte symbol. The [script](../tools/ghidra/InspectProbe.java) takes `NX_GHIDRA_PROBE_SIZE` and `NX_GHIDRA_OUTPUT` and runs in a project without automatic analysis. Device BTF confirmed the selected [kernel types](../validation/zte-tpd-kernel-work-abi.json).
+
+The full suite contains **421,055 checks across 70 suites**. Two clean builds produced the same [hash](../validation/zte-tpd-reproducibility.json). Normalized comparison matched 113 of 359 names. 304 strict diagnostics remain in 43 files. The candidate remains partial and uninstalled.
+
+Failure paths retain stock behaviors that still need review. Frame and queue allocations may return null without a local check, and a misc registration failure returns without releasing previously prepared resources. Mocked services do not establish hardware behavior. Diagnostic messages are not fully reproduced. To repeat the Ghidra analysis, import the original ELF with `-noanalysis` and run the script as `-postScript`, using the symbol size from `readelf -sW`.
+
 ## Desconexão e falha da fila / Disconnect and queue failure
 
 A [desconexão](../validation/zte-tpd-disconnect.json) passou em 1.920 cenários simulados. A fila de reflash e o trabalho associado agora usam campos tipados. A candidata também encerra o observador do carregador e limpa o ponteiro da fila liberada.

@@ -64,10 +64,13 @@ struct zlog_error_item {
 
 /* Partial overlay: only fields proven by the NX809J stock ELF/Ghidra are named. */
 struct ztp_device {
-	u8 reserved_0000[0x442];
+	u8 reserved_0000[0x1d];
+	u8 syna_probe_flag_001d;
+	u8 reserved_001e[0x442 - 0x1e];
 	u16 max_x;
 	u16 max_y;
-	u8 reserved_0446[0x4b0 - 0x446];
+	u8 syna_probe_flag_0446;
+	u8 reserved_0447[0x4b0 - 0x447];
 	struct workqueue_struct *control_queue;
 	struct workqueue_struct *report_queue;
 	struct delayed_work edge_release[10];
