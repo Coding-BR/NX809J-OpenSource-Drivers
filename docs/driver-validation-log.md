@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura CS passou em 286 comparações simuladas. Restam 165 diagnósticos em 21 arquivos. Sem leitura física ou instalação. / CS read passed 286 simulated comparisons. No physical read or installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura MTP passou em 3.076 comparações simuladas. Restam 180 diagnósticos em 22 arquivos. Sem leitura física ou instalação. / MTP read passed 3,076 simulated comparisons. No physical read or installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura por endereço passou em 3.650 comparações simuladas. Restam 186 diagnósticos em 23 arquivos. Sem acesso físico à flash ou instalação. / Address read passed 3,650 simulated comparisons. No physical flash access or installation.

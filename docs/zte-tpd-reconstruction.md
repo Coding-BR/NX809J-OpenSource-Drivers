@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Configuração CS de boot / Boot CS configuration
+
+A [leitura CS tipada](../validation/zte-tpd-flash-boot-cs-config.json) passou em 286 comparações simuladas e três verificações adicionais de entradas. A [análise Ghidra](../validation/zte-tpd-flash-boot-cs-config-ghidra.json) cobriu 1.372 bytes. Foram comparados os caminhos de leitura direta, seleção de registros de boot e falhas de alocação. A candidata rejeita registros curtos e ponteiros ausentes. Nenhuma leitura física foi executada.
+
+A bateria soma **503.112 verificações em 95 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 165 diagnósticos rigorosos em 21 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed CS reader](../validation/zte-tpd-flash-boot-cs-config.json) passed 286 simulated comparisons and three additional input guards. [Ghidra analysis](../validation/zte-tpd-flash-boot-cs-config-ghidra.json) covered 1,372 bytes. Direct reads, boot-record selection and allocation failures were compared. The candidate rejects short records and missing pointers. No physical read was performed.
+
+The suite contains **503,112 checks across 95 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 165 strict diagnostics remain in 21 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Leitura MTP / MTP read
 
 A [leitura MTP tipada](../validation/zte-tpd-flash-mtp-config.json) passou em 3.076 comparações simuladas e duas verificações adicionais de entradas ausentes. A [análise Ghidra](../validation/zte-tpd-flash-mtp-config-ghidra.json) cobriu 508 bytes. A rotina verifica a versão, reaproveita a capacidade do buffer e recusa tamanhos fora da faixa assinada. Nenhuma leitura física foi executada.
