@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). A cadeia Gunyah gerou 20 CRCs selecionados de fontes. `gh_rm_drv` e heap coincidem em 85/85 e 19/19 versões. SCM segue parcial. Sem instalação. / Gunyah generated 20 selected source CRCs. Driver and heap import versions match. SCM remains partial. No installation.
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Detecção TouchComm passou em 1.080 cenários simulados após corrigir atraso e códigos de erro. Restam 273 diagnósticos em 40 arquivos. Sem instalação. / TouchComm detection passed 1,080 simulated scenarios after correcting delay and error codes. 273 diagnostics remain in 40 files. No installation.
+
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). O `ioctl` coincidiu em 480 cenários de erro e encerramento e 54 consultas em cache simuladas. Sem instalação. / `ioctl` matched in 480 error and teardown cases and 54 cached queries in emulation. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). A alocação TouchComm passou em 2.016 cenários simulados após corrigir a limpeza em caso de falha. Restam 285 diagnósticos em 41 arquivos. Sem instalação. / TouchComm allocation passed 2,016 simulated scenarios after correcting failure cleanup. 285 diagnostics remain in 41 files. No installation.

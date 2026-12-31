@@ -1,5 +1,20 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Detecção TouchComm v1 / TouchComm v1 detection
+
+A [detecção tipada](../validation/zte-tpd-v1-detect.json) passou em 1.080 cenários ARM64 simulados. A comparação corrigiu o atraso do comando para o campo 0x1ec e os códigos de erro de escrita, identificação e verificação. Foram comparados os callbacks, o estado e a ordem dos serviços. A [análise Ghidra](../validation/zte-tpd-v1-detect-ghidra.json) cobriu 1.236 bytes do símbolo original.
+
+O original mantém o bloqueio quando a previsão não cabe no buffer e seus limites permitem leituras na borda. A candidata preserva esse comportamento para comparação. Ele exige revisão de segurança antes de qualquer ensaio. A simulação usa bloqueios e transporte substitutos.
+
+A bateria soma **429.528 verificações em 73 suítes**. Duas compilações limpas coincidiram. A comparação normalizada permanece em 113 de 359 nomes. Restam 273 diagnósticos rigorosos em 40 arquivos. A candidata segue parcial, sem assinatura e sem instalação.
+
+[Typed detection](../validation/zte-tpd-v1-detect.json) passed 1,080 emulated ARM64 scenarios. Comparison corrected the command delay to field 0x1ec and the error codes for writing, identification and checking. Callbacks, state and service ordering were compared. [Ghidra analysis](../validation/zte-tpd-v1-detect-ghidra.json) covered 1,236 bytes of the original symbol.
+
+Stock retains the lock when the prediction does not fit and its bounds permit reads at the buffer edge. The candidate preserves this behavior for comparison. Safety review is required before any trial. The simulation uses mocked locks and transport.
+
+The full suite contains **429,528 checks across 73 suites**. Two clean builds matched. Normalized comparison remains at 113 of 359 names. 273 strict diagnostics remain in 40 files. The candidate remains partial, unsigned and uninstalled.
+
+
 
 
 
