@@ -1,8 +1,18 @@
 # SYNX · ligação offline com provedores de fonte / Offline source-backed link
 
+## Correção do callback / Callback fix
+
+A candidata atual libera a memória do callback em todas as saídas de `synx_fence_enable_handler`. O original chama `kfree` depois da liberação da entrada, quando aplicável. O teste em host exercita sete caminhos com dependências simuladas. A [comparação ARM64](../validation/synx-free-callback-callback.json) encontrou 416 bytes em ambos os corpos, com instruções e relocações coincidentes ao ignorar três números de linha do diagnóstico. Essa comparação cobre apenas a função.
+
+A [nova ligação](../validation/synx-free-callback-versions.json) mantém 105/105 CRCs de importação e 28/28 de exportação. [As funções](../validation/synx-free-callback-functions.json) têm 154/216 símbolos brutos coincidentes e a [comparação por nome único](../validation/synx-free-callback-branches.json) tem 150/212. Mudanças nos números de linha podem alterar bytes de diagnóstico. O [runtime ainda diverge](../validation/synx-free-callback-runtime.json). Duas compilações independentes tiveram [runtime normalizado coincidente entre si](../validation/synx-free-callback-repeat.json). Nenhum módulo foi instalado ou assinado.
+
+The current candidate frees the work callback on every exit. The stock function calls `kfree` after releasing the map entry where applicable. Seven paths were exercised with host-side stubs. The ARM64 comparison matches instructions and relocations after accounting for three diagnostic line numbers. This covers one function only. The linked module retains all import and export CRCs, while whole-module runtime still differs. No device installation or signing occurred.
+
+## Registro anterior / Earlier record
+
 ## Português
 
-A [candidata existente](../drivers/synx-driver/) foi recompilada com as opções de hardware fence, remoteproc e dados globais extensíveis. Os [arquivos e revisões de origem](../references/nx809j-synx-driver/sources.json) mantêm os hashes locais e as alterações. A opção de dados globais extensíveis elevou a comparação bruta de 144 para 157 funções coincidentes.
+A candidata anterior à correção do callback foi recompilada a partir da [cópia de fontes](../drivers/synx-driver/) com as opções de hardware fence, remoteproc e dados globais extensíveis. Os [arquivos e revisões de origem](../references/nx809j-synx-driver/sources.json) mantêm os hashes locais e as alterações. A opção de dados globais extensíveis elevou a comparação bruta de 144 para 157 funções coincidentes.
 
 O [módulo ligado](../validation/synx-source-linked-versions.json) reproduziu **105/105 CRCs de importação e 28/28 de exportação**. O [registro dos provedores](../validation/synx-source-provider-evidence.json) distribui os 105 CRCs entre 89 do kernel e 16 dos módulos reconstruídos em fonte. O Kbuild gerou os CRCs do kernel e o modpost extraiu tipo de exportação e namespace dos objetos. Os CRCs dos módulos foram conferidos contra seus próprios arquivos .ko e contra o original SYNX. Os provedores são [hardware fence](msm-hw-fence-reconstruction.md), [IPCLITE](ipclite-reconstruction.md) e [remoteproc](rproc-qcom-common-ssr-order.md). As compilações históricas desses provedores podem usar metadados de diagnóstico para dependências.
 
@@ -12,7 +22,7 @@ Esta é uma candidata parcial. Não há comprovação de equivalência funcional
 
 ## English
 
-The [existing candidate](../drivers/synx-driver/) was rebuilt with hardware fence, remoteproc and extensible global data enabled. The [source manifest](../references/nx809j-synx-driver/sources.json) records revisions, hashes and changes. Enabling extensible global data raised raw function matches from 144 to 157.
+The earlier candidate was rebuilt from the [source copy](../drivers/synx-driver/) with hardware fence, remoteproc and extensible global data enabled. The [source manifest](../references/nx809j-synx-driver/sources.json) records revisions, hashes and changes. Enabling extensible global data raised raw function matches from 144 to 157.
 
 The [linked module](../validation/synx-source-linked-versions.json) matched **105/105 import CRCs and 28/28 export CRCs**. The [provider record](../validation/synx-source-provider-evidence.json) identifies 89 kernel imports and 16 imports from source-built modules. Kbuild generated kernel CRCs and modpost extracted export kinds and namespaces from objects. Module CRCs were checked against each provider's own .ko and stock SYNX. The providers are [hardware fence](msm-hw-fence-reconstruction.md), [IPCLITE](ipclite-reconstruction.md) and [remoteproc](rproc-qcom-common-ssr-order.md). Historical provider builds may use diagnostic dependency metadata.
 

@@ -80,21 +80,21 @@ void synx_fence_enable_handler(struct work_struct *cb_dispatch)
 		entry = synx_util_get_map_entry(h_synx);
 		if (IS_ERR_OR_NULL(entry)) {
 			dprintk(SYNX_ERR, "Invalid map entry for h_synx %d\n", h_synx);
-			return;
+			goto free_callback;
 		}
 		synx_obj = entry->synx_obj;
 
 		if (dma_fence_is_array(fence)) {
 			dprintk(SYNX_ERR, "dma fence array is not expected\n");
 			synx_util_release_map_entry(entry);
-			return;
+			goto free_callback;
 		}
 
 		idx = h_synx & SYNX_HANDLE_INDEX_MASK;
 		if (!synx_is_valid_idx(idx)) {
 			dprintk(SYNX_ERR, "invalid idx:%u\n", idx);
 			synx_util_release_map_entry(entry);
-			return;
+			goto free_callback;
 		}
 
 		mutex_lock(&synx_obj->obj_lock);
@@ -113,6 +113,8 @@ void synx_fence_enable_handler(struct work_struct *cb_dispatch)
 
 		synx_util_release_map_entry(entry);
 	}
+free_callback:
+	kfree(synx_fence_enable_cb);
 }
 
 bool synx_fence_enable_signaling(struct dma_fence *fence)
