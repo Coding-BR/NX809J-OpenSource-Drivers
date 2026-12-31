@@ -1043,3 +1043,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · inicialização SAFG / SAFG initialization.** [Quatro casos](../validation/sched-walt-safg-init.json) confirmaram a ordem e os argumentos de registro antes do NBIA. Dois builds idênticos e regressões offline passaram. Sem instalação. / Registration order and arguments matched in four emulated cases. No installation.
 
 **WALT · diagnóstico de fila / runqueue diagnostics.** [128 estados](../validation/sched-walt-rq-dump.json) tiveram mensagens e argumentos coincidentes na emulação. A candidata libera a referência da tarefa quando o diagnóstico retorna. Sem instalação. / The candidate releases the task reference on return. No installation.
+
+**31/12/2026 ·** [Diagnóstico de tipos do msm-eva](msm-eva-offline-review.md). 382 marcas KCFI coincidem. Dez variantes de visibilidade de tipos não resolveram o CRC de msm_cvp_open. Candidata permanece parcial e sem instalação. / 382 KCFI tags match. Ten type visibility probes did not resolve the export CRC. Candidate remains partial and uninstalled.

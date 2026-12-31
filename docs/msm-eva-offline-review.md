@@ -6,7 +6,7 @@ O [código candidato](../variants/nx809j-msm-eva-port/) foi compilado duas vezes
 
 Os 491 corpos de função coincidem em bytes antes das relocações. As relocações de texto, inicialização, saída e dados coincidem após verificar seis faixas de constantes anônimas byte a byte e normalizar a ordem dos símbolos. Os [relatórios](../validation/msm-eva-20261231-helpers/) preservam os resultados e as limitações.
 
-**A reconstrução continua parcial.** Sete das oito exportações têm o CRC original. `msm_cvp_open` apresenta `0x0d24073e` na candidata e `0x8e552234` no original. As tentativas com retorno `void *`, parâmetro enum, parâmetro unsigned e cabeçalho mais recente também não coincidiram. A causa da diferença de tipo permanece aberta. O runtime completo ainda diverge nas comparações de código ordenado, dados anônimos, BSS e tabelas de alternativas e saltos. A correspondência dos corpos e das relocações selecionadas não comprova equivalência funcional integral.
+**A reconstrução continua parcial.** Sete das oito exportações têm o CRC original. `msm_cvp_open` apresenta `0x0d24073e` na candidata e `0x8e552234` no original. As tentativas com retorno `void *`, parâmetro enum, parâmetro unsigned e cabeçalho mais recente também não coincidiram. A causa da diferença de tipo permanece aberta. As 382 marcas KCFI compartilhadas coincidem, inclusive a de `msm_cvp_open`. Dez compilações de diagnóstico com diferentes tipos visíveis não reproduziram o CRC original. As alterações de diagnóstico não foram incorporadas à candidata. Veja o [relatório](../validation/msm-eva-20261231-helpers/type-visibility.json). O runtime completo ainda diverge nas comparações de código ordenado, dados anônimos, BSS e tabelas de alternativas e saltos. A correspondência dos corpos e das relocações selecionadas não comprova equivalência funcional integral.
 
 Os oito provedores usam a tabela original de diagnóstico para suas próprias importações transitivas. Quatro deles registraram símbolos não resolvidos na compilação de diagnóstico. Ainda é preciso reconstruir e validar essa cadeia, resolver o CRC da exportação e revisar as tabelas restantes. Não houve assinatura, instalação ou teste físico. A candidata não deve ser carregada.
 
@@ -18,7 +18,7 @@ The [candidate](../variants/nx809j-msm-eva-port/) was built twice for ARM64 with
 
 All 491 function bodies match before relocation. Text, init, exit and data relocations match after six anonymous constant ranges were verified byte for byte and symbol ordering was normalized. The [reports](../validation/msm-eva-20261231-helpers/) retain the results and limitations.
 
-**Reconstruction remains partial.** Seven of eight export CRCs match. `msm_cvp_open` is `0x0d24073e` in the candidate and `0x8e552234` in stock. Probes with a `void *` return, enum or unsigned parameter and a newer header also differed. The type difference remains unresolved. The complete runtime still differs in ordered code, anonymous data, BSS, alternative and jump tables. Matching bodies and selected relocations do not establish full functional equivalence.
+**Reconstruction remains partial.** Seven of eight export CRCs match. `msm_cvp_open` is `0x0d24073e` in the candidate and `0x8e552234` in stock. Probes with a `void *` return, enum or unsigned parameter and a newer header also differed. The type difference remains unresolved. All 382 shared KCFI tags match, including `msm_cvp_open`. Ten diagnostic builds with different type visibility did not reproduce the stock CRC. The diagnostic changes were not adopted in the candidate. See the [report](../validation/msm-eva-20261231-helpers/type-visibility.json). The complete runtime still differs in ordered code, anonymous data, BSS, alternative and jump tables. Matching bodies and selected relocations do not establish full functional equivalence.
 
 The eight providers use stock diagnostic CRCs for their own transitive imports. Four provider builds reported unresolved diagnostic symbols. The provider chain, export CRC and remaining tables need further review. No signing, installation or hardware test occurred. Do not load this candidate.
 
@@ -47,6 +47,11 @@ python3 tools/build_msm_eva_source_review.py \
 
 python3 tools/compare_msm_eva_relocations.py \
   --stock "$STOCK_DIR/msm-eva.ko" --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
+
+python3 tools/probe_msm_eva_type_visibility.py \
+  --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT" \
+  --stock "$STOCK_DIR/msm-eva.ko" --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko" \
+  --output "$NEW_DIR/type-visibility"
 ~~~
 
 ## Fontes / Sources

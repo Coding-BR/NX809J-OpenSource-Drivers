@@ -34,6 +34,20 @@ class MsmEvaSourceReview(unittest.TestCase):
         for source in plan["external_files"]:
             self.assertEqual(sha(ROOT / source["path"]), source["sha256"])
 
+    def test_type_visibility_is_diagnostic(self):
+        report = json.loads((EVIDENCE / "type-visibility.json").read_text())
+        candidate = json.loads((ROOT / "validation/msm-eva-20261231-candidate.json").read_text())
+        self.assertEqual(report["stock_sha256"], candidate["stock_sha256"])
+        self.assertEqual(report["candidate_sha256"], candidate["candidate_sha256"])
+        self.assertEqual(report["shared_kcfi_tags"], 382)
+        self.assertEqual(report["kcfi_differences"], {})
+        self.assertEqual(report["stock_only_tags"], [])
+        self.assertEqual(report["candidate_only_tags"], [])
+        self.assertEqual(report["msm_cvp_open_kcfi"][0], report["msm_cvp_open_kcfi"][1])
+        self.assertEqual(len(report["trials"]), 10)
+        self.assertTrue(all(not trial["matches_stock"] for trial in report["trials"]))
+        self.assertFalse(report["device_test"])
+
     def test_evidence_does_not_claim_full_equivalence(self):
         candidate = json.loads((ROOT / "validation/msm-eva-20261231-candidate.json").read_text())
         providers = json.loads((EVIDENCE / "source-abi.json").read_text())
