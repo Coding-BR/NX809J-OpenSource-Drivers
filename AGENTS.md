@@ -6,3 +6,5 @@ Whenever a driver passes a validation stage or a new source file is found, updat
 - Update the driver report, README and [driver validation log](docs/driver-validation-log.md). Refresh the device dashboard after physical validation using the read-only collector.
 - Record exactly what passed, including limitations. Boot and identity do not establish full functional equivalence.
 - Preserve original files. Obtain specific authorization before loading, removing or replacing modules or writing device partitions.
+
+- Antes de um ensaio, confira se o módulo também existe no ramdisk vendor_boot e se aparece em modules.load ou modules.dep. O [relatório de sobreposição](validation/vendor-boot-module-overlaps.json) usa o inventário original e não comprova a origem carregada. Confirme sempre o Build ID em execução após o boot.

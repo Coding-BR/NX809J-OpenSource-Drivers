@@ -25,3 +25,9 @@ Connect and authorize the NX809J over USB, then run the command above from the r
 Blue means a live name and a file matching the original inventory. Green additionally requires the known signed file and matching recorded srcversion or Build ID. Purple indicates the separate IMEM probe when observed in parallel. The probe was removed from Magisk in the latest check. Gray means the name is absent from /proc/modules. Orange indicates a changed file or another state. An unlisted module may be loaded on demand, built into the kernel or internally named differently. Functional failure requires its own test.
 
 The dashboard covers the 305 original vendor_dlkm files and the separate IMEM probe. The 103 system_dlkm files and boot modules are outside this dashboard for now.
+
+## Cópias no ramdisk / Ramdisk copies
+
+O [inventário de sobreposição](../validation/vendor-boot-module-overlaps.json) compara o vendor_boot original com vendor_dlkm. Encontrou 224 nomes iguais, com bytes originais idênticos. O campo modules_load_lines indica entradas explícitas na lista do ramdisk. A busca de dependências cobre modules.dep e exclui softdeps e carregamentos em tempo de execução. Confira o Build ID ativo após cada ensaio.
+
+The [overlap inventory](../validation/vendor-boot-module-overlaps.json) compares the stock vendor_boot and vendor_dlkm files. It found 224 shared names with identical stock bytes. The modules_load_lines field identifies explicit ramdisk load entries. Dependency traversal covers modules.dep and excludes soft dependencies and runtime requests. Check the live Build ID after each trial.
