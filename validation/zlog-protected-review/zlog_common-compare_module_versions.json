@@ -1,0 +1,66 @@
+{
+  "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+  "candidate_sha256": "f8d000dd3038840767f61661df0d042323bdb5ae8f9bb5024bd984aa44eb3ea5",
+  "imports": {
+    "stock_count": 32,
+    "candidate_count": 36,
+    "matching": [
+      "__arch_copy_from_user",
+      "__fortify_panic",
+      "__kmalloc_cache_noprof",
+      "__kmalloc_noprof",
+      "__mutex_init",
+      "__stack_chk_fail",
+      "_printk",
+      "alloc_workqueue",
+      "alt_cb_patch_nops",
+      "cancel_delayed_work",
+      "delayed_work_timer_fn",
+      "init_timer_key",
+      "kfree",
+      "kmalloc_caches",
+      "kstrdup",
+      "ktime_get_real_ts64",
+      "mem_alloc_profiling_key",
+      "memcpy",
+      "memset",
+      "misc_register",
+      "module_layout",
+      "mutex_lock",
+      "mutex_unlock",
+      "queue_delayed_work_on",
+      "rtc_time64_to_tm",
+      "snprintf",
+      "sprintf",
+      "strncmp",
+      "strncpy",
+      "sys_tz",
+      "vsnprintf",
+      "zlog_write_internal"
+    ],
+    "stock_only": [],
+    "candidate_only": [
+      "__srcu_read_lock",
+      "__srcu_read_unlock",
+      "destroy_workqueue",
+      "synchronize_srcu"
+    ],
+    "crc_differences": {}
+  },
+  "exports": {
+    "stock_count": 5,
+    "candidate_count": 6,
+    "matching": [
+      "zlog_client_notify",
+      "zlog_client_record",
+      "zlog_register_client",
+      "zlog_reset_client",
+      "zlog_unregister_client"
+    ],
+    "stock_only": [],
+    "candidate_only": [
+      "zlog_register_client_protected"
+    ],
+    "crc_differences": {}
+  }
+}

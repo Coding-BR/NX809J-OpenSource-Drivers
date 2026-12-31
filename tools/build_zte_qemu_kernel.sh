@@ -14,6 +14,9 @@ make -C "$KERNEL_SOURCE" O="$OUT/kernel-build" ARCH=arm64 LLVM=1 tinyconfig
   -e SERIAL_AMBA_PL011 -e SERIAL_AMBA_PL011_CONSOLE -e OF -e GPIOLIB -e OF_GPIO \
   -e POWER_SUPPLY -e PM -e POSIX_TIMERS -e HIGH_RES_TIMERS \
   -e ARM_PSCI_FW -e ARM_ARCH_TIMER -e ARM_GIC -e ARM_GIC_V3
+if [[ ${ZLOG:-0} == 1 ]]; then
+  "$KERNEL_SOURCE/scripts/config" --file "$OUT/kernel-build/.config" -e RTC_CLASS -d RTC_HCTOSYS -e FUTEX -e FUTEX_PI
+fi
 if [[ ${HARDENED:-0} == 1 ]]; then
   "$KERNEL_SOURCE/scripts/config" --file "$OUT/kernel-build/.config" \
     -e CFI_CLANG -e CFI_ICALL_NORMALIZE_INTEGERS -e MODVERSIONS -e GENKSYMS

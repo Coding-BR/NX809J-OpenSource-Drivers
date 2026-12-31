@@ -26,6 +26,10 @@
 
 **AWP1921 · revisão offline / offline review.** [A variante evita espera pelo próprio trabalho](docs/awp1921-worker-review.md). Os testes simulados passaram com diferenças documentadas. Sem instalação. / Simulated tests passed with documented differences. No installation.
 
+**ZLOG · revisão protegida offline / Protected offline review.** [zlog_test e zlog_common](docs/zlog-test-protected-review.md) passaram em testes ARM64 isolados. A validação no smartphone permanece pendente. / Isolated ARM64 tests passed. Phone validation remains pending.
+
+[Instruções de continuidade / Continuation instructions](PROMPT_RECONSTRUCAO_NX809J.md)
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

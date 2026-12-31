@@ -1,0 +1,27 @@
+{
+  "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+  "candidate_sha256": "f8d000dd3038840767f61661df0d042323bdb5ae8f9bb5024bd984aa44eb3ea5",
+  "stock_tag_count": 12,
+  "candidate_tag_count": 13,
+  "shared_tag_count": 12,
+  "shared_tags": {
+    "init_module": "0x6fbb3035",
+    "zlog_client_notify": "0x441dde05",
+    "zlog_client_record": "0xa9602e21",
+    "zlog_comm_ioctl": "0x2af6cdbb",
+    "zlog_comm_open": "0x9829071d",
+    "zlog_comm_read": "0xf4e9d97c",
+    "zlog_comm_release": "0x9829071d",
+    "zlog_comm_write": "0xc3d43b4d",
+    "zlog_handle_work": "0xa607748c",
+    "zlog_register_client": "0x09fbc74f",
+    "zlog_reset_client": "0xd56e2c54",
+    "zlog_unregister_client": "0xd56e2c54"
+  },
+  "differences": {},
+  "stock_only": [],
+  "candidate_only": [
+    "zlog_register_client_protected"
+  ],
+  "scope": "Only named functions with identifiable prefixes in both ELF files are compared."
+}

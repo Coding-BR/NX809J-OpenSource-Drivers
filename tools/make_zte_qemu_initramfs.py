@@ -8,6 +8,8 @@ import stat
 
 SUITES = {
     "zte_misc": ("zte_misc.ko", "zte_misc_lifecycle_test.ko"),
+    "zlog_protected": ("zlog_test_support.ko", "zte_misc.ko", "zlog_common.ko",
+                       "zlog_test.ko", "zlog_lifetime_test.ko", "zlog_node_collision.ko"),
     "zte_power_supply": ("zte_power_supply.ko", "zte_power_supply_test.ko"),
 }
 

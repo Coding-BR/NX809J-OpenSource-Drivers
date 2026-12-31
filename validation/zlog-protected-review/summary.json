@@ -1,0 +1,97 @@
+{
+  "scope": "Offline ARM64 build and isolated generic kernel tests only",
+  "device_test": false,
+  "installed": false,
+  "full_binary_equivalence": false,
+  "modules": {
+    "zte_misc": {
+      "stock_sha256": "6455a3c97f10d10914248c4a92b0f92b06a8e06921def9c56c6a57a863703f9d",
+      "candidate_sha256": "55ca1d9127df72924c300a1ab57239b71c007875b5af7e3aee75d21704c39bff",
+      "identical_builds": 2,
+      "imports_checked": 37,
+      "legacy_exports": {
+        "zte_poweroff_charging_status": "0x7851be11",
+        "zte_misc_register_callback": "0xfd820cec",
+        "zte_misc_get_node_val": "0x61792b78"
+      },
+      "candidate_exports": {
+        "zte_misc_register_callback": "0xfd820cec",
+        "zte_misc_register_owned": "0x6af9a6f7",
+        "zte_misc_unregister_owned": "0x6af9a6f7",
+        "zte_misc_get_node_val": "0x61792b78",
+        "zte_poweroff_charging_status": "0x7851be11"
+      }
+    },
+    "zlog_common": {
+      "stock_sha256": "cc84a3119927bc189fb60a2d2d5e339e93e5ab0bb127316a1fd4f4ccfcad8da0",
+      "candidate_sha256": "f8d000dd3038840767f61661df0d042323bdb5ae8f9bb5024bd984aa44eb3ea5",
+      "identical_builds": 2,
+      "imports_checked": 36,
+      "legacy_exports": {
+        "zlog_client_notify": "0xd8fcc09c",
+        "zlog_client_record": "0x6935e881",
+        "zlog_register_client": "0x4da5b954",
+        "zlog_unregister_client": "0x5256c993",
+        "zlog_reset_client": "0x5256c993"
+      },
+      "candidate_exports": {
+        "zlog_client_notify": "0xd8fcc09c",
+        "zlog_client_record": "0x6935e881",
+        "zlog_register_client": "0x4da5b954",
+        "zlog_register_client_protected": "0x3f195093",
+        "zlog_unregister_client": "0x5256c993",
+        "zlog_reset_client": "0x5256c993"
+      }
+    },
+    "zlog_test": {
+      "stock_sha256": "e595c91cb5ef517c620d362c82eb05bca98cd5726757b9a6cb7cb96a788747e1",
+      "candidate_sha256": "2f1645b9c3295b0a5dcde138c256738e37d583f8fd19584235ef76ad205c3dcc",
+      "identical_builds": 2,
+      "imports_checked": 21,
+      "legacy_exports": {},
+      "candidate_exports": {}
+    }
+  },
+  "qemu": {
+    "markers": [
+      "START",
+      "SMP_4",
+      "FAULT_PATHS",
+      "CALLBACK_DRAINED",
+      "REPORT_DELIVERED",
+      "PASS"
+    ],
+    "console_sha256": {
+      "console.log": "3ee217adc16900df01658f242ae913d2f231491a1aa75aed5dccfaca981b63c3",
+      "console-2.log": "27843976aa9197436ac4d0350b70de99defb6bd1f425a866c6fdf13c19e01af9",
+      "console-3.log": "4a0a79edd27249d1965d381a40d044a40d12db8dd3b4f0de8599f9f4468301d7",
+      "console-4.log": "a339f32873f9951f4e00036ca74bf0504f614be7390ccca69702afc253490899",
+      "console-5.log": "30b33dd1634b400b1b5a7595d98b3de2837446f7e746df49c55b912d846327ab"
+    },
+    "runs": 5,
+    "cpus": 4,
+    "image_sha256": "157e62245eb07dc0b5dfca7bbe279faceee3945a5f75f79b650e996c75aed7aa",
+    "config_sha256": "07a24b2f6723a2fc266ac08e7c40169c0db221fb79182d4c73b4e3440afabe4e",
+    "allocation_failures": 5,
+    "node_registration_failure": true,
+    "concurrent_unregister": true,
+    "enable_disable_unload_cycles": 10,
+    "report_delivery": true,
+    "guest_only_instrumentation": "Allocation failure injection and log writer stub"
+  },
+  "source_sha256": {
+    "variants/protected/zlog_common/Makefile": "6ffaf6714026e23209c92d3dbbffb11f57c71dc5ac0762daafda9c6dc2e5b48b",
+    "variants/protected/zlog_common/zlog_common.c": "88785dae408982d4c2886186b6f2d6fb06df381373de2647a44eb57d38417b6e",
+    "variants/protected/zlog_common/zlog_common.h": "8559bc0a7738c41736285ad98b6defe92bf66a1edf2d8052c320f557a00f190b",
+    "variants/protected/zlog_common/zlog_common_protected.h": "6deb4dc291a73e997f99f4aadc4828b4ec570f481784a2f71edd5273766b81a9",
+    "variants/protected/zlog_test/Makefile": "7d8163a7b8dfab36aadce2cb86e7dd0dc21b1f01519838fae16c54c9225bba05",
+    "variants/protected/zlog_test/zlog_test.c": "bad64fbf7fe009f80341d46ff40a9e0e572d224547463e5d51822e0a9b0d2204",
+    "tests/kernel/zlog_protected/Makefile": "bc86390bc7f10a40c1f83685463b62c635cf8ddd8487e427803cf8ad1908c22d",
+    "tests/kernel/zlog_protected/init.c": "8768a1588a4e0b3750ac14882425c82778d0577e287a061a7ef752ef7241d574",
+    "tests/kernel/zlog_protected/zlog_lifetime_test.c": "c02fd8219d3ef2643d4770b859b2fcc7d599171dc01315f165fbc34c2d3c4767",
+    "tests/kernel/zlog_protected/zlog_node_collision.c": "68bcbb058e60d78049d931082aef141ffcd7734e69439bcb10fa7a52154466b1",
+    "tests/kernel/zlog_protected/zlog_test_support.c": "d2f2577951f45f272fe85ca850bf8f3012055536786df3342fab1ad88b6986b3",
+    "tools/build_zlog_protected_review.sh": "e6fffe304aa67b201375859b54558a6c8752b2ec7e0668129e2aa798a7204e28",
+    "tools/run_zlog_protected_qemu.sh": "7f822d545727c78685fa1b606f90801f938d1ec1d997e3470655484cd344ec2d"
+  }
+}

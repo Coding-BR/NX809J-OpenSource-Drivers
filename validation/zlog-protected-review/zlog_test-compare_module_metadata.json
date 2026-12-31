@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "zlog_test"
+      ],
+      "candidate": [
+        "zlog_test"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL v2"
+      ],
+      "candidate": [
+        "GPL v2"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "zlog_common,zte_misc"
+      ],
+      "candidate": [
+        "zte_misc,zlog_common"
+      ],
+      "match": false
+    },
+    "alias": {
+      "stock": [],
+      "candidate": [],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "cleanup_module",
+    "dump",
+    "init_module",
+    "poll",
+    "zlog_enable_test_get",
+    "zlog_enable_test_set",
+    "zlog_test1_thread",
+    "zlog_test2_thread",
+    "zlog_test3_thread",
+    "zlog_test4_thread",
+    "zlog_test5_thread"
+  ],
+  "candidate_function_names": [
+    "cleanup_module",
+    "dump",
+    "init_module",
+    "poll",
+    "run_test",
+    "zlog_enable_test_get",
+    "zlog_enable_test_set",
+    "zlog_test1_thread",
+    "zlog_test2_thread",
+    "zlog_test3_thread",
+    "zlog_test4_thread",
+    "zlog_test5_thread",
+    "zlog_test_stop"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 11
+}

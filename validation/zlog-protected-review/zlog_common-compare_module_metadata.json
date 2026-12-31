@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "zlog_common"
+      ],
+      "candidate": [
+        "zlog_common"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL v2"
+      ],
+      "candidate": [
+        "GPL v2"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "zlog_exception"
+      ],
+      "candidate": [
+        "zlog_exception"
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [],
+      "candidate": [],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "init_module",
+    "zlog_client_notify",
+    "zlog_client_record",
+    "zlog_comm_create_ctrl_dev",
+    "zlog_comm_ioctl",
+    "zlog_comm_open",
+    "zlog_comm_read",
+    "zlog_comm_release",
+    "zlog_comm_write",
+    "zlog_handle_work",
+    "zlog_register_client",
+    "zlog_reset_client",
+    "zlog_unregister_client"
+  ],
+  "candidate_function_names": [
+    "init_module",
+    "zlog_client_notify",
+    "zlog_client_record",
+    "zlog_comm_create_ctrl_dev",
+    "zlog_comm_ioctl",
+    "zlog_comm_open",
+    "zlog_comm_read",
+    "zlog_comm_release",
+    "zlog_comm_write",
+    "zlog_handle_work",
+    "zlog_register_client",
+    "zlog_register_client_locked",
+    "zlog_register_client_protected",
+    "zlog_reset_client",
+    "zlog_same_client",
+    "zlog_unregister_client"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 13
+}
