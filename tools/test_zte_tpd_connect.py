@@ -27,7 +27,7 @@ class Connect(BufferCopy):
     extra_stubs = ('syna_tcm_detect_device', 'syna_dev_set_up_app_fw', 'syna_dev_set_up_input_device',
                    'syna_tcm_switch_fw_mode', 'syna_tcm_get_boot_info', 'syna_tcm_set_report_dispatcher',
                    'syna_request_managed_device', 'gpio_to_desc', 'gpiod_to_irq', 'devm_request_threaded_irq',
-                   'input_unregister_device', 'msleep', 'alloc_workqueue', 'init_timer_key',
+                   'input_unregister_device', 'devm_free_irq', 'msleep', 'alloc_workqueue', 'init_timer_key',
                    'delayed_work_timer_fn', 'queue_delayed_work_on')
     def __init__(self, path):
         self.data_symbols = CALLBACKS
@@ -103,6 +103,8 @@ class Connect(BufferCopy):
             elif name == 'devm_request_threaded_irq':
                 self.calls.append((name,x[0],x[1]&0xffffffff,x[2],self.callback_name(x[3]),x[4],string(uc,x[5]),x[6]))
                 result=self.irq_result
+            elif name == 'devm_free_irq':
+                self.calls.append((name, x[0], x[1] & 0xffffffff, x[2]))
             elif name == 'input_unregister_device':
                 self.calls.append((name,x[0]))
             elif name == 'msleep':

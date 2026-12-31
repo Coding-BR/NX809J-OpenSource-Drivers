@@ -21,6 +21,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--build', required=True, type=Path)
     ap.add_argument('--out', required=True, type=Path)
+    ap.add_argument('--jobs', type=int, default=1, choices=range(1, 9))
     args = ap.parse_args()
     out = args.out.resolve()
     build = args.build.resolve()
@@ -37,7 +38,7 @@ def main():
     shutil.copytree(build / 'module/include', module / 'include')
     with (module / 'Makefile').open('a') as f:
         f.write('\nccflags-y += -ferror-limit=0 ' + ' '.join('-Werror='+w for w in WARNINGS) + '\n')
-    command = ['make', '--output-sync=target', '-k', '-j1', '-C', os.environ['KERNEL_SOURCE'],
+    command = ['make', '--output-sync=target', '-k', f'-j{args.jobs}', '-C', os.environ['KERNEL_SOURCE'],
                'O=' + os.environ['KERNEL_OUT'], 'ARCH=arm64', 'LLVM=1', 'KBUILD_GENDWARFKSYMS_STABLE=1',
                'M=' + str(module), 'KBUILD_EXTRA_SYMBOLS=' + str(build / 'resolved.symvers'), 'modules']
     with (out / 'strict.log').open('w') as log:

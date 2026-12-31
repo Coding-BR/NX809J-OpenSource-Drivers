@@ -1,5 +1,19 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Desconexão e falha da fila / Disconnect and queue failure
+
+A [desconexão](../validation/zte-tpd-disconnect.json) passou em 1.920 cenários simulados. A fila de reflash e o trabalho associado agora usam campos tipados. A candidata também encerra o observador do carregador e limpa o ponteiro da fila liberada.
+
+Na falha de alocação da fila, o original tenta agendar trabalho com ponteiro nulo no modelo simulado. A candidata retorna ENOMEM, libera a IRQ, remove o registro do callback quando existente e libera a entrada. Os [12 cenários de falha](../validation/zte-tpd-connect-queue-failure.json) passaram. Essa diferença de segurança é intencional. A [documentação Linux 6.12](https://docs.kernel.org/6.12/core-api/workqueue.html) descreve a fila exigida por queue_delayed_work_on. O código local de kernel/workqueue.c, SHA-256 192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e, confirma o uso posterior da fila pelo temporizador.
+
+São **421.003 verificações offline** em 69 suítes. A comparação normalizada iguala 113 de 359 nomes e mantém 246 diferentes. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 334 diagnósticos em 44 arquivos. Duas compilações independentes produziram o mesmo hash. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Disconnect passed 1,920 simulated scenarios. The reflash queue and work item now use typed fields. The candidate also stops the charger observer and clears the freed queue pointer.
+
+On queue allocation failure, the original attempts to schedule work with a null pointer in the simulation. The candidate returns ENOMEM, releases the IRQ, removes an existing callback registration and releases the input device. All 12 failure scenarios passed. This safety deviation is intentional. The Linux 6.12 documentation describes the queue required by queue_delayed_work_on. The local kernel/workqueue.c confirms subsequent use of the queue by the timer.
+
+The suite totals 421,003 offline checks across 69 suites. Normalized comparison matches 113 of 359 names, with 246 different. The strict build reports 334 diagnostics in 44 files. Two independent builds produced the same hash. The candidate remains partial, unsigned and uninstalled.
+
 ## Conexão e firmware / Connection and firmware
 
 A [conexão](../validation/zte-tpd-connect.json) passou em 115 cenários simulados, incluindo duas verificações de assinatura de callback inválida. O [preparo do firmware](../validation/zte-tpd-app-fw.json) passou em 2.304 casos de modo, atraso e falhas. A alocação da fila de reflash teve sucesso nos cenários de conexão. A falha dessa alocação continua sem validação e impede uma conclusão de equivalência.

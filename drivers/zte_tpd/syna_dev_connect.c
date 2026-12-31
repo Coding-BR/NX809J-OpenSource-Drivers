@@ -10,6 +10,7 @@ int syna_dev_connect(struct syna_tcm *tcm)
 	struct syna_hw_interface *hw;
 	struct device *parent;
 	const char *fn = "syna_dev_connect";
+	bool dispatcher_registered;
 	int ret;
 
 	if (!dev) {
@@ -53,6 +54,7 @@ int syna_dev_connect(struct syna_tcm *tcm)
 			printk("\0016[info ] %s: Bootloader status: 0x%x\n", fn, dev->boot_info.reserved_01[0]);
 	}
 	ret = syna_tcm_set_report_dispatcher(dev, 16, syna_dev_process_unexpected_reset, tcm);
+	dispatcher_registered = ret >= 0;
 	if (ret < 0)
 		printk("\0013[error] %s: Fail to register the handling function of unexpected reset\n", fn);
 	parent = syna_request_managed_device();
@@ -76,6 +78,16 @@ int syna_dev_connect(struct syna_tcm *tcm)
 	hw->irq_enabled = 1;
 	printk("\0016[info ] %s: Interrupt handler registered\n", "syna_dev_request_irq");
 	tcm->reflash_queue = alloc_workqueue("%s", 0x6000a, 1, "syna_reflash");
+	if (!tcm->reflash_queue) {
+		/* A delayed work item cannot be queued on a null workqueue. */
+		devm_free_irq(parent, hw->irq_id, tcm);
+		hw->irq_id = 0;
+		hw->irq_enabled = 0;
+		if (dispatcher_registered)
+			syna_tcm_set_report_dispatcher(dev, 16, NULL, NULL);
+		ret = -ENOMEM;
+		goto irq_failed;
+	}
 	INIT_DELAYED_WORK(&tcm->reflash_work, syna_dev_reflash_startup_work);
 	queue_delayed_work_on(32, tcm->reflash_queue, &tcm->reflash_work, 50);
 	tcm->power_state = 1;

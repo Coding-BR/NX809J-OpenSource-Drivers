@@ -283,7 +283,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **CoreSight e térmica offline.** [coresight-tgu e qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md) coincidem em 9/9 e 20/20 funções e 17/17 e 27/27 CRCs. Nada foi instalado.
 
-**Touchscreen em reconstrução.** Conexão e preparação do firmware passaram em 2.419 casos simulados. O conjunto soma 420.991 verificações offline. O layout das filas foi conferido no BTF do aparelho. O [relatório](docs/zte-tpd-reconstruction.md) registra as limitações. O driver não foi instalado.
+**Touchscreen em reconstrução.** A desconexão e a falha da fila passaram em 1.932 casos simulados. O conjunto soma 421.003 verificações offline. O layout das filas foi conferido no BTF do aparelho. O [relatório](docs/zte-tpd-reconstruction.md) registra as limitações. O driver não foi instalado.
 
 Na etapa anterior, a leitura e a escrita brutas passaram em 23.040 casos simulados. O total é de 49.367 verificações.  O [zte_tpd](docs/zte-tpd-reconstruction.md) passou em 499 comparações de toque, 182 testes do observador da bateria, 3 testes de filas, 94 ensaios SPI, 911 ensaios TouchComm v1, 1.728 combinações de limites e 812 ensaios de controle e reinício em ARM64, 11 comparações de inicialização, 138 cenários de energia e 13 critérios de layout ELF. Os cinco CRCs de exportação coincidem. A compilação rigorosa ainda falha. O NX809J segue com o touchscreen original.
 
@@ -1013,7 +1013,7 @@ python3 lab-app/client.py sample both --seconds 8
 
 **CoreSight and thermal offline matches.** [coresight-tgu and qcom-spmi-temp-alarm](docs/core-thermal-reconstruction.md#english) match 9/9 and 20/20 functions and 17/17 and 27/27 CRCs. Nothing was installed.
 
-**Touchscreen reconstruction in progress.** Connection and firmware setup passed 2,419 simulated cases. The suite totals 420,991 offline checks. Queue layout was checked against device BTF. The [report](docs/zte-tpd-reconstruction.md) records the limitations. The driver was not installed.
+**Touchscreen reconstruction in progress.** Disconnect and queue allocation failure passed 1,932 simulated cases. The suite totals 421,003 offline checks. Queue layout was checked against device BTF. The [report](docs/zte-tpd-reconstruction.md) records the limitations. The driver was not installed.
 
 In the previous stage, raw reads and writes passed 23,040 simulated cases, bringing the total to 49,367 checks.  [zte_tpd](docs/zte-tpd-reconstruction.md) passed 499 touch comparisons, 182 battery observer checks, 3 workqueue checks, 94 SPI tests, 911 TouchComm v1 tests, 1,728 transfer-limit cases and 3,116 control, reset and command cases 17,712 report FIFO cases and 1,920 disconnect cases, 11 device initialization comparisons and 138 power scenarios on emulated ARM64, plus 13 ELF layout checks. All five export CRCs match. The stricter build still fails. The original driver remains active on the NX809J.
 
