@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Identificação e limites de transferência passaram em 32.832 casos simulados. Restam 370 diagnósticos em 56 arquivos. Sem instalação. / Identification and transfer limits passed 32,832 simulated cases. 370 diagnostics remain in 56 files. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Consultas de informações passaram em 17.280 casos ARM64. Referência Synaptics registrada. Restam 370 diagnósticos em 56 arquivos. Sem instalação. / Information queries passed 17,280 ARM64 cases. Synaptics reference recorded. 370 diagnostics remain in 56 files. No installation.
 
 **31/12/2026 ·** [AW9620x](aw9620x-nx809j-offline-review.md). Transporte I²C revisado com 224 comparações e 96 casos adicionais de transferência incompleta. A candidata repete transferências incompletas. Sem instalação. / I²C transport passed 224 comparisons and 96 additional short-transfer cases. The candidate retries incomplete transfers. No installation.

@@ -44,6 +44,8 @@ SUITES['device-id'] = 280
 SUITES['build-id'] = 17280
 SUITES['app-info'] = 6912
 SUITES['info-queries'] = 10368
+SUITES['identify'] = 5184
+SUITES['rw-size'] = 27648
 
 
 def functions(path):
