@@ -1,6 +1,17 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
 
+
+## Liberação TouchComm / TouchComm teardown
+
+A liberação agora usa os seis buffers tipados. Os [5.377 cenários](../validation/zte-tpd-tcm-remove.json) comparam ordem, indisponibilidade do dispositivo gerenciado, contabilidade dos buffers e categorias de log. A primeira comparação detectou a inversão dos dois últimos buffers. A ordem foi corrigida conforme o original. O ponteiro de dados permanece inalterado após a liberação, como no original, e não deve ser reutilizado.
+
+A bateria soma **426.432 verificações em 71 suítes**. Duas compilações limpas coincidiram. A comparação normalizada continua em 113 de 359 nomes. Restam 297 diagnósticos rigorosos em 42 arquivos. A candidata permanece parcial e sem instalação.
+
+TouchComm teardown now uses six typed buffers. The [5,377 scenarios](../validation/zte-tpd-tcm-remove.json) compare ordering, managed-device failures, buffer bookkeeping and log categories. The initial comparison found the last two buffers reversed. Their order was corrected to match stock. The data pointer remains unchanged after release as in stock and must not be reused.
+
+The full suite contains **426,432 checks across 71 suites**. Two clean builds matched. Normalized comparison remains at 113 of 359 names. 297 strict diagnostics remain in 42 files. The candidate remains partial and uninstalled.
+
 ## Inicialização Synaptics / Synaptics initialization
 
 A [sondagem ARM64](../validation/zte-tpd-probe-state.json) passou em 52 combinações de falha, modo de boot e conclusão. Ela compara os campos selecionados, callbacks e parâmetros de alocação e da fila. A [análise Ghidra](../validation/zte-tpd-probe-ghidra.json) usou os 1.408 bytes do símbolo original. O [script](../tools/ghidra/InspectProbe.java) recebe `NX_GHIDRA_PROBE_SIZE` e `NX_GHIDRA_OUTPUT` e deve ser executado em um projeto sem análise automática. Os [tipos do kernel](../validation/zte-tpd-kernel-work-abi.json) foram conferidos pelo BTF do aparelho.

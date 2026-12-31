@@ -1,142 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+/* Match the stock release order and its buffer bookkeeping. */
+static __always_inline void release_buffer(struct tcm_buffer *buf)
+{
+	struct device *device;
+
+	if (buf->lock_depth)
+		printk("\0013[error ] %s: Buffer still in used, %d references\n",
+		       "syna_tcm_buf_release", buf->lock_depth);
+	device = syna_request_managed_device();
+	if (device) {
+		if (buf->data)
+			devm_kfree(device, buf->data);
+	} else {
+		printk("\0013[error ] %s: Invalid managed device\n",
+		       "syna_pal_mem_free");
+	}
+	/* The stock routine clears size, length and depth, leaving data unchanged. */
+	buf->buf_size = 0;
+	buf->data_length = 0;
+	buf->lock_depth = 0;
+}
+
 void syna_tcm_remove_device(struct tcm_dev *tcm)
 {
-  __int64 a1 = (__int64)(unsigned long)tcm;
-  void *v3; // x0
-  __int64 v5; // x20
-  __int64 v6; // x0
-  __int64 v7; // x2
-  __int64 v8; // x2
-  __int64 v9; // x20
-  __int64 v10; // x0
-  __int64 v11; // x2
-  __int64 v12; // x2
-  __int64 v13; // x20
-  __int64 v14; // x0
-  __int64 v15; // x2
-  __int64 v16; // x2
-  __int64 v17; // x20
-  __int64 v18; // x0
-  __int64 v19; // x2
-  __int64 v20; // x2
-  __int64 v21; // x20
-  __int64 v22; // x0
-  __int64 v23; // x2
-  __int64 v24; // x2
-  __int64 v25; // x20
-  __int64 v26; // x0
-  __int64 v27; // x2
-  __int64 v28; // x0
-  __int64 v29; // x2
+	struct device *device;
 
-  if ( a1 )
-  {
-    if ( *(_BYTE *)(a1 + 784) )
-      printk(unk_34845, "syna_tcm_buf_release", *(unsigned __int8 *)(a1 + 784));
-    v5 = *(_QWORD *)(a1 + 720);
-    v6 = syna_request_managed_device();
-    if ( v6 )
-    {
-      if ( v5 )
-        devm_kfree(v6, v5);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v7);
-    }
-    v8 = *(unsigned __int8 *)(a1 + 712);
-    *(_QWORD *)(a1 + 728) = 0;
-    *(_BYTE *)(a1 + 784) = 0;
-    if ( (_DWORD)v8 )
-      printk(unk_34845, "syna_tcm_buf_release", v8);
-    v9 = *(_QWORD *)(a1 + 648);
-    v10 = syna_request_managed_device();
-    if ( v10 )
-    {
-      if ( v9 )
-        devm_kfree(v10, v9);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v11);
-    }
-    v12 = *(unsigned __int8 *)(a1 + 640);
-    *(_QWORD *)(a1 + 656) = 0;
-    *(_BYTE *)(a1 + 712) = 0;
-    if ( (_DWORD)v12 )
-      printk(unk_34845, "syna_tcm_buf_release", v12);
-    v13 = *(_QWORD *)(a1 + 576);
-    v14 = syna_request_managed_device();
-    if ( v14 )
-    {
-      if ( v13 )
-        devm_kfree(v14, v13);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v15);
-    }
-    v16 = *(unsigned __int8 *)(a1 + 464);
-    *(_QWORD *)(a1 + 584) = 0;
-    *(_BYTE *)(a1 + 640) = 0;
-    if ( (_DWORD)v16 )
-      printk(unk_34845, "syna_tcm_buf_release", v16);
-    v17 = *(_QWORD *)(a1 + 400);
-    v18 = syna_request_managed_device();
-    if ( v18 )
-    {
-      if ( v17 )
-        devm_kfree(v18, v17);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v19);
-    }
-    v20 = *(unsigned __int8 *)(a1 + 320);
-    *(_QWORD *)(a1 + 408) = 0;
-    *(_BYTE *)(a1 + 464) = 0;
-    if ( (_DWORD)v20 )
-      printk(unk_34845, "syna_tcm_buf_release", v20);
-    v21 = *(_QWORD *)(a1 + 256);
-    v22 = syna_request_managed_device();
-    if ( v22 )
-    {
-      if ( v21 )
-        devm_kfree(v22, v21);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v23);
-    }
-    v24 = *(unsigned __int8 *)(a1 + 392);
-    *(_QWORD *)(a1 + 264) = 0;
-    *(_BYTE *)(a1 + 320) = 0;
-    if ( (_DWORD)v24 )
-      printk(unk_34845, "syna_tcm_buf_release", v24);
-    v25 = *(_QWORD *)(a1 + 328);
-    v26 = syna_request_managed_device();
-    if ( v26 )
-    {
-      if ( v25 )
-        devm_kfree(v26, v25);
-    }
-    else
-    {
-      printk(unk_3BE43, "syna_pal_mem_free", v27);
-    }
-    *(_QWORD *)(a1 + 336) = 0;
-    *(_BYTE *)(a1 + 392) = 0;
-    *(_QWORD *)a1 = 0;
-    *(_QWORD *)(a1 + 72) = 0;
-    v28 = syna_request_managed_device();
-    if ( v28 )
-      devm_kfree(v28, a1);
-    else
-      printk(unk_3BE43, "syna_pal_mem_free", v29);
-    v3 = unk_3AC8E;
-  }
-  else
-  {
-    v3 = unk_3365A;
-  }
-  printk(v3, "syna_tcm_remove_device");
+	if (!tcm) {
+		printk("\0013[error ] %s: Invalid handle\n", "syna_tcm_remove_device");
+		return;
+	}
+	release_buffer(&tcm->buffer_02d0);
+	release_buffer(&tcm->buffer_0288);
+	release_buffer(&tcm->message_buf);
+	release_buffer(&tcm->buffer_0190);
+	release_buffer(&tcm->report_buf);
+	release_buffer(&tcm->resp_buf);
+	tcm->owner = NULL;
+	tcm->transport = NULL;
+	device = syna_request_managed_device();
+	if (device)
+		devm_kfree(device, tcm);
+	else
+		printk("\0013[error ] %s: Invalid managed device\n", "syna_pal_mem_free");
+	printk("\0016[info ] %s: exit\n", "syna_tcm_remove_device");
 }

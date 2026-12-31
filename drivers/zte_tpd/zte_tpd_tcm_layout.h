@@ -6,6 +6,7 @@
 
 struct tcm_dev;
 struct tcm_hw_platform;
+struct syna_tcm;
 
 typedef u64 tcm_unaligned_u64
 	__attribute__((aligned(1), may_alias));
@@ -132,7 +133,7 @@ struct tcm_buffer {
 
 /* Partial overlay containing only offsets proven by the NX809J stock ELF. */
 struct tcm_dev {
-	u8 reserved_0000[0x08];
+	struct syna_tcm *owner;
 	union {
 		u16 detection_state;
 		struct {
@@ -172,7 +173,8 @@ struct tcm_dev {
 		/* Legacy name retained while older reconstructed callers migrate. */
 		struct tcm_buffer response;
 	};
-	u8 reserved_0190[0x58];
+	struct tcm_buffer buffer_0190;
+	u8 reserved_01d8[0x10];
 	u32 timing_01e8;
 	u32 timing_01ec;
 	u8 reserved_01f0[0x08];
@@ -187,7 +189,9 @@ struct tcm_dev {
 	u8 reserved_021c[0x04];
 	struct completion command_completion;
 	struct tcm_buffer message_buf;
-	u8 reserved_0288[0xc0];
+	struct tcm_buffer buffer_0288;
+	struct tcm_buffer buffer_02d0;
+	u8 reserved_0318[0x30];
 	u8 rw_mutex[0x30];
 	u8 reserved_0378[0x02];
 	u8 predict_reading_enabled;
@@ -209,6 +213,10 @@ struct tcm_dev {
 	tcm_post_reset_callback_fn post_reset_callback;
 };
 
+static_assert(offsetof(struct tcm_dev, owner) == 0x00);
+static_assert(offsetof(struct tcm_dev, buffer_0190) == 0x190);
+static_assert(offsetof(struct tcm_dev, buffer_0288) == 0x288);
+static_assert(offsetof(struct tcm_dev, buffer_02d0) == 0x2d0);
 static_assert(offsetof(struct tcm_dev, detection_state) == 0x08);
 static_assert(offsetof(struct tcm_dev, firmware_mode) == 0x09);
 static_assert(offsetof(struct tcm_dev, build_id) == 0x0c);
