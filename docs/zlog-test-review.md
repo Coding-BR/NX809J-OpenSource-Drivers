@@ -1,5 +1,7 @@
 # zlog_test · Reconstrução parcial / Partial reconstruction
 
+[Revisão do ciclo de vida / Lifetime review](zlog-test-lifetime-review.md)
+
 ## Português
 
 A candidata recupera a interface `zlog_enable_test`, cinco filas de trabalho, os registros de teste e os callbacks de consulta e dump. A análise usa o módulo ARM64 original e suas relocações. As [fontes](../references/nx809j-zlog-test/SOURCE.md) registram a procedência.
