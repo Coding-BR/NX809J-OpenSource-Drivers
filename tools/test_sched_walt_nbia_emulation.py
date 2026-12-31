@@ -227,6 +227,12 @@ class Image:
             data = data.split(b"\0", 1)[0]
             uc.mem_write(a, data.ljust(c, b"\0"))
             result = a
+        elif name == "skip_spaces":
+            result = a
+            while bytes(uc.mem_read(result, 1)) in (b" ", b"\t", b"\r", b"\n", b"\v", b"\f"):
+                result += 1
+        elif name == "sched_clock":
+            result = 123456789
         elif name == "strim":
             data = bytearray()
             for offset in range(256):
@@ -251,6 +257,10 @@ class Image:
                 if value & 0x80000000:
                     value -= 1 << 32
                 data = str(value).encode()
+            elif fmt == b"scp_data:%d.%d\n":
+                values = [args[3] & 0xffffffff, args[4] & 0xffffffff]
+                values = [v - (1 << 32) if v & 0x80000000 else v for v in values]
+                data = ("scp_data:%d.%d\n" % tuple(values)).encode()
             elif fmt == b"[%d, %d] [%d, %d] [%d, %d] [%d, %d]\n":
                 values = [r & 0xffffffff for r in args[3:8]]
                 stack = uc.reg_read(arm.UC_ARM64_REG_SP)
@@ -797,6 +807,49 @@ def extra_sysfs_cases(images, check):
             image.uc.hook_del(hook)
 
 
+def scp_config_cases(images, check):
+    sequences = [
+        (b"", b"no delimiter", b"0@", b"1@", b"1@0", b"1@1@worker:0:120"),
+        (b"42@2@worker:1:50@render:2:99", b"43@1@main:0:130", b"0@0"),
+        (b"7@10@a:0:0@b:0:99@c:0:100@d:0:140", b"7@11", b"7@-1@a:0:0"),
+        (b"1@1@a:3:10", b"1@1@a:1:100", b"1@1@a:0:141", b"1@1@a:0:99"),
+        (b"1@2@no-colon@a:0:1@b:0:2", b"1@2@a::1", b"1@2@:0:1",
+         b"1@2@a:0:", b"1@2@a:0:1:extra", b"1@2@@a:0:1"),
+        (b" 42 @ 2 @alpha:0:12@beta:2:40", b"-2@1@x:-1:0", b"abc@1@x:0:1"),
+        (b"1@1@abcdefghijklmnopq:0:99", b"1@1@x:0:4294967296"),
+    ]
+    rng = random.Random(809)
+    for _ in range(180):
+        fields = [rng.choice((b"1", b"0", b"-1", b"abc", b"42")),
+                  rng.choice((b"1", b"2", b"10", b"11", b"-2", b""))]
+        for _ in range(rng.randrange(1, 5)):
+            fields.append(rng.choice((b"", b"nocolon", b"t:0:1", b"u:1:99", b"v:2:0",
+                                      b"x:3:2", b"q:0:141", b"a::1", b"a:0:1:extra")))
+        sequences.append((b"@".join(fields),))
+    for debug in (0, 1):
+        for sequence in sequences:
+            results = []
+            for image in images:
+                uc = image.uc
+                scp = image.symbols["scp_udata"]
+                uc.mem_write(scp, bytes(272))
+                uc.mem_write(scp + 0xf8, struct.pack("<Q", 987654321))
+                uc.mem_write(scp + 0x108, bytes([debug]))
+                uc.mem_write(image.symbols["sched_nbia_class_persisted_debug"], struct.pack("<I", debug))
+                image.logs = []
+                returns = []
+                for text in sequence:
+                    addr = RING + 0xf100
+                    uc.mem_write(addr, text + b"\0" + bytes(1024))
+                    returns.append(image.call("sched_class_persisted_store", 0, 0, addr, len(text)) & 0xffffffff)
+                out = RING + 0xf900
+                uc.mem_write(out, bytes(256))
+                shown = image.call("sched_class_persisted_show", 0, 0, out) & 0xffffffff
+                results.append((returns, shown, bytes(uc.mem_read(out, 256)),
+                                bytes(uc.mem_read(scp, 272)), image.logs[:]))
+            check("scp_config_store_show", results, [debug, [x.decode() for x in sequence]])
+
+
 def scp_control_cases(images, check):
     values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
               b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
@@ -896,6 +949,7 @@ def run(stock, candidate):
     counts["atoi"] = 0
     counts["affinity_sysfs_store_show"] = 0
     counts["affinity_sysfs_candidate_safety"] = 0
+    counts["scp_config_store_show"] = 0
     failures = []
 
     def check(name, results, case):
@@ -1013,6 +1067,7 @@ def run(stock, candidate):
     priority_cases(images, check)
     wakeup_cases(images, check, rng)
     extra_sysfs_cases(images, check)
+    scp_config_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

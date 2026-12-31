@@ -78,6 +78,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["atoi"], 9)
         self.assertEqual(emulation["cases_by_function"]["affinity_sysfs_store_show"], 4)
         self.assertEqual(emulation["cases_by_function"]["affinity_sysfs_candidate_safety"], 2)
+        self.assertEqual(emulation["cases_by_function"]["scp_config_store_show"], 374)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

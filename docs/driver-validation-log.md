@@ -848,3 +848,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · despertar de tarefas / task wakeup.** [A rotina](sched-walt-nbia-reconstruction.md) passou em 2.028 cenários emulados e um teste exclusivo de proteção contra tarefa nula. A candidata usa alocação atômica. Restam 41 nomes ausentes, com 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / Concurrent table updates and device behavior remain unverified.
 
 **WALT · controle de afinidade / affinity control.** [Conversor e controles](sched-walt-nbia-reconstruction.md) passaram em nove entradas e quatro sequências emuladas. Dois testes exclusivos verificam a proteção de entradas e índices. Restam 38 nomes ausentes. Dois builds idênticos. Sem instalação. / Kernel affinity calls were stubbed.
+
+**WALT · configuração SCP / SCP configuration.** [Leitura e escrita](sched-walt-nbia-reconstruction.md) passaram em 374 sequências emuladas com relógio simulado. A comparação inclui estado e mensagens. Restam 36 nomes ausentes. Dois builds idênticos. Sem instalação. / Sysfs registration and real task behavior remain unverified.

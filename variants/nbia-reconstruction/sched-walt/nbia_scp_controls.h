@@ -17,6 +17,7 @@ extern int sched_nbia_class_persisted_debug;
 	ssize_t name##_show(struct kobject *, struct kobj_attribute *, char *); \
 	ssize_t name##_store(struct kobject *, struct kobj_attribute *, const char *, size_t)
 
+NBIA_SCP_CONTROL(sched_class_persisted);
 NBIA_SCP_CONTROL(sched_class_persisted_debug);
 NBIA_SCP_CONTROL(sched_class_persisted_active_tms);
 #undef NBIA_SCP_CONTROL
