@@ -665,6 +665,66 @@ def restore_cases(images, check):
             image.uc.hook_del(hook)
 
 
+def wakeup_cases(images, check, rng):
+    hooks = []
+    for image in images:
+        image.restores = []
+        def intercept(uc, pc, size, _, image=image):
+            image.restores.append(tuple(uc.reg_read(r) & 0xffffffff for r in ARGS[:2]))
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+        address = image.symbols["q_restore_cfs_task"]
+        hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+    cases = [(eligible, queued, target_policy, current_policy, changed, pos, debug, fail)
+             for eligible, queued, target_policy, current_policy, changed, pos, debug, fail
+             in itertools.product((0, 1), (0, 1), (0, 1, 2, 3, 7, 8), (0, 1, 2),
+                                  (0, 1), (-1, 0, 99), (0, 1), (0, 1))]
+    cases.extend((rng.randrange(3), rng.randrange(3), rng.randrange(12), rng.randrange(5),
+                  rng.randrange(3), rng.randrange(-1, 100), rng.randrange(3), rng.randrange(2))
+                 for _ in range(300))
+    try:
+        for eligible, queued, policy, current_policy, changed, pos, debug, fail in cases:
+            requested = rng.choice((0, 1, 128, 255, 0x1234, 0xffffffff))
+            scp_debug = rng.randrange(3)
+            target_eligible = rng.randrange(3)
+            results = []
+            for image, offset in zip(images, (3320, 5184)):
+                uc = image.uc
+                current, task = RING + 0xa000, RING + 0xb000
+                image.reset_heap()
+                image.fail_alloc = bool(fail)
+                image.logs, image.restores = [], []
+                uc.mem_write(current + offset + 448, bytes(48))
+                uc.mem_write(task + offset + 448, bytes(48))
+                uc.mem_write(current + offset + 456, bytes([eligible]))
+                uc.mem_write(current + offset + 480, struct.pack("<Ii", queued, 123))
+                uc.mem_write(task + offset + 456, bytes([target_eligible]))
+                uc.mem_write(current + 1352, struct.pack("<I", current_policy))
+                uc.mem_write(task + 1352, struct.pack("<I", policy))
+                uc.mem_write(current + 1800, struct.pack("<I", 7))
+                uc.mem_write(task + 1800, struct.pack("<II", 42, 51))
+                uc.mem_write(task + 2320, b"child\0")
+                uc.mem_write(image.symbols["prio_adj_info_data_changed"], bytes([changed]))
+                uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<I", debug))
+                uc.mem_write(image.symbols["scp_udata"] + 0x108, bytes([scp_debug]))
+                table = image.symbols["sched_prio_adjusted_info"]
+                uc.mem_write(table, bytes(2000))
+                if pos >= 0:
+                    uc.mem_write(table + pos * 20, struct.pack("<5I", 51, 7, 0, 118, requested))
+                image.call("nbia_wakeup_new_task", 0, task)
+                results.append((image.restores[:], image.logs[:],
+                                [size for _, size in image.allocations], len(image.frees)))
+            check("nbia_wakeup_new_task", results,
+                  [eligible, queued, policy, current_policy, changed, pos, debug, fail, requested, scp_debug, target_eligible])
+        # Stock dereferences a null task when the changed flag is set.
+        for image in images:
+            image.uc.mem_write(image.symbols["prio_adj_info_data_changed"], b"\1")
+        images[1].call("nbia_wakeup_new_task", 0, 0)
+        check("wakeup_candidate_null_safety", [True, True], [])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+
+
 def scp_control_cases(images, check):
     values = (b"", b"0", b"1", b"2", b"-1", b"-2", b"60000", b"60001", b"32000",
               b"+1junk", b"nonsense", b"4294967295", b"4294967296", b"  -1 \n")
@@ -759,6 +819,8 @@ def run(stock, candidate):
         counts[name + "_store_show"] = 0
     counts["priority_store_show"] = 0
     counts["priority_candidate_safety"] = 0
+    counts["nbia_wakeup_new_task"] = 0
+    counts["wakeup_candidate_null_safety"] = 0
     failures = []
 
     def check(name, results, case):
@@ -874,6 +936,7 @@ def run(stock, candidate):
     restore_cases(images, check)
     scp_control_cases(images, check)
     priority_cases(images, check)
+    wakeup_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

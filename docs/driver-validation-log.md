@@ -841,3 +841,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **WALT · controles SCP / SCP controls.** [Depuração e tempo ativo](sched-walt-nbia-reconstruction.md) passaram em 28 cenários emulados por par. Restam 44 nomes de funções ausentes. Dois builds idênticos. Os controles ainda não foram registrados. Sem instalação. / Controls remain unregistered. No installation.
 
 **WALT · tabela de prioridade / priority table.** [Leitura e escrita](sched-walt-nbia-reconstruction.md) passaram em 16 sequências emuladas, incluindo rotação de 102 entradas. Um teste verifica a proteção do índice negativo. Restam 42 nomes ausentes. Dois builds idênticos. Sem instalação. / The candidate bounds a wrapped index. No installation.
+
+**WALT · despertar de tarefas / task wakeup.** [A rotina](sched-walt-nbia-reconstruction.md) passou em 2.028 cenários emulados e um teste exclusivo de proteção contra tarefa nula. A candidata usa alocação atômica. Restam 41 nomes ausentes, com 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / Concurrent table updates and device behavior remain unverified.

@@ -73,6 +73,8 @@ class NbiaEvidenceTests(unittest.TestCase):
             self.assertEqual(emulation["cases_by_function"][name + "_store_show"], 28)
         self.assertEqual(emulation["cases_by_function"]["priority_store_show"], 16)
         self.assertEqual(emulation["cases_by_function"]["priority_candidate_safety"], 1)
+        self.assertEqual(emulation["cases_by_function"]["nbia_wakeup_new_task"], 2028)
+        self.assertEqual(emulation["cases_by_function"]["wakeup_candidate_null_safety"], 1)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 
