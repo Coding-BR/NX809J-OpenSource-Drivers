@@ -19,6 +19,7 @@ SUITES['tcm-allocate'] = 2016
 SUITES['v1-detect'] = 1080
 SUITES['sysfs-debug'] = 384
 SUITES['sysfs-reset'] = 11520
+SUITES['game-recovery'] = 432
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
@@ -129,6 +130,8 @@ def main():
                          all(result[k] == v for k, v in hashes.items()))
         if suite == 'sysfs-debug':
             checks['sysfs_debug_cleanup_reviewed'] = result.get('intentional_cleanup_cases') == 4
+        if suite == 'game-recovery':
+            checks['game_recovery_null_hardware_guard'] = result.get('null_hardware_safety_cases') == 4
         tests[suite] = result['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())

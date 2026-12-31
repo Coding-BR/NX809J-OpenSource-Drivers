@@ -171,7 +171,9 @@ struct syna_tcm {
 	u32 gesture_config_05b8;
 	u8 reserved_05bc[0x08];
 	u32 gesture_config_05c4;
-	u8 reserved_05c8[0x30];
+	u8 reserved_05c8[0x14];
+	u32 play_game_mode;
+	u8 reserved_05e0[0x18];
 	u32 default_report_rate;
 	u32 touch_level_low;
 	u32 touch_level_middle;
@@ -273,6 +275,7 @@ static_assert(offsetof(struct syna_tcm, testing_dir) == 0x3a8);
 static_assert(offsetof(struct syna_tcm, reflash_work) == 0x3c8);
 static_assert(offsetof(struct syna_tcm, reflash_initialized) == 0x583);
 static_assert(offsetof(struct syna_tcm, reflash_ready) == 0x588);
+static_assert(offsetof(struct syna_tcm, play_game_mode) == 0x5dc);
 static_assert(offsetof(struct syna_tcm, default_report_rate) == 0x5f8);
 static_assert(offsetof(struct syna_tcm, reflash_queue) == 0x430);
 static_assert(offsetof(struct syna_tcm, helper_pending) == 0x520);

@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Restauração do modo de jogo passou em 432 comparações e quatro casos de proteção adicionais. Restam 265 diagnósticos em 37 arquivos. Sem instalação. / Game-mode recovery passed 432 comparisons and four additional guard cases. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Reset sysfs passou em 11.520 cenários simulados. Restam 266 diagnósticos em 38 arquivos. Sem reset físico ou instalação. / Sysfs reset passed 11,520 simulated cases. 266 diagnostics remain in 38 files. No physical reset or installation.
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). SCM recuperou 11 versões de importação. Coincidem 93/93 importações e 132/132 funções. Ainda há 80 imports diagnósticos. Sem instalação. / SCM recovered 11 import versions. 93 imports and 132 functions match. 80 imports remain diagnostic. No installation.

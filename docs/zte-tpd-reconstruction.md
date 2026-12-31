@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Restauração do modo de jogo / Game-mode recovery
+
+A [rotina tipada](../validation/zte-tpd-game-recovery.json) passou em 432 comparações simuladas. A ordem dos comandos e o atraso foram conferidos com objetos de hardware válidos. A candidata também verifica a ausência do objeto de hardware antes de acessar seus campos. Quatro casos adicionais verificam esse caminho somente na candidata. A [análise Ghidra](../validation/zte-tpd-game-recovery-ghidra.json) cobriu 408 bytes.
+
+A bateria soma **441.864 verificações em 76 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 265 diagnósticos rigorosos em 37 arquivos. A candidata continua parcial, sem assinatura e sem instalação.
+
+[Typed recovery](../validation/zte-tpd-game-recovery.json) passed 432 simulated comparisons. Command order and delay were checked with valid hardware objects. The candidate also checks for a missing hardware object before accessing its fields. Four additional cases check that path on the candidate only. [Ghidra analysis](../validation/zte-tpd-game-recovery-ghidra.json) covered 408 bytes.
+
+The full suite contains **441,864 checks across 76 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 265 strict diagnostics remain in 37 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Reset sysfs / Sysfs reset
 
 O [reset tipado](../validation/zte-tpd-sysfs-reset.json) passou em 11.520 cenários simulados. A comparação cobre análise da entrada, estado de conexão, modo de energia, callbacks de hardware, leitura de eventos e erros do reset de software. A [análise Ghidra](../validation/zte-tpd-sysfs-reset-ghidra.json) cobriu 384 bytes do símbolo original. Nenhum reset físico foi executado.
