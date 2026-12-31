@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Crescimento do buffer TCM v1 / TCM v1 buffer growth
+
+O crescimento do buffer de leitura agora preserva o cabeçalho em uma rotina tipada. As [850 comparações simuladas](../validation/zte-tpd-v1-read-message.json) incluem falhas na segunda e terceira alocações. A continuação e o despacho ainda contêm código em reconstrução.
+
+A bateria soma **506.623 verificações em 97 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 117 diagnósticos rigorosos em 16 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Read-buffer growth now preserves the header in a typed routine. The [850 simulated comparisons](../validation/zte-tpd-v1-read-message.json) include second- and third-allocation failures. Continuation and dispatch still contain code under reconstruction.
+
+The suite contains **506,623 checks across 97 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 117 strict diagnostics remain in 16 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Descarte TCM v1 / TCM v1 discard
 
 O descarte de mensagens inválidas foi separado em uma rotina tipada com limite de 100 leituras. As [834 comparações simuladas](../validation/zte-tpd-v1-read-message.json) incluem término antecipado, falhas de leitura, alocação e tamanhos de transporte. A continuação e o despacho ainda contêm código em reconstrução.

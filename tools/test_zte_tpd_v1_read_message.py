@@ -16,7 +16,7 @@ TASK = 0xb00000
 BUFFER, REPORT, RESPONSE, PLATFORM, OUTPUT, ALLOCATION = (
     TASK + offset for offset in (0x4000, 0x8000, 0xa000, 0xc000, 0xe000, 0x10000))
 READ, CALLBACK = STUB + 0x800, STUB + 0x900
-SERVICES = dict.fromkeys(('_printk', 'complete', 'completion_done', 'devm_kfree',
+SERVICES = dict.fromkeys(('__fortify_panic', '_printk', 'complete', 'completion_done', 'devm_kfree',
                          'devm_kmalloc', 'memcpy', 'memset', 'mutex_lock',
                          'mutex_unlock', 'usleep_range_state'), 0)
 
@@ -100,10 +100,13 @@ class Message(Touch):
                 result = x
             elif name == 'devm_kmalloc':
                 self.calls.append(('alloc', y))
-                result = 0 if self.alloc_fail else ALLOCATION + self.allocated
+                self.alloc_calls += 1
+                result = 0 if self.alloc_fail or self.alloc_calls == self.fail_alloc_at else ALLOCATION + self.allocated
                 self.allocated += (y + 15) & ~15
             elif name == 'devm_kfree':
                 self.calls.append(('free', y))
+            elif name == '__fortify_panic':
+                raise ValueError('Fortify rejected a buffer access')
             elif name == 'complete':
                 self.calls.append(('complete',))
             elif name == 'usleep_range_state':
@@ -115,11 +118,12 @@ class Message(Touch):
 
     def run(self, code, payload, fail_at, callback, predict, crc, allocate=False,
             managed=True, alloc_fail=False, chunk_enabled=0, unit=0, limit=0,
-            discard_clear_at=None, max_read=0):
+            discard_clear_at=None, max_read=0, fail_alloc_at=0):
         uc = self.uc
         self.code, self.payload, self.fail_at = code, payload, fail_at
         self.managed, self.alloc_fail = managed, alloc_fail
         self.discard_clear_at, self.sleep_count = discard_clear_at, 0
+        self.fail_alloc_at, self.alloc_calls = fail_alloc_at, 0
         self.index, self.allocated, self.calls = 0, 0, []
         uc.mem_write(DEVICE, bytes(0x2000))
         uc.mem_write(TASK + 0x4000, bytes(0x20000))
@@ -171,6 +175,9 @@ def main():
               for unit, limit in ((4, 8), (4, 16), (8, 16), (4, 4))]
     cases += [(3, b'abc', fail, False, False, False, False, True, False, 0, 0, 0, clear, size)
               for fail in (-1, 1, 2) for clear in (1, 3, None) for size in (0, 32)]
+    cases += [(code, bytes(range(12)), -1, False, False, crc, True, True, False,
+               0, 0, 0, None, 0, failure)
+              for code in (0, 0x10, 0x20, 0x80) for crc in (False, True) for failure in (2, 3)]
     failures, count = [], 0
     for case in cases:
         count += 1

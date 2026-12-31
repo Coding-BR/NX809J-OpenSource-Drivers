@@ -30,6 +30,40 @@ static __always_inline int syna_tcm_v1_discard_message(struct tcm_dev *tcm)
   return -242;
 }
 
+/* Grow the message buffer while preserving its already received header. */
+static __always_inline int syna_tcm_v1_grow_message(struct tcm_buffer *buf,
+                                                    u32 size)
+{
+  struct device *device;
+  u8 *old_data = buf->data;
+  u8 *new_data;
+
+  if (size <= buf->buf_size)
+    return 0;
+  device = syna_request_managed_device();
+  new_data = device && size <= INT_MAX ?
+             devm_kmalloc(device, size, GFP_KERNEL | __GFP_ZERO) : NULL;
+  if (!new_data || !old_data) {
+    device = syna_request_managed_device();
+    if (device) {
+      if (new_data)
+        devm_kfree(device, new_data);
+      if (old_data)
+        devm_kfree(device, old_data);
+    }
+    buf->data = NULL;
+    buf->buf_size = 0;
+    return -243;
+  }
+  memcpy(new_data, old_data, buf->buf_size);
+  device = syna_request_managed_device();
+  if (device)
+    devm_kfree(device, old_data);
+  buf->data = new_data;
+  buf->buf_size = size;
+  return 0;
+}
+
 int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
 {
   __int64 a1 = (__int64)tcm_dev;
@@ -42,7 +76,6 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
   int v9; // w9
   __int64 v10; // x8
   unsigned int v11; // w8
-  unsigned int *v12; // x21
   const void *v13; // x20
   __int64 v14; // x0
   __int64 v15; // x2
@@ -272,7 +305,6 @@ int syna_tcm_v1_read_message(struct tcm_dev *tcm_dev, u8 *code)
     v35 = -241;
     goto initial_read_failed;
   }
-  v12 = &tcm_dev->message_buf.buf_size;
   v204 = (const void **)&tcm_dev->message_buf.data;
   if (v7 > tcm_dev->message_buf.buf_size) {
     v35 = syna_tcm_buf_alloc_impl(&tcm_dev->message_buf, v7);
@@ -792,103 +824,31 @@ LABEL_329:
     v35 = -241;
     goto LABEL_327;
   }
-  v38 = *(unsigned __int8 *)(a1 + 896);
-  v39 = *(unsigned __int8 *)(a1 + 900);
-  v40 = v23 + 5;
-  v41 = v23 + 7;
-  v42 = v37 + 3;
-  v43 = v38 == 0;
-  v44 = v38 | v39;
-  v45 = v39 + 1;
-  if ( v43 )
-    v41 = v40;
-  if ( v43 )
-    v42 = v37 + 1;
-  v46 = v41 + v45;
-  v47 = v42 + v45;
-  if ( (v44 & 1) != 0 )
-    v48 = v46;
-  else
-    v48 = v40;
-  if ( (v44 & 1) != 0 )
-    v49 = v47;
-  else
-    v49 = v37 + 1;
-  v200 = v37;
-  if ( *(_BYTE *)(a1 + 640) )
-    printk(unk_38244, "syna_tcm_buf_lock", *(unsigned __int8 *)(a1 + 640));
-  mutex_lock(a1 + 592);
-  v50 = *(unsigned int *)(a1 + 584);
-  v51 = v48 + 1;
-  ++*(_BYTE *)(a1 + 640);
-  if ( (unsigned int)v50 < v48 + 1 )
+  /* Account for the marker and optional CRC before growing the buffer. */
   {
-    v52 = *v204;
-    v53 = syna_request_managed_device();
-    if ( v53 )
-    {
-      if ( v48 < 0x7FFFFFFF )
-      {
-        v55 = (void *)devm_kmalloc(v53, v48 + 1, 3520);
-        *v204 = v55;
-        if ( v55 )
-        {
-          if ( v52 )
-          {
-            memcpy(v55, v52, v50);
-            v57 = syna_request_managed_device();
-            if ( v57 )
-              devm_kfree(v57, v52);
-            else
-              printk(unk_3BE43, "syna_pal_mem_free", v58);
-            *v12 = v51;
-            goto LABEL_81;
-          }
-          printk(unk_31A9A, "syna_tcm_buf_realloc", v56);
-          if ( !syna_request_managed_device() )
-            printk(unk_3BE43, "syna_pal_mem_free", v183);
-          v184 = *v204;
-          v180 = syna_request_managed_device();
-          if ( !v180 )
-            goto LABEL_292;
-          if ( !v184 )
-            goto LABEL_326;
-          v182 = v184;
-          goto LABEL_325;
-        }
-LABEL_291:
-        printk(unk_3703C, "syna_tcm_buf_realloc", v51);
-        v180 = syna_request_managed_device();
-        if ( !v180 )
-        {
-LABEL_292:
-          printk(unk_3BE43, "syna_pal_mem_free", v181);
-LABEL_326:
-          *v12 = 0;
-          printk(unk_3ABF0, "syna_tcm_v1_continued_read", v181);
-          syna_tcm_buf_unlock(&tcm_dev->message_buf);
-          v37 = v200;
-          v35 = -243;
-          goto LABEL_327;
-        }
-        if ( !v52 )
-          goto LABEL_326;
-        v182 = v52;
-LABEL_325:
-        devm_kfree(v180, v182);
-        goto LABEL_326;
-      }
-      v179 = unk_38286;
+    u8 crc_flag = tcm_dev->prediction_flag;
+    u8 marker = tcm_dev->marker_byte_enabled;
+
+    v48 = v23 + 5;
+    v49 = v37 + 1;
+    if ((crc_flag | marker) & 1) {
+      v48 += (crc_flag ? 2 : 0) + marker + 1;
+      v49 += (crc_flag ? 2 : 0) + marker + 1;
     }
-    else
-    {
-      v179 = unk_3BE43;
-    }
-    printk(v179, "syna_pal_mem_alloc", v54);
-    *v204 = nullptr;
-    goto LABEL_291;
   }
-LABEL_81:
+  v200 = v37;
+  if (tcm_dev->message_buf.lock_depth)
+    printk("\0013[error] %s: Buffer access out of balance, %d\n",
+           "syna_tcm_buf_lock", tcm_dev->message_buf.lock_depth);
+  mutex_lock((struct mutex *)tcm_dev->message_buf.mutex);
+  tcm_dev->message_buf.lock_depth++;
+  if (syna_tcm_v1_grow_message(&tcm_dev->message_buf, v48 + 1) < 0) {
+    syna_tcm_buf_unlock(&tcm_dev->message_buf);
+    v37 = v200;
+    v35 = -243;
+    goto LABEL_327;
+  }
+
   v59 = *(_QWORD *)(a1 + 72);
   v60 = *(_DWORD *)(a1 + 60);
   if ( !v60 )
