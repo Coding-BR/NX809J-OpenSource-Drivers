@@ -149,7 +149,9 @@ struct syna_tcm {
 	u32 touch_level_low;
 	u32 touch_level_middle;
 	u32 touch_level_high;
-	u8 reserved_0608[0x18];
+	u8 reserved_0608[0x04];
+	u32 display_rotation;
+	u8 reserved_0610[0x10];
 	struct delayed_work charger_work;
 	struct workqueue_struct *charger_queue;
 	struct notifier_block charger_notifier;
@@ -245,6 +247,7 @@ static_assert(offsetof(struct syna_tcm, max_y) == 0x3bc);
 static_assert(offsetof(struct syna_tcm, touch_level_low) == 0x5fc);
 static_assert(offsetof(struct syna_tcm, touch_level_middle) == 0x600);
 static_assert(offsetof(struct syna_tcm, touch_level_high) == 0x604);
+static_assert(offsetof(struct syna_tcm, display_rotation) == 0x60c);
 static_assert(offsetof(struct syna_tcm, charger_work) == 0x620);
 static_assert(offsetof(struct syna_tcm, charger_queue) == 0x688);
 static_assert(offsetof(struct syna_tcm, charger_notifier) == 0x690);

@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "d27d7188d330a3ae3c5471972b289e86e813141b545941381313aa11441411a6",
+  "candidate_sha256": "d94e207732892b9ee11fce0a4c3eabb9405bc2ca32d997bf3a5137b1a01f95f3",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "e45dd79619af1d2dc0e627b11f3f80615923548e",
+  "candidate_build_id": "d0201b942a58e8aee507f11b00dab2a5039094d4",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -52,7 +52,8 @@
     "dynamic-config": true,
     "play-game": true,
     "report-rate": true,
-    "touch-levels": true
+    "touch-levels": true,
+    "display-rotation": true
   },
   "offline_cases": {
     "resets": 8,
@@ -93,7 +94,8 @@
     "dynamic-config": 3892,
     "play-game": 432,
     "report-rate": 360,
-    "touch-levels": 2592
+    "touch-levels": 2592,
+    "display-rotation": 1000
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -386,7 +388,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 121,
+    "identical": 120,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -449,6 +451,7 @@
       "syna_dev_remove",
       "syna_dev_resume",
       "syna_dev_set_charger_mode",
+      "syna_dev_set_display_rotation",
       "syna_dev_set_follow_hand_level",
       "syna_dev_set_sensibility_level",
       "syna_dev_set_stability_level",

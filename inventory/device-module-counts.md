@@ -25,6 +25,10 @@ A contagem não inclui drivers embutidos no kernel, dados de armazenamento não 
 
 [Inventário por nome interno, arquivo e hash](../validation/device-module-inventory.json) · [Ferramenta de contagem](../tools/inventory_live_modules.py)
 
+Uma nova [checagem dos nomes carregados](../validation/device-loaded-names-check.json) em 2026-12-31T15:50:24.034393+00:00 encontrou 510 nomes em /proc/modules, todos iguais aos da coleta anterior. Os hashes das imagens de boot não foram coletados nessa checagem. [Repetir a checagem](../tools/check_loaded_module_names.py).
+
+A [fresh loaded-name check](../validation/device-loaded-names-check.json) found the same 510 names in /proc/modules. Boot-image hashes were not reread by this check.
+
 ### Método
 
 Foram lidos os arquivos das partições montadas, `/proc/modules` e as imagens `vendor_boot_a`, `boot_a` e `init_boot_a`. Os hashes dos arquivos extraídos foram comparados aos hashes obtidos no aparelho. Os nomes vieram de `modinfo -F name` nos arquivos ELF. O script recebe os hashes e as árvores extraídas por `--tree`, além das imagens e da coleta de `/proc/modules`. Requer `modinfo` e `lz4`.

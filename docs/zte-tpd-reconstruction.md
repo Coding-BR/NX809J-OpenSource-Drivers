@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Rotação da tela / Display rotation
+
+A sequência de três comandos passou em [1.000 casos ARM64](../validation/zte-tpd-display-rotation.json), incluindo falhas em cada etapa e leitura com ponteiro nulo. O original lê o campo antes de verificar o ponteiro. A candidata preserva essa ordem e a falha foi observada apenas na simulação. O [relatório completo](../validation/zte-tpd-trial.json) reúne 242.951 verificações offline. A compilação rigorosa registra 381 diagnósticos em 59 arquivos. Duas compilações coincidem. Sem instalação.
+
+The three-command sequence passed 1,000 ARM64 cases, including failures at each step and a null-pointer read. Stock reads the field before checking the pointer. The candidate preserves that order, with the fault observed only in simulation. The full report contains 242,951 offline checks. The strict build reports 381 diagnostics in 59 files. Two builds matched. No installation.
+
 ## Níveis de toque / Touch levels
 
 As rotinas de acompanhamento, sensibilidade e estabilidade usam campos com offsets conferidos em compilação. A [comparação ARM64](../validation/zte-tpd-touch-levels.json) passou em 2.592 casos com valores extremos, composição dos campos, falhas e mensagens simuladas. O [relatório completo](../validation/zte-tpd-trial.json) reúne 241.951 verificações offline. A [compilação rigorosa](../validation/zte-tpd-strict.json) registra 384 diagnósticos em 60 arquivos. Duas compilações coincidem. O driver continua parcial e não foi instalado.

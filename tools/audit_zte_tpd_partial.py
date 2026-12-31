@@ -32,6 +32,7 @@ SUITES['dynamic-config'] = 3892
 SUITES['play-game'] = 432
 SUITES['report-rate'] = 360
 SUITES['touch-levels'] = 2592
+SUITES['display-rotation'] = 1000
 
 
 def functions(path):
