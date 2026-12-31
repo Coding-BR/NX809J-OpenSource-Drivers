@@ -1,0 +1,79 @@
+{
+  "static": {
+    "__zte_lock_task_sighand": {
+      "stock_instructions": 33,
+      "candidate_instructions": 33,
+      "raw_instruction_matches": 33,
+      "named_call_normalized_matches": 33,
+      "identical_bytes": true,
+      "identical_relocation_records": true
+    },
+    "init_module": {
+      "stock_instructions": 55,
+      "candidate_instructions": 55,
+      "raw_instruction_matches": 55,
+      "named_call_normalized_matches": 55,
+      "identical_bytes": true,
+      "identical_relocation_records": false
+    },
+    "zte_add_del_listener": {
+      "stock_instructions": 162,
+      "candidate_instructions": 168,
+      "raw_instruction_matches": 79,
+      "named_call_normalized_matches": 79,
+      "identical_bytes": false,
+      "identical_relocation_records": false
+    },
+    "zte_cgroupstats_user_cmd": {
+      "stock_instructions": 2,
+      "candidate_instructions": 2,
+      "raw_instruction_matches": 2,
+      "named_call_normalized_matches": 2,
+      "identical_bytes": true,
+      "identical_relocation_records": true
+    },
+    "zte_mk_reply": {
+      "stock_instructions": 71,
+      "candidate_instructions": 71,
+      "raw_instruction_matches": 71,
+      "named_call_normalized_matches": 71,
+      "identical_bytes": true,
+      "identical_relocation_records": true
+    },
+    "zte_parse": {
+      "stock_instructions": 57,
+      "candidate_instructions": 105,
+      "raw_instruction_matches": 21,
+      "named_call_normalized_matches": 21,
+      "identical_bytes": false,
+      "identical_relocation_records": false
+    },
+    "zte_prepare_reply": {
+      "stock_instructions": 67,
+      "candidate_instructions": 67,
+      "raw_instruction_matches": 67,
+      "named_call_normalized_matches": 67,
+      "identical_bytes": true,
+      "identical_relocation_records": false
+    },
+    "zte_taskstats_user_cmd": {
+      "stock_instructions": 473,
+      "candidate_instructions": 473,
+      "raw_instruction_matches": 465,
+      "named_call_normalized_matches": 471,
+      "identical_bytes": false,
+      "identical_relocation_records": true
+    }
+  },
+  "parse_cases_passed": 2029,
+  "cpu_count_tested": 8,
+  "index_32_result_at_64_cpus": {
+    "stock": 0,
+    "candidate": 0
+  },
+  "limitations": [
+    "Modeled kernel helpers, not a running kernel",
+    "Static byte matches exclude relocation target semantics",
+    "Only zte_parse is emulated"
+  ]
+}

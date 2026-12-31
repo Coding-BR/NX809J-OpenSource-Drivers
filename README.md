@@ -74,6 +74,8 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **QRTR · parcial / partial.** [Variante OnePlus ajustada](docs/qrtr-source-review.md) compilada com 141/145 CRCs de importação e 5/8 de exportação. Sem instalação. / No installation. [Fonte do kernel compilada em objeto ARM64](docs/qrtr-source-review.md), com 27/54 funções brutas coincidentes. Módulo e CRCs pendentes, sem instalação. / Module and CRCs pending, no installation.
 
+**ZTE Stats · máscaras de CPU / CPU masks.** [A variante local](docs/zte-stats-wide-mask-review.md) passou nos testes de limites e preserva os 45 CRCs. Sem instalação da variante. / The variant remains uninstalled.
+
 **IMEM ZTE · revisão inline / inline review.** [Dois builds idênticos e 1.896 leituras simuladas](docs/zte-imem-inline-review.md). A variante não foi instalada. A identidade do módulo anterior foi conferida em modo somente leitura. / The experimental variant was not installed. The previously deployed module identity was checked read-only.
 
 **IMEM ZTE · parcial / partial.** [1.896 leituras simuladas coincidiram](docs/zte-imem-info-source-abi.md). Runtime e hardware permanecem pendentes. Sem instalação. / Runtime and hardware remain unverified. No installation.

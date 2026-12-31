@@ -1,0 +1,122 @@
+--- a/zte_stats_info.c
++++ b/zte_stats_info.c
+@@ -120,6 +120,7 @@
+ static int zte_parse(struct nlattr *attribute, unsigned long *mask)
+ {
+ 	unsigned int length;
++	unsigned long *bitmap = mask;
+ 	char *data;
+ 	int ret;
+ 
+@@ -134,10 +135,20 @@
+ 	if (!data)
+ 		return -ENOMEM;
+ 	nla_strscpy(data, attribute, length);
+-	/* The stock listener interface only uses the low 32 bits. */
+-	ret = bitmap_parselist(data, mask,
+-			       nr_cpu_ids < ZTE_TASKSTATS_LISTENER_CPUS ?
+-			       nr_cpu_ids : ZTE_TASKSTATS_LISTENER_CPUS);
++	/* The caller provides one word. Use scratch space for larger masks. */
++	if (nr_cpu_ids > BITS_PER_LONG) {
++		bitmap = kcalloc(BITS_TO_LONGS(nr_cpu_ids), sizeof(*bitmap),
++				 GFP_KERNEL);
++		if (!bitmap) {
++			kfree(data);
++			return -ENOMEM;
++		}
++	}
++	ret = bitmap_parselist(data, bitmap, nr_cpu_ids);
++	if (bitmap != mask) {
++		*mask = bitmap[0];
++		kfree(bitmap);
++	}
+ 	kfree(data);
+ 	return ret;
+ }
+--- a/tests/host_stubs.h
++++ b/tests/host_stubs.h
+@@ -33,6 +33,8 @@
+ #define static_assert _Static_assert
+ #endif
+ #define GFP_KERNEL 0x0cc0u
++#define BITS_PER_LONG (sizeof(unsigned long) * CHAR_BIT)
++#define BITS_TO_LONGS(n) (((n) + BITS_PER_LONG - 1) / BITS_PER_LONG)
+ #define PAGE_SIZE 4096u
+ #define NSEC_PER_USEC 1000u
+ #define NSEC_PER_SEC 1000000000ULL
+@@ -191,6 +193,7 @@
+ struct mm_struct *get_task_mm(struct task_struct *task);
+ void mmput(struct mm_struct *mm);
+ void *kmalloc(size_t size, unsigned int flags);
++void *kcalloc(size_t count, size_t size, unsigned int flags);
+ void *kmalloc_node(size_t size, unsigned int flags, int node);
+ void kfree(const void *pointer);
+ static inline unsigned long get_mm_hiwater_rss(struct mm_struct *mm)
+--- a/tests/host_test.c
++++ b/tests/host_test.c
+@@ -110,6 +110,13 @@
+ 	return calloc(1, size);
+ }
+ 
++void *kcalloc(size_t count, size_t size, unsigned int flags)
++{
++	if (size && count > SIZE_MAX / size)
++		return NULL;
++	return kmalloc(count * size, flags);
++}
++
+ void *kmalloc_node(size_t size, unsigned int flags, int node)
+ {
+ 	(void)node;
+@@ -136,12 +143,19 @@
+ int bitmap_parselist(const char *text, unsigned long *mask, unsigned int bits)
+ {
+ 	fake.last_parse_bits = bits;
+-	if (!strcmp(text, "0-1")) {
++	memset(mask, 0, BITS_TO_LONGS(bits) * sizeof(*mask));
++	if (!strcmp(text, "0-1") && bits >= 2) {
+ 		*mask = 3;
+ 		return 0;
+ 	}
+-	if (!strcmp(text, "32"))
+-		return bits > 32 ? 0 : -ERANGE;
++	if (!strcmp(text, "32") || !strcmp(text, "63") ||
++	    !strcmp(text, "64") || !strcmp(text, "65")) {
++		unsigned int bit = (unsigned int)atoi(text);
++		if (bit >= bits)
++			return -ERANGE;
++		mask[bit / BITS_PER_LONG] |= 1UL << (bit % BITS_PER_LONG);
++		return 0;
++	}
+ 	return -EINVAL;
+ }
+ 
+@@ -297,11 +311,25 @@
+ 	attribute = make_string_attribute("0-1");
+ 	EXPECT(zte_parse(&attribute, &mask) == 0);
+ 	EXPECT(mask == 3);
+-	nr_cpu_ids = 65;
+-	EXPECT(zte_parse(&attribute, &mask) == 0);
+-	EXPECT(fake.last_parse_bits == ZTE_TASKSTATS_LISTENER_CPUS);
++	nr_cpu_ids = 32;
+ 	attribute = make_string_attribute("32");
+ 	EXPECT(zte_parse(&attribute, &mask) == -ERANGE);
++	nr_cpu_ids = 33;
++	EXPECT(zte_parse(&attribute, &mask) == 0 && mask == (1UL << 32));
++	EXPECT(fake.last_parse_bits == 33);
++	nr_cpu_ids = 64;
++	attribute = make_string_attribute("63");
++	EXPECT(zte_parse(&attribute, &mask) == 0 && mask == (1UL << 63));
++	nr_cpu_ids = 65;
++	attribute = make_string_attribute("64");
++	EXPECT(zte_parse(&attribute, &mask) == 0 && mask == 0);
++	EXPECT(fake.last_parse_bits == 65);
++	attribute = make_string_attribute("65");
++	EXPECT(zte_parse(&attribute, &mask) == -ERANGE);
++	attribute = make_string_attribute("0-1");
++	fake.allocation_fail_after = fake.allocations + 1;
++	EXPECT(zte_parse(&attribute, &mask) == -ENOMEM);
++	fake.allocation_fail_after = -1;
+ 	nr_cpu_ids = ZTE_FAKE_CPUS;
+ 	attribute = make_string_attribute("0-1");
+ 	fake.allocation_fail_after = fake.allocations;

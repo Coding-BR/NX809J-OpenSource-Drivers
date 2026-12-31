@@ -1,0 +1,40 @@
+{
+  "scope": "Project-local experimental patch. Original source provenance is pinned in nx809j-zte-stats-info-local-strict-sources/sources.json.",
+  "project_files": [
+    {
+      "path": "drivers/zte_stats_info/zte_stats_info.c",
+      "sha256": "073f787c8b8ec0efb7189524c3868d80aa45eb0f2eeb08da72c69d951b422718"
+    },
+    {
+      "path": "drivers/zte_stats_info/tests/host_stubs.h",
+      "sha256": "42388aac7a9b0b23d1f6cc7766d51bc29ffee70760ae1456f7c75b1e775ab9a5"
+    },
+    {
+      "path": "drivers/zte_stats_info/tests/host_test.c",
+      "sha256": "ca2f04f9339a2e05aa208ab88d8737004d6ec517684b31fd1014904a2bc70397"
+    },
+    {
+      "path": "references/nx809j-zte-stats-wide-mask/wide-mask.patch",
+      "sha256": "6c64ba5d35c601d0f807c16bda785b0088a0193b095784906c668143ce086d68"
+    }
+  ],
+  "kernel_references": [
+    {
+      "path": "lib/bitmap-str.c",
+      "sha256": "73250db1308b39fee6aa949056f3d2e2ffe6c5d4237ce1b8d9f9b7ef3cc06982",
+      "url": "https://github.com/gregkh/linux/blob/v6.12.23/lib/bitmap-str.c",
+      "revision": "v6.12.23",
+      "license": "GPL-2.0",
+      "matches_upstream_bytes": true
+    },
+    {
+      "path": "include/linux/slab.h",
+      "sha256": "507d5dc88e20de541d1d33bc0f3cd3b7748bc36c9269ada682a69ee119ee941c",
+      "url": "https://github.com/gregkh/linux/blob/v6.12.23/include/linux/slab.h",
+      "revision": "v6.12.23",
+      "license": "GPL-2.0",
+      "matches_upstream_bytes": false
+    }
+  ],
+  "notes": "The local slab.h differs from upstream in unrelated comments and a typedef. The kcalloc definition agrees."
+}

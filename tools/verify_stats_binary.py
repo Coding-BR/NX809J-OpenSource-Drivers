@@ -106,7 +106,7 @@ def parse_list(text, nbits):
     return 0, bits
 
 
-def emulate(function, data, nbits, fail_alloc=False):
+def emulate(function, data, nbits, fail_alloc=False, fail_bitmap=False, guard=False):
     code, relocs = function
     uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     for addr, size in ((CODE, 0x10000), (STUB, 0x10000), (GLOBAL, 0x10000),
@@ -115,7 +115,7 @@ def emulate(function, data, nbits, fail_alloc=False):
         uc.mem_map(addr, size)
     uc.mem_write(CODE, code)
     uc.mem_write(GLOBAL, struct.pack("<I", nbits))
-    uc.mem_write(MASK, bytes(16))
+    uc.mem_write(MASK, bytes(8) + (b"\xa5" * 64 if guard else bytes(64)))
     if data is not None:
         length, payload = data
         uc.mem_write(ATTR, struct.pack("<HH", length, 0) + payload)
@@ -145,8 +145,10 @@ def emulate(function, data, nbits, fail_alloc=False):
             raise ValueError("Unsupported relocation " + str(kind))
         uc.mem_write(pc, struct.pack("<I", ins))
     calls = []
+    allocations = 0
 
     def hook(machine, address, size, _):
+        nonlocal allocations
         if address in helper_addr.values():
             name = next(k for k, v in helper_addr.items() if v == address)
             x0 = machine.reg_read(UC_ARM64_REG_X0)
@@ -154,7 +156,9 @@ def emulate(function, data, nbits, fail_alloc=False):
             x2 = machine.reg_read(UC_ARM64_REG_X2)
             calls.append(name)
             if name == "__kmalloc_noprof":
-                value = 0 if fail_alloc else HEAP
+                allocations += 1
+                value = 0 if fail_alloc or (fail_bitmap and allocations == 2) else (
+                    HEAP if allocations == 1 else HEAP + 0x10000)
             elif name == "nla_strscpy":
                 raw = bytes(machine.mem_read(x1 + 4, max(0, x2 - 1)))
                 raw = raw.split(b"\0", 1)[0] + b"\0"
@@ -186,6 +190,8 @@ def emulate(function, data, nbits, fail_alloc=False):
     if uc.reg_read(UC_ARM64_REG_PC) != STOP:
         raise ValueError("Emulation did not return")
     result = signed32(uc.reg_read(UC_ARM64_REG_X0) & 0xffffffff)
+    if guard and bytes(uc.mem_read(MASK + 8, 64)) != b"\xa5" * 64:
+        raise ValueError("Parser wrote beyond the caller's single word")
     return result, bytes(uc.mem_read(MASK, 8)).hex(), calls
 
 
@@ -230,13 +236,13 @@ def main():
         right = emulate(b["zte_parse"], data, 8, fail)
         if left != right:
             raise SystemExit(f"Mismatch case {i}: {left} != {right}")
-    # The candidate deliberately rejects CPU indices above 31.
+    # Report the index-32 behavior for the supplied candidate and stock.
     wide = (7, b"32\0")
     old = emulate(a["zte_parse"], wide, 64)
     new = emulate(b["zte_parse"], wide, 64)
     print(json.dumps({"static": static, "parse_cases_passed": len(cases),
                       "cpu_count_tested": 8,
-                      "wide_mask_intentional_difference": {"stock": old[0], "candidate": new[0]},
+                      "index_32_result_at_64_cpus": {"stock": old[0], "candidate": new[0]},
                       "limitations": ["Modeled kernel helpers, not a running kernel",
                                       "Static byte matches exclude relocation target semantics",
                                       "Only zte_parse is emulated"]}, indent=2))
