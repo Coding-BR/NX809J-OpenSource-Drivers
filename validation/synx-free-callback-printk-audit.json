@@ -1,5 +1,5 @@
 {
-  "scope": "Unique shared functions with identifiable relocations. Only w3 immediates near SYNX-format _printk calls are ignored. This is not whole-module equivalence.",
+  "scope": "Unique shared functions with identifiable relocations and fixed-size read-only constants. Only w3 immediates near SYNX-format _printk calls are ignored. This is not whole-module equivalence.",
   "stock_sha256": "40a10f0bccaaecc497331379ecec4a0b9ef6f218a6deeef21b23fb2b65804144",
   "candidate_sha256": "f7a7e0070a554b631b8c0dfee9ec44ea11bf913298d4f4261e874898f7a943ea",
   "shared_unique_functions": 208,
@@ -10,9 +10,9 @@
     "kref_get"
   ],
   "counts": {
-    "normalized_match": 134,
-    "review": 19,
-    "printk_lines_only": 55
+    "normalized_match": 140,
+    "printk_lines_only": 55,
+    "review": 13
   },
   "printk_lines_only": {
     "init_module": [
@@ -1092,16 +1092,11 @@
     ]
   },
   "review": [
-    "__fence_state",
     "synx_debugfs_util_get_state_name",
     "synx_debugfs_util_print_csl_fence",
     "synx_debugfs_util_print_dma_fence",
     "synx_debugfs_util_print_global_shared_memory",
     "synx_debugfs_util_print_hash_table",
-    "synx_global_map_core_id",
-    "synx_global_recover_index",
-    "synx_global_recover_interop",
-    "synx_global_update_status_core",
     "synx_handle_release_n",
     "synx_internal_async_wait",
     "synx_internal_notify_recover",
@@ -1109,7 +1104,6 @@
     "synx_ioctl",
     "synx_native_import_indv",
     "synx_register_hw_fence",
-    "synx_util_get_object_status",
     "synx_util_map_client_id_to_core"
   ]
 }

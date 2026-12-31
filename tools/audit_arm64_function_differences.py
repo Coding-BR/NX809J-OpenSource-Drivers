@@ -24,7 +24,17 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inspect(path, focus=()):
+def merge_constant_identity(data, entry_size, offset, relocation_offsets):
+    """Identify one complete mergeable constant without trusting pointer bytes."""
+    if entry_size <= 0 or len(data) % entry_size or not 0 <= offset < len(data):
+        return None
+    start = offset // entry_size * entry_size
+    if any(start <= r < start + entry_size for r in relocation_offsets):
+        return None
+    return (data[start:start + entry_size].hex(), offset - start)
+
+
+def inspect(path, focus=(), merge_constants=False):
     with Path(path).open("rb") as stream:
         elf = ELFFile(stream)
         if elf["e_machine"] != "EM_AARCH64" or not elf.little_endian or elf["e_type"] != "ET_REL":
@@ -46,6 +56,13 @@ def inspect(path, focus=()):
         for entries in objects.values():
             entries.sort(key=lambda item: (item[1], item[0], item[2]))
 
+        section_relocations = defaultdict(set)
+        if merge_constants:
+            for section in elf.iter_sections():
+                if isinstance(section, RelocationSection):
+                    section_relocations[section["sh_info"]].update(
+                        rel["r_offset"] for rel in section.iter_relocations())
+
         def target_identity(sym, addend):
             idx = sym["st_shndx"]
             if not isinstance(idx, int):
@@ -56,6 +73,13 @@ def inspect(path, focus=()):
                 data = section.data()
                 end = data.find(b"\0", offset) if 0 <= offset < len(data) else -1
                 return ("string", data[offset:end].hex()) if end >= offset >= 0 else None
+            if (merge_constants and section.name.startswith(".rodata.cst")
+                    and section["sh_flags"] & 0x10 and not section["sh_flags"] & 1
+                    and not section["sh_flags"] & 0x20):
+                constant = merge_constant_identity(section.data(), section["sh_entsize"],
+                                                   offset, section_relocations[idx])
+                if constant is not None:
+                    return ("constant", section.name, *constant)
             names = starts[idx].get(offset)
             if names:
                 return ("function", tuple(sorted(names)))
@@ -160,8 +184,10 @@ def main():
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--source-objects", type=Path, help="Candidate object directory for source leads")
     parser.add_argument("--focus", action="append", default=[], help="Include token differences for a named function")
+    parser.add_argument("--merge-constants", action="store_true",
+                        help="Compare complete fixed-size read-only mergeable constants without relocations")
     args = parser.parse_args()
-    stock, candidate = inspect(args.stock, args.focus), inspect(args.candidate, args.focus)
+    stock, candidate = inspect(args.stock, args.focus, args.merge_constants), inspect(args.candidate, args.focus, args.merge_constants)
     sources = source_index(args.source_objects)
     rows = []
     for name in sorted(stock.keys() | candidate.keys()):

@@ -76,10 +76,10 @@ def main():
     p.add_argument("--stock", required=True, type=Path)
     p.add_argument("--candidate", required=True, type=Path)
     args = p.parse_args()
-    stock, candidate = inspect(args.stock), inspect(args.candidate)
+    stock, candidate = inspect(args.stock, merge_constants=True), inspect(args.candidate, merge_constants=True)
     names = set(stock) & set(candidate)
     unique = {n for n in names if len(stock[n]) == len(candidate[n]) == 1}
-    stock, candidate = inspect(args.stock, unique), inspect(args.candidate, unique)
+    stock, candidate = inspect(args.stock, unique, True), inspect(args.candidate, unique, True)
     counts, changed, review = Counter(), {}, []
     for name in sorted(unique):
         status, lines = classify(stock[name][0], candidate[name][0])
@@ -89,7 +89,7 @@ def main():
         elif status == "review":
             review.append(name)
     print(json.dumps({
-        "scope": "Unique shared functions with identifiable relocations. Only w3 immediates near "
+        "scope": "Unique shared functions with identifiable relocations and fixed-size read-only constants. Only w3 immediates near "
                  "SYNX-format _printk calls are ignored. This is not whole-module equivalence.",
         "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
         "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
