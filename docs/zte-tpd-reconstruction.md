@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Atualização MTP / MTP update
+
+A [atualização tipada](../validation/zte-tpd-flash-update-mtp.json) passou em 582 comparações simuladas e quatro verificações de proteção. A [análise Ghidra](../validation/zte-tpd-flash-update-mtp-ghidra.json) cobriu 772 bytes. A candidata preserva a alocação zerada do original, libera a cópia temporária após o comando e rejeita tamanhos inválidos. A liberação adicional é uma diferença deliberada. Nenhuma escrita física foi executada.
+
+Seis de nove chamadores flash estão tipados. Restam atualização de firmware, CS e lockdown. A bateria soma **478.623 verificações em 86 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 239 diagnósticos rigorosos em 30 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed update](../validation/zte-tpd-flash-update-mtp.json) passed 582 simulated comparisons and four safety checks. [Ghidra analysis](../validation/zte-tpd-flash-update-mtp-ghidra.json) covered 772 bytes. The candidate preserves the stock zeroed allocation, frees its temporary copy after the command and rejects invalid sizes. The additional release is a deliberate difference. No physical write was performed.
+
+Six of nine flash callers are typed. Firmware, CS and lockdown updates remain. The suite contains **478,623 checks across 86 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 239 strict diagnostics remain in 30 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Comando de apagamento MTP / MTP erase command
 
 O [chamador tipado](../validation/zte-tpd-flash-erase.json) passou em 3.459 comparações emuladas de payload, atraso e falhas, além de três proteções de entrada. A [análise Ghidra](../validation/zte-tpd-flash-erase-ghidra.json) cobriu os 760 bytes do símbolo. A descompilação teve aviso de fluxo de controle. O código valida informações de boot, tamanho de página e transporte antes de emitir o comando. Nenhum apagamento físico foi executado.

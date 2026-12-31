@@ -118,6 +118,15 @@ struct tcm_boot_info {
 	u8 reserved_15[0x0b];
 };
 
+struct tcm_buffer {
+	u8 *data;
+	u32 buf_size;
+	u32 data_length;
+	u8 mutex[0x30];
+	u8 lock_depth;
+	u8 reserved_41[0x07];
+};
+
 /* Partial layout of the flash-access descriptor used by the stock callers. */
 struct tcm_flash_access {
 	u8 reserved_00[0x20];
@@ -127,7 +136,7 @@ struct tcm_flash_access {
 	u32 max_write_payload_size;
 	u8 reserved_34[0x08];
 	u32 v3_page_size;
-	u8 reserved_40[0x48];
+	struct tcm_buffer buffer;
 	u8 feature_88;
 };
 static_assert(offsetof(struct tcm_flash_access, boot_info) == 0x20);
@@ -135,20 +144,12 @@ static_assert(offsetof(struct tcm_flash_access, erase_page_size) == 0x28);
 static_assert(offsetof(struct tcm_flash_access, write_block_size) == 0x2c);
 static_assert(offsetof(struct tcm_flash_access, max_write_payload_size) == 0x30);
 static_assert(offsetof(struct tcm_flash_access, v3_page_size) == 0x3c);
+static_assert(offsetof(struct tcm_flash_access, buffer) == 0x40);
 static_assert(offsetof(struct tcm_flash_access, feature_88) == 0x88);
 static_assert(sizeof(struct tcm_flash_access) == 0x90);
 
 struct tcm_features_info {
 	u8 raw[0x10];
-};
-
-struct tcm_buffer {
-	u8 *data;
-	u32 buf_size;
-	u32 data_length;
-	u8 mutex[0x30];
-	u8 lock_depth;
-	u8 reserved_41[0x07];
 };
 
 /* Partial overlay containing only offsets proven by the NX809J stock ELF. */
@@ -224,7 +225,9 @@ struct tcm_dev {
 	u16 prediction_marker;
 	u8 marker_byte_enabled;
 	u8 marker_byte;
-	u8 reserved_0386[0x0a];
+	u8 reserved_0386[0x02];
+	u32 flash_update_flag_0388;
+	u8 reserved_038c[0x04];
 	tcm_read_message_fn read_message;
 	tcm_write_message_fn write_message;
 	tcm_lifecycle_fn terminate;
@@ -298,6 +301,7 @@ static_assert(offsetof(struct tcm_dev, prediction_flag) == 0x380);
 static_assert(offsetof(struct tcm_dev, prediction_marker) == 0x382);
 static_assert(offsetof(struct tcm_dev, marker_byte_enabled) == 0x384);
 static_assert(offsetof(struct tcm_dev, marker_byte) == 0x385);
+static_assert(offsetof(struct tcm_dev, flash_update_flag_0388) == 0x388);
 static_assert(offsetof(struct tcm_dev, read_message) == 0x390);
 static_assert(offsetof(struct tcm_dev, write_message) == 0x398);
 static_assert(offsetof(struct tcm_dev, terminate) == 0x3a0);

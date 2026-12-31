@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Atualização MTP passou em 582 comparações simuladas. Seis de nove chamadores flash tipados. Restam 239 diagnósticos em 30 arquivos. Sem escrita física ou instalação. / MTP update passed 582 simulated comparisons. Six of nine flash callers typed. No physical write or installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Apagamento MTP passou em 3.459 comparações simuladas. Cinco de nove chamadores flash tipados. Restam 245 diagnósticos em 31 arquivos. Sem apagamento físico ou instalação. / MTP erase passed 3,459 simulated comparisons. Five of nine flash callers typed. No physical erase or installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Despacho flash passou em 386 comparações de caminhos selecionados. Quatro de nove chamadores tipados. Restam 248 diagnósticos em 32 arquivos. Sem instalação. / Flash dispatch passed 386 selected-path comparisons. Four of nine callers typed. No installation.
