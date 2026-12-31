@@ -34,6 +34,7 @@ SUITES['report-rate'] = 360
 SUITES['touch-levels'] = 2592
 SUITES['display-rotation'] = 1000
 SUITES['set-touch-report'] = 10370
+SUITES['clear-command'] = 8
 
 
 def functions(path):

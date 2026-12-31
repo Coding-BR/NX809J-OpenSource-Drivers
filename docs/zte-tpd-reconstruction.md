@@ -1,5 +1,12 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Encerramento de comando / Command termination
+
+O encerramento agora verifica o ponteiro e chama o callback tipado. A [comparação ARM64](../validation/zte-tpd-clear-command.json) passou em 8 casos de ponteiro, callback e CFI. O [relatório](../validation/zte-tpd-trial.json) reúne 253.329 verificações offline. A comparação normalizada encontrou 106 de 359 nomes originais iguais e 253 diferentes. Restam 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.
+
+Termination now checks the pointer and calls the typed callback. ARM64 comparison passed 8 pointer, callback and CFI cases. The report contains 253,329 offline checks. Normalized comparison matched 106 of 359 stock names, with 253 different. 376 diagnostics remain in 58 files. Two builds matched. No installation.
+
+
 ## Configuração dos relatórios de toque / Touch report configuration
 
 A rotina valida o modo e o tamanho, aloca um buffer zerado, copia os dados e envia o comando 38. A cópia interna não pode falhar por tamanho ou ponteiro após essas verificações e a alocação bem-sucedida. A [comparação ARM64](../validation/zte-tpd-set-touch-report.json) passou em 10.370 casos simulados, incluindo preenchimento com zeros, falhas de alocação, comando, limpeza e CFI. O [relatório completo](../validation/zte-tpd-trial.json) reúne 253.321 verificações offline. A compilação rigorosa registra 376 diagnósticos em 58 arquivos. Duas compilações coincidem. Sem instalação.

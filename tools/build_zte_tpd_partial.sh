@@ -91,6 +91,8 @@ done
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-display-rotation.json"
 "$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_set_touch_report.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-set-touch-report.json"
+"$TEST_PYTHON" "$ROOT/tools/test_zte_tpd_clear_command.py" --stock "$STOCK" \
+  --candidate "$OUT/module/zte_tpd.ko" > "$OUT/zte-tpd-clear-command.json"
 "$TEST_PYTHON" "$ROOT/tools/compare_zte_tpd_functions.py" --stock "$STOCK" \
   --candidate "$OUT/module/zte_tpd.ko" --report-only > "$OUT/zte-tpd-functions.json"
 "$TEST_PYTHON" "$ROOT/tools/test_compare_zte_tpd_functions.py" --stock "$STOCK" \
