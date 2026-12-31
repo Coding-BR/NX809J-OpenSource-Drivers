@@ -121,6 +121,11 @@ def main():
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
     extra = " -DCONFIG_SCHED_WALT_NR_CPUS=8" if a.variant == "lineage" else ""
+    if a.variant == "nbia":
+        # The stock module calls socinfo_get_id_string. The prepared kernel
+        # config lacks the provider, so its header otherwise folds all SoC
+        # branches away. This override is for offline object review only.
+        extra += " -DCONFIG_QCOM_SOCINFO=1"
     (walt / "Makefile").write_text(
         "obj-m += sched-walt.o\n"
         "sched-walt-y := " + " ".join(n + ".o" for n in names) + "\n"
@@ -202,6 +207,7 @@ def main():
                if a.variant in ("hybrid", "nbia") else
                "LineageOS hook name and 24-bit mask expression were adapted for this kernel."))
     if a.variant == "nbia":
+        report["diagnostic_config_overrides"] = ["CONFIG_QCOM_SOCINFO=1"]
         report["nbia_source_sha256"] = {
             name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
             for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c", "nbia_controls.h", "nbia_controls.c", "nbia_migrate.h", "nbia_migrate.c", "nbia_restore.h", "nbia_restore.c", "nbia_scp_controls.h", "nbia_scp_controls.c", "nbia_priority.h", "nbia_priority.c", "nbia_wakeup.h", "nbia_wakeup.c", "nbia_sysfs_extra.h", "nbia_sysfs_extra.c", "nbia_scp_config.c", "nbia_scp_work.c", "nbia_scp_work.h", "nbia_init.c", "nbia_init.h", "nbia_safg.c", "nbia_safg.h", "nbia_trace.c", "nbia_trace.h")

@@ -82,7 +82,7 @@ python3 tools/test_sched_walt_nbia_emulation.py \
 
 As variantes `hybrid` e `lineage` também podem ser compiladas para comparação. A opção `--lineage-source` aceita uma árvore local com os arquivos e hashes do manifesto. / The Lineage variant can use a verified local source tree through `--lineage-source`.
 
-SAFG utilization adjustment is reconstructed and wired into frequency mapping. Emulation compared 4,000 combinations of CPU, policy, percentage and utilization, including 64-bit boundaries. Three candidate-only tests check invalid inputs. Per-CPU counter updates remain pending. The candidate ignores invalid CPU indices and null pointers.
+SAFG utilization adjustment is reconstructed and wired into frequency mapping. Emulation compared 4,000 combinations of CPU, policy, percentage and utilization, including 64-bit boundaries. Three candidate-only tests check invalid inputs. Per-CPU counter updates are described below. The candidate ignores invalid CPU indices and null pointers.
 
 Five Nubia and SAFG trace definitions are reconstructed. ELF comparison confirmed field types, offsets and print formats. Demand and SAFG adjustment events are wired into their paths. Other event emissions and kernel delivery remain unverified.
 
@@ -97,3 +97,11 @@ Per-CPU updates are reconstructed and connected to the tick hook during candidat
 A conversão de utilização em frequência foi comparada em 2.500 cenários ARM64 emulados, com zonas, políticas, limites de frequência e ajuste SAFG. A candidata também rejeita índices inválidos na busca por CPU, política nula e divisor zero. Esses casos de proteção têm três verificações exclusivas. Dois builds limpos produziram o mesmo objeto. A validação de frequência real e concorrência no kernel permanece pendente. Nenhum módulo foi instalado.
 
 Frequency mapping passed 2,500 emulated ARM64 comparisons with zones, policies, frequency limits and SAFG adjustment. The candidate also rejects invalid CPU indices when looking up a policy, a null policy and a zero divisor. Three candidate-only checks cover these guards. Two clean builds produced the same object. Actual frequency behavior and kernel concurrency remain unverified. No module was installed.
+
+## Identificação do SoC / SoC identification
+
+A compilação de comparação NBIA agora habilita `CONFIG_QCOM_SOCINFO` no objeto de diagnóstico. A configuração preparada desativava essa opção e eliminava os caminhos específicos de SoC durante a compilação. A opção corresponde à chamada de identificação encontrada no módulo original. Com ela, `walt_config` e `early_walt_config` coincidem em bytes e passaram em 44 e 40 cenários emulados. A comparação cobre os valores globais escritos para os nomes de SoC suportados e de 1 a 4 clusters. A inicialização de frequência foi simulada. O caminho inicial com nome nulo não foi executado porque o original o desreferencia.
+
+The NBIA diagnostic build now enables `CONFIG_QCOM_SOCINFO` for the object. The prepared configuration disabled it and the compiler removed SoC-specific paths. The override matches the identification call in the stock module. Both configuration functions now match in bytes and pass 44 and 40 emulated cases. Tests compare written global values across supported SoC names and one to four clusters. Frequency initialization was stubbed. The early null-name path was skipped because stock dereferences it.
+
+The override does not establish that the provider is linked or available in the target kernel. The resulting object remains a diagnostic artifact.

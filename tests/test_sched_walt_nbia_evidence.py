@@ -36,6 +36,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertFalse(report["installed"])
         self.assertFalse(report["device_test"])
         self.assertEqual(report["matching_stock_export_crcs"], 24)
+        self.assertEqual(report["diagnostic_config_overrides"], ["CONFIG_QCOM_SOCINFO=1"])
         for key in ("raw_differences", "normalized_differences", "stock_only_functions"):
             self.assertEqual(set(comparison[key]["resolved"]), set(base[key]) - set(report[key]))
             self.assertEqual(set(comparison[key]["regressed"]), set(report[key]) - set(base[key]))
@@ -100,6 +101,8 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
         self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
+        self.assertEqual(emulation["cases_by_function"]["early_walt_config"], 40)
+        self.assertEqual(emulation["cases_by_function"]["walt_config"], 44)
         self.assertEqual(emulation["cases_by_function"]["walt_map_util_freq"], 2500)
         self.assertEqual(emulation["cases_by_function"]["walt_frequency_candidate_safety"], 3)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):

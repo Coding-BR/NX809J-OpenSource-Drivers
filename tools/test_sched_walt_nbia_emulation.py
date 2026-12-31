@@ -158,6 +158,9 @@ class Image:
         self.amu_values = [0] * 4
         self.amu_supported = True
         self.amu_reads = 0
+        self.config_mode = False
+        self.config_name = 0
+        self.config_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -182,6 +185,11 @@ class Image:
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
     def stub(self, uc, pc, external):
+        if self.config_mode and pc == self.symbols.get("smart_freq_init"):
+            self.config_calls.append("smart_freq_init")
+            uc.reg_write(ARGS[0], 0)
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+            return
         if self.init_mode:
             internal = ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker")
             for name in internal:
@@ -198,7 +206,21 @@ class Image:
         name = external[pc]
         args = [uc.reg_read(register) for register in ARGS]
         a, b, c = args[:3]
-        if self.init_mode and name in ("kobject_create_and_add", "kobject_put", "sysfs_create_group",
+        if self.config_mode and name == "socinfo_get_id_string":
+            result = self.config_name
+        elif self.config_mode and name == "strcmp":
+            def read_string(pointer):
+                data = bytearray()
+                for offset in range(256):
+                    byte = bytes(uc.mem_read(pointer + offset, 1))
+                    if byte == b"\0":
+                        return bytes(data)
+                    data.extend(byte)
+                raise ValueError("Unterminated test string")
+            left, right = read_string(a), read_string(b)
+            result = (left > right) - (left < right)
+            result &= (1 << 64) - 1
+        elif self.init_mode and name in ("kobject_create_and_add", "kobject_put", "sysfs_create_group",
                                        "tracepoint_probe_register", "tracepoint_probe_unregister",
                                        "synchronize_rcu", "synchronize_srcu"):
             self.init_calls.append(name)
@@ -1082,6 +1104,63 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def walt_config_cases(images, check):
+    # Names of writable objects referenced by walt_config in the stock ELF.
+    # Pointer inputs and the separately stubbed smart_freq_init are excluded.
+    globals_ = """asym_cap_sibling_cpus freq_cap gold_cluster_id high_perf_cluster_freq_cap
+        load_sync_high_pct load_sync_high_pct_60fps load_sync_low_pct load_sync_low_pct_60fps
+        load_sync_util_thres load_sync_util_thres_60fps oscillate_period_ns pipeline_swap_util_th
+        pipeline_sync_cpus prime_cluster_id sched_load_granule sched_ravg_window
+        smart_freq_legacy_reason_hyst_ms soc_flags soc_sched_lib_name_capacity storage_boost_cpus
+        sysctl_cluster01_load_sync sysctl_cluster01_load_sync_60fps sysctl_cluster10_load_sync
+        sysctl_cluster10_load_sync_60fps sysctl_em_inflate_pct sysctl_em_inflate_thres
+        sysctl_freq_cap sysctl_input_boost_freq sysctl_input_boost_ms sysctl_max_freq_partial_halt
+        sysctl_panic_on_walt_bug sysctl_sched_capacity_margin_dn_pct sysctl_sched_capacity_margin_up_pct
+        sysctl_sched_cluster_util_thres_pct sysctl_sched_cluster_util_thres_pct_clust
+        sysctl_sched_coloc_busy_hyst_cpu sysctl_sched_coloc_busy_hyst_cpu_busy_pct
+        sysctl_sched_coloc_busy_hyst_enable_cpus sysctl_sched_coloc_busy_hyst_max_ms
+        sysctl_sched_early_down sysctl_sched_early_up sysctl_sched_group_downmigrate_pct
+        sysctl_sched_group_upmigrate_pct sysctl_sched_hyst_min_coloc_ns sysctl_sched_idle_enough
+        sysctl_sched_idle_enough_clust sysctl_sched_lrpb_active_ms sysctl_sched_many_wakeup_threshold
+        sysctl_sched_min_task_util_for_boost sysctl_sched_min_task_util_for_colocation
+        sysctl_sched_min_task_util_for_uclamp sysctl_sched_ravg_window_nr_ticks
+        sysctl_sched_skip_sp_newly_idle_lb sysctl_sched_suppress_region2 sysctl_sched_sync_hint_enable
+        sysctl_sched_task_unfilter_period sysctl_sched_util_busy_hyst_cpu sysctl_sched_util_busy_hyst_cpu_util
+        sysctl_sched_util_busy_hyst_enable_cpus sysctl_sched_window_stats_policy sysctl_topapp_weight_pct
+        sysctl_walt_features sysctl_walt_rtg_cfs_boost_prio trailblazer_floor_freq""".split()
+    names = ("SUN", "SUNP", "CANOE", "ALOR_INTERPOSER", "ALOR", "PINEAPPLE",
+             "TUNA", "KERA", "UNKNOWN", "", None)
+    for name, clusters in itertools.product(names, range(1, 5)):
+        for operation in ("early_walt_config", "walt_config"):
+            if name is None and operation == "early_walt_config":
+                continue  # Stock early initialization dereferences the name.
+            results = []
+            for image in images:
+                uc = image.uc
+                image.config_mode = True
+                image.config_name = RING + 0xf6000 if name is not None else 0
+                if name is not None:
+                    uc.mem_write(image.config_name, name.encode() + b"\0")
+                image.config_calls = []
+                objects = globals_ if operation == "walt_config" else [
+                    "soc_cluster_freq_table", "soc_cluster_freq_table_size"]
+                for key in objects:
+                    uc.mem_write(image.symbols[key], bytes([0xa5]) * image.function_sizes[key])
+                if operation == "walt_config":
+                    uc.mem_write(image.symbols["num_sched_clusters"], struct.pack("<I", clusters))
+                    uc.mem_write(image.stubs["__cpu_possible_mask"], struct.pack("<Q", 255))
+                    array, row = RING + 0x60000, RING + 0x61000
+                    uc.mem_write(image.symbols["cpu_array"], struct.pack("<Q", array))
+                    uc.mem_write(array, struct.pack("<Q", row))
+                    for index, mask in enumerate((3, 12, 48, 192)):
+                        uc.mem_write(row + index * 8, struct.pack("<Q", mask))
+                image.call(operation)
+                results.append(([bytes(uc.mem_read(image.symbols[key], image.function_sizes[key]))
+                                 for key in objects], image.config_calls[:]))
+                image.config_mode = False
+            check(operation, results, [name, clusters])
+
+
 def walt_frequency_cases(images, check, rng):
     for _ in range(2500):
         cpu = rng.randrange(8)
@@ -1393,6 +1472,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["early_walt_config"] = 0
+    counts["walt_config"] = 0
     counts["walt_map_util_freq"] = 0
     counts["walt_frequency_candidate_safety"] = 0
     counts["safg_sau_update_tick_handler"] = 0
@@ -1525,6 +1606,7 @@ def run(stock, candidate):
     safg_adjust_cases(images, check, rng)
     safg_tick_cases(images, check, rng)
     walt_frequency_cases(images, check, rng)
+    walt_config_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
