@@ -95,9 +95,11 @@ class NbiaEvidenceTests(unittest.TestCase):
                             ("nbia_android_rvh_wakeup_success", 2), ("scp_candidate_safety", 2)):
             self.assertEqual(emulation["cases_by_function"][name], count)
         self.assertEqual(emulation["cases_by_function"]["nbia_init_attributes"], 1)
-        self.assertEqual(emulation["cases_by_function"]["nbia_init_failure_safety"], 6)
+        self.assertEqual(emulation["cases_by_function"]["nbia_init_failure_safety"], 7)
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_util"], 4000)
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
+        self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
+        self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 

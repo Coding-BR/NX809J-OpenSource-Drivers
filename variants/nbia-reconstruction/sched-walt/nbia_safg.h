@@ -4,4 +4,7 @@
 
 unsigned int safg_adjust_util(unsigned int cpu, unsigned long *util);
 
+struct rq;
+void safg_sau_update_tick_handler(void *unused, struct rq *rq);
+
 #endif

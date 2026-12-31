@@ -39,6 +39,7 @@ class Image:
     def __init__(self, path):
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.symbols = {}
+        self.function_sizes = {}
         self.stubs = {}
         self.logs = []
         self.reset_heap()
@@ -70,6 +71,9 @@ class Image:
                     return bases.get(index, 0) + symbol["st_value"]
                 if index == "SHN_ABS":
                     return symbol["st_value"]
+                if index == "SHN_UNDEF" and symbol.name == "cpu_scale":
+                    normal = table.get_symbol_by_name("sau_normal_util")[0]
+                    return bases[normal["st_shndx"]] + normal["st_value"] + 0x1000
                 if index == "SHN_UNDEF" and symbol.name == "__per_cpu_offset":
                     return RING + 0xf0000
                 if index == "SHN_UNDEF" and symbol.name == "_ctype":
@@ -85,6 +89,7 @@ class Image:
             for symbol in table.iter_symbols():
                 if symbol.name and isinstance(symbol["st_shndx"], int) and symbol["st_shndx"] in bases:
                     self.symbols[symbol.name] = resolve(symbol)
+                    self.function_sizes[symbol.name] = symbol["st_size"]
             for section in elf.iter_sections():
                 if section["sh_type"] != "SHT_RELA" or section["sh_info"] not in bases:
                     continue
@@ -149,6 +154,32 @@ class Image:
         self.init_mode = False
         self.init_failure = None
         self.init_calls = []
+        self.now = 0
+        self.amu_values = [0] * 4
+        self.amu_supported = True
+        self.amu_reads = 0
+
+    def enable_counter_simulation(self):
+        start = self.symbols["safg_sau_update_tick_handler"]
+        end = start + self.function_sizes["safg_sau_update_tick_handler"]
+        for address in range(start, end, 4):
+            word = struct.unpack("<I", self.uc.mem_read(address, 4))[0]
+            opcode, reg = word & ~31, word & 31
+            if opcode not in (0xd5380400, 0xd53bd400, 0xd53bd420, 0xd53bd440, 0xd53bd460):
+                continue
+            self.uc.mem_write(address, struct.pack("<I", 0xd503201f))
+
+            def simulate(uc, pc, size, data, opcode=opcode, reg=reg):
+                if opcode == 0xd5380400:
+                    value = (1 << 44) if self.amu_supported else 0
+                else:
+                    index = (opcode - 0xd53bd400) // 32
+                    value = self.amu_values[index]
+                    self.amu_reads += 1
+                if reg != 31:
+                    uc.reg_write(getattr(arm, "UC_ARM64_REG_X" + str(reg)), value)
+
+            self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
     def stub(self, uc, pc, external):
         if self.init_mode:
@@ -175,7 +206,8 @@ class Image:
                 result = 0 if self.init_failure == "kobject" else RING + 0xc100
             elif name == "sysfs_create_group" and self.init_failure == "sysfs":
                 result = 0xfffffff4
-            elif name == "tracepoint_probe_register" and self.init_failure == "hook":
+            elif name == "tracepoint_probe_register" and self.init_failure == (
+                    "tick_hook" if b == self.symbols["safg_sau_update_tick_handler"] else "hook"):
                 result = 0xffffffea
             else:
                 result = 0
@@ -284,6 +316,8 @@ class Image:
             result = a
             while bytes(uc.mem_read(result, 1)) in (b" ", b"\t", b"\r", b"\n", b"\v", b"\f"):
                 result += 1
+        elif name == "ktime_get":
+            result = self.now
         elif name == "sched_clock":
             result = 123456789
         elif name == "strim":
@@ -1048,6 +1082,62 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def safg_tick_cases(images, check, rng):
+    for image in images:
+        image.enable_counter_simulation()
+    for _ in range(2500):
+        cpu = rng.randrange(8)
+        enabled = rng.choice((0, 1, 1, 1))
+        last = rng.choice((0, 100, 9000000, 100000000))
+        elapsed = rng.choice((0, 1, 7999999, 8000000, 8000001, 16000000, 100000000))
+        capacity = rng.choice((0, 256, 512, 768, 1024))
+        scale = rng.choice((0, 512, 768, 1024))
+        freq = rng.choice((0, 300000, 1000000, 2400000, 3200000))
+        counters = [rng.randrange(1 << 35) for _ in range(4)]
+        previous = [rng.randrange(1 << 35) for _ in range(4)]
+        old_delta = [rng.randrange(1 << 32) for _ in range(4)]
+        old_util = [rng.randrange(2048), rng.randrange(2048)]
+        results = []
+        for image in images:
+            uc = image.uc
+            image.now, image.amu_values, image.amu_reads = last + elapsed, counters, 0
+            image.amu_supported = True
+            uc.mem_write(RING + 0xa000 + 40, struct.pack("<I", cpu))
+            if "nr_cpu_ids" in image.stubs:
+                uc.mem_write(image.stubs["nr_cpu_ids"], struct.pack("<I", 32))
+            uc.mem_write(image.symbols["safg_enable"], struct.pack("<I", enabled))
+            normal = image.symbols["sau_normal_util"]
+            for index in range(8):
+                offset = RING + 0x40000 + index * 0x2000 - normal
+                uc.mem_write(RING + 0xf0000 + index * 8, struct.pack("<Q", offset))
+            offset = struct.unpack("<Q", uc.mem_read(RING + 0xf0000 + cpu * 8, 8))[0]
+            wrq = image.symbols["walt_rq"] + offset
+            uc.mem_write(wrq + 8, struct.pack("<Q", RING + 0xd000))
+            uc.mem_write(wrq + 632, struct.pack("<Q", capacity))
+            uc.mem_write(RING + 0xd000 + 40, struct.pack("<I", freq))
+            scale_addr = image.symbols.get("cpu_scale", normal + 0x1000) + offset
+            uc.mem_write(scale_addr, struct.pack("<Q", scale))
+            for name, values in (("sau_cntr", [0] * 4), ("sau_prev_cntr", previous), ("sau_delta", old_delta)):
+                uc.mem_write(image.symbols[name] + offset, struct.pack("<4Q", *values))
+            for name, value in (("sau_last_update_time", last), ("sau_update_delta_time", 123),
+                                ("sau_normal_util", old_util[0]), ("sau_stall_util", old_util[1])):
+                uc.mem_write(image.symbols[name] + offset, struct.pack("<Q", value))
+            image.call("safg_sau_update_tick_handler", 0, 0)
+            state = []
+            for name, size in (("sau_cntr", 32), ("sau_prev_cntr", 32), ("sau_delta", 32),
+                               ("sau_last_update_time", 8), ("sau_update_delta_time", 8),
+                               ("sau_normal_util", 8), ("sau_stall_util", 8)):
+                state.append(bytes(uc.mem_read(image.symbols[name] + offset, size)))
+            results.append((state, image.amu_reads))
+        check("safg_sau_update_tick_handler", results, [cpu, enabled, last, elapsed, capacity, scale, freq])
+    image = images[1]
+    image.amu_supported = False
+    image.amu_reads = 0
+    image.uc.mem_write(image.symbols["safg_enable"], struct.pack("<I", 1))
+    image.call("safg_sau_update_tick_handler", 0, 0)
+    check("safg_tick_candidate_safety", [0, image.amu_reads], ["amu_unavailable"])
+
+
 def safg_adjust_cases(images, check, rng):
     for _ in range(4000):
         cpu = rng.randrange(32)
@@ -1126,12 +1216,17 @@ def nbia_init_cases(images, check):
                                  "kobject_put", "destroyRingBuffer"]),
         "hook": (0xffffffea, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
                               "tracepoint_probe_register", "nbia_stop_worker", "kobject_put", "destroyRingBuffer"]),
+        "tick_hook": (0xffffffea, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
+                                   "tracepoint_probe_register", "tracepoint_probe_register",
+                                   "tracepoint_probe_unregister", "synchronize_srcu", "synchronize_rcu",
+                                   "nbia_stop_worker", "kobject_put", "destroyRingBuffer"]),
         "sysfs": (0xfffffff4, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
-                               "tracepoint_probe_register", "sysfs_create_group", "tracepoint_probe_unregister",
+                               "tracepoint_probe_register", "tracepoint_probe_register", "sysfs_create_group",
+                               "tracepoint_probe_unregister", "tracepoint_probe_unregister",
                                "synchronize_srcu", "synchronize_rcu", "nbia_stop_worker", "kobject_put",
                                "destroyRingBuffer"]),
         None: (0, ["createRingBuffer", "kobject_create_and_add", "nbia_start_worker",
-                   "tracepoint_probe_register", "sysfs_create_group"]),
+                   "tracepoint_probe_register", "tracepoint_probe_register", "sysfs_create_group"]),
     }
     for failure, (return_value, calls) in expected.items():
         image.reset_heap()
@@ -1250,6 +1345,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["safg_sau_update_tick_handler"] = 0
+    counts["safg_tick_candidate_safety"] = 0
     counts["safg_adjust_util"] = 0
     counts["safg_adjust_candidate_safety"] = 0
     counts["nbia_init_attributes"] = 0
@@ -1376,6 +1473,7 @@ def run(stock, candidate):
     scp_wakeup_safety_cases(images, check)
     nbia_init_cases(images, check)
     safg_adjust_cases(images, check, rng)
+    safg_tick_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
