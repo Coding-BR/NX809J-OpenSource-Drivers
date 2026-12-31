@@ -192,7 +192,7 @@ struct tcm_dev {
 	u32 num_of_image_rows;
 	u32 num_of_image_cols;
 	u8 customer_config_id[0x10];
-	u8 reserved_0034[0x04];
+	u32 lockdown_state_0034;
 	u32 max_write_size;
 	u32 max_read_size;
 	u32 host_max_write_size;

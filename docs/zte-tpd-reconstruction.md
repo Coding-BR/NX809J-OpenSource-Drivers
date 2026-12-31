@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Despacho de áreas flash / Flash area dispatch
+
+O [despachante tipado](../validation/zte-tpd-read-area.json) passou em 1.426 comparações simuladas de áreas, modos, leitura de configuração e registros de bloqueio. A [análise Ghidra](../validation/zte-tpd-read-area-ghidra.json) cobriu 2.012 bytes. A candidata verifica os limites dos registros e restaura o modo inicial quando aplicável. Nenhuma leitura física foi executada.
+
+A bateria soma **504.538 verificações em 96 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 148 diagnósticos rigorosos em 20 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed dispatcher](../validation/zte-tpd-read-area.json) passed 1,426 simulated area, mode, configuration-read and lockdown-record comparisons. [Ghidra analysis](../validation/zte-tpd-read-area-ghidra.json) covered 2,012 bytes. The candidate checks record bounds and restores the initial mode when applicable. No physical read was performed.
+
+The suite contains **504,538 checks across 96 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 148 strict diagnostics remain in 20 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Configuração CS de boot / Boot CS configuration
 
 A [leitura CS tipada](../validation/zte-tpd-flash-boot-cs-config.json) passou em 286 comparações simuladas e três verificações adicionais de entradas. A [análise Ghidra](../validation/zte-tpd-flash-boot-cs-config-ghidra.json) cobriu 1.372 bytes. Foram comparados os caminhos de leitura direta, seleção de registros de boot e falhas de alocação. A candidata rejeita registros curtos e ponteiros ausentes. Nenhuma leitura física foi executada.

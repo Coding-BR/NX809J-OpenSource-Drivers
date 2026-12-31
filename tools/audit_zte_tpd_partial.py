@@ -39,6 +39,7 @@ SUITES['flash-read-boot'] = 1922
 SUITES['update-block'] = 774
 SUITES['flash-mtp-config'] = 3076
 SUITES['flash-boot-cs-config'] = 286
+SUITES['read-area'] = 1426
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
