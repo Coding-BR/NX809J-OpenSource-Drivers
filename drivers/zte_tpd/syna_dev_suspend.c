@@ -8,7 +8,6 @@ int syna_dev_suspend(struct device *dev)
   __int64 v9; // x0
   __int64 v10; // x2
   void *v12; // x0
-  _DWORD *v13; // x8
 
   v3 = *(_QWORD *)(a1 + 152);
   if ( *(_DWORD *)(v3 + 1404) == 1 )
@@ -57,13 +56,11 @@ LABEL_18:
     syna_tcm_clear_command_processing(*(_QWORD *)v3);
     if ( (*(_BYTE *)(v3 + 1409) & 1) == 0 )
     {
-      v13 = *(_DWORD **)(v5 + 64);
-      if ( v13 )
-      {
-        if ( *(v13 - 1) != 875454897 )
-          __break(0x8228u);
-        ((void (__fastcall *)(__int64, _QWORD))v13)(v5 + 8, 0);
-      }
+      struct tcm_hw_platform *platform =
+          &((struct syna_hw_interface *)v5)->tcm_platform;
+
+      if ( platform->enable_irq )
+        platform->enable_irq(platform, false);
     }
     *(_DWORD *)(v3 + 1504) = 0;
     printk(unk_360F0, "syna_dev_suspend");

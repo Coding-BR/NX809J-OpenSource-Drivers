@@ -6,10 +6,7 @@ int syna_dev_resume(struct device *dev)
   unsigned int v5; // w20
   int result; // w0
   int v9; // w8
-  _DWORD *v10; // x8
-  void (__fastcall *v11)(_QWORD); // x8
   void *v13; // x0
-  void (__fastcall *v16)(__int64, __int64); // x8
   unsigned int v20; // w0
   int v22; // w9
   unsigned int v24; // w20
@@ -55,13 +52,11 @@ int syna_dev_resume(struct device *dev)
   large_area_uevent_count = 0;
   if ( v9 == 1 )
   {
-    v10 = *(_DWORD **)(v4 + 64);
-    if ( v10 )
-    {
-      if ( *(v10 - 1) != 875454897 )
-        __break(0x8228u);
-      ((void (__fastcall *)(__int64, _QWORD))v10)(v4 + 8, 0);
-    }
+    struct tcm_hw_platform *platform =
+        &((struct syna_hw_interface *)v4)->tcm_platform;
+
+    if ( platform->enable_irq )
+      platform->enable_irq(platform, false);
   }
   if ( *((_DWORD *)v3 + 373) && HIBYTE(word_314C0) | (unsigned __int8)word_314C0 )
   {
@@ -75,11 +70,11 @@ int syna_dev_resume(struct device *dev)
   else
   {
     printk(unk_33C55, "syna_dev_resume");
-    v11 = *(void (__fastcall **)(_QWORD))(v4 + 392);
-    if ( v11 )
+    struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v4;
+
+    if ( hw_if->hw_reset )
     {
-      /* CFI check removed */
-      v11(v4);
+      hw_if->hw_reset(hw_if);
       if ( (*(_BYTE *)(v4 + 188) & 1) == 0 )
       {
         if ( (syna_tcm_get_event_data(tcm->tcm_dev, v25, 0) & 0x80000000) != 0 )
@@ -153,11 +148,12 @@ LABEL_37:
     if ( (*(_BYTE *)(v4 + 188) & 1) != 0 )
       goto LABEL_44;
 LABEL_40:
-    v16 = *(void (__fastcall **)(__int64, __int64))(v4 + 64);
-    if ( v16 )
     {
-      /* CFI check removed */
-      v16(v4 + 8, 1);
+      struct tcm_hw_platform *platform =
+          &((struct syna_hw_interface *)v4)->tcm_platform;
+
+      if ( platform->enable_irq )
+        platform->enable_irq(platform, true);
     }
     goto LABEL_44;
   }

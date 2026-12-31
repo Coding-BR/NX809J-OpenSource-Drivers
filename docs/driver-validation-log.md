@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu os callbacks de energia. 138/138 cenários simulados passaram no NVMe. Sem instalação. / Power callbacks passed 138 mocked scenarios. No installation.
+
 **31/12/2026 ·** [KGSL HFI v2](kgsl-nubia-source-review.md). Perfil Canoe recompilado com SYNX e tipos HFI v2, 1.275 símbolos brutos coincidentes. Sem instalação. / Composite build reproduced, no installation.
 
 **31/12/2026 ·** [KGSL](kgsl-nubia-source-review.md). Objeto ARM64 compilado da árvore pública NX809J. 1.241 símbolos de função coincidentes, módulo parcial sem instalação. / Composite object only, no installation.
@@ -94,7 +96,7 @@ Este registro vincula cada candidato às fontes e ao resultado observado. O pain
 | `qcom-vadc-common` | 🟢 Boot e identidade / Boot and identity | [Fontes](../references/nx809j-qcom-vadc-common/SOURCE.md) · [Código](../drivers/qcom_vadc_common/) | [Ensaio](qcom-vadc-common-device-trial.md) · [Auditoria](qcom-vadc-common-legacy-reconstruction.md) |
 | `msm_show_resume_irq` | 🟠 Parcial, 41/41 CRCs, 906 cenários e 12 casos de ciclo de vida / Partial | [Fontes](../references/nx809j-msm-show-resume-irq/SOURCE.md) · [Código](../drivers/msm_show_resume_irq/) | [Auditoria](msm-show-resume-irq-reconstruction.md) · [ABI](../validation/msm-show-resume-irq-abi-probe.json) |
 | `pm8941-pwrkey` | 🟠 Parcial, 48/48 CRCs, 455 cenários comparativos e 4 diferenças de temporizador verificadas / Partial | [Fontes](../references/nx809j-pm8941-pwrkey/SOURCE.md) · [Código](../drivers/pm8941_pwrkey/) | [Auditoria](pm8941-pwrkey-reconstruction.md) |
-| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.189 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
+| `zte_tpd` | 🟠 Parcial / Partial · 5/5 CRCs de exportação · 26.327 verificações offline | [Referências](../references/nx809j-zte-tpd/SOURCE.md) · [Código](../drivers/zte_tpd/) | [Relatório](zte-tpd-reconstruction.md) · [Pendências](../validation/zte-tpd-strict.json) |
 | `mem-offline` | 🟢 Boot e identidade / Boot and identity | [Crisp](../references/nx809j-mem-offline/SOURCE.md) · [Código](../drivers/mem-offline/) | [Ensaio](mem-offline-device-trial.md) · [Auditoria](mem-offline-reconstruction.md) |
 | `nvmem_qfprom` | 🟢 Boot e identidade / Boot and identity | [Base e patch](../references/nx809j-nvmem-qfprom/SOURCE.md) · [Código](../drivers/nvmem_qfprom/) | [Ensaio](nvmem_qfprom-device-trial.md) · [Auditoria](nvmem-qfprom-reconstruction.md) |
 | `cnss_prealloc` | 🟢 Boot e identidade / Boot and identity | [OnePlus](../references/nx809j-cnss-prealloc/SOURCE.md) · [Código](../drivers/cnss_prealloc/) | [Ensaio](cnss_prealloc-device-trial.md) · [Auditoria](cnss-prealloc-reconstruction.md) |

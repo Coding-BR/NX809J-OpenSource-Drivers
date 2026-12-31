@@ -1,11 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
 int syna_pm_resume(struct device *dev)
 {
-  __int64 a1 = (__int64)dev;
-  __int64 v3; // x19
+	struct syna_tcm *tcm = dev_get_drvdata(dev);
 
-  v3 = *(_QWORD *)(a1 + 152);
-  printk(unk_36ADB, "syna_pm_resume");
-  *(_BYTE *)(v3 + 1400) = 0;
-  complete(v3 + 1368);
-  return 0;
+	printk(unk_36ADB, "syna_pm_resume");
+	tcm->pm_resume_wait_enabled = false;
+	complete(&tcm->pm_resume_completion);
+	return 0;
 }

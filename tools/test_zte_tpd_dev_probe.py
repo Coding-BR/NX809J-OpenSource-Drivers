@@ -40,6 +40,35 @@ def signed32(value):
     return value - 0x100000000 if value & 0x80000000 else value
 
 
+def redirect_local_calls(model, path):
+    # The stock linker resolved some local calls before the ELF was saved.
+    # Redirect those calls to the same service stubs as relocatable calls.
+    with path.open('rb') as stream:
+        elf = ELFFile(stream)
+        symbols = elf.get_section_by_name('.symtab')
+        names = {0x100000 + s['st_value']: s.name for s in symbols.iter_symbols()
+                 if s['st_info']['type'] == 'STT_FUNC'
+                 and isinstance(s['st_shndx'], int)
+                 and elf.get_section(s['st_shndx']).name == '.text'}
+    for start, size in model.fn.values():
+        for pc in range(start, start + size, 4):
+            word, = struct.unpack('<I', model.uc.mem_read(pc, 4))
+            if word >> 26 != 0b100101:
+                continue
+            delta = word & 0x3ffffff
+            if delta & (1 << 25):
+                delta -= 1 << 26
+            target = pc + delta * 4
+            if start <= target < start + size or target in model.stubs:
+                continue
+            name = names.get(target)
+            if name not in model.services:
+                raise ValueError(f'Unrecognized local call at {pc:#x}')
+            stub = STUB + 4 * len(model.stubs)
+            model.stubs[stub] = name
+            put(model.uc, stub, '<I', 0xd65f03c0)
+            put(model.uc, pc, '<I', (word & ~0x3ffffff) | (((stub - pc) >> 2) & 0x3ffffff))
+
 class Probe(Touch):
     functions = ('syna_dev_probe',)
     services = SERVICES
@@ -47,33 +76,7 @@ class Probe(Touch):
 
     def __init__(self, path):
         super().__init__(path)
-        # The stock linker resolved some local calls before the ELF was saved.
-        # Redirect those calls to the same service stubs as relocatable calls.
-        with path.open('rb') as stream:
-            elf = ELFFile(stream)
-            symbols = elf.get_section_by_name('.symtab')
-            names = {0x100000 + s['st_value']: s.name for s in symbols.iter_symbols()
-                     if s['st_info']['type'] == 'STT_FUNC'
-                     and isinstance(s['st_shndx'], int)
-                     and elf.get_section(s['st_shndx']).name == '.text'}
-        start, size = self.fn['syna_dev_probe']
-        for pc in range(start, start + size, 4):
-            word, = struct.unpack('<I', self.uc.mem_read(pc, 4))
-            if word >> 26 != 0b100101:
-                continue
-            delta = word & 0x3ffffff
-            if delta & (1 << 25):
-                delta -= 1 << 26
-            target = pc + delta * 4
-            if start <= target < start + size or target in self.stubs:
-                continue
-            name = names.get(target)
-            if name not in self.services:
-                raise ValueError(f'Unrecognized local call at {pc:#x}')
-            stub = STUB + 4 * len(self.stubs)
-            self.stubs[stub] = name
-            put(self.uc, stub, '<I', 0xd65f03c0)
-            put(self.uc, pc, '<I', (word & ~0x3ffffff) | (((stub - pc) >> 2) & 0x3ffffff))
+        redirect_local_calls(self, path)
         self.uc.mem_map(TASK, 0x80000)
         self.uc.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
         put(self.uc, TASK + 0x710, '<Q', 0x12345678)

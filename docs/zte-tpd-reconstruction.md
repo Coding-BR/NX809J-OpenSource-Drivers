@@ -32,6 +32,10 @@
 
 A passagem de temporizações em `syna_dev_probe` usava variáveis locais separadas como se fossem uma estrutura contígua. A compilação não preservava essa disposição. Agora os valores são copiados para uma estrutura `tcm_timings` real. Em 11 cenários com serviços simulados, a comparação com o original passou de [5/11](../validation/zte-tpd-dev-probe-before.json) para [11/11](../validation/zte-tpd-dev-probe.json). O teste compara os argumentos de temporização, a sequência de chamadas e o retorno. Ainda não verifica o hardware.
 
+### Suspensão e retomada
+
+Os callbacks de IRQ e reset agora usam os tipos da interface de hardware. As rotinas de energia do sistema usam a conclusão do kernel para sinalizar a retomada. A [comparação ARM64](../validation/zte-tpd-power.json) passou em 138/138 cenários com serviços simulados, incluindo leituras de evento e falhas de firmware. Na [candidata anterior](../validation/zte-tpd-power-before.json), 104/138 passaram e a chamada de IRQ interrompeu a emulação. Os hashes dos dois builds constam nos relatórios. Suspensão e retomada físicas continuam pendentes.
+
 ### Testes e limitações
 
 | Ensaio ARM64 | Resultado | O que foi observado |
@@ -55,13 +59,14 @@ A passagem de temporizações em `syna_dev_probe` usava variáveis locais separa
 | [Comandos TouchComm](../validation/zte-tpd-tcm-command.json) | 2.304/2.304 | Compara espera, retorno, código e seleção de buffer com transporte e cópia simulados. |
 | [Fila de relatórios](../validation/zte-tpd-reports.json) | 17.712/17.712 | Compara enquadramento, fila, falhas de alocação e IRQ. [Antes](../validation/zte-tpd-reports-before.json), o callback interrompia a emulação na verificação de tipo. |
 | [Inicialização do dispositivo](../validation/zte-tpd-dev-probe.json) | 11/11 | Compara temporizações, chamadas e retornos com serviços simulados. |
+| [Energia](../validation/zte-tpd-power.json) | 138/138 | Compara suspensão, retomada, IRQ e caminhos de erro simulados. |
 | [Desconexão](../validation/zte-tpd-disconnect.json) | 1.920/1.920 | Compara energia, IRQ e liberação. Verifica também a limpeza adicional da fila e do observador de carga. [Antes](../validation/zte-tpd-disconnect-before.json), os callbacks falhavam na verificação de tipo. |
 
 As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicorn. Os testes usam serviços simulados e as faixas 0–12159 em X, 0–26879 em Y e 0–9 para os contatos. Os 36 ensaios de potência e 48 de transferência também comparam os dois módulos em ARM64. Os 182 testes da bateria, 3 de filas e 10 de inicialização usam apenas o candidato. Os 911 ensaios adicionais do TouchComm v1 e as 1.728 combinações de limites comparam os dois módulos com transporte simulado. Outros 812 ensaios comparam os caminhos selecionados de ioctl e reinício. Os 2.304 casos de comando verificam a seleção de buffer com a cópia simulada. Os 17.712 casos da fila usam serviços de memória e interrupção simulados. Outros 1.920 casos verificam a desconexão, com serviços de limpeza simulados. Os 13 critérios de layout são verificações estáticas dos ELF. O resultado não mede latência, taxa de amostragem, precisão física, consumo ou estabilidade. Os controles negativos identificam versões anteriores por hash, incluindo a correção dos limites de transferência.
 
 ### O que ainda impede a instalação
 
-- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **464 diagnósticos em 75 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
+- A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **462 diagnósticos em 74 arquivos**. A [primeira medição](../validation/zte-tpd-strict-before.json) tinha 782 em 120. As localizações seguem a ordem arquivo, linha, coluna e categoria. O Makefile histórico desativa avisos durante a compilação de diagnóstico. As verificações rigorosas voltam a ativar dez categorias. O total de diagnósticos pode mudar quando erros anteriores deixam de ocultar outros.
 - Entre 353 nomes únicos compartilhados, 121 corpos têm os mesmos bytes antes das relocações. As duas funções principais de pressionar e soltar ainda diferem. Essa contagem não representa porcentagem de conclusão.
 - As 153 versões importadas do original coincidem, com as três dependências extras documentadas. Os valores de importação dependem da tabela de diagnóstico. Ainda faltam o `Module.symvers` completo e o `vmlinux` para BTF. O prefixo de `vermagic` também difere. As duas [compilações locais](../validation/zte-tpd-reproducibility.json) usaram Android Clang 19, revisão 12833971, sobre uma árvore preparada com Clang 18.
 - A prioridade seguinte é conferir os demais campos e a limpeza de `syna_dev_probe`, os caminhos de interrupção e os tipos de ponteiros ainda pendentes. O arquivo `globals.c` ainda contém 753 ocorrências do texto provisório `zte_tpd_log`. É preciso distinguir mensagens de diagnóstico de nomes usados para acessar recursos. Depois vêm testes de erros e concorrência na inicialização, suspensão, retomada e remoção. Qualquer ensaio físico depende de autorização específica.
@@ -83,6 +88,8 @@ As 499 comparações de toque executam trechos dos dois arquivos ARM64 no Unicor
 
 ## English
 
+The suspend and resume callbacks now use the hardware interface types for IRQ and reset. System power callbacks use kernel completions. The [ARM64 comparison](../validation/zte-tpd-power.json) passed 138/138 mocked scenarios including event reads and firmware errors. The [previous build](../validation/zte-tpd-power-before.json) passed 104/138 and stopped at the IRQ callback during emulation. Physical suspend and resume remain untested.
+
 The device probe previously treated separate local variables as a contiguous timing structure. The compiler did not preserve that layout. A real `tcm_timings` object now carries the values. The mocked ARM64 comparison improved from [5/11](../validation/zte-tpd-dev-probe-before.json) to [11/11](../validation/zte-tpd-dev-probe.json). It covers timing arguments, call sequences and return values. Hardware remains untested.
 
 **Partial reconstruction. The original touchscreen module remains live.** Its running Build ID and installed file hash match the test reference. The candidate is unsigned and has not been installed. There were no partition writes or reboots.
@@ -95,7 +102,7 @@ TouchComm v1 reads and writes now pass the transport arguments. The read limits 
 
 The first four suites compare both ARM64 modules in 499 cases. SPI tests compare 36 power sequences and 48 transfers, check 13 ELF layout criteria and run 10 candidate-only probe cases. Candidate-only suites also check 182 battery observer cases and three workqueue lifecycles. These are simulated checks. They cannot establish hardware latency, stability or compatibility. The diagnostic build uses a partial symbol table. BTF is unavailable and vermagic prefixes differ. Of 353 shared unique function names, 121 have equal raw bytes before relocation. This is not a completion percentage.
 
-The stricter build still reports **464 diagnostics in 75 files**. The report FIFO uses the typed platform IRQ callback. Another 17,712 cases compare framing, queue behavior, allocation failures and IRQ handling with simulated services. The command dispatcher now uses the typed transport callback. Another 2,304 cases compare timing, status and response buffer selection with simulated transport and copy. Another 1,920 cases check disconnect power and IRQ callbacks and the additional queue and charger cleanup. Next steps include device probe and IRQ handlers, placeholder data, concurrency and power transitions. SPI tests use mocked kernel services and do not establish hardware compatibility. Keep the original installed.
+The stricter build still reports **462 diagnostics in 74 files**. The report FIFO uses the typed platform IRQ callback. Another 17,712 cases compare framing, queue behavior, allocation failures and IRQ handling with simulated services. The command dispatcher now uses the typed transport callback. Another 2,304 cases compare timing, status and response buffer selection with simulated transport and copy. Another 1,920 cases check disconnect power and IRQ callbacks and the additional queue and charger cleanup. Next steps include remaining probe fields and cleanup, IRQ handlers, placeholder data and concurrency. SPI tests use mocked kernel services and do not establish hardware compatibility. Keep the original installed.
 
 ## Reprodução / Reproduction
 
@@ -108,3 +115,13 @@ bash tools/build_zte_tpd_partial.sh
 "$TEST_PYTHON" tools/trace_zte_tpd_types.py --stock "$STOCK" --build "$OUT" --out "$OUT-types"
 "$TEST_PYTHON" tools/check_zte_tpd_strict.py --build "$OUT" --out "$OUT-strict"
 ```
+
+### Ambiente de reprodução no NVMe / NVMe reproduction environment
+
+O teste em `testes-offline/zte-tpd-power-nvme-20261231` usou o kernel preparado em `testes-offline/execucao-otWKhQ/kernel-out` e a tabela diagnóstica `NX809J-apoio-compilacao/recuperacao-e-compilacoes/zte-tpd-diagnostic-providers-20261231.symvers`. A tabela foi preservada do build diagnóstico anterior e contém versões de provedores ajustadas para este ensaio. Ela não substitui o Module.symvers completo do kernel. O módulo original é o de `verified-stock-union-20261230/zte_tpd.ko`. O compilador e as bibliotecas Python estão em `NX809J-apoio-compilacao`.
+
+The NVMe build used the prepared kernel and diagnostic symbol table listed above. The table was retained from the previous diagnostic build and contains provider versions adjusted for this test. It is not the complete kernel Module.symvers.
+
+SHA-256 da tabela diagnóstica / Diagnostic table SHA-256
+
+`a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`

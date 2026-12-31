@@ -1,0 +1,2276 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "b0081db7e7e6d3cc1af21289e86f59f1d59ca49fd134acc56b6b574d7de9ed87",
+  "case_count": 138,
+  "passed": 104,
+  "match": false,
+  "device_access": false,
+  "failures": [
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 0,
+        "irq": 0,
+        "callback": 1,
+        "fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_tcm_sleep",
+            11796480,
+            1,
+            37
+          ],
+          [
+            "msleep",
+            100
+          ],
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 0,
+        "irq": 1,
+        "callback": 1,
+        "fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_tcm_sleep",
+            11796480,
+            1,
+            0
+          ],
+          [
+            "msleep",
+            100
+          ],
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 1,
+        "irq": 0,
+        "callback": 1,
+        "fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000100",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 1,
+        "irq": 0,
+        "callback": 1,
+        "fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000100",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 1,
+        "irq": 1,
+        "callback": 1,
+        "fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000100",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_suspend",
+      "params": {
+        "state": 1,
+        "low": 0,
+        "asleep": 1,
+        "irq": 1,
+        "callback": 1,
+        "fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "syna_dev_free_input_events",
+            11665408
+          ],
+          [
+            "syna_tcm_clear_command_processing",
+            11796480
+          ],
+          [
+            "irq",
+            11730952,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000020000000100",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "804630d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "low": 0,
+        "irq": 0,
+        "callback": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "low": 0,
+        "irq": 1,
+        "callback": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            0
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            0
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "low": 1,
+        "irq": 0,
+        "callback": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "low": 1,
+        "irq": 1,
+        "callback": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            0
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            0
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            0
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 0,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 0,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 1,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 1,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 3,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 0,
+        "event_error": 3,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 0,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 0,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 1,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 1,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 3,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 1,
+        "event_error": 3,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 0,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 0,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 1,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 1,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 3,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 9,
+        "event_error": 3,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 0,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 0,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_dev_set_up_app_fw",
+            11665408
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 1,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 1,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 3,
+        "fw_fail": 0
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    },
+    {
+      "function": "syna_dev_resume",
+      "params": {
+        "state": 2,
+        "event_after": 10,
+        "event_error": 3,
+        "fw_fail": 1
+      },
+      "stock": [
+        0,
+        [
+          [
+            "reset_hw",
+            11730944
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "msleep",
+            50
+          ],
+          [
+            "syna_tcm_get_event_data",
+            11796480,
+            0
+          ],
+          [
+            "irq",
+            11730952,
+            1
+          ],
+          [
+            "syna_tcm_set_dynamic_config",
+            11796480,
+            212,
+            3,
+            37
+          ],
+          [
+            "syna_dev_set_display_rotation",
+            11665408,
+            0,
+            37
+          ],
+          [
+            "syna_dev_set_tp_report_rate",
+            11665408,
+            0,
+            37
+          ]
+        ],
+        "07000000",
+        "00000000010000000000",
+        "00000000"
+      ],
+      "candidate": [
+        "emulation_error",
+        "Unhandled CPU exception (UC_ERR_EXCEPTION)",
+        "004530d4"
+      ]
+    }
+  ]
+}
