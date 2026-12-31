@@ -1,0 +1,66 @@
+--- a/mdt_loader.c
++++ b/mdt_loader.c
+@@ -16,7 +16,7 @@
+ #include <linux/firmware/qcom/qcom_scm.h>
+ #include <linux/sizes.h>
+ #include <linux/slab.h>
+-#include <linux/soc/qcom/mdt_loader.h>
++#include "mdt_loader.h"
+ 
+ static bool mdt_phdr_valid(const struct elf32_phdr *phdr)
+ {
+@@ -201,7 +201,7 @@
+  */
+ int qcom_mdt_pas_init(struct device *dev, const struct firmware *fw,
+ 		      const char *fw_name, int pas_id, phys_addr_t mem_phys,
+-		      struct qcom_scm_pas_metadata *ctx)
++		      struct qcom_scm_pas_metadata *ctx, bool shutdown_on_error)
+ {
+ 	const struct elf32_phdr *phdrs;
+ 	const struct elf32_phdr *phdr;
+@@ -241,9 +241,14 @@
+ 	}
+ 
+ 	ret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx);
++	if (ret) {
++		if (strstr(fw_name, "adsp"))
++			panic("initializing firmware %s failed\n", fw_name);
++		dev_err(dev, "error %d initializing firmware %s, try again\n", ret, fw_name);
++		ret = qcom_scm_pas_init_image(pas_id, metadata, metadata_len, ctx);
++	}
+ 	kfree(metadata);
+ 	if (ret) {
+-		/* Invalid firmware metadata */
+ 		dev_err(dev, "error %d initializing firmware %s\n", ret, fw_name);
+ 		goto out;
+ 	}
+@@ -253,6 +258,9 @@
+ 		if (ret) {
+ 			/* Unable to set up relocation */
+ 			dev_err(dev, "error %d setting up firmware %s\n", ret, fw_name);
++			if (shutdown_on_error)
++				qcom_scm_pas_shutdown(pas_id);
++			qcom_scm_pas_metadata_release(ctx);
+ 			goto out;
+ 		}
+ 	}
+@@ -411,7 +419,7 @@
+ {
+ 	int ret;
+ 
+-	ret = qcom_mdt_pas_init(dev, fw, firmware, pas_id, mem_phys, NULL);
++	ret = qcom_mdt_pas_init(dev, fw, firmware, pas_id, mem_phys, NULL, false);
+ 	if (ret)
+ 		return ret;
+ 
+--- a/mdt_loader.h
++++ b/mdt_loader.h
+@@ -17,7 +17,7 @@
+ ssize_t qcom_mdt_get_size(const struct firmware *fw);
+ int qcom_mdt_pas_init(struct device *dev, const struct firmware *fw,
+ 		      const char *fw_name, int pas_id, phys_addr_t mem_phys,
+-		      struct qcom_scm_pas_metadata *pas_metadata_ctx);
++		      struct qcom_scm_pas_metadata *pas_metadata_ctx, bool shutdown_on_error);
+ int qcom_mdt_load(struct device *dev, const struct firmware *fw,
+ 		  const char *fw_name, int pas_id, void *mem_region,
+ 		  phys_addr_t mem_phys, size_t mem_size,

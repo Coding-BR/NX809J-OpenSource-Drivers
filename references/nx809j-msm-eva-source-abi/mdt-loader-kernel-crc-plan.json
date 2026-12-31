@@ -1,0 +1,120 @@
+{
+  "diagnostic_patch": {
+    "header_sha256": "12d1c1c8b4e420ec28af0cd8255c9d0d37d56df7bf04714a61cee99479b3a8be",
+    "header_source": "include/linux/soc/qcom/mdt_loader.h",
+    "note": "Experimental inference from stock instructions. Not a complete reconstruction.",
+    "path": "references/nx809j-msm-eva-source-abi/mdt-loader-diagnostic.patch",
+    "sha256": "86d2a5a1c1faaabce17bdad543895c90738336cd5916d3c692401942b5a3b839"
+  },
+  "kernel_config_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+  "objects": [
+    {
+      "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+      "source": "arch/arm64/lib/memcpy.S",
+      "symbols": {
+        "memcpy": "0x8a7493b2"
+      },
+      "target": "arch/arm64/lib/memcpy.o"
+    },
+    {
+      "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+      "source": "arch/arm64/lib/memset.S",
+      "symbols": {
+        "memset": "0x110f4d3a"
+      },
+      "target": "arch/arm64/lib/memset.o"
+    },
+    {
+      "sha256": "8cfd3c168d0d984be42c2855b0f027d8cbba3059937cb1b83cb76ce3c8e2cfbd",
+      "source": "arch/arm64/lib/strlen.S",
+      "symbols": {
+        "strlen": "0x90d19584"
+      },
+      "target": "arch/arm64/lib/strlen.o"
+    },
+    {
+      "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+      "source": "drivers/base/core.c",
+      "symbols": {
+        "_dev_err": "0x6b10178d"
+      },
+      "target": "drivers/base/core.o"
+    },
+    {
+      "sha256": "271dab9b1aaea7f53b44b2b438b3466f988e0692c0529b7094bfbfa049e94a2f",
+      "source": "drivers/base/firmware_loader/main.c",
+      "symbols": {
+        "release_firmware": "0xb770888b",
+        "request_firmware_into_buf": "0xf6f6e99c"
+      },
+      "target": "drivers/base/firmware_loader/main.o"
+    },
+    {
+      "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+      "source": "kernel/module/version.c",
+      "symbols": {
+        "module_layout": "0xe976b219"
+      },
+      "target": "kernel/module/version.o"
+    },
+    {
+      "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+      "source": "kernel/panic.c",
+      "symbols": {
+        "__stack_chk_fail": "0xd272d446",
+        "panic": "0x1127e91b"
+      },
+      "target": "kernel/panic.o"
+    },
+    {
+      "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+      "source": "lib/alloc_tag.c",
+      "symbols": {
+        "mem_alloc_profiling_key": "0x8ee1928d"
+      },
+      "target": "lib/alloc_tag.o"
+    },
+    {
+      "sha256": "edcf49d4e8fbffdcf735dd2330b24d23803e99c7938b4dd2a17045c5b2a6dd0a",
+      "source": "lib/string.c",
+      "symbols": {
+        "strstr": "0x719e716c"
+      },
+      "target": "lib/string.o"
+    },
+    {
+      "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+      "source": "lib/string_helpers.c",
+      "symbols": {
+        "__fortify_panic": "0x31b67631"
+      },
+      "target": "lib/string_helpers.o"
+    },
+    {
+      "sha256": "5cb95bba576a4512373b1e5cd753977efb5264807942b5df905df13b688cd594",
+      "source": "lib/vsprintf.c",
+      "symbols": {
+        "sprintf": "0x69b7acda"
+      },
+      "target": "lib/vsprintf.o"
+    },
+    {
+      "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+      "source": "mm/slub.c",
+      "symbols": {
+        "__kmalloc_noprof": "0x27865ec7",
+        "kfree": "0x31359e90"
+      },
+      "target": "mm/slub.o"
+    },
+    {
+      "sha256": "3fc1eb3567fe8ebc12d2313ff88ac0c689f57fdcde11ecb525dfea715aefa696",
+      "source": "mm/util.c",
+      "symbols": {
+        "kstrdup": "0x3accfef3"
+      },
+      "target": "mm/util.o"
+    }
+  ],
+  "stock_sha256": "cb57afdddb990f4557c1924cf8651e187b958ad74b3c64a51638f806077210fa"
+}

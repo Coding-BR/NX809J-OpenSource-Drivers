@@ -1,0 +1,562 @@
+{
+  "stock_sha256": "cb57afdddb990f4557c1924cf8651e187b958ad74b3c64a51638f806077210fa",
+  "candidate_sha256": "3b1ef3cc4f6309157a0c2091a7bd0d8979415e0bb1d9579b6e6ba996b969612b",
+  "match": false,
+  "named_rodata": {
+    "match": true,
+    "objects": 0,
+    "zero_padding_bytes": [
+      0,
+      0
+    ]
+  },
+  "named_data": {
+    "match": false
+  },
+  "named_bss": {
+    "match": false
+  },
+  "allocation_tags": {
+    "match": true,
+    "line_differences": [
+      {
+        "symbol": "qcom_mdt_read_metadata._alloc_tag",
+        "stock": 167,
+        "candidate": 161
+      }
+    ]
+  },
+  "symbol_map": {},
+  "object_normalized_match": false,
+  "content_sections": {
+    ".text": false,
+    "__jump_table": true,
+    ".codetag.alloc_tags": false,
+    ".rodata.str1.1": false,
+    ".data..percpu": true,
+    ".init.eh_frame": false,
+    ".gnu.linkonce.this_module": true
+  },
+  "sections": {
+    ".rela.text": {
+      "match": false,
+      "stock_count": 72,
+      "candidate_count": 66,
+      "stock_only": [
+        [
+          "qcom_mdt_pas_init+114",
+          283,
+          "qcom_scm_pas_init_image+0"
+        ],
+        [
+          "qcom_mdt_pas_init+120",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_pas_init+134",
+          283,
+          "qcom_scm_pas_mem_setup+0"
+        ],
+        [
+          "qcom_mdt_pas_init+13c",
+          275,
+          "string:6572726f722025642073657474696e67207570206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+140",
+          277,
+          "string:6572726f722025642073657474696e67207570206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+154",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+160",
+          283,
+          "qcom_scm_pas_shutdown+0"
+        ],
+        [
+          "qcom_mdt_pas_init+16c",
+          283,
+          "qcom_scm_pas_metadata_release+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1b4",
+          275,
+          "string:6572726f722025642072656164696e67206669726d77617265202573206d657461646174610a"
+        ],
+        [
+          "qcom_mdt_pas_init+1b8",
+          277,
+          "string:6572726f722025642072656164696e67206669726d77617265202573206d657461646174610a"
+        ],
+        [
+          "qcom_mdt_pas_init+1c8",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1d8",
+          275,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+1dc",
+          277,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+1e4",
+          283,
+          "strstr+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1f0",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1f8",
+          275,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+1fc",
+          277,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+20c",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+210",
+          275,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+214",
+          277,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+21c",
+          283,
+          "strstr+0"
+        ],
+        [
+          "qcom_mdt_pas_init+22c",
+          275,
+          "string:696e697469616c697a696e67206669726d77617265202573206661696c65640a"
+        ],
+        [
+          "qcom_mdt_pas_init+230",
+          277,
+          "string:696e697469616c697a696e67206669726d77617265202573206661696c65640a"
+        ],
+        [
+          "qcom_mdt_pas_init+238",
+          283,
+          "panic+0"
+        ],
+        [
+          "qcom_mdt_pas_init+240",
+          275,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025732c2074727920616761696e0a"
+        ],
+        [
+          "qcom_mdt_pas_init+244",
+          277,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025732c2074727920616761696e0a"
+        ],
+        [
+          "qcom_mdt_pas_init+250",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+264",
+          283,
+          "qcom_scm_pas_init_image+0"
+        ],
+        [
+          "qcom_mdt_pas_init+270",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_pas_init+280",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+158",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+17c",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+190",
+          275,
+          "string:496e76616c6964207068647273206163636573733a2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+194",
+          277,
+          "string:496e76616c6964207068647273206163636573733a2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+19c",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+1b0",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+1cc",
+          275,
+          "qcom_mdt_read_metadata._alloc_tag+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+1d0",
+          277,
+          "qcom_mdt_read_metadata._alloc_tag+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+1d8",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+ac",
+          275,
+          "string:6e6f2068617368207365676d656e7420666f756e6420696e2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+b0",
+          277,
+          "string:6e6f2068617368207365676d656e7420666f756e6420696e2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+e0",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+f4",
+          283,
+          "memcpy+0"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "qcom_mdt_pas_init+10c",
+          283,
+          "qcom_scm_pas_init_image+0"
+        ],
+        [
+          "qcom_mdt_pas_init+118",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_pas_init+12c",
+          283,
+          "qcom_scm_pas_mem_setup+0"
+        ],
+        [
+          "qcom_mdt_pas_init+138",
+          275,
+          "string:6572726f722025642073657474696e67207570206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+13c",
+          277,
+          "string:6572726f722025642073657474696e67207570206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+14c",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+158",
+          283,
+          "qcom_scm_pas_shutdown+0"
+        ],
+        [
+          "qcom_mdt_pas_init+160",
+          283,
+          "qcom_scm_pas_metadata_release+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1a8",
+          275,
+          "string:6572726f722025642072656164696e67206669726d77617265202573206d657461646174610a"
+        ],
+        [
+          "qcom_mdt_pas_init+1ac",
+          277,
+          "string:6572726f722025642072656164696e67206669726d77617265202573206d657461646174610a"
+        ],
+        [
+          "qcom_mdt_pas_init+1bc",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1c8",
+          275,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+1cc",
+          277,
+          "string:61647370"
+        ],
+        [
+          "qcom_mdt_pas_init+1d4",
+          283,
+          "strstr+0"
+        ],
+        [
+          "qcom_mdt_pas_init+1e0",
+          275,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025732c2074727920616761696e0a"
+        ],
+        [
+          "qcom_mdt_pas_init+1e4",
+          277,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025732c2074727920616761696e0a"
+        ],
+        [
+          "qcom_mdt_pas_init+1f0",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+204",
+          283,
+          "qcom_scm_pas_init_image+0"
+        ],
+        [
+          "qcom_mdt_pas_init+210",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_pas_init+218",
+          275,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+21c",
+          277,
+          "string:6572726f7220256420696e697469616c697a696e67206669726d776172652025730a"
+        ],
+        [
+          "qcom_mdt_pas_init+22c",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_pas_init+238",
+          283,
+          "__stack_chk_fail+0"
+        ],
+        [
+          "qcom_mdt_pas_init+23c",
+          275,
+          "string:696e697469616c697a696e67206669726d77617265202573206661696c65640a"
+        ],
+        [
+          "qcom_mdt_pas_init+240",
+          277,
+          "string:696e697469616c697a696e67206669726d77617265202573206661696c65640a"
+        ],
+        [
+          "qcom_mdt_pas_init+248",
+          283,
+          "panic+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+144",
+          283,
+          "kfree+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+168",
+          283,
+          "memcpy+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+184",
+          283,
+          "__fortify_panic+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+194",
+          275,
+          "qcom_mdt_read_metadata._alloc_tag+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+198",
+          277,
+          "qcom_mdt_read_metadata._alloc_tag+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+1a8",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+98",
+          275,
+          "string:6e6f2068617368207365676d656e7420666f756e6420696e2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+9c",
+          277,
+          "string:6e6f2068617368207365676d656e7420666f756e6420696e2025730a"
+        ],
+        [
+          "qcom_mdt_read_metadata+a4",
+          283,
+          "_dev_err+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+d0",
+          283,
+          "__kmalloc_noprof+0"
+        ],
+        [
+          "qcom_mdt_read_metadata+e4",
+          283,
+          "memcpy+0"
+        ]
+      ]
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela__jump_table": {
+      "match": false,
+      "stock_count": 3,
+      "candidate_count": 3,
+      "stock_only": [
+        [
+          "__jump_table+0",
+          261,
+          "qcom_mdt_read_metadata+d0"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "qcom_mdt_read_metadata+1b4"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "__jump_table+0",
+          261,
+          "qcom_mdt_read_metadata+c0"
+        ],
+        [
+          "__jump_table+4",
+          261,
+          "qcom_mdt_read_metadata+188"
+        ]
+      ]
+    },
+    ".rela.init.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.data": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.codetag.alloc_tags": {
+      "match": false,
+      "stock_count": 4,
+      "candidate_count": 4,
+      "stock_only": [
+        [
+          "qcom_mdt_read_metadata._alloc_tag+18",
+          257,
+          "string:2e2e2f736f632d7265706f2f647269766572732f736f632f71636f6d2f6d64745f6c6f616465722e63"
+        ]
+      ],
+      "candidate_only": [
+        [
+          "qcom_mdt_read_metadata._alloc_tag+18",
+          257,
+          "string:2f72756e2f6d656469612f61647269616e6f6a7235392f4e564d452d4c494e55582f70726f6a65746f732f4e583830394a2f4e583830394a2d61706f696f2d636f6d70696c6163616f2f726563757065726163616f2d652d636f6d70696c61636f65732f6d736d2d6576612d736f757263652d32303236313233312f6d64742d6c6f616465722d636861696e2d76322f6d6f64756c652f6d64745f6c6f616465722e63"
+        ]
+      ]
+    },
+    ".rela.rodata": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.eh_frame": {
+      "match": true,
+      "stock_count": 7,
+      "candidate_count": 7,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.altinstructions": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.gnu.linkonce.this_module": {
+      "match": true,
+      "stock_count": 0,
+      "candidate_count": 0,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  }
+}
