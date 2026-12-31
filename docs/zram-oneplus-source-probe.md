@@ -70,3 +70,13 @@ The expanded comparison ran 48 ARM64 cases with mocked services and 4 KiB pages.
   --stock /path/originals/zram.ko --candidate /path/build/module/zram.ko \
   --output /path/boundaries.json
 ~~~
+
+## Revisão com Linux 6.12.23 / Linux 6.12.23 review
+
+O [código estável do Linux](../references/nx809j-zram-linux-6.12.23/sources.json), fixado na revisão `83b4161a63b87ce40d9f24f09b5b006f63d95b7c`, rejeita dispositivos sem páginas antes de alocar o bitmap. O comentário do código cita a prevenção de autorreferência. Os arquivos foram preservados como referência de comparação, com hashes e licenças no manifesto.
+
+A [nova execução](../validation/zram-upstream-guard-review.json) encontrou 42 coincidências e seis diferenças nos limites de 0 a 4095 bytes. O modelo retorna um ponteiro especial para a alocação de tamanho zero. A candidata retorna `-EINVAL` e preserva o dispositivo anterior. O original simulado aceita a configuração. A proteção foi mantida e a divergência continua aberta. Não houve teste no aparelho.
+
+The [Linux stable source](../references/nx809j-zram-linux-6.12.23/sources.json) rejects devices with no pages before bitmap allocation. Its comment cites prevention of self-reference. The files are comparison references with hashes and licenses in the manifest.
+
+The [new run](../validation/zram-upstream-guard-review.json) found 42 matches and six differences at 0 to 4095 bytes. The model returns a special pointer for a zero-byte allocation. The candidate returns `-EINVAL` and preserves the previous device. Simulated stock accepts the configuration. The guard remains in place and the difference remains open. No device test occurred.

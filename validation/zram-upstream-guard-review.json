@@ -1,0 +1,53 @@
+{
+  "scope": "Upstream source review and ARM64 simulated boundary comparison",
+  "upstream_revision": "83b4161a63b87ce40d9f24f09b5b006f63d95b7c",
+  "upstream_tag": "v6.12.23",
+  "source_manifest": "references/nx809j-zram-linux-6.12.23/sources.json",
+  "upstream_zero_page_guard_before_bitmap": true,
+  "upstream_comment": "Refuse to use zero sized device (also prevents self reference)",
+  "stock_sha256": "6fc86c2ba579d6b3d7f4ec126bbf9a25bc3c185ecc7581ed9cec4d3311111f49",
+  "candidate_sha256": "603b91e2fb2a9ccaee9e9d64562dfa479fc4a7c5e13bc8a4fa5cc2e744379c73",
+  "counts": {
+    "match": 42,
+    "unexpected": 0,
+    "zero_page_guard": 6
+  },
+  "zero_page_cases": [
+    {
+      "case": "size_0_old_0",
+      "stock_return": 16,
+      "candidate_return": -22
+    },
+    {
+      "case": "size_0_old_1",
+      "stock_return": 16,
+      "candidate_return": -22
+    },
+    {
+      "case": "size_1_old_0",
+      "stock_return": 16,
+      "candidate_return": -22
+    },
+    {
+      "case": "size_1_old_1",
+      "stock_return": 16,
+      "candidate_return": -22
+    },
+    {
+      "case": "size_4095_old_0",
+      "stock_return": 16,
+      "candidate_return": -22
+    },
+    {
+      "case": "size_4095_old_1",
+      "stock_return": 16,
+      "candidate_return": -22
+    }
+  ],
+  "device_test": false,
+  "limitations": [
+    "The mock allocator returns ZERO_SIZE_PTR for a zero-byte allocation.",
+    "Upstream is a comparison source; it does not establish the NX809J stock behavior.",
+    "The candidate retains the guard and differs from stock in six simulated cases."
+  ]
+}

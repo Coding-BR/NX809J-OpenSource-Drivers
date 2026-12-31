@@ -858,3 +858,6 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 
 **SMCInvoke · preparo offline / offline preparation.** [103/103 funções e 84 CRCs](smcinvoke-device-preflight.md) coincidem. A assinatura e as imagens locais foram verificadas. Os provedores originais estão ativos. Nenhuma gravação realizada. / Signature and local images verified. Stock providers are live. No writes performed.
 **WALT · execução SCP / SCP execution.** [Fila, trabalhador e despertar](sched-walt-nbia-reconstruction.md) passaram em 1.400 e 1.800 comparações e dois estados do hook emulados. Dois testes exclusivos cobrem falha de fila e rejeição do escalonador. Restam 33 nomes ausentes e 15 adicionais. Dois builds idênticos. Sem instalação. / Hook registration and real concurrency remain unverified. No installation.
+
+
+**ZRAM · limites e fonte Linux / boundaries and Linux source.** [A revisão 6.12.23](zram-oneplus-source-probe.md) documenta a proteção de tamanho zero e sua diferença em seis casos simulados. A candidata permanece parcial, sem instalação. / The candidate remains partial. No installation.
