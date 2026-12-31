@@ -16,6 +16,8 @@
 
 **LLCC `llcc-qcom` · correspondência offline / offline match.** [27/27 CRCs de fontes, 8/8 exportações, 17/17 funções e 14/14 marcas KCFI](docs/llcc-qcom-offline-review.md). Runtime normalizado coincidente em duas compilações. Sem instalação ou teste físico. / Two builds match normalized runtime. No installation or hardware test.
 
+**MMRM `msm-mmrm` · correspondência offline / offline match.** [44/44 CRCs de fontes, 7/7 exportações, 51/51 funções e 43/43 marcas KCFI](docs/msm-mmrm-offline-review.md). Runtime normalizado coincidente em duas compilações. Sem instalação ou teste físico. / No installation or hardware test.
+
 **EVA `msm-eva` · parcial offline / offline partial.** [252/252 CRCs diretos de fontes e 491/491 corpos brutos](docs/msm-eva-offline-review.md). Uma exportação e partes do runtime ainda divergem. Sem instalação. / One export and parts of runtime still differ. No installation.
 
 **Áudio `machine_dlkm` · runtime normalizado / normalized runtime.** [103/103 CRCs diretos de fontes, 42/42 corpos brutos e 3.122 casos simulados](docs/machine-dlkm-offline-review.md). Dependências transitivas e equivalência funcional integral pendentes. Sem instalação. / Direct CRCs are source-generated. Transitive dependencies and full functional equivalence remain unverified. No installation.
