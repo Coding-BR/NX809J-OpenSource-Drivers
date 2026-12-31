@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura MTP / MTP read
+
+A [leitura MTP tipada](../validation/zte-tpd-flash-mtp-config.json) passou em 3.076 comparações simuladas e duas verificações adicionais de entradas ausentes. A [análise Ghidra](../validation/zte-tpd-flash-mtp-config-ghidra.json) cobriu 508 bytes. A rotina verifica a versão, reaproveita a capacidade do buffer e recusa tamanhos fora da faixa assinada. Nenhuma leitura física foi executada.
+
+A bateria soma **502.826 verificações em 94 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 180 diagnósticos rigorosos em 22 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed MTP reader](../validation/zte-tpd-flash-mtp-config.json) passed 3,076 simulated comparisons and two additional missing-input guards. [Ghidra analysis](../validation/zte-tpd-flash-mtp-config-ghidra.json) covered 508 bytes. The routine checks the version, reuses buffer capacity and rejects sizes outside the signed range. No physical read was performed.
+
+The suite contains **502,826 checks across 94 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 180 strict diagnostics remain in 22 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Leitura por endereço / Address read
 
 A [leitura tipada](../validation/zte-tpd-flash-caller.json) passou em 3.650 comparações simuladas de alocação, leitura e mudança de modo. A [análise Ghidra](../validation/zte-tpd-flash-address-ghidra.json) cobriu 732 bytes. O Ghidra relatou instrução inválida e truncamento de fluxo. A comparação ajustou a opção de alocação zerada. Não houve acesso físico à flash.

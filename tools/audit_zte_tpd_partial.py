@@ -37,6 +37,7 @@ SUITES['flash-check-block'] = 12674
 SUITES['flash-write'] = 3243
 SUITES['flash-read-boot'] = 1922
 SUITES['update-block'] = 774
+SUITES['flash-mtp-config'] = 3076
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
@@ -159,6 +160,8 @@ def main():
             checks['panel_register_input_guard'] = result.get('invalid_input_safety_cases') == 7
         if suite == 'panel-select':
             checks['panel_select_null_device_guard'] = result.get('null_device_safety_cases') == 1
+        if suite == 'flash-mtp-config':
+            checks['flash_mtp_config_null_guards'] = result.get('null_input_guard_cases') == 2
         if suite == 'flash-read-boot':
             checks['flash_read_boot_safety'] = result.get('safety_cases') == 2
         if suite == 'flash-check-block':
