@@ -118,6 +118,26 @@ struct tcm_boot_info {
 	u8 reserved_15[0x0b];
 };
 
+/* Partial layout of the flash-access descriptor used by the stock callers. */
+struct tcm_flash_access {
+	u8 reserved_00[0x20];
+	struct tcm_boot_info *boot_info;
+	u32 erase_page_size;
+	u32 write_block_size;
+	u32 max_write_payload_size;
+	u8 reserved_34[0x08];
+	u32 v3_page_size;
+	u8 reserved_40[0x48];
+	u8 feature_88;
+};
+static_assert(offsetof(struct tcm_flash_access, boot_info) == 0x20);
+static_assert(offsetof(struct tcm_flash_access, erase_page_size) == 0x28);
+static_assert(offsetof(struct tcm_flash_access, write_block_size) == 0x2c);
+static_assert(offsetof(struct tcm_flash_access, max_write_payload_size) == 0x30);
+static_assert(offsetof(struct tcm_flash_access, v3_page_size) == 0x3c);
+static_assert(offsetof(struct tcm_flash_access, feature_88) == 0x88);
+static_assert(sizeof(struct tcm_flash_access) == 0x90);
+
 struct tcm_features_info {
 	u8 raw[0x10];
 };

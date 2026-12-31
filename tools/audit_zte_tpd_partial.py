@@ -25,6 +25,7 @@ SUITES['wait-report'] = 20088
 SUITES['flash-access'] = 2736
 SUITES['panel-register'] = 27
 SUITES['panel-select'] = 159
+SUITES['flash-caller'] = 3650
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824

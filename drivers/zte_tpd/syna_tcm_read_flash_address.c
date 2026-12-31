@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-2.0-only
+extern int syna_tcm_set_up_flash_access(struct tcm_dev *, struct tcm_flash_access *,
+				       unsigned int, unsigned int);
+
 __int64 __fastcall syna_tcm_read_flash_address(__int64 a1, unsigned int a2, __int64 a3, __int64 a4, unsigned int a5)
 {
   unsigned int v7; // w21
@@ -20,7 +24,7 @@ __int64 __fastcall syna_tcm_read_flash_address(__int64 a1, unsigned int a2, __in
   void *v27; // x0
   void *v28; // x0
   __int64 v29; // x2
-  _QWORD v30[8]; // [xsp+0h] [xbp-A0h] BYREF
+  struct tcm_flash_access access = {};
   __int64 v31; // [xsp+40h] [xbp-60h]
   __int64 v32; // [xsp+48h] [xbp-58h]
   _QWORD v33[6]; // [xsp+50h] [xbp-50h] BYREF
@@ -36,7 +40,6 @@ __int64 __fastcall syna_tcm_read_flash_address(__int64 a1, unsigned int a2, __in
   v32 = 0;
   memset(v33, 0, sizeof(v33));
   v31 = 0;
-  memset(v30, 0, sizeof(v30));
   if ( !a1 )
   {
     v27 = unk_3365A;
@@ -62,7 +65,7 @@ LABEL_30:
   }
   else
   {
-    v12 = syna_tcm_set_up_flash_access(a1, v30, a5, v10);
+    v12 = syna_tcm_set_up_flash_access((struct tcm_dev *)a1, &access, a5, v10);
     if ( (v12 & 0x80000000) != 0 )
     {
       printk(unk_32BC8, "syna_tcm_read_flash_address", v13);

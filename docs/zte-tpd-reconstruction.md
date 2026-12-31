@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Chamador de leitura flash / Flash read caller
+
+O [primeiro chamador](../validation/zte-tpd-flash-caller.json) agora reserva uma estrutura de acesso flash com tamanho e deslocamentos verificados. Passou em 3.650 comparações simuladas de leitura, alocação e mudança de modo. A [análise Ghidra](../validation/zte-tpd-flash-caller-ghidra.json) cobriu 732 bytes de código. A descompilação teve avisos de fluxo de controle e foi parcial.
+
+Os outros oito chamadores ainda usam representações de pilha decompiladas. Precisam de auditoria e correção antes de qualquer instalação. A bateria soma **471.596 verificações em 82 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 251 diagnósticos rigorosos em 32 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [first caller](../validation/zte-tpd-flash-caller.json) now allocates a flash-access structure with verified size and offsets. It passed 3,650 simulated read, allocation and mode-switch comparisons. [Ghidra analysis](../validation/zte-tpd-flash-caller-ghidra.json) covered 732 bytes of code. Decompilation was partial and reported control-flow warnings.
+
+The other eight callers still use decompiled stack representations. They require audit and correction before installation. The full suite contains **471,596 checks across 82 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 251 strict diagnostics remain in 32 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Seleção do painel / Panel selection
 
 A [seleção tipada](../validation/zte-tpd-panel-select.json) passou em 159 comparações simuladas de árvore de dispositivos e DRM. A candidata valida o dispositivo ausente e chama `of_node_put` para cada nó obtido. O original não libera explicitamente essas referências. A configuração usada na compilação deixa essa operação sem efeito quando a contagem dinâmica está desativada. A [análise Ghidra](../validation/zte-tpd-panel-select-ghidra.json) cobriu 412 bytes.

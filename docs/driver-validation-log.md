@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Primeiro chamador flash tipado passou em 3.650 comparações. Oito chamadores pendentes. Restam 251 diagnósticos em 32 arquivos. Sem instalação. / First typed flash caller passed 3,650 comparisons. Eight callers remain. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Seleção do painel passou em 159 comparações. Restam 252 diagnósticos em 32 arquivos. Sem instalação. / Panel selection passed 159 comparisons. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Registro do painel passou em 27 comparações e sete casos de proteção. Restam 258 diagnósticos em 33 arquivos. Sem instalação. / Panel registration passed 27 comparisons and seven guard cases. No installation.
