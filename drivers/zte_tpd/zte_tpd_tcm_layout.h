@@ -66,11 +66,16 @@ struct tcm_data_duplicator_slot {
 struct tcm_transport_overlay {
 	u8 reserved_0000[0x14];
 	u8 flags;
-	u8 reserved_0015[0x0b];
+	u8 chunk_enabled;
+	u8 reserved_0016[0x02];
+	u32 chunk_unit;
+	u32 chunk_limit;
 	int (*read)(struct tcm_hw_platform *platform, u8 *data, u32 length);
 	int (*write)(struct tcm_hw_platform *platform, u8 *data, u32 length);
 };
 static_assert(offsetof(struct tcm_transport_overlay, flags) == 0x14);
+static_assert(offsetof(struct tcm_transport_overlay, chunk_enabled) == 0x15);
+static_assert(offsetof(struct tcm_transport_overlay, chunk_limit) == 0x1c);
 static_assert(offsetof(struct tcm_transport_overlay, read) == 0x20);
 static_assert(offsetof(struct tcm_transport_overlay, write) == 0x28);
 
@@ -220,10 +225,13 @@ struct tcm_dev {
 	u8 reserved_01d8[0x10];
 	u32 timing_01e8;
 	u32 timing_01ec;
-	u8 reserved_01f0[0x08];
+	u8 reserved_01f0[0x04];
+	u32 command_active;
 	u32 command_status;
 	u8 command_code;
-	u8 reserved_01fd[0x03];
+	u8 reserved_01fd;
+	u8 response_code;
+	u8 reserved_01ff;
 	u32 continuation_size;
 	u8 reserved_0204[0x04];
 	u32 timing_0208;
@@ -301,7 +309,9 @@ static_assert(offsetof(struct tcm_dev, response.mutex) == 0x158);
 static_assert(offsetof(struct tcm_dev, response.lock_depth) == 0x188);
 static_assert(offsetof(struct tcm_dev, timing_01e8) == 0x1e8);
 static_assert(offsetof(struct tcm_dev, timing_01ec) == 0x1ec);
+static_assert(offsetof(struct tcm_dev, command_active) == 0x1f4);
 static_assert(offsetof(struct tcm_dev, command_status) == 0x1f8);
+static_assert(offsetof(struct tcm_dev, response_code) == 0x1fe);
 static_assert(offsetof(struct tcm_dev, command_code) == 0x1fc);
 static_assert(offsetof(struct tcm_dev, continuation_size) == 0x200);
 static_assert(offsetof(struct tcm_dev, command_completion) == 0x220);

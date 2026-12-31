@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Escrita TCM passou em 395 comparações simuladas e cinco proteções. Foi identificado um acesso além da capacidade declarada no original em emulação. Restam 131 diagnósticos em 16 arquivos. Sem instalação. / TCM writing passed 395 simulated comparisons and five guard checks. An emulated stock store exceeded declared capacity. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Envio TCM passou em 2.304 comparações simuladas e três guardas. Restam 136 diagnósticos em 17 arquivos. Sem instalação. / TCM sending passed 2,304 simulated comparisons and three guard checks. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitores CS e MTP passaram em 1.740 comparações simuladas. Restam 140 diagnósticos em 18 arquivos. Sem leitura física ou instalação. / CS and MTP readers passed 1,740 simulated comparisons. No physical read or installation.
