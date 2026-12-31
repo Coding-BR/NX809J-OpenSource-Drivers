@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "2d7e3cb0e5784853dc892eb58487191a9fd5ba4245e4b612bf99fce03af17f36",
+  "candidate_sha256": "b2c427b52e66513f4b6061541b7093481f62009f7d8f65e59c6231a42c24782b",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "1af06c0c16909c104ab04981c32b6015617fdeae",
+  "candidate_build_id": "55d1ec0d43b6cf6b3321251573b04042d279cb40",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -76,6 +76,10 @@
     "lowpwr-gesture": true,
     "startup-work": true,
     "helper-work": true,
+    "remove": true,
+    "shutdown": true,
+    "input-setup": true,
+    "ufp-queue": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -141,7 +145,11 @@
     "trx-array": 640,
     "lowpwr-gesture": 2400,
     "startup-work": 540,
-    "helper-work": 1152
+    "helper-work": 1152,
+    "remove": 192,
+    "shutdown": 3,
+    "input-setup": 2304,
+    "ufp-queue": 5
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -151,7 +159,7 @@
     "candidate_names": 511,
     "stock_symbols": 368,
     "candidate_symbols": 513,
-    "matching_normalized_names": 112,
+    "matching_normalized_names": 113,
     "match": false
   },
   "vermagic": [

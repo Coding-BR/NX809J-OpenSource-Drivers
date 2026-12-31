@@ -81,7 +81,7 @@ LABEL_20:
     }
     else
     {
-      v12 = syna_dev_set_up_input_device(a1);
+      v12 = syna_dev_set_up_input_device((struct syna_tcm *)a1);
       if ( (v12 & 0x80000000) != 0 )
       {
         v14 = unk_3A2AF;

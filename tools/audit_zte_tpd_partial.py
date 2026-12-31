@@ -55,6 +55,10 @@ SUITES['trx-array'] = 640
 SUITES['lowpwr-gesture'] = 2400
 SUITES['startup-work'] = 540
 SUITES['helper-work'] = 1152
+SUITES['remove'] = 192
+SUITES['shutdown'] = 3
+SUITES['input-setup'] = 2304
+SUITES['ufp-queue'] = 5
 
 
 def functions(path):

@@ -106,15 +106,12 @@ struct syna_hw_interface {
 };
 
 struct syna_event_data_buffer {
-	u8 opaque[0x48];
-};
-
-struct syna_delayed_work_layout {
-	unsigned long work_data;
-	struct list_head work_entry;
-	work_func_t work_func;
-	u8 timer[0x48];
-	struct workqueue_struct *wq;
+	void *data;
+	u32 size;
+	u32 length;
+	u8 reserved_0010[0x30];
+	u8 lock_depth;
+	u8 reserved_0041[0x07];
 };
 
 /*
@@ -126,7 +123,8 @@ struct syna_tcm {
 	struct platform_device *pdev;
 	u8 reserved_0010[0x260];
 	struct syna_hw_interface *hw_if;
-	u8 reserved_0278[0x30];
+	struct mutex input_mutex;
+	u8 reserved_after_input_mutex[0x30 - sizeof(struct mutex)];
 	struct syna_event_data_buffer event_data;
 	pid_t isr_pid;
 	u8 irq_wake_enabled;
@@ -137,17 +135,20 @@ struct syna_tcm {
 	struct input_dev *input;
 	u32 max_x;
 	u32 max_y;
-	u8 reserved_03c0[0x08];
-	struct syna_delayed_work_layout reflash_work;
+	u32 max_objects;
+	u8 reserved_03c4[0x04];
+	struct delayed_work reflash_work;
+	struct workqueue_struct *reflash_queue;
 	u8 reserved_0438[0x10];
 	wait_queue_head_t frame_wait;
-	u8 reserved_0460[0x08];
+	void *frame_storage;
 	u32 frame_available;
 	u8 reserved_046c[0xb4];
 	u32 helper_pending;
 	u8 reserved_0524[0x04];
 	struct work_struct helper_work;
-	u8 reserved_0548[0x10];
+	struct workqueue_struct *workqueue;
+	void *panel_cookie;
 	struct completion pm_resume_completion;
 	u8 pm_resume_wait_enabled;
 	u8 reserved_0579[0x03];
@@ -158,7 +159,7 @@ struct syna_tcm {
 	u8 reflash_initialized;
 	u8 reserved_0584[0x04];
 	struct completion reflash_ready;
-	u8 reserved_05a8[0x08];
+	void *managed_buffer;
 	u32 gesture_config_05b0;
 	u8 reserved_05b4[0x04];
 	u32 gesture_config_05b8;
@@ -192,7 +193,8 @@ struct ufp_tp_ops_struct {
 				int field_0c;
 				int field_c;
 			};
-			struct syna_delayed_work_layout single_tap_work;
+			struct delayed_work single_tap_work;
+			struct workqueue_struct *single_tap_queue;
 		};
 		struct {
 			u8 reserved_0000[0x80];
@@ -262,10 +264,27 @@ static_assert(offsetof(struct syna_tcm, reflash_work) == 0x3c8);
 static_assert(offsetof(struct syna_tcm, reflash_initialized) == 0x583);
 static_assert(offsetof(struct syna_tcm, reflash_ready) == 0x588);
 static_assert(offsetof(struct syna_tcm, default_report_rate) == 0x5f8);
-static_assert(offsetof(struct syna_tcm, reflash_work.wq) == 0x430);
+static_assert(offsetof(struct syna_tcm, reflash_queue) == 0x430);
 static_assert(offsetof(struct syna_tcm, helper_pending) == 0x520);
 static_assert(offsetof(struct syna_tcm, helper_work) == 0x528);
 static_assert(offsetof(struct syna_tcm, set_up_app_fw) == 0x6b8);
+static_assert(offsetof(struct syna_tcm, input_mutex) == 0x278);
+static_assert(offsetof(struct syna_tcm, max_objects) == 0x3c0);
+static_assert(offsetof(struct syna_tcm, event_data.data) == 0x2a8);
+static_assert(offsetof(struct syna_tcm, event_data.size) == 0x2b0);
+static_assert(offsetof(struct syna_tcm, event_data.lock_depth) == 0x2e8);
+static_assert(offsetof(struct syna_tcm, frame_storage) == 0x460);
+static_assert(offsetof(struct syna_tcm, workqueue) == 0x548);
+static_assert(offsetof(struct syna_tcm, panel_cookie) == 0x550);
+static_assert(offsetof(struct syna_tcm, managed_buffer) == 0x5a8);
+static_assert(offsetof(struct input_dev, name) == 0x00);
+static_assert(offsetof(struct input_dev, phys) == 0x08);
+static_assert(offsetof(struct input_dev, id) == 0x18);
+static_assert(offsetof(struct input_dev, propbit) == 0x20);
+static_assert(offsetof(struct input_dev, evbit) == 0x28);
+static_assert(offsetof(struct input_dev, keybit) == 0x30);
+static_assert(offsetof(struct input_dev, dev.parent) == 0x290);
+static_assert(offsetof(struct input_dev, dev.driver_data) == 0x2c8);
 static_assert(offsetof(struct syna_tcm, frame_wait) == 0x448);
 static_assert(offsetof(struct syna_tcm, frame_available) == 0x468);
 static_assert(offsetof(struct syna_tcm, pm_resume_completion) == 0x558);
@@ -288,15 +307,16 @@ static_assert(offsetof(struct syna_tcm, charger_queue) == 0x688);
 static_assert(offsetof(struct syna_tcm, charger_notifier) == 0x690);
 static_assert(sizeof(struct syna_tcm) == 0x6d0);
 
-static_assert(offsetof(struct syna_delayed_work_layout, wq) == 0x68);
-static_assert(offsetof(struct syna_delayed_work_layout, work_entry) == 0x08);
-static_assert(offsetof(struct syna_delayed_work_layout, work_func) == 0x18);
-static_assert(offsetof(struct syna_delayed_work_layout, timer) == 0x20);
-static_assert(sizeof(struct syna_delayed_work_layout) == 0x70);
+/* Device vmlinux BTF confirms the kernel work and timer ABI. */
+static_assert(sizeof(struct work_struct) == 0x20);
+static_assert(sizeof(struct timer_list) == 0x28);
+static_assert(offsetof(struct delayed_work, timer) == 0x20);
+static_assert(offsetof(struct delayed_work, wq) == 0x48);
+static_assert(sizeof(struct delayed_work) == 0x68);
 static_assert(offsetof(struct ufp_tp_ops_struct, pdev) == 0x00);
 static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_pending) == 0x08);
 static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_work) == 0x10);
-static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_work.wq) == 0x78);
+static_assert(offsetof(struct ufp_tp_ops_struct, single_tap_queue) == 0x78);
 static_assert(offsetof(struct ufp_tp_ops_struct, gesture_complete) == 0x80);
 static_assert(offsetof(struct ufp_tp_ops_struct, field_a0) == 0xa0);
 static_assert(offsetof(struct ufp_tp_ops_struct, field_a1) == 0xa1);

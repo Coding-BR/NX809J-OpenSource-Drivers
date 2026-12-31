@@ -1,62 +1,46 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 void syna_dev_remove(struct platform_device *pdev)
 {
-  __int64 a1 = (__int64)pdev;
-  __int64 a3 = 0;
-  __int64 v3; // x19
-  __int64 v4; // x0
-  __int64 v5; // x20
-  struct device *v6;
-  __int64 v8; // x2
-  __int64 v9; // x20
-  struct device *v10;
-  __int64 v12; // x0
+	struct syna_tcm *tcm = platform_get_drvdata(pdev);
+	struct device *dev;
+	void *frame;
 
-  v3 = *(_QWORD *)(a1 + 168);
-  if (!v3)
-    return;
-  printk(unk_34878, "syna_dev_remove", a3);
-  cancel_work_sync(v3 + 1320);
-  _flush_workqueue(*(_QWORD *)(v3 + 1352));
-  destroy_workqueue(*(_QWORD *)(v3 + 1352));
-  if ( active_panel && *(_QWORD *)(v3 + 1360) )
-    panel_event_notifier_unregister((void *)*(_QWORD *)(v3 + 1360));
-  syna_sysfs_remove_dir((struct syna_tcm *)v3);
-  syna_cdev_remove((struct syna_tcm *)v3);
-  v4 = syna_dev_disconnect((struct syna_tcm *)v3);
-  v5 = *(_QWORD *)(v3 + 1448);
-  if ( v5 )
-  {
-    v6 = syna_request_managed_device();
-    if ( !v6 )
-    {
-      v4 = printk("%s", (const char *)unk_3BE43);
-      v8 = *(unsigned __int8 *)(v3 + 744);
-      if ( !*(_BYTE *)(v3 + 744) )
-        goto LABEL_10;
-      goto LABEL_16;
-    }
-    v4 = devm_kfree(v6, v5);
-  }
-  v8 = *(unsigned __int8 *)(v3 + 744);
-  if ( !*(_BYTE *)(v3 + 744) )
-    goto LABEL_10;
-LABEL_16:
-  v4 = printk(unk_34845, "syna_tcm_buf_release", v8);
-LABEL_10:
-  v9 = *(_QWORD *)(v3 + 680);
-  v10 = syna_request_managed_device();
-  if ( v10 )
-  {
-    if ( v9 )
-      devm_kfree(v10, v9);
-  }
-  else
-  {
-    printk("%s", (const char *)unk_3BE43);
-  }
-  v12 = *(_QWORD *)(v3 + 1120);
-  *(_QWORD *)(v3 + 688) = 0;
-  *(_BYTE *)(v3 + 744) = 0;
-  kfree(v12);
-  syna_tcm_remove_device(((struct syna_tcm *)v3)->tcm_dev);
+	if (!tcm) {
+		printk("\0014[warn ] %s: Invalid handle to remove\n", "syna_dev_remove");
+		return;
+	}
+	printk("\0016[info ] %s: enter\n", "syna_dev_remove");
+	cancel_work_sync(&tcm->helper_work);
+	flush_workqueue(tcm->workqueue);
+	destroy_workqueue(tcm->workqueue);
+	if (active_panel && tcm->panel_cookie)
+		panel_event_notifier_unregister(tcm->panel_cookie);
+	syna_sysfs_remove_dir(tcm);
+	syna_cdev_remove(tcm);
+	syna_dev_disconnect(tcm);
+	if (tcm->managed_buffer) {
+		dev = syna_request_managed_device();
+		if (dev)
+			devm_kfree(dev, tcm->managed_buffer);
+		else
+			printk("\0013[error] %s: Invalid managed device\n", "syna_pal_mem_free");
+	}
+	if (tcm->event_data.lock_depth)
+		printk("\0013[error] %s: Buffer still in used, %d references\n",
+		       "syna_tcm_buf_release", tcm->event_data.lock_depth);
+	dev = syna_request_managed_device();
+	if (dev) {
+		if (tcm->event_data.data)
+			devm_kfree(dev, tcm->event_data.data);
+	} else {
+		printk("\0013[error] %s: Invalid managed device\n", "syna_pal_mem_free");
+	}
+	frame = tcm->frame_storage;
+	tcm->event_data.size = 0;
+	tcm->event_data.length = 0;
+	tcm->event_data.lock_depth = 0;
+	kfree(frame);
+	syna_tcm_remove_device(tcm->tcm_dev);
 }

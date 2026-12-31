@@ -22,7 +22,7 @@ void syna_dev_reflash_startup_work(struct work_struct *work)
 		       "syna_dev_reflash_startup_work");
 		goto relax;
 	}
-	ret = syna_dev_set_up_input_device((long)tcm);
+	ret = syna_dev_set_up_input_device(tcm);
 	if (ret < 0) {
 		printk("\0013[error] %s: Fail to register input device\n",
 		       "syna_dev_reflash_startup_work");

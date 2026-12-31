@@ -15,8 +15,8 @@ void ufp_report_gesture_uevent(char *event)
 		goto report;
 	}
 
-	mod_delayed_work_on(32, ufp_tp_ops.single_tap_work.wq,
-			    (struct delayed_work *)&ufp_tp_ops.single_tap_work,
+	mod_delayed_work_on(32, ufp_tp_ops.single_tap_queue,
+			    &ufp_tp_ops.single_tap_work,
 			    delay);
 
 report:

@@ -18,7 +18,7 @@ void syna_dev_helper_work(struct work_struct *work)
 			       dev->boot_info.reserved_09[0]);
 		dev = tcm->tcm_dev;
 		if (dev->firmware_mode == 0x0b) {
-			queue_delayed_work_on(32, tcm->reflash_work.wq, (struct delayed_work *)&tcm->reflash_work, 25);
+			queue_delayed_work_on(32, tcm->reflash_queue, &tcm->reflash_work, 25);
 			dev = tcm->tcm_dev;
 		}
 	}
@@ -27,7 +27,7 @@ void syna_dev_helper_work(struct work_struct *work)
 		if (status) {
 			printk("\0016[info ] %s: Bad app status: 0x%x\n", "syna_dev_helper_work", status);
 			if (tcm->tcm_dev->firmware_mode == 0x0b)
-				queue_delayed_work_on(32, tcm->reflash_work.wq, (struct delayed_work *)&tcm->reflash_work, 25);
+				queue_delayed_work_on(32, tcm->reflash_queue, &tcm->reflash_work, 25);
 		} else {
 			printk("\0016[info ] %s: Re-configure the app fw due to reset\n",
 			       "syna_dev_helper_work");

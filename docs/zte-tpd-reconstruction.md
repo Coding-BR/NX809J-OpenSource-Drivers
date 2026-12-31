@@ -1,5 +1,19 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Entrada, remoção e ABI de filas / Input, removal and queue ABI
+
+O [registro de entrada](../validation/zte-tpd-input-setup.json) passou em 2.304 casos simulados. A [remoção](../validation/zte-tpd-remove.json) passou em 192 e o [desligamento](../validation/zte-tpd-shutdown.json) em 3. A candidata retorna com segurança quando o identificador de remoção é nulo. Esse caminho difere do original. A [fila de gestos](../validation/zte-tpd-ufp-queue.json) passou em 5 casos, incluindo falha de alocação e limpeza do ponteiro liberado.
+
+O [BTF do kernel conectado](../validation/zte-tpd-kernel-work-abi.json) confirmou `delayed_work` com 104 bytes e `wq` interno em 0x48. Os ponteiros em 0x430 e 0x78 pertencem aos objetos do driver e ficam depois do trabalho. A representação anterior confundia esses campos. O teste verifica também tipos de entrada, mutex, conclusão e dispositivo. Foram lidos somente dados do kernel. Nenhum módulo foi carregado.
+
+O conjunto reúne **418.572 verificações offline** em 66 suítes. A comparação normalizada iguala 113 de 359 nomes e mantém 246 diferentes. A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou 344 diagnósticos em 45 arquivos. Duas compilações independentes produziram o mesmo hash. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Input setup passed 2,304 simulated cases, removal 192 and shutdown 3. The candidate safely returns for a null removal handle, which differs from stock. Gesture queue initialization and teardown passed 5 cases, including allocation failure and clearing the freed pointer.
+
+The [connected kernel BTF](../validation/zte-tpd-kernel-work-abi.json) confirmed a 104-byte `delayed_work` with its internal `wq` at 0x48. The pointers at 0x430 and 0x78 belong to the enclosing driver objects and follow the work item. The earlier representation conflated these fields. The check also covers input, mutex, completion and device types. Only kernel data was read. No module was loaded.
+
+The suite totals **418,572 offline checks** across 66 suites. Normalized comparison matches 113 of 359 names, with 246 different. The strict build reported 344 diagnostics in 45 files. Two independent builds produced the same hash. The candidate remains partial, unsigned and uninstalled.
+
 ## Recuperação após reinício / Reset recovery work
 
 O [trabalho de recuperação](../validation/zte-tpd-helper-work.json) passou em 1.152 casos simulados de modo, fila, estado e assinatura de callback. O relatório soma 416.068 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 348 diagnósticos em 47 arquivos. Duas compilações coincidem. Sem instalação.

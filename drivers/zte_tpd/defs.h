@@ -328,7 +328,7 @@ extern int syna_tcm_detect_device(struct tcm_dev *tcm_dev,
 extern __int64 syna_tcm_parse_fw_image(__int64 a1, _QWORD a2, _QWORD *a3);
 extern int syna_tcm_switch_fw_mode(struct tcm_dev *tcm, u8 mode,
 				   unsigned int delay_ms);
-extern __int64 syna_dev_set_up_input_device(__int64 a1);
+extern int syna_dev_set_up_input_device(struct syna_tcm *tcm);
 extern int syna_tcm_get_boot_info(struct tcm_dev *tcm,
                                   struct tcm_boot_info *boot_info,
                                   unsigned int timeout_ms);
@@ -359,6 +359,7 @@ struct drm_panel;
 extern struct drm_panel *active_panel;
 extern struct file_operations zte_fops;
 extern void syna_dev_helper_work(struct work_struct *work);
+extern void syna_dev_remove(struct platform_device *pdev);
 extern int tpd_goodix_ts_resume(void *pdev);
 extern int tpd_goodix_ts_suspend(void *pdev);
 enum flash_area { FLASH_AREA_UNKNOWN = 0 };

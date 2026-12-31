@@ -40,14 +40,17 @@ class BufferCopy:
             text = elf.get_section(text_index)
             bases = {text_index: CODE}
             sections = [(text, CODE)]
-            for name, base in ((".rodata.str1.1", STR), (".rodata", ROD)):
+            section_bases = [(".rodata.str1.1", STR), (".rodata", ROD)]
+            if getattr(self, "data_symbols", {}):
+                section_bases.extend(((".bss", 0x700000), (".data", 0x800000)))
+            for name, base in section_bases:
                 section = elf.get_section_by_name(name)
                 if section and section["sh_size"]:
                     bases[elf.get_section_index(name)] = base
                     sections.append((section, base))
             for section, base in sections:
                 uc.mem_map(base, (section["sh_size"] + 4095) & ~4095)
-                uc.mem_write(base, section.data())
+                uc.mem_write(base, bytes(section["sh_size"]) if section["sh_type"] == "SHT_NOBITS" else section.data())
             start, size = CODE + selected["st_value"], selected["st_size"]
             self.start = start
             self.stubs = {}
@@ -60,7 +63,9 @@ class BufferCopy:
                         continue
                     sym = symtab.get_symbol(rel["r_info_sym"])
                     kind = rel["r_info_type"]
-                    if sym.name in ("_printk", "mutex_lock", "mutex_unlock", "memcpy",
+                    if sym.name in getattr(self, "data_symbols", {}) and sym["st_shndx"] == "SHN_UNDEF":
+                        target = self.data_symbols[sym.name]
+                    elif sym.name in ("_printk", "mutex_lock", "mutex_unlock", "memcpy",
                                     "memset", "syna_request_managed_device", "devm_kfree",
                                     "devm_kmalloc") or sym.name in getattr(self, "extra_stubs", ()):
                         target = STUB + 4 * len(self.stubs)

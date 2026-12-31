@@ -1,0 +1,74 @@
+{
+  "btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "types": {
+    "device": {
+      "size": 912,
+      "offsets": {
+        "parent": 96,
+        "driver_data": 152
+      },
+      "definitions": 2
+    },
+    "mutex": {
+      "size": 48,
+      "offsets": {
+        "owner": 0,
+        "wait_lock": 8,
+        "wait_list": 16
+      },
+      "definitions": 1
+    },
+    "completion": {
+      "size": 32,
+      "offsets": {
+        "done": 0,
+        "wait": 8
+      },
+      "definitions": 1
+    },
+    "input_dev": {
+      "size": 1592,
+      "offsets": {
+        "name": 0,
+        "phys": 8,
+        "id": 24,
+        "propbit": 32,
+        "evbit": 40,
+        "keybit": 48,
+        "dev": 560
+      },
+      "definitions": 1
+    },
+    "work_struct": {
+      "size": 32,
+      "offsets": {
+        "data": 0,
+        "entry": 8,
+        "func": 24
+      },
+      "definitions": 1
+    },
+    "timer_list": {
+      "size": 40,
+      "offsets": {
+        "entry": 0,
+        "expires": 16,
+        "function": 24,
+        "flags": 32
+      },
+      "definitions": 1
+    },
+    "delayed_work": {
+      "size": 104,
+      "offsets": {
+        "work": 0,
+        "timer": 32,
+        "wq": 72,
+        "cpu": 80
+      },
+      "definitions": 1
+    }
+  },
+  "match": true,
+  "scope": "Selected kernel BTF types only. No module was loaded."
+}

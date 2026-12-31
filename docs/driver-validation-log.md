@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Entrada e remoção passaram em 2.499 casos simulados. O BTF confirmou o layout das filas. Restam 344 diagnósticos em 45 arquivos. Sem instalação. / Input and removal passed 2,499 simulated cases. Kernel BTF confirmed the queue layout. No installation.
+
 **31/12/2026 ·** [machine_dlkm](machine-dlkm-offline-review.md). Runtime normalizado coincidente após mapear dados anônimos, caminhos de compilação e ordem dos saltos. Oito linhas de etiquetas de alocação diferem. Dependências transitivas e testes físicos pendentes. Sem instalação. / Normalized runtime matches with documented data, build-path and jump-order mappings. Eight allocation-tag line numbers differ. Transitive dependencies and hardware remain unverified. No installation.
 
 **31/12/2026 ·** [machine_dlkm](machine-dlkm-offline-review.md). Os 103 CRCs diretos coincidem com fontes compiladas, sendo 71 do kernel e 32 de 12 provedores. Duas compilações idênticas. Os provedores ainda usam CRCs originais em suas importações e três símbolos de socinfo permanecem sem resolução. Equivalência integral pendente. Sem instalação. / All 103 direct CRCs match source builds. Provider dependencies and full equivalence remain unverified. No installation.
