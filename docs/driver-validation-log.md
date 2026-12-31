@@ -1,10 +1,13 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [AW9620x](aw9620x-nx809j-offline-review.md). Cinco rotinas comparadas em 1.318 casos ARM64 simulados. Duas compilações idênticas e 63 CRCs de importação coincidentes. Equivalência completa pendente. Sem instalação. / Five routines compared in 1,318 simulated ARM64 cases. Two identical builds and 63 matching import CRCs. Full equivalence remains pending. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Limites e partições passaram em 1.761 casos ARM64. Comparação normalizada encontrou 110 de 359 nomes iguais. Sem instalação. / Bounds and partitions passed 1,761 ARM64 cases. Normalized comparison matched 110 of 359 names. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Encerramento de comando passou em 8 casos ARM64. Comparação normalizada encontrou 106 de 359 nomes iguais. Sem instalação. / Command termination passed 8 ARM64 cases. Normalized comparison matched 106 of 359 names. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Relatórios de toque passaram em 10.370 casos simulados. Comparação normalizada encontrou 105 de 359 nomes iguais. Restam 376 diagnósticos em 58 arquivos. Sem instalação. / Touch-report settings passed 10,370 simulated cases. Normalized comparison matched 105 of 359 names. 376 diagnostics remain in 58 files. No installation.
+
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Consulta F0 RichTap passou em cinco casos adicionais. Regressões passaram. Sem instalação. / RichTap F0 query passed five additional cases. Regressions passed. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Rotação passou em 1.000 casos simulados. Restam 381 diagnósticos em 59 arquivos. Duas compilações idênticas. Sem instalação. / Rotation passed 1,000 simulated cases. 381 diagnostics remain in 59 files. Two builds matched. No installation.

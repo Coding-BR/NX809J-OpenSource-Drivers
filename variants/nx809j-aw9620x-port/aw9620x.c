@@ -624,17 +624,18 @@ static int32_t aw9620x_i2c_write(struct aw9620x *aw9620x,
 	return AW_OK;
 }
 
-static int32_t aw9620x_i2c_write_bits(struct aw9620x *aw9620x, uint16_t reg_addr16,
+static noinline int32_t aw9620x_i2c_write_bits(struct aw9620x *aw9620x, uint16_t reg_addr16,
 				uint32_t mask, uint32_t reg_data32)
 {
 	uint32_t reg_val;
+	int32_t ret;
 
-	aw9620x_i2c_read(aw9620x, reg_addr16, &reg_val);
+	ret = aw9620x_i2c_read(aw9620x, reg_addr16, &reg_val);
+	if (ret != AW_OK)
+		return ret;
 	reg_val &= mask;
 	reg_val |= reg_data32;
-	aw9620x_i2c_write(aw9620x, reg_addr16, reg_val);
-
-	return 0;
+	return aw9620x_i2c_write(aw9620x, reg_addr16, reg_val);
 }
 
 
@@ -928,8 +929,8 @@ static int32_t aw9620x_check_isp_go_reg(struct aw9620x *aw9620x)
 	do {
 		ret = aw9620x_i2c_read(aw9620x, REG_ISP_GO, &r_isp_go_reg);
 		if (ret != AW_OK) {
-			AWLOGE(aw9620x->dev, "write 0xff20 err");
-			return ret;
+			AWLOGE(aw9620x->dev, "read REG_ISP_GO err");
+			return -AW_ERR;
 		}
 		if (r_isp_go_reg == 0) {
 			break;
@@ -1085,7 +1086,8 @@ static int32_t aw9620x_reg_read_val(struct aw9620x *aw9620x, uint32_t *read_data
 		return -AW_ERR;
 	}
 	//4.config ISP_CMD reg
-	ret = aw9620x_i2c_write(aw9620x, REG_ISP_CMD, REG_ISP_CMD_MAIN_ARR);
+	ret = aw9620x_i2c_write(aw9620x, REG_ISP_CMD,
+		REG_ISP_CMD_MAIN_ARR | ((start_addr & 0xc000) ? REG_ISP_CMD_HIGH_ADDR : 0));
 	if (ret != AW_OK) {
 		AWLOGE(aw9620x->dev, "config ISP_CMD reg err");
 		return -AW_ERR;
@@ -1851,37 +1853,36 @@ static int32_t aw9620x_send_stop_cmd(struct aw9620x *aw9620x)
 }
 
 
-static int32_t aw9620x_reg_read_all_val(struct aw9620x *aw9620x,
+static noinline int32_t aw9620x_reg_read_all_val(struct aw9620x *aw9620x,
 					uint32_t *read_data,
-					uint32_t read_len,
-					uint8_t flash_addr_flag,
 					uint16_t start_addr)
 {
-	int32_t ret = 0;
+	int32_t ret;
 
-	AWLOGD(aw9620x->dev,  "enter");
+	AWLOGD(aw9620x->dev, "enter");
 
-	//1.config FMC reg
-	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_OPEN_APB_ACCESS_EN);
+	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_OPEN_APB_ACCESS_EN_READ_ALL);
 	if (ret != AW_OK) {
 		AWLOGE(aw9620x->dev, "write 0xff20 err");
 		return -AW_ERR;
 	}
-	//2.config PMU_CFG reg
 	ret = aw9620x_i2c_write(aw9620x, REG_PMU_CFG, REG_ENSET_PMU_CFG);
 	if (ret != AW_OK) {
 		AWLOGE(aw9620x->dev, "config PMU_CFG reg err");
 		return -AW_ERR;
 	}
-
 	ret = aw9620x_reg_read_val(aw9620x, read_data, start_addr);
 	if (ret != AW_OK) {
-			AWLOGD(aw9620x->dev, "reg_read_bin err");
-			return -AW_ERR;
+		AWLOGD(aw9620x->dev, "reg_read_bin err");
+		return -AW_ERR;
 	}
-	AWLOGD(aw9620x->dev,  "addr = 0x%04x read data = 0x%08x",
-					start_addr, *read_data);
-
+	AWLOGD(aw9620x->dev, "addr = 0x%04x read data = 0x%08x",
+		start_addr, *read_data);
+	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_ACCESSEN_CLOSE);
+	if (ret != AW_OK) {
+		AWLOGE(aw9620x->dev, "write 0xff20 err");
+		return -AW_ERR;
+	}
 	return AW_OK;
 }
 
@@ -2009,6 +2010,10 @@ err_hand:
 	return -AW_ERR;
 }
 
+static noinline int32_t aw9620x_reg_read_all_val(struct aw9620x *aw9620x,
+					uint32_t *read_data,
+					uint16_t start_addr);
+
 static int32_t aw9620x_write_firmware_checksum(struct aw9620x *aw9620x, uint8_t *p_checksum)
 {
 	uint8_t i = 0;
@@ -2057,13 +2062,13 @@ static int32_t aw9620x_write_firmware_checksum(struct aw9620x *aw9620x, uint8_t 
 		return -AW_ERR;
 	}
 
-	ret = aw9620x_reg_read_val(aw9620x, &r_check_en, AW_FW_CHECK_EN_ADDR);
+	ret = aw9620x_reg_read_all_val(aw9620x, &r_check_en, AW_FW_CHECK_EN_ADDR);
 	if (ret != AW_OK) {
 		AWLOGD(aw9620x->dev, "aw9620x_read check_en err");
 		return -AW_ERR;
 	}
 
-	ret = aw9620x_reg_read_val(aw9620x, &r_checksum, AW_FW_CHECK_CODE_ADDR);
+	ret = aw9620x_reg_read_all_val(aw9620x, &r_checksum, AW_FW_CHECK_CODE_ADDR);
 	if (ret != AW_OK) {
 		AWLOGD(aw9620x->dev, "aw9620x_read check_en err");
 		return -AW_ERR;
@@ -2104,8 +2109,8 @@ static int32_t aw9620x_get_fw_and_bt_info(struct aw9620x *aw9620x,
 		return -AW_ERR;
 	}
 
-	ret = aw9620x_reg_read_all_val(aw9620x, &aw9620x->bt_fw_info.bt_checksum, WORD_LEN,
-				FLASH_ADDR_BOOT, AW_BT_CHECK_SUM_ADDR);
+	ret = aw9620x_reg_read_all_val(aw9620x, &aw9620x->bt_fw_info.bt_checksum,
+				AW_BT_CHECK_SUM_ADDR);
 	if (ret != AW_OK) {
 		AWLOGE(aw9620x->dev, "read bt_checksum err");
 		return -AW_ERR;
@@ -3216,6 +3221,38 @@ int32_t aw9620x_load_frimware_work(struct aw9620x *aw9620x)
 	return AW_OK;
 }
 
+/*
+ * Restore the trim register after a firmware recovery. The stock driver opens
+ * APB access before reading and closes it after the optional trim write.
+ */
+static noinline int32_t aw9620x_recover_fun(struct aw9620x *aw9620x, int32_t initial)
+{
+	uint32_t old_trim = 0, new_trim;
+	int32_t ret, close_ret;
+
+	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_APB_ACCESS_EN_RECOVERY);
+	if (ret != AW_OK)
+		return -AW_ERR;
+
+	ret = aw9620x_i2c_read(aw9620x, REG_UPDATA_DIS, &old_trim);
+	if (ret < 0)
+		return -AW_ERR;
+
+	new_trim = old_trim;
+	if ((old_trim >> 24) == 0xff || !initial)
+		new_trim &= AW_REG_UPDATA_DIS_MASK;
+
+	ret = AW_OK;
+	if (new_trim != old_trim)
+		ret = aw9620x_i2c_write(aw9620x, REG_UPDATA_DIS, new_trim);
+
+	close_ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_ACCESSEN_CLOSE);
+	/* Preserve the trim write error even when closing succeeds. */
+	if (ret != AW_OK || close_ret < 0)
+		return -AW_ERR;
+	return AW_OK;
+}
+
 static void aw9620x_update_work(struct work_struct *work)
 {
 	int32_t ret = -AW_ERR;
@@ -3244,6 +3281,12 @@ static void aw9620x_update_work(struct work_struct *work)
 		ret = aw9620x_load_frimware_work(aw9620x);
 		if (ret != AW_OK) {
 			AWLOGE(aw9620x->dev, "reg frimware load err!");
+			goto update_err;
+		}
+
+		ret = aw9620x_recover_fun(aw9620x, 0);
+		if (ret != AW_OK) {
+			AWLOGE(aw9620x->dev, "trim recovery failed");
 			goto update_err;
 		}
 
@@ -4267,6 +4310,12 @@ static int aw9620x_i2c_probe(struct i2c_client *i2c)
 		goto update_chip;
 	} else {
 		AWLOGE(aw9620x->dev, "read chipid ok!");
+	}
+
+	ret = aw9620x_recover_fun(aw9620x, 1);
+	if (ret != AW_OK) {
+		AWLOGE(aw9620x->dev, "trim recovery failed");
+		goto err_soft_reset;
 	}
 
 	//6.soft reset

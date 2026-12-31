@@ -1,5 +1,7 @@
 # AW9620x · candidata parcial / partial candidate
 
+[Revisão posterior e testes locais / Later review and local tests](aw9620x-nx809j-offline-review.md)
+
 ## Português
 
 O AW9620x é o sensor SAR capacitivo. A fonte pública do NX769J foi portada para os cabeçalhos do kernel 6.12.23 e compilada localmente com Android Clang 12833971. O módulo gerado tem os mesmos 63 CRCs de importação do original, verificados contra 32 objetos de fonte do kernel. Ambos não exportam símbolos e têm as mesmas dependências declaradas.
