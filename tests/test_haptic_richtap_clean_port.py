@@ -114,5 +114,29 @@ class RichtapRtpStartPortTests(unittest.TestCase):
                 PROBE.apply_nx809j_richtap_rtp_start(module)
 
 
+class RichtapFifoPortTests(unittest.TestCase):
+    def test_stages_cursor_and_initialization(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text(
+                "static int aac_init(struct aw_haptic *aw_haptic)\n"
+                "{\n\t\ttemp->kernel_next = aw_haptic->start_buf;\n}\n")
+            (module / "haptic_hv.h").write_text("\tbool haptic_rtp_mode;\n")
+            PROBE.apply_nx809j_richtap_fifo(module)
+            self.assertIn("richtap_current_buf;", (module / "haptic_hv.h").read_text())
+            self.assertIn("aw_haptic->richtap_current_buf = aw_haptic->start_buf;",
+                          (module / "haptic_hv.c").read_text())
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_fifo(module)
+
+    def test_rejects_unknown_layout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp)
+            (module / "haptic_hv.c").write_text("unknown")
+            (module / "haptic_hv.h").write_text("unknown")
+            with self.assertRaises(ValueError):
+                PROBE.apply_nx809j_richtap_fifo(module)
+
+
 if __name__ == "__main__":
     unittest.main()

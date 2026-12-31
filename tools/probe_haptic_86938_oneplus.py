@@ -275,6 +275,28 @@ def apply_nx809j_richtap_rtp_start(module):
     source.write_text(text + '\n#ifdef AAC_RICHTAP\n#include "' + header.name + '"\n#endif\n')
 
 
+def apply_nx809j_richtap_fifo(module):
+    """Stage a bounded FIFO copy helper and initialize its cursor."""
+    source, header = module / "haptic_hv.c", module / "haptic_hv.h"
+    text, declarations = source.read_text(), header.read_text()
+    field = "\tbool haptic_rtp_mode;"
+    init = "\t\ttemp->kernel_next = aw_haptic->start_buf;"
+    anchor = "static int aac_init(struct aw_haptic *aw_haptic)"
+    if declarations.count(field) != 1 or text.count(init) != 1 or text.count(anchor) != 1:
+        raise ValueError("Unexpected RichTap FIFO layout")
+    part = ROOT / "drivers/haptic_86938_review/nx809j_richtap_fifo.h"
+    if part.name in text or "richtap_current_buf;" in declarations:
+        raise ValueError("FIFO helper already staged")
+    shutil.copyfile(part, module / part.name)
+    declarations = declarations.replace(field, field +
+        "\n\tstruct mmap_buf_format *richtap_current_buf;\n\tu16 richtap_buf_offset;")
+    text = text.replace(anchor, '#include "' + part.name + '"\n\n' + anchor)
+    text = text.replace(init, init + "\n\t\taw_haptic->richtap_current_buf = aw_haptic->start_buf;"
+                        "\n\t\taw_haptic->richtap_buf_offset = 0;")
+    source.write_text(text)
+    header.write_text(declarations)
+
+
 def undefined(path):
     output = subprocess.check_output(["nm", "-u", str(path)], text=True)
     return {line.split()[-1] for line in output.splitlines()} - {"__this_module"}
@@ -293,6 +315,7 @@ def main():
     parser.add_argument("--nx809j-richtap-mmap", action="store_true", help="Stage the mmap callback and zero backing pages")
     parser.add_argument("--nx809j-richtap-stop", action="store_true", help="Stage the RichTap stop worker")
     parser.add_argument("--nx809j-richtap-rtp-start", action="store_true", help="Stage the RichTap RTP start sequence")
+    parser.add_argument("--nx809j-richtap-fifo", action="store_true", help="Stage bounded RichTap FIFO copying")
     a = parser.parse_args()
     if a.nx809j_richtap_mmap and not a.nx809j_richtap_file_ops:
         parser.error("--nx809j-richtap-mmap requires --nx809j-richtap-file-ops")
@@ -315,6 +338,8 @@ def main():
         apply_nx809j_richtap_stop(module)
     if a.nx809j_richtap_rtp_start:
         apply_nx809j_richtap_rtp_start(module)
+    if a.nx809j_richtap_fifo:
+        apply_nx809j_richtap_fifo(module)
     kernel_out = out / "kernel-out"
     shutil.copytree(a.kernel_out, kernel_out, symlinks=True)
     command = ["make", "-C", str(a.kernel_source.resolve()), "O=" + str(kernel_out),
@@ -360,6 +385,8 @@ def main():
         report["richtap_stop"] = "worker_initialized_not_scheduled"
     if a.nx809j_richtap_rtp_start:
         report["richtap_rtp_start"] = "isolated_callback_unregistered"
+    if a.nx809j_richtap_fifo:
+        report["richtap_fifo"] = "bounded_helper_initialized_not_called"
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "shared_function_names", "raw_matches", "normalized_matches")}))
 

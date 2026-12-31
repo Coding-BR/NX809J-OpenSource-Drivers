@@ -2,6 +2,8 @@
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura de configuração estática passou em 34.994 casos ARM64. A saída da compilação rigorosa foi sincronizada e conferida. Restam 405 diagnósticos em 65 arquivos. Sem instalação. / Static configuration reads passed 34,994 ARM64 cases. Strict build output is synchronized and checked. 405 diagnostics remain in 65 files. No installation.
 
+**31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Cópia FIFO passou em 30 cenários ARM64 simulados. Limites adicionados e regressões aprovadas. Integração pendente. Sem instalação. / FIFO copying passed 30 simulated ARM64 cases. Bounds added and regressions passed. Integration remains pending. No installation.
+
 **31/12/2026 ·** [haptic_86938](haptic-86938-source-probe.md). Início RTP corrigido após divergência na espera de timeout. 21 cenários simulados e regressões passaram. Ioctl e CRCs pendentes. Sem instalação. / RTP start passed 21 simulated cases after a timeout fix. Ioctl and CRCs remain pending. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Trava e desbloqueios tipados passaram em 3.072 comparações ARM64. Duas compilações idênticas. Restam 404 diagnósticos em 65 arquivos. Sem instalação. / Typed lock and unlock routines passed 3,072 ARM64 comparisons. Two builds matched. 404 diagnostics remain in 65 files. No installation.

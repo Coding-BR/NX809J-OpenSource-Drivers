@@ -332,3 +332,44 @@ are normalized for comparison. Candidate log wording differs. Two code
 sections matched and prior simulated regressions passed. Ioctl integration,
 full module CRCs and physical behavior remain unverified. No installation
 took place.
+
+## Cópia FIFO RichTap · R12 offline
+
+A [rotina candidata](../drivers/haptic_86938_review/nx809j_richtap_fifo.h)
+copia dados dos buffers ligados para a área RTP, avança o cursor ao consumir
+um buffer e solicita a escrita no chip. O cursor é inicializado na criação
+dos buffers. A candidata confere os limites de comprimento e deslocamento
+antes de copiar. Entradas inválidas podem encerrar a cópia mais cedo.
+
+Os [30 cenários ARM64](../validation/haptic-86938-nx809j-richtap-fifo/fifo-emulation.json)
+compararam dados, cursor, alterações nos buffers e sequência de serviços.
+Incluem buffers parciais, completos, finalizados e publicação simulada durante
+a espera. O [layout candidato](../validation/haptic-86938-nx809j-richtap-fifo/candidate-layout.json)
+vem do DWARF. Os campos do original foram inferidos pela análise do binário.
+
+O [objeto R12](../validation/haptic-86938-nx809j-richtap-fifo/report.json)
+tem 80 nomes compartilhados e 21 corpos brutos coincidentes. As
+[regressões](../validation/haptic-86938-nx809j-richtap-fifo/regression-summary.json)
+passaram e [duas compilações](../validation/haptic-86938-nx809j-richtap-fifo/reproducibility.json)
+produziram a mesma seção de código. O fluxo de reprodução e o ioctl ainda
+precisam chamar as rotinas adaptadas. CRCs e hardware continuam sem validação.
+Sem instalação.
+
+Para reproduzir, acrescente `--nx809j-richtap-fifo` às opções R11 e execute
+
+```sh
+/path/venv/bin/python3 tools/test_haptic_86938_richtap_fifo.py \
+  --stock /path/originals/haptic_86938.ko \
+  --candidate /path/new-output/src/aw_haptic/haptic_86938.o \
+  --candidate-layout validation/haptic-86938-nx809j-richtap-fifo/candidate-layout.json \
+  --output /path/fifo-emulation.json
+```
+
+## RichTap FIFO copying · R12 offline
+
+The candidate copies linked buffer data into the RTP area, advances the
+cursor and requests a chip write. It checks lengths and offsets before
+copying. Thirty simulated cases matched for valid buffers, including
+simulated publication during waits. Earlier regression checks passed and
+two builds had identical code sections. Playback and ioctl integration,
+module CRCs and hardware remain unverified. No installation took place.

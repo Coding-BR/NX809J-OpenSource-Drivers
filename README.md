@@ -64,7 +64,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **DWC3 MSM · módulo parcial offline / partial offline module.** [Variante 2 com 210 CRCs de importação e 10 de exportação coincidentes](docs/dwc3-msm-source-probe.md). 63/129 funções normalizadas, runtime divergente, sem instalação. / Runtime differs, no installation.
 
-**Haptic AW86938 · parcial offline / partial offline.** [Limpeza, callbacks, mapeamento e sequências RTP RichTap simulados, com operações de chip verificadas](docs/haptic-86938-source-probe.md). Integração e CRCs pendentes. / RichTap cleanup and chip operations simulated. Integration and CRCs remain pending.
+**Haptic AW86938 · parcial offline / partial offline.** [Limpeza, callbacks, mapeamento e FIFO/RTP RichTap simulados, com operações de chip verificadas](docs/haptic-86938-source-probe.md). Integração e CRCs pendentes. / RichTap cleanup and chip operations simulated. Integration and CRCs remain pending.
 
 **SLIMbus NGD · ativo em ensaio / live in trial.** [44/44 funções, 118 CRCs e 33 prefixos KCFI coincidem](docs/slim-ngd-trial.md). [Boot e registro confirmados](validation/slim-ngd-device-result.json). Sem controlador vinculado. / No controller bound.
 
