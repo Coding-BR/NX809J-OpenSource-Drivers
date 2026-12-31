@@ -101,6 +101,7 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["safg_adjust_candidate_safety"], 3)
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
         self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
+        self.assertEqual(emulation["cases_by_function"]["smart_freq_init"], 110)
         self.assertEqual(emulation["cases_by_function"]["early_walt_config"], 40)
         self.assertEqual(emulation["cases_by_function"]["walt_config"], 44)
         self.assertEqual(emulation["cases_by_function"]["walt_map_util_freq"], 2500)

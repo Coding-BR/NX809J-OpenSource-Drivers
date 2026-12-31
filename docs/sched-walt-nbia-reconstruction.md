@@ -105,3 +105,9 @@ A compilação de comparação NBIA agora habilita `CONFIG_QCOM_SOCINFO` no obje
 The NBIA diagnostic build now enables `CONFIG_QCOM_SOCINFO` for the object. The prepared configuration disabled it and the compiler removed SoC-specific paths. The override matches the identification call in the stock module. Both configuration functions now match in bytes and pass 44 and 40 emulated cases. Tests compare written global values across supported SoC names and one to four clusters. Frequency initialization was stubbed. The early null-name path was skipped because stock dereferences it.
 
 The override does not establish that the provider is linked or available in the target kernel. The resulting object remains a diagnostic artifact.
+
+## Inicialização de frequência inteligente / Smart frequency initialization
+
+A inicialização passou em 110 cenários ARM64 emulados para nomes de SoC conhecidos e desconhecidos, nome nulo, listas vazias e de até quatro clusters, em duas ordens. A comparação inclui configurações globais, associação dos clusters e chamadas de atualização. A atualização de capacidade foi simulada. O corpo compilado de `smart_freq_init` ainda difere em bytes do original.
+
+Initialization passed 110 emulated ARM64 scenarios covering known and unknown SoC names, a null name, empty lists and up to four clusters in two orders. Comparison includes global settings, cluster associations and update calls. Capacity updates were stubbed. The compiled `smart_freq_init` body still differs from stock in bytes.

@@ -132,7 +132,8 @@ class Image:
         external = {address: name for name, address in self.stubs.items()}
         uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
                     begin=STUB, end=STOP - 1)
-        for name in ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker"):
+        for name in ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker",
+                     "update_smart_freq_capacities_one_cluster"):
             address = self.symbols.get(name)
             if address:
                 uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
@@ -161,6 +162,8 @@ class Image:
         self.config_mode = False
         self.config_name = 0
         self.config_calls = []
+        self.freq_mode = False
+        self.freq_clusters = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -185,6 +188,12 @@ class Image:
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
     def stub(self, uc, pc, external):
+        if self.freq_mode and pc == self.symbols.get("update_smart_freq_capacities_one_cluster"):
+            cluster = uc.reg_read(ARGS[0])
+            self.freq_clusters.append(struct.unpack("<I", uc.mem_read(cluster + 0x20, 4))[0])
+            uc.reg_write(ARGS[0], 0)
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+            return
         if self.config_mode and pc == self.symbols.get("smart_freq_init"):
             self.config_calls.append("smart_freq_init")
             uc.reg_write(ARGS[0], 0)
@@ -1104,6 +1113,49 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def smart_frequency_init_cases(images, check):
+    names = ("SUN", "SUNP", "CANOE", "ALOR_INTERPOSER", "ALOR", "PINEAPPLE",
+             "TUNA", "KERA", "UNKNOWN", "", None)
+    globals_ = ["default_freq_config", "freq_cap", "smart_freq_init_done"] + [
+        "sysctl_ipc_" + kind + "_cluster" + str(index)
+        for kind in ("levels", "freq_levels") for index in range(4)]
+    for name, count, reverse in itertools.product(names, range(5), (False, True)):
+        results = []
+        for image in images:
+            uc = image.uc
+            image.config_mode = True
+            image.freq_mode = True
+            image.freq_clusters = []
+            for key in globals_:
+                uc.mem_write(image.symbols[key], bytes([0xa5]) * image.function_sizes[key])
+            head = image.symbols["cluster_head"]
+            order = list(range(count))
+            if reverse:
+                order.reverse()
+            bases = [RING + 0x70000 + index * 0x4000 for index in order]
+            nodes = [base + 8 for base in bases]
+            uc.mem_write(head, struct.pack("<QQ", nodes[0] if nodes else head,
+                                           nodes[-1] if nodes else head))
+            for index, (base, node) in enumerate(zip(bases, nodes)):
+                uc.mem_write(base, bytes(0x300))
+                uc.mem_write(node, struct.pack("<QQ", nodes[index + 1] if index + 1 < count else head,
+                                               nodes[index - 1] if index else head))
+                uc.mem_write(base + 0x20, struct.pack("<I", order[index]))
+            if name is None:
+                name_ptr = 0
+            else:
+                name_ptr = RING + 0xf6000
+                uc.mem_write(name_ptr, name.encode() + b"\0")
+            image.call("smart_freq_init", name_ptr)
+            default = image.symbols["default_freq_config"]
+            pointers = [struct.unpack("<Q", uc.mem_read(base + 0x1e0, 8))[0] - default for base in bases]
+            results.append(([bytes(uc.mem_read(image.symbols[key], image.function_sizes[key]))
+                             for key in globals_], pointers, image.freq_clusters[:]))
+            image.freq_mode = False
+            image.config_mode = False
+        check("smart_freq_init", results, [name, count, reverse])
+
+
 def walt_config_cases(images, check):
     # Names of writable objects referenced by walt_config in the stock ELF.
     # Pointer inputs and the separately stubbed smart_freq_init are excluded.
@@ -1472,6 +1524,7 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["smart_freq_init"] = 0
     counts["early_walt_config"] = 0
     counts["walt_config"] = 0
     counts["walt_map_util_freq"] = 0
@@ -1607,6 +1660,7 @@ def run(stock, candidate):
     safg_tick_cases(images, check, rng)
     walt_frequency_cases(images, check, rng)
     walt_config_cases(images, check)
+    smart_frequency_init_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,
