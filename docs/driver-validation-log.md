@@ -821,3 +821,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **zlog_test · ciclo de vida / lifetime.** [Seis cenários simulados](zlog-test-lifetime-review.md) mostram filas e callbacks sem liberação na saída. Falhas de alocação e registro também retornam sucesso. Sem instalação. / Simulated exit leaves queues and callbacks registered. No installation.
 
 **zlog_test · inicialização / initialization.** [Variante offline](zlog-test-init-review.md) desfaz alocações em seis falhas simuladas. A saída após sucesso continua insegura. Sem instalação. / Successful unload remains unresolved. No installation.
+
+**WALT · afinidade NBIA / NBIA affinity.** [Objeto parcial e emulação](sched-walt-nbia-reconstruction.md) acrescentam controle, fila e trabalhador. Passaram 384 casos de alteração, 6 de permissão, 128 de fila, 192 do trabalhador e 500 por hook de decisão. Permanecem 67 nomes ausentes, inicialização e registro de hooks pendentes. Os bloqueios foram simulados. Sem instalação. / Locks were stubbed. No installation.

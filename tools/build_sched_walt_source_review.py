@@ -105,13 +105,13 @@ def main():
                             str(LINEAGE / "oneplus-hybrid.patch")], cwd=stage, check=True)
     names = list(config["module_sources"])
     if a.variant == "nbia":
-        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c"):
+        for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c"):
             shutil.copyfile(ROOT / "variants/nbia-reconstruction/sched-walt" / name, walt / name)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-update-history.patch")], cwd=stage, check=True)
         subprocess.run(["patch", "--batch", "--forward", "-p1", "-i",
                         str(LINEAGE / "nbia-fork.patch")], cwd=stage, check=True)
-        names.extend(("nbia_ring", "nbia_boost", "nbia_task"))
+        names.extend(("nbia_ring", "nbia_boost", "nbia_task", "nbia_affinity"))
     if not all(re.fullmatch(r"[a-z0-9_-]+", n) for n in names):
         raise SystemExit("Invalid source list")
     extra = " -DCONFIG_SCHED_WALT_NR_CPUS=8" if a.variant == "lineage" else ""
@@ -125,7 +125,11 @@ def main():
     command = ["make", "-j4", "-C", str(a.kernel_source.resolve()), "O=" + str(build),
                "ARCH=arm64", "LLVM=1", "KBUILD_GENDWARFKSYMS_STABLE=1",
                "KBUILD_SYMTYPES=1", "CONFIG_DEBUG_INFO_BTF=",
-               "CONFIG_DEBUG_INFO_BTF_MODULES=", "M=" + str(walt), "sched-walt.o"]
+               "CONFIG_DEBUG_INFO_BTF_MODULES=",
+               "KCFLAGS=" + " ".join("-ffile-prefix-map=" + str(path) + "=" + target
+                   for path, target in ((stage, "/nx809j-walt"), (build, "/nx809j-build"),
+                                        (a.kernel_source.resolve(), "/nx809j-kernel"))),
+               "M=" + str(walt), "sched-walt.o"]
     with (out / "build.log").open("w") as log:
         subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True)
     obj = walt / "sched-walt.o"
@@ -194,12 +198,12 @@ def main():
     if a.variant == "nbia":
         report["nbia_source_sha256"] = {
             name: sha(ROOT / "variants/nbia-reconstruction/sched-walt" / name)
-            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c")
+            for name in ("nbia_ring.h", "nbia_ring.c", "nbia_boost.h", "nbia_boost.c", "nbia_task.h", "nbia_task.c", "nbia_affinity.h", "nbia_affinity.c")
         }
         report["nbia_update_history_patch_sha256"] = sha(LINEAGE / "nbia-update-history.patch")
         report["nbia_fork_patch_sha256"] = sha(LINEAGE / "nbia-fork.patch")
         report["limitations"].append(
-            "Ring, demand boost and task initialization are partial. Sysctl registration, tracepoints and affinity wiring remain absent.")
+            "Ring, demand boost, task initialization and affinity routines are partial. Worker lifecycle and early hook are not wired into NBIA initialization. Sysfs/sysctl controls and tracepoints remain absent.")
     (out / "report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("state", "raw_matches",
           "normalized_internal_call_matches", "matching_stock_export_crcs")}, sort_keys=True))

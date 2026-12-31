@@ -7,6 +7,7 @@ Only the relocations and kernel stubs needed by the tested routines are supporte
 """
 import argparse
 import hashlib
+import itertools
 import json
 import random
 import re
@@ -125,6 +126,11 @@ class Image:
         self.heap = RING + 0x20000
         self.allocations = []
         self.frees = []
+        self.queued = []
+        self.affinity_calls = []
+        self.queue_success = True
+        self.test_task = RING + 0xb000
+        self.affinity_result = 0
 
     def stub(self, uc, pc, external):
         if pc not in external:
@@ -140,9 +146,19 @@ class Image:
                     break
                 fmt.extend(byte)
             fmt = fmt.decode("utf-8", "replace")
-            values = tuple(value if kind == "p" else value & 0xffffffff
-                           for kind, value in zip(re.findall(r"%([dpxu])", fmt), args[1:]))
-            self.logs.append((fmt, values))
+            values = []
+            for kind, value in zip(re.findall(r"%([dpxus])", fmt), args[1:]):
+                if kind == "s":
+                    data = bytearray()
+                    for offset in range(64):
+                        byte = bytes(uc.mem_read(value + offset, 1))
+                        if byte == b"\0":
+                            break
+                        data.extend(byte)
+                    values.append(data.decode("utf-8", "replace"))
+                else:
+                    values.append(value if kind == "p" else value & 0xffffffff)
+            self.logs.append((fmt, tuple(values)))
             result = 37
         elif name in ("__kmalloc_cache_noprof", "__kmalloc_noprof", "kmalloc_trace",
                       "__kmalloc_node_noprof", "kvmalloc_node_noprof"):
@@ -153,6 +169,25 @@ class Image:
                 raise ValueError("Harness heap exhausted")
             uc.mem_write(result, bytes(length))
             self.allocations.append((result, length))
+        elif name == "kthread_queue_work":
+            pid, mask = struct.unpack("<I4xQ", uc.mem_read(b - 16, 16))
+            callback = struct.unpack("<Q", uc.mem_read(b + 16, 8))[0]
+            self.queued.append((pid, mask, callback == self.symbols["nbia_affinity_ctrl_work"]))
+            result = int(self.queue_success)
+        elif name in ("mutex_lock", "mutex_unlock", "__rcu_read_lock", "__rcu_read_unlock",
+                      "_raw_spin_lock_irqsave", "_raw_spin_unlock_irqrestore"):
+            result = 0
+        elif name == "find_vpid":
+            result = RING + 0xf500
+        elif name == "get_pid_task":
+            result = self.test_task
+        elif name == "set_cpus_allowed_ptr":
+            mask = struct.unpack("<Q", uc.mem_read(b, 8))[0]
+            self.affinity_calls.append((a, mask))
+            if not self.affinity_result:
+                cpus = struct.unpack("<Q", uc.mem_read(a + 1376, 8))[0]
+                uc.mem_write(cpus, struct.pack("<Q", mask))
+            result = self.affinity_result & 0xffffffff
         elif name == "kfree":
             self.frees.append(a)
             result = 0
@@ -209,12 +244,131 @@ def boost_vectors(rng):
         yield rng.randrange(1, 7), rng.randrange(1 << 32), rng.randrange(2), rng.randrange(2), rng.randrange(2), entries
 
 
+def affinity_cases(images, check, rng):
+    for pid, mask, running, debug, success in itertools.product(
+            (-1, 0, 1, 42), (0, 1, 0x100000001, 0xffffffff), (0, 1), (0, 1), (0, 1)):
+        results = []
+        for image, running_symbol in zip(images, ("kthread_running", "nbia_worker_running")):
+            image.reset_heap()
+            image.logs = []
+            image.queue_success = bool(success)
+            image.uc.mem_write(image.symbols[running_symbol], bytes([running]))
+            image.uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<I", debug))
+            image.uc.mem_write(RING + 0xf100, struct.pack("<Q", mask))
+            image.call("q_affinity_work", pid & 0xffffffff, RING + 0xf100)
+            results.append((image.allocations[:], image.frees[:], image.queued[:], image.logs[:]))
+        check("q_affinity_work", results, [pid, mask, running, debug, success])
+
+    for mask, actual, debug, exists, user, error in itertools.product(
+            (0, 1, 5, 0xffffffff), (0, 3, 0x80000000), (0, 1), (0, 1), (0, 1), (0, -22)):
+        results = []
+        for image in images:
+            image.reset_heap()
+            image.logs = []
+            image.test_task = RING + 0xb000 if exists else 0
+            image.affinity_result = error
+            uc = image.uc
+            task, cpus, saved, args = RING + 0xb000, RING + 0xf000, RING + 0xf400, RING + 0x20000
+            uc.mem_write(args, struct.pack("<I4xQ", 42, mask) + bytes(40))
+            uc.mem_write(task + 64, struct.pack("<I", 2))
+            uc.mem_write(task + 1376, struct.pack("<QQ", cpus, saved if user else 0))
+            uc.mem_write(cpus, struct.pack("<Q", actual))
+            uc.mem_write(saved, bytes(8))
+            uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<I", debug))
+            image.call("nbia_affinity_ctrl_work", args + 16)
+            results.append((image.frees[:], image.affinity_calls[:],
+                            bytes(uc.mem_read(task + 64, 4)), bytes(uc.mem_read(cpus, 8)),
+                            bytes(uc.mem_read(saved, 8)), image.logs[:]))
+        check("nbia_affinity_ctrl_work", results, [mask, actual, debug, exists, user, error])
+
+    hooks = []
+    for image in images:
+        image.decisions = []
+        def intercept(uc, pc, size, _, image=image):
+            pid = uc.reg_read(ARGS[0]) & 0xffffffff
+            mask = uc.reg_read(ARGS[1])
+            image.decisions.append((pid, bytes(uc.mem_read(mask, 8))))
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+        address = image.symbols["q_affinity_work"]
+        hooks.append(image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address))
+    try:
+        for allowed, mask in itertools.product((0, 1), (0, 1, 0xffffffff)):
+            results = []
+            for image in images:
+                address = RING + 0xf100
+                image.uc.mem_write(address, struct.pack("<I", mask))
+                results.append(image.call("change_allowed", allowed, address if allowed else 0) & 0xff)
+            check("change_allowed", results, [allowed, mask])
+        for pid, mask, restore, exists, user, error, debug in itertools.product(
+                (-1, 0, 42), (0, 1, 0x100000000, 0xffffffff),
+                (0, 1), (0, 1), (0, 1), (0, -22), (0, 1)):
+            results = []
+            for image, offset in zip(images, (3320, 5184)):
+                image.reset_heap()
+                image.logs, image.decisions = [], []
+                image.test_task = RING + 0xb000 if exists else 0
+                image.affinity_result = error
+                uc = image.uc
+                task, current, cpus, saved, arg = (RING + i for i in
+                    (0xb000, 0xa000, 0xf000, 0xf400, 0xf100))
+                uc.mem_write(task + offset + 448, bytes(48))
+                uc.mem_write(task + offset + 457, bytes([1]))
+                uc.mem_write(task + offset + 464, struct.pack("<QQ", 5, 3))
+                uc.mem_write(task + 64, struct.pack("<I", 2))
+                uc.mem_write(task + 1376, struct.pack("<QQ", cpus, saved if user else 0))
+                uc.mem_write(current + 1800, struct.pack("<I", 7))
+                uc.mem_write(cpus, struct.pack("<Q", 5))
+                uc.mem_write(saved, bytes(8))
+                uc.mem_write(arg, struct.pack("<Q", mask))
+                uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<I", debug))
+                image.call("change_affinity", pid & 0xffffffff, arg, restore)
+                results.append((bytes(uc.mem_read(task + offset + 448, 48)),
+                                bytes(uc.mem_read(task + 64, 4)), bytes(uc.mem_read(cpus, 8)),
+                                bytes(uc.mem_read(saved, 8)), image.affinity_calls[:],
+                                image.decisions[:], image.logs[:]))
+            check("change_affinity", results, [pid, mask, restore, exists, user, error, debug])
+        for _ in range(500):
+            eligible, pinned, debug = (rng.randrange(2) for _ in range(3))
+            control, actual, requested, allowed = (rng.randrange(1, 256) for _ in range(4))
+            for name in ("nbia_sched_setaffinity_early", "nbia_update_cpus_allowed"):
+                results = []
+                for image, offset in zip(images, (3320, 5184)):
+                    uc = image.uc
+                    task, current = RING + 0xb000, RING + 0xa000
+                    cpus, req, allow, ret = (RING + i for i in (0xf000, 0xf100, 0xf200, 0xf300))
+                    uc.mem_write(task + offset, bytes(512))
+                    uc.mem_write(task + offset + 456, bytes((eligible, pinned)))
+                    uc.mem_write(task + offset + 464, struct.pack("<Q", control))
+                    uc.mem_write(task + 1376, struct.pack("<Q", cpus))
+                    uc.mem_write(task + 1800, struct.pack("<I", 42))
+                    uc.mem_write(current + 1800, struct.pack("<I", 7))
+                    uc.mem_write(current + 2320, b"test\0")
+                    for address, value in ((cpus, actual), (req, requested), (allow, allowed)):
+                        uc.mem_write(address, struct.pack("<Q", value))
+                    uc.mem_write(ret, bytes(4))
+                    uc.mem_write(image.symbols["sched_nbia_debug"], struct.pack("<I", debug))
+                    image.logs, image.decisions = [], []
+                    if name == "nbia_sched_setaffinity_early":
+                        image.call(name, 0, task, req, ret)
+                        result = None
+                    else:
+                        result = image.call(name, 0, task, allow, req, ret) & 0xffffffff
+                    results.append((result, bytes(uc.mem_read(task + offset, 512)),
+                                    bytes(uc.mem_read(ret, 4)), image.decisions[:], image.logs[:]))
+                check(name, results, [eligible, pinned, debug, control, actual, requested, allowed])
+    finally:
+        for image, hook in zip(images, hooks):
+            image.uc.hook_del(hook)
+
+
 def run(stock, candidate):
     if digest(stock) != STOCK_SHA256:
         raise ValueError("Unexpected stock module hash")
     images = [Image(stock), Image(candidate)]
     rng = random.Random(809)
-    counts = {name: 0 for name in FUNCTIONS + ("isEquels", "createRingBuffer", "destroyRingBuffer", "nbia_task_demand_boost", "nbia_fork_init")}
+    counts = {name: 0 for name in FUNCTIONS + ("isEquels", "createRingBuffer", "destroyRingBuffer", "nbia_task_demand_boost", "nbia_fork_init",
+                                                   "q_affinity_work", "nbia_affinity_ctrl_work", "change_allowed", "change_affinity",
+                                                   "nbia_sched_setaffinity_early", "nbia_update_cpus_allowed")}
     failures = []
 
     def check(name, results, case):
@@ -324,6 +478,7 @@ def run(stock, candidate):
             result = image.call("nbia_fork_init", task)
             results.append((result, bytes(uc.mem_read(task + vendor_offset, 512))))
         check("nbia_fork_init", results, [uid, mask, prio, present])
+    affinity_cases(images, check, rng)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

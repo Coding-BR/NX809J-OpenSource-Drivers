@@ -39,6 +39,14 @@ class NbiaEvidenceTests(unittest.TestCase):
             self.assertFalse(comparison[key]["regressed"])
         self.assertFalse(comparison["export_crc_regressions"])
 
+    def test_reproducible_build_evidence(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        repro = load("validation/sched-walt-nbia-reproducibility.json")
+        self.assertEqual(repro["build_count"], 2)
+        self.assertTrue(repro["byte_identical"])
+        self.assertEqual(repro["object_sha256"], report["object_sha256"])
+        self.assertFalse(repro["device_test"])
+
     def test_emulation_evidence_matches_object(self):
         report = load("validation/sched-walt-nbia-review.json")
         emulation = load("validation/sched-walt-nbia-emulation.json")
@@ -48,6 +56,10 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["candidate_sha256"], report["object_sha256"])
         self.assertEqual(emulation["cases_by_function"]["nbia_task_demand_boost"], 1460)
         self.assertEqual(emulation["cases_by_function"]["nbia_fork_init"], 500)
+        for name, count in (("change_affinity", 384), ("change_allowed", 6),
+                            ("q_affinity_work", 128), ("nbia_affinity_ctrl_work", 192),
+                            ("nbia_sched_setaffinity_early", 500), ("nbia_update_cpus_allowed", 500)):
+            self.assertEqual(emulation["cases_by_function"][name], count)
         for name in ("addItem", "clear", "getMostFrequent", "dump", "createRingBuffer"):
             self.assertGreater(emulation["cases_by_function"][name], 0)
 
