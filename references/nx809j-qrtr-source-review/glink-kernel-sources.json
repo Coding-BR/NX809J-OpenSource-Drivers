@@ -1,0 +1,266 @@
+{
+  "arch/arm64/kernel/alternative.c": {
+    "sha256": "cf944f4d2c87d3e095ac1d16b76f228f90474c565d4a95018c0cc66de7405e7e",
+    "symbols": [
+      "alt_cb_patch_nops"
+    ]
+  },
+  "arch/arm64/lib/memcpy.S": {
+    "sha256": "f5c199352f795ec2187de98f49bfed6f936e3c16f52eb3f92e360f0bba8355d8",
+    "symbols": [
+      "memcpy"
+    ]
+  },
+  "arch/arm64/lib/memset.S": {
+    "sha256": "84e756bd0f086798e4e6e101371bbce1c905c71507be615526e0f671895864e1",
+    "symbols": [
+      "memset"
+    ]
+  },
+  "arch/arm64/lib/strcmp.S": {
+    "sha256": "5d321aedc07042aa5b89a2a9ece5f3e4019e993de0ecfcca9382e10dbb6c1ef6",
+    "symbols": [
+      "strcmp"
+    ]
+  },
+  "arch/arm64/lib/strlen.S": {
+    "sha256": "8cfd3c168d0d984be42c2855b0f027d8cbba3059937cb1b83cb76ce3c8e2cfbd",
+    "symbols": [
+      "strlen"
+    ]
+  },
+  "arch/arm64/lib/strnlen.S": {
+    "sha256": "ca947eb6c61d229a069f71ceaa84f0e3da61184acdfd1e83aaad7f5868a360d7",
+    "symbols": [
+      "strnlen"
+    ]
+  },
+  "drivers/base/core.c": {
+    "sha256": "64397a878c094bb860d8cbb7d08c5c0380d4656bc53e0f777e31f1f6666dc882",
+    "symbols": [
+      "_dev_err",
+      "_dev_warn",
+      "device_add_groups",
+      "device_for_each_child",
+      "device_unregister"
+    ]
+  },
+  "drivers/base/devres.c": {
+    "sha256": "39dee6dfc6f46c7ac8ab2a6b79b8fc7f12136db892e5b7bb733cee89c7d41f24",
+    "symbols": [
+      "devm_kmalloc"
+    ]
+  },
+  "drivers/base/power/wakeup.c": {
+    "sha256": "18da7f3c29a4159bf0823d3914534ff86e051402cf1d8bf7ecf398d5a025e02d",
+    "symbols": [
+      "pm_system_wakeup"
+    ]
+  },
+  "drivers/of/base.c": {
+    "sha256": "dfeb8e30035a356295c52bfb4dd90a9f6d1cd1e1b0ef9b89dc855e648b1f4e15",
+    "symbols": [
+      "of_find_property",
+      "of_get_next_available_child"
+    ]
+  },
+  "drivers/of/property.c": {
+    "sha256": "f57891f26a96a65d7937004533faae8116020bb1d72adbf8269ed0d5b0cfce15",
+    "symbols": [
+      "of_property_read_string"
+    ]
+  },
+  "drivers/rpmsg/rpmsg_core.c": {
+    "sha256": "466e99497e0d38f8f8a06234952f3792ecc9d3dfcea313f4331eaf107a1d205a",
+    "symbols": [
+      "__register_rpmsg_driver",
+      "rpmsg_register_device",
+      "rpmsg_register_device_override",
+      "rpmsg_send",
+      "rpmsg_unregister_device",
+      "unregister_rpmsg_driver"
+    ]
+  },
+  "fs/sysfs/file.c": {
+    "sha256": "d4e03a65749e1c5691ab0a11408218834c91f2b3967fc9ffd4c32af83a9ab9f0",
+    "symbols": [
+      "sysfs_emit"
+    ]
+  },
+  "kernel/dma/mapping.c": {
+    "sha256": "13d48f4099de8962234164f25b76478aa31eb034a1405e95dcd5827509b38193",
+    "symbols": [
+      "__dma_sync_single_for_cpu"
+    ]
+  },
+  "kernel/kthread.c": {
+    "sha256": "57ec8b8fe7b55f59c1175ebda5668feaee3e41124590fa1fd61dd66cf7c22bec",
+    "symbols": [
+      "__kthread_init_worker",
+      "kthread_create_on_node",
+      "kthread_flush_worker",
+      "kthread_should_stop",
+      "kthread_stop",
+      "kthread_worker_fn"
+    ]
+  },
+  "kernel/locking/mutex.c": {
+    "sha256": "b41f2f21e420d4c8d221951bb3c31f4347f30499d1917554d5af97c2e4943331",
+    "symbols": [
+      "__mutex_init",
+      "mutex_lock",
+      "mutex_unlock"
+    ]
+  },
+  "kernel/locking/spinlock.c": {
+    "sha256": "ad0959a4499a6d63778884b78d264050360f4c74bc3b9396dacedec8944b02c6",
+    "symbols": [
+      "_raw_spin_lock",
+      "_raw_spin_lock_irqsave",
+      "_raw_spin_unlock",
+      "_raw_spin_unlock_irqrestore"
+    ]
+  },
+  "kernel/module/version.c": {
+    "sha256": "87acf846c68e0ac7678924b1faecd1ebaa666c9093b8df0ef7f58f6e8e49388e",
+    "symbols": [
+      "module_layout"
+    ]
+  },
+  "kernel/notifier.c": {
+    "sha256": "1f4a1b2384a8751d780d39a748ef5beda21149f6e715af54df131ff9add2c44e",
+    "symbols": [
+      "blocking_notifier_call_chain",
+      "blocking_notifier_chain_register",
+      "blocking_notifier_chain_unregister"
+    ]
+  },
+  "kernel/panic.c": {
+    "sha256": "9dfe3dbb13d86b8f0d0b58e02e8ceebc3a55d3a30c1ce915ed8fbd8063168d6b",
+    "symbols": [
+      "__stack_chk_fail",
+      "__warn_printk"
+    ]
+  },
+  "kernel/printk/printk.c": {
+    "sha256": "ec414a84c5d614a83fbb2c42081a81cba224f0276a6f730f6254d65ee1506c43",
+    "symbols": [
+      "_printk"
+    ]
+  },
+  "kernel/sched/build_policy.c": {
+    "sha256": "0205f9dcb2a2742a045d1bccc220252600fd3015cff51dcff96a462b822003ec",
+    "symbols": [
+      "sched_set_fifo_low"
+    ]
+  },
+  "kernel/sched/build_utility.c": {
+    "sha256": "9291d5887b521d3636e12ad4cff09feda4a8ff8f30980109478ef2edc16451e4",
+    "symbols": [
+      "__init_swait_queue_head",
+      "__init_waitqueue_head",
+      "__wake_up",
+      "complete",
+      "complete_all",
+      "completion_done",
+      "finish_wait",
+      "init_wait_entry",
+      "prepare_to_wait_event",
+      "wait_for_completion_timeout"
+    ]
+  },
+  "kernel/sched/core.c": {
+    "sha256": "88267b349511165981693cb5b1be0075becc83cc88fb0c770abded067bec9b8a",
+    "symbols": [
+      "schedule",
+      "wake_up_process"
+    ]
+  },
+  "kernel/time/timer.c": {
+    "sha256": "710b25c230bd217ee4d0c35f57b0b8c50fceba395f3e0a9b8144f98deb42ffd8",
+    "symbols": [
+      "schedule_timeout"
+    ]
+  },
+  "kernel/workqueue.c": {
+    "sha256": "192be8175ff7fed8445758f98a18fc67e88245801ee75f84378af82fda3dd46e",
+    "symbols": [
+      "cancel_work_sync",
+      "queue_work_on",
+      "system_wq"
+    ]
+  },
+  "lib/alloc_tag.c": {
+    "sha256": "48ab6dbd7b738e53f215a3e750dd42832a6843939c3e9e41d2893ee3f504dd64",
+    "symbols": [
+      "mem_alloc_profiling_key"
+    ]
+  },
+  "lib/idr.c": {
+    "sha256": "522c9722892c943bc68bba7716255d7a0d58a4dbc97b347cee011fdfb6746946",
+    "symbols": [
+      "idr_alloc",
+      "idr_alloc_cyclic",
+      "idr_find",
+      "idr_get_next",
+      "idr_remove"
+    ]
+  },
+  "lib/list_debug.c": {
+    "sha256": "5b3bba2beed4629aee9fa0f3fcab346713d5e9b057c8911dde6b3e0e6f202ee2",
+    "symbols": [
+      "__list_add_valid_or_report",
+      "__list_del_entry_valid_or_report"
+    ]
+  },
+  "lib/radix-tree.c": {
+    "sha256": "71b4e536fcdc6bc52857bdb255f06d4b303e9e5e9c3d63f621ef1e91d103421e",
+    "symbols": [
+      "idr_destroy"
+    ]
+  },
+  "lib/ratelimit.c": {
+    "sha256": "54807885d6de71d13e5024652b279a3613882bd525462b851cd37bdd52613b16",
+    "symbols": [
+      "___ratelimit"
+    ]
+  },
+  "lib/refcount.c": {
+    "sha256": "d35f23e0b0e7b5c1348009c7bb0dddfdd5826cb26d0fdb35ddef2ba19e34b1e8",
+    "symbols": [
+      "refcount_warn_saturate"
+    ]
+  },
+  "lib/string.c": {
+    "sha256": "edcf49d4e8fbffdcf735dd2330b24d23803e99c7938b4dd2a17045c5b2a6dd0a",
+    "symbols": [
+      "sized_strscpy"
+    ]
+  },
+  "lib/string_helpers.c": {
+    "sha256": "be240c126513d9c0d62214a1ba6d959ff4e97b0bd63e19b7236639a0c5f0b427",
+    "symbols": [
+      "__fortify_panic"
+    ]
+  },
+  "mm/slab_common.c": {
+    "sha256": "1bba73a15fa18523c940f3888d9246718ad7af43cc48652a53390dfbb0e2b262",
+    "symbols": [
+      "kmalloc_caches"
+    ]
+  },
+  "mm/slub.c": {
+    "sha256": "61519f29bf2ded70d4006804c028a98c75c8c52c58117d9185ebb22146e771d9",
+    "symbols": [
+      "__kmalloc_cache_noprof",
+      "__kmalloc_noprof",
+      "kfree"
+    ]
+  },
+  "mm/util.c": {
+    "sha256": "3fc1eb3567fe8ebc12d2313ff88ac0c689f57fdcde11ecb525dfea715aefa696",
+    "symbols": [
+      "kstrdup"
+    ]
+  }
+}

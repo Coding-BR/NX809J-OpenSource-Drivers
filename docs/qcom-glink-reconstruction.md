@@ -1,5 +1,7 @@
 > [GLINK SMEM com exportações desta variante / GLINK SMEM using exports from this variant](qcom-glink-smem-source-review.md)
 
+> **Revisão posterior / Later review** — [Ligação com fontes recompiladas / Source-linked build](qrtr-smd-source-link.md).
+
 # qcom_glink · Reconstrução / Reconstruction
 
 [Português](#português) · [English](#english)

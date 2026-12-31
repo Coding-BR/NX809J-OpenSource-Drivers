@@ -1,5 +1,7 @@
 # qrtr-smd · Reconstrução / Reconstruction
 
+> **Revisão posterior / Later review** — [Ligação com fontes recompiladas / Source-linked build](qrtr-smd-source-link.md).
+
 [Português](#português) · [English](#english)
 
 > **Ensaio no aparelho / Device trial** — [Boot e identidade confirmados / Boot and identity verified](qrtr-smd-device-trial.md). A avaliação offline abaixo precede o ensaio. / The offline assessment below predates the trial.

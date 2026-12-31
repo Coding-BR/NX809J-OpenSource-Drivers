@@ -70,9 +70,15 @@ def main():
         path, report = Path(path), Path(report)
         evidence = json.loads(report.read_text())
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        if evidence["candidate_sha256"] != digest or not evidence["normalized_runtime_match"]:
+        if evidence["candidate_sha256"] != digest:
             raise SystemExit("Unverified provider build: " + name)
-        if name == "qrtr":
+        if name == "qcom_glink":
+            proof = evidence.get("verified_exports", {}).get("qcom_glink_is_wakeup", {})
+            if evidence.get("state") != "offline_scoped_review" or not proof.get("function_sha256"):
+                raise SystemExit("Missing scoped GLINK export proof")
+        elif not evidence["normalized_runtime_match"]:
+            raise SystemExit("Unverified provider build: " + name)
+        elif name == "qrtr":
             if evidence.get("state") != "stock_trace_diagnostic_unsafe_to_unload":
                 raise SystemExit("Unexpected QRTR diagnostic state")
         elif (evidence.get("matching_function_bytes") != evidence.get("function_count")
@@ -88,6 +94,10 @@ def main():
                 continue
             if symbol in records or crc != wanted[symbol]:
                 raise SystemExit("Module CRC mismatch or duplicate: " + symbol)
+            if name == "qcom_glink":
+                proof = evidence["verified_exports"].get(symbol, {})
+                if proof.get("crc") != crc or not proof.get("function_sha256"):
+                    raise SystemExit("Unverified scoped GLINK export: " + symbol)
             # The ELF module export namespace and license are read from Module.symvers
             # emitted by Kbuild next to the linked provider.
             symvers = path.with_name("Module.symvers")
