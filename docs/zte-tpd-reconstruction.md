@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Coordenação de firmware / Firmware sequencing
+
+O [coordenador tipado](../validation/zte-tpd-flash-firmware.json) passou em 966 comparações simuladas de seleção de partições, falhas e reset. A [análise Ghidra](../validation/zte-tpd-flash-firmware-ghidra.json) cobriu 800 bytes. Os serviços de atualização de bloco e reset foram simulados. A implementação interna de atualização de bloco continua pendente.
+
+Oito de nove chamadores flash estão tipados. Resta o chamador de CS. A bateria soma **480.364 verificações em 88 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 226 diagnósticos rigorosos em 28 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed coordinator](../validation/zte-tpd-flash-firmware.json) passed 966 simulated partition selection, failure and reset comparisons. [Ghidra analysis](../validation/zte-tpd-flash-firmware-ghidra.json) covered 800 bytes. Block update and reset services were mocked. The underlying block update implementation remains pending.
+
+Eight of nine flash callers are typed. The CS caller remains. The suite contains **480,364 checks across 88 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 226 strict diagnostics remain in 28 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Atualização de lockdown / Lockdown update
 
 A [atualização tipada](../validation/zte-tpd-flash-update-lockdown.json) passou em 775 comparações simuladas e duas proteções adicionais. A [análise Ghidra](../validation/zte-tpd-flash-update-lockdown-ghidra.json) cobriu 900 bytes. O código verifica o estado de bloqueio e a faixa do endereço antes de escrever. Nenhuma operação física de lockdown foi executada.

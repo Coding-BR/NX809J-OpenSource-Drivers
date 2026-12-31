@@ -31,6 +31,7 @@ SUITES['flash-area-caller'] = 386
 SUITES['flash-erase'] = 3459
 SUITES['flash-update-mtp'] = 582
 SUITES['flash-update-lockdown'] = 775
+SUITES['flash-firmware'] = 966
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
