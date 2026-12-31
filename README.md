@@ -22,7 +22,7 @@
 
 **Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](docs/qcom-sysmon-source-chain.md). A cadeia ainda inclui GLINK parcial. Sem instalação. / The chain still includes partial GLINK. No installation.
 
-**I³C GENI · ensaio preparado / trial prepared.** [74 funções, 134 CRCs e 42 prefixos KCFI coincidem](docs/i3c-master-review.md). Sem controlador vinculado na coleta; instalação pendente. / No controller bound in the snapshot, installation pending.
+**I³C GENI · ensaio preparado / trial prepared.** [74 funções, 134 CRCs e 42 prefixos KCFI coincidem; imagens atuais verificadas](docs/i3c-master-review.md). Sem controlador vinculado na coleta; instalação pendente. / No controller bound in the snapshot, installation pending.
 
 **AWP1921 · revisão offline / offline review.** [A variante evita espera pelo próprio trabalho](docs/awp1921-worker-review.md). Os testes simulados passaram com diferenças documentadas. Sem instalação. / Simulated tests passed with documented differences. No installation.
 

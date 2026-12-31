@@ -1,0 +1,17 @@
+{
+  "status": "PASS_OFFLINE_REPRODUCIBLE",
+  "builds": 2,
+  "build_sha256": "b4d8d01ac149030fc911009194c24a2e7887e8304a6637ad5de54972157b3173",
+  "stock_sha256": "0d6450ff79f0cb43c060224ed6d619b0ce6107f674a5ad56cf44e32c37e245c9",
+  "signed_candidate_sha256": "83aa51131dc8ead8feadea3ebbe0091f28c16c0a43d198decc8f154bb306de45",
+  "normalized_runtime_match": true,
+  "matching_import_crcs": 134,
+  "matching_kcfi_prefixes": 42,
+  "module_provider_crcs_checked": 11,
+  "source_manifest": "references/nx809j-i3c-master-msm-geni-strict/sources.json",
+  "limitations": [
+    "Raw whole-file equality is not claimed. Named data and allocation tags do not compare directly; normalized comparison and its scope are recorded in the runtime report.",
+    "No I3C controller was bound during the read-only device observation. Transfers and suspend/resume remain unverified.",
+    "Kbuild warned that the kernel Module.symvers and vmlinux were unavailable; explicit provider symbols and subsequent CRC comparisons were used. BTF was not generated."
+  ]
+}

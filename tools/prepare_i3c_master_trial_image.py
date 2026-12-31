@@ -21,8 +21,8 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(*args):
-    subprocess.run([str(arg) for arg in args], check=True)
+def run(*args, env=None):
+    subprocess.run([str(arg) for arg in args], check=True, env=env)
 
 
 def file_hashes(root):
@@ -40,14 +40,26 @@ def main():
                         default=ROOT / "validation/i3c-master-signed-review.json")
     parser.add_argument("--certificate", type=Path,
                         default=ROOT / "certificates/coding-br-i3c-master-trial.pem")
-    parser.add_argument("--pcluster-size", type=int, choices=(8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576), default=65536)
+    parser.add_argument("--baseline-record", type=Path,
+                        help="Verified device result for the currently installed ZLOG pair")
+    parser.add_argument("--pcluster-size", type=int, choices=(8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576), default=262144)
     args = parser.parse_args()
     record = json.loads(args.candidate_record.read_text())
-    live = json.loads((ROOT / "validation/radio-rtc6226-device-result.json").read_text())
-    if live.get("status") != "PASS_BOOT_IDENTITY_AND_REGISTRATION" or live["values"].get("slot") != "_a":
-        raise SystemExit("Verified radio baseline required")
-    baseline = {"vendor_dlkm.img": live["values"]["vendor"],
-                "vbmeta.img": live["values"]["vbmeta"]}
+    if args.baseline_record:
+        live = json.loads(args.baseline_record.read_text())
+        if live.get("status") != "PASS_SCOPED" or live.get("slot") != "_a":
+            raise SystemExit("Verified slot A device baseline required")
+        baseline = {"vendor_dlkm.img": live["partition_sha256"]["consumer-vendor_dlkm.img"],
+                    "vbmeta.img": live["partition_sha256"]["consumer-vbmeta.img"]}
+        baseline_modules = {name + ".ko": row["signed_sha256"]
+                            for name, row in live["modules"].items()}
+    else:
+        live = json.loads((ROOT / "validation/radio-rtc6226-device-result.json").read_text())
+        if live.get("status") != "PASS_BOOT_IDENTITY_AND_REGISTRATION" or live["values"].get("slot") != "_a":
+            raise SystemExit("Verified radio baseline required")
+        baseline = {"vendor_dlkm.img": live["values"]["vendor"],
+                    "vbmeta.img": live["values"]["vbmeta"]}
+        baseline_modules = {"radio-i2c-rtc6226-qca.ko": live["values"]["module"]}
     expected_module = record["stock_sha256"]
     if args.expected_vendor_sha256 != baseline["vendor_dlkm.img"] or \
        args.expected_vbmeta_sha256 != baseline["vbmeta.img"]:
@@ -114,8 +126,9 @@ def main():
     context_file = out / "file_contexts"
     context_file.write_text("\n".join(contexts) + "\n")
     target = source / "lib/modules/i3c-master-msm-geni.ko"
-    if sha(source / "lib/modules/radio-i2c-rtc6226-qca.ko") != live["values"]["module"]:
-        raise SystemExit("Baseline radio identity mismatch")
+    for name, expected_hash in baseline_modules.items():
+        if sha(source / "lib/modules" / name) != expected_hash:
+            raise SystemExit("Baseline module identity mismatch: " + name)
     if sha(target) != expected_module:
         raise SystemExit("Baseline does not contain the expected module")
     target_stat = target.stat()
@@ -128,11 +141,14 @@ def main():
     shutil.copyfile(args.previous_vendor, recovery / "vendor_dlkm.img")
     shutil.copyfile(args.previous_vbmeta, recovery / "vbmeta.img")
     vendor = test / "vendor_dlkm.img"
+    mkfs_env = os.environ.copy()
+    if mkfs_env.get("NX809J_MKFS_PRELOAD"):
+        mkfs_env["LD_PRELOAD"] = mkfs_env["NX809J_MKFS_PRELOAD"]
     run(erofs / "mkfs.erofs", "--quiet", "-Efragments,ztailpacking", "--all-root", "--preserve-mtime", "-T", "1230768000",
         "-z", "lz4hc,12", "-C", str(args.pcluster_size),
         "-U", uuid.group(1),
         "--mount-point=/vendor_dlkm", "--file-contexts=" + str(context_file),
-        vendor, source)
+        vendor, source, env=mkfs_env)
     run(sys.executable, args.avbtool, "add_hashtree_footer", "--image", vendor,
         "--partition_size", args.previous_vendor.stat().st_size, "--partition_name",
         "vendor_dlkm", "--hash_algorithm", tree.hash_algorithm, "--salt",

@@ -1,13 +1,13 @@
 #!/system/bin/sh
 # Authorized NX809J trial only. No reboot. Restore the verified pair on write failure.
 set -eu
-D=/tmp/nx809j-i3c-master-83aa5113
+D=$(dirname "$0")
 V=/dev/block/mapper/vendor_dlkm_a
 B=/dev/block/by-name/vbmeta_a
-OLDV=299881187f785ecc07443e5471ebf7e9e9534e03d54de7187c5ee363d4ba9930
-OLDB=323e0d3498b1123097002b24b79ab6fbf39fd30771501e663d7e5a6420e01336
-NEWV=0628c8dd9e5f9e73d9e20770640ed2130228428886c048b850339d1ea3b88cb2
-NEWB=23a52285e6e234b532722b1336478b6f1e8143365e119b4b3629515e95911c8d
+OLDV=3f635b9684a300e10f45c6169bb68dbccd01a778c560590bafcfd0a4a68aeb6c
+OLDB=50f356daf4e7f67b834365caa5bafcc52bf5a67abeff07a8f1766b671434ac8b
+NEWV=74b2bb69fc779330237ad9f430b98e5796f9a30185fb4ebf7f0c2a4e1b6e3c36
+NEWB=b434d4c86c935a567235d755da46b591f0dc19c7e997fa9dbcddd225bab5e109
 changed=0
 checkhash() {
  actual=$(sha256sum "$1") || return 1

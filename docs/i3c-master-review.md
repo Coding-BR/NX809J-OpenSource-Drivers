@@ -1,23 +1,23 @@
-# I³C GENI · revisão e ensaio preparado / review and prepared trial
+# I³C GENI · revisão e ensaio / review and trial
 
 ## Português
 
-O candidato `i3c-master-msm-geni` foi compilado duas vezes com resultado idêntico. A comparação com o original encontrou 74/74 corpos de função, 134/134 CRCs de importação, 42/42 prefixos KCFI e correspondência das seções e relocações examinadas. O módulo não exporta símbolos. Os metadados de carregamento examinados coincidem.
+O candidato `i3c-master-msm-geni` foi recompilado duas vezes em diretórios limpos. Os dois arquivos são idênticos. A revisão original encontrou 74/74 corpos de função brutos, 134/134 CRCs de importação e 42/42 prefixos KCFI identificáveis. O novo build também passou na comparação normalizada com a cópia assinada. Não se afirma igualdade integral dos arquivos ELF.
 
-Os 134 CRCs abrangem 123 símbolos do kernel e 11 dos provedores `msm_gpi`, `pinctrl_msm` e `qcom_ipc_logging`. Os três estavam carregados na coleta somente de leitura. A origem e revisão dos arquivos estão no [manifesto](../references/nx809j-i3c-master-msm-geni-strict/sources.json).
+Os 134 CRCs abrangem 123 símbolos do kernel e 11 de `msm_gpi`, `pinctrl_msm` e `qcom_ipc_logging`. Os três estavam carregados na coleta somente de leitura. Os 11 CRCs foram conferidos nas exportações dos binários originais de referência do vendor_boot. A origem e revisão dos arquivos estão no [manifesto](../references/nx809j-i3c-master-msm-geni-strict/sources.json).
 
-A cópia assinada Coding-BR e as imagens locais foram verificadas. **O candidato ainda não foi instalado.** O módulo original estava carregado e o driver de plataforma registrado, com zero controladores vinculados. Mesmo um boot bem-sucedido não comprovará transferências I³C, suspensão ou retomada. O teste pode afetar a comunicação com periféricos e impedir o boot.
+A comparação normalizada cobre as seções e relocações examinadas. Dados nomeados e etiquetas de alocação não são diretamente idênticos. O Kbuild avisou que o `Module.symvers` global e o `vmlinux` estavam ausentes. Foram fornecidos símbolos dos provedores e os CRCs resultantes foram comparados. BTF não foi gerado. Consulte a [recompilação](../validation/i3c-master-current-rebuild.json), [runtime](../validation/i3c-master-current-runtime.json), [KCFI](../validation/i3c-master-current-kcfi.json), [CRCs](../validation/i3c-master-current-versions.json) e [provedores](../validation/i3c-master-current-provider-check.json).
 
-[Comparação de origem](../validation/i3c-master-msm-geni-strict-upgrade-candidate.json) · [Assinatura](../validation/i3c-master-signed-review.json) · [Runtime](../validation/i3c-master-signed-runtime.json) · [KCFI](../validation/i3c-master-signed-kcfi.json) · [Imagens](../validation/i3c-master-image-preflight.json)
+A cópia assinada Coding-BR e as imagens locais passaram nas verificações. **O candidato ainda não foi instalado.** O original estava carregado e o driver de plataforma registrado, com zero controladores vinculados. Um boot bem-sucedido não comprovará transferências I³C, suspensão ou retomada.
 
 ### Ensaio
 
-A gravação exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`, acesso confirmado ao TWRP e verificação do par de recuperação. Os scripts [de gravação](../tools/write_i3c_master_trial.sh) e [de restauração](../tools/restore_i3c_master_trial.sh) conferem hashes, tamanhos e partições. Nenhum deles reinicia o aparelho. A [sondagem](../tools/probe_i3c_master_device.py) é somente de leitura.
+A [preparação das imagens](../validation/i3c-master-image-preflight.json) partiu do par ZLOG verificado no slot A. Todos os arquivos extraídos foram comparados e somente o módulo alvo mudou. Os 319 caminhos preservaram os metadados examinados. A assinatura AVB, a árvore de hashes e os outros 23 descritores foram verificados. Uma imagem anterior foi rejeitada após divergência na extração de outro módulo. O agrupamento de 262144 bytes passou na nova verificação.
 
-O [script de compilação](../tools/build_i3c_master_review.sh) usa a árvore do kernel correspondente, provedores gerados da fonte e o Clang Android. As imagens exigem a chave AVB local do ensaio, que não é publicada. O [preparador](../tools/prepare_i3c_master_trial_image.py) verifica o par anterior e preserva os demais arquivos.
+A gravação exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`, acesso confirmado ao TWRP e um par de recuperação verificado. Os scripts [de gravação](../tools/write_i3c_master_trial.sh) e [de restauração](../tools/restore_i3c_master_trial.sh) conferem hashes, tamanhos e partições. Nenhum reinicia o aparelho. A [sondagem](../tools/probe_i3c_master_device.py) é somente de leitura. O [compilador](../tools/build_i3c_master_review.sh) e o [preparador](../tools/prepare_i3c_master_trial_image.py) operam localmente. A chave privada AVB do ensaio não é publicada.
 
 ## English
 
-Two independent builds matched byte for byte. All 74 function bodies, 134 import CRCs, and 42 identifiable KCFI prefixes matched, along with the examined sections, relocations and loading metadata. The 11 module-provider imports come from three providers observed live. The [source manifest](../references/nx809j-i3c-master-msm-geni-strict/sources.json) records provenance.
+Two clean builds matched byte for byte. The earlier stock comparison found 74 matching raw function bodies, 134 import CRCs and 42 identifiable KCFI prefixes. The new build also matched the signed copy under normalized comparison. Full ELF equality is not claimed. Named data and allocation tags differ directly. BTF was not generated because vmlinux was unavailable.
 
-The signed copy and local images passed the offline checks. **The candidate has not been installed.** No I3C controller was bound in the live baseline. Physical transfers, suspend and resume remain unverified. A trial requires specific authorization, verified TWRP recovery and a backup of the previous pair. The trial may affect peripheral communication or boot.
+The 11 module-provider CRCs were checked against stock vendor_boot reference exports. All three provider names were observed loaded. The local image pair passed file-content, metadata and AVB checks. An earlier image was rejected after another module differed on extraction. **The candidate has not been installed.** No I³C controller was bound in the observed state. Transfers, suspend and resume remain unverified. A trial requires specific authorization and verified TWRP recovery.
