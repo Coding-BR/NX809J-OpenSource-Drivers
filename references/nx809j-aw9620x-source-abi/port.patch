@@ -8,7 +8,46 @@
  #include <linux/kernel.h>
  #include <linux/i2c.h>
  #include <linux/of_gpio.h>
-@@ -623,17 +624,18 @@
+@@ -567,12 +568,13 @@
+ 
+ 	do {
+ 		ret = i2c_read(aw9620x->i2c, r_buf, LEN_BYTE_2, &r_buf[2], LEN_BYTE_4);
+-		if (ret < 0)
+-			AWLOGE(aw9620x->dev,
+-				"i2c read error reg: 0x%04x, ret= %d cnt= %d",
+-				reg_addr16, ret, cnt);
+-		else
++		if (ret == 2)
+ 			break;
++		if (ret >= 0)
++			ret = -EIO;
++		AWLOGE(aw9620x->dev,
++			"i2c read error reg: 0x%04x, ret= %d cnt= %d",
++			reg_addr16, ret, cnt);
+ 		usleep_range(2000, 3000);
+ 	} while (cnt--);
+ 
+@@ -605,13 +607,13 @@
+ 
+ 	do {
+ 		ret = i2c_write(aw9620x->i2c, w_buf, ARRAY_SIZE(w_buf));
+-		if (ret < 0) {
+-			AWLOGE(aw9620x->dev,
+-				"aw9620x i2c write error reg: 0x%04x data: 0x%08x, ret= %d cnt= %d",
+-				reg_addr16, reg_data32, ret, cnt);
+-		} else {
++		if (ret == 1)
+ 			break;
+-		}
++		if (ret >= 0)
++			ret = -EIO;
++		AWLOGE(aw9620x->dev,
++			"aw9620x i2c write error reg: 0x%04x data: 0x%08x, ret= %d cnt= %d",
++			reg_addr16, reg_data32, ret, cnt);
+ 		usleep_range(2000, 3000);
+ 	} while (cnt--);
+ 
+@@ -623,17 +625,18 @@
  	return AW_OK;
  }
  
@@ -33,7 +72,7 @@
  }
  
  
-@@ -907,7 +909,7 @@
+@@ -907,7 +910,7 @@
  		} else {
  			AWLOGE(aw9620x->dev, "init over irq no ok cnt: %d", cnt);
  		}
@@ -42,7 +81,7 @@
  	} while (cnt--);
  
  	if (cnt < 0) {
-@@ -927,8 +929,8 @@
+@@ -927,8 +930,8 @@
  	do {
  		ret = aw9620x_i2c_read(aw9620x, REG_ISP_GO, &r_isp_go_reg);
  		if (ret != AW_OK) {
@@ -53,7 +92,7 @@
  		}
  		if (r_isp_go_reg == 0) {
  			break;
-@@ -1084,7 +1086,8 @@
+@@ -1084,7 +1087,8 @@
  		return -AW_ERR;
  	}
  	//4.config ISP_CMD reg
@@ -63,7 +102,7 @@
  	if (ret != AW_OK) {
  		AWLOGE(aw9620x->dev, "config ISP_CMD reg err");
  		return -AW_ERR;
-@@ -1578,11 +1581,15 @@
+@@ -1578,11 +1582,15 @@
  					uint8_t module, uint8_t command)
  {
  	int32_t ret = -1;
@@ -82,7 +121,7 @@
  	if (prot_pack_r == NULL) {
  		AWLOGE(aw9620x->dev, "kzalloc_ err!");
  		return -1;
-@@ -1846,37 +1853,36 @@
+@@ -1846,37 +1854,36 @@
  }
  
  
@@ -136,7 +175,7 @@
  	return AW_OK;
  }
  
-@@ -2004,6 +2010,10 @@
+@@ -2004,6 +2011,10 @@
  	return -AW_ERR;
  }
  
@@ -147,7 +186,7 @@
  static int32_t aw9620x_write_firmware_checksum(struct aw9620x *aw9620x, uint8_t *p_checksum)
  {
  	uint8_t i = 0;
-@@ -2052,13 +2062,13 @@
+@@ -2052,13 +2063,13 @@
  		return -AW_ERR;
  	}
  
@@ -163,7 +202,7 @@
  	if (ret != AW_OK) {
  		AWLOGD(aw9620x->dev, "aw9620x_read check_en err");
  		return -AW_ERR;
-@@ -2099,8 +2109,8 @@
+@@ -2099,8 +2110,8 @@
  		return -AW_ERR;
  	}
  
@@ -174,7 +213,7 @@
  	if (ret != AW_OK) {
  		AWLOGE(aw9620x->dev, "read bt_checksum err");
  		return -AW_ERR;
-@@ -2567,7 +2577,7 @@
+@@ -2567,7 +2578,7 @@
  		AWLOGD(aw9620x->dev, "gpio_to_irq-sar%d",aw9620x->sar_num);
  		ret = devm_gpio_request_one(aw9620x->dev,
  					aw9620x->irq_gpio,
@@ -183,7 +222,7 @@
  					irq_gpio_name);
  		AWLOGD(aw9620x->dev, "devm_gpio_request_one-sar%d",aw9620x->sar_num);
  		if (ret) {
-@@ -3211,95 +3221,155 @@
+@@ -3211,95 +3222,155 @@
  	return AW_OK;
  }
  
@@ -415,7 +454,7 @@
  }
  
  void aw9620x_update(struct aw9620x *aw9620x)
-@@ -3320,8 +3390,8 @@
+@@ -3320,8 +3391,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -426,7 +465,7 @@
  		return count;
  	}
  
-@@ -3343,8 +3413,8 @@
+@@ -3343,8 +3414,8 @@
  	uint32_t curr_status = 0;
  	uint32_t irq_status = 0;
  
@@ -437,7 +476,7 @@
  		return count;
  	}
  
-@@ -3459,8 +3529,8 @@
+@@ -3459,8 +3530,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -448,7 +487,7 @@
  		return count;
  	}
  
-@@ -3497,8 +3567,8 @@
+@@ -3497,8 +3568,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -459,7 +498,7 @@
  		return count;
  	}
  
-@@ -3532,8 +3602,8 @@
+@@ -3532,8 +3603,8 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -470,7 +509,7 @@
  		return count;
  	}
  
-@@ -3562,13 +3632,13 @@
+@@ -3562,13 +3633,13 @@
  						struct device_attribute *attr,
  						const char *buf, size_t count)
  {
@@ -487,7 +526,7 @@
  		return count;
  	}
  
-@@ -3816,7 +3886,7 @@
+@@ -3816,7 +3887,7 @@
  		struct led_classdev *cdev = dev_get_drvdata(dev);
           struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -496,7 +535,7 @@
  		return count;
  
  	if (cali_flag == AW_TURE) {
-@@ -3924,8 +3994,8 @@
+@@ -3924,8 +3995,8 @@
  	struct led_classdev *cdev = dev_get_drvdata(dev);
  	struct aw9620x *aw9620x = container_of(cdev, struct aw9620x, cdev);
  
@@ -507,7 +546,7 @@
  		return count;
  	}
     AWLOGD(aw9620x->dev, "flag = %d", flag);
-@@ -4136,7 +4206,7 @@
+@@ -4136,7 +4207,7 @@
  
  
  
@@ -516,7 +555,7 @@
  {
  	struct aw9620x *aw9620x = NULL;
  	int32_t ret = -1;
-@@ -4241,8 +4311,8 @@
+@@ -4241,8 +4312,8 @@
  	ret = aw9620x_old_boot_nvr_modify(aw9620x);
  	if (ret == AW_OLD_BT) {
  		AWLOGE(aw9620x->dev, "old boot");
@@ -527,7 +566,7 @@
  		goto update_chip;
  	} else if (ret == -AW_ERR){
  		AWLOGE(aw9620x->dev, "i2c err!");
-@@ -4264,6 +4334,12 @@
+@@ -4264,6 +4335,12 @@
  		AWLOGE(aw9620x->dev, "read chipid ok!");
  	}
  
@@ -540,7 +579,7 @@
  	//6.soft reset
  	ret = aw9620x_soft_reset(aw9620x);
  	if (ret != AW_OK) {
-@@ -4278,13 +4354,16 @@
+@@ -4278,13 +4355,16 @@
  		goto err_init_over_irq;
  	} else if (ret == -AW_ERR_IRQ_INIT) {
  		AWLOGE(aw9620x->dev, "_read_init_over_irq, ret=%d, ", ret);

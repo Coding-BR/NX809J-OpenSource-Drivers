@@ -12,6 +12,7 @@ As correções locais cobrem a escrita mascarada, a seleção de endereço ISP, 
 
 | Rotina | Casos ARM64 simulados | Resultado |
 | --- | ---: | --- |
+| Transporte I²C | 224 | Mensagens e novas tentativas coincidem nos casos de sucesso e erro negativo. Mais 96 casos confirmam que a candidata repete ou rejeita transferências incompletas. |
 | Escrita mascarada | 260 | Transações e retorno coincidem com leitura bem-sucedida. Três erros de leitura adicionais interrompem a escrita na candidata. |
 | Leitura com acesso APB | 320 | Sequência, retorno e saída coincidem nos caminhos simulados. |
 | Leitura ISP | 384 | Seleção do comando por endereço, retorno e saída coincidem. |
@@ -20,7 +21,7 @@ As correções locais cobrem a escrita mascarada, a seleção de endereço ISP, 
 | Espera de IRQ inicial | 12 | Leituras, intervalos de espera e retorno coincidem nos limites simulados. |
 | Recuperação de ajuste | 342 | Transações coincidem. Em 38 casos de falha de escrita do ajuste, a candidata retorna erro após tentar fechar o acesso. |
 
-São 1.426 comparações ARM64 com serviços simulados. O teste adicional da candidata validou 266 entradas de identificação NVR. Um teste de controle de fluxo em C no computador cobriu 24 cenários com serviços simulados. Os testes cobrem as rotinas indicadas e não comprovam funcionamento integral, sensores, atualização de firmware ou comportamento em suspensão. As diferenças deliberadas de tratamento de erro precisam de revisão na integração.
+São 1.650 comparações ARM64 com serviços simulados. O teste adicional da candidata validou 266 entradas de identificação NVR. Um teste de controle de fluxo em C no computador cobriu 24 cenários com serviços simulados. Os testes cobrem as rotinas indicadas e não comprovam funcionamento integral, sensores, atualização de firmware ou comportamento em suspensão. As diferenças deliberadas de tratamento de erro precisam de revisão na integração. O original aceita contagens I²C não negativas mesmo quando incompletas. A candidata exige a quantidade esperada de mensagens.
 
 A identificação NVR usa leitura APB no endereço `0x4190` e aceita os três IDs observados no original. O controle de fluxo foi comparado com a lógica observada no original. Os demais caminhos de firmware, registro de dispositivo e remoção exigem validação própria.
 
@@ -28,6 +29,7 @@ A identificação NVR usa leitura APB no endereço `0x4190` e aceita os três ID
 
 - [Fonte GPL do NX769J, revisões e hashes](../references/nx809j-aw9620x-source-abi/sources.json)
 - [Diferenças aplicadas à fonte](../references/nx809j-aw9620x-source-abi/port.patch) · [Busca e referências de revisão](../references/nx809j-aw9620x-source-abi/search-20261231.json)
+- [Resumo atual da candidata](../validation/aw9620x-20261231-candidate.json) · [Índice de progresso](../inventory/offline-progress.csv)
 - [Compilações e CRCs](../validation/aw9620x-nx809j-bits/build-comparison.json) · [Funções](../validation/aw9620x-nx809j-bits/functions.json) · [Runtime](../validation/aw9620x-nx809j-bits/runtime.json)
 - Resultados individuais em [validation/aw9620x-nx809j-bits](../validation/aw9620x-nx809j-bits/). Os testes usam o módulo original extraído da coleta autorizada.
 
@@ -37,7 +39,7 @@ Os arquivos descompilados públicos foram usados como referência de leitura e c
 
 The ARM64 SAR sensor candidate builds reproducibly against the same prepared kernel output. Both module builds were byte-identical and all 63 import CRCs matched stock. Strict function comparison matched 10 of 80 names and normalized module comparison still differed. No module was installed and the physical sensor was not tested.
 
-Seven routines were compared in 1,426 simulated ARM64 cases. Masked writes, APB and ISP reads, ISP polling and trim recovery were revised. Three additional candidate-only read errors prevent writes. In 38 trim-write failure cases the candidate reports the failure after attempting to close access. The stock behavior differs there.
+Nine routines were compared in 1,650 simulated ARM64 cases. The candidate retries incomplete I²C transfers and reports failure after exhausting retries. Another 96 cases cover short transfers. Masked writes, APB and ISP reads, ISP polling and trim recovery were revised. Three additional candidate-only read errors prevent writes. In 38 trim-write failure cases the candidate reports the failure after attempting to close access. The stock behavior differs there.
 
 The candidate NVR gate was tested in 266 cases using address `0x4190` and the three stock IDs. A host C control-flow harness covered 24 scenarios. The remaining firmware, registration and removal paths still need review. The source and evidence links above identify the inputs and test results.
 

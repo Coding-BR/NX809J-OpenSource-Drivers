@@ -568,12 +568,13 @@ static int32_t aw9620x_i2c_read(struct aw9620x *aw9620x,
 
 	do {
 		ret = i2c_read(aw9620x->i2c, r_buf, LEN_BYTE_2, &r_buf[2], LEN_BYTE_4);
-		if (ret < 0)
-			AWLOGE(aw9620x->dev,
-				"i2c read error reg: 0x%04x, ret= %d cnt= %d",
-				reg_addr16, ret, cnt);
-		else
+		if (ret == 2)
 			break;
+		if (ret >= 0)
+			ret = -EIO;
+		AWLOGE(aw9620x->dev,
+			"i2c read error reg: 0x%04x, ret= %d cnt= %d",
+			reg_addr16, ret, cnt);
 		usleep_range(2000, 3000);
 	} while (cnt--);
 
@@ -606,13 +607,13 @@ static int32_t aw9620x_i2c_write(struct aw9620x *aw9620x,
 
 	do {
 		ret = i2c_write(aw9620x->i2c, w_buf, ARRAY_SIZE(w_buf));
-		if (ret < 0) {
-			AWLOGE(aw9620x->dev,
-				"aw9620x i2c write error reg: 0x%04x data: 0x%08x, ret= %d cnt= %d",
-				reg_addr16, reg_data32, ret, cnt);
-		} else {
+		if (ret == 1)
 			break;
-		}
+		if (ret >= 0)
+			ret = -EIO;
+		AWLOGE(aw9620x->dev,
+			"aw9620x i2c write error reg: 0x%04x data: 0x%08x, ret= %d cnt= %d",
+			reg_addr16, reg_data32, ret, cnt);
 		usleep_range(2000, 3000);
 	} while (cnt--);
 
