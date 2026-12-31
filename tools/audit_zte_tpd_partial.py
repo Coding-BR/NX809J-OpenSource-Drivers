@@ -18,6 +18,7 @@ SUITES['tcm-remove'] = 5377
 SUITES['tcm-allocate'] = 2016
 SUITES['v1-detect'] = 1080
 SUITES['sysfs-debug'] = 384
+SUITES['sysfs-reset'] = 11520
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824

@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Reset sysfs / Sysfs reset
+
+O [reset tipado](../validation/zte-tpd-sysfs-reset.json) passou em 11.520 cenários simulados. A comparação cobre análise da entrada, estado de conexão, modo de energia, callbacks de hardware, leitura de eventos e erros do reset de software. A [análise Ghidra](../validation/zte-tpd-sysfs-reset-ghidra.json) cobriu 384 bytes do símbolo original. Nenhum reset físico foi executado.
+
+A bateria soma **441.432 verificações em 75 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 266 diagnósticos rigorosos em 38 arquivos. A candidata continua parcial, sem assinatura e sem instalação.
+
+[Typed reset](../validation/zte-tpd-sysfs-reset.json) passed 11,520 simulated scenarios. Comparison covers input parsing, connection state, power mode, hardware callbacks, event reads and software reset errors. [Ghidra analysis](../validation/zte-tpd-sysfs-reset-ghidra.json) covered 384 bytes of the original symbol. No physical reset was performed.
+
+The full suite contains **441,432 checks across 75 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 266 strict diagnostics remain in 38 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Depuração sysfs / Debug sysfs
 
 A [rotina tipada](../validation/zte-tpd-sysfs-debug.json) passou em 384 cenários simulados. Na falha de criação do grupo, o original mantém o ponteiro após `kobject_put`. A candidata limpa o ponteiro depois da liberação. Os quatro casos dessa diferença verificam a mesma sequência de chamadas e o estado corrigido. A [análise Ghidra](../validation/zte-tpd-sysfs-debug-ghidra.json) cobriu 312 bytes do símbolo original.
