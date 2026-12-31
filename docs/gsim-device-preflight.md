@@ -1,4 +1,15 @@
-# GSI (gsim) · preparo do ensaio / trial preparation
+# GSI (gsim) · preparo e ensaio / preparation and trial
+
+
+## Ensaio no aparelho / Device trial · 31/12/2026
+
+O módulo Coding-BR foi instalado no slot A após autorização específica. O [resultado](../validation/gsim-device-result.json) confirma boot completo, SELinux em modo enforcing, hash do módulo, Build ID em execução, vínculo com `ipam` e hashes das partições. O teste ICMP pela interface Wi-Fi recebeu 3 de 3 respostas. O estado de Wi-Fi foi conferido após a conexão se estabilizar. Suspensão, retomada e tráfego prolongado continuam sem teste. Não houve mensagens correspondentes a `gsim` ou `ipam` na consulta ao log do kernel.
+
+O TWRP não abriu o armazenamento criptografado. Os backups externos e as cópias temporárias em RAM no TWRP tiveram os hashes conferidos antes da gravação. A recuperação após reiniciar depende de reconectar o USB e reenviar as imagens externas pelo TWRP. Somente `vendor_dlkm_a` e `vbmeta_a` foram gravadas.
+
+The Coding-BR module was installed on slot A after specific authorization. The [result](../validation/gsim-device-result.json) confirms complete boot, enforcing SELinux, module hash, running Build ID, `ipam` binding and partition hashes. The Wi-Fi ICMP test received 3 of 3 replies. Wi-Fi state was checked after the connection settled. Suspend, resume and sustained traffic remain untested. The kernel log query returned no `gsim` or `ipam` messages.
+
+TWRP could not open encrypted storage. External backups and temporary RAM copies in TWRP were hash-verified before writing. Recovery after reboot requires reconnecting USB and sending the external images to TWRP again. Only `vendor_dlkm_a` and `vbmeta_a` were written.
 
 ## Português
 
@@ -12,7 +23,7 @@ O [preparo local](../validation/gsim-recheck/image-preflight.json) verificou o c
 
 O [verificador pós-boot](../tools/check_gsim_device.py) passou no [estado original](../validation/gsim-recheck/stock-check.json). Ele registra identidade, vínculo, hashes e estado das interfaces. Tráfego real e suspensão exigem testes adicionais.
 
-**Nenhuma partição foi gravada.** O ensaio exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`. Antes de gravar, confirme o TWRP, a leitura das cópias e os hashes. Prepare no armazenamento acessível ao TWRP os arquivos `test-vendor_dlkm.img`, `test-vbmeta.img`, `recovery-vendor_dlkm.img` e `recovery-vbmeta.img` a partir dos diretórios de imagem correspondentes. Os scripts [de gravação](../tools/write_gsim_trial.sh) e [restauração](../tools/restore_gsim_trial.sh) conferem slot, tamanho, montagem e hashes. Eles não reiniciam o aparelho. Em caso de falha de boot ou identidade, restaure o par anterior no TWRP. A rede e a inicialização podem ser afetadas e uma recuperação manual pode ser necessária.
+**Na etapa de preparo, nenhuma partição havia sido gravada.** O ensaio exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`. Antes de gravar, confirme o TWRP, a leitura das cópias e os hashes. Prepare no armazenamento acessível ao TWRP os arquivos `test-vendor_dlkm.img`, `test-vbmeta.img`, `recovery-vendor_dlkm.img` e `recovery-vbmeta.img` a partir dos diretórios de imagem correspondentes. Os scripts [de gravação](../tools/write_gsim_trial.sh) e [restauração](../tools/restore_gsim_trial.sh) conferem slot, tamanho, montagem e hashes. Eles não reiniciam o aparelho. Em caso de falha de boot ou identidade, restaure o par anterior no TWRP. A rede e a inicialização podem ser afetadas e uma recuperação manual pode ser necessária.
 
 ## English
 
@@ -26,4 +37,4 @@ The [read-only probe](../validation/gsim-recheck/device-preflight.json) confirme
 
 The [post-boot checker](../tools/check_gsim_device.py) passed on the [stock state](../validation/gsim-recheck/stock-check.json). It records identity, binding, hashes and interface state. Actual traffic and suspend require further tests.
 
-**No partition was written.** The trial requires specific authorization for `vendor_dlkm_a` and `vbmeta_a`. Before writing, confirm TWRP and read the backup copies and hashes. Stage the four named test and recovery images in TWRP-accessible storage. The [write](../tools/write_gsim_trial.sh) and [restore](../tools/restore_gsim_trial.sh) scripts check slot, size, mounts and hashes. They do not reboot. Restore the previous pair in TWRP if boot or identity fails. Networking and boot may be affected and manual recovery may be necessary.
+**During preparation, no partition had been written.** The trial requires specific authorization for `vendor_dlkm_a` and `vbmeta_a`. Before writing, confirm TWRP and read the backup copies and hashes. Stage the four named test and recovery images in TWRP-accessible storage. The [write](../tools/write_gsim_trial.sh) and [restore](../tools/restore_gsim_trial.sh) scripts check slot, size, mounts and hashes. They do not reboot. Restore the previous pair in TWRP if boot or identity fails. Networking and boot may be affected and manual recovery may be necessary.

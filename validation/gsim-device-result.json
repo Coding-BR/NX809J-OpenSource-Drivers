@@ -1,0 +1,69 @@
+{
+  "collected_at_utc": "2026-12-31T18:33:23+00:00",
+  "mode": "trial",
+  "status": "PASS_BOOT_IDENTITY_AND_BINDING",
+  "checks": {
+    "model": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "module_file": true,
+    "running_identity": true,
+    "module_live": true,
+    "holders": true,
+    "holder_ipam": true,
+    "partitions": true
+  },
+  "running_build_id": "e664069e69359afa3f79c3e0349ac9b13cdc7be5",
+  "holders": [
+    "ipam"
+  ],
+  "interfaces": {
+    "dummy0": "unknown",
+    "erspan0": "down",
+    "gre0": "down",
+    "gretap0": "down",
+    "ifb0": "down",
+    "ifb1": "down",
+    "ip6_vti0": "down",
+    "ip6gre0": "down",
+    "ip6tnl0": "down",
+    "ip_vti0": "down",
+    "p2p0": "down",
+    "r_rmnet_data0": "down",
+    "r_rmnet_data1": "down",
+    "r_rmnet_data2": "down",
+    "r_rmnet_data3": "down",
+    "rmnet_data0": "unknown",
+    "rmnet_data1": "unknown",
+    "rmnet_data2": "down",
+    "rmnet_ipa0": "unknown",
+    "sit0": "down",
+    "tunl0": "down",
+    "wlan0": "down"
+  },
+  "default_interface": "rmnet_data1",
+  "scope": "Read-only boot, identity and binding. Network traffic and suspend are untested.",
+  "network_test": {
+    "interface": "wlan0",
+    "method": "ICMP to public test address",
+    "sent": 3,
+    "received": 3,
+    "loss_percent": 0,
+    "configuration_changed": false
+  },
+  "kernel_log": {
+    "gsim_or_ipam_messages_found_in_last_matching_lines": 0
+  },
+  "recovery": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "backup_hashes_verified": true,
+    "write_readback_verified": true,
+    "backup_in_twrp": "temporary RAM; external host copy retained",
+    "restore_after_reboot_requires_usb": true
+  },
+  "limitations": [
+    "Suspend and resume were not tested.",
+    "No exhaustive network, cellular or long-duration test was performed."
+  ]
+}

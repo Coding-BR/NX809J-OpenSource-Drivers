@@ -1,5 +1,8 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [gsim](gsim-device-preflight.md). Ensaio autorizado no slot A. Boot, identidade, vínculo com ipam e 3/3 respostas pela rede Wi-Fi confirmados. Suspensão e retomada pendentes. / Authorized slot A trial. Boot, identity, ipam binding and 3/3 Wi-Fi replies confirmed. Suspend and resume remain untested.
+
+
 **31/12/2026 ·** [gsim](gsim-device-preflight.md). Comparação estática e duas compilações coincidentes. O aparelho confirmou GSI original e vínculo com ipam. Ensaio preparado sem gravação. / Static comparison and two matching builds. The device reported stock GSI and an ipam binding. Trial prepared without writes.
 
 **31/12/2026 ·** [FastRPC](frpc-adsprpc-offline-review.md). Duas compilações ARM64 idênticas, 184/184 CRCs de importação diagnósticos e 3/3 exportações coincidentes. Duas funções e partes do runtime ainda divergem. Sem instalação. / Two identical ARM64 builds. Two functions and parts of runtime still differ. No installation.

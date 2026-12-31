@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T15:39:24+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T18:35:28+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -16,9 +16,9 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 269 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 270 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 33 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 32 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -151,7 +151,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [governor_msm_adreno_tz](../docs/governor-msm-adreno-tz-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/governor-msm-adreno-tz-device-trial.md) |
 | [gpio_keys_nubia](../drivers/gpio_keys_nubia/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e chave Game Space / Boot, identity and Game Space switch](../docs/gpio-keys-nubia-device-trial.md) |
 | [gpr_dlkm](../docs/gpr-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gpr_dlkm-device-trial.md) |
-| [gsim](../drivers/gsim/) | 🔵 Original · ativo / live | [Ensaio preparado / Trial prepared](../docs/gsim-device-preflight.md) |
+| [gsim](../drivers/gsim/) | 🟢 Coding-BR · ativo / live | [Boot, identidade, vínculo e rede Wi-Fi / Boot, identity, binding and Wi-Fi](../docs/gsim-device-preflight.md) |
 | [gunyah_trace](../docs/gunyah-trace-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/gunyah-trace-device-trial.md) |
 | `haptic_86938` | 🔵 Original · ativo / live | — |
 | [hdcp_qseecom_dlkm](../drivers/hdcp_qseecom_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, vínculo e tela comum / Boot, consumer and ordinary screen](../docs/hdcp-device-trial.md) |
