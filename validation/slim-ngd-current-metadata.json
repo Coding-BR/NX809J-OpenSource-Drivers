@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "name": {
+      "stock": [
+        "slim_qcom_ngd_ctrl"
+      ],
+      "candidate": [
+        "slim_qcom_ngd_ctrl"
+      ],
+      "match": true
+    },
+    "license": {
+      "stock": [
+        "GPL v2"
+      ],
+      "candidate": [
+        "GPL v2"
+      ],
+      "match": true
+    },
+    "depends": {
+      "stock": [
+        "qcom_ipc_logging,rproc_qcom_common,pdr_interface,slimbus,qmi_helpers"
+      ],
+      "candidate": [
+        "qcom_ipc_logging,rproc_qcom_common,pdr_interface,slimbus,qmi_helpers"
+      ],
+      "match": true
+    },
+    "alias": {
+      "stock": [
+        "of:N*T*Cqcom,slim-ngd-v1.5.0",
+        "of:N*T*Cqcom,slim-ngd-v1.5.0C*",
+        "of:N*T*Cqcom,slim-ngd-v2.1.0",
+        "of:N*T*Cqcom,slim-ngd-v2.1.0C*"
+      ],
+      "candidate": [
+        "of:N*T*Cqcom,slim-ngd-v1.5.0",
+        "of:N*T*Cqcom,slim-ngd-v1.5.0C*",
+        "of:N*T*Cqcom,slim-ngd-v2.1.0",
+        "of:N*T*Cqcom,slim-ngd-v2.1.0C*"
+      ],
+      "match": true
+    },
+    "vermagic": {
+      "stock": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "candidate": [
+        "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ],
+      "match": true
+    }
+  },
+  "stock_function_names": [
+    "__bpf_trace_slimbus_dbg",
+    "__probestub_slimbus_dbg",
+    "__slimbus_dbg",
+    "__traceiter_slimbus_dbg",
+    "cleanup_module",
+    "debug_mask_show",
+    "debug_mask_store",
+    "init_module",
+    "perf_trace_slimbus_dbg",
+    "qcom_slim_ngd_ctrl_probe",
+    "qcom_slim_ngd_ctrl_remove",
+    "qcom_slim_ngd_disable_stream",
+    "qcom_slim_ngd_enable",
+    "qcom_slim_ngd_enable_stream",
+    "qcom_slim_ngd_exit_dma",
+    "qcom_slim_ngd_get_laddr",
+    "qcom_slim_ngd_interrupt",
+    "qcom_slim_ngd_master_worker",
+    "qcom_slim_ngd_probe",
+    "qcom_slim_ngd_qmi_del_server",
+    "qcom_slim_ngd_qmi_new_server",
+    "qcom_slim_ngd_remove",
+    "qcom_slim_ngd_runtime_idle",
+    "qcom_slim_ngd_runtime_resume",
+    "qcom_slim_ngd_runtime_suspend",
+    "qcom_slim_ngd_rx_msgq_cb",
+    "qcom_slim_ngd_setup",
+    "qcom_slim_ngd_ssr_notify",
+    "qcom_slim_ngd_ssr_pdr_notify",
+    "qcom_slim_ngd_tx_msg_dma_cb",
+    "qcom_slim_ngd_tx_msg_post",
+    "qcom_slim_ngd_up_worker",
+    "qcom_slim_ngd_update_device_status",
+    "qcom_slim_ngd_xfer_msg",
+    "qcom_slim_ngd_xfer_msg_sync",
+    "qcom_slim_qmi_power_request",
+    "qcom_slim_qmi_power_resp_cb",
+    "readl",
+    "readl_relaxed",
+    "slim_pd_status",
+    "trace_event_raw_event_slimbus_dbg",
+    "trace_raw_output_slimbus_dbg",
+    "writel",
+    "writel_relaxed"
+  ],
+  "candidate_function_names": [
+    "__bpf_trace_slimbus_dbg",
+    "__probestub_slimbus_dbg",
+    "__slimbus_dbg",
+    "__traceiter_slimbus_dbg",
+    "cleanup_module",
+    "debug_mask_show",
+    "debug_mask_store",
+    "init_module",
+    "perf_trace_slimbus_dbg",
+    "qcom_slim_ngd_ctrl_probe",
+    "qcom_slim_ngd_ctrl_remove",
+    "qcom_slim_ngd_disable_stream",
+    "qcom_slim_ngd_enable",
+    "qcom_slim_ngd_enable_stream",
+    "qcom_slim_ngd_exit_dma",
+    "qcom_slim_ngd_get_laddr",
+    "qcom_slim_ngd_interrupt",
+    "qcom_slim_ngd_master_worker",
+    "qcom_slim_ngd_probe",
+    "qcom_slim_ngd_qmi_del_server",
+    "qcom_slim_ngd_qmi_new_server",
+    "qcom_slim_ngd_remove",
+    "qcom_slim_ngd_runtime_idle",
+    "qcom_slim_ngd_runtime_resume",
+    "qcom_slim_ngd_runtime_suspend",
+    "qcom_slim_ngd_rx_msgq_cb",
+    "qcom_slim_ngd_setup",
+    "qcom_slim_ngd_ssr_notify",
+    "qcom_slim_ngd_ssr_pdr_notify",
+    "qcom_slim_ngd_tx_msg_dma_cb",
+    "qcom_slim_ngd_tx_msg_post",
+    "qcom_slim_ngd_up_worker",
+    "qcom_slim_ngd_update_device_status",
+    "qcom_slim_ngd_xfer_msg",
+    "qcom_slim_ngd_xfer_msg_sync",
+    "qcom_slim_qmi_power_request",
+    "qcom_slim_qmi_power_resp_cb",
+    "readl",
+    "readl_relaxed",
+    "slim_pd_status",
+    "trace_event_raw_event_slimbus_dbg",
+    "trace_raw_output_slimbus_dbg",
+    "writel",
+    "writel_relaxed"
+  ],
+  "missing_stock_names": [],
+  "shared_names": 44
+}

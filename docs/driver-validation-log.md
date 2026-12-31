@@ -1,6 +1,9 @@
 # Registro de drivers e fontes / Driver and source log
 
 
+**31/12/2026 ·** [SLIMbus NGD](slim-ngd-trial.md) recompilado duas vezes e instalado com autorização. Boot, identidade e registro confirmados. Sem controlador vinculado, transferências e retomada pendentes. / Boot and registration verified, transfers and resume untested.
+
+
 **31/12/2026 ·** [HDCP](hdcp-device-trial.md) instalado com autorização. Boot, identidade, vínculo com msm_drm e tela comum confirmados. Reprodução protegida pendente. / Protected playback remains unverified.
 
 

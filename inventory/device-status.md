@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T11:45:10+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T11:57:54+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -16,9 +16,9 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 267 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 268 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 35 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 34 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -315,7 +315,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [simple_amp_dlkm](../docs/simple-amp-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/simple_amp_dlkm-device-trial.md) |
 | [slc_mpam](../docs/slc-mpam-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-mpam-device-trial.md) |
 | [slc_perfmon](../docs/slc-perfmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slc-perfmon-device-trial.md) |
-| `slim-qcom-ngd-ctrl` | 🔵 Original · ativo / live | — |
+| [slim-qcom-ngd-ctrl](../drivers/slim_qcom_ngd_ctrl/) | 🟢 Coding-BR · ativo / live | [Boot e registro, sem controlador vinculado / Boot and registration, no controller bound](../docs/slim-ngd-trial.md) |
 | [slimbus](../docs/slimbus-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/slimbus-device-trial.md) |
 | [smartpa_stat_dlkm](../drivers/smartpa_stat_dlkm/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e status / Boot, identity and status](../docs/smartpa-stat-dlkm-device-trial.md) |
 | `smcinvoke_dlkm` | 🔵 Original · ativo / live | — |

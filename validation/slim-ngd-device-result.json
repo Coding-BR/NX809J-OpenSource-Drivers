@@ -1,0 +1,46 @@
+{
+  "status": "PASS_BOOT_IDENTITY_AND_REGISTRATION",
+  "mode": "trial",
+  "values": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing",
+    "state": "live",
+    "module": "130563891c913d5898128a9f2c11bb071833f0a59a83a24e7766a97b065aeda2",
+    "vendor": "d31e6016b5edf079f7542e036417571fc2266336370ceaa3ebe0c7e58ef4301c",
+    "vbmeta": "7a325808297641b497d69c2fff6232df5a7d5e8deb1c59dd987782ed299bc840",
+    "driver": "../../../../module/slim_qcom_ngd_ctrl",
+    "bound": "0",
+    "note": "040000001400000003000000474e55009d288fbd64b23a45ab872d70c9e90dc8f6f54b52"
+  },
+  "checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "state": true,
+    "module": true,
+    "vendor": true,
+    "vbmeta": true,
+    "driver_registered": true,
+    "build_id": true
+  },
+  "limits": [
+    "Registration does not prove hardware binding or SLIMbus NGD transfers."
+  ],
+  "collected_at_utc": "2026-12-31T11:57:47+00:00",
+  "trial": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "recovery_pair_verified_before_write": true,
+    "partition_hashes_verified_before_reboot": true,
+    "restoration_required": false,
+    "cms_signer": "Coding-BR NX809J Reconstruction",
+    "bound_controllers": 0,
+    "bus_transfers_tested": false,
+    "suspend_resume_tested": false,
+    "recovery_storage": "Host backup verified and copied to TWRP /tmp over USB; /tmp is volatile."
+  }
+}

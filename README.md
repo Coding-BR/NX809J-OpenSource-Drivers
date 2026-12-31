@@ -60,7 +60,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Haptic AW86938 · parcial offline / partial offline.** [Variante com 17 corpos brutos coincidentes e 598 cenários de operações simuladas](docs/haptic-86938-source-probe.md). Reconstrução do módulo pendente. / Module reconstruction remains pending.
 
-**SLIMbus NGD · correspondência offline / offline match.** [44/44 funções, 118/118 CRCs e runtime normalizado coincidem](docs/slim-qcom-ngd-qmi-source.md). A cadeia Remoteproc permanece parcial. Sem instalação. / Remoteproc remains partial. No installation.
+**SLIMbus NGD · ativo em ensaio / live in trial.** [44/44 funções, 118 CRCs e 33 prefixos KCFI coincidem](docs/slim-ngd-trial.md). [Boot e registro confirmados](validation/slim-ngd-device-result.json). Sem controlador vinculado. / No controller bound.
 
 **qcom_q6v5 · parcial / partial.** [Sysmon e Remoteproc compilados de fonte, 47/47 CRCs de importação e 13/13 KCFI](docs/qcom-q6v5-source-remoteproc.md). Runtime divergente, sem instalação. / Runtime differs, no installation.
 

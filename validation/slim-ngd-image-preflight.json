@@ -1,0 +1,43 @@
+{
+  "status": "PREPARED_OFFLINE_AWAITING_AUTHORIZATION",
+  "module": "slim-qcom-ngd-ctrl.ko",
+  "baseline": {
+    "vendor_dlkm_a": "99855dec013ae72f8c729b52baa5218fdc28f19faaec0e4de461362340d40fa5",
+    "vbmeta_a": "9b081f8edde0a10e124a232d145064587c5669cc5cc18b203577034ecad7fbaa"
+  },
+  "trial": {
+    "vendor_dlkm_a": "d31e6016b5edf079f7542e036417571fc2266336370ceaa3ebe0c7e58ef4301c",
+    "vbmeta_a": "7a325808297641b497d69c2fff6232df5a7d5e8deb1c59dd987782ed299bc840"
+  },
+  "partition_bytes": {
+    "vendor_dlkm_a": 27422720,
+    "vbmeta_a": 65536
+  },
+  "verification": {
+    "only_target_file_changed": true,
+    "all_extracted_file_hashes_match": true,
+    "erofs_metadata_preserved": true,
+    "erofs_pcluster_bytes": 262144,
+    "vbmeta_signature_verified": true,
+    "same_avb_key_and_rollback": true,
+    "unchanged_other_descriptors": 23,
+    "vendor_hashtree_verified": true
+  },
+  "device_readonly": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot_completed": true,
+    "selinux": "Enforcing",
+    "module_state": "live",
+    "stock_sha256": "ae111161b7d38e2fcd7c976b466f6517990c6f07287ea1cac5ec734460cffb39",
+    "registered_platform_driver": true,
+    "bound_platform_devices": 0
+  },
+  "writes_performed": false,
+  "physical_test": false,
+  "limits": [
+    "No SLIMbus controller bound in the observed state. Bus transfers and suspend/resume remain unverified.",
+    "PDR and Remoteproc source providers remain partial. The active original providers match the imported CRCs."
+  ]
+}
