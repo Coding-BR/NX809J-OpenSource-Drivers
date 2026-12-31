@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Envio TCM passou em 2.304 comparações simuladas e três guardas. Restam 136 diagnósticos em 17 arquivos. Sem instalação. / TCM sending passed 2,304 simulated comparisons and three guard checks. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitores CS e MTP passaram em 1.740 comparações simuladas. Restam 140 diagnósticos em 18 arquivos. Sem leitura física ou instalação. / CS and MTP readers passed 1,740 simulated comparisons. No physical read or installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Despacho de áreas passou em 1.426 comparações simuladas. Restam 148 diagnósticos em 20 arquivos. Sem leitura física ou instalação. / Area dispatch passed 1,426 simulated comparisons. No physical read or installation.

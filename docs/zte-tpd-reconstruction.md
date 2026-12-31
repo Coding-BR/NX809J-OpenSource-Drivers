@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Envio de comandos TCM / TCM command transport
+
+O [envio tipado](../validation/zte-tpd-tcm-command.json) passou em 2.304 comparações simuladas e três verificações de transporte inválido. A [análise Ghidra](../validation/zte-tpd-tcm-command-ghidra.json) cobriu 476 bytes e sinalizou caminhos sem retorno. A cópia e o transporte são simulados. Não houve acesso ao hardware.
+
+A bateria soma **506.278 verificações em 97 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 136 diagnósticos rigorosos em 17 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed command sender](../validation/zte-tpd-tcm-command.json) passed 2,304 simulated comparisons and three invalid-transport checks. [Ghidra analysis](../validation/zte-tpd-tcm-command-ghidra.json) covered 476 bytes and reported non-returning paths. Copying and transport are mocked. No hardware access occurred.
+
+The suite contains **506,278 checks across 97 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 136 strict diagnostics remain in 17 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Leitura de dados CS e MTP / CS and MTP data reads
 
 Os [leitores tipados](../validation/zte-tpd-flash-data-readers.json) passaram em 1.740 comparações simuladas de alinhamento, mudança de modo e falhas. A [análise REA](../validation/zte-tpd-flash-data-rea.json) confirmou os tamanhos de 788 e 832 bytes. O Ghidra sinalizou truncamento de fluxo nas análises de [CS](../validation/zte-tpd-flash-data-cs-ghidra.json) e [MTP](../validation/zte-tpd-flash-data-mtp-ghidra.json). O leitor MTP verifica a presença da informação de boot. Nenhuma leitura física foi executada.

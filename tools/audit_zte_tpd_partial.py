@@ -163,6 +163,8 @@ def main():
             checks['panel_register_input_guard'] = result.get('invalid_input_safety_cases') == 7
         if suite == 'panel-select':
             checks['panel_select_null_device_guard'] = result.get('null_device_safety_cases') == 1
+        if suite == 'tcm-command':
+            checks['tcm_command_transport_guards'] = result.get('invalid_transport_guard_cases') == 3
         if suite == 'flash-data-readers':
             checks['flash_data_readers_boot_guard'] = result.get('missing_boot_guard_cases') == 1
         if suite == 'flash-boot-cs-config':

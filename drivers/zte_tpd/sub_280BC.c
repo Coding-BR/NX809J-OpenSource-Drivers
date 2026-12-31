@@ -1,8 +1,12 @@
+// SPDX-License-Identifier: GPL-2.0-only
 #include "defs.h"
 
-extern __int64 syna_tcm_send_command(__int64 a1, unsigned int a2, __int64 a3, __int64 a4, _BYTE *a5, __int64 a6, unsigned int a7);
+extern int syna_tcm_send_command(struct tcm_dev *, u8, u8 *, u32, u8 *,
+				 struct tcm_buffer *, u32);
 
-__int64 sub_280BC(__int64 a1, unsigned int a2, __int64 a3, __int64 a4, _BYTE *a5, __int64 a6, unsigned int a7)
+int sub_280BC(struct tcm_dev *tcm, u8 command, u8 *payload, u32 length,
+	      u8 *code, struct tcm_buffer *response, u32 delay)
 {
-  return syna_tcm_send_command(a1, a2, a3, a4, a5, a6, a7);
+	return syna_tcm_send_command(tcm, command, payload, length, code,
+				     response, delay);
 }

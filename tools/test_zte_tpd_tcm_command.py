@@ -60,15 +60,16 @@ class Command(Touch):
                            uc.reg_read(arm.UC_ARM64_REG_X1)))
         uc.reg_write(arm.UC_ARM64_REG_X0, self.copy_result & 0xffffffffffffffff)
 
-    def run(self, delay, flags, timing, write, code, output, buffers, copy, null):
+    def run(self, delay, flags, timing, write, code, output, buffers, copy, null,
+            transport=True, callback=True):
         uc = self.uc
         self.calls = []
         self.write_result, self.code, self.copy_result = write, code, copy
         uc.mem_write(DEV, bytes(0x1000))
-        uc.mem_write(DEV + 0x48, struct.pack('<Q', TRANSPORT))
+        uc.mem_write(DEV + 0x48, struct.pack('<Q', TRANSPORT if transport else 0))
         uc.mem_write(TRANSPORT + 0x14, bytes((flags,)))
         uc.mem_write(DEV + 0x20c, struct.pack('<I', timing))
-        uc.mem_write(DEV + 0x398, struct.pack('<Q', WRITE))
+        uc.mem_write(DEV + 0x398, struct.pack('<Q', WRITE if callback else 0))
         if buffers == 2:
             uc.mem_write(DEV + 0x10c, struct.pack('<I', 9))
             uc.mem_write(DEV + 0x154, struct.pack('<I', 12))
@@ -101,10 +102,15 @@ def main():
         old, new = stock.run(*case), candidate.run(*case)
         if old != new:
             failures.append(dict(case=case, stock=old, candidate=new))
+    guards = ((0, False, True), (7, True, False), (0, True, False))
+    for delay, transport, callback in guards:
+        result, calls, status = candidate.run(delay, 0, 20, 0, 1, True, 2, 0, False,
+                                               transport, callback)
+        assert (result, calls, status) == (0xffffff0f, [], 'ff')
     print(json.dumps(dict(stock_sha256=hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                           match=not failures, passed=count-len(failures), case_count=count,
-                          failures=failures[:8], device_access=False,
+                          failures=failures[:8], invalid_transport_guard_cases=len(guards), device_access=False,
                           scope='Command timing, transport callback, status and response buffer selection; copy is simulated'), indent=2))
     if failures:
         raise SystemExit(1)
