@@ -1,0 +1,41 @@
+{
+  "status": "PASS_OFFLINE_REPRODUCTION",
+  "stock_sha256": "53606bd143c26c1e9127a4fa8c21e74995b4dca1176037e9f20afe6ef96d55ba",
+  "build_sha256": [
+    "f5e0b2f9026139961c9487a797d52621995162eea06856794f57df4ec50a9273",
+    "f5e0b2f9026139961c9487a797d52621995162eea06856794f57df4ec50a9273"
+  ],
+  "function_symbols": 15,
+  "normalized_runtime_match": true,
+  "shared_kcfi_tags": 14,
+  "kcfi_differences": {},
+  "import_crcs_match": true,
+  "export_crcs_match": true,
+  "import_count": 32,
+  "export_count": 4,
+  "metadata_match": true,
+  "provider_scope": "Verified stock si_core_module, qcom-scm and mem_buf_dev; kernel CRCs generated from source.",
+  "source_manifest": "references/nx809j-mem-object/sources.json",
+  "stock_origin": "vendor_boot",
+  "stock_archive_path": "lib/modules/mem_object.ko",
+  "device_readonly": {
+    "model": "NX809J",
+    "slot": "_a",
+    "boot": "1",
+    "state": "live",
+    "build_id": "2c8fd08c316b6f12318f9b7b863b9c130ab37111",
+    "build_id_matches_stock": true,
+    "holders": [
+      "smcinvoke_dlkm"
+    ],
+    "file_visible_in_vendor_dlkm": false
+  },
+  "device_writes": false,
+  "candidate_signed": false,
+  "physical_candidate_tested": false,
+  "limits": [
+    "Two allocation-tag source line numbers differ by two.",
+    "BTF skipped without vmlinux.",
+    "Stock module belongs to vendor_boot; a vendor_dlkm-only trial cannot replace it."
+  ]
+}

@@ -16,6 +16,16 @@ The [linked module](../validation/mem-object-linked-review.json) matched 15/15 r
 
 The [normalized comparison](../validation/mem-object-linked-runtime.json) matched inspected sections and relocations with allocation-tag source lines accounted for. The [raw ELF](../validation/mem-object-linked-alloc.json) differs in .codetag.alloc_tags, .modinfo and .note.gnu.build-id. Two tag line numbers changed due to added includes. [Two builds](../validation/mem-object-reproducibility.json) were byte-identical. Kbuild warned about the missing global Module.symvers and skipped BTF without vmlinux. Linking used source-generated version tables. No signing, installation or physical test.
 
+## Nova reprodução e origem no aparelho / New reproduction and device origin
+
+Em 31/12, [dois builds independentes](../validation/mem-object-refresh-20261231.json) produziram o mesmo SHA-256. A [comparação normalizada](../validation/mem-object-refresh-runtime.json) passou, incluindo as relocações examinadas. Os [14 prefixos KCFI compartilhados](../validation/mem-object-refresh-kcfi.json) coincidiram. Dois números de linha das etiquetas de alocação diferem em duas linhas. O BTF foi omitido por falta de vmlinux.
+
+A [origem do inventário](../inventory/vendor_boot_only.csv) identifica o original em `vendor_boot`, no caminho `lib/modules/mem_object.ko`. A sondagem somente de leitura confirmou o Build ID original em execução e o consumidor SMCInvoke. O arquivo não está em `vendor_dlkm`. Um ensaio restrito a `vendor_dlkm_a` e `vbmeta_a` não substitui este módulo. A candidata permanece sem assinatura e sem teste físico. Qualquer ensaio que altere `vendor_boot` requer preparação de recuperação e autorização específica.
+
+On 31 December, [two independent builds](../validation/mem-object-refresh-20261231.json) produced the same SHA-256. The [normalized comparison](../validation/mem-object-refresh-runtime.json) passed for inspected sections and relocations. All [14 shared KCFI prefixes](../validation/mem-object-refresh-kcfi.json) matched. Two allocation-tag source line numbers differ by two. BTF was skipped without vmlinux.
+
+The [inventory](../inventory/vendor_boot_only.csv) places the stock module in `vendor_boot` at `lib/modules/mem_object.ko`. A read-only probe confirmed the running stock Build ID and its SMCInvoke consumer. The file is absent from `vendor_dlkm`. A trial limited to `vendor_dlkm_a` and `vbmeta_a` cannot replace it. The candidate remains unsigned and physically untested. Any `vendor_boot` trial requires a recovery plan and specific authorization.
+
 ## Reproduzir / Reproduce
 
 Build the two provider objects in a new directory, then link the candidate. The public checkout is the pinned Nubia tree described in the KGSL source manifest. Use the prepared kernel output, Clang r536225 and the source-built provider modules described in the project reports.
