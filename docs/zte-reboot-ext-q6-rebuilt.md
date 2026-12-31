@@ -27,3 +27,16 @@ Emulation passed 4,453 scenarios with modeled services. Eight of 14 functions ma
 ~~~
 
 Use uma pasta de saída nova. / Use a new output directory.
+
+
+## Cobertura adicional de formatos / Additional format coverage
+
+A [auditoria ARM64](../validation/zte-reboot-ext-format-grammar.json) comparou 41.284 entradas de formato e 10.000 casos de escrita limitada no buffer. Não houve diferenças nos retornos e bytes observados. Os casos incluem formatos válidos e incompletos, índices nulos, limites e entradas aleatórias com sementes fixas. O runtime do módulo completo continua divergente. Não houve instalação.
+
+The [ARM64 audit](../validation/zte-reboot-ext-format-grammar.json) compared 41,284 format inputs and 10,000 bounded buffer cases. No differences were observed in return values or bytes. Cases include valid and incomplete formats, null index pointers, bounds and seeded random inputs. Full module runtime still differs. No installation occurred.
+
+~~~sh
+"$TEST_PYTHON" tools/audit_zte_reboot_format_grammar.py \
+  --stock "$STOCK_DIR/zte_reboot_ext.ko" \
+  --candidate /path/zte-reboot-q6-review/module/zte_reboot_ext.ko
+~~~
