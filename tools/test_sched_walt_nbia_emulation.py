@@ -40,6 +40,7 @@ class Image:
         self.uc = uc = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         self.symbols = {}
         self.function_sizes = {}
+        self.function_addresses = {}
         self.stubs = {}
         self.logs = []
         self.reset_heap()
@@ -92,6 +93,7 @@ class Image:
                 if symbol.name and isinstance(symbol["st_shndx"], int) and symbol["st_shndx"] in bases:
                     self.symbols[symbol.name] = resolve(symbol)
                     self.function_sizes[symbol.name] = symbol["st_size"]
+                    self.function_addresses.setdefault(symbol.name, []).append(resolve(symbol))
             for section in elf.iter_sections():
                 if section["sh_type"] != "SHT_RELA" or section["sh_info"] not in bases:
                     continue
@@ -136,7 +138,7 @@ class Image:
                     begin=STUB, end=STOP - 1)
         for name in ("createRingBuffer", "destroyRingBuffer", "nbia_start_worker", "nbia_stop_worker",
                      "update_smart_freq_capacities_one_cluster", "init_new_task_load",
-                     "nbia_wakeup_new_task"):
+                     "nbia_wakeup_new_task", "sched_update_nr_prod"):
             address = self.symbols.get(name)
             if address:
                 uc.hook_add(UC_HOOK_CODE, lambda machine, pc, size, _: self.stub(machine, pc, external),
@@ -172,6 +174,12 @@ class Image:
         self.ilb_mode = False
         self.ilb_idle = 0
         self.ilb_calls = []
+        self.misfit_mode = False
+        self.misfit_fits = False
+        self.misfit_calls = []
+        self.fit_mode = False
+        self.fit_uclamp = (0, 0)
+        self.fit_calls = []
 
     def enable_counter_simulation(self):
         start = self.symbols["safg_sau_update_tick_handler"]
@@ -196,6 +204,12 @@ class Image:
             self.uc.hook_add(UC_HOOK_CODE, simulate, begin=address, end=address)
 
     def stub(self, uc, pc, external):
+        if self.misfit_mode and pc == self.symbols.get("sched_update_nr_prod"):
+            self.misfit_calls.append(("sched_update_nr_prod", uc.reg_read(ARGS[0]) & 0xffffffff,
+                                      uc.reg_read(ARGS[1]) & 0xffffffff))
+            uc.reg_write(ARGS[0], 0)
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+            return
         if self.wake_mode:
             for name in ("init_new_task_load", "nbia_wakeup_new_task"):
                 if pc == self.symbols.get(name):
@@ -231,8 +245,14 @@ class Image:
         name = external[pc]
         args = [uc.reg_read(register) for register in ARGS]
         a, b, c = args[:3]
-        if self.config_mode and name == "socinfo_get_id_string":
+        if self.fit_mode and name == "uclamp_eff_value":
+            self.fit_calls.append((name, b & 0xffffffff))
+            result = self.fit_uclamp[b & 1]
+        elif self.config_mode and name == "socinfo_get_id_string":
             result = self.config_name
+        elif self.misfit_mode and name == "sched_update_nr_prod":
+            self.misfit_calls.append((name, a & 0xffffffff, b & 0xffffffff))
+            result = 0
         elif self.ilb_mode and name == "available_idle_cpu":
             self.ilb_calls.append(a & 0xffffffff)
             result = int(bool(self.ilb_idle & (1 << (a & 31))))
@@ -1136,6 +1156,135 @@ def scp_wakeup_safety_cases(images, check):
     check("scp_candidate_safety", [([(1, 50)], 1, True, 1), actual], ["scheduler_rejection"])
 
 
+def task_fits_max_cases(images, check):
+    hooks = []
+    originals = []
+    task, mask_ptr, signal = RING + 0x80000, RING + 0xa0000, RING + 0xb0000
+
+    for image in images:
+        addresses = image.function_addresses["task_fits_max"]
+        if len(addresses) != 2:
+            raise ValueError("Expected two task_fits_max implementations")
+        originals.append(image.symbols["task_fits_max"])
+
+        for name in ("pipeline_fits_smaller_cpus", "walt_should_kick_upmigrate"):
+            def intercept(uc, pc, size, _, image=image, name=name):
+                if not image.fit_mode:
+                    return
+                image.fit_calls.append((name, uc.reg_read(ARGS[0]),
+                                       uc.reg_read(ARGS[1]) & 0xffffffff
+                                       if name == "walt_should_kick_upmigrate" else 0))
+                value = image.fit_pipeline if name == "pipeline_fits_smaller_cpus" else image.fit_kick
+                uc.reg_write(ARGS[0], value & ((1 << 64) - 1))
+                uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
+            for address in image.function_addresses[name]:
+                hooks.append((image, image.uc.hook_add(UC_HOOK_CODE, intercept, begin=address, end=address)))
+
+        uc = image.uc
+        uc.mem_write(task, bytes(0x1800))
+        uc.mem_write(signal, bytes(32))
+        uc.mem_write(task + 0x560, struct.pack("<Q", mask_ptr))
+        uc.mem_write(task + 0xb38, struct.pack("<Q", signal))
+        uc.mem_write(image.stubs["__cpu_possible_mask"], struct.pack("<I", 7))
+        for name, value in (("max_possible_cluster_id", 2), ("min_possible_cluster_id", 0),
+                            ("soc_flags", 0), ("use_cgroup_margin", 0), ("boost_policy", 0)):
+            uc.mem_write(image.symbols[name], struct.pack("<I", value))
+        for cpu in range(3):
+            offset = RING + 0x40000 + cpu * 0x2000 - image.symbols["walt_rq"]
+            cluster = RING + 0xa1000 + cpu * 0x400
+            uc.mem_write(RING + 0xf0000 + cpu * 8, struct.pack("<Q", offset))
+            uc.mem_write(RING + 0x40000 + cpu * 0x2000 + 8, struct.pack("<Q", cluster))
+            uc.mem_write(cluster + 0x18, struct.pack("<II", 1 << cpu, cpu))
+            uc.mem_write(cluster + 0x278, struct.pack("<Q", 1000))
+        for name in ("sched_capacity_margin_up", "sched_capacity_margin_down"):
+            uc.mem_write(image.symbols[name], struct.pack("<16I", *([1024] * 16)))
+
+    try:
+        for cpu, mask, pipeline, kick, prio, util, clamp, halt in itertools.product(
+                range(3), (1, 2, 4, 3, 7), (-1, 0, 1), (0, 1), (100, 124),
+                (0, 512, 1024, 1500), ((0, 0), (512, 1024)), (0, 2)):
+            results = []
+            for image in images:
+                uc = image.uc
+                uc.mem_write(mask_ptr, struct.pack("<Q", mask))
+                uc.mem_write(task + 0x94, struct.pack("<i", prio))
+                uc.mem_write(task + 0x28, struct.pack("<I", cpu))
+                uc.mem_write(task + 0x1440 + 0x9e, struct.pack("<H", util))
+                uc.mem_write(image.symbols["__cpu_partial_halt_mask"], struct.pack("<Q", halt))
+                image.fit_mode = True
+                image.fit_pipeline, image.fit_kick, image.fit_uclamp = pipeline, kick, clamp
+                variants = []
+                for address in image.function_addresses["task_fits_max"]:
+                    image.symbols["task_fits_max"] = address
+                    image.fit_calls = []
+                    result = image.call("task_fits_max", task, cpu)
+                    variants.append((result & 0xffffffff, image.fit_calls[:]))
+                results.append(variants)
+                image.fit_mode = False
+            check("task_fits_max", results, [cpu, mask, pipeline, kick, prio, util, clamp, halt])
+    finally:
+        for image, hook in hooks:
+            image.uc.hook_del(hook)
+        for image, address in zip(images, originals):
+            image.symbols["task_fits_max"] = address
+            image.fit_mode = False
+
+
+def misfit_status_cases(images, check):
+    hooks = []
+    for image in images:
+        # The hook calls one of two local task_fits_max implementations.
+        call = image.symbols["android_rvh_update_misfit_status"] + 0x74
+        instruction = struct.unpack("<I", image.uc.mem_read(call, 4))[0]
+        if instruction >> 26 != 0x25:
+            raise ValueError("Expected BL to task_fits_max")
+        delta = instruction & 0x3ffffff
+        if delta & (1 << 25):
+            delta -= 1 << 26
+        target = call + 4 * delta
+        if target not in image.function_addresses["task_fits_max"]:
+            raise ValueError("Unexpected misfit call target")
+
+        def intercept(uc, pc, size, _, image=image):
+            if not image.misfit_mode:
+                return
+            image.misfit_calls.append(("task_fits_max", uc.reg_read(ARGS[0]),
+                                       uc.reg_read(ARGS[1]) & 0xffffffff))
+            uc.reg_write(ARGS[0], int(image.misfit_fits))
+            uc.reg_write(arm.UC_ARM64_REG_PC, uc.reg_read(arm.UC_ARM64_REG_LR))
+
+        hooks.append(image.uc.hook_add(UC_HOOK_CODE, intercept, begin=target, end=target))
+    try:
+        for disabled, present, old, fits, util, cpu in itertools.product(
+                (0, 1), (0, 1), (0, 1), (0, 1), (0, 1, 512, 1024), (0, 7)):
+            results = []
+            for image in images:
+                uc = image.uc
+                image.misfit_mode, image.misfit_fits, image.misfit_calls = True, fits, []
+                task, rq, output = RING + 0x80000, RING + 0x90000, RING + 0xf8000
+                wts = task + 0x1440
+                offset = RING + 0x40000 + cpu * 0x2000 - image.symbols["walt_rq"]
+                wrq = image.symbols["walt_rq"] + offset
+                uc.mem_write(RING + 0xf0000 + cpu * 8, struct.pack("<Q", offset))
+                uc.mem_write(image.symbols["walt_disabled"], bytes([disabled]))
+                uc.mem_write(rq + 0xe30, struct.pack("<I", cpu))
+                uc.mem_write(rq + 0xdf0, struct.pack("<Q", 123))
+                uc.mem_write(wts + 0xbd, bytes([old]))
+                uc.mem_write(wts + 0x9e, struct.pack("<H", util))
+                uc.mem_write(wrq + 0x18, struct.pack("<i", 2))
+                uc.mem_write(output, b"\1")
+                image.call("android_rvh_update_misfit_status", 0, task if present else 0, rq, output)
+                results.append((bytes(uc.mem_read(output, 1)), bytes(uc.mem_read(rq + 0xdf0, 8)),
+                                bytes(uc.mem_read(wts + 0xbd, 1)), bytes(uc.mem_read(wrq + 0x18, 4)),
+                                image.misfit_calls[:]))
+                image.misfit_mode = False
+            check("android_rvh_update_misfit_status", results, [disabled, present, old, fits, util, cpu])
+    finally:
+        for image, hook in zip(images, hooks):
+            image.uc.hook_del(hook)
+
+
 def ilb_selection_cases(images, check, rng):
     for _ in range(2000):
         clusters = rng.randrange(1, 5)
@@ -1614,6 +1763,8 @@ def run(stock, candidate):
     counts["scp_work"] = 0
     counts["nbia_android_rvh_wakeup_success"] = 0
     counts["scp_candidate_safety"] = 0
+    counts["task_fits_max"] = 0
+    counts["android_rvh_update_misfit_status"] = 0
     counts["walt_find_new_ilb"] = 0
     counts["android_vh_dup_task_struct"] = 0
     counts["android_rvh_wake_up_new_task"] = 0
@@ -1757,6 +1908,8 @@ def run(stock, candidate):
     walt_wakeup_hook_cases(images, check)
     duplicate_task_clear_cases(images, check)
     ilb_selection_cases(images, check, rng)
+    misfit_status_cases(images, check)
+    task_fits_max_cases(images, check)
     return {"scope": "Bounded ARM64 emulation with kernel stubs, not a device test",
             "stock_sha256": digest(stock), "candidate_sha256": digest(candidate),
             "seed": 809, "sizes": [2, 8], "boost_cases": boost_cases, "cases_by_function": counts,

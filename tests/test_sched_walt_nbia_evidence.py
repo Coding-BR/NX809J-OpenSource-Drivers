@@ -103,6 +103,8 @@ class NbiaEvidenceTests(unittest.TestCase):
         self.assertEqual(emulation["cases_by_function"]["safg_sau_update_tick_handler"], 2500)
         self.assertEqual(emulation["cases_by_function"]["safg_tick_candidate_safety"], 1)
         self.assertEqual(emulation["cases_by_function"]["walt_find_new_ilb"], 2000)
+        self.assertEqual(emulation["cases_by_function"]["android_rvh_update_misfit_status"], 128)
+        self.assertEqual(emulation["cases_by_function"]["task_fits_max"], 2880)
         self.assertEqual(emulation["cases_by_function"]["android_vh_dup_task_struct"], 6)
         self.assertEqual(emulation["cases_by_function"]["android_rvh_wake_up_new_task"], 16)
         self.assertEqual(emulation["cases_by_function"]["smart_freq_init"], 110)

@@ -894,3 +894,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **SMCInvoke · pré-verificação / preflight.** [Nova coleta](../validation/smcinvoke-preflight-refresh.json) confirmou os hashes do par de recuperação e das imagens locais. Somente leitura. Aguardando autorização específica para gravar. / Read-only. Specific write authorization remains pending.
 
 **WALT · seleção de CPU ociosa / idle CPU selection.** [Duas etapas de busca e valor de retorno](sched-walt-nbia-reconstruction.md) ajustados ao binário original. Passaram 2.000 casos emulados. Restam 85 diferenças normalizadas e 24 CRCs exportados coincidentes. Dois builds idênticos. Sem instalação. / CPU availability was simulated. No installation.
+
+**WALT · desajuste e capacidade / misfit and capacity.** [Comparação emulada](sched-walt-nbia-reconstruction.md) passou em 128 cenários de atualização e 2.880 de capacidade para as duas versões locais da rotina. Dependências de migração, pipeline e limites foram simuladas. Sem instalação. / Emulated checks passed with controlled topology and stubbed dependencies. No installation.

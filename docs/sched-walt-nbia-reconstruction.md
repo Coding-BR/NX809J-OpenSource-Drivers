@@ -129,3 +129,13 @@ The duplication hook now clears 496 bytes, as in stock. The previous candidate c
 A seleção reconstruída agora usa `nr_cpu_ids` quando nenhuma CPU é escolhida. A busca passa pelos clusters inferiores em duas etapas, primeiro pela máscara nohz e depois por todas as CPUs desses clusters. O binário original não contém a busca adicional no cluster de maior capacidade presente na fonte de referência. A candidata foi ajustada para seguir o caminho observado. Em 2.000 casos emulados de topologia, CPU atual, disponibilidade e estado online, os resultados e chamadas coincidiram. A versão anterior divergiu em 476 casos com a semente 809 no teste isolado. A disponibilidade de CPUs foi simulada. Sem instalação.
 
 The candidate now uses `nr_cpu_ids` when no CPU is selected. It searches lower clusters twice, first using the nohz mask and then all CPUs in those clusters. The stock binary lacks the additional highest-capacity cluster search in the reference source. The candidate follows the observed path. Results and calls matched in 2,000 emulated topology, current CPU, availability and online-state cases. The previous version differed in 476 isolated cases with seed 809. CPU availability was simulated. No installation.
+
+## Estado de desajuste e capacidade / Misfit status and capacity
+
+A atualização de desajuste passou em 128 combinações emuladas de estado anterior, tarefa, utilização e CPU. O teste compara as alterações na fila e na tarefa, o indicador de atualização e as chamadas ao escalonador. A decisão de capacidade foi simulada nesse teste.
+
+As duas versões locais de `task_fits_max` foram executadas em 2.880 combinações de afinidade, cluster, utilização, limites de utilização, estado de parada parcial e decisões de migração. Os resultados e as chamadas observadas coincidiram com o original. As decisões de pipeline, migração e limites de utilização foram simuladas. A topologia e as margens foram controladas pelo teste. Isso não valida o módulo completo nem o comportamento no aparelho. Sem instalação.
+
+The misfit update passed 128 emulated combinations of prior state, task presence, utilization and CPU. The test compares runqueue and task changes, the update flag and scheduler calls. The capacity decision was stubbed in that test.
+
+Both local `task_fits_max` implementations ran across 2,880 combinations of affinity, cluster, utilization, utilization clamps, partial halt and migration decisions. Results and observed calls matched stock. Pipeline, migration and utilization-clamp decisions were stubbed. The test controls topology and margins. This does not validate the complete module or behavior on the device. No installation.
