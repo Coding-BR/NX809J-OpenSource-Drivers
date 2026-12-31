@@ -1,5 +1,16 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Suspensão / Suspend
+
+A [suspensão tipada](../validation/zte-tpd-suspend.json) passou em 3.072 comparações simuladas. Foram conferidos os caminhos de gesto, repouso, interrupção e falha. A candidata valida três objetos ausentes antes de acessá-los. Esses três casos foram testados somente nela. A [análise Ghidra](../validation/zte-tpd-suspend-ghidra.json) cobriu 392 bytes.
+
+O simulador precisou interceptar uma chamada local sem relocação no ELF original. A suspensão física e a retomada seguem pendentes. A bateria soma **444.936 verificações em 77 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 263 diagnósticos rigorosos em 36 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+[Typed suspend](../validation/zte-tpd-suspend.json) passed 3,072 simulated comparisons covering gesture, sleep, interrupt and failure paths. The candidate checks three missing objects before access. Those cases were tested on the candidate only. [Ghidra analysis](../validation/zte-tpd-suspend-ghidra.json) covered 392 bytes.
+
+The emulator needed to intercept a local branch without a relocation in the stock ELF. Physical suspend and resume remain unverified. The full suite contains **444,936 checks across 77 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 263 strict diagnostics remain in 36 files. The candidate remains partial, unsigned and uninstalled.
+
+
 ## Restauração do modo de jogo / Game-mode recovery
 
 A [rotina tipada](../validation/zte-tpd-game-recovery.json) passou em 432 comparações simuladas. A ordem dos comandos e o atraso foram conferidos com objetos de hardware válidos. A candidata também verifica a ausência do objeto de hardware antes de acessar seus campos. Quatro casos adicionais verificam esse caminho somente na candidata. A [análise Ghidra](../validation/zte-tpd-game-recovery-ghidra.json) cobriu 408 bytes.

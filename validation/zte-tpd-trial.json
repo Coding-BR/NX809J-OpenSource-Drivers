@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "2491bfd96daa6e54a6f46b7abccc8279b904ecbfe83d1e6ede4a7defe4f20cf0",
+  "candidate_sha256": "3b10ebd1ea46107f50a3e1b9d22dc0d5c27e95dbf6492481bbe4baf70bd825df",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "47898b8c72c6f19b6eb97dd5b7ce018ed871a24f",
+  "candidate_build_id": "6a2792f1bcbb6bb62d691a8fcd2fe4517eee29d9",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -43,6 +43,8 @@
     "sysfs-reset": true,
     "game-recovery": true,
     "game_recovery_null_hardware_guard": true,
+    "suspend": true,
+    "suspend_invalid_object_guard": true,
     "power": true,
     "raw-read": true,
     "raw-write": true,
@@ -123,6 +125,7 @@
     "sysfs-debug": 384,
     "sysfs-reset": 11520,
     "game-recovery": 432,
+    "suspend": 3072,
     "power": 138,
     "raw-read": 9216,
     "raw-write": 13824,

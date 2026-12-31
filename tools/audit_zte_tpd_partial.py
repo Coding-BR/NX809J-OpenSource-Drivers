@@ -20,6 +20,7 @@ SUITES['v1-detect'] = 1080
 SUITES['sysfs-debug'] = 384
 SUITES['sysfs-reset'] = 11520
 SUITES['game-recovery'] = 432
+SUITES['suspend'] = 3072
 SUITES['power'] = 138
 SUITES['raw-read'] = 9216
 SUITES['raw-write'] = 13824
@@ -132,6 +133,8 @@ def main():
             checks['sysfs_debug_cleanup_reviewed'] = result.get('intentional_cleanup_cases') == 4
         if suite == 'game-recovery':
             checks['game_recovery_null_hardware_guard'] = result.get('null_hardware_safety_cases') == 4
+        if suite == 'suspend':
+            checks['suspend_invalid_object_guard'] = result.get('invalid_object_safety_cases') == 3
         tests[suite] = result['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
