@@ -2,7 +2,7 @@
 
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
-Coleta UTC / Snapshot UTC `2026-12-31T11:57:54+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
+Coleta UTC / Snapshot UTC `2026-12-31T13:49:19+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
 
 ## Inventário completo do slot ativo / Full active-slot inventory
 
@@ -16,9 +16,9 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 
 | Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |
 |---|---:|
-| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 268 |
+| 🟢 Coding-BR ativo, arquivo e identidade conferidos / active | 269 |
 | 🟡 Coding-BR instalado, não carregado / installed, not loaded | 2 |
-| 🔵 Original ativo, arquivo igual ao inventário / original live | 34 |
+| 🔵 Original ativo, arquivo igual ao inventário / original live | 33 |
 | ⚪ Não listado em /proc/modules / not listed | 1 |
 | 🟠 Arquivo diferente sem validação correspondente / changed | 0 |
 | 🟠 Estado transitório / other state | 0 |
@@ -330,7 +330,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [spf_core_dlkm](../docs/spf-core-dlkm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spf_core_dlkm-device-trial.md) |
 | [spi-msm-geni](../docs/spi-msm-geni-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spi-msm-geni-device-trial.md) |
 | [spmi-pmic-arb-debug](../docs/spmi-pmic-arb-debug-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spmi-pmic-arb-debug-device-trial.md) |
-| `sps_drv` | 🔵 Original · ativo / live | — |
+| [sps_drv](../drivers/sps_drv/) | 🟢 Coding-BR · ativo / live | [Boot, vínculo e teste AES / Boot, binding and AES test](../docs/sps-drv-device-preflight.md) |
 | [spss_utils](../docs/spss-utils-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/spss-utils-device-trial.md) |
 | `st54jese` | 🔵 Original · ativo / live | — |
 | [st54jnfc](../drivers/st54jnfc/full/) | 🟢 Coding-BR · ativo / live | [Boot, identidade e vínculo / Boot, identity and binding](../docs/st54jnfc-device-trial.md) |

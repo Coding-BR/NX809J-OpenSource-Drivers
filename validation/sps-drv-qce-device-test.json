@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SCOPED",
+  "device": "NX809J",
+  "collected_at_utc": "2026-12-31T13:47:50+00:00",
+  "test_binary_sha256": "0644cd3a32a60d6b6520e2104cb1a5834ba292a5d3a783c4a75163a0cef1f092",
+  "results": [
+    "PASS AES-128 ECB encrypt/decrypt 16 bytes",
+    "PASS AES-256 ECB encrypt/decrypt 16 bytes",
+    "PASS AES-128 ECB encrypt/decrypt 4096 bytes",
+    "PASS AES-256 ECB encrypt/decrypt 4096 bytes"
+  ],
+  "exit_code": 0,
+  "interface": "/dev/qce",
+  "vectors": "FIPS 197 Appendix C, AES-128 and AES-256 ECB, 16 and 4096 bytes",
+  "limits": [
+    "The qcedev path passed. This does not establish that each request used SPS DMA.",
+    "Suspend and resume were not tested."
+  ],
+  "temporary_binary_removed": true
+}

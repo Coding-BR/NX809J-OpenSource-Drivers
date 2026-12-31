@@ -104,7 +104,7 @@ Drivers and evidence are organized per module. A complete kernel configuration a
 
 **Provedores / Providers.** [Nove revisões estritas adicionais](docs/provider-revalidation-2026-12-31.md) documentam módulos já contados no inventário. Sem instalação. / No installation.
 
-**SPS.** [sps_drv](docs/sps-drv-source-abi.md) passou em 131/131 funções, 72 CRCs de importação e 35 exportações offline. Sem instalação. / No installation.
+**SPS ativo.** [sps_drv](docs/sps-drv-device-preflight.md) passou no boot, vínculo e quatro casos AES. Retomada e uso de DMA em cada operação seguem sem comprovação. / Boot, binding and four AES cases passed.
 
 **GSI.** [gsim](docs/gsim-source-abi.md) passou em 214/214 funções, 76 CRCs de importação e 81 exportações offline. Sem instalação. / No installation.
 
@@ -2040,7 +2040,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **si_core_module · candidata offline / offline candidate.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](docs/si-core-source-review.md). Comparação normalizada e reprodução passaram com as diferenças documentadas. Sem instalação. / Normalized comparison and reproducibility passed with documented differences. No installation.
 
-**SPS · candidata preparada / prepared candidate.** [131 funções, 72 CRCs de importação e 35 de exportação](docs/sps-drv-device-preflight.md) coincidiram. Imagens locais verificadas. Sem gravação. / Local images verified. No device writes.
+**SPS · ativo / live.** [Boot, vínculo e quatro casos AES](docs/sps-drv-device-preflight.md) confirmados. Retomada ainda não testada. / Boot, binding and four AES cases verified. Resume untested.
 
 **smcinvoke_dlkm · ensaio preparado / trial prepared.** [103/103 funções, 82/82 CRCs de importação e 2/2 de exportação](docs/smcinvoke-device-preflight.md). [Hashes do aparelho e das imagens locais reconferidos](validation/smcinvoke-preflight-refresh.json). Aguardando autorização específica. / Device and local image hashes rechecked. Specific authorization pending.
 

@@ -1,0 +1,52 @@
+{
+  "status": "PASS_IDENTITY_AND_REGISTRATION",
+  "mode": "trial",
+  "properties": {
+    "model": "NX809J",
+    "kernel": "6.12.23-android16-5-gf1bdb13583da-ab13761046-4k",
+    "slot": "_a",
+    "boot": "1",
+    "selinux": "Enforcing"
+  },
+  "hashes": {
+    "vendor_dlkm_a": "3142df9607c6d32eeac379a2e53905ba27753b039cc8ab3e4e41a8206d5c941e",
+    "vbmeta_a": "81234777a92f29d2f52dcf7f7289e080d83c30d7281ff3be961fafc4a47053ce",
+    "module": "cc774cd66cbca50eb6fce78238d8bfd423987d57733b3fce60eee0ba2358d440"
+  },
+  "build_ids": {
+    "sps_drv": "1880d7f38b6273cfe78348c82461d0825bdb22b7",
+    "qcom_ipc_logging": "b7470735febbebe7f56be1e5460f5d7180e46db0",
+    "qce50_dlkm": "39c3c91595a32703e36375d85a5b91e102667155"
+  },
+  "holders": [
+    "qce50_dlkm"
+  ],
+  "checks": {
+    "model": true,
+    "kernel": true,
+    "slot": true,
+    "boot": true,
+    "selinux": true,
+    "module": true,
+    "vendor_dlkm_a": true,
+    "vbmeta_a": true,
+    "sps_drv": true,
+    "qcom_ipc_logging": true,
+    "qce50_dlkm": true,
+    "consumer": true
+  },
+  "limits": [
+    "Identity and registration do not prove hardware crypto or suspend/resume."
+  ],
+  "collected_at_utc": "2026-12-31T13:47:50+00:00",
+  "trial": {
+    "twrp_version": "3.7.1_16-ZTE-SM88XX",
+    "recovery_pair_verified_before_write": true,
+    "partition_hashes_verified_before_reboot": true,
+    "restoration_required": false,
+    "recovery_storage": "Verified host images and TWRP /tmp over USB. Android internal storage also holds a copy, but TWRP did not decrypt /data.",
+    "cms_signer": "Coding-BR NX809J Reconstruction",
+    "crypto_test": "sps-drv-qce-device-test.json",
+    "suspend_resume_tested": false
+  }
+}

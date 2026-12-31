@@ -8,7 +8,7 @@ A [sondagem somente de leitura](../validation/sps-drv-live-preflight.json) encon
 
 As [imagens locais](../validation/sps-drv-image-preflight.json) foram verificadas com o par atual de recuperação. Somente o arquivo SPS mudou no conteúdo extraído. As 319 entradas mantiveram modo, proprietário e atributos estendidos. A assinatura AVB, os descritores e a árvore de integridade passaram. O par de recuperação permanece no computador.
 
-**Não houve gravação ou teste funcional no telefone.** A autorização do SMCInvoke é um ensaio separado. Se qualquer instalação mudar o par atual, descarte estas imagens de teste e prepare outro par sobre a nova base verificada. O ensaio SPS exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`, conferência do TWRP e recuperação acessível. Após o boot, ainda será necessário verificar operações reais do consumidor e suspensão/retomada.
+**Candidata Coding-BR ativa.** O [ensaio autorizado](../validation/sps-drv-device-result.json) confirmou boot, hashes das partições, identidade e vínculo com `qce50_dlkm`. O [teste AES](../validation/sps-drv-qce-device-test.json) passou em quatro casos no `/dev/qce`. A recuperação foi conferida no TWRP antes da gravação. O teste não comprova que cada operação usou DMA do SPS. Suspensão e retomada continuam pendentes.
 
 ## English
 
@@ -18,7 +18,7 @@ The [read-only preflight](../validation/sps-drv-live-preflight.json) found stock
 
 The [local images](../validation/sps-drv-image-preflight.json) were checked against the current recovery pair. Only the SPS file changed in extracted contents. All 319 entries retained mode, ownership and extended attributes. AVB signature, descriptors and integrity tree passed. The recovery pair remains on the computer.
 
-**No device writes or functional tests occurred.** The SMCInvoke trial is separate. If any installation changes the current pair, discard these trial images and prepare a new pair from the verified new baseline. SPS requires specific authorization for `vendor_dlkm_a` and `vbmeta_a`, TWRP checks and accessible recovery. Real consumer operations and suspend/resume still need testing after boot.
+**The Coding-BR candidate is active.** The [authorized trial](../validation/sps-drv-device-result.json) confirmed boot, partition hashes, identity and the `qce50_dlkm` holder. The [AES test](../validation/sps-drv-qce-device-test.json) passed four cases through `/dev/qce`. Recovery was checked in TWRP before writing. The test does not prove that each operation used SPS DMA. Suspend and resume remain untested.
 
 ## Evidências e ferramentas / Evidence and tools
 
