@@ -13,8 +13,12 @@ from elftools.elf.elffile import ELFFile
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("adb", "stock-dir", "baseline-record", "vendor-tree"):
+    for name in ("adb", "stock-dir", "baseline-record"):
         parser.add_argument("--" + name, type=Path, required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument("--vendor-tree", type=Path)
+    target.add_argument("--live-target", action="store_true",
+                        help="Hash the installed module over ADB without extracting an image")
     a = parser.parse_args()
 
     def shell(command):
@@ -55,8 +59,13 @@ echo update=$(snapshotctl dump 2>/dev/null | grep 'Update state:' | cut -d ':' -
         state = shell(f"cat /sys/module/{module}/initstate")
         assert live == note and state == "live", (module, live.hex(), note.hex(), state)
         providers[module] = {"stock_sha256": digest(path), "build_id": note[16:].hex(), "state": state}
-    target = a.vendor_tree / "lib/modules/smcinvoke_dlkm.ko"
-    assert digest(target) == providers["smcinvoke_dlkm"]["stock_sha256"]
+    if a.live_target:
+        data = subprocess.check_output([str(a.adb), "exec-out", "cat",
+                                        "/vendor_dlkm/lib/modules/smcinvoke_dlkm.ko"])
+        target_hash = hashlib.sha256(data).hexdigest()
+    else:
+        target_hash = digest(a.vendor_tree / "lib/modules/smcinvoke_dlkm.ko")
+    assert target_hash == providers["smcinvoke_dlkm"]["stock_sha256"]
     providers["smcinvoke_dlkm"]["holders"] = sorted(
         filter(None, shell("ls /sys/module/smcinvoke_dlkm/holders").splitlines()))
     print(json.dumps({"scope": "Read-only device and stock-provider identity check",

@@ -8,6 +8,8 @@ A [sondagem somente de leitura](../validation/smcinvoke-device-preflight.json) c
 
 O [preparo das imagens](../validation/smcinvoke-image-preflight.json) verificou que apenas `smcinvoke_dlkm.ko` muda no conteúdo extraído. Os metadados EROFS foram preservados, e as verificações de assinatura AVB, descritores e árvore de integridade passaram. O par anterior foi preservado localmente para recuperação.
 
+A [nova coleta somente de leitura](../validation/smcinvoke-preflight-refresh.json) confirmou novamente o slot A, os hashes das partições, o módulo original e os provedores ativos. Os hashes das imagens locais de teste e recuperação também coincidiram com o registro. / The refreshed read-only check confirmed the active slot, partition hashes, stock module and providers. Local trial and recovery image hashes also matched the record.
+
 **Aguardando autorização específica.** Nenhuma partição foi gravada neste ensaio. O teste pode afetar boot, câmera, vídeo protegido e serviços seguros. Registro do dispositivo e identidade carregada não comprovam chamadas ao ambiente seguro. Após o boot, a câmera e a reprodução protegida exigem verificações próprias.
 
 O [preparo](../tools/prepare_smcinvoke_trial_image.py) é local. A [sondagem](../tools/probe_smcinvoke_device.py) é somente de leitura. A [gravação](../tools/write_smcinvoke_trial.sh) e a [restauração](../tools/restore_smcinvoke_trial.sh) destinam-se ao TWRP e exigem autorização específica para `vendor_dlkm_a` e `vbmeta_a`, backups conferidos e partições desmontadas.

@@ -2040,7 +2040,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 
 **si_core_module · candidata offline / offline candidate.** [68/68 funções, 70/70 CRCs de importação, 9/9 de exportação e 9/9 KCFI](docs/si-core-source-review.md). Comparação normalizada e reprodução passaram com as diferenças documentadas. Sem instalação. / Normalized comparison and reproducibility passed with documented differences. No installation.
 
-**smcinvoke_dlkm · ensaio preparado / trial prepared.** [103/103 funções, 82/82 CRCs de importação e 2/2 de exportação](docs/smcinvoke-device-preflight.md). Imagens e recuperação local verificadas. Aguardando autorização específica. / Local images and recovery verified. Specific authorization pending.
+**smcinvoke_dlkm · ensaio preparado / trial prepared.** [103/103 funções, 82/82 CRCs de importação e 2/2 de exportação](docs/smcinvoke-device-preflight.md). [Hashes do aparelho e das imagens locais reconferidos](validation/smcinvoke-preflight-refresh.json). Aguardando autorização específica. / Device and local image hashes rechecked. Specific authorization pending.
 
 **hdcp_qseecom_dlkm · candidata offline / offline candidate.** [78/78 funções, 22/22 CRCs de importação, 16/16 de exportação e 16/16 KCFI](docs/hdcp-source-review.md). Comparação normalizada e reprodução passaram. Sem instalação. / Normalized comparison and reproducibility passed. No installation.
 
