@@ -1,6 +1,6 @@
 # NX809J · vendor_dlkm
 
-> Inventário histórico / Historical inventory. [Estado atual no aparelho / Current device status](device-status.md).
+> [Contagem atual do slot ativo / Current active-slot count](device-module-counts.md). Inventário histórico de vendor_dlkm / Historical vendor_dlkm inventory. [Estado atual no aparelho / Current device status](device-status.md).
 
 [Português](pt.md) · [English](en.md) · [CSV](vendor_dlkm.csv)
 

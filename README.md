@@ -4,6 +4,8 @@
 
 [English](#english) · [Português](#portugues)
 
+**Inventário no aparelho / Device inventory** · 518 nomes únicos no slot ativo, 510 carregados. O painel Coding-BR cobre 305 arquivos de `vendor_dlkm`. / 518 unique active-slot names, 510 loaded. [Contagem e método / Count and method](inventory/device-module-counts.md).
+
 [Guia de instalação no NX809J / Installation guide](docs/guia-instalacao-drivers-nx809j.md) · [Lista dos drivers restantes mais difíceis / Hardest remaining drivers](docs/remaining-driver-difficulty.md) · [Revalidação estrita / Strict revalidation](docs/strict-revalidation-2026-12-31.md)
 
 **BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs e 5.088 cenários simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
@@ -963,7 +965,7 @@ python3 lab-app/client.py status
 python3 lab-app/client.py sample both --seconds 8
 ~~~
 
-**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. O painel registra 18 variantes Coding-BR ativas, incluindo `boot_stats` e `zte_power_supply`. O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
+**Estado da reconstrução** · O inventário de 305 arquivos de fornecedor não significa 305 drivers reconstruídos. Na coleta de 31/12/2026, o painel registra 264 arquivos Coding-BR ativos em `vendor_dlkm`. Consulte a [contagem completa do slot ativo](inventory/device-module-counts.md). O zte_ir passou pelos testes de vínculo e controle; a emissão física continua pendente. Os demais candidatos ainda precisam de validação como substitutos completos. Consulte o [painel atual](inventory/device-status.md).
 
 ## English
 
@@ -1669,7 +1671,7 @@ The Lab passed a reboot test using a standalone Magisk boot helper after the ROM
 
 The device inventory found **305 kernel module files** in `vendor_dlkm` and **103** in `system_dlkm`. These counts exclude modules in boot images. They do not tell us how many drivers require reconstruction. Some may already have public source code in Linux, Android GKI or Qualcomm projects.
 
-We still need to inventory the boot images, match modules to available source code and compare builds with the original binaries. Until then, **the number of drivers that still need reconstruction is unknown**.
+The [active-slot inventory](inventory/device-module-counts.md) also includes boot images and the separate vendor module. Source matching and binary validation continue. Until then, **the number of drivers that still need reconstruction is unknown**.
 
 The isolated [IMEM probe](docs/imem.md) and [sensor probe](docs/sensor-sensitivity.md) were validated alongside the originals through Magisk. The [sensor replacement](docs/sensor-full-replacement-result.md), [IMEM replacement](docs/imem-deployment-result.md), [zlog_exception replacement](docs/zlog-exception-deployment.md), [zlog_common replacement](docs/zlog-common-deployment.md), [zte_stats_info replacement](docs/zte-stats-info-deployment.md) and [zte_ir replacement](docs/zte-ir-deployment.md) were subsequently installed and signed Coding-BR. Controlled physical rotation remains unverified. See the [device dashboard](inventory/device-status.md).
 
@@ -1725,7 +1727,7 @@ To contribute a driver, create drivers/NAME with source, Makefile and tests. Upd
 
 O levantamento no aparelho encontrou **305 arquivos de módulos** em `vendor_dlkm` e **103** em `system_dlkm`. Essas contagens excluem os módulos das imagens de inicialização. Parte dos módulos pode já ter código-fonte público em projetos do Linux, do Android GKI ou da Qualcomm.
 
-Ainda precisamos inventariar as imagens de inicialização, identificar os fontes disponíveis para cada módulo e comparar os resultados de compilação com os binários originais. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
+O [inventário do slot ativo](inventory/device-module-counts.md) também inclui as imagens de inicialização e o módulo separado do fornecedor. A identificação dos fontes e a comparação dos binários continuam. Até lá, **não sabemos quantos drivers ainda precisam de reconstrução**.
 
 As variantes [IMEM](docs/imem.md) e [sensor](docs/game-probe-integration.md) foram validadas em paralelo aos originais via Magisk. O sensor foi posteriormente [substituído](docs/sensor-full-replacement-result.md) e assinado Coding-BR. A rotação física controlada segue sem validação. O [substituto zte_imem_info](docs/imem-deployment-result.md) está ativo e assinado Coding-BR. O [zlog_exception](docs/zlog-exception-deployment.md) também está ativo e passou pelo teste de escrita.
 

@@ -2754,6 +2754,7 @@ def render(data):
                    else "⚪ Não listado / not listed" if not probe else f"🟠 {probe}")
     lines = [
         "# Estado dos drivers no NX809J / NX809J driver status", "",
+        "[Contagem do slot ativo / Active-slot count](device-module-counts.md) · Este painel cobre apenas vendor_dlkm / This dashboard covers vendor_dlkm only.", "",
         f"Coleta UTC / Snapshot UTC `{data['collected_at_utc']}` · Kernel `{data['kernel']}` · Slot `{data['slot']}`", "",
         "## Resumo / Summary", "",
         "| Estado em vendor_dlkm / State in vendor_dlkm | Quantidade / Count |",

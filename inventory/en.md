@@ -1,5 +1,7 @@
 # NX809J · vendor_dlkm
 
+[Contagem do slot ativo / Active-slot count](device-module-counts.md)
+
 [Guia / Guide](README.md) · [CSV](vendor_dlkm.csv) · 305 .ko
 
 Module|Declared or estimated function|Basis|Source|Reconstruction|Host|Device|Priority|Direct dependencies

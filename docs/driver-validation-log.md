@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [Inventário real do slot ativo](../inventory/device-module-counts.md) registra 518 nomes únicos e 510 módulos carregados. / Active-slot inventory records 518 unique names and 510 loaded modules.
+
 **31/12/2026 ·** [RTC6226](radio-rtc6226-trial.md) instalado pelo TWRP. Boot, identidade e registro confirmados. Nenhum sintonizador vinculado; recepção pendente. / Boot and registration verified, reception untested.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md) corrigiu os callbacks de energia. 138/138 cenários simulados passaram no NVMe. Sem instalação. / Power callbacks passed 138 mocked scenarios. No installation.
