@@ -143,7 +143,7 @@ def main():
     print(json.dumps(dict(stock_sha256=hashlib.sha256(a.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(a.candidate.read_bytes()).hexdigest(),
                           case_count=count, passed=count, match=True, device_access=False,
-                          scope="Mock flash reads, allocation and mode changes. Only this caller owns a typed descriptor; other callers remain unaudited."),
+                          scope="Typed raw-address reads with mocked flash, allocation and mode changes. No physical access."),
                      indent=2))
 
 

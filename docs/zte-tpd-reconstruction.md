@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Leitura por endereço / Address read
+
+A [leitura tipada](../validation/zte-tpd-flash-caller.json) passou em 3.650 comparações simuladas de alocação, leitura e mudança de modo. A [análise Ghidra](../validation/zte-tpd-flash-address-ghidra.json) cobriu 732 bytes. O Ghidra relatou instrução inválida e truncamento de fluxo. A comparação ajustou a opção de alocação zerada. Não houve acesso físico à flash.
+
+A bateria soma **499.750 verificações em 93 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 186 diagnósticos rigorosos em 23 arquivos. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The [typed reader](../validation/zte-tpd-flash-caller.json) passed 3,650 simulated allocation, read and mode-change comparisons. [Ghidra analysis](../validation/zte-tpd-flash-address-ghidra.json) covered 732 bytes and reported bad instruction data and truncated control flow. Comparison corrected the zeroed-allocation flag. No physical flash access occurred.
+
+The suite contains **499,750 checks across 93 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 186 strict diagnostics remain in 23 files. The candidate remains partial, unsigned and uninstalled.
+
 ## Atualização de bloco / Block update
 
 A [coordenação tipada](../validation/zte-tpd-update-block.json) passou em 774 comparações simuladas de apagamento, escrita normal e escrita otimizada. A comparação identificou e corrigiu o indicador do primeiro bloco. A [análise Ghidra](../validation/zte-tpd-update-block-ghidra.json) cobriu 2.164 bytes. O Ghidra sinalizou caminhos sem retorno. Não houve escrita física.
