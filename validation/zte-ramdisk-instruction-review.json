@@ -1,0 +1,825 @@
+{
+  "scope": "Static unique-name comparison. Only supported relocations with identifiable targets are normalized. Duplicate names and anonymous targets require review. A normalized match does not prove referenced data or runtime equivalence.",
+  "stock_sha256": "598d5862b03a7f1fdc60318ca53fb6837716662c591991390e6f946aafb2d740",
+  "candidate_sha256": "fd61e60075d98076f00f92098d6c891810fcfefce8fd9da6ee3bb945ccd6bc4c",
+  "counts": {
+    "instruction_and_reference_changed": 1,
+    "instruction_changed": 2,
+    "normalized_match": 8,
+    "size_changed": 2
+  },
+  "functions": [
+    {
+      "name": "attr_show",
+      "stock_sizes": [
+        68
+      ],
+      "candidate_sizes": [
+        68
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "attr_store",
+      "stock_sizes": [
+        68
+      ],
+      "candidate_sizes": [
+        68
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "cleanup_module",
+      "stock_sizes": [
+        36
+      ],
+      "candidate_sizes": [
+        36
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "extract_ocp_info",
+      "stock_sizes": [
+        240
+      ],
+      "candidate_sizes": [
+        240
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "extract_sn_info",
+      "stock_sizes": [
+        228
+      ],
+      "candidate_sizes": [
+        228
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "first_token_differences": [
+        {
+          "instruction_index": 11,
+          "stock": [
+            "word",
+            2852324343
+          ],
+          "candidate": [
+            "word",
+            2852324342
+          ]
+        },
+        {
+          "instruction_index": 14,
+          "stock": [
+            "word",
+            3019899763
+          ],
+          "candidate": [
+            "word",
+            3019899731
+          ]
+        },
+        {
+          "instruction_index": 15,
+          "stock": [
+            "word",
+            2852127734
+          ],
+          "candidate": [
+            "word",
+            2852127735
+          ]
+        },
+        {
+          "instruction_index": 18,
+          "stock": [
+            "word",
+            3019899798
+          ],
+          "candidate": [
+            "word",
+            3019899479
+          ]
+        },
+        {
+          "instruction_index": 19,
+          "stock": [
+            "word",
+            3407020744
+          ],
+          "candidate": [
+            "word",
+            3407020776
+          ]
+        },
+        {
+          "instruction_index": 22,
+          "stock": [
+            "word",
+            1409286915
+          ],
+          "candidate": [
+            "word",
+            1409286595
+          ]
+        },
+        {
+          "instruction_index": 23,
+          "stock": [
+            "word",
+            3944153887
+          ],
+          "candidate": [
+            "word",
+            3942646559
+          ]
+        },
+        {
+          "instruction_index": 24,
+          "stock": [
+            "word",
+            1409286978
+          ],
+          "candidate": [
+            "word",
+            1409286818
+          ]
+        },
+        {
+          "instruction_index": 26,
+          "stock": [
+            "word",
+            1409286912
+          ],
+          "candidate": [
+            "word",
+            1409286752
+          ]
+        },
+        {
+          "instruction_index": 27,
+          "stock": [
+            "word",
+            3942646559
+          ],
+          "candidate": [
+            "word",
+            3944088351
+          ]
+        },
+        {
+          "instruction_index": 28,
+          "stock": [
+            "word",
+            1409286850
+          ],
+          "candidate": [
+            "word",
+            1409286690
+          ]
+        },
+        {
+          "instruction_index": 29,
+          "stock": [
+            "word",
+            2432700097
+          ],
+          "candidate": [
+            "word",
+            2432700129
+          ]
+        }
+      ],
+      "status": "instruction_and_reference_changed"
+    },
+    {
+      "name": "init_module",
+      "stock_sizes": [
+        44
+      ],
+      "candidate_sizes": [
+        44
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "ramdisk_nvmem_show",
+      "stock_sizes": [
+        56
+      ],
+      "candidate_sizes": [
+        56
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "ramdisk_nvmem_store",
+      "stock_sizes": [
+        40
+      ],
+      "candidate_sizes": [
+        40
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "zte_check_xbl_log_lines",
+      "stock_sizes": [
+        440
+      ],
+      "candidate_sizes": [
+        444
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "first_token_differences": [
+        {
+          "instruction_index": 18,
+          "stock": [
+            "word",
+            1409288354
+          ],
+          "candidate": [
+            "word",
+            1409288386
+          ]
+        },
+        {
+          "instruction_index": 28,
+          "stock": [
+            "word",
+            1409288034
+          ],
+          "candidate": [
+            "word",
+            1409288066
+          ]
+        },
+        {
+          "instruction_index": 34,
+          "stock": [
+            "word",
+            3019900896
+          ],
+          "candidate": [
+            "word",
+            3019900928
+          ]
+        },
+        {
+          "instruction_index": 38,
+          "stock": [
+            "word",
+            1409288163
+          ],
+          "candidate": [
+            "word",
+            1409288195
+          ]
+        },
+        {
+          "instruction_index": 39,
+          "stock": [
+            "word",
+            3019900278
+          ],
+          "candidate": [
+            "word",
+            3019900310
+          ]
+        },
+        {
+          "instruction_index": 43,
+          "stock": [
+            "branch",
+            335544320,
+            "within",
+            220
+          ],
+          "candidate": [
+            "branch",
+            335544320,
+            "within",
+            224
+          ]
+        },
+        {
+          "instruction_index": 44,
+          "stock": [
+            "word",
+            4167009192
+          ],
+          "candidate": [
+            "word",
+            2853438432
+          ]
+        },
+        {
+          "instruction_index": 45,
+          "stock": [
+            "relocation",
+            275,
+            2415919105,
+            [
+              "string",
+              "7a74656462672069676e6f726564206d617463686564206c6f6e67206c696e6520666f722069647820257a75202f206c65667420257a750a"
+            ]
+          ],
+          "candidate": [
+            "word",
+            2853635041
+          ]
+        },
+        {
+          "instruction_index": 46,
+          "stock": [
+            "relocation",
+            277,
+            2432696353,
+            [
+              "string",
+              "7a74656462672069676e6f726564206d617463686564206c6f6e67206c696e6520666f722069647820257a75202f206c65667420257a750a"
+            ]
+          ],
+          "candidate": [
+            "word",
+            2853372898
+          ]
+        },
+        {
+          "instruction_index": 47,
+          "stock": [
+            "word",
+            2853766114
+          ],
+          "candidate": [
+            "relocation",
+            283,
+            2483027968,
+            [
+              "external",
+              "memcpy",
+              0
+            ]
+          ]
+        },
+        {
+          "instruction_index": 48,
+          "stock": [
+            "word",
+            2853831651
+          ],
+          "candidate": [
+            "word",
+            942893727
+          ]
+        },
+        {
+          "instruction_index": 49,
+          "stock": [
+            "word",
+            4181721344
+          ],
+          "candidate": [
+            "word",
+            3094969000
+          ]
+        }
+      ],
+      "status": "size_changed"
+    },
+    {
+      "name": "zte_get_xbl_log_memory_region",
+      "stock_sizes": [
+        268
+      ],
+      "candidate_sizes": [
+        268
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "first_token_differences": [
+        {
+          "instruction_index": 16,
+          "stock": [
+            "word",
+            2835677183
+          ],
+          "candidate": [
+            "word",
+            2835415039
+          ]
+        },
+        {
+          "instruction_index": 17,
+          "stock": [
+            "word",
+            2835611647
+          ],
+          "candidate": [
+            "word",
+            2835480575
+          ]
+        },
+        {
+          "instruction_index": 20,
+          "stock": [
+            "word",
+            2835480575
+          ],
+          "candidate": [
+            "word",
+            2835611647
+          ]
+        },
+        {
+          "instruction_index": 21,
+          "stock": [
+            "word",
+            2835415039
+          ],
+          "candidate": [
+            "word",
+            2835677183
+          ]
+        }
+      ],
+      "status": "instruction_changed"
+    },
+    {
+      "name": "zte_ramdisk_reboot_probe",
+      "stock_sizes": [
+        832
+      ],
+      "candidate_sizes": [
+        828
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        2,
+        2
+      ],
+      "first_token_differences": [
+        {
+          "instruction_index": 41,
+          "stock": [
+            "word",
+            1409291201
+          ],
+          "candidate": [
+            "word",
+            1409291169
+          ]
+        },
+        {
+          "instruction_index": 54,
+          "stock": [
+            "relocation",
+            275,
+            2415919105,
+            [
+              "object",
+              "ramdisk_nvmem_kobj_type",
+              0
+            ]
+          ],
+          "candidate": [
+            "relocation",
+            275,
+            2415919105,
+            [
+              "object",
+              "ramdisk_reboot_ktype",
+              0
+            ]
+          ]
+        },
+        {
+          "instruction_index": 55,
+          "stock": [
+            "relocation",
+            277,
+            2432696353,
+            [
+              "object",
+              "ramdisk_nvmem_kobj_type",
+              0
+            ]
+          ],
+          "candidate": [
+            "relocation",
+            277,
+            2432696353,
+            [
+              "object",
+              "ramdisk_reboot_ktype",
+              0
+            ]
+          ]
+        },
+        {
+          "instruction_index": 60,
+          "stock": [
+            "word",
+            889193056
+          ],
+          "candidate": [
+            "word",
+            889193024
+          ]
+        },
+        {
+          "instruction_index": 61,
+          "stock": [
+            "relocation",
+            275,
+            2415919105,
+            [
+              "object",
+              "qcom_ramdisk_nvmem_attr_group",
+              0
+            ]
+          ],
+          "candidate": [
+            "relocation",
+            275,
+            2415919105,
+            [
+              "object",
+              "ramdisk_reboot_attr_group",
+              0
+            ]
+          ]
+        },
+        {
+          "instruction_index": 62,
+          "stock": [
+            "relocation",
+            277,
+            2432696353,
+            [
+              "object",
+              "qcom_ramdisk_nvmem_attr_group",
+              0
+            ]
+          ],
+          "candidate": [
+            "relocation",
+            277,
+            2432696353,
+            [
+              "object",
+              "ramdisk_reboot_attr_group",
+              0
+            ]
+          ]
+        },
+        {
+          "instruction_index": 65,
+          "stock": [
+            "word",
+            889193248
+          ],
+          "candidate": [
+            "word",
+            889193216
+          ]
+        },
+        {
+          "instruction_index": 70,
+          "stock": [
+            "word",
+            2973760543
+          ],
+          "candidate": [
+            "word",
+            2973762591
+          ]
+        },
+        {
+          "instruction_index": 72,
+          "stock": [
+            "word",
+            1409287075
+          ],
+          "candidate": [
+            "word",
+            1409287049
+          ]
+        },
+        {
+          "instruction_index": 77,
+          "stock": [
+            "relocation",
+            283,
+            2483027968,
+            [
+              "external",
+              "_printk",
+              0
+            ]
+          ],
+          "candidate": [
+            "branch",
+            335544320,
+            "within",
+            432
+          ]
+        },
+        {
+          "instruction_index": 78,
+          "stock": [
+            "branch",
+            335544320,
+            "within",
+            508
+          ],
+          "candidate": [
+            "relocation",
+            275,
+            2415919112,
+            [
+              "string",
+              "013325733a204572726f7220696e206372656174696f6e206b6f626a6563745f6164640a"
+            ]
+          ]
+        },
+        {
+          "instruction_index": 79,
+          "stock": [
+            "relocation",
+            275,
+            2415919112,
+            [
+              "string",
+              "013325733a204572726f7220696e206372656174696f6e206b6f626a6563745f6164640a"
+            ]
+          ],
+          "candidate": [
+            "relocation",
+            277,
+            2432696584,
+            [
+              "string",
+              "013325733a204572726f7220696e206372656174696f6e206b6f626a6563745f6164640a"
+            ]
+          ]
+        }
+      ],
+      "status": "size_changed"
+    },
+    {
+      "name": "zte_ramdisk_reboot_remove",
+      "stock_sizes": [
+        4
+      ],
+      "candidate_sizes": [
+        4
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "raw_bytes_equal": true,
+      "status": "normalized_match"
+    },
+    {
+      "name": "zte_ramdisk_reboot_write",
+      "stock_sizes": [
+        148
+      ],
+      "candidate_sizes": [
+        148
+      ],
+      "source_leads": [],
+      "unknown_relocations": [
+        0,
+        0
+      ],
+      "first_token_differences": [
+        {
+          "instruction_index": 1,
+          "stock": [
+            "word",
+            1895826495
+          ],
+          "candidate": [
+            "word",
+            310378496
+          ]
+        },
+        {
+          "instruction_index": 2,
+          "stock": [
+            "word",
+            310378496
+          ],
+          "candidate": [
+            "word",
+            3019899304
+          ]
+        },
+        {
+          "instruction_index": 3,
+          "stock": [
+            "word",
+            1409286529
+          ],
+          "candidate": [
+            "word",
+            1895826495
+          ]
+        },
+        {
+          "instruction_index": 4,
+          "stock": [
+            "word",
+            3019899240
+          ],
+          "candidate": [
+            "word",
+            1409286497
+          ]
+        },
+        {
+          "instruction_index": 19,
+          "stock": [
+            "word",
+            2973760575
+          ],
+          "candidate": [
+            "word",
+            2973762623
+          ]
+        },
+        {
+          "instruction_index": 21,
+          "stock": [
+            "word",
+            1409286307
+          ],
+          "candidate": [
+            "word",
+            1409286313
+          ]
+        }
+      ],
+      "status": "instruction_changed"
+    }
+  ]
+}

@@ -189,6 +189,17 @@ class Ramdisk(Module):
                 self.read(self.symbols["read_ramdisk_buf"], 1),
                 bytes(self.uc.mem_read(self.symbols["extract_buffer"], 128)), self.events)
 
+    def removal_case(self, options):
+        result = self.probe_case(b"abc\r\n", options, b"")
+        assert result[0] == 0
+        before = self.read(self.symbols["ramdisk_rb"], 8)
+        assert before == PRIVATE
+        self.events = []
+        self.invoke("zte_ramdisk_reboot_remove", PDEV)
+        after = self.read(self.symbols["ramdisk_rb"], 8)
+        # The model does not free devres or dereference the pointer after removal.
+        return before, after, self.events
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -207,6 +218,10 @@ def main():
     for case in itertools.product((0, 1, 2, 0xffffffff), (False, True),
                                   (False, True), (0, CELL, ERR), (0, 0x81, 0xff), (-5, 0, 1)):
         compare("write", case, stock.write_case(*case), candidate.write_case(*case))
+    for cell, rc in itertools.product(
+            (MASK - 4096, MASK - 4095, MASK - 4094, MASK - 1, MASK), (-5, 0, 1)):
+        case = (1, True, True, cell, 0x81, rc)
+        compare("write_error_pointer_boundary", case, stock.write_case(*case), candidate.write_case(*case))
     lines = (b"", b"abc", b" = ", b"Serial Number = ABC",
              b"OCP Occured: foo Status: ok", b"OCP Occured: Status: ",
              b" = x", b" = " + b"x" * 100)
@@ -238,8 +253,12 @@ def main():
     for line, opt, initial in itertools.product(logs, options, (b"", b"previous")):
         case = (line, opt, initial)
         compare("probe", case, stock.probe_case(*case), candidate.probe_case(*case))
+    for opt in ({}, {"get_error": True}, {"read_error": True},
+                {"parse_error": True}, {"map_error": True}):
+        compare("remove_global_pointer", opt, stock.removal_case(opt), candidate.removal_case(opt))
     report = {
         "scope": "ARM64 emulation of selected write, extract, scan and probe paths with modeled kernel services. No device or hardware test.",
+        "limits": "Removal checks the global pointer only. Device-managed memory is not freed or dereferenced afterward.",
         "stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
         "candidate_sha256": hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
         "cases": counts, "mismatches": len(failures), "first_mismatches": failures[:20],

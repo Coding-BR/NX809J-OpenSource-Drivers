@@ -34,6 +34,8 @@
 
 **zte_reboot_ext · revisão offline / offline review.** [A variante experimental coincidiu em 11/14 funções](docs/zte-reboot-stock-cleanup-review.md). A proteção após falha de registro permanece na fonte principal. Sem instalação. / The main source retains the registration-failure guard. No installation.
 
+**zte_ramdisk_reboot · revisão de ciclo de vida / lifecycle review.** [1.484 casos simulados coincidiram](docs/zte-ramdisk-reboot-reconstruction.md). O ponteiro global após remoção exige revisão. Sem instalação. / The global pointer after removal needs review. No installation.
+
 [Instruções de continuidade / Continuation instructions](PROMPT_RECONSTRUCAO_NX809J.md)
 
 ## Integração do kernel / Kernel integration
