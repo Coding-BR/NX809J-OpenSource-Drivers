@@ -10,7 +10,7 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 from test_sched_walt_nbia_emulation import ARGS, RING, Image, UC_HOOK_CODE, arm, digest, STOCK_SHA256
 
-EVENTS = {"safg_update_sau_counter": 10, "safg_sau_cnt_calc": 6}
+EVENTS = {"safg_update_sau_counter": 10, "safg_sau_cnt_calc": 6, "safg_sau_adjust_util": 9}
 
 
 class TraceImage(Image):

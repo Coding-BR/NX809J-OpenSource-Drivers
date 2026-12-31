@@ -15,6 +15,17 @@ def sha(path):
 
 
 class NbiaEvidenceTests(unittest.TestCase):
+    def test_safg_adjust_trace_evidence(self):
+        report = load("validation/sched-walt-nbia-review.json")
+        trace = load("validation/sched-walt-safg-adjust-trace.json")
+        self.assertTrue(trace["passed"])
+        self.assertFalse(trace["failures"])
+        self.assertEqual(trace["candidate_sha256"], report["object_sha256"])
+        self.assertEqual(trace["stock_sha256"], report["stock_sha256"])
+        self.assertEqual(trace["cases"], 4000)
+        self.assertEqual(trace["trace_events"], 2279)
+        self.assertEqual(trace["unused_return_differences"], 1965)
+
     def test_safg_enabled_trace_evidence(self):
         report = load("validation/sched-walt-nbia-review.json")
         trace = load("validation/sched-walt-safg-trace.json")

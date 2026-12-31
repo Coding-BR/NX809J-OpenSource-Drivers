@@ -204,3 +204,9 @@ The comparison with tracepoints enabled showed that stock passes the computed di
 The [trace emulation](../validation/sched-walt-safg-trace.json) compares per-CPU state, simulated reads and calculation arguments. In the update path, the stock implementation of `__traceiter_safg_update_sau_counter` explicitly preserves only CPU and time. Other registers and stack slots are an unreliable reference for the additional fields. The candidate supplies the calculated deltas, interval and utilization values. This trace difference remains documented and has no device validation.
 
 Two independent offline builds produced identical objects. The normalized comparison still has 68 differences. The object remains a partial diagnostic candidate without installation.
+
+## Rastreamento do ajuste SAFG / SAFG adjustment tracing
+
+A [comparação com rastreamento habilitado](../validation/sched-walt-safg-adjust-trace.json) cobriu 4.000 cenários e 2.279 eventos. Os argumentos dos eventos e a utilização gravada coincidiram. Em 1.965 cenários o registrador de retorno diferiu. O caminho de rastreamento original pode deixar zero nesse registrador e o chamador `walt_map_util_freq` ignora o retorno. A emulação substitui a execução dos callbacks e não verifica entrega no kernel.
+
+The [enabled trace comparison](../validation/sched-walt-safg-adjust-trace.json) covered 4,000 scenarios and 2,279 events. Event arguments and the stored utilization matched. The return register differed in 1,965 scenarios. The stock tracing path can leave zero in that register and `walt_map_util_freq` ignores the return. Emulation stubs callbacks and does not verify kernel delivery.
