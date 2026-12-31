@@ -160,7 +160,7 @@ Coleta abrangente concluída / Full snapshot completed `2026-12-31T03:53:04+00:0
 | [hung_task_enh](../docs/hung-task-enh-legacy-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hung-task-enh-device-trial.md) |
 | [hvc_gunyah](../docs/hvc-gunyah-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hvc-gunyah-device-trial.md) |
 | [hwmon](../docs/hwmon-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/hwmon-device-trial.md) |
-| `i3c-master-msm-geni` | 🔵 Original · ativo / live | — |
+| [i3c-master-msm-geni](../variants/oneplus-reference/i3c-master-msm-geni/) | 🔵 Original · ativo / live | [Ensaio preparado / Trial prepared](../docs/i3c-master-review.md) |
 | [icnss2](../docs/icnss2-reconstruction.md) | 🟡 Coding-BR · instalado, não carregado / installed, not loaded | [Arquivo instalado, módulo não carregado / File installed, module not loaded](../docs/icnss2-device-trial.md) |
 | `ipam` | 🔵 Original · ativo / live | — |
 | [ipanetm](../docs/ipanetm-reconstruction.md) | 🟢 Coding-BR · ativo / live | [Boot, identidade e dependentes / Boot, identity and consumers](../docs/ipanetm-device-trial.md) |

@@ -18,6 +18,8 @@
 
 **Sysmon · cadeia de fontes / source chain.** [21/21 funções e 50/50 CRCs coincidem](docs/qcom-sysmon-source-chain.md). A cadeia ainda inclui GLINK parcial. Sem instalação. / The chain still includes partial GLINK. No installation.
 
+**I³C GENI · ensaio preparado / trial prepared.** [74 funções, 134 CRCs e 42 prefixos KCFI coincidem](docs/i3c-master-review.md). Sem controlador vinculado na coleta; instalação pendente. / No controller bound in the snapshot, installation pending.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

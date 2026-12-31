@@ -1482,6 +1482,9 @@ def render(data):
         if record is not None:
             link = f"[{name}](../variants/protected/{name}/)"
             candidate = "[Ensaio de integração / Integration trial](../docs/zte-misc-device-result.md)"
+        if name == "i3c-master-msm-geni":
+            link = "[i3c-master-msm-geni](../variants/oneplus-reference/i3c-master-msm-geni/)"
+            candidate = "[Ensaio preparado / Trial prepared](../docs/i3c-master-review.md)"
         if name == "radio-i2c-rtc6226-qca":
             link = "[radio-i2c-rtc6226-qca](../drivers/radio-i2c-rtc6226-qca/)"
             candidate = "[Boot e registro, sem sintonizador vinculado / Boot and registration, no tuner bound](../docs/radio-rtc6226-trial.md)"

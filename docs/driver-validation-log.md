@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [I³C GENI](i3c-master-review.md) preparado offline. Duas compilações idênticas e 134 CRCs coincidentes. Sem instalação. / Trial prepared, no installation.
+
 **31/12/2026 ·** [Inventário real do slot ativo](../inventory/device-module-counts.md) registra 518 nomes únicos e 510 módulos carregados. / Active-slot inventory records 518 unique names and 510 loaded modules.
 
 **31/12/2026 ·** [RTC6226](radio-rtc6226-trial.md) instalado pelo TWRP. Boot, identidade e registro confirmados. Nenhum sintonizador vinculado; recepção pendente. / Boot and registration verified, reception untested.
