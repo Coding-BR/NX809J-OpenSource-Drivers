@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "d1803e857b8c4d7ff0d00d54c650222355844d360cd6c8ab477d3022aa637fc6",
+  "candidate_sha256": "22be42b153efb880830aa034fead11648e8043678a591e2056c7d09b74ea5ead",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "1f9b3d971223e2e026a34528452f4a8280571057",
+  "candidate_build_id": "5f0ef93d15d0d9f60b50748fda110231ab7137c3",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -69,6 +69,10 @@
     "rw-size": true,
     "parse-idinfo": true,
     "terminate": true,
+    "pal-memory": true,
+    "frame-data": true,
+    "trx-bits": true,
+    "trx-array": true,
     "function_comparison_evidence": true,
     "function_comparator_test": true
   },
@@ -127,7 +131,11 @@
     "identify": 5184,
     "rw-size": 27648,
     "parse-idinfo": 714,
-    "terminate": 160
+    "terminate": 160,
+    "pal-memory": 44,
+    "frame-data": 240,
+    "trx-bits": 84736,
+    "trx-array": 640
   },
   "device_tested": false,
   "approved_for_installation": false,
@@ -137,7 +145,7 @@
     "candidate_names": 511,
     "stock_symbols": 368,
     "candidate_symbols": 513,
-    "matching_normalized_names": 109,
+    "matching_normalized_names": 112,
     "match": false
   },
   "vermagic": [
@@ -428,7 +436,7 @@
       ]
     ],
     "shared": 353,
-    "identical": 120,
+    "identical": 122,
     "different": [
       "change_tp_state",
       "display_rotation_show",
@@ -501,7 +509,6 @@
       "syna_dev_suspend",
       "syna_mmap",
       "syna_open",
-      "syna_pal_mem_alloc",
       "syna_recovery_game_mode_after_reset",
       "syna_release",
       "syna_spi_alloc_mem",
@@ -547,7 +554,6 @@
       "syna_tcm_set_up_flash_access",
       "syna_tcm_testing_0001_check_device_id",
       "syna_tcm_testing_0002_check_config_id",
-      "syna_tcm_testing_0100_check_data",
       "syna_tcm_testing_build_id",
       "syna_tcm_testing_check_array_data",
       "syna_tcm_testing_config_id",

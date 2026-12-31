@@ -1,5 +1,11 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Memória e autoteste TRX / Memory and TRX self-test
+
+Alocação e liberação passaram em [44 casos](../validation/zte-tpd-pal-memory.json), dados de quadro em [240](../validation/zte-tpd-frame-data.json), bits TRX em [84.736](../validation/zte-tpd-trx-bits.json) e limites de vetores em [640](../validation/zte-tpd-trx-array.json). O relatório soma 411.976 verificações offline. São 112 de 359 nomes normalizados iguais e 247 diferentes. Restam 360 diagnósticos em 50 arquivos. Duas compilações coincidem. Sem instalação.
+
+Allocation and freeing passed 44 cases, frame data 240, TRX bits 84,736 and array bounds 640. The report totals 411,976 offline checks. Normalized comparison matched 112 of 359 names, with 247 different. 360 diagnostics remain in 50 files. Two builds matched. No installation.
+
 ## Resposta de identificação e encerramento / Identification response and termination
 
 A leitura da identificação passou em [714 casos](../validation/zte-tpd-parse-idinfo.json), incluindo cópia parcial e ID sem alinhamento. O encerramento passou em [160 casos](../validation/zte-tpd-terminate.json), incluindo o estado da conclusão. O relatório soma 326.316 verificações offline. São 109 de 359 nomes normalizados iguais e 250 diferentes. Restam 368 diagnósticos em 55 arquivos. Duas compilações coincidem. Sem instalação.

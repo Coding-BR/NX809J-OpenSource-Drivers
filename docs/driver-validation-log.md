@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Memória, dados de quadro e TRX passaram em 85.660 casos simulados. Restam 360 diagnósticos em 50 arquivos. Sem instalação. / Memory, frame data and TRX passed 85,660 simulated cases. 360 diagnostics remain in 50 files. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Identificação e encerramento passaram em 874 casos simulados. Restam 368 diagnósticos em 55 arquivos. Sem instalação. / Identification parsing and termination passed 874 simulated cases. 368 diagnostics remain in 55 files. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Identificação e limites de transferência passaram em 32.832 casos simulados. Restam 370 diagnósticos em 56 arquivos. Sem instalação. / Identification and transfer limits passed 32,832 simulated cases. 370 diagnostics remain in 56 files. No installation.

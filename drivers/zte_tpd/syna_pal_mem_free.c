@@ -1,12 +1,14 @@
-__int64 __fastcall syna_pal_mem_free(__int64 a1)
-{
-  __int64 result; // x0
-  __int64 v3; // x2
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  result = syna_request_managed_device();
-  if ( !result )
-    return printk(unk_3BE43, "syna_pal_mem_free", v3);
-  if ( a1 )
-    return devm_kfree(result, a1);
-  return result;
+void syna_pal_mem_free(void *ptr)
+{
+	struct device *dev = syna_request_managed_device();
+
+	if (!dev) {
+		printk("\0013[error] %s: Invalid managed device\n", "syna_pal_mem_free");
+		return;
+	}
+	if (ptr)
+		devm_kfree(dev, ptr);
 }

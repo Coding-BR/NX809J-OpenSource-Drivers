@@ -1,64 +1,25 @@
-bool __fastcall syna_tcm_testing_0100_check_data(void *data, void *limit,
-                                                int column, int row)
-{
-  unsigned __int8 *a1 = data;
-  unsigned __int8 *a2 = limit;
-  unsigned int v3; // w21
-  unsigned int v4; // w8
-  unsigned int v5; // w19
-  _BOOL8 result; // x0
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  (void)row;
-  v3 = *a1;
-  v4 = *a2;
-  v5 = 8 * column;
-  result = (v3 & 1) == (v4 & 1);
-  if ( (v3 & 1) != (v4 & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 1) & 1) != ((v4 >> 1) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 1);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 2) & 1) != ((v4 >> 2) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 2);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 3) & 1) != ((v4 >> 3) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 3);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 4) & 1) != ((v4 >> 4) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 4);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 5) & 1) != ((v4 >> 5) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 5);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( ((v3 >> 6) & 1) != ((v4 >> 6) & 1) )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 6);
-    v4 = *a2;
-    result = 0;
-  }
-  if ( v3 >> 7 != v4 >> 7 )
-  {
-    printk(unk_3B2DF, "syna_tcm_testing_0100_check_data", v5 | 7);
-    return 0;
-  }
-  return result;
+bool syna_tcm_testing_0100_check_data(void *data, void *limit, int column, int row)
+{
+	u8 actual = READ_ONCE(*(u8 *)data);
+	u8 expected = READ_ONCE(*(u8 *)limit);
+	u32 index = (u32)column << 3;
+	bool ok = true;
+	unsigned int bit;
+
+	for (bit = 0; bit < 8; bit++) {
+		u8 a = (actual >> bit) & 1;
+		u8 b = (expected >> bit) & 1;
+
+		if (a == b)
+			continue;
+		printk("\0013[error] %s: Fail on TRX-%03d (data:%X, limit:%X)\n",
+		       "syna_tcm_testing_0100_check_data", index | bit, a, b);
+		ok = false;
+		if (bit != 7)
+			expected = READ_ONCE(*(u8 *)limit);
+	}
+	return ok;
 }

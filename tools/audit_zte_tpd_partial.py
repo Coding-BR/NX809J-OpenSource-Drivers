@@ -48,6 +48,10 @@ SUITES['identify'] = 5184
 SUITES['rw-size'] = 27648
 SUITES['parse-idinfo'] = 714
 SUITES['terminate'] = 160
+SUITES['pal-memory'] = 44
+SUITES['frame-data'] = 240
+SUITES['trx-bits'] = 84736
+SUITES['trx-array'] = 640
 
 
 def functions(path):
