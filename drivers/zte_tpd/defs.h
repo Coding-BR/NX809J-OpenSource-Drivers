@@ -328,6 +328,7 @@ extern int syna_tcm_detect_device(struct tcm_dev *tcm_dev,
 extern __int64 syna_tcm_parse_fw_image(__int64 a1, _QWORD a2, _QWORD *a3);
 extern int syna_tcm_switch_fw_mode(struct tcm_dev *tcm, u8 mode,
 				   unsigned int delay_ms);
+extern int syna_dev_set_up_app_fw(struct syna_tcm *tcm);
 extern int syna_dev_set_up_input_device(struct syna_tcm *tcm);
 extern int syna_tcm_get_boot_info(struct tcm_dev *tcm,
                                   struct tcm_boot_info *boot_info,

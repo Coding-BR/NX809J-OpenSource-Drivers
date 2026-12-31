@@ -152,10 +152,10 @@ struct syna_tcm {
 	struct completion pm_resume_completion;
 	u8 pm_resume_wait_enabled;
 	u8 reserved_0579[0x03];
-	u32 pm_resume_wait_bypass;
+	union { u32 pm_resume_wait_bypass; u32 power_state; };
 	u8 reserved_0580;
 	u8 lowpwr_gesture_available;
-	u8 reserved_0582;
+	union { u8 reserved_0582; u8 connected; };
 	u8 reflash_initialized;
 	u8 reserved_0584[0x04];
 	struct completion reflash_ready;

@@ -1,44 +1,38 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 int syna_dev_set_up_app_fw(struct syna_tcm *tcm)
 {
-  _QWORD *a1 = (_QWORD *)tcm;
-  __int64 v1; // x8
-  __int64 v2; // x19
-  unsigned int v3; // w20
-  __int64 v4; // x2
-  unsigned int app_info; // w0
-  void *v8; // x8
-  unsigned int v9; // w19
+	struct syna_hw_interface *hw;
+	struct tcm_dev *dev;
+	unsigned int delay;
+	int ret;
 
-  if ( !a1 )
-    return -22;
-  v1 = a1[78];
-  v2 = *a1;
-  if ( v1 != -168 && *(_DWORD *)(v1 + 184) && (*(_BYTE *)(v1 + 188) & 1) != 0 )
-    v3 = 0;
-  else
-    v3 = *(_DWORD *)(v2 + 524);
-  v4 = *(unsigned __int8 *)(v2 + 9);
-  if ( (_DWORD)v4 != 1 )
-  {
-    printk(unk_32EDC, "syna_dev_set_up_app_fw", v4);
-    return -22;
-  }
-  app_info = syna_tcm_get_app_info(
-      (struct tcm_dev *)*a1,
-      (struct tcm_application_info *)(v2 + 176), v3);
-  if ( (app_info & 0x80000000) != 0 )
-  {
-    v8 = unk_3298B;
-LABEL_16:
-    v9 = app_info;
-    printk("%s", (const char *)v8);
-    return v9;
-  }
-  app_info = syna_tcm_preserve_touch_report_config((struct tcm_dev *)v2, v3);
-  if ( (app_info & 0x80000000) != 0 )
-  {
-    v8 = unk_3609B;
-    goto LABEL_16;
-  }
-  return 0;
+	if (!tcm)
+		return -EINVAL;
+	hw = tcm->hw_if;
+	dev = tcm->tcm_dev;
+	/* The stock check tests the address of the embedded IRQ GPIO. */
+	if ((unsigned long)hw != -offsetof(struct syna_hw_interface, irq_gpio) &&
+	    hw->irq_id && (hw->irq_enabled & 1))
+		delay = 0;
+	else
+		delay = dev->command_delay_ms;
+
+	if (dev->firmware_mode != 1) {
+		printk("\0015[info ] %s: Application firmware not running, current mode: %02x\n",
+		       "syna_dev_set_up_app_fw", dev->firmware_mode);
+		return -EINVAL;
+	}
+	ret = syna_tcm_get_app_info(dev, &dev->application_info, delay);
+	if (ret < 0) {
+		printk("\0013[error] %s: Fail to get application info\n", "syna_dev_set_up_app_fw");
+		return ret;
+	}
+	ret = syna_tcm_preserve_touch_report_config(dev, delay);
+	if (ret < 0) {
+		printk("\0013[error] %s: Fail to preserve touch report config\n", "syna_dev_set_up_app_fw");
+		return ret;
+	}
+	return 0;
 }

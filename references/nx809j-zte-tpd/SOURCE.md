@@ -96,3 +96,9 @@ The linked FIFO tests compare the stock ELF in 17,712 cases with simulated servi
 A [desconexão](../../validation/zte-tpd-disconnect.json) foi comparada em 1.920 cenários. O [controle anterior](../../validation/zte-tpd-disconnect-before.json) registra falhas de tipo nos callbacks de energia e IRQ. A limpeza adicional do observador e da fila é verificada separadamente.
 
 The linked disconnect tests compare 1,920 scenarios. The previous candidate failed the power and IRQ callback type checks. Additional observer and queue cleanup is checked separately.
+
+## Revisão adicional / Additional review
+
+O [código Synaptics no AOSP](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/syna_gtd/syna_tcm2.c) foi consultado para comparar a sequência de conexão, configuração de firmware, desconexão e inicialização. A versão Akita difere na política de modo e em detalhes de tempo. O ELF original do NX809J determinou o comportamento reconstruído. A revisão, licença e hashes estão no manifesto. Nenhum código desse arquivo foi incorporado.
+
+The [AOSP Synaptics source](https://android.googlesource.com/kernel/google-modules/touch/synaptics_touch/+/fe9383677e7a711ad540e080e11df876baa5f3f6/syna_gtd/syna_tcm2.c) was reviewed for connection, firmware setup, disconnect and probe flow. Akita differs in mode policy and timing. The NX809J stock ELF determined reconstructed behavior. The manifest records the revision, license and hashes. No code from this file was incorporated.

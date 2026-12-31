@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Conexão e firmware / Connection and firmware
+
+A [conexão](../validation/zte-tpd-connect.json) passou em 115 cenários simulados, incluindo duas verificações de assinatura de callback inválida. O [preparo do firmware](../validation/zte-tpd-app-fw.json) passou em 2.304 casos de modo, atraso e falhas. A alocação da fila de reflash teve sucesso nos cenários de conexão. A falha dessa alocação continua sem validação e impede uma conclusão de equivalência.
+
+O conjunto soma **420.991 verificações offline** em 68 suítes. São 113 de 359 nomes normalizados iguais e 246 diferentes. A [compilação rigorosa](../validation/zte-tpd-strict.json) registrou **334 diagnósticos em 44 arquivos**. Duas compilações independentes produziram o mesmo hash. A candidata permanece parcial, sem assinatura e sem instalação.
+
+Connection passed 115 simulated cases, including two invalid callback signature checks. Firmware setup passed 2,304 mode, delay and failure cases. Reflash queue allocation succeeded in the connection scenarios. Allocation failure remains unvalidated and prevents a conclusion of equivalence.
+
+The suite totals **420,991 offline checks** across 68 suites. Normalized comparison matches 113 of 359 names, with 246 different. The strict build reported **334 diagnostics in 44 files**. Two independent builds produced the same hash. The candidate remains partial, unsigned and uninstalled.
+
 ## Entrada, remoção e ABI de filas / Input, removal and queue ABI
 
 O [registro de entrada](../validation/zte-tpd-input-setup.json) passou em 2.304 casos simulados. A [remoção](../validation/zte-tpd-remove.json) passou em 192 e o [desligamento](../validation/zte-tpd-shutdown.json) em 3. A candidata retorna com segurança quando o identificador de remoção é nulo. Esse caminho difere do original. A [fila de gestos](../validation/zte-tpd-ufp-queue.json) passou em 5 casos, incluindo falha de alocação e limpeza do ponteiro liberado.

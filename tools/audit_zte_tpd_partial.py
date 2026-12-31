@@ -59,6 +59,8 @@ SUITES['remove'] = 192
 SUITES['shutdown'] = 3
 SUITES['input-setup'] = 2304
 SUITES['ufp-queue'] = 5
+SUITES['connect'] = 115
+SUITES['app-fw'] = 2304
 
 
 def functions(path):
