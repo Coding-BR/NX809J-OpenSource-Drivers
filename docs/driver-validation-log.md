@@ -1,6 +1,6 @@
 # Registro de drivers e fontes / Driver and source log
 
-**31/12/2026 ·** [mem_object](mem-object-source-review.md). Dois novos builds idênticos, 14 KCFI compartilhados e comparação normalizada aprovados. O original está em vendor_boot e o Build ID em execução coincide. Sem instalação. / Two builds and normalized checks passed. Stock is in vendor_boot. No installation.
+**31/12/2026 ·** [mem_object](mem-object-source-review.md). Dois novos builds idênticos, 14 KCFI compartilhados e comparação normalizada aprovados. O original está em vendor_boot e o Build ID em execução coincide. Cópia Coding-BR assinada e CMS verificado. Sem instalação. / Two builds, normalized checks and CMS passed. Stock is in vendor_boot. No installation.
 
 **SMCInvoke · imagens atualizadas / refreshed images.** [Ensaio preparado sobre a base SPS](smcinvoke-device-preflight.md). A sondagem somente de leitura confirmou o módulo original e a identidade da base. Os hashes locais, a assinatura AVB e a preservação dos demais arquivos foram conferidos. Sem gravação. Recuperação no TWRP e autorização específica pendentes. / Read-only baseline and local image checks passed. No writes. TWRP recovery check and specific authorization remain pending.
 
