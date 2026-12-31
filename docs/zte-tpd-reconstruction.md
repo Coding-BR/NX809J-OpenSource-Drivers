@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Seleção de blocos flash / Flash block eligibility
+
+A [seleção tipada](../validation/zte-tpd-flash-check-block.json) passou em 12.674 comparações emuladas. Os testes identificaram diferenças nos casos de tamanho zero e configuração ausente, corrigidas antes da compilação final. A [análise Ghidra](../validation/zte-tpd-flash-check-block-ghidra.json) cobriu 476 bytes. Dois casos adicionais verificam entradas ausentes. Nenhuma operação física foi realizada.
+
+A bateria soma **493.811 verificações em 90 suítes**. Duas compilações limpas coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam 220 diagnósticos rigorosos em 27 arquivos. A escrita interna e outras rotinas seguem pendentes. A candidata permanece parcial, sem assinatura e sem instalação.
+
+[Typed block eligibility](../validation/zte-tpd-flash-check-block.json) passed 12,674 emulated comparisons. Tests exposed differences for zero sizes and missing configuration, corrected before the final build. [Ghidra analysis](../validation/zte-tpd-flash-check-block-ghidra.json) covered 476 bytes. Two additional cases check missing inputs. No physical operation was performed.
+
+The suite contains **493,811 checks across 90 suites**. Two clean builds matched. Normalized comparison matches 112 of 359 names. 220 strict diagnostics remain in 27 files. Internal writing and other routines remain pending. The candidate remains partial, unsigned and uninstalled.
+
 ## Atualização CS / CS update
 
 A [atualização tipada](../validation/zte-tpd-flash-update-cs.json) passou em 773 comparações simuladas e cinco verificações de proteção. A [análise Ghidra](../validation/zte-tpd-flash-update-cs-ghidra.json) cobriu 996 bytes. A candidata rejeita buffers curtos, overflow e espaço insuficiente. Nenhuma escrita física ocorreu.

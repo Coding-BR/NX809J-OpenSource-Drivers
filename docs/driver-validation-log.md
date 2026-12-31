@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Seleção de blocos passou em 12.674 comparações emuladas. Restam 220 diagnósticos em 27 arquivos. Sem instalação. / Block eligibility passed 12,674 emulated comparisons. No installation.
+
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). CS passou em 773 comparações simuladas. Nove chamadores flash tipados. Restam 220 diagnósticos em 27 arquivos. Sem instalação. / CS passed 773 simulated comparisons. Nine flash callers typed. No installation.
 
 **31/12/2026 ·** [zte_tpd](zte-tpd-reconstruction.md). Coordenação de firmware passou em 966 comparações simuladas. Oito de nove chamadores flash tipados. Restam 226 diagnósticos em 28 arquivos. Sem instalação. / Firmware sequencing passed 966 simulated comparisons. Eight of nine flash callers typed. No installation.

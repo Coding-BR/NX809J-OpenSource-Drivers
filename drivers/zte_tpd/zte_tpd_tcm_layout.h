@@ -127,6 +127,21 @@ struct tcm_buffer {
 	u8 reserved_41[0x07];
 };
 
+/* Partition descriptor layout used by the stock flash routines. */
+struct tcm_partition_view {
+	u8 valid;
+	u8 reserved_01[7];
+	const u8 *data;
+	u32 size;
+	u32 start;
+	u8 id;
+	u8 reserved_19[7];
+};
+static_assert(offsetof(struct tcm_partition_view, data) == 8);
+static_assert(offsetof(struct tcm_partition_view, size) == 0x10);
+static_assert(offsetof(struct tcm_partition_view, start) == 0x14);
+static_assert(offsetof(struct tcm_partition_view, id) == 0x18);
+
 /* Partial layout of the flash-access descriptor used by the stock callers. */
 struct tcm_flash_access {
 	u8 reserved_00[0x20];

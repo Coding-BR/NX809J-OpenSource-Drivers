@@ -2,15 +2,6 @@
 #include "defs.h"
 
 /* The stock image embeds its lockdown partition descriptor at 0x270. */
-struct tcm_partition_view {
-	u8 valid;
-	u8 reserved_01[7];
-	const u8 *data;
-	u32 size;
-	u32 reserved_14;
-	u8 id;
-};
-
 struct tcm_image_lockdown_view {
 	u32 image_size;
 	u8 reserved_04[0x26c];
