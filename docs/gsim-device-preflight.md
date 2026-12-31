@@ -10,6 +10,8 @@ A [sondagem somente de leitura](../validation/gsim-recheck/device-preflight.json
 
 O [preparo local](../validation/gsim-recheck/image-preflight.json) verificou o certificado Coding-BR, a integridade AVB, 23 descritores não alterados e os metadados de 319 caminhos. Somente `gsim.ko` mudou no EROFS. As imagens de teste e recuperação ficam em `testes-offline/gsim-recheck-20261231-PIPmAj/image`. O par de recuperação coincide com os hashes lidos no aparelho. Os arquivos privados e as imagens não são publicados.
 
+O [verificador pós-boot](../tools/check_gsim_device.py) passou no [estado original](../validation/gsim-recheck/stock-check.json). Ele registra identidade, vínculo, hashes e estado das interfaces. Tráfego real e suspensão exigem testes adicionais.
+
 **Nenhuma partição foi gravada.** O ensaio exige autorização específica para `vendor_dlkm_a` e `vbmeta_a`. Antes de gravar, confirme o TWRP, a leitura das cópias e os hashes. Prepare no armazenamento acessível ao TWRP os arquivos `test-vendor_dlkm.img`, `test-vbmeta.img`, `recovery-vendor_dlkm.img` e `recovery-vbmeta.img` a partir dos diretórios de imagem correspondentes. Os scripts [de gravação](../tools/write_gsim_trial.sh) e [restauração](../tools/restore_gsim_trial.sh) conferem slot, tamanho, montagem e hashes. Eles não reiniciam o aparelho. Em caso de falha de boot ou identidade, restaure o par anterior no TWRP. A rede e a inicialização podem ser afetadas e uma recuperação manual pode ser necessária.
 
 ## English
@@ -21,5 +23,7 @@ The [source review](gsim-source-abi.md) identifies the public base. Kbuild now i
 The [read-only probe](../validation/gsim-recheck/device-preflight.json) confirmed the original GSI is running on slot A. `ipam` is bound and uses 68 matching export CRCs. Physical operation of the candidate remains unverified. The trial needs boot, running identity, `ipam` binding, networking and resume checks.
 
 [Local preparation](../validation/gsim-recheck/image-preflight.json) verified the Coding-BR certificate, AVB integrity, 23 unchanged descriptors and metadata for 319 paths. Only `gsim.ko` changed in EROFS. Test and recovery images are in `testes-offline/gsim-recheck-20261231-PIPmAj/image`. Recovery hashes match the device. Private files and images are not published.
+
+The [post-boot checker](../tools/check_gsim_device.py) passed on the [stock state](../validation/gsim-recheck/stock-check.json). It records identity, binding, hashes and interface state. Actual traffic and suspend require further tests.
 
 **No partition was written.** The trial requires specific authorization for `vendor_dlkm_a` and `vbmeta_a`. Before writing, confirm TWRP and read the backup copies and hashes. Stage the four named test and recovery images in TWRP-accessible storage. The [write](../tools/write_gsim_trial.sh) and [restore](../tools/restore_gsim_trial.sh) scripts check slot, size, mounts and hashes. They do not reboot. Restore the previous pair in TWRP if boot or identity fails. Networking and boot may be affected and manual recovery may be necessary.
