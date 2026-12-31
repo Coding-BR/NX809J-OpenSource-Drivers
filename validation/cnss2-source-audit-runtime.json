@@ -1,0 +1,629 @@
+{
+  "match": true,
+  "checks": {
+    "normalized_function_bodies": true,
+    "prefixes": true,
+    "alternatives": true,
+    "unwind": true,
+    "strings": true,
+    "objects:.rodata": true,
+    "objects:.data": true,
+    "objects:.bss": true,
+    "objects:.data..percpu": true,
+    "references:.text": true,
+    "references:.rodata": true,
+    "references:.data": true,
+    "records:__bug_table": true,
+    "records:__ksymtab": true,
+    "records:__jump_table": true,
+    "relocations:.rela.init.text": true,
+    "relocations:.rela.exit.text": true,
+    "relocations:.rela.data": true,
+    "relocations:.rela.init.data": true,
+    "relocations:.rela.exit.data": true,
+    "relocations:.rela.codetag.alloc_tags": true,
+    "relocations:.rela.gnu.linkonce.this_module": true,
+    "section:.init.text": true,
+    "section:.exit.text": true,
+    "section:__jump_table": true,
+    "section:.init.data": true,
+    "section:.exit.data": true,
+    "section:.data..percpu": true,
+    "section:.gnu.linkonce.this_module": true,
+    "allocation_tags": true,
+    "allocated_section_names": true,
+    "allocated:.data..once": true,
+    "allocated:.exit.data": true,
+    "allocated:.exit.text": true,
+    "allocated:.gnu.linkonce.this_module": true,
+    "allocated:.hyp.bss": true,
+    "allocated:.hyp.data": true,
+    "allocated:.hyp.event_ids": true,
+    "allocated:.hyp.patchable_function_entries": true,
+    "allocated:.hyp.rodata": true,
+    "allocated:.hyp.text": true,
+    "allocated:.init.data": true,
+    "allocated:.init.plt": true,
+    "allocated:.init.text": true,
+    "allocated:.note.Linux": true,
+    "allocated:.note.gnu.property": true,
+    "allocated:.plt": true,
+    "allocated:.rodata.__llvm_fs_discriminator__": true,
+    "allocated:.rodata.str": true,
+    "allocated:.text.ftrace_trampoline": true,
+    "allocated:__kcrctab": true,
+    "allocated:__ksymtab_strings": true,
+    "bug_line_locations": true
+  },
+  "bug_line_differences": [
+    {
+      "location": "('.text', ('symbol', 'cnss_cal_db_mem_update', 1140), 1104)",
+      "stock": 1351,
+      "candidate": 1368
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_dev_sol_handler', 836), 828)",
+      "stock": 652,
+      "candidate": 662
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_post', 1240), 1232)",
+      "stock": 652,
+      "candidate": 662
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 4376)",
+      "stock": 3585,
+      "candidate": 3607
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 4552)",
+      "stock": 3331,
+      "candidate": 3353
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 6044)",
+      "stock": 1297,
+      "candidate": 1312
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 6360)",
+      "stock": 1312,
+      "candidate": 1328
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 6588)",
+      "stock": 3596,
+      "candidate": 3618
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_driver_event_work', 8608), 8600)",
+      "stock": 652,
+      "candidate": 662
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_idle_restart', 1224), 1036)",
+      "stock": 1776,
+      "candidate": 1798
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pci_alloc_fw_mem', 480), 444)",
+      "stock": 5633,
+      "candidate": 5656
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pci_dev_powerup', 2608), 1840)",
+      "stock": 3966,
+      "candidate": 3968
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pci_dev_powerup', 2608), 2532)",
+      "stock": 3980,
+      "candidate": 3982
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pci_dev_shutdown', 2072), 816)",
+      "stock": 4054,
+      "candidate": 4056
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pci_set_mhi_state', 2380), 1380)",
+      "stock": 2468,
+      "candidate": 2470
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_pm_relax', 228), 220)",
+      "stock": 652,
+      "candidate": 662
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_remove', 820), 808)",
+      "stock": 6174,
+      "candidate": 6202
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_remove_sysfs', 216), 204)",
+      "stock": 6174,
+      "candidate": 6202
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlan_hw_disable_check', 552), 336)",
+      "stock": 6240,
+      "candidate": 6268
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlan_hw_enable', 284), 220)",
+      "stock": 6742,
+      "candidate": 6870
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlan_reg_driver_work', 804), 536)",
+      "stock": 4325,
+      "candidate": 4327
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlan_unregister_driver', 716), 428)",
+      "stock": 4486,
+      "candidate": 4488
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlan_unregister_driver', 716), 660)",
+      "stock": 4502,
+      "candidate": 4504
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlfw_server_arrive', 3448), 340)",
+      "stock": 3755,
+      "candidate": 3937
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlfw_server_exit', 448), 360)",
+      "stock": 3801,
+      "candidate": 3983
+    },
+    {
+      "location": "('.text', ('symbol', 'cnss_wlfw_wlan_cfg_send_sync', 2120), 1888)",
+      "stock": 2150,
+      "candidate": 2332
+    }
+  ],
+  "allocation_tag_line_differences": [
+    {
+      "symbol": "cnss_do_elf_ramdump._alloc_tag",
+      "stock": 4695,
+      "candidate": 4723
+    },
+    {
+      "symbol": "cnss_do_elf_ramdump._alloc_tag.117",
+      "stock": 4714,
+      "candidate": 4742
+    },
+    {
+      "symbol": "cnss_do_host_ramdump._alloc_tag",
+      "stock": 4888,
+      "candidate": 4916
+    },
+    {
+      "symbol": "cnss_do_host_ramdump._alloc_tag.237",
+      "stock": 4913,
+      "candidate": 4941
+    },
+    {
+      "symbol": "cnss_do_host_ramdump._alloc_tag.240",
+      "stock": 4934,
+      "candidate": 4962
+    },
+    {
+      "symbol": "cnss_driver_event_post._alloc_tag",
+      "stock": 1554,
+      "candidate": 1576
+    },
+    {
+      "symbol": "cnss_ims_process_wfc_call_ind_cb._alloc_tag",
+      "stock": 4436,
+      "candidate": 4638
+    },
+    {
+      "symbol": "cnss_ims_wfc_call_twt_cfg_send_sync._alloc_tag",
+      "stock": 3494,
+      "candidate": 3676
+    },
+    {
+      "symbol": "cnss_ims_wfc_call_twt_cfg_send_sync._alloc_tag.329",
+      "stock": 3498,
+      "candidate": 3680
+    },
+    {
+      "symbol": "cnss_pci_collect_host_dump_info._alloc_tag",
+      "stock": 7299,
+      "candidate": 7331
+    },
+    {
+      "symbol": "cnss_pci_dump_sram._alloc_tag",
+      "stock": 2339,
+      "candidate": 2341
+    },
+    {
+      "symbol": "cnss_pci_get_mhi_msi._alloc_tag",
+      "stock": 7916,
+      "candidate": 7948
+    },
+    {
+      "symbol": "cnss_pci_send_hang_event._alloc_tag",
+      "stock": 7269,
+      "candidate": 7301
+    },
+    {
+      "symbol": "cnss_power_misc_params_init._alloc_tag",
+      "stock": 2439,
+      "candidate": 2440
+    },
+    {
+      "symbol": "cnss_power_misc_params_init._alloc_tag.101",
+      "stock": 2480,
+      "candidate": 2481
+    },
+    {
+      "symbol": "cnss_power_misc_params_init._alloc_tag.111",
+      "stock": 2514,
+      "candidate": 2515
+    },
+    {
+      "symbol": "cnss_power_misc_params_init._alloc_tag.95",
+      "stock": 2460,
+      "candidate": 2461
+    },
+    {
+      "symbol": "cnss_register_bus_scale._alloc_tag",
+      "stock": 5443,
+      "candidate": 5471
+    },
+    {
+      "symbol": "cnss_register_ramdump_v2._alloc_tag",
+      "stock": 5106,
+      "candidate": 5134
+    },
+    {
+      "symbol": "cnss_schedule_recovery._alloc_tag",
+      "stock": 3397,
+      "candidate": 3419
+    },
+    {
+      "symbol": "cnss_set_host_param._alloc_tag",
+      "stock": 868,
+      "candidate": 878
+    },
+    {
+      "symbol": "cnss_thermal_cdev_register._alloc_tag",
+      "stock": 6867,
+      "candidate": 6995
+    },
+    {
+      "symbol": "cnss_wlan_reg_driver_work._alloc_tag",
+      "stock": 4327,
+      "candidate": 4329
+    },
+    {
+      "symbol": "cnss_wlfw_antenna_grant_send_sync._alloc_tag",
+      "stock": 2610,
+      "candidate": 2792
+    },
+    {
+      "symbol": "cnss_wlfw_antenna_grant_send_sync._alloc_tag.202",
+      "stock": 2614,
+      "candidate": 2796
+    },
+    {
+      "symbol": "cnss_wlfw_antenna_switch_send_sync._alloc_tag",
+      "stock": 2538,
+      "candidate": 2720
+    },
+    {
+      "symbol": "cnss_wlfw_antenna_switch_send_sync._alloc_tag.194",
+      "stock": 2542,
+      "candidate": 2724
+    },
+    {
+      "symbol": "cnss_wlfw_athdiag_read_send_sync._alloc_tag",
+      "stock": 2252,
+      "candidate": 2434
+    },
+    {
+      "symbol": "cnss_wlfw_athdiag_read_send_sync._alloc_tag.163",
+      "stock": 2256,
+      "candidate": 2438
+    },
+    {
+      "symbol": "cnss_wlfw_athdiag_write_send_sync._alloc_tag",
+      "stock": 2339,
+      "candidate": 2521
+    },
+    {
+      "symbol": "cnss_wlfw_athdiag_write_send_sync._alloc_tag.173",
+      "stock": 2343,
+      "candidate": 2525
+    },
+    {
+      "symbol": "cnss_wlfw_aux_dnld_send_sync._alloc_tag",
+      "stock": 1386,
+      "candidate": 1555
+    },
+    {
+      "symbol": "cnss_wlfw_aux_dnld_send_sync._alloc_tag.93",
+      "stock": 1390,
+      "candidate": 1559
+    },
+    {
+      "symbol": "cnss_wlfw_bdf_dnld_send_sync._alloc_tag",
+      "stock": 903,
+      "candidate": 1053
+    },
+    {
+      "symbol": "cnss_wlfw_bdf_dnld_send_sync._alloc_tag.38",
+      "stock": 907,
+      "candidate": 1057
+    },
+    {
+      "symbol": "cnss_wlfw_cal_done_ind_cb._alloc_tag",
+      "stock": 3254,
+      "candidate": 3436
+    },
+    {
+      "symbol": "cnss_wlfw_dynamic_feature_mask_send_sync._alloc_tag",
+      "stock": 2917,
+      "candidate": 3099
+    },
+    {
+      "symbol": "cnss_wlfw_dynamic_feature_mask_send_sync._alloc_tag.225",
+      "stock": 2921,
+      "candidate": 3103
+    },
+    {
+      "symbol": "cnss_wlfw_fw_mem_file_save_ind_cb._alloc_tag",
+      "stock": 3331,
+      "candidate": 3513
+    },
+    {
+      "symbol": "cnss_wlfw_fw_ready_ind_cb._alloc_tag",
+      "stock": 3129,
+      "candidate": 3311
+    },
+    {
+      "symbol": "cnss_wlfw_get_info_send_sync._alloc_tag",
+      "stock": 2984,
+      "candidate": 3166
+    },
+    {
+      "symbol": "cnss_wlfw_get_info_send_sync._alloc_tag.232",
+      "stock": 2988,
+      "candidate": 3170
+    },
+    {
+      "symbol": "cnss_wlfw_host_cap_send_sync._alloc_tag",
+      "stock": 347,
+      "candidate": 376
+    },
+    {
+      "symbol": "cnss_wlfw_host_cap_send_sync._alloc_tag.346",
+      "stock": 351,
+      "candidate": 380
+    },
+    {
+      "symbol": "cnss_wlfw_ind_register_send_sync._alloc_tag",
+      "stock": 163,
+      "candidate": 192
+    },
+    {
+      "symbol": "cnss_wlfw_ind_register_send_sync._alloc_tag.339",
+      "stock": 167,
+      "candidate": 196
+    },
+    {
+      "symbol": "cnss_wlfw_ini_send_sync._alloc_tag",
+      "stock": 2411,
+      "candidate": 2593
+    },
+    {
+      "symbol": "cnss_wlfw_ini_send_sync._alloc_tag.181",
+      "stock": 2415,
+      "candidate": 2597
+    },
+    {
+      "symbol": "cnss_wlfw_m3_dnld_send_sync._alloc_tag",
+      "stock": 1309,
+      "candidate": 1478
+    },
+    {
+      "symbol": "cnss_wlfw_m3_dnld_send_sync._alloc_tag.84",
+      "stock": 1313,
+      "candidate": 1482
+    },
+    {
+      "symbol": "cnss_wlfw_misc_req_send_sync._alloc_tag",
+      "stock": 1899,
+      "candidate": 2081
+    },
+    {
+      "symbol": "cnss_wlfw_misc_req_send_sync._alloc_tag.312",
+      "stock": 1905,
+      "candidate": 2087
+    },
+    {
+      "symbol": "cnss_wlfw_process_twt_cfg_ind._alloc_tag",
+      "stock": 3600,
+      "candidate": 3782
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_data_send_sync._alloc_tag",
+      "stock": 1517,
+      "candidate": 1699
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_data_send_sync._alloc_tag.109",
+      "stock": 1524,
+      "candidate": 1706
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_data_send_sync._alloc_tag.112",
+      "stock": 1532,
+      "candidate": 1714
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_dnld_send_sync._alloc_tag",
+      "stock": 1676,
+      "candidate": 1858
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_dnld_send_sync._alloc_tag.127",
+      "stock": 1680,
+      "candidate": 1862
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_trace_mem_info_send_sync._alloc_tag",
+      "stock": 2678,
+      "candidate": 2860
+    },
+    {
+      "symbol": "cnss_wlfw_qdss_trace_mem_info_send_sync._alloc_tag.209",
+      "stock": 2682,
+      "candidate": 2864
+    },
+    {
+      "symbol": "cnss_wlfw_respond_mem_send_sync._alloc_tag",
+      "stock": 500,
+      "candidate": 529
+    },
+    {
+      "symbol": "cnss_wlfw_respond_mem_send_sync._alloc_tag.6",
+      "stock": 504,
+      "candidate": 533
+    },
+    {
+      "symbol": "cnss_wlfw_send_host_wfc_call_status._alloc_tag",
+      "stock": 2760,
+      "candidate": 2942
+    },
+    {
+      "symbol": "cnss_wlfw_send_host_wfc_call_status._alloc_tag.216",
+      "stock": 2764,
+      "candidate": 2946
+    },
+    {
+      "symbol": "cnss_wlfw_soft_sku_dnld_send_sync._alloc_tag",
+      "stock": 1043,
+      "candidate": 1212
+    },
+    {
+      "symbol": "cnss_wlfw_soft_sku_dnld_send_sync._alloc_tag.51",
+      "stock": 1047,
+      "candidate": 1216
+    },
+    {
+      "symbol": "cnss_wlfw_tgt_cap_send_sync._alloc_tag",
+      "stock": 596,
+      "candidate": 625
+    },
+    {
+      "symbol": "cnss_wlfw_tgt_cap_send_sync._alloc_tag.17",
+      "stock": 600,
+      "candidate": 629
+    },
+    {
+      "symbol": "cnss_wlfw_tme_opt_file_dnld_send_sync._alloc_tag",
+      "stock": 1209,
+      "candidate": 1378
+    },
+    {
+      "symbol": "cnss_wlfw_tme_opt_file_dnld_send_sync._alloc_tag.69",
+      "stock": 1213,
+      "candidate": 1382
+    },
+    {
+      "symbol": "cnss_wlfw_tme_patch_dnld_send_sync._alloc_tag",
+      "stock": 1125,
+      "candidate": 1294
+    },
+    {
+      "symbol": "cnss_wlfw_tme_patch_dnld_send_sync._alloc_tag.60",
+      "stock": 1129,
+      "candidate": 1298
+    },
+    {
+      "symbol": "cnss_wlfw_wfc_call_status_send_sync._alloc_tag",
+      "stock": 2829,
+      "candidate": 3011
+    },
+    {
+      "symbol": "cnss_wlfw_wfc_call_status_send_sync._alloc_tag.414",
+      "stock": 2833,
+      "candidate": 3015
+    },
+    {
+      "symbol": "cnss_wlfw_wlan_cfg_send_sync._alloc_tag",
+      "stock": 2064,
+      "candidate": 2246
+    },
+    {
+      "symbol": "cnss_wlfw_wlan_cfg_send_sync._alloc_tag.147",
+      "stock": 2068,
+      "candidate": 2250
+    },
+    {
+      "symbol": "cnss_wlfw_wlan_mode_send_sync._alloc_tag",
+      "stock": 1984,
+      "candidate": 2166
+    },
+    {
+      "symbol": "cnss_wlfw_wlan_mode_send_sync._alloc_tag.139",
+      "stock": 1988,
+      "candidate": 2170
+    },
+    {
+      "symbol": "cnss_wlfw_xo_trim_ind_cb._alloc_tag",
+      "stock": 3467,
+      "candidate": 3649
+    },
+    {
+      "symbol": "coex_antenna_switch_to_mdm_send_sync_msg._alloc_tag",
+      "stock": 4162,
+      "candidate": 4364
+    },
+    {
+      "symbol": "coex_antenna_switch_to_mdm_send_sync_msg._alloc_tag.270",
+      "stock": 4166,
+      "candidate": 4368
+    },
+    {
+      "symbol": "coex_antenna_switch_to_wlan_send_sync_msg._alloc_tag",
+      "stock": 4091,
+      "candidate": 4293
+    },
+    {
+      "symbol": "coex_antenna_switch_to_wlan_send_sync_msg._alloc_tag.262",
+      "stock": 4095,
+      "candidate": 4297
+    },
+    {
+      "symbol": "ims_subscribe_for_indication_send_async._alloc_tag",
+      "stock": 4339,
+      "candidate": 4541
+    },
+    {
+      "symbol": "wlfw_new_server._alloc_tag",
+      "stock": 3822,
+      "candidate": 4004
+    },
+    {
+      "symbol": "wlfw_send_qdss_trace_mode_req._alloc_tag",
+      "stock": 1801,
+      "candidate": 1983
+    },
+    {
+      "symbol": "wlfw_send_qdss_trace_mode_req._alloc_tag.303",
+      "stock": 1805,
+      "candidate": 1987
+    }
+  ],
+  "stock_sha256": "c5d0df2847437956770935f7d30c625d8c503d49e4c5c711ffb71b3a6f9542aa",
+  "candidate_sha256": "7a5747d01e58912a8233695972083d60bca766b707915d2614965f85e585d4c9"
+}
