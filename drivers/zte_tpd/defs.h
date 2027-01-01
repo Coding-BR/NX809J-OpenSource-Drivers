@@ -530,7 +530,11 @@ struct point_info_struct {
     unsigned char reserved_002c[4];
     int edge_anchor_x;             /* 0x30 */
     int edge_anchor_y;             /* 0x34 */
-    unsigned char reserved_0038[24];
+    unsigned char reserved_0038[4];
+    int previous_x;                 /* 0x3c */
+    int previous_y;                 /* 0x40 */
+    unsigned char reserved_0044[4];
+    unsigned long previous_stamp;   /* 0x48 */
     unsigned char field_80;        /* 0x50 */
     union {
         unsigned char reserved_0051[2];
@@ -554,6 +558,8 @@ struct point_info_struct {
 static_assert(offsetof(struct point_info_struct, down_x) == 0x18);
 static_assert(offsetof(struct point_info_struct, edge_x) == 0x0c);
 static_assert(offsetof(struct point_info_struct, edge_anchor_x) == 0x30);
+static_assert(offsetof(struct point_info_struct, previous_x) == 0x3c);
+static_assert(offsetof(struct point_info_struct, previous_stamp) == 0x48);
 static_assert(offsetof(struct point_info_struct, up_x) == 0x24);
 static_assert(offsetof(struct point_info_struct, field_80) == 0x50);
 static_assert(offsetof(struct point_info_struct, field_83) == 0x53);

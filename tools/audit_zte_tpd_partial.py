@@ -159,6 +159,7 @@ SUITES['limit-area'] = 18228
 SUITES['ghost-area'] = 58782
 SUITES['touch-rotation'] = 1728
 SUITES['touch-press-state'] = 6000
+SUITES['touch-release-state'] = 8000
 
 
 def functions(path):
@@ -221,6 +222,10 @@ def main():
         if suite == 'protocol-state':
             checks['protocol_state_callbacks'] = (result.get('cfi_trap_cases') == 72 and
                                                   result.get('modeled_calls') == 434)
+        if suite == 'touch-release-state':
+            checks['touch_release_gesture_and_queue_coverage'] = result.get('coverage') == {
+                'queue_delay_500': 276, 'double_tap=true': 162,
+                'single_tap=true': 535, 'queue_delay_13': 59}
         if suite == 'edge-limit-write':
             checks['edge_limit_keyword_table'] = result.get('keyword_table_verified') is True
         if suite == 'misc-sysfs':

@@ -1376,3 +1376,13 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 "$TEST_PYTHON" tools/test_zte_tpd_touch_press_state.py --stock "$STOCK" \
   --candidate "$NEW_OUT/first/module/zte_tpd.ko"
 ~~~
+
+## Liberação de toque tipada · 01/01/2027 / Typed touch release
+
+**Parcial. Não instalar.** A liberação de contatos, o tempo de gestos e o agendamento de trabalho usam campos tipados. A [proveniência](../references/nx809j-zte-tpd/touch-release-20270101.json) registra os hashes. A comparação encontrou e corrigiu diferenças nas chamadas de tempo e em um offset de escrita.
+
+[8.000 estados](../validation/zte-tpd-touch-release-state-20270101.json) coincidiram em simulação. [Duas compilações](../validation/zte-tpd-touch-release-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-touch-release-strict-20270101.json) não apresentou os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-touch-release-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-touch-release-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-touch-release-suites-20270101.json) reúne 175 suítes e 893.019 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-touch-release-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Concorrência, latência e toque físico permanecem sem validação da candidata.
+
+**English.** Typed release state, gesture timing and queued work matched in 8,000 synthetic cases. Full equivalence and physical touch remain unverified.

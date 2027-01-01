@@ -1,0 +1,24 @@
+{
+  "scope": "Typed touch release handling, gesture timing and queued work.",
+  "baseline_revision": "4cac9c864912622685e486797b6615f8f9701c11",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/4cac9c864912622685e486797b6615f8f9701c11/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_touch_release.c": {
+      "previous_sha256": "5f86a56e0b6d1246ec65c04541fec90f6ecbfdedf336566ab1ce6dd07e7a2fcf",
+      "sha256": "f7aec0f161938eafebe0d051a221c4a5d1b9179f6384e315cf6fa45b88471827"
+    },
+    "drivers/zte_tpd/defs.h": {
+      "previous_sha256": "78f229cdaa83895fb813862a66e1b4f8da1b7ac8e722af68cdecc6e8768ab257",
+      "sha256": "4e4f4d21b7f14315a9c1b1089cf391d11b4d3b69f56e8ad8216434da42eb0ebe"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "f75ac87a7ae0815de62762343f1a528e836fdd463760ca230b6c9118f81a74d8",
+      "sha256": "535af21aa6edc64300143a704c4cadab559452c36d5f789cd1303e3eb69b8c2d"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, verified field offsets and seeded state/event comparisons.",
+  "limitations": "Log messages differ. Synthetic states do not establish concurrency, timing or physical touch equivalence. Full module equivalence remains unverified."
+}
