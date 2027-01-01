@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Leitura de caneta, headset e suspensão / Pen, headset and suspend reads
+
+Os três leitores agora usam o tipo declarado dos callbacks. A candidata anterior divergiu em 270 de 1.215 cenários. A versão corrigida passou nos 1.215 com serviços simulados. [Origem](../references/nx809j-zte-tpd/state-reader-cfi-evidence.md) · [Resultados](../validation/zte-tpd-state-reads-20270101/).
+
+A bateria soma **653.884 verificações em 145 suítes**. Dois builds independentes produziram SHA-256 `c25cf5c0a724e5fb1e33521762b8073436ca51928f6909ab65392316bb3f6ef3`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata continua parcial, sem assinatura e sem instalação.
+
+All 1,215 modeled reader cases passed. Two independent builds matched and strict compilation reported no diagnostics. The candidate remains partial, unsigned and uninstalled.
+
 ## Leitura de capa, luva e dobra / Cover, glove and fold reads
 
 Os três leitores agora usam o tipo declarado dos callbacks. A versão anterior divergiu em 144 de 648 cenários. A candidata corrigida passou nos 648, com tipos inválidos, leituras parciais e posições de arquivo simuladas. [Origem](../references/nx809j-zte-tpd/cover-reader-cfi-evidence.md) · [Resultados](../validation/zte-tpd-cover-reads-20270101/).

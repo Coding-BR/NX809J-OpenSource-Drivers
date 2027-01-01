@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · caneta, headset e suspensão / pen, headset and suspend
+
+[1.215 cenários](../validation/zte-tpd-state-reads-20270101/) passaram após corrigir 270 divergências de tipo. A bateria soma 653.884 verificações em 145 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
+
+All 1,215 modeled reader scenarios passed. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · zte_tpd · leitores de capa, luva e dobra / cover, glove and fold readers
 
 [648 cenários](../validation/zte-tpd-cover-reads-20270101/) passaram após corrigir 144 divergências de tipo. A bateria soma 652.669 verificações em 144 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A [consulta ao aparelho](../validation/zte-tpd-live-identity-20270101.json) confirmou o original carregado. Sem instalação.

@@ -125,11 +125,11 @@ struct ztp_device {
 	typeof(&tpd_set_palm_mode) slot_smart_cover_write;
 	typeof(&tpd_get_palm_mode) slot_glove_read;
 	typeof(&tpd_set_palm_mode) slot_glove_write;
-	unsigned long slot_suspend_read;
+	typeof(&tpd_get_palm_mode) slot_suspend_read;
 	unsigned long slot_suspend_write;
 	unsigned long slot_need_awake;
 	unsigned long slot_headset_write;
-	unsigned long slot_headset_read;
+	typeof(&tpd_get_palm_mode) slot_headset_read;
 	typeof(&tpd_set_rotation_limit_level) cb_set_rotation_limit_level;
 	typeof(&tpd_get_rotation_limit_level) cb_get_rotation_limit_level;
 	typeof(&tpd_set_display_rotation) cb_set_display_rotation;
@@ -158,7 +158,7 @@ struct ztp_device {
 	typeof(&tpd_get_sensibility_level) cb_get_sensibility_level;
 	typeof(&tpd_set_sensibility_level) cb_set_sensibility_level;
 	u8 reserved_f70[16];
-	unsigned long slot_pen_only_read;
+	typeof(&tpd_get_palm_mode) slot_pen_only_read;
 	unsigned long slot_pen_only_write;
 	u8 reserved_f90[8];
 	typeof(&tpd_test_cmd_show) cb_test_cmd_show;

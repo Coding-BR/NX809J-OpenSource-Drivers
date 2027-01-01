@@ -8,8 +8,7 @@ ssize_t suspend_show(struct file *file, char __user *buffer, size_t count, loff_
   __int64 result; // x0
   __int64 v5; // x8
   __int64 v8; // x22
-  void (__fastcall *v10)(_QWORD); // x8
-  __int64 v11; // x0
+  typeof(((struct ztp_device *)0)->slot_suspend_read) v10;
   int v12; // w0
   char s[32]; // [xsp+8h] [xbp-28h] BYREF
   __int64 v14; // [xsp+10h] [xbp-20h]
@@ -25,12 +24,10 @@ ssize_t suspend_show(struct file *file, char __user *buffer, size_t count, loff_
   if ( !v5 )
   {
     v8 = tpd_cdev;
-    v10 = *(void (__fastcall **)(_QWORD))(tpd_cdev + ZTP_OFFSET(slot_suspend_read));
+    v10 = *(typeof(v10) *)(tpd_cdev + ZTP_OFFSET(slot_suspend_read));
     if ( v10 )
     {
-      v11 = tpd_cdev;
-      /* CFI check removed */
-      v10(v11);
+      v10((struct ztp_device *)tpd_cdev);
     }
     printk(unk_3A127, "suspend_show", *(unsigned __int8 *)(v8 + 21));
     v12 = snprintf(s, 0x1Eu, "tp suspend is: %u\n", *(unsigned __int8 *)(v8 + 21));
