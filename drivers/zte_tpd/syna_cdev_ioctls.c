@@ -94,6 +94,22 @@ static __always_inline int syna_cdev_replace_info_buffer(struct syna_tcm *state,
 	return 0;
 }
 
+/* Encode the 20-byte configuration reply in the original wire layout. */
+static __always_inline void syna_cdev_encode_config(struct syna_tcm *state,
+                                                    u8 *out)
+{
+	struct tcm_dev *tcm = state->tcm_dev;
+
+	memset(out, 0, 20);
+	out[0] = (state->connected & ~0x08) | (state->power_state == 3 ? 0x08 : 0);
+	out[1] = tcm->protocol_version;
+	put_unaligned_le16(tcm->max_write_size, out + 2);
+	put_unaligned_le16(tcm->max_read_size, out + 4);
+	out[8] = tcm->predict_reading_enabled;
+	out[9] = qword_31700 >> 32;
+	out[10] = (u32)qword_31708 >> 2;
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -192,15 +208,11 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   struct mutex *v113;
   int v114; // w0
   __int64 v115; // x2
-  __int64 v116; // x24
   unsigned int v117; // w22
   void *v118; // x0
   void *v119; // x22
   struct device *v120; // x0
   struct device *v122; // x0
-  __int64 v125; // x8
-  __int64 v126; // x1
-  __int16 v127; // w8
   unsigned __int64 v128; // x8
   unsigned __int64 v129; // x8
   unsigned __int64 v131; // x9
@@ -1565,7 +1577,6 @@ LABEL_376:
         LODWORD(v6) = -22;
         goto LABEL_357;
       }
-      v116 = *v5;
       if ( (_BYTE)qword_31698 )
         printk(unk_38244, "syna_tcm_buf_lock", (unsigned __int8)qword_31698);
       mutex_lock(&qword_31668);
@@ -1594,23 +1605,8 @@ LABEL_179:
             LODWORD(qword_31660) = 20;
 LABEL_181:
             memset(v118, 0, v117);
-            v125 = qword_31658;
             HIDWORD(qword_31660) = 0;
-            *(_DWORD *)(qword_31658 + 16) = 0;
-            *(_QWORD *)v125 = 0;
-            *(_QWORD *)(v125 + 8) = 0;
-            v126 = qword_31658;
-            *(_WORD *)(qword_31658 + 2) = *(_DWORD *)(v116 + 56);
-            *(_WORD *)(v126 + 4) = *(_DWORD *)(v116 + 60);
-            LOBYTE(v125) = *(_BYTE *)v126 & 0xFE | *((_BYTE *)v5 + 1410);
-            *(_BYTE *)v126 = v125;
-            *(_BYTE *)v126 = v125 & 0xF7 | (8 * (*((_DWORD *)v5 + 351) == 3));
-            if ( *(_BYTE *)(v116 + 128) )
-              *(_BYTE *)(v126 + 1) = *(_BYTE *)(v116 + 128);
-            v127 = *(_WORD *)(v126 + 8) & 0xFFFE | *(unsigned __int8 *)(v116 + 890);
-            *(_WORD *)(v126 + 8) = v127;
-            *(_WORD *)(v126 + 8) = (unsigned __int8)v127 | (unsigned __int16)(WORD2(qword_31700) << 8);
-            *(_BYTE *)(v126 + 10) = (unsigned int)qword_31708 >> 2;
+            syna_cdev_encode_config((struct syna_tcm *)v5, v118);
             if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v128 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
               v128 = v27 & ((__int64)(v27 << 8) >> 8);
             if ( v128 > 0x7FFFFFFFECLL )
@@ -1622,7 +1618,7 @@ LABEL_181:
             _WriteStatusReg(TTBR0_EL1, v131);
             __isb(0xFu);
             _WriteStatusReg(DAIF, v129);
-            v132 = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v126, 20);
+            v132 = _arch_copy_to_user(v27 & 0xFF7FFFFFFFFFFFFFLL, v118, 20);
             v133 = _ReadStatusReg(DAIF);
             /* asm msr daifset */
             v135 = _ReadStatusReg(TTBR1_EL1) & 0xFFFFFFFFFFFFLL;

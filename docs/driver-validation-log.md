@@ -1697,3 +1697,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Buffer de informações · 01/01/2027
 
 [576 cenários](../validation/zte-tpd-info-buffer-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-info-buffer-suites-20270101.json) reuniu 212 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Resposta de configuração · 01/01/2027
+
+[10.368 cenários](../validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação após correção dos campos. A [regressão](../validation/zte-tpd-config-reply-suites-20270101.json) reuniu 213 suítes. Sem instalação ou teste físico. / Physical validation remains pending.

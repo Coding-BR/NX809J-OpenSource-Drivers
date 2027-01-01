@@ -1738,3 +1738,11 @@ A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.jso
 [576 cenários adicionais](../validation/zte-tpd-info-buffer-state-20270101.json) e 8.192 casos de cópia passaram em simulação. A [regressão](../validation/zte-tpd-info-buffer-suites-20270101.json) reuniu 212 suítes e 928.067 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-info-buffer-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-info-buffer-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-info-buffer-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-info-buffer-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-info-buffer-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
 
 **English.** Managed buffer replacement passed modeled checks. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.
+
+## Resposta de configuração · 01/01/2027 / Configuration reply
+
+**Parcial. Não instalar.** A resposta de 20 bytes usa os limites do controlador e os campos de previsão tipados. [Proveniência](../references/nx809j-zte-tpd/config-reply-20270101.json).
+
+[10.368 cenários](../validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação. A comparação corrigiu a seleção dos limites e do campo de previsão. A [regressão](../validation/zte-tpd-config-reply-suites-20270101.json) reuniu 213 suítes e 938.435 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-config-reply-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-config-reply-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-config-reply-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-config-reply-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-config-reply-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
+
+**English.** The configuration reply passed modeled checks after correcting the field mapping. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.

@@ -197,6 +197,7 @@ SUITES['legacy-ioctl'] = 107
 SUITES['modern-irq'] = 2880
 SUITES['hw-reset-ioctl'] = 4608
 SUITES['info-buffer'] = 576
+SUITES['config-reply'] = 10368
 
 
 def functions(path):

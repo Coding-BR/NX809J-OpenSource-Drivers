@@ -2217,3 +2217,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · Reset de hardware / hardware reset.** [4.608 cenários](validation/zte-tpd-hw-reset-ioctl-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · Buffer de informações / application-info buffer.** [576 cenários](validation/zte-tpd-info-buffer-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · Resposta de configuração / configuration reply.** [10.368 cenários](validation/zte-tpd-config-reply-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
