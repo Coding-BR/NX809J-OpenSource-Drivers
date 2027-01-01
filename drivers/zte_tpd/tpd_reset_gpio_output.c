@@ -1,6 +1,8 @@
+#include "zte_tpd_cfi.h"
+
 typedef void (*tpd_gpio_output_fn)(unsigned char value);
 
-void tpd_reset_gpio_output(unsigned char value)
+__nocfi void tpd_reset_gpio_output(unsigned char value)
 {
   tpd_gpio_output_fn callback; // x8
 
@@ -8,7 +10,7 @@ void tpd_reset_gpio_output(unsigned char value)
   if ( callback )
   {
     if ( *((_DWORD *)callback - 1) != (unsigned int)-1560483463 )
-      __break(0x8228u);
+      zte_tpd_cfi_fail_x8(callback, (u32)-1560483463);
     callback(value & 1);
   }
 }

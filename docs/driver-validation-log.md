@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · callbacks CFI
+
+A correção de CFI elevou o parser de 280/560 para 560/560 cenários e os demais callbacks de 258/408 para 408/408. A bateria completa passou em 614.067 verificações, com dois builds idênticos e compilação estrita sem diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md) · [Fontes](../references/nx809j-zte-tpd/cfi-evidence.md).
+
+CFI fixes improved parser coverage from 280/560 to 560/560 and other callbacks from 258/408 to 408/408. All 614,067 checks passed, with identical builds and no strict diagnostics. No installation.
+
+
 ## 2027-01-01 · zte_tpd · limites de captura / capture bounds
 
 Os 576 cenários de captura e saídas antecipadas coincidiram. A bateria soma 613.099 verificações em 122 suítes. Sem alteração da candidata ou instalação. [Relatório](zte-tpd-reconstruction.md)

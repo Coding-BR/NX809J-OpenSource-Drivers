@@ -1,4 +1,6 @@
-__int64 __fastcall syna_tcm_read_flash(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, int a5)
+#include "zte_tpd_cfi.h"
+
+__nocfi __int64 __fastcall syna_tcm_read_flash(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, int a5)
 {
   unsigned int v5; // w20
   size_t v10; // x19
@@ -84,7 +86,7 @@ LABEL_38:
 LABEL_21:
     v17 = *(_DWORD **)(a1 + 920);
     if ( *(v17 - 1) != 606091918 )
-      __break(0x8228u);
+      zte_tpd_cfi_fail_x8(v17, 606091918);
     v18 = ((__int64 (__fastcall *)(__int64, __int64, _BYTE *, __int64, _QWORD, _QWORD))v17)(a1, 19, v24, 6, 0, v15);
     if ( (v18 & 0x80000000) != 0 )
     {

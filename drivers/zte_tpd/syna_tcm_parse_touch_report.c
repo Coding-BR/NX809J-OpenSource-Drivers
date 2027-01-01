@@ -1,4 +1,25 @@
-int syna_tcm_parse_touch_report(struct tcm_dev *tcm, const u8 *report,
+/* Match the arm64 CFI trap encoding used by the original callbacks.
+ * The immediate identifies x9 or x10 as target and x17 as expected type.
+ */
+static __always_inline void zte_tpd_touch_cfi_fail_x9(const void *target)
+{
+	register unsigned long target_reg asm("x9") = (unsigned long)target;
+	register unsigned long type_reg asm("x17") = 1415872911UL;
+
+	asm volatile("brk #0x8229" : : "r"(target_reg), "r"(type_reg) : "memory");
+}
+
+static __always_inline void zte_tpd_touch_cfi_fail_x10(const void *target)
+{
+	register unsigned long target_reg asm("x10") = (unsigned long)target;
+	register unsigned long type_reg asm("x17") = 1415872911UL;
+
+	asm volatile("brk #0x822a" : : "r"(target_reg), "r"(type_reg) : "memory");
+}
+
+/* Callback type hashes are checked explicitly below. Avoid a second KCFI
+ * check based on the approximate decompiler prototypes of these calls. */
+__nocfi int syna_tcm_parse_touch_report(struct tcm_dev *tcm, const u8 *report,
 				unsigned int length, void *touch_data)
 {
   __int64 a1 = (__int64)tcm, a2 = (__int64)report;
@@ -893,7 +914,7 @@ LABEL_334:
           v30 = *(_QWORD *)(a1 + 968);
           v31 = v11;
           if ( *(v29 - 1) != 1415872911 )
-            __break(0x822Au);
+            zte_tpd_touch_cfi_fail_x10(v29);
           v28 = ((__int64 (__fastcall *)(__int64, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v29)(
                   16,
                   v6,
@@ -1532,7 +1553,7 @@ LABEL_10:
         v26 = *(_QWORD *)(a1 + 968);
         v27 = v11;
         if ( *(v25 - 1) != 1415872911 )
-          __break(0x822Au);
+          zte_tpd_touch_cfi_fail_x10(v25);
         v28 = ((__int64 (__fastcall *)(__int64, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v25)(
                 27,
                 v6,
@@ -1688,7 +1709,7 @@ LABEL_399:
           goto LABEL_19;
         v23 = *(_QWORD *)(a1 + 952);
         if ( *(v21 - 1) != 1415872911 )
-          __break(0x8229u);
+          zte_tpd_touch_cfi_fail_x9(v21);
         v24 = ((__int64 (__fastcall *)(_QWORD, _BYTE *, char *, __int64, _QWORD *, _QWORD, __int64))v21)(
                 v20,
                 v6,

@@ -1,4 +1,6 @@
-ssize_t tp_sensibility_level_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+#include "zte_tpd_cfi.h"
+
+__nocfi ssize_t tp_sensibility_level_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
 {
   __int64 a2 = (__int64)buffer;
   __int64 a3 = (__int64)count;
@@ -39,7 +41,7 @@ ssize_t tp_sensibility_level_write(struct file *file, const char __user *buffer,
     {
       v9 = v10;
       if ( *((_DWORD *)v8 - 1) != -506053183 )
-        __break(0x8228u);
+        zte_tpd_cfi_fail_x8(v8, (u32)-506053183);
       v8(v4, v9);
     }
   }

@@ -1,5 +1,14 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Callbacks e CFI / Callbacks and CFI
+
+A compilação anterior adicionava uma segunda verificação KCFI em chamadas indiretas com tipos aproximados. Em caminhos de toque, suspensão, GPIO, sysfs e flash, callbacks válidos podiam falhar. A correção preserva os prefixos de tipo e as instruções BRK do original. O parser passou de [280/560](../validation/zte-tpd-touch-callbacks-before.json) para [560/560](../validation/zte-tpd-touch-callbacks.json). Os demais callbacks passaram de [258/408](../validation/zte-tpd-cfi-callbacks-before.json) para [408/408](../validation/zte-tpd-cfi-callbacks.json). Há 87 chamadas válidas e 87 falhas CFI simuladas nesse segundo teste. [Fontes e método](../references/nx809j-zte-tpd/cfi-evidence.md).
+
+A bateria soma **614.067 verificações em 124 suítes**. Dois builds independentes produziram o mesmo SHA-256. A [compilação estrita](../validation/zte-tpd-strict.json) terminou sem diagnósticos. A [auditoria](../validation/zte-tpd-offline-audit.json) permanece em revisão. A comparação normalizada coincide em 112 de 359 nomes do original. A candidata continua parcial, sem assinatura e sem instalação. A [consulta ADB](../validation/zte-tpd-adb-cfi-check.json) não encontrou aparelho.
+
+The previous build added a second KCFI check to indirect calls with approximate types. Valid callbacks could fail in touch, suspend, GPIO, sysfs and flash paths. The correction preserves the stock type prefixes and BRK instructions. The parser improved from 280/560 to 560/560 scenarios. Other callbacks improved from 258/408 to 408/408, including 87 simulated valid calls and 87 CFI failures. The suite contains **614,067 checks across 124 suites**. Two independent builds matched and strict compilation reported no diagnostics. The audit remains under review, with 112 of 359 stock names matching in normalized comparison. The candidate is partial, unsigned and uninstalled. ADB found no device.
+
+
 ## Eventos e decodificação de toque / Touch events and decoding
 
 A notificação de quadros agora preserva o modo de espera do original. A versão anterior passou em 2.560 de 5.120 comparações e acordava tarefas adicionais quando a captura de quadros estava habilitada. A [versão corrigida](../validation/zte-tpd-touch-events.json) passou nos 5.120 cenários simulados. A [decodificação](../validation/zte-tpd-touch-parser.json) passou em 53.064 cenários de campos e laços limitados. Os [576 testes de limites](../validation/zte-tpd-touch-edges.json) cobrem a captura de quadros e saídas antecipadas. Callbacks personalizados e a entrada física ainda exigem validação. [Evidência da correção](../references/nx809j-zte-tpd/touch-wake-evidence.md).

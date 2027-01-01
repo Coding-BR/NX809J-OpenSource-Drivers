@@ -1,6 +1,8 @@
+#include "zte_tpd_cfi.h"
+
 #include "defs.h"
 
-int suspend_tp_need_awake(void)
+__nocfi int suspend_tp_need_awake(void)
 {
   int (*v0)(void); // x8
 
@@ -8,6 +10,6 @@ int suspend_tp_need_awake(void)
   if ( !v0 )
     return 0;
   if ( *((_DWORD *)v0 - 1) != -2139014615 )
-    __break(0x8228u);
+    zte_tpd_cfi_fail_x8(v0, (u32)-2139014615);
   return v0() & 1;
 }

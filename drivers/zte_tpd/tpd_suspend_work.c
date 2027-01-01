@@ -1,4 +1,6 @@
-void tpd_suspend_work(struct work_struct *work)
+#include "zte_tpd_cfi.h"
+
+__nocfi void tpd_suspend_work(struct work_struct *work)
 {
   (void)work;
   void (__fastcall *v0)(_QWORD); // x8
@@ -9,7 +11,7 @@ void tpd_suspend_work(struct work_struct *work)
   {
     v1 = *(_QWORD *)(tpd_cdev + ZTP_OFFSET(pm_context));
     if ( *((_DWORD *)v0 - 1) != -1066802076 )
-      __break(0x8228u);
+      zte_tpd_cfi_fail_x8(v0, (u32)-1066802076);
     v0(v1);
   }
 }

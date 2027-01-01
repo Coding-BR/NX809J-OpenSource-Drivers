@@ -25,6 +25,8 @@ SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
 SUITES['touch-edges'] = 576
 SUITES['touch-parser'] = 53064
+SUITES['touch-callbacks'] = 560
+SUITES['cfi-callbacks'] = 408
 SUITES['touch-events'] = 5120
 SUITES['ioctl-app-buffer'] = 8192
 SUITES['ioctl-queue'] = 2304
@@ -208,6 +210,12 @@ def main():
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
         if suite == 'touch-edges':
             checks['touch_capture_bounds'] = all(str(n) in result.get('copy_lengths', {}) for n in (0, 1, 204799, 204800))
+        if suite == 'cfi-callbacks':
+            checks['registered_cfi_coverage'] = (len(result.get('callbacks_by_function', {})) == 9 and
+                                                 len(result.get('traps_by_function', {})) == 9)
+        if suite == 'touch-callbacks':
+            checks['touch_callback_cfi_coverage'] = (result.get('callback_cases') == 140 and
+                                                     result.get('cfi_trap_cases') == 140)
         if suite == 'touch-parser':
             checks['touch_parser_output'] = result.get('output_written_cases', 0) > 0
         if suite == 'touch-events':

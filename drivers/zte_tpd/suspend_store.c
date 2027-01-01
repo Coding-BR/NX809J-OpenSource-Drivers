@@ -1,4 +1,6 @@
-ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+#include "zte_tpd_cfi.h"
+
+__nocfi ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
 {
   __int64 a2 = (__int64)buffer;
   __int64 a3 = (__int64)count;
@@ -37,7 +39,7 @@ ssize_t suspend_store(struct file *file, const char __user *buffer, size_t count
       if ( v7 )
       {
         if ( *(v7 - 1) != 953529488 )
-          __break(0x8228u);
+          zte_tpd_cfi_fail_x8(v7, 953529488);
         ((void (__fastcall *)(__int64, _QWORD))v7)(v4, 0);
       }
     }

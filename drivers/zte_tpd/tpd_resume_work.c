@@ -1,4 +1,6 @@
-void tpd_resume_work(struct work_struct *work)
+#include "zte_tpd_cfi.h"
+
+__nocfi void tpd_resume_work(struct work_struct *work)
 {
   (void)work;
   __int64 v0; // x19
@@ -11,7 +13,7 @@ void tpd_resume_work(struct work_struct *work)
   {
     v2 = *(_QWORD *)(tpd_cdev + ZTP_OFFSET(pm_context));
     if ( *((_DWORD *)v1 - 1) != -1066802076 )
-      __break(0x8228u);
+      zte_tpd_cfi_fail_x8(v1, (u32)-1066802076);
     v1(v2);
     *(_DWORD *)(v0 + 1192) = 0;
   }

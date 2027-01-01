@@ -318,5 +318,35 @@
     "usage": "Reviewed for device connection, firmware setup, disconnect and probe flow. NX809J behavior derived from its stock ELF; no upstream code copied.",
     "sha256": "c0cd4603460e3fb892f005141cce4bf669b1c875a73dcf710c6b1dafaa5327eb",
     "git_blob": "b037247a3dcf42b9178a91dc698f9ae6d892a390"
+  },
+  {
+    "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/arch/arm64/include/asm/brk-imm.h",
+    "revision": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "arch/arm64/include/asm/brk-imm.h",
+    "local": "references/nx809j-zte-tpd/upstream-linux-v6.12/arch/arm64/include/asm/brk-imm.h",
+    "license": "GPL-2.0-only",
+    "usage": "Reviewed arm64 CFI BRK immediate fields. Reference only, no source copied into driver.",
+    "sha256": "fc11ce4f381259b3c8ddc103471adcbe7ef3c9449d11f0b7bd5cdb45abc573a5",
+    "git_blob": "beb42c62b6acc53456af208cc1d415867ddd5b35"
+  },
+  {
+    "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/arch/arm64/kernel/traps.c",
+    "revision": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "arch/arm64/kernel/traps.c",
+    "local": "references/nx809j-zte-tpd/upstream-linux-v6.12/arch/arm64/kernel/traps.c",
+    "license": "GPL-2.0-only",
+    "usage": "Reviewed arm64 CFI trap handler register decoding. Reference only, no source copied into driver.",
+    "sha256": "44572ab3ceebc516c4825fea2a555cf9d9c37f8e4e36a4dbfbae6a47cfdeb862",
+    "git_blob": "563cbce11126960a810d22b1cac024787f283a4e"
+  },
+  {
+    "url": "https://github.com/torvalds/linux/blob/adc218676eef25575469234709c2d87185ca223a/include/linux/compiler-clang.h",
+    "revision": "adc218676eef25575469234709c2d87185ca223a",
+    "path": "include/linux/compiler-clang.h",
+    "local": "references/nx809j-zte-tpd/upstream-linux-v6.12/include/linux/compiler-clang.h",
+    "license": "GPL-2.0",
+    "usage": "Reviewed __nocfi Clang definition. Reference only, no source copied into driver.",
+    "sha256": "952565e81910ff0b61b45eb9bdc9927c38480b5986363f921fa98f328be0ad0f",
+    "git_blob": "4c1a39dcb624e9918dbaed72bf0c01bd0944b2df"
   }
 ]
