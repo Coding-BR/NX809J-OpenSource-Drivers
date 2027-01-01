@@ -875,3 +875,5 @@ The ARM64 comparison passed 648 scenarios across eight routines. Controller fiel
 ~~~sh
 python3 tools/test_zte_tpd_gesture_settings.py --stock "$STOCK" --candidate "$CANDIDATE"
 ~~~
+
+A [abertura e o estado da tela](../validation/zte-tpd-open-settings.json) coincidiram em 60 cenários ARM64. A comparação cobre o ajuste de dados privados na abertura, o encerramento, a flag de reinício da tela e o nome do painel. Logs foram ignorados. A auditoria totaliza 644.429 verificações em 132 suítes. Sem instalação. / File ownership adjustment, release, display reset flag and panel name matched in 60 emulated scenarios. Logs were ignored.

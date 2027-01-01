@@ -1281,3 +1281,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **01/01/2027 ·** [CoreSight · reprodução](coresight-repro-live.md). Duas compilações idênticas e identidade original confirmada por leitura. Há 16 dependentes ativos e cópia no ramdisk. Sem instalação. / Identical builds and live stock identity confirmed. Sixteen active dependents and a ramdisk copy remain relevant.
 
 **01/01/2027 ·** [zte_tpd · gestos e sono](zte-tpd-reconstruction.md). 648 cenários ARM64 coincidiram em oito rotinas. A auditoria soma 644.369 verificações em 131 suítes. Sem instalação. / Eight settings routines matched in emulation. Full equivalence remains pending.
+
+**01/01/2027 ·** [zte_tpd · abertura e tela](zte-tpd-reconstruction.md). 60 cenários coincidiram em simulação. A auditoria soma 644.429 verificações em 132 suítes. Sem instalação. / File and display settings matched in emulation.
