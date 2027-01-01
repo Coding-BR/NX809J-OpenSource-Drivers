@@ -65,3 +65,13 @@ A opção serial evita disputas de arquivos temporários observadas ao compilar 
 The device-derived configuration was used to build ARM64 LLCC and MMRM candidates. All 27 LLCC imports and all 44 MMRM imports matched the original CRCs. MMRM uses 42 kernel CRCs and two CRCs generated from the pinned Qualcomm clock source object. All 8 and 7 exports, 17 and 51 raw function bodies, and 14 and 43 shared KCFI tags matched respectively. Normalized runtime comparisons matched stock. Two separate build directories produced identical full files after source-path mapping.
 
 The candidates remain unsigned and uninstalled in this round. The generated vermagic is `6.12.23-4k` and stock uses `6.12.23-maybe-dirty-4k`. BTF was unavailable. Full stock-file equivalence, physical cache and clock operation, and resume remain unverified. The two clock CRCs do not validate the complete clock provider. The reports and reproduction commands above retain the evidence.
+
+## BTF e identidade no aparelho · 01/01/2027 / Runtime BTF and identity
+
+O [LLCC](../validation/llcc-live-build-id-20270101.json) está ativo com o Build ID original. O inventário situa o arquivo original em vendor_boot. O [MMRM](../validation/mmrm-live-build-id-20270101.json) está ativo com o Build ID da candidata assinada anteriormente, e o hash do arquivo em vendor_dlkm coincide com o relatório daquela instalação. Essa identidade é da candidata anterior, não da nova compilação.
+
+A comparação com o BTF do kernel em execução encontrou [13 layouts compartilhados no LLCC](../validation/llcc-runtime-btf-20270101.json) e [12 no MMRM](../validation/mmrm-runtime-btf-20270101.json). Duas cópias de cada módulo com BTF dividido foram idênticas. Os hashes são `888b2c2de2d2d9784bad95b719812d8f372755c820389b50993d60cda61a51df` e `b4373f4109c6ca819b75d7615aa091fb0165a86bd3035d3469e0108fac5aeaf5`. As [seções LLCC](../validation/llcc-btf-runtime-comparison-20270101.json) e [MMRM](../validation/mmrm-btf-runtime-comparison-20270101.json) permaneceram equivalentes às respectivas candidatas sem BTF na comparação normalizada.
+
+As novas candidatas continuam locais, sem assinatura ou instalação. Os tipos privados, a aceitação pelo kernel e as funções físicas ainda exigem validação. O LLCC em vendor_boot requer um plano de recuperação específico antes de qualquer ensaio.
+
+**English.** LLCC's live ID matches stock. MMRM's live ID and vendor file hash match an earlier signed candidate. The newly built candidates matched 13 and 12 selected shared layouts respectively, and produced reproducible split BTF. No new device installation occurred. Private ABI and hardware validation remain pending.

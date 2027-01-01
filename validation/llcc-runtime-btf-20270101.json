@@ -1,0 +1,89 @@
+{
+  "btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "candidate_sha256": "d296a5a7b6466588664bc7a58be5acc0519dd33b4e53a30ad7ea4950bd23a8dc",
+  "pahole_version": "v1.25",
+  "types": {
+    "device": {
+      "match": true,
+      "device_layout_sha256": "b0e639a4dd96312af367cd944e28e899295505cdf1384ef4bf2d1f10a0f60efe",
+      "candidate_layout_sha256": "b0e639a4dd96312af367cd944e28e899295505cdf1384ef4bf2d1f10a0f60efe"
+    },
+    "platform_device": {
+      "match": true,
+      "device_layout_sha256": "fa2c699ced34ff295372a304530ce972d0ae39489fbc83e37d77b67b8ede84d0",
+      "candidate_layout_sha256": "fa2c699ced34ff295372a304530ce972d0ae39489fbc83e37d77b67b8ede84d0"
+    },
+    "mutex": {
+      "match": true,
+      "device_layout_sha256": "ea1666814cd14c53d2d2b4ae72427487f3302ce6c7a011405cf0f84fd4889035",
+      "candidate_layout_sha256": "ea1666814cd14c53d2d2b4ae72427487f3302ce6c7a011405cf0f84fd4889035"
+    },
+    "raw_spinlock": {
+      "match": true,
+      "device_layout_sha256": "0c3ccca8920b3ca11447e06d567eac1274582e0f740c1905988fa1f92e0f95d5",
+      "candidate_layout_sha256": "0c3ccca8920b3ca11447e06d567eac1274582e0f740c1905988fa1f92e0f95d5"
+    },
+    "list_head": {
+      "match": true,
+      "device_layout_sha256": "4d14cf9717b5f2e18f29ee0c41ef4c9e985f81e3efff1cd37ae0ba8849f97c81",
+      "candidate_layout_sha256": "4d14cf9717b5f2e18f29ee0c41ef4c9e985f81e3efff1cd37ae0ba8849f97c81"
+    },
+    "completion": {
+      "match": true,
+      "device_layout_sha256": "f0a4cefd049f4146a629d1b25b9cd76ebe214678f3c7227c53e1938bcdd0d7f6",
+      "candidate_layout_sha256": "f0a4cefd049f4146a629d1b25b9cd76ebe214678f3c7227c53e1938bcdd0d7f6"
+    },
+    "work_struct": {
+      "match": true,
+      "device_layout_sha256": "a4a1a6d320f6c12c1f8ddd1ff18e08fb65a998f1745732e931144d8d38bac48b",
+      "candidate_layout_sha256": "a4a1a6d320f6c12c1f8ddd1ff18e08fb65a998f1745732e931144d8d38bac48b"
+    },
+    "wait_queue_head": {
+      "match": true,
+      "device_layout_sha256": "a25282461b67cbf8fac4a4b4df65cef31fb2dff35eee722178a0c6a865079a8f",
+      "candidate_layout_sha256": "a25282461b67cbf8fac4a4b4df65cef31fb2dff35eee722178a0c6a865079a8f"
+    },
+    "dev_pm_ops": {
+      "match": true,
+      "device_layout_sha256": "85f1b0c191b2c75da0c095309aafa579d8c10e6787dced6f35c2c80199e73194",
+      "candidate_layout_sha256": "85f1b0c191b2c75da0c095309aafa579d8c10e6787dced6f35c2c80199e73194"
+    },
+    "device_driver": {
+      "match": true,
+      "device_layout_sha256": "02111fbda784b924a70b1f512a7b572ba2e97caaee185315b094469a9caa79b7",
+      "candidate_layout_sha256": "02111fbda784b924a70b1f512a7b572ba2e97caaee185315b094469a9caa79b7"
+    },
+    "resource": {
+      "match": true,
+      "device_layout_sha256": "142b17478e057649029b40be7ddd2f7100a7f007b642afb3e5979ae95422e31c",
+      "candidate_layout_sha256": "142b17478e057649029b40be7ddd2f7100a7f007b642afb3e5979ae95422e31c"
+    },
+    "platform_device_id": {
+      "match": true,
+      "device_layout_sha256": "0e8f61c64d4083713bf9c3b89b09e2af7dd338b8a6a95421ad268cbb1afbb222",
+      "candidate_layout_sha256": "0e8f61c64d4083713bf9c3b89b09e2af7dd338b8a6a95421ad268cbb1afbb222"
+    },
+    "regmap_config": {
+      "match": true,
+      "device_layout_sha256": "6eb602a60b3c51f36eb7b58c4c111a580cf8d58b47d284f5e434e71514faa122",
+      "candidate_layout_sha256": "6eb602a60b3c51f36eb7b58c4c111a580cf8d58b47d284f5e434e71514faa122"
+    }
+  },
+  "layouts_match": true,
+  "scope": "Selected rendered layouts only; not complete ABI or physical validation.",
+  "split_btf": {
+    "copies_sha256": [
+      "888b2c2de2d2d9784bad95b719812d8f372755c820389b50993d60cda61a51df",
+      "888b2c2de2d2d9784bad95b719812d8f372755c820389b50993d60cda61a51df"
+    ],
+    "reproducible": true,
+    "flags": [
+      "--btf_gen_floats",
+      "-j1",
+      "--skip_encoding_btf_inconsistent_proto",
+      "--btf_gen_optimized",
+      "--lang_exclude=rust"
+    ],
+    "scope": "Host-only split BTF encoding and parsing against supplied base; no load."
+  }
+}
