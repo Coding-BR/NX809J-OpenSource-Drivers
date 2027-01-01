@@ -1,20 +1,16 @@
-int tpd_set_fake_sleep(struct ztp_device *cdev, int a2)
-{
-  unsigned long a1 = (unsigned long)cdev;
-  _DWORD *v3; // x8
-  int v4; // w9
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  v3 = *(_DWORD **)(a1 + ZTP_OFFSET(syna));
-  v4 = v3[351];
-  v3[379] = a2;
-  if ( v4 == 1 )
-  {
-    v3[378] = a2;
-    is_fake_sleep_mode = a2;
-  }
-  else
-  {
-    printk(unk_3B5E0, "tpd_set_fake_sleep");
-  }
-  return 0;
+int tpd_set_fake_sleep(struct ztp_device *cdev, int value)
+{
+	struct syna_tcm *tcm = cdev->syna;
+
+	tcm->resume_state_05ec = value;
+	if (tcm->power_state == 1) {
+		tcm->resume_state_05e8 = value;
+		is_fake_sleep_mode = value;
+	} else {
+		printk(unk_3B5E0, __func__);
+	}
+	return 0;
 }

@@ -1,27 +1,20 @@
-int tpd_set_singleaodgesture(struct ztp_device *cdev, int a2)
-{
-  unsigned long a1 = (unsigned long)cdev;
-  _DWORD *v3; // x20
-  __int64 v4; // x2
-  int v5; // w8
-  _BOOL4 v6; // w9
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  v3 = *(_DWORD **)(a1 + ZTP_OFFSET(syna));
-  if ( v3[351] == 1 )
-  {
-    v4 = (unsigned int)v3[366];
-    v5 = v3[367];
-    v6 = a2 > 0;
-    v3[365] = v6;
-    v3[364] = v4 | v5 | v6;
-  }
-  else
-  {
-    printk(unk_3B5E0, "tpd_set_singleaodgesture");
-    v4 = (unsigned int)v3[366];
-  }
-  printk(unk_3526D, "tpd_set_singleaodgesture", v4);
-  printk(unk_33365, "tpd_set_singleaodgesture", (unsigned int)v3[365]);
-  printk(unk_35831, "tpd_set_singleaodgesture", (unsigned int)v3[364]);
-  return 0;
+int tpd_set_singleaodgesture(struct ztp_device *cdev, int value)
+{
+	struct syna_tcm *tcm = cdev->syna;
+	u32 fp = tcm->gesture_config_05b8;
+
+	if (tcm->power_state == 1) {
+		tcm->gesture_config_05b4 = value > 0;
+		tcm->gesture_config_05b0 = tcm->gesture_config_05b4 | fp |
+					  tcm->gesture_config_05bc;
+	} else {
+		printk(unk_3B5E0, __func__);
+	}
+	printk(unk_3526D, __func__, fp);
+	printk(unk_33365, __func__, tcm->gesture_config_05b4);
+	printk(unk_35831, __func__, tcm->gesture_config_05b0);
+	return 0;
 }

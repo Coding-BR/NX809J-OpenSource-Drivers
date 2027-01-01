@@ -164,6 +164,7 @@ SUITES['ghost-check'] = 9000
 SUITES['ghost-work'] = 256
 SUITES['syna-ghost-reset'] = 12
 SUITES['typed-getters'] = 3000
+SUITES['typed-setters'] = 768
 
 
 def functions(path):
@@ -226,6 +227,10 @@ def main():
         if suite == 'protocol-state':
             checks['protocol_state_callbacks'] = (result.get('cfi_trap_cases') == 72 and
                                                   result.get('modeled_calls') == 434)
+        if suite == 'typed-setters':
+            checks['typed_setter_coverage'] = (len(result.get('cases', {})) == 7 and
+                result['cases'].get('tpd_set_one_key') == 192 and
+                sum(result['cases'].values()) == 768)
         if suite == 'typed-getters':
             checks['typed_getter_coverage'] = (len(result.get('cases', {})) == 15 and
                 set(result['cases'].values()) == {200})

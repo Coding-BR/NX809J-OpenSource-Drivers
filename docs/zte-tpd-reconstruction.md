@@ -1435,3 +1435,13 @@ O [resumo](../validation/zte-tpd-syna-ghost-reset-suites-20270101.json) reúne 1
 O [resumo](../validation/zte-tpd-typed-getters-suites-20270101.json) reúne 179 suítes e 905.287 verificações. A [auditoria](../validation/zte-tpd-typed-getters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
 
 **English.** Fifteen typed getters matched in 3,000 synthetic state comparisons. Log output and physical operation remain unverified.
+
+## Escritores de estado tipados · 01/01/2027 / Typed state setters
+
+**Parcial. Não instalar.** Sete rotinas de gestos, tecla e sono usam campos tipados. [Proveniência e hashes](../references/nx809j-zte-tpd/typed-setters-20270101.json).
+
+[768 casos](../validation/zte-tpd-typed-setters-state-20270101.json) coincidiram em simulação para memória, globais e retornos. Os logs não foram comparados. [Duas compilações](../validation/zte-tpd-typed-setters-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-typed-setters-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-typed-setters-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-typed-setters-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-typed-setters-suites-20270101.json) reúne 180 suítes e 906.055 verificações. A [auditoria](../validation/zte-tpd-typed-setters-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. O comportamento físico permanece sem validação.
+
+**English.** Seven typed setters matched in 768 synthetic state comparisons. Logs and physical operation remain unverified.

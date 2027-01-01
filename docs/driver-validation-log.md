@@ -1561,3 +1561,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · leitores tipados / typed getters
 
 [3.000 casos](../validation/zte-tpd-typed-getters-state-20270101.json) coincidiram em simulação para 15 leitores. [179 suítes](../validation/zte-tpd-typed-getters-suites-20270101.json) reuniram 905.287 verificações. Logs e hardware não foram validados. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · escritores tipados / typed setters
+
+[768 casos](../validation/zte-tpd-typed-setters-state-20270101.json) coincidiram em simulação para sete escritores. [180 suítes](../validation/zte-tpd-typed-setters-suites-20270101.json) reuniram 906.055 verificações. Logs e hardware não foram validados. / Full equivalence remains unverified.

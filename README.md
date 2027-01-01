@@ -2149,3 +2149,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · recuperação Synaptics / Synaptics ghost reset.** [12 cenários](validation/zte-tpd-syna-ghost-reset-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · leitores tipados / typed getters.** [3.000 casos](validation/zte-tpd-typed-getters-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · escritores tipados / typed setters.** [768 casos](validation/zte-tpd-typed-setters-state-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
