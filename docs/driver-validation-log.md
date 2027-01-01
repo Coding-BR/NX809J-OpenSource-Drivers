@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · provedores EVA no aparelho / live providers
+
+[A consulta somente de leitura](eva-live-provider-status.md) confirmou IDs originais de LLCC, Gunyah msgq e EVA. O MMRM apresentou a srcversion da fonte candidata. O inventário anterior localiza LLCC e msgq em vendor_boot e MMRM em duas partições. Nenhuma instalação ocorreu.
+
+Read-only identity evidence and historical partition locations are recorded in the linked report.
+
 ## 2027-01-01 · msm-eva · configuração do aparelho
 
 [A revisão](msm-eva-offline-review.md) reproduziu 252 CRCs de importação e 491 corpos de função em duas compilações idênticas. A exportação `msm_cvp_open` continua divergente. O runtime integral permanece diferente. Outros 52 cenários iniciais, 24 de limite e falha de alocação e 24 de abertura bem-sucedida em ARM64 coincidiram com serviços simulados. Sem instalação.

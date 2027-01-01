@@ -10,7 +10,7 @@ The device-config build generated 224 kernel CRCs and 28 direct provider CRCs fr
 
 The `msm_cvp_open` export still differs. Seven of eight exports match. Selected relocations passed after checking constant ranges. Full runtime differs. Provider builds use stock diagnostic data for their own transitive imports. Four providers reported unresolved transitive symbols at that stage. Full equivalence remains pending. No signing or installation occurred.
 
-[Evidências / Evidence](../validation/msm-eva-device-config-20270101/) · [Análise de versão / Version review](module-vermagic-provenance.md)
+[Evidências / Evidence](../validation/msm-eva-device-config-20270101/) · [Análise de versão / Version review](module-vermagic-provenance.md) · [Identidade no aparelho / Device identity](eva-live-provider-status.md)
 
 Uma comparação ARM64 em [52 cenários](../validation/msm-eva-device-config-20270101/open-initial-arm64.json) confirmou os caminhos iniciais de núcleo ausente e sessão de boot desabilitada. Os testes observaram o retorno, o estado do núcleo e chamadas de registro simuladas. Outros [24 cenários](../validation/msm-eva-device-config-20270101/open-limits-arm64.json) compararam limite seguro e falha simulada de alocação com lista vazia. Outros [24 cenários de abertura](../validation/msm-eva-device-config-20270101/open-success-arm64.json) compararam a inicialização bem-sucedida com serviços simulados. Foram conferidos os vínculos da lista, estado, referência, nome e latência de QoS. Concorrência e hardware permanecem sem teste. A [busca de fontes](../references/nx809j-msm-eva-source-abi/eva-source-search-20270101.json) encontrou uma cópia idêntica dos arquivos centrais da OnePlus. Ela não resolveu a divergência de exportação.
 
