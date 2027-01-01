@@ -1,0 +1,32 @@
+{
+  "scope": "Ghost diagnostic read and write handlers.",
+  "baseline_revision": "4f9479fc51a9a403c1b1251e8bac242d0bed773a",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/ghost_debug_read.c": {
+      "sha256": "302d423ede5dc3b7701cef24f312976009c408a45d36d52832ca66a48a20d633",
+      "previous_sha256": "990bee158d87147421025105bec824f0c3bc4439e998eeed85254f3bef538ae1"
+    },
+    "drivers/zte_tpd/ghost_debug_write.c": {
+      "sha256": "31baab3e2d4e3f9c0ef5987fc97b14d0ba4fe4472e1fec080454081de8596b3e",
+      "previous_sha256": "e6c8876efbfe1a6b202c03459a7bdb48a17d17a35e67897ad38aade216db060f"
+    },
+    "tools/test_zte_tpd_edge_limit_write.py": {
+      "sha256": "469eb5b8e7f1c50b10f8659d22c5bff82d65af7a1f7b388f03a291f4e09f5cc1",
+      "previous_sha256": "04d771ba5dc690ff14e6025306bb75b13cc21ea8f9dba7b0bf70fb25865ccca6"
+    },
+    "tools/test_zte_tpd_ghost_debug_read.py": {
+      "sha256": "064d8523c1e865fa4c6753065b434d4826380454f586c395b688eb0eb93fe518"
+    },
+    "tools/test_zte_tpd_ghost_debug_write.py": {
+      "sha256": "9329c3eeb211f4452d4f18be850ae15fb250a9a354c86bf6cd951362ba5df6d5"
+    },
+    "tools/audit_zte_tpd_ghost_debug.py": {
+      "sha256": "6c29e62742bbe277dd65c9c9bb29cf7f0edbd999257a627d1e403f1202570e4e"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled kernel services. No new external source used.",
+  "limitations": "Diagnostic log text and physical operation not fully verified."
+}

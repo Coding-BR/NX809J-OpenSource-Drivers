@@ -1696,3 +1696,11 @@ A [regressão](../validation/zte-tpd-edge-commands-suites-20270101.json) reuniu 
 A [regressão](../validation/zte-tpd-platform-probe-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-platform-probe-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-platform-probe-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-platform-probe-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-platform-probe-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-platform-probe-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. Não houve teste físico.
 
 **English.** Platform initialization passed modeled checks with two documented cleanup differences. Full equivalence and physical operation remain unverified.
+
+## Diagnóstico de toque fantasma · 01/01/2027 / Ghost diagnostics
+
+**Parcial. Não instalar.** A leitura e a escrita usam os campos tipados de configuração. A comparação preserva a saída de ajuda observada no binário. [Proveniência](../references/nx809j-zte-tpd/ghost-debug-20270101.json).
+
+Os [280 casos de leitura](../validation/zte-tpd-ghost-debug-read-20270101.json) e [36 casos de escrita](../validation/zte-tpd-ghost-debug-write-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-ghost-debug-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-ghost-debug-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-ghost-debug-strict-20270101.json), a [verificação limpa](../validation/zte-tpd-ghost-debug-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-ghost-debug-btf-layouts-20270101.json) passaram. A [revisão de instalação](../validation/zte-tpd-ghost-debug-trial-20270101.json) permanece pendente. Código e vermagic diferem do original. Logs e operação física seguem sem verificação integral.
+
+**English.** Ghost diagnostic handlers passed modeled read and write cases. Physical operation remains unverified.

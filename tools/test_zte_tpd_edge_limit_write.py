@@ -63,7 +63,7 @@ class EdgeWrite(Touch):
                         self.stubs[stub] = name
                         self.uc.mem_write(stub, struct.pack("<I", 0xd65f03c0))
                         targets[TEXT + sym["st_value"]] = stub
-            start, size = self.fn["tp_edge_report_limit_write"]
+            start, size = self.fn[next(iter(self.fn))]
             for pc in range(start, start+size, 4):
                 word, = struct.unpack("<I", self.uc.mem_read(pc, 4))
                 if word & 0xfc000000 != 0x94000000:
