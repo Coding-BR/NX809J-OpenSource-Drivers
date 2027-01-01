@@ -1077,3 +1077,21 @@ Use the pinned Android pahole 1.25, LLVM objcopy, and bpftool. Provide the autho
 python3 tools/check_zte_tpd_runtime_layouts.py \
   --btf "$RUNTIME_BTF" --candidate "$LINKED_KO" --encode-out "$NEW_HOST_DIR"
 ~~~
+
+## Layouts estruturados e identidade ativa · 01/01/2027
+
+**Ainda parcial. Não instalar.** A [comparação estruturada](../validation/zte-tpd-structured-btf-layouts-20270101.json) encontrou 32 tipos compartilhados selecionados com tamanhos, membros, offsets, bitfields e tipos normalizados coincidentes entre o BTF do kernel em execução e o BTF da candidata. A seleção inclui estruturas de entrada, trabalho, temporizadores, arquivos e dispositivos. Tipos apontados são comparados pelo nome, sem validar automaticamente seus membros. Alinhamento geral e comportamento em execução não são comprovados por esse teste.
+
+As [duas cópias com BTF dividido](../validation/zte-tpd-structured-btf-build-20270101.json) foram idênticas. A [consulta ADB somente de leitura](../validation/zte-tpd-live-identity-refresh-20270101.json) confirmou que o `zte_tpd` ativo tem o Build ID do original. Essa identidade não comprova todas as funções físicas. A comparação normalizada anterior continua em 112 de 359 nomes de funções do original, sem representar porcentagem de conclusão. Persistem diferenças de código e `vermagic`. Não houve instalação.
+
+**English.** Thirty-two selected shared types match in size, members, offsets, bitfields and normalized types. Two split-BTF copies were identical. The live module's Build ID matches stock. Code and vermagic still differ, and full equivalence remains unverified. No installation occurred.
+
+~~~sh
+python3 tools/build_split_btf_review.py --candidate "$LINKED_KO" \
+  --base-btf "$RUNTIME_BTF" --out "$NEW_HOST_DIR"
+python3 tools/compare_btf_struct_layouts.py --device-btf "$RUNTIME_BTF" \
+  --candidate-btf "$NEW_HOST_DIR/standalone.btf" \
+  --type device --type platform_device --type input_dev --type work_struct
+~~~
+
+A [lista completa de 32 tipos](../validation/zte-tpd-structured-btf-layouts-20270101.json) está no relatório. O comando acima mostra uma seleção curta para reprodução.

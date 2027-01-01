@@ -1485,3 +1485,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · AW9620x — reset e identificação
 
 [A sequência de reset revisada](aw9620x-nx809j-offline-review.md#reset-e-identificação--01012027--reset-and-identification) passou em 192 cenários ARM64 simulados após 192 divergências na versão anterior. A [compilação reproduzível](../validation/aw9620x-soft-reset-build-20270101.json) mantém 63/63 CRCs de importação, mas a comparação de código e o `vermagic` ainda diferem. Não instalado. / Reset matched in simulation after correction. Full equivalence remains unverified.
+
+## 01/01/2027 · zte_tpd — estruturas e identidade atual
+
+[32 layouts selecionados](../validation/zte-tpd-structured-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-structured-btf-build-20270101.json) reproduziu. O [Build ID ativo](../validation/zte-tpd-live-identity-refresh-20270101.json) corresponde ao original. A reconstrução permanece parcial e sem instalação. / Selected layouts match; the live Build ID is stock. Full equivalence remains pending.
