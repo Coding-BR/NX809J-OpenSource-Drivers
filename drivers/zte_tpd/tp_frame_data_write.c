@@ -1,38 +1,4 @@
-ssize_t tp_frame_data_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
-{
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+// SPDX-License-Identifier: GPL-2.0-only
+#include "zte_tpd_command_write.h"
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  _BOOL8 v6; // x2
-  typeof(((struct ztp_device *)0)->cb_set_frame_data) v7; // x8
-  _BOOL8 v8; // x1
-  _BOOL4 v9; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v10; // [xsp+8h] [xbp-8h]
-
-  v3 = a3;
-  v10 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v9 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v9) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    v6 = v9;
-    printk(unk_374F7, "tp_frame_data_write", v6);
-    v7 = *(typeof(v7) *)(v4 + ZTP_OFFSET(cb_set_frame_data));
-    if ( v7 )
-    {
-      v8 = !!v9;
-      /* CFI check removed */
-      v7((struct ztp_device *)v4, v8);
-    }
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
-}
+ZTP_DEFINE_COMMAND_WRITE(tp_frame_data_write, cb_set_frame_data, 1)

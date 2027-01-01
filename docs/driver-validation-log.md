@@ -1645,3 +1645,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Estado de identificação e BBAT · 01/01/2027
 
 [96 cenários adicionais](../validation/zte-tpd-probe-status-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-probe-status-suites-20270101.json) reuniu 204 suítes. A [compilação rigorosa](../validation/zte-tpd-probe-status-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comandos de gestos e modos · 01/01/2027
+
+[216 cenários](../validation/zte-tpd-gesture-commands-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gesture-commands-suites-20270101.json) reuniu 204 suítes. A [compilação rigorosa](../validation/zte-tpd-gesture-commands-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

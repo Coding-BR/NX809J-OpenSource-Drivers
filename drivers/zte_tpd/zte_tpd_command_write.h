@@ -16,7 +16,7 @@ ssize_t name(struct file *file, const char __user *buffer, size_t count,    \
 		return -EINVAL;                                            \
 	pr_info("%s: %u\n", __func__, value);                            \
 	if (dev->slot)                                                      \
-		dev->slot(dev, (normalize) ? !!value : value);              \
+		dev->slot(dev, (normalize) == 5 ? (value ? 5 : 0) : ((normalize) ? !!value : value));              \
 	return count;                                                      \
 }
 

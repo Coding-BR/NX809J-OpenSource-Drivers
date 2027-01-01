@@ -1,0 +1,39 @@
+{
+  "scope": "Six gesture and mode proc writers.",
+  "baseline_revision": "586894c753f0f6a53af74500b753f8e8d652bba9",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_frame_data_write.c": {
+      "previous_sha256": "9a11a34ca76b2a51462d31bb5202e52d23f8548821165506802cb120a898d961",
+      "sha256": "ba6919bd3321567e1e57eb3785ff0bd3ec0240ac587beee6eecb08bb0a90604c"
+    },
+    "drivers/zte_tpd/tp_palm_mode_write.c": {
+      "previous_sha256": "9a181db34b65a26cf6d1fd833e0211b3446e8e45ac878c9deea3b46bac60206f",
+      "sha256": "76b9ca155f87b58eb96694e8da83a35d3c37aa1d5eaf3c7e0abf682df6827629"
+    },
+    "drivers/zte_tpd/tp_single_aod_write.c": {
+      "previous_sha256": "d45acd63a422184ad7a85d7ed302c776e9b4e0095b9d38e507dffec42a873441",
+      "sha256": "4372fa27fa0cd121edac95d3a68f19590f2e9a5a5ee6011c9dfb67a76beab15b"
+    },
+    "drivers/zte_tpd/tp_single_game_write.c": {
+      "previous_sha256": "7ea1e317ef7b201785301989d18dbc65e46c1d7e452ab7214acc4477f5a47d49",
+      "sha256": "1385045e5eba3ec32449777bd6ff7537855b5c3f6ae0bee7b7644ae837d940ca"
+    },
+    "drivers/zte_tpd/tp_single_tap_write.c": {
+      "previous_sha256": "95c2efbf3393c1d116a4b4e79a5a6c02af6e80acf155d78d439ba19f2c85bd16",
+      "sha256": "27fc8f2008f7a49d8238e39e4af67a4626a2f3142d4314fa1f51f575fadee25e"
+    },
+    "drivers/zte_tpd/tp_wake_gesture_write.c": {
+      "previous_sha256": "4cb63ff209f91240384202f6a56c4db2a40083222e2788615f0b90881e38d7f4",
+      "sha256": "df9f0084a7b918068abd7a5380286fe5215e3a686fa5c334ded96684c12a0f86"
+    },
+    "drivers/zte_tpd/zte_tpd_command_write.h": {
+      "previous_sha256": "5def18b3973bbbededb722d325071ff14ead131ec8d40cdf943d3306e5c2b9c4",
+      "sha256": "a7de10abf3ec9bb2cdd8349ba335e2d70fa153d62c198cd93a97293524de6b28"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "Three gestures map nonzero to 5; other commands map nonzero to 1. Parsing and callbacks are modeled. Logging differs and is not compared."
+}

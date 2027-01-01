@@ -1,0 +1,44 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.altinstructions",
+    ".rela.init.eh_frame",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".init.eh_frame",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "aeb49cfbe6b49f872bbecfeef6ece0bc807150c7b76e7eab3a59d9951b392fb7",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 107,
+    "stock_names": 359
+  },
+  "previous_sha256": "821286ed1e2bc947328a77955a2963d77edc39b642f558d1f6064e5087800a00",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "aeb49cfbe6b49f872bbecfeef6ece0bc807150c7b76e7eab3a59d9951b392fb7",
+  "signed": false,
+  "source_sha256": {
+    "tp_frame_data_write.c": "ba6919bd3321567e1e57eb3785ff0bd3ec0240ac587beee6eecb08bb0a90604c",
+    "tp_palm_mode_write.c": "76b9ca155f87b58eb96694e8da83a35d3c37aa1d5eaf3c7e0abf682df6827629",
+    "tp_single_aod_write.c": "4372fa27fa0cd121edac95d3a68f19590f2e9a5a5ee6011c9dfb67a76beab15b",
+    "tp_single_game_write.c": "1385045e5eba3ec32449777bd6ff7537855b5c3f6ae0bee7b7644ae837d940ca",
+    "tp_single_tap_write.c": "27fc8f2008f7a49d8238e39e4af67a4626a2f3142d4314fa1f51f575fadee25e",
+    "tp_wake_gesture_write.c": "df9f0084a7b918068abd7a5380286fe5215e3a686fa5c334ded96684c12a0f86",
+    "zte_tpd_command_write.h": "a7de10abf3ec9bb2cdd8349ba335e2d70fa153d62c198cd93a97293524de6b28"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

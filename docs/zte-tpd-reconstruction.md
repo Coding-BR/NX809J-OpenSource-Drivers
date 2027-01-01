@@ -1630,3 +1630,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [96 cenários de identificação](../validation/zte-tpd-probe-status-state-20270101.json) passaram em simulação. As 432 comparações BBAT e os testes de escrita existentes também passaram. A [regressão](../validation/zte-tpd-probe-status-suites-20270101.json) reuniu 204 suítes e 919.531 verificações. A [auditoria](../validation/zte-tpd-probe-status-build-20270101.json), a [verificação limpa](../validation/zte-tpd-probe-status-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-probe-status-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-probe-status-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-probe-status-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. Logs e funcionamento físico seguem sem validação integral.
 
 **English.** Probe and BBAT status handlers passed modeled checks. Offline build checks passed. Physical operation remains unverified.
+
+## Comandos de gestos e modos · 01/01/2027 / Gesture and mode commands
+
+**Parcial. Não instalar.** Os seis comandos encaminham os valores aos callbacks tipados. Os três gestos convertem valores diferentes de zero em 5. Os comandos de tela, palma e despertar convertem em 1. Os logs da candidata diferem do original e ficam fora da comparação. [Proveniência](../references/nx809j-zte-tpd/gesture-commands-20270101.json).
+
+[216 cenários](../validation/zte-tpd-gesture-commands-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-gesture-commands-suites-20270101.json) reuniu 204 suítes e 919.531 verificações. A [auditoria](../validation/zte-tpd-gesture-commands-build-20270101.json), a [verificação limpa](../validation/zte-tpd-gesture-commands-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-gesture-commands-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-gesture-commands-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-gesture-commands-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
+
+**English.** Six gesture and mode writers passed modeled checks. Logging differs. Physical operation remains unverified.
