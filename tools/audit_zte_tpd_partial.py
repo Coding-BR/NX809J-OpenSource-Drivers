@@ -157,6 +157,7 @@ SUITES['zlog-debug'] = 96
 SUITES['report-counted-loops'] = 1200
 SUITES['limit-area'] = 18228
 SUITES['ghost-area'] = 58782
+SUITES['touch-rotation'] = 1728
 
 
 def functions(path):

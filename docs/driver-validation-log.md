@@ -1533,3 +1533,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · área de rejeição / ghost contact area
 
 [58.782 casos](../validation/zte-tpd-ghost-area-20270101.json) coincidiram em simulação. [172 suítes](../validation/zte-tpd-ghost-area-suites-20270101.json) reuniram 877.291 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · rotação de toque / touch rotation
+
+[1.728 casos](../validation/zte-tpd-touch-rotation-20270101.json) coincidiram em simulação após corrigir o offset de escrita. [173 suítes](../validation/zte-tpd-touch-rotation-suites-20270101.json) reuniram 879.019 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.

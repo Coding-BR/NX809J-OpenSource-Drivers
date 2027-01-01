@@ -1,51 +1,30 @@
-int tpd_set_display_rotation(struct ztp_device *cdev, int a2)
-{
-  unsigned long a1 = (unsigned long)cdev;
-  _QWORD *v4; // x20
-  __int64 v7; // x9
-  unsigned int v8; // w21
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
 
-  v4 = *(_QWORD **)(a1 + ZTP_OFFSET(syna));
-  printk(unk_34878, "tpd_set_display_rotation");
-  if ( !v4 )
-    return -22;
-  v7 = v4[78];
-  if ( *(_DWORD *)(v7 + 184) && (*(_BYTE *)(v7 + 188) & 1) != 0 )
-    v8 = 0;
-  else
-    v8 = *(_DWORD *)(*v4 + 524LL);
-  *(_DWORD *)(a1 + 16) = a2;
-  *((_DWORD *)v4 + 386) = a2;
-  printk(unk_37B3D, "tpd_set_display_rotation", *(unsigned int *)(a1 + 16));
-  if ( *((_DWORD *)v4 + 351) != 1 )
-  {
-    printk(unk_3C397, "tpd_set_display_rotation", 0);
-    msleep(200);
-    if ( *((_DWORD *)v4 + 351) != 1 )
-    {
-      printk(unk_3C397, "tpd_set_display_rotation", 1);
-      msleep(200);
-      if ( *((_DWORD *)v4 + 351) != 1 )
-      {
-        printk(unk_3C397, "tpd_set_display_rotation", 2);
-        msleep(200);
-        if ( *((_DWORD *)v4 + 351) != 1 )
-        {
-          printk(unk_3C397, "tpd_set_display_rotation", 3);
-          msleep(200);
-          if ( *((_DWORD *)v4 + 351) != 1 )
-          {
-            printk(unk_3C397, "tpd_set_display_rotation", 4);
-            msleep(200);
-            printk("%s", (const char *)unk_38BA1);
-            return -22;
-          }
-        }
-      }
-    }
-  }
-  if ( (syna_dev_set_display_rotation((struct syna_tcm *)v4,
-                                      *(_DWORD *)(a1 + 16), v8) & 0x80000000) != 0 )
-    printk("%s", (const char *)unk_36936);
-  return *(unsigned int *)(a1 + 16);
+int tpd_set_display_rotation(struct ztp_device *cdev, int rotation)
+{
+	struct syna_tcm *syna = cdev->syna;
+	unsigned int delay;
+	int attempt;
+
+	if (!syna)
+		return -EINVAL;
+	if (syna->hw_if->irq_id && (syna->hw_if->irq_enabled & 1))
+		delay = 0;
+	else
+		delay = syna->tcm_dev->command_delay_ms;
+
+	cdev->touch_rotation = rotation;
+	syna->resume_rotation_0608 = rotation;
+	for (attempt = 0; attempt < 5; attempt++) {
+		if (READ_ONCE(syna->power_state) == 1)
+			break;
+		msleep(200);
+	}
+	if (attempt == 5)
+		return -EINVAL;
+
+	/* The original returns the stored rotation even if the command fails. */
+	syna_dev_set_display_rotation(syna, rotation, delay);
+	return cdev->touch_rotation;
 }

@@ -2135,3 +2135,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · limites de toque / touch limits.** [18.228 casos](validation/zte-tpd-limit-area-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · área de rejeição / ghost contact area.** [58.782 casos](validation/zte-tpd-ghost-area-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · rotação de toque / touch rotation.** [1.728 casos](validation/zte-tpd-touch-rotation-20270101.json) coincidiram em simulação após a correção do offset. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).

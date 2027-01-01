@@ -1338,3 +1338,22 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 "$TEST_PYTHON" tools/test_zte_tpd_ghost_area.py --stock "$STOCK" \
   --candidate "$NEW_OUT/first/module/zte_tpd.ko"
 ~~~
+
+## Rotação de toque tipada · 01/01/2027 / Typed touch rotation
+
+**Parcial. Não instalar.** A função usa os campos tipados de rotação e espera até cinco vezes pelo controlador. A comparação detectou uma escrita no offset vizinho, corrigida para 0x608. O campo 0x60c permanece preservado. A [proveniência](../references/nx809j-zte-tpd/touch-rotation-20270101.json) registra os hashes. Os logs diferem.
+
+[1.728 casos](../validation/zte-tpd-touch-rotation-20270101.json) coincidiram em emulação para prontidão, interrupção e retorno do comando. [Duas compilações](../validation/zte-tpd-touch-rotation-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-touch-rotation-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-touch-rotation-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-touch-rotation-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-touch-rotation-suites-20270101.json) reúne 173 suítes e 879.019 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-touch-rotation-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. A candidata não foi instalada.
+
+**English.** Rotation state and controller readiness use typed fields. A neighboring offset error was corrected. The 1,728 cases matched in emulation. Physical rotation and full module equivalence remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_touch_rotation.sh
+"$TEST_PYTHON" tools/test_zte_tpd_touch_rotation.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~

@@ -1,0 +1,16 @@
+{
+  "scope": "Typed display rotation state and controller readiness handling.",
+  "baseline_revision": "68a4377a327074c30bc9fd0e002aeea5a5bbdec3",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/68a4377a327074c30bc9fd0e002aeea5a5bbdec3/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_set_display_rotation.c": {
+      "previous_sha256": "efefcad6e50d1b7261202346dbed67be6b8a5b66b4b617d223b8cf8fcaf4e492",
+      "sha256": "1e42785f74d80a2047e8c99321b09a3aaef6d4e10257f05eee1942ae9ac639d3"
+    }
+  },
+  "evidence": "Authorized stock ARM64 function, verified layout offsets and modeled controller readiness/command responses.",
+  "limitations": "The field at 0x608 is distinct from display_rotation at 0x60c. Logs differ. Physical rotation and full module equivalence remain unverified."
+}
