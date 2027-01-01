@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · capa, luva e dobra / cover, glove and fold
+
+Os escritores agora usam o tipo declarado e normalizam entradas não nulas. [84 cenários](../validation/zte-tpd-cover-writes-20270101/) passaram após corrigir 24 divergências. A bateria soma 652.021 verificações em 143 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
+
+All 84 modeled scenarios passed after correcting 24 differences. Two builds matched. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · zte_tpd · eventos UFP / UFP events
 
 [256 cenários](../validation/zte-tpd-shared-gesture-20270101/ufp-events.json) passaram com notificações, conclusão e trabalho adiado simulados. A bateria soma 651.937 verificações em 142 suítes. Sem instalação.

@@ -1,0 +1,152 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "472d2d578f26c44d80a368e78f1f92ca24b4cb95479ea07d5f047528299fa966",
+  "case_count": 84,
+  "passed": 60,
+  "match": false,
+  "differences": 24,
+  "examples": [
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "30",
+      "callback_present": true,
+      "valid_type": false,
+      "stock": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          1794684057
+        ]
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    },
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "30",
+      "callback_present": true,
+      "valid_type": true,
+      "stock": [
+        1,
+        [
+          0
+        ],
+        null
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    },
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "310a",
+      "callback_present": true,
+      "valid_type": false,
+      "stock": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          1794684057
+        ]
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    },
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "310a",
+      "callback_present": true,
+      "valid_type": true,
+      "stock": [
+        2,
+        [
+          1
+        ],
+        null
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    },
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "32",
+      "callback_present": true,
+      "valid_type": false,
+      "stock": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          1794684057
+        ]
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    },
+    {
+      "writer": "tp_smart_cover_write",
+      "input_hex": "32",
+      "callback_present": true,
+      "valid_type": true,
+      "stock": [
+        1,
+        [
+          1
+        ],
+        null
+      ],
+      "candidate": [
+        null,
+        [],
+        [
+          33320,
+          true,
+          2583851341
+        ]
+      ]
+    }
+  ],
+  "callback_cases": 12,
+  "cfi_trap_cases": 12,
+  "device_access": false,
+  "scope": "Three proc writers with modeled user parsing and callback type checks."
+}

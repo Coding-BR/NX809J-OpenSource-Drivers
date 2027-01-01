@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Escrita de capa, luva e dobra / Cover, glove and fold writes
+
+Os três escritores agora usam o tipo declarado do callback e normalizam valores não nulos para 1. A versão anterior divergiu em 24 de 84 cenários. A candidata corrigida passou nos 84, incluindo ausência de callback e verificação simulada do tipo. [Evidência](../references/nx809j-zte-tpd/cover-writer-cfi-evidence.md) · [Resultados](../validation/zte-tpd-cover-writes-20270101/).
+
+A bateria soma **652.021 verificações em 143 suítes**. Dois builds independentes produziram SHA-256 `ce5594c32bf0564fceda09319c42b1e4f97db518b56d0566c264240b4c30a26b`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The three writers now use the declared callback type and normalize nonzero values to one. All 84 modeled scenarios passed. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified.
+
 ## Estado compartilhado de gestos / Shared gesture state
 
 A candidata agora usa os campos da estrutura `ufp_tp_ops` para conclusão, indicadores e retomada. O original também normaliza a escrita de bloqueio de dedo para 0 ou 1. A versão anterior divergiu em 56 de 168 cenários de escrita, 16 de 40 de retomada e 3 de 12 de liberação de entrada. A versão corrigida passou nos três testes com serviços simulados.

@@ -1,38 +1,23 @@
-ssize_t tp_smart_cover_write(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "zte_tpd_cfi.h"
+
+__nocfi ssize_t tp_smart_cover_write(struct file *file, const char __user *buffer,
+                       size_t count, loff_t *offset)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+    struct ztp_device *cdev = (struct ztp_device *)tpd_cdev;
+    typeof(cdev->slot_smart_cover_write) callback;
+    unsigned int value;
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  _BOOL8 v6; // x2
-  void (__fastcall *v7)(__int64, _BOOL8); // x8
-  _BOOL8 v8; // x1
-  _BOOL4 v9; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v10; // [xsp+8h] [xbp-8h]
-
-  v3 = a3;
-  v10 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v9 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v9) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    v6 = v9;
-    printk(unk_328A8, "tp_smart_cover_write", v6);
-    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(slot_smart_cover_write));
-    if ( v7 )
-    {
-      v8 = v9;
-      /* CFI check removed */
-      v7(v4, v8);
+    (void)file;
+    (void)offset;
+    if (kstrtouint_from_user(buffer, count, 10, &value))
+        return -EINVAL;
+    printk(unk_328A8, "tp_smart_cover_write", value);
+    callback = cdev->slot_smart_cover_write;
+    if (callback) {
+        if (*(u32 *)((char *)callback - sizeof(u32)) != 0x6af8b499)
+            zte_tpd_cfi_fail_x8(callback, 0x6af8b499);
+        callback(cdev, !!value);
     }
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
+    return count;
 }
