@@ -1168,3 +1168,24 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento de auditoria completa e das demais suítes está na seção anterior. Use a candidata tipada de entrega de toque como referência anterior.
+
+## Configuração de boot em C tipado · 01/01/2027 / Typed boot configuration
+
+**Parcial. Não instalar.** A leitura `syna_tcm_read_flash_boot_config` usa campos explícitos para as localizações das versões 1 e 3. Os offsets 0x0c e 0x10 têm verificações em compilação. A [proveniência](../references/nx809j-zte-tpd/read-boot-typed-20270101.json) registra os hashes. Os nomes dos campos são inferidos pelo uso observado.
+
+[3.360 casos](../validation/zte-tpd-read-boot-layout-20270101.json) coincidiram com o original em emulação, incluindo localizações distintas, erros de alocação e leitura e multiplicação com retorno a 32 bits. Ponteiros ausentes são protegidos na candidata. A leitura física de flash não foi realizada.
+
+As [duas compilações](../validation/zte-tpd-read-boot-typed-build-20270101.json) coincidiram. A [compilação rigorosa](../validation/zte-tpd-read-boot-typed-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-read-boot-typed-btf-layouts-20270101.json) coincidem e o [BTF dividido](../validation/zte-tpd-read-boot-typed-btf-build-20270101.json) reproduziu. O [resumo](../validation/zte-tpd-read-boot-typed-suites-20270101.json) reúne 165 suítes e 677.745 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-read-boot-typed-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem.
+
+**English.** Boot configuration locations for versions 1 and 3 use typed fields with compile-time offset checks. The 3,360 simulated cases matched. Two builds matched and selected strict warnings were clean. Full equivalence and physical flash access remain unverified. No module was installed.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_read_boot_review.sh
+"$TEST_PYTHON" tools/test_zte_tpd_read_boot_layout.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~
+
+O procedimento completo de auditoria está nas seções anteriores. Use a candidata da leitura de flash como referência anterior.

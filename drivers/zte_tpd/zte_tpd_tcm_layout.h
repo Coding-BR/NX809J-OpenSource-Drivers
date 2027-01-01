@@ -112,13 +112,26 @@ struct tcm_application_info {
 	u8 num_of_force_elecs[0x02];
 };
 
+/* Two little-endian fields in the boot configuration location. */
+struct tcm_boot_config_location {
+	u8 start[2];
+	u8 blocks[2];
+};
+
 struct tcm_boot_info {
 	u8 version;
 	u8 reserved_01[0x03];
 	u8 write_block_size_words;
 	u8 erase_page_size_words[0x02];
 	u8 max_write_payload_size[0x02];
-	u8 reserved_09[0x0b];
+	union {
+		u8 reserved_09[0x0b];
+		struct {
+			u8 boot_config_prefix[3];
+			struct tcm_boot_config_location boot_config_v1;
+			struct tcm_boot_config_location boot_config_v3;
+		};
+	};
 	u8 v3_page_size_words;
 	u8 reserved_15[0x0b];
 };
@@ -378,6 +391,8 @@ static_assert(offsetof(struct tcm_application_info, customer_config_id) == 0x10)
 static_assert(offsetof(struct tcm_application_info, max_x) == 0x20);
 static_assert(offsetof(struct tcm_application_info, num_of_image_rows) == 0x28);
 static_assert(sizeof(struct tcm_boot_info) == 0x20);
+static_assert(offsetof(struct tcm_boot_info, boot_config_v1) == 0x0c);
+static_assert(offsetof(struct tcm_boot_info, boot_config_v3) == 0x10);
 static_assert(offsetof(struct tcm_boot_info, write_block_size_words) == 0x04);
 static_assert(offsetof(struct tcm_boot_info, erase_page_size_words) == 0x05);
 static_assert(offsetof(struct tcm_boot_info, max_write_payload_size) == 0x07);

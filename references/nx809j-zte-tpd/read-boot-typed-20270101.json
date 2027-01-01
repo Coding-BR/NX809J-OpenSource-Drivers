@@ -1,0 +1,20 @@
+{
+  "scope": "Typed boot configuration locations reconstructed from the authorized stock ARM64 module and existing project source. No external source imported.",
+  "baseline_revision": "e531ab13c5d472e6d39624c05b3800d2c55401f4",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/e531ab13c5d472e6d39624c05b3800d2c55401f4/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only (newly authored changes, consistent with project files)",
+  "files": {
+    "drivers/zte_tpd/syna_tcm_read_flash_boot_config.c": {
+      "previous_sha256": "da531ecabecbab2f3a07eef99c13273b24355b78fea481ef02f2a07537a1071e",
+      "sha256": "b8e8dc7fde2148520fdbb82a929ae4ae244547ca2c49039c63c9a45b4cf032dc"
+    },
+    "drivers/zte_tpd/zte_tpd_tcm_layout.h": {
+      "previous_sha256": "af435c38f8651d07950ab20cc8ba639990f787ce8c1256bb442abbdd0fd53e08",
+      "sha256": "3adec5fa31615318dd15f0aee74e8979fac55d7f003f09ba9bfb295dadf237ae"
+    }
+  },
+  "evidence": "Stock ARM64 boot configuration reader uses little-endian fields at offsets 0x0c and 0x10 for versions 1 and 3. Compile-time assertions preserve layout.",
+  "limitations": "Field names are inferred from usage. Missing device, access, buffer or boot-info pointers are guarded in the candidate. Allocation and flash are simulated; physical flash was not accessed."
+}

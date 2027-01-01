@@ -1501,3 +1501,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ### 01/01/2027 · zte_tpd · leitura de flash tipada / Typed flash read
 
 [A rotina](zte-tpd-reconstruction.md#leitura-de-flash-em-c-tipado--01012027--typed-flash-read) foi reescrita em C tipado. [5.472 casos](../validation/zte-tpd-read-flash-20270101.json) coincidiram com transporte simulado, incluindo falhas e múltiplos blocos. [164 suítes](../validation/zte-tpd-read-flash-typed-suites-20270101.json) reuniram 674.385 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · configuração de boot tipada / Typed boot configuration
+
+[A leitura](zte-tpd-reconstruction.md#configuração-de-boot-em-c-tipado--01012027--typed-boot-configuration) usa campos tipados das versões 1 e 3. [3.360 casos](../validation/zte-tpd-read-boot-layout-20270101.json) coincidiram em simulação. [165 suítes](../validation/zte-tpd-read-boot-typed-suites-20270101.json) reuniram 677.745 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.

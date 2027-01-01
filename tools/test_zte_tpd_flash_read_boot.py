@@ -53,6 +53,9 @@ class ReadBoot(FlashCaller):
         put(uc, TCM+0xe0, "<B", case["version"])
         put(uc, TCM+0xec, "<HH", case["start"], case["blocks"])
         put(uc, TCM+0xf0, "<HH", case["start"], case["blocks"])
+        if "locations" in case:
+            for off, location in zip((0xec, 0xf0), case["locations"]):
+                put(uc, TCM+off, "<HH", *location)
         put(uc, BUF+0x20, "<Q", TCM+0xe0 if case["boot"] else 0)
         put(uc, BUF+0x2c, "<I", case["block"])
         put(uc, BUF+0x40, "<Q", OLD if case["capacity"] else 0)

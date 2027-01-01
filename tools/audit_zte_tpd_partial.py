@@ -414,6 +414,13 @@ def main():
             and flash['multi_chunk_cases'] > 0
             and all(flash[k] == v for k, v in hashes.items()))
         tests['read-flash'] = flash['passed']
+    boot_path = args.reports / 'zte-tpd-read-boot-layout.json'
+    if boot_path.exists():
+        boot = json.loads(boot_path.read_text())
+        checks['read-boot-layout'] = (boot['match'] is True and boot['device_access'] is False
+            and boot['passed'] == boot['case_count'] == 3360 and boot['read_cases'] > 0
+            and all(boot[k] == v for k, v in hashes.items()))
+        tests['read-boot-layout'] = boot['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
     checks['function_comparison_evidence'] = (

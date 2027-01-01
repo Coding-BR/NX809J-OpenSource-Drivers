@@ -11,23 +11,21 @@ int syna_tcm_read_flash_boot_config(struct tcm_dev *tcm,
 				    struct tcm_flash_access *access,
 				    struct tcm_buffer *buffer, unsigned int delay)
 {
-	const u8 *info;
+	const struct tcm_boot_config_location *location;
 	u32 start, blocks, bytes;
-	unsigned int offset;
 	int ret;
 
 	if (!tcm || !access || !buffer || tcm->firmware_mode == 1 ||
 	    !access->boot_info)
 		return -241;
-	info = (const u8 *)access->boot_info;
-	if (info[0] == 1)
-		offset = 12;
-	else if (info[0] == 3)
-		offset = 16;
+	if (access->boot_info->version == 1)
+		location = &access->boot_info->boot_config_v1;
+	else if (access->boot_info->version == 3)
+		location = &access->boot_info->boot_config_v3;
 	else
 		return -241;
-	start = get_unaligned_le16(info + offset) * access->write_block_size;
-	blocks = get_unaligned_le16(info + offset + 2);
+	start = get_unaligned_le16(location->start) * access->write_block_size;
+	blocks = get_unaligned_le16(location->blocks);
 	bytes = blocks * access->write_block_size;
 	if (!start || !bytes)
 		return -241;
