@@ -28,6 +28,7 @@ SUITES['touch-parser'] = 53064
 SUITES['touch-callbacks'] = 560
 SUITES['cfi-callbacks'] = 408
 SUITES['active-objects'] = 11760
+SUITES['flash-chunks'] = 7776
 SUITES['touch-events'] = 5120
 SUITES['ioctl-app-buffer'] = 8192
 SUITES['ioctl-queue'] = 2304
@@ -211,6 +212,9 @@ def main():
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
         if suite == 'touch-edges':
             checks['touch_capture_bounds'] = all(str(n) in result.get('copy_lengths', {}) for n in (0, 1, 204799, 204800))
+        if suite == 'flash-chunks':
+            checks['flash_chunk_coverage'] = result.get('coverage') == {
+                'multi_chunk': 400, 'successful_copy': 1572, 'error_return': 6204}
         if suite == 'active-objects':
             checks['active_contact_coverage'] = (result.get('verified_contacts') == 8064 and
                                                   result.get('boundary_cases') == 9408)
