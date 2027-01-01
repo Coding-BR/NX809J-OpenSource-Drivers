@@ -1,0 +1,71 @@
+{
+  "inputs_sha256": {
+    "validation/pci-ipc-device-config-20270101.json": "2b4e9c9608c7ff3b020ebc22f79e68102e7d227b9db0d64ab7b0ec8ef4a0bcf4",
+    "validation/pci-msm-device-config-rproc-export-20270101.json": "ec87e74f695f8556e8d252a5524a84dbaeccbae60b9df406b1b0c8e32b698ab7",
+    "validation/pci-msm-provider-source-abis.json": "a51bee29c5abbbb7170ba2aecf0197e2c80d95ac45c4971c6e2a51d195183dff",
+    "validation/pci-provider-live-ownership-20270101.json": "c30bf9fd371fe1b0756c4707916657e82b628faa7d67e942e2af507b3efa8283"
+  },
+  "scope": "Live ownership markers plus source-built CRC evidence. Ownership does not verify runtime equivalence of providers.",
+  "symbols": {
+    "crm_dump_regs": {
+      "crc": "0x591cb0f8",
+      "provider": "crm_v2",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "crm_get_device": {
+      "crc": "0x161d4845",
+      "provider": "crm_v2",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "crm_read_curr_perf_ol": {
+      "crc": "0x3593258e",
+      "provider": "crm_v2",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "crm_write_perf_ol": {
+      "crc": "0xfa602d8a",
+      "provider": "crm_v2",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "crm_write_pwr_states": {
+      "crc": "0x69ccc88e",
+      "provider": "crm_v2",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "ipc_log_context_create": {
+      "crc": "0x946a038b",
+      "provider": "qcom_ipc_logging",
+      "source_evidence": "validation/pci-ipc-device-config-20270101.json"
+    },
+    "ipc_log_context_destroy": {
+      "crc": "0x059e503c",
+      "provider": "qcom_ipc_logging",
+      "source_evidence": "validation/pci-ipc-device-config-20270101.json"
+    },
+    "ipc_log_string": {
+      "crc": "0x5feed93c",
+      "provider": "qcom_ipc_logging",
+      "source_evidence": "validation/pci-ipc-device-config-20270101.json"
+    },
+    "msm_gpio_mpm_wake_set": {
+      "crc": "0xd7c04c7b",
+      "provider": "pinctrl_msm",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "pcie_pdc_cfg_irq": {
+      "crc": "0xec96de03",
+      "provider": "pcie_pdc",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "qcom_clk_dump": {
+      "crc": "0x0314d35c",
+      "provider": "clk_qcom",
+      "source_evidence": "validation/pci-msm-provider-source-abis.json"
+    },
+    "qcom_register_early_ssr_notifier": {
+      "crc": "0xeb954a17",
+      "provider": "rproc_qcom_common",
+      "source_evidence": "validation/pci-msm-device-config-rproc-export-20270101.json"
+    }
+  }
+}

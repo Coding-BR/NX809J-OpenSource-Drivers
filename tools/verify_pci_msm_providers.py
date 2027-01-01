@@ -1,46 +1,39 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Check available PCIe provider CRCs and record inferred ownership."""
+"""Verify PCIe provider ownership, source CRCs and diagnostic symbol table."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
-from audit_offline_candidate import exports, run, versions
+
+from audit_pci_ipc_device import ROOT, sha, versions
+from audit_pci_provider_ownership import build
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--stock", type=Path, required=True)
 p.add_argument("--provider-dir", type=Path, required=True)
 p.add_argument("--symvers", type=Path, required=True)
-args = p.parse_args()
-imports = versions(args.stock)
-dependencies = set(run("modinfo", "-F", "depends", str(args.stock)).split(","))
-available = ("pcie-pdc", "rproc_qcom_common")
-inferred = {
-    "clk-qcom": ("qcom_clk_dump",),
-    "crm-v2": ("crm_dump_regs", "crm_write_pwr_states", "crm_write_perf_ol",
-               "crm_read_curr_perf_ol", "crm_get_device"),
-    "qcom_ipc_logging": ("ipc_log_string", "ipc_log_context_create", "ipc_log_context_destroy"),
-    "pinctrl-msm": ("msm_gpio_mpm_wake_set",),
-}
-if dependencies != set(available) | inferred.keys():
-    raise SystemExit("Stock dependency list changed")
-table = {fields[1]: fields[0] for line in args.symvers.read_text().splitlines()
+a = p.parse_args()
+evidence = build()
+saved = json.loads((ROOT / "validation/pci-provider-source-ownership-20270101.json").read_text())
+if evidence != saved:
+    raise SystemExit("Stale PCIe ownership evidence")
+imports = versions(a.stock, "--show-modversions")
+expected = json.loads((ROOT / "validation/pci-msm-device-config-linked-20270101.json").read_text())
+if sha(a.stock) != expected["stock_sha256"]:
+    raise SystemExit("Unexpected stock PCIe module")
+table = {fields[1]: fields[0] for line in a.symvers.read_text().splitlines()
          if len(fields := line.split()) >= 4}
-report = {"stock_sha256": hashlib.sha256(args.stock.read_bytes()).hexdigest(),
-          "available": {}, "inferred": {}, "hardware_tested": False}
-seen = set()
-for provider in available:
-    path = args.provider_dir / (provider + ".ko")
-    symbols = {name: crc for crc, name in (line.split() for line in exports(path))}
-    used = imports.keys() & symbols.keys()
-    if not used or seen & used or any(imports[n] != symbols[n] for n in used):
-        raise SystemExit("Provider CRC mismatch: " + provider)
-    seen.update(used)
-    report["available"][provider] = {
-        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "matching_imports": len(used)}
-for provider, names in inferred.items():
-    if any(n in seen or n not in imports or table.get(n) != imports[n] for n in names):
-        raise SystemExit("Inferred CRC mismatch: " + provider)
-    seen.update(names)
-    report["inferred"][provider] = {n: imports[n] for n in names}
-print(json.dumps(report, indent=2))
+for symbol, record in evidence["symbols"].items():
+    if imports.get(symbol) != record["crc"] or table.get(symbol) != record["crc"]:
+        raise SystemExit("PCIe provider CRC mismatch: " + symbol)
+available = {}
+for provider, file in (("pcie_pdc", "pcie-pdc.ko"), ("rproc_qcom_common", "rproc_qcom_common.ko")):
+    path = a.provider_dir / file
+    exports = versions(path, "--show-exports")
+    for symbol, record in evidence["symbols"].items():
+        if record["provider"] == provider and exports.get(symbol) != record["crc"]:
+            raise SystemExit("Provider binary CRC mismatch: " + symbol)
+    available[provider] = sha(path)
+print(json.dumps({"stock_sha256": sha(a.stock), "source_verified_imports": len(evidence["symbols"]),
+                  "live_ownership_observed": True, "provider_binary_sha256": available,
+                  "hardware_tested": False}, indent=2))

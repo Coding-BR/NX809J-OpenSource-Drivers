@@ -2093,3 +2093,7 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **MHI host offline / MHI host local.** [Comparação com o original / Stock comparison](docs/mhi-host-source-review.md) · 215/215 funções, 134/134 CRCs de importação e 63/63 de exportação. Sem instalação ou teste físico. / No installation or hardware test.
 
 **QRTR MHI offline / QRTR MHI local.** [Ligação com MHI reconstruído / Source-linked MHI](docs/qrtr-mhi-source-link.md) · 9/9 funções, 25/25 CRCs e 13 cenários emulados. A variante QRTR de diagnóstico tem risco ao descarregar. / The QRTR diagnostic provider is unsafe to unload.
+
+**PCIe · provedores observados / observed providers.** [12/12 atribuições confirmadas por leitura](docs/pci-msm-drv-review.md#provedores-observados-e-nova-ligação--01012027--observed-providers-and-relink). Duas ligações diagnósticas idênticas, 201/201 CRCs de importação e 16/16 de exportação. Sem instalação. `vermagic`, BTF, remoteproc completo e hardware permanecem pendentes. / Diagnostic links reproduced. Hardware remains untested.
+
+**FastRPC · configuração do aparelho / device configuration.** [184 CRCs diretos de fonte e 13 suítes ARM64](docs/frpc-adsprpc-offline-review.md) passaram. Uma função ainda difere em tamanho. Sem instalação. / One function still differs in size. No installation.

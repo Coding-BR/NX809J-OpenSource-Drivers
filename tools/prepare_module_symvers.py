@@ -2,6 +2,7 @@
 """Annotate diagnostic symbol ownership for local Kbuild dependency metadata."""
 import argparse
 import json
+import subprocess
 from pathlib import Path
 import subprocess
 
@@ -25,6 +26,8 @@ p.add_argument("--inferred", action="append", default=[], metavar="SYMBOL=NAME",
                help="Ownership inferred from original dependency metadata; review separately")
 p.add_argument("--observed-logging-evidence", type=Path,
                help="Read-only NX809J ownership evidence for logging symbols")
+p.add_argument("--observed-pci-evidence", type=Path,
+               help="Audited PCIe provider ownership and source-built CRCs")
 p.add_argument("--source-verified", type=Path, action="append", default=[],
                help="Source-built kernel provider comparison report")
 a = p.parse_args()
@@ -61,6 +64,28 @@ if a.observed_logging_evidence:
         if symbol in owners:
             raise ValueError("Duplicate provider: " + symbol)
         owners[symbol] = (record["provider"], None)
+pci_symbols = set()
+if a.observed_pci_evidence:
+    from audit_pci_provider_ownership import build
+    evidence = json.loads(a.observed_pci_evidence.read_text())
+    if evidence != build():
+        raise ValueError("PCIe provider evidence is stale")
+    target_imports = read_versions(a.exclude, "--show-modversions")
+    dependency_names = subprocess.check_output(
+        ["modinfo", "-F", "depends", str(a.exclude)], text=True).strip().split(",")
+    canonical = {name.replace("-", "_"): name for name in dependency_names}
+    for symbol, record in evidence["symbols"].items():
+        if record["provider"] not in canonical:
+            raise ValueError("PCIe provider absent from stock dependencies: " + symbol)
+        if target_imports.get(symbol) != record["crc"]:
+            raise ValueError("PCIe import differs for " + symbol)
+        if symbol in owners:
+            name, crc = owners[symbol]
+            if name.replace("-", "_") != record["provider"] or crc != record["crc"]:
+                raise ValueError("Conflicting PCIe provider: " + symbol)
+        else:
+            owners[symbol] = (canonical[record["provider"]], record["crc"])
+        pci_symbols.add(symbol)
 seen = set()
 source_versions = {}
 for report_path in a.source_verified:
@@ -102,7 +127,7 @@ if a.observed_logging_evidence:
 for item in a.inferred:
     if item.split("=", 1)[0] not in seen:
         raise ValueError("Inferred symbol absent from diagnostic table: " + item)
-for symbol in compiled_symbols:
+for symbol in compiled_symbols | pci_symbols:
     if symbol not in seen:
         raise ValueError("Provider symbol absent from diagnostic table: " + symbol)
 if source_seen != set(source_versions):

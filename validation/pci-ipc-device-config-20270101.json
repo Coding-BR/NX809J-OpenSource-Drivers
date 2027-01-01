@@ -1,0 +1,121 @@
+{
+  "builds": [
+    {
+      "exports": {
+        "add_deserialization_func": "0x763341b0",
+        "check_and_create_debugfs": "0xd272d446",
+        "create_ctx_debugfs": "0xbeaebeba",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_extract": "0x3e42e04d",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_write": "0xaa11add7",
+        "msg_encode_end": "0xa91a0e70",
+        "msg_encode_start": "0x16221056",
+        "tsv_byte_array_read": "0xbff20bdf",
+        "tsv_byte_array_write": "0x32cdba5b",
+        "tsv_int32_read": "0x0bd3b3e2",
+        "tsv_int32_write": "0x1dbc8e36",
+        "tsv_pointer_read": "0xbff20bdf",
+        "tsv_pointer_write": "0x1ae07681",
+        "tsv_qtimer_read": "0xbff20bdf",
+        "tsv_qtimer_write": "0x26613681",
+        "tsv_timestamp_read": "0xbff20bdf",
+        "tsv_timestamp_write": "0x26613681"
+      },
+      "objects_sha256": {
+        "ipc_logging": "d8c9b24520430598ef5d45296bd4f976f444f6409f53d8dfe15a04fe6d4a940d",
+        "ipc_logging_debug": "031093224fa2b72f6c68e4fcb4ef8e52081c79a9e1020f0e6c07f21a3dee4838"
+      }
+    },
+    {
+      "exports": {
+        "add_deserialization_func": "0x763341b0",
+        "check_and_create_debugfs": "0xd272d446",
+        "create_ctx_debugfs": "0xbeaebeba",
+        "ipc_log_context_create": "0x946a038b",
+        "ipc_log_context_destroy": "0x059e503c",
+        "ipc_log_extract": "0x3e42e04d",
+        "ipc_log_string": "0x5feed93c",
+        "ipc_log_write": "0xaa11add7",
+        "msg_encode_end": "0xa91a0e70",
+        "msg_encode_start": "0x16221056",
+        "tsv_byte_array_read": "0xbff20bdf",
+        "tsv_byte_array_write": "0x32cdba5b",
+        "tsv_int32_read": "0x0bd3b3e2",
+        "tsv_int32_write": "0x1dbc8e36",
+        "tsv_pointer_read": "0xbff20bdf",
+        "tsv_pointer_write": "0x1ae07681",
+        "tsv_qtimer_read": "0xbff20bdf",
+        "tsv_qtimer_write": "0x26613681",
+        "tsv_timestamp_read": "0xbff20bdf",
+        "tsv_timestamp_write": "0x26613681"
+      },
+      "objects_sha256": {
+        "ipc_logging": "61329b7e091d36e410730ddbda32ddde95f2c475f2b8e02141ddb694df498975",
+        "ipc_logging_debug": "0c900b22924886ea57d1cd55d50bd99b8d6b412e6d4df9d46e77b3c128cead85"
+      }
+    }
+  ],
+  "config_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+  "hardware_tested": false,
+  "live_ownership_sha256": "5e634b8735d74dba2b0fee99a6803447088db335c5c02ffc495f9b3190d1c8e5",
+  "matching_logging_exports": 20,
+  "object_bytes_identical": false,
+  "observed_ownership": {
+    "ipc_log_context_create": {
+      "crc_marker": true,
+      "export_marker": true,
+      "provider": "qcom_ipc_logging"
+    },
+    "ipc_log_context_destroy": {
+      "crc_marker": true,
+      "export_marker": true,
+      "provider": "qcom_ipc_logging"
+    },
+    "ipc_log_string": {
+      "crc_marker": true,
+      "export_marker": true,
+      "provider": "qcom_ipc_logging"
+    }
+  },
+  "pci_logging_imports": {
+    "ipc_log_context_create": "0x946a038b",
+    "ipc_log_context_destroy": "0x059e503c",
+    "ipc_log_string": "0x5feed93c"
+  },
+  "runtime_repeat": {
+    "ipc_logging": {
+      "relocations_match": true,
+      "sections": {
+        ".altinstructions": true,
+        ".bss": true,
+        ".data": true,
+        ".data..percpu": true,
+        ".init.data": true,
+        ".init.text": true,
+        ".rodata.str1.1": true,
+        ".text": true,
+        "__jump_table": true
+      }
+    },
+    "ipc_logging_debug": {
+      "relocations_match": true,
+      "sections": {
+        ".altinstructions": true,
+        ".bss": true,
+        ".data": true,
+        ".data..percpu": true,
+        ".rodata": true,
+        ".rodata.str1.1": true,
+        ".text": true,
+        "__jump_table": true
+      }
+    }
+  },
+  "scope": "Device-config source-generated CRCs and read-only observed logging ownership. No module installed or hardware tested.",
+  "second_config_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+  "sources_manifest_sha256": "e4826fbfbb185ece4253c0fdbc7facfb15ac4176af3684a5d14f2db7bb1884c5",
+  "stock_logging_sha256": "c274524f923cb8f5a201b4d60c8bc503980476d1fb127c6cdd994690275c7add",
+  "stock_pci_sha256": "de56bb5b8b1cca09f07a0d45fc44b03d7d39498fc50d9e3bd2d72f813ce6ca67"
+}

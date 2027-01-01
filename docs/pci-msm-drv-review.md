@@ -68,3 +68,30 @@ python3 tools/build_pci_rproc_export_review.py --kernel-source "$KERNEL_SOURCE" 
 ```
 
 The linked review uses the diagnostic symbol table specified by `SYMVERS`. The recorded table SHA-256 is `a2b130c9f29dace4c5420196a0f23a542ea6ebe9a0755db489ceafaf1ffa8e70`. The original diagnostic table and the remaining inferred ownership do not establish a complete matching kernel build.
+
+## Provedores observados e nova ligação · 01/01/2027 / Observed providers and relink
+
+A leitura de `/proc/kallsyms` confirmou os marcadores de função, exportação e CRC dos [12 símbolos de provedores](../validation/pci-provider-live-ownership-20270101.json). Isso resolve a atribuição dos dez símbolos antes inferidos. Os valores dos CRCs não foram lidos do telefone. A [auditoria cruzada](../validation/pci-provider-source-ownership-20270101.json) compara as importações do original com CRCs gerados de fonte. Três vêm de uma nova compilação IPC com a configuração do aparelho, nove usam as evidências de provedores já registradas, incluindo o provedor remoteproc parcial.
+
+Os dois objetos IPC produziram 20/20 CRCs de exportação coincidentes. Suas seções de execução selecionadas e relocações coincidiram entre compilações com caminhos normalizados. Os objetos completos diferem por metadados de compilação. [Relatório IPC](../validation/pci-ipc-device-config-20270101.json). Duas novas ligações de PCIe produziram o mesmo arquivo, com 201/201 importações, 16/16 exportações e 27/27 verificações normalizadas. [Resultado](../validation/pci-msm-device-config-observed-link-20270101.json). O nome de cada dependência é preservado conforme o original. `vermagic` e BTF continuam pendentes, assim como o provedor remoteproc completo e o teste físico. Não houve assinatura ou instalação.
+
+The live read confirmed function, export and CRC markers for all 12 provider symbols. The ten formerly inferred owners are now observed. CRC values came from source builds and stock import records. Three IPC CRCs were rebuilt with the device configuration. The other nine use recorded provider builds, including the partial remoteproc provider. Two diagnostic links reproduced the same module. No installation was performed.
+
+### Reprodução adicional / Additional reproduction
+
+Com as ferramentas Android e Python do projeto preparadas, use uma saída nova. O script só compila no computador. / With the project toolchain and Python environment prepared, use a new output directory.
+
+~~~sh
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+STOCK_PCI="$STOCK_DIR/pci-msm-drv.ko" \
+STOCK_LOGGING="$STOCK_DIR/qcom_ipc_logging.ko" OUT="$NEW_IPC_DIR" \
+  bash tools/build_pci_ipc_device_audit.sh
+python3 tools/audit_pci_provider_ownership.py \
+  --stock "$STOCK_DIR/pci-msm-drv.ko" --output "$NEW_OWNERSHIP_JSON"
+~~~
+
+A coleta opcional de marcadores por ADB é somente leitura e omite endereços. / Optional ADB ownership collection is read-only and omits addresses.
+
+~~~sh
+python3 tools/collect_pci_provider_ownership.py --adb "$ADB" > "$NEW_LIVE_JSON"
+~~~
