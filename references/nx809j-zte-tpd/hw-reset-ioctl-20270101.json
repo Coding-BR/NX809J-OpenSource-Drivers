@@ -1,0 +1,29 @@
+{
+  "scope": "Hardware reset ioctl timing and callback reconstruction.",
+  "baseline_revision": "48bd52c0c30caaacda8fd187ed5bb8f36ed7da44",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes",
+  "files": {
+    "drivers/zte_tpd/syna_cdev_ioctls.c": {
+      "sha256": "2bc7aa6541e101ff8b2215047dd1b7ca149d2c8f777486ef152555704a172201",
+      "previous_sha256": "789ec4687742ef98d434a70c5268b6692eda8cb4ad1c5da6b8c63a35ed931810"
+    },
+    "tools/audit_zte_tpd_partial.py": {
+      "sha256": "02cf02bba1eeaa45f620a91b80a9e3c5cc8efe20494608700ed8f67927e8ccac",
+      "previous_sha256": "3d97b439d1554e1c02eedebe16d84b3fa845a07c3889468c7620b5706b62f499"
+    },
+    "tools/run_zte_tpd_suites.py": {
+      "sha256": "9d6ea659e6fc590495a399cb3c55416bd054553c9853d4a2c8b0b2ab0524c7a2",
+      "previous_sha256": "b9e4c714d1de94fbb746c4bfe739f6032b67697513c2d3c77bfb3421b62733a6"
+    },
+    "tools/audit_zte_tpd_hw_reset_ioctl.py": {
+      "sha256": "7c4cdfb6b06aac48628e11ffb7a0c49676cb3bd919d9c40f310bb3b8f58e2085"
+    },
+    "tools/test_zte_tpd_hw_reset_ioctl.py": {
+      "sha256": "33671fae754a4fcec871403205b21c2181c3542f58ac7af7e9e168b3807ff12f"
+    }
+  },
+  "evidence": "Authorized stock ARM64 ELF and modeled callbacks, user copies and state.",
+  "limitations": "Physical operation and full binary equivalence remain unverified. No candidate installed."
+}

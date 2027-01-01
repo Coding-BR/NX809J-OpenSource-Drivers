@@ -2213,3 +2213,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · comandos antigos / legacy ioctl.** [107 casos](validation/zte-tpd-legacy-ioctl-state-20270101.json) passaram em simulação. A [regressão](validation/zte-tpd-legacy-ioctl-suites-20270101.json) reuniu 209 suítes. Os comandos modernos seguem parciais. Sem instalação ou teste físico. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · IRQ moderno / modern IRQ.** [2.880 cenários](validation/zte-tpd-modern-irq-state-20270101.json) passaram em simulação. [A coleta](validation/zte-tpd-device-readonly-20270101.json) identificou o original em execução. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · Reset de hardware / hardware reset.** [4.608 cenários](validation/zte-tpd-hw-reset-ioctl-state-20270101.json) passaram em simulação. A candidata segue parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).

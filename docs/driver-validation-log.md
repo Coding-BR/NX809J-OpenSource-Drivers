@@ -1689,3 +1689,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## IRQ moderno e identificação no aparelho · 01/01/2027
 
 [2.880 cenários](../validation/zte-tpd-modern-irq-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-modern-irq-suites-20270101.json) reuniu 210 suítes. A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) confirmou a identidade original em execução e o vínculo SPI. Sem instalação ou teste físico da candidata. / Physical validation remains pending.
+
+## Reset de hardware · 01/01/2027
+
+[4.608 cenários](../validation/zte-tpd-hw-reset-ioctl-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-hw-reset-ioctl-suites-20270101.json) reuniu 211 suítes. Sem instalação ou teste físico. / Physical validation remains pending.

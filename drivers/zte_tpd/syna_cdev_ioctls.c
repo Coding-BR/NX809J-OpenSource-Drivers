@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "syna_cdev_state.h"
 
+#include <linux/unaligned.h>
+
 /* Apply the requested IRQ state after the four-byte user value is read. */
 static __always_inline int syna_cdev_set_irq(struct syna_tcm *state, u32 request)
 {
@@ -33,6 +35,32 @@ static __always_inline int syna_cdev_set_irq(struct syna_tcm *state, u32 request
 
 // SPDX-License-Identifier: GPL-2.0-only
 #include "syna_cdev_state.h"
+
+/* Temporarily override reset timings, then restore both values. */
+static __always_inline int syna_cdev_apply_hw_reset(struct syna_tcm *state,
+		const u8 *request, u32 saved_delay, u32 saved_active)
+{
+	struct syna_hw_interface *hw = state->hw_if;
+	u16 active = get_unaligned_le16(request + 1);
+	u16 delay = get_unaligned_le16(request + 3);
+	u8 event = 0;
+
+	if (active)
+		hw->reset_active_ms = active;
+	if (delay)
+		hw->reset_delay_ms = delay;
+	hw->hw_reset(hw);
+	hw->reset_active_ms = saved_active;
+	hw->reset_delay_ms = saved_delay;
+
+	if (request[0] == 1)
+		return 0;
+	if (!(hw->irq_enabled & 1))
+		syna_tcm_get_event_data(state->tcm_dev, &event, NULL);
+	if (state->tcm_dev->firmware_mode == 1)
+		return state->set_up_app_fw(state);
+	return 0;
+}
 
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
@@ -1355,32 +1383,10 @@ LABEL_466:
         _WriteStatusReg(TTBR1_EL1, v146);
         __isb(0xFu);
         _WriteStatusReg(DAIF, v144);
-        if ( !v20 )
-        {
-          v147 = *(unsigned __int16 *)((char *)&u_src + 3);
-          if ( *(_WORD *)((char *)&u_src + 1) )
-            *(_DWORD *)(v5[78] + 252LL) = *(unsigned __int16 *)((char *)&u_src + 1);
-          if ( v147 )
-            *(_DWORD *)(v5[78] + 248LL) = v147;
-          ((struct syna_hw_interface *)v5[78])->hw_reset(
-              (struct syna_hw_interface *)v5[78]);
-          *(_DWORD *)(v5[78] + 252LL) = v139;
-          _ZF = (unsigned __int8)src == 1;
-          *(_DWORD *)(v5[78] + 248LL) = v6;
-          if ( !_ZF )
-          {
-            if ( (*(_BYTE *)(v5[78] + 188LL) & 1) == 0 )
-              syna_tcm_get_event_data(((struct syna_tcm *)v5)->tcm_dev, (unsigned __int8 *)&v284, 0);
-            if ( *(_BYTE *)(*v5 + 9LL) == 1 )
-            {
-              v149 = (int (*)(struct syna_tcm *))v5[215];
-              LODWORD(v6) = v149((struct syna_tcm *)v5);
-              if ( (v6 & 0x80000000) != 0 )
-                printk(unk_31FD1, "syna_cdev_ioctl_do_hw_reset", (int)v6);
-              goto LABEL_350;
-            }
-          }
-          goto LABEL_302;
+        if (!v20) {
+          v6 = syna_cdev_apply_hw_reset((struct syna_tcm *)v5,
+                  (const u8 *)&u_src, (u32)v6, v139);
+          goto LABEL_350;
         }
       }
       if ( v20 >= 6 )

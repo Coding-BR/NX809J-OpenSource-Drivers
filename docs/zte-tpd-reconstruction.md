@@ -1722,3 +1722,11 @@ Os [280 casos de leitura](../validation/zte-tpd-ghost-debug-read-20270101.json) 
 A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.json) encontrou o original em execução, com Build ID e hash do arquivo iguais à referência. O driver SPI está vinculado a zte_tpd e a entrada de toque está registrada. Não houve instalação da candidata nem teste físico de toque.
 
 **English.** Modern IRQ handling passed modeled checks. The connected device reported the stock build identity and SPI binding. The candidate was not installed or physically tested.
+
+## Reset de hardware · 01/01/2027 / Hardware reset
+
+**Parcial. Não instalar.** O comando de reset preserva os tempos anteriores após chamar o callback e trata a leitura do evento e a configuração do firmware. [Proveniência](../references/nx809j-zte-tpd/hw-reset-ioctl-20270101.json).
+
+[4.608 cenários](../validation/zte-tpd-hw-reset-ioctl-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-hw-reset-ioctl-suites-20270101.json) reuniu 211 suítes e 927.491 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-hw-reset-ioctl-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-hw-reset-ioctl-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-hw-reset-ioctl-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-hw-reset-ioctl-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-hw-reset-ioctl-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original. O reset físico permanece sem teste.
+
+**English.** Hardware reset handling matched modeled cases. The candidate remains partial and uninstalled. Physical reset and full equivalence remain unverified.
