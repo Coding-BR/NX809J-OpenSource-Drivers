@@ -79,3 +79,20 @@ python3 tools/test_aw9620x_input_lifecycle.py --output "$NEW_HOST_REPORT"
 "$TEST_PYTHON" tools/test_aw9620x_shutdown.py \
   --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_SHUTDOWN_REPORT"
 ~~~
+
+## Reset e identificação · 01/01/2027 / Reset and identification
+
+**Parcial. Não instalar.** A abertura APB, a espera e o fechamento após o reset foram ajustados conforme a sequência do original. Na [comparação anterior](../validation/aw9620x-soft-reset-before-20270101.json), 192 de 192 cenários divergiam. Na [nova comparação](../validation/aw9620x-soft-reset-after-20270101.json), os 192 coincidem quanto a escritas I²C, esperas, endereço e retorno. O transporte simulado retorna sucesso ou erro conforme o contrato da função local. Logs e reset físico não foram verificados.
+
+A [identificação do chip](../validation/aw9620x-chipid-reset-build-20270101.json) coincidiu em 532 casos simulados. A [finalização](../validation/aw9620x-shutdown-reset-build-20270101.json) coincidiu em 64 casos. Os [1.024 casos de remoção](../validation/aw9620x-remove-reset-build-20270101.json) verificam a ordem corrigida de liberação segundo a API Linux, com divergência deliberada do original. O [teste de propriedade de entrada](../validation/aw9620x-input-lifecycle-reset-build-host-20270101.json) cobriu 82.944 combinações em C com serviços simulados.
+
+As [duas compilações](../validation/aw9620x-soft-reset-build-20270101.json) produziram SHA-256 `6ed28599a31df872e58101a8fe60c882d17024b199ea8ade6fe18f3abfb89995`. Os 63 CRCs de importação coincidem. A comparação estrita de bytes e chamadas externas coincide em 9 de 81 nomes, o runtime normalizado difere e o `vermagic` difere. [Doze tipos BTF selecionados](../validation/aw9620x-soft-reset-structured-btf-20270101.json) coincidem e o [BTF dividido](../validation/aw9620x-soft-reset-btf-build-20270101.json) reproduziu localmente. Esses resultados não comprovam equivalência integral. Nenhuma assinatura ou instalação foi realizada.
+
+**English.** The APB reset sequence was corrected. All 192 modeled reset cases now match, compared with 192 differences before the correction. Chip ID and shutdown matched in 532 and 64 simulated cases. Removal follows Linux ownership rules and intentionally differs from stock. Two builds match, all 63 import CRCs match and 12 selected BTF layouts match. Code and vermagic still differ. No module was signed or installed, and physical behavior remains untested.
+
+~~~sh
+"$TEST_PYTHON" tools/test_aw9620x_soft_reset.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_RESET_REPORT"
+"$TEST_PYTHON" tools/test_aw9620x_chipid.py \
+  --stock "$STOCK" --candidate "$CANDIDATE" --output "$NEW_CHIPID_REPORT"
+~~~

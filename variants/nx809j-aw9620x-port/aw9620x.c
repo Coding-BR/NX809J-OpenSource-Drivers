@@ -848,7 +848,7 @@ static int32_t aw9620x_soft_reset(struct aw9620x *aw9620x)
 
 	AWLOGD(aw9620x->dev, "enter");
 
-	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_OPEN_APB_ACCESS_EN);
+	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_OPEN_APB_ACCESS_EN_READ_ALL);
 	if (ret < 0) {
 		AWLOGE(aw9620x->dev, "read REG_APB_ACCESS_EN err: %d", ret);
 		return -AW_ERR;
@@ -860,7 +860,7 @@ static int32_t aw9620x_soft_reset(struct aw9620x *aw9620x)
 		return -AW_ERR;
 	}
 
-	msleep(1);
+	usleep_range(1000, 1010);
 
 	aw9620x_i2c_write(aw9620x, REG_MCFG00, REG_MCFG00_EN);
 
@@ -887,6 +887,10 @@ static int32_t aw9620x_soft_reset(struct aw9620x *aw9620x)
 			AWLOGE(aw9620x->dev, "i2c->addr = 0x%x", aw9620x->i2c->addr);
 		}
 	}
+	ret = aw9620x_i2c_write(aw9620x, REG_APB_ACCESS_EN, REG_ACCESSEN_CLOSE);
+	if (ret < 0)
+		return -AW_ERR;
+
 	return AW_OK;
 }
 

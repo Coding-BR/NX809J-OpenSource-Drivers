@@ -25,6 +25,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('stock', 'first', 'second', 'functions', 'runtime', 'output'):
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--difference', default='Linux input device ownership during removal and probe failure',
+                   help='Document intentional source differences')
     a = p.parse_args()
     stock, candidate = versions(a.stock), versions(a.first)
     functions = json.loads(a.functions.read_text())
@@ -39,7 +41,7 @@ def main():
               'stock_vermagic': magic(a.stock), 'candidate_vermagic': magic(a.first),
               'function_names': len(functions), 'matching_raw_and_external_functions': count,
               'normalized_runtime_match': json.loads(a.runtime.read_text())['match'],
-              'intentional_difference': 'Linux input device ownership during removal and probe failure',
+              'intentional_difference': a.difference,
               'device_test': False, 'signed': False, 'strict_equivalence': False}
     a.output.write_text(json.dumps(result, indent=2) + '\n')
     return 0 if result['identical_builds'] else 1
