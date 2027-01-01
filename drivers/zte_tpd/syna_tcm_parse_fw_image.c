@@ -56,7 +56,7 @@ int syna_tcm_parse_fw_image(const u8 *image, u32 size,
 		return -241;
 
 	for (i = 0; i < count; i++) {
-		struct tcm_fw_partition_view *part;
+		struct tcm_partition_view *part;
 		const u8 *header, *data;
 		u32 offset = get_unaligned_le32(image + 8 + 4 * i);
 		u32 magic, length, checksum, calculated, address;

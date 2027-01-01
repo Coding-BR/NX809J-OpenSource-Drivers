@@ -15,7 +15,7 @@ int syna_cdev_open(struct inode *inode, struct file *filp)
 		return -ENODEV;
 	tcm = state->tcm;
 
-	mutex_lock((struct mutex *)&qword_316A0);
+	mutex_lock(&qword_316A0);
 	if (state->open_count) {
 		printk("\0013[error] %s: Already opened, count %u\n",
 		       "syna_cdev_open", state->open_count);
@@ -29,10 +29,10 @@ int syna_cdev_open(struct inode *inode, struct file *filp)
 	tcm->predict_reading_enabled = 0;
 	state->open_flag_0584 = 0;
 
-	mutex_lock((struct mutex *)&qword_316D0);
+	mutex_lock(&qword_316D0);
 	syna_cdev_clear_reports(state);
-	mutex_unlock((struct mutex *)&qword_316D0);
+	mutex_unlock(&qword_316D0);
 	syna_tcm_clear_data_duplicator(tcm);
-	mutex_unlock((struct mutex *)&qword_316A0);
+	mutex_unlock(&qword_316A0);
 	return 0;
 }

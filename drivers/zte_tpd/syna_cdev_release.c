@@ -16,13 +16,13 @@ int syna_cdev_release(struct inode *inode, struct file *filp)
 		return 0;
 	}
 
-	mutex_lock((struct mutex *)&qword_316A0);
+	mutex_lock(&qword_316A0);
 	state->open_count--;
-	mutex_lock((struct mutex *)&qword_316D0);
+	mutex_lock(&qword_316D0);
 	syna_cdev_clear_reports(state);
-	mutex_unlock((struct mutex *)&qword_316D0);
+	mutex_unlock(&qword_316D0);
 	syna_tcm_clear_data_duplicator(tcm);
-	mutex_unlock((struct mutex *)&qword_316A0);
+	mutex_unlock(&qword_316A0);
 
 	qword_31700 = 0;
 	qword_31708 &= 0xffffffff00000000ULL;

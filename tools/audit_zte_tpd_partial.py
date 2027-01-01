@@ -23,6 +23,8 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['cdev-mutex-layout'] = 24
+SUITES['delta-show'] = 320
 SUITES['preserve-config'] = 6180
 SUITES['fw-image-parser'] = 2971
 SUITES['fw-update-decision'] = 4864
@@ -195,6 +197,11 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'cdev-mutex-layout':
+            checks['cdev_mutex_storage'] = result.get('mutex_sizes') == dict.fromkeys(
+                ('qword_31668', 'qword_316A0', 'qword_316D0'), 48)
+        if suite == 'delta-show':
+            checks['delta_show_safety_guards'] = result.get('invalid_input_guards_passed') == 8
         if suite == 'preserve-config':
             checks['preserve_config_safety_guards'] = result.get('invalid_input_guards_passed') == 7
         if suite == 'fw-image-parser':

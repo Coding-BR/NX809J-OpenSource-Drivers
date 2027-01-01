@@ -94,7 +94,7 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   __int64 v110; // x9
   unsigned int v111; // w8
   int (*v112)(struct tcm_hw_platform *, bool);
-  __int64 *v113; // x0
+  struct mutex *v113;
   int v114; // w0
   __int64 v115; // x2
   __int64 v116; // x24

@@ -46,6 +46,14 @@ struct poll_table_struct;
 
 #include "zte_tpd_fw_layout.h"
 
+extern int syna_tcm_set_up_flash_access(struct tcm_dev *tcm,
+		struct tcm_flash_access *access, unsigned int timeout_ms,
+		unsigned int delay_ms);
+extern int syna_tcm_update_flash_block(struct tcm_dev *tcm,
+		struct tcm_flash_access *access, const struct tcm_partition_view *part,
+		unsigned int erase_delay, unsigned int write_delay,
+		unsigned int optimized);
+
 int syna_tcm_v1_read(struct tcm_dev *, unsigned int, u8 *, unsigned int);
 
 int syna_spi_alloc_mem(unsigned int count, unsigned int length);

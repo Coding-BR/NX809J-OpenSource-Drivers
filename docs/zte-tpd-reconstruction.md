@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Diagnóstico e bloqueios / Diagnostics and mutex storage
+
+A leitura de [amostras de diagnóstico](../validation/zte-tpd-delta-show.json) passou em 320 comparações ARM64 e oito guardas de entrada. Os três bloqueios do dispositivo de caracteres agora têm armazenamento `struct mutex` próprio. [24 verificações ELF](../validation/zte-tpd-cdev-mutex-layout.json) conferem tamanhos e sobreposição. A leitura e a escrita brutas passaram novamente com os símbolos de estado independentes. Os descritores de partição de firmware agora usam um tipo comum.
+
+A bateria soma **537.022 verificações em 113 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. Restam [59 diagnósticos em 2 arquivos](../validation/zte-tpd-strict.json). A [última consulta ADB](../validation/zte-tpd-adb-unavailable.json) não encontrou o aparelho. A [coleta anterior](../validation/zte-tpd-device-readonly.json) identificou o original ativo. A candidata segue parcial, sem assinatura e sem instalação.
+
+Diagnostic sample reads passed 320 ARM64 comparisons and eight input guards. The three character-device locks now have their own `struct mutex` storage. 24 ELF checks verify sizes and non-overlap. Raw reads and writes passed again with independent state symbols. Firmware partition descriptors now share a common type.
+
+The suite contains **537,022 checks across 113 suites**. Two independent builds matched. 59 diagnostics remain in two files. The latest ADB check found no device. The earlier read-only collection identified stock as active. The candidate remains partial, unsigned and uninstalled.
+
 ## Configuração de toque / Touch configuration
 
 A preservação da configuração passou em [6.180 comparações ARM64](../validation/zte-tpd-preserve-config.json), com serviços simulados, e sete verificações de segurança. O leitor recupera os contadores de bits e o início dos objetos. Na falha de alocação, a candidata libera ambos os bloqueios. O original deixa o bloqueio do destino ativo nesse caminho. Entradas truncadas e buffers inconsistentes são rejeitados.

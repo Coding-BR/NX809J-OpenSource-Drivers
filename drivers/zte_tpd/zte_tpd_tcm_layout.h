@@ -138,10 +138,16 @@ struct tcm_partition_view {
 	u8 reserved_01[7];
 	const u8 *data;
 	u32 size;
-	u32 start;
+	union {
+		u32 start;
+		u32 address;
+	};
 	u8 id;
-	u8 reserved_19[7];
+	u8 reserved_19[3];
+	u32 checksum;
 };
+static_assert(sizeof(struct tcm_partition_view) == 0x20);
+static_assert(offsetof(struct tcm_partition_view, checksum) == 0x1c);
 static_assert(offsetof(struct tcm_partition_view, data) == 8);
 static_assert(offsetof(struct tcm_partition_view, size) == 0x10);
 static_assert(offsetof(struct tcm_partition_view, start) == 0x14);

@@ -67,9 +67,9 @@ int syna_cdev_create(struct syna_tcm *tcm, struct platform_device *pdev)
 	qword_31660 = 0;
 	reg->class = NULL;
 	reg->device = NULL;
-	mutex_init((struct mutex *)&qword_316A0);
-	mutex_init((struct mutex *)&qword_316D0);
-	mutex_init((struct mutex *)&qword_31668);
+	mutex_init(&qword_316A0);
+	mutex_init(&qword_316D0);
+	mutex_init(&qword_31668);
 
 	if (syna_cdev_major) {
 		reg->devt = MKDEV(syna_cdev_major, 0);

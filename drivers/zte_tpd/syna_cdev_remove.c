@@ -25,9 +25,9 @@ void syna_cdev_remove(struct syna_tcm *tcm)
 
 	if (!tcm)
 		return;
-	mutex_lock((struct mutex *)&qword_316D0);
+	mutex_lock(&qword_316D0);
 	syna_cdev_clear_reports(state);
-	mutex_unlock((struct mutex *)&qword_316D0);
+	mutex_unlock(&qword_316D0);
 	state->open_count = 0;
 	if (view->device) {
 		device_destroy(view->class, view->devt);

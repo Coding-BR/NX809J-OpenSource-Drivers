@@ -43,10 +43,19 @@ class RawRead(Touch):
             if stock:
                 self.buffer_state = self.symbols['g_cdev_data'] + 8
             else:
-                state, = sym.get_symbol_by_name('qword_31658')
-                self.buffer_state = BSS + state['st_value']
-                if elf.get_section(state['st_shndx']).name != '.bss':
-                    raise ValueError('Unexpected caller buffer section')
+                def global_address(name):
+                    value, = sym.get_symbol_by_name(name)
+                    if elf.get_section(value['st_shndx']).name != '.bss':
+                        raise ValueError('Unexpected caller buffer section')
+                    return BSS + value['st_value']
+                self.buffer_state = global_address('qword_31658')
+                self.buffer_size = global_address('qword_31660')
+                self.buffer_lock = global_address('qword_31668')
+                self.buffer_depth = global_address('qword_31698')
+            if stock:
+                self.buffer_size = self.buffer_state + 8
+                self.buffer_lock = self.buffer_state + 0x10
+                self.buffer_depth = self.buffer_state + 0x40
         uc.mem_write(READ - 4, struct.pack('<II', 0x28a4201f, 0xd65f03c0))
         uc.hook_add(UC_HOOK_CODE, self.read, begin=READ, end=READ)
         start, size = self.fn[self.functions[0]]
@@ -78,7 +87,7 @@ class RawRead(Touch):
         result = 0
         if name in ('mutex_lock', 'mutex_unlock'):
             target = ('tcm' if x == TCM + 0x348 else
-                      'buffer' if x == self.buffer_state + 0x10 else hex(x))
+                      'buffer' if x == self.buffer_lock else hex(x))
             self.calls.append((name, target))
         elif name == 'syna_request_managed_device':
             available = self.device[min(self.device_calls, len(self.device) - 1)]
@@ -116,9 +125,9 @@ class RawRead(Touch):
         uc.mem_write(HANDLE, struct.pack('<Q', TCM))
         uc.mem_write(TCM + 0x48, struct.pack('<Q', HW if transport else 0))
         uc.mem_write(HW + self.callback_offset, struct.pack('<Q', READ if callback else 0))
-        uc.mem_write(self.buffer_state, struct.pack('<QII', BUFFER if capacity else 0,
-                                                    capacity, 7))
-        uc.mem_write(self.buffer_state + 0x40, bytes((depth,)))
+        uc.mem_write(self.buffer_state, struct.pack('<Q', BUFFER if capacity else 0))
+        uc.mem_write(self.buffer_size, struct.pack('<II', capacity, 7))
+        uc.mem_write(self.buffer_depth, bytes((depth,)))
         uc.mem_write(BUFFER, bytes([0xa5]) * 32)
         uc.mem_write(ALLOC, bytes([0xa5]) * 32)
         uc.mem_write(USER, bytes([0xa5]) * 32)
@@ -130,8 +139,9 @@ class RawRead(Touch):
         if uc.reg_read(arm.UC_ARM64_REG_PC) != STOP:
             raise ValueError('Raw read did not return')
         return (uc.reg_read(arm.UC_ARM64_REG_X0) & 0xffffffff, self.calls,
-                bytes(uc.mem_read(self.buffer_state, 16)).hex(),
-                bytes(uc.mem_read(self.buffer_state + 0x40, 1)).hex(),
+                (bytes(uc.mem_read(self.buffer_state, 8)) +
+                 bytes(uc.mem_read(self.buffer_size, 8))).hex(),
+                bytes(uc.mem_read(self.buffer_depth, 1)).hex(),
                 *(bytes(uc.mem_read(addr, 32)).hex() for addr in (BUFFER, ALLOC, USER)))
 
 

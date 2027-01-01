@@ -2,6 +2,7 @@
 #define _GLOBALS_H
 
 #include <linux/types.h>
+#include <linux/mutex.h>
 
 // qwords
 extern uint64_t qword_31430;
@@ -11,25 +12,10 @@ extern uint64_t qword_31448;
 extern uint64_t qword_31498;
 extern uint64_t qword_31658;
 extern uint64_t qword_31660;
-extern uint64_t qword_31668;
-extern uint64_t qword_31670;
-extern uint64_t qword_31678;
-extern uint64_t qword_31680;
-extern uint64_t qword_31688;
-extern uint64_t qword_31690;
+extern struct mutex qword_31668;
 extern uint64_t qword_31698;
-extern uint64_t qword_316A0;
-extern uint64_t qword_316A8;
-extern uint64_t qword_316B0;
-extern uint64_t qword_316B8;
-extern uint64_t qword_316C0;
-extern uint64_t qword_316C8;
-extern uint64_t qword_316D0;
-extern uint64_t qword_316D8;
-extern uint64_t qword_316E0;
-extern uint64_t qword_316E8;
-extern uint64_t qword_316F0;
-extern uint64_t qword_316F8;
+extern struct mutex qword_316A0;
+extern struct mutex qword_316D0;
 extern uint64_t qword_31700;
 extern uint64_t qword_31708;
 extern uint64_t qword_31710;

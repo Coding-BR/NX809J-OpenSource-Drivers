@@ -3,6 +3,11 @@
 #endif
 #include "defs.h"
 
+/* The stock character-device locks each occupy a 0x30-byte slot.
+ * Use real mutex objects so their storage cannot overlap other globals.
+ */
+static_assert(sizeof(struct mutex) >= 16 && sizeof(struct mutex) <= 0x30);
+
 // qwords definitions
 uint64_t qword_31430 = 0;
 uint64_t qword_31438 = 0;
@@ -11,25 +16,10 @@ uint64_t qword_31448 = 0;
 uint64_t qword_31498 = 0;
 uint64_t qword_31658 = 0;
 uint64_t qword_31660 = 0;
-uint64_t qword_31668 = 0;
-uint64_t qword_31670 = 0;
-uint64_t qword_31678 = 0;
-uint64_t qword_31680 = 0;
-uint64_t qword_31688 = 0;
-uint64_t qword_31690 = 0;
+struct mutex qword_31668;
 uint64_t qword_31698 = 0;
-uint64_t qword_316A0 = 0;
-uint64_t qword_316A8 = 0;
-uint64_t qword_316B0 = 0;
-uint64_t qword_316B8 = 0;
-uint64_t qword_316C0 = 0;
-uint64_t qword_316C8 = 0;
-uint64_t qword_316D0 = 0;
-uint64_t qword_316D8 = 0;
-uint64_t qword_316E0 = 0;
-uint64_t qword_316E8 = 0;
-uint64_t qword_316F0 = 0;
-uint64_t qword_316F8 = 0;
+struct mutex qword_316A0;
+struct mutex qword_316D0;
 uint64_t qword_31700 = 0;
 uint64_t qword_31708 = 0;
 uint64_t qword_31710 = 0;

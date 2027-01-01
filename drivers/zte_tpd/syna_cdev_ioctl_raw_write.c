@@ -7,7 +7,7 @@ __int64 syna_cdev_ioctl_raw_write(__int64 handle, unsigned __int64 user_buffer,
 {
 	struct tcm_dev *tcm;
 	struct tcm_transport_overlay *transport;
-	struct mutex *buffer_mutex = (struct mutex *)&qword_31668;
+	struct mutex *buffer_mutex = &qword_31668;
 	struct device *device;
 	unsigned long remaining;
 	u8 *data;

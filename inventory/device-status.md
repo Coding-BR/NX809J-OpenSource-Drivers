@@ -1,5 +1,7 @@
 # Estado dos drivers no NX809J / NX809J driver status
 
+A última consulta ADB não encontrou o aparelho. O estado do `zte_tpd` abaixo conserva a [última coleta bem-sucedida](../validation/zte-tpd-device-readonly.json). / The latest ADB check found no device. The `zte_tpd` entry retains the last successful collection.
+
 [Contagem do slot ativo / Active-slot count](device-module-counts.md) · A tabela detalhada cobre vendor_dlkm / The detailed table covers vendor_dlkm.
 
 Coleta UTC / Snapshot UTC `2027-01-01T02:25:31+00:00` · Kernel `6.12.23-android16-5-gf1bdb13583da-ab13761046-4k` · Slot `_a`
