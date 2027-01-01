@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
 """Run independent offline ARM64 comparisons with bounded concurrency."""
 import argparse
+import hashlib
+import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 import subprocess
@@ -12,6 +14,8 @@ def main():
     for name in ("stock", "candidate", "reports"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--resume", action="store_true",
+                   help="Reuse passing reports for the same stock and candidate hashes")
     a = p.parse_args()
     root = Path(__file__).resolve().parent
     suites = """resets workers edge gestures charger queues spi-layout spi-power spi-probe
@@ -20,7 +24,7 @@ def main():
     buffer-unlock-second static-config set-static-config dynamic-config play-game report-rate
     touch-levels display-rotation set-touch-report clear-command bounds partition-names predict-charger config-id config-flow device-id build-id app-info info-queries identify rw-size parse-idinfo terminate pal-memory frame-data trx-bits trx-array lowpwr-gesture startup-work helper-work remove shutdown input-setup ufp-queue connect app-fw connect-queue-failure probe-state tcm-remove tcm-allocate v1-detect sysfs-debug sysfs-reset game-recovery suspend wait-report flash-access panel-register panel-select flash-caller flash-readers flash-area-caller flash-erase flash-update-mtp flash-update-lockdown flash-firmware flash-update-cs flash-check-block flash-write flash-read-boot update-block flash-mtp-config flash-boot-cs-config read-area flash-data-readers""".split()
     suites.extend(("report-special", "report-global-fields", "report-fields", "report-bits", "read-boot-layout", "read-flash", "touch-boundaries", "resume-state", "isr", "lcd-state", "platform-probe", "probe-dt", "probe-resources", "probe-tail", "gesture-settings", "open-settings", "level-wrappers", "level-reads", "setting-writes", "gesture-writes", "game-partition-write", "display-setting", "finger-lock", "shared-gesture", "free-input-flags", "ufp-events", "cover-writes", "cover-reads", "state-reads", "headset-write", "module-info", "self-test-io", "bbat", "protocol-state", "edge-limit-read", "edge-limit-write", "misc-sysfs", "game-init", "zlog-check", "zlog-notify", "zlog-register", "zlog-work", "zlog-debug"))
-    suites.extend(("report-counted-loops", "limit-area", "ghost-area", "touch-rotation", "touch-press-state", "touch-release-state", "ghost-check", "ghost-work", "syna-ghost-reset", "typed-getters", "typed-setters", "level-setters", "reflash", "panel-callback", "frame-ioctl", "open-release", "sysfs-info", "sysfs-power", "sysfs-irq", "sysfs-fw-update", "sysfs-dirs", "testing-dirs", "gesture-readers", "typed-level-readers", "state-readers", "state-writes"))
+    suites.extend(("report-counted-loops", "limit-area", "ghost-area", "touch-rotation", "touch-press-state", "touch-release-state", "ghost-check", "ghost-work", "syna-ghost-reset", "typed-getters", "typed-setters", "level-setters", "reflash", "panel-callback", "frame-ioctl", "open-release", "sysfs-info", "sysfs-power", "sysfs-irq", "sysfs-fw-update", "sysfs-dirs", "testing-dirs", "gesture-readers", "typed-level-readers", "state-readers", "state-writes", "number-writes"))
     special = {"buffer-lock": ("buffer_lock", ["--operation", "lock"]),
                "buffer-unlock": ("buffer_lock", ["--operation", "unlock"]),
                "buffer-unlock-second": ("buffer_lock", ["--operation", "unlock-second"]),
@@ -55,8 +59,32 @@ def main():
             raise RuntimeError(f"{name}: {result.stderr}\n{result.stdout[:1000]}")
         (a.reports / ("zte-tpd-" + name + ".json")).write_text(result.stdout)
         return name
+    pending = names
+    if a.resume:
+        def digest(path):
+            h = hashlib.sha256()
+            with path.open("rb") as f:
+                for chunk in iter(lambda: f.read(1024 * 1024), b""):
+                    h.update(chunk)
+            return h.hexdigest()
+        stock_hash, candidate_hash = digest(a.stock), digest(a.candidate)
+        pending = []
+        for name in names:
+            try:
+                report = json.loads((a.reports / ("zte-tpd-" + name + ".json")).read_text())
+                valid = (report.get("stock_sha256") == stock_hash
+                         and report.get("candidate_sha256") == candidate_hash
+                         and report.get("device_access") is False
+                         and isinstance(report.get("case_count"), int)
+                         and report.get("passed") == report["case_count"])
+            except (OSError, ValueError, TypeError):
+                valid = False
+            if valid:
+                print("REUSE", name, flush=True)
+            else:
+                pending.append(name)
     with ThreadPoolExecutor(max_workers=max(1, min(a.jobs, 8))) as pool:
-        for future in as_completed([pool.submit(run, n) for n in names]):
+        for future in as_completed([pool.submit(run, n) for n in pending]):
             print("PASS", future.result(), flush=True)
 if __name__ == "__main__":
     main()

@@ -1609,3 +1609,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Comandos de estado · 01/01/2027
 
 [84 cenários](../validation/zte-tpd-state-writes-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-state-writes-suites-20270101.json) reuniu 195 suítes. A [compilação rigorosa](../validation/zte-tpd-state-writes-strict-20270101.json) passou após retomada controlada. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comandos de caneta e headset · 01/01/2027
+
+[64 cenários](../validation/zte-tpd-number-writes-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-number-writes-suites-20270101.json) reuniu 196 suítes. A [compilação rigorosa](../validation/zte-tpd-number-writes-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

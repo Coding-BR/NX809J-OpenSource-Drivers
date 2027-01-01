@@ -41,7 +41,8 @@ class RegisteredCallbacks(CallbackParser):
     functions = tuple(SLOTS)
     services = dict.fromkeys(('_printk', '__stack_chk_fail', '__check_object_size',
                               '_inline_copy_from_user', 'kstrtouint', 'kstrtouint_from_user',
-                              'mutex_lock', 'mutex_unlock', 'memcpy'), 0)
+                              'mutex_lock', 'mutex_unlock', 'memcpy', 'memset',
+                              '__arch_copy_from_user', '__fortify_panic'), 0)
 
     def __init__(self, path):
         super().__init__(path)
@@ -70,9 +71,14 @@ class RegisteredCallbacks(CallbackParser):
         name = self.stubs[pc]
         x, y, z, w = (uc.reg_read(arm.UC_ARM64_REG_X0 + i) for i in range(4))
         result = 0
-        if name == '__stack_chk_fail':
+        if name in ('__stack_chk_fail', '__fortify_panic'):
             raise ValueError('Stack check failed')
-        if name in ('_inline_copy_from_user', 'memcpy'):
+        if name == 'memset':
+            if z > 0x1000:
+                raise ValueError('Unexpected clear size')
+            uc.mem_write(x, bytes((y & 255,)) * z)
+            result = x
+        elif name in ('_inline_copy_from_user', '__arch_copy_from_user', 'memcpy'):
             if z > 0x100:
                 raise ValueError('Unexpected copy size')
             uc.mem_write(x, bytes(uc.mem_read(y, z)))

@@ -180,6 +180,7 @@ SUITES['gesture-readers'] = 576
 SUITES['typed-level-readers'] = 1584
 SUITES['state-readers'] = 2160
 SUITES['state-writes'] = 84
+SUITES['number-writes'] = 64
 
 
 def functions(path):

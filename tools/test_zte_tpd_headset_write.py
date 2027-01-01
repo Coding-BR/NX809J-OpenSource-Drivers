@@ -16,7 +16,8 @@ from test_zte_tpd_gestures import DEVICE, STACK, STOP, TEXT, STUB, arm
 class HeadsetWrites(CoverWrites):
     functions = ("headset_state_store",)
     services = dict.fromkeys(("_printk", "__stack_chk_fail", "__check_object_size",
-                              "_inline_copy_from_user", "kstrtouint"), 0)
+                              "_inline_copy_from_user", "kstrtouint", "memset",
+                              "__arch_copy_from_user", "__fortify_panic"), 0)
 
     def __init__(self, path):
         super().__init__(path)
@@ -45,10 +46,15 @@ class HeadsetWrites(CoverWrites):
         name = self.stubs[pc]
         x, y, z = (self.x(i) for i in range(3))
         result = 0
-        if name == "_inline_copy_from_user":
+        if name == "memset":
+            if z > 0x1000:
+                raise AssertionError("Unexpected clear size")
+            uc.mem_write(x, bytes((y & 255,)) * z)
+            result = x
+        elif name in ("_inline_copy_from_user", "__arch_copy_from_user"):
             assert y == USER and z == min(len(self.data), 9)
             if self.fail_copy:
-                result = z or 1
+                result = z
             else:
                 uc.mem_write(x, bytes(uc.mem_read(y, z)))
         elif name == "kstrtouint":
@@ -70,7 +76,7 @@ class HeadsetWrites(CoverWrites):
                 uc.mem_write(z, struct.pack("<I", value))
             except ValueError:
                 result = -22
-        elif name == "__stack_chk_fail":
+        elif name in ("__stack_chk_fail", "__fortify_panic"):
             raise AssertionError("Stack check failed")
         elif name not in ("_printk", "__check_object_size"):
             raise AssertionError(name)

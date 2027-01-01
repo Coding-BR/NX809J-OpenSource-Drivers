@@ -1,0 +1,26 @@
+{
+  "scope": "Pen and headset proc commands with capped base-zero parsing.",
+  "baseline_revision": "af142807bd26bc5024edea3f2ced33867652d802",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_pen_only_write.c": {
+      "previous_sha256": "cca14fb1cfc7bfcec3583199116050b937f2619a9e4ac1f8f3e5d0b6dffc4433",
+      "sha256": "169d68b649dd3e79a3011e3174688cf4fdd670c71eee64e64860d71875f3f0c0"
+    },
+    "drivers/zte_tpd/headset_state_store.c": {
+      "previous_sha256": "7ba36b9624e77de55e83be93151c4ad75624d37a3e961ed900b50241f7db0f00",
+      "sha256": "00cff0823546e3cfe3f1bf377a402876fd426c439bf0a654bd32279655fb8048"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "6cdbfb6ec037ef7dde5126d205eb594ebd318251eb27981aa9d71ebce7841d16",
+      "sha256": "a842c522abf30748699ac1825902d9de11fa838b71737c0a111746bad11232b6"
+    },
+    "drivers/zte_tpd/zte_tpd_proc_number.h": {
+      "sha256": "1c4285c16e866e6ed44a4097d15279c862bbba168f96edc7440f80b60c2bd017"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module; the pen callback type matches tpd_set_sensibility_level in the stock type metadata.",
+  "limitations": "Logs and physical operation are not compared."
+}

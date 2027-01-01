@@ -1551,3 +1551,13 @@ A [auditoria de compilação](../validation/zte-tpd-typed-level-readers-build-20
 [A auditoria](../validation/zte-tpd-state-writes-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-state-writes-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-state-writes-strict-20270101.json) passou após retomada com fontes e opções verificadas. Os [32 layouts BTF](../validation/zte-tpd-state-writes-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-state-writes-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs e funcionamento físico seguem sem comprovação completa.
 
 **English.** Cover, glove and fold commands matched 84 modeled cases. The latest candidate passed offline regression and selected build checks. Full equivalence and physical operation remain unverified.
+
+## Comandos de caneta e headset · 01/01/2027 / Pen and headset commands
+
+**Parcial. Não instalar.** Os comandos usam leitura limitada a nove bytes e conversão de base zero. O comando da caneta normaliza o valor antes de atualizar o campo e chamar o callback. A [proveniência](../references/nx809j-zte-tpd/number-writes-20270101.json) registra os arquivos e hashes.
+
+[64 cenários](../validation/zte-tpd-number-writes-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-number-writes-suites-20270101.json) reuniu 196 suítes e 918.352 verificações, incluindo diferenças de escopo documentadas. Os testes anteriores de callbacks e headset foram ajustados para os serviços de cópia usados pela compilação atual.
+
+[A auditoria](../validation/zte-tpd-number-writes-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-number-writes-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-number-writes-strict-20270101.json) passou. Os [32 layouts BTF](../validation/zte-tpd-number-writes-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-number-writes-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs e funcionamento físico seguem sem comprovação completa.
+
+**English.** Pen and headset commands matched 64 modeled cases. The latest candidate passed offline regression and selected build checks. Full equivalence and physical operation remain unverified.

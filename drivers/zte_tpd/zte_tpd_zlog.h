@@ -221,7 +221,7 @@ struct ztp_device {
 	typeof(&tpd_set_sensibility_level) cb_set_sensibility_level;
 	u8 reserved_f70[16];
 	typeof(&tpd_get_palm_mode) slot_pen_only_read;
-	unsigned long slot_pen_only_write;
+	typeof(&tpd_set_sensibility_level) slot_pen_only_write;
 	u8 reserved_f90[8];
 	typeof(&tpd_test_cmd_show) cb_test_cmd_show;
 	typeof(&tpd_test_cmd_store) cb_test_cmd_store;
