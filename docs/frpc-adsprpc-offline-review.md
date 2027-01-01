@@ -40,6 +40,14 @@ A inicialização e o encerramento coincidiram em 216 cenários ARM64, incluindo
 
 Initialization and shutdown matched in 216 ARM64 scenarios, including registration failures and domain-table collisions. In the model, four entries in one bucket produced one removal and three remaining entries in both modules. Real allocator behavior and concurrency remain untested.
 
+## Pontos de rastreamento e transições / Trace sites and transitions
+
+A espera passou em [11.250 cenários adicionais](../validation/fastrpc-adsprpc-create-20270101/wait-interleavings.json) com mudanças de estado modeladas após liberar e antes de readquirir o bloqueio. A ordem de bloqueios, os retornos e o estado final coincidiram. O teste não executa bloqueios reais nem o DSP.
+
+A [comparação das 81 entradas de salto](../validation/fastrpc-adsprpc-create-20270101/jump-labels.json) identificou os dois pontos da espera pelos rótulos `wait` e `wakeup`. As posições mudaram com o tamanho da função. As instruções, destinos identificados, chaves e demais entradas foram conferidos dentro do escopo do comparador. [Três mutações](../validation/fastrpc-adsprpc-create-20270101/jump-label-mutations.json) foram detectadas. A função ainda difere em bytes e o runtime completo permanece sem equivalência comprovada.
+
+Wait passed 11,250 additional scenarios with state changes modeled after unlock and before relock. Lock order, returns and final state matched. Real locks and DSP execution remain untested. The jump-table comparison identified both wait sites by their trace labels. All 81 entries matched under the documented normalization. Three mutations were detected. The function still differs in bytes and full runtime equivalence remains unproven.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.

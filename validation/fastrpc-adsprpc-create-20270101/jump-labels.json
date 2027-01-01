@@ -1,0 +1,60 @@
+{
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935",
+  "candidate_sha256": "53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35",
+  "entries": [
+    81,
+    81
+  ],
+  "match": true,
+  "wait_sites": {
+    "stock": [
+      {
+        "label": "wait",
+        "site_offset": 176,
+        "target_offset": 476,
+        "instruction": "d503201f",
+        "key": [
+          "__tracepoints",
+          1128
+        ]
+      },
+      {
+        "label": "wakeup",
+        "site_offset": 292,
+        "target_offset": 644,
+        "instruction": "d503201f",
+        "key": [
+          "__tracepoints",
+          1128
+        ]
+      }
+    ],
+    "candidate": [
+      {
+        "label": "wait",
+        "site_offset": 180,
+        "target_offset": 472,
+        "instruction": "d503201f",
+        "key": [
+          "__tracepoints",
+          1128
+        ]
+      },
+      {
+        "label": "wakeup",
+        "site_offset": 296,
+        "target_offset": 636,
+        "instruction": "d503201f",
+        "key": [
+          "__tracepoints",
+          1128
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Only wait trace site offsets are normalized by their referenced labels.",
+    "Other jump offsets, key identities, instructions and table bytes are checked.",
+    "This does not establish full executable equivalence."
+  ]
+}

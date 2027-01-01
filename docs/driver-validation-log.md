@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · transições da espera / wait transitions
+
+[11.250 cenários](../validation/fastrpc-adsprpc-create-20270101/wait-interleavings.json) coincidiram com mudanças de estado nos limites dos bloqueios. [81 entradas de salto](../validation/fastrpc-adsprpc-create-20270101/jump-labels.json) coincidiram após identificar os dois pontos móveis pelos rótulos de rastreamento. Três mutações foram detectadas. A função ainda difere em bytes. Sem instalação.
+
+The modeled transitions and normalized jump entries matched. Full runtime equivalence remains unproven. No installation.
+
+
 ## 2027-01-01 · zte_tpd · partição de jogo / game partition
 
 O callback passou a usar o tipo declarado. [12 cenários](../validation/zte-tpd-game-partition-write.json) passaram com cópia e formatação simuladas. A bateria soma 651.461 verificações em 138 suítes. Dois builds coincidiram e a compilação estrita não reportou diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md).
