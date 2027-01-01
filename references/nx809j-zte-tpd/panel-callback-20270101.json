@@ -1,0 +1,15 @@
+{
+  "scope": "Typed panel notification dispatch and low-power state transitions, including the silent FPS change event.",
+  "baseline_revision": "2801a2990414d807129355178fece7623e704438",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_ts_panel_notifier_callback.c": {
+      "previous_sha256": "360f445b4db23a8fb1371a0c99ca8ea3c33a98955077919fa72eeab2c1230c7d",
+      "sha256": "b6f4e9912424a4cd5bd38e39edcc1b9c697677083ebf92eb7b9334cc1324d227"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module and modeled panel notification callbacks.",
+  "limitations": "Log text, physical display transitions and concurrency remain unverified."
+}

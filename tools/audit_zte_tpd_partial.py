@@ -167,6 +167,7 @@ SUITES['typed-getters'] = 3000
 SUITES['typed-setters'] = 768
 SUITES['level-setters'] = 3528
 SUITES['reflash'] = 217
+SUITES['panel-callback'] = 288
 
 
 def functions(path):

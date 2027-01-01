@@ -1467,3 +1467,11 @@ O [resumo](../validation/zte-tpd-level-setters-suites-20270101.json) reúne 181 
 O [resumo](../validation/zte-tpd-input-reset-suites-20270101.json) reúne 182 suítes e 909.800 verificações, incluindo diferenças de escopo documentadas. A [auditoria](../validation/zte-tpd-input-reset-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Toque físico, concorrência e retomada permanecem sem validação da candidata.
 
 **English.** Input release and unexpected-reset scheduling matched in modeled scenarios. Firmware request and release matched in 217 additional cases. Full equivalence and physical operation remain unverified.
+
+## Notificações do painel · 01/01/2027 / Panel notifications
+
+**Parcial. Não instalar.** O callback tipado trata apagamento, retorno da tela e baixa potência. O evento de mudança de FPS retorna sem ação, como no original. [Proveniência](../references/nx809j-zte-tpd/panel-callback-20270101.json).
+
+[288 cenários](../validation/zte-tpd-panel-callback-state-20270101.json) compararam a ordem dos callbacks e o estado de baixa potência em simulação. O texto dos logs não foi comparado. [Duas compilações](../validation/zte-tpd-panel-callback-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A suíte completa desta revisão e a validação física permanecem pendentes.
+
+**English.** The typed panel callback matched 288 modeled scenarios. Full regression and physical validation remain pending.

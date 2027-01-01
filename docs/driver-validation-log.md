@@ -1573,3 +1573,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · liberação e reinício / input release and reset
 
 [1.212 cenários](../validation/zte-tpd-input-reset-state-20270101.json) e [217 casos de reflash](../validation/zte-tpd-input-reset-reflash-20270101.json) coincidiram em simulação. [182 suítes](../validation/zte-tpd-input-reset-suites-20270101.json) reuniram 909.800 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · notificações do painel / panel notifications
+
+[288 cenários](../validation/zte-tpd-panel-callback-state-20270101.json) coincidiram em simulação. [Compilações](../validation/zte-tpd-panel-callback-build-20270101.json) reproduziram os CRCs verificados. Suíte completa e teste físico pendentes. / Full regression and hardware testing remain pending.
