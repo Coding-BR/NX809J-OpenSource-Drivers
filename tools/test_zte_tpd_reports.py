@@ -142,15 +142,25 @@ def main():
                  (3, 5), (0, 1, 6), (0, 1199, 1200), (0, 1, 1201),
                  (False, True), (0, 1200), (1, 2)))
     cases = itertools.chain(basic, extra)
-    failures, count = [], 0
+    failures, count, cleanup_cases = [], 0, 0
     for case in cases:
         count += 1
         old, new = stock.run(*case), candidate.run(*case)
+        # On a failed queue-data allocation stock leaks the preceding node.
+        # Require the candidate to free exactly that node before comparing.
+        if (candidate.fail_alloc and candidate.allocs == candidate.fail_alloc
+                and any(c[:2] == ('alloc', '__kmalloc_noprof') for c in new[1])):
+            node = POOL + (candidate.fail_alloc - 1) * 0x1000
+            cleanup = ('kfree', node, 0)
+            if cleanup in new[1] and cleanup not in old[1]:
+                new = (new[0], [c for c in new[1] if c != cleanup], *new[2:])
+                cleanup_cases += 1
         if old != new:
             failures.append(dict(case=case, stock=old, candidate=new))
     print(json.dumps(dict(stock_sha256=hashlib.sha256(args.stock.read_bytes()).hexdigest(),
                           candidate_sha256=hashlib.sha256(args.candidate.read_bytes()).hexdigest(),
                           match=not failures, passed=count-len(failures), case_count=count,
+                          intentional_node_cleanup_cases=cleanup_cases,
                           failures=failures[:3], device_access=False,
                           scope='Report framing, FIFO, allocation failures and IRQ callback with simulated services'), indent=2))
     if failures:

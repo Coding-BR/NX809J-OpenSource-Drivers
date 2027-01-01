@@ -42,7 +42,8 @@ class BufferCopy:
             sections = [(text, CODE)]
             section_bases = [(".rodata.str1.1", STR), (".rodata", ROD)]
             if getattr(self, "data_symbols", {}):
-                section_bases.extend(((".bss", 0x700000), (".data", 0x800000)))
+                section_bases.extend(((".bss", 0x700000), (".data", 0x800000),
+                                      (".codetag.alloc_tags", 0xb000000), ("alloc_tags", 0xb100000)))
             for name, base in section_bases:
                 section = elf.get_section_by_name(name)
                 if section and section["sh_size"]:
@@ -64,7 +65,7 @@ class BufferCopy:
                     sym = symtab.get_symbol(rel["r_info_sym"])
                     kind = rel["r_info_type"]
                     if sym.name in getattr(self, "data_symbols", {}) and sym["st_shndx"] == "SHN_UNDEF":
-                        target = self.data_symbols[sym.name]
+                        target = self.data_symbols[sym.name] + rel["r_addend"]
                     elif sym.name in ("_printk", "mutex_lock", "mutex_unlock", "memcpy",
                                     "memset", "syna_request_managed_device", "devm_kfree",
                                     "devm_kmalloc") or sym.name in getattr(self, "extra_stubs", ()):

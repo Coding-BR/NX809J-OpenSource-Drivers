@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Fila de relatórios / Report FIFO
+
+A rotina tipada monta os pacotes, mantém a fila, registra o horário e controla a interrupção. As [6.490 comparações](../validation/zte-tpd-process-reports.json) cobrem pacotes, limites, chamadas de interrupção e falhas de alocação simuladas. Quando a alocação dos dados falha, a candidata libera o nó anterior. O original deixa esse nó alocado. A [suíte anterior da fila](../validation/zte-tpd-reports.json) registra 672 ocorrências dessa diferença de limpeza.
+
+A bateria soma **543.512 verificações em 114 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. Restam [40 diagnósticos em um arquivo](../validation/zte-tpd-strict.json), no despachante de comandos. A comparação normalizada ainda iguala 112 de 359 nomes. A candidata segue parcial, sem assinatura e sem instalação. A [última coleta bem-sucedida](../validation/zte-tpd-device-readonly.json) identificou o original ativo. A [consulta ADB posterior](../validation/zte-tpd-adb-unavailable.json) não encontrou o aparelho.
+
+The typed routine builds packets, maintains the queue, records timestamps and controls interrupts. The 6,490 comparisons cover packet contents, limits, interrupt calls and simulated allocation failures. On data allocation failure the candidate frees the preceding node. Stock leaves that node allocated. The earlier FIFO suite records 672 instances of this cleanup difference.
+
+The suite contains **543,512 checks across 114 suites**. Two independent builds matched. 40 diagnostics remain in one file, the ioctl dispatcher. Normalized comparison still matches 112 of 359 names. The candidate remains partial, unsigned and uninstalled. The last successful collection identified stock as active. A later ADB check found no device.
+
 ## Diagnóstico e bloqueios / Diagnostics and mutex storage
 
 A leitura de [amostras de diagnóstico](../validation/zte-tpd-delta-show.json) passou em 320 comparações ARM64 e oito guardas de entrada. Os três bloqueios do dispositivo de caracteres agora têm armazenamento `struct mutex` próprio. [24 verificações ELF](../validation/zte-tpd-cdev-mutex-layout.json) conferem tamanhos e sobreposição. A leitura e a escrita brutas passaram novamente com os símbolos de estado independentes. Os descritores de partição de firmware agora usam um tipo comum.

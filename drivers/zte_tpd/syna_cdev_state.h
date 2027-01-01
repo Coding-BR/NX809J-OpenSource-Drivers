@@ -4,6 +4,8 @@
 #include <linux/list.h>
 #include <linux/platform_device.h>
 #include <linux/slab.h>
+#include <linux/time64.h>
+#include <linux/wait.h>
 #include "defs.h"
 
 /* Fields used by the character-device open and report queue paths. */
@@ -15,13 +17,17 @@ struct syna_cdev_state_view {
 	u32 report_count;
 	u32 reserved_04f4;
 	struct list_head reports;
-	u8 reserved_0508[0x584 - 0x508];
+	wait_queue_head_t wait;
+	u8 reserved_after_wait[0x584 - 0x508 - sizeof(wait_queue_head_t)];
 	u8 open_flag_0584;
 };
 
 struct syna_cdev_report_node {
 	struct list_head link;
 	void *data;
+	u32 size;
+	u32 reserved_1c;
+	struct timespec64 timestamp;
 };
 
 static_assert(offsetof(struct syna_cdev_state_view, open_count) == 0x384);
@@ -29,6 +35,10 @@ static_assert(offsetof(struct syna_cdev_state_view, report_count) == 0x4f0);
 static_assert(offsetof(struct syna_cdev_state_view, reports) == 0x4f8);
 static_assert(offsetof(struct syna_cdev_state_view, open_flag_0584) == 0x584);
 static_assert(offsetof(struct syna_cdev_report_node, data) == 0x10);
+static_assert(offsetof(struct syna_cdev_report_node, size) == 0x18);
+static_assert(offsetof(struct syna_cdev_report_node, timestamp) == 0x20);
+static_assert(sizeof(struct syna_cdev_report_node) == 0x30);
+static_assert(offsetof(struct syna_cdev_state_view, wait) == 0x508);
 
 
 /* The caller holds the report-queue mutex. */

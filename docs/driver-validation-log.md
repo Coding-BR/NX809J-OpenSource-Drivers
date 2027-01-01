@@ -1,6 +1,13 @@
 # Registro de drivers e fontes / Driver and source log
 
 
+## 2027-01-01 · zte_tpd · fila de relatórios / report FIFO
+
+A fila tipada passou em 6.490 comparações. A candidata libera o nó em caso de falha de alocação dos dados. A bateria soma 543.512 verificações em 114 suítes. Restam 40 diagnósticos em um arquivo. Dois builds coincidiram. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
+
+The typed report FIFO passed 6,490 comparisons. The candidate frees the node on data allocation failure. The suite contains 543,512 checks across 114 suites. 40 diagnostics remain in one file. Two builds matched. No installation.
+
+
 ## 2027-01-01 · zte_tpd
 
 Diagnóstico de toque e armazenamento dos bloqueios revisados. 537.022 verificações em 113 suítes, dois builds idênticos e 59 diagnósticos em dois arquivos. A candidata não foi instalada. A última consulta ADB não encontrou o telefone. [Relatório](zte-tpd-reconstruction.md) · [Consulta ADB](../validation/zte-tpd-adb-unavailable.json)

@@ -1,312 +1,136 @@
-int syna_cdev_process_reports(unsigned char a1, const unsigned char *payload,
-                              unsigned int a3, void *context)
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/overflow.h>
+#include <linux/timekeeping.h>
+#include "syna_cdev_state.h"
+
+#define SYNA_CDEV_FIFO_LIMIT 1200U
+
+/* The report queue lock protects the list and its frame count. */
+static __always_inline int syna_cdev_enqueue_report(struct syna_cdev_state_view *state,
+				    const u8 *packet, u32 size)
 {
-  const void *a2 = payload;
-  __int64 *a4 = (__int64 *)context;
-  unsigned int v4; // w19
-  _QWORD *v5; // x26
-  __int64 v6; // x22
-  signed int v7; // w20
-  __int64 v9; // x25
-  size_t v10; // x24
-  __int64 v11; // x0
-  __int64 v13; // x0
-  unsigned __int64 v14; // x1
-  __int64 v15; // x2
-  __int64 v16; // x27
-  _BYTE *v17; // x21
-  __int64 v18; // x0
-  __int64 v20; // x0
-  __int16 v22; // w8
-  unsigned int v24; // w8
-  _QWORD *v25; // x25
-  _QWORD *v26; // x8
-  __int64 v27; // x9
-  __int64 v28; // x0
-  void *v30; // x0
-  __int64 *v31; // x2
-  __int64 *v32; // x1
-  unsigned int v33; // w9
-  unsigned int v34; // w8
-  __int64 v36; // x0
-  int v37; // w20
-  unsigned int v38; // w23
-  __int64 v39; // x0
-  __int64 v41; // x0
-  void *v43; // x0
-  __int64 v44; // x0
-  __int64 v46; // x0
-  __int64 v47; // x0
-  _BYTE *src; // [xsp+0h] [xbp-10h]
-  unsigned __int8 v50; // [xsp+Ch] [xbp-4h]
+	struct syna_cdev_report_node *node;
+	struct list_head *prev;
+	struct syna_hw_interface *hw;
+	u32 count;
 
-  v50 = a1;
-  if ( !a4 )
-  {
-    printk(unk_38D56, "syna_cdev_process_reports");
-    return (unsigned int)-22;
-  }
-  v4 = a3;
-  v5 = a2;
-  if ( !a2 )
-  {
-    printk(unk_35B39, "syna_cdev_update_fifo");
-    v38 = -22;
-    goto LABEL_70;
-  }
-  v6 = *a4;
-  v7 = a3 + 3;
-  v9 = HIDWORD(qword_31700) & (unsigned int)~(SHIDWORD(qword_31700) >> 31);
-  v10 = (unsigned int)(v9 + a3 + 3);
-  v11 = syna_request_managed_device();
-  if ( !v11 )
-  {
-    v43 = unk_3BE43;
-LABEL_64:
-    printk(v43, "syna_pal_mem_alloc");
-    goto LABEL_65;
-  }
-  if ( (int)v10 < 1 )
-  {
-    v43 = unk_38286;
-    goto LABEL_64;
-  }
-  v13 = devm_kmalloc(v11, (unsigned int)(v9 + v7), 3520);
-  if ( !v13 )
-  {
-LABEL_65:
-    printk(unk_35592, "syna_cdev_update_fifo", (unsigned int)v10, v4);
-LABEL_69:
-    v38 = -12;
-    goto LABEL_70;
-  }
-  v16 = HIDWORD(qword_31700);
-  v17 = (_BYTE *)v13;
-  if ( SHIDWORD(qword_31700) < 1 )
-  {
-    v16 = 0;
-    src = nullptr;
-  }
-  else
-  {
-    v18 = syna_request_managed_device();
-    if ( !v18 )
-    {
-      v44 = printk(unk_3BE43, "syna_pal_mem_alloc");
-      v20 = syna_request_managed_device();
-      if ( !v20 )
-        goto LABEL_10;
-      goto LABEL_67;
-    }
-    src = (_BYTE *)devm_kmalloc(v18, v16, 3520);
-    if ( !src )
-    {
-      v20 = syna_request_managed_device();
-      if ( !v20 )
-      {
-LABEL_10:
-        printk(unk_3BE43, "syna_pal_mem_free");
-LABEL_68:
-        printk(unk_3CBD2, "syna_cdev_update_fifo", HIDWORD(qword_31700));
-        goto LABEL_69;
-      }
-LABEL_67:
-      devm_kfree(v20, v17);
-      goto LABEL_68;
-    }
-  }
-  *v17 = v50;
-  if ( (_DWORD)v10 == 1 )
-    goto LABEL_80;
-  v17[1] = v4;
-  if ( (_DWORD)v10 == 2 )
-    goto LABEL_80;
-  v17[2] = BYTE1(v4);
-  if ( !v4 )
-    goto LABEL_19;
-  if ( v17 == (_BYTE *)-3LL )
-  {
-LABEL_73:
-    v36 = printk(unk_33CFA, "syna_cdev_update_fifo", v4);
-    v38 = -22;
-    v37 = 1;
-    goto LABEL_54;
-  }
-  if ( (unsigned int)v9 + v4 < v4 )
-  {
-    printk(unk_3944E, "syna_pal_mem_cpy", v4,
-           (unsigned int)v9 + v4, v4);
-    goto LABEL_73;
-  }
-  v15 = v4;
-  v14 = v10 - 3;
-  if ( v10 - 3 < v4 )
-    goto LABEL_81;
-  memcpy(v17 + 3, v5, v4);
-LABEL_19:
-  if ( SHIDWORD(qword_31700) < 2 )
-    goto LABEL_33;
-  if ( !v16 )
-    goto LABEL_80;
-  v22 = *(_WORD *)(v6 + 898);
-  v5 = src;
-  *src = v22;
-  if ( v16 == 1 )
-    goto LABEL_80;
-  src[1] = HIBYTE(v22);
-  v15 = HIDWORD(qword_31700);
-  if ( WORD2(qword_31700) != 2 )
-  {
-    if ( v16 != 2 )
-    {
-      src[2] = *(_BYTE *)(v6 + 901);
-      v15 = HIDWORD(qword_31700);
-      goto LABEL_25;
-    }
-LABEL_80:
-    __break(1u);
-    goto LABEL_81;
-  }
-LABEL_25:
-  if ( &v17[v7] && src )
-  {
-    if ( (unsigned int)v15 <= (unsigned int)v9 )
-    {
-      v15 = (unsigned int)v15;
-      if ( v7 <= (unsigned int)v10 )
-        v14 = v10 - v7;
-      else
-        v14 = 0;
-      if ( v14 >= (unsigned int)v15 )
-      {
-        memcpy(&v17[v7], src, (unsigned int)v15);
-LABEL_33:
-        v5 = (_QWORD *)a4[78];
-        mutex_lock(&qword_316D0);
-        v24 = *((_DWORD *)a4 + 316);
-        if ( v24 < 0x4B0 )
-        {
-          if ( syna_cdev_push_data_to_fifo_pre_remaining_frames >= 1200 )
-          {
-            printk(unk_37E9C, "syna_cdev_push_data_to_fifo");
-            syna_cdev_push_data_to_fifo_pre_remaining_frames = *((_DWORD *)a4 + 316);
-          }
-        }
-        else
-        {
-          if ( v24 != syna_cdev_push_data_to_fifo_pre_remaining_frames )
-            printk(unk_341DE, "syna_cdev_push_data_to_fifo");
-          v25 = (_QWORD *)a4[159];
-          v26 = (_QWORD *)v25[1];
-          if ( (_QWORD *)*v26 == v25 && (v27 = *v25, *(_QWORD **)(*v25 + 8LL) == v25) )
-          {
-            *(_QWORD *)(v27 + 8) = v26;
-            *v26 = v27;
-          }
-          else
-          {
-            _list_del_entry_valid_or_report(a4[159]);
-          }
-          v28 = v25[2];
-          *v25 = 0xDEAD000000000100LL;
-          v25[1] = 0xDEAD000000000122LL;
-          kfree(v28);
-          kfree(v25);
-          syna_cdev_push_data_to_fifo_pre_remaining_frames = *((_DWORD *)a4 + 316);
-          *((_DWORD *)a4 + 316) = syna_cdev_push_data_to_fifo_pre_remaining_frames - 1;
-        }
-        v9 = _kmalloc_cache_noprof(platform_device_alloc, 3264, 48);
-        if ( v9 )
-        {
-          v30 = (void *)_kmalloc_noprof(v10, 3264);
-          *(_QWORD *)(v9 + 16) = v30;
-          if ( v30 )
-          {
-            *(_DWORD *)(v9 + 24) = v10;
-            memcpy(v30, v17, v10);
-            ktime_get_real_ts64(v9 + 32);
-            v31 = a4 + 159;
-            v32 = (__int64 *)a4[160];
-            if ( (__int64 *)v9 != a4 + 159 && v32 != (__int64 *)v9 && (__int64 *)*v32 == v31 )
-            {
-              a4[160] = v9;
-              *(_QWORD *)v9 = v31;
-              *(_QWORD *)(v9 + 8) = v32;
-              *v32 = v9;
-              goto LABEL_48;
-            }
-LABEL_82:
-            _list_add_valid_or_report(v9, v32);
-LABEL_48:
-            v33 = *((_DWORD *)a4 + 316) + 1;
-            v34 = qword_31708 - 1;
-            *((_DWORD *)a4 + 316) = v33;
-            if ( v34 < v33 )
-            {
-              struct syna_hw_interface *hw_if = (struct syna_hw_interface *)v5;
+	mutex_lock(&qword_316D0);
+	count = state->report_count;
+	if (count >= SYNA_CDEV_FIFO_LIMIT) {
+		if (list_empty(&state->reports)) {
+			mutex_unlock(&qword_316D0);
+			return -EINVAL;
+		}
+		node = list_first_entry(&state->reports, struct syna_cdev_report_node, link);
+		if (!__list_del_entry_valid(&node->link)) {
+			mutex_unlock(&qword_316D0);
+			return -EINVAL;
+		}
+		__list_del(node->link.prev, node->link.next);
+		node->link.next = LIST_POISON1;
+		node->link.prev = LIST_POISON2;
+		kfree(node->data);
+		kfree(node);
+		syna_cdev_push_data_to_fifo_pre_remaining_frames = count;
+		state->report_count = --count;
+	} else if (syna_cdev_push_data_to_fifo_pre_remaining_frames >=
+		   (int)SYNA_CDEV_FIFO_LIMIT) {
+		syna_cdev_push_data_to_fifo_pre_remaining_frames = count;
+	}
 
-              if ( hw_if->tcm_platform.enable_irq )
-                hw_if->tcm_platform.enable_irq(&hw_if->tcm_platform, false);
-            }
-            mutex_unlock(&qword_316D0);
-            v36 = _wake_up(a4 + 161, 1, 1, 0);
-            v37 = 0;
-            v38 = 0;
-LABEL_54:
-            v5 = src;
-            v39 = syna_request_managed_device();
-            if ( v39 )
-              goto LABEL_55;
-LABEL_77:
-            v47 = printk(unk_3BE43, "syna_pal_mem_free");
-            v41 = syna_request_managed_device();
-            if ( v41 )
-              goto LABEL_58;
-LABEL_78:
-            printk(unk_3BE43, "syna_pal_mem_free");
-            if ( v37 )
-              goto LABEL_70;
-            return 0;
-          }
-          printk(unk_31F9D, "syna_cdev_push_data_to_fifo", (unsigned int)v10);
-        }
-        else
-        {
-          printk(unk_35B63, "syna_cdev_push_data_to_fifo");
-          printk(unk_3B1BE, "syna_cdev_push_data_to_fifo", 48);
-        }
-        mutex_unlock(&qword_316D0);
-        v36 = printk(unk_34D82, "syna_cdev_update_fifo");
-        v38 = -12;
-        v37 = 1;
-        goto LABEL_54;
-      }
-LABEL_81:
-      _fortify_panic(17, v14, v15);
-      goto LABEL_82;
-    }
-    printk(unk_3944E, "syna_pal_mem_cpy", (unsigned int)v15,
-           (unsigned int)v9, (unsigned int)v15);
-  }
-  v46 = printk(unk_377AA, "syna_cdev_update_fifo");
-  v38 = -22;
-  v37 = 1;
-  v39 = syna_request_managed_device();
-  if ( !v39 )
-    goto LABEL_77;
-LABEL_55:
-  if ( v5 )
-    v39 = devm_kfree(v39, v5);
-  v41 = syna_request_managed_device();
-  if ( !v41 )
-    goto LABEL_78;
-LABEL_58:
-  devm_kfree(v41, v17);
-  if ( v37 )
-  {
-LABEL_70:
-    printk(unk_39968, "syna_cdev_process_reports", v50, v4);
-    return v38;
-  }
-  return 0;
+	node = kmalloc(sizeof(*node), GFP_KERNEL);
+	if (!node)
+		goto no_memory;
+	node->data = kmalloc(size, GFP_KERNEL);
+	if (!node->data) {
+		kfree(node);
+		goto no_memory;
+	}
+	node->size = size;
+	memcpy(node->data, packet, size);
+	ktime_get_real_ts64(&node->timestamp);
+	if (!__list_add_valid(&node->link, state->reports.prev, &state->reports)) {
+		kfree(node->data);
+		kfree(node);
+		mutex_unlock(&qword_316D0);
+		return -EINVAL;
+	}
+	prev = state->reports.prev;
+	state->reports.prev = &node->link;
+	node->link.next = &state->reports;
+	node->link.prev = prev;
+	WRITE_ONCE(prev->next, &node->link);
+	state->report_count = ++count;
+	hw = ((struct syna_tcm *)state)->hw_if;
+	if (count > (u32)qword_31708 - 1 && hw &&
+	    hw->tcm_platform.enable_irq)
+		hw->tcm_platform.enable_irq(&hw->tcm_platform, false);
+	mutex_unlock(&qword_316D0);
+	wake_up_interruptible(&state->wait);
+	return 0;
+
+no_memory:
+	mutex_unlock(&qword_316D0);
+	return -ENOMEM;
+}
+
+int syna_cdev_process_reports(u8 code, const u8 *payload, u32 length,
+			      void *context)
+{
+	struct syna_cdev_state_view *state = context;
+	struct tcm_dev *tcm;
+	struct device *device;
+	u8 *packet, *prefix_data = NULL;
+	u32 prefix, size, total;
+	int ret;
+
+	if (!state || !payload)
+		return -EINVAL;
+	tcm = state->tcm;
+	prefix = (s32)(qword_31700 >> 32) > 0 ? qword_31700 >> 32 : 0;
+	if ((prefix && !tcm) || check_add_overflow(length, 3U, &size) ||
+	    check_add_overflow(size, prefix, &total) || (s32)total <= 0)
+		return -EINVAL;
+
+	device = syna_request_managed_device();
+	if (!device)
+		return -ENOMEM;
+	packet = devm_kmalloc(device, total, GFP_KERNEL | __GFP_ZERO);
+	if (!packet)
+		return -ENOMEM;
+	if (prefix) {
+		device = syna_request_managed_device();
+		if (!device)
+			goto prefix_failed;
+		prefix_data = devm_kmalloc(device, prefix, GFP_KERNEL | __GFP_ZERO);
+		if (!prefix_data)
+			goto prefix_failed;
+		if (prefix > 1) {
+			prefix_data[0] = tcm->prediction_marker;
+			prefix_data[1] = tcm->prediction_marker >> 8;
+		}
+		if (prefix > 2)
+			prefix_data[2] = tcm->marker_byte;
+	}
+	packet[0] = code;
+	packet[1] = length;
+	packet[2] = length >> 8;
+	memcpy(packet + 3, payload, length);
+	if (prefix)
+		memcpy(packet + size, prefix_data, prefix);
+	ret = syna_cdev_enqueue_report(state, packet, total);
+
+	device = syna_request_managed_device();
+	if (device && prefix_data)
+		devm_kfree(device, prefix_data);
+	device = syna_request_managed_device();
+	if (device)
+		devm_kfree(device, packet);
+	return ret;
+
+prefix_failed:
+	device = syna_request_managed_device();
+	if (device)
+		devm_kfree(device, packet);
+	return -ENOMEM;
 }
