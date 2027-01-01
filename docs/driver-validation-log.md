@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · inicialização e encerramento / initialization and shutdown
+
+Passaram 216 cenários simulados. Em um bucket com quatro domínios, ambos deixaram três entradas no modelo. O comportamento do alocador real segue pendente. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/init-exit-arm64.json).
+
+216 modeled scenarios matched. With four domains in one bucket, both left three entries in the model. Real allocator behavior remains untested. No installation.
+
 ## 2027-01-01 · FastRPC · rastreamento e referências / tracing and references
 
 A espera passou em 16.200 cenários com rastreamento emulado. A auditoria reconheceu 224 corpos após comparar dados somente leitura e relocações. A espera ainda difere em bytes. Sem instalação. [Rastreamento](../validation/fastrpc-adsprpc-create-20270101/trace-wait-arm64.json) · [Auditoria](../validation/fastrpc-adsprpc-create-20270101/functions-reviewed-regions.json).

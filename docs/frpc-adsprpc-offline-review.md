@@ -36,6 +36,10 @@ Com as duas etiquetas de rastreamento habilitadas na emulação, a espera passou
 
 With both trace jump labels enabled in emulation, wait passed 16,200 scenarios. CPU, callbacks and preemption state were modeled. The read-only region comparison covers 72 bytes and two relocations. Byte and relocation mutation tests both detected changes. Ghidra decompilation showed the same broad state transitions within its limitations.
 
+A inicialização e o encerramento coincidiram em 216 cenários ARM64, incluindo falhas de registro e colisões na tabela de domínios. No modelo, quatro entradas no mesmo bucket resultaram em uma remoção e três entradas restantes em ambos os módulos. O efeito com o alocador real e a concorrência segue sem teste. [Relatório](../validation/fastrpc-adsprpc-create-20270101/init-exit-arm64.json).
+
+Initialization and shutdown matched in 216 ARM64 scenarios, including registration failures and domain-table collisions. In the model, four entries in one bucket produced one removal and three remaining entries in both modules. Real allocator behavior and concurrency remain untested.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.

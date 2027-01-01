@@ -1,0 +1,35 @@
+{
+  "candidate_sha256": "53918225b4aff0e65eebbec3ca573967f87b9c4f7381e28d8339a5cb2597af35",
+  "cases": 216,
+  "collision_example": {
+    "bucket": 1,
+    "inserted": 4,
+    "remaining_chains": [
+      [
+        1,
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    ],
+    "removed": [
+      0
+    ],
+    "scope": "Modeled kernel free; physical allocator and concurrent teardown are not tested."
+  },
+  "differences": 0,
+  "layout": {
+    "nx_layout_common_debugfs": 2200,
+    "nx_layout_common_dsp_counter": 2152,
+    "nx_layout_common_idr": 2168,
+    "nx_layout_dsp_count": 4
+  },
+  "limitations": [
+    "Kernel registration, transport, debugfs and mutexes are modeled.",
+    "Shutdown covers empty, distinct and colliding domain buckets.",
+    "No physical device or concurrent teardown is exercised."
+  ],
+  "stock_sha256": "b13320ede72705a0c83991ecca889e41797db847012910b83922698a9dcf1935"
+}

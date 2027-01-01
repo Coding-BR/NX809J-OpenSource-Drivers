@@ -140,9 +140,14 @@ struct nx_common_session_prefix {
     int dsp_counter[FASTRPC_MAX_DSP_TYPE];
     struct idr mdctx_idr;
     bool is_trusted_vm;
+    struct dentry *debugfs_root;
 };
 OFFSET(nx_layout_common_trusted, nx_common_session_prefix, is_trusted_vm);
 const unsigned long nx_layout_max_sessions = FASTRPC_MAX_SESSIONS;
 const unsigned long nx_layout_pd_default = DEFAULT_UNUSED;
 const unsigned long nx_layout_pd_cpz = CPZ_USERPD;
 const unsigned long nx_layout_pd_ext = EXT_MAP_PD_TYPE;
+OFFSET(nx_layout_common_dsp_counter, nx_common_session_prefix, dsp_counter);
+OFFSET(nx_layout_common_idr, nx_common_session_prefix, mdctx_idr);
+OFFSET(nx_layout_common_debugfs, nx_common_session_prefix, debugfs_root);
+const unsigned long nx_layout_dsp_count = FASTRPC_MAX_DSP_TYPE;
