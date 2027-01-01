@@ -1,9 +1,9 @@
 {
   "status": "REVIEW_REQUIRED",
   "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
-  "candidate_sha256": "db6dd93154754a5a13a726a8943407ce6cae7f2da27ba94ab88c5d770824fbaf",
+  "candidate_sha256": "fb661b3dfb0f81a1de4b255fb6d3013ee1986795adfa5aaaa65b5b9d332ae59a",
   "stock_build_id": "f8e6483a2e460be24278b63879be79b55d308d9d",
-  "candidate_build_id": "f4ef445199207756a3aaabfb4b17a0082525c47e",
+  "candidate_build_id": "56f234fdb0946d7aac06ebb0e5e98af24d1dd1bf",
   "checks": {
     "stock_reference": true,
     "imports": true,
@@ -56,6 +56,8 @@
     "trx_selftest_input_guards": true,
     "frame-bounds": true,
     "frame-selftests": true,
+    "preserve-config": true,
+    "preserve_config_safety_guards": true,
     "fw-image-parser": true,
     "fw_parser_input_guards": true,
     "fw-update-decision": true,
@@ -189,6 +191,7 @@
     "trx-selftest": 576,
     "frame-bounds": 5120,
     "frame-selftests": 3456,
+    "preserve-config": 6180,
     "fw-image-parser": 2971,
     "fw-update-decision": 4864,
     "dev-probe": 11,

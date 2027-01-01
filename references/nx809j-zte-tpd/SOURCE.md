@@ -1,5 +1,7 @@
 # zte_tpd · Fontes e evidências / Sources and evidence
 
+[Proveniência da preservação de toque / Touch preservation provenance](touch-config-evidence.md)
+
 [Proveniência do leitor de firmware / Firmware parser provenance](firmware-parser-evidence.md)
 
 [Proveniência dos testes de quadro / Frame test provenance](frame-test-evidence.md)

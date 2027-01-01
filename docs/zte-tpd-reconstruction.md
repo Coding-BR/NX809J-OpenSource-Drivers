@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Configuração de toque / Touch configuration
+
+A preservação da configuração passou em [6.180 comparações ARM64](../validation/zte-tpd-preserve-config.json), com serviços simulados, e sete verificações de segurança. O leitor recupera os contadores de bits e o início dos objetos. Na falha de alocação, a candidata libera ambos os bloqueios. O original deixa o bloqueio do destino ativo nesse caminho. Entradas truncadas e buffers inconsistentes são rejeitados.
+
+Touch configuration preservation passed 6,180 ARM64 comparisons with mocked services and seven safety checks. The reader recovers bit counts and the object start offset. On allocation failure the candidate releases both locks. Stock leaves the destination locked on that path. Truncated inputs and inconsistent buffers are rejected.
+
+A bateria soma **536.678 verificações em 111 suítes**. [Dois builds independentes](../validation/zte-tpd-reproducibility.json) coincidiram. A comparação normalizada iguala 112 de 359 nomes. Restam [72 diagnósticos em 4 arquivos](../validation/zte-tpd-strict.json). A coleta somente de leitura confirmou o original ativo. A candidata permanece parcial, sem assinatura e sem instalação.
+
+The suite contains **536,678 checks across 111 suites**. Two independent builds matched. Normalized comparison matches 112 of 359 names. 72 diagnostics remain in four files. Read-only collection confirmed stock remains active. The candidate is partial, unsigned and uninstalled.
+
 ## Firmware e decisão de atualização / Firmware and update selection
 
 A leitura de partições e a decisão de atualização passaram em [2.971](../validation/zte-tpd-fw-image-parser.json) e [4.864](../validation/zte-tpd-fw-update-decision.json) comparações ARM64 simuladas. Foram testadas nove guardas para entradas inválidas. O leitor agora preserva o ponteiro da imagem e usa os identificadores observados no original. Cabeçalhos truncados e configurações alternativas curtas são rejeitados antes de uma leitura fora dos limites. A atualização física não foi executada.

@@ -23,6 +23,7 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['preserve-config'] = 6180
 SUITES['fw-image-parser'] = 2971
 SUITES['fw-update-decision'] = 4864
 SUITES['dev-probe'] = 11
@@ -194,6 +195,8 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'preserve-config':
+            checks['preserve_config_safety_guards'] = result.get('invalid_input_guards_passed') == 7
         if suite == 'fw-image-parser':
             checks['fw_parser_input_guards'] = result.get('invalid_input_guards_passed') == 7
         if suite == 'fw-update-decision':

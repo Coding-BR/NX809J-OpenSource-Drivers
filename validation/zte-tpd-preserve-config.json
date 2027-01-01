@@ -1,0 +1,13 @@
+{
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "candidate_sha256": "fb661b3dfb0f81a1de4b255fb6d3013ee1986795adfa5aaaa65b5b9d332ae59a",
+  "case_count": 6180,
+  "passed": 6180,
+  "match": true,
+  "failures": [],
+  "invalid_input_guard_cases": 7,
+  "invalid_input_guards_passed": 7,
+  "device_access": false,
+  "scope": "Bit counts, buffer contents, lock and service traces with mocked kernel calls; logs excluded",
+  "safety_difference": "Both buffer locks are released after allocation failure; stock leaves the destination locked"
+}

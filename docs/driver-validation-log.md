@@ -1,5 +1,7 @@
 # Registro de drivers e fontes / Driver and source log
 
+**01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Preservação da configuração passou em 6.180 comparações simuladas e sete verificações de segurança. O caminho de falha libera ambos os bloqueios. Restam 72 diagnósticos em 4 arquivos. Sem instalação. / Configuration preservation passed 6,180 simulated comparisons and seven safety checks. No installation.
+
 **01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). Leitura de firmware e seleção de atualização passaram em 7.835 comparações simuladas e nove guardas. Restam 77 diagnósticos em 5 arquivos. Sem instalação. / Firmware parsing and update selection passed 7,835 simulated comparisons and nine guards. No installation.
 
 **01/01/2027 ·** [zte_tpd](zte-tpd-reconstruction.md). TRX, imagem, ruído e limites passaram em 9.152 comparações simuladas. Restam 77 diagnósticos em 5 arquivos. Sem instalação. / TRX, image, noise and bounds passed 9,152 simulated comparisons. No installation.
