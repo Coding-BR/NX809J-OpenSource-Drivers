@@ -1,7 +1,6 @@
 int zte_touch_probe(struct platform_device *pdev)
 {
   struct ztp_device *ztp;
-  int ret;
   __int64 v5; // x19
   struct device_node *v6;
   struct property *property; // x0
@@ -21,10 +20,8 @@ int zte_touch_probe(struct platform_device *pdev)
   struct proc_dir_entry *v40;
   u32 v129; // [xsp+4h] [xbp-Ch] BYREF
 
-  if (!pdev)
-    return -EINVAL;
-  if (pdev->name && !strcmp(pdev->name, "zte_touch"))
-    return 0;
+  /* The stock entry logs before allocating the device state. */
+  pr_notice("tpd: enter %s, %d\n", __func__, 2858);
 
   ztp = devm_kzalloc(&pdev->dev, sizeof(*ztp), GFP_KERNEL);
   if (ztp)
@@ -34,12 +31,7 @@ int zte_touch_probe(struct platform_device *pdev)
     zte_touch_deinit_ztp_release = 0;
     tpd_cdev = v5;
     platform_set_drvdata(pdev, ztp);
-    ret = zte_touch_pdev_register();
-    if (ret) {
-      tpd_cdev = 0;
-      platform_set_drvdata(pdev, NULL);
-      return ret;
-    }
+    zte_touch_pdev_register();
     v6 = pdev->dev.of_node;
     v129 = 0;
     property = of_find_property(v6, "zte,tp_algo", 0);

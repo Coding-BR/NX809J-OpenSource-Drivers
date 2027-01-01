@@ -43,6 +43,7 @@ SUITES['fw-image-parser'] = 2971
 SUITES['fw-update-decision'] = 4864
 SUITES['dev-probe'] = 11
 SUITES['probe-state'] = 52
+SUITES['platform-probe'] = 10
 SUITES['tcm-remove'] = 5377
 SUITES['tcm-allocate'] = 2016
 SUITES['v1-detect'] = 1080

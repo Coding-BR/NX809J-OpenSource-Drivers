@@ -6,6 +6,12 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Entrada de plataforma / Platform entry
+
+A candidata agora registra a entrada e continua após o retorno de `zte_touch_pdev_register`, conforme o original. A comparação passou em 10 cenários simulados até a primeira consulta da árvore de dispositivos. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma **643.333 verificações em 127 suítes**. A equivalência integral permanece pendente. [Evidência](../references/nx809j-zte-tpd/platform-probe-evidence.md) · [Teste](../validation/zte-tpd-platform-probe.json).
+
+The candidate now logs entry and continues after `zte_touch_pdev_register` returns, as stock does. Ten simulated scenarios passed through the first device-tree query. Two builds matched and strict compilation reported no diagnostics. The suite totals **643,333 checks across 127 suites**. Full equivalence remains pending. [Evidence](../references/nx809j-zte-tpd/platform-probe-evidence.md) · [Test](../validation/zte-tpd-platform-probe.json).
+
 ## Leitura de flash em blocos / Chunked flash reads
 
 A [comparação de leitura](../validation/zte-tpd-flash-chunks.json) passou em 17.496 cenários simulados. A cobertura inclui 640 leituras com vários blocos, 2.544 cópias bem-sucedidas e 14.952 retornos de erro. Foram comparados comandos, temporizações, resultados e bytes copiados. A candidata permaneceu inalterada.

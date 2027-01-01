@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · entrada de plataforma / platform entry
+
+A entrada foi corrigida após comparar a sequência original de registro e consulta de propriedades. Dez cenários simulados passaram. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A bateria soma 643.333 verificações em 127 suítes. Sem instalação. [Evidência](../references/nx809j-zte-tpd/platform-probe-evidence.md).
+
+The entry was corrected after comparing stock registration and property lookup. Ten simulated scenarios passed. Two builds matched and strict compilation passed. The suite totals 643,333 checks across 127 suites. No installation.
+
 ## 2027-01-01 · FastRPC · dependências e capacidades / dependencies and capabilities
 
 Cinco proprietários de símbolos foram corrigidos. As dependências, os 184 CRCs e as três exportações coincidem. Duas compilações idênticas e 1.296 consultas simuladas passaram. Duas funções e partes do runtime seguem pendentes. Sem instalação. [Relatório](frpc-adsprpc-offline-review.md).

@@ -1,5 +1,7 @@
 # zte_tpd · Fontes e evidências / Sources and evidence
 
+[Entrada de plataforma / Platform entry](platform-probe-evidence.md)
+
 [Verificações CFI de callbacks / Callback CFI checks](cfi-evidence.md)
 
 [Esperas e limpeza / Wait and clear](ioctl-wait-evidence.md)
