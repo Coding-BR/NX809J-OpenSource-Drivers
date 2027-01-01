@@ -1693,3 +1693,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Reset de hardware · 01/01/2027
 
 [4.608 cenários](../validation/zte-tpd-hw-reset-ioctl-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-hw-reset-ioctl-suites-20270101.json) reuniu 211 suítes. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Buffer de informações · 01/01/2027
+
+[576 cenários](../validation/zte-tpd-info-buffer-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-info-buffer-suites-20270101.json) reuniu 212 suítes. Sem instalação ou teste físico. / Physical validation remains pending.

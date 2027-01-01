@@ -196,6 +196,7 @@ SUITES['ghost-debug-write'] = 40
 SUITES['legacy-ioctl'] = 107
 SUITES['modern-irq'] = 2880
 SUITES['hw-reset-ioctl'] = 4608
+SUITES['info-buffer'] = 576
 
 
 def functions(path):

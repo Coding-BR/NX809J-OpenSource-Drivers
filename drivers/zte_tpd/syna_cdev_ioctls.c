@@ -62,6 +62,38 @@ static __always_inline int syna_cdev_apply_hw_reset(struct syna_tcm *state,
 	return 0;
 }
 
+/* Replace the managed application-info buffer using the same device lookup
+ * sequence as the original driver. The buffer remains owned by devres.
+ */
+static __always_inline int syna_cdev_replace_info_buffer(struct syna_tcm *state,
+                                                        size_t length)
+{
+	struct device *dev;
+	void *old = state->managed_buffer;
+	void *message;
+
+	if (old) {
+		dev = syna_request_managed_device();
+		if (dev)
+			devm_kfree(dev, old);
+		else
+			printk(unk_3BE43, "syna_pal_mem_free", (unsigned long)old);
+	}
+	dev = syna_request_managed_device();
+	if (!dev || !length) {
+		message = dev ? unk_38286 : unk_3BE43;
+		printk(message, "syna_pal_mem_alloc", length);
+		state->managed_buffer = NULL;
+	} else {
+		state->managed_buffer = devm_kmalloc(dev, length, GFP_KERNEL | __GFP_ZERO);
+	}
+	if (!state->managed_buffer) {
+		printk(unk_37EBE, "syna_cdev_ioctl_application_info", (u32)length);
+		return -ENOMEM;
+	}
+	return 0;
+}
+
 __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __int64 a3)
 {
   u8 queued_types[256];
@@ -205,10 +237,6 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   unsigned __int64 v171; // x9
   __int64 v172; // x21
   int v173; // w0
-  void *v174; // x23
-  struct device *v175; // x0
-  struct device *v177; // x0
-  char *v179; // x0
   char *v180; // x23
   unsigned __int64 v181; // x8
   void *v183; // x0
@@ -280,11 +308,9 @@ __int64 __fastcall syna_cdev_ioctls(__int64 a1, unsigned __int8 a2, unsigned __i
   void *v264; // x0
   const char *v265; // x1
   unsigned int v266; // w20
-  void *v267; // x0
   size_t v268; // x8
   size_t v269; // x2
   unsigned __int64 v270; // x1
-  __int64 v271; // x0
   const char *v272; // x2
   int (*v273)(struct tcm_hw_platform *, bool);
   int v274; // w0
@@ -1259,45 +1285,12 @@ LABEL_404:
         v115 = HIDWORD(v282);
         goto LABEL_376;
       }
-      v174 = ((struct syna_tcm *)v5)->managed_buffer;
-      if ( !v174 )
-        goto LABEL_255;
-      v175 = syna_request_managed_device();
-      if ( !v175 )
-      {
-        v271 = printk(unk_3BE43, "syna_pal_mem_free", (unsigned long)v174);
-        v177 = syna_request_managed_device();
-        if ( v177 )
-          goto LABEL_256;
-LABEL_418:
-        v267 = unk_3BE43;
-        goto LABEL_419;
-      }
-      devm_kfree(v175, v174);
-LABEL_255:
-      v177 = syna_request_managed_device();
-      if ( !v177 )
-        goto LABEL_418;
-LABEL_256:
-      if ( !(_DWORD)v6 )
-      {
-        v267 = unk_38286;
-LABEL_419:
-        printk(v267, "syna_pal_mem_alloc", v6);
-        ((struct syna_tcm *)v5)->managed_buffer = NULL;
-        goto LABEL_420;
-      }
-      v179 = (char *)devm_kmalloc(v177, v6, 3520);
-      ((struct syna_tcm *)v5)->managed_buffer = v179;
-      if ( !v179 )
-      {
-LABEL_420:
-        printk(unk_37EBE, "syna_cdev_ioctl_application_info", (unsigned int)v6);
+      if (syna_cdev_replace_info_buffer((struct syna_tcm *)v5, v6)) {
         LODWORD(v6) = -12;
         goto LABEL_357;
       }
-      v180 = v179;
-      memset(v179, 0, v6);
+      v180 = ((struct syna_tcm *)v5)->managed_buffer;
+      memset(v180, 0, v6);
       _check_object_size(v180, v6, 0);
       if ( (*(_BYTE *)(StatusReg + 70) & 0x20) != 0 || (v181 = v27, (*(_QWORD *)StatusReg & 0x4000000) != 0) )
         v181 = v27 & ((__int64)(v27 << 8) >> 8);

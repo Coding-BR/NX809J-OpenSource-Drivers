@@ -1730,3 +1730,11 @@ A [coleta somente de leitura](../validation/zte-tpd-device-readonly-20270101.jso
 [4.608 cenários](../validation/zte-tpd-hw-reset-ioctl-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-hw-reset-ioctl-suites-20270101.json) reuniu 211 suítes e 927.491 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-hw-reset-ioctl-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-hw-reset-ioctl-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-hw-reset-ioctl-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-hw-reset-ioctl-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-hw-reset-ioctl-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original. O reset físico permanece sem teste.
 
 **English.** Hardware reset handling matched modeled cases. The candidate remains partial and uninstalled. Physical reset and full equivalence remain unverified.
+
+## Buffer de informações · 01/01/2027 / Application-info buffer
+
+**Parcial. Não instalar.** A substituição do buffer gerenciado usa o dispositivo de recursos e preserva a ordem das consultas em caso de falha. [Proveniência](../references/nx809j-zte-tpd/info-buffer-20270101.json).
+
+[576 cenários adicionais](../validation/zte-tpd-info-buffer-state-20270101.json) e 8.192 casos de cópia passaram em simulação. A [regressão](../validation/zte-tpd-info-buffer-suites-20270101.json) reuniu 212 suítes e 928.067 verificações estáticas e simuladas. A [auditoria](../validation/zte-tpd-info-buffer-build-20270101.json), a [compilação rigorosa](../validation/zte-tpd-info-buffer-strict-20270101.json), a [compilação limpa](../validation/zte-tpd-info-buffer-clean-verification-20270101.json) e os [32 layouts BTF](../validation/zte-tpd-info-buffer-btf-layouts-20270101.json) passaram. A [revisão](../validation/zte-tpd-info-buffer-trial-20270101.json) mantém a instalação pendente. Código e vermagic diferem do original.
+
+**English.** Managed buffer replacement passed modeled checks. The candidate remains partial and uninstalled. Physical operation and full equivalence remain unverified.
