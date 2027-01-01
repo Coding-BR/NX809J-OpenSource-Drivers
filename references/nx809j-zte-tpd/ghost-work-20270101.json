@@ -1,0 +1,20 @@
+{
+  "scope": "Typed ghost reset work, retry count and callback dispatch.",
+  "baseline_revision": "a9fa7d2ee46d151888618b49cdee3b237f4ca8cd",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/a9fa7d2ee46d151888618b49cdee3b237f4ca8cd/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_ghost_check_work.c": {
+      "previous_sha256": "1f804866839eab24bf01e5c0cf92b34f09c80f593cb621476b81ba509d9d8a8d",
+      "sha256": "8720eb8b09b6d3bf10c98371df143f47f7defda16b2451df3c3d4377a802889e"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "535af21aa6edc64300143a704c4cadab559452c36d5f789cd1303e3eb69b8c2d",
+      "sha256": "93bed5566db8fe109c9a2184eed7648b54f214ad1bbf29f8dbd28dfac9382d6a"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, verified field offsets and modeled callback/CFI cases.",
+  "limitations": "Modeled calls do not establish actual hardware reset, concurrency or full module equivalence."
+}

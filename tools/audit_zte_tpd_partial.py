@@ -161,6 +161,7 @@ SUITES['touch-rotation'] = 1728
 SUITES['touch-press-state'] = 6000
 SUITES['touch-release-state'] = 8000
 SUITES['ghost-check'] = 9000
+SUITES['ghost-work'] = 256
 
 
 def functions(path):
@@ -223,6 +224,9 @@ def main():
         if suite == 'protocol-state':
             checks['protocol_state_callbacks'] = (result.get('cfi_trap_cases') == 72 and
                                                   result.get('modeled_calls') == 434)
+        if suite == 'ghost-work':
+            checks['ghost_work_callback_and_cfi'] = (result.get('cfi_traps') == 20 and
+                                                     result.get('callbacks') == 20)
         if suite == 'ghost-check':
             coverage = result.get('coverage', {})
             checks['ghost_check_paths'] = (set(coverage) == {'allocation_failure', 'single_detected',

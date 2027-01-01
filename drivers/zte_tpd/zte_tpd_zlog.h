@@ -110,7 +110,8 @@ struct ztp_device {
 	s32 ghost_margin;
 	s32 ghost_inner;
 	s32 ghost_outer;
-	u8 reserved_04a8[0x4b0 - 0x4a8];
+	s32 ghost_reset_count;
+	u8 reserved_04ac[0x4b0 - 0x4ac];
 	struct workqueue_struct *control_queue;
 	struct workqueue_struct *report_queue;
 	struct delayed_work edge_release[10];
@@ -224,6 +225,7 @@ static_assert(offsetof(struct ztp_device, ghost_work_pending) == 0x488);
 static_assert(offsetof(struct ztp_device, active_touch_count) == 0x48c);
 static_assert(offsetof(struct ztp_device, ghost_start_time) == 0x495);
 static_assert(offsetof(struct ztp_device, ghost_ignore_id) == 0x498);
+static_assert(offsetof(struct ztp_device, ghost_reset_count) == 0x4a8);
 static_assert(offsetof(struct ztp_device, limit_left) == 0x27);
 static_assert(offsetof(struct ztp_device, limit_inset) == 0x2c);
 static_assert(offsetof(struct ztp_device, limit_y_start) == 0x2e);

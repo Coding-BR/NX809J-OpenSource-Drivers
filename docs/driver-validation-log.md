@@ -1549,3 +1549,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · contatos fantasma / ghost contacts
 
 [9.000 casos](../validation/zte-tpd-ghost-check-state-20270101.json) coincidiram em simulação. [176 suítes](../validation/zte-tpd-ghost-check-suites-20270101.json) reuniram 902.019 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · reinício de contatos fantasma / ghost reset work
+
+[256 casos](../validation/zte-tpd-ghost-work-state-20270101.json) coincidiram em simulação. [177 suítes](../validation/zte-tpd-ghost-work-suites-20270101.json) reuniram 902.275 verificações. Sem instalação ou teste físico. / Full equivalence remains unverified.

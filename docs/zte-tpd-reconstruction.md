@@ -1405,3 +1405,13 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 "$TEST_PYTHON" tools/test_zte_tpd_ghost_check.py --stock "$STOCK" \
   --candidate "$NEW_OUT/first/module/zte_tpd.ko"
 ~~~
+
+## Reinício por contatos fantasma · 01/01/2027 / Ghost reset work
+
+**Parcial. Não instalar.** O contador de reinícios e o callback usam campos tipados. A rotina limpa o estado após verificar a detecção e o limite de tentativas. [Proveniência](../references/nx809j-zte-tpd/ghost-work-20270101.json).
+
+[256 casos](../validation/zte-tpd-ghost-work-state-20270101.json) coincidiram em simulação, incluindo 20 chamadas de callback e 20 interrupções de CFI. [Duas compilações](../validation/zte-tpd-ghost-work-build-20270101.json) reproduziram e mantiveram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-ghost-work-strict-20270101.json) ficou sem os diagnósticos selecionados. [32 layouts](../validation/zte-tpd-ghost-work-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-ghost-work-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-ghost-work-suites-20270101.json) reúne 177 suítes e 902.275 verificações. A [auditoria](../validation/zte-tpd-ghost-work-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. Reinício físico e concorrência permanecem sem validação.
+
+**English.** Reset counting and callback dispatch matched in 256 synthetic cases. Hardware reset and full module equivalence remain unverified.
