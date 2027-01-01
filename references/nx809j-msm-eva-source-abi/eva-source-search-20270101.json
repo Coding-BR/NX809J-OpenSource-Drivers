@@ -1,0 +1,22 @@
+{
+  "scope": "Public source review for msm_cvp_open. Search results are not proof of OEM provenance.",
+  "queries": [
+    {"url": "https://api.github.com/search/repositories?q=NX809J%20kernel", "result": "Six repositories returned at review time."},
+    {"url": "https://api.github.com/search/repositories?q=android_kernel_modules%20sm8850", "result": "OnePlus, OPPO and a OnePlus fork returned."},
+    {"url": "https://grep.app/api/search?q=msm_cvp_open", "result": "HTTP 429. No results used."}
+  ],
+  "reviewed_trees": [
+    {"url": "https://github.com/austineyoung2000/android_kernel_nubia_NX809J_reconstruction", "scope": "Vendor tree at default branch during review", "result": "No msm_cvp_core path found."},
+    {"url": "https://github.com/Coding-BR/android_kernel_nubia_sm8850_qwjujube", "scope": "Vendor tree at default branch during review", "result": "No msm_cvp_core path found."}
+  ],
+  "pinned_fork": {
+    "revision": "450dc95bb76278d6a7f4a290ca471992bdbd7a09",
+    "license": "GPL-2.0-only",
+    "files": [
+      {"url": "https://raw.githubusercontent.com/thegreater0good/android_kernel_modules_and_devicetree_oneplus_sm8850/450dc95bb76278d6a7f4a290ca471992bdbd7a09/vendor/qcom/opensource/eva-kernel/msm/eva/msm_cvp_core.c", "sha256": "f9950b674ed785a5bb6d7d733c0d5423578bad9397b4d3f30c133adfcf13d858", "comparison": "Identical to upstream_sha256 in variants/nx809j-msm-eva-port/sources.json."},
+      {"url": "https://raw.githubusercontent.com/thegreater0good/android_kernel_modules_and_devicetree_oneplus_sm8850/450dc95bb76278d6a7f4a290ca471992bdbd7a09/vendor/qcom/opensource/eva-kernel/msm/eva/msm_cvp_core.h", "sha256": "bc4beb827172c30af3c44850bd576abb2725c55f7b7e7fb4c6113e30b015732b", "comparison": "Identical to variants/nx809j-msm-eva-port/msm/eva/msm_cvp_core.h."},
+      {"url": "https://raw.githubusercontent.com/thegreater0good/android_kernel_modules_and_devicetree_oneplus_sm8850/450dc95bb76278d6a7f4a290ca471992bdbd7a09/vendor/qcom/opensource/eva-kernel/msm/eva/msm_cvp.h", "sha256": "d1dcc9556dd247d6a26f3b52d970f1c13f2a79560f8b523e196dfa62e7b602ef", "comparison": "Identical to variants/nx809j-msm-eva-port/msm/eva/msm_cvp.h."}
+    ],
+    "use": "Reviewed only. No candidate source changed."
+  }
+}

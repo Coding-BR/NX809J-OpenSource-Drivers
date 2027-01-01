@@ -12,6 +12,10 @@ The `msm_cvp_open` export still differs. Seven of eight exports match. Selected 
 
 [Evidências / Evidence](../validation/msm-eva-device-config-20270101/) · [Análise de versão / Version review](module-vermagic-provenance.md)
 
+Uma comparação ARM64 em [52 cenários](../validation/msm-eva-device-config-20270101/open-initial-arm64.json) confirmou os caminhos iniciais de núcleo ausente e sessão de boot desabilitada. Os testes observaram o retorno, o estado do núcleo e chamadas de registro simuladas. A alocação e a abertura normal seguem sem teste nessa etapa. A [busca de fontes](../references/nx809j-msm-eva-source-abi/eva-source-search-20270101.json) encontrou uma cópia idêntica dos arquivos centrais da OnePlus. Ela não resolveu a divergência de exportação.
+
+An ARM64 comparison covered 52 early missing-core and disabled-boot-session scenarios. Return values, core state and modeled logging calls matched. Allocation and normal session opening remain untested in this stage. The source search found an identical copy of the OnePlus core files and did not resolve the export difference.
+
 ### Reprodução com a configuração do aparelho
 
 Em uma saída de kernel isolada e preparada, use a mesma cadeia de ferramentas da [revisão de configuração](kernel-config-device-review.md). Os diretórios de saída devem ser novos e não podem conter espaços ou parênteses.
@@ -23,6 +27,15 @@ python3 tools/build_msm_eva_providers.py --device-config   --kernel "$KERNEL_SOU
 python3 tools/build_msm_eva_source_review.py --device-config   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT"   --stock "$STOCK_DIR/msm-eva.ko" --stock-symvers "$STOCK_SYMVERS"   --source-symvers "$NEW_DIR/providers/source-providers.symvers" --output "$NEW_DIR/candidate"
 python3 tools/compare_all_function_symbols.py --stock "$STOCK_DIR/msm-eva.ko"   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
 python3 tools/compare_msm_eva_relocations.py --stock "$STOCK_DIR/msm-eva.ko"   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
+~~~
+
+Para reproduzir os caminhos iniciais com Unicorn e pyelftools disponíveis, compile o layout em uma pasta nova e execute o teste com os módulos originais e candidatos.
+
+~~~sh
+python3 tools/build_msm_eva_layout.py --kernel "$KERNEL_SOURCE" \
+  --kernel-out "$ISOLATED_KERNEL_OUT" --output "$NEW_DIR/layout"
+python3 tools/test_msm_eva_open_initial_arm64.py --stock "$STOCK_DIR/msm-eva.ko" \
+  --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko" --layout "$NEW_DIR/layout/msm/eva/nx_layout.o"
 ~~~
 
 O teste de funções compara os corpos antes de aplicar relocações. As comparações de runtime, exportações e KCFI permanecem separadas. / Function comparison precedes relocation. Runtime, exports and KCFI are separate checks.
