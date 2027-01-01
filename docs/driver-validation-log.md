@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · FastRPC · conexão integrada / integrated attach
+
+A conexão e a seleção de sessão coincidiram em 20.736 cenários com serviços simulados. Sem instalação. [Teste](../validation/fastrpc-adsprpc-create-20270101/attach-session-arm64.json).
+
+Attach and session selection matched in 20,736 scenarios with modeled services. No installation.
+
 ## 2027-01-01 · FastRPC · KCFI
 
 Coincidem 171 prefixos KCFI e seis IDs absolutos de tipo. A execução de chamadas indiretas permanece sem teste. [Relatório](../validation/fastrpc-adsprpc-create-20270101/kcfi-typeids.json).

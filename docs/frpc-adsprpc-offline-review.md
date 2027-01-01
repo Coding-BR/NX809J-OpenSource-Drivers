@@ -28,6 +28,10 @@ Os 171 prefixos KCFI identificados e os seis IDs absolutos de tipo coincidem com
 
 All 171 identified KCFI prefixes and six absolute type IDs match stock. The comparison covers emitted symbols and does not establish runtime indirect calls.
 
+A conexão integrada com seleção de sessão e busca de sensores coincidiu em 20.736 cenários ARM64. As rotinas do módulo executaram juntas, com chamadas ao DSP, bloqueios e debugfs simulados. Concorrência e hardware seguem sem validação. [Teste integrado](../validation/fastrpc-adsprpc-create-20270101/attach-session-arm64.json).
+
+Integrated attach, session selection and sensor lookup matched in 20,736 ARM64 scenarios. DSP calls, locks and debugfs were modeled. Concurrency and hardware remain unverified.
+
 ## Português
 
 O [código candidato](../variants/nx809j-fastrpc-port/) combina revisões públicas OnePlus e OPPO para SM8850. O [manifesto](../variants/nx809j-fastrpc-port/sources.json) fixa URLs, hashes e adaptações. O [patch](../references/nx809j-fastrpc-source-review/fastrpc.patch) registra as alterações em texto com finais de linha normalizados. As demais fontes preservam os bytes originais.
