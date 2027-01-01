@@ -1,0 +1,39 @@
+{
+  "btf_sha256": "614c8e117a59442d807571e632d5075cd59175417afba408d988e3cce9e681d4",
+  "candidate_sha256": "367f12c33637c3d6ea0eaac0a02b46607648da95c261650ee1477a9abc6337b5",
+  "pahole_version": "v1.25",
+  "types": {
+    "raw_spinlock": {
+      "match": true,
+      "device_layout_sha256": "0c3ccca8920b3ca11447e06d567eac1274582e0f740c1905988fa1f92e0f95d5",
+      "candidate_layout_sha256": "0c3ccca8920b3ca11447e06d567eac1274582e0f740c1905988fa1f92e0f95d5"
+    },
+    "wait_queue_head": {
+      "match": true,
+      "device_layout_sha256": "a25282461b67cbf8fac4a4b4df65cef31fb2dff35eee722178a0c6a865079a8f",
+      "candidate_layout_sha256": "a25282461b67cbf8fac4a4b4df65cef31fb2dff35eee722178a0c6a865079a8f"
+    },
+    "list_head": {
+      "match": true,
+      "device_layout_sha256": "4d14cf9717b5f2e18f29ee0c41ef4c9e985f81e3efff1cd37ae0ba8849f97c81",
+      "candidate_layout_sha256": "4d14cf9717b5f2e18f29ee0c41ef4c9e985f81e3efff1cd37ae0ba8849f97c81"
+    }
+  },
+  "layouts_match": true,
+  "scope": "Selected rendered layouts only; not complete ABI or physical validation.",
+  "split_btf": {
+    "copies_sha256": [
+      "63f61db739a3add127fe1186fbab5bbf0414aa15a13db940f3eb0e10f381ea30",
+      "63f61db739a3add127fe1186fbab5bbf0414aa15a13db940f3eb0e10f381ea30"
+    ],
+    "reproducible": true,
+    "flags": [
+      "--btf_gen_floats",
+      "-j1",
+      "--skip_encoding_btf_inconsistent_proto",
+      "--btf_gen_optimized",
+      "--lang_exclude=rust"
+    ],
+    "scope": "Host-only split BTF encoding and parsing against supplied base; no load."
+  }
+}

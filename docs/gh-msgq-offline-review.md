@@ -53,3 +53,23 @@ python3 tools/compare_module_runtime.py \
   --stock "$NEW_DIR/gh-msgq-build-a/module/gh_msgq.ko" \
   --candidate "$NEW_DIR/gh-msgq-build-b/module/gh_msgq.ko" --codetag-lines
 ~~~
+
+## BTF e identidade em execução · 01/01/2027 / Runtime BTF and identity
+
+O [Build ID ativo](../validation/gh-msgq-live-build-id-20270101.json) coincide com o original. O inventário lista `gh_msgq` em `vendor_boot`, sem arquivo correspondente em `vendor_dlkm`. A origem exata da carga não é demonstrada apenas pelo Build ID.
+
+O [relatório BTF](../validation/gh-msgq-runtime-btf-20270101.json) compara três layouts compartilhados com o BTF do kernel em execução. Duas cópias locais com BTF dividido geraram o mesmo ELF, SHA-256 `63f61db739a3add127fe1186fbab5bbf0414aa15a13db940f3eb0e10f381ea30`. O [código e as relocações relevantes](../validation/gh-msgq-btf-runtime-comparison-20270101.json) continuam correspondendo à candidata sem BTF.
+
+A candidata usa `6.12.23-4k` no primeiro campo de vermagic e o original usa `6.12.23-maybe-dirty-4k`. Na árvore histórica, `kernel/module/version.c` ignora o primeiro campo de `same_magic` quando há CRCs. Isso explica por que a diferença pode ser tolerada nessa implementação. A identidade da implementação com o kernel em execução e a aceitação do módulo continuam sem comprovação. A candidata não foi assinada nem instalada. Um ensaio pode exigir alteração de `vendor_boot` e de sua cadeia de integridade. O procedimento usual de trocar apenas `vendor_dlkm` não está comprovado para este módulo.
+
+**English.** The live build ID matches stock. Three shared layouts match runtime kernel BTF and two split-BTF copies reproduced identically. The historical kernel's `same_magic` skips the release field when CRCs are present, but acceptance by the running kernel remains untested. Inventory places the stock module in `vendor_boot`, so the usual `vendor_dlkm`-only trial is not established. No module was installed.
+
+The general [layout tool](../tools/check_runtime_btf_layouts.py) can compare other selected types. Use Android pahole 1.25 and LLVM objcopy for the recorded encoding, and a new host output directory.
+
+~~~sh
+python3 tools/check_runtime_btf_layouts.py \
+  --type raw_spinlock --type wait_queue_head --type list_head \
+  --btf "$RUNTIME_BTF" --candidate "$LINKED_KO" --encode-out "$NEW_HOST_DIR"
+python3 tools/check_live_module_build_id.py \
+  --adb "$ADB" --module gh_msgq --stock "$STOCK_KO"
+~~~

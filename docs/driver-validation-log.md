@@ -1465,3 +1465,7 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 ## 01/01/2027 · zte_tpd — BTF em execução
 
 [Comparação de nove layouts e reprodução de BTF dividido](../validation/zte-tpd-runtime-btf-layouts-20270101.json) concluídas localmente com BTF lido do kernel. A candidata permanece parcial e não foi instalada. / Nine layouts match and split BTF is reproducible on the host. The candidate remains partial and uninstalled.
+
+## 01/01/2027 · gh_msgq — BTF e identidade
+
+[Identidade original ativa](../validation/gh-msgq-live-build-id-20270101.json), [três layouts e BTF reproduzível](../validation/gh-msgq-runtime-btf-20270101.json). O vermagic difere no campo de release e o inventário situa o original em vendor_boot. Nenhum ensaio foi feito. / Live stock identity, three layouts and reproducible split BTF were checked. No device trial was performed.
