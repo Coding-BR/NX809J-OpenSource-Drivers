@@ -1401,3 +1401,5 @@ O [lote de tentativas parciais](../validation/offline-review-batch-2026-12-30.js
 **01/01/2027 ·** [zte_tpd · rotação da tela](zte-tpd-reconstruction.md). Tipo do callback corrigido e 36 cenários simulados passaram. Total de 649.793 verificações em 136 suítes. Dois builds idênticos e compilação estrita limpa. Sem instalação. / Display setting callback corrected and tested.
 
 **01/01/2027 ·** [zte_tpd · leitores de gestos e estados](zte-tpd-reconstruction.md). Dez tipos de callback adicionais corrigidos. 2.160 cenários de leitura passaram. Auditoria de 651.233 verificações em 136 suítes, dois builds idênticos e compilação estrita limpa. Sem instalação. / Ten additional readers matched after type correction.
+
+**01/01/2027 · [zte_tpd · limites de borda](zte-tpd-reconstruction.md).** Corrigida a ordem das cópias de ajuda. A leitura anterior divergiu em 70 de 280 cenários; após a correção, 280 leituras e 288 escritas coincidiram com serviços simulados. Auditoria de 660.188 verificações em 152 suítes, dois builds idênticos e compilação estrita limpa. Sem instalação. / Edge-limit read and write paths matched in emulation. Full equivalence remains pending.

@@ -28,18 +28,18 @@ ssize_t tp_edge_report_limit_read(struct file *file, char __user *buffer, size_t
   {
     strcpy(v9, "#######################################");
     strcpy(
+      v9 + 39,
+      "#######################################\n"
+      "\n"
+      "algo_open, echo algo_open:1 > edge_report_limit\n"
+      "jitter_pixel, echo jitter_pixel:10 > edge_report_limit\n");
+    strcpy(
       v9 + 183,
       "jitter_timer, echo jitter_timer:100 > edge_report_limit\n"
       "click_pixel, echo click_pixel:10 > edge_report_limit\n"
       "long_press_open, echo long_press_open:1 > edge_report_limit\n"
       "long_press_timer, echo long_press_timer:500 > edge_report_limit\n"
       "pixel limit level,user setting. echo 5 > edge_report_limit\n");
-    strcpy(
-      v9 + 39,
-      "#######################################\n"
-      "\n"
-      "algo_open, echo algo_open:1 > edge_report_limit\n"
-      "jitter_pixel, echo jitter_pixel:10 > edge_report_limit\n");
     strcpy(
       v9 + 475,
       "long_press_pixel, echo long_press_pixel:10,10,20,20 > edge_report_limit\n"

@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Limites de borda / Edge limits
+
+A leitura de ajuda foi corrigida para preservar o início de `jitter_timer`. A candidata anterior divergiu em 70 de 280 cenários; os 280 passaram após a correção. A escrita passou em 288 cenários com serviços simulados e tabela de palavras conferida nos dois ELF. [Origem](../references/nx809j-zte-tpd/edge-limit-evidence.md) · [Resultados](../validation/zte-tpd-edge-limit-20270101/).
+
+A bateria soma **660.188 verificações em 152 suítes**. Dois builds independentes produziram SHA-256 `4d7a1c7b1165fa38471aa95266ef6b6381836a3427d238f5b83462d084577051`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata continua parcial, sem assinatura e sem instalação.
+
+The edge-limit read and write paths passed in modeled execution. Two builds matched. Physical operation remains unverified.
+
 ## Estados do protocolo / Protocol states
 
 A recalibração usa o callback tipado e a entrada em modo normal consulta o bit 0 de habilitação de IRQ. A candidata anterior divergiu em 168 de 1.200 cenários. A correção passou nos 1.200, incluindo notificações de reinicialização com filas simuladas. [Origem](../references/nx809j-zte-tpd/protocol-state-evidence.md) · [Resultados](../validation/zte-tpd-protocol-state-20270101/).
