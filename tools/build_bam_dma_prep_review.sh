@@ -24,3 +24,5 @@ report = json.load(open(sys.argv[1]))
 assert report["shared_tag_count"] == report["stock_tag_count"] == report["candidate_tag_count"] == 27
 assert not report["differences"] and not report["stock_only"] and not report["candidate_only"]
 PYTEST
+"$TEST_PYTHON" "$ROOT/tools/test_bam_dma_issue_arm64.py" --stock "$STOCK" \
+ --candidate "$OUT/builds/a/module/bam_dma.ko" > "$OUT/issue.json"

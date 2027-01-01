@@ -1,5 +1,12 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · BAM DMA · filas / queues
+
+[360 cenários](../validation/bam-dma-descriptor-20270101/issue.json) de filas pendentes passaram com energia e registradores simulados. Sem instalação.
+
+360 pending-queue scenarios passed with modeled power and registers. No installation.
+
+
 ## 2027-01-01 · BAM DMA · alocação e preparação / allocation and preparation
 
 [48 cenários de alocação e 960 de preparação](../validation/bam-dma-descriptor-20270101/prep.json) passaram com serviços simulados. As verificações incluem divisão de blocos e callbacks. Os [27 prefixos KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json) coincidem. Sem instalação.

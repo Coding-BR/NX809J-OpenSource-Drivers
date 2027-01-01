@@ -4,6 +4,8 @@
 
 ## Português
 
+**Filas pendentes.** [360 cenários](../validation/bam-dma-descriptor-20270101/issue.json) verificaram a movimentação de filas e o início da operação. Foram observados 72 casos vazios, 96 com FIFO ocupado, 64 com falha de energia simulada e 128 inícios. A execução concorrente continua sem teste.
+
 **Alocação e preparação.** A comparação ARM64 passou em 48 cenários de alocação de canais e 960 de preparação de listas scatter/gather. Houve 288 preparações bem-sucedidas e 144 transferências divididas em blocos. O teste verifica os descritores gerados, os callbacks e a lista de alocação, com 9 constantes de layout conferidas. Os 27 prefixos KCFI identificáveis coincidem. [KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json). A passagem de DMA pelo hardware segue pendente. [Resultados](../validation/bam-dma-descriptor-20270101/prep.json).
 
 **Revisão ampliada de descritores.** Duas compilações independentes produziram o mesmo módulo (`ddeec625…`). A comparação ARM64 passou em 5.088 cenários de controle e interrupção e em mais 4.992 cenários de início e liberação. Os últimos incluem 32 liberações normais, 32 remotas, 64 tentativas de liberar canal ocupado, 192 retornos ao início do FIFO e 608 casos de descritor parcial. Foram conferidas 59 constantes de layout compiladas para ARM64. Os caminhos de DMA, energia, registradores e travas são simulados. Transferências reais, concorrência e temporização seguem pendentes. O candidato não foi instalado nesta revisão.
@@ -19,6 +21,8 @@ O candidato desta rodada não foi assinado nem instalado. O [ensaio histórico n
 A [variante opcional de energia](../references/nx809j-bam-dma/runtime-pm.patch) substitui cinco chamadas de `pm_runtime_get_sync` por `pm_runtime_resume_and_get`. Essa alteração equilibra a referência quando a retomada falha e muda o comportamento observado em 2.112 cenários simulados. Ela não é a variante de correspondência com o original.
 
 ## English
+
+**Pending queues.** [360 scenarios](../validation/bam-dma-descriptor-20270101/issue.json) checked queue movement and operation start. The cases include 72 empty queues, 96 busy FIFOs, 64 modeled power failures and 128 starts. Concurrent execution remains untested.
 
 **Allocation and preparation.** ARM64 comparison passed 48 channel allocation and 960 scatter/gather preparation scenarios. These include 288 successful preparations and 144 transfers split into chunks. The test checks generated descriptors, callbacks and the allocated list, with 9 layout constants verified. All 27 identifiable KCFI prefixes match. [KCFI](../validation/bam-dma-descriptor-20270101/kcfi.json). Hardware DMA remains untested. [Results](../validation/bam-dma-descriptor-20270101/prep.json).
 
