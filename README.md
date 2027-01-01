@@ -62,6 +62,8 @@
 
 **Vermagic · análise / review.** [A função histórica compara as flags e ignora o primeiro campo quando há CRCs](docs/module-vermagic-provenance.md). O comportamento no kernel do aparelho permanece sem confirmação. / Device behavior remains unverified.
 
+**msm-eva · revisão offline / offline review.** [491/491 corpos e 252/252 CRCs de importação coincidem](docs/msm-eva-offline-review.md). Uma exportação e o runtime ainda diferem. Sem instalação. / One export and runtime still differ.
+
 ## Integração do kernel / Kernel integration
 
 Os drivers e as evidências estão organizados por módulo em `drivers/`, `inventory/`, `validation/` e `docs/`. A configuração e a compilação do kernel completo com todos os candidatos integrados ainda não foram concluídas. A identidade de um módulo ativo não comprova equivalência integral com o original.

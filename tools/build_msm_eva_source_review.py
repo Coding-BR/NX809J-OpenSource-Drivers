@@ -26,6 +26,7 @@ def main():
     for option in ("kernel", "kernel-out", "stock", "stock-symvers", "output"):
         parser.add_argument("--" + option, type=Path, required=True)
     parser.add_argument("--source-symvers", type=Path, help="Verified source-built direct providers")
+    parser.add_argument("--device-config", action="store_true", help="Use the reviewed device configuration")
     args = parser.parse_args()
     kernel, build, stock, symvers, out = (getattr(args, name).resolve() for name in
                                          ("kernel", "kernel_out", "stock", "stock_symvers", "output"))
@@ -34,7 +35,9 @@ def main():
         raise SystemExit("Use a new output directory without spaces or parentheses")
     if sha(stock) != plan["stock_sha256"] or sha(symvers) != plan["stock_symvers_sha256"]:
         raise SystemExit("Stock inputs differ from the recorded inputs")
-    if sha(build / ".config") != plan["kernel_config_sha256"]:
+    expected_config = ("693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b"
+                       if args.device_config else plan["kernel_config_sha256"])
+    if sha(build / ".config") != expected_config:
         raise SystemExit("Kernel configuration differs")
     for name, spec in plan["files"].items():
         if sha(PORT / name) != spec["local_sha256"]:

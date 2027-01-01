@@ -1,0 +1,78 @@
+{
+  "match": true,
+  "ranges": [
+    {
+      "stock_offset": 3728,
+      "candidate_offset": 3376,
+      "size": 192,
+      "note": "System call dispatch constant data",
+      "sha256": "ecc0f6e32dfeafd76b93da6108b8597e5f0d60cce48fbd9813a9b868ab0db40e"
+    },
+    {
+      "stock_offset": 3920,
+      "candidate_offset": 3568,
+      "size": 152,
+      "note": "Power FPS property offset table",
+      "sha256": "4ca211b7ccefd3425b33636c9c4f80fbfe52247b772c19975115ef12dc2fdde8"
+    },
+    {
+      "stock_offset": 4072,
+      "candidate_offset": 8536,
+      "size": 64,
+      "note": "Buffer debug field offset table",
+      "sha256": "1e411a2f6f075cd3038f7ceb396ff14985bbce2dbbe49fc9512f7635b5c39585"
+    },
+    {
+      "stock_offset": 4136,
+      "candidate_offset": 8600,
+      "size": 12,
+      "note": "Secure buffer flag table",
+      "sha256": "569b52287ab4484cbe0145ffdb83930d5c0df929587fbb009e98744df7200482"
+    },
+    {
+      "stock_offset": 4148,
+      "candidate_offset": 3256,
+      "size": 116,
+      "note": "Command response branch table",
+      "sha256": "4f38a5597ec920ffa30aaed89089b1d7e303eece2348eab2df5a0ec660676592"
+    },
+    {
+      "stock_offset": 6640,
+      "candidate_offset": 8168,
+      "size": 272,
+      "note": "DSP thread constant data",
+      "sha256": "4f3d440cb1e4d2629db2d0d65ca6fae77959b6262f8378b0b5f66ad7b96de1d1"
+    }
+  ],
+  "sections": {
+    ".rela.text": {
+      "match": true,
+      "stock_count": 20926,
+      "candidate_count": 20926,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.init.text": {
+      "match": true,
+      "stock_count": 65,
+      "candidate_count": 65,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.exit.text": {
+      "match": true,
+      "stock_count": 18,
+      "candidate_count": 18,
+      "stock_only": [],
+      "candidate_only": []
+    },
+    ".rela.data": {
+      "match": true,
+      "stock_count": 146,
+      "candidate_count": 146,
+      "stock_only": [],
+      "candidate_only": []
+    }
+  },
+  "scope": "Selected relocations only. Other ELF sections remain unverified."
+}

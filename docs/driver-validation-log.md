@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · msm-eva · configuração do aparelho
+
+[A revisão](msm-eva-offline-review.md) reproduziu 252 CRCs de importação e 491 corpos de função em duas compilações idênticas. A exportação `msm_cvp_open` continua divergente. O runtime integral permanece diferente. Sem instalação.
+
+The export mismatch remains after the device-config build.
+
 ## 2027-01-01 · origem do vermagic / vermagic provenance
 
 [A função histórica](module-vermagic-provenance.md) coincidiu nos três pares quando chamada com CRCs e rejeitou flags alteradas. A implementação exata do aparelho e a origem do build OEM permanecem sem confirmação. Nenhum módulo foi carregado.

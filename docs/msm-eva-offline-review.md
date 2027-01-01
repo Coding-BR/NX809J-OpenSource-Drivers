@@ -1,5 +1,32 @@
 # msm-eva · revisão offline / offline review
 
+## Configuração do aparelho · 2027-01-01 / Device configuration
+
+A revisão com a [configuração extraída](kernel-config-device-review.md) gerou 224 CRCs do kernel e 28 de provedores diretos compilados de fonte. Os 252 CRCs de importação coincidem. Duas compilações produziram arquivos idênticos. Os 491 corpos de função coincidem em bytes, contando nomes locais repetidos, e as 382 marcas KCFI compartilhadas coincidem.
+
+A diferença de exportação permanece. `msm_cvp_open` tem `0x0d24073e` na candidata e `0x8e552234` no original. Sete de oito exportações coincidem. As relocações selecionadas passaram após conferir as regiões de constantes. O runtime completo continua divergente. Os provedores diretos usam uma tabela diagnóstica original para suas próprias dependências transitivas. Quatro provedores tiveram avisos de símbolos transitivos não resolvidos nessa etapa. A equivalência integral segue pendente. Sem assinatura ou instalação.
+
+The device-config build generated 224 kernel CRCs and 28 direct provider CRCs from source. All 252 imports match. Two full builds were byte-identical. All 491 function bodies match, including repeated local names, and all 382 shared KCFI tags match.
+
+The `msm_cvp_open` export still differs. Seven of eight exports match. Selected relocations passed after checking constant ranges. Full runtime differs. Provider builds use stock diagnostic data for their own transitive imports. Four providers reported unresolved transitive symbols at that stage. Full equivalence remains pending. No signing or installation occurred.
+
+[Evidências / Evidence](../validation/msm-eva-device-config-20270101/) · [Análise de versão / Version review](module-vermagic-provenance.md)
+
+### Reprodução com a configuração do aparelho
+
+Em uma saída de kernel isolada e preparada, use a mesma cadeia de ferramentas da [revisão de configuração](kernel-config-device-review.md). Os diretórios de saída devem ser novos e não podem conter espaços ou parênteses.
+
+~~~sh
+python3 tools/prepare_device_config_crc_plans.py --include-eva   --config "$ISOLATED_KERNEL_OUT/.config" --output "$NEW_DIR/plans"
+python3 tools/build_kernel_import_crcs.py --serial-targets   --kernel "$KERNEL_SOURCE" --build "$ISOLATED_KERNEL_OUT"   --stock "$STOCK_DIR/msm-eva.ko" --plan "$NEW_DIR/plans/msm-eva-kernel-crc-plan.json"   --output "$NEW_DIR/kernel-crcs.json"
+python3 tools/build_msm_eva_providers.py --device-config   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT"   --stock-dir "$STOCK_DIR" --stock "$STOCK_DIR/msm-eva.ko"   --stock-symvers "$STOCK_SYMVERS" --kernel-crcs "$NEW_DIR/kernel-crcs.symvers"   --output "$NEW_DIR/providers"
+python3 tools/build_msm_eva_source_review.py --device-config   --kernel "$KERNEL_SOURCE" --kernel-out "$ISOLATED_KERNEL_OUT"   --stock "$STOCK_DIR/msm-eva.ko" --stock-symvers "$STOCK_SYMVERS"   --source-symvers "$NEW_DIR/providers/source-providers.symvers" --output "$NEW_DIR/candidate"
+python3 tools/compare_all_function_symbols.py --stock "$STOCK_DIR/msm-eva.ko"   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
+python3 tools/compare_msm_eva_relocations.py --stock "$STOCK_DIR/msm-eva.ko"   --candidate "$NEW_DIR/candidate/build-a/msm-eva.ko"
+~~~
+
+O teste de funções compara os corpos antes de aplicar relocações. As comparações de runtime, exportações e KCFI permanecem separadas. / Function comparison precedes relocation. Runtime, exports and KCFI are separate checks.
+
 ## Português
 
 O [código candidato](../variants/nx809j-msm-eva-port/) foi compilado duas vezes para ARM64 com saída idêntica. Os 252 CRCs de importação coincidem com o original. Foram gerados 224 CRCs de objetos do kernel e 28 das exportações de oito provedores compilados de fonte.

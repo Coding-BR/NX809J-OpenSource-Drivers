@@ -1,0 +1,119 @@
+{
+  "direct_imports": 252,
+  "kernel_source_crcs": 224,
+  "missing_direct_symbols": [],
+  "module_source_crcs": 28,
+  "providers": {
+    "fastrpc": {
+      "compiled_sha256": "8a85ce963963dbe84a6c012044afe9535b7cf875f8759124beecc70b26b58273",
+      "exports": 3,
+      "matching_direct_symbols": {
+        "fastrpc_driver_invoke": "0x09738786",
+        "fastrpc_driver_register": "0x82aa5a1f",
+        "fastrpc_driver_unregister": "0x1cbe1047"
+      },
+      "unresolved_transitive_imports": []
+    },
+    "gh_msgq": {
+      "compiled_sha256": "75ca34d659caedc0a28520399819faea6204ecdd2a912a19478d0fbdf4303226",
+      "exports": 7,
+      "matching_direct_symbols": {
+        "gh_msgq_recv": "0x15cc1466",
+        "gh_msgq_register": "0x7cf556c5",
+        "gh_msgq_send": "0x5e4deb10"
+      },
+      "unresolved_transitive_imports": []
+    },
+    "gh_rm_drv": {
+      "compiled_sha256": "4bc475c28f4a65dcf92559b6908ebbf6bdc805c38c133c96d8b8c3d1fdb60ee7",
+      "exports": 67,
+      "matching_direct_symbols": {
+        "gh_rm_register_notifier": "0x0a227d4d",
+        "ghd_rm_get_vmid": "0x7d5243e3"
+      },
+      "unresolved_transitive_imports": [
+        "gh_dbl_populate_cap_info",
+        "gh_dbl_reset_cap_info",
+        "gh_get_irq",
+        "gh_msgq_populate_cap_info",
+        "gh_msgq_reset_cap_info",
+        "gh_put_irq",
+        "gunyah_rm_notifier_register",
+        "gunyah_rm_notifier_unregister",
+        "of_get_compatible_child",
+        "uuid_parse"
+      ]
+    },
+    "llcc-qcom": {
+      "compiled_sha256": "5d767c76cd318c31e51d2fc1709f22dfc6dbd310cb739c9615155f5a751b36a5",
+      "exports": 8,
+      "matching_direct_symbols": {
+        "llcc_slice_activate": "0x3c711490",
+        "llcc_slice_deactivate": "0x3c711490",
+        "llcc_slice_getd": "0x33ca3312",
+        "llcc_slice_putd": "0x7921ab97"
+      },
+      "unresolved_transitive_imports": [
+        "nvmem_cell_read_u8",
+        "platform_get_irq_optional"
+      ]
+    },
+    "mdt_loader": {
+      "compiled_sha256": "8a2fec8943c2518c10cefa2138d484fab57ef797d736116ed977b4ecce70b80e",
+      "exports": 5,
+      "matching_direct_symbols": {
+        "qcom_mdt_get_size": "0x540cd881",
+        "qcom_mdt_load": "0x921ff29b"
+      },
+      "unresolved_transitive_imports": [
+        "qcom_scm_pas_init_image",
+        "qcom_scm_pas_mem_setup",
+        "request_firmware_into_buf"
+      ]
+    },
+    "mem_buf_dev": {
+      "compiled_sha256": "425768da4258baad623d5b1eac4c27f21534cd44b08b7ec14de41a3d02ca0519",
+      "exports": 67,
+      "matching_direct_symbols": {
+        "mem_buf_dma_buf_copy_vmperm": "0xc40ffc15",
+        "mem_buf_lend": "0xa0606a8f"
+      },
+      "unresolved_transitive_imports": [
+        "__xa_alloc",
+        "__xa_insert",
+        "gh_rm_heap_memlend_prealloc",
+        "gh_rm_heap_shrink",
+        "gh_rm_mem_donate",
+        "xa_erase",
+        "xa_store"
+      ]
+    },
+    "msm-mmrm": {
+      "compiled_sha256": "b5b8217735466674a14968ccdffd5205264ff85b52c07aa047ec0f6f63149c77",
+      "exports": 7,
+      "matching_direct_symbols": {
+        "mmrm_client_check_scaling_supported": "0x9e8f9bde",
+        "mmrm_client_deregister": "0xc18bcc1d",
+        "mmrm_client_register": "0x69dc6042",
+        "mmrm_client_set_value_in_range": "0xf743e866"
+      },
+      "unresolved_transitive_imports": []
+    },
+    "synx-driver": {
+      "compiled_sha256": "e4ea8d9eea57a9d8c631dd87e5c4f636840bfb2b7aa66c83f3a8dcc905ac36fe",
+      "exports": 28,
+      "matching_direct_symbols": {
+        "synx_get_status": "0xc88ea397",
+        "synx_import": "0x7c670d90",
+        "synx_initialize": "0x3f5ed08e",
+        "synx_recover": "0xdd8aa364",
+        "synx_release": "0xc88ea397",
+        "synx_signal": "0x9e8a6859",
+        "synx_uninitialize": "0x72216f83",
+        "synx_wait": "0x896b8361"
+      },
+      "unresolved_transitive_imports": []
+    }
+  },
+  "scope": "Provider transitive imports use stock diagnostic symvers. No device test."
+}

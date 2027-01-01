@@ -44,6 +44,7 @@ def main():
     for arg in ("kernel", "kernel-out", "stock-dir", "stock-symvers", "stock",
                 "kernel-crcs", "output"):
         p.add_argument("--" + arg, type=Path, required=True)
+    p.add_argument("--device-config", action="store_true", help="Use the reviewed device configuration")
     a = p.parse_args()
     kernel, build, stock_dir, out = (x.resolve() for x in
                                     (a.kernel, a.kernel_out, a.stock_dir, a.output))
@@ -53,7 +54,9 @@ def main():
         raise SystemExit("Use a new output directory without spaces or parentheses")
     if sha(a.stock_symvers) != plan["stock_symvers_sha256"] or sha(a.stock) != port["stock_sha256"]:
         raise SystemExit("Stock inputs differ from the pinned inputs")
-    if sha(build / ".config") != port["kernel_config_sha256"]:
+    expected_config = ("693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b"
+                       if a.device_config else port["kernel_config_sha256"])
+    if sha(build / ".config") != expected_config:
         raise SystemExit("Kernel configuration differs")
     for f in plan["external_files"]:
         if sha(ROOT / f["path"]) != f["sha256"]:

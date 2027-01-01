@@ -39,7 +39,7 @@ def main():
         return [{"name": name, "size": size, "sha256": digest, "count": n}
                 for (name, size, digest), n in sorted(counter.items())]
     report = {"match": a == b, "stock_symbols": sum(a.values()),
-              "candidate_symbols": sum(b.values()),
+              "candidate_symbols": sum(b.values()), "matching_symbols": sum((a & b).values()),
               "duplicate_stock_names": {k: v for k, v in names.items() if len(v) > 1},
               "stock_only": describe(a - b), "candidate_only": describe(b - a)}
     print(json.dumps(report, indent=2, sort_keys=True))

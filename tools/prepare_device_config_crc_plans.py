@@ -20,14 +20,17 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--include-eva", action="store_true", help="Also derive the larger EVA kernel plan")
     a = p.parse_args()
     if sha(a.config.read_bytes()) != CONFIG_SHA256:
         raise SystemExit("Configuration differs from the reviewed device configuration")
     if a.output.exists():
         raise SystemExit("Output directory must be new")
     plans = {}
-    for name in ("llcc", "mmrm", "gh-msgq"):
-        data = (REF / (name + "-kernel-crc-plan.json")).read_bytes()
+    names = ["llcc", "mmrm", "gh-msgq"] + (["msm-eva"] if a.include_eva else [])
+    for name in names:
+        base = "kernel-crc-plan.json" if name == "msm-eva" else name + "-kernel-crc-plan.json"
+        data = (REF / base).read_bytes()
         plan = json.loads(data)
         if plan["kernel_config_sha256"] != BASE_CONFIG_SHA256:
             raise SystemExit("Base configuration changed: " + name)
