@@ -1,9 +1,14 @@
-int syna_open(struct inode *inode, struct file *filp)
-{
-  __int64 a2 = (__int64)filp;
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/fs.h>
+#include "defs.h"
 
-  (void)inode;
-  *(_QWORD *)(a2 + 32) -= 1184LL;
-  printk(unk_3BF68, "syna_open", 0LL);
-  return 0;
+static_assert(offsetof(struct file, private_data) == 0x20);
+
+int syna_open(struct inode *inode, struct file *file)
+{
+	struct miscdevice *misc = file->private_data;
+
+	file->private_data = container_of(misc, struct syna_tcm, misc);
+	printk(unk_3BF68, "syna_open", 0);
+	return 0;
 }

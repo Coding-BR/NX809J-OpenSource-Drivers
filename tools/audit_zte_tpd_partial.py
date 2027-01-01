@@ -169,6 +169,7 @@ SUITES['level-setters'] = 3528
 SUITES['reflash'] = 217
 SUITES['panel-callback'] = 288
 SUITES['frame-ioctl'] = 864
+SUITES['open-release'] = 12
 
 
 def functions(path):

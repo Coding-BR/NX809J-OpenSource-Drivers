@@ -1,7 +1,9 @@
-int syna_release(struct inode *inode, struct file *filp)
+// SPDX-License-Identifier: GPL-2.0-only
+#include <linux/fs.h>
+#include "defs.h"
+
+int syna_release(struct inode *inode, struct file *file)
 {
-  (void)inode;
-  (void)filp;
-  printk(unk_3A388, "syna_release", 0LL);
-  return 0;
+	printk(unk_3A388, "syna_release", 0);
+	return 0;
 }

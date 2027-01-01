@@ -2159,3 +2159,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · painel / panel.** [288 cenários](validation/zte-tpd-panel-callback-state-20270101.json) coincidiram em simulação. A candidata segue parcial, sem instalação. [Regressão offline](validation/zte-tpd-panel-callback-suites-20270101.json) concluída. / Physical validation remains pending. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **`zte_tpd` · interface de quadros / frame ioctl.** [864 cenários](validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram em simulação. Candidata parcial, sem instalação. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · abertura e fechamento / open and release.** [12 cenários](validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Regressão anterior](validation/zte-tpd-frame-ioctl-suites-20270101.json) concluída. A revisão atual segue parcial, sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).

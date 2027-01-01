@@ -1482,6 +1482,16 @@ A [regressão](../validation/zte-tpd-panel-callback-suites-20270101.json) e a [a
 
 **Parcial. Não instalar.** A espera por quadro, a leitura do sinal e o tamanho do quadro usam campos tipados. A espera interrompida preserva o retorno e a limpeza observados no original. [Proveniência](../references/nx809j-zte-tpd/frame-ioctl-20270101.json).
 
-[864 cenários](../validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram com serviços de espera e cópia simulados. [Duas compilações](../validation/zte-tpd-frame-ioctl-build-20270101.json) reproduziram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-frame-ioctl-strict-20270101.json) e os [32 layouts](../validation/zte-tpd-frame-ioctl-btf-layouts-20270101.json) passaram. A regressão completa e o teste físico permanecem pendentes.
+[864 cenários](../validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram com serviços de espera e cópia simulados. [Duas compilações](../validation/zte-tpd-frame-ioctl-build-20270101.json) reproduziram os CRCs verificados. A [compilação rigorosa](../validation/zte-tpd-frame-ioctl-strict-20270101.json) e os [32 layouts](../validation/zte-tpd-frame-ioctl-btf-layouts-20270101.json) passaram. A regressão completa foi concluída offline. O teste físico permanece pendente.
 
 **English.** Frame wait and read ioctls matched in 864 modeled cases. Full equivalence and physical operation remain unverified.
+
+A [regressão da interface de quadros](../validation/zte-tpd-frame-ioctl-suites-20270101.json) e a [auditoria](../validation/zte-tpd-frame-ioctl-trial-20270101.json) passaram offline com diferenças de escopo documentadas. A validação física permanece pendente.
+
+## Abertura e fechamento · 01/01/2027 / Open and release
+
+**Parcial. Não instalar.** A abertura converte o ponteiro do dispositivo misc para o contexto Synaptics. O fechamento preserva o retorno observado. [Proveniência](../references/nx809j-zte-tpd/open-release-20270101.json).
+
+[12 cenários](../validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Duas compilações incrementais](../validation/zte-tpd-open-release-incremental-20270101.json) produziram os mesmos bytes após recompilar os dois objetos. A [auditoria de compilação](../validation/zte-tpd-open-release-build-20270101.json) mantém os CRCs verificados. Compilações limpas, regressão completa e teste físico desta revisão permanecem pendentes.
+
+**English.** Open and release matched in 12 modeled cases. Incremental builds reproduced. Clean builds, full regression and physical validation remain pending.

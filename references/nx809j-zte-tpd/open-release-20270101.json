@@ -1,0 +1,19 @@
+{
+  "scope": "Typed misc-device private data conversion and release.",
+  "baseline_revision": "28b4483d575396e1f78e7a3d423a7f25854cdcb6",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/syna_open.c": {
+      "previous_sha256": "fed16d80e65ee4923d1362f755c2e840cbec3ca940aba62051d35399edfb6763",
+      "sha256": "c35f974dc2a77d36293b70aaa12f47d6e1b16b5c2232a10e6ee72f9653263be7"
+    },
+    "drivers/zte_tpd/syna_release.c": {
+      "previous_sha256": "4b0298d179254b52d4d93cb30c866e1e91393193867cf4a1279e31497918f572",
+      "sha256": "882eb3ca371926ef29e410b2cd78cdef0c8c6f77f36abeae89171bd8d7e0e8bb"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, file and misc offsets, independently rebuilt objects and modeled file operations.",
+  "limitations": "Full clean builds, regression and physical operation remain unverified."
+}

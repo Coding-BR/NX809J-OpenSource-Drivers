@@ -1581,3 +1581,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · interface de quadros / frame ioctl
 
 [864 cenários](../validation/zte-tpd-frame-ioctl-state-20270101.json) coincidiram em simulação. [Compilações](../validation/zte-tpd-frame-ioctl-build-20270101.json) reproduziram. Regressão completa e teste físico pendentes. / Full equivalence remains unverified.
+
+### 01/01/2027 · zte_tpd · abertura e fechamento / open and release
+
+[12 cenários](../validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Duas compilações incrementais](../validation/zte-tpd-open-release-incremental-20270101.json) reproduziram. [Regressão da revisão anterior](../validation/zte-tpd-frame-ioctl-suites-20270101.json) concluída. Revisão atual sem regressão completa ou teste físico.
