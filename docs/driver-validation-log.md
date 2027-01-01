@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · BBAT
+
+[432 cenários](../validation/zte-tpd-bbat-20270101/) passaram após corrigir o tipo do callback. A bateria soma 658.420 verificações em 149 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação.
+
+All 432 modeled BBAT cases passed. The candidate remains partial and uninstalled.
+
 ## 2027-01-01 · zte_tpd · ciclo de autoteste / self-test lifecycle
 
 [1.728 cenários](../validation/zte-tpd-self-test-io-20270101/self-test-io.json) de leitura e escrita coincidiram com alocação e liberação simuladas. A bateria soma 657.988 verificações em 148 suítes. Sem alteração da candidata ou instalação.

@@ -7,7 +7,7 @@ ssize_t tp_BBAT_test_read(struct file *file, char __user *buffer, size_t count, 
   (void)file;
   __int64 result; // x0
   __int64 v5; // x8
-  __int64 (*v9)(void); // x8
+  typeof(((struct ztp_device *)0)->slot_bbat_read) v9;
   int v10; // w0
   int v13; // w3
   int v14; // w0
@@ -23,11 +23,10 @@ ssize_t tp_BBAT_test_read(struct file *file, char __user *buffer, size_t count, 
   *(_QWORD *)s = 0;
   if ( !v5 )
   {
-    v9 = *(__int64 (**)(void))(tpd_cdev + ZTP_OFFSET(slot_bbat_read));
+    v9 = *(typeof(v9) *)(tpd_cdev + ZTP_OFFSET(slot_bbat_read));
     if ( v9 )
     {
-      /* CFI check removed */
-      v10 = v9();
+      v10 = v9((struct ztp_device *)tpd_cdev);
       if ( v10 )
       {
         v15 = v10;

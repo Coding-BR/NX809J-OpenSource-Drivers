@@ -6,6 +6,14 @@
 
 **Partial reconstruction.** Normalized comparison matches 112 of 359 stock function names. This is a code comparison, not a percentage of working functionality. The candidate has not been installed. Read-only inspection confirmed the stock Build ID and file SHA-256 on the device. [Verified identity](../validation/nx809j-tpd-fastrpc-live-identity.json).
 
+## Leitura BBAT / BBAT read
+
+O callback agora recebe o dispositivo com o tipo declarado. A candidata anterior divergiu em 96 de 432 cenários. A correção passou nos 432 com serviços simulados. [Origem](../references/nx809j-zte-tpd/bbat-callback-evidence.md) · [Resultados](../validation/zte-tpd-bbat-20270101/).
+
+A bateria soma **658.420 verificações em 149 suítes**. Dois builds independentes produziram SHA-256 `4d0ffe3e04301aae1298eb56c5c0922a24fd12e3545eb747cbad3322626757e5`. A compilação estrita terminou sem diagnósticos. A comparação normalizada permanece em 112 de 359 nomes. A candidata continua parcial, sem assinatura e sem instalação.
+
+All 432 modeled BBAT cases passed. Two builds matched and strict compilation reported no diagnostics. Physical operation remains unverified.
+
 ## Ciclo de autoteste / Self-test lifecycle
 
 A comparação de leitura e escrita passou em 1.728 cenários com alocação, callbacks, cópia e liberação simulados. O retorno de leitura segue o comprimento do callback no original, inclusive em cópias parciais. [Evidência](../references/nx809j-zte-tpd/self-test-io-evidence.md) · [Resultado](../validation/zte-tpd-self-test-io-20270101/self-test-io.json).

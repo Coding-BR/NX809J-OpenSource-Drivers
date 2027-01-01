@@ -171,7 +171,7 @@ struct ztp_device {
 	typeof(&tpd_set_fake_sleep) cb_set_fake_sleep;
 	typeof(&tpd_get_screen_off_awake) cb_get_screen_off_awake;
 	typeof(&tpd_set_screen_off_awake) cb_set_screen_off_awake;
-	unsigned long slot_bbat_read;
+	typeof(&tpd_get_palm_mode) slot_bbat_read;
 	typeof(&syna_ghost_check_reset) cb_syna_ghost_check_reset;
 	typeof(&tpd_set_frame_data) cb_set_frame_data;
 	typeof(&tpd_get_frame_data) cb_get_frame_data;
