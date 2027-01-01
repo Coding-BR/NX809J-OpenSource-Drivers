@@ -1,0 +1,19 @@
+{
+  "stock_sha256": "fc2214030a88f0920281e6bf6b79721e5407f5379c7ea51c8def941a2c1601e2",
+  "candidate_sha256": "ddeec62535437f7b58bc1778a02d9a174473fa61787aaedd1cddf16f6abba9f6",
+  "layout_constants": 9,
+  "coverage": {
+    "alloc_cases": 48,
+    "dma_alloc_attempts": 12,
+    "remote_clears": 12,
+    "prep_cases": 960,
+    "successful_preparations": 288,
+    "split_transfers": 144
+  },
+  "differences": 0,
+  "device_access": false,
+  "limitations": [
+    "Allocation, scatterlist traversal and kernel services are modeled.",
+    "No real DMA mapping, transfers, concurrency or hardware timing are tested."
+  ]
+}

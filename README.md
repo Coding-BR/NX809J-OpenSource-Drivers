@@ -28,7 +28,7 @@
 
 **CNSS2 · provedores recompilados / rebuilt providers.** [372/372 CRCs de importação vêm de fontes compiladas](docs/cnss2-source-audit.md). As duas compilações coincidem e 511/511 funções correspondem após normalização. Sem instalação ou teste físico nesta rodada. / Two identical builds, no installation or hardware test in this round.
 
-**BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs, 5.088 cenários de controle e 4.992 cenários de descritores simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
+**BAM DMA · correspondência offline / offline match.** [33/33 funções, 82/82 CRCs, 5.088 cenários de controle e 4.992 cenários de descritores e 1.008 de alocação e preparação simulados](docs/bam-dma-reconstruction.md). Duas compilações idênticas. Sem instalação nesta rodada. / Two identical builds. No installation in this round.
 
 **Sensor de sensibilidade · correspondência offline / offline match.** [21/21 funções, 19/19 CRCs e 560 cenários simulados](docs/zte-sensor-sensitivity-stock-review.md). O tratamento de falhas original exige revisão antes de ensaio. Sem instalação. / Stock failure handling needs review before a trial. No installation.
 

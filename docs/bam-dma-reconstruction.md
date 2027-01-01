@@ -4,6 +4,8 @@
 
 ## Português
 
+**Alocação e preparação.** A comparação ARM64 passou em 48 cenários de alocação de canais e 960 de preparação de listas scatter/gather. Houve 288 preparações bem-sucedidas e 144 transferências divididas em blocos. O teste verifica os descritores gerados, os callbacks e a lista de alocação, com 9 constantes de layout conferidas. A passagem de DMA pelo hardware segue pendente. [Resultados](../validation/bam-dma-descriptor-20270101/prep.json).
+
 **Revisão ampliada de descritores.** Duas compilações independentes produziram o mesmo módulo (`ddeec625…`). A comparação ARM64 passou em 5.088 cenários de controle e interrupção e em mais 4.992 cenários de início e liberação. Os últimos incluem 32 liberações normais, 32 remotas, 64 tentativas de liberar canal ocupado, 192 retornos ao início do FIFO e 608 casos de descritor parcial. Foram conferidas 59 constantes de layout compiladas para ARM64. Os caminhos de DMA, energia, registradores e travas são simulados. Transferências reais, concorrência e temporização seguem pendentes. O candidato não foi instalado nesta revisão.
 
 [Descritores](../validation/bam-dma-descriptor-20270101/descriptors.json) · [Layout](../validation/bam-dma-descriptor-20270101/descriptor-layout.json) · [Controle](../validation/bam-dma-descriptor-20270101/arm64.json) · [Funções brutas](../validation/bam-dma-descriptor-20270101/raw-functions.json) · [Runtime](../validation/bam-dma-descriptor-20270101/runtime.json) · [Versões](../validation/bam-dma-descriptor-20270101/versions.json) · [Metadados](../validation/bam-dma-descriptor-20270101/metadata.json) · [Reprodutibilidade](../validation/bam-dma-descriptor-20270101/reproducibility.json)
@@ -17,6 +19,8 @@ O candidato desta rodada não foi assinado nem instalado. O [ensaio histórico n
 A [variante opcional de energia](../references/nx809j-bam-dma/runtime-pm.patch) substitui cinco chamadas de `pm_runtime_get_sync` por `pm_runtime_resume_and_get`. Essa alteração equilibra a referência quando a retomada falha e muda o comportamento observado em 2.112 cenários simulados. Ela não é a variante de correspondência com o original.
 
 ## English
+
+**Allocation and preparation.** ARM64 comparison passed 48 channel allocation and 960 scatter/gather preparation scenarios. These include 288 successful preparations and 144 transfers split into chunks. The test checks generated descriptors, callbacks and the allocated list, with 9 layout constants verified. Hardware DMA remains untested. [Results](../validation/bam-dma-descriptor-20270101/prep.json).
 
 **Expanded descriptor review.** Two independent builds produced the same module (`ddeec625…`). ARM64 comparison passed 5,088 control and interrupt scenarios and another 4,992 start and release scenarios. The latter include 32 normal releases, 32 remote releases, 64 busy-channel attempts, 192 FIFO wraps and 608 partial-descriptor cases. The probe verified 59 ARM64 layout constants. DMA, power management, registers and locks are modeled. Real transfers, concurrency and timing remain untested. This candidate was not installed in this review.
 
@@ -59,4 +63,12 @@ Para reproduzir também os testes de descritores em duas compilações novas, us
 KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
 STOCK=/path/bam_dma.ko OUT=/path/new-descriptor-output \
 TEST_PYTHON=/path/venv/bin/python bash tools/build_bam_dma_descriptor_review.sh
+~~~
+
+Para incluir alocação e preparação na reprodução, execute o script abaixo. / To include allocation and preparation, run the script below.
+
+~~~sh
+KERNEL_SOURCE=/path/kernel KERNEL_OUT=/path/build SYMVERS=/path/diagnostic.symvers \
+STOCK=/path/bam_dma.ko OUT=/path/new-prep-output \
+TEST_PYTHON=/path/venv/bin/python bash tools/build_bam_dma_prep_review.sh
 ~~~
