@@ -10,13 +10,19 @@
 
 A candidata agora usa os campos da estrutura `ufp_tp_ops` para conclusão, indicadores e retomada. O original também normaliza a escrita de bloqueio de dedo para 0 ou 1. A versão anterior divergiu em 56 de 168 cenários de escrita, 16 de 40 de retomada e 3 de 12 de liberação de entrada. A versão corrigida passou nos três testes com serviços simulados.
 
-A bateria soma **651.681 verificações em 141 suítes**. Dois builds independentes coincidiram no SHA-256 `472d2d578f26c44d80a368e78f1f92ca24b4cb95479ea07d5f047528299fa966`. A compilação estrita terminou sem diagnósticos. A comparação normalizada continua em 112 de 359 nomes. A candidata permanece parcial, sem assinatura e sem instalação.
+A bateria soma **651.937 verificações em 142 suítes**. Dois builds independentes coincidiram no SHA-256 `472d2d578f26c44d80a368e78f1f92ca24b4cb95479ea07d5f047528299fa966`. A compilação estrita terminou sem diagnósticos. A comparação normalizada continua em 112 de 359 nomes. A candidata permanece parcial, sem assinatura e sem instalação.
 
 [Origem e relocações](../references/nx809j-zte-tpd/shared-gesture-state-evidence.md) · [Escrita](../validation/zte-tpd-shared-gesture-20270101/finger-lock.json) · [Retomada](../validation/zte-tpd-shared-gesture-20270101/shared-gesture.json) · [Liberação](../validation/zte-tpd-shared-gesture-20270101/free-input-flags.json) · [Falha anterior](../validation/zte-tpd-shared-gesture-20270101/finger-lock-before.json)
 
 The candidate now uses the shared `ufp_tp_ops` structure for completion, flags and resume. Stock also normalizes nonzero finger-lock writes to one. The previous candidate differed in 56 of 168 write, 16 of 40 resume and 3 of 12 input-release scenarios. The corrected candidate passed all three modeled tests.
 
-The suite contains **651,681 checks across 141 suites**. Two independent builds matched and strict compilation reported no diagnostics. Normalized comparison remains at 112 of 359 names. The candidate remains partial, unsigned and uninstalled.
+The suite contains **651,937 checks across 142 suites**. Two independent builds matched and strict compilation reported no diagnostics. Normalized comparison remains at 112 of 359 names. The candidate remains partial, unsigned and uninstalled.
+
+## Notificações UFP e trabalho adiado / UFP notifications and delayed work
+
+A [comparação de eventos](../validation/zte-tpd-shared-gesture-20270101/ufp-events.json) passou em 256 cenários. Foram exercitados os eventos encadeados, a seleção de estado da tela, a conclusão, o agendamento de toque único e duplo e a execução simulada do trabalho adiado. O teste executa as rotinas internas e simula notificações, relógio e filas do kernel. A entrada física continua pendente.
+
+The event comparison passed 256 scenarios. It covers chained events, display state selection, completion, single and double tap scheduling, and modeled delayed work execution. Internal routines run with kernel notifications and queues modeled. Physical input remains untested.
 
 ## Escrita da partição de jogo / Game partition write
 

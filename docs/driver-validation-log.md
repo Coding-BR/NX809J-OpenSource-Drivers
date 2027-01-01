@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · eventos UFP / UFP events
+
+[256 cenários](../validation/zte-tpd-shared-gesture-20270101/ufp-events.json) passaram com notificações, conclusão e trabalho adiado simulados. A bateria soma 651.937 verificações em 142 suítes. Sem instalação.
+
+256 scenarios passed with modeled notifications, completion and delayed work. No installation.
+
 ## 2027-01-01 · zte_tpd · estado compartilhado / shared state
 
 Indicadores, conclusão e retomada passaram a usar a estrutura compartilhada do original. Três testes passaram em 220 cenários após corrigir também a normalização do bloqueio de dedo. A bateria soma 651.681 verificações em 141 suítes. Dois builds coincidiram, com compilação estrita limpa. A candidata continua parcial e não foi instalada. [Relatório](zte-tpd-reconstruction.md) · [Evidências](../validation/zte-tpd-shared-gesture-20270101/).

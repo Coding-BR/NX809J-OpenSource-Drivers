@@ -134,6 +134,7 @@ SUITES['display-setting'] = 36
 SUITES['finger-lock'] = 168
 SUITES['shared-gesture'] = 40
 SUITES['free-input-flags'] = 12
+SUITES['ufp-events'] = 256
 
 
 def functions(path):
@@ -315,6 +316,10 @@ def main():
             checks['shared_gesture_waits'] = result.get('waits') == 8
         if suite == 'free-input-flags':
             checks['free_input_shared_flags'] = result.get('marked') == 4
+        if suite == 'ufp-events':
+            checks['ufp_event_scheduling'] = (result.get('gesture_cases') == 16 and
+                                              result.get('stock_uevents') == 360 and
+                                              result.get('stock_completions') == 158)
         tests[suite] = result['passed']
     normalized = json.loads((args.reports / 'zte-tpd-functions.json').read_text())
     comparator = json.loads((args.reports / 'zte-tpd-function-comparator-test.json').read_text())
