@@ -1601,3 +1601,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ## Diretórios de teste e leitores tipados · 01/01/2027
 
 Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.json), [gestos](../validation/zte-tpd-gesture-readers-state-20270101.json) e [níveis](../validation/zte-tpd-typed-level-readers-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-typed-level-readers-suites-20270101.json) reuniu 193 suítes. A [compilação rigorosa](../validation/zte-tpd-typed-level-readers-strict-20270101.json) passou após retomada controlada. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Estados de toque · 01/01/2027
+
+[2.160 cenários](../validation/zte-tpd-state-readers-state-20270101.json) coincidiram em simulação. A [regressão](../validation/zte-tpd-state-readers-suites-20270101.json) reuniu 194 suítes. A [compilação rigorosa](../validation/zte-tpd-state-readers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

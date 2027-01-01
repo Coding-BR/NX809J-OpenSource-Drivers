@@ -65,10 +65,15 @@ struct zlog_error_item {
 /* Partial overlay: only fields proven by the NX809J stock ELF/Ghidra are named. */
 struct ztp_device {
 	u32 wake_gesture_value;
-	u8 reserved_0004[8];
+	u32 smart_cover_value;
+	u32 glove_value;
 	u32 rotation_limit_value;
 	u32 touch_rotation;
-	u8 reserved_0014[7];
+	u8 reserved_0014;
+	u8 suspend_value;
+	u8 reserved_0016;
+	u8 headset_value;
+	u8 reserved_0018[3];
 	u8 one_key_enabled;
 	u8 reserved_001c;
 	u8 syna_probe_flag_001d;
@@ -93,7 +98,8 @@ struct ztp_device {
 	u16 edge_replay_ms;
 	u8 reserved_003e[2];
 	u8 sensibility_value;
-	u8 reserved_0041[0x442 - 0x41];
+	u8 reserved_0041[0x441 - 0x41];
+	u8 pen_only_value;
 	u16 max_x;
 	u16 max_y;
 	u8 syna_probe_flag_0446;
@@ -110,7 +116,7 @@ struct ztp_device {
 	u32 stability_value;
 	u8 reserved_0470_gap[8];
 	u32 palm_mode_value;
-	u8 reserved_047c_gap[4];
+	u32 fold_state_value;
 	u32 fake_sleep_value;
 	u32 screen_off_awake_value;
 	u8 ghost_work_pending;
@@ -236,6 +242,12 @@ struct ztp_device {
 static_assert(sizeof(struct zlog_mod_info) == 48);
 static_assert(sizeof(struct delayed_work) == 0x68);
 static_assert(offsetof(struct ztp_device, wake_gesture_value) == 0x0);
+static_assert(offsetof(struct ztp_device, smart_cover_value) == 0x4);
+static_assert(offsetof(struct ztp_device, glove_value) == 0x8);
+static_assert(offsetof(struct ztp_device, suspend_value) == 0x15);
+static_assert(offsetof(struct ztp_device, headset_value) == 0x17);
+static_assert(offsetof(struct ztp_device, pen_only_value) == 0x441);
+static_assert(offsetof(struct ztp_device, fold_state_value) == 0x47c);
 static_assert(offsetof(struct ztp_device, rotation_limit_value) == 0xc);
 static_assert(offsetof(struct ztp_device, sensibility_value) == 0x40);
 static_assert(offsetof(struct ztp_device, single_fp_value) == 0x44c);

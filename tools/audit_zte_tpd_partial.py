@@ -178,6 +178,7 @@ SUITES['sysfs-dirs'] = 26
 SUITES['testing-dirs'] = 14
 SUITES['gesture-readers'] = 576
 SUITES['typed-level-readers'] = 1584
+SUITES['state-readers'] = 2160
 
 
 def functions(path):

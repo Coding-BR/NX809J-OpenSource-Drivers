@@ -2169,3 +2169,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **zte_tpd · diretórios sysfs.** A [regressão offline](validation/zte-tpd-sysfs-dirs-suites-20270101.json) passou em 190 suítes. A revisão segue parcial e sem instalação.
 
 **`zte_tpd` · leitores e diretórios de teste / readers and test directories.** A [regressão offline](validation/zte-tpd-typed-level-readers-suites-20270101.json) reuniu 193 suítes e 916.044 verificações. A candidata permanece parcial, sem instalação ou teste físico. / The candidate remains partial and has not been installed or physically tested. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · estados de toque / touch states.** A [regressão offline](validation/zte-tpd-state-readers-suites-20270101.json) reuniu 194 suítes e 918.204 verificações. A candidata permanece parcial, sem instalação ou teste físico. / The candidate remains partial and has not been installed or physically tested. [Relatório](docs/zte-tpd-reconstruction.md).

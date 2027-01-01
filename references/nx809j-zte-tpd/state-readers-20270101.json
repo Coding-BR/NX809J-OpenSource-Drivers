@@ -1,0 +1,43 @@
+{
+  "scope": "Typed cover, glove, pen, fold, suspend and headset proc readers.",
+  "baseline_revision": "0f1448ec398cbacc7f4311cbdc847c657d77ecea",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tp_smart_cover_read.c": {
+      "previous_sha256": "6bed10e38c5dd226b39720eda198527a837be1fd188805e73a68d12f9e3ae49f",
+      "sha256": "01c292d7635a351557e361cf8cb1a53d8332dfaabe7d1ed6312b29a266acc56f"
+    },
+    "drivers/zte_tpd/tp_glove_read.c": {
+      "previous_sha256": "e4574975d9749caa90bab3693d796afcaa34aabe3caa5aeae129b5d388b3730a",
+      "sha256": "eb5548027fa7eb4c573b2027b9c7c2c9ae69d8777da5e164ef4b4add841b8b9a"
+    },
+    "drivers/zte_tpd/tp_pen_only_read.c": {
+      "previous_sha256": "41de5b00b754b20afee8ba19854e07d7c23b20c55a3754ca11ced6a158843133",
+      "sha256": "b59cf51dedb83e1cee0c599ca891a5d3e4da5f2bc747a71d226514b354ce5074"
+    },
+    "drivers/zte_tpd/tp_fold_state_read.c": {
+      "previous_sha256": "e4622392d5db243d43ce9f289a588e95e95e1f28fa20113da58645f30f83623e",
+      "sha256": "72ef18c7006a6dc29d5fcc6f363ffb43c7ea62715b15cfb2924ce1e761f15f20"
+    },
+    "drivers/zte_tpd/suspend_show.c": {
+      "previous_sha256": "58ee499bacd59f22cfa4c74313f6bac9bb4f5c8ad3cbcef23411dd3bad381e12",
+      "sha256": "6fe19735bc2722b9680549647afb84346208dcfe32774dee5060c0a22185751f"
+    },
+    "drivers/zte_tpd/headset_state_show.c": {
+      "previous_sha256": "c420e5ef4ce2d164303e3171b0ef9af3f85c4325cfc0523694f54b26f500a7ba",
+      "sha256": "0a3bbd3f2bbbaf3256b3cea22ad25b06796ca390e61c3a331f633727f09ae8dd"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "9822548c9bfb86c348ef0ab5a526f672f8ee8707fb2296e5f8d06580b38d33fc",
+      "sha256": "6cdbfb6ec037ef7dde5126d205eb594ebd318251eb27981aa9d71ebce7841d16"
+    },
+    "drivers/zte_tpd/zte_tpd_gesture_read.h": {
+      "previous_sha256": "7fd3ae27f2e84808a8943d65a5d2bf1a81dcbd9ff96d9425570c38830e76f552",
+      "sha256": "3f87fa7b3db9bef376eadcdd8275a9576b214a8c18462229361de08c9569fd12"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, typed fields and modeled proc reads.",
+  "limitations": "Kernel log text is not compared. Hardware operation is unverified."
+}

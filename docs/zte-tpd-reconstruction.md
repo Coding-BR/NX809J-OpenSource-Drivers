@@ -1531,3 +1531,13 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 A [auditoria de compilação](../validation/zte-tpd-typed-level-readers-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-typed-level-readers-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-typed-level-readers-strict-20270101.json) terminou sem os diagnósticos selecionados após retomada com fontes e opções verificadas. Os [layouts BTF](../validation/zte-tpd-typed-level-readers-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-typed-level-readers-btf-build-20270101.json) reproduziu. A [auditoria](../validation/zte-tpd-typed-level-readers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs, concorrência e funcionamento físico continuam sem comprovação completa.
 
 **English.** Test directory handling and typed gesture and level readers passed the modeled checks. The latest candidate passed the offline regression and selected build and layout checks. Full equivalence and physical operation remain unverified.
+
+## Estados de toque · 01/01/2027 / Touch states
+
+**Parcial. Não instalar.** Os leitores de cobertura, luva, caneta, dobra, suspensão e headset usam campos e callbacks tipados. A [proveniência](../references/nx809j-zte-tpd/state-readers-20270101.json) registra os arquivos e hashes.
+
+[2.160 cenários](../validation/zte-tpd-state-readers-state-20270101.json) coincidiram em simulação com callbacks e cópias modelados. A [regressão](../validation/zte-tpd-state-readers-suites-20270101.json) reuniu 194 suítes e 918.204 verificações, incluindo diferenças de escopo documentadas.
+
+[A auditoria](../validation/zte-tpd-state-readers-build-20270101.json) e a [verificação limpa](../validation/zte-tpd-state-readers-clean-verification-20270101.json) confirmaram a reprodução dos bytes da candidata. A [compilação rigorosa](../validation/zte-tpd-state-readers-strict-20270101.json) passou. Os [32 layouts BTF](../validation/zte-tpd-state-readers-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-state-readers-btf-build-20270101.json) reproduziu. A [auditoria de instalação](../validation/zte-tpd-state-readers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem do original. Logs, concorrência e funcionamento físico seguem sem comprovação completa.
+
+**English.** Six typed state readers matched 2,160 modeled cases. The latest candidate passed offline regression and selected build and layout checks. Full equivalence and physical operation remain unverified.
