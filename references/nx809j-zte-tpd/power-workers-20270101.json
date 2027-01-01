@@ -1,0 +1,35 @@
+{
+  "scope": "Power callbacks, probe work cancellation and touch identification.",
+  "baseline_revision": "f33528ff0cc512e08dc31d7b4072fb5578d4d2d1",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/tpd_goodix_ts_resume.c": {
+      "previous_sha256": "65db00f73af7b302eda492991063dccf971921dfb8e8d36e99cf2d87c2c057ac",
+      "sha256": "ae0b6143ac414a27dc63c0065926c9139ba4f19c0580f3bab7f2fc41cb909237"
+    },
+    "drivers/zte_tpd/tpd_goodix_ts_suspend.c": {
+      "previous_sha256": "d72a0089f5ef9b7d9b1f44926cc8aae21caed7c6f9a8de60b55f97b0a667a148",
+      "sha256": "ce95f5c4f637d68c13346bb3f9e98dcdd8308ab5af6c745fbb7ab2724b59a08c"
+    },
+    "drivers/zte_tpd/tpd_init_tpinfo.c": {
+      "previous_sha256": "20352e74e5d39df153ebc711ee1fbaaeb81fb11cab43051c8fbe8bc5cfdc5cef",
+      "sha256": "f0b601db29848136797d76ab2e9cbf92f88712c31a377f3f259e5bf456710b2c"
+    },
+    "drivers/zte_tpd/tpd_probe_work_deinit.c": {
+      "previous_sha256": "46a3bae7e3095b84bae4d4ec79d23ec2e0c5c1a6c73c594b9c425696a6320f76",
+      "sha256": "38916fc075edaa50468f5de138648763d734b984af2cf20bfcfbb09e89861bbe"
+    },
+    "drivers/zte_tpd/tpd_resume_work.c": {
+      "previous_sha256": "e79fef4758d62d947564494e0fe337fdfed22e1550d4d07dae4c6a7135dfa60f",
+      "sha256": "7bdd152049cd6eac7f657695dcaf7aa1616f6d9af483af5e8bd781a25c521797"
+    },
+    "drivers/zte_tpd/tpd_suspend_work.c": {
+      "previous_sha256": "f5fbf18cec2e423cb46fff870122535d186211ff11917bfb004b6e29cfa10fea",
+      "sha256": "c50ba39703f27ab0348363dc734884102fee8c0363e9a3d438db4eb8fa50c97d"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "Power services and cancellation are modeled. Physical suspend and resume remain unverified."
+}

@@ -1670,3 +1670,11 @@ Os [432 cenários](../validation/zte-tpd-fw-sysfs-state-20270101.json) coincidir
 [11 casos de escrita](../validation/zte-tpd-game-partition-state-20270101.json) passaram em simulação, incluindo o limite de tamanho. A [regressão](../validation/zte-tpd-game-partition-suites-20270101.json) reuniu 205 suítes e 919.567 verificações. A [auditoria](../validation/zte-tpd-game-partition-build-20270101.json), a [verificação limpa](../validation/zte-tpd-game-partition-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-game-partition-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-game-partition-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-game-partition-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original.
 
 **English.** Game partition handlers passed modeled checks. The temporary input is always terminated. Physical operation remains unverified.
+
+## Energia e identificação · 01/01/2027 / Power and identification
+
+**Parcial. Não instalar.** As rotinas de retomada e suspensão chamam os callbacks tipados. A retomada limpa o contador após o callback. O cancelamento usa o trabalho de detecção do dispositivo. A identificação lê as versões do registro do controlador. [Proveniência](../references/nx809j-zte-tpd/power-workers-20270101.json).
+
+[9 cenários adicionais](../validation/zte-tpd-power-workers-state-20270101.json) passaram em simulação. Os testes de identificação e callbacks também passaram. A [regressão](../validation/zte-tpd-power-workers-suites-20270101.json) reuniu 206 suítes e 919.576 verificações. A [auditoria](../validation/zte-tpd-power-workers-build-20270101.json), a [verificação limpa](../validation/zte-tpd-power-workers-clean-verification-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-power-workers-strict-20270101.json) passaram. Os [32 layouts BTF](../validation/zte-tpd-power-workers-btf-layouts-20270101.json) coincidiram. A [auditoria de instalação](../validation/zte-tpd-power-workers-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` diferem do original. Suspensão e retomada físicas seguem pendentes.
+
+**English.** Power wrappers and identification passed modeled checks. Physical suspend and resume remain unverified.

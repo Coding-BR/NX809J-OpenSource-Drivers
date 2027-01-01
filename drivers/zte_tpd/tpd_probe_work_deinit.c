@@ -1,8 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
 void tpd_probe_work_deinit(void)
 {
-  __int64 v3; // x19
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
 
-  v3 = tpd_cdev;
-  printk(unk_322AA, "tpd_probe_work_deinit");
-  cancel_delayed_work_sync(v3 + 2256);
+	pr_info("%s\n", __func__);
+	cancel_delayed_work_sync(&dev->probe_work);
 }

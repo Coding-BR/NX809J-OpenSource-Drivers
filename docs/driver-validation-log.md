@@ -1665,3 +1665,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Partição de jogo · 01/01/2027
 
 [11 casos de escrita](../validation/zte-tpd-game-partition-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-game-partition-suites-20270101.json) reuniu 205 suítes. A [compilação rigorosa](../validation/zte-tpd-game-partition-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Energia e identificação · 01/01/2027
+
+[9 cenários adicionais](../validation/zte-tpd-power-workers-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-power-workers-suites-20270101.json) reuniu 206 suítes. A [compilação rigorosa](../validation/zte-tpd-power-workers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.

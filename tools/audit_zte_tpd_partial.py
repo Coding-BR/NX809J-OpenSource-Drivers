@@ -190,6 +190,7 @@ SUITES['gpio'] = 80
 SUITES['shutdown-frame'] = 16
 SUITES['probe-status'] = 96
 SUITES['sensitivity-command'] = 36
+SUITES['power-wrappers'] = 9
 
 
 def functions(path):

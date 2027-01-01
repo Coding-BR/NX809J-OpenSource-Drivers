@@ -1,0 +1,42 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.init.eh_frame",
+    ".rela.text",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".init.eh_frame",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "605f76dd113bdbe6e40a47fad4b87d9ba3ae1d679f5edbb2633be6ed05709ff5",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 107,
+    "stock_names": 359
+  },
+  "previous_sha256": "3cc857922b3c9d4433c47af1a37449ef5f34a3e9e5505eff68d37843d228f34e",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "605f76dd113bdbe6e40a47fad4b87d9ba3ae1d679f5edbb2633be6ed05709ff5",
+  "signed": false,
+  "source_sha256": {
+    "tpd_goodix_ts_resume.c": "ae0b6143ac414a27dc63c0065926c9139ba4f19c0580f3bab7f2fc41cb909237",
+    "tpd_goodix_ts_suspend.c": "ce95f5c4f637d68c13346bb3f9e98dcdd8308ab5af6c745fbb7ab2724b59a08c",
+    "tpd_init_tpinfo.c": "f0b601db29848136797d76ab2e9cbf92f88712c31a377f3f259e5bf456710b2c",
+    "tpd_probe_work_deinit.c": "38916fc075edaa50468f5de138648763d734b984af2cf20bfcfbb09e89861bbe",
+    "tpd_resume_work.c": "7bdd152049cd6eac7f657695dcaf7aa1616f6d9af483af5e8bd781a25c521797",
+    "tpd_suspend_work.c": "c50ba39703f27ab0348363dc734884102fee8c0363e9a3d438db4eb8fa50c97d"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}
