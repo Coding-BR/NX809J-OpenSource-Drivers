@@ -2,13 +2,13 @@
 
 ## Eventos e decodificação de toque / Touch events and decoding
 
-A notificação de quadros agora preserva o modo de espera do original. A versão anterior passou em 2.560 de 5.120 comparações e acordava tarefas adicionais quando a captura de quadros estava habilitada. A [versão corrigida](../validation/zte-tpd-touch-events.json) passou nos 5.120 cenários simulados. A [decodificação](../validation/zte-tpd-touch-parser.json) passou em 53.064 cenários de campos e laços limitados. Callbacks personalizados e a entrada física ainda exigem validação. [Evidência da correção](../references/nx809j-zte-tpd/touch-wake-evidence.md).
+A notificação de quadros agora preserva o modo de espera do original. A versão anterior passou em 2.560 de 5.120 comparações e acordava tarefas adicionais quando a captura de quadros estava habilitada. A [versão corrigida](../validation/zte-tpd-touch-events.json) passou nos 5.120 cenários simulados. A [decodificação](../validation/zte-tpd-touch-parser.json) passou em 53.064 cenários de campos e laços limitados. Os [576 testes de limites](../validation/zte-tpd-touch-edges.json) cobrem a captura de quadros e saídas antecipadas. Callbacks personalizados e a entrada física ainda exigem validação. [Evidência da correção](../references/nx809j-zte-tpd/touch-wake-evidence.md).
 
-A bateria soma **612.523 verificações em 121 suítes**. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A comparação normalizada ainda coincide em 112 de 359 nomes do original. A candidata segue parcial, sem assinatura e sem instalação. A última consulta ADB não encontrou o aparelho.
+A bateria soma **613.099 verificações em 122 suítes**. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. A comparação normalizada ainda coincide em 112 de 359 nomes do original. A candidata segue parcial, sem assinatura e sem instalação. A última consulta ADB não encontrou o aparelho.
 
-Frame notification now preserves the stock wake mode. The previous version passed 2,560 of 5,120 comparisons and woke additional tasks when frame capture was enabled. The corrected version passed all 5,120 simulated scenarios. Decoding passed 53,064 field and bounded-loop scenarios. Custom callbacks and physical input still need validation.
+Frame notification now preserves the stock wake mode. The previous version passed 2,560 of 5,120 comparisons and woke additional tasks when frame capture was enabled. The corrected version passed all 5,120 simulated scenarios. Decoding passed 53,064 field and bounded-loop scenarios. 576 boundary tests cover frame capture and early exits. Custom callbacks and physical input still need validation.
 
-The suite contains **612,523 checks across 121 suites**. Two builds matched and strict compilation finished without diagnostics. Normalized comparison still matches 112 of 359 stock names. The candidate remains partial, unsigned and uninstalled. The latest ADB check found no device.
+The suite contains **613,099 checks across 122 suites**. Two builds matched and strict compilation finished without diagnostics. Normalized comparison still matches 112 of 359 stock names. The candidate remains partial, unsigned and uninstalled. The latest ADB check found no device.
 
 ## Buffers de aplicação e fila / Application buffers and queue
 

@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · limites de captura / capture bounds
+
+Os 576 cenários de captura e saídas antecipadas coincidiram. A bateria soma 613.099 verificações em 122 suítes. Sem alteração da candidata ou instalação. [Relatório](zte-tpd-reconstruction.md)
+
+576 capture and early-exit scenarios matched. The suite contains 613,099 checks across 122 suites. No candidate changes or installation.
+
 ## 2027-01-01 · zte_tpd · eventos de toque / touch events
 
 A notificação de espera foi corrigida após 2.560 divergências. Os 5.120 eventos e 53.064 cenários de decodificação passaram. A bateria soma 612.523 verificações em 121 suítes. Dois builds coincidiram e a compilação estrita terminou sem diagnósticos. Sem instalação. [Relatório](zte-tpd-reconstruction.md)

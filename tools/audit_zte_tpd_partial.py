@@ -23,6 +23,7 @@ SUITES['fwupgrade-store'] = 320
 SUITES['trx-selftest'] = 576
 SUITES['frame-bounds'] = 5120
 SUITES['frame-selftests'] = 3456
+SUITES['touch-edges'] = 576
 SUITES['touch-parser'] = 53064
 SUITES['touch-events'] = 5120
 SUITES['ioctl-app-buffer'] = 8192
@@ -205,6 +206,8 @@ def main():
             checks['cdev_read_write_input_guards'] = result.get('invalid_input_guards_passed') == 2
         if suite == 'test-cmd':
             checks['test_cmd_invalid_input_guards'] = result.get('invalid_input_guards_passed') == 3
+        if suite == 'touch-edges':
+            checks['touch_capture_bounds'] = all(str(n) in result.get('copy_lengths', {}) for n in (0, 1, 204799, 204800))
         if suite == 'touch-parser':
             checks['touch_parser_output'] = result.get('output_written_cases', 0) > 0
         if suite == 'touch-events':
