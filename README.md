@@ -6,6 +6,8 @@
 
 **Inventário no aparelho / Device inventory** · 518 nomes únicos no slot ativo, 510 carregados. O painel Coding-BR cobre 305 arquivos de `vendor_dlkm`. / 518 unique active-slot names, 510 loaded. [Contagem e método / Count and method](inventory/device-module-counts.md).
 
+**Configuração do kernel / Kernel configuration.** [A preparação com ferramentas Android coincide nos valores Kconfig comparáveis](docs/kernel-config-device-review.md). `modules_prepare` passou. A ligação final ainda precisa da lista original de módulos protegidos. / Preparation passed. The original protected-module list is still required for final linking.
+
 **GSI `gsim` · ativo no ensaio / live in trial.** [Boot, identidade, vínculo com ipam e Wi-Fi confirmados](docs/gsim-device-preflight.md). Suspensão e retomada pendentes. / Boot, identity, ipam binding and Wi-Fi confirmed. Suspend and resume remain untested.
 
 **Touchscreen `zte_tpd` · parcial offline / offline partial.** [666.938 verificações em 159 suítes](docs/zte-tpd-reconstruction.md). Diagnóstico sysfs comparado em simulação. Dez diferenças de inicialização do buffer permanecem documentadas. Dois builds idênticos e compilação estrita limpa. A comparação normalizada coincide em 112 de 359 nomes. Sem instalação. / Full equivalence remains pending. No installation.

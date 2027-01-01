@@ -46,6 +46,10 @@ def inspect(path):
         def base_target(sym, addend):
             idx, offset = sym["st_shndx"], sym["st_value"] + addend
             if not isinstance(idx, int):
+                # Kbuild resolves this symbol only when linking the .ko.
+                # Its symbolic identity is the same in the intermediate .o.
+                if sym.name == "__this_module":
+                    return "symbol", sym.name, addend
                 return "external", sym.name, addend
             section = sections[idx].name
             if section in (".rodata.str1.1", "__ksymtab_strings"):

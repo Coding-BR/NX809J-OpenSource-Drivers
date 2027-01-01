@@ -1,0 +1,139 @@
+{
+  "inputs": {
+    "device": {
+      "file_sha256": "b69f1bdde82c25eaf2b93136181f6ee9a3b52b63f9f34b0a3d0d75619c60f1e2",
+      "text_sha256": "be5ff2bf6ef47c79a6288e0d6c2191949a867c031171aece6cc9cb3a3e0c3b0a",
+      "symbols": 6398
+    },
+    "local": {
+      "file_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+      "text_sha256": "a759957a4ecdd3da321549a8f60832266cdacd3a64bf64c914d2b49aa5f8d74a",
+      "symbols": 6387
+    },
+    "prepared": {
+      "file_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+      "text_sha256": "693d913d190eca8f0ff369869bae10e5be8bb221305de0654c48cace6ab17d5b",
+      "symbols": 6401
+    }
+  },
+  "local_comparison": {
+    "compared_symbols": 6402,
+    "equal_values": 6384,
+    "differences": {
+      "CONFIG_ANDROID_BINDER_IPC_RUST": {
+        "device": "m",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_ASHMEM_C": {
+        "device": "n",
+        "other": "y",
+        "device_present": false,
+        "other_present": true
+      },
+      "CONFIG_ASHMEM_RUST": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_BINDGEN_VERSION_TEXT": {
+        "device": "\"bindgen 0.69.5\"",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_LOCALVERSION": {
+        "device": "\"-4k\"",
+        "other": "\"-maybe-dirty-4k\"",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_LOCALVERSION_AUTO": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_MODULE_SCMVERSION": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_MODULE_SIG_PROTECT": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_MODULE_SIG_PROTECT_LIST": {
+        "device": "\"protected_module_names_list\"",
+        "other": "\"\"",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_PAHOLE_VERSION": {
+        "device": "125",
+        "other": "131",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_RUST": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_RUSTC_LLVM_VERSION": {
+        "device": "190001",
+        "other": "210108",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_RUSTC_VERSION": {
+        "device": "108200",
+        "other": "109301",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_RUSTC_VERSION_TEXT": {
+        "device": "\"rustc 1.82.0-dev (f6e511eec 2024-10-15) (Android Rust Toolchain version linux-12909517)\"",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_RUST_IS_AVAILABLE": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_RUST_OVERFLOW_CHECKS": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      },
+      "CONFIG_TRIM_UNUSED_KSYMS": {
+        "device": "y",
+        "other": "n",
+        "device_present": true,
+        "other_present": true
+      },
+      "CONFIG_UNUSED_KSYMS_WHITELIST": {
+        "device": "\"abi_symbollist.raw\"",
+        "other": "n",
+        "device_present": true,
+        "other_present": false
+      }
+    }
+  },
+  "prepared_comparison": {
+    "compared_symbols": 6401,
+    "equal_values": 6401,
+    "differences": {}
+  },
+  "scope": "Kconfig values only. Absent symbols are treated as n; presence is recorded for differences."
+}

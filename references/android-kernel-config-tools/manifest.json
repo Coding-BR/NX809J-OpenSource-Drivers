@@ -1,0 +1,108 @@
+{
+  "scope": "Official Android prebuilts used for offline Kconfig review; no binaries redistributed.",
+  "repos": {
+    "rust": {
+      "repository": "platform/prebuilts/rust",
+      "revision": "3807eb51342e3949938eabd9f34a4d3d526cc5c3",
+      "version": "rustc 1.82.0-dev Android 12909517",
+      "license": "MIT OR Apache-2.0; bundled components have separate notices"
+    },
+    "clang-tools": {
+      "repository": "platform/prebuilts/clang-tools",
+      "revision": "a458ad6d605a441cb65afb123df014696d5c17d4",
+      "version": "bindgen 0.69.5",
+      "license": "BSD-3-Clause for bindgen; bundled components have separate notices"
+    },
+    "build-tools": {
+      "repository": "kernel/prebuilts/build-tools",
+      "revision": "811c6e2938d53b3c318d7635b03931601a68c765",
+      "version": "pahole 1.25",
+      "license": "GPL-2.0 for pahole; bundled components have separate notices"
+    }
+  },
+  "files": [
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/bin/rustc",
+      "git_blob_sha1": "d9e4db6a7717280518fbab92e70458bea48f1028",
+      "sha256": "ca6db735044d275ae381c743b72a757b7072a3c0c71bbfe47829b8c5948fb24c",
+      "executable": true
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/bin/rustfmt",
+      "git_blob_sha1": "4de2915e5e879037ec919e3757c339d624978a08",
+      "sha256": "b19f5e7f5c0ae92e195024cb06a3561eb238cc54c43c7c6f34491bf5dc222d54",
+      "executable": true
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/lib/librustc_driver-5bb1ae3fb3c17f81.so",
+      "git_blob_sha1": "6032a520660e1c3ba0744e93bc02ba73b90a3358",
+      "sha256": "cb828f94ae92da7dfbb7665c15911df74d6673f4b2a750e8b3b955e3f04af754",
+      "executable": false
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/lib/libstd-b6446bf86c3730f8.so",
+      "git_blob_sha1": "413f63f7f42bbf14497855dc75e35b999eb02420",
+      "sha256": "95319f5b2cf3c53721407e64f95252772c3960596d366fcdaff2d7d47b90db5b",
+      "executable": false
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/lib64/libc++.so",
+      "git_blob_sha1": "b136c1bbddc3f7da1646a49f3e4b168a9b6659c5",
+      "sha256": "52f49d6afaec9bf568ad4be49424977a791ffd3071227e4e06735698b75a895b",
+      "executable": false
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/lib64/libunwind.so",
+      "git_blob_sha1": "747ee4c0333dc25c19c08e37b3ddde25e347ba92",
+      "sha256": "ecc61f9bf4a4b1ba81a3e65a2a4af61d9e9d047ec931d9c2886ce1ed855b3ee4",
+      "executable": false
+    },
+    {
+      "repo": "rust",
+      "path": "linux-x86/1.82.0/manifest_12909517.xml",
+      "git_blob_sha1": "15ae0805e0e5953b9c2342418444ae14799ec4ad",
+      "sha256": "98461f4f6fb8ef2f5b108180fc7355c5bf63051cf277c6724029bf9a200372d8",
+      "executable": false
+    },
+    {
+      "repo": "clang-tools",
+      "path": "linux-x86/bin/bindgen",
+      "git_blob_sha1": "a7075a0f72a3f75733b01ed4716926bf20138f43",
+      "sha256": "80cd7d3962a33094cba36b507e420b069a972fa6b32030520357a7327e30f349",
+      "executable": true
+    },
+    {
+      "repo": "build-tools",
+      "path": "linux-x86/bin/pahole",
+      "git_blob_sha1": "60800e500b50142627e6b2b7f51ec3db2ee4be93",
+      "sha256": "03785239d7f5d4f65ef849da5b7369e40850434acad7b64127d68d25ff8e2a13",
+      "executable": true
+    }
+  ],
+  "archives": [
+    {
+      "repository": "toolchain/rustc",
+      "revision": "bcfff4e50dda5837a362e7ef749affe38767d9f2",
+      "path": "library",
+      "destination": "rust-library",
+      "git_tree_sha1": "7c3893935b3b61f22b587e7ea82bb5a9fc317544",
+      "observed_archive_sha256": "28a44acf7060b8409373ece32588895098be857080ae0324fa492cfb720613c0",
+      "license": "MIT OR Apache-2.0; vendored components have separate notices"
+    },
+    {
+      "repository": "platform/prebuilts/rust",
+      "revision": "3807eb51342e3949938eabd9f34a4d3d526cc5c3",
+      "path": "linux-x86/1.82.0/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+      "destination": "rust/linux-x86/1.82.0/lib/rustlib/x86_64-unknown-linux-gnu/lib",
+      "git_tree_sha1": "007ea31241d06776ad4dd0f5d4fb7a164a69516d",
+      "observed_archive_sha256": "b9f8c2421c6ef3df67340d313314f1d5298bd777ceebb323365f5db54b2fab0c",
+      "license": "MIT OR Apache-2.0; bundled components have separate notices"
+    }
+  ]
+}
