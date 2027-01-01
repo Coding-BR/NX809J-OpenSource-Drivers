@@ -1,5 +1,15 @@
 # zte_tpd · NX809J · Android 16 · Linux 6.12.23
 
+## Buffers de aplicação e fila / Application buffers and queue
+
+O ioctl de informações do aplicativo agora mantém o ponteiro de memória gerenciada tipado e trata a quantidade não copiada como tamanho. [8.192 cenários](../validation/zte-tpd-ioctl-app-buffer.json) cobrem alocação, liberação e cópias simuladas. A fila usa um vetor de 256 bytes inicializado explicitamente. [2.304 cenários](../validation/zte-tpd-ioctl-queue.json) cobrem callbacks, limites e falhas. A versão anterior também passou sob esta configuração de compilação, que inicializa a pilha. Os argumentos de log não inicializados foram substituídos por valores definidos.
+
+A bateria soma **554.339 verificações em 119 suítes**. A [compilação estrita](../validation/zte-tpd-strict.json) terminou sem diagnósticos e [dois builds](../validation/zte-tpd-reproducibility.json) coincidiram. A comparação normalizada coincide em 112 de 359 nomes do original. A candidata continua parcial, sem assinatura e sem instalação. A última consulta ADB não encontrou o aparelho.
+
+The application-info ioctl now keeps a typed managed-memory pointer and treats the uncopied count as a size. 8,192 scenarios cover allocation, release and simulated copies. The queue uses an explicitly initialized 256-byte array. 2,304 scenarios cover callbacks, bounds and failures. The previous version also passed under this build configuration, which initializes the stack. Uninitialized log arguments were replaced with defined values.
+
+The suite contains **554,339 checks across 119 suites**. Strict compilation completed without diagnostics and two builds matched. Normalized comparison matches 112 of 359 stock names. The candidate remains partial, unsigned and uninstalled. The latest ADB check found no device.
+
 ## Envio de mensagens / Message sending
 
 O ioctl de envio usa um `struct tcm_buffer` real, com mutex inicializado e código de resposta separado. A versão anterior tratava variáveis independentes como um buffer contíguo. As [216 comparações](../validation/zte-tpd-ioctl-send.json) cobrem respostas, limites e falhas com comandos e cópias de usuário simulados.

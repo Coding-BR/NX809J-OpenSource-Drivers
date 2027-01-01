@@ -120,3 +120,11 @@ The [AOSP Synaptics source](https://android.googlesource.com/kernel/google-modul
 ### Envio de mensagens / Message sending
 
 A [análise do buffer](ioctl-send-evidence.md) usa o ELF original identificado acima. The buffer analysis uses the stock ELF identified above.
+
+### Revisão de ioctl e fila / Ioctl and queue review
+
+A [pesquisa registrada](ioctl-research-20270101.json) inclui a revisão Android 16 da Synaptics no Google e a documentação Linux 6.12. O ELF do NX809J determina os resultados dos testes. A versão Google usa outra condição de conexão e não fornece a mesma rotina de fila. Nenhum código externo novo foi incorporado.
+
+The recorded research includes the Android 16 Synaptics source and Linux 6.12 documentation. NX809J stock determines the test results. Google uses a different connection check and does not provide the same queue routine. No new external code was incorporated.
+
+[Análise de tipos e fila / Type and queue analysis](ioctl-types-evidence.md)

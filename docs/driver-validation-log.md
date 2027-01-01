@@ -1,5 +1,11 @@
 # Registro de drivers e fontes / Driver and source log
 
+## 2027-01-01 · zte_tpd · buffers e fila / buffers and queue
+
+Buffers de aplicação e fila passaram em 10.496 comparações simuladas. A bateria soma 554.339 verificações em 119 suítes. A compilação estrita terminou sem diagnósticos e dois builds coincidiram. A equivalência integral segue pendente. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
+
+Application buffers and queue passed 10,496 simulated comparisons. Strict compilation completed without diagnostics and two builds matched. Full equivalence remains pending. No installation.
+
 ## 2027-01-01 · zte_tpd · envio / send
 
 O buffer tipado passou em 216 comparações simuladas. A bateria soma 543.843 verificações em 117 suítes. Restam 31 diagnósticos em um arquivo. Dois builds coincidiram. Sem instalação. [Relatório](zte-tpd-reconstruction.md)
