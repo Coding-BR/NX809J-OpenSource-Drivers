@@ -8,7 +8,7 @@ ssize_t set_fake_sleep(struct file *file, const char __user *buffer, size_t coun
   __int64 v3; // x19
   __int64 v4; // x20
   _BOOL8 v6; // x2
-  void (__fastcall *v7)(__int64, _BOOL8); // x8
+  typeof(((struct ztp_device *)0)->cb_set_fake_sleep) v7;
   _BOOL8 v8; // x1
   _BOOL4 v9; // [xsp+4h] [xbp-Ch] BYREF
   __int64 v10; // [xsp+8h] [xbp-8h]
@@ -25,12 +25,11 @@ ssize_t set_fake_sleep(struct file *file, const char __user *buffer, size_t coun
   {
     v6 = v9;
     printk(unk_374F7, "set_fake_sleep", v6);
-    v7 = *(void (__fastcall **)(__int64, _BOOL8))(v4 + ZTP_OFFSET(cb_set_fake_sleep));
+    v7 = *(typeof(v7) *)(v4 + ZTP_OFFSET(cb_set_fake_sleep));
     if ( v7 )
     {
-      v8 = v9;
-      /* CFI check removed */
-      v7(v4, v8);
+      v8 = !!v9;
+      v7((struct ztp_device *)v4, v8);
     }
   }
   _ReadStatusReg(SP_EL0);

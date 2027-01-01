@@ -127,6 +127,7 @@ SUITES['gesture-settings'] = 648
 SUITES['open-settings'] = 60
 SUITES['level-wrappers'] = 4320
 SUITES['level-reads'] = 720
+SUITES['setting-writes'] = 288
 
 
 def functions(path):

@@ -8,9 +8,9 @@
 
 ## Correção de tipos dos leitores / Reader callback type correction
 
-Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria atual soma 649.469 verificações em 134 suítes. Dois builds independentes produziram o mesmo SHA-256 `80318e2a5aa4c66e6ef22568538d9637c7910368aa11b549137ece278b593655`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
+Cinco leitores usavam um tipo de retorno incorreto na chamada indireta. O tipo agora vem das declarações dos callbacks. A [evidência](../references/nx809j-zte-tpd/level-reader-cfi-evidence.md) registra a diferença observada. Os [720 cenários ARM64](../validation/zte-tpd-level-reads.json) passaram após a correção. A auditoria soma 649.757 verificações em 135 suítes. Dois builds independentes produziram o mesmo SHA-256 `dd0097396710e4275590eedeb68798d4551db1df73407b5554f58dee679543b1`. A compilação estrita terminou sem diagnósticos. A equivalência integral e o funcionamento físico permanecem pendentes. Sem instalação.
 
-Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,469 checks across 134 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
+Five readers used an incorrect indirect-call return type. They now use the declared callback types. The 720 ARM64 scenarios passed after correction. The current audit totals 649,757 checks across 135 suites. Two independent builds matched and strict compilation reported no diagnostics. Full equivalence and physical operation remain unverified. No installation.
 
 ## Agendamento e falhas / Scheduling and failures
 
@@ -885,3 +885,6 @@ python3 tools/test_zte_tpd_gesture_settings.py --stock "$STOCK" --candidate "$CA
 A [abertura e o estado da tela](../validation/zte-tpd-open-settings.json) coincidiram em 60 cenários ARM64. A comparação cobre o ajuste de dados privados na abertura, o encerramento, a flag de reinício da tela e o nome do painel. Logs foram ignorados. A auditoria totaliza 644.429 verificações em 132 suítes. Sem instalação. / File ownership adjustment, release, display reset flag and panel name matched in 60 emulated scenarios. Logs were ignored.
 
 As [rotinas de configuração](../validation/zte-tpd-level-wrappers.json) de acompanhamento, estabilidade, taxa, sensibilidade e rotação coincidiram em 4.320 cenários ARM64. A comparação inclui limites de entrada, estado do controlador, argumentos e falhas de comandos simulados. A auditoria soma 648.749 verificações em 133 suítes. Sem teste físico ou instalação. / Five setting wrappers matched with modeled controller commands and failures. No physical test or installation.
+
+
+Os [288 cenários de escrita](../validation/zte-tpd-setting-writes.json) passaram após corrigir os tipos de oito callbacks e a conversão de valores booleanos. A análise inclui entradas inválidas e falhas simuladas de comando. Sem instalação. / Eight setting writers matched after correcting callback types and boolean conversion. No installation.

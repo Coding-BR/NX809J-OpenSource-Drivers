@@ -5,3 +5,10 @@ O módulo original do NX809J, SHA-256 `a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8
 Os leitores agora usam o tipo dos ponteiros declarados em `zte_tpd_zlog.h`, derivado das funções `tpd_get_*`. O teste confere os prefixos das cinco funções e compara chamadas, leitura parcial e posição do arquivo. [Resultado](../../validation/zte-tpd-level-reads.json). A alteração usa o original local e os cabeçalhos existentes. Nenhuma nova fonte externa foi incorporada.
 
 The stock module was compared with the previous local candidate. The previous readers compiled a void-returning callback type, whose expected tag differed from the actual callback tag. The corrected readers use the declared callback pointer types. The test checks the five target prefixes and compares modeled calls, short reads and offsets. No external source was added.
+
+
+## Escritas de configuração / Setting writes
+
+O mesmo problema de tipos foi corrigido em oito escritores de configuração. Para sono, tela apagada e tecla única, a comparação mostrou que o original converte valores não nulos em 1. A candidata agora faz essa conversão. [Teste](../../validation/zte-tpd-setting-writes.json). A comparação usa o módulo original local, os cabeçalhos existentes e callbacks simulados.
+
+The callback types were corrected in eight setting writers. Stock converts nonzero input to 1 for sleep, screen-off and one-key settings. The candidate now matches that conversion. The test uses the local stock module, existing headers and modeled callbacks.

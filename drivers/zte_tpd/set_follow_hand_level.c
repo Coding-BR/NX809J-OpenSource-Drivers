@@ -7,7 +7,7 @@ ssize_t set_follow_hand_level(struct file *file, const char __user *buffer, size
   (void)offset;
   __int64 v3; // x19
   __int64 v4; // x20
-  void (__fastcall *v6)(__int64, __int64); // x8
+  typeof(((struct ztp_device *)0)->cb_set_follow_hand_level) v6;
   __int64 v7; // x1
   unsigned int v8; // [xsp+4h] [xbp-Ch] BYREF
   __int64 v9; // [xsp+8h] [xbp-8h]
@@ -23,12 +23,11 @@ ssize_t set_follow_hand_level(struct file *file, const char __user *buffer, size
   else
   {
     printk(unk_374F7, "set_follow_hand_level", v8);
-    v6 = *(void (__fastcall **)(__int64, __int64))(v4 + ZTP_OFFSET(cb_set_follow_hand_level));
+    v6 = *(typeof(v6) *)(v4 + ZTP_OFFSET(cb_set_follow_hand_level));
     if ( v6 )
     {
       v7 = v8;
-      /* CFI check removed */
-      v6(v4, v7);
+      v6((struct ztp_device *)v4, v7);
     }
   }
   _ReadStatusReg(SP_EL0);
