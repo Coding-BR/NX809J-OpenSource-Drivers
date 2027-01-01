@@ -1,0 +1,49 @@
+{
+  "candidate_imports": 156,
+  "candidate_vermagic": "6.12.23-4k SMP preempt mod_unload modversions aarch64",
+  "changed_allocated_relocations": [
+    ".rela.altinstructions",
+    ".rela.init.eh_frame",
+    ".rela.rodata",
+    ".rela.text",
+    ".rela__bug_table",
+    ".rela__jump_table"
+  ],
+  "changed_allocated_sections": [
+    ".init.eh_frame",
+    ".text"
+  ],
+  "checks": {
+    "exports_match_stock": true,
+    "imports_unchanged": true,
+    "reproducible": true,
+    "stock_imports_match": true
+  },
+  "first_sha256": "7c9de4ecdd05dc2a1cea33213b1423ba05c99a12489024caa2ca7f6dc9de7d37",
+  "hardware_tested": false,
+  "normalized_function_names": {
+    "candidate_names": 507,
+    "match": false,
+    "matching_normalized_names": 107,
+    "stock_names": 359
+  },
+  "previous_sha256": "fc2b2bd784b916de366a05504aa501479e73d50acb3cd87e9342e82e2338c6b4",
+  "scope": "Diagnostic build and selected ABI checks. Code changes are expected. No device acceptance or full equivalence is established.",
+  "second_sha256": "7c9de4ecdd05dc2a1cea33213b1423ba05c99a12489024caa2ca7f6dc9de7d37",
+  "signed": false,
+  "source_sha256": {
+    "set_fake_sleep.c": "0f2cd1b07bb7a5907879fac6953270a218d7ad0c111d5313bdaf26314dbc0ea2",
+    "set_finger_lock_flag.c": "e516dfbd9ea2c8e9c6a46d6073dcaa506ecf1ba5cece73fb3077a9d41e331846",
+    "set_follow_hand_level.c": "216da1f6f919c35a0593268c24b19091fd33b8427d5aa9d012dc128445f7f1c0",
+    "set_one_key.c": "4e4eb793cc1547a89dfd5c8cb0feb2b56823daa1398b6cf8b49b8ab5b4e7a75a",
+    "set_play_game.c": "e366363ecd4a5bfbdc5ad010f3e060e14e5d7495b8b4f67cab8cc417521397c4",
+    "set_rotation_limit_level.c": "44b6cd030981a67d341a26fe5d89248d337b11076e0cbf81f35b80ef23aecf92",
+    "set_screen_off_awake.c": "9bd2a181bab3032eb5cf30c5adda296e8c8c52482899c60c27671575aed9d771",
+    "set_stability_level.c": "85c21da469ba15f774f06c9c19b19b833e8f7fdcfa6cd1088a085c265d3f1ffa",
+    "set_tp_report_rate.c": "d9f2be2b69d306d88e6286c3404e1f8c55dfdee68cd194189072b51250194882",
+    "zte_tpd_command_write.h": "5def18b3973bbbededb722d325071ff14ead131ec8d40cdf943d3306e5c2b9c4"
+  },
+  "stock_imports": 153,
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "stock_vermagic": "6.12.23-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+}

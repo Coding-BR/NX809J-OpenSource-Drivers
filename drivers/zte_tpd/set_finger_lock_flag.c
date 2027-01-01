@@ -1,43 +1,24 @@
-ssize_t set_finger_lock_flag(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
+// SPDX-License-Identifier: GPL-2.0-only
+#include "defs.h"
+
+ssize_t set_finger_lock_flag(struct file *file, const char __user *buffer,
+                             size_t count, loff_t *pos)
 {
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+	struct ztp_device *dev = (struct ztp_device *)tpd_cdev;
+	unsigned int value;
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  _BOOL8 v6; // x2
-  _BOOL4 v7; // w8
-  _BOOL4 v8; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v9; // [xsp+8h] [xbp-8h]
-
-  v3 = a3;
-  v9 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v8 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v8) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    v8 = !!v8;
-    v6 = v8;
-    printk(unk_374F7, "set_finger_lock_flag", v6);
-    v7 = v8;
-    *(_DWORD *)(v4 + 1140) = v8;
-    if ( v7 )
-    {
-      if ( ufp_tp_ops.field_a0 == 1 )
-        complete(&ufp_tp_ops.gesture_complete);
-      if ( !*(_DWORD *)(v4 + 1112) )
-      {
-        msleep(100);
-        report_ufp_uevent(0);
-      }
-    }
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
+	if (kstrtouint_from_user(buffer, count, 10, &value))
+		return -EINVAL;
+	value = !!value;
+	pr_info("%s: %u\n", __func__, value);
+	dev->finger_lock_value = value;
+	if (value) {
+		if (ufp_tp_ops.field_a0 == 1)
+			complete(&ufp_tp_ops.gesture_complete);
+		if (!dev->one_key_value) {
+			msleep(100);
+			report_ufp_uevent(0);
+		}
+	}
+	return count;
 }

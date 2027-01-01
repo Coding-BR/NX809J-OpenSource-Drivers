@@ -1,0 +1,51 @@
+{
+  "scope": "Eight setting writers and finger lock command.",
+  "baseline_revision": "5a3949d9f0d3129d0426abd2fa67313f0215a5e4",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/set_fake_sleep.c": {
+      "previous_sha256": "503e8a5b7c541d5ef76c2e0a848413bb0c7758d8371f1c306c111bd7ca4af581",
+      "sha256": "0f2cd1b07bb7a5907879fac6953270a218d7ad0c111d5313bdaf26314dbc0ea2"
+    },
+    "drivers/zte_tpd/set_finger_lock_flag.c": {
+      "previous_sha256": "e84880f9ea9958fe91d9c44d8fec5b40593c4624007e2d934d9dc228e6f87c51",
+      "sha256": "e516dfbd9ea2c8e9c6a46d6073dcaa506ecf1ba5cece73fb3077a9d41e331846"
+    },
+    "drivers/zte_tpd/set_follow_hand_level.c": {
+      "previous_sha256": "74514f6623d74e908682f543ded01eb9c5d3228ab31dd1b305e5334de75edd49",
+      "sha256": "216da1f6f919c35a0593268c24b19091fd33b8427d5aa9d012dc128445f7f1c0"
+    },
+    "drivers/zte_tpd/set_one_key.c": {
+      "previous_sha256": "2030dcf802fbfc6bd3f567c47f6120953e53fbdc7582544fd7bd63d06cd2c818",
+      "sha256": "4e4eb793cc1547a89dfd5c8cb0feb2b56823daa1398b6cf8b49b8ab5b4e7a75a"
+    },
+    "drivers/zte_tpd/set_play_game.c": {
+      "previous_sha256": "c026a38f0b2f62e3eace9fefec5ba6d544d58b21443988558cc364207ba000bf",
+      "sha256": "e366363ecd4a5bfbdc5ad010f3e060e14e5d7495b8b4f67cab8cc417521397c4"
+    },
+    "drivers/zte_tpd/set_rotation_limit_level.c": {
+      "previous_sha256": "5d1adcecb0f845ebf2cbce157daac3f3bff03e699c7d6c3f9b1636caae2e6590",
+      "sha256": "44b6cd030981a67d341a26fe5d89248d337b11076e0cbf81f35b80ef23aecf92"
+    },
+    "drivers/zte_tpd/set_screen_off_awake.c": {
+      "previous_sha256": "daa22192f999912b574a112ea616907cda1d94ff7f268f74ac997df70239a6a5",
+      "sha256": "9bd2a181bab3032eb5cf30c5adda296e8c8c52482899c60c27671575aed9d771"
+    },
+    "drivers/zte_tpd/set_stability_level.c": {
+      "previous_sha256": "46d8a5d903cf0628893ac8dcd088706681c06601641e853b1d4d709ed7719cd6",
+      "sha256": "85c21da469ba15f774f06c9c19b19b833e8f7fdcfa6cd1088a085c265d3f1ffa"
+    },
+    "drivers/zte_tpd/set_tp_report_rate.c": {
+      "previous_sha256": "57dceda03397ae3b6bf972d4b211c4a26a70d9c88f4cbff9cdcc112efc5e2d06",
+      "sha256": "d9f2be2b69d306d88e6286c3404e1f8c55dfdee68cd194189072b51250194882"
+    },
+    "drivers/zte_tpd/zte_tpd_command_write.h": {
+      "previous_sha256": null,
+      "sha256": "5def18b3973bbbededb722d325071ff14ead131ec8d40cdf943d3306e5c2b9c4"
+    }
+  },
+  "evidence": "Authorized stock ARM64 module, symbol disassembly and modeled execution. No new external source was used.",
+  "limitations": "User parsing, callbacks, notifications and completion are modeled. Physical touch and concurrency remain unverified."
+}

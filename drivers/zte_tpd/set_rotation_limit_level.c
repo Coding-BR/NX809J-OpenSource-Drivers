@@ -1,35 +1,4 @@
-ssize_t set_rotation_limit_level(struct file *file, const char __user *buffer, size_t count, loff_t *offset)
-{
-  __int64 a2 = (__int64)buffer;
-  __int64 a3 = (__int64)count;
+// SPDX-License-Identifier: GPL-2.0-only
+#include "zte_tpd_command_write.h"
 
-  (void)file;
-  (void)offset;
-  __int64 v3; // x19
-  __int64 v4; // x20
-  typeof(((struct ztp_device *)0)->cb_set_rotation_limit_level) v6;
-  __int64 v7; // x1
-  unsigned int v8; // [xsp+4h] [xbp-Ch] BYREF
-  __int64 v9; // [xsp+8h] [xbp-8h]
-
-  v3 = a3;
-  v9 = *(_QWORD *)(_ReadStatusReg(SP_EL0) + 1808);
-  v4 = tpd_cdev;
-  v8 = 0;
-  if ( (unsigned int)kstrtouint_from_user(a2, a3, 10, &v8) )
-  {
-    v3 = -22;
-  }
-  else
-  {
-    printk(unk_374F7, "set_rotation_limit_level", v8);
-    v6 = *(typeof(v6) *)(v4 + ZTP_OFFSET(cb_set_rotation_limit_level));
-    if ( v6 )
-    {
-      v7 = v8;
-      v6((struct ztp_device *)v4, v7);
-    }
-  }
-  _ReadStatusReg(SP_EL0);
-  return v3;
-}
+ZTP_DEFINE_COMMAND_WRITE(set_rotation_limit_level, cb_set_rotation_limit_level, 0)

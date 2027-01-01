@@ -1637,3 +1637,7 @@ Os testes de [diretórios](../validation/zte-tpd-testing-dirs-state-20270101.jso
 ## Desligamento e limpeza de quadros · 01/01/2027
 
 [16 cenários](../validation/zte-tpd-shutdown-frame-state-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-shutdown-frame-suites-20270101.json) reuniu 203 suítes. A [compilação rigorosa](../validation/zte-tpd-shutdown-frame-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
+
+## Comandos de configuração e bloqueio de dedo · 01/01/2027
+
+[288 cenários de configuração](../validation/zte-tpd-command-writers-settings-20270101.json) e [168 de bloqueio](../validation/zte-tpd-command-writers-finger-lock-20270101.json) passaram em simulação. A [regressão](../validation/zte-tpd-command-writers-suites-20270101.json) reuniu 203 suítes. A [compilação rigorosa](../validation/zte-tpd-command-writers-strict-20270101.json) passou. Sem instalação ou teste físico. / Physical validation remains pending.
