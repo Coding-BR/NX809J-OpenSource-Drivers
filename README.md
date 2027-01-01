@@ -2131,3 +2131,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · campos especiais / special fields.** [43.776 casos](validation/zte-tpd-report-special-20270101.json) coincidiram em simulação. O driver continua parcial e sem instalação. [Relatório](docs/zte-tpd-reconstruction.md#campos-especiais-e-callbacks-de-toque--01012027--special-fields-and-callbacks). / Full equivalence remains unverified.
 
 **`zte_tpd` · parser estruturado / structured parser.** [1.200 laços adicionais](validation/zte-tpd-report-counted-loops-20270101.json) coincidiram em simulação. [170 suítes](validation/zte-tpd-structured-parser-suites-20270101.json) passaram na auditoria de escopo. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**`zte_tpd` · limites de toque / touch limits.** [18.228 casos](validation/zte-tpd-limit-area-20270101.json) coincidiram em simulação. A candidata continua parcial e não instalada. / Full equivalence remains unverified. [Relatório](docs/zte-tpd-reconstruction.md).

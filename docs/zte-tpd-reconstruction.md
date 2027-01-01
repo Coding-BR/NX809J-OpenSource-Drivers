@@ -1300,3 +1300,22 @@ TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
 ~~~
 
 O procedimento de auditoria completa está nas seções anteriores. Use a candidata dos campos especiais como referência anterior.
+
+## Limites de toque tipados · 01/01/2027 / Typed touch limits
+
+**Parcial. Não instalar.** A decisão de limite usa campos do dispositivo com offsets verificados. A [proveniência](../references/nx809j-zte-tpd/limit-area-20270101.json) registra os hashes. Os nomes dos campos foram inferidos do uso no binário. A mensagem de log do caminho de borda foi omitida.
+
+[18.228 casos](../validation/zte-tpd-limit-area-20270101.json) coincidiram em emulação para rotações, coordenadas de limite, margens e estados dos contatos. [Duas compilações](../validation/zte-tpd-limit-area-build-20270101.json) reproduziram e mantiveram os CRCs de importação e exportação verificados. A [compilação rigorosa](../validation/zte-tpd-limit-area-strict-20270101.json) ficou sem diagnósticos selecionados. [32 layouts](../validation/zte-tpd-limit-area-btf-layouts-20270101.json) coincidiram e o [BTF dividido](../validation/zte-tpd-limit-area-btf-build-20270101.json) reproduziu.
+
+O [resumo](../validation/zte-tpd-limit-area-suites-20270101.json) reúne 171 suítes e 818.509 verificações simuladas ou estáticas. A [auditoria](../validation/zte-tpd-limit-area-trial-20270101.json) mantém a revisão pendente. Código e `vermagic` ainda diferem. A candidata não foi instalada.
+
+**English.** Touch limit decisions now use offset-checked device fields. The 18,228 boundary cases matched in emulation. Full equivalence and physical touch remain unverified.
+
+~~~sh
+SOURCE_SYMVERS="$SOURCE_SYMVERS" STOCK="$STOCK" PREVIOUS_KO="$PREVIOUS_KO" \
+KERNEL_SOURCE="$KERNEL_SOURCE" KERNEL_OUT="$KERNEL_OUT" \
+TEST_PYTHON="$TEST_PYTHON" OUT="$NEW_OUT" JOBS=8 \
+  bash tools/build_zte_tpd_limit_area.sh
+"$TEST_PYTHON" tools/test_zte_tpd_limit_area.py --stock "$STOCK" \
+  --candidate "$NEW_OUT/first/module/zte_tpd.ko"
+~~~

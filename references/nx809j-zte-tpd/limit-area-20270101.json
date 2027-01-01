@@ -1,0 +1,20 @@
+{
+  "scope": "Typed touch limit decisions and additional offset-checked device fields.",
+  "baseline_revision": "d945ad00124e89962b0ecbf315bd423d03d05e6a",
+  "baseline_source_url": "https://github.com/Coding-BR/NX809J-OpenSource-Drivers/tree/d945ad00124e89962b0ecbf315bd423d03d05e6a/drivers/zte_tpd",
+  "stock_reference": "references/nx809j-zte-tpd/device.json",
+  "stock_sha256": "a3778a079e8ed2d5fafd2fe0f7f55b814a4a47cb8c9c091b6a09b55865b26342",
+  "license": "GPL-2.0-only for newly authored changes, consistent with project files",
+  "files": {
+    "drivers/zte_tpd/point_is_in_limit_area.c": {
+      "previous_sha256": "5823b2cc798e46d38a12400da2b91aec024944e58ea26ff330296026bb3bbd41",
+      "sha256": "f33b7d36c0f633c59686db49e822caa26f0cbddb8bf25e9beb488f1d3b5cfb8d"
+    },
+    "drivers/zte_tpd/zte_tpd_zlog.h": {
+      "previous_sha256": "d9591a5e9089340b8b9d8709e31bf1808a0a5df8f6c54c7edfa7d51599fdf1dc",
+      "sha256": "674d83c12a62cdf3a2d4e6da7987efeb760720f75a18f3f68beb2ef97ad29700"
+    }
+  },
+  "evidence": "Authorized stock ARM64 function and offset observations, differential coordinate and contact flag tests.",
+  "limitations": "Log messages differ. Physical touch and full module equivalence remain unverified."
+}

@@ -1525,3 +1525,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ### 01/01/2027 · zte_tpd · parser estruturado / structured parser
 
 [1.200 laços](../validation/zte-tpd-report-counted-loops-20270101.json) coincidiram em simulação. [170 suítes](../validation/zte-tpd-structured-parser-suites-20270101.json) reuniram 800.281 verificações com diferenças de escopo documentadas. O driver continua parcial e sem instalação. / Full equivalence and physical validation remain unverified.
+
+### 01/01/2027 · zte_tpd · limites de toque / touch limits
+
+[18.228 casos](../validation/zte-tpd-limit-area-20270101.json) coincidiram em simulação. [171 suítes](../validation/zte-tpd-limit-area-suites-20270101.json) reuniram 818.509 verificações com diferenças de escopo documentadas. Sem instalação ou teste físico. / Full equivalence remains unverified.
