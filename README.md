@@ -2163,3 +2163,5 @@ Para incluir um driver, crie drivers/NOME com fonte, Makefile e testes. Atualize
 **`zte_tpd` · abertura e fechamento / open and release.** [12 cenários](validation/zte-tpd-open-release-state-20270101.json) coincidiram em simulação. [Regressão anterior](validation/zte-tpd-frame-ioctl-suites-20270101.json) concluída. A revisão atual segue parcial, sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
 
 **zte_tpd · sysfs.** [Informações e energia](validation/zte-tpd-sysfs-power-clean-suites-20270101.json) passaram na regressão offline. [Interrupções](validation/zte-tpd-sysfs-irq-state-20270101.json) coincidiram em 768 cenários simulados. A [regressão atual](validation/zte-tpd-sysfs-irq-suites-20270101.json) passou em 188 suítes. A revisão segue parcial, sem instalação. [Relatório](docs/zte-tpd-reconstruction.md).
+
+**zte_tpd · firmware sysfs.** A [regressão offline](validation/zte-tpd-sysfs-fw-update-suites-20270101.json) passou em 189 suítes. O teste de firmware usou serviços simulados. A revisão permanece parcial e sem instalação.

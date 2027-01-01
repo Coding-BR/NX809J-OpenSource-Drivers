@@ -1589,3 +1589,7 @@ Os opcodes 7 a 14 passaram a usar o leitor de bits compartilhado. [27.120 casos]
 ## Touchscreen sysfs · 01/01/2027
 
 [Informações e energia](../validation/zte-tpd-sysfs-power-clean-suites-20270101.json) passaram na regressão offline e em duas compilações limpas. [Interrupções](../validation/zte-tpd-sysfs-irq-state-20270101.json) coincidiram em 768 cenários simulados. A [auditoria incremental](../validation/zte-tpd-sysfs-irq-build-20270101.json) passou nos CRCs verificados. A [regressão de interrupções](../validation/zte-tpd-sysfs-irq-suites-20270101.json) passou em 188 suítes. A [compilação rigorosa](../validation/zte-tpd-sysfs-irq-strict-20270101.json) e a [verificação limpa](../validation/zte-tpd-sysfs-irq-clean-verification-20270101.json) passaram. A revisão permanece parcial e sem teste físico.
+
+## Firmware sysfs · 01/01/2027
+
+[864 cenários](../validation/zte-tpd-sysfs-fw-update-state-20270101.json) coincidiram com serviços simulados. A [regressão](../validation/zte-tpd-sysfs-fw-update-suites-20270101.json) e a [compilação rigorosa](../validation/zte-tpd-sysfs-fw-update-strict-20270101.json) passaram. Nenhum firmware foi gravado.

@@ -1505,3 +1505,11 @@ As [informações e energia](../validation/zte-tpd-sysfs-power-clean-suites-2027
 As [interrupções](../validation/zte-tpd-sysfs-irq-state-20270101.json) coincidiram em 768 cenários simulados. [Duas ligações incrementais](../validation/zte-tpd-sysfs-irq-build-20270101.json) reproduziram os bytes e os CRCs verificados. Os [32 layouts](../validation/zte-tpd-sysfs-irq-btf-layouts-20270101.json) coincidiram. A [regressão completa](../validation/zte-tpd-sysfs-irq-suites-20270101.json) reuniu 188 suítes e 912.980 verificações. A [compilação rigorosa](../validation/zte-tpd-sysfs-irq-strict-20270101.json) passou e uma [compilação limpa](../validation/zte-tpd-sysfs-irq-clean-verification-20270101.json) coincidiu com as ligações incrementais. Nenhuma destas revisões foi instalada ou validada fisicamente.
 
 **English.** Sysfs information, power and interrupt command handling matched the modeled cases. The latest revision remains partial and unapproved for installation. The full offline regression and strict build passed. Physical validation remains pending.
+
+## Atualização de firmware sysfs · 01/01/2027 / Sysfs firmware update
+
+**Parcial. Não instalar.** O comando valida a entrada, solicita a atualização e chama a configuração de aplicação quando o modo observado permite. A [proveniência](../references/nx809j-zte-tpd/sysfs-fw-update-20270101.json) identifica os arquivos.
+
+[864 cenários](../validation/zte-tpd-sysfs-fw-update-state-20270101.json) coincidiram com serviços de firmware simulados. A [regressão](../validation/zte-tpd-sysfs-fw-update-suites-20270101.json) passou em 189 suítes com 913.844 verificações. A [compilação rigorosa](../validation/zte-tpd-sysfs-fw-update-strict-20270101.json), os [32 layouts](../validation/zte-tpd-sysfs-fw-update-btf-layouts-20270101.json) e a [verificação limpa](../validation/zte-tpd-sysfs-fw-update-clean-verification-20270101.json) passaram. Nenhum firmware foi gravado e o funcionamento físico permanece pendente.
+
+**English.** Firmware command dispatch matched in 864 modeled cases. The full offline regression passed. No firmware was written and physical operation remains unverified.

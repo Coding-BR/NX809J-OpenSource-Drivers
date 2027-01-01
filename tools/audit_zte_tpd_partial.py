@@ -173,6 +173,7 @@ SUITES['open-release'] = 12
 SUITES['sysfs-info'] = 96
 SUITES['sysfs-power'] = 1152
 SUITES['sysfs-irq'] = 768
+SUITES['sysfs-fw-update'] = 864
 
 
 def functions(path):
